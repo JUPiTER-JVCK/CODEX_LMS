@@ -10,7 +10,7 @@ def _file(name):
 
 
 blocks = [
-    P('A container feels like a small computer. It has its own files, its own name, its own process number 1, its own network. It is none of that. It is an ordinary process on your server which the kernel tells a few well-chosen lies. In this chapter you first build a container without Docker, from three commands. Then Docker builds an image from a program of yours and runs it as a container. After that you look at what images, limits and networks really are, and finally you let a hundred of them run on several machines without having to look after each one.'),
+    P('[Server Basics](#servers) left you with one service on one server. A container feels like a small computer. It has its own files, its own name, its own process number 1, its own network. It is none of that. It is an ordinary process on your server which the kernel tells a few well-chosen lies. In this chapter you first build a container without Docker, from three commands. Then Docker builds an image from a program of yours and runs it as a container. After that you look at what images, limits and networks really are, and finally you let a hundred of them run on several machines without having to look after each one.'),
     P('It uses the parts from [Inside the Operating System](#os-internals). [Cloud Computing](#cloud), the next chapter, runs containers on machines you rent.'),
     H2('Namespaces: a container by hand', 'byhand'),
     P('Linux can give a process a private view of certain things. Each such view is called a **namespace**: one for process numbers, one for the host name, one for mounted files, one for the network, and a few more. On any Linux machine this is enough:'),
@@ -25,8 +25,12 @@ blocks = [
     LAB('container', 'Switch the namespaces off one by one and see what becomes visible. Then set the memory limit too low.'),
     P('On a Mac there is no Linux kernel. Docker Desktop, OrbStack and Colima start one Linux VM for all containers, so their memory setting is for that whole machine; Apple’s `container` starts a lightweight VM for each container, with its own memory limit. Access to your Mac’s files is slower than on Linux.'),
     H2('Docker: your first container', 'containers'),
+    P('''The commands in this section need Docker. On a Mac this book names three ways to get the `docker` command: Docker Desktop,
+    OrbStack and Colima. Colima installs with Homebrew: `brew install colima docker`, then `colima start`. Docker Desktop and
+    OrbStack also provide the `docker` command and a Linux virtual machine for the containers. Check the licence terms of Docker
+    Desktop before you use it for work.'''),
     P('''A container image is a stack of read-only filesystem layers plus metadata (which command to run, which port it listens on). A
-    container is a running process from that image, isolated with namespaces, as above, and limited with **cgroups**, the kernel's limits on what a group of processes may use ([Limits](#containers/limits)).
+    container is a running process from that image, isolated with namespaces, as above, and limited with **cgroups**, the kernel's limits on what a group of processes may use ([cgroups: limits on processor and memory](#containers/limits)).
     It is not a VM: it shares the host's kernel, starts in milliseconds and adds almost no overhead. Here is a `Dockerfile` for the API from [Server Basics](#servers):'''),
     FILE('Dockerfile', '''
     # Small official Python base image
@@ -112,6 +116,12 @@ blocks = [
     P('Copy what rarely changes first. The next example needs no packages at all: a small program that answers requests and knows how to stop. Put its two files in a folder of their own, so that they do not overwrite the `Dockerfile` above.'),
     FILE('app.py', _file('hello/app.py')),
     FILE('Dockerfile', _file('hello/Dockerfile')),
+    P('''Those two files live in `labs/containers/hello/` of this book's repository. Put them in a folder of their own, then build the
+    image `hello:1` and start a container named `hello` from it. Later sections use that image and that container.'''),
+    SH('''
+    docker build -t hello:1 .
+    docker run -d --name hello -p 127.0.0.1:8080:8080 hello:1
+    '''),
     TABLE(['Rule', 'Because'], [
         ['Small base (`-slim`, distroless) and a fixed version', 'fewer programs an attacker can use, and the same result tomorrow'],
         ['Never as root', 'if somebody gets out, they are nobody'],
@@ -125,10 +135,11 @@ blocks = [
     LAB('cgroups', 'Compare the three limits. Too much CPU: slowed down. Too much memory: killed. Too many processes: refused.'),
     P('Note the difference between the first two. CPU can be taken away and given back. Memory cannot. So a process that hits its memory limit dies, with status 137, that is 128 + 9, and in its log there is nothing. `docker inspect` says `OOMKilled: true`.'),
     H2('Container networks: how it gets to the network', 'network'),
+    P('**MASQUERADE** is a rule of `iptables`, the older rule language of Linux: it rewrites the source address of a packet so the reply can find its way back. [WireGuard](#vpn/wireguard) uses the same rule on a tunnel.'),
     LAB('bridgenet', 'Send a packet to the neighbour and one to the internet. Compare the sender’s address on the way. Then switch MASQUERADE off.'),
     P('Containers in the same Docker network find each other **by name**: Docker runs a small DNS server for them. So a program connects to `db`, not to an address. As with the bind address [above](#containers/containers), `localhost` inside a container means the container itself. Forgetting this is the most frequent mistake of the first week, for example when a program looks for its database there.'),
     H2('Several together: Compose', 'compose'),
-    P('A program, a database, a cache: start them with one file. This one is complete and ready to run.'),
+    P('A program, a database, a cache: start them with one file. This one is complete and ready to run. If the `hello` container is still running, stop it first with `docker stop hello && docker rm hello`, because Compose also publishes port 8080.'),
     FILE('compose.yaml', _file('compose.yaml')),
     P('Run `docker compose down` and `up` again. The containers are new, and the count goes on. That is the volume at work.'),
     TERM('''
@@ -212,7 +223,7 @@ blocks = [
     PROJECT('cont-project', 'From script to rolling update', 'intermediate', 90, ['Docker', 'Compose', 'Kubernetes'],
             H3('Pack'), P('Put a small service of yours into an image. Not as root, with a health check, below 200 MB. Check with `docker run --read-only --cap-drop ALL` whether it really needs nothing else.'),
             H3('Combine'), P('Write a Compose file with a database in a volume. Delete all containers and start again: are the data still there?'),
-            H3('Exchange'), P('Start a small cluster with `kind create cluster`, load your image with `kind load docker-image`, and apply a manifest like the one above. Send a request every 100 ms in one window and change the version in another. Not one request should fail.')),
+            H3('Exchange'), P('`kind` is a tool that runs a Kubernetes cluster inside Docker. Start a small cluster with `kind create cluster`, load your image with `kind load docker-image`, and apply a manifest like the one above. Send a request every 100 ms in one window and change the version in another. Not one request should fail.')),
     H2('See it for real: look into a container and an image', 'real'),
     P("With Docker installed you can look at a container from the inside and the outside, which is most of what cloud computing builds on."),
     P("If the Compose example still runs, stop it first with `docker compose down`, because it holds port 8080."),
@@ -245,4 +256,10 @@ CHAPTER = chapter('containers', 'Containers and Kubernetes from the Inside',
                            ('readiness probe', 'the question whether a pod may receive visitors'),
                            ('rolling update', 'replacing copies one after the other so that enough are always running'),
                            ('graceful shutdown', 'finishing open requests before ending')],
-                  part='srv', file='400-containers.gm')
+                  part='srv', file='400-containers.gm',
+                  needs=['servers', 'os-internals', 'networks'],
+                  summary=['A container is an ordinary process with namespaces for a private view of processes, names, files and the network. cgroups limit what that group of processes may use.',
+                           'On a Mac, Docker Desktop, OrbStack or Colima supplies the `docker` command. An image is built from a `Dockerfile`; `hello:1` is built from the hello files before later commands use it.',
+                           'Layers are read-only and shared. Copy what rarely changes first, never run as root, and keep data in a volume.',
+                           'Compose starts several services from one file. Kubernetes keeps a declared number of copies running and can replace them without dropping every visitor.',
+                           'Inside a container, `localhost` is the container itself. A published port arrives on the container’s network interface, so the server binds to `0.0.0.0`.'])

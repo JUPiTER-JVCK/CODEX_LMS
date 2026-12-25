@@ -1,10 +1,10 @@
 from more import *
 
 blocks = [
-    P('Leslie Lamport once defined it like this: “A distributed system is one in which the failure of a computer you didn’t even know existed can render your own computer unusable.” As soon as a program runs on more than one machine, three things you have always relied on are gone. There is no common clock. A call can fail without telling you whether it was carried out. And half of the system can be dead while the other half continues happily. This chapter shows the ideas with which one nevertheless builds something dependable from undependable parts.'),
+    P('[Terraform and OpenTofu](#terraform) described the machines. Leslie Lamport once defined what happens when there is more than one of them: “A distributed system is one in which the failure of a computer you didn’t even know existed can render your own computer unusable.” As soon as a program runs on more than one machine, three things you have always relied on are gone. There is no common clock. A call can fail without telling you whether it was carried out. And half of the system can be dead while the other half continues happily. This chapter shows the ideas with which one nevertheless builds something dependable from undependable parts.'),
     H2('Idempotency: did it work?', 'doubt'),
     P('You send “transfer 100” to another machine. No answer comes. Was the message lost, or the machine, or only the answer? You cannot find out by waiting. If you do nothing, the transfer may be missing. If you send it again, it may happen twice.'),
-    P('Nobody can solve this doubt, only make it harmless: the receiver must recognise a repetition. The sender gives each job a number of its own, and the receiver remembers the numbers it has dealt with. Then you may repeat as often as you like. This property is called **idempotency**, and you have [practised it on APIs](#http/methods).'),
+    P('Nobody can solve this doubt, only make it harmless: the receiver must recognise a repetition. The sender gives each job a number of its own, and the receiver remembers the numbers it has dealt with. Then you may repeat as often as you like. This property is called **idempotency**. [HTTP and TLS](#http/methods) defines the word, and you have [practised the idempotency key on APIs](#apis/paging).'),
     RUN('''
     import random
     random.seed(4)
@@ -167,7 +167,7 @@ blocks = [
     H2('The fallacies of distributed computing: eight mistakes in thinking', 'fallacies'),
     P('Engineers at Sun Microsystems collected them in the 1990s. Every beginner believes them, and every system that relies on one fails sooner or later.'),
     TABLE(['You think', 'In truth'], [
-        ['The network is reliable', 'Every call needs a timeout and an answer to “and if not?”'],
+        ['The network is reliable', 'Every call needs a time-out and an answer to “and if not?”'],
         ['A call costs no time', 'A hundred calls one after the other of 2 ms each are 0.2 s'],
         ['There is plenty of bandwidth', 'Until somebody fetches all columns of all rows'],
         ['The network is secure', 'Encrypt inside as well'],
@@ -179,7 +179,7 @@ blocks = [
     P('And the most important advice of this chapter: **do not distribute as long as you do not have to.** One large server with a good backup beats three small ones with a consensus protocol in nearly every respect, for longer than most people believe.'),
     H2('Practice', 'practice'),
     CHECK('dist-check', 'Check your understanding',
-          Q('A call ended with a timeout. What do you know?', [('Nothing about whether it was carried out', True), ('It was not carried out', False), ('It was carried out', False)], 'The request or the answer may have been lost.'),
+          Q('A call ended with a time-out. What do you know?', [('Nothing about whether it was carried out', True), ('It was not carried out', False), ('It was carried out', False)], 'The request or the answer may have been lost.'),
           Q('How many nodes may fail in a Raft cluster of five?', [('2', True), ('1', False), ('3', False)], 'Three of five are a majority.'),
           Q('N = 3, W = 2, R = 1. Can a reader see an old value?', [('Yes, 1 + 2 is not larger than 3', True), ('No', False)], 'The one that is asked could be the one that has not heard yet.'),
           Q('Two edits have vector clocks {a: 2, b: 1} and {a: 1, b: 3}. What does that mean?', [('They were made independently of each other', True), ('The second is newer', False)], 'Each is ahead in one component.')),
@@ -220,4 +220,10 @@ CHAPTER = chapter('distributed', 'Distributed Systems: Agreeing Without a Clock'
                            ('consistent hashing', 'distributing keys so that few of them move when a machine is added'),
                            ('CRDT', 'a data type whose copies can be merged without conflicts'),
     ('saga', 'a chain of local transactions, each with an action that undoes it'),],
-                  part='srv', file='40a5-distributed.gm')
+                  part='srv', file='40a5-distributed.gm', level='advanced',
+                  needs=['db-tx', 'containers', 'structures'],
+                  summary=['A call that times out tells you nothing about whether it was carried out. Idempotency makes a repetition harmless: the receiver remembers the job number.',
+                           'Wall clocks do not order events on different machines. A Lamport clock respects cause; a vector clock also shows when two events were independent.',
+                           'Copies survive the death of one machine. A quorum with R + W larger than N overlaps, so a reader can find the newest value. During a split you choose between a possibly wrong answer and none.',
+                           'Raft elects a leader by majority and commits an entry when a majority has it and it was written in the current term.',
+                           'Do not distribute as long as you do not have to. One large server with a good backup beats three small ones with a consensus protocol for longer than most people believe.'])
