@@ -2235,11 +2235,6 @@
    "line": 2046
   },
   {
-   "t": "p",
-   "text": "**Next:** [Cookies, Tracking and Privacy](#cookies) looks at the small pieces of data a browser keeps for each site (the other side of `document.cookie` and `Set-Cookie`), how logins depend on them, and how they and other signals are used to follow you around the web. After that, [XML and Friends](#xml) takes the same tree-and-selector skills to XML: parsing feeds and device inventories with `DOMParser`, querying them with XPath, drawing SVG, and reading the property lists your Mac is full of.",
-   "line": 2100
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Command reference",
@@ -3607,6 +3602,11 @@
    ],
    "notes": [],
    "line": 1674
+  },
+  {
+   "t": "p",
+   "text": "**Next:** [Cookies, Tracking and Privacy](#cookies) looks at the small pieces of data a browser keeps for each site (the other side of `document.cookie` and `Set-Cookie`), how logins depend on them, and how they and other signals are used to follow you around the web. After that, [XML and Friends](#xml) takes the same tree-and-selector skills to XML: parsing feeds and device inventories with `DOMParser`, querying them with XPath, drawing SVG, and reading the property lists your Mac is full of.",
+   "line": 2100
   }
  ],
  "terms": [

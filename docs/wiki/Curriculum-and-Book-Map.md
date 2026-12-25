@@ -136,7 +136,7 @@ Also listed here, Projects: P12: What Does This Phone Still Remember? (`#itp-pho
 | 070 | The DOM | `#dom` |
 | 071 | Cookies, Tracking and Privacy | `#cookies` |
 | 072 | XML and Friends | `#xml` |
-| 073 | Node.js | `#node` |
+| 073 | Node.js Fundamentals | `#node` |
 | 074 | Building Servers with Node | `#node-servers` |
 | 075 | Web APIs | `#apis` |
 | 076 | TypeScript: Types, Narrowing & Contracts | `#typescript` |

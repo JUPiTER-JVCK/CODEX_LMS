@@ -23,7 +23,7 @@
   },
   {
    "t": "p",
-   "text": "Every part comes from an earlier chapter. The port check is the TCP connect test from [Python for networking](#py-net) and [the netkit capstone](#capstone), with the same safety rule. The API follows [HTTP and TLS](#http), [Node.js](#node) and [Building Servers with Node](#node-servers). The XML follows [XML and friends](#xml). The page uses [HTML](#html), [CSS](#css), [the DOM](#dom) and [DevTools](#devtools). Plan three hours, commit after each step, and run the tests whenever they exist.",
+   "text": "Every part comes from an earlier chapter. The port check is the TCP connect test from [Python for networking](#py-net) and [the netkit capstone](#capstone), with the same safety rule. The API follows [HTTP and TLS](#http), [Node.js Fundamentals](#node) and [Building Servers with Node](#node-servers). The XML follows [XML and friends](#xml). The page uses [HTML](#html), [CSS](#css), [the DOM](#dom) and [DevTools](#devtools). Plan three hours, commit after each step, and run the tests whenever they exist.",
    "line": 16
   },
   {
@@ -614,7 +614,7 @@
     },
     {
      "t": "p",
-     "text": "The monitor is an `EventEmitter`, as in [Node.js](#node/streams). It keeps the latest result per device, runs a sweep of all devices in parallel, and starts the next sweep only after the previous one finished (a `setTimeout` loop, never `setInterval`, so slow sweeps cannot pile up). It emits `'change'` when a device's state changes, except for a device's first `up`, so a fresh start produces alerts only for what is actually down.",
+     "text": "The monitor is an `EventEmitter`, as in [Node.js Fundamentals](#node/streams). It keeps the latest result per device, runs a sweep of all devices in parallel, and starts the next sweep only after the previous one finished (a `setTimeout` loop, never `setInterval`, so slow sweeps cannot pile up). It emits `'change'` when a device's state changes, except for a device's first `up`, so a fresh start produces alerts only for what is actually down.",
      "line": 631
     },
     {

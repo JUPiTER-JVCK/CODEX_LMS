@@ -971,7 +971,7 @@
   },
   {
    "t": "p",
-   "text": "`package.json` with `\"type\": \"module\"` tells Node to treat `.js` files in this folder as ES modules (browsers ignore the file; the [Node.js chapter](#node) explains the details). Run it in Node first:",
+   "text": "`package.json` with `\"type\": \"module\"` tells Node to treat `.js` files in this folder as ES modules (browsers ignore the file; [Node.js Fundamentals](#node) explains the details). Run it in Node first:",
    "line": 978
   },
   {
@@ -1071,7 +1071,7 @@
   },
   {
    "t": "p",
-   "text": "Three browser rules differ from Node and Python. Specifiers must be URLs: `'./net.js'` with the `./` and the extension, never `'net'`. A **bare specifier** such as `'lodash'` works only with an import map or a bundler (Vite, esbuild), which resolve npm packages. npm is the Node package manager ([Node.js](#node/npm)). A bundler is a tool that combines modules into fewer files. And every module is a separate HTTP request, which bundlers combine for production.",
+   "text": "Three browser rules differ from Node and Python. Specifiers must be URLs: `'./net.js'` with the `./` and the extension, never `'net'`. A **bare specifier** such as `'lodash'` works only with an import map or a bundler (Vite, esbuild), which resolve npm packages. npm is the Node package manager ([Node.js Fundamentals](#node/npm)). A bundler is a tool that combines modules into fewer files. And every module is a separate HTTP request, which bundlers combine for production.",
    "line": 1040
   },
   {
@@ -1104,7 +1104,7 @@
   },
   {
    "t": "p",
-   "text": "Before ESM, Node used **CommonJS**: `require()` loads a module synchronously and `module.exports` defines what it provides. Most npm packages and older tutorials still use it, and Node supports both (the [Node.js chapter](#node) covers interop). It does not work in browsers without a bundler.",
+   "text": "Before ESM, Node used **CommonJS**: `require()` loads a module synchronously and `module.exports` defines what it provides. Most npm packages and older tutorials still use it, and Node supports both ([Node.js Fundamentals](#node) covers interop). It does not work in browsers without a bundler.",
    "line": 1053
   },
   {

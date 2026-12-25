@@ -88,7 +88,7 @@
   },
   {
    "t": "p",
-   "text": "In a page, those 200 ms are a frozen tab. Split long work into chunks (`await` a zero-delay timer between chunks) or move it to a Web Worker, which runs on a separate thread and talks to the page by messages. Node's loop has extra phases and two Node-only queues (`process.nextTick` and `setImmediate`); the [Node.js chapter](#node) covers them.",
+   "text": "In a page, those 200 ms are a frozen tab. Split long work into chunks (`await` a zero-delay timer between chunks) or move it to a Web Worker, which runs on a separate thread and talks to the page by messages. Node's loop has extra phases and two Node-only queues (`process.nextTick` and `setImmediate`); [Node.js Fundamentals](#node) covers them.",
    "line": 1189
   },
   {

@@ -10,8 +10,9 @@
 - **Done:** Task 4.4, wave 2 (U05a, U05b, U06, U07, U08). Gotti merged PR 70 into `restructure/v2` at `e0e9e31` on 24 December 2026. The merge was not an answer to the wave 2 questions. Gotti answered those questions on 24 December 2026. The answers are in their own commit on the wave 3 branch.
 - **Done:** Task 4.4, wave 3 (U09, U10a, U10b, U11, U12: 22 chapters). Gotti merged PR 72 into `restructure/v2` at `c0ab3a4` on 24 December 2026. `css` stays one chapter of 205 minutes. A split is proposed and was not done.
 - **Done:** the three follow-ups from the wave 2 answers. Gotti merged PR 73 into `restructure/v2` at `8181d72`.
-- **Now:** the clean-up before wave 4, for one pull request into `restructure/v2`. Gotti answered the open items on that pull request on 24 December 2026. Wave 4 has not started.
-- **Next:** wave 4, after Gotti merges the clean-up pull request. Do not start it before that.
+- **Done:** the clean-up before wave 4. Gotti merged PR 74 into `restructure/v2` at `ec8d8f4` on 24 December 2026.
+- **Now:** Task 4.4, wave 4 (U13a, U13b, U14a, U14b, U15, U16: 25 chapters), for one draft pull request into `restructure/v2`. `node` is titled Node.js Fundamentals. `containers` says how to install Docker and builds `hello:1`. The Docker commands were not run: this machine has no virtualisation. `xml` stays one chapter of 190 minutes. `dom` stays one chapter of 205 minutes.
+- **Next:** wave 5, after Gotti merges the wave 4 pull request. Do not start it before that.
 
 ## Wave 2 answers, 24 December 2026
 
@@ -78,8 +79,8 @@ For the next waves:
 
 - The old branch `claude/phase4-wave1` is ported as far as it still applied. Nothing more is to be taken from it.
 - New errata start at E414. E413 is the `db-tx` glossary entry for a database snapshot, left open in wave 3. E412 was answered on 24 December 2026.
-- Carried items still open after wave 3: rename `node` to "Node.js Fundamentals" (U14); say how to install Docker before `containers` first needs it, and add a step that builds the image `hello:1` (U15). Neither chapter is in wave 3.
-- Wave 2 questions were answered by Gotti on 24 December 2026. The merge of PR 70 did not answer them. The three follow-ups are recorded above. PR 72 and PR 73 are merged. Wave 4 has not started.
+- Carried items of wave 4 are in the draft pull request: `node` is titled Node.js Fundamentals, and `containers` says how to install Docker and builds `hello:1`. The build was not run.
+- Wave 2 questions were answered by Gotti on 24 December 2026. The merge of PR 70 did not answer them. The three follow-ups are recorded above. PR 72, PR 73 and PR 74 are merged.
 - A Bit chapter ends with "Where this goes next", an older chapter with "Key terms and what comes next". Cards that left the text stand in a section with the ID `reference`, in groups `ref-SECTION`.
 - After the merge of the units the lead runs `tools/add_v3_updates.py` before the build: it writes the hours in `welcome`, and they need a ledger row.
 
