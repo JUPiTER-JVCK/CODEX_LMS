@@ -1,4 +1,4 @@
-/* Security part, Cryptography and Encryption chapters. Seven labs:
+/* Cryptography part: Cryptography Foundations, Classical Ciphers, Symmetric Encryption and Asymmetric Cryptography. Seven labs:
    keylen       how long to try every key (key length and key space)
    entropylab   measure a string's entropy; watch a weak generator being predicted
    cryptobench  time the real operations on this machine (computational overhead)

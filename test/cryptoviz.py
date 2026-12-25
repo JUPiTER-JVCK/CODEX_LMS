@@ -1,4 +1,4 @@
-"""Browser tests for the Security part's cryptography, PKI, blockchain and network-security labs
+"""Browser tests for the Cryptography and Defensive Security labs
 (src/ws-9-crypto-a.js, src/ws-9-crypto-b.js, src/ws-9-crypto-c.js, and the cipher lab's tab filter in src/ws-2-crypto.js).
 
 Each lab is found in its chapter, driven with real clicks and typing, and its numbers are checked against facts that

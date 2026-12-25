@@ -687,7 +687,7 @@
   /* ================= ppmlab ================= */
   var PPM = {
     rgb: 'P3\n# 3 x 2 pixels, each "red green blue" from 0 to 255\n3 2\n255\n255 0 0    0 255 0    0 0 255\n255 255 0  255 255 255  0 0 0',
-    bit: 'P3\n# Bit, the robot from Learn to Code, 8 x 8\n8 8\n255\n' + (function () {
+    bit: 'P3\n# Bit, the robot from Programming, 8 x 8\n8 8\n255\n' + (function () {
       var g = ['..####..', '.#....#.', '#.o..o.#', '#......#', '#.====.#', '.#....#.', '..#..#..', '.##..##.'], C = { '.': '255 255 255', '#': '60 70 90', o: '80 200 255', '=': '240 120 60' };
       return g.map(function (row) { return row.split('').map(function (c) { return C[c]; }).join('  '); }).join('\n');
     })(),

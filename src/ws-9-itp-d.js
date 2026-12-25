@@ -1,4 +1,4 @@
-/* Projects part, "Field Projects (iTERMiNAL)" section, labs part 4: P11 to P13.
+/* Field Projects (iTERMiNAL), labs part 4: P11 to P13.
    itpshop   P11  the live site against the fingerprints of the release: what differs, where, and what is new
    itpzone   P11  three logs in one line of time: which zone does the third one write? Only one answer has no contradiction
    itpdb     P12  a SQLite file page by page, with the records, the free space and the texts that are still in it

@@ -1,4 +1,4 @@
-/* Small charting and control helpers shared by the labs of the data, AI and security chapters (window.__viz). */
+/* Small charting and control helpers shared by the labs of the data, AI, Cryptography and Defensive Security chapters (window.__viz). */
 (function () {
   'use strict';
   /** The page's element helper, which here also takes plain strings as children. */

@@ -1,4 +1,4 @@
-"""RF and wireless instrument labs: Python parity, interactions, and how the part appears in the reader."""
+"""Wireless and Radio labs: Python parity, interactions, and how the part appears in the reader."""
 import cmath
 import importlib.util
 import json

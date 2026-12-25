@@ -1,4 +1,4 @@
-/* Learn to Code part: Bit's grid world.
+/* Programming part: Bit's grid world.
    bitgrid  a small robot on a grid. The learner writes Python or JavaScript that moves it, presses Run, and watches Bit act it out.
    args = {id, title, goal, grid, more, energy, win, py, js, sol_py, sol_js, hint, tools}
      more    other maps the same program has to work on (a good program works in every situation, not just one)

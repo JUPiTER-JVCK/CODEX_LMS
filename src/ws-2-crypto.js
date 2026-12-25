@@ -1,4 +1,4 @@
-/* Security part widgets, the first set: cipher lab (Caesar, avalanche, AES-GCM), Diffie-Hellman by hand, TLS 1.3 handshake. The newer labs are in ws-9-crypto-a/b/c.js. */
+/* Cryptography part widgets, the first set: cipher lab (Caesar, avalanche, AES-GCM), Diffie-Hellman by hand, TLS 1.3 handshake. The newer labs are in ws-9-crypto-a/b/c.js. */
 (function () {
   'use strict';
   var K = window.__core, $ = K.$, $$ = K.$$, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};

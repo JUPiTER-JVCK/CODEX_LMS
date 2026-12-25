@@ -1,4 +1,4 @@
-/* Opening pictures, part 6: Learn to Code and Python. The kit is in ws-9-art-a.js. */
+/* Opening pictures: Programming, Data Representation and Algorithms, and Python networking. The kit is in ws-9-art-a.js. */
 (function () {
   'use strict';
   var A = window.__art; if (!A) return;
@@ -6,7 +6,7 @@
   function flag(x, y, cls) { return line(x, y + 14, x, y - 14, 'sink w2') + path('M' + x + ' ' + (y - 14) + 'l18 6l-18 6z', cls); }
   function house(x, y, cls) { return path('M' + (x - 14) + ' ' + y + 'l14 -13l14 13z', 'ink') + box(x - 10, y, 20, 14, cls, 1); }
 
-  /* ---------- Learn to Code: Bit the robot ---------- */
+  /* ---------- Programming: Bit the robot ---------- */
   SC['code-hello'] = function () {
     var L = [['say("I am awake")', 1], ['roll(3)', 1], ['deliver()', 0]], o = '';
     L.forEach(function (l, i) { var y = 34 + i * 44; o += box(30, y, 200, 34, i === 1 ? 'a' : 'mu', 7) + text(62, y + 22, l[0], i === 1 ? 'tp' : 'tb') + text(48, y + 22, i + 1, (i === 1 ? 'tp' : 'tx') + ' mid'); });

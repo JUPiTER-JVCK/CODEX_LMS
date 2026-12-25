@@ -1,4 +1,4 @@
-/* Projects part, "Field Projects (iTERMiNAL)" section, labs part 3: P07 to P10.
+/* Field Projects (iTERMiNAL), labs part 3: P07 to P10.
    itptunnel    P07  ssh -L, -R and -D through 0, 1 or 2 jump hosts: who listens where, which legs are encrypted, what each hop sees
    itpagent     P07  agent forwarding: who can use your keys while you are connected, and what ProxyJump does instead
    itpwire      P08  the local API's wire: type a line, read the reply; the token, the switches and the 1 MiB limit

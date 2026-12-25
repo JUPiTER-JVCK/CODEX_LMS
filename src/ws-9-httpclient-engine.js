@@ -1,4 +1,4 @@
-/* Projects part, "Web Studio: HTTP, Site Explorer & Network": the rules the labs apply (window.__hc), and small helpers shared by the lab files.
+/* Field Projects (iTERMiNAL), Web Studio: Requests and Web Studio: Extract, Site Explorer and Host Lookup: the rules the labs apply (window.__hc), and small helpers shared by the lab files.
    Everything here is pure: text in, answer out, nothing is sent anywhere. test/httpclientviz.py checks each function against facts worked out
    independently (a second implementation written in Python from the same Swift source, Python's ipaddress and socket modules for address facts,
    and the worked examples in RFC 9309 for robots.txt matching).

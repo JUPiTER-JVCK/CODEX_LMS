@@ -1,4 +1,4 @@
-/* Security part: visual models (src/crypto.add.css). Six labs and a set of message-sequence figures:
+/* Cryptography part: visual models (src/crypto.add.css). Six labs and a set of message-sequence figures:
    aesstate    one AES round on the real 4x4 state: AddRoundKey, SubBytes, ShiftRows, MixColumns, AddRoundKey
    modeviz     block-cipher modes: change a plaintext block or damage a ciphertext block and see what else changes
    eclab       elliptic curves: chord-and-tangent addition on the real curve, and k*G on a small finite-field curve

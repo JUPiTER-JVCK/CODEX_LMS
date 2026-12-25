@@ -1,4 +1,4 @@
-/* Projects part, "Web Studio" chapter: the five labs.
+/* Field Projects (iTERMiNAL), the Web Studio chapters: the five labs.
    hcpolicy   would the client send to that address, and may a fetched page point it there?
    hcresolve  fill in the {{variables}} of a .http request: where each value comes from, and when the request is stopped
    hcheaders  read a response's security headers and cookies as notes, not a grade
