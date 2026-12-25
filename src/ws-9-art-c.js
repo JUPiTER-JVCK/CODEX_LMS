@@ -1,8 +1,8 @@
-/* Opening pictures, part 3: the security chapters. The kit is in ws-9-art-a.js. */
+/* Opening pictures: Cryptography, Defensive Security and Ethical Hacking. The kit is in ws-9-art-a.js. */
 (function () {
   'use strict';
   var A = window.__art; if (!A) return;
-  var SC = A.SC, n = A.n, rnd = A.rnd, gauss = A.gauss, range = A.range, map = A.map, dot = A.dot, box = A.box, line = A.line, path = A.path, text = A.text, group = A.group, poly = A.poly, curve = A.curve, arrow = A.arrow, delay = A.delay, cross = A.cross, lock = A.lock, key = A.key, doc = A.doc;
+  var SC = A.SC, n = A.n, rnd = A.rnd, gauss = A.gauss, range = A.range, map = A.map, dot = A.dot, box = A.box, line = A.line, path = A.path, text = A.text, group = A.group, poly = A.poly, curve = A.curve, arrow = A.arrow, delay = A.delay, cross = A.cross, lock = A.lock, key = A.key, doc = A.doc, person = A.person;
   function bits(hex) { return hex.split('').map(function (c) { return ('000' + parseInt(c, 16).toString(2)).slice(-4); }).join('').split('').map(Number); }
 
   SC.crypto = function () {
@@ -163,6 +163,16 @@
       o += path('M312 95C360 95 360 ' + s[1] + ' 416 ' + s[1], i ? 'sbad w2 dash' : 'sok w3 draw') + box(420, s[1] - 30, 250, 60, 'panel', 8) + box(420, s[1] - 30, 250, 60, 's' + s[2] + ' w2', 8) + box(434, s[1] - 18, 176, 18, 'mu', 9) + text(446, s[1] - 4.5, s[0], 'tb', 'style="font-size:12px"') + box(434, s[1] + 8, 120, 7, 'mu', 3) + box(434, s[1] + 8, 60, 7, 'mu3', 3);
     });
     return o + path('M632 52l8 9l15 -19', 'sok w3') + cross(643, 140, 8) + dot(372, 118, 10, 'panel') + cross(372, 118, 6) + text(692, 54, 'signs', 'tok') + text(692, 144, 'silent', 'tbad');
+  };
+
+  SC['sec-access'] = function () {
+    // the login is genuine; every record still has to be asked for by itself
+    var o = dot(92, 86, 50, 'a', 'opacity=".14"') + person(92, 92, 'a') + dot(134, 50, 12, 'panel') + path('M127 50l5 6l10 -13', 'sok w3') + text(92, 162, 'really Dana', 'tb mid');
+    o += arrow(152, 95, 282, 95, 'sa w2 flow') + box(290, 64, 150, 62, 'panel', 10) + box(290, 64, 150, 62, 'sa w2', 10) + text(365, 100, 'is it hers?', 'tb mid');
+    [['invoice 1042', 50, 'ok', 'hers'], ['invoice 1043', 140, 'bad', 'not hers']].forEach(function (d, i) {
+      o += path('M444 95C490 95 486 ' + d[1] + ' 536 ' + d[1], i ? 'sbad w2 dash' : 'sok w3 draw') + box(540, d[1] - 30, 130, 60, 'panel', 6) + box(540, d[1] - 30, 130, 60, 's' + d[2] + ' w2', 6) + text(554, d[1] - 8, d[0], 'tb', 'style="font-size:12px"') + map(2, function (k) { return box(554, d[1] + 4 + k * 11, 92 - k * 34, 6, 'mu', 3); }) + text(682, d[1] + 5, d[3], 't' + d[2]);
+    });
+    return o + dot(490, 118, 10, 'panel') + cross(490, 118, 6);
   };
 
   SC['sec-web'] = function () {

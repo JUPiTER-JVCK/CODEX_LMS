@@ -1,4 +1,4 @@
-/* ===== Projects part: "Field Projects (iTERMiNAL)" labs (src/ws-9-itp-*.js) ===== */
+/* ===== Field Projects (iTERMiNAL) labs (src/ws-9-itp-*.js) ===== */
 .itp .chip{font-family:var(--font-ui);margin:0 4px 4px 0}
 .itp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .itp-mono,.itp .chip.itp-mono{font-family:var(--font-mono);font-size:12px}
@@ -55,7 +55,7 @@
 .itp-matrix tbody th{font-weight:400;min-width:200px}
 .itp-grid td{text-align:center;padding:0}
 .itp-grid td button{width:100%;min-height:34px;border:0;background:none;font:700 16px var(--font-ui);cursor:pointer;color:inherit}
-.itp-grid td.yes{color:var(--ok)}.itp-grid td.no{color:var(--dim)}
+.itp-grid td.yes{color:var(--ok)}.itp-grid td.no{color:var(--dim)}.itp-grid td.maybe{color:var(--warn)}
 .itp-grid td.on{outline:2px solid var(--accent);outline-offset:-2px}
 /* hex */
 .itp-hex{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--code-bg);border:1px solid var(--line);overflow-x:auto}

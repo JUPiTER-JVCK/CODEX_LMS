@@ -1,0 +1,4 @@
+3f71101b1256,lab,code-objects/problem,code-objects/problem,merged,"Same stepper and program; the sentence for line 5 says what charge(5) really does in Python and in JavaScript (Phase 4)"
+d10dfa416f06,lab,code-lists/nested,code-lists/nested,merged,"Same stepper and program; the sentence for line 4 says that rows[1][2] combines two look-ups, not three steps (Phase 4)"
+code-9-ex-counter,exercise,code-objects/practice,code-objects/practice,changed,"The explanation said that any plain variable at the top of a class is shared; true for a list, not for a number with +=. Task, solution and check are the same"
+set,term,code-dicts,code-dicts,changed,"""no duplicates and no positions"" instead of ""no order"": a JavaScript set keeps the order of adding"

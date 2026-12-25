@@ -1,8 +1,8 @@
 from more import *
 
 blocks = [
-    P('Two people use the same model on the same day. One gets a vague essay. The other gets a table that can be pasted into a report. The difference is what they put in. A model knows nothing about you, your company or your purpose. Whatever it should take into account has to be in its **context**, the text it reads before it answers. This chapter treats that text as an engineering product: with a specification, a budget and tests.'),
-    H2('Write it like a note to a new colleague', 'brief'),
+    P('[AI APIs](#ai-apis) put a server of your own between the user and a model. What you put into that request still decides the answer. Two people use the same model on the same day. One gets a vague essay. The other gets a table that can be pasted into a report. The difference is what they put in. A model knows nothing about you, your company or your purpose. Whatever it should take into account has to be in its **context**, the text it reads before it answers. This chapter treats that text as an engineering product: with a specification, a budget and tests.'),
+    H2('Writing a prompt: a note to a new colleague', 'brief'),
     P('Imagine a very capable person who started this morning. They know the trade and nothing about your project. What would you have to tell them so that they need not come back with questions? That is the prompt.'),
     TABLE(['Leave it out and you get', 'Tell them'], [
         ['an answer for nobody in particular', '**Who reads it and what for.** “For a customer whose router we are replacing. They are annoyed and not technical.”'],
@@ -32,10 +32,10 @@ blocks = [
     </ticket>
     '''),
     P('The tags round the ticket are not magic. They show clearly where your words end and somebody else’s begin, which the model needs for reading and you need for safety.'),
-    H2('Show one, explain the edge', 'examples'),
+    H2('Few-shot examples: show one, explain the edge', 'examples'),
     P('For a fixed format, two or three examples say more than a page of rules. Choose them with care: a model copies everything they have in common, including what you did not intend. If all your examples are about routers, it will be surprised by a printer. If all end with a joke, so will the next answer. Include the awkward case, the one where a field is empty.'),
-    H2('Output for programs', 'structured'),
-    P('If a program reads the answer, do not ask politely for JSON. Give the API a **schema**. The provider then restricts the choice of tokens so that the result fits the schema. This is called structured output, and all large providers and local runtimes offer it in some form.'),
+    H2('Structured output: answers for programs', 'structured'),
+    P('If a program reads the answer, do not ask politely for JSON. Give the API a **schema**. That description is a JSON Schema: a statement of which JSON values are allowed. The provider then restricts the choice of tokens so that the result fits the schema. This is called structured output, and all large providers and local runtimes offer it in some form.'),
     JSON_('''
     {
       "type": "object",
@@ -79,7 +79,7 @@ blocks = [
     '''),
     P('A schema guarantees the form and never the content. The second answer fits any schema and still contains an invention. So check the content in code: ranges, quotations, IDs that must exist. If a check fails, send the message back to the model once, and after that to a person.'),
     CALLOUT('note', 'It can still fail', 'Output may be cut off at the token limit, the model may decline, or the provider may report that no valid output was produced. Read the stop reason before you read the content.'),
-    H2('Context is a budget', 'budget'),
+    H2('Context budget: what helps, not what fits', 'budget'),
     P('Windows of a million tokens invite you to put everything in. Three things speak against it. You pay for every token in every request. Reading takes time. And the one important sentence becomes harder to find among a thousand unimportant ones. The question is not what fits, it is what helps.'),
     TABLE(['Part', 'Changes', 'Place'], [
         ['Role, rules, output format', 'almost never', 'first, so that it can be cached'],
@@ -115,7 +115,7 @@ blocks = [
            raise AssertionError("dropping the rules silently is the worst outcome")
        ''',
        why='The rules and the question must never be dropped in silence, so exceeding the budget there is an error. Among the optional things, skipping a large one makes room for two small ones. Whether that is better depends on what is in it.'),
-    H2('Long tasks: forget on purpose', 'long'),
+    H2('Compaction: long tasks, forget on purpose', 'long'),
     P('An assistant that works for an hour fills any window with old file listings and abandoned ideas. There are four ways to keep it going, and most systems combine them.'),
     TABLE(['Technique', 'What happens', 'What you lose'], [
         ['Clear old tool results', 'A listing from an hour ago is replaced by “removed, run it again if needed”', 'Nothing that cannot be fetched again'],
@@ -124,7 +124,7 @@ blocks = [
         ['Delegate', 'A second model with an empty context reads twenty documents and returns one paragraph', 'You see only what it thought worth reporting'],
     ]),
     P('A note file is also what makes a task survive a crash or a weekend. Write into it what a stranger would need in order to continue.'),
-    H2('Treat prompts like code', 'prompts-as-code'),
+    H2('Prompts as code: treat them like a program', 'prompts-as-code'),
     P('A prompt is part of your program. It belongs in version control, with a history that says why a sentence was added. When a model is replaced by its successor, prompts written to work round the old one’s weaknesses become ballast: “think step by step”, “do not be lazy”, ten rules against a habit nobody has any more. Remove one at a time and look at your tests.'),
     P('So you need tests. Twenty real inputs with a note of what a good answer must contain are enough to begin with. They turn “I think this version is better” into a number. How far you may trust that number is the subject of [Evaluating AI](#ai-evals).'),
     EX('aictx-ex-regress', 'Compare two prompt versions', 'py',
@@ -161,12 +161,12 @@ blocks = [
     }' | jq -r .message.content
     '''),
     P('The large providers document the same idea as [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (Claude) and [structured outputs](https://platform.openai.com/docs/guides/structured-outputs) (OpenAI). Their guides on prompting change with every model generation, so read the one for the model you use.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Retrieval](#ai-rag) finds the right documents to put into the context.'),
 ]
 
 CHAPTER = chapter('ai-context', 'Prompts, Structured Output and Context',
-                  'Give a model what a new colleague would need, get output a program can use, and test it.', 'ai-apis', 85,
+                  'Give a model what a new colleague would need, get output a program can use, and test it.', 'ai-apis', 45,
                   ['Write a request that needs no follow-up question', 'Get validated output with a schema', 'Order and budget a context', 'Compare prompt versions with a test set'],
                   blocks, [('context', 'everything a model reads before it answers'),
                            ('structured output', 'restricting a model’s output to a given schema'),
@@ -174,4 +174,12 @@ CHAPTER = chapter('ai-context', 'Prompts, Structured Output and Context',
                            ('compaction', 'replacing a long conversation by a summary so that work can continue'),
                            ('context budget', 'a planned limit for each part of the context'),
                            ('regression', 'something that worked before a change and does not work after it')],
-                  part='ai', file='40b-021-context.gm')
+                  part='ai', file='40b-021-context.gm', level='core',
+                  needs=['ai-apis', 'ai-inference', 'ai-foundations'],
+                  summary=[
+                      'A prompt is a note to a new colleague: who reads it, the facts, the shape, what to do when something is missing, and the reason for a rule.',
+                      'Structured output uses a JSON Schema. A schema guarantees the form and never the content.',
+                      'Context is a budget. Put what never changes first, so that it can be cached.',
+                      'Compaction replaces a long conversation by a summary. Prompts belong in version control, with tests that compare versions case by case.',
+                      'Retrieval finds the documents to put into the context.',
+                  ])

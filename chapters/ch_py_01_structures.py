@@ -1,12 +1,12 @@
 from more import *
 
 blocks = [
-    P('A program looks up a million addresses in a list and runs for three hours. Somebody changes two characters, and it takes a second. The two characters are `{}` instead of `[]`. This chapter is about such changes. It shows what really happens inside the containers you have been using, why each is quick at some things and hopeless at others, and how to choose. You will build the most important ones yourself, once, so that afterwards you can use the ready-made ones with a clear conscience.'),
+    P('[Python Data Structures](#py-data) treated a list, a dictionary and a set as tools you already know how to call. A program looks up a million addresses in a list and runs for three hours. Somebody changes two characters, and it takes a second. The two characters are `{}` instead of `[]`. This chapter is about such changes. It shows what really happens inside the containers you have been using, why each is quick at some things and hopeless at others, and how to choose. You will build the most important ones yourself, once, so that afterwards you can use the ready-made ones with a clear conscience.'),
     P('Two sentences from [Thinking Like a Programmer](#thinking/complexity-how-cost-grows) are enough as preparation. **O(n)** means: twice the data, twice the work. **O(log n)** means: twice the data, one step more.'),
     H2('The dictionary: where would it be if it were here?', 'hash'),
     P('Looking for a name in a list, you ask every entry. A **hash table** turns the question round. It computes from the name a number, takes the remainder, and that is the shelf on which the thing must lie. One step, whether there are ten entries or ten million.'),
     LAB('hashtable', 'Insert keys until two want the same shelf. Compare the two ways of dealing with it: a chain on the shelf, or the next free place.'),
-    P('The more shelves are taken, the more often two collide. So the table grows when it is about two thirds full: twice as many shelves, and everything is put away again. That one insertion takes long. Spread over all insertions, each still costs a constant amount.'),
+    P('The more shelves are taken, the more often two collide. So the table grows when it is about two thirds full: twice as many shelves, and everything is put away again. That one insertion takes long. Spread over all insertions, each still costs a constant amount. That average, with a few expensive operations paid for by many cheap ones, is the **amortised cost**.'),
     EX('struct-ex-hash', 'Build a dictionary', 'py',
        'Write a class `Map` with `set(key, value)`, `get(key, default=None)` and `len()`. Use a list of 8 shelves at the start, each a list of `[key, value]` pairs. Choose the shelf with `hash(key) % len(self.shelves)`. Setting an existing key replaces its value. When there are more entries than two thirds of the shelves, double their number and put everything away again.',
        '''
@@ -56,7 +56,7 @@ blocks = [
     P('Python has no such tree in its standard library. For moderate amounts `bisect` on a sorted list is enough, because moving memory is very fast. Databases use a flat and very wide relative of it, the [B-tree](#db-engine).'),
     H3('Trees that spell'),
     P('If the keys are words or addresses, the path itself can be the key. That is a **trie**. All words with the same beginning share the start of the way.'),
-    LAB('trie', 'Type two letters and see everything that begins with them. You used the same structure for [routes](#routing/forwarding).'),
+    LAB('trie', 'Type two letters and see everything that begins with them. Later, routers use the same structure for [routes](#routing/forwarding).'),
     H2('Who is next? The heap', 'heap'),
     P('Often you do not need complete order. You only want the smallest, again and again: the next alarm, the nearest place, the most urgent job. A **heap** promises just one thing, that every parent is smaller than its children. That is cheap to maintain, and the smallest is always at the top.'),
     LAB('heap', 'Push a few numbers and take the smallest away. Look at the flat list next to the tree: the children of place i are at 2i+1 and 2i+2.'),
@@ -72,7 +72,7 @@ blocks = [
     print("the 3 largest of a million:", heapq.nlargest(3, (i * 7919 % 1_000_003 for i in range(1_000_000))))
     '''),
     P('The second number, a running one, decides between equal urgencies, so that nobody waits for ever. The last line keeps only three numbers in memory, not a million.'),
-    H2('Same group or not?', 'unionfind'),
+    H2('Union-find: same group or not?', 'unionfind'),
     P('Two computers are connected if there is some path between them. Cables are added one at a time. Are A and Q connected now? The structure for this question is astonishingly short. Everybody points to somebody, and following the pointers leads to a representative. Two elements belong together if they have the same one.'),
     LAB('unionfind', 'Join pairs and watch the trees grow flat. Then ask about two elements far apart.'),
     RUN('''
@@ -96,7 +96,7 @@ blocks = [
     '''),
     H2('Sorting', 'sorting'),
     P('Sorting has been studied so thoroughly because so much becomes easy afterwards: finding, counting, merging, removing duplicates. Simple methods compare nearly every pair. Good ones divide the work.'),
-    LAB('sorting', 'Run all five on the same numbers. Then on numbers that are already sorted, and look at quicksort.'),
+    LAB('sorting', 'Run all five on the same numbers. Then on numbers that are already sorted, and look at quicksort: it picks one number, the pivot, and puts every smaller number on one side and every larger one on the other, then sorts each side the same way.'),
     P('No method that only compares can do better than about n · log₂ n steps. For a million numbers that is 20 million instead of 500 billion. What Python uses goes further. Real data are rarely mixed completely: they have stretches that are already in order.'),
     LAB('timsort', 'Give it sorted, reversed and random data, and compare the number of steps.'),
     P('It is also **stable**: equal elements keep their order. That allows a nice trick. To sort by town and within a town by name, sort by name first and then by town.'),
@@ -123,7 +123,7 @@ blocks = [
         print(f"{name:26} {Counted.steps:>8,} comparisons")
     '''),
     H2('Finding text in text', 'search'),
-    P('Looking for a word in a book, the simple way starts again at every letter. If the text and the word consist of many repetitions, it reads the same letters over and over. **KMP** remembers what the word looks like and never goes back in the text.'),
+    P('Looking for a word in a book, the simple way starts again at every letter. If the text and the word consist of many repetitions, it reads the same letters over and over. The Knuth–Morris–Pratt method, **KMP** for short, remembers what the word looks like and never goes back in the text.'),
     LAB('kmp', 'Search for `ababac` in a text full of `ab`. Watch the pattern slide, while the position in the text moves only forwards.'),
     P('That matters when the text is a stream and cannot be read again. Your `in` and `grep` use relatives that even skip letters, by comparing the word from its end.'),
     H2('Shuffling properly', 'shuffle'),
@@ -192,19 +192,24 @@ blocks = [
     python3 -m timeit -s 'd = set(range(100_000))' '99_999 in d'
     '''),
     P('On a current Mac the first takes several hundred microseconds and the second about fifteen nanoseconds. The [table of costs](https://wiki.python.org/moin/TimeComplexity) in the Python wiki lists every operation. If you want to know exactly how Python’s dictionary keeps its order and saves memory, the comments in its [source code](https://github.com/python/cpython/blob/main/Objects/dictobject.c) are a small book. The site [VisuAlgo](https://visualgo.net/) animates many more structures.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Algorithms](#algorithms), what these structures are good for.'),
 ]
 
 CHAPTER = chapter('structures', 'Data Structures: Shape Decides Speed',
-                  'Build a dictionary, a heap and a tree, and see why two characters can save three hours.', 'py-oop', 105,
+                  'Build a dictionary, a heap and a tree, and see why two characters can save three hours.', 'py-oop', 85,
                   ['Explain why a dictionary finds in one step', 'Choose the right container for a task', 'Use a heap, a trie and union-find', 'Say what stable and adaptive sorting mean'],
-                  blocks, [('hash table', 'a structure that computes from the key where the value lies'),
-                           ('collision', 'two keys whose hash leads to the same place'),
+                  blocks, [('hash table', "a structure that computes from the key where the value lies; Python's dict and set are built on it"),
+                           ('collision (hash table)', 'two keys whose hash leads to the same place'),
                            ('balanced tree', 'a search tree that rearranges itself so that no branch gets too long'),
                            ('trie', 'a tree in which the path spells the key'),
                            ('heap', 'a structure that always gives the smallest element quickly'),
                            ('union-find', 'a structure that joins groups and answers whether two elements belong together'),
-                           ('stable sort', 'sorting that keeps the order of equal elements'),
                            ('amortised cost', 'the average cost per operation when a few expensive ones are spread over many cheap ones')],
-                  part='py', file='27a-structures.gm')
+                  part='code', file='27a-structures.gm',
+                  needs=['thinking', 'py-data', 'py-oop'],
+                  summary=['A hash table computes from the key where the value lies, so a lookup does not scan the whole collection. When the table is about two thirds full it grows, and the amortised cost of an insertion stays constant.',
+                           'A search tree keeps keys in order, so questions about ranges stay cheap. A balanced tree rearranges itself so that no branch becomes a list.',
+                           'A heap always gives the smallest item quickly. Union-find joins groups and answers whether two elements belong together.',
+                           'A stable sort keeps equal elements in their old order, so you can sort by several keys one after another. No comparison sort beats about n log n steps.',
+                           'Choose the container by the operation you need: a dictionary or a set for lookup by key, a heap for the smallest, a trie for lookup by beginning.'])

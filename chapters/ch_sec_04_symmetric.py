@@ -1,12 +1,11 @@
 from lib import *
 import corkami
 
-# Security part, section "Encryption", chapter 1 of 2. Symmetric encryption: block and stream ciphers, AES, modes of operation, AEAD.
+# Cryptography part, section "Algorithms". Symmetric encryption: block and stream ciphers, AES, modes of operation, AEAD.
 # The AES-GCM section (nonce-reuse demo, the `age` tip) and the encryption checkpoint (same id) moved here from the old single crypto chapter.
 
 blocks = [
-    P('''**Symmetric** encryption uses one secret key to lock and the same key to unlock. It is the workhorse of cryptography: it protects your disk, your Wi-Fi, every HTTPS download and almost every byte a VPN carries, because it is fast, needs no special hardware to be fast
-    and keeps ciphertext the same size as the plaintext. Its one real difficulty is getting the same key to both ends without anyone else seeing it, which is what the next chapter, on asymmetric cryptography, solves. This chapter covers the algorithms (DES to AES to ChaCha20), the difference between
+    P('''[Hash Collisions](#crypto-collisions) showed that a digest can be forged when two inputs share it. A hash does not hide the message. **Symmetric** encryption uses one secret key to lock and the same key to unlock. It is the workhorse of cryptography: it protects your disk, your Wi-Fi, every HTTPS download and almost every byte a VPN carries, because symmetric encryption is fast when the processor has AES instructions. AES-GCM also adds a nonce and a tag, so the ciphertext is longer than the plaintext. Its one real difficulty is getting the same key to both ends without anyone else seeing it, which is what the next chapter, on asymmetric cryptography, solves. This chapter covers the algorithms (DES to AES to ChaCha20), the difference between
     block and stream ciphers, how AES works inside, why the **mode of operation** matters as much as the cipher, authenticated encryption, where keys come from, and what encryption costs.'''),
 
     H2('The symmetric algorithms', 'algorithms'),
@@ -22,6 +21,7 @@ blocks = [
         ['**ChaCha20** (2008) + Poly1305', 'stream', '256 bits', 'n/a', '**the modern alternative**', 'fast in software without AES hardware; the AEAD in TLS 1.3, WireGuard and SSH'],
         ['**Ascon** (NIST SP 800-232)', 'stream-like AEAD', '128 bits', 'n/a', 'standardised in 2025', 'built for tiny sensors, tags and implants'],
     ], 'Symmetric algorithms at a glance'),
+    P('''**WEP** was the original Wi-Fi encryption; **WPA-TKIP** was the hurried replacement. Both used RC4, and both are broken. [Wi-Fi](#wifi) tells that story. The modern Wi-Fi mode is **CCMP**, which uses AES.'''),
     CALLOUT('tip', 'Rule of thumb', '''Use **AES-256-GCM** or **ChaCha20-Poly1305** through a library or protocol that handles nonces for you. AES-128-GCM is also fine (128 bits is far beyond brute force); the case for 256 is long-lived data and a margin against quantum search. Everything else in the table is of historical interest, or something you must disable.'''),
 
     H2('Block ciphers and stream ciphers', 'block-stream'),
@@ -70,7 +70,7 @@ blocks = [
 
     H2('AES, round by round', 'aes-inside'),
     P('''AES (Rijndael, chosen by NIST in 2001 from a public competition and published as FIPS 197) is a **substitution-permutation network**, not a Feistel one. It treats the 16-byte block as a 4×4 grid of bytes, the **state**, and runs it through 10 rounds for a 128-bit key (12 for 192 bits, 14 for 256). Each round has four steps,
-    and the first two of them are Shannon's two ideas from [the classical-ciphers chapter](#crypto-classical), built into the structure:'''),
+    and the first two of them are Shannon's two ideas from [the classical-ciphers chapter](#crypto-classical), built into the structure. **GF(2⁸)** is a way to add and multiply bytes so that the result is again a byte:'''),
     ASCII('''
       ⟪w:state: 16 bytes in a 4×4 grid⟫
             │
@@ -161,7 +161,8 @@ blocks = [
         ['**CCM**', 'CTR plus CBC-MAC', 'a unique nonce', 'no', '**yes** (AEAD)', 'Wi-Fi (WPA2 CCMP), Bluetooth LE, IoT'],
         ['**XTS**', 'a tweakable mode where the block position is the tweak', 'the sector number', 'no', 'no (length-preserving)', 'disk encryption: FileVault, BitLocker, LUKS'],
     ]),
-    P('''The difference between the modes is easiest to see as a question: *if one block changes, what else changes?* Try each mode, then switch to the decrypt side and damage a ciphertext block.'''),
+    P('''**CBC-MAC** is a MAC built from CBC: encrypt the blocks in a chain and keep the last ciphertext block as the tag. **CMAC** (AES-CMAC) is the modern form of that idea, with a fix so the last block may be short. CCM, and later Wi-Fi, Bluetooth and LoRaWAN, use one of the two.'''),
+    P('''The difference between the modes is easiest to see as a question: *if one block changes, what else changes?* The first lab lets you try each mode, then switch to the decrypt side and damage a ciphertext block.'''),
     WIDGET('modeviz'),
     P('''The two chaining modes as data-flow pictures. In CBC each block depends on the one before it; in CTR the blocks are independent and the cipher only makes a keystream:'''),
     ASCII('''
@@ -185,9 +186,9 @@ blocks = [
            │                     │                     │
       P1 ─(⊕)──▶ C1         P2 ─(⊕)──▶ C2         P3 ─(⊕)──▶ C3
     '''),
-    P('''ECB is worth seeing once. Identical blocks of plaintext produce identical blocks of ciphertext, so the *structure* of the data survives: encrypt a picture and its outline is still plainly visible. The lab below encrypts a small picture with real AES in your browser, three ways. Look at ECB, then at CBC and CTR:'''),
+    P('''ECB is worth seeing once. Identical blocks of plaintext produce identical blocks of ciphertext, so the *structure* of the data survives: encrypt a picture and its outline is still plainly visible. The second lab encrypts a small picture with real AES in your browser, three ways. Look at ECB, then at CBC and CTR:'''),
     WIDGET('ecblab'),
-    P('''The same thing in numbers. This runs real AES through the browser's Web Crypto API (which has no ECB, so each 16-byte block is encrypted separately with a zero IV, which is exactly ECB). The first three blocks of the message are identical:'''),
+    P('''The third lab shows the same thing in numbers. This runs real AES through the browser's Web Crypto API (which has no ECB, so each 16-byte block is encrypted separately with a zero IV, which is exactly ECB). The first three blocks of the message are identical:'''),
     JSRUN('''
     const hex = (u8) => [...u8].map((b) => b.toString(16).padStart(2, '0')).join('');
     const raw = new Uint8Array(16).map((_, i) => i * 17);                 // a demo key. Never do this for real.
@@ -214,6 +215,176 @@ blocks = [
     P('''In CBC mode the message is padded to a multiple of 16 bytes (PKCS#7: add *n* bytes each with the value *n*), and each plaintext block is XORed with the previous *ciphertext* block before encryption. Because CBC has no tag, a decryption error is the only feedback, and that is enough. If the server says "bad padding" in one way and "bad data"
     in another, an attacker can send modified ciphertexts and, from the error alone, decrypt a message one byte at a time, about 128 requests per byte, **without the key**. This is a **padding oracle** (Vaudenay, 2002), and it has broken ASP.NET (2010), TLS (Lucky13, 2013; POODLE, 2014) and many applications.'''),
     CALLOUT('warn', 'The fix is not "better error messages"', '''Hiding the error type helps a little (timing still leaks), but the real fix is to stop decrypting data before it is authenticated: use an **AEAD** mode (GCM, ChaCha20-Poly1305), or at least encrypt first and then MAC the ciphertext and verify the MAC before touching the padding.'''),
+
+    H2('Authenticated encryption: AES-GCM and ChaCha20-Poly1305', 'aead'),
+    P('''Encryption alone keeps a message secret but does not stop anyone changing it, as you saw with the XOR cipher. Today the right mode is an **AEAD** (authenticated encryption with associated data), such as **AES-GCM** or **ChaCha20-Poly1305**. An AEAD takes a
+    key, a **nonce** (number used once) and a message, and optionally some **associated data** that is authenticated but sent in the clear (a header, a sequence number). It returns the ciphertext plus a 16-byte **tag**. Decryption checks the tag first and
+    refuses to return anything if a single bit changed.'''),
+    ASCII('''
+      key (32 bytes, secret) ──┐
+      nonce (12 bytes, unique) ┼──▶ ⟪b:AES-GCM encrypt⟫ ──▶ ciphertext (same length) + ⟪g:tag⟫ (16 bytes)
+      plaintext ───────────────┘
+                                      ⟪b:AES-GCM decrypt⟫ ──▶ plaintext   ⟪d:if the tag verifies⟫
+                                                       └──▶ ⟪r:error⟫       ⟪d:otherwise: no partial output⟫
+      store or send: nonce ‖ ciphertext ‖ tag   (the nonce is not secret; it must never repeat for the same key)
+    '''),
+    P('''The lab encrypts a message with a key derived from a password: encrypt, change one bit of the result, and watch decryption refuse to return anything. The packet it produces is `salt.nonce.ciphertext+tag`, which is how most real formats look.'''),
+    WIDGET('cipherlab', tabs=['aes']),
+    P('The same steps in code, with a fixed key so the output is repeatable:'),
+    JSRUN('''
+    const enc = new TextEncoder(), dec = new TextDecoder();
+    const hex = (u8) => [...u8].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+    const rawKey = new Uint8Array(32).map((_, i) => i);          // demo key 00 01 02 … 1f. Never do this for real.
+    const key = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['encrypt', 'decrypt']);
+    const nonce = new Uint8Array(12).fill(7);                    // must be unique per message: see below
+
+    const msg = enc.encode('nas backup at 02:00');
+    const sealed = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, msg));
+    console.log('plaintext ', msg.length, 'bytes');
+    console.log('ciphertext', hex(sealed.slice(0, -16)));
+    console.log('tag       ', hex(sealed.slice(-16)));
+    console.log('decrypted:', dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, sealed)));
+
+    sealed[3] ^= 0x01;                                            // flip one bit in transit
+    try {
+      await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, sealed);
+    } catch (e) {
+      console.log('tampered: ', e.name);
+    }
+    ''', browser=True),
+    P('''Why "never reuse a nonce"? [Classical Ciphers](#crypto-classical) already showed the two-time pad: reuse a keystream and XOR cancels the key. GCM encrypts by XORing the message with a keystream that depends only on the key and the nonce.
+    Encrypt two messages with the same pair and the keystream cancels out: XORing the two ciphertexts gives the XOR of the two
+    plaintexts, and if the attacker knows or guesses one message, they read the other. Reuse also lets them forge tags. Watch it happen:'''),
+    JSRUN('''
+    const enc = new TextEncoder(), dec = new TextDecoder();
+    const key = await crypto.subtle.importKey('raw', new Uint8Array(32).fill(42), 'AES-GCM', false, ['encrypt']);
+    const nonce = new Uint8Array(12);                             // the bug: the same nonce twice
+
+    const known = enc.encode('GET /status HTTP/1.1');             // attacker can guess this one
+    const secret = enc.encode('password=hunter2-lab!');
+    const c1 = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, known));
+    const c2 = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, secret));
+
+    const recovered = known.map((p, i) => p ^ c1[i] ^ c2[i]);    // known XOR keystream XOR other ciphertext
+    console.log('without the key:', dec.decode(recovered));
+    ''', browser=True),
+    P('''The attacker recovers as many bytes as they guessed (here all but the final `!`, because the guessed request is one byte
+    shorter). The fix is boring and absolute: generate a fresh random 12-byte nonce with `crypto.getRandomValues` (or `os.urandom(12)`) for every
+    message, or use a library that does it for you. With random nonces, rotate the key long before 2³² messages.'''),
+    CALLOUT('tip', 'Encrypting files on your Mac', '''For a file you want to keep private, use a tool whose defaults are already right. `age` (`brew install age`) encrypts with a
+    password (`age -p -o notes.txt.age notes.txt`) or to someone's public key, using modern authenticated encryption. Avoid
+    `openssl enc`: its CBC modes have no authentication tag, so a changed file decrypts to garbage instead of being rejected, and its options
+    make weak choices easy. FileVault encrypts the whole disk with AES-XTS, which hides the data and does not authenticate it; check `fdesetup status`, because FileVault can be off.'''),
+    P('''**ChaCha20-Poly1305** (RFC 8439) gives the same guarantees with a different engine: a stream cipher for the encryption and a one-time authenticator for the tag. It has no AES hardware dependency, so it is constant-time and fast on phones, routers and microcontrollers, which is why TLS 1.3, WireGuard and SSH all offer it. With Python's `cryptography`
+    package, both AEADs have the same shape. Note that the header is **authenticated but not encrypted**: change it, and decryption fails:'''),
+    FILE('aead.py', '''
+    import os
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM, ChaCha20Poly1305
+
+    for cls in (AESGCM, ChaCha20Poly1305):
+        key = cls.generate_key(bit_length=256) if cls is AESGCM else cls.generate_key()
+        aead = cls(key)
+        nonce = os.urandom(12)                                  # fresh and random for every message
+        header = b"v1|user=alice"                                # associated data: visible, but covered by the tag
+        sealed = aead.encrypt(nonce, b"nas backup at 02:00", header)
+        print(cls.__name__, len(sealed), "bytes =", len(b"nas backup at 02:00"), "plaintext + 16 tag")
+        print("  ok     :", aead.decrypt(nonce, sealed, header))
+        try:
+            aead.decrypt(nonce, sealed, b"v1|user=mallory")      # change only the header
+        except Exception as e:
+            print("  header changed ->", type(e).__name__)
+    '''),
+
+    H3('One ciphertext, two keys: key commitment', 'commitment'),
+    P('''An AEAD tag proves that the message was not changed **under the key you used**. It does not prove that the key you used is the *only* key that works. AES-GCM's tag is a polynomial evaluated at a point derived from the key (GHASH), and for anyone who knows *two* keys, making one ciphertext whose tag verifies under both is a matter of solving
+    one linear equation. AES-GCM and ChaCha20-Poly1305 are **not key-committing**. Here is a real example from corkami's [`pocs/aes-gcm`](https://github.com/corkami/pocs/tree/master/aes-gcm), by Ange Albertini and colleagues: one fixed ciphertext and tag.'''),
+    WIDGET('gcmtwokeys', **corkami.gcm()),
+    P('''Both decryptions pass the tag check, and both plaintexts are valid ZIP archives, because a ZIP is read from its end ([File Formats](#formats)): one says `Good`, the other `Evil`, and each hides the other's bytes in a part its reader skips. The same trick works with PNG, PDF and other formats that skip what they do not understand.'''),
+    TABLE(['Where it matters', 'The attack'], [
+        ['**Abuse reporting in encrypted messengers**', 'an attachment shows one image to the recipient and a different one to the moderator who checks a report ("invisible salamanders", 2018)'],
+        ['**Encrypting to several recipients** with different keys', 'each recipient decrypts a different, valid message from the same ciphertext'],
+        ['**Password-based decryption** (partitioning oracles, 2021)', 'one ciphertext that is valid under thousands of candidate keys lets a server that says "decryption failed" or not test many passwords per request'],
+        ['**Key rotation and backups**', 'a file "verified" under the old key and the new key may be two different files'],
+    ], 'When a non-committing AEAD is a problem'),
+    P('''The fix is to **commit to the key**: derive the encryption key and a separate commitment value from the master key with a KDF, store the commitment with the ciphertext and check it before decrypting, or use a scheme designed to be committing. If one ciphertext must mean one message for everyone who can decrypt it, ask whether your AEAD commits; the default ones do not.
+    [Hash Collisions](#crypto-collisions) is the same lesson about hashes: a check that two parties agree is only as strong as the uniqueness behind it.'''),
+
+    H2('Where symmetric keys come from: HKDF and envelope encryption', 'keys'),
+    P('''An AES key is just random bytes, and the strength of everything above rests on how it was made and kept. There are three honest sources:'''),
+    UL('**Generated randomly** by a CSPRNG (`os.urandom(32)`, `crypto.getRandomValues`, `openssl rand`), then stored in a keychain, a secret manager or a hardware module. This is the best source.',
+       '**Derived from a password** with a slow KDF (Argon2id, scrypt, PBKDF2), as the cipher lab does. The key is only as strong as the password, so the KDF cost matters (see [the hashing chapter](#crypto-hashing)).',
+       '**Derived from another key** with a fast KDF such as **HKDF**: one shared secret (from a Diffie-Hellman exchange, say) is stretched into several independent keys, one per purpose and direction, which is how TLS 1.3 and WireGuard make their traffic keys.'),
+    P('''HKDF (RFC 5869) is two HMAC steps: **extract** concentrates the entropy of the input into a fixed-size pseudo-random key, and **expand** produces as many output bytes as you need, labelled by an `info` string so the keys for "client to server" and "server to client" are different. This is RFC 5869's first test case, built by hand:'''),
+    RUN('''
+    import hashlib, hmac
+
+    def hkdf(ikm: bytes, salt: bytes, info: bytes, length: int):
+        prk = hmac.new(salt, ikm, hashlib.sha256).digest()                  # extract
+        okm, block = b"", b""
+        for i in range(1, -(-length // 32) + 1):                           # expand: T(i) = HMAC(prk, T(i-1) | info | i)
+            block = hmac.new(prk, block + info + bytes([i]), hashlib.sha256).digest()
+            okm += block
+        return prk, okm[:length]
+
+    prk, okm = hkdf(bytes([0x0B]) * 22, bytes(range(13)), bytes(range(0xF0, 0xFA)), 42)
+    print("PRK:", prk.hex())
+    print("OKM:", okm.hex())
+    print("matches RFC 5869 test case 1:", okm.hex() == "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865")
+
+    c2s = hkdf(b"shared secret", b"", b"client to server", 32)[1]
+    s2c = hkdf(b"shared secret", b"", b"server to client", 32)[1]
+    print("one secret, two different keys:", c2s != s2c)
+    '''),
+    P('''Use one key for one purpose. Reusing the same key for encryption and for a MAC, for two directions, or for two different systems opens attacks that no single use would. And encrypt with a **key hierarchy**: a master or "key-encryption" key (kept in an **HSM**, a hardware security module, or a **KMS**, a cloud key management service) wraps many "data" keys, so you can rotate or revoke by re-wrapping a small key and not by re-encrypting terabytes. This is
+    **envelope encryption**, and every cloud storage service works this way.'''),
+    ASCII('''
+      ⟪y:master key (KEK)⟫  in an HSM, a cloud KMS or the Secure Enclave: it only wraps and unwraps
+            │
+            ├──▶ ⟪b:data key 1⟫ ── stored wrapped, next to the data ──▶ AES-GCM ──▶ file A
+            ├──▶ ⟪b:data key 2⟫ ── stored wrapped, next to the data ──▶ AES-GCM ──▶ file B
+            └──▶ ⟪b:data key 3⟫ ── stored wrapped, next to the data ──▶ AES-GCM ──▶ database pages
+
+      ⟪d:Rotate the master key: re-wrap three small keys, not terabytes of data.⟫
+      ⟪d:Revoke access: disable the master key, and every data key becomes useless.⟫
+    '''),
+
+    H2('What symmetric encryption costs', 'overhead'),
+    TABLE(['Choice', 'Bytes added per message', 'Speed and hardware', 'Remarks'], [
+        ['**AES-GCM**', '12-byte nonce (often implicit) + 16-byte tag', 'several GB/s per core with AES-NI or ARM crypto extensions; slow and cache-leaky without them', 'at most 2³² random-nonce messages per key; never repeat a nonce'],
+        ['**ChaCha20-Poly1305**', '12-byte nonce + 16-byte tag', 'about as fast as hardware AES on a recent CPU, and much faster than software AES on a CPU without AES instructions', 'constant-time by design; the right choice for phones, routers and IoT'],
+        ['**AES-CBC + HMAC-SHA256**', '16-byte IV + up to 16 bytes padding + 32-byte MAC', 'two passes over the data', 'legacy; do the MAC *over the ciphertext*, and check it first'],
+        ['**AES-CTR** (alone)', 'the nonce only', 'fast, parallel', 'no integrity: do not use without a MAC'],
+        ['**AES-XTS**', '0 (length-preserving)', 'fast; random access to any sector', 'no integrity: protects a powered-off disk, not against tampering'],
+    ], 'Overhead of the common choices'),
+    P('''Two things follow. First, hardware support decides the right algorithm: on any Mac, iPhone or modern PC, AES-GCM is essentially free; on a router or sensor without AES instructions, ChaCha20 wins. Second, **small messages feel the per-message overhead**: 28 bytes of nonce and tag on a 20-byte sensor reading more than doubles it, which is why constrained protocols use counters
+    as nonces and short or implicit fields. The benchmark in [the foundations chapter](#crypto) measures AES-GCM on your own machine; run it again if you want to compare.'''),
+
+    H2('Encrypting data on your Mac', 'mac'),
+    P('''You rarely call AES yourself; you choose a *level* (see [the foundations chapter](#crypto)) and let a tool do it. On macOS:'''),
+    UL('**The whole disk: FileVault.** It uses AES in XTS mode, done in hardware (with 256-bit AES keys on Apple silicon), and the Secure Enclave guards the keys. `fdesetup status` tells you if it is on (it is the first thing to check on a laptop).',
+       '**A folder or container: an encrypted disk image.** `hdiutil create` makes a `.dmg` that is encrypted with AES-256 and that mounts like a disk when you give the passphrase.',
+       '**A single file: `age`.** One command, authenticated encryption underneath, no options to get wrong.',
+       '**What not to use:** `openssl enc` (no authentication, weak defaults), home-made scripts, "password-protect" in an app whose crypto you cannot inspect.'),
+    TERM('''
+    $ fdesetup status
+    FileVault is On.
+    $ hdiutil create -size 20m -fs APFS -encryption AES-256 -volname Vault vault.dmg
+    Enter a new password to secure "vault.dmg":
+    Re-enter new password:
+    created: /Users/learner/vault.dmg
+    $ hdiutil attach vault.dmg
+    Enter password to access "vault.dmg":
+    /dev/disk5s1        	41504653-0000-11AA-AA11-00306543ECAC	/Volumes/Vault
+    $ age -p -o notes.txt.age notes.txt
+    Enter passphrase (leave empty to autogenerate a secure one):
+    Confirm passphrase:
+    '''),
+
+]
+
+blocks += [
+    H2('Practice', 'practice'),
     EX('crypto-ex-detect-ecb', 'Spot the ECB ciphertext', 'py',
        '''Four captured messages are 64 bytes each (hex below). Three were encrypted with a good mode; one was encrypted with AES-ECB. Write `has_repeated_block(data, size=16)` that returns `True` if any 16-byte block appears twice, and `find_ecb(hex_list)` that returns the index of the first ciphertext that has one. Print that index.''',
        '''
@@ -301,172 +472,6 @@ blocks = [
                continue
            raise AssertionError("unpad must reject " + repr(bad))
        '''),
-
-    H2('Authenticated encryption: AES-GCM and ChaCha20-Poly1305', 'aead'),
-    P('''Encryption alone keeps a message secret but does not stop anyone changing it, as you saw with the XOR cipher. Today the right mode is an **AEAD** (authenticated encryption with associated data), such as **AES-GCM** or **ChaCha20-Poly1305**. An AEAD takes a
-    key, a **nonce** (number used once) and a message, and optionally some **associated data** that is authenticated but sent in the clear (a header, a sequence number). It returns the ciphertext plus a 16-byte **tag**. Decryption checks the tag first and
-    refuses to return anything if a single bit changed.'''),
-    ASCII('''
-      key (32 bytes, secret) ──┐
-      nonce (12 bytes, unique) ┼──▶ ⟪b:AES-GCM encrypt⟫ ──▶ ciphertext (same length) + ⟪g:tag⟫ (16 bytes)
-      plaintext ───────────────┘
-                                      ⟪b:AES-GCM decrypt⟫ ──▶ plaintext   ⟪d:if the tag verifies⟫
-                                                       └──▶ ⟪r:error⟫       ⟪d:otherwise: no partial output⟫
-      store or send: nonce ‖ ciphertext ‖ tag   (the nonce is not secret; it must never repeat for the same key)
-    '''),
-    P('''The lab encrypts a message with a key derived from a password: encrypt, change one bit of the result, and watch decryption refuse to return anything. The packet it produces is `salt.nonce.ciphertext+tag`, which is how most real formats look.'''),
-    WIDGET('cipherlab', tabs=['aes']),
-    P('The same steps in code, with a fixed key so the output is repeatable:'),
-    JSRUN('''
-    const enc = new TextEncoder(), dec = new TextDecoder();
-    const hex = (u8) => [...u8].map((b) => b.toString(16).padStart(2, '0')).join('');
-
-    const rawKey = new Uint8Array(32).map((_, i) => i);          // demo key 00 01 02 … 1f. Never do this for real.
-    const key = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['encrypt', 'decrypt']);
-    const nonce = new Uint8Array(12).fill(7);                    // must be unique per message: see below
-
-    const msg = enc.encode('nas backup at 02:00');
-    const sealed = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, msg));
-    console.log('plaintext ', msg.length, 'bytes');
-    console.log('ciphertext', hex(sealed.slice(0, -16)));
-    console.log('tag       ', hex(sealed.slice(-16)));
-    console.log('decrypted:', dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, sealed)));
-
-    sealed[3] ^= 0x01;                                            // flip one bit in transit
-    try {
-      await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, key, sealed);
-    } catch (e) {
-      console.log('tampered: ', e.name);
-    }
-    ''', browser=True),
-    P('''Why "never reuse a nonce"? GCM encrypts by XORing the message with a keystream that depends only on the key and the nonce.
-    Encrypt two messages with the same pair and the keystream cancels out: XORing the two ciphertexts gives the XOR of the two
-    plaintexts, and if the attacker knows or guesses one message, they read the other. Reuse also lets them forge tags. Watch it happen:'''),
-    JSRUN('''
-    const enc = new TextEncoder(), dec = new TextDecoder();
-    const key = await crypto.subtle.importKey('raw', new Uint8Array(32).fill(42), 'AES-GCM', false, ['encrypt']);
-    const nonce = new Uint8Array(12);                             // the bug: the same nonce twice
-
-    const known = enc.encode('GET /status HTTP/1.1');             // attacker can guess this one
-    const secret = enc.encode('password=hunter2-lab!');
-    const c1 = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, known));
-    const c2 = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, key, secret));
-
-    const recovered = known.map((p, i) => p ^ c1[i] ^ c2[i]);    // known XOR keystream XOR other ciphertext
-    console.log('without the key:', dec.decode(recovered));
-    ''', browser=True),
-    P('''The attacker recovers as many bytes as they guessed (here all but the final `!`, because the guessed request is one byte
-    shorter). The fix is boring and absolute: generate a fresh random 12-byte nonce with `crypto.getRandomValues` (or `os.urandom(12)`) for every
-    message, or use a library that does it for you. With random nonces, rotate the key long before 2³² messages.'''),
-    CALLOUT('tip', 'Encrypting files on your Mac', '''For a file you want to keep private, use a tool whose defaults are already right. `age` (`brew install age`) encrypts with a
-    password (`age -p -o notes.txt.age notes.txt`) or to someone's public key, using modern authenticated encryption. Avoid
-    `openssl enc`: its CBC modes have no authentication tag, so a changed file decrypts to garbage instead of being rejected, and its options
-    make weak choices easy. For whole disks, FileVault already does this with AES-XTS on every Mac.'''),
-    P('''**ChaCha20-Poly1305** (RFC 8439) gives the same guarantees with a different engine: a stream cipher for the encryption and a one-time authenticator for the tag. It has no AES hardware dependency, so it is constant-time and fast on phones, routers and microcontrollers, which is why TLS 1.3, WireGuard and SSH all offer it. With Python's `cryptography`
-    package, both AEADs have the same shape. Note that the header is **authenticated but not encrypted**: change it, and decryption fails:'''),
-    FILE('aead.py', '''
-    import os
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM, ChaCha20Poly1305
-
-    for cls in (AESGCM, ChaCha20Poly1305):
-        key = cls.generate_key(bit_length=256) if cls is AESGCM else cls.generate_key()
-        aead = cls(key)
-        nonce = os.urandom(12)                                  # fresh and random for every message
-        header = b"v1|user=alice"                                # associated data: visible, but covered by the tag
-        sealed = aead.encrypt(nonce, b"nas backup at 02:00", header)
-        print(cls.__name__, len(sealed), "bytes =", len(b"nas backup at 02:00"), "plaintext + 16 tag")
-        print("  ok     :", aead.decrypt(nonce, sealed, header))
-        try:
-            aead.decrypt(nonce, sealed, b"v1|user=mallory")      # change only the header
-        except Exception as e:
-            print("  header changed ->", type(e).__name__)
-    '''),
-
-    H3('One ciphertext, two keys: key commitment', 'commitment'),
-    P('''An AEAD tag proves that the message was not changed **under the key you used**. It does not prove that the key you used is the *only* key that works. AES-GCM's tag is a polynomial evaluated at a point derived from the key (GHASH), and for anyone who knows *two* keys, making one ciphertext whose tag verifies under both is a matter of solving
-    one linear equation. AES-GCM and ChaCha20-Poly1305 are **not key-committing**. Here is a real example from corkami's [`pocs/aes-gcm`](https://github.com/corkami/pocs/tree/master/aes-gcm), by Ange Albertini and colleagues: one fixed ciphertext and tag.'''),
-    WIDGET('gcmtwokeys', **corkami.gcm()),
-    P('''Both decryptions pass the tag check, and both plaintexts are valid ZIP archives, because a ZIP is read from its end ([File Formats](#formats)): one says `Good`, the other `Evil`, and each hides the other's bytes in a part its reader skips. The same trick works with PNG, PDF and other formats that skip what they do not understand.'''),
-    TABLE(['Where it matters', 'The attack'], [
-        ['**Abuse reporting in encrypted messengers**', 'an attachment shows one image to the recipient and a different one to the moderator who checks a report ("invisible salamanders", 2018)'],
-        ['**Encrypting to several recipients** with different keys', 'each recipient decrypts a different, valid message from the same ciphertext'],
-        ['**Password-based decryption** (partitioning oracles, 2021)', 'one ciphertext that is valid under thousands of candidate keys lets a server that says "decryption failed" or not test many passwords per request'],
-        ['**Key rotation and backups**', 'a file "verified" under the old key and the new key may be two different files'],
-    ], 'When a non-committing AEAD is a problem'),
-    P('''The fix is to **commit to the key**: derive the encryption key and a separate commitment value from the master key with a KDF, store the commitment with the ciphertext and check it before decrypting, or use a scheme designed to be committing. If one ciphertext must mean one message for everyone who can decrypt it, ask whether your AEAD commits; the default ones do not.
-    [Hash Collisions](#crypto-collisions) is the same lesson about hashes: a check that two parties agree is only as strong as the uniqueness behind it.'''),
-
-    H2('Where symmetric keys come from', 'keys'),
-    P('''An AES key is just random bytes, and the strength of everything above rests on how it was made and kept. There are three honest sources:'''),
-    UL('**Generated randomly** by a CSPRNG (`os.urandom(32)`, `crypto.getRandomValues`, `openssl rand`), then stored in a keychain, a secret manager or a hardware module. This is the best source.',
-       '**Derived from a password** with a slow KDF (Argon2id, scrypt, PBKDF2), as the cipher lab does. The key is only as strong as the password, so the KDF cost matters (see [the hashing chapter](#crypto-hashing)).',
-       '**Derived from another key** with a fast KDF such as **HKDF**: one shared secret (from a Diffie-Hellman exchange, say) is stretched into several independent keys, one per purpose and direction, which is how TLS 1.3 and WireGuard make their traffic keys.'),
-    P('''HKDF (RFC 5869) is two HMAC steps: **extract** concentrates the entropy of the input into a fixed-size pseudo-random key, and **expand** produces as many output bytes as you need, labelled by an `info` string so the keys for "client to server" and "server to client" are different. This is RFC 5869's first test case, built by hand:'''),
-    RUN('''
-    import hashlib, hmac
-
-    def hkdf(ikm: bytes, salt: bytes, info: bytes, length: int):
-        prk = hmac.new(salt, ikm, hashlib.sha256).digest()                  # extract
-        okm, block = b"", b""
-        for i in range(1, -(-length // 32) + 1):                           # expand: T(i) = HMAC(prk, T(i-1) | info | i)
-            block = hmac.new(prk, block + info + bytes([i]), hashlib.sha256).digest()
-            okm += block
-        return prk, okm[:length]
-
-    prk, okm = hkdf(bytes([0x0B]) * 22, bytes(range(13)), bytes(range(0xF0, 0xFA)), 42)
-    print("PRK:", prk.hex())
-    print("OKM:", okm.hex())
-    print("matches RFC 5869 test case 1:", okm.hex() == "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865")
-
-    c2s = hkdf(b"shared secret", b"", b"client to server", 32)[1]
-    s2c = hkdf(b"shared secret", b"", b"server to client", 32)[1]
-    print("one secret, two different keys:", c2s != s2c)
-    '''),
-    P('''Use one key for one purpose. Reusing the same key for encryption and for a MAC, for two directions, or for two different systems opens attacks that no single use would. And encrypt with a **key hierarchy**: a master or "key-encryption" key (kept in hardware or a KMS) wraps many "data" keys, so you can rotate or revoke by re-wrapping a small key and not by re-encrypting terabytes. This is
-    **envelope encryption**, and every cloud storage service works this way.'''),
-    ASCII('''
-      ⟪y:master key (KEK)⟫  in an HSM, a cloud KMS or the Secure Enclave: it only wraps and unwraps
-            │
-            ├──▶ ⟪b:data key 1⟫ ── stored wrapped, next to the data ──▶ AES-GCM ──▶ file A
-            ├──▶ ⟪b:data key 2⟫ ── stored wrapped, next to the data ──▶ AES-GCM ──▶ file B
-            └──▶ ⟪b:data key 3⟫ ── stored wrapped, next to the data ──▶ AES-GCM ──▶ database pages
-
-      ⟪d:Rotate the master key: re-wrap three small keys, not terabytes of data.⟫
-      ⟪d:Revoke access: disable the master key, and every data key becomes useless.⟫
-    '''),
-
-    H2('What symmetric encryption costs', 'overhead'),
-    TABLE(['Choice', 'Bytes added per message', 'Speed and hardware', 'Remarks'], [
-        ['**AES-GCM**', '12-byte nonce (often implicit) + 16-byte tag', 'several GB/s per core with AES-NI or ARM crypto extensions; slow and cache-leaky without them', 'at most 2³² random-nonce messages per key; never repeat a nonce'],
-        ['**ChaCha20-Poly1305**', '12-byte nonce + 16-byte tag', 'about as fast as hardware AES on a recent CPU, and much faster than software AES on a CPU without AES instructions', 'constant-time by design; the right choice for phones, routers and IoT'],
-        ['**AES-CBC + HMAC-SHA256**', '16-byte IV + up to 16 bytes padding + 32-byte MAC', 'two passes over the data', 'legacy; do the MAC *over the ciphertext*, and check it first'],
-        ['**AES-CTR** (alone)', 'the nonce only', 'fast, parallel', 'no integrity: do not use without a MAC'],
-        ['**AES-XTS**', '0 (length-preserving)', 'fast; random access to any sector', 'no integrity: protects a powered-off disk, not against tampering'],
-    ], 'Overhead of the common choices'),
-    P('''Two things follow. First, hardware support decides the right algorithm: on any Mac, iPhone or modern PC, AES-GCM is essentially free; on a router or sensor without AES instructions, ChaCha20 wins. Second, **small messages feel the per-message overhead**: 28 bytes of nonce and tag on a 20-byte sensor reading more than doubles it, which is why constrained protocols use counters
-    as nonces and short or implicit fields. The benchmark in [the foundations chapter](#crypto) measures AES-GCM on your own machine; run it again if you want to compare.'''),
-
-    H2('Encrypting data on your Mac', 'mac'),
-    P('''You rarely call AES yourself; you choose a *level* (see [the foundations chapter](#crypto)) and let a tool do it. On macOS:'''),
-    UL('**The whole disk: FileVault.** It uses AES in XTS mode, done in hardware (with 256-bit AES keys on Apple silicon), and the Secure Enclave guards the keys. `fdesetup status` tells you if it is on (it is the first thing to check on a laptop).',
-       '**A folder or container: an encrypted disk image.** `hdiutil create` makes a `.dmg` that is encrypted with AES-256 and that mounts like a disk when you give the passphrase.',
-       '**A single file: `age`.** One command, authenticated encryption underneath, no options to get wrong.',
-       '**What not to use:** `openssl enc` (no authentication, weak defaults), home-made scripts, "password-protect" in an app whose crypto you cannot inspect.'),
-    TERM('''
-    $ fdesetup status
-    FileVault is On.
-    $ hdiutil create -size 20m -fs APFS -encryption AES-256 -volname Vault vault.dmg
-    Enter a new password to secure "vault.dmg":
-    Re-enter new password:
-    created: /Users/learner/vault.dmg
-    $ hdiutil attach vault.dmg
-    Enter password to access "vault.dmg":
-    /dev/disk5s1        	41504653-0000-11AA-AA11-00306543ECAC	/Volumes/Vault
-    $ age -p -o notes.txt.age notes.txt
-    Enter passphrase (leave empty to autogenerate a secure one):
-    Confirm passphrase:
-    '''),
-
     EX('crypto-ex-choose-the-mode', 'Choose the mode', 'think',
        '''Choose a cipher or mode for each, and say what could go wrong with the obvious alternative: (a) a 2 TB laptop disk that needs random access to any sector and has no room for per-sector tags; (b) messages sent between two services over a socket; (c) a legacy system that stores records with AES-CBC and no MAC, and cannot be rewritten this quarter;
        (d) a database column holding a 16-byte customer number that you need to look up by value.''',
@@ -476,7 +481,6 @@ blocks = [
 (d) deterministic encryption, because the same input must give the same output, so it will reveal which records are equal: use a purpose-built mode (AES-SIV) or a keyed hash (HMAC) of the value for the lookup column, and keep real encryption for the data; plain ECB or CBC with a fixed IV is not the answer''',
        hints=['For each case ask: does it need random access? integrity? to be searchable? Then ask what the attacker gains if the cipher is deterministic or unauthenticated.'],
        why='''There is no best mode, only the mode that fits the constraint without giving something away. XTS gives up integrity to be length-preserving, deterministic encryption gives up equality privacy to be searchable, and an AEAD gives up nothing but a few bytes. Name what you are giving up.'''),
-
     CHECK('crypto-ch-encryption-checkpoint', 'Symmetric encryption checkpoint',
           Q('What does AES-GCM decryption do if one bit of the ciphertext changed?', [('Returns plaintext with one wrong character', False), ('Returns plaintext with one wrong block', False), ('Refuses: the tag check fails and no plaintext is returned', True), ('Silently ignores the change', False)],
             'GCM is authenticated encryption. The tag covers every bit, and decryption is all or nothing.'),
@@ -484,16 +488,13 @@ blocks = [
             'The keystream depends only on key and nonce, so it cancels out. Never reuse a nonce with the same key.'),
           Q('Why is ECB mode never acceptable for real data?', [('It is too slow', False), ('Equal plaintext blocks produce equal ciphertext blocks, so patterns in the data show through', True), ('It needs a 256-bit key', False), ('It cannot encrypt more than one block', False)],
             'ECB encrypts every block independently with the same key. The structure of the plaintext (an image outline, repeated fields) is visible in the ciphertext.'),
-          Q('Why was 3DES deprecated even though its effective key strength is about 112 bits?', [('Its key is too long', False), ('Its 64-bit block lets repeated blocks appear after about 32 GB of data under one key (Sweet32), and it is slow', True), ('It was never standardised', False), ('It has no hardware support', False)],
+          Q('Why was 3DES deprecated even though its effective key strength is about 112 bits?', [('Its key is too long', False), ('Its 64-bit block lets repeats start after about 2^32 blocks, which is 32 GiB, about 34.4 GB, under one key (Sweet32), and it is slow', True), ('It was never standardised', False), ('It has no hardware support', False)],
             'A 64-bit block means a birthday collision after about 2³² blocks, which a long-lived TLS or VPN connection can reach. AES has a 128-bit block.'),
           Q('Which statement about a padding oracle is correct?', [('It affects AES-GCM', False), ('It lets an attacker decrypt CBC ciphertext by observing whether padding is valid, without the key', True), ('It needs the attacker to know the key size', False), ('It is fixed by using a longer key', False)],
             'A padding oracle abuses CBC with PKCS#7 padding when the server reveals whether the padding was valid. Authenticated encryption, or a MAC checked before decryption, removes it.'),
           Q('You must pick for a battery-powered sensor with no AES hardware. Which is the best default?', [('AES-256-ECB', False), ('ChaCha20-Poly1305 or Ascon-AEAD128', True), ('DES', False), ('RC4', False)],
             'A stream-style AEAD that is fast in software and constant-time fits constrained hardware; the others are unsafe or broken.')),
-]
-
-blocks += [
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now compare DES, 3DES, AES and ChaCha20 and say which to use; describe an AES round and run a verified AES-128 in Python; choose a mode of operation, recognise ECB and a padding oracle, and say why an AEAD is the default; derive keys with HKDF and explain envelope encryption; and encrypt data on a Mac at the right level."),
     P("Next: [Asymmetric Cryptography](#crypto-asymmetric) solves the problem this chapter leaves open: both sides of a symmetric cipher need the same key, so how do two strangers agree on one? Key pairs, RSA, Diffie-Hellman and elliptic curves answer it, and hybrid encryption (an asymmetric exchange that sets up a symmetric key) is the pattern behind most protocols."),
 ]
@@ -507,22 +508,30 @@ terms = [
     ('S-box', 'a substitution table that gives a cipher its non-linearity; in AES, SubBytes applies one to every byte'),
     ('mode of operation', 'how a block cipher is applied to many blocks: ECB, CBC, CTR, GCM, XTS and others'),
     ('ECB', 'electronic codebook: each block encrypted independently; equal blocks give equal ciphertext. Never use it'),
-    ('IV', 'initialization vector: a random or unpredictable starting value for CBC and similar modes'),
+    ('IV', 'initialisation vector: a random or unpredictable starting value for CBC and similar modes'),
     ('padding oracle', 'an attack that decrypts CBC data by observing whether padding was valid'),
     ('AEAD', 'authenticated encryption with associated data, such as AES-GCM: encrypts and detects tampering'),
     ('nonce', 'a number used once; must never repeat with the same key in AES-GCM'),
     ('associated data', 'data that is authenticated but not encrypted, such as a packet header'),
     ('HKDF', 'HMAC-based key derivation function: turns one secret into several independent keys'),
     ('envelope encryption', 'protecting data keys by wrapping them with a master key held in hardware or a KMS'),
-    ('Sweet32', 'an attack that exploits the 64-bit blocks of 3DES and Blowfish after about 32 GB under one key'),
+    ('Sweet32', 'an attack that exploits the 64-bit blocks of 3DES and Blowfish after about 2^32 blocks, which is 32 GiB, about 34.4 GB, under one key'),
 ]
 
 CHAPTER = chapter('crypto-symmetric', 'Symmetric Encryption',
                   'DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs',
-                  'crypto-hashing', 120,
+                  'crypto-collisions', 150,
                   ['Compare DES, 3DES, AES and ChaCha20 by key size, block size and status, and say which to use',
                    'Describe an AES round (SubBytes, ShiftRows, MixColumns, AddRoundKey) and run a verified AES-128 in Python',
                    'Choose a mode of operation, recognise ECB and a padding oracle, and say why an AEAD is the default',
                    'Derive keys with HKDF, explain envelope encryption, and weigh the per-message overhead of each mode',
                    'Encrypt data on a Mac at the right level (disk, volume, file) with a tool that gets the details right'],
-                  blocks, terms, part='sec', file='41.04-symmetric.gm')
+                  blocks, terms, part='sec', file='41.04-symmetric.gm',
+                  needs=['crypto', 'crypto-classical', 'crypto-hashing'],
+                  summary=[
+                      'AES is the standard block cipher; ChaCha20 is the modern stream cipher when AES hardware is missing. DES, 3DES and RC4 are retired.',
+                      'An AES round substitutes, shifts, mixes and adds a round key. GF(2⁸) is the byte arithmetic those steps use.',
+                      'The mode matters as much as the cipher. ECB leaks structure, CBC needs a MAC, and an AEAD such as AES-GCM is the default because it encrypts and detects tampering.',
+                      'Never reuse a nonce with the same key. Reuse cancels the keystream, the same two-time pad as in classical ciphers, and lets an attacker forge tags.',
+                      'Make keys with a CSPRNG or a KDF, wrap data keys with a master key, and encrypt files with a tool whose defaults already authenticate.',
+                  ])

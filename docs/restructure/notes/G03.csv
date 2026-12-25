@@ -1,0 +1,44 @@
+item,kind,from,to,action,reason
+40ca0fe0aa0a,paragraph,computers,computers,merged,"Same opening; its last sentence promised the choice of python3, which is explained in zsh-basics/resolve now"
+68aa5b67b442,paragraph,computers/bits,computers/bits,merged,Same paragraph without the lead-in to the program; the four bytes in hexadecimal and the one number come from its output
+acee5647c7cd,code,computers/bits,py-basics/bitwise-operators-and-network-masks,merged,"C33: the program there builds the number from the four octets with the same shifts; the octets in binary are the exercise ""Dotted address to binary"", which follows there"
+e6ee866c339a,paragraph,computers/bits,py-basics/bitwise-operators-and-network-masks,merged,"C33: ""a shift by 8 multiplies by 256 and moves an octet one place up"" stands after the program there; the packet dump and the link to addressing stay in computers"
+08c47fbd23a4,paragraph,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,C33: the opening paragraph there says what the operators are for
+aa0dc3d72d01,table,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,"C33: the same six operators with the same examples for AND, OR and XOR"
+a17af4e6fe3c,anatomy,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,"C33: ""Apply a mask to an address"" there explains the same line"
+6fd53511640f,paragraph,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,"C33: two sentences on masks stay in computers/numbers, the network and the host part are explained there"
+6ba7d6056306,code,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,C33: the program there calculates the network too; counting the ones of the mask and the host part are two new lines in it; the drawing there shows the mask in binary
+8a93366ac3a7,paragraph,computers/numbers,py-basics/bitwise-operators-and-network-masks,merged,"C33: /24 as the number of leading ones, the host part and ""every subnet calculation in the book"" stand after the program there"
+9ac04cb5dfcc,paragraph,computers/kernel,computers/kernel,merged,"Same paragraph; ""expose this"" became ""show who is who"", because a paragraph on the exit status follows now"
+689cdc151ad0,list,computers/tty,computers/tty,merged,"Same list; the first point also has what zsh-basics/layers said about the terminal emulator (iTerm2, fonts, tabs, nothing about commands)"
+7fe5e5ef22f1,paragraph,computers/env,zsh-basics/env,merged,C2: the opening there; one sentence and a link stay in computers/kernel
+2327867a65c8,paragraph,computers/env,zsh-basics/shell-variables-versus-environment-variables,merged,C2: the same three points under the same heading
+c4465098fec0,paragraph,computers/env,zsh-basics/resolve,merged,C2: the opening there says the same
+cfd86f46dc67,code,computers/env,zsh-basics/resolve,merged,C2: the numbered list there has the same five steps with examples
+154dc1550d5b,paragraph,computers/env,zsh-basics/resolve,merged,"C2: the slash, the colons of PATH and the table that is emptied when PATH changes are new there"
+a33aac19866a,code,computers/env,zsh-basics/resolve,merged,"C2: the transcripts in zsh-basics/layers (echo $PATH) and /resolve (type ls, which awk) show the same"
+28cf8abd9260,paragraph,computers/env,zsh-basics/resolve,merged,C2: the card type explains type and type -a; one sentence introduces the transcript
+d1ef9a5bca32,paragraph,computers/env,zsh-basics/resolve,merged,C2: that Homebrew comes first stood there already; the sentence on the wrong python3 has moved
+e56e53da77f6,callout,computers/env,zsh-basics/startup,merged,C2: path_helper is explained there; the sentence on apps from the Dock or Finder has moved into the Mac box
+13b00840484f,paragraph,computers/exit,pipes/control,merged,C2: the opening there; one sentence and a link stay in computers/kernel
+cmd-exit-status echo $?,card,computers/exit,pipes/control,changed,Only the link in its gotcha: it led to the chapter in which the card stands now
+computers-ch-computers-checkpoint,checkpoint,computers/practice,computers/practice,changed,"C2: the question on MY_VAR went to zsh-basics, the one on 127 to pipes, and the one on the search order is the first question in zsh-basics"
+bb38bed70d81,paragraph,zsh-basics/layers,zsh-basics/layers,merged,C33: computers/tty explains the three parts; one sentence and the link stay
+346d4615165c,code,zsh-basics/layers,computers/tty,merged,C33: nearly the same drawing; fork and exec are in the paragraph below it
+0824f2773d6d,list,zsh-basics/layers,zsh-basics/layers,merged,C33: shell and prompt stay word for word; the point on the terminal emulator is in computers/tty
+1e5e9854775a,paragraph,zsh-basics/resolve,zsh-basics/resolve,merged,Same paragraph with one sentence from computers/env: the table is emptied when PATH changes
+47776e4c35ef,paragraph,zsh-basics/help,welcome/man,merged,C24: the table of keys there has them all
+d0a055810e49,paragraph,zsh-basics/env,zsh-basics/env,merged,"C2: cut in two, the second half opens the subsection on shell variables"
+5e03752999dd,callout,zsh-basics/startup,zsh-basics/startup,merged,Same Mac box with the sentence on apps from the Dock or Finder from computers/env
+zsh-basics-ch-zsh-fundamentals-checkpoint,checkpoint,zsh-basics/practice,zsh-basics/practice,changed,C2: the question on MY_VAR came from computers; the explanation of the first one also names the order of the folders
+8e71fc131f11,paragraph,pipes/control,pipes/control,merged,Same paragraph; its last sentence now stands before the table of operators
+44e5dc6dda4e,paragraph,pipes/control,pipes/control,merged,C2: the table from computers/exit has the same six numbers and says more
+pipes-ch-streams-and-pipes-checkpoint,checkpoint,pipes/practice,pipes/practice,changed,C2: the question on exit status 127 came from computers
+56fdb9645883,paragraph,system/procs,computers/kernel,merged,"C33: what a process is stands there; the parent, the PPID and the shell stay"
+2f12baee45f4,paragraph,system/procs,computers/kernel,merged,C33: fork and exec are explained there; what follows from the two steps stays
+2d2fdc455aa5,code,py-basics/operators,py-basics/operators,merged,"Same program with two more lines: the host part and the number of ones in the mask, from computers/numbers"
+setup-ex-which-python3-wins,exercise,setup/practice,setup/practice,changed,"C2, applied by the lead: the link to the search order leads to zsh-basics/resolve"
+45e1f7fb681b,paragraph,setup/next,setup/next,merged,"C2, applied by the lead: same paragraph, PATH is no longer in computers"
+f449f1131115,paragraph,networks/link,networks/link,merged,"C33, applied by the lead: same paragraph, only the link to the bit operations leads to py-basics"
+1d6c91f0c109,list,crypto-classical/xor,crypto-classical/xor,merged,"C33, applied by the lead: same list, the Bit mask lab stands in Python Basics now"
+fc5c975c217d,paragraph,computers/encoding,computers/encoding,merged,"C33: same paragraph; it says what XOR with 0x20 does, because XOR is explained later now"

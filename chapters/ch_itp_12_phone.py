@@ -28,7 +28,8 @@ FREE, PAGES, PSIZE = int.from_bytes(_head[36:40], 'big'), int.from_bytes(_head[2
 assert len(RUNS) == 2 and RUNS[1][0] == RUNS[1][1], RUNS
 
 blocks = [
-    P('''Mrs Lund’s phone fell into the harbour. A friend was able to copy the database of her messaging app from it, and now it lies on your desk. She has two wishes. The last messages of that evening are missing when she opens the copy. And on the day before she deleted one by mistake, the one with the door code of the holiday house. She does not remember which message was next to it, but she would like to have it back.'''),
+    P('''[P11](#itp-site) compared a website with its release. A phone is another store of records, and it forgets less than its owner thinks.
+    Mrs Lund’s phone fell into the harbour. A friend was able to copy the database of her messaging app from it, and now it lies on your desk. She has two wishes. The last messages of that evening are missing when she opens the copy. And on the day before she deleted one by mistake, the one with the door code of the holiday house. She does not remember which message was next to it, but she would like to have it back.'''),
     P('''Half of all apps, on phones as on computers, keep their data in **SQLite**: messages, calls, browser history, photos, notes. Whoever can read this format can answer a surprising number of questions. In this project you learn its three secrets: a second file in which the newest things are, times that seem to come from other planets, and a very relaxed attitude to deleting.'''),
     about('#HEX (Hex, Strings, Find, Inspector)', '#HEX → Evidence…', 'Bytes → Timestamps'),
     danger('**These are somebody’s most private data.** Mrs Lund asked for it and was present, and `about.txt` says so. Without the owner’s consent, reading somebody’s messages is a crime in most countries, even within a family and even if you know the code of the phone. If somebody asks you to do it “just to be sure”, say no.',
@@ -45,8 +46,8 @@ blocks = [
         ['Keep the original provably unchanged', '#HEX → Evidence… → Capture Original…', '`shasum -a 256`, `chmod 400`'],
     ]),
 
-    H2('Do not open it!', 'careful'),
-    P('''The first impulse is `sqlite3 messages.db`. That would be a mistake that cannot be undone. Next to the database lies `messages.db-wal`. In it are the newest changes, which the app had not yet merged. SQLite merges them itself as soon as somebody opens the database, and then **deletes** the second file. Try it with a copy of the copy:'''),
+    H2('The write-ahead log: do not open it!', 'careful'),
+    P('''The first impulse is `sqlite3 messages.db`. That would be a mistake that cannot be undone. Next to the database lies `messages.db-wal`. [Transactions, Locks and Recovery](#db-tx/wal) explains the write-ahead log. In it are the newest changes, which the app had not yet merged. SQLite merges them itself as soon as somebody opens the database. On this Mac, opening the copy with sqlite3 merged the log, and `messages.db-wal` was still there afterward. Try it with a copy of the copy:'''),
     TERM(f'''
     $ mkdir try && cp messages.db messages.db-wal try/
     $ ls try
@@ -54,9 +55,9 @@ blocks = [
     $ sqlite3 try/messages.db 'SELECT count(*) FROM message'
     {N + 4}
     $ ls try
-    messages.db
+    messages.db      messages.db-shm  messages.db-wal
     '''),
-    P(f'''One harmless question, and one of two pieces of evidence has vanished. If you had done that with the original, nobody could ever check again what was in the database before and what came from the log.'''),
+    P(f'''One harmless question, and the database has changed: the log was merged, and `messages.db-wal` was still there afterward. If you had done that with the original, nobody could ever check again what was in the database before and what came from the log.'''),
     P('''So: fingerprints, copies, and then read with two words that SQLite takes seriously. `-readonly` forbids changes. `immutable=1` says “pretend that nobody will ever change this file”, and then the log is not touched, but **not read** either.'''),
     TERM(f'''
     $ shasum -a 256 messages.db*
@@ -66,12 +67,32 @@ blocks = [
     '''),
     P(f'''{N} messages without the log, {N + 4} with it. This is the first of Mrs Lund’s wishes. The four messages of the last evening were never lost. Whoever copies only the file ending in `.db` from a phone loses the most recent part every time.'''),
 
-    H2('Times from other planets', 'epoch'),
-    P(f'''The database has three tables. Messages, calls and visited pages each have a time, and each is different: `{D1}`, `{S1}` and `{V1}`. Three teams of programmers, three calendars.'''),
+    H2('Time formats: times from other planets', 'epoch'),
+    P(f'''The database has three tables. Messages, calls and visited pages each have a time, and each is different: `{D1}`, `{S1}` and `{V1}`. Three teams of programmers, three calendars. Unix time, seconds from 1970, is the one [Shell Scripting in zsh](#scripting) already used.'''),
     WIDGET('itpepoch', samples=[[str(D1), 'message.date'], [str(S1), 'call.start'], [str(V1), 'visit.time']]),
     P('''Unix counts seconds from 1970. Apple counts from the first of January 2001, and in newer databases not seconds but billionths of seconds. Chrome counts millionths from the year 1601, because the calendar in Windows begins there. With a wrong guess you land in the year 1995 or 2057. The art is to recognise the size of the number at a glance: ten digits, thirteen, seventeen, eighteen.'''),
     TERM("$ sqlite3 -readonly 'file:messages.db?immutable=1' \"\n    " + STORY_SQL + '"\n' + ''.join('%s\n' % '|'.join(row) for row in STORY)),
     P('''Now everything is in one order, and the story of an evening becomes visible: which message, which call, which page looked up afterwards. Note what `datetime` returns: UTC. For the family’s memory (“it was after dinner”) you have to convert to local time, and write that down.'''),
+
+    H2('Deleted records: deleted is not gone', 'deleted'),
+    P(f'''Now the door code. Look at the numbers of the messages. They are handed out in order, and two stretches are missing: {RUNS[0][0]} to {RUNS[0][1]}, and a single one, number {SINGLE}. The long stretch is advertising that she cleaned up in one go. The single one is what we are looking for.'''),
+    SH('''
+    sqlite3 -readonly 'file:messages.db?immutable=1' "SELECT id - 1 AS missing_before, person, text FROM message m
+      WHERE NOT EXISTS (SELECT 1 FROM message WHERE id = m.id - 1) AND id > 1"
+    '''),
+    P(f'''A SQLite file consists of **pages**, here {PAGES} of {PSIZE:,} bytes. On each page the records stand from the back to the front, and at the beginning there is a list of where each one starts. If you delete a record, its entry disappears from the list, and its place is marked as free. The text itself is not touched, until something new needs the space. Whole pages that have become empty go on a list of free pages, here {FREE}.'''),
+    WIDGET('itpdb', project=PJ),
+    TABLE(['Try', 'What you see'], [
+        ['Search for `code`', 'The message is there, twice even: when the page became full, SQLite moved half of it to a new one and left the old copy behind.'],
+        ['The dashed page', 'It belongs to nobody. All of it is old advertising.'],
+        ['Page 1', 'The register of the tables. The commands that created them are stored as text.'],
+        ['Compare “records” and “texts in free space” of one page', 'The free space shows what was there before, sometimes only half of it, where something new has been written over it.'],
+    ]),
+    P('''In the terminal `strings messages.db | grep -i code` is enough for this find. But the lab shows more: **where** it stands. That is the difference between “somewhere in the file” and “in the free space of the page that belongs to the table `message`, between the messages of ''' + (f'{int(NEAR[0][0])} January' if NEAR[0] == NEAR[1] else f'{int(NEAR[0][0])} and {int(NEAR[1][0])} January') + '''”. The second one you can defend.'''),
+    CALLOUT('warn', 'What you may conclude and what not',
+            'You found a text. That it was a message, from Birgit and from that week, follows from its surroundings: the name stands directly in front of it, and the number is missing in the list. Say it like that. Fragments can also come from drafts, from another app that shares the file, or from an old copy. “In the free space there is …” is a finding. “She was told …” is a conclusion, and it needs its reasons.'),
+    P('''And the other way round, for yourself: if **you** delete something, it is not gone. `VACUUM` rewrites the whole database without the gaps, and `secure_delete` overwrites with zeros at once. Whoever builds an app for private messages should switch it on.'''),
+    H2('Practice', 'practice'),
     EX('itp-phone-ex1', 'Recognise the calendar', 'py',
        'Write `when(value)`, which returns the time as a `datetime` in UTC. Try six calendars in this order: Unix seconds, Unix milliseconds, Apple seconds and Apple nanoseconds (both from 2001), WebKit microseconds and Windows steps of 100 nanoseconds (both from 1601). Return the first reading whose year is between 2005 and 2035. If none fits, raise `ValueError`.',
        '''
@@ -106,25 +127,6 @@ blocks = [
        ''',
        why='For 9 digits two readings can be plausible: 789241642 is 1995 for Unix and 2026 for Apple. That is why the years are limited.'),
 
-    H2('Deleted is not gone', 'deleted'),
-    P(f'''Now the door code. Look at the numbers of the messages. They are handed out in order, and two stretches are missing: {RUNS[0][0]} to {RUNS[0][1]}, and a single one, number {SINGLE}. The long stretch is advertising that she cleaned up in one go. The single one is what we are looking for.'''),
-    SH('''
-    sqlite3 -readonly 'file:messages.db?immutable=1' "SELECT id - 1 AS missing_before, person, text FROM message m
-      WHERE NOT EXISTS (SELECT 1 FROM message WHERE id = m.id - 1) AND id > 1"
-    '''),
-    P(f'''A SQLite file consists of **pages**, here {PAGES} of {PSIZE:,} bytes. On each page the records stand from the back to the front, and at the beginning there is a list of where each one starts. If you delete a record, its entry disappears from the list, and its place is marked as free. The text itself is not touched, until something new needs the space. Whole pages that have become empty go on a list of free pages, here {FREE}.'''),
-    WIDGET('itpdb', project=PJ),
-    TABLE(['Try', 'What you see'], [
-        ['Search for `code`', 'The message is there, twice even: when the page became full, SQLite moved half of it to a new one and left the old copy behind.'],
-        ['The dashed page', 'It belongs to nobody. All of it is old advertising.'],
-        ['Page 1', 'The register of the tables. The commands that created them are stored as text.'],
-        ['Compare “records” and “texts in free space” of one page', 'The free space shows what was there before, sometimes only half of it, where something new has been written over it.'],
-    ]),
-    P('''In the terminal `strings messages.db | grep -i code` is enough for this find. But the lab shows more: **where** it stands. That is the difference between “somewhere in the file” and “in the free space of the page that belongs to the table `message`, between the messages of ''' + (f'{int(NEAR[0][0])} January' if NEAR[0] == NEAR[1] else f'{int(NEAR[0][0])} and {int(NEAR[1][0])} January') + '''”. The second one you can defend.'''),
-    CALLOUT('warn', 'What you may conclude and what not',
-            'You found a text. That it was a message, from Birgit and from that week, follows from its surroundings: the name stands directly in front of it, and the number is missing in the list. Say it like that. Fragments can also come from drafts, from another app that shares the file, or from an old copy. “In the free space there is …” is a finding. “She was told …” is a conclusion, and it needs its reasons.'),
-    P('''And the other way round, for yourself: if **you** delete something, it is not gone. `VACUUM` rewrites the whole database without the gaps, and `secure_delete` overwrites with zeros at once. Whoever builds an app for private messages should switch it on.'''),
-
     PROJECT('itp-phone-pr', 'What does this phone still remember?', 'intermediate', 120, ['SQLite', 'forensics', 'time formats', 'hex', 'privacy'],
             H3('1. Question and scope'), P('''Write down the two wishes and who gave them to you. Everything else is out of scope. Fingerprints of both files. Work on copies.'''),
             H3('2. The header'), P(f'''Look at the first 100 bytes. Find the page size (bytes 16 and 17), the number of pages (28 to 31), the number of free ones (36 to 39), and the byte that says that a log belongs to it (18 and 19: value 2). All numbers are big-endian.'''),
@@ -158,13 +160,14 @@ blocks = [
        else:
            raise AssertionError("that was a ZIP archive")
        ''',
-       why='Six numbers, and you know how large the file has to be, whether something was deleted, and whether a second file is missing.'),
+       why='Four values, and you know how large the file has to be, whether something was deleted, and whether a second file is missing.'),
 
     CHECK('itp-phone-check', 'Check your understanding',
           Q('You get only `messages.db` from a phone, without a file ending in `-wal`. What may be missing?', [('The newest entries', True), ('The oldest entries', False), ('Nothing', False)], 'The header even says that a log belongs to it.'),
           Q('A time in a database is 789241642. When was that?', [('In January 2026, if it is an Apple time', True), ('In January 1995, in any case', False)], 'Look for a second time whose date you know.'),
           Q('What happens to a deleted record in SQLite, if nothing else is set?', [('Its place is given back and the bytes stay until they are needed', True), ('It is overwritten with zeros', False)], '`secure_delete` would do the latter.'),
           Q('A jealous husband asks you to look at the phone of his wife “only for her safety”. What do you do?', [('Refuse', True), ('Look, but report only what is dangerous', False)], 'Consent comes from the owner of the data and from nobody else.')),
+
 
     H2('See it for real: your own Mac remembers', 'real'),
     P('''Your browser keeps its history in this format. Copy first, because the browser has it open. Safari’s file needs *Full Disk Access* for the terminal.'''),
@@ -174,15 +177,14 @@ blocks = [
     '''),
     P('''Apple seconds since 2001, with fractions. In Chrome the file is called `History`, and `last_visit_time` counts microseconds from 1601. Delete the folder afterwards.'''),
 
-    H2('Glossary and next steps', 'next'),
-    P('''The [description of the file format](https://www.sqlite.org/fileformat2.html) is one of the best specifications there are, and the lab above is written from it. For real cases there are free tools such as [iLEAPP and ALEAPP](https://github.com/abrignoni/iLEAPP), which know hundreds of app databases. Next: [P13: Why is this page so slow?](#itp-slow).'''),
-]
+    H2('Key terms and what comes next', 'next'),
+    P('''The [description of the file format](https://www.sqlite.org/fileformat2.html) is one of the best specifications there are, and the lab above is written from it. For real cases there are free tools such as [iLEAPP and ALEAPP](https://github.com/abrignoni/iLEAPP), which know hundreds of app databases. The phone remembered more than its owner thought. Next: [P13: Why is this page so slow?](#itp-slow) asks where time goes when a page feels slow.'''),]
 
 terms = [
-    ('write-ahead log (WAL)', 'a second file next to a SQLite database that holds the newest changes until they are merged'),
-    ('epoch', 'the moment from which a system counts time'),
+    ('write-ahead log (SQLite WAL file)', 'a second file next to a SQLite database that holds the newest changes until they are merged'),
+    ('epoch (time)', 'the moment from which a system counts time'),
     ('free page', 'a page of a database that no longer belongs to any table and still contains its old bytes'),
-    ('immutable', 'a promise to SQLite that a file will not change, so that it neither writes nor looks at the log'),
+    ('immutable (SQLite)', 'a promise to SQLite that a file will not change, so that it neither writes nor looks at the log'),
     ('scope of consent', 'what the owner of the data has allowed you to look at'),
 ]
 
@@ -193,4 +195,11 @@ CHAPTER = chapter('itp-phone', 'P12: What Does This Phone Still Remember?',
                    'Recognise time formats by the size of the number',
                    'Find deleted records in free space, and say exactly what the find proves',
                    'Keep to what the owner of the data has allowed'],
-                  blocks, terms, part='proj', file='43p-4-itp-12-phone.gm', section=SECTION)
+                  blocks, terms, part='proj', file='43p-4-itp-12-phone.gm', section=SECTION,
+                  needs=['db-engine', 'db-tx', 'formats'],
+                  summary=[
+                      'Do not open the original database. The write-ahead log holds the newest changes, and opening the file merges them.',
+                      'Times in a phone database come from several calendars. Recognise the size of the number before you convert it.',
+                      'A deleted SQLite record leaves its bytes until something else needs the space.',
+                      'Say what the find proves, and keep to what the owner of the data allowed.',
+                  ])

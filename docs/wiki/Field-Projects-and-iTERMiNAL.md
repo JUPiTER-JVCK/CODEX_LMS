@@ -1,6 +1,6 @@
 # Field Projects and iTERMiNAL
 
-Start with `#itp-intro` in the [curriculum map](Curriculum-and-Book-Map.md). There are thirteen of them. The chapters use [iTERMiNAL v7.3.3](https://github.com/JUPiTER-JVCK/iTERMiNAL/tree/v7.3.3), source commit `108f351`. Use the downloadable kits and compare the observations in the app with the chapter's conventional tools.
+The part Field Projects (iTERMiNAL) starts with Field Projects: How They Work (`#itp-intro`) in the [curriculum map](Curriculum-and-Book-Map.md). There are thirteen numbered projects, P01 to P13. The chapters use [iTERMiNAL v7.3.3](https://github.com/JUPiTER-JVCK/iTERMiNAL/tree/v7.3.3), source commit `108f351`. Use the downloadable kits and compare the observations in the app with the chapter's conventional tools.
 
 | Project | Route | Work product |
 | --- | --- | --- |
@@ -18,4 +18,4 @@ Start with `#itp-intro` in the [curriculum map](Curriculum-and-Book-Map.md). The
 | P12 | `#itp-phone` | Findings from a message database, with their limits |
 | P13 | `#itp-slow` | Six diagnoses with measurements |
 
-Web Studio (`#httpclient`) introduces Requests, Site Explorer, and Network. Start with the in-book fixtures. The [reference notes](../itp-facts.md) document how the version pin and feature descriptions were checked.
+Web Studio comes in two chapters: Requests (`#httpclient`), then Extract, Site Explorer and Host Lookup (`#httpclient-explore`). Start with the in-book fixtures. The [reference notes](../itp-facts.md) document how the version pin and feature descriptions were checked.

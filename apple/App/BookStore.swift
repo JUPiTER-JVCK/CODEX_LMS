@@ -20,6 +20,12 @@ final class BookStore {
     private(set) var pageReady = false
     private(set) var canGoBack = false
     private(set) var canGoForward = false
+    /// Parts that are open in the sidebar, saved between launches.
+    private(set) var openParts: Set<String> {
+        didSet { UserDefaults.standard.set(openParts.sorted(), forKey: Self.openPartsKey) }
+    }
+    /// The chapter last picked from its second entry in the sidebar, which then stays highlighted.
+    private var listedPage: String? = nil
 
     /// Page zoom for the book (1 = 100%), saved between launches.
     var textZoom: Double {
@@ -30,6 +36,7 @@ final class BookStore {
     }
     static let zoomRange = 0.7...2.0
     private static let zoomKey = "textZoom"
+    private static let openPartsKey = "openParts"
 
     @ObservationIgnored private var rawState: String
     @ObservationIgnored private let stateURL: URL
@@ -49,11 +56,14 @@ final class BookStore {
         let data = (try? Data(contentsOf: stateURL)) ?? Data("{}".utf8)
         // Work with locals: @Observable properties can't be read until every one is set.
         let saved = BookState.decode(data)
-        let page = saved.last.isEmpty ? (toc.chapters.first?.id ?? "welcome") : saved.last
+        let page = saved.last.isEmpty ? (toc.chapters.first?.id ?? "welcome") : toc.resolve(saved.last)
         rawState = String(decoding: data, as: UTF8.self)
         state = saved
         currentPage = page
         currentTitle = toc.title(of: page) ?? "CODEX_LMS"
+        var parts = Set(UserDefaults.standard.stringArray(forKey: Self.openPartsKey) ?? [])
+        if let home = toc.homePart(of: page) { parts.insert(home) }
+        openParts = parts
         let zoom = UserDefaults.standard.double(forKey: Self.zoomKey)
         textZoom = Self.zoomRange.contains(zoom) ? zoom : 1
         web.webView.pageZoom = textZoom
@@ -78,9 +88,12 @@ final class BookStore {
     // MARK: navigation
 
     /// Shows a chapter, special page or `chapter/anchor`.
-    func open(_ route: String) {
+    func open(_ asked: String) {
+        let route = toc.resolve(asked)
         let id = String(route.split(separator: "/", maxSplits: 1).first ?? "")
         guard !id.isEmpty else { return }
+        listedPage = nil
+        openHomePart(of: id)
         let section = route.count > id.count ? String(route.dropFirst(id.count + 1)) : ""
         if id == currentPage && section.isEmpty && currentSection.isEmpty { return }
         currentPage = id
@@ -88,17 +101,40 @@ final class BookStore {
         web.navigate(to: route)
     }
 
+    /// A sidebar selection: a route, or the tag of a chapter's second entry.
+    func select(_ row: String) {
+        guard let id = SidebarRow.listedChapter(tag: row) else { return open(row) }
+        open(id)
+        listedPage = id
+    }
+
+    func setPart(_ id: String, open: Bool) {
+        if open { openParts.insert(id) } else { openParts.remove(id) }
+    }
+
+    private func openHomePart(of page: String) {
+        if let home = toc.homePart(of: page) { openParts.insert(home) }
+    }
+
     var currentChapter: Chapter? { toc.chapter(id: currentPage) }
 
     /// Sidebar row to highlight: the section when it is one of the chapter's headings
-    /// (not a command card or exercise anchor), otherwise the chapter.
+    /// (not a command card or exercise anchor), otherwise the chapter. The chapter's home row,
+    /// unless it was picked from its second entry.
     var selectedRow: String {
         guard !currentSection.isEmpty,
-              currentChapter?.sections.contains(where: { $0.id == currentSection }) == true else { return currentPage }
+              currentChapter?.sections.contains(where: { $0.id == currentSection }) == true else {
+            return listedPage == currentPage ? SidebarRow.listingTag(currentPage) : currentPage
+        }
         return "\(currentPage)/\(currentSection)"
     }
 
     private func didRoute(id: String, section: String, title: String) {
+        // A link, "Next" or Back led to another page. The same page is the echo of `open`.
+        if id != currentPage {
+            listedPage = nil
+            openHomePart(of: id)
+        }
         currentPage = id
         currentSection = section
         currentTitle = toc.title(of: id) ?? Inline.plain(title)

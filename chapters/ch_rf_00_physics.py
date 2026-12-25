@@ -1,12 +1,13 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 1 of 10. The physics that the other nine rely on. Lab: rflink (src/ws-9-rf-b.js).
+# The physics that the other chapters of Wireless and Radio rely on, and the evidence labels they use. Lab: rflink (src/ws-9-rf-b.js).
 
 blocks = [
-    P('''A phone shows full bars and the page will not load. A sensor works on the desk and dies in the garden. A sniffer hears a device in the next room and misses the one beside it. None of these is a protocol problem, and no packet capture will explain them. The explanation is in the layer below the first header: how a radio wave gets from one antenna to another, and what is left of it when it arrives.
-    The [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee and Thread](#lowpower) and [LoRa](#lora) chapters started at the frame. This one starts underneath and stops where they begin. You need arithmetic with logarithms, which the chapter teaches, and nothing else. The nine chapters after it put the same ideas to work with three instruments: a Wi-Fi adapter, a software-defined radio (SDR) and a small Bluetooth and 802.15.4 dongle.'''),
+    P('''[Defending Your Mac and Servers](#defend) ended with what goes in and out through a socket. Radio goes through the wall. A phone shows full bars and the page will not load. A sensor works on the desk and dies in the garden. A sniffer hears a device in the next room and misses the one beside it. None of these is a protocol problem, and no packet capture will explain them. The explanation is in the layer below the first header: how a radio wave gets from one antenna to another, and what is left of it when it arrives.
+    The [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee and Thread](#lowpower) and [LoRa](#lora) chapters, later in this part, start at the frame. This one starts underneath and stops where they begin. You need arithmetic with logarithms, which the chapter teaches, and nothing else. The chapters after this one put the same ideas to work, some with those protocols and some with three instruments: a Wi-Fi adapter, a software-defined radio (SDR) and a small Bluetooth and 802.15.4 dongle.'''),
     permission('This chapter only calculates. When you do experiment, a receiver is almost always harmless and a transmitter is always regulated.'),
     no_hardware('Every example is a calculation that you can run and change.'),
+    P('''Claims about hardware carry a label in this part of the book. **[DS]** comes from a datasheet or official technical documentation. **[VM]** is vendor marketing. **[CR]** was reported by users, distributors or developers on public lists. **[LD]** depends on your lab: the kernel, firmware, country or room. This chapter needs only the first. The others come up with the instruments. The sources were read in December 2026.'''),
 
     H2('Waves, frequency and size', 'waves'),
     P('''A transmitter pushes electrons up and down an antenna. That makes an electric and a magnetic field which leave the antenna and travel outward at the speed of light. Another antenna in their path has *its* electrons pushed up and down, a tiny amount. That is the whole link. Everything else in this part of the book is about doing it on purpose and reading the result.
@@ -32,9 +33,9 @@ blocks = [
     '''),
     P('''Look at the quarter wavelengths. The stubby antenna on a Wi-Fi adapter is a few centimetres long because 2.4 and 5 GHz need only that. The wire in a 433 MHz sensor is about 17 cm, often coiled up to fit. If you put a Wi-Fi antenna on an SDR and tune to 433 MHz, it will still hear something, but badly, because it is far too short for the wave.'''),
     TABLE(['Name', 'Range', 'What this part of the book finds there'], [
-        ['HF', '3 to 30 MHz', 'shortwave broadcasts and amateur radio; the RTL-SDR reaches it by [direct sampling](#sdr-basics/direct)'],
+        ['HF', '3 to 30 MHz', 'shortwave broadcasts and amateur radio; the RTL-SDR reaches it by [direct sampling](#sdr-basics/direct), later in this part'],
         ['VHF', '30 to 300 MHz', 'FM broadcast (88 to 108 MHz), air traffic voice (118 to 137 MHz)'],
-        ['UHF', '300 MHz to 3 GHz', '433, 868 and 915 MHz sensors, ADS-B at 1090 MHz, and the whole 2.4 GHz band'],
+        ['UHF', '300 MHz to 3 GHz', '433, 868 and 915 MHz sensors, ADS-B (aircraft identity and position) at 1090 MHz, and the whole 2.4 GHz band'],
         ['SHF', '3 to 30 GHz', 'Wi-Fi at 5 and 6 GHz; beyond the RTL-SDR, which stops at 1766 MHz [DS]'],
     ], 'Band names, from the International Telecommunication Union'),
     CALLOUT('why', 'No single instrument covers all of it', 'The RTL-SDR stops well below 2.4 GHz, so it cannot see Wi-Fi, Bluetooth or Zigbee at all. The Wi-Fi adapter sees 2.4 GHz but only frames that are Wi-Fi. The nRF52840 dongle sees 2.4 GHz but only Bluetooth LE, 802.15.4 and a few relatives. This part needs three instruments because they overlap so little.'),
@@ -68,7 +69,7 @@ blocks = [
     P('''The last three lines use two readings from a capture you will open in [Capture, Monitor Mode and Injection](#rfdev-wifimon): your own access point at −41 dBm and a neighbour’s at −78 dBm. Thirty-seven decibels does not sound like much. It is a factor of five thousand.'''),
     CALLOUT('gotcha', 'dB and dBm are different things', '“The signal is 20 dB” means nothing: 20 dB more than what? “The signal is −60 dBm” is a power. You may add dB to dBm (a power, changed by a ratio) and get dBm. You may subtract dBm from dBm and get dB. You may never add two dBm values: `20 dBm + 20 dBm` is not 40 dBm. Two equal transmitters give 23 dBm, twice the power.'),
     TABLE(['Unit', 'Relative to', 'Where you meet it'], [
-        ['dBm', '1 milliwatt', 'transmit power, receive level, Radiotap’s antenna signal'],
+        ['dBm', '1 milliwatt', 'transmit power, receive level, the antenna signal in Radiotap, the capture header a Wi-Fi radio adds'],
         ['dBi', 'an imaginary antenna that radiates equally in all directions', 'antenna gain'],
         ['dBFS', 'the largest number a digital converter can write', 'SDR spectrum displays; always 0 or less'],
         ['dB', 'nothing: a plain ratio', 'loss, gain, signal-to-noise ratio'],
@@ -117,7 +118,8 @@ blocks = [
                           ────────
       ⟪g:margin⟫                +26 dB       comfortable
     '''),
-    P('''**Free space path loss** is the largest entry. The wave spreads over an ever larger sphere, and the antenna catches a fixed area of it. In decibels, with distance in metres and frequency in megahertz:'''),
+    P('''**EIRP** is the effective isotropic radiated power: transmit power plus antenna gain, in the direction the antenna favours. Radio rules usually limit this figure.
+    **Free space path loss** is the largest entry. The wave spreads over an ever larger sphere, and the antenna catches a fixed area of it. In decibels, with distance in metres and frequency in megahertz:'''),
     TEXT('''
     loss (dB) = 20 × log10(distance in m) + 20 × log10(frequency in MHz) − 27.55
     '''),
@@ -146,7 +148,7 @@ blocks = [
         ['A person in the way', '3 to 6 dB', 'more'],
     ], 'Ballpark figures only. Published measurements vary widely with thickness and moisture, so measure your own wall before you rely on one.'),
 
-    H2('Noise decides what is weak', 'noise'),
+    H2('Noise and sensitivity: what is weak?', 'noise'),
     P('''Why can a receiver not just amplify a weak signal until it is strong? Because it amplifies the noise with it. Every warm object, the antenna and the receiver’s own first transistor included, produces radio noise. At room temperature the amount is known exactly: **−174 dBm in every hertz of bandwidth**. A receiver that listens to a wider band collects more of it:'''),
     TEXT('''
     noise floor (dBm) = −174 + 10 × log10(bandwidth in Hz) + noise figure of the receiver (dB)
@@ -166,7 +168,7 @@ blocks = [
         n = noise_floor(hz)
         print(f"{name:24} {n:6.0f} {snr:+6} dB {n + snr:8.0f} dBm")
     '''),
-    P('''The figures for “needs” are typical textbook values, not promises, but the pattern is real, and it is the most useful table in this chapter. LoRa can work *below* the noise, because it spreads each symbol over a long time. The fastest Wi-Fi rate needs a signal several thousand times stronger than the noise, over a band 640 times wider than LoRa’s. **You can buy range with speed, and nothing else in radio is as cheap.** Nordic’s own figures for the nRF52840 show the same trade on a single chip: −95 dBm for Bluetooth LE at 1 Mb/s and −103 dBm at 125 kb/s [DS].'''),
+    P('''The figures for “needs” are typical textbook values, not promises, but the pattern is real, and it is the most useful table in this chapter. LoRa can work *below* the noise, because it spreads each **symbol**, one burst of the wave that carries one or more bits, over a long time. The fastest Wi-Fi rate needs a signal several thousand times stronger than the noise, over a band 640 times wider than LoRa’s. **You can buy range with speed, and nothing else in radio is as cheap.** Nordic’s own figures for the nRF52840 show the same trade on a single chip: −95 dBm for Bluetooth LE at 1 Mb/s and −103 dBm at 125 kb/s [DS].'''),
     H3('A hard limit', 'shannon'),
     P('''How fast could a perfect system go? Claude Shannon answered that in 1948. The capacity depends only on bandwidth and SNR:'''),
     RUN('''
@@ -179,9 +181,9 @@ blocks = [
         for snr in (0, 10, 20, 30, 40):
             print(f"{mhz} MHz at {snr:2} dB SNR: {capacity_mbps(mhz, snr):7.1f} Mb/s for each stream")
     '''),
-    P('''Four times the bandwidth gives four times the capacity at the *same* SNR, but it also collects four times the noise, 6 dB, so at the edge of coverage a wide channel can be slower than a narrow one. That is why access points fall back to 20 MHz, and why “80 MHz” on the box is not automatically better.'''),
+    P('''Four times the bandwidth collects four times the noise, so the SNR falls by 6 dB; Shannon’s capacity does not fall, but a real wide channel can still fail at the edge because its slowest rate needs a minimum SNR. That is why access points fall back to 20 MHz, and why “80 MHz” on the box is not automatically better.'''),
 
-    H2('Too strong is also a problem', 'overload'),
+    H2('Overload and dynamic range: too strong is also a problem', 'overload'),
     P('''Weak signals are half the story. A receiver also has a largest signal it can handle. Above it, the amplifiers bend the waveform, and a bent waveform contains frequencies that were never transmitted. The spectrum fills with copies and mixtures of the real signals, called **intermodulation**. Everything looks alive, and most of it is false.
     The gap between the weakest and the strongest signal that a receiver can handle *at the same time* is its **dynamic range**. For a digital receiver the number of bits sets an upper limit of about 6 dB per bit. The RTL-SDR’s 8 bits give about 50 dB before processing. If an FM station arrives 60 dB stronger than your sensor and both are inside the band, there is no gain setting that shows both properly. You need a filter in front of the receiver, or another place to stand.'''),
     ASCII('''
@@ -197,9 +199,10 @@ blocks = [
     '''),
     P('''More gain moves the whole usable window down, towards weak signals, and the overload line comes down with it. Less gain moves it up. A reliable test for overload: **lower the gain by 10 dB**. A real signal drops by about 10 dB. A false one, made by overload, drops much faster or vanishes. You will use this in [SDR Fundamentals](#sdr-basics/gain).'''),
 
-    H2('Rooms full of copies', 'multipath'),
+    H2('Multipath and fading: rooms full of copies', 'multipath'),
     P('''Indoors a wave arrives by many paths: straight, off the wall, off the filing cabinet, off the floor. Each copy has travelled a different distance, so it is at a different point in its cycle. Where copies agree, they add. Where they are half a wavelength apart, they cancel. This is **multipath**, and the cancelling spots are **fades**.
     Half a wavelength at 2.4 GHz is 6 cm. That is why moving a receiver by the width of a hand can change a reading by 20 dB, and why a single signal reading from one spot is a poor measurement.'''),
+    P('''The program below uses Python’s `cmath` module. Each copy of the wave is a **complex number**, a pair that holds both the strength of the wave and its place in the cycle, so that two copies can add or cancel. Python writes the imaginary part with `j`.'''),
     RUN('''
     import cmath
 
@@ -213,10 +216,10 @@ blocks = [
         db = level(cm)
         print(f"{cm} cm {db:+6.1f} dB", "#" * max(0, round((db + 16) * 1.5)))
     '''),
-    P('''One direct wave and one reflection from a wall, and the level swings by more than 15 dB within a few centimetres. Nothing moved except the receiver. Radio designers fight this in three ways, and you will see all three in the coming chapters: **several antennas** (one is usually out of the fade), **many narrow carriers** instead of one wide one (OFDM, used by Wi-Fi) and **frequency hopping** (Bluetooth, because a fade at one frequency is usually not a fade at another).'''),
+    P('''One direct wave and one reflection from a wall, and the level swings by more than 15 dB within a few centimetres. Nothing moved except the receiver. Radio designers fight this in three ways, and you will see all three in the coming chapters: **several antennas** (one is usually out of the fade), **many narrow carriers** instead of one wide one (**OFDM**, orthogonal frequency-division multiplexing, used by Wi-Fi) and **frequency hopping** (Bluetooth, because a fade at one frequency is usually not a fade at another).'''),
     CALLOUT('try', 'Measure it without any special equipment', 'Most systems will show the signal level of your own Wi-Fi connection. On macOS hold Option and click the Wi-Fi icon; on Linux run `iw dev wlan0 link`. Write down ten readings while you slide the laptop slowly along one metre of table. Report the median and the spread. After that you will not trust a single number again.'),
 
-    H2('Putting bits on a wave', 'modulation'),
+    H2('Modulation: putting bits on a wave', 'modulation'),
     P('''An unchanging wave carries no information except “I am here”. To send bits you must change something: the wave’s strength (**amplitude**), its **frequency** or its position in the cycle (**phase**). Each choice has a name, and each name appears in a chapter to come:'''),
     ASCII('''
       bits            1       0       1       1       0
@@ -226,13 +229,13 @@ blocks = [
       ⟪b:PSK⟫         ∿∿∿∿∿∿∿∿∽∽∽∽∽∽∽∽∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∽∽∽∽∽∽∽∽     flipped upside down for 0
     '''),
     TABLE(['Modulation', 'What changes', 'Used by', 'Chapter'], [
-        ['OOK, on-off keying', 'amplitude: on or off', 'doorbells, many 433 MHz sensors', '[Signals and Line Codes](#sdr-signals)'],
-        ['PPM, pulse position', 'when a short pulse occurs', 'ADS-B aircraft broadcasts', '[RF Decoding](#sdr-decode/adsb)'],
-        ['FM', 'frequency, continuously', 'broadcast radio', '[RF Decoding](#sdr-decode/fm)'],
-        ['FSK, GFSK', 'frequency, in steps; G means smoothed', 'Bluetooth LE, many sensors', '[BLE and 802.15.4, Layer by Layer](#rfdev-layers/ble-phy)'],
-        ['O-QPSK with spreading', 'phase, and 32 chips for each 4 bits', 'Zigbee, Thread', '[BLE and 802.15.4, Layer by Layer](#rfdev-layers/wpan-phy)'],
-        ['CSS, chirp spread spectrum', 'a sweep that starts at different points', 'LoRa', '[LoRa and LoRaWAN](#lora)'],
-        ['QAM on OFDM carriers', 'amplitude and phase together, on many carriers at once', 'Wi-Fi', '[Know Your Wi-Fi Adapter](#rfdev-alfa/phy)'],
+        ['OOK, on-off keying', 'amplitude: on or off', 'doorbells, many 433 MHz sensors', '[Signals and Line Codes](#sdr-signals), later'],
+        ['PPM, pulse position', 'when a short pulse occurs', 'ADS-B aircraft broadcasts', '[RF Decoding](#sdr-decode/adsb), later'],
+        ['FM', 'frequency, continuously', 'broadcast radio', '[RF Decoding](#sdr-decode/fm), later'],
+        ['FSK, GFSK', 'frequency, in steps; G means smoothed', 'Bluetooth LE, many sensors', '[Bluetooth and Bluetooth Low Energy](#ble/ble-phy), later'],
+        ['O-QPSK with spreading', 'phase, and 32 chips for each 4 bits', 'Zigbee, Thread', '[Zigbee, Thread and Matter](#lowpower/wpan-phy), later'],
+        ['CSS, chirp spread spectrum', 'a sweep that starts at different points', 'LoRa', '[LoRa and LoRaWAN](#lora), later'],
+        ['QAM on OFDM carriers', 'amplitude and phase together, on many carriers at once', 'Wi-Fi', '[Know Your Wi-Fi Adapter](#rfdev-alfa/phy), later'],
     ], 'How each system in this book puts bits on the air'),
     P('''Amplitude and phase together can be drawn as a point on a flat map, with the centre meaning “no signal”. The set of allowed points is a **constellation**. Two points carry one bit. Sixteen points carry four bits. Wi-Fi 6 goes up to 1024 points, ten bits in one symbol. The closer the points, the less noise it takes to confuse one with its neighbour, and that is where the SNR requirements in the table above come from:'''),
     ASCII('''
@@ -249,14 +252,14 @@ blocks = [
     '''),
     P('''The position on that map is a pair of numbers, across and up. SDR people call them **I and Q**, and [SDR Fundamentals](#sdr-basics/iq) starts there.'''),
 
-    H2('Sharing the air', 'sharing'),
+    H2('Channel access: sharing the air', 'sharing'),
     P('''A cable belongs to its two ends. The air belongs to everybody, so each system needs a rule for whose turn it is. There are only a few ideas, and knowing which one a system uses tells you what its captures will look like:'''),
     TABLE(['Rule', 'How it works', 'Used by', 'What you see in a capture'], [
-        ['Listen before talking (CSMA/CA)', 'wait for silence, then a random extra delay', 'Wi-Fi, Zigbee, Thread', 'irregular gaps, retries, acknowledgements'],
+        ['Listen before talking (CSMA/CA, carrier-sense multiple access with collision avoidance)', 'wait for silence, then a random extra delay', 'Wi-Fi, Zigbee, Thread', 'irregular gaps, retries, acknowledgements'],
         ['A timetable', 'fixed moments agreed at the start', 'Bluetooth LE connections', 'packets at exact intervals'],
         ['Hopping', 'change channel all the time, so that a collision is not repeated', 'Bluetooth', 'one packet here, the next somewhere else'],
         ['Speak rarely', 'just send, and keep messages short and few', 'LoRaWAN, simple sensors', 'the same message sent several times'],
-        ['Send and hope', 'random timing', 'ADS-B', 'overlapping frames that fail their CRC'],
+        ['Send and hope', 'random timing', 'ADS-B', 'overlapping frames that fail their CRC, the cyclic redundancy check from [Codes](#codes/checks)'],
     ], 'Whose turn is it?'),
     H3('The hidden station', 'hidden'),
     P('''Listening first only works if you can hear the others. Put an access point in the middle, a laptop at each end of the building, and the laptops may not hear each other at all. Both find the air quiet, both send, and the frames collide at the access point. This is the **hidden node** problem. It matters to you for a second reason: *your sniffer is one more position in the building*. It can hear a laptop that the access point misses, and miss a laptop that the access point hears. A capture is the view from one chair.'''),
@@ -289,7 +292,7 @@ blocks = [
     '''),
 
     H2('From physics to layers', 'layers'),
-    P('''You know the [layer model](#networks). Radio adds detail below its lowest line, and this is where the instruments of this part sit. Read each column as “who does this job on that device”:'''),
+    P('''You know the [layer model](#networks). Radio adds detail below its lowest line, and this is where the instruments of this part sit. **PHY** is the physical layer: the job that turns numbers into bits. Read each column as “who does this job on that device”:'''),
     TABLE(['Job', 'Alfa Wi-Fi adapter', 'RTL-SDR V3', 'nRF52840 dongle'], [
         ['Catch the wave', 'two antennas', 'one antenna', 'a printed antenna'],
         ['Shift and amplify', 'inside the chip', 'R860 tuner', 'inside the chip'],
@@ -310,7 +313,7 @@ blocks = [
         ['Fine on the desk, dead in the next room', 'margin too small', 'work out the budget; move closer; slow the link down'],
         ['2.4 GHz gets worse when a USB 3 disk is plugged in', 'USB 3 signalling makes noise around 2.4 GHz', 'use a USB extension cable to move the radio away'],
     ], 'Symptoms that no protocol analyser will explain'),
-    P('''The last row surprises people, and you will meet it in the next chapter, because the Alfa adapter is itself a USB 3 device with a 2.4 GHz radio.'''),
+    P('''The last row surprises people, and you will meet it later in [Know Your Wi-Fi Adapter](#rfdev-alfa/port), because the Alfa adapter is itself a USB 3 device with a 2.4 GHz radio.'''),
 
     H2('Practice', 'practice'),
     EX('rf-physics-ex-budget', 'Add up a link', 'py',
@@ -383,16 +386,24 @@ So look for something the budget left out: the sensor’s antenna is probably fa
           Q('You lower the gain by 10 dB and a mystery signal drops by 30 dB. What was it?', [('A weak but real station', False), ('Probably a product of overload in the receiver', True), ('An encrypted signal', False)], 'A real signal follows the gain. Intermodulation falls faster.'),
           Q('Your sniffer hears laptop A and never laptop B. What does that show about B?', [('It is switched off', False), ('Only that the sniffer did not hear it from there', True), ('It uses another password', False)], 'A capture is the view from one position.')),
 
-    H2('Glossary and next steps'),
-    P('''You can now estimate whether a signal *should* be there, which turns “I hear nothing” from a mystery into a question with a number in it. The first instrument is next: [Know Your Wi-Fi Adapter](#rfdev-alfa).'''),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P('''You can now estimate whether a signal *should* be there, which turns “I hear nothing” from a mystery into a question with a number in it. To answer it you need an instrument that shows the wave itself. Next: [SDR Fundamentals: RTL-SDR V3 and IQ Samples](#sdr-basics) turns a cheap television receiver into one.'''),
 ]
 
 CHAPTER = chapter('rf-physics', 'Radio from the Ground Up: Waves, Decibels and Link Budgets',
                   'Work out whether a signal should be there: wavelength, dBm, antennas, path loss, noise, interference and the ways bits ride on a wave',
-                  'ipsec', 90,
+                  'defend', 95,
                   ['Convert between frequency, wavelength, milliwatts and dBm', 'Build a link budget and find the margin', 'Explain why speed, range and bandwidth trade against each other', 'Tell weakness, interference, overload and multipath apart', 'Name the modulation and sharing rule behind each wireless system in this book'],
                   blocks, [('wavelength', 'the distance a wave travels in one cycle; about 300 divided by the frequency in MHz, in metres'), ('decibel (dB)', 'a ratio on a logarithmic scale: +10 dB is ten times the power, +3 dB twice'), ('dBm', 'power compared with one milliwatt'), ('dBi', 'antenna gain compared with an antenna that radiates equally in every direction'),
-                           ('EIRP', 'effective radiated power in the antenna’s best direction: transmit power plus gain'), ('path loss', 'how much weaker a signal is after crossing a distance'), ('noise floor', 'the noise power in the receiver’s bandwidth, below which most signals cannot be decoded'), ('SNR', 'signal-to-noise ratio: how far a signal stands above the noise, in dB'),
+                           ('EIRP', 'effective radiated power in the antenna’s best direction: transmit power plus gain'), ('path loss', 'how much weaker a signal is after crossing a distance'), ('noise floor', 'the noise power in the receiver’s bandwidth, below which most signals cannot be decoded'), 
                            ('sensitivity', 'the weakest signal a receiver can decode at a given data rate'), ('dynamic range', 'the gap between the weakest and strongest signals a receiver can handle at once'), ('intermodulation', 'false signals created when strong ones overload a receiver'), ('multipath', 'copies of a signal arriving by different routes, adding or cancelling'),
                            ('polarisation', 'the direction of the wave’s electric field, set by how the antenna is held'), ('constellation', 'the set of amplitude and phase points a modulation may use'), ('hidden node', 'a station that others cannot hear, so listening before talking fails')],
-                  part='rf', file='920-rf-physics.gm', level='core')
+                  part='rf', file='920-rf-physics.gm', level='core',
+                  needs=['networks', 'py-basics', 'py-modules'],
+                  summary=[
+                      'A radio link is a wave that leaves one antenna and arrives, weaker, at another. Frequency and wavelength are two views of one thing, and wavelength sets the size of an efficient antenna.',
+                      'A decibel is a ratio on a logarithmic scale. dBm is a power compared with one milliwatt. A whole link can be worked out by adding and subtracting.',
+                      'A link budget starts with the transmitted power, adds the gains, subtracts the losses, and asks whether enough is left for the receiver. Free space path loss is the largest entry: double the distance and you lose 6 dB.',
+                      'Noise decides what is weak. The gap between the signal and the noise floor is the signal-to-noise ratio. Too strong a signal overloads the receiver and fills the spectrum with false copies.',
+                      'Indoors a wave arrives by many paths. Copies add or cancel, so a single reading from one spot is a poor measurement. Bits ride on a wave by changing its amplitude, frequency or phase, and systems share the air by a few simple rules.',
+                  ])

@@ -91,7 +91,7 @@ def main():
 
     pin_paths = [ROOT / path for path in (
         "README.md", "docs/wiki/Field-Projects-and-iTERMiNAL.md", "chapters/itp.py",
-        "docs/itp-facts.md", "chapters/ch_http_client.py", "src/ws-9-httpclient-engine.js",
+        "docs/itp-facts.md", "chapters/ch_http_client.py", "chapters/ch_http_explore.py", "src/ws-9-httpclient-engine.js",
         "src/ws-9-itp-engine.js", "tools/make_itp_samples.py")]
     for path in pin_paths:
         text = path.read_text(encoding="utf-8")

@@ -10,6 +10,9 @@ usage: python3 tools/lint_ascii.py [--quiet]      exits 1 when anything is flagg
 import glob, json, os, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from build import load_base  # noqa: E402
+
 UP = set('│┃║┘└┤├┴┼╯╰╝╚╣╠╩╬┛┗┫┣┻╋')
 DOWN = set('│┃║┐┌┤├┬┼╮╭╗╔╣╠╦╬┓┏┫┣┳╋')
 MARK = re.compile(r'⟪[rgybcmwd]:([^⟫]*)⟫')
@@ -48,8 +51,7 @@ def check(code):
 
 
 def load():
-    book = json.load(open(os.path.join(ROOT, 'data/book.json'), encoding='utf-8'))
-    chs = list(book['chapters'])
+    chs = load_base()['chapters']
     for p in sorted(glob.glob(os.path.join(ROOT, 'data/new/*.json'))):
         chs.append(json.load(open(p, encoding='utf-8')))
     return chs

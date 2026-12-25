@@ -1,0 +1,57 @@
+[
+ {
+  "t": "h",
+  "level": 2,
+  "text": "Scanning: rules first",
+  "id": "ethics",
+  "line": 363
+ },
+ {
+  "t": "p",
+  "text": "A **port scan** sends probes to many ports and records how each one answers. Administrators scan to inventory services and find mistakes. Attackers scan to find a way in. The packets are identical, so the only difference is **permission**.",
+  "line": 365
+ },
+ {
+  "t": "ul",
+  "items": [
+   {
+    "text": "**Authorization.** \"It was open\" and \"I was curious\" are not permission. Laws such as the US Computer Fraud and Abuse Act and the UK Computer Misuse Act turn on authorization and intent, and you can still receive a complaint or lose your internet service even when no law is broken.",
+    "children": []
+   },
+   {
+    "text": "**Your home network is yours; the one you borrow is not.** Do not scan from work, school, a hotel, a library or café Wi-Fi, a shared flat's network that you do not administer, or a VPN exit that belongs to someone else.",
+    "children": []
+   },
+   {
+    "text": "**Test targets.** `scanme.nmap.org` is run by the Nmap project and welcomes light scans, with a request to keep to a few per day and never to run attacks or brute-force tools against it. If it stops resolving, someone abused it.",
+    "children": []
+   },
+   {
+    "text": "**Be gentle with fragile devices.** Old printers, IoT cameras and cheap switches sometimes crash under a scan. Start with default timing, a few ports and no scripts, and scan a printer last.",
+    "children": []
+   },
+   {
+    "text": "**You leave a footprint.** A scan is visible. A router's log shows a burst of connection attempts from your IP to many ports in sequence, an IDS flags it, and your own firewall may record it. Scanning your own gear is a good way to see what that footprint looks like (see [Seeing a scan from the other side](#nmap/defender)).",
+    "children": []
+   },
+   {
+    "text": "**Write down why.** A habit from professional work: note the scope (which addresses), the time and the purpose before you scan.",
+    "children": []
+   }
+  ],
+  "line": 367
+ },
+ {
+  "t": "callout",
+  "kind": "tip",
+  "title": "The permission test",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "Before every scan, ask: \"If the owner of this address asked what I was doing, could I say that I own it or that they asked me to?\" If the answer is not an immediate yes, do not send the packets.",
+    "line": 1
+   }
+  ],
+  "line": 374
+ }
+]

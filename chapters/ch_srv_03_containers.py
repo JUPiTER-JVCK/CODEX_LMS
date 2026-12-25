@@ -10,9 +10,9 @@ def _file(name):
 
 
 blocks = [
-    P('A container feels like a small computer. It has its own files, its own name, its own process number 1, its own network. It is none of that. It is an ordinary process on your server which the kernel tells a few well-chosen lies. In this chapter you first build a container without Docker, from three commands. Then you look at what images, limits and networks really are, and finally you let a hundred of them run on several machines without having to look after each one.'),
-    P('It continues [Cloud Computing](#cloud), where you started your first container, and uses the parts from [Inside the Operating System](#os-internals).'),
-    H2('A container by hand', 'byhand'),
+    P('[Server Basics](#servers) left you with one service on one server. A container feels like a small computer. It has its own files, its own name, its own process number 1, its own network. It is none of that. It is an ordinary process on your server which the kernel tells a few well-chosen lies. In this chapter you first build a container without Docker, from three commands. Then Docker builds an image from a program of yours and runs it as a container. After that you look at what images, limits and networks really are, and finally you let a hundred of them run on several machines without having to look after each one.'),
+    P('It uses the parts from [Inside the Operating System](#os-internals). [Cloud Computing](#cloud), the next chapter, runs containers on machines you rent.'),
+    H2('Namespaces: a container by hand', 'byhand'),
     P('Linux can give a process a private view of certain things. Each such view is called a **namespace**: one for process numbers, one for the host name, one for mounted files, one for the network, and a few more. On any Linux machine this is enough:'),
     TERM('''
     $ sudo unshare --fork --pid --mount-proc --uts --mount sh -c 'hostname box; hostname; ps aux'
@@ -23,7 +23,66 @@ blocks = [
     '''),
     P('The shell is process 1 and sees only itself. The host has not been renamed. Outside, the same shell is an ordinary process with a five-digit number. Add another root directory and a limit on memory, and you have what Docker does, minus the comfort.'),
     LAB('container', 'Switch the namespaces off one by one and see what becomes visible. Then set the memory limit too low.'),
-    P('On a Mac there is no Linux kernel. Docker Desktop, OrbStack, Colima and Apple’s own `container` therefore start a small Linux virtual machine in the background, and your containers live in there. That is why a “container” on a Mac has a memory setting for the whole machine and why access to your Mac’s files is slower than on Linux.'),
+    P('On a Mac there is no Linux kernel. Docker Desktop, OrbStack and Colima start one Linux VM for all containers, so their memory setting is for that whole machine; Apple’s `container` starts a lightweight VM for each container, with its own memory limit. Access to your Mac’s files is slower than on Linux.'),
+    H2('Docker: your first container', 'containers'),
+    P('''The commands in this section need Docker. On a Mac this book names three ways to get the `docker` command: Docker Desktop,
+    OrbStack and Colima. Colima installs with Homebrew: `brew install colima docker`, then `colima start`. Docker Desktop and
+    OrbStack also provide the `docker` command and a Linux virtual machine for the containers. Check the licence terms of Docker
+    Desktop before you use it for work.'''),
+    P('''A container image is a stack of read-only filesystem layers plus metadata (which command to run, which port it listens on). A
+    container is a running process from that image, isolated with namespaces, as above, and limited with **cgroups**, the kernel's limits on what a group of processes may use ([cgroups: limits on processor and memory](#containers/limits)).
+    It is not a VM: it shares the host's kernel, starts in milliseconds and adds almost no overhead. Here is a `Dockerfile` for the API from [Server Basics](#servers):'''),
+    FILE('Dockerfile', '''
+    # Small official Python base image
+    FROM python:3.13-slim
+
+    # Don't run as root inside the container
+    RUN useradd --create-home app
+    WORKDIR /app
+    COPY api_server.py .
+    USER app
+
+    # The server must listen on all interfaces inside the container,
+    # so change its bind address from 127.0.0.1 to 0.0.0.0 (or read it from an env var).
+    ENV HOST=0.0.0.0 PORT=8080
+    EXPOSE 8080
+    HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)" || exit 1
+    CMD ["python", "api_server.py"]
+    '''),
+    SH('''
+    docker build -t labapi:1.0 .
+    docker run -d --name labapi -p 127.0.0.1:8080:8080 labapi:1.0
+    docker ps
+    curl -s http://127.0.0.1:8080/health
+    docker logs -f labapi
+    docker stop labapi && docker rm labapi
+    '''),
+    P('`docker stop labapi` takes about 10 seconds. `api_server.py` does not handle the stop signal yet, so Docker waits and then ends the process.'),
+    ANAT('Publishing a container port', [
+        ('docker run', 'create and start a container'),
+        ('-d', 'detached: run in the background and print the container ID'),
+        ('--name labapi', 'a name to use instead of the ID in later commands'),
+        ('-p 127.0.0.1:8080:8080', 'host address : host port : container port. Without the address, Docker publishes on every interface'),
+        ('labapi:1.0', 'image name and tag: never deploy `latest`, you cannot tell what it was'),
+    ]),
+    CALLOUT('gotcha', 'Inside a container, 127.0.0.1 is the container', '''`api_server.py` binds to `127.0.0.1`, which inside the container means "only programs in this container". Docker forwards
+    published ports to the container's network interface, so the server must bind to `0.0.0.0`. Add `import os` at the top of the file, then change the two lines in `__main__` to read
+    `os.environ.get("HOST", "127.0.0.1")` and `int(os.environ.get("PORT", 8080))`. This is the most common "works locally, not in Docker"
+    problem.'''),
+    P("The server's startup line still shows `127.0.0.1` even when `HOST=0.0.0.0`, and `docker ps` and `curl` show what really works."),
+    CMD('docker', 'srv-ctr', 'docker', 'Build container images and run, inspect, log and stop containers.',
+        'docker build -t NAME:TAG DIR        docker run [OPTIONS] IMAGE [CMD]        docker ps | logs | exec | stop | rm',
+        ['`docker` is a client for a daemon that builds images and runs containers. `build` reads a `Dockerfile` and produces an image, caching each instruction as a layer so unchanged steps are instant next time (order instructions from least to most frequently changing). `run` creates a container from an image; `exec` runs another command inside a running one.',
+         'Images are referenced as `registry/name:tag`. Cloud platforms pull images from a registry such as Docker Hub, GitHub Container Registry, Amazon ECR or Google Artifact Registry, so deploying usually means `docker push` followed by telling the platform the new tag.',
+         'On macOS, Docker Desktop, OrbStack and colima all provide the `docker` command and a Linux VM to run it in. Check the licence terms of Docker Desktop for work use.'],
+        flags=[('-t NAME:TAG', 'name the image you build'), ('-d', 'run detached'), ('-p HOSTIP:HOST:CONTAINER', 'publish a port'), ('-e KEY=VALUE', 'set an environment variable'),
+               ('-v HOSTDIR:CONTAINERDIR', 'mount a directory'), ('--rm', 'delete the container when it exits'), ('exec -it NAME sh', 'open a shell in a running container')],
+        examples=[('ex', 'Build and run the lab API, reachable from this Mac only', 'docker build -t labapi:1.0 . && docker run -d --rm --name labapi -p 127.0.0.1:8080:8080 labapi:1.0'),
+                  ('ex', 'Look inside a running container', 'docker exec -it labapi sh'),
+                  ('pipe', 'Show the size of every local image, largest first', "docker images --format '{{.Size}}\\t{{.Repository}}:{{.Tag}}' | sort -hr")],
+        gotchas=['Secrets passed with `-e` or written in a `Dockerfile` end up in `docker inspect` output or in image layers. Use your platform\'s secret store.',
+                 'On Linux hosts, published ports bypass `ufw` rules (see [Server Basics](#servers)). Publish to `127.0.0.1` when a reverse proxy sits in front.'],
+        see=['systemctl', 'curl'], tags=['containers']),
     H2('An image is a stack of changes', 'images'),
     P('Every line of a `Dockerfile` that changes files produces a **layer**: the difference from the one before. Layers are read-only and shared. A hundred containers from the same image need its files only once. Whatever a container writes goes into a thin layer of its own, and disappears with it.'),
     LAB('overlayfs', 'Change a file from the image and watch it being copied up. Delete one and find the marker that hides it. Then throw the container away.'),
@@ -56,9 +115,16 @@ blocks = [
         again = build(lines, {**files, "app.py": "print(2)"})
         print(f"{name:9} first build {first} s, after changing one line of the program {again} s")
     '''),
-    P('Copy what rarely changes first. For the example of this chapter there are no packages at all, only a small program that answers requests and knows how to stop.'),
+    P('Copy what rarely changes first. The next example needs no packages at all: a small program that answers requests and knows how to stop. Put its two files in a folder of their own, so that they do not overwrite the `Dockerfile` above.'),
     FILE('app.py', _file('hello/app.py')),
     FILE('Dockerfile', _file('hello/Dockerfile')),
+    P('''Those two files live in `labs/containers/hello/` of this book's repository. Put them in a folder of their own, then build the
+    image `hello:1` and start a container named `hello` from it. Later sections use that image and that container.'''),
+    SH('''
+    docker build -t hello:1 .
+    docker run -d --name hello -p 127.0.0.1:8080:8080 hello:1
+    '''),
+    P('The build can print `useradd warning: app\'s uid 10001 is greater than SYS_UID_MAX 999`. That warning is expected. The process still runs as uid 10001.'),
     TABLE(['Rule', 'Because'], [
         ['Small base (`-slim`, distroless) and a fixed version', 'fewer programs an attacker can use, and the same result tomorrow'],
         ['Never as root', 'if somebody gets out, they are nobody'],
@@ -67,15 +133,16 @@ blocks = [
         ['A `.dockerignore` with `.git`, `.env`, `node_modules`', 'otherwise all of it travels into the image'],
         ['Data in a **volume**', 'everything else is lost at the next update'],
     ]),
-    H2('Limits', 'limits'),
+    H2('cgroups: limits on processor and memory', 'limits'),
     P('A namespace hides, it does not restrict. A container that sees nothing can still eat all the memory of the machine. The second half of the trick is called **cgroups**.'),
     LAB('cgroups', 'Compare the three limits. Too much CPU: slowed down. Too much memory: killed. Too many processes: refused.'),
     P('Note the difference between the first two. CPU can be taken away and given back. Memory cannot. So a process that hits its memory limit dies, with status 137, that is 128 + 9, and in its log there is nothing. `docker inspect` says `OOMKilled: true`.'),
-    H2('How it gets to the network', 'network'),
+    H2('Container networks: how it gets to the network', 'network'),
+    P('**MASQUERADE** is a rule of `iptables`, the older rule language of Linux: it rewrites the source address of a packet so the reply can find its way back. [WireGuard](#vpn/wireguard) uses the same rule on a tunnel.'),
     LAB('bridgenet', 'Send a packet to the neighbour and one to the internet. Compare the sender’s address on the way. Then switch MASQUERADE off.'),
-    P('Containers in the same Docker network find each other **by name**: Docker runs a small DNS server for them. So a program connects to `db`, not to an address. `localhost` inside a container means the container itself. This is the most frequent mistake of the first week.'),
+    P('Containers in the same Docker network find each other **by name**: Docker runs a small DNS server for them. So a program connects to `db`, not to an address. As with the bind address [above](#containers/containers), `localhost` inside a container means the container itself. Forgetting this is the most frequent mistake of the first week, for example when a program looks for its database there.'),
     H2('Several together: Compose', 'compose'),
-    P('A program, a database, a cache: start them with one file. This one is complete and ready to run.'),
+    P('A program, a database, a cache: start them with one file. This one is complete and ready to run. If the `hello` container is still running, stop it first with `docker stop hello && docker rm hello`, because Compose also publishes port 8080.'),
     FILE('compose.yaml', _file('compose.yaml')),
     P('Run `docker compose down` and `up` again. The containers are new, and the count goes on. That is the volume at work.'),
     TERM('''
@@ -93,14 +160,14 @@ blocks = [
         ['Pod', 'one or a few containers that belong together and share an address'],
         ['Deployment', '“so many copies of this pod, in this version”'],
         ['Service', 'a fixed name and address in front of changing pods'],
-        ['Gateway, Ingress', 'the way in from outside, with names and certificates. Ingress is the older form: it still works, but it gets no new features'],
+        ['Gateway, Ingress', 'the way in from outside, with names and [certificates](#networks/tls-in-one-page). Ingress is the older form: it still works, but it gets no new features'],
         ['ConfigMap, Secret', 'settings and passwords, kept apart from the image'],
         ['Node', 'one of the machines'],
     ]),
     H3('Where does it go?'),
     LAB('kubesched', 'Raise the request until the pod stays Pending. That is not a bug: it says that no machine has room.'),
     EX('cont-ex-sched', 'Be the scheduler', 'py',
-       'Write `place(nodes, pods)`. `nodes` is a dictionary from name to free `(cpu, memory)`, `pods` a list of `(name, cpu, memory, labels)`, in which `labels` is the set of properties a node must have. `props` maps node names to their properties. For each pod in order choose, among the nodes with enough room and all required properties, the one that has the most free CPU **after** placing it (the first by name if equal), and reduce its room. Return a dictionary from pod to node, or to `"Pending"`.',
+       'Write `place(nodes, props, pods)`. `nodes` maps each name to free `(cpu, memory)`, `props` maps each node name to its properties, and `pods` is the list to place, each item `(name, cpu, memory, labels)`, in which `labels` is the set of properties a node must have. For each pod in order choose, among the nodes with enough room and all required properties, the one that has the most free CPU **after** placing it (the first by name if equal), and reduce its room. Return a dictionary from pod to node, or to `"Pending"`.',
        '''
        def place(nodes, props, pods):
            free, result = dict(nodes), {}
@@ -123,7 +190,7 @@ blocks = [
     P('**Readiness** asks “may I send you visitors?”. **Liveness** asks “must I shoot you?”. The second must never depend on a database. If the database is slow, restarting your programs makes nothing better and everything worse.'),
     H3('How many?'),
     LAB('autoscale', 'Step through the day. Up quickly, down slowly. What would happen the other way round?'),
-    H2('Exchange a wheel while driving', 'rollout'),
+    H2('Rolling updates: exchange a wheel while driving', 'rollout'),
     P('A new version is ready. How does it get out without anybody noticing?'),
     LAB('deployments', 'Compare the four methods. Which needs twice the machines? Which hits only one visitor in twenty if the new version is broken?'),
     P('All of them require that two versions can run side by side for some time. Above all that concerns the database. Change it in steps: first add the new column, then deploy the program that uses it, and remove the old one a week later.'),
@@ -140,7 +207,7 @@ blocks = [
     closed cleanly
     '''),
     P('A process 1 that does **not** handle the signal ignores it. Then `docker stop` waits for ten seconds and pulls the plug. If your containers always take exactly ten seconds to stop, this is why.'),
-    H2('Do I need this?', 'need'),
+    H2('One server, Compose or Kubernetes: do I need this?', 'need'),
     TABLE(['Your situation', 'Good enough'], [
         ['One small service', 'one server and a systemd unit'],
         ['A few services, one machine', 'Docker Compose'],
@@ -153,32 +220,49 @@ blocks = [
           Q('A program in a container connects to `localhost:5432` and finds no database, although one is running in another container. Why?', [('`localhost` is the container itself', True), ('The database needs a restart', False), ('Port 5432 is reserved', False)], 'Use the name of the other service.'),
           Q('Your container ends with status 137 and no message. What do you suspect?', [('It exceeded its memory limit and was killed', True), ('A syntax error', False)], '137 = 128 + 9, signal 9. Look for `OOMKilled`.'),
           Q('Which check may lead to a restart?', [('The liveness probe', True), ('The readiness probe', False)], 'Readiness only decides about visitors.'),
-          Q('Why do you copy `requirements.txt` before the rest of the code?', [('So that installing packages stays in the cache when only the code changes', True), ('Because pip demands it', False)], 'From the first changed layer on, everything is built again.')),
+          Q('Why do you copy `requirements.txt` before the rest of the code?', [('So that installing packages stays in the cache when only the code changes', True), ('Because pip demands it', False)], 'From the first changed layer on, everything is built again.'),
+          Q('Why should a container\'s server bind to 0.0.0.0 rather than 127.0.0.1?', [('It is faster', False), ('Published ports arrive on the container\'s network interface, not its loopback', True), ('Docker requires it for TLS', False), ('127.0.0.1 is reserved for the host', False)],
+            'Inside the container, loopback is the container itself. Port publishing forwards to the container\'s own interface.')),
     PROJECT('cont-project', 'From script to rolling update', 'intermediate', 90, ['Docker', 'Compose', 'Kubernetes'],
             H3('Pack'), P('Put a small service of yours into an image. Not as root, with a health check, below 200 MB. Check with `docker run --read-only --cap-drop ALL` whether it really needs nothing else.'),
             H3('Combine'), P('Write a Compose file with a database in a volume. Delete all containers and start again: are the data still there?'),
-            H3('Exchange'), P('Start a small cluster with `kind create cluster`, load your image with `kind load docker-image`, and apply a manifest like the one above. Send a request every 100 ms in one window and change the version in another. Not one request should fail.')),
-    H2('See it for real: look into an image', 'real'),
+            H3('Exchange'), P('`kind` is a tool that runs a Kubernetes cluster inside Docker. Start a small cluster with `kind create cluster`, load your image with `kind load docker-image`, and apply a manifest like the one above. Send a request every 100 ms in one window and change the version in another. Not one request should fail.')),
+    H2('See it for real: look into a container and an image', 'real'),
+    P("With Docker installed you can look at a container from the inside and the outside, which is most of what cloud computing builds on."),
+    P("If the Compose example still runs, stop it first with `docker compose down`, because it holds port 8080."),
+    SH("docker run --rm -d --name web -p 127.0.0.1:8080:80 nginx"),
+    SH("curl -sI http://localhost:8080 | head -3"),
+    SH("docker ps"),
+    SH("docker exec web nginx -v"),
     SH('''
     docker history hello:1                               # one line per layer, with its size
     docker run --rm -it --entrypoint sh hello:1          # look around inside
     docker inspect -f '{{.State.OOMKilled}} {{.State.ExitCode}}' web
     docker stats --no-stream                             # what each one uses of its limit
     '''),
-    P('The tool [dive](https://github.com/wagoodman/dive) shows which file came with which layer. The official [Kubernetes tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/) runs in the browser. And Kelsey Hightower’s [Kubernetes the Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) builds a cluster piece by piece. After that no part of it is magic any more.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Terraform and OpenTofu](#terraform), which describes the machines underneath in the same way.'),
+    SH("docker stop web"),
+    P("The `web` container answers on a port of your Mac, appears in `docker ps` and can be entered and inspected; `--rm` removes it when stopped."),
+    P('The tool [dive](https://github.com/wagoodman/dive) shows which file came with which layer. The official [Kubernetes tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/) walks through a cluster you start yourself, beginning with Minikube. And Kelsey Hightower’s [Kubernetes the Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) builds a cluster piece by piece. After that no part of it is magic any more.'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P('A cluster needs machines underneath, and few people own a room full of them. Next: [Cloud Computing](#cloud) rents them by the minute, with a network and permissions around them. After it, [Terraform and OpenTofu](#terraform) describes those machines in the same way as a cluster describes its containers.'),
 ]
 
 CHAPTER = chapter('containers', 'Containers and Kubernetes from the Inside',
-                  'Build a container by hand, stack images, set limits, and let a cluster look after the rest.', 'cloud', 120,
-                  ['Explain which parts of Linux make a container', 'Write a small, safe image that builds quickly', 'Combine services with Compose', 'Read a Kubernetes manifest and roll out without errors'],
-                  blocks, [('namespace', 'a private view of processes, files, names or the network for a group of processes'),
+                  'Build a container by hand, then with Docker. Stack images, set limits, and let a cluster look after the rest.', 'cloud', 100,
+                  ['Explain which parts of Linux make a container', 'Containerise a service and run it locally with the right port and bind address', 'Write a small, safe image that builds quickly', 'Combine services with Compose', 'Read a Kubernetes manifest and roll out without errors'],
+                  blocks, [('container', 'an isolated process started from an image of filesystem layers, sharing the host kernel'),
+                           ('namespace (Linux)', 'a private view of processes, files, names or the network for a group of processes'),
                            ('cgroup', 'a limit on what a group of processes may use'),
-                           ('layer', 'the changes one step of an image adds to the one before'),
+                           ('layer (container image)', 'the changes one step of an image adds to the one before'),
                            ('volume', 'storage that outlives the container'),
                            ('pod', 'the smallest unit in Kubernetes: containers that share an address'),
                            ('readiness probe', 'the question whether a pod may receive visitors'),
                            ('rolling update', 'replacing copies one after the other so that enough are always running'),
                            ('graceful shutdown', 'finishing open requests before ending')],
-                  part='srv', file='400-containers.gm')
+                  part='srv', file='400-containers.gm',
+                  needs=['servers', 'os-internals', 'networks'],
+                  summary=['A container is an ordinary process with namespaces for a private view of processes, names, files and the network. cgroups limit what that group of processes may use.',
+                           'On a Mac, Docker Desktop, OrbStack or Colima supplies the `docker` command. An image is built from a `Dockerfile`; `hello:1` is built from the hello files before later commands use it.',
+                           'Layers are read-only and shared. Copy what rarely changes first, never run as root, and keep data in a volume.',
+                           'Compose starts several services from one file. Kubernetes keeps a declared number of copies running and can replace them without dropping every visitor.',
+                           'Inside a container, `localhost` is the container itself. A published port arrives on the container’s network interface, so the server binds to `0.0.0.0`.'])

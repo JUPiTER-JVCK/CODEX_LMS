@@ -1,0 +1,1648 @@
+{
+ "id": "ports",
+ "title": "Ports and Sockets",
+ "sub": "See which programs listen on your Mac, read TCP states, and test and use ports with nc",
+ "part": "net",
+ "num": "",
+ "time": 70,
+ "level": "core",
+ "goals": [
+  "Explain sockets, ports and the five-part tuple that identifies a connection",
+  "Read TCP states in netstat output and say what CLOSE_WAIT or TIME_WAIT piles mean",
+  "Find which process owns a port with lsof, and free the port safely",
+  "Test, listen on and transfer data over a port with nc"
+ ],
+ "needs": [
+  "networks",
+  "system",
+  "text"
+ ],
+ "summary": [
+  "A port is the number that finds one program behind an address. A socket is the kernel object a program uses to send and receive, and a TCP connection is named by the 5-tuple of addresses, ports and protocol.",
+  "The bind address decides who can reach a listener. `127.0.0.1` stays on this Mac; all interfaces can be reached from the network.",
+  "`lsof -nP -i` names the process that holds a port, and `netstat` shows the TCP state. A pile of `TIME_WAIT` is the side that closed first, waiting.",
+  "`nc` can test a port, listen on one, or copy bytes. The range test on the card is for machines you own.",
+  "UDP sends datagrams and does not wait for a handshake. A closed UDP port often answers with ICMP."
+ ],
+ "file": "16-ports.gm",
+ "blocks": [
+  {
+   "t": "p",
+   "text": "An IP address gets a packet to the right machine; a **port** gets it to the right program on that machine. [Reachability, Latency & Path](#net-reach) asked whether a machine answers. This chapter asks whether a program on that machine does. Every service you run, every server you reach and every tool in this book that talks over a network is a story about ports. In this chapter you will list what is listening on your Mac, open and close ports yourself with `nc`, and learn the TCP states that `netstat` prints. Scanning a whole network comes later, in [Scanning with Nmap](#nmap).",
+   "line": 14
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Sockets and ports",
+   "id": "sockets",
+   "line": 19
+  },
+  {
+   "t": "p",
+   "text": "A **socket** is the endpoint a program uses to send and receive over the network. When a program asks the **kernel**, the core of the operating system, for a socket, it chooses a protocol (TCP or UDP) and the kernel hands back a **file descriptor**, a number that stands for an open file or socket, one more thing that is \"a file\" in Unix. A **port** is a 16-bit number (0 to 65535) that the kernel uses to route arriving data to the right socket.",
+   "line": 21
+  },
+  {
+   "t": "p",
+   "text": "A server **binds** a socket to a port and **listens**. A client connects from a temporary port the kernel picks. A TCP connection is identified by five values, the **5-tuple**, and the kernel keeps one table entry per tuple:",
+   "line": 23
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "   protocol   local IP        local port   remote IP        remote port\n   ────────   ─────────────   ──────────   ──────────────   ───────────\n   TCP        192.168.1.23    ⟪y:52814⟫        140.82.121.3     ⟪c:443⟫      your browser to a web server\n   TCP        192.168.1.23    ⟪y:52815⟫        140.82.121.3     ⟪c:443⟫      second tab: same server, new local port\n   TCP        192.168.1.50    ⟪c:22⟫           192.168.1.23     ⟪y:51002⟫    the Pi's sshd serving you\n\n   One server port (22, 443) serves thousands of clients, because each client\n   arrives with a different (remote IP, remote port) pair.",
+   "line": 25
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Port ranges",
+   "id": "port-ranges",
+   "line": 36
+  },
+  {
+   "t": "p",
+   "text": "**IANA**, the body that assigns protocol numbers, divides the 65536 ports into three ranges:",
+   "line": 38
+  },
+  {
+   "t": "table",
+   "head": [
+    "Range",
+    "Name",
+    "Use"
+   ],
+   "rows": [
+    [
+     "`0-1023`",
+     "well-known (system) ports",
+     "standard services: 22 ssh, 53 dns, 80 http, 443 https"
+    ],
+    [
+     "`1024-49151`",
+     "registered ports",
+     "applications by convention: 3306 MySQL, 5432 Postgres, 8080 alternate http"
+    ],
+    [
+     "`49152-65535`",
+     "dynamic / ephemeral ports",
+     "chosen by the kernel for the client side of connections"
+    ]
+   ],
+   "title": "",
+   "line": 40
+  },
+  {
+   "t": "p",
+   "text": "macOS uses 49152 to 65535 for ephemeral ports (check with `sysctl net.inet.ip.portrange.first net.inet.ip.portrange.last`), which is why the browser connections you see in `netstat` all have local ports like `52814`. Each outgoing connection uses one, and this range is what limits how many simultaneous connections one client can open to the same server.",
+   "line": 47
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Where a server listens",
+   "id": "where-a-server-listens",
+   "line": 49
+  },
+  {
+   "t": "p",
+   "text": "The **bind address** decides who can reach a server. It is the most important setting in any server's configuration. You used `--bind 127.0.0.1` in the exercise [Break each layer on purpose](#networks/networks-ex-break-each-layer-on-purpose), so that only this Mac could reach the test server.",
+   "line": 51
+  },
+  {
+   "t": "table",
+   "head": [
+    "Bind address",
+    "Shown by netstat/lsof as",
+    "Who can connect"
+   ],
+   "rows": [
+    [
+     "`127.0.0.1` (loopback)",
+     "`127.0.0.1.8000` / `127.0.0.1:8000`",
+     "only programs on this Mac"
+    ],
+    [
+     "`192.168.1.23` (one interface)",
+     "`192.168.1.23.8000`",
+     "machines that can reach that interface"
+    ],
+    [
+     "`0.0.0.0` (all IPv4)",
+     "`*.8000` / `*:8000`",
+     "anyone who can reach any of this Mac's addresses"
+    ],
+    [
+     "`::` (all IPv6, often also IPv4)",
+     "`*.8000` on a `tcp6` line",
+     "the same, over IPv6"
+    ]
+   ],
+   "title": "",
+   "line": 53
+  },
+  {
+   "t": "callout",
+   "kind": "mac",
+   "title": "Ports below 1024 on macOS",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Traditional Unix requires root to bind a port under 1024. Since macOS 10.14 (Mojave) a normal user can bind them on all interfaces, so `python3 -m http.server 80` works without `sudo`. If you still meet \"Permission denied\" on a low port, use one above 1024.",
+     "line": 1
+    }
+   ],
+   "line": 61
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "TCP states, as netstat shows them",
+   "id": "states",
+   "line": 64
+  },
+  {
+   "t": "p",
+   "text": "TCP is a connection with a lifecycle, and the kernel records which stage each connection is in. You met the three-way handshake in [How Networks Work](#networks); here it is as states, because `netstat` prints exactly these words.",
+   "line": 66
+  },
+  {
+   "t": "widget",
+   "name": "handshake",
+   "args": {},
+   "line": 68
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "        CLIENT                                          SERVER\n                                                    LISTEN   (waiting on port 80)\n   SYN_SENT     ── SYN ────────────────────────▶    SYN_RCVD\n   ESTABLISHED  ◀─ SYN+ACK ─────────────────────\n                ── ACK ────────────────────────▶    ESTABLISHED\n                      ... data flows both ways ...\n   FIN_WAIT_1   ── FIN ────────────────────────▶    CLOSE_WAIT   (app has not closed yet)\n   FIN_WAIT_2   ◀─ ACK ─────────────────────────\n                                                     app calls close()\n   TIME_WAIT    ◀─ FIN ─────────────────────────    LAST_ACK\n                ── ACK ────────────────────────▶    CLOSED\n   (waits a while, then CLOSED)",
+   "line": 70
+  },
+  {
+   "t": "table",
+   "head": [
+    "State",
+    "Meaning",
+    "What it tells you when you see it"
+   ],
+   "rows": [
+    [
+     "`LISTEN`",
+     "a server socket waiting for connections",
+     "the service is up on that port"
+    ],
+    [
+     "`SYN_SENT`",
+     "this side sent a SYN and waits",
+     "stuck here means the remote end is not answering (firewall, host down)"
+    ],
+    [
+     "`SYN_RCVD`",
+     "SYN arrived, SYN+ACK sent",
+     "many of these can mean a **SYN flood**, a flood of opening packets that never finish the handshake, or a slow client"
+    ],
+    [
+     "`ESTABLISHED`",
+     "handshake done, data flows",
+     "a live connection"
+    ],
+    [
+     "`FIN_WAIT_1`, `FIN_WAIT_2`",
+     "this side closed first and awaits the peer",
+     "brief; long stays mean the peer is not closing"
+    ],
+    [
+     "`CLOSE_WAIT`",
+     "the peer closed, this side's program has not",
+     "**an application bug**: it forgot to call close() on a socket"
+    ],
+    [
+     "`LAST_ACK`",
+     "this side sent its own FIN after the peer's",
+     "brief"
+    ],
+    [
+     "`TIME_WAIT`",
+     "connection closed, kernel keeps the entry a little longer",
+     "normal and harmless in moderation"
+    ]
+   ],
+   "title": "",
+   "line": 85
+  },
+  {
+   "t": "p",
+   "text": "**TIME_WAIT** exists so that stray delayed packets from the old connection cannot be mistaken for a new one that reuses the same 5-tuple, and in case the last answer of the closing side was lost. The side that closes first holds the entry for a short multiple of the maximum segment lifetime, which macOS exposes as `sysctl net.inet.tcp.msl` (15000 ms by default). On a Mac the wait is twice that, half a minute; on Linux it is a minute. Thousands of TIME_WAIT lines after a burst of short requests are normal and are not an attack. They come from a program that opens a new connection for every request instead of reusing one. A busy proxy, a program that passes requests on for others, can run out of ports that way. Thousands of **CLOSE_WAIT** lines are not normal: the kernel is waiting for your program to finish closing, and the number grows until it runs out of file descriptors.",
+   "line": 97
+  },
+  {
+   "t": "callout",
+   "kind": "why",
+   "title": "Why a closed port answers differently from a silent one",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "A host with nothing listening on a port replies to a SYN with a RST (\"connection refused\") immediately. A host behind a firewall that drops the packet sends nothing, and the client waits for a time-out. Those two behaviours, a fast refusal versus silence, are exactly what scanners use to tell **closed** from **filtered** ports, and what you see as the difference between `Connection refused` and `Operation timed out` in `nc`.",
+     "line": 1
+    }
+   ],
+   "line": 99
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "UDP: datagrams without a handshake",
+   "id": "udp",
+   "line": 102
+  },
+  {
+   "t": "p",
+   "text": "**UDP** has no connection, no handshake and no states. A program sends a **datagram**, one self-contained packet, to an address and port and hopes. If nothing listens, the kernel typically answers with an **ICMP** message, an internet control message, saying \"port unreachable\", and that is the only feedback. Because UDP is fast and light, it carries DNS (53), DHCP (67/68), NTP time (123), mDNS/Bonjour (5353), many games, VoIP and QUIC (443, used by HTTP/3). In `netstat -an` a UDP socket has no state column; in `lsof` it appears as `UDP *:5353`.",
+   "line": 104
+  },
+  {
+   "t": "p",
+   "text": "The consequence for diagnosis: you cannot \"connect\" to a UDP port to test it. A silent port is either open (it accepted the datagram and said nothing) or filtered, and the tools can only report `open|filtered`. UDP scans are therefore slow and ambiguous, and you will use them rarely.",
+   "line": 106
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Well-known ports",
+   "id": "wellknown",
+   "line": 108
+  },
+  {
+   "t": "p",
+   "text": "You will recognise the following from every network you work on. The table below is searchable; each row includes a ready-made `nc -zv` test.",
+   "line": 110
+  },
+  {
+   "t": "widget",
+   "name": "ports",
+   "args": {},
+   "line": 112
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Who is listening on this Mac",
+   "id": "local",
+   "line": 114
+  },
+  {
+   "t": "p",
+   "text": "Start with the machine in front of you. Two commands answer \"what is open and who owns it\": `netstat` shows the kernel's socket table, and `lsof` ties each socket to a process.",
+   "line": 116
+  },
+  {
+   "t": "cmd",
+   "name": "netstat",
+   "cat": "net-port",
+   "os": "mac",
+   "sum": "Print the kernel's network tables: active sockets and their TCP state, interface counters and protocol statistics.",
+   "syntax": "netstat [-an] [-p proto] [-v] [-s] [-i [-b]] [-W]",
+   "how": [
+    {
+     "t": "p",
+     "text": "With `-a` and `-n`, `netstat` lists every socket the kernel knows: listening servers and established connections, with local address, foreign address and TCP state. `-n` prints numbers instead of resolving names, which is faster and exact. Addresses print as `address.port`, with a **dot** before the port (`192.168.1.23.52814`), and `*` means \"any address\".",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "macOS `netstat` is the BSD one. There is no `-p PID` or `-t`/`-l`/`-u` as on Linux, and no `ss`; `-p` selects a *protocol* (`tcp`, `udp`). The columns do not include the process. To map a socket to a program use `lsof`, or add `-v`, which on current macOS adds extra columns including the owning PID.",
+     "line": 3
+    },
+    {
+     "t": "p",
+     "text": "The same tool shows routes (`-r`), interface counters (`-i`, with `-b` for bytes) and per-protocol statistics (`-s`), which count retransmissions, resets and refused connections.",
+     "line": 5
+    }
+   ],
+   "tags": [
+    "sockets",
+    "states",
+    "statistics"
+   ],
+   "see": [
+    "lsof",
+    "nettop",
+    "route"
+   ],
+   "flags": [
+    {
+     "f": "-a",
+     "d": "Include server (listening) sockets, not only connections."
+    },
+    {
+     "f": "-n",
+     "d": "Numeric addresses and ports; no DNS or service-name lookups."
+    },
+    {
+     "f": "-p tcp",
+     "d": "Limit to one protocol: `tcp`, `udp` and a few others."
+    },
+    {
+     "f": "-v",
+     "d": "More columns; on recent macOS this includes process IDs."
+    },
+    {
+     "f": "-s",
+     "d": "Per-protocol statistics (add `-p tcp` to narrow)."
+    },
+    {
+     "f": "-i",
+     "d": "Interface table with packet and error counts; `-b` adds byte counts."
+    },
+    {
+     "f": "-r",
+     "d": "Routing table (see [See Your Own Network](#net-local/routing))."
+    },
+    {
+     "f": "-W",
+     "d": "Do not truncate long addresses."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Every listening TCP and UDP socket, numeric",
+     "code": "netstat -an | grep -E 'LISTEN|^udp'",
+     "out": "",
+     "anat": null,
+     "line": 139
+    },
+    {
+     "kind": "ex",
+     "desc": "Only TCP, all states",
+     "code": "netstat -an -p tcp",
+     "out": "Active Internet connections (including servers)\nProto Recv-Q Send-Q  Local Address          Foreign Address        (state)\ntcp4       0      0  192.168.1.23.52814     140.82.121.3.443       ESTABLISHED\ntcp4       0      0  *.8000                 *.*                    LISTEN\ntcp6       0      0  *.5000                 *.*                    LISTEN",
+     "anat": null,
+     "line": 141
+    },
+    {
+     "kind": "ex",
+     "desc": "Which socket is held by which process (sockets with a pid column)",
+     "code": "netstat -anv -p tcp | grep 8000",
+     "out": "",
+     "anat": null,
+     "line": 149
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count connections by TCP state",
+     "code": "netstat -an -p tcp | awk '$1 ~ /^tcp/ {c[$NF]++} END {for (s in c) print c[s], s}' | sort -rn",
+     "out": "",
+     "anat": [
+      {
+       "tok": "netstat",
+       "exp": "the socket table viewer"
+      },
+      {
+       "tok": "-an",
+       "exp": "all sockets, numeric"
+      },
+      {
+       "tok": "-p tcp",
+       "exp": "TCP only"
+      },
+      {
+       "tok": "| awk '$1 ~ /^tcp/",
+       "exp": "keep rows whose first column starts with tcp"
+      },
+      {
+       "tok": "{c[$NF]++}",
+       "exp": "count rows per state (the last column)"
+      },
+      {
+       "tok": "END {for (s in c) print c[s], s}",
+       "exp": "print each count and state"
+      }
+     ],
+     "line": 151
+    },
+    {
+     "kind": "pipe",
+     "desc": "Which remote servers is this Mac talking to? (IPv4, established only)",
+     "code": "netstat -an -p tcp | awk '$1 == \"tcp4\" && $NF == \"ESTABLISHED\" {print $5}' | sed 's/\\.[0-9]*$//' | sort | uniq -c | sort -rn | head",
+     "out": "",
+     "anat": null,
+     "line": 160
+    },
+    {
+     "kind": "pipe",
+     "desc": "Watch the number of CLOSE_WAIT sockets, every 2 seconds",
+     "code": "while true; do netstat -an -p tcp | grep -c CLOSE_WAIT; sleep 2; done",
+     "out": "",
+     "anat": null,
+     "line": 162
+    }
+   ],
+   "gotchas": [
+    "IPv4 and IPv6 are separate lines (`tcp4`, `tcp6`). A server listening on `*` can appear twice, once per family, and a count of \"listeners\" may be doubled.",
+    "`$NF` is the last field, which is the state for TCP rows, but UDP rows have no state, so filter by protocol first.",
+    "Ports in `address.port` are separated from the IP by the last dot. For IPv4 strip them with `sed 's/\\.[0-9]*$//'`. IPv6 addresses have no such clean shape."
+   ],
+   "notes": [],
+   "line": 118,
+   "id": "netstat-sockets"
+  },
+  {
+   "t": "cmd",
+   "name": "lsof -i",
+   "cat": "net-port",
+   "os": "mac",
+   "sum": "List the network sockets that processes hold open, with the process name, PID and user: the answer to \"who is using this port\".",
+   "syntax": "lsof [-nP] -i [4|6][proto][@host][:port] [-s proto:state] [-a] [-p pid] [-c name] [-t] [-r secs]",
+   "how": [
+    {
+     "t": "p",
+     "text": "[System management](#system) introduced `lsof` as \"list open files\". Here the filter `-i` selects only network files. The argument is a pattern: `-i :8000` (any protocol, port 8000), `-i TCP:80`, `-i @192.168.1.50` (connections to or from that host), `-i 4` (IPv4 only). `-n` skips DNS lookups and `-P` skips service-name lookups, so you see `8000` and not `irdmi`; use `-nP` always.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`-sTCP:LISTEN` restricts to listening sockets, or `-sTCP:ESTABLISHED` to live connections. Selectors normally combine with OR; `-a` makes them AND, so `lsof -a -p 1234 -i` means \"network files of PID 1234\". Without `sudo` you see only your own processes; add `sudo` to see every user's.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "ports",
+    "sockets",
+    "sudo"
+   ],
+   "see": [
+    "netstat",
+    "kill",
+    "lsof"
+   ],
+   "flags": [
+    {
+     "f": "-i [spec]",
+     "d": "Select network files; spec examples: `:80`, `TCP:22`, `@host`, `4`, `6`."
+    },
+    {
+     "f": "-n",
+     "d": "No hostname lookups."
+    },
+    {
+     "f": "-P",
+     "d": "No port-name lookups."
+    },
+    {
+     "f": "-sTCP:LISTEN",
+     "d": "Only TCP sockets in that state."
+    },
+    {
+     "f": "-a",
+     "d": "AND the selectors instead of OR."
+    },
+    {
+     "f": "-p PID",
+     "d": "Only this process."
+    },
+    {
+     "f": "-c NAME",
+     "d": "Only processes whose command starts with NAME."
+    },
+    {
+     "f": "-t",
+     "d": "Terse: print only PIDs, for `kill $(...)`."
+    },
+    {
+     "f": "-r SECS",
+     "d": "Repeat the listing every SECS seconds until interrupted."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Every listening TCP port and its owner",
+     "code": "sudo lsof -nP -iTCP -sTCP:LISTEN",
+     "out": "",
+     "anat": null,
+     "line": 190
+    },
+    {
+     "kind": "ex",
+     "desc": "What is on port 8000?",
+     "code": "lsof -nP -i :8000",
+     "out": "COMMAND   PID    USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nPython  51234 learner    4u  IPv6 0x1a2b3c4d5e6f7081      0t0  TCP *:8000 (LISTEN)",
+     "anat": null,
+     "line": 192
+    },
+    {
+     "kind": "ex",
+     "desc": "All network activity of one program",
+     "code": "lsof -nP -a -c Safari -i",
+     "out": "",
+     "anat": null,
+     "line": 197
+    },
+    {
+     "kind": "pipe",
+     "desc": "Compact table of listeners: program, PID, address",
+     "code": "sudo lsof -nP -iTCP -sTCP:LISTEN | awk 'NR > 1 {print $1, $2, $9}' | sort -u | column -t",
+     "out": "",
+     "anat": null,
+     "line": 199
+    },
+    {
+     "kind": "pipe",
+     "desc": "Free a port by stopping whatever holds it (check first, then kill)",
+     "code": "lsof -nP -t -iTCP:8000 -sTCP:LISTEN && kill $(lsof -nP -t -iTCP:8000 -sTCP:LISTEN)",
+     "out": "",
+     "anat": null,
+     "line": 201
+    }
+   ],
+   "gotchas": [
+    "As a normal user `lsof` shows only your processes, so a port can look free while a root daemon holds it. If `lsof -i :PORT` is empty but binding fails, try `sudo`.",
+    "`kill $(lsof -t ...)` with an empty match runs `kill` with no argument and prints a usage error. Look at the output first.",
+    "A closed listener can leave the port busy for a while in `TIME_WAIT`. Servers that set `SO_REUSEADDR` can rebind at once; many scripts do not, and report `Address already in use`."
+   ],
+   "notes": [],
+   "line": 170,
+   "id": "lsof-ports"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Try it: make a port, then find it",
+   "id": "try-it-make-a-port-then-find-it",
+   "line": 209
+  },
+  {
+   "t": "p",
+   "text": "Start a listener you control, then look at it from the outside. Use two Terminal tabs.",
+   "line": 211
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": true
+   },
+   "code": "$ python3 -m http.server 8000 --bind 127.0.0.1\nServing HTTP on 127.0.0.1 port 8000 (http://127.0.0.1:8000/) ...",
+   "line": 213
+  },
+  {
+   "t": "p",
+   "text": "In the second tab:",
+   "line": 218
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": true
+   },
+   "code": "$ lsof -nP -i :8000\nCOMMAND   PID    USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nPython  51234 learner    4u  IPv4 0x1a2b3c4d5e6f7081      0t0  TCP 127.0.0.1:8000 (LISTEN)\n$ netstat -an -p tcp | grep '\\.8000 '\ntcp4       0      0  127.0.0.1.8000         *.*                    LISTEN\n$ curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8000/\n200\n$ netstat -an -p tcp | grep '\\.8000'\ntcp4       0      0  127.0.0.1.8000         127.0.0.1.52950        TIME_WAIT\ntcp4       0      0  127.0.0.1.8000         *.*                    LISTEN",
+   "line": 220
+  },
+  {
+   "t": "anatomy",
+   "title": "Find the owner of a listening port",
+   "tokens": [
+    {
+     "tok": "lsof",
+     "exp": "list open files"
+    },
+    {
+     "tok": "-n",
+     "exp": "no hostname lookups"
+    },
+    {
+     "tok": "-P",
+     "exp": "no port-name lookups, so 8000 stays 8000"
+    },
+    {
+     "tok": "-iTCP:8000",
+     "exp": "only TCP network files on port 8000"
+    },
+    {
+     "tok": "-sTCP:LISTEN",
+     "exp": "only sockets in the LISTEN state"
+    }
+   ],
+   "line": 233
+  },
+  {
+   "t": "p",
+   "text": "Notice that the same fact appears three ways: `lsof` names the process (`Python`, PID 51234), `netstat` shows the state (`LISTEN`), and after your `curl` the server side of the finished connection lingers briefly in `TIME_WAIT` with the client's ephemeral port, `52950`. Stop the server with Control-C and run `lsof` again: the row is gone.",
+   "line": 241
+  },
+  {
+   "t": "callout",
+   "kind": "try",
+   "title": "Watch it live",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "In a third tab run `lsof -nP -r 1 -i :8000`, which repeats once a second. Start and stop the server, and hit it with `curl`, and watch the rows appear and disappear.",
+     "line": 1
+    }
+   ],
+   "line": 243
+  },
+  {
+   "t": "p",
+   "text": "Many programs you did not start are listening too. List them and decide which you recognise:",
+   "line": 246
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": true
+   },
+   "code": "$ sudo lsof -nP -iTCP -sTCP:LISTEN | awk 'NR > 1 {print $1, $2, $9}' | sort -u | column -t\nControlCe  612    *:5000\nControlCe  612    *:7000\nrapportd   498    *:49152\nPython     51234  127.0.0.1:8000",
+   "line": 248
+  },
+  {
+   "t": "p",
+   "text": "On recent macOS, `ControlCe` (Control Center) listens on 5000 and 7000 for **AirPlay Receiver**. That is why a Flask app that defaults to port 5000 fails with `Address already in use` on a Mac: turn AirPlay Receiver off in System Settings, or use another port. `rapportd` supports Continuity features such as Handoff.",
+   "line": 256
+  },
+  {
+   "t": "p",
+   "text": "`nettop` shows the same traffic live, per process; [the card for `nettop`](#net-local/cmd-nettop) is in See Your Own Network.",
+   "line": 258
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Talking to a port with nc",
+   "id": "nc",
+   "line": 278
+  },
+  {
+   "t": "p",
+   "text": "`nc` (netcat) is the TCP/UDP Swiss army knife: it connects a socket to your standard input and output. That makes it a port tester, a banner grabber, a one-line server, a file mover and, because everything is text, a way to speak a protocol by hand. The macOS `nc` is a BSD netcat; its flags differ from the GNU or Nmap versions, and `man nc` on your Mac is the authority. Only scan hosts you own or have permission to test; [Scanning with Nmap](#nmap/ethics) has the rules.",
+   "line": 280
+  },
+  {
+   "t": "cmd",
+   "name": "nc",
+   "cat": "net-port",
+   "os": "mac",
+   "sum": "Open a TCP or UDP connection, or listen for one, and connect it to stdin and stdout.",
+   "syntax": "nc [-vzu] [-w secs] host port|range      nc -l [-k] [-u] port",
+   "how": [
+    {
+     "t": "p",
+     "text": "As a **client**, `nc host port` opens a TCP connection and then copies stdin to the socket and the socket to stdout, so what you type is sent and what arrives is printed. As a **server**, `nc -l port` binds the port, waits for one connection, then does the same copying. Pipes and redirects make it a data mover: `nc -l 9000 > file` receives, `nc host 9000 < file` sends.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`-z` (\"zero I/O\") connects and immediately closes, which is a port test: exit status 0 means the connection was accepted. Add `-v` for a sentence about the result and `-w 2` to give up after 2 seconds, so a filtered port does not hang you. `-u` switches to UDP.",
+     "line": 3
+    },
+    {
+     "t": "p",
+     "text": "Read the failure type: an immediate `Connection refused` means the host is up and nothing listens on the port; a timeout after `-w` seconds means the packets are being dropped or the host is unreachable.",
+     "line": 5
+    },
+    {
+     "t": "p",
+     "text": "On macOS the listener takes the port as an argument (`nc -l 9000`); do not add `-p` with `-l`. A listener serves one connection and exits unless you add `-k` to keep listening.",
+     "line": 7
+    }
+   ],
+   "tags": [
+    "tcp",
+    "udp",
+    "port-test",
+    "transfer"
+   ],
+   "see": [
+    "curl",
+    "nmap",
+    "telnet",
+    "socat"
+   ],
+   "flags": [
+    {
+     "f": "-z",
+     "d": "Scan: connect and close without sending data."
+    },
+    {
+     "f": "-v",
+     "d": "Verbose: report success and failure."
+    },
+    {
+     "f": "-w SECS",
+     "d": "Time out the connection attempt (and idle connections) after SECS."
+    },
+    {
+     "f": "-l",
+     "d": "Listen for an incoming connection instead of connecting."
+    },
+    {
+     "f": "-k",
+     "d": "Keep listening for another connection after the current one ends (with `-l`)."
+    },
+    {
+     "f": "-u",
+     "d": "Use UDP."
+    },
+    {
+     "f": "-n",
+     "d": "Numeric only; no DNS."
+    },
+    {
+     "f": "-4, -6",
+     "d": "Force IPv4 or IPv6."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Test one port on your lab machine",
+     "code": "nc -zv -w 2 {{labhost}} 22",
+     "out": "Connection to 192.168.1.50 port 22 [tcp/ssh] succeeded!",
+     "anat": null,
+     "line": 302
+    },
+    {
+     "kind": "ex",
+     "desc": "Test a range of ports, keeping only the open ones",
+     "code": "nc -zv -w 1 {{labhost}} 20-25 2>&1 | grep succeeded",
+     "out": "",
+     "anat": null,
+     "line": 306
+    },
+    {
+     "kind": "ex",
+     "desc": "Read a service banner",
+     "code": "nc -w 3 {{labhost}} 22",
+     "out": "SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u3",
+     "anat": null,
+     "line": 308
+    },
+    {
+     "kind": "ex",
+     "desc": "Receive a file on one machine, send it from another",
+     "code": "nc -l 9000 > received.bin\nnc -w 3 {{labhost}} 9000 < {{file}}",
+     "out": "",
+     "anat": null,
+     "line": 312
+    },
+    {
+     "kind": "pipe",
+     "desc": "Test several ports and print open or closed for each",
+     "code": "for p in 22 80 443 8080; do nc -z -w 2 {{labhost}} $p 2>/dev/null && echo \"$p open\" || echo \"$p closed\"; done",
+     "out": "",
+     "anat": null,
+     "line": 315
+    },
+    {
+     "kind": "pipe",
+     "desc": "Fetch a web page by typing the request yourself",
+     "code": "printf 'HEAD / HTTP/1.0\\r\\n\\r\\n' | nc -w 3 {{host}} 80 | head -1",
+     "out": "",
+     "anat": null,
+     "line": 317
+    },
+    {
+     "kind": "pipe",
+     "desc": "Serve one canned HTTP answer on port 9000, then exit",
+     "code": "printf 'HTTP/1.1 200 OK\\r\\nContent-Length: 3\\r\\n\\r\\nhi\\n' | nc -l 9000",
+     "out": "",
+     "anat": [
+      {
+       "tok": "nc",
+       "exp": "netcat"
+      },
+      {
+       "tok": "-zv",
+       "exp": "zero-I/O scan, verbose"
+      },
+      {
+       "tok": "-w 2",
+       "exp": "give up after 2 seconds"
+      },
+      {
+       "tok": "{{labhost}}",
+       "exp": "the machine to test"
+      },
+      {
+       "tok": "22",
+       "exp": "the TCP port (a range such as 20-25 also works)"
+      }
+     ],
+     "line": 319
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check several ports and print only the ones that open",
+     "code": "for p in 22 80 443 8080; do nc -z -w 2 {{host}} $p && echo \"$p open\"; done",
+     "out": "",
+     "anat": null,
+     "line": 321
+    }
+   ],
+   "gotchas": [
+    "A **refused** connection (`Connection refused`) is instant and means the host is up but nothing listens. A **timeout** (`Operation timed out`) means the packets are being dropped, usually by a firewall, or the host is off.",
+    "`nc -zu` for UDP reports \"succeeded\" when no ICMP port-unreachable comes back, which includes ports that are filtered. Treat a UDP \"open\" from `nc` as a hint, not proof.",
+    "After a file transfer the sender may sit open waiting for the other side. `-w 3` ends it after 3 idle seconds; Control-C works too.",
+    "Only scan hosts you own or have permission to test, such as your own machines or `scanme.nmap.org`."
+   ],
+   "notes": [
+    "On recent macOS `nc -v` prints extra lines about the connection (interface, source and destination ports) before the \"succeeded\" sentence, and failures read `nc: connectx to HOST port N (tcp) failed: ...`. Older releases say `connect to`. Pipe through `grep succeeded` to keep it simple."
+   ],
+   "line": 282
+  },
+  {
+   "t": "anatomy",
+   "title": "Receive a file with nc",
+   "tokens": [
+    {
+     "tok": "nc",
+     "exp": "netcat"
+    },
+    {
+     "tok": "-l",
+     "exp": "listen instead of connecting"
+    },
+    {
+     "tok": "127.0.0.1",
+     "exp": "bind to loopback only"
+    },
+    {
+     "tok": "9100",
+     "exp": "the port to listen on (a plain argument on macOS, no -p)"
+    },
+    {
+     "tok": ">",
+     "exp": "redirect everything that arrives into a file"
+    },
+    {
+     "tok": "ips-copy.txt",
+     "exp": "the file that receives the bytes"
+    }
+   ],
+   "line": 334
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "A chat in two tabs",
+   "id": "a-chat-in-two-tabs",
+   "line": 343
+  },
+  {
+   "t": "p",
+   "text": "Open two Terminal tabs. In tab one, listen on a port above 1024 on loopback only:",
+   "line": 345
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": true
+   },
+   "code": "$ nc -l 127.0.0.1 9000",
+   "line": 347
+  },
+  {
+   "t": "p",
+   "text": "In tab two, connect and type a line:",
+   "line": 351
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": true
+   },
+   "code": "$ nc 127.0.0.1 9000\nhello from tab two",
+   "line": 353
+  },
+  {
+   "t": "p",
+   "text": "The line appears in tab one; type a reply there and it appears in tab two. Press Control-C in either tab to end it. You have just built a TCP chat out of two copies of a 30-year-old tool. It is also a diagnostic: if `nc -l` works on a port but remote clients cannot reach it, the problem is the bind address or a firewall, not your program.",
+   "line": 358
+  },
+  {
+   "t": "callout",
+   "kind": "danger",
+   "title": "nc is a gift to attackers too",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Because `nc -l` plus a shell would hand out remote control, never run `nc -l` on a reachable interface and pipe it into `sh` or `zsh`. Bind to `127.0.0.1` for experiments, and remember that anything you leave listening on `0.0.0.0` is reachable by every device on the network.",
+     "line": 1
+    }
+   ],
+   "line": 360
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Check a port in a loop",
+   "id": "check-a-port-in-a-loop",
+   "line": 665
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "while true; do nc -z -w 2 {{labhost}} {{port}} && echo \"$(date +%T) up\" || echo \"$(date +%T) DOWN\"; sleep 5; done",
+   "line": 667
+  },
+  {
+   "t": "p",
+   "text": "That is a crude monitor. When you reboot the Pi, you will see the exact second SSH returns. Stop it with Control-C.",
+   "line": 671
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Other tools: telnet, socat, iperf3 and the Mac's firewall",
+   "id": "others",
+   "line": 543
+  },
+  {
+   "t": "p",
+   "text": "`telnet` opens a TCP connection and lets you type, which is useful when a guide or a device expects it; macOS needs Homebrew for it. `nc` does the same job and is installed. Never use `telnet` to log in over a network you do not control: Telnet sends passwords in clear text. `socat` connects any two data endpoints, including a UDP port, a file or a serial device. A forwarder bound to all interfaces exposes the target, so a private test binds to loopback. `iperf3` measures how much data two machines can push through a path. It needs a server on the other machine. The cards are in [Other tools](#ports/ref-others)."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Looking at the Mac's own firewall (read-only)",
+   "id": "looking-at-the-mac-s-own-firewall-read-only",
+   "line": 599
+  },
+  {
+   "t": "p",
+   "text": "macOS has two firewalls. The **application firewall** works per app and is what shows the \"accept incoming network connections?\" dialog; **pf** is the BSD packet filter underneath, normally unused. Reading their state changes nothing:",
+   "line": 601
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate\n/usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode\nsudo pfctl -s info | head -3",
+   "line": 603
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sample": true
+   },
+   "code": "$ /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate\nFirewall is disabled. (State = 0)\n$ /usr/libexec/ApplicationFirewall/socketfilterfw --getstealthmode\nStealth mode disabled\n$ sudo pfctl -s info | head -3\nStatus: Disabled",
+   "line": 609
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "title": "Look, do not change, while learning",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The same `socketfilterfw` command has flags that turn the firewall on and off, and `pfctl` can load rules that cut you off from the network. Keep to the `--get...` and `-s ...` forms here. When you are ready to enable the firewall, use System Settings, Network, Firewall, where a mistake is easy to undo.",
+     "line": 1
+    }
+   ],
+   "line": 618
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "mistakes",
+   "line": 673
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**`netstat -p PID` and `ss`.** Those are Linux. On macOS use `lsof -i` and `netstat -an -p tcp`.",
+     "children": []
+    },
+    {
+     "text": "**Binding to `0.0.0.0` by accident.** Test servers bound to all interfaces are visible to the LAN. Bind to `127.0.0.1` unless you want sharing.",
+     "children": []
+    },
+    {
+     "text": "**Forgetting `-n`.** Without it `lsof` does reverse DNS lookups on each address and pauses on every one.",
+     "children": []
+    },
+    {
+     "text": "**`nc -l -p PORT` on macOS.** The `-p` is for the source port on a client; `-l` takes the port as a plain argument.",
+     "children": []
+    }
+   ],
+   "line": 675
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Practice",
+   "id": "practice",
+   "line": 684
+  },
+  {
+   "t": "exercise",
+   "id": "ports-ex-who-owns-port-8000",
+   "title": "Who owns port 8000?",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Start `python3 -m http.server 8000 --bind 127.0.0.1` in one tab. In another tab, print the PID and command name of whatever is listening on port 8000, using `lsof`. Then stop the server by PID, not by closing the tab, and confirm that the port is free.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "`lsof -nP -i :8000` lists the process. `-t` prints only PIDs.",
+    "Use the PID with `kill`, then rerun `lsof`; no output means the port is free."
+   ],
+   "solution": "lsof -nP -iTCP:8000 -sTCP:LISTEN\nkill $(lsof -nP -t -iTCP:8000 -sTCP:LISTEN)\nlsof -nP -iTCP:8000 -sTCP:LISTEN; echo \"exit $?\"",
+   "why": [
+    {
+     "t": "p",
+     "text": "`lsof` maps the listening socket to the process holding it. `-t` is built for the `kill $(...)` pattern. `kill` sends SIGTERM, which lets the server exit cleanly. A final `lsof` that prints nothing and exits `1` proves the port is free.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "! lsof -nP -t -iTCP:8000 -sTCP:LISTEN > /dev/null && echo OK",
+   "stdin": "",
+   "page": "",
+   "line": 686
+  },
+  {
+   "t": "exercise",
+   "id": "ports-ex-send-a-file-with-nc",
+   "title": "Send a file with nc",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "With two Terminal tabs on the same Mac, send `~/lab/ips.txt` through port 9100 to a file called `ips-copy.txt`, using only `nc`. Then verify that the two files are identical.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "One tab must listen first. The receiver redirects stdout into a file.",
+    "The sender redirects the file into stdin. Add `-w 2` so the sender exits."
+   ],
+   "solution": "# tab 1\nnc -l 127.0.0.1 9100 > ips-copy.txt\n# tab 2\nnc -w 2 127.0.0.1 9100 < ips.txt\n# then\ndiff ips.txt ips-copy.txt && echo identical",
+   "why": [
+    {
+     "t": "p",
+     "text": "`nc` copies stdin to the socket and the socket to stdout, so redirects turn it into a file transfer. The listener must start first because the sender gets `Connection refused` if nothing is bound to the port.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "diff -q ips.txt ips-copy.txt > /dev/null && echo OK",
+   "stdin": "",
+   "page": "",
+   "line": 703
+  },
+  {
+   "t": "exercise",
+   "id": "ports-ex-refused-or-filtered",
+   "title": "Refused or filtered?",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Test TCP port 9999 on `127.0.0.1` with `nc -zv`. Note the message. Then test the same port on an address that is almost certainly unreachable from your network, such as `192.0.2.1`, with `-w 3`. Explain the difference between the two messages in one sentence.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Use `-w 3` for the second test, or you will wait for a long timeout."
+   ],
+   "solution": "nc -zv 127.0.0.1 9999\nnc -zv -w 3 192.0.2.1 9999",
+   "why": [
+    {
+     "t": "p",
+     "text": "The first is `Connection refused`: the host answered at once with a reset, so it is up and nothing listens. The second is `Operation timed out`: no answer at all, which is what a silent firewall or an unrouted address looks like. `192.0.2.0/24` is reserved for documentation and is never a real host.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 738
+  },
+  {
+   "t": "exercise",
+   "id": "ports-ex-break-it-on-purpose-then-fix-it",
+   "title": "Break it on purpose, then fix it",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Start `python3 -m http.server 8000 --bind 127.0.0.1` in one tab and then try to start a second copy in another tab. Read the error, find the process that causes it, and start the second server on a free port instead without stopping the first.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "The message mentions `Address already in use`.",
+    "`lsof -nP -i :8000` identifies the owner. Pick a port nobody uses, such as 8001."
+   ],
+   "solution": "python3 -m http.server 8000 --bind 127.0.0.1\nlsof -nP -iTCP:8000 -sTCP:LISTEN\npython3 -m http.server 8001 --bind 127.0.0.1",
+   "why": [
+    {
+     "t": "p",
+     "text": "A port can be bound by one process at a time for a given address. The error is the kernel refusing the second `bind()`. `lsof` shows who holds it, and the fix is either to stop the owner or to choose another port.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 751
+  },
+  {
+   "t": "exercise",
+   "id": "ports-ex-read-the-states",
+   "title": "Read the states",
+   "type": "think",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Below is the state count from a server that has been running for two days. One number looks like a bug in a program, one is normal. Which is which, and what would you do next?",
+     "line": 1
+    },
+    {
+     "t": "code",
+     "lang": "text",
+     "attrs": {},
+     "code": "    3 LISTEN\n   41 ESTABLISHED\n 1893 TIME_WAIT\n  652 CLOSE_WAIT",
+     "line": 3
+    }
+   ],
+   "hints": [
+    "Which side of the connection is waiting for which?"
+   ],
+   "solution": "CLOSE_WAIT is the bug: the remote side closed 652 connections and the local program never closed its end. TIME_WAIT is normal after many short connections.\nFind the owner with: lsof -nP -iTCP -sTCP:CLOSE_WAIT | awk 'NR > 1 {print $1, $2}' | sort | uniq -c | sort -rn",
+   "why": [
+    {
+     "t": "p",
+     "text": "`CLOSE_WAIT` means the kernel has acknowledged the peer's FIN and is waiting for the local application to call `close()`. A growing pile means a leak that will eventually exhaust file descriptors. `TIME_WAIT` is the kernel's housekeeping after a close and clears itself.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 781
+  },
+  {
+   "t": "checkpoint",
+   "id": "ports-ch-ports-and-scanning-checkpoint",
+   "title": "Ports and sockets checkpoint",
+   "questions": [
+    {
+     "q": "A connection to a port fails instantly with \"Connection refused\". What does that tell you?",
+     "options": [
+      {
+       "text": "A firewall dropped the packets",
+       "ok": false
+      },
+      {
+       "text": "The host is reachable but nothing is listening on that port",
+       "ok": true
+      },
+      {
+       "text": "The host is powered off",
+       "ok": false
+      },
+      {
+       "text": "The port is filtered",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "A reset comes back from a live host immediately. A silent firewall or a missing host produces a timeout instead.",
+     "line": 803
+    },
+    {
+     "q": "What does a growing number of `CLOSE_WAIT` sockets on your server usually mean?",
+     "options": [
+      {
+       "text": "Normal TCP cleanup",
+       "ok": false
+      },
+      {
+       "text": "A SYN flood",
+       "ok": false
+      },
+      {
+       "text": "The local program is not closing sockets after the peer closed them",
+       "ok": true
+      },
+      {
+       "text": "The firewall is blocking replies",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "In CLOSE_WAIT the peer has finished and the kernel waits for the local application to call close(). A pile points to a leak in that program.",
+     "line": 809
+    },
+    {
+     "q": "Which command shows which process listens on TCP port 3000 on your Mac?",
+     "options": [
+      {
+       "text": "netstat -p 3000",
+       "ok": false
+      },
+      {
+       "text": "ss -ltnp",
+       "ok": false
+      },
+      {
+       "text": "lsof -nP -iTCP:3000 -sTCP:LISTEN",
+       "ok": true
+      },
+      {
+       "text": "nmap 3000",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "macOS `netstat` has no process option and there is no `ss`. `lsof -i` maps sockets to processes.",
+     "line": 815
+    },
+    {
+     "q": "In the line `tcp4  0  0  192.168.1.23.52814  140.82.121.3.443  ESTABLISHED`, which number is the server's port?",
+     "options": [],
+     "answers": [
+      "443"
+     ],
+     "why": "The address and port are separated by the last dot. The foreign (remote) side is `140.82.121.3.443`, so the server port is 443; `52814` is your Mac's ephemeral port.",
+     "line": 821
+    }
+   ],
+   "line": 801
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The cards of telnet, socat and iperf3, from the section on other tools. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Other tools",
+   "id": "ref-others"
+  },
+  {
+   "t": "cmd",
+   "name": "telnet",
+   "cat": "net-port",
+   "os": "brew:telnet",
+   "sum": "A plain-text TCP client, used today to talk to a port by hand and read a banner; not for logins.",
+   "syntax": "telnet host port",
+   "how": [
+    {
+     "t": "p",
+     "text": "macOS stopped shipping `telnet` years ago; `brew install telnet` brings it back. It opens a TCP connection and lets you type. `nc` does the same job and is installed, so `telnet` is mostly useful when a guide or a device expects it. To leave, press Control-] and type `quit`. Never use it to log in to anything over a network you do not control: Telnet sends passwords in clear text.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "tcp",
+    "legacy",
+    "banner"
+   ],
+   "see": [
+    "nc"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Read an SMTP banner on your own mail server",
+     "code": "telnet {{labhost}} 25",
+     "out": "",
+     "anat": null,
+     "line": 553
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 545
+  },
+  {
+   "t": "cmd",
+   "name": "socat",
+   "cat": "net-port",
+   "os": "brew:socat",
+   "sum": "Connect any two data endpoints, such as a TCP port, a UDP port, a file, a serial device or your terminal.",
+   "syntax": "socat [options] ADDRESS1 ADDRESS2",
+   "how": [
+    {
+     "t": "p",
+     "text": "`socat` is `nc` with a general endpoint syntax: each side is an address type with comma-separated options (`TCP-LISTEN:8080,fork,reuseaddr`). It copies bytes between the two sides. `fork` makes the listener serve many clients at once and `reuseaddr` lets you restart it immediately. It is the tool for forwarding a port, bridging a serial device to TCP, or testing a client against a fake server.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "relay",
+    "forward",
+    "tcp",
+    "udp"
+   ],
+   "see": [
+    "nc",
+    "ssh"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Forward port 8080 on this Mac to the practice server on 8000",
+     "code": "socat TCP-LISTEN:8080,fork,reuseaddr TCP:127.0.0.1:8000",
+     "out": "",
+     "anat": null,
+     "line": 566
+    },
+    {
+     "kind": "ex",
+     "desc": "Connect your terminal to a TCP port",
+     "code": "socat - TCP:{{labhost}}:22",
+     "out": "",
+     "anat": null,
+     "line": 568
+    },
+    {
+     "kind": "pipe",
+     "desc": "Forward, then confirm with the client of your choice",
+     "code": "curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8080/",
+     "out": "",
+     "anat": null,
+     "line": 570
+    }
+   ],
+   "gotchas": [
+    "A forwarder bound to all interfaces exposes the target to the whole network. Bind to loopback (`TCP-LISTEN:8080,bind=127.0.0.1,fork`) for private tests."
+   ],
+   "notes": [],
+   "line": 558
+  },
+  {
+   "t": "cmd",
+   "name": "iperf3",
+   "cat": "net-test",
+   "os": "brew:iperf3",
+   "sum": "Measure TCP or UDP throughput between two machines, with one running as the server.",
+   "syntax": "iperf3 -s      iperf3 -c server [-t secs] [-R] [-u -b rate] [-P n] [-J]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Unlike a web speed test, `iperf3` measures the path between *your two machines*, so it separates the speed of your Wi-Fi or cable from the speed of the internet. Run `iperf3 -s` on one side (it listens on TCP port 5201) and `iperf3 -c server` on the other. By default the client sends; `-R` reverses the direction so the server sends. `-u` tests UDP and reports jitter and loss.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "bandwidth",
+    "throughput",
+    "lan"
+   ],
+   "see": [
+    "ping",
+    "nc"
+   ],
+   "flags": [
+    {
+     "f": "-s",
+     "d": "Run as server."
+    },
+    {
+     "f": "-c HOST",
+     "d": "Run as client against HOST."
+    },
+    {
+     "f": "-t SECS",
+     "d": "Test length; the default is 10 seconds."
+    },
+    {
+     "f": "-R",
+     "d": "Reverse: the server sends, the client receives."
+    },
+    {
+     "f": "-u -b RATE",
+     "d": "UDP at a target bit rate, such as `-b 100M`."
+    },
+    {
+     "f": "-P N",
+     "d": "N parallel streams."
+    },
+    {
+     "f": "-J",
+     "d": "JSON output."
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Server on the Pi, test from your Mac",
+     "code": "iperf3 -c {{labhost}} -t 5",
+     "out": "",
+     "anat": null,
+     "line": 591
+    },
+    {
+     "kind": "pipe",
+     "desc": "Throughput in Mbit/s from the JSON result",
+     "code": "iperf3 -c {{labhost}} -t 5 -J | jq '.end.sum_received.bits_per_second / 1e6'",
+     "out": "",
+     "anat": null,
+     "line": 593
+    }
+   ],
+   "gotchas": [
+    "`Connection refused` usually means the server is not running or a firewall blocks TCP 5201. Wi-Fi tests vary a lot with distance; use `-R` too, since uplink and downlink can differ."
+   ],
+   "notes": [],
+   "line": 576
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Try it in the practice terminal",
+   "id": "sim",
+   "line": 951
+  },
+  {
+   "t": "p",
+   "text": "The simulator has a canned LAN (`192.168.1.0/24`). Its `nc`, `lsof` and `netstat` give fixed output, so you can rehearse the commands from this chapter safely, then run them on your own Mac.",
+   "line": 953
+  },
+  {
+   "t": "widget",
+   "name": "sim",
+   "args": {
+    "cwd": "~/lab",
+    "chapter": "ports"
+   },
+   "line": 955
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "See it for real: what is listening on your own Mac",
+   "id": "real",
+   "line": 838
+  },
+  {
+   "t": "p",
+   "text": "The safest scan is the one you run on yourself. These show the same open ports an outsider would find, from the inside.",
+   "line": 838
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "From the inside",
+   "id": "from-the-inside",
+   "line": 838
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "sudo lsof -nP -iTCP -sTCP:LISTEN",
+   "line": 838
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "netstat -an -p tcp | grep LISTEN",
+   "line": 838
+  },
+  {
+   "t": "p",
+   "text": "Each line is a program (`COMMAND`) listening on an address and port. `127.0.0.1` or `[::1]` means only this Mac can reach it; `*` means any network the Mac is on.",
+   "line": 838
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "title": "Turn this into an inventory",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "[P06: What Is Listening, and Who Can Reach It?](#itp-inventory) does this for every machine you run: listeners, bind addresses, container ports published on all interfaces, and an inventory in YAML that says what *should* be true.",
+     "line": 1
+    }
+   ],
+   "line": 838
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "From the outside, against yourself",
+   "id": "from-the-outside-against-yourself",
+   "line": 838
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "nc -vz localhost 22",
+   "line": 838
+  },
+  {
+   "t": "p",
+   "text": "Compare the answer with the `lsof` list. If `nc` says port 22 is open, the `lsof` list should show what listens there. A port that appears in one and not the other is worth explaining. Test only your own machine, your own network or `scanme.nmap.org`.",
+   "line": 838
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "glossary-and-next-steps",
+   "line": 957
+  },
+  {
+   "t": "p",
+   "text": "Next: [TCP](#tcp) opens the connection you just probed and shows how a reliable stream is made from packets that get lost. Later, [Packet Capture with tcpdump](#capture) shows the same traffic from the inside: you will watch the SYN, SYN+ACK and ACK of a real connection, and the DNS lookup before it, in `tcpdump` and then in [Wireshark](#wireshark). [Scanning with Nmap](#nmap) asks which ports are open on a whole network.",
+   "line": 974
+  }
+ ],
+ "terms": [
+  {
+   "term": "socket",
+   "def": "An endpoint for communication that a program uses through a file descriptor; on a network it is named by an IP address, a port and a protocol",
+   "line": 959
+  },
+  {
+   "term": "port",
+   "def": "A 16-bit number that identifies a program on a host at the transport layer and routes arriving data to the right socket",
+   "line": 960
+  },
+  {
+   "term": "5-tuple",
+   "def": "Protocol, local IP, local port, remote IP and remote port: the identity of a connection",
+   "line": 961
+  },
+  {
+   "term": "ephemeral port",
+   "def": "A temporary client-side port the kernel picks, 49152 to 65535 on macOS",
+   "line": 962
+  },
+  {
+   "term": "bind address",
+   "def": "The local address a server listens on: 127.0.0.1 (this machine only) or 0.0.0.0 (all interfaces)",
+   "line": 963
+  },
+  {
+   "term": "LISTEN",
+   "def": "The TCP state of a server socket waiting for connections",
+   "line": 964
+  },
+  {
+   "term": "TIME_WAIT",
+   "def": "The state in which the kernel keeps a closed connection a short while to absorb stray packets",
+   "line": 965
+  },
+  {
+   "term": "CLOSE_WAIT",
+   "def": "The state when the peer has closed but the local program has not; many of them indicate a leak",
+   "line": 966
+  },
+  {
+   "term": "banner",
+   "def": "The first text a service sends when you connect, often its name and version",
+   "line": 967
+  },
+  {
+   "term": "netcat",
+   "def": "nc, a tool that connects a TCP or UDP socket to stdin and stdout",
+   "line": 972
+  }
+ ]
+}

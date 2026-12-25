@@ -12,7 +12,7 @@ blocks = [
     '''),
     TABLE(['You need', 'Details'], [
         ['Time', 'three evenings'],
-        ['Chapters', '[Files](#py-files), [Inside a Database](#db-engine), [Transactions, Locks and Recovery](#db-tx)'],
+        ['Chapters', '[Files](#py-files), [Inside a Database](#db-engine), [Transactions, Locks and Recovery](#db-tx); helpful: [Streams and Sketches](#data-stream/membership)'],
         ['Tools', 'Python; nothing to install'],
         ['You practise', 'binary formats, promises to the disk, merging, tests that look for the worst case'],
     ]),
@@ -70,8 +70,8 @@ blocks = [
        assert recover(b"") == ({}, 0)
        ''',
        why='Everything after the first bad line is thrown away, even if it looks good. If the power went during a write, nobody knows what stands behind it. The returned length is needed to cut the file there, so that the next entry does not follow the rubbish.'),
-    H2('When is it really on the disk?', 'sync'),
-    P('`write` returns, and the data are … somewhere. First in the memory of your program. After `flush` in that of the operating system. After `fsync` with the disk, which often has a memory of its own. Only at the end of this chain are they safe.'),
+    H2('fsync: when is it really on the disk?', 'sync'),
+    P('`write` returns, and the data are … somewhere. First in the memory of your program. After `flush` in that of the operating system. After `fsync` with the disk, which often has a memory of its own. Only at the end of this chain are they safe. [Transactions, Locks and Recovery](#db-tx/wal) is the home of the write-ahead log that this store is built on.'),
     SRC('kv', 'kv.py', 'def sync(file)', '    os.close(fd)'),
     CALLOUT('mac', 'On a Mac fsync is not enough', 'Apple says so openly in the manual page: `fsync` hands the data to the drive, and the drive may keep them for a while. If you want to be certain, you need the special call `F_FULLFSYNC`. SQLite has a setting for it (`PRAGMA fullfsync`), which is off by default.'),
     P('The price is high. On the machine on which this book is built the store manages 60,000 writes per second without waiting, and 4,300 with it. Every database has a switch for this. Now you know what it does, and what you give up if you turn it.'),
@@ -79,7 +79,7 @@ blocks = [
     P('When the memory is full, everything is written in sorted order into a new file. First under a provisional name. Only when it is complete and safely on the disk is it renamed. Renaming happens entirely or not at all, so there is never half a table.'),
     SRC('kv', 'kv.py', '        os.replace(path', '        return cls(path)', 'kv.py (part): all or nothing'),
     P('Because the table is sorted, a small register with every sixteenth key is enough. You search in the register and then read a single block. And before reading, one more question is asked: a **Bloom filter** of ten bits per key says “certainly not here” or “perhaps”. In ninety-nine of a hundred cases this saves going to the disk in vain. The principle is in [Streams and Sketches](#data-stream).'),
-    H2('Delete without deleting', 'delete'),
+    H2('Tombstones: delete without deleting', 'delete'),
     P('If tables never change, how do you delete something? You write down that it is gone: a mark called a **tombstone**. When reading, it is found first and hides the older value in the tables below. Only when all tables are merged may value and mark disappear together.'),
     SRC('kv', 'kv.py', '    def merge(self)', '            sync_folder(self.folder)', 'kv.py (part): merging'),
     P('Look at the comment at the end: *the oldest first*. Suppose the mark is in table 6 and the old value in table 4. If the power failed after table 6 had been removed but not yet table 4, the deleted value would be back from the dead. This is no invention for teaching purposes. Mistakes of exactly this kind have been found in well-known databases.'),
@@ -119,7 +119,7 @@ blocks = [
           Q('Why is the table written under a different name first?', [('So that a half-finished one is never taken for a finished one', True), ('Because the name is not known yet', False)], 'Renaming is all or nothing.'),
           Q('The filter says “perhaps”, and the key is not there. What does that cost?', [('One unnecessary read', True), ('A wrong answer', False)], 'It errs only in this direction.'),
           Q('When may a tombstone disappear?', [('When no older table can still contain the value', True), ('After one day', False)], 'Otherwise the deleted value returns.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The [description of LevelDB](https://github.com/google/leveldb/blob/main/doc/impl.md) fits on a few pages, and you will recognise everything. In the paper [All File Systems Are Not Created Equal](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai) researchers examined eleven well-known programs with the method of this project and found sixty weaknesses. Next project: [Teach a Page to Read Digits](#pr-digits).'),
 ]
 
@@ -127,9 +127,16 @@ CHAPTER = chapter('pr-kv', 'B06: A Database That Survives the Plug',
                   'Log, tables, tombstones and merging: a small store that is tested with 121 power cuts.', 'pr-climate', 240,
                   ['Say when data are really safe', 'Recover from a half-written file', 'Build a log-structured store with sorted tables', 'Test for power cuts at every step'],
                   blocks, [('durability', 'the promise that confirmed data survive a failure'),
-                           ('write-ahead log', 'a file to which every change is appended before anything else happens'),
                            ('fsync', 'the request to wait until data have really reached the disk'),
                            ('sorted table', 'a file with sorted entries that is never changed after it was written'),
                            ('tombstone', 'an entry that says that a key was deleted'),
-                           ('compaction', 'merging several tables into one and dropping what is out of date')],
-                  level='advanced', part='proj', file='43p-1-06-kv.gm', section=SECTION)
+                           ('compaction (storage)', 'merging several tables into one and dropping what is out of date')],
+                  level='advanced', part='proj', file='43p-1-06-kv.gm', section=SECTION,
+                  needs=['py-files', 'db-engine', 'db-tx'],
+                  summary=[
+                      'The store never changes a value in the middle of a file. It only appends. That arrangement is a log-structured merge tree.',
+                      'Each record begins with a checksum. If the checksum does not match, the record does not exist, and everything after the first bad line is thrown away.',
+                      'write returning is not enough. After fsync the data are with the disk, which often has a memory of its own. Only at the end of that chain are they safe, and on a Mac that may need F_FULLFSYNC.',
+                      'A tombstone records that a key is gone. The mark may disappear only when no older table can still contain the value.',
+                      'The test replaces the three functions that touch the disk and lets the power fail at every contact.',
+                  ])

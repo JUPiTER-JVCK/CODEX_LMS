@@ -1,4 +1,4 @@
-"""Shared helpers for the RF and wireless instrument chapters, chapters/ch_rf_*.py.
+"""Shared helpers for the Wireless and Radio chapters, chapters/ch_rf_*.py.
 
 Fixtures come from labs/rf (written by tools/rf_fixtures.py) and are read at build time, so a number in the text and the
 number in a lab are the same number. Hardware facts carry an evidence label; keep the label when you edit the sentence."""
@@ -36,6 +36,3 @@ def permission(*rules):
 def no_hardware(what):
     return CALLOUT('note', 'You do not need the hardware',
                    'Every exercise and check on this page runs offline on synthetic lab files. ' + what + ' The command cards are for readers who own the device.')
-
-
-EVIDENCE = '''Hardware claims in these chapters carry a label. **[DS]** comes from a datasheet or official technical documentation. **[VM]** is vendor marketing. **[CR]** was reported by users, distributors or developers on public lists. **[LD]** depends on your lab: the kernel, firmware, country or room. The sources were read in December 2026. A [DS] line can go in a report with its source. A [CR] or [LD] line needs your own test first.'''

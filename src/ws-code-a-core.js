@@ -1,4 +1,4 @@
-/* Learn to Code part, shared pieces for the code stepper, the paired editors and Bit's grid world.
+/* Programming part, shared pieces for the code stepper, the paired editors and Bit's grid world.
    window.__code.lang   the language the learner prefers to read: 'py', 'js' or 'both' (kept in sync across the page)
    window.__code.val    draws a value (number, text, switch, shelf, card ...) the way a given language writes it
    window.__code.hl     syntax-highlights one line of Python or JavaScript

@@ -1,42 +1,1005 @@
 {
  "move": {
+  "welcome": {
+   "part": "start",
+   "file": "0010",
+   "section": ""
+  },
+  "setup": {
+   "part": "start",
+   "file": "0020",
+   "section": ""
+  },
+  "computers": {
+   "part": "zsh",
+   "file": "0030",
+   "section": ""
+  },
+  "zsh-basics": {
+   "part": "zsh",
+   "file": "0040",
+   "section": ""
+  },
+  "files": {
+   "part": "zsh",
+   "file": "0050",
+   "section": ""
+  },
+  "pipes": {
+   "part": "zsh",
+   "file": "0060",
+   "section": ""
+  },
+  "text": {
+   "part": "zsh",
+   "file": "0070",
+   "section": ""
+  },
+  "scripting": {
+   "part": "zsh",
+   "file": "0080",
+   "section": ""
+  },
+  "system": {
+   "part": "zsh",
+   "file": "0090",
+   "section": ""
+  },
+  "code-hello": {
+   "part": "code",
+   "file": "0100",
+   "section": ""
+  },
+  "code-vars": {
+   "part": "code",
+   "file": "0110",
+   "section": ""
+  },
+  "code-decide": {
+   "part": "code",
+   "file": "0120",
+   "section": ""
+  },
+  "code-loops": {
+   "part": "code",
+   "file": "0130",
+   "section": ""
+  },
+  "code-funcs": {
+   "part": "code",
+   "file": "0140",
+   "section": ""
+  },
+  "code-lists": {
+   "part": "code",
+   "file": "0150",
+   "section": ""
+  },
+  "code-dicts": {
+   "part": "code",
+   "file": "0160",
+   "section": ""
+  },
+  "code-debug": {
+   "part": "code",
+   "file": "0170",
+   "section": ""
+  },
+  "code-objects": {
+   "part": "code",
+   "file": "0180",
+   "section": ""
+  },
+  "code-capstone": {
+   "part": "code",
+   "file": "0190",
+   "section": ""
+  },
+  "thinking": {
+   "part": "code",
+   "file": "0200",
+   "section": ""
+  },
+  "github": {
+   "part": "code",
+   "file": "0210",
+   "section": ""
+  },
+  "py-start": {
+   "part": "code",
+   "file": "0220",
+   "section": ""
+  },
+  "py-basics": {
+   "part": "code",
+   "file": "0230",
+   "section": ""
+  },
+  "py-flow": {
+   "part": "code",
+   "file": "0240",
+   "section": ""
+  },
+  "py-data": {
+   "part": "code",
+   "file": "0250",
+   "section": ""
+  },
+  "py-files": {
+   "part": "code",
+   "file": "0260",
+   "section": ""
+  },
+  "py-errors": {
+   "part": "code",
+   "file": "0270",
+   "section": ""
+  },
+  "py-modules": {
+   "part": "code",
+   "file": "0280",
+   "section": ""
+  },
+  "py-oop": {
+   "part": "code",
+   "file": "0290",
+   "section": ""
+  },
+  "structures": {
+   "part": "algo",
+   "file": "0300",
+   "section": ""
+  },
+  "algorithms": {
+   "part": "algo",
+   "file": "0310",
+   "section": ""
+  },
+  "formats": {
+   "part": "algo",
+   "file": "0320",
+   "section": ""
+  },
+  "codes": {
+   "part": "algo",
+   "file": "0330",
+   "section": ""
+  },
+  "machine": {
+   "part": "found",
+   "file": "0340",
+   "section": ""
+  },
+  "hardware": {
+   "part": "found",
+   "file": "0350",
+   "section": ""
+  },
+  "os-internals": {
+   "part": "found",
+   "file": "0360",
+   "section": ""
+  },
+  "networks": {
+   "part": "net",
+   "file": "0370",
+   "section": ""
+  },
+  "addressing": {
+   "part": "net",
+   "file": "0380",
+   "section": ""
+  },
+  "net-local": {
+   "part": "net",
+   "file": "0390",
+   "section": ""
+  },
+  "net-reach": {
+   "part": "net",
+   "file": "0400",
+   "section": ""
+  },
+  "ports": {
+   "part": "net",
+   "file": "0410",
+   "section": ""
+  },
+  "tcp": {
+   "part": "net",
+   "file": "0420",
+   "section": ""
+  },
+  "dns": {
+   "part": "net",
+   "file": "0430",
+   "section": ""
+  },
+  "http": {
+   "part": "net",
+   "file": "0440",
+   "section": ""
+  },
+  "webproto": {
+   "part": "net",
+   "file": "0450",
+   "section": ""
+  },
+  "capture": {
+   "part": "net",
+   "file": "0460",
+   "section": ""
+  },
   "wireshark": {
    "part": "net",
-   "file": "17b-wireshark.gm",
+   "file": "0470",
    "section": ""
   },
   "nmap": {
    "part": "net",
-   "file": "17c-nmap.gm",
+   "file": "0480",
    "section": ""
   },
-  "httpclient": {
+  "ssh": {
+   "part": "net",
+   "file": "0490",
+   "section": ""
+  },
+  "vpn": {
+   "part": "net",
+   "file": "0500",
+   "section": ""
+  },
+  "routing": {
+   "part": "net",
+   "file": "0510",
+   "section": ""
+  },
+  "troubleshoot": {
+   "part": "net",
+   "file": "0520",
+   "section": ""
+  },
+  "py-net": {
+   "part": "net",
+   "file": "0530",
+   "section": ""
+  },
+  "csv": {
+   "part": "data",
+   "file": "0540",
+   "section": ""
+  },
+  "sql": {
+   "part": "data",
+   "file": "0550",
+   "section": ""
+  },
+  "sql-analytics": {
+   "part": "data",
+   "file": "0560",
+   "section": ""
+  },
+  "db-engine": {
+   "part": "data",
+   "file": "0570",
+   "section": ""
+  },
+  "db-tx": {
+   "part": "data",
+   "file": "0580",
+   "section": ""
+  },
+  "datascience": {
+   "part": "data",
+   "file": "0590",
+   "section": ""
+  },
+  "stats": {
+   "part": "data",
+   "file": "0600",
+   "section": ""
+  },
+  "datamining": {
+   "part": "data",
+   "file": "0610",
+   "section": ""
+  },
+  "data-stream": {
+   "part": "data",
+   "file": "0620",
+   "section": ""
+  },
+  "web-intro": {
    "part": "web",
-   "file": "38-httpclient.gm",
+   "file": "0630",
+   "section": ""
+  },
+  "html": {
+   "part": "web",
+   "file": "0640",
+   "section": ""
+  },
+  "css": {
+   "part": "web",
+   "file": "0650",
+   "section": ""
+  },
+  "js-basics": {
+   "part": "web",
+   "file": "0660",
+   "section": ""
+  },
+  "js-deeper": {
+   "part": "web",
+   "file": "0670",
+   "section": ""
+  },
+  "devtools": {
+   "part": "web",
+   "file": "0680",
+   "section": ""
+  },
+  "dom": {
+   "part": "web",
+   "file": "0690",
+   "section": ""
+  },
+  "cookies": {
+   "part": "web",
+   "file": "0700",
+   "section": ""
+  },
+  "xml": {
+   "part": "web",
+   "file": "0710",
+   "section": ""
+  },
+  "node": {
+   "part": "web",
+   "file": "0720",
+   "section": ""
+  },
+  "apis": {
+   "part": "web",
+   "file": "0730",
+   "section": ""
+  },
+  "typescript": {
+   "part": "web",
+   "file": "0740",
+   "section": ""
+  },
+  "react": {
+   "part": "web",
+   "file": "0750",
+   "section": ""
+  },
+  "servers": {
+   "part": "srv",
+   "file": "0760",
+   "section": ""
+  },
+  "containers": {
+   "part": "srv",
+   "file": "0770",
+   "section": ""
+  },
+  "cloud": {
+   "part": "srv",
+   "file": "0780",
+   "section": ""
+  },
+  "terraform": {
+   "part": "srv",
+   "file": "0790",
+   "section": ""
+  },
+  "distributed": {
+   "part": "srv",
+   "file": "0800",
+   "section": ""
+  },
+  "reliability": {
+   "part": "srv",
+   "file": "0810",
+   "section": ""
+  },
+  "ml": {
+   "part": "mlearn",
+   "file": "0820",
+   "section": ""
+  },
+  "ml-linear": {
+   "part": "mlearn",
+   "file": "0830",
+   "section": ""
+  },
+  "ml-trees": {
+   "part": "mlearn",
+   "file": "0840",
+   "section": ""
+  },
+  "ml-unsup": {
+   "part": "mlearn",
+   "file": "0850",
+   "section": ""
+  },
+  "opencv": {
+   "part": "mlearn",
+   "file": "0860",
+   "section": ""
+  },
+  "ml-neural": {
+   "part": "mlearn",
+   "file": "0870",
+   "section": ""
+  },
+  "ai-foundations": {
+   "part": "ai",
+   "file": "0880",
+   "section": ""
+  },
+  "ai-transformer": {
+   "part": "ai",
+   "file": "0890",
+   "section": ""
+  },
+  "ai-train": {
+   "part": "ai",
+   "file": "0900",
+   "section": ""
+  },
+  "ai-inference": {
+   "part": "ai",
+   "file": "0910",
+   "section": ""
+  },
+  "ai-images": {
+   "part": "ai",
+   "file": "0920",
+   "section": ""
+  },
+  "ai-apis": {
+   "part": "ai",
+   "file": "0930",
+   "section": ""
+  },
+  "ai-context": {
+   "part": "ai",
+   "file": "0940",
+   "section": ""
+  },
+  "ai-rag": {
+   "part": "ai",
+   "file": "0950",
+   "section": ""
+  },
+  "ai-agents": {
+   "part": "ai",
+   "file": "0960",
+   "section": ""
+  },
+  "ai-mcp": {
+   "part": "ai",
+   "file": "0970",
+   "section": ""
+  },
+  "ai-systems": {
+   "part": "ai",
+   "file": "0980",
+   "section": ""
+  },
+  "ai-evals": {
+   "part": "ai",
+   "file": "0990",
+   "section": ""
+  },
+  "ai-security": {
+   "part": "ai",
+   "file": "1000",
+   "section": ""
+  },
+  "crypto": {
+   "part": "cry",
+   "file": "1010",
+   "section": ""
+  },
+  "crypto-classical": {
+   "part": "cry",
+   "file": "1020",
+   "section": ""
+  },
+  "crypto-hashing": {
+   "part": "cry",
+   "file": "1030",
+   "section": ""
+  },
+  "crypto-collisions": {
+   "part": "cry",
+   "file": "1040",
+   "section": ""
+  },
+  "crypto-symmetric": {
+   "part": "cry",
+   "file": "1050",
+   "section": ""
+  },
+  "crypto-asymmetric": {
+   "part": "cry",
+   "file": "1060",
+   "section": ""
+  },
+  "crypto-signatures": {
+   "part": "cry",
+   "file": "1070",
+   "section": ""
+  },
+  "crypto-pki": {
+   "part": "cry",
+   "file": "1080",
+   "section": ""
+  },
+  "tls": {
+   "part": "cry",
+   "file": "1090",
+   "section": ""
+  },
+  "ipsec": {
+   "part": "cry",
+   "file": "1100",
+   "section": ""
+  },
+  "sec-privacy": {
+   "part": "cry",
+   "file": "1110",
+   "section": ""
+  },
+  "crypto-modern": {
+   "part": "cry",
+   "file": "1120",
+   "section": ""
+  },
+  "blockchain": {
+   "part": "cry",
+   "file": "1130",
+   "section": ""
+  },
+  "sec-threat": {
+   "part": "sec",
+   "file": "1140",
+   "section": ""
+  },
+  "netsec": {
+   "part": "sec",
+   "file": "1150",
+   "section": ""
+  },
+  "sec-identity": {
+   "part": "sec",
+   "file": "1160",
+   "section": ""
+  },
+  "sec-web": {
+   "part": "sec",
+   "file": "1170",
+   "section": ""
+  },
+  "sec-memory": {
+   "part": "sec",
+   "file": "1180",
+   "section": ""
+  },
+  "sec-sandbox": {
+   "part": "sec",
+   "file": "1190",
+   "section": ""
+  },
+  "sec-supply": {
+   "part": "sec",
+   "file": "1200",
+   "section": ""
+  },
+  "sec-files": {
+   "part": "sec",
+   "file": "1210",
+   "section": ""
+  },
+  "sec-detect": {
+   "part": "sec",
+   "file": "1220",
    "section": ""
   },
   "defend": {
    "part": "sec",
-   "file": "42.90-defend.gm",
+   "file": "1230",
    "section": ""
   },
-  "opencv": {
-   "part": "data",
-   "file": "28.90-opencv.gm",
+  "rf-physics": {
+   "part": "rf",
+   "file": "1240",
+   "section": ""
+  },
+  "sdr-basics": {
+   "part": "rf",
+   "file": "1250",
+   "section": ""
+  },
+  "sdr-signals": {
+   "part": "rf",
+   "file": "1260",
+   "section": ""
+  },
+  "sdr-decode": {
+   "part": "rf",
+   "file": "1270",
+   "section": ""
+  },
+  "wifi": {
+   "part": "rf",
+   "file": "1280",
+   "section": ""
+  },
+  "rfdev-alfa": {
+   "part": "rf",
+   "file": "1290",
+   "section": ""
+  },
+  "rfdev-stack": {
+   "part": "rf",
+   "file": "1300",
+   "section": ""
+  },
+  "rfdev-wifimon": {
+   "part": "rf",
+   "file": "1310",
+   "section": ""
+  },
+  "ble": {
+   "part": "rf",
+   "file": "1320",
+   "section": ""
+  },
+  "lowpower": {
+   "part": "rf",
+   "file": "1330",
+   "section": ""
+  },
+  "lora": {
+   "part": "rf",
+   "file": "1350",
+   "section": ""
+  },
+  "rfdev-nrf": {
+   "part": "rf",
+   "file": "1360",
+   "section": ""
+  },
+  "wltest": {
+   "part": "rf",
+   "file": "1370",
+   "section": ""
+  },
+  "rf-capstone": {
+   "part": "rf",
+   "file": "1380",
+   "section": ""
+  },
+  "hack-rules": {
+   "part": "hack",
+   "file": "1390",
+   "section": ""
+  },
+  "hack-osint": {
+   "part": "hack",
+   "file": "1400",
+   "section": ""
+  },
+  "hack-dns": {
+   "part": "hack",
+   "file": "1410",
+   "section": ""
+  },
+  "hack-enum": {
+   "part": "hack",
+   "file": "1420",
+   "section": ""
+  },
+  "hack-physical": {
+   "part": "hack",
+   "file": "1430",
+   "section": ""
+  },
+  "hack-ssh": {
+   "part": "hack",
+   "file": "1450",
+   "section": ""
+  },
+  "hack-spoof": {
+   "part": "hack",
+   "file": "1460",
+   "section": ""
+  },
+  "hack-web": {
+   "part": "hack",
+   "file": "1470",
+   "section": ""
+  },
+  "hack-priv": {
+   "part": "hack",
+   "file": "1480",
+   "section": ""
+  },
+  "hack-blue": {
+   "part": "hack",
+   "file": "1500",
+   "section": ""
+  },
+  "itp-intro": {
+   "part": "field",
+   "file": "1510",
+   "section": ""
+  },
+  "httpclient": {
+   "part": "field",
+   "file": "1520",
+   "section": ""
+  },
+  "itp-magic": {
+   "part": "field",
+   "file": "1530",
+   "section": ""
+  },
+  "itp-cert": {
+   "part": "field",
+   "file": "1540",
+   "section": ""
+  },
+  "itp-pcap": {
+   "part": "field",
+   "file": "1550",
+   "section": ""
+  },
+  "itp-binary": {
+   "part": "field",
+   "file": "1560",
+   "section": ""
+  },
+  "itp-decode": {
+   "part": "field",
+   "file": "1570",
+   "section": ""
+  },
+  "itp-inventory": {
+   "part": "field",
+   "file": "1580",
+   "section": ""
+  },
+  "itp-tunnels": {
+   "part": "field",
+   "file": "1590",
+   "section": ""
+  },
+  "itp-api": {
+   "part": "field",
+   "file": "1600",
+   "section": ""
+  },
+  "itp-extract": {
+   "part": "field",
+   "file": "1610",
+   "section": ""
+  },
+  "itp-triage": {
+   "part": "field",
+   "file": "1620",
+   "section": ""
+  },
+  "itp-site": {
+   "part": "field",
+   "file": "1630",
+   "section": ""
+  },
+  "itp-phone": {
+   "part": "field",
+   "file": "1640",
+   "section": ""
+  },
+  "itp-slow": {
+   "part": "field",
+   "file": "1650",
+   "section": ""
+  },
+  "pr-map": {
+   "part": "proj",
+   "file": "1660",
+   "section": ""
+  },
+  "pr-backup": {
+   "part": "proj",
+   "file": "1670",
+   "section": ""
+  },
+  "pr-game": {
+   "part": "proj",
+   "file": "1680",
+   "section": ""
+  },
+  "pr-dns": {
+   "part": "proj",
+   "file": "1690",
+   "section": ""
+  },
+  "pr-search": {
+   "part": "proj",
+   "file": "1700",
+   "section": ""
+  },
+  "pr-climate": {
+   "part": "proj",
+   "file": "1710",
+   "section": ""
+  },
+  "pr-kv": {
+   "part": "proj",
+   "file": "1720",
+   "section": ""
+  },
+  "pr-digits": {
+   "part": "proj",
+   "file": "1730",
+   "section": ""
+  },
+  "pr-agent": {
+   "part": "proj",
+   "file": "1740",
+   "section": ""
+  },
+  "pr-watch": {
+   "part": "proj",
+   "file": "1750",
+   "section": ""
+  },
+  "pr-ca": {
+   "part": "proj",
+   "file": "1760",
+   "section": ""
+  },
+  "pr-siem": {
+   "part": "proj",
+   "file": "1770",
+   "section": ""
+  },
+  "pr-poster": {
+   "part": "proj",
+   "file": "1780",
+   "section": ""
+  },
+  "pr-chat": {
+   "part": "proj",
+   "file": "1790",
+   "section": ""
+  },
+  "pr-ship": {
+   "part": "proj",
+   "file": "1800",
+   "section": ""
+  },
+  "capstone": {
+   "part": "proj",
+   "file": "1810",
+   "section": ""
+  },
+  "web-capstone": {
+   "part": "proj",
+   "file": "1820",
+   "section": ""
+  },
+  "next": {
+   "part": "proj",
+   "file": "1830",
+   "section": ""
+  },
+  "cheats": {
+   "part": "ref",
+   "file": "1840",
+   "section": ""
+  },
+  "cisco": {
+   "part": "ref",
+   "file": "1850",
+   "section": ""
+  },
+  "wireshark-ref": {
+   "part": "ref",
+   "file": "1860",
+   "section": ""
+  },
+  "posters": {
+   "part": "ref",
+   "file": "1870",
+   "section": ""
+  },
+  "fixes": {
+   "part": "ref",
+   "file": "1880",
+   "section": ""
+  },
+  "sec-access": {
+   "part": "sec",
+   "file": "1165",
+   "section": ""
+  },
+  "js-data": {
+   "part": "web",
+   "file": "0665",
+   "section": ""
+  },
+  "js-async": {
+   "part": "web",
+   "file": "0675",
+   "section": ""
+  },
+  "node-servers": {
+   "part": "web",
+   "file": "0725",
+   "section": ""
+  },
+  "httpclient-explore": {
+   "part": "field",
+   "file": "1525",
    "section": ""
   }
  },
  "sections": {
-  "Everyday networking": [
+  "First programs": [
+   "code-hello",
+   "code-vars",
+   "code-decide",
+   "code-loops",
+   "code-funcs",
+   "code-lists",
+   "code-dicts",
+   "code-debug",
+   "code-objects",
+   "code-capstone"
+  ],
+  "Working like a programmer": [
+   "thinking",
+   "github"
+  ],
+  "Python": [
+   "py-start",
+   "py-basics",
+   "py-flow",
+   "py-data",
+   "py-files",
+   "py-errors",
+   "py-modules",
+   "py-oop"
+  ],
+  "Data structures and algorithms": [
+   "structures",
+   "algorithms"
+  ],
+  "Representing data": [
+   "formats",
+   "codes"
+  ],
+  "How networks work": [
+   "networks",
+   "addressing",
    "net-local",
-   "net-reach",
+   "net-reach"
+  ],
+  "Transport, names and the web": [
+   "ports",
+   "tcp",
    "dns",
    "http",
-   "ports"
+   "webproto"
   ],
-  "Protocols and packets": [
-   "tcp",
-   "webproto",
+  "Seeing traffic": [
    "capture",
    "wireshark",
    "nmap"
@@ -44,8 +1007,11 @@
   "Connecting networks": [
    "ssh",
    "vpn",
-   "routing",
-   "troubleshoot"
+   "routing"
+  ],
+  "Putting it to work": [
+   "troubleshoot",
+   "py-net"
   ],
   "Tables and databases": [
    "csv",
@@ -60,14 +1026,6 @@
    "datamining",
    "data-stream"
   ],
-  "Machine learning": [
-   "ml",
-   "ml-linear",
-   "ml-trees",
-   "ml-unsup",
-   "ml-neural",
-   "opencv"
-  ],
   "The page": [
    "web-intro",
    "html",
@@ -75,7 +1033,9 @@
   ],
   "JavaScript and the browser": [
    "js-basics",
+   "js-data",
    "js-deeper",
+   "js-async",
    "devtools",
    "dom",
    "cookies"
@@ -83,17 +1043,29 @@
   "Data and services": [
    "xml",
    "node",
-   "apis",
-   "httpclient"
+   "node-servers",
+   "apis"
   ],
   "Larger front ends": [
    "typescript",
    "react"
   ],
-  "Models": [
+  "Running services": [
+   "servers",
+   "containers",
+   "cloud",
+   "terraform"
+  ],
+  "Systems at scale": [
+   "distributed",
+   "reliability"
+  ],
+  "Large models": [
    "ai-foundations",
    "ai-transformer",
-   "ai-inference"
+   "ai-train",
+   "ai-inference",
+   "ai-images"
   ],
   "Building with models": [
    "ai-apis",
@@ -107,45 +1079,177 @@
    "ai-evals",
    "ai-security"
   ],
-  "Training": [
-   "ai-train",
-   "ai-images"
-  ],
-  "Cryptography": [
+  "Foundations": [
    "crypto",
-   "crypto-classical",
+   "crypto-classical"
+  ],
+  "Algorithms": [
    "crypto-hashing",
    "crypto-collisions",
    "crypto-symmetric",
    "crypto-asymmetric",
-   "crypto-signatures",
-   "crypto-pki",
-   "blockchain",
-   "crypto-modern"
+   "crypto-signatures"
   ],
-  "Networks": [
-   "netsec",
+  "Protocols": [
+   "crypto-pki",
    "tls",
-   "ipsec"
+   "ipsec",
+   "sec-privacy"
+  ],
+  "Further topics": [
+   "crypto-modern",
+   "blockchain"
+  ],
+  "Planning": [
+   "sec-threat",
+   "netsec",
+   "sec-identity",
+   "sec-access"
   ],
   "Systems and applications": [
-   "sec-threat",
-   "sec-identity",
    "sec-web",
    "sec-memory",
    "sec-sandbox",
    "sec-supply",
    "sec-files"
   ],
-  "Defence": [
-   "sec-privacy",
+  "Watching and responding": [
    "sec-detect",
    "defend"
+  ],
+  "Radio": [
+   "rf-physics",
+   "sdr-basics",
+   "sdr-signals",
+   "sdr-decode"
+  ],
+  "Wi-Fi": [
+   "wifi",
+   "rfdev-alfa",
+   "rfdev-stack",
+   "rfdev-wifimon"
+  ],
+  "Low-power networks": [
+   "ble",
+   "lowpower",
+   "lora",
+   "rfdev-nrf"
+  ],
+  "Testing and reporting": [
+   "wltest",
+   "rf-capstone"
+  ],
+  "Build projects": [
+   "pr-map",
+   "pr-backup",
+   "pr-game",
+   "pr-dns",
+   "pr-search",
+   "pr-climate",
+   "pr-kv",
+   "pr-digits",
+   "pr-agent",
+   "pr-watch",
+   "pr-ca",
+   "pr-siem",
+   "pr-poster",
+   "pr-chat",
+   "pr-ship"
+  ],
+  "Capstones and next steps": [
+   "capstone",
+   "web-capstone",
+   "next"
   ]
+ },
+ "also": {
+  "zsh": {
+   "Projects": [
+    "pr-backup"
+   ]
+  },
+  "algo": {
+   "Projects": [
+    "itp-magic",
+    "pr-search",
+    "pr-poster"
+   ]
+  },
+  "net": {
+   "Wireless (after Cryptography)": [
+    "wifi",
+    "ble",
+    "lowpower",
+    "lora"
+   ],
+   "Projects": [
+    "itp-pcap",
+    "itp-tunnels",
+    "pr-dns",
+    "capstone"
+   ]
+  },
+  "data": {
+   "Projects": [
+    "itp-phone",
+    "pr-climate",
+    "pr-kv"
+   ]
+  },
+  "web": {
+   "Projects": [
+    "itp-api",
+    "itp-extract",
+    "pr-game",
+    "pr-chat",
+    "web-capstone"
+   ]
+  },
+  "srv": {
+   "Projects": [
+    "itp-slow",
+    "pr-watch",
+    "pr-ship"
+   ]
+  },
+  "mlearn": {
+   "Projects": [
+    "pr-digits"
+   ]
+  },
+  "ai": {
+   "Projects": [
+    "pr-agent"
+   ]
+  },
+  "cry": {
+   "Projects": [
+    "itp-cert",
+    "pr-ca"
+   ]
+  },
+  "sec": {
+   "Projects": [
+    "itp-binary",
+    "itp-inventory",
+    "itp-site",
+    "pr-siem"
+   ]
+  },
+  "hack": {
+   "Wireless": [
+    "rfdev-wifimon",
+    "wltest"
+   ],
+   "Projects": [
+    "itp-decode",
+    "itp-triage"
+   ]
+  }
  },
  "art": {
   "welcome": "The loop of this book. The error in the middle belongs to it: read the message, change one thing, run it again.",
-  "setup": "Eight things for the workbench, in the order of this chapter. The last one is a folder full of files to practice on.",
+  "setup": "Eight things for the workbench, in the order of this chapter. The last one is a folder full of files to practise on.",
   "computers": "Eight switches. Read as a number they are 65, read as text a capital A, read as brightness a dark grey. The switches do not know which.",
   "machine": "From a switch to a gate, from gates to an adder, from adders to a processor. Every step is the one before it, many times over.",
   "formats": "The first 33 bytes of a PNG file, and the picture they announce. Once you know the pattern, you can read it without any program.",
@@ -182,7 +1286,7 @@
   "nmap": "Two hundred doors, each knocked on once. Most are closed, five are open, and where a firewall stands nobody answers.",
   "ssh": "The private key never leaves your Mac. It only signs, and the server checks the signature with the public half.",
   "vpn": "Everybody on the way sees that something passes, and how much. What it is, and for which device, only your home can see.",
-  "routing": "The shortest way through a net of 26 routers, found with Dijkstra’s method from this chapter. If one link fails, the others still know a way.",
+  "routing": "The shortest way through a net of 26 routers, found with Dijkstra’s method. If one link fails, the others still know a way.",
   "troubleshoot": "Start at the bottom and climb. The first step that does not hold is the one to repair, and everything above it can wait.",
   "wifi": "Three networks can share the 2.4 GHz band without disturbing each other. A fourth one in between disturbs two of them.",
   "ble": "After every exchange the connection jumps to another channel, here five further each time. Three more channels are reserved for being found.",
@@ -198,7 +1302,7 @@
   "py-modules": "Python looks in one place after the other and takes the first match. That is also why your own file must not be called json.py.",
   "py-oop": "Nothing moves until the end of the chain asks for a value. That is why a file of ten gigabytes needs no more memory than one line.",
   "structures": "The same values can be kept in different shapes. The shape decides what is quick and what is slow.",
-  "algorithms": "Merge sort at work on 32 numbers. Small ordered runs become larger ones, and five rounds are enough.",
+  "algorithms": "Breadth-first search on a small graph. Every place one step away is visited before any place two steps away.",
   "py-net": "Eight questions at once instead of one after the other. Four ports answer, and each answer gets a name.",
   "csv": "A CSV file is text with commas. One comma too many inside a value, without quotes, and the whole row slips.",
   "sql": "A join draws lines between rows whose keys agree. Some rows find several partners, some find none.",
@@ -219,7 +1323,7 @@
   "html": "Good HTML says what something is, not how it looks. That is why a program can read this page aloud.",
   "css": "Every element is a box inside a box inside a box. And if three rules want to set its colour, the most exact selector wins.",
   "js-basics": "The sign decides what happens to the types. A plus glues text together, and a star makes numbers of it.",
-  "js-deeper": "One thread and two queues. Promises that are ready go first, then the next task, and nothing interrupts the function that is running.",
+  "js-deeper": "A function takes the variables of its birthplace with it. Nothing outside can reach them.",
   "devtools": "Point at an element and see its boxes. Look at the waterfall and see what the page was waiting for.",
   "dom": "The page as a tree. One listener on the list is enough for all its entries, because every click travels upwards.",
   "cookies": "Two sites, one advertiser. The number in its cookie ties both visits to the same reader.",
@@ -280,7 +1384,6 @@
   "sdr-signals": "Strength becomes yes or no, and long and short pulses become ones and zeros. That is the way from a radio wave to data.",
   "sdr-decode": "One message from an aircraft, 28 hexadecimal digits long. The last six tell you whether you may believe the others.",
   "rfdev-nrf": "The memory of the dongle, to scale. The program that lies at 0x1000 decides what the dongle is.",
-  "rfdev-layers": "Six letters, and what every layer adds to them on an encrypted Bluetooth link.",
   "rf-capstone": "Three instruments, three clocks. Two events that all of them noticed are enough to put everything on one line.",
   "pr-backup": "Two places, every day, with the older copies thinned out. The arrow back is the part that most people never try.",
   "pr-dns": "Every device asks your server first. Most questions go on, encrypted. Some get their answer from you, and some get none.",
@@ -311,16 +1414,14 @@
   "next": "Nine tracks begin where this book ends. One of them is enough to start with.",
   "cheats": "Fifteen small things from these pages. You do not have to know them by heart, only that they are here.",
   "cisco": "One switch, three networks. The colour of a port says where a device belongs, and the trunk carries all three to the router.",
-  "fixes": "A message tells you what you see, not what it means. The step between the two is what this chapter shows for every error."
+  "fixes": "A message tells you what you see, not what it means. The step between the two is what this chapter shows for every error.",
+  "sec-access": "The login is genuine. That does not make every invoice hers.",
+  "js-async": "One thread and two queues. Promises that are ready go first, then the next task, and nothing interrupts the function that is running.",
+  "js-data": "Each step takes a list and hands a new one on. What goes in stays as it was.",
+  "node-servers": "A request walks down the line. Each station passes it on or answers it."
  },
  "add": {
   "computers": {
-   "numbers": [
-    {
-     "apex": "float",
-     "about": "Step through how 0.15625 becomes sign, exponent and mantissa. Then type 0.1 in the free-play box and compare it with the value the machine really stores."
-    }
-   ],
    "kernel": [
     {
      "apex": "syscall",
@@ -335,7 +1436,7 @@
      "about": "Type a message and watch TCP, IP and Ethernet each wrap it in a header. The checksums are real, so change one letter and look for the bytes that move."
     }
    ],
-   "link": [
+   "hubs-switches-and-broadcast-domains": [
     {
      "apex": "switch",
      "about": "Send a frame to a machine the switch has never heard from, then send the reply. The first is flooded to every port; the second goes to one."
@@ -372,15 +1473,13 @@
     }
    ]
   },
-  "thinking": {
-   "git": [
+  "github": {
+   "objects": [
     {
      "apex": "gitobjects",
      "about": "Edit the file and watch its object id change, then the tree that lists it, then the commit that points at the tree. The id is the one `git hash-object` prints."
     }
-   ]
-  },
-  "github": {
+   ],
    "review": [
     {
      "apex": "diff",
@@ -517,10 +1616,21 @@
      "about": "Lose the reply to a payment and let the client retry. Without a key the customer pays twice. With one, the server replays its first answer."
     }
    ],
-   "limits": [
+   "glossary-and-next-steps": [
     {
-     "apex": "retry",
-     "about": "Compare a thousand clients that all retry after one second with the same clients using random delays. Then trip the circuit breaker and watch it test the water before closing."
+     "t": "callout",
+     "kind": "try",
+     "title": "Projects: a scripted terminal and a dashboard",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[Capstone: a LAN Dashboard](#web-capstone) is the large project of this part, about 180 minutes: an API with a JSON file behind it, checks of your own devices, and a page that shows them."
+      },
+      {
+       "t": "p",
+       "text": "[P08: Make the Terminal Do the Boring Part](#itp-api) is advanced, about 120 minutes. It drives a local socket API with a token and the smallest set of rights, the same ideas as here without HTTP. It needs the app iTERMiNAL, and the machine `itp-web` from P07, so do P07 first."
+      }
+     ]
     }
    ]
   },
@@ -529,6 +1639,23 @@
     {
      "apex": "swcache",
      "about": "A service worker answers requests from inside the browser. Choose a strategy, switch the network off, and see whether you get a page, an old page or an error."
+    }
+   ],
+   "practice": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Projects: a game and a chat",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Begin with [B02: A Game in the Browser](#pr-game), about 180 minutes: a ship, drifting rocks and sound, without a library. Its tests need only Node and the command that the project shows."
+      },
+      {
+       "t": "p",
+       "text": "[B13: Chat from Scratch](#pr-chat) is advanced, about 210 minutes: a [WebSocket](#webproto/websocket) server written by hand in Python, and the page that talks to it."
+      }
+     ]
     }
    ]
   },
@@ -545,6 +1672,19 @@
     {
      "apex": "lb",
      "about": "Send the same traffic through six balancing rules. Compare plain random with “look at two servers and pick the quieter one”."
+    }
+   ],
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: Ship It",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Not every site needs a server of its own. [B14: Ship It](#pr-ship) builds, checks and publishes your projects as a static site with [GitHub](#github) Actions, in about 120 minutes. You need one finished project of your own, for example the game from B02. Remove the entries of projects you have not done from `projects.json`, or the build stops."
+      }
+     ]
     }
    ]
   },
@@ -616,6 +1756,12 @@
      "apex": "aead",
      "about": "Reuse a nonce and see two messages leak each other. Then change one ciphertext bit and see the tag catch it."
     }
+   ],
+   "keys": [
+    {
+     "apex": "envelope",
+     "about": "Encrypt a file with a data key and wrap that key with a master key. Then rotate the master key and see how little has to be rewritten."
+    }
    ]
   },
   "crypto-asymmetric": {
@@ -639,12 +1785,6 @@
     {
      "apex": "ecc",
      "about": "Walk from the base point one step at a time. Going forward is easy. Finding how many steps led to a given point is the hard problem."
-    }
-   ],
-   "hybrid": [
-    {
-     "apex": "envelope",
-     "about": "Encrypt a file with a data key and wrap that key with a master key. Then rotate the master key and see how little has to be rewritten."
     }
    ]
   },
@@ -714,6 +1854,23 @@
      "apex": "tlsdowngrade",
      "about": "Strip the strong suites from the hello and see whether the handshake notices. Then force an export suite and see why it no longer does."
     }
+   ],
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Projects: broken certificates and your own authority",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Begin with [P02: Why Does This HTTPS Connection Fail?](#itp-cert): one good and five broken certificates, all on `localhost`, in about 90 minutes. Use the `openssl@3` from Homebrew that you installed in [the chapter on certificates](#crypto-pki/calab). Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
+      },
+      {
+       "t": "p",
+       "text": "Then [B10: Two Services That Trust Nobody](#pr-ca) runs a certificate authority of your own whose certificates renew themselves every hour, in about 180 minutes. The project explains its small table of who may do what."
+      }
+     ]
+    }
    ]
   },
   "ipsec": {
@@ -752,6 +1909,19 @@
      "apex": "mailauth",
      "about": "Change the sender’s address, the body and the signature separately. Look for the one tampering case that still passes DMARC, and work out why."
     }
+   ],
+   "next": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: What Does This Phishing Kit Hide?",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "You can now read what a domain says about its mail. [P05: What Does This Phishing Kit Hide?](#itp-decode) starts with one phishing email and takes its link and its attachment apart, in about 90 minutes. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
+      }
+     ]
+    }
    ]
   },
   "hack-spoof": {
@@ -784,22 +1954,6 @@
     }
    ]
   },
-  "hack-modern": {
-   "oauth": [
-    {
-     "apex": "identity",
-     "about": "Compare the tokens a site can hand you: what each contains, who can read it and what stops a copy from being used."
-    }
-   ]
-  },
-  "js-deeper": {
-   "event-loop": [
-    {
-     "apex": "eventloop",
-     "about": "Pick a puzzle and write down the order of the output before you step through it. The surprise is nearly always a promise that overtakes a timer."
-    }
-   ]
-  },
   "formats": {
    "executables": [
     {
@@ -826,13 +1980,43 @@
      "poster": "exif",
      "about": "Where a camera writes the time, the model and sometimes the place. It is a TIFF file inside a JPEG."
     }
-   ]
-  },
-  "system": {
+   ],
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Projects: a USB stick and a poster",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P01: What Is Really on This USB Stick?](#itp-magic) gives you a folder of misnamed, damaged and disguised files. You identify them by their bytes and write a one-page report, in about 90 minutes. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The form of the report is [explained there too](#itp-intro/report). The app iTERMiNAL is optional: every step also has an ordinary command."
+      },
+      {
+       "t": "p",
+       "text": "[B12: Draw a File](#pr-poster) is a program of your own that turns any PNG, GIF, WAV, ZIP or ELF file into a poster, in about 150 minutes."
+      }
+     ]
+    }
+   ],
    "mac-formats": [
     {
      "poster": "bplist",
      "about": "A binary property list, the form in which most settings of your Mac are stored. The table of places at the end tells the reader where every object is."
+    }
+   ]
+  },
+  "system": {
+   "practice": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: A Backup You Have Tested",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "You now have everything for [B01: A Backup You Have Tested](#pr-backup): files, permissions, scripts, and the jobs macOS runs for you. It takes about 120 minutes and leaves you with encrypted copies in two places and a restore test that proves they work. An external disk is enough for the second place. Skip the Python program in the section on deduplication and the exercise until you have read [Python Data Structures](#py-data)."
+      }
+     ]
     }
    ]
   },
@@ -870,6 +2054,19 @@
      "poster": "docx",
      "about": "A Word document is a ZIP archive full of XML. This is the smallest one that Word still opens."
     }
+   ],
+   "practice": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: Get the Data Out of the Page",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "You can now read a page with CSS selectors and with XPath. [P09: Get the Data Out of the Page](#itp-extract) uses both on a bookshop that runs on your own Mac, stays inside what `robots.txt` allows and delivers a checked table, in about 90 minutes. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
+      }
+     ]
+    }
    ]
   },
   "netsec": {
@@ -877,6 +2074,248 @@
     {
      "apex": "attacks",
      "about": "Four attacks with real numbers. For each, read the defence at the bottom and find its row in the table above."
+    }
+   ]
+  },
+  "algorithms": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: A Search Engine for Your Notes",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Data structures and algorithms come together in [B04: A Search Engine for Your Notes](#pr-search), about 150 minutes. You can build the index, the ranking and the snippets now. The web page at the end needs [The DOM](#dom), and one comparison uses [SQL](#sql), so leave these two for later."
+      }
+     ]
+    }
+   ]
+  },
+  "wireshark": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: What Happened on the Wire?",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "You are ready for [P03: What Happened on the Wire?](#itp-pcap): one short capture, read field by field and byte by byte, in about 75 minutes. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
+      }
+     ]
+    }
+   ]
+  },
+  "ssh": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: How Do I Reach the Machine I Cannot Reach?",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P07: How Do I Reach the Machine I Cannot Reach?](#itp-tunnels) uses ProxyJump and a local forward to reach machines behind a bastion, in about 90 minutes. The lab runs in Docker, which [Containers](#containers) explains. If Docker is new to you, come back after that chapter. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes."
+      }
+     ]
+    }
+   ]
+  },
+  "py-net": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Projects: a DNS server and netkit",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[B03: A DNS Server That Says No](#pr-dns) blocks advertising for your whole home and names your own devices, in about 150 minutes. It explains the parts of `asyncio` that go beyond this chapter."
+      },
+      {
+       "t": "p",
+       "text": "[Capstone: netkit](#capstone) combines subnet maths, ping, DNS, port scan and log analysis in one tested, installable command, in about 120 minutes."
+      }
+     ]
+    }
+   ]
+  },
+  "db-tx": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: What Does This Phone Still Remember?",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "Pages, the write-ahead log and SQL are what you need for [P12: What Does This Phone Still Remember?](#itp-phone): a message database from a drowned phone, a second file with the last evening in it, and a deleted message that is still there. It takes about 120 minutes. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
+      }
+     ]
+    }
+   ]
+  },
+  "stats": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: One Question, Real Data",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[B05: One Question, Real Data](#pr-climate) asks one question of two hundred years of thermometer readings, in about 150 minutes. You need SQL, [resampling](#datascience/resampling) and the intervals from this chapter. The project gives you the code for two things the book has not shown yet: the function `slope()` in `climate.py`, and the picture as SVG."
+      }
+     ]
+    }
+   ]
+  },
+  "data-stream": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: A Database That Survives the Plug",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "You have seen pages, transactions and the Bloom filter. In [B06: A Database That Survives the Plug](#pr-kv) you build a small key–value store with all three ideas and test it with 121 power cuts. Plan about 240 minutes, in two or three sittings."
+      }
+     ]
+    }
+   ]
+  },
+  "reliability": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Projects: a slow page and a watchful eye",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P13: Why Is This Page So Slow?](#itp-slow) shows six pages with the same symptom and six different causes, in about 90 minutes. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
+      },
+      {
+       "t": "p",
+       "text": "[B09: Watch Your Own Systems](#pr-watch) sets up Prometheus, Grafana, an exporter of your own and alarms you have tested, in about 150 minutes. The backup from B01 is one of its examples. Leave it out if you have not built it."
+      }
+     ]
+    }
+   ]
+  },
+  "ml-neural": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: Teach a Page to Read Digits",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[B07: Teach a Page to Read Digits](#pr-digits) trains a small network like the one in this chapter, packs it into one byte per number and lets a web page read what your finger draws. Plan about 180 minutes."
+      }
+     ]
+    }
+   ]
+  },
+  "ai-security": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: An Assistant on a Leash",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[B08: An Assistant on a Leash](#pr-agent) brings this part together: an assistant on your own computer that reads your notes, asks before it changes anything and cannot be talked into sending your data away. It takes about 210 minutes. The model is a download of 3.3 GB, so start that first."
+      }
+     ]
+    }
+   ]
+  },
+  "sec-supply": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: What Will This Program Load and Do?",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P04: What Will This Program Load and Do?](#itp-binary) reads ELF, Mach-O and PE files without running them, and finds what a tampered copy changes. It takes about 90 minutes. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
+      }
+     ]
+    }
+   ]
+  },
+  "sec-detect": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: A Detective’s Desk",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[B11: A Detective’s Desk](#pr-siem) gives you eight hours of traffic with three intruders in it. You find them with SQL and then build the desk that finds the next ones. Plan about 180 minutes, in two evenings."
+      }
+     ]
+    }
+   ]
+  },
+  "defend": {
+   "glossary-and-next-steps": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Projects: open ports and a changed website",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P06: What Is Listening, and Who Can Reach It?](#itp-inventory) lists every open port on your own machines and compares what is with what should be, in about 90 minutes."
+      },
+      {
+       "t": "p",
+       "text": "[P11: Who Changed This Website, and What?](#itp-site) is an incident from start to finish: a shop that works perfectly and steals cards. It takes about 120 minutes, and it explains the Base64 step where it needs it."
+      },
+      {
+       "t": "p",
+       "text": "Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
+      }
+     ]
+    }
+   ]
+  },
+  "hack-priv": {
+   "next": [
+    {
+     "t": "callout",
+     "kind": "try",
+     "title": "Project: Something Is Wrong on This Machine",
+     "blocks": [
+      {
+       "t": "p",
+       "text": "[P10: Something Is Wrong on This Machine](#itp-triage) is an incident in two parts: a password spray that succeeded, and a hijacked `PATH`. You preserve, contain, recover and report, in about 120 minutes. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes. The app iTERMiNAL is optional: every step also has an ordinary command."
+      }
+     ]
+    }
+   ]
+  },
+  "py-basics": {
+   "floats-are-binary-fractions": [
+    {
+     "apex": "float",
+     "about": "Step through how 0.15625 becomes sign, exponent and mantissa. Then type 0.1 in the free-play box and compare it with the value the machine really stores."
+    }
+   ]
+  },
+  "js-async": {
+   "event-loop": [
+    {
+     "apex": "eventloop",
+     "about": "Pick a puzzle and write down the order of the output before you step through it. The surprise is nearly always a promise that overtakes a timer."
     }
    ]
   }

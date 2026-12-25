@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseBook, type Book } from "./book.ts";
+import { aidsOf, parseBook, redirected, type Book } from "./book.ts";
 import { layoutChapter, newUi, type Doc } from "./blocks.ts";
 import { spansText } from "./text.ts";
 import { runInteractive } from "./run.ts";
@@ -70,7 +70,7 @@ export function docToText(doc: Doc): string {
 
 export function dumpChapter(book: Book, id: string, width: number, open?: string): string {
   const out: string[] = [];
-  const ids = id === "all" ? book.chapters.map((c) => c.id) : [id];
+  const ids = id === "all" ? book.chapters.map((c) => c.id) : [redirected(book, id)];
   for (const cid of ids) {
     const c = book.byId.get(cid);
     if (!c) throw new Error(`no chapter "${cid}" (try --list)`);
@@ -82,6 +82,8 @@ export function dumpChapter(book: Book, id: string, width: number, open?: string
       prev: book.chapters[i - 1] && { id: book.chapters[i - 1].id, title: book.chapters[i - 1].title },
       next: book.chapters[i + 1] && { id: book.chapters[i + 1].id, title: book.chapters[i + 1].title },
       partTitle: book.parts.find((p) => p.id === c.part)?.title,
+      alsoTitle: book.parts.find((p) => p.id === c.also?.part)?.title,
+      ...aidsOf(book, c),
     });
     out.push(docToText(doc));
   }

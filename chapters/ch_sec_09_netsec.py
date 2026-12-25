@@ -1,26 +1,27 @@
+from apex import LAB
 from lib import *
 
-# Security part, section "Network Security", chapter 1 of 3 (then TLS and IPsec). The map of network defences:
-# what protects which layer, how firewalls decide, why we segment, what IDS and IPS see, how Wi-Fi and zero trust change the model.
+# Defensive Security: the map of network defences after threat modelling.
+# What protects which layer, how firewalls decide, why we segment, what IDS and IPS see, how Wi-Fi and zero trust change the model.
 
 blocks = [
-    P('''Cryptography protects data; **network security** decides who may reach it in the first place and what can be seen on the way. This chapter is the map for the three network-security chapters. It starts with the threats a network faces and the idea of **defence in depth**, shows which protection lives at which layer (where TLS, IPsec, Wi-Fi encryption and firewalls each sit), and then
-    covers the controls you will actually configure: **firewalls** (with a lab and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps each attack in the Ethical Hacking course to the control that stops it. The two chapters that follow go deep on the two big protocols (TLS and IPsec), and two tools from the Networking part show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
+    P('''[Threat Modelling](#sec-threat) left you with a drawing and a dashed line wherever data cross from one zone of trust to another. On a network those lines are the places a control can stand. Cryptography protects data; **network security** decides who may reach it in the first place and what can be seen on the way. This chapter is the map of network security. It starts with the threats a network faces and the idea of **defence in depth**, shows which protection lives at which layer (where TLS, IPsec, Wi-Fi encryption and firewalls each sit), and then
+    covers the controls you will actually configure: **firewalls** (with two labs and a rule evaluator you write), **segmentation** and DMZs, **IDS and IPS**, **wireless** security, and **zero trust**. It ends with a table that maps attacks from other chapters, some of them later in the book, to the control that stops them. [TLS](#tls) and [IPsec](#ipsec), already read in Cryptography, go deep on the two big protocols, and two tools from the Networking part show you what these controls look like on the wire: [Wireshark](#wireshark) and [Nmap](#nmap).'''),
 
     H2('Threats and the layers that stop them', 'model'),
     P('''Every network attack is an attack on one of the goals from [the foundations chapter](#crypto), carried out at some layer. Name the goal and the layer and the right control is usually obvious:'''),
     TABLE(['Goal attacked', 'Typical attack', 'Where it happens', 'Controls'], [
         ['**Confidentiality**', 'eavesdropping, packet capture, clear-text credentials', 'any shared link: Wi-Fi, a hub, a tap, an ISP', 'encryption at the right layer: WPA3, TLS, SSH, IPsec, WireGuard'],
-        ['**Integrity / authenticity**', 'spoofing (ARP, DHCP, DNS, IP), man in the middle, session hijack', 'layers 2 to 7', 'authenticated protocols; DAI and DHCP snooping; DNSSEC; certificates; signatures'],
-        ['**Availability**', 'floods and DoS, resource exhaustion, link cuts', 'layers 3 to 7', 'rate limiting, SYN cookies, anycast and CDNs, redundancy'],
+        ['**Integrity / authenticity**', 'spoofing (ARP, DHCP, DNS, IP), man in the middle, session hijack', 'layers 2 to 7', 'authenticated protocols; dynamic ARP inspection (DAI) and DHCP snooping (the switch records which port may answer DHCP); DNSSEC; certificates; signatures'],
+        ['**Availability**', 'floods and DoS, resource exhaustion, link cuts', 'layers 3 to 7', 'rate limiting, SYN cookies (a cookie that lets a server survive a flood of half-open connections), anycast and CDNs, redundancy'],
         ['**Access**', 'scanning, exploiting an exposed service, lateral movement after a breach', 'the whole path', 'firewalls, segmentation, patching, least privilege, zero trust'],
     ], 'Threats on a network'),
     P('''No single control is enough, so you use several that fail differently: **defence in depth**. A firewall that drops everything but port 443 does nothing about a vulnerable web application; TLS does nothing about a stolen password; segmentation does nothing about a user who is tricked into running malware. The skill is choosing layers whose failures do not line up.'''),
     TABLE(['Layer', 'Encryption', 'Other defences'], [
         ['7, application', 'SSH; S/MIME and PGP protect single messages', 'web application firewall, proxies, input validation'],
         ['4 to 6, transport and session', 'TLS, DTLS, QUIC (with TLS 1.3 inside)', 'stateful firewalls, SYN cookies, rate limits'],
-        ['3, network', 'IPsec, WireGuard', 'packet filters and ACLs, uRPF, routing security'],
-        ['2, data link', 'WPA3, MACsec (802.1AE)', '802.1X, port security, DHCP snooping, dynamic ARP inspection, VLANs'],
+        ['3, network', 'IPsec, WireGuard', 'packet filters and ACLs, uRPF (unicast reverse-path forwarding: drop a packet whose source could not have arrived on that interface), routing security'],
+        ['2, data link', 'WPA3, MACsec (802.1AE)', '802.1X, port security (a limit on addresses per switch port), DHCP snooping (the switch records which port may answer DHCP), dynamic ARP inspection, VLANs'],
         ['1, physical', '–', 'locked rooms and cabinets, disabled ports, cable and tap detection'],
     ], 'What protects each layer'),
     P('''Each kind of encryption protects what is above it and nothing below. **TLS** protects an application's data end to end, but a Wi-Fi attacker still sees the IP addresses, the DNS lookups and the TLS server name. **IPsec** or **WireGuard** hides everything above layer 3, but only between the two tunnel ends. **WPA3** protects the wireless hop only: the access point decrypts it. Pick the layer by asking *which hop do I not trust?*'''),
@@ -35,7 +36,9 @@ blocks = [
         ['**Host firewall**', 'traffic to and from one machine, often per program', 'works wherever the machine goes (macOS Application Firewall, Windows Defender Firewall, `ufw`)', 'only as strong as the machine; malware can disable it'],
     ], 'Kinds of firewall'),
     P('''Three rules govern a good rule set. Rules are evaluated **in order and the first match wins**, so specific rules go before general ones. The last rule is **default deny**: anything not explicitly allowed is dropped. And control **egress** (outbound) as well as ingress: most malware needs to call home, and a server that can reach only what it must is a server that cannot exfiltrate easily. (NAT, by the way, is not a firewall: it rewrites addresses; the stateful behaviour that makes it *look* protective is a side effect.)'''),
-    P('''In the lab, change the rule order, switch the firewall between stateless and stateful, and send packets at it. Pay attention to which rule matched, and to what happens to the *reply* of an allowed connection:'''),
+    P('Whoever puts a general permission above a special prohibition has no prohibition. The first lab uses `iptables`, the older rule language of Linux, and starts with exactly this mistake:'),
+    LAB('firewall', 'The attacker gets in although a rule forbids it. Find out why, and repair it by moving one line. Then let the normal traffic through again.'),
+    P('''In the second lab, change the rule order, switch the firewall between stateless and stateful, and send packets at it. Pay attention to which rule matched, and to what happens to the *reply* of an allowed connection:'''),
     WIDGET('fwlab'),
     P('''Here is the same logic in about thirty lines. The `decide` function is what every packet filter does; the state table is what turns it into a stateful firewall:'''),
     RUN('''
@@ -77,7 +80,7 @@ blocks = [
     allowed = (reply["src"], 443, reply["dst"], reply["dport"]) in state
     print(f"{'reply back, STATEFUL':34} {reply['src']:>12} -> {reply['dst']:<12} tcp/{reply['dport']:<5} {'allow' if allowed else 'deny':5} (found in the state table)")
     '''),
-    P('''Real rule sets are written in the firewall's own language. These are the same ideas on a Mac (the `pf` packet filter, the same engine as OpenBSD) and on Linux (`nftables`). Treat them as teaching samples: load a new `pf` ruleset on your main Mac only after `sudo pfctl -nf file` parses it, and preferably test in a virtual machine, because a mistake can cut you off or interfere with Apple's own rules.'''),
+    P('''Real rule sets are written in the firewall's own language. On a Mac that language is `pf`, the same engine as OpenBSD. `pf` evaluates rules from first to last, and the last matching rule decides, unless a rule says `quick`. The sample below starts with `block in all`, and the later `pass` rules are the ones that allow SSH and the web ports. Linux `nftables` uses the first match, like the exercise above. Treat them as teaching samples: load a new `pf` ruleset on your main Mac only after `sudo pfctl -nf file` parses it, and preferably test in a virtual machine, because a mistake can cut you off or interfere with Apple's own rules.'''),
     FILE('pf.conf (sample)', '''
     # Default: drop everything arriving, allow everything leaving, and remember connections
     set skip on lo0
@@ -119,57 +122,6 @@ blocks = [
             iif "lo" accept
     '''),
     CALLOUT('tip', 'Test the firewall you built', '''A rule set is a claim. Check it from outside with [the Nmap chapter](#nmap)'s techniques: `nmap -Pn -p- your-host` lists what is reachable, and `nmap -sA` helps tell stateless from stateful filtering. For your own router or a lab, that is the audit; for networks you do not own, you need written permission first.'''),
-    EX('netsec-ex-firewall-rules', 'Write the rule evaluator', 'py',
-       '''Write `decide(rules, pkt)` for a list of rules `(action, proto, src, dst, port)` where `proto` is `"tcp"`, `"udp"` or `"any"`, `src` and `dst` are CIDR strings or `"any"`, and `port` is a destination port or `None` for any. Rules are checked **in order, first match wins**; if nothing matches the result is `"deny"`. Return a tuple `(action, rule_number)` with 1-based rule numbers, and `0` for the default. Use the `ipaddress` module.''',
-       '''
-       import ipaddress
-
-       RULES = [
-           ("allow", "tcp", "any", "10.0.0.5/32", 443),
-           ("allow", "tcp", "10.0.1.0/24", "10.0.0.5/32", 22),
-           ("deny", "any", "any", "10.0.0.0/24", None),
-           ("allow", "any", "10.0.0.0/24", "any", None),
-       ]
-
-       def in_net(addr, net):
-           return net == "any" or ipaddress.ip_address(addr) in ipaddress.ip_network(net)
-
-       def decide(rules, pkt):
-           for number, (action, proto, src, dst, port) in enumerate(rules, 1):
-               if (proto in ("any", pkt["proto"]) and in_net(pkt["src"], src)
-                       and in_net(pkt["dst"], dst) and (port is None or port == pkt["dport"])):
-                   return action, number
-           return "deny", 0
-
-       print(decide(RULES, {"src": "10.0.1.7", "dst": "10.0.0.5", "proto": "tcp", "dport": 22}))
-       ''',
-       hints=['Loop with `enumerate(rules, 1)` and return as soon as every field of a rule matches.', '`ipaddress.ip_address(a) in ipaddress.ip_network(cidr)` tests CIDR membership; treat `"any"` and `None` as wildcards.'],
-       why='''Order is the whole game. Swap rules 2 and 3 and the admin subnet can no longer reach SSH, because the broad deny matches first. Real firewalls add more fields (interface, flags, state), but the algorithm is exactly this loop, and the same shape sits behind security groups, ACLs and `iptables` chains.''',
-       starter='''
-       import ipaddress
-
-       RULES = [
-           ("allow", "tcp", "any", "10.0.0.5/32", 443),
-           ("allow", "tcp", "10.0.1.0/24", "10.0.0.5/32", 22),
-           ("deny", "any", "any", "10.0.0.0/24", None),
-           ("allow", "any", "10.0.0.0/24", "any", None),
-       ]
-
-       def decide(rules, pkt):
-           return "deny", 0
-       ''',
-       check='''
-       P = lambda s, d, pr, dp: {"src": s, "dst": d, "proto": pr, "dport": dp}
-       assert decide(RULES, P("203.0.113.9", "10.0.0.5", "tcp", 443)) == ("allow", 1), "Rule 1 allows the web server"
-       assert decide(RULES, P("203.0.113.9", "10.0.0.5", "tcp", 22)) == ("deny", 3), "ssh from outside hits the broad deny (rule 3)"
-       assert decide(RULES, P("10.0.1.7", "10.0.0.5", "tcp", 22)) == ("allow", 2), "ssh from the admin subnet is allowed by rule 2"
-       assert decide(RULES, P("10.0.0.9", "198.51.100.4", "tcp", 443)) == ("allow", 4), "the server network may talk out"
-       assert decide(RULES, P("192.0.2.1", "192.0.2.2", "udp", 53)) == ("deny", 0), "no match: default deny, rule number 0"
-       assert decide([("allow", "any", "any", "any", None)], P("1.1.1.1", "2.2.2.2", "udp", 1)) == ("allow", 1), "'any' matches every protocol"
-       assert decide([("deny", "any", "any", "any", None), ("allow", "any", "any", "any", None)], P("1.1.1.1", "2.2.2.2", "tcp", 1)) == ("deny", 1), "First match wins"
-       assert "allow" in out, "Print the decision"
-       '''),
-
     H2('Segmentation: limiting the blast radius', 'segmentation'),
     P('''Firewalls are strongest between zones that have different trust. **Network segmentation** splits one flat network into separate subnets or VLANs, with a firewall between them, so a compromised device can reach only its own segment. It does not stop the first break-in; it stops the second step. A flat network turns one infected printer into access to everything.'''),
     ASCII('''
@@ -207,19 +159,19 @@ blocks = [
                                           │
                                           │  SPAN port / network tap: a COPY
                                           ▼
-                                   ⟪c:[ IDS sensor ]⟫ ──▶ alerts ──▶ SIEM, on-call person
+                                   ⟪c:[ IDS sensor ]⟫ ──▶ alerts ──▶ SIEM (a system that collects events from many machines), on-call person
 
       ⟪b:Prevention (in line)⟫
 
        internet ──▶ [ firewall ] ──▶ ⟪r:[ IPS ]⟫ ──▶ [ core switch ] ──▶ servers
                                       ⟪d:can drop a packet: a false positive blocks real traffic⟫
     '''),
-    P('''A signature is a short rule. This Suricata rule raises an alert when a single source makes five SSH connection attempts to your network in a minute. It is the network version of the `fail2ban` and log-triage exercises you did earlier:'''),
+    P('''A signature is a short rule. This Suricata rule raises an alert when a single source sends five TCP SYN packets to port 22 in a minute. A SYN is the first packet of a connection attempt. `flow:established` would count later packets of a login instead, and one ordinary login sends more than five. It is the network version of the `fail2ban` and log-triage exercises that you will do in [Defending Your Mac and Servers](#defend):'''),
     FILE('local.rules (Suricata)', '''
-    alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 5 attempts in 60 seconds"; flow:to_server,established; \\
+    alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH brute force: 5 attempts in 60 seconds"; flow:to_server; flags:S,12; \\
         threshold:type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000001; rev:1;)
     '''),
-    P('''Two honest limitations. First, **encryption blinds a network IDS**: since almost everything is TLS now, the payload is invisible, which is why detection moves towards metadata, endpoints and DNS. Second, **an alert is only useful if someone reads it**: tune out the noise, and send the rest to a place with an owner. The packet cases in [the Wireshark chapter](#wireshark), and [the detection and reporting chapter of the Ethical Hacking course](#hack-blue), show what to look for and how to write it up.'''),
+    P('''Two honest limitations. First, **encryption blinds a network IDS**: since almost everything is TLS now, the payload is invisible, which is why detection moves towards metadata, endpoints and DNS. Second, **an alert is only useful if someone reads it**: tune out the noise, and send the rest to a place with an owner. A SIEM, explained in [Detection: Notice in Time](#sec-detect/correlation), is that place. The packet cases in [the Wireshark chapter](#wireshark) and [Detection: Notice in Time](#sec-detect), later in this part, show what to look for. [Defence and Reporting](#hack-blue), later in Ethical Hacking, does the same for the attacks of that part, and shows how to write it up.'''),
 
     H2('Who may join the network: Wi-Fi and 802.1X', 'access'),
     P('''Wireless is the easiest network to attack, because the "cable" is the air. Its security has been rebuilt several times, and the history is a lesson in cipher failure:'''),
@@ -251,24 +203,79 @@ blocks = [
     ], 'More controls'),
 
     H2('Which control stops which attack?', 'matrix'),
-    P('''Here is the whole map in one table. Each row is an attack from earlier chapters of the book, the weakness that makes it work, and the control that closes it. Follow the links for the demonstration:'''),
+    P('''Here is the whole map in one table. Each row is an attack from another chapter of the book, the weakness that makes it work, and the control that closes it. Links to Ethical Hacking lead ahead, to a later part. Follow the links for the demonstration:'''),
     TABLE(['Attack', 'Why it works', 'Controls', 'Where it is shown'], [
         ['**Clear-text credentials** on the wire', 'HTTP, FTP, Telnet send passwords unprotected', 'TLS or SSH everywhere; HSTS', '[Wireshark, case 1](#wireshark); [TLS](#tls)'],
-        ['**ARP spoofing**', 'ARP has no authentication', 'dynamic ARP inspection, port security, 802.1X; encrypted protocols limit the damage', '[Wireshark](#wireshark); [Spoofing and MITM](#hack-spoof)'],
-        ['**Rogue DHCP**', 'any host can answer a DHCP request', 'DHCP snooping on the switch', '[Spoofing and MITM](#hack-spoof)'],
-        ['**MAC flooding**', 'a switch\'s address table can be filled', 'port security (limit MACs per port)', '[Spoofing and MITM](#hack-spoof)'],
-        ['**Port scan and service discovery**', 'every open port answers', 'default-deny firewall; IDS; close services', '[Nmap](#nmap); [Active reconnaissance](#hack-enum)'],
-        ['**SSH brute force**', 'passwords can be guessed', 'keys only, `fail2ban`, rate limits, IDS rule', '[SSH](#hack-ssh); [Defending](#defend)'],
-        ['**DNS tunnelling / exfiltration**', 'DNS is almost always allowed out', 'egress filtering, DNS monitoring, protective DNS', '[Wireshark, case 4](#wireshark); [DNS attacks](#hack-dns)'],
+        ['**ARP spoofing**', 'ARP has no authentication', 'dynamic ARP inspection, port security, 802.1X; encrypted protocols limit the damage', '[Wireshark](#wireshark); [Spoofing and MITM](#hack-spoof), later'],
+        ['**Rogue DHCP**', 'any host can answer a DHCP request', 'DHCP snooping on the switch', '[Spoofing and MITM](#hack-spoof), later'],
+        ['**MAC flooding**', 'a switch fills its address table with invented hardware addresses', 'port security (limit MACs per port)', '[Spoofing and MITM](#hack-spoof), later'],
+        ['**Port scan and service discovery**', 'every open port answers', 'default-deny firewall; IDS; close services', '[Nmap](#nmap); [Active reconnaissance](#hack-enum), later'],
+        ['**SSH brute force**', 'passwords can be guessed', 'keys only, `fail2ban`, rate limits, IDS rule', '[SSH](#hack-ssh), later; [Defending](#defend), later in this part'],
+        ['**DNS tunnelling / exfiltration**', 'DNS is almost always allowed out', 'egress filtering, DNS monitoring, protective DNS', '[Wireshark, case 4](#wireshark); [DNS attacks](#hack-dns), later'],
         ['**Man in the middle on a café network**', 'an on-path attacker sees and alters traffic', 'TLS with validation; a VPN; WPA3', '[TLS](#tls); [VPNs](#vpn)'],
-        ['**Lateral movement**', 'a flat network trusts everything inside', 'segmentation, microsegmentation, zero trust, least privilege', '[Privilege escalation](#hack-priv)'],
-        ['**SYN flood**', 'half-open connections exhaust a server', 'SYN cookies, rate limits, a CDN', 'this chapter'],
+        ['**Lateral movement**', 'a flat network trusts everything inside', 'segmentation, microsegmentation, zero trust, least privilege', '[Privilege escalation](#hack-priv), later'],
+        ['**SYN flood**', 'a flood of half-open TCP connections exhausts a server', 'SYN cookies, rate limits, a CDN', 'this chapter'],
+        ['**DNS amplification**', 'an open service answers a small spoofed query with a much larger reply', 'source-address validation (BCP 38), and close or limit the amplifying service', 'this chapter'],
+        ['**Hash length extension**', 'SHA-256(secret ‖ message) can be continued without the secret', 'HMAC, not a hash of the secret and the message', '[Hash functions](#crypto-hashing)'],
     ], 'Attacks, weaknesses and controls'),
+
+    H2('Practice', 'practice'),
+    EX('netsec-ex-firewall-rules', 'Write the rule evaluator', 'py',
+       '''Write `decide(rules, pkt)` for a list of rules `(action, proto, src, dst, port)` where `proto` is `"tcp"`, `"udp"` or `"any"`, `src` and `dst` are CIDR strings or `"any"`, and `port` is a destination port or `None` for any. Rules are checked **in order, first match wins**; if nothing matches the result is `"deny"`. Return a tuple `(action, rule_number)` with 1-based rule numbers, and `0` for the default. Use the `ipaddress` module.''',
+       '''
+       import ipaddress
+
+       RULES = [
+           ("allow", "tcp", "any", "10.0.0.5/32", 443),
+           ("allow", "tcp", "10.0.1.0/24", "10.0.0.5/32", 22),
+           ("deny", "any", "any", "10.0.0.0/24", None),
+           ("allow", "any", "10.0.0.0/24", "any", None),
+       ]
+
+       def in_net(addr, net):
+           return net == "any" or ipaddress.ip_address(addr) in ipaddress.ip_network(net)
+
+       def decide(rules, pkt):
+           for number, (action, proto, src, dst, port) in enumerate(rules, 1):
+               if (proto in ("any", pkt["proto"]) and in_net(pkt["src"], src)
+                       and in_net(pkt["dst"], dst) and (port is None or port == pkt["dport"])):
+                   return action, number
+           return "deny", 0
+
+       print(decide(RULES, {"src": "10.0.1.7", "dst": "10.0.0.5", "proto": "tcp", "dport": 22}))
+       ''',
+       hints=['Loop with `enumerate(rules, 1)` and return as soon as every field of a rule matches.', '`ipaddress.ip_address(a) in ipaddress.ip_network(cidr)` tests CIDR membership; treat `"any"` and `None` as wildcards.'],
+       why='''Order is the whole game. Swap rules 2 and 3 and the admin subnet can no longer reach SSH, because the broad deny matches first. Real firewalls add more fields (interface, flags, state), but the algorithm is exactly this loop, and the same shape sits behind ACLs and `iptables` chains. A security group has only allow rules, and their order does not matter.''',
+       starter='''
+       import ipaddress
+
+       RULES = [
+           ("allow", "tcp", "any", "10.0.0.5/32", 443),
+           ("allow", "tcp", "10.0.1.0/24", "10.0.0.5/32", 22),
+           ("deny", "any", "any", "10.0.0.0/24", None),
+           ("allow", "any", "10.0.0.0/24", "any", None),
+       ]
+
+       def decide(rules, pkt):
+           return "deny", 0
+       ''',
+       check='''
+       P = lambda s, d, pr, dp: {"src": s, "dst": d, "proto": pr, "dport": dp}
+       assert decide(RULES, P("203.0.113.9", "10.0.0.5", "tcp", 443)) == ("allow", 1), "Rule 1 allows the web server"
+       assert decide(RULES, P("203.0.113.9", "10.0.0.5", "tcp", 22)) == ("deny", 3), "ssh from outside hits the broad deny (rule 3)"
+       assert decide(RULES, P("10.0.1.7", "10.0.0.5", "tcp", 22)) == ("allow", 2), "ssh from the admin subnet is allowed by rule 2"
+       assert decide(RULES, P("10.0.0.9", "198.51.100.4", "tcp", 443)) == ("allow", 4), "the server network may talk out"
+       assert decide(RULES, P("192.0.2.1", "192.0.2.2", "udp", 53)) == ("deny", 0), "no match: default deny, rule number 0"
+       assert decide([("allow", "any", "any", "any", None)], P("1.1.1.1", "2.2.2.2", "udp", 1)) == ("allow", 1), "'any' matches every protocol"
+       assert decide([("deny", "any", "any", "any", None), ("allow", "any", "any", "any", None)], P("1.1.1.1", "2.2.2.2", "tcp", 1)) == ("deny", 1), "First match wins"
+       assert "allow" in out, "Print the decision"
+       '''),
+
     EX('netsec-ex-match-controls', 'Choose the control', 'think',
        '''For each incident, name the **layer** where it happens and the **first control** you would add: (a) a visitor plugs a laptop into a meeting-room socket and reaches the finance servers; (b) the database server was reachable from the internet because of a rule left open; (c) a stolen laptop is used from home to read internal documents; (d) a camera on the IoT network starts scanning the rest of the network; (e) users on café Wi-Fi are redirected to a fake login page.''',
        '''(a) layer 1-2, the access network: 802.1X on the wired ports, or disabled sockets; plus segmentation so a guest port lands in an isolated VLAN
 (b) layer 3-4, the perimeter firewall: default deny, and an audit with Nmap from the outside to find what is reachable
-(c) identity and device (zero trust): conditional access that checks the device posture and requires MFA; revoke the device certificate; full-disk encryption limits the damage
+(c) identity and device (zero trust): conditional access that checks the device posture (whether the machine is managed and healthy) and requires MFA (multi-factor authentication, a second kind of proof); revoke the device certificate; full-disk encryption limits the damage
 (d) segmentation: the IoT VLAN has no route to other segments (deny between zones), and an IDS alert on internal scanning would have caught it
 (e) layer 2-7: encrypted, authenticated protocols that detect the fake page (HTTPS with HSTS and a valid certificate), WPA3 or a VPN on untrusted Wi-Fi, and DNS protection''',
        hints=['Ask which layer the attacker needed to be on, and which control would still hold if one other layer failed.'],
@@ -302,9 +309,9 @@ blocks += [
     P("Ask for 20 packets, then `ping` your router in another tab to watch ARP and ICMP happen."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now map a threat to the layer where it happens and the control that stops it; compare packet filters, stateful firewalls, NGFWs and WAFs and order firewall rules with default deny; design a segmented network with a DMZ; explain what IDS and IPS can and cannot see; and compare Wi-Fi security standards, 802.1X and zero trust."),
-    P("Next: [TLS](#tls) is the control an IDS runs into at the edge of what it can see: encryption between a client and a server. It follows the TLS 1.3 handshake message by message and shows how to inspect and configure TLS from your Mac. [IPsec in Depth](#ipsec) does a similar job one layer lower, and [Wireshark](#wireshark) and [Nmap](#nmap), from the Networking part, show what these controls look like on the wire."),
+    P("A firewall decides which machine may connect. It does not know which person is sitting there, and zero trust asks exactly that. Next: [Authentication: Passwords, Passkeys and Tickets](#sec-identity) is about proving who you are, and the chapter after it about what you may do then. [TLS](#tls) is the control an IDS runs into at the edge of what it can see, [IPsec in Depth](#ipsec) does a similar job one layer lower, and [Wireshark](#wireshark) and [Nmap](#nmap), from the Networking part, show what these controls look like on the wire."),
 ]
 
 terms = [
@@ -318,8 +325,10 @@ terms = [
     ('DMZ', 'demilitarized zone or screened subnet: a segment for services reachable from outside, isolated from the inside'),
     ('segmentation', 'splitting a network into zones separated by firewalls so a breach stays contained'),
     ('IDS / IPS', 'intrusion detection system, and an intrusion prevention system that sits in line and can block'),
+    ('signature (detection)', 'a rule that matches something already known'),
+    ('anomaly', 'a deviation from what was learned as normal'),
     ('SPAN port', 'a switch port that mirrors other ports\' traffic to a monitoring system'),
-    ('802.1X', 'port-based network access control: a device authenticates (via EAP and RADIUS) before it gets network access'),
+    ('802.1X', 'port-based network access control: a device authenticates to a RADIUS server before it gets on the network; EAP carries the login method (EAP-TLS, PEAP and others)'),
     ('WPA3', 'the current Wi-Fi security standard, using SAE for password authentication with forward secrecy'),
     ('zero trust', 'a model that never trusts by network location: every request is verified, with least privilege and assumed breach'),
     ('ZTNA', 'zero-trust network access: identity-aware access to specific applications instead of a broad VPN'),
@@ -327,10 +336,18 @@ terms = [
 
 CHAPTER = chapter('netsec', 'Network Security Fundamentals',
                   'Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes',
-                  'blockchain', 100,
+                  'sec-threat', 75,
                   ['Map threats to the layer where they happen and the control that stops them, and explain defence in depth',
                    'Compare packet filters, stateful firewalls, NGFWs and WAFs, and write and order firewall rules with default deny',
                    'Design a segmented network with a DMZ and explain how segmentation limits the blast radius',
                    'Explain IDS and IPS detection methods and their limits against encrypted traffic',
                    'Compare Wi-Fi security standards, describe 802.1X, and say what zero trust changes about trust and access'],
-                  blocks, terms, part='sec', file='42.01-netsec.gm')
+                  blocks, terms, part='sec', file='42.01-netsec.gm',
+                  needs=['tcp', 'nmap', 'tls'],
+                  summary=[
+                      'Network security maps each attack to the layer where it happens and to the control that stops it. Several layers that fail differently are defence in depth.',
+                      'A firewall looks at traffic crossing it. In the exercise model the first match wins; on a Mac, pf evaluates from first to last and the last matching rule decides, unless a rule says quick.',
+                      'Segmentation splits a network so a compromised device can reach only its own segment. A DMZ holds what must be reachable from outside, trusted by nobody inside.',
+                      'An IDS watches a copy of allowed traffic; an IPS sits in line and can drop. Encryption hides the payload, so detection moves to metadata, endpoints and DNS.',
+                      'Zero trust drops the idea that location equals trust: every request is verified, with least privilege and assumed breach.',
+                  ])

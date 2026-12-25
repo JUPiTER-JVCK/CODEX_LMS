@@ -24,19 +24,19 @@
       tac: ['Resource Development'], ptes: 'Threat modelling and vulnerability analysis', ch: [['hack-dns', 'look-alike domains']] },
     { id: 'deliver', n: 'Delivery', vis: 2, att: 'Put the lure or the request in front of the target: an email, a link, a request to an exposed service, a USB drive, a forged answer on the local network.',
       def: 'Mail-gateway logs, web and proxy logs, USB attach events, and an ARP cache that changes its mind.', brk: 'Mail filtering and SPF, DKIM and DMARC; MFA that resists phishing; device control; switch features that stop forged ARP and DHCP.',
-      tac: ['Initial Access'], ptes: 'Exploitation', ch: [['hack-identity', 'Phishing'], ['hack-physical', 'USB'], ['hack-spoof', 'Spoofing']] },
+      tac: ['Initial Access'], ptes: 'Exploitation', ch: [['sec-identity/phishing', 'Phishing'], ['hack-physical', 'USB'], ['hack-spoof', 'Spoofing']] },
     { id: 'exploit', n: 'Exploitation', vis: 3, att: 'Use a weakness to act as someone else: a guessed credential, an injection flaw, a missing ownership check, a server tricked into fetching an internal address.',
       def: 'Authentication logs, web logs and error spikes. Brute force, spraying and injection attempts have recognisable shapes.', brk: 'Patching, keys instead of passwords, parameterised queries, an authorisation check on every object, rate limits.',
-      tac: ['Initial Access', 'Execution', 'Credential Access'], ptes: 'Exploitation', ch: [['hack-ssh', 'SSH'], ['hack-web', 'Web and API'], ['hack-identity', 'Identity']] },
+      tac: ['Initial Access', 'Execution', 'Credential Access'], ptes: 'Exploitation', ch: [['hack-ssh', 'SSH'], ['hack-web', 'Web and API'], ['sec-identity', 'Authentication']] },
     { id: 'install', n: 'Installation', vis: 2, att: 'Make the access survive a reboot or a password change: a new account, a new key in authorized_keys, a scheduled job, a more privileged role.',
       def: 'New accounts and keys, new SUID files, new scheduled tasks. A baseline you compare against on a schedule finds them.', brk: 'Least privilege, alert on any change to the privileged set, and treat a new SSH key as an event.',
-      tac: ['Persistence', 'Privilege Escalation', 'Stealth'], ptes: 'Post-exploitation', ch: [['hack-priv', 'Privilege escalation']] },
+      tac: ['Persistence', 'Privilege Escalation', 'Stealth'], ptes: 'Post-exploitation', ch: [['hack-priv', 'Privilege Escalation: Machines, Containers and Cloud']] },
     { id: 'c2', n: 'Command and control', vis: 2, att: 'A channel back to the attacker, usually over something the network already allows: DNS, HTTPS, or an SSH tunnel used to reach further in.',
       def: 'DNS and proxy logs: long random names, a regular beat, one client asking about one rare domain; SSH sessions that open forwards.', brk: 'Force every machine through your own resolver, filter egress, log every query, and forbid forwarding where it is not needed.',
       tac: ['Command and Control', 'Lateral Movement'], ptes: 'Post-exploitation', ch: [['hack-dns', 'DNS tunnelling'], ['hack-ssh', 'Pivoting']] },
     { id: 'act', n: 'Actions on objectives', vis: 3, att: 'What the intrusion was for: read or copy data, change it, encrypt it, or use the access to reach a bigger target.',
       def: 'Unusual volume leaving, access to objects nobody normally opens, and cloud audit logs. This is the loudest stage, and often the first one anyone notices.', brk: 'Segmentation, short-lived credentials, backups that cannot be reached from the same account, and a rehearsed response plan.',
-      tac: ['Collection', 'Exfiltration', 'Impact'], ptes: 'Post-exploitation, then reporting', ch: [['hack-modern', 'Cloud and supply chain'], ['hack-blue', 'Reporting']] }
+      tac: ['Collection', 'Exfiltration', 'Impact'], ptes: 'Post-exploitation, then reporting', ch: [['hack-priv/iam', 'Cloud'], ['sec-supply', 'Supply chain'], ['hack-blue', 'Reporting']] }
   ];
   var VIS = ['blind spot', 'faint', 'visible', 'loud'], VCLS = ['bad', 'warn', 'ok', 'ok'];
   W.hkchain = function () {
@@ -167,10 +167,10 @@
   /* ================= hkmap ================= */
   var STOPS = [
     ['hack-rules', 1, 'Rules and lab', 'before'], ['hack-osint', 2, 'OSINT', 'learn'], ['hack-dns', 3, 'DNS', 'learn'], ['hack-enum', 4, 'Enumeration', 'scan'],
-    ['hack-physical', 5, 'Physical access', 'door'], ['hack-identity', 6, 'Identity', 'door'], ['hack-ssh', 7, 'SSH', 'door'], ['hack-spoof', 8, 'Spoofing', 'door'], ['hack-web', 9, 'Web and API', 'door'],
-    ['hack-priv', 10, 'Privilege escalation', 'post'], ['hack-modern', 11, 'Modern surface', 'whole'], ['hack-blue', 12, 'Report and capstone', 'end']
+    ['hack-physical', 5, 'Physical access', 'door'], ['hack-ssh', 6, 'SSH', 'door'], ['hack-spoof', 7, 'Spoofing', 'door'], ['hack-web', 8, 'Web and API', 'door'],
+    ['hack-priv', 9, 'Privilege escalation', 'post'], ['hack-blue', 10, 'Report and capstone', 'end']
   ];
-  var PHASE = { before: 'Before you start', learn: 'Intelligence gathering', scan: 'Scanning', door: 'Gaining access', post: 'Post-exploitation', whole: 'The whole picture', end: 'Detect and report' };
+  var PHASE = { before: 'Before you start', learn: 'Intelligence gathering', scan: 'Scanning', door: 'Gaining access', post: 'Post-exploitation', end: 'Detect and report' };
   function chProgress(id) {
     var c = K.BYID && K.BYID[id], ids = [];
     if (!c) return [0, 0];
@@ -184,7 +184,7 @@
   W.hkmap = function (a) {
     var cur = a && a.cur;
     var r = HK.wrap('The course as a route', 'The chapters in the order of a real test. Each stop shows how many of its practice items you have finished. Select a stop to open it.');
-    var ol = h('ol', { class: 'hk-route', 'aria-label': 'The twelve chapters in order, grouped by phase of a test' }), groups = [];
+    var ol = h('ol', { class: 'hk-route', 'aria-label': 'The ten chapters in order, grouped by phase of a test' }), groups = [];
     STOPS.forEach(function (s) { var g = groups[groups.length - 1]; if (g && g.k === s[3]) g.s.push(s); else groups.push({ k: s[3], s: [s] }); });
     ol.innerHTML = groups.map(function (g) {
       return '<li class="hk-ph"><span class="hk-rp">' + esc(PHASE[g.k]) + '</span><ol>' + g.s.map(function (s) {
@@ -206,7 +206,7 @@
     { id: 'search', n: 'Search engines, Wayback', ask: 'site:, filetype:, inurl:, intitle:', yields: 'Admin pages, exported spreadsheets, directory listings, old pages and JavaScript that name API endpoints.', def: 'Run the same operators against your own domain, as a free audit.', f: ['names', 'soft', 'leaks'] },
     { id: 'scan', n: 'Internet-wide scanners', ask: 'Shodan, Censys', yields: 'Open ports, banners, versions and certificates that scanners already recorded, without a packet from you.', def: 'Ask what the scanners already recorded about you, not whether someone will scan you.', f: ['soft', 'names'] },
     { id: 'code', n: 'Code hosts', ask: 'GitHub search, gitleaks, trufflehog', yields: 'Passwords and keys (still in history after deletion), internal host names, commit authors.', def: 'Run the same scanners on your own repositories before you push, and revoke anything that leaks.', f: ['leaks', 'names', 'people'] },
-    { id: 'docs', n: 'Documents and photos', ask: 'exiftool, mdls', yields: 'Authors, software and versions, folder paths, printers, and GPS coordinates in photographs.', def: 'Strip metadata before publishing: exiftool -all=.', f: ['people', 'leaks', 'soft'] },
+    { id: 'docs', n: 'Documents and photos', ask: 'exiftool, mdls', yields: 'Authors, software and versions, folder paths, printers, and GPS coordinates in photographs.', def: 'exiftool -all= can remove metadata from a photo; a PDF keeps the old metadata, so export the PDF afresh, and DOCX or XLSX metadata has to be edited inside the archive because ExifTool only reads those files.', f: ['people', 'leaks', 'soft'] },
     { id: 'people', n: 'Staff, job adverts, talks', ask: 'company site, LinkedIn, conference slides', yields: 'The email convention, the technology stack (a job advert is a software inventory), suppliers.', def: 'Assume the attacker knows all of it, and build controls (MFA, filtering, rate limits) that do not depend on secrecy.', f: ['people', 'soft', 'trust'] }
   ];
   W.hkosint = function () {

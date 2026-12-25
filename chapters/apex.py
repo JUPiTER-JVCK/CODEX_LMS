@@ -1,6 +1,6 @@
 """LAB('attention', 'what to try'): one of the interactive labs vendored from penpalabs/apex (packages/apex, MIT licence).
 
-New chapters call LAB directly. Labs that belong in chapters stored in data/book.json, or in older chapter modules, are listed in
+New chapters call LAB directly. Labs that belong in chapters stored in data/base/, or in older chapter modules, are listed in
 data/placements.json and added by tools/build.py. tools/apex_labs.py collects both into packages/apex/used.json, which
 decides what goes into the page. Not a chapter module: tools/chapters.py only loads chapters/ch_*.py.
 """

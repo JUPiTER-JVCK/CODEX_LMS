@@ -1,0 +1,195 @@
+{
+ "unit": "G02",
+ "task": "3.3 G02: C4 with F1, C7, C8, C9, C25, F3, F4",
+ "ledger": "docs/restructure/notes/G02.csv (append the rows to ledger.csv)",
+ "follow": [
+  {
+   "file": "data/base/setup.json",
+   "old": "[How networks work](#networks) explains where each number comes from.",
+   "new": "[Reachability and path](#net-reach/ping) explains where each number comes from.",
+   "why": "C4: the transcript of ping left networks; ping is explained in net-reach"
+  },
+  {
+   "file": "data/base/ports.json",
+   "old": "    \"lsof\",\n    \"nettop\",\n    \"netstat -rn\"\n",
+   "new": "    \"lsof\",\n    \"nettop\",\n    \"route\"\n",
+   "why": "C4: the card netstat -rn is gone. Its text is in the card netstat of net-local, and a link by the name netstat would lead back to this card"
+  },
+  {
+   "file": "data/base/ports.json",
+   "old": "Routing table (see [Addressing](#addressing)).",
+   "new": "Routing table (see [Your Local Network](#net-local/routing)).",
+   "why": "F1: the card on the routing table left addressing"
+  },
+  {
+   "file": "data/base/ports.json",
+   "old": "    \"nc\",\n    \"arp -a\",\n    \"ping\"\n",
+   "new": "    \"nc\",\n    \"arp\",\n    \"ping\"\n",
+   "why": "C4: the card arp -a is gone, the card arp has its content"
+  },
+  {
+   "file": "chapters/ch_8_nmap.py",
+   "old": "see=['nmap', 'arp -a', 'ping']",
+   "new": "see=['nmap', 'arp', 'ping']",
+   "why": "C4: the card arp -a is gone"
+  },
+  {
+   "file": "chapters/ch_9_cookies.py",
+   "old": "see=['curl', 'curl -I', 'curl -v']",
+   "new": "see=['curl', 'curl -I']",
+   "why": "C4: the card curl -v is gone, the card curl has its content"
+  },
+  {
+   "file": "data/base/dns.json",
+   "old": "     \"code\": \"dig {{domain}} | grep -o 'status: [A-Z]*'\",\n     \"out\": \"\",\n     \"anat\": null,\n     \"line\": 213\n    }\n",
+   "new": "     \"code\": \"dig {{domain}} | grep -o 'status: [A-Z]*'\",\n     \"out\": \"\",\n     \"anat\": null,\n     \"line\": 213\n    },\n    {\n     \"kind\": \"pipe\",\n     \"desc\": \"Find your public IP address by asking a resolver that echoes it\",\n     \"code\": \"dig +short myip.opendns.com @resolver1.opendns.com\",\n     \"out\": \"\",\n     \"anat\": null,\n     \"line\": 215\n    }\n",
+   "why": "C4: this example of the card dig (intro) is in no other card"
+  },
+  {
+   "file": "data/base/dns.json",
+   "old": "`dig` does not read `/etc/hosts` and does not append search domains (`+nosearch` is the default). A short name like `pi` returns nothing even though `ping pi` works.",
+   "new": "`dig` does not use macOS's own resolver: it does not read `/etc/hosts`, knows no `.local` names and does not append search domains (`+nosearch` is the default). A short name like `pi` returns nothing even though `ping pi` works. If `dig` works and an app fails, the problem is in the system resolver path, not in DNS.",
+   "why": "C4: the trap of the card dig (intro), joined with the second trap of dig, which says the first half of it"
+  },
+  {
+   "file": "chapters/ch_wl_01_wifi.py",
+   "old": "Every device in range on a channel shares it, and only one can transmit at a time,",
+   "new": "[How Networks Work](#networks/wi-fi-in-one-section) draws the channels to scale. Every device in range on a channel shares it, and only one can transmit at a time,",
+   "why": "F4: the drawing of the channels stays in networks, and wifi had no link to it"
+  },
+  {
+   "file": "chapters/ch_2_apis.py",
+   "old": "has the same effect as doing it once. `GET`, `PUT` and `DELETE` are idempotent by design,",
+   "new": "has the same effect as doing it once. The [table of methods](#http/methods) in HTTP and TLS marks which ones are. `GET`, `PUT` and `DELETE` are idempotent by design,",
+   "why": "C8: the home of the methods is http/methods"
+  },
+  {
+   "file": "data/base/ssh.json",
+   "old": "by **signing** the exchange with its **host key**.",
+   "new": "by **signing** the exchange with its **host key**, a key pair as in the [TLS primer](#networks/tls-in-one-page).",
+   "why": "C7: the primer explains key pair and signature first"
+  },
+  {
+   "file": "chapters/ch_8_nmap.py",
+   "old": "list a TLS certificate\\'s names",
+   "new": "list a [TLS certificate](#networks/tls-in-one-page)\\'s names",
+   "why": "C7: first use of the word certificate in nmap"
+  },
+  {
+   "file": "chapters/ch_srv_03_containers.py",
+   "old": "the way in from outside, with names and certificates.",
+   "new": "the way in from outside, with names and [certificates](#networks/tls-in-one-page).",
+   "why": "C7: first use of the word certificate in containers"
+  },
+  {
+   "file": "chapters/ch_net_03_routing.py",
+   "old": "See the [MTU problem](#vpn).",
+   "new": "See the [MTU problem](#vpn/mtu).",
+   "why": "C25: the link leads to the section that is meant"
+  },
+  {
+   "file": "chapters/ch_1_servers.py",
+   "old": "TLS certificates, logs and two-factor codes all depend on a correct clock.",
+   "new": "[TLS certificates](#networks/tls-in-one-page), logs and two-factor codes all depend on a correct clock.",
+   "why": "C7: first use of the word certificate in servers"
+  }
+ ],
+ "placements": {
+  "file": "data/placements.json",
+  "rename_key": {
+   "add/networks/link": "add/networks/hubs-switches-and-broadcast-domains"
+  },
+  "why": "The lab switch stood at the end of the whole section link, after the MAC address and Wi-Fi. Now it stands under the heading on hubs and switches. The entry itself does not change."
+ },
+ "art": "Nothing changes.",
+ "redirects": {
+  "networks/hands-on-your-interfaces": "net-local/ifconfig",
+  "networks/ifconfig-intro": "net-local/cmd-ifconfig",
+  "networks/cmd-ifconfig-intro": "net-local/cmd-ifconfig",
+  "networks/the-routing-table": "net-local/routing",
+  "networks/netstat-rn": "net-local/cmd-netstat",
+  "networks/cmd-netstat-rn": "net-local/cmd-netstat",
+  "networks/arp-a": "net-local/cmd-arp",
+  "networks/cmd-arp-a": "net-local/cmd-arp",
+  "networks/dig-intro": "dns/cmd-dig",
+  "networks/cmd-dig-intro": "dns/cmd-dig",
+  "networks/curl-v": "http/cmd-curl",
+  "networks/cmd-curl-v": "http/cmd-curl",
+  "networks/networks-ex-read-an-ifconfig-block": "net-local/networks-ex-read-an-ifconfig-block",
+  "networks/networks-ex-find-your-gateway-s-mac-address": "net-local/networks-ex-find-your-gateway-s-mac-address",
+  "networks/networks-ex-estimate-the-hop-count-from-ttl": "net-reach/networks-ex-estimate-the-hop-count-from-ttl",
+  "addressing/netstat-rn-reading": "net-local/cmd-netstat",
+  "addressing/cmd-netstat-rn-reading": "net-local/cmd-netstat",
+  "addressing/route-get": "net-local/cmd-route",
+  "addressing/cmd-route-get": "net-local/cmd-route",
+  "addressing/ifconfig-netmask": "net-local/cmd-ifconfig",
+  "addressing/cmd-ifconfig-netmask": "net-local/cmd-ifconfig",
+  "addressing/eui-64": "addressing/layer2",
+  "addressing/mtu": "net-reach/mtu",
+  "addressing/addressing-ex-read-your-own-network": "net-local/addressing-ex-read-your-own-network",
+  "troubleshoot/curl-w": "http/cmd-curl-write-out",
+  "troubleshoot/cmd-curl-w": "http/cmd-curl-write-out"
+ },
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "networks",
+   "place": "naming",
+   "text": "E100 (dns gives each record type a section) is unchanged, in networks/naming."
+  },
+  {
+   "chapter": "networks",
+   "place": "link",
+   "text": "E102 (N/A for the Thunderbolt Bridge) has left the book with the transcript. Nothing is left to correct."
+  },
+  {
+   "chapter": "net-local",
+   "place": "practice",
+   "text": "E104 (which ipcalc runs) went along with the exercise addressing-ex-read-your-own-network to net-local/practice. Unchanged."
+  },
+  {
+   "chapter": "net-local",
+   "place": "routing",
+   "text": "E105 (curl and the proxy of scutil) and E106 (practice, project) are unchanged and in the same place."
+  },
+  {
+   "chapter": "ipsec",
+   "place": "sa",
+   "text": "E209 and E210 are unchanged and in the same place. The IPsec texts that came from vpn do not repeat them."
+  },
+  {
+   "chapter": "networks",
+   "place": "all",
+   "text": "E103 (sample addresses) is unchanged. The dig transcript with 93.184.216.34 is gone from networks, and the address stays in other examples there."
+  },
+  "net-local card netstat: the example runs {print $NF}, but its breakdown says {print $2; exit}, 'Gateway column'. Card ifconfig: it says -u and -d work 'With -l', while the old intro card gave -d on its own."
+ ],
+ "phase4": [
+  "net-local/routing: the table of flags does not explain i and r, which are in the transcripts (UHLWIir). A sentence points to man netstat.",
+  "net-local/ifconfig (Privacy MACs and why yours changes) and networks/link both say what a private Wi-Fi address is. The two texts do different work (what it is, where it matters on your Mac), but the first sentence of net-local could be shorter.",
+  "troubleshoot/fixes: the cards ping -D, wdutil, scutil --proxy and flush DNS cache exist in other chapters too. That is C22.",
+  "troubleshoot/signatures: the MTU black hole shows its own transcript of ping -D. It is a signature to recognise, so it stayed; the mechanism is in net-reach/mtu."
+ ],
+ "questions": [
+  "dns.json, card dig: may the trap of the old card dig (intro) go in word for word although the second trap of dig says a part of it? It is in follow. Without it, \"If dig works and an app fails, the problem is in the system resolver path\" stands only in troubleshoot/ladder, in other words.",
+  "The primer in networks/web explains signature, key pair, certificate and CA in simple words before Cryptography. Should crypto-pki or tls link back to it?"
+ ],
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (map and hours in welcome, because of new subtitles and study times)",
+  "python3.12 tools/sync_docs.py (README and docs/wiki: 907 cards instead of 916, times, subtitles); tools/audit_phase9.py needs it"
+ ],
+ "follow_ledger": [
+  "item,kind,from,to,action,reason",
+  "c44f0a4989a9,paragraph,setup/tour,setup/tour,merged,Same paragraph; the link leads to ping in net-reach (C4)",
+  "cmd-dig dig,card,dns/dig,dns/dig,changed,\"Takes in an example and a trap of the card dig (intro) of networks (C4)\"",
+  "cmd-netstat-sockets netstat,card,ports/local,ports/local,changed,The link on the routing table leads to net-local; See names route (C4 and F1)",
+  "cmd-nmap nmap,card,ports/nmap,ports/nmap,changed,See names the card arp instead of arp -a (C4)",
+  "cmd-nmap-sn nmap -sn,card,nmap/discovery,nmap/discovery,changed,See names the card arp instead of arp -a (C4)",
+  "4b4526f1e05e,table,nmap/nse,nmap/nse,merged,\"Same table, with a link from certificate to the primer (C7)\"",
+  "1318d3ab89ef,paragraph,ssh/how,ssh/how,merged,\"Same paragraph, with a link from host key to the primer (C7)\"",
+  "76024d4208bd,paragraph,wifi/air,wifi/air,merged,\"Same paragraph, with a link to the drawing of the channels in networks (F4)\"",
+  "cmd-curl-c curl -c,card,cookies/inspect,cookies/inspect,changed,The list See names no card curl -v any more (C4)",
+  "e69caf0e21b4,paragraph,apis/paging,apis/paging,merged,\"Same paragraph, with a link to the methods in http (C8)\"",
+  "3d8f14fcc373,table,containers/kubernetes,containers/kubernetes,merged,\"Same table, with a link from certificates to the primer (C7)\""
+ ]
+}

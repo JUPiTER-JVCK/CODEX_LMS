@@ -1,4 +1,4 @@
-/* Projects part, "Web Studio: HTTP, Site Explorer & Network": the rules the labs apply (window.__hc), and small helpers shared by the lab files.
+/* Field Projects (iTERMiNAL), Web Studio: Requests and Web Studio: Extract, Site Explorer and Host Lookup: the rules the labs apply (window.__hc), and small helpers shared by the lab files.
    Everything here is pure: text in, answer out, nothing is sent anywhere. test/httpclientviz.py checks each function against facts worked out
    independently (a second implementation written in Python from the same Swift source, Python's ipaddress and socket modules for address facts,
    and the worked examples in RFC 9309 for robots.txt matching).
@@ -641,7 +641,7 @@
   function looksLikeAddress(w) { w = w.toLowerCase(); return w.indexOf('://') >= 0 || w === 'localhost' || w.indexOf('localhost:') === 0 || (w.indexOf('.') >= 0 && w.charAt(0) !== '.' && w.charAt(0) !== '/'); }
 
   // site: { host, files: {'/robots.txt': text, '/sitemap.xml': xml}, gz: ['/archive.xml.gz'], pages: {'/': {status, type, ms, headers, body: [lines], links: []}} }
-  // opts: { links: true }   (Settings → HTTP Client → Add links from pages I fetch to the map)
+  // opts: { links: true }   (Settings → Web Studio → Add links from pages I fetch to the map)
   function makeExplorer(site, opts) {
     opts = opts || { links: true };
     var origin = 'https://' + site.host, tree = null, cwd = [], opened = false, entry = '/', log = [], S = 1, A = 2, D = 4, L = 8;

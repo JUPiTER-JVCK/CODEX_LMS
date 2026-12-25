@@ -384,7 +384,7 @@
   {
    "name": "robots.txt",
    "size": 110,
-   "sha256": "65e4b62112f88a4e6d063cadceaa7e6b36ed50aec9cdb5e6f6f07587cd3853f5",
+   "sha256": "45b5e7e8fb77e6889845a283c4c027e25d2f558c8b5894796258ced55d8e4f34",
    "what": "asks crawlers to keep out of /basket/ and /admin/, wait a second, and names the sitemap"
   },
   {
@@ -510,7 +510,7 @@
   {
    "name": "sitemap.xml",
    "size": 2060,
-   "sha256": "25899ac4e210db220b01f9f774e824b8e7d8a8241277ab8cad216d4d961a5da2",
+   "sha256": "57793a068e62385e594cd5b2ed85e56c324e91b3788f2f04c8fbfbd0b17fb012",
    "what": "lists every public page (18 addresses)",
    "urls": 18
   }

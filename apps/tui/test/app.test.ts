@@ -210,6 +210,7 @@ test("exercises: hint, solution and done work, and done is saved", () => {
   const sol = find("Show solution")!;
   click(sol.x + 2, sol.y);
   assert.match(app.render().toText(), /Solution/);
+  for (let i = 0; i < 40 && !find("Mark done"); i++) send("j"); // a long solution pushes the button below the screen
   const dn = find("Mark done")!;
   click(dn.x + 2, dn.y);
   assert.equal(store.isDone(ex.id), true);

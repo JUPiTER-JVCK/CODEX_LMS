@@ -1,8 +1,8 @@
 from more import *
 
 blocks = [
-    P('A song on your phone takes a tenth of the space it once did. A torn ticket still opens the gate. A bank transfer with one wrong digit is refused. All three are the work of **codes**: ways of writing the same information differently. Some codes make it shorter. Some make it longer on purpose, so that damage can be noticed or even repaired. This chapter shows how both work, and you will build the most important ones yourself.'),
-    H2('How much is really in it?', 'entropy'),
+    P('The last chapter said what the bytes of a file mean. It did not say how to make them fewer, or how to notice that one of them is wrong. A song on your phone takes a tenth of the space it once did. A torn ticket still opens the gate. A bank transfer with one wrong digit is refused. All three are the work of **codes**: ways of writing the same information differently. Some codes make it shorter. Some make it longer on purpose, so that damage can be noticed or even repaired. This chapter shows how both work, and you will build the most important ones yourself.'),
+    H2('Entropy: how much is really in it?', 'entropy'),
     P('Toss a coin and tell somebody the result: that is one bit. Tell them that the sun rose this morning: you have told them nothing, because they expected it. **Information is surprise.** In 1948 Claude Shannon turned this into a number. An event with probability *p* carries −log₂ *p* bits. The average over all symbols of a text is its **entropy**, and no code can go below it without losing something.'),
     RUN('''
     from collections import Counter
@@ -16,7 +16,7 @@ blocks = [
         print(f"{text:18} {entropy(text):.2f} bits per letter, stored with 8")
     '''),
     P('The second line is instructive. One bit per letter, it says, and yet the whole text is described by “ab, eight times”. Counting letters sees frequencies, not patterns. A good compressor needs both ideas, and the two halves of this chapter’s first part supply them.'),
-    H2('Short names for frequent things', 'huffman'),
+    H2('Huffman coding: short names for frequent things', 'huffman'),
     P('Morse gave the letter E a single dot and Q four signs. **Huffman coding** does this in the best possible way. Take the two rarest symbols, tie them together, treat the pair as one new symbol, and repeat. The tree that grows says which code each symbol gets.'),
     LAB('huffman', 'Type a text with one very frequent letter and look at its code. Then type one in which every letter occurs once, and see that nothing is gained.'),
     P('No code is the beginning of another. That is why the receiver needs no separators: the moment the bits match a code, that symbol is complete.'),
@@ -57,9 +57,9 @@ blocks = [
        assert e <= total(t) < e + len(t)
        ''',
        why='The two rarest characters are joined first, so they end up deepest in the tree and get the longest codes. No code is the beginning of another, because characters sit only at the ends of branches. That is why no separators are needed.'),
-    P('Huffman has one weakness. A symbol costs at least one whole bit, even if it is almost certain and therefore worth a tenth of one. **Arithmetic coding** gives the entire message a single number instead. Its successors, called ANS, sit in Zstandard, in modern video, and in the [compressed models](#ai-inference) of the AI part.'),
+    P('Huffman has one weakness. A symbol costs at least one whole bit, even if it is almost certain and therefore worth a tenth of one. **Arithmetic coding** gives the entire message a single number instead. Its successors, called ANS, sit in Zstandard, in Apple’s LZFSE and in JPEG XL.'),
     LAB('arith', 'Encode a text in which one letter is very common and compare the length with Huffman’s and with the entropy.'),
-    H2('“See above”', 'lz'),
+    H2('LZ77: replace repeats with references', 'lz'),
     P('The second idea is as old as lazy writing. If a passage has occurred before, do not repeat it. Write “go back 12 characters and copy 7”.'),
     LAB('lz77', 'Step through a text with a repetition and watch the pairs of distance and length appear. Then find a text in which the copy overlaps itself.'),
     EX('codes-ex-lz', 'Unpack', 'py',
@@ -96,15 +96,15 @@ blocks = [
     for name, data in samples.items():
         print(f"{name:22} {len(data):>7,}  zlib {len(zlib.compress(data, 9)):>6,}  bzip2 {len(bz2.compress(data)):>6,}")
     '''),
-    P('Random data do not get smaller, and packed data look random. So never compress twice, and always compress **before** encrypting, because encrypted data look random too. One caution: if an attacker can mix their own text into a secret and see how long the packed and encrypted result is, the length gives the secret away, letter by letter. That attack on the web was called CRIME, and it is why TLS no longer compresses.'),
+    P('Random data do not get smaller, and packed data look nearly random. The packed log above still shrinks from 3,970 to 3,538 bytes on a second pass, because a zlib stream still has a header, a checksum and some leftover structure. A second pass is not a method you can count on, and encrypted data look random, so compress **before** encrypting. One caution: if an attacker can mix their own text into a secret and see how long the packed and encrypted result is, the length gives the secret away, letter by letter. That attack on the web was called CRIME, and it is why TLS, the encryption of a web connection, no longer compresses.'),
     LAB('bwt', 'A trick that looks like magic: sort all rotations of a text, keep only the last column, and still get the original back. The letters now stand in groups.'),
-    H2('Leaving out what nobody will miss', 'lossy'),
+    H2('Lossy compression: leaving out what nobody will miss', 'lossy'),
     P('Everything so far returns exactly what went in. For pictures, sound and video that is not necessary. You may drop what an eye or ear does not notice, and that brings another factor of ten.'),
     LAB('jpeg', 'Pull the quality down slowly. Find the point at which the numbers have mostly become zero and the picture still looks right, and then the point at which you see blocks.'),
-    P('JPEG describes each block of 8 by 8 pixels as a mixture of 64 patterns, from flat to finely chequered. It stores the coarse ones exactly and the fine ones roughly. What it rounds to zero is gone. Every time you save a JPEG again you round again, so keep the original.'),
+    P('JPEG describes each block of 8 by 8 pixels as a mixture of patterns and rounds their weights, and what it rounds to zero is gone. Every save rounds again, so keep the original; [File Formats](#formats/jpeg) shows the steps.'),
     LAB('interframe', 'Move the camera and see how little has to be stored: “this block, but four pixels further left”. Then let a new object appear.'),
     P('That is why a video call of a person sitting still needs little data, why it breaks into blocks when somebody throws confetti, and why jumping to an arbitrary place in a film takes a moment. The player has to go back to the last complete picture.'),
-    H2('Noticing damage', 'checks'),
+    H2('Check digits and checksums: noticing damage', 'checks'),
     P('Now the opposite direction. We add something, so that errors show. The simplest example is on the back of every package. The last digit of a barcode is not information. It is calculated from the others.'),
     LAB('barcode', 'Change one digit: caught. Swap two neighbours: caught, except for certain pairs. Find such a pair and work out why.'),
     EX('codes-ex-luhn', 'Check a card number', 'py',
@@ -123,7 +123,7 @@ blocks = [
        starter='def luhn(number):\n    digits = [int(c) for c in number if c.isdigit()]\n    return sum(digits) % 10 == 0',
        check='assert luhn("4539 1488 0343 6467")\nassert not luhn("4539 1488 0343 6476") and not luhn("4539 1488 0343 6468")\nassert luhn("79927398713") and not luhn("79927398710")\nassert luhn("0 0") and not luhn("0")\nassert luhn("90") == luhn("09"), "swapping 0 and 9 is the one swap Luhn misses"',
        why='Doubling every second digit catches every single wrong digit and almost every swap of two neighbours. It is protection against typing mistakes and not against fraud, since anybody can calculate a number that passes.'),
-    P('A check digit is made for people. For cables and disks we need something that also catches bursts of errors. A **CRC** treats the data as one enormous binary number, divides it by a fixed one, and sends the remainder along.'),
+    P('A check digit is made for people. For cables and disks we need something that also catches bursts of errors. A **CRC** treats the data as one enormous binary number, divides it by a fixed one, and sends the remainder along. CRC-32 is the 32-bit form you already met behind every PNG chunk.'),
     LAB('crc32', 'Feed bytes into the register, then flip a single bit at the start and compare the results.'),
     RUN('''
     import zlib
@@ -141,7 +141,8 @@ blocks = [
     print(f"{crc32(a):08x} {crc32(b):08x}")
     '''),
     CALLOUT('warn', 'A checksum is not a seal', 'A CRC protects against accidents. Anybody can change the message **and** compute the new checksum, and can even choose a change that leaves the CRC as it was. Against people you need a key: see [Hashing and MACs](#crypto-hashing).'),
-    H2('Repairing damage', 'repair'),
+    P('A **MAC** (message authentication code) is a check that needs that key: without the key nobody can compute a matching value. HMAC is a MAC built from a hash. A signature does a related job with a pair of keys, and belongs to a later part.'),
+    H2('Error correction: repairing damage', 'repair'),
     P('If you notice an error, you can ask again. A space probe four hours away cannot. Richard Hamming was annoyed in the 1940s that the computer stopped at every weekend error while he was away, and invented a code that finds the error by itself.'),
     LAB('hamming', 'Flip any one of the seven bits. The three checks, read as a binary number, name its position. Then flip two and see the code “repair” the wrong one.'),
     P('The memory in servers works like this: one flipped bit is repaired, two are at least noticed.'),
@@ -154,13 +155,13 @@ blocks = [
         ['catch damage in transit', 'CRC-32', '4 bytes'],
         ['repair single bits', 'Hamming, ECC memory', '8 bits per 64'],
         ['repair lost pieces', 'Reed–Solomon', 'as much as you may lose'],
-        ['detect tampering', 'HMAC, a signature', '32 bytes, 64 or more for a signature, and a key'],
+        ['detect tampering', 'HMAC (a MAC built from a hash) or a signature', '32 bytes, 64 or more for a signature, and a key'],
     ]),
-    H2('Where does a number end?', 'framing'),
+    H2('Varints and framing: where does a number end?', 'framing'),
     P('The last kind of code answers a small question that every protocol has to answer. If numbers have different lengths, how does the reader know where one ends?'),
     LAB('varint', 'Type 127, then 128. Then a negative number, and look at what zigzag does for it.'),
     LAB('cobs', 'Send data full of zeros and still use zero as the end mark. The cost is one byte per 254.'),
-    P('You will see varints in [Protocol Buffers](#webproto/grpc), in databases, in WebAssembly and in QUIC. The [Wireshark](#wireshark) chapter shows how to spot them in a capture.'),
+    P('You will see varints in [Protocol Buffers](#webproto/grpc), in databases, in WebAssembly and in QUIC.'),
     POSTER('png', 'Nearly everything from this chapter in one small file: chunks with a length in front, DEFLATE inside, a CRC behind each. Find the three.'),
     H2('Practice', 'practice'),
     CHECK('codes-check', 'Check your understanding',
@@ -180,14 +181,14 @@ blocks = [
     qrencode -t ansiutf8 -l H 'https://example.com'        # -l H: a third of it may be destroyed
     '''),
     P('`$=t` splits the text into words, which zsh does not do by itself. The [Zstandard documentation](https://facebook.github.io/zstd/) has a chart of speed against size, and the site [Reed–Solomon codes for coders](https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders) builds a complete QR decoder in Python.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [How Networks Work](#networks), where these codes are at work in every packet.'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P('You have seen what can be done with bits, but not what does it. Next: [Inside the Machine: From One Switch to a Program](#machine) builds a small computer that adds, subtracts and jumps, out of a single kind of switch. Later, in [How Networks Work](#networks), the codes of this chapter are at work in every packet.'),
 ]
 
 CHAPTER = chapter('codes', 'Codes: Shorter, Safer, Repairable',
-                  'Compression, checksums and error correction, from Huffman’s tree to the QR code under your thumb.', 'formats', 105,
+                  'Compression, checksums and error correction, from Huffman’s tree to the QR code under your thumb.', 'formats', 120,
                   ['Estimate how far a text can be compressed', 'Build a Huffman code and unpack an LZ77 stream', 'Choose between a check digit, a CRC and a MAC', 'Explain how a damaged QR code can still be read'],
-                  blocks, [('entropy', 'the average information per symbol, a lower limit for lossless compression'),
+                  blocks, [('entropy (information)', "the average information per symbol, a lower limit for lossless compression; for a file's bytes it runs from 0 to 8 bits per byte and is high for compressed, encrypted and random data"),
                            ('lossless compression', 'compression that returns exactly the original'),
                            ('lossy compression', 'compression that drops details a person is unlikely to notice'),
                            ('Huffman code', 'a code with short words for frequent symbols, none of which begins another'),
@@ -196,4 +197,9 @@ CHAPTER = chapter('codes', 'Codes: Shorter, Safer, Repairable',
                            ('error-correcting code', 'a code with enough redundancy to repair damage'),
                            ('Reed–Solomon', 'an error-correcting code that restores lost symbols from any sufficient number of others'),
                            ('varint', 'a number stored in as many bytes as it needs, with a mark that says whether more follow')],
-                  part='found', file='02b-codes.gm')
+                  part='found', file='02b-codes.gm',
+                  needs=['structures', 'formats', 'py-basics'],
+                  summary=['Entropy is the average surprise per symbol, and no lossless code can go below it. Huffman coding gives frequent symbols short codes, none of which begins another.',
+                           'LZ77 replaces a repeated passage with a distance and a length. DEFLATE does that first and then Huffman coding.',
+                           'A check digit and a CRC notice accidental damage. A CRC is not a seal: anybody can recompute it. A MAC needs a key.',
+                           'Hamming codes repair one flipped bit. Reed–Solomon restores lost symbols from any sufficient number of others, which is how a scratched QR code can still be read.'])

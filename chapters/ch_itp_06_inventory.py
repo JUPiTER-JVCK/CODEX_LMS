@@ -7,7 +7,8 @@ from itp import *
 PJ = 'p06-inventory'
 
 blocks = [
-    P('''You cannot protect what you do not know is running. Most home labs and small offices grow one `docker run` and one “quick test server” at a time, and nobody ever writes down what listens where. Then a database turns out to have been reachable from the whole café Wi-Fi for a month.
+    P('''[P05](#itp-decode) took apart what arrived in a mailbox. This project turns to what you expose.
+    You cannot protect what you do not know is running. Most home labs and small offices grow one `docker run` and one “quick test server” at a time, and nobody ever writes down what listens where. Then a database turns out to have been reachable from the whole café Wi-Fi for a month.
     This project builds the list: every listening port on your own Mac and lab machines, what owns it, what address it is bound to, and therefore **who can reach it**. Then it compares that with what *should* be true, and the gaps are your findings.'''),
     about('the Containers panel (Docker, Podman or nerdctl; Compose groups; port chips)', 'Remote ports (Settings: Show listening ports, off by default)', 'Bonjour discovery (browse only)', 'the Data panel for YAML and JSON', 'Proxmox guests (optional)'),
     danger('**Scan only your own hosts.** Listing the sockets on your own machine (`lsof`, `ss`) asks your own kernel; nothing is sent anywhere. Port-scanning another machine sends packets to it: do that only to machines you own, and never to a network you do not run, such as an office, a hotel or a café.',
@@ -24,15 +25,15 @@ blocks = [
         ['List Proxmox guests', 'Settings → Connections; Web Studio → Network → Proxmox: token, port 8006, guests from the API with addresses from the guest agent', '`pvesh get /nodes/<n>/qemu`'],
     ]),
 
-    H2('Bound to what?', 'bind'),
-    P('''A program that listens does so on an **address** and a port. The address decides who can connect, before any firewall or password is involved:'''),
+    H2('Bind addresses: bound to what?', 'bind'),
+    P('''A program that listens does so on an **address** and a port. The address decides who can connect, before any firewall or password is involved. [Ports and Sockets](#ports/sockets) has the same three cases under [Where a server listens](#ports/where-a-server-listens). That chapter shows a listener on `::` as `*:8000` on a `tcp6` line, and the glossary of this project says the same. The table below lists the three cases this project reads:'''),
     TABLE(['Bound to', 'lsof shows', 'Who can connect'], [
-        ['the loopback address', '`127.0.0.1:5432`, `[::1]:5432`', 'only programs on this machine'],
+        ['the loopback address', '`127.0.0.1:5432`, `[::1]:5432`', 'programs on this machine. Binding here does not guarantee that containers cannot reach the service: Docker Desktop may forward `host.docker.internal` to it'],
         ['all addresses', '`*:8000`, `0.0.0.0:8000`, `[::]:8000`', 'anything that can reach any of the machine’s addresses: every network it is on'],
         ['one address', '`10.78.0.23:22`', 'anything that can reach that address (usually one network)'],
     ]),
     WIDGET('itpexposure'),
-    P('''Two cases deserve a second look. A **container** reaches the host through Docker’s bridge, so a service bound to `127.0.0.1` on the host is invisible to containers (inside a container, `127.0.0.1` is the container). And the **internet** reaches a home machine only if the router forwards the port to it, or if IPv6 gives it a public address, or if something asked the router to open a port (UPnP). Never assume the router is a wall.'''),
+    P('''Two cases deserve a second look. Inside a container, `127.0.0.1` is the container itself, so a program there does not reach a host service by connecting to `127.0.0.1`. Binding the host service to `127.0.0.1` does not guarantee that containers cannot reach it: Docker Desktop may forward `host.docker.internal` to a service on the Mac’s loopback. And the **internet** reaches a home machine only if the router forwards the port to it, or if IPv6 gives it a public address, or if something asked the router to open a port (UPnP). Never assume the router is a wall.'''),
     CALLOUT('gotcha', 'Docker publishes on all interfaces',
             '`docker run -p 5432:5432` and `ports: ["5432:5432"]` in Compose mean **all host addresses**, and on Linux Docker writes its own firewall rules that bypass `ufw`. Write the address every time you mean less: `-p 127.0.0.1:5432:5432`. The lab’s `compose.yaml` does it right once (`admin`) and wrong twice (`db`, `web`).'),
 
@@ -44,8 +45,9 @@ blocks = [
             'Turn on **Show listening ports** (it is off by default) and open Remote ports. For this Mac it shows each socket with its process and a scope: “this machine only”, “all interfaces” or the address. For an SSH host it runs one `ss -tlnp` over BatchMode ssh. Secrets in command lines are masked. In the Containers panel, each published port is a chip: click it to open the service in the browser panel, or use its menu to open it in the HTTP client. Web Studio has the same list for this Mac under **Network → Sockets**, and **Host Lookup** tells you what kind of address you are looking at.'),
 
     H2('Proxmox: one more layer (optional)', 'proxmox'),
-    P('''If your lab runs on Proxmox, the inventory has a third level: the host, its guests (VMs and containers), and what each guest listens on. iTERMiNAL’s Proxmox settings take an API token (ID and secret, kept in the keychain), connect on port 8006 and list guests with the addresses their guest agent reports. You enter the token under Settings → Connections and find the guests in Web Studio under **Network → Proxmox**. Because Proxmox uses a self-signed certificate by default, you either trust the system store or **pin** the leaf by its SHA-256 (Fetch Certificate, then Trust This Certificate) after you have compared the fingerprint on the host itself (`pvenode cert info`). That is P02’s lesson, used for real.'''),
+    P('''If your lab runs on Proxmox, a platform that runs virtual machines, the inventory has a third level: the host, its guests (VMs and containers), and what each guest listens on. iTERMiNAL’s Proxmox settings take an API token (ID and secret, kept in the keychain), connect on port 8006 and list guests with the addresses their guest agent reports. The guest agent is a small service inside the guest that reports those addresses. You enter the token under Settings → Connections and find the guests in Web Studio under **Network → Proxmox**. Because Proxmox uses a self-signed certificate by default, you either trust the system store or **pin** the leaf by its SHA-256 (Fetch Certificate, then Trust This Certificate) after you have compared the fingerprint on the host itself (`pvenode cert info`). That is P02’s lesson, used for real.'''),
     P('''For each guest, add an SSH host and list its sockets the same way. If you have no Proxmox, the `pve-1` entry in `inventory.yaml` shows what the rows would look like.'''),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-inventory-pr', 'What is listening, and who can reach it?', 'intermediate', 90, ['sockets', 'bind addresses', 'containers', 'inventory', 'YAML', 'reporting'],
             H3('1. Question and scope'),
@@ -53,7 +55,7 @@ blocks = [
             H3('2. Collect from this Mac'),
             P('''Run `lsof -nP -iTCP -sTCP:LISTEN` and save the output with the date: `lsof -nP -iTCP -sTCP:LISTEN > listen-$(date +%F).txt`. Compare it with Remote ports. Add UDP: `lsof -nP -iUDP`.'''),
             H3('3. Containers'),
-            P('''In the lab folder, start the compose project (`docker compose -f compose.yaml up -d`) and look at it in the Containers panel and in `docker ps --format '{{.Names}}\\t{{.Ports}}'`. Which published ports are on `0.0.0.0`? Then stop it: `docker compose -f compose.yaml down`.'''),
+            P('''Start the compose project only on a network you control. In the lab folder, start it (`docker compose -f compose.yaml up -d`) and look at it in the Containers panel and in `docker ps --format '{{.Names}}\\t{{.Ports}}'`. Note which published ports are on `0.0.0.0`, then stop it with `docker compose -f compose.yaml down`.'''),
             H3('4. Other lab hosts'),
             P('''For each lab host you own, list its sockets over SSH (`ssh host 'ss -tlnp'`) or with Remote ports. Use Bonjour to find anything that announces itself that you had forgotten.'''),
             H3('5. Write the inventory'),
@@ -111,20 +113,17 @@ blocks = [
             [('Always', False), ('Not necessarily: IPv6 can give the Mac a public address, and UPnP can open ports', True), ('Only if the firewall is on', False), ('Yes, because NAT is a firewall', False)],
             'NAT hides IPv4 by accident, not by design. Check IPv6 and UPnP before you rely on it.')),
 
+
     H2('See it for real: your own Mac', 'real'),
     SH('lsof -nP -iTCP -sTCP:LISTEN'),
     SH("docker ps --format '{{.Names}}\\t{{.Ports}}'"),
     SH('/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate'),
     SH('dns-sd -B _ssh._tcp local.   # Ctrl-C to stop'),
 
-    H2('Glossary and next steps', 'next'),
-    P('''Next: [P07: How do I reach the machine I cannot reach?](#itp-tunnels) is the other side of this project: getting to a service on purpose, through one well-guarded door. For scanning from the outside, see [Scanning with Nmap](#nmap); for the checklist this inventory feeds, [Defending Your Mac and Servers](#defend).'''),
-]
+    H2('Key terms and what comes next', 'next'),
+    P('''Next: [P07: How do I reach the machine I cannot reach?](#itp-tunnels) is the other side of this project: getting to a service on purpose, through one well-guarded door. To look scanning from the outside up again, see [Scanning with Nmap](#nmap); for the checklist this inventory feeds, [Defending Your Mac and Servers](#defend).'''),]
 
 terms = [
-    ('listening socket', 'an address and port on which a program waits for connections'),
-    ('bind address', 'the local address a socket listens on; it decides which networks can connect'),
-    ('loopback', 'the addresses 127.0.0.0/8 and ::1, which never leave the machine'),
     ('all interfaces', 'binding to 0.0.0.0 or [::] (shown as *), so every address of the machine accepts connections'),
     ('port publishing', 'mapping a host port to a container port; Docker binds it to all host addresses unless told otherwise'),
     ('UPnP', 'a protocol that lets devices ask a home router to open ports, often enabled by default'),
@@ -139,4 +138,11 @@ CHAPTER = chapter('itp-inventory', 'P06: What Is Listening, and Who Can Reach It
                    'Find and fix container ports published on all interfaces',
                    'Keep an inventory in YAML with what should be true, and query it',
                    'Report exposure findings with the evidence line and the exact fix'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-06-inventory.gm', section=SECTION)
+                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-06-inventory.gm', section=SECTION,
+                  needs=['ports', 'containers', 'defend'],
+                  summary=[
+                      'The address a socket is bound to decides who can connect, before any firewall or password.',
+                      'Docker publishes a port on all host addresses unless you write the address you mean.',
+                      'An inventory lists what listens and what should. The gaps are the findings.',
+                      'A home router that does no port forwarding is not a wall: IPv6 and UPnP can still make a service reachable.',
+                  ])

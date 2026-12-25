@@ -56,7 +56,7 @@ private struct Sidebar: View {
     var body: some View {
         let selection = Binding<String?>(
             get: { store.selectedRow },
-            set: { if let r = $0 { store.open(r) } }
+            set: { if let r = $0 { store.select(r) } }
         )
         let searching = !query.trimmingCharacters(in: .whitespaces).isEmpty
         let hits = searching ? store.search.search(query) : []
@@ -67,9 +67,8 @@ private struct Sidebar: View {
                 contents
             }
         }
-        #if os(macOS)
+        // Also on the iPhone: only the sidebar style lets sections open and close.
         .listStyle(.sidebar)
-        #endif
         .overlay {
             if searching && hits.isEmpty {
                 ContentUnavailableView.search(text: query)
@@ -90,21 +89,26 @@ private struct Sidebar: View {
             .selectionDisabled()
         }
         ForEach(store.toc.parts) { part in
-            let chapters = store.toc.chapters(in: part)
+            let rows = store.toc.rows(in: part)
             let pages = part.id == "ref" ? store.toc.special : []
-            if !chapters.isEmpty || !pages.isEmpty {
-                SwiftUI.Section(part.title) {
-                    ForEach(Array(chapters.enumerated()), id: \.element.id) { index, c in
-                        if let section = c.section, index == 0 || chapters[index - 1].section != section {
-                            Text(section)
+            let isOpen = Binding<Bool>(
+                get: { store.openParts.contains(part.id) },
+                set: { store.setPart(part.id, open: $0) }
+            )
+            if !rows.isEmpty || !pages.isEmpty {
+                SwiftUI.Section(isExpanded: isOpen) {
+                    ForEach(rows) { row in
+                        let c = row.chapter
+                        if let heading = row.heading {
+                            Text(heading)
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
                                 .accessibilityAddTraits(.isHeader)
                                 .selectionDisabled()
                         }
-                        ChapterRow(chapter: c, progress: store.progress(for: c)).tag(c.id)
-                        // The open chapter shows its sections underneath it.
-                        if c.id == store.currentPage {
+                        ChapterRow(chapter: c, progress: store.progress(for: c)).tag(row.id)
+                        // The open chapter shows its sections underneath its home row.
+                        if !row.isListing && c.id == store.currentPage {
                             ForEach(c.sections) { s in
                                 SectionRow(section: s).tag("\(c.id)/\(s.id)")
                             }
@@ -113,6 +117,8 @@ private struct Sidebar: View {
                     ForEach(pages) { p in
                         Label(p.title, systemImage: icon(for: p.id)).tag(p.id)
                     }
+                } header: {
+                    Text(part.title)
                 }
             }
         }

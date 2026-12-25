@@ -15,10 +15,11 @@ blocks = [
     change forty numbers and you will miss one. If the rule lives in one box called `energy`, you change one line. A good name also
     tells the next reader what the number *means*, which `20` never can.'''),
 
-    H2('A box with a label', 'box'),
-    P('''You make a variable by choosing a name and putting a value in it with `=`. This is called **assignment**. The step-through below
-    makes three boxes. Watch the Memory panel: each box appears the moment its line has run, and the picture of the value tells you
-    what *kind* of value it is (more on that in a moment).'''),
+    H2('Assignment: a box with a label', 'box'),
+    P('''So much for the idea; here is how you write it. You make a variable by choosing a name and putting a value in it with `=`.
+    This is called **assignment**. Python needs nothing more. JavaScript wants a word in front when the box is new: `let` for a box
+    whose contents may change, `const` for one that keeps its first value. The stepper below makes three boxes. Watch the Memory panel: each box appears the moment its line has run, and the picture of the value tells you
+    what **type** of value it is (more on that in a moment).'''),
     STEP('Putting things in boxes',
          '''
          robot = "Bit"
@@ -44,16 +45,19 @@ blocks = [
     left*. Read it as "energy becomes 20". The arrow only goes one way, which is why `20 = energy` is an error. When you need to *ask* whether two things are
     equal, there is a different symbol (`==`, in [the next chapter](#code-decide)).'''),
 
-    H2('Kinds of values', 'kinds'),
-    P('''Every value has a **type**, a kind of thing it is, and the kind decides what you can do with it. You can add two numbers but
-    not two sentences. You can shout a piece of text but not a number. The four kinds you will use constantly:'''),
-    TABLE(['Kind', 'What it holds', 'Python', 'JavaScript', 'Picture in Memory'], [
+    H2('Types: numbers, text, true and false', 'kinds'),
+    P('''Those three boxes held three different sorts of thing. Every value has a **type**, the kind of thing it is, and the type
+    decides what you can do with it. You can multiply two numbers but not two sentences. You can turn a piece of text into capitals
+    but not a number. These are the types you will use constantly:'''),
+    TABLE(['Type', 'What it holds', 'Python', 'JavaScript', 'Picture in Memory'], [
         ['Whole number', 'counting things: 0, 7, -3', '`7`', '`7`', 'a number tile'],
         ['Decimal number', 'measuring things: 2.5', '`2.5`', '`2.5`', 'a number tile'],
         ['Text (string)', 'any characters in quotation marks', '`"Bit"`', '`"Bit"`', 'a text tile'],
         ['True/False (boolean)', 'a yes/no answer', '`True`, `False`', '`true`, `false`', 'a switch'],
         ['Nothing', '"no value yet"', '`None`', '`null`', 'an italic grey word'],
-    ], 'The basic kinds of value'),
+    ], 'The basic types of value'),
+    P('''Python counts whole numbers and decimal numbers as two types, `int` and `float`. JavaScript has one type, `number`, for
+    both.'''),
     STEP('Boxes of every kind',
          '''
          parcels = 3
@@ -77,10 +81,10 @@ blocks = [
           6: 'Only text is printed here, but all five boxes stay in memory.'}),
     CALLOUT('deep', 'Text that looks like a number', '''`"5"` (with quotation marks) is **text** that happens to be the character 5. `5` is the number. They look alike on the screen and
     behave differently: adding two numbers gives a number, and the two languages disagree about what happens when you mix them. See
-    the "Python refuses; JavaScript guesses" box after the missions.'''),
+    the "Python refuses; JavaScript guesses" box at the end of the next section.'''),
 
-    H2('Using the boxes', 'use'),
-    P('''Once a value is in a box you use it by writing the name. Anywhere you could write a value you can write a box: the computer
+    H2('Arithmetic and f-strings: using the boxes', 'use'),
+    P('''A box is only worth having if you can use what is in it, and you do that by writing its name. Anywhere you could write a value you can write a box: the computer
     swaps in what is inside. Combining values with operators (`+`, `-`, `*`) is called an **expression**; the computer works the
     expression out and you can store the result in another box. Try the program, then change the numbers and run it again.'''),
     TRY('Arithmetic with boxes',
@@ -144,8 +148,27 @@ blocks = [
         '''),
     P('''Inside the braces you can put a whole expression, not just a name, as the second line shows.'''),
 
+    CALLOUT('gotcha', 'Python refuses; JavaScript guesses', '''What should `"5" + 1` do: add, or join? Python says it does not know and stops with a **TypeError**. JavaScript guesses
+    and gives the text `"51"`. Neither is wrong, but the difference catches people who learn one language and move to the other. The safe habit in both is to **convert on purpose**
+    (`int("5")` in Python, `Number("5")` in JavaScript) and to keep numbers and text apart.'''),
+    TRY('Convert on purpose',
+        '''
+        text = "5"
+        number = int(text) + 1
+        print(number)
+        print(text + "1")
+        ''',
+        '''
+        const text = "5";
+        const number = Number(text) + 1;
+        console.log(number);
+        console.log(text + "1");
+        '''),
+    P('''The first `print` adds, because the text was turned into a number first. The second joins, because both are text. In both
+    languages, `+` on two pieces of text means "stick them together".'''),
+
     H2('Changing a box', 'change'),
-    P('''The word *variable* means that the contents can **vary**. Put a new value in a box and the old one is gone. The common pattern
+    P('''Until now, every box in this chapter has kept the value it started with. The word *variable* means that the contents can **vary**. Put a new value in a box and the old one is gone. The common pattern
     is to compute the new value *from* the old one: `energy = energy - 1`. This is not a claim that a number equals itself minus
     one. It says: look in the box, subtract one, put the answer back in the same box. The shorter `energy -= 1` does the same and
     works in both languages. Step through Bit's morning and watch the one box change.'''),
@@ -171,12 +194,13 @@ blocks = [
     can read code. When you are wrong, the stepper shows exactly which instruction did something you did not expect.'''),
 
     H2('Choosing good names', 'names'),
-    P('''The computer does not care what you call a box, as long as you follow a few rules. People do care. A program is read many more
+    P('''You have been reading names such as `energy` without a second thought, which is what good names are for. The computer does
+    not care what you call a box, as long as you follow a few rules. People do care. A program is read many more
     times than it is written, mostly by you in three weeks' time, so the name is the best documentation you will ever write.'''),
     UL('Use letters, digits and underscores; no spaces; do not start with a digit (`2fast` is an error).',
        'Names are **case sensitive**: `energy`, `Energy` and `ENERGY` are three different boxes. This is a classic source of bugs.',
        'Python programmers write `snake_case` (words joined by underscores, `max_energy`); JavaScript programmers write `camelCase` (`maxEnergy`). The language does not force it; everyone expects it.',
-       'Avoid words the language already uses (`print`, `class`, `for`, `if`), because shadowing them causes confusing errors.'),
+       'Do not use a word the language already uses. `class`, `for` and `if` are refused outright. `print` in Python and `console` in JavaScript are accepted, which is worse: the name now means your box, so the next `print(...)` or `console.log(...)` fails.'),
     TABLE(['Poor', 'Better', 'Why'], [
         ['`x`', '`energy`', 'says what it holds'],
         ['`e2`', '`energy_after_trip`', 'says which energy, and when'],
@@ -186,8 +210,8 @@ blocks = [
     ], 'Names that explain themselves'),
 
     H2('Bit remembers', 'bit'),
-    P('''Bit can tell you how much energy it has: `battery_level()` in Python, `batteryLevel()` in JavaScript, and it can speak with `say(...)`.
-    Both of these are used in the missions below. A `say` shows text, so numbers have to be turned into text first, and that is
+    P('''Now put boxes to work on the grid. Bit can tell you how much energy it has: `battery_level()` in Python, `batteryLevel()` in
+    JavaScript. It can also speak, with `say(...)`. Both are used in the missions below. A `say` shows text, so numbers have to be turned into text first, and that is
     exactly what an f-string or a template literal is for.'''),
     BITGRID('code-2-report', 'Mission 1: report in',
             'Bit must report its energy. Store the battery level in a box called `energy`, then make Bit say exactly `Energy: 20`.',
@@ -224,25 +248,6 @@ blocks = [
             'const start = batteryLevel();\nmove();\nmove();\nmove();\nmove();\nconst used = start - batteryLevel();\nsay(`Used: ${used}`);',
             hint='Ask for the battery level *before* the first move and keep it in `start`. After the last move, subtract the new level from `start`.',
             tools=['move', 'say', 'battery']),
-
-    CALLOUT('gotcha', 'Python refuses; JavaScript guesses', '''What should `"5" + 1` do: add, or join? Python says it does not know and stops with a **TypeError**. JavaScript guesses
-    and gives the text `"51"`. Neither is wrong, but the difference catches people who learn one language and move to the other. The safe habit in both is to **convert on purpose**
-    (`int("5")` in Python, `Number("5")` in JavaScript) and to keep numbers and text apart.'''),
-    TRY('Convert on purpose',
-        '''
-        text = "5"
-        number = int(text) + 1
-        print(number)
-        print(text + "1")
-        ''',
-        '''
-        const text = "5";
-        const number = Number(text) + 1;
-        console.log(number);
-        console.log(text + "1");
-        '''),
-    P('''The first `print` adds, because the text was turned into a number first. The second joins, because both are text. In both
-    languages, `+` on two pieces of text means "stick them together".'''),
 
     H2('Practice', 'practice'),
     EX('code-2-ex-swap', 'Swap two boxes', 'py',
@@ -281,10 +286,11 @@ blocks = [
             '`Energy` and `energy` are different names. Spelling the capital letters wrongly is one of the most common bugs for new programmers.')),
 
     H2('Where this goes next', 'next'),
-    P('''Boxes can hold values, but so far every instruction runs no matter what. [The next chapter](#code-decide) teaches Bit to look at what
-    is in a box (or in front of it) and **decide**. You have already used variables in the shell, where `export PATH=...` and `name=Bit`
-    are the same idea ([Shell Scripting](#scripting)), and you will see them again in [Python Basics](#py-basics), which goes deeper into
-    numbers, text and their quirks.'''),
+    P('''You have met variables before: in the shell, `export PATH=...` and `name=Bit` are the same idea
+    ([Shell Scripting](#scripting)). You will see them again in [Python Basics](#py-basics), which goes deeper into numbers, text
+    and their quirks.'''),
+    P('''Boxes can hold values, but so far every instruction runs no matter what. [The next chapter](#code-decide) teaches Bit to
+    look at what is in a box (or in front of it) and **decide**.'''),
 ]
 
 terms = [
@@ -293,22 +299,27 @@ terms = [
     ('value', 'a piece of data such as 20, "Bit" or True'),
     ('type', 'the kind of a value: number, text, true/false and so on; it decides what you can do with it'),
     ('integer', 'a whole number'),
-    ('float', 'a decimal number'),
+    ('float', 'a decimal number; in Python a 64-bit binary floating-point number (IEEE 754)'),
     ('boolean', 'a value that is either true or false'),
     ('None / null', 'the value that means "nothing here"; None in Python, null in JavaScript'),
     ('expression', 'something the computer can work out to a value, such as energy - 1'),
     ('f-string', 'Python text with an f in front, where {name} is replaced by the value of name'),
-    ('template literal', 'JavaScript text in backticks, where ${name} is replaced by the value of name'),
+    ('template literal', 'JavaScript text in backticks, which can span lines; ${name} is replaced by the value of name'),
     ('snake_case', 'naming style with words joined by underscores; the Python habit'),
     ('camelCase', 'naming style with each new word capitalised; the JavaScript habit'),
 ]
 
 CHAPTER = chapter('code-vars', 'Variables and Values',
-                  'Giving a program a memory: variables, the kinds of value, arithmetic, joining text and choosing good names',
-                  'code-hello', 45,
+                  'Giving a program a memory: variables, the types of value, arithmetic, joining text and choosing good names',
+                  'code-hello', 90,
                   ['Store a value in a named box and change it later',
-                   'Tell numbers, text and true/false apart, and say why the kind matters',
+                   'Tell numbers, text and true/false apart, and say why the type matters',
                    'Do arithmetic and build sentences from the values in boxes',
                    'Choose clear names for boxes in the style each language expects',
                    'Read a program by tracking what each box holds after every line'],
-                  blocks, terms, level='basics', part='code', file='11.02-code-vars.gm')
+                  blocks, terms, level='basics', part='code', file='11.02-code-vars.gm', needs=['code-hello'],
+                  summary=['A variable is a box with a name. `=` works out the right side and puts the result in the box.',
+                           'Every value has a type, such as number, text or true/false, and the type decides what you can do with it.',
+                           'f-strings in Python and template literals in JavaScript put values inside a sentence.',
+                           'A new value replaces the old one, as in `energy = energy - 1`.',
+                           'Give a box a name that says what it holds. Names are case sensitive.'])

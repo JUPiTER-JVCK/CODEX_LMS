@@ -1,0 +1,197 @@
+{
+ "unit": "G19",
+ "task": "3.3 G19: S2 (httpclient is split; httpclient keeps Requests, the new chapter httpclient-explore has Extract, Site Explorer, Host Lookup, the workflows and the reference)",
+ "times": {
+  "httpclient": "120 -> 105 (the formula says 107)",
+  "httpclient-explore": "new, 110 (the formula says 109)"
+ },
+ "follow": [
+  {
+   "file": "chapters/ch_itp_00_intro.py",
+   "old": "Next: [Web Studio: HTTP, Site Explorer & Network](#httpclient) shows requests, certificates, sites and names in one window.",
+   "new": "Next: [Web Studio: Requests](#httpclient) and [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore) show requests, certificates, sites and names in one window.",
+   "why": "S2: the Web Studio is two chapters, and requests and certificates are in the first, sites and names in the second"
+  },
+  {
+   "file": "chapters/ch_8_nmap.py",
+   "old": "asks the questions at the HTTP level: what they return, which certificate they present and which paths they publish.",
+   "new": "asks the questions at the HTTP level: what they return and which certificate they present, and [Site Explorer](#httpclient-explore) asks which paths they publish.",
+   "why": "S2: published paths are in httpclient-explore"
+  },
+  {
+   "file": "chapters/ch_data_01_csv.py",
+   "old": "[Web Studio](#httpclient/export)",
+   "new": "[Web Studio](#httpclient-explore/export)",
+   "why": "S2: link target only, inside a warn box"
+  },
+  {
+   "file": "chapters/ch_2_apis.py",
+   "old": "[The HTTP Client Workbench](#httpclient)",
+   "new": "[Web Studio: Requests](#httpclient)",
+   "why": "S2: new title of the first half"
+  },
+  {
+   "file": "chapters/ch_itp_09_extract.py",
+   "old": "[Web Studio: HTTP, Site Explorer & Network](#httpclient)",
+   "new": "[Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore)",
+   "why": "S2: the other views the sentence means are in the second half"
+  },
+  {
+   "file": "data/base/http.json",
+   "old": "[Web Studio: HTTP, Site Explorer & Network](#httpclient)",
+   "new": "[Web Studio: Requests](#httpclient)",
+   "why": "S2: new title; everything the tip names is in the first half"
+  },
+  {
+   "file": "data/base/dns.json",
+   "old": "[Web Studio: HTTP, Site Explorer & Network](#httpclient)",
+   "new": "[Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore/lookup)",
+   "why": "S2: Host Lookup is in httpclient-explore"
+  },
+  {
+   "file": "data/base/next.json",
+   "old": "[HTTP Client Workbench](#httpclient)",
+   "new": "[Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore)",
+   "why": "S2: the row is about a site mapped from robots.txt, which is in the second half"
+  },
+  {
+   "file": "docs/wiki/Field-Projects-and-iTERMiNAL.md",
+   "old": "Web Studio (`#httpclient`) introduces Requests, Site Explorer, and Network.",
+   "new": "Web Studio comes in two chapters: Requests (`#httpclient`), then Extract, Site Explorer and Host Lookup (`#httpclient-explore`).",
+   "why": "S2"
+  },
+  {
+   "file": "tools/audit_phase9.py",
+   "old": "\"chapters/ch_http_client.py\",",
+   "new": "\"chapters/ch_http_client.py\", \"chapters/ch_http_explore.py\",",
+   "why": "S2: the new chapter file names the pinned iTERMiNAL version too"
+  },
+  {
+   "file": "apple/Tests/CodexCoreTests/CodexCoreTests.swift",
+   "old": "XCTAssertGreaterThanOrEqual(toc.chapters.count, 189)",
+   "new": "XCTAssertGreaterThanOrEqual(toc.chapters.count, 190)",
+   "why": "S2: one more chapter; add it up with the other groups of the wave"
+  },
+  {
+   "file": "apple/Tests/CodexCoreTests/CodexCoreTests.swift",
+   "old": "XCTAssertEqual(toc.chapters.count, 189)",
+   "new": "XCTAssertEqual(toc.chapters.count, 190)",
+   "why": "S2: one more chapter; add it up with the other groups of the wave"
+  },
+  {
+   "file": "test/httpclientviz.py",
+   "old": "def open_chapter(pg):\n    pg.goto(BASE + 'httpclient')",
+   "new": "def open_chapter(pg, ident='httpclient'):\n    pg.goto(BASE + ident)",
+   "why": "S2: two chapters"
+  },
+  {
+   "file": "test/httpclientviz.py",
+   "old": "def lab(pg, name):\n    open_chapter(pg)",
+   "new": "def lab(pg, name):\n    open_chapter(pg, 'httpclient-explore' if name in ('hcmap', 'hcwho') else 'httpclient')",
+   "why": "S2: the labs hcmap and hcwho are in httpclient-explore"
+  },
+  {
+   "file": "test/httpclientviz.py",
+   "old": "    ids = pg.evaluate('''() => { const c = window.__BOOK.chapters.find(c => c.id === 'httpclient'); return { part: c.part, file: c.file, ex: c.blocks.filter(b => b.t === 'exercise').map(b => b.id), cp: c.blocks.filter(b => b.t === 'checkpoint').length } }''')\n    expect(ids['part'] == 'field', 'chapter: it is in Field Projects')\n    expect(len(ids['ex']) == 9 and ids['cp'] == 1, 'chapter: nine exercises and a checkpoint')\n    order = pg.evaluate(\"window.__BOOK.chapters.filter(c => c.part === 'field').sort((a, b) => a.file < b.file ? -1 : 1).map(c => c.id)\")\n    at = order.index('httpclient')\n    expect(order[at - 1:at + 2] == ['itp-intro', 'httpclient', 'itp-magic'], 'chapter: it stands between the introduction and the first Field Project %s' % order)",
+   "new": "    for ident, nex, nlabs in (('httpclient', 3, 3), ('httpclient-explore', 6, 2)):\n        c = pg.evaluate('''id => { const c = window.__BOOK.chapters.find(c => c.id === id); return { part: c.part, ex: c.blocks.filter(b => b.t === 'exercise').length, cp: c.blocks.filter(b => b.t === 'checkpoint').length,\n          labs: c.blocks.filter(b => b.t === 'widget' && b.name.startsWith('hc')).length } }''', ident)\n        expect(c['part'] == 'field', 'chapter: %s is in Field Projects' % ident)\n        expect((c['ex'], c['cp'], c['labs']) == (nex, 1, nlabs), 'chapter: %s has %d exercises, one checkpoint and %d labs %s' % (ident, nex, nlabs, c))\n    order = pg.evaluate(\"window.__BOOK.chapters.filter(c => c.part === 'field').sort((a, b) => a.file < b.file ? -1 : 1).map(c => c.id)\")\n    at = order.index('httpclient')\n    expect(order[at - 1:at + 3] == ['itp-intro', 'httpclient', 'httpclient-explore', 'itp-magic'], 'chapter: the two halves stand between the introduction and the first Field Project %s' % order)",
+   "why": "S2: exercises, checkpoints and order of the two chapters"
+  },
+  {
+   "file": "test/httpclientviz.py",
+   "old": "def page_checks(p):\n    for theme in ('light', 'dark'):\n        pg = p.new_page(viewport={'width': 1000, 'height': 900})\n        errs = []\n        pg.on('pageerror', lambda e: errs.append(str(e)))\n        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)\n        open_chapter(pg)\n        pg.evaluate(\"t => { document.documentElement.setAttribute('data-theme', t) }\", theme)\n        pg.wait_for_timeout(200)\n        n = pg.locator('.wmount .wg').count()\n        small = pg.evaluate('''() => [...document.querySelectorAll('.wmount .wg')].filter(w => { const r = w.getBoundingClientRect(); return r.width < 100 }).length''')\n        expect(n == 5 and small == 0, 'all five labs render in the %s theme' % theme)\n        low = pg.evaluate('''() => { const out = []; document.querySelectorAll('.wmount .wg .hc-verdict, .wmount .wg .hc-notes li, .wmount .wg .hc-card').forEach(e => { const c = getComputedStyle(e); if (c.color === c.backgroundColor) out.push(e.className) }); return out }''')\n        expect(not low, 'text is not the colour of its background in the %s theme' % theme)\n        expect(not errs, 'no console errors in the %s theme: %s' % (theme, errs[:2]))\n        pg.close()\n    pg = p.new_page(viewport={'width': 390, 'height': 800})\n    open_chapter(pg)\n    over = pg.evaluate('''() => {\n      const W = window.innerWidth, bad = [];\n      document.querySelectorAll('.wmount .wg').forEach(w => {\n        const r = w.getBoundingClientRect();\n        if (r.right > W + 1 || r.left < -1) bad.push(w.querySelector('h4').textContent);\n      });\n      return {bad: bad, page: document.documentElement.scrollWidth - W};\n    }''')\n    expect(not over['bad'] and over['page'] <= 1, 'nothing overflows a 390px screen (labs: %s, page: %spx)' % (over['bad'], over['page']))\n    pg.close()",
+   "new": "def page_checks(p):\n    for ident, labs, theme in [(i, n, t) for i, n in (('httpclient', 3), ('httpclient-explore', 2)) for t in ('light', 'dark')]:\n        pg = p.new_page(viewport={'width': 1000, 'height': 900})\n        errs = []\n        pg.on('pageerror', lambda e: errs.append(str(e)))\n        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)\n        open_chapter(pg, ident)\n        pg.evaluate(\"t => { document.documentElement.setAttribute('data-theme', t) }\", theme)\n        pg.wait_for_timeout(200)\n        n = pg.locator('.wmount .wg').count()\n        small = pg.evaluate('''() => [...document.querySelectorAll('.wmount .wg')].filter(w => { const r = w.getBoundingClientRect(); return r.width < 100 }).length''')\n        expect(n == labs and small == 0, 'all %d labs of %s render in the %s theme' % (labs, ident, theme))\n        low = pg.evaluate('''() => { const out = []; document.querySelectorAll('.wmount .wg .hc-verdict, .wmount .wg .hc-notes li, .wmount .wg .hc-card').forEach(e => { const c = getComputedStyle(e); if (c.color === c.backgroundColor) out.push(e.className) }); return out }''')\n        expect(not low, 'text is not the colour of its background in the %s theme' % theme)\n        expect(not errs, 'no console errors in the %s theme: %s' % (theme, errs[:2]))\n        pg.close()\n    for ident in ('httpclient', 'httpclient-explore'):\n        pg = p.new_page(viewport={'width': 390, 'height': 800})\n        open_chapter(pg, ident)\n        over = pg.evaluate('''() => {\n          const W = window.innerWidth, bad = [];\n          document.querySelectorAll('.wmount .wg').forEach(w => {\n            const r = w.getBoundingClientRect();\n            if (r.right > W + 1 || r.left < -1) bad.push(w.querySelector('h4').textContent);\n          });\n          return {bad: bad, page: document.documentElement.scrollWidth - W};\n        }''')\n        expect(not over['bad'] and over['page'] <= 1, 'nothing overflows a 390px screen in %s (labs: %s, page: %spx)' % (ident, over['bad'], over['page']))\n        pg.close()",
+   "why": "S2: the page checks run on both chapters"
+  }
+ ],
+ "follow_ledger": [
+  "item,kind,from,to,action,reason",
+  "33f106475b61,paragraph,nmap/next,nmap/next,merged,\"S2: same paragraph; published paths are asked by Site Explorer in httpclient-explore\"",
+  "ff5a1ccf2622,callout,apis/fetch,apis/fetch,merged,S2: same box with the new title of httpclient"
+ ],
+ "placements": {
+  "file": "data/placements.json",
+  "move": {
+   "httpclient-explore": {
+    "part": "field",
+    "file": "1525",
+    "section": ""
+   }
+  },
+  "why": "The new chapter stands between httpclient (1520) and itp-magic (1530). No entry under add changes: the labs are in the chapter sources. It has no opening picture."
+ },
+ "redirects": {
+  "httpclient/extract": "httpclient-explore/extract",
+  "httpclient/lists": "httpclient-explore/lists",
+  "httpclient/queries": "httpclient-explore/queries",
+  "httpclient/export": "httpclient-explore/export",
+  "httpclient/download": "httpclient-explore/download",
+  "httpclient/crawl": "httpclient-explore/crawl",
+  "httpclient/ask": "httpclient-explore/ask",
+  "httpclient/explore": "httpclient-explore/explore",
+  "httpclient/sources": "httpclient-explore/sources",
+  "httpclient/commands": "httpclient-explore/commands",
+  "httpclient/never": "httpclient-explore/never",
+  "httpclient/explore-uses": "httpclient-explore/explore-uses",
+  "httpclient/lookup": "httpclient-explore/lookup",
+  "httpclient/kinds": "httpclient-explore/kinds",
+  "httpclient/records": "httpclient-explore/records",
+  "httpclient/intel": "httpclient-explore/intel",
+  "httpclient/checkcert": "httpclient-explore/checkcert",
+  "httpclient/lookup-uses": "httpclient-explore/lookup-uses",
+  "httpclient/workflows": "httpclient-explore/workflows",
+  "httpclient/wf-slow": "httpclient-explore/wf-slow",
+  "httpclient/wf-launch": "httpclient-explore/wf-launch",
+  "httpclient/wf-link": "httpclient-explore/wf-link",
+  "httpclient/reference": "httpclient-explore/reference",
+  "httpclient/notdo": "httpclient-explore/notdo",
+  "httpclient/hc-ex-address": "httpclient-explore/hc-ex-address",
+  "httpclient/hc-ex-robots": "httpclient-explore/hc-ex-robots",
+  "httpclient/hc-ex-csv": "httpclient-explore/hc-ex-csv",
+  "httpclient/hc-ex-incident": "httpclient-explore/hc-ex-incident",
+  "httpclient/hc-ex-passive": "httpclient-explore/hc-ex-passive",
+  "httpclient/hc-ex-robots-misuse": "httpclient-explore/hc-ex-robots-misuse",
+  "httpclient/hc-pr-audit": "httpclient-explore/hc-pr-audit",
+  "httpclient/1-scope": "httpclient-explore/1-scope",
+  "httpclient/2-publish-something": "httpclient-explore/2-publish-something",
+  "httpclient/3-site-explorer": "httpclient-explore/3-site-explorer",
+  "httpclient/4-requests-and-connection": "httpclient-explore/4-requests-and-connection",
+  "httpclient/5-collect-then-save": "httpclient-explore/5-collect-then-save",
+  "httpclient/6-host-lookup": "httpclient-explore/6-host-lookup",
+  "httpclient/7-write-it-up": "httpclient-explore/7-write-it-up",
+  "httpclient/map": "httpclient-explore/map",
+  "httpclient/look-up-a-name-or-address": "httpclient-explore/look-up-a-name-or-address"
+ },
+ "locked": [
+  {
+   "box": "gotcha: What it cannot see: pages that draw themselves",
+   "chapter": "httpclient-explore",
+   "old": "The usual way round is the one this chapter is built for:",
+   "new": "The usual way round is the one [Web Studio: Requests](#httpclient) is built for:",
+   "why": "\"this chapter\" meant the old single chapter. Requests mode is now in httpclient. The box moved word for word, so the sentence points at the wrong chapter until this is allowed."
+  }
+ ],
+ "errata": [],
+ "carried_errata": [
+  "No new suspected error. These are already in errata.md and were carried unchanged:",
+  "E033 (hc-ex-robots, now in httpclient-explore)",
+  "E286 and E287 (httpclient)",
+  "E288 (hc-ex-address, now in httpclient-explore)",
+  "E291 (itp-cert cites httpclient/connection, which is still there)",
+  "E330 (hcmap, extract/queries, lookup/intel, reference row Ask…: all now in httpclient-explore)",
+  "E331 (hc-ex-fill and hc-ex-jsonpath, httpclient)"
+ ],
+ "questions": [
+  "PR 55: none of the files in \"follow\" or my chapters is in its file list, so there is no \"pr55\" key. Its new docs/restructure/phase3.json maps the progress keys and routes of this chapter to httpclient; hc-ex-address, hc-ex-robots, hc-ex-csv, hc-ex-incident, hc-ex-passive, hc-ex-robots-misuse and hc-pr-audit are now in httpclient-explore.",
+  "apple/Tests/CodexCoreTests/CodexCoreTests.swift: the chapter count 189 -> 190 in \"follow\" is for this group alone. Add it up with the other groups of the wave. Swift tests were not run."
+ ],
+ "phase4": [
+  "httpclient-explore has no opening picture.",
+  "httpclient-explore/explore: the box \"robots.txt is a request, not a lock\" gives away the answer of hc-ex-robots-misuse (U24a).",
+  "httpclient has the term idempotent, which its text does not use.",
+  "consistency M12 lists glossary terms of httpclient-explore whose words the text never uses (link-local address, crawl delay, orphan page, PTR record). The old chapter had the same."
+ ],
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (map and hours in welcome: one more chapter, new titles and times); consistency M11 and M16 fail until then",
+  "python3.12 tools/sync_docs.py (README and docs/wiki: 190 chapters, the new title and times)"
+ ]
+}

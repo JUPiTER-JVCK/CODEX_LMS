@@ -4,12 +4,12 @@ Each lab is found in its chapter, driven with real clicks and typing, and its nu
 can be computed independently (header sizes, longest-prefix routing, what each scan type must report).
 Also checks both themes, that nothing overflows a phone-width screen and that nothing logs an error.
 
-usage: python3 test/netviz.py          (needs dist/ served on http://localhost:8765)
+usage: python3 test/netviz.py          (needs dist/ served, see test/served.py)
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
-BASE = 'http://localhost:8765/index.html#'
 problems = []
 
 

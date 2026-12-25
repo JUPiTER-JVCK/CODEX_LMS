@@ -1,11 +1,11 @@
 from lib import *
 
-# Web development part, after "The DOM".
+# Web Development part, after "The DOM".
 # Widgets (src/ws-9-cookies.js, src/ws-9-cookies-track.js): ckdance, ckbuilder, ckshop, ckattack, cktrack, ckprofile, ckpersist, ckfinger, cksort.
 # The rules the labs apply live in src/ws-9-cookies-engine.js and are checked against a real Chromium by test/cookie_rules.py.
 
 blocks = [
-    P('''A **cookie** is a small piece of text that a website asks your browser to keep, and that your browser then sends back to the same website on later requests.
+    P('''The DOM chapter treated the page as a tree you can query and change. A **cookie** is a different kind of browser memory: a small piece of text that a website asks your browser to keep, and that your browser then sends back to the same website on later requests.
     That is the whole mechanism. It is also the reason the web has logins, shopping carts and “remember me”, and the reason an advertising company you have never heard of
     can know that the person reading a news story this morning is the same person who looked at a coat last week.'''),
     CALLOUT('note', 'A cookie does not learn anything. The system behind it does.',
@@ -14,8 +14,8 @@ blocks = [
             'This chapter follows that chain: browser, cookie, event, profile, prediction. At each step you will see what is really happening, how to look at it yourself, and where the limits are.'),
     CALLOUT('why', 'Where this chapter belongs',
             'Cookies sit where three parts of the book meet, so you will find pointers to this chapter from all three. **Networking:** they are HTTP headers, `Set-Cookie` and `Cookie`, '
-            'which you met in [HTTP and TLS](#http). **Web development:** they are one of the browser’s storage areas, and you inspect them with the [DevTools](#devtools). '
-            '**Security:** a session cookie is a temporary password and tracking is a privacy question, so the second half of the chapter, and [Defending Your Mac and Servers](#defend), pick up from there.'),
+            'which you met in [HTTP and TLS](#http). **Web Development:** they are one of the browser’s storage areas, and you inspect them with the [DevTools](#devtools). '
+            '**Defensive Security:** a session cookie is a temporary password and tracking is a privacy question, so the second half of the chapter, and [Defending Your Mac and Servers](#defend), pick up from there.'),
 
     H2('What a cookie is', 'idea'),
     P('''HTTP is **stateless**: each request stands alone, and a server cannot tell that two requests came from the same browser. A cookie fixes that with one small agreement.
@@ -50,16 +50,16 @@ blocks = [
         ('Domain=shop.example', 'optional. Without it the cookie belongs to the exact host that set it. **With** it, the cookie also goes to every subdomain, which is wider, not safer'),
         ('Path=/account', 'the cookie is sent only for URLs under this path. It is a convenience, not a security boundary'),
         ('Max-Age=1800', 'live for 1800 seconds. With no `Max-Age` or `Expires` it is a **session cookie** that goes when the browser session ends'),
-        ('Secure', 'only send it over HTTPS. A browser also refuses to let a plain-http response set one'),
-        ('HttpOnly', 'hide it from JavaScript: `document.cookie` will not list it, though it is still sent with requests'),
+        ('Secure', 'only send it over HTTPS. Safari before version 27 does not treat localhost as secure for Secure cookies; Chrome, Firefox, and curl do. A browser also refuses to let a plain-http response set one'),
+        ('HttpOnly', 'hide it from JavaScript: `document.cookie` will not list it or overwrite it, though it is still sent with requests'),
         ('SameSite=Lax', 'controls whether it travels in requests that start on a different site: `Strict`, `Lax` or `None`'),
     ]),
     P('''The workbench applies the browser’s real rules. Start from a preset, change one attribute at a time, and watch two things: whether the browser keeps the cookie at all, and which of seven requests
-    carry it back. The three “Mistake” presets are rejected by real browsers, with the reasons you see. (The rules in this lab were compared with Chrome’s behaviour case by case; `test/cookie_rules.py` repeats that check.)'''),
+    carry it back. Chrome and Firefox reject the three “Mistake” presets. Safari stored a SameSite=None cookie that had no Secure flag, so the lab does not say that all three browsers reject it. The rules in this lab were compared with Chrome’s behaviour case by case.'''),
     WIDGET('ckbuilder'),
     H3('First party, third party, same site', 'sites'),
     P('''A cookie is **first-party** when it belongs to the site shown in the address bar, and **third-party** when it belongs to something embedded in that page (an image, a script, an ad frame)
-    from another site. “Another site” has a precise meaning for cookies: the **registrable domain**, one label to the left of the public suffix. `www.shop.example` and `pay.shop.example` are the same **site** (`shop.example`);
+    from another site. “Another site” has a precise meaning for cookies: a site is the scheme plus the **registrable domain**, one label to the left of the public suffix, so `http://shop.example` and `https://shop.example` are different sites. `www.shop.example` and `pay.shop.example` are the same **site** (`shop.example`);
     `news.example` is a different one; `shop.co.uk` and `bank.co.uk` are different because `co.uk` is a public suffix. The related word **origin** is stricter: scheme, host and port must all match.
     Cookies follow sites; JavaScript’s same-origin policy follows origins.'''),
     TABLE(['SameSite', 'Sent on a request that starts on another site?', 'Use it for'], [
@@ -75,7 +75,7 @@ blocks = [
     H2('Who uses cookies, and for what', 'who'),
     P('''Almost every site you visit sets cookies, and most of them are not trying to follow you. The useful split is by **purpose**, because that is also how privacy law and cookie banners divide them:'''),
     TABLE(['Purpose', 'Examples', 'Who sets them', 'Needs your consent (EU, UK)?'], [
-        ['**Strictly necessary**', 'login session, shopping basket, form security (CSRF), load balancing, bot protection, the record of your banner choice', 'the site, or a vendor working for it (Cloudflare, Stripe)', 'no: the service would not work without them'],
+        ['**Strictly necessary**', 'login session, shopping basket, form security (CSRF: a forged request from another site), load balancing, bot protection, the record of your banner choice', 'the site, or a vendor working for it (Cloudflare, Stripe)', 'no: the service would not work without them'],
         ['**Preferences**', 'language, theme, region, recently viewed', 'the site', 'usually yes, unless you asked for the setting in that session'],
         ['**Analytics**', 'counting visitors, pages and return visits; session recordings and heatmaps', 'the site’s analytics tool (Google Analytics, Hotjar, Segment, Matomo)', 'yes in most cases'],
         ['**Advertising**', 'frequency caps, interest profiles, conversion tracking, cross-site retargeting', 'ad networks and social platforms (Google Ads, Meta Pixel, many more)', 'yes'],
@@ -94,11 +94,11 @@ blocks = [
             'Rules, and who must obey them, keep changing; a banner is also not proof a site obeys it.'),
 
     H2('Look at your own cookies', 'inspect'),
-    P('''Everything above is visible in your browser, and you should look before you believe. Use a browser you control, on sites you are allowed to visit, and keep it to your own traffic.'''),
-    TABLE(['Browser', 'Open the inspector', 'See cookies', 'See headers'], [
-        ['Safari', 'Settings, Advanced, tick “Show features for web developers”; then Develop, Show Web Inspector ([[⌥]][[⌘]][[I]])', '**Storage** tab, Cookies', '**Network** tab, click a request, Headers'],
-        ['Chrome', '[[⌥]][[⌘]][[I]]', '**Application** tab, Storage, Cookies', '**Network** tab, click a request, Headers, and the Cookies tab, which also shows cookies the browser **refused** to send, and why'],
-        ['Firefox', '[[⌥]][[⌘]][[I]]', '**Storage** tab, Cookies', '**Network** tab, click a request, Headers and Cookies'],
+    P('''Everything above is visible in your browser, and you should look before you believe. Use a browser you control, on sites you are allowed to visit, and keep it to your own traffic. How to open the inspector in Safari and Chrome is in [Your web toolkit on the Mac](#web-intro/tools); in Firefox press [[⌥]][[⌘]][[I]].'''),
+    TABLE(['Browser', 'See cookies', 'See headers'], [
+        ['Safari', '**Storage** tab, Cookies', '**Network** tab, click a request, Headers'],
+        ['Chrome', '**Application** tab, Storage, Cookies', '**Network** tab, click a request, Headers, and the Cookies tab, which also shows cookies the browser **refused** to send, and why'],
+        ['Firefox', '**Storage** tab, Cookies', '**Network** tab, click a request, Headers and Cookies'],
     ], 'The same tools under three names'),
     CALLOUT('try', 'Lab 1: a cookie’s life, in your own browser',
             'Visit a site where you have an account. In the inspector: (1) find the cookie that keeps you logged in, and read its name, domain, path, expiry, `Secure`, `HttpOnly` and `SameSite` columns; '
@@ -138,8 +138,8 @@ blocks = [
                     "Cookie": "session=not-a-real-session"''')],
         gotchas=['`-c` and `-b` with different files means you read one jar and write another; use the same file for both when you want a session.',
                  'A jar is a credential. Do not paste it into a ticket or commit it: anyone with a copy can use the session until it expires.',
-                 'curl, like browsers, accepts and sends `Secure` cookies over plain http to `localhost` and `127.0.0.1`. A localhost test therefore cannot show that your `Secure` flag works: check against a real HTTPS URL.'],
-        see=['curl', 'curl -I', 'curl -v'], tags=['cookies', 'session']),
+                 'Chrome, Firefox and curl accept and send `Secure` cookies over plain http to `localhost` and `127.0.0.1`. Safari before version 27 does not. A localhost test in Chrome or curl therefore cannot show that your `Secure` flag works: check against a real HTTPS URL.'],
+        see=['curl', 'curl -I'], tags=['cookies', 'session']),
 
     H2('A session cookie is a temporary password', 'guard'),
     P('''When you log in, the site gives your browser a cookie, and from then on the **cookie** is the proof that you are you. Anyone who copies it can act as you until it expires or the server forgets it, with no password and no
@@ -150,7 +150,7 @@ blocks = [
     WIDGET('ckshop'),
     UL('**Server-side sessions** are the usual choice for logins. The cookie reveals nothing, the server can end a session instantly (log out, password change, “sign out everywhere”), and the key is long and random, so guessing is not an option.',
        '**Plain cookies** that carry authority (`role=admin`, `price=10`) are a vulnerability. Never trust a value the browser can edit. Preferences such as a theme are fine; the damage of editing them is that you see a different colour.',
-       '**Signed cookies** (and tokens such as JWTs) let a server avoid a lookup, and the signature stops edits. They are **readable** by anyone who has them, so never put secrets inside, and they are harder to cancel before they expire.'),
+       '**Signed cookies** (and tokens such as JWTs, JSON Web Tokens: a string of claims plus a signature the server can check) let a server avoid a lookup, and the signature stops edits. They are **readable** by anyone who has them, so never put secrets inside, and they are harder to cancel before they expire.'),
     P('''Stealing a cookie is not magic: it happens through a few well-known routes. Switch the attributes on and off, and watch which of three attacks still works.'''),
     WIDGET('ckattack'),
     TABLE(['Threat', 'How it works', 'What stops it', 'What it does not stop'], [
@@ -159,7 +159,8 @@ blocks = [
         ['**Snooping** on open Wi-Fi', 'a clear-text request exposes the cookie', '`Secure`; HTTPS everywhere; HSTS (see [HTTP and TLS](#http))', 'malware on your own computer, which can read the browser’s cookie file'],
         ['**Fixation and guessing**', 'the attacker sets or predicts a session ID', 'a fresh random ID at login; 128 bits from a secure generator; short lifetimes', 'a user who is tricked into giving away their password'],
     ], 'The four threats to a session cookie'),
-    P('''A good default for a login cookie is the following, and you will meet it again in the web capstone. Each part answers one row of the table:'''),
+    P('''An **anti-CSRF token** is a secret value the server puts in a form or a header. A forged request from another site cannot read that value, so the server rejects a request that arrives without it. **HSTS** is Strict-Transport-Security, the response header that tells a browser to use only HTTPS for this host ([HTTP and TLS](#http/headers)).
+    A good default for a login cookie is the following. The web capstone can add a login as a stretch goal: `POST /api/login` sets an HttpOnly, SameSite=Strict session cookie. Each part answers one row of the table:'''),
     TEXT('''
         Set-Cookie: __Host-session=<128 random bits>; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800
     '''),
@@ -210,7 +211,7 @@ blocks = [
     ], 'Third-party cookies, by browser'),
     P('An embed that honestly needs a memory, such as a chat window that should not forget the conversation, can ask for a separate jar on each site. That is what the attribute `Partitioned` does (also called CHIPS). Chrome invented it, Firefox followed in 2025, and Safari has it since version 26.2.'),
     P('''Blocking third-party cookies stops the simplest way to follow you, and it does not stop everything: the last checkbox in the lab shows why. If two sites you log in to both pass the tracker a
-    **hashed email address**, the tracker can join your visits with no cookie at all. The same goes for **URL parameters** (`?fbclid=…`, `?gclid=…`, `utm_` tags) that carry an ID from one site into the next, and for links through a
+    **hashed email address** (the output of a hash function: a one-way fingerprint of the address), the tracker can join your visits with no cookie at all. The same goes for **URL parameters** (`?fbclid=…`, `?gclid=…`, `utm_` tags) that carry an ID from one site into the next, and for links through a
     **redirect** the tracker controls (“bounce tracking”). Not all third-party use is tracking: single sign-on, payment frames and embedded chat widgets legitimately need to know who you are across sites, which is why browsers
     keep narrow exceptions for them.'''),
 
@@ -288,7 +289,7 @@ blocks = [
             'Inferences are probabilities, not facts. Profiles are often wrong (a gift for someone else, a shared computer, a curious week). Sensitive categories (health, religion, politics, sexual orientation, finances) '
             'are regulated in many places for good reason. And a model trained on one group’s habits can treat another group unfairly, with no one intending it.'),
 
-    H2('Reducing what is collected', 'defend'),
+    H2('Tracking protection: reducing what is collected', 'defend'),
     P('''You cannot see most tracking, so defences work on whole classes at once. In rough order of effort and payoff on a Mac:'''),
     TABLE(['What you do', 'What it stops', 'What it does not stop'], [
         ['Use Safari or Firefox with their default tracking protection on', 'cross-site cookies, known tracker requests, much script-written storage', 'tracking by login, server-side tracking, most fingerprinting'],
@@ -311,7 +312,7 @@ blocks = [
         ['Chrome', '`~/Library/Application Support/Google/Chrome/Default/Cookies` (a second profile: `Profile 1/Cookies`; if there is no such file, look in the subfolder `Network`)', 'SQLite; table `cookies`; values are **encrypted** with a key in the macOS Keychain, so `encrypted_value` is not readable without it'],
         ['Safari', '`~/Library/Containers/com.apple.Safari/Data/Library/Cookies/Cookies.binarycookies`', 'a binary file, not SQLite; macOS protects it, so Terminal needs **Full Disk Access** in System Settings, Privacy & Security'],
     ], 'Where each browser keeps its cookies'),
-    P('''Firefox’s store is the easiest to read. Copy it first (the browser keeps the original locked while it runs), then query the copy with `sqlite3`, which ships with macOS:'''),
+    P('''You used `sqlite3` in [SQL](#sql). Firefox’s store is the easiest to read. Copy it first (the browser keeps the original locked while it runs), then query the copy with `sqlite3`, which ships with macOS:'''),
     CMD('sqlite3', 'text', 'mac', 'Open a SQLite database file and run SQL on it: the tool for browser cookie stores, history files and many macOS app databases.',
         'sqlite3 [-header] [-column] [-readonly] FILE ["SQL"]',
         ['A browser stores cookies, history and bookmarks in **SQLite**, a database in a single file. `sqlite3 FILE` opens an interactive prompt; `sqlite3 FILE "SELECT ..."` runs one query and exits, which is easiest in scripts. '
@@ -715,7 +716,7 @@ blocks = [
             H3('5. Write it up'),
             P('''Build one table per site: every cookie and domain, its purpose, whether it is necessary, and your confidence. Then answer in a paragraph: which site collects the most, which is the least surprising, and which cookie would you most like to delete first?'''),
             H3('6. Stretch goals'),
-            UL('Export a **HAR** file, redact the cookie values, and write a Python script that counts requests per domain and lists every `Set-Cookie`.',
+            UL('In Chrome, open Settings, then Preferences, then Network, and turn on **Allow to generate HAR with sensitive data**. Export a **HAR** with sensitive data, so the file includes `Cookie`, `Set-Cookie` and `Authorization`. A default export leaves those headers out. Redact the cookie values, write a Python script that counts requests per domain and lists every `Set-Cookie`, and delete the HAR file afterwards.',
                'Repeat with a content blocker on, and measure how many requests and cookies disappear.',
                'Open the cookie store of **your own** Firefox profile with `sqlite3` (see the forensics section) and list the 20 hosts that have set the most cookies.')),
 
@@ -724,20 +725,20 @@ blocks = [
     H3("On the wire"),
     SH("curl -sI https://github.com | grep -i set-cookie"),
     SH("curl -s -c - -o /dev/null https://github.com"),
-    P("The first prints the raw `Set-Cookie` headers with their attributes (`Secure`, `HttpOnly`, `SameSite`, `Expires`). The second saves what a client would keep, in the jar format curl uses: the columns are domain, path, secure, expiry, name and value."),
+    P("The first prints the raw `Set-Cookie` headers with their attributes (`Secure`, `HttpOnly`, `SameSite`, `Expires`). The second saves what a client would keep, in the jar format curl uses. The jar columns are domain, include-subdomains, path, secure, expiry, name and value. If you would rather stay on your own Mac, start `echo.py` from [HTTP and TLS](#http) and run `curl -sI http://127.0.0.1:8001/login`: that path sets a session cookie."),
     H3("In the browser"),
     P("Open Developer Tools ([[Cmd]]+[[Option]]+[[I]]), then **Application** (Chrome and Edge) or **Storage** (Firefox, Safari) and **Cookies**. Each column is an attribute the chapter explains. Tick **Show URL-decoded**, delete one cookie and reload to watch the site set it again. In the **Network** tab, click a request and open **Cookies** to see which were sent and which were blocked, and why."),
     H3("Who else is in the page?"),
     P("On a news site, open the **Network** tab, filter by **Third-party requests** and count the other domains that set or read cookies."),
 
-    H2('Glossary and next steps', 'next'),
-    P('''Next: [XML and Friends](#xml) takes the tree-and-selector skills from the DOM to feeds, device inventories, SVG and property lists. Further ahead, the [Capstone: a LAN Dashboard](#web-capstone) uses an `HttpOnly`, `SameSite=Strict` session cookie, which you can now design and audit, and [Defending Your Mac and Servers](#defend) shows how to find sessions and logins in server logs.
+    H2('Key terms and what comes next', 'next'),
+    P('''Next: [XML and Friends](#xml) takes the tree-and-selector skills from the DOM to feeds, device inventories, SVG and property lists. Further ahead, the [Capstone: a LAN Dashboard](#web-capstone) can add a login as a stretch goal: `POST /api/login` sets an HttpOnly, SameSite=Strict session cookie, which you can now design and audit, and [Defending Your Mac and Servers](#defend) shows how to find sessions and logins in server logs.
     To see cookies cross a network, capture your own browser’s traffic with the [Wireshark chapter](#wireshark): on plain HTTP you will see `Cookie` headers in the clear, which is the best argument for `Secure` you will find.
-    To go deeper into how browsers and the web fit together, read the [DOM](#dom) chapter for cross-site scripting and the [APIs](#apis) chapter for tokens as an alternative to cookies.'''),
+    To go deeper into how browsers and the web fit together, read the [APIs](#apis) chapter for tokens as an alternative to cookies.'''),
 ]
 
 terms = [
-    ('cookie', 'a small piece of text a site asks the browser to keep and send back with later requests to that site'),
+    ('cookie', 'a small piece of text a site asks the browser to keep and send back with later requests to that site; the basis of web sessions'),
     ('cookie jar', 'the browser’s store of cookies; curl keeps one in a text file with -c and -b'),
     ('Set-Cookie', 'the response header a server uses to create or update a cookie'),
     ('Cookie header', 'the request header that carries the name=value pairs of every matching cookie; it never includes the attributes'),
@@ -745,20 +746,17 @@ terms = [
     ('persistent cookie', 'a cookie with a Max-Age or Expires, kept until that time (Chrome caps it at 400 days)'),
     ('first-party cookie', 'a cookie from the site shown in the address bar'),
     ('third-party cookie', 'a cookie from another site embedded in the page, such as an ad or a widget'),
-    ('site', 'for cookies, the registrable domain: one label plus the public suffix, such as shop.example or shop.co.uk'),
-    ('origin', 'scheme, host and port together; stricter than a site'),
+    ('site', 'for cookies, the scheme plus the registrable domain, such as https://shop.example or https://shop.co.uk'),
     ('registrable domain', 'the part of a host a person or company can register, below a public suffix such as com or co.uk'),
     ('public suffix', 'a domain under which many unrelated parties register names, such as com, co.uk or github.io; cookies cannot be set for one'),
     ('Domain attribute', 'makes a cookie available to a host and all its subdomains; without it, only the exact host'),
     ('Path attribute', 'limits the URLs a cookie is sent to; a convenience, not a security boundary'),
     ('Secure', 'a cookie attribute that restricts the cookie to HTTPS requests'),
-    ('HttpOnly', 'a cookie attribute that hides the cookie from JavaScript (document.cookie)'),
+    ('HttpOnly', 'a cookie attribute that hides the cookie from JavaScript (document.cookie); it is still sent with requests'),
     ('SameSite', 'a cookie attribute (Strict, Lax or None) that controls whether the cookie is sent on requests that start on another site'),
     ('Partitioned (CHIPS)', 'a cookie attribute that gives an embedded third-party cookie a separate jar for each top-level site'),
     ('__Host- prefix', 'a cookie name prefix the browser enforces: Secure, Path=/ and no Domain, so only that exact host can set it'),
     ('session ID', 'a random key, kept in a cookie, that points at a login session stored on the server'),
-    ('XSS', 'cross-site scripting: attacker-controlled script that runs in your page'),
-    ('CSRF', 'cross-site request forgery: a request from another site that rides on your logged-in cookie'),
     ('tracking pixel', 'a tiny image or script request whose job is to report that a page or email was opened'),
     ('fingerprinting', 'recognising a browser from its technical details (screen, fonts, rendering) with nothing stored'),
     ('Total Cookie Protection', 'Firefox’s separate cookie jar for each site, so third-party cookies cannot join visits across sites'),
@@ -774,11 +772,19 @@ terms = [
 
 CHAPTER = chapter('cookies', 'Cookies, Tracking and Privacy',
                   'What cookies are and how browsers and servers use them, who is reading them, and how tracking, profiling and prediction are built on top',
-                  'dom', 90,
+                  'dom', 170,
                   ['Explain what a cookie is, what it is not, and how Set-Cookie and Cookie work',
                    'Read and build Set-Cookie headers, and say which requests will carry the cookie back and which will not',
                    'Choose safe attributes for a session cookie and explain which attack each one stops',
                    'Tell first-party from third-party cookies and say how Safari, Firefox and Chrome treat them',
                    'Describe how events become profiles, how identities are joined, and why tracking continues after cookies are cleared',
                    'Inspect cookies and other storage in DevTools, and read a browser cookie store with sqlite3'],
-                  blocks, terms, level='intermediate', part='web', file='35a-cookies.gm')
+                  blocks, terms, level='intermediate', part='web', file='35a-cookies.gm',
+                  needs=['http', 'devtools', 'dom'],
+                  summary=[
+                      'A cookie is a name and a value the browser stores and sends back. The server sets attributes; the browser returns only `name=value`.',
+                      'Domain, Path, Secure, HttpOnly, SameSite and the lifetime decide who gets the cookie, over what, who may read it, from which sites, and for how long.',
+                      'A login cookie is a temporary password. HttpOnly stops script theft, SameSite and an anti-CSRF token stop a forged request, and Secure stops snooping on open Wi-Fi.',
+                      'Third-party cookies can follow you across sites. Safari blocks them, Firefox partitions them, and Chrome still allows them by default. Hashing, fingerprints and logins can track without a cookie.',
+                      'Inspect cookies in DevTools, keep a curl jar with `-c` and `-b`, and read a copy of a Firefox store with `sqlite3`.',
+                  ])

@@ -2,7 +2,7 @@ from more import *
 
 blocks = [
     P('Two people press “Buy” at the same moment. One seat is left. Both programs read the number of free seats, both see 1, both subtract 1 and write 0, and both send a confirmation. No line of either program is wrong. The mistake is in the space between them. **Transactions** are how a database closes that space.'),
-    H2('The update that disappeared', 'lost-update'),
+    H2('Lost updates: the update that disappeared', 'lost-update'),
     P('Step through the two programs below in the order a busy server might run them. Predict the last line before you run it.'),
     RUN('''
     seats = {"flight 7": 1}
@@ -18,7 +18,7 @@ blocks = [
         sold.append("B")
     print("free:", seats["flight 7"], " sold to:", sold)
     '''),
-    P('This is a **lost update**: B wrote a value computed from an old reading, and A’s change is gone. Run A completely and then B, or B and then A, and everything is right. That observation is the whole idea of this chapter. We want programs to run side by side, for speed, and to end up as if they had run one after the other.'),
+    P('The final number looks sensible, and yet two people have a confirmation for the same seat. This is a **lost update**: B wrote a value computed from an old reading, and A’s change is gone. Run A completely and then B, or B and then A, and everything is right. That observation is the whole idea of this chapter. We want programs to run side by side, for speed, and to end up as if they had run one after the other.'),
     H2('What a transaction promises', 'acid'),
     TABLE(['Letter', 'Promise', 'Without it'], [
         ['**A**tomic', 'All of it happens or none of it', 'Money leaves one account and never reaches the other'],
@@ -26,7 +26,7 @@ blocks = [
         ['**I**solated', 'Others do not see the middle of it', 'A report adds up half a transfer'],
         ['**D**urable', 'Once confirmed, it survives a power cut', 'The confirmation mail exists and the order does not'],
     ]),
-    P('In SQL, everything between `BEGIN` and `COMMIT` is one unit. `ROLLBACK` takes it all back. Try it on the practice network, where a schema rule refuses a negative price.'),
+    P('In SQL, everything between `BEGIN` and `COMMIT` is one unit. `ROLLBACK` takes it all back. Try the two updates below on the practice network. A schema rule on that table requires a price and does not refuse a negative one; consistency here means that the rules the schema does state still hold after the transaction.'),
     SQL('''
     BEGIN;
     UPDATE devices SET price = price - 300 WHERE name = 'east-rt1';
@@ -35,20 +35,20 @@ blocks = [
     ROLLBACK;
     SELECT name, price FROM devices WHERE name IN ('east-rt1', 'west-rt1');
     ''', title='Change your mind', about='The result shown is that of the last SELECT, after the rollback. Replace ROLLBACK by COMMIT and run it twice.'),
-    H2('Surviving a crash: write it down first', 'wal'),
+    H2('The write-ahead log: surviving a crash', 'wal'),
     P('A transaction changes several pages. The power can fail between the first page and the last. No disk can write them all in one instant, so databases write a note first. The **write-ahead log** gets one line for every change and one line for “committed”, and only when that line is safely on disk does the program hear “done”. The pages themselves can follow later, at leisure.'),
     LAB('wal', 'Move the crash through time. After every restart, compare what recovery repeats with what it takes back. The line that matters is the commit record.'),
-    P('After a crash the database reads the log. Changes of committed transactions that did not reach the pages are done again. Changes of unfinished transactions that did reach the pages are undone. The same log, sent to a second machine, is also how replicas are kept up to date.'),
+    P('After a crash the database reads the log. Changes of committed transactions that did not reach the pages are done again. Changes of unfinished transactions that did reach the pages are undone. The same log, sent to a second machine, is also how replicas, copies of the database on another machine, are kept up to date. [Distributed Systems](#distributed) returns to that.'),
     CALLOUT('warn', 'Durable means the disk said so', 'Programs, operating systems and disks all like to answer “written” when the data is still in a cache. `fsync` asks for the truth and is slow, which is why settings like SQLite’s `PRAGMA synchronous` or PostgreSQL’s `synchronous_commit` let you trade the last few transactions for speed. Decide it on purpose.'),
-    H2('Readers and writers side by side', 'mvcc'),
-    P('A report that runs for ten minutes should not see half of a change made in minute five. One way is to make all writers wait for ten minutes. The way most databases chose is to keep old versions of rows. A transaction sees the versions that were committed when it began, its **snapshot**, and writers simply add newer versions next to them.'),
+    H2('Snapshots and MVCC: readers and writers side by side', 'mvcc'),
+    P('A report that runs for ten minutes should not see half of a change made in minute five. One way is to make all writers wait for ten minutes. The way most databases chose is to keep old versions of rows. Under snapshot isolation a transaction sees the versions that were committed when it began, its **snapshot**, and writers simply add newer versions next to them. PostgreSQL’s default, Read committed, takes a new snapshot for each statement, so two reads in one transaction can differ; the table in [Isolation levels](#db-tx/serializable) says so.'),
     LAB('mvcc', 'Start the long reader, then let the writer change a row twice. Look at which version each of them sees, and at the version nobody needs any more.'),
     P('Old versions pile up and have to be cleared away. PostgreSQL calls it `VACUUM`. A transaction that somebody opened on Friday and forgot keeps all the versions of the weekend alive. “Our database doubled in size” often has exactly this cause.'),
     H2('Locks and deadlocks', 'locks'),
-    P('When two transactions want to change the same row, one has to wait. The first takes a **lock** and holds it until it commits. Waiting is normal. Waiting in a circle is not: A holds row 1 and wants row 2, B holds row 2 and wants row 1. Neither will ever move.'),
+    P('When two transactions want to change the same row, one has to wait. The first takes a **lock** and holds it until it commits. [Locks and deadlocks](#os-internals/locks) showed the same circle between threads. Waiting is normal. Waiting in a circle is not: A holds row 1 and wants row 2, B holds row 2 and wants row 1. Neither will ever move.'),
     LAB('locking', 'Play the deadlock scenario and watch the wait-for graph close into a ring. Then run the scenario in which both take the rows in the same order.'),
     P('Databases look for such rings and cancel one of the participants with an error. That is not a bug to hide. The program must be ready to start the transaction again from the beginning. To have fewer of them, touch rows in a fixed order, for instance by ascending ID, and keep transactions short. Never wait for a person or a web service inside one.'),
-    H2('When is a mixed-up order still right?', 'serializable'),
+    H2('Isolation levels: when is a mixed-up order still right?', 'serializable'),
     P('Interleaving is harmless as long as the outcome equals **some** order in which the transactions ran alone. There is a neat test. Draw an arrow from one transaction to another whenever they touch the same item, at least one of them writes, and the first came first. If the arrows form no circle, an equivalent order exists, and the arrows tell you which.'),
     LAB('serializable', 'Look at the lost update from the start of the chapter as a graph. Two arrows, one in each direction. That is the circle.'),
     TABLE(['Isolation level', 'What can still go wrong', 'Typical use'], [
@@ -57,13 +57,14 @@ blocks = [
         ['Serializable', 'Nothing of this kind. Some transactions are refused and must be repeated', 'Money, stock, bookings'],
     ]),
     P('The names mislead: databases mean slightly different things by them. Read the page about isolation in the manual of the one you use, and write a test with two connections for the case you worry about.'),
-    H2('Three ways to sell the last seat once', 'patterns'),
-    P('**One statement.** Let the database do the reading and the writing in a single step, and look at how many rows it changed.'),
+    H2('Conditional update, version number, lock: three ways to sell the last seat once', 'patterns'),
+    P('**One statement.** Three methods follow. The two programs that [lost an update](#db-tx/lost-update) each treated an earlier reading as a promise about a later moment. So let the database do the reading and the writing in a single step, and look at how many rows it changed.'),
     SQL('''
     UPDATE flights SET free = free - 1 WHERE id = 7 AND free > 0;
     SELECT changes() AS sold, (SELECT free FROM flights WHERE id = 7) AS free;
     ''', setup='CREATE TABLE flights (id INTEGER PRIMARY KEY, free INTEGER NOT NULL CHECK (free >= 0), version INTEGER NOT NULL DEFAULT 1); INSERT INTO flights VALUES (7, 1, 1);',
-        title='The conditional update', about='Run it once and a seat is sold. Run it again without Reset: `sold` is 0 and nobody gets a seat that is not there.'),
+        title='The conditional update', about='Run it once and a seat is sold. Before you run it again without Reset, say what `sold` will show. Nobody gets a seat that is not there. Then press Reset, remove `AND free > 0` and run it twice. The table has the rule `CHECK (free >= 0)`, the last line of defence.'),
+    P('`sold` counts the rows that the update changed. When it is 0, the statement was still valid SQL and raised no error: receiving no database error is insufficient evidence of a successful booking. Check the affected row count immediately and distinguish a sold-out flight from an unknown ID if the caller needs that distinction.'),
     P('**A version number.** Read the row and its version. Do your work, even over minutes, without holding any lock. When you write, demand that the version is still the same. If it is not, somebody was faster: read again and decide again. This is **optimistic concurrency**, and web APIs offer it as `ETag` and `If-Match`.'),
     EX('dbtx-ex-optimistic', 'Write only if nobody else did', 'py',
        'A store maps an ID to `(value, version)`. Write `save(store, id, value, version)`. It replaces the value and raises the version by one if the version you pass is the current one, and returns `True`. Otherwise it changes nothing and returns `False`. Then write `add(store, id, n)`, which adds n to the value and keeps trying until its save succeeds.',
@@ -102,10 +103,13 @@ blocks = [
        ''',
        why='Nobody waits for a lock. Whoever comes second notices it by the version, reads again and repeats the calculation. That is excellent if collisions are rare and wasteful if everybody wants the same row.'),
     P('**A lock taken early.** `SELECT … FOR UPDATE` reads and locks in one go. It is the right tool when conflicts are frequent and repeating the work is expensive. It is the wrong tool when a person sits between reading and writing.'),
-    H2('One transaction, two databases', 'distributed'),
+    H3('Where does the receipt fit?'),
+    P('A booking also needs a record naming the passenger. Put the conditional update and the insertion of that receipt in one transaction. If the update changes no rows, abandon the attempt. If writing the receipt fails, roll back the decrement. Confirm to the passenger only after the transaction commits successfully.'),
+    P('The box with the conditional update runs one booking after the other. That rehearsal illustrates the condition each successful writer needs to satisfy. With real concurrent connections a writer may have to wait or receive a busy or transaction conflict error. Handle that outcome separately from “no seats available”. Restarting a failed transaction requires fresh observations. Reusing the original displayed count would bring back the very assumption we set out to remove.'),
+    H2('Two-phase commit: one transaction, two databases', 'distributed'),
     P('The payment lives in one database and the booking in another. `COMMIT` in one says nothing about the other. The classical answer is **two-phase commit**: a coordinator first asks everybody “could you?”, and only if all say yes does it say “do it”.'),
     LAB('twopc', 'Let everybody vote yes, then crash the coordinator before the decision. The participants have promised and cannot go back. They hold their locks and wait.'),
-    P('That waiting is why many systems avoid it. They split the work into local transactions and give each a compensating one: if the booking fails, the payment is refunded. This is a **saga**. Between the steps the world is visibly half done, so the design has to say what a customer sees in that moment. The chapter on [Distributed Systems](#distributed) comes back to it.'),
+    P('That waiting is why many systems avoid it and use a **saga**: they split the work into local transactions and give each a compensating one, so that if the booking fails, the payment is refunded. Between the steps the world is visibly half done, so the design has to say what a customer sees in that moment. [Sagas](#distributed/saga) is the home of that pattern.'),
     H2('Practice', 'practice'),
     CHECK('dbtx-check', 'Check your understanding',
           Q('The server said “committed” and lost power a millisecond later. Where is the change after the restart?', [('Recovered from the write-ahead log', True), ('Gone, unless the pages were written', False)], 'The commit record was on disk before the answer was sent. Recovery repeats the change from the log.'),
@@ -133,19 +137,26 @@ blocks = [
     sqlite> COMMIT;
     '''),
     P('Set `PRAGMA busy_timeout = 5000;` and the second window waits for up to five seconds instead of failing at once. Set `PRAGMA journal_mode = WAL;` and readers no longer wait for the writer. For most small applications these two lines are the whole configuration. The PostgreSQL manual’s chapter on [transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html) shows every anomaly with an example you can repeat in two `psql` windows.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Data Science](#datascience). The tables are safe and fast. What do they say?'),
 ]
 
 CHAPTER = chapter('db-tx', 'Transactions, Locks and Recovery',
-                  'Sell the last seat exactly once, even when two people click together and the power fails.', 'db-engine', 90,
+                  'Sell the last seat exactly once, even when two people click together and the power fails.', 'db-engine', 65,
                   ['Recognise a lost update', 'Explain what a write-ahead log guarantees', 'Choose between a conditional update, a version number and a lock', 'Handle deadlocks and refused transactions'],
                   blocks, [('transaction', 'a group of changes that happens completely or not at all'),
                            ('write-ahead log', 'a file in which every change is recorded before the data pages are written'),
-                           ('snapshot', 'the state of the data as it was when a transaction began'),
+                           ('snapshot (database)', 'the versions a transaction is allowed to see. Under snapshot isolation that is the state when the transaction began; under PostgreSQL’s default Read committed, each statement takes a new snapshot'),
                            ('MVCC', 'keeping several versions of a row so that readers and writers do not wait for each other'),
-                           ('deadlock', 'transactions waiting for each other in a circle'),
                            ('optimistic concurrency', 'working without locks and checking a version number when writing'),
                            ('serializable', 'having the same effect as running one after the other'),
-                           ('saga', 'a chain of local transactions, each with an action that undoes it')],
-                  part='data', file='28.023-transactions.gm')
+                           ],
+                  part='data', file='28.023-transactions.gm',
+                  needs=['sql', 'db-engine', 'os-internals'],
+                  summary=[
+                      'A lost update happens when two programs each write a value computed from an old reading. Running them one after the other would have been right.',
+                      'A transaction is atomic, consistent with the schema rules, isolated from competing work, and durable after commit.',
+                      'The write-ahead log records each change and the commit before the program hears “done”, so recovery can finish or undo the work.',
+                      'MVCC keeps old versions so that readers need not wait for writers. Isolation levels decide which mixed-up orders are still allowed.',
+                      'Sell the last seat with a conditional update, a version number, or a lock. After a deadlock, run the whole transaction again.',
+                  ])

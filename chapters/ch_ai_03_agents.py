@@ -1,15 +1,15 @@
 from lib import *
 
 blocks = [
-    P('A workflow follows steps chosen in advance. An agent can choose its next step based on what a model observes. A loop alternates between model decisions and application actions. The application still owns the tool interfaces, authorisation and stopping rules.'),
-    CALLOUT('note', 'Tool calls are proposals', 'A JSON Schema describes acceptable argument shapes. The host must also check authority, resource limits and whether the requested effect fits the current task.'),
+    P('[Retrieval](#ai-rag) finds passages and can leave the model to decide when to search. An agent goes further: it can choose its next step from what a model observes. A workflow follows steps chosen in advance. A loop alternates between model decisions and application actions. The application still owns the tool interfaces, authorisation and stopping rules.'),
+    CALLOUT('note', 'Tool calls are proposals', 'A JSON Schema, explained in [Structured output](#ai-context/structured), describes acceptable argument shapes. The host must also check authority, resource limits and whether the requested effect fits the current task.'),
     TABLE(['Loop step', 'What the host handles'], [
         ['Perceive', 'Load task state, relevant history and tool results'],
         ['Reason', 'Ask the model for a bounded decision'],
         ['Act', 'Validate and authorise the proposed tool call'],
         ['Observe', 'Record the result and decide whether to continue'],
     ]),
-    H2('Which step needs a model?', 'workflow'),
+    H2('Workflow or agent: which step needs a model?', 'workflow'),
     P('A caretaker asks “How many spare monitors are there across East and West?” Both sites expose a count. If the item and sites are already known, two lookups and addition solve the task. Introduce a model when the request sounds like “Do we have enough spare screens for a class of six?” It can interpret *screens*, identify the comparison and ask whether the class can use both sites.'),
     TABLE(['Decision', 'Owner', 'Evidence'], [
         ['Does “screens” mean monitors?', 'Interpreter or clarification', 'Catalogue terms and the user’s reply'],
@@ -29,7 +29,7 @@ blocks = [
                            ↓
                 observation → next turn
     '''),
-    H2('What would count as a complete answer?', 'evidence-plan'),
+    H2('Evidence plan: what would count as a complete answer?', 'evidence-plan'),
     P('The caretaker wants to know whether six spare monitors are available for a class at East tomorrow. Read that sentence twice. The first time, underline the nouns. The second time, underline the conditions that could make a perfectly good monitor useless. A screen at West might be free all week and still be of no use if the van has already left.'),
     P('An agent needs a way to recognise when it has enough information to finish. Write the proposed answer on paper with gaps. “For the class at ___ on ___, we can provide ___ working screens already there and ___ more that can arrive in time.” Each gap now suggests a source of evidence. The request supplies the site. A calendar turns “tomorrow” into a date in the school’s time zone. The stock service supplies quantities. The transport schedule decides whether a remote quantity belongs in the answer.'),
     TABLE(['Observation', 'What follows', 'What remains open'], [
@@ -41,8 +41,8 @@ blocks = [
     H3('Which question should come next?'),
     P('A model might propose checking a third warehouse. First consider what would change the decision. If class starts at one, West alone may cover the shortfall. If class starts at nine, the van is too late. A single clarification could save several lookups. If the user has already provided the time, the better next step is to recover it from the request.'),
     P('Change the original question to “How many working spares do we own?” The reservations and travel schedule become irrelevant. The same tools are available in both tasks, yet the evidence required for completion has changed. This is why a checklist written for one goal can waste work or give an incomplete answer when reused for another.'),
-    H2('Dispatch one operation', 'tools'),
-    P('Tool integration starts with names, descriptions and JSON Schema arguments. A model emits tool_use or tool_calls with an ID. Dispatch only a registered operation after validation. Correlate its result by that ID using tool_result or the provider’s equivalent. Branch on stop_reason or finish_reason and enforce a maximum number of turns, a token budget and a deadline outside the model.'),
+    H2('Tool calls: dispatch one operation', 'tools'),
+    P('Tool integration starts with names, descriptions and JSON Schema arguments. A JSON Schema, explained in [Structured output](#ai-context/structured), describes which JSON values are allowed. A model emits tool_use or tool_calls with an ID. Dispatch only a registered operation after validation. Correlate its result by that ID using tool_result or the provider’s equivalent. Branch on stop_reason or finish_reason and enforce a maximum number of turns, a token budget and a deadline outside the model.'),
     H3('Give the model a small vocabulary'),
     JSON_('''
     {
@@ -122,9 +122,9 @@ blocks = [
         ['Same request and unchanged observation', 'A progress warning and the outstanding question'],
         ['Budget exhausted', 'Completed work and a checkpoint for a later attempt'],
     ]),
-    H2('Control the execution environment', 'environment'),
-    P('A sandbox limits what a child process can read, write and reach. Containers package the runtime but need explicit mounts, working directories, identities and network settings. Give each tool only the necessary capabilities. To reduce the blast radius, use read-only inputs, a task-scoped output directory and separate approval for writes. See [Cloud](#cloud) and [Modern Attack Surface](#hack-modern).'),
-    H2('How six screens become eight on paper', 'consistent-reads'),
+    H2('Sandbox: control the execution environment', 'environment'),
+    P('A sandbox limits what a child process can read, write and reach. The later chapter [Sandboxing](#sec-sandbox) is the home of that idea. Containers package the runtime but need explicit mounts, working directories, identities and network settings. Give each tool only the necessary capabilities. To reduce the blast radius, use read-only inputs, a task-scoped output directory and separate approval for writes. See [Cloud](#cloud), [Containers](#containers) and, for the rights that are dangerous together, [AI Security](#ai-security/trifecta).'),
+    H2('Consistent reads: how six screens become eight on paper', 'consistent-reads'),
     P('At 09:00 East has four screens and West has two. A van takes two screens from East to West. In this simplified inventory the whole transfer is recorded at one instant, so the combined stock is always six. An agent reads East just before the update and West just afterwards. It reports eight. Every tool returned a truthful answer.'),
     TABLE(['Time', 'East in inventory', 'West in inventory', 'Observation'], [
         ['09:00', '4', '2', 'Read East as 4'],
@@ -136,7 +136,7 @@ blocks = [
     P('One solution is to offer a combined read performed against a single database snapshot. A snapshot gives both lookups the view that existed at one logical point. Another design lets the first lookup return a revision and lets later lookups explicitly request that same revision. This works only while the service retains that version and both sites share its meaning.'),
     P('A time printed on each receipt helps a human investigate. Two equal timestamps rounded to a minute are weak evidence of consistency. Two revision numbers from independently maintained stores may also be incomparable. Ask what the number identifies before writing a rule that compares it.'),
     P('If the service offers only independent reads, give the two observations with their times and explain the limitation on the combined count. Try the reverse order, reading West first and East last. The answer falls to four. Repeating the arithmetic with a more capable model would still leave two screens missing because the error entered when the evidence was collected.'),
-    H2('Manage memory and state', 'memory'),
+    H2('Memory and state: manage them', 'memory'),
     P('Working context is the text and results supplied for the next decision. Compaction summarises old turns when they no longer fit; keep the objective, permitted actions and unresolved work explicit. Project memory holds conventions for a repository. Persistent preferences apply across tasks, while episodic memory records past decisions or outcomes. A checkpoint is an application record with a revision, completed steps and the next action. Keep secrets and ephemeral authorisations out of it.'),
     H3('Resume from evidence'),
     P('Suppose a laptop sleeps after East replies. Store the task revision, the site already counted and the source timestamp. On resume, check that the task still refers to the same class, the account can still read East and the result is fresh enough. A summary like “everything is fine” is too vague to support any of those checks.'),
@@ -150,7 +150,7 @@ blocks = [
     print("Recheck", missing)
     ''', "Known 5\nRecheck ['West']"),
     P('Move the current minute to 128. Even East is now stale. Five known monitors and five total monitors answer different questions. Keep an explicit list of incomplete work and stop with a partial result when the deadline runs out.'),
-    H2('Remembering a task after an interruption', 'resume-task'),
+    H2('Checkpoints: remembering a task after an interruption', 'resume-task'),
     P('A laptop closes halfway through the caretaker’s enquiry. Tomorrow morning the window opens on a transcript that says “I’ll check West next”. What has actually happened? That sentence could have been written immediately before a lookup, immediately before a crash, or long before a reply arrived. Treating the future tense as a receipt creates convincing fictional progress.'),
     P('Keep a short task record alongside the transcript. Write the original request, the resolved date and site, the question still open, and the observations already accepted with their source revisions. Store any pending operation under its own ID. A later run can inspect these entries without inferring events from conversational language.'),
     CODE('json', '''
@@ -166,19 +166,11 @@ blocks = [
     H3('A rehearsal with three envelopes'),
     P('Put the original request in one envelope, the task record in another and a late reply to w7 in a third. Open the first two and list the next actions you can justify. Then reveal the reply. Suppose West’s value is for revision 43. We can mark the old lookup as answered and still need a fresh combined reading.'),
     P('Finally imagine the caretaker has cancelled the class in the meantime. The late reply still belongs to the original task, but receiving it should never reopen a cancelled request. A useful test of a recovery procedure is to deliver every recorded event a second time and check that completed or cancelled work stays settled.'),
-    H2('Hooks, MCP and skills', 'mcp'),
+    H2('Hooks and skills', 'mcp'),
     P('Claude Code hooks can act at SessionStart, PreToolUse, PostToolUse, PermissionRequest and Stop. Use a pre-hook to validate or deny a tool request, a post-hook to sanitise results, and Stop to check completion. A deterministic policy is repeatable for the same inputs. A model-generated recommendation must pass through it.'),
-    P('In the Model Context Protocol, a host manages clients and each client connects to a server. The server exposes tools, resources and prompts using JSON-RPC 2.0 over stdio or Streamable HTTP. Discover what is available with tools/list, then use tools/call only after local authorisation. A skill is procedural knowledge described by SKILL.md, with material loaded progressively. MCP supplies connections and operations; skills explain which steps to take.'),
+    P('With MCP, the Model Context Protocol, your application is the host, and it runs one client for each server. Discover the server’s tools with `tools/list`, then use `tools/call` only after your own checks allow it. The next chapter, [MCP](#ai-mcp), shows who talks to whom and what the messages, written in JSON-RPC, look like. A skill is procedural knowledge described by SKILL.md, with material loaded progressively. MCP supplies connections and operations; skills explain which steps to take.'),
     WIDGET('aihookmcp'),
-    H3('Trace a call across two protocols'),
-    P('A model’s proposal c7 may become request 42 on an MCP connection. The client records `42 → c7`, matches the JSON-RPC response by 42 and returns a model-facing result for c7. A second server may independently use 42. Keep the connection identity with the request ID.'),
-    TABLE(['Situation', 'Signal', 'Response'], [
-        ['The requested operation is absent', 'Discovery list lacks its name', 'Refresh capabilities or report the limit'],
-        ['The server could not perform the lookup', 'Tool result reports an error', 'Give a bounded explanation and decide whether another attempt helps'],
-        ['The connection closed', 'No matched response', 'Mark the outcome unknown and reconcile any effects'],
-    ]),
-    P('Read the [MCP tool specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) alongside [Claude tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Find the field that links each response to its request. The Python exercise below uses a deliberately small JSON-RPC fixture with a simplified result shape.'),
-    H2('How does an agent know when to stop?', 'progress-test'),
+    H2('Stopping rules: how does an agent know when to stop?', 'progress-test'),
     P('The inventory service reports “count unavailable” for West. The assistant calls it again, gets the same reply and tries a third time with the building name in lower case. Every call produces another entry in the transcript. Has the investigation advanced?'),
     P('Represent the open questions as a set. At the start the agent needs working counts for East and West. Accepting a current East observation removes one question. A failed West lookup leaves the remaining question open. If the service also explains that West publishes a count only after its morning audit, we have learned something useful even without a number. Another immediate request is unlikely to change the result.'),
     P('Compare three replies. A temporary overload with a suggested wait may justify a bounded retry if the task can wait. A statement that no audit exists for the day points towards another source or a qualified answer. A request for a building code that the user has never supplied may require a clarification. A single rule such as “try three times on failure” cannot distinguish these situations.'),
@@ -187,12 +179,6 @@ blocks = [
     P('For the caretaker, a good partial answer might read “East has two working spares available. West has yet to finish its count, so I can’t confirm six for the class. The next count is due at ten.” Include that last sentence only if the service supplied the time. This response preserves a verified fact, identifies the unresolved decision and explains when another attempt could help.'),
     P('Test the same sequence with an explicit zero for West. Now both counts are known. A shortfall is a complete finding, even though it is disappointing. An agent that keeps searching until it can say yes has misunderstood the goal.'),
     H2('Practice', 'practice'),
-    RUN('''
-    import json
-
-    frame = {"jsonrpc":"2.0", "id":2, "method":"tools/list"}
-    print(json.dumps(frame, sort_keys=True))
-    '''),
     EX('ai-agents-ex-pair', 'Collect the first matching result', 'py',
        'Given expected call IDs and a list of (ID, count) replies, return the counts in request order. Ignore unknown IDs and repeats. Use None for a pending reply and keep real zeros.',
        '''
@@ -221,35 +207,6 @@ blocks = [
        check='assert stale(["E","W","N","S"],{"W":4,"E":5,"S":11},10,5) == ["W","N","S"]\nassert stale(["E"],{"E":0},0,0) == []',
        hints=['The age is `now - seen[s]`. It is negative if the timestamp lies in the future.', '`0 <= age_of_it <= age` covers both ends in one line.'],
        why='A timestamp in the future means that some clock is wrong. Such a reading would stay “fresh” for ever if you checked only the upper limit.'),
-    EX('ai-agents-ex-rpc', 'Dispatch a read-only JSON-RPC request', 'py',
-       'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC errors -32601 for an unknown method or operation and -32602 for invalid arguments.',
-       '''
-       def dispatch(request):
-           result = {"jsonrpc":"2.0", "id":request.get("id")}
-           method = request.get("method")
-           if method == "tools/list":
-               return {**result, "result":{"tools":["count"]}}
-           params = request.get("params", {})
-           if method != "tools/call" or params.get("name") != "count":
-               return {**result, "error":{"code":-32601, "message":"Unknown operation"}}
-           items = params.get("arguments", {}).get("items")
-           if not isinstance(items, list):
-               return {**result, "error":{"code":-32602, "message":"Expected an items list"}}
-           return {**result, "result":{"count":len(items)}}
-
-       print(dispatch({"id":1, "method":"tools/list"}))
-       ''',
-       starter='def dispatch(request):\n    return {"jsonrpc":"2.0","id":request.get("id"),"result":{}}',
-       check='''
-       assert dispatch({"id":1,"method":"tools/list"})["result"]["tools"] == ["count"]
-       req = {"id":2,"method":"tools/call","params":{"name":"count","arguments":{"items":["a","b"]}}}
-       assert dispatch(req)["result"]["count"] == 2
-       req["params"]["arguments"]["items"] = "wrong"
-       assert dispatch(req)["error"]["code"] == -32602
-       assert dispatch({"id":3,"method":"other"})["error"]["code"] == -32601
-       ''',
-       hints=['Prepare the frame with `jsonrpc` and the `id` first. Every answer needs both.', 'Check in this order: the method, the name of the tool, the type of its argument.'],
-       why='The `id` goes back unchanged, in errors too, or the other side waits for ever. The two codes tell it whether asking differently could help: −32601 means there is no such thing, −32602 means your arguments are wrong.'),
     CHECK('ai-agents-check', 'Check your understanding',
           Q('Who authorises a proposed tool call?', [('The host policy', True), ('The generated tool name', False)], 'The model can propose calls but cannot grant authority.'),
           Q('Where should a maximum turn limit be enforced?', [('In the host loop', True), ('Only in the prompt', False)], 'The runtime can stop regardless of model behaviour.'),
@@ -262,16 +219,23 @@ blocks = [
             H3('Resume safely'), P('Reload the checkpoint. Recheck permissions before a pending operation and verify the completed step is not repeated.')),
     H2('See it for real: inspect an agent setup', 'real'),
     P('Read [Claude Code memory](https://code.claude.com/docs/en/memory), [hooks](https://code.claude.com/docs/en/hooks), [MCP](https://code.claude.com/docs/en/mcp) and [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills). The [Claude Help Center](https://support.claude.com/en) links usage guidance, examples and troubleshooting.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [MCP](#ai-mcp), one plug for every tool. Then [AI Systems](#ai-systems) builds bounded runtimes around all of it.'),
 ]
 CHAPTER = chapter('ai-agents', 'AI Agents: Loops, Tools, Memory and Policy',
-                  'Run an agent loop with explicit capabilities and stopping rules.', 'ai-apis', 105,
-                  ['Dispatch validated tool requests', 'Compare skills and MCP', 'Checkpoint without carrying permissions forward'],
+                  'Run an agent loop with explicit capabilities and stopping rules.', 'ai-rag', 70,
+                  ['Dispatch validated tool requests', 'Tell hooks from skills', 'Checkpoint without carrying permissions forward'],
                   blocks, [('tool schema', 'a machine-readable description of the input a tool accepts'),
-                           ('dispatch', 'routing a validated and permitted request to its implementation'),
+                           ('dispatch (tool calls)', 'routing a validated and permitted request to its implementation'),
                            ('correlation ID', 'an identifier used to associate a response with its request'),
-                           ('MCP', 'Model Context Protocol, a host-client-server protocol for context and tools'),
                            ('hook', 'code triggered at an execution lifecycle event'),
-                           ('compaction', 'replacing old context with a smaller representation')],
-                  part='ai', file='40b-03-ai-agents.gm')
+                           ],
+                  part='ai', file='40b-03-ai-agents.gm',
+                  needs=['ai-context', 'ai-apis', 'db-tx'],
+                  summary=[
+                      'A workflow follows steps chosen in advance. An agent chooses the next step from what the model observes. The application owns authorisation and stopping rules.',
+                      'A tool call is a proposal. Dispatch only a registered operation after validation, and match the result by its ID.',
+                      'Two truthful lookups can still describe different worlds. A snapshot or a named revision keeps the combined count honest.',
+                      'A checkpoint stores evidence, not a sentence in the future tense. Hooks run at lifecycle events. Skills describe steps.',
+                      'MCP gives a model your tools through one plug.',
+                  ])

@@ -5,13 +5,13 @@ Each lab is found in its chapter, driven with clicks and sliders, and its answer
 from theory. Then every chapter is opened in both themes and on a 390 px screen; the console must stay clean and nothing may
 be requested from outside.
 
-usage: python3 test/studioviz.py [case ...]      (needs dist/ served on http://localhost:8765)
+usage: python3 test/studioviz.py [case ...]      (needs dist/ served, see test/served.py)
 """
 import io, json, math, os, re, sys, tempfile, zipfile
 from playwright.sync_api import sync_playwright
+from served import BASE, ORIGIN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = 'http://localhost:8765/index.html#'
 problems = []
 
 
@@ -188,7 +188,7 @@ def injection(p):
 
 
 def sequences(p):
-    for chapter in ('ai-mcp', 'sec-identity', 'pr-ca'):
+    for chapter in ('ai-mcp', 'sec-access', 'pr-ca'):
         l = lab(p, chapter, 'seqview')
         for _ in range(3):
             l.get_by_label('Next step').click()
@@ -329,7 +329,7 @@ def main():
         errors, outside = [], []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' and 'favicon' not in (m.location.get('url') or '') else None)
-        page.on('request', lambda r: outside.append(r.url) if not r.url.startswith(('http://localhost:8765/', 'data:', 'blob:', 'about:')) else None)
+        page.on('request', lambda r: outside.append(r.url) if not r.url.startswith((ORIGIN, 'data:', 'blob:', 'about:')) else None)
         for case in CASES:
             if only and case.__name__ not in only:
                 continue

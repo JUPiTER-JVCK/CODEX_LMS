@@ -1,0 +1,34 @@
+[
+ {
+  "t": "exercise",
+  "id": "thinking-ex-a-git-workflow-with-a-deliberate-conflict",
+  "title": "A git workflow with a deliberate conflict",
+  "type": "terminal",
+  "lang": "sh",
+  "task": [
+   {
+    "t": "p",
+    "text": "In a new folder `~/lab/conflict`, create a repository with one file `greeting.txt` containing `hello`, and commit it on `main`. Create a branch `loud` that changes the line to `HELLO` and commit. Switch back to `main`, change the same line to `hello world` and commit. Merge `loud` into `main`, which will conflict. Resolve it so the file contains `HELLO WORLD`, finish the merge, and show the history as a graph.",
+    "line": 1
+   }
+  ],
+  "hints": [
+   "`git switch -c loud`, edit, `git commit -am \"shout\"`, `git switch main`, edit the same line, commit, then `git merge loud`.",
+   "Open `greeting.txt`, replace the whole conflict block (including the three marker lines) with the line you want, then `git add greeting.txt && git commit`."
+  ],
+  "solution": "mkdir -p ~/lab/conflict && cd ~/lab/conflict && git init -b main\necho hello > greeting.txt && git add greeting.txt && git commit -m \"Add greeting\"\ngit switch -c loud\necho HELLO > greeting.txt && git commit -am \"Shout\"\ngit switch main\necho \"hello world\" > greeting.txt && git commit -am \"Add world\"\ngit merge loud\necho \"HELLO WORLD\" > greeting.txt\ngit add greeting.txt && git commit -m \"Merge loud\"\ngit log --oneline --graph --decorate --all",
+  "why": [
+   {
+    "t": "p",
+    "text": "Both branches changed the same line after the split, so Git could not choose. Resolving means writing the final content, removing the markers, staging and committing. The graph then shows a merge commit with two parents.",
+    "line": 1
+   }
+  ],
+  "starter": "",
+  "check": "",
+  "verify": "[[ \"$(cat ~/lab/conflict/greeting.txt)\" == \"HELLO WORLD\" ]] && ! grep -q '<<<<<<<' ~/lab/conflict/greeting.txt && echo OK",
+  "stdin": "",
+  "page": "",
+  "line": 1054
+ }
+]

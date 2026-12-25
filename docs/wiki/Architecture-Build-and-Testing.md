@@ -3,7 +3,7 @@
 | Path | Role |
 | --- | --- |
 | `chapters/` | Python chapter sources and authoring helpers. |
-| `data/` | Base book, part metadata, `placements.json`, expected output cache, practice databases, posters, and sample data. |
+| `data/` | The older chapters (`base/`), `parts.json`, `placements.json`, `redirects.json`, `part_openers.json`, expected output cache, practice databases, posters, and sample data. |
 | `labs/` | Files the reader downloads: build projects, Field Projects, containers, radio, and wireless captures. |
 | `src/` | Reader, styles, browser runtime bridges, widget integrations, and the packs the page unpacks on demand. |
 | `packages/widgets/`, `packages/labs/` | Shared widget logic and browser views. |
@@ -26,9 +26,9 @@ python3 tools/build.py
 npm test
 ```
 
-`tools/chapters.py` writes generated chapters to `data/new/`. `tools/build.py` merges those chapters with `data/book.json`, orders them using `data/parts.json`, applies `data/placements.json`, then writes `dist/index.html`, `dist/toc.json`, and the artifact-host fragment `pub.html`. Review changes to the committed HTML and table of contents whenever the sources change.
+`tools/chapters.py` writes generated chapters to `data/new/`. `tools/build.py` merges those chapters with the older ones in `data/base/`, one file for each chapter, and with the values, lab files and missions in `data/book.json`. It orders them using `data/parts.json`, applies `data/placements.json`, reads `data/redirects.json` and `data/part_openers.json`, then writes `dist/index.html`, `dist/toc.json`, and the artifact-host fragment `pub.html`. Review changes to the committed HTML and table of contents whenever the sources change.
 
-`data/placements.json` holds what does not belong in a chapter source. `move` puts a chapter into another part or changes its place in the order, `sections` groups neighbouring chapters under a heading in the sidebar, `art` holds the caption of a chapter's opening picture (`src/ws-9-art-*.js` draws it), and `add` appends labs, posters, or paragraphs to the end of a section. The build stops if a section names chapters that are not next to each other.
+`data/placements.json` holds what does not belong in a chapter source. `move` puts a chapter into another part or changes its place in the order, `sections` groups neighbouring chapters under a heading in the sidebar, `also` lists a chapter under a second part without moving it, `art` holds the caption of a chapter's opening picture (`src/ws-9-art-*.js` draws it), and `add` appends labs, posters, or paragraphs to the end of a section. The build stops if a section names chapters that are not next to each other. `data/redirects.json` maps an old chapter or section address to the place that holds that content now. `data/part_openers.json` holds the opening text of each part, shown on Contents and above the first chapter of the part.
 
 The browser styles set the main reading column to a maximum of 856 CSS px and use a 15 px body font. Inter and JetBrains Mono are bundled. The tests check that terminal output and ASCII diagrams keep their alignment.
 
@@ -49,13 +49,14 @@ The page carries larger pieces as compressed packs in `src/packs/` and opens the
 ## Check generated placements and pages
 
 ```sh
-for script in add_labs add_figures add_xrefs add_hack_lab add_formats add_itp add_real add_v3_updates officelab apex_labs sqllab sync_docs; do
+for script in add_hack_lab officelab apex_labs sqllab; do
   python3 "tools/${script}.py" --check || exit
 done
-python3 tools/audit_phase9.py
+python3 tools/consistency.py
+python3 test/sources.py
 ```
 
-`tools/sync_docs.py` writes the counts and tables of the README, the [curriculum map](Curriculum-and-Book-Map.md), the [lab index](Learn-to-Code-and-Interactive-Labs.md), [Protocol and System Labs](Protocol-and-System-Labs.md), and [Projects](Projects.md). Run it without `--check` after a build. `tools/audit_phase9.py` checks the README counts, Welcome map, chapter and lab indexes, AI terms, documentation links, and iTERMiNAL version references.
+`tools/sync_docs.py` writes the counts and tables of the README, the [curriculum map](Curriculum-and-Book-Map.md), the [lab index](Learn-to-Code-and-Interactive-Labs.md), [Protocol and System Labs](Protocol-and-System-Labs.md), [Projects](Projects.md), and [Field Projects](Field-Projects-and-iTERMiNAL.md). Run it without `--check` after a build. `tools/add_v3_updates.py` writes the map and the study hours in Welcome. `tools/consistency.py` runs that check and many more: links and their texts, chapter addresses in the wiki, tests and labs, old addresses, saved progress, the chapter lists of all readers, study times, and retired chapter IDs. It needs `npm ci`, because it asks the terminal reader for its list. With `--fix` it repairs link texts after a retitle, counts, and tables. `tools/restructure.py` snapshots the book, checks that nothing listed in the baseline vanished without a ledger row, and compares two versions of a chapter. `tools/audit_phase9.py` checks the README counts, Welcome map, chapter and lab indexes, AI terms, documentation links, and iTERMiNAL version references.
 
 ## GitHub Actions
 
@@ -64,7 +65,8 @@ The [CI workflow](../../.github/workflows/ci.yml) is the source for exact comman
 | Job | What it checks or makes |
 | --- | --- |
 | `version` | The version of this build, made from the number of the run. |
-| `classic-site` | Placement checks, Field Project samples, deterministic book build, documentation, Python/JavaScript output pairs, capture and filter fixtures, Chromium suites, links, themes, and offline behavior. |
+| `classic-site` | Placement checks, Field Project samples, deterministic book build, documentation, Python/JavaScript output pairs, capture and filter fixtures, the consistency of everything that names a chapter, the restructure tool, and cookie rules in Chromium. |
+| `browser` | The suites that drive the built page in Chromium, in four shares: labs, links, themes, and offline behavior. |
 | `examples` | Every runnable block prints what the chapter shows, every solution passes its check, and every starter fails it. |
 | `apex` | Every protocol and system lab starts, reacts, and fits its frame, in both themes, on a desktop and on a phone. |
 | `projects` | The code of the build projects, including backup, DNS server, database, certificate authority, and the published site. |
@@ -76,7 +78,7 @@ The [CI workflow](../../.github/workflows/ci.yml) is the source for exact comman
 | `prerelease` | A prerelease from a build of `main`, once all the jobs above have passed. |
 | `wiki` | Copies `docs/wiki/` to the GitHub wiki from a build of `main`, under the same condition. |
 
-For local browser checks, install the Playwright version pinned in the workflow, install Chromium with `python3 -m playwright install chromium`, and serve `dist/` on port 8765. For local native builds, see the [Apple app guide](Apple-App-macOS-and-iOS.md).
+For local browser checks, install the Playwright version pinned in the workflow, install Chromium with `python3 -m playwright install chromium`, and serve `dist/` on port 8765. To test two checkouts at the same time, give each server a port of its own and set `CODEX_PORT` for the tests: `CODEX_PORT=8766 python3 test/links.py`. A test stops if the server shows another book than its own checkout. For local native builds, see the [Apple app guide](Apple-App-macOS-and-iOS.md).
 
 ```sh
 python3 test/blocks.py ai-rag sql          # the examples of two chapters

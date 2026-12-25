@@ -1,0 +1,76 @@
+[
+ {
+  "t": "h",
+  "level": 3,
+  "text": "Two filter languages",
+  "id": "two-filter-languages",
+  "line": 439
+ },
+ {
+  "t": "p",
+  "text": "This is the single most confusing point for beginners, so it gets its own table. Wireshark uses **BPF** for capture filters (typed before capture, the same syntax as `tcpdump`) and its own **display filter** language for filtering what is shown.",
+  "line": 441
+ },
+ {
+  "t": "table",
+  "head": [
+   "You want",
+   "Capture filter (BPF: tcpdump's last argument / tshark `-f`)",
+   "Display filter (Wireshark / tshark `-Y`)"
+  ],
+  "rows": [
+   [
+    "One host",
+    "`host 192.168.1.50`",
+    "`ip.addr == 192.168.1.50`"
+   ],
+   [
+    "Source address only",
+    "`src host 192.168.1.50`",
+    "`ip.src == 192.168.1.50`"
+   ],
+   [
+    "A port",
+    "`port 443`",
+    "`tcp.port == 443`"
+   ],
+   [
+    "DNS",
+    "`udp port 53`",
+    "`dns`"
+   ],
+   [
+    "HTTP requests",
+    "`tcp port 80`",
+    "`http.request`"
+   ],
+   [
+    "New connections",
+    "`tcp[tcpflags] & (tcp-syn|tcp-ack) == tcp-syn`",
+    "`tcp.flags.syn == 1 && tcp.flags.ack == 0`"
+   ],
+   [
+    "TLS ClientHello",
+    "(no direct form)",
+    "`tls.handshake.type == 1`"
+   ],
+   [
+    "Retransmissions",
+    "(not possible)",
+    "`tcp.analysis.retransmission`"
+   ],
+   [
+    "Text anywhere in a packet",
+    "(not possible)",
+    "`frame contains \"login\"`"
+   ]
+  ],
+  "title": "",
+  "line": 443
+ },
+ {
+  "t": "p",
+  "text": "Capture filters are fast and limited because they run in the kernel before decoding. Display filters understand every decoded field but only work on what you already captured. Use a capture filter to keep the file manageable and display filters to ask questions of it.",
+  "line": 456
+ }
+]

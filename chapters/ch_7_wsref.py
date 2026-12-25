@@ -37,8 +37,8 @@ blocks = [
     filters differ, the syntax of both, and the filters you will reach for most, grouped by protocol. The pictures are there to be looked at
     first: the window, the journey of a packet through the two kinds of filter, the layers that give fields their names, and the TCP
     conversation most filters are about. Everything was checked against real `tshark`, and the last section corrects the mistakes that
-    circulate on popular cheat sheets. The full explanations, the packet lab and the case files are in [Packet Capture](#capture) and
-    [Wireshark Packet Analysis](#wireshark).'''),
+    circulate on popular cheat sheets. [Packet Capture with tcpdump](#capture) explains capture filters. The tour of the window,
+    display filters, the packet lab and the case files are in [Wireshark Packet Analysis](#wireshark).'''),
     WIDGET('wsart', kind='hero'),
     CALLOUT('danger', 'Your traffic, your network, your permission', '''Capture only on devices and networks you own or administer, or where you have written permission. A capture holds everything the
     packets held, including cookies, tokens and, on plain HTTP, passwords: store it like a secret and delete it when you are done.'''),
@@ -92,7 +92,8 @@ blocks = [
     H2('Capture filter syntax', 'capture-syntax'),
     P('''A capture filter is a list of **primitives** joined by `and`, `or` and `not`. Each primitive is an optional protocol, an
     optional direction and a type, followed by a value: `tcp dst port 443` reads as "TCP, to, port, 443". Leave a qualifier out and it
-    means "any": `port 53` matches TCP and UDP, to and from.'''),
+    means "any": `port 53` matches TCP and UDP, to and from. Capture filters in BPF are taught in
+    [Packet Capture with tcpdump](#capture/bpf).'''),
     ANAT('A capture filter', [
         ('tcp', 'protocol qualifier: ether, ip, ip6, arp, tcp, udp, icmp'),
         ('dst', 'direction qualifier: src, dst, src or dst (the default)'),
@@ -120,7 +121,7 @@ blocks = [
     CALLOUT('warn', 'Quote it in the shell', '''In Terminal, wrap capture filters in quotes so zsh does not treat `(`, `|` or `&` as its own: `dumpcap -i en0 -f "tcp port 443" -w web.pcapng`.'''),
     TABLE(['Mode', 'What it does', 'On a Mac'], [
         ['**Promiscuous**', 'The network card passes up every frame it sees, not only frames addressed to it. On a switched network you still see only your own traffic plus broadcasts, unless the switch mirrors a port to you.', 'On by default in Capture Options. Wi-Fi in promiscuous mode shows your own traffic as Ethernet.'],
-        ['**Monitor**', 'A Wi-Fi card listens to every 802.11 frame on one channel without joining a network: beacons, probes, other devices\' frames. Data stays encrypted. With **WPA2** you can decrypt it if you know the passphrase and captured the device\'s 4-way handshake. With **WPA3** that is not enough: every connection has its own key, which only the device and the access point know.', 'Tick **Monitor Mode** for `en0` in Capture Options. Your Mac drops off Wi-Fi while it is on.'],
+        ['**Monitor**', 'A Wi-Fi card listens to every 802.11 frame on one channel without joining a network: beacons, probes, other devices\' frames. Data stays encrypted. With **WPA2** you can decrypt it if you know the passphrase and captured the device\'s 4-way handshake. With **WPA3** that is not enough: every connection has its own key, which only the device and the access point know. Monitor mode is taught in [Capture, Monitor Mode and Injection](#rfdev-wifimon).', 'Tick **Monitor Mode** for `en0` in Capture Options. Your Mac drops off Wi-Fi while it is on.'],
     ], 'Capture modes'),
 
     H2('Display filter syntax', 'display-syntax'),
@@ -418,22 +419,23 @@ blocks = [
 ]
 
 terms = [
-    ('capture filter', 'a BPF expression, as used by tcpdump, that decides which packets are saved while capturing'),
-    ('display filter', 'a Wireshark expression over dissected fields that decides which saved packets are shown'),
-    ('BPF', 'Berkeley Packet Filter: the kernel mechanism and filter language capture filters compile to'),
-    ('dissector', 'the Wireshark code that decodes one protocol and names its fields'),
-    ('promiscuous mode', 'a network card setting that passes up every frame it sees, not only frames addressed to it'),
-    ('monitor mode', 'a Wi-Fi card setting that receives all 802.11 frames on a channel without joining a network'),
-    ('SNI', 'Server Name Indication: the site name a TLS client sends in clear text in its Client Hello'),
     ('tcp.stream', 'the index Wireshark gives each TCP conversation, used to filter or follow one connection'),
 ]
 
 CHAPTER = chapter('wireshark-ref', 'Wireshark Cheat Sheet',
                   'The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes',
-                  'cheats', 25,
+                  'cisco', 65,
                   ['Name the three panes and the default columns of the Wireshark window',
                    'Choose between a capture filter and a display filter, and write both',
                    'Build display filters from fields, operators, sets and functions',
                    'Find connection openings, resets and problems in a TCP conversation',
                    'Spot and fix filters that do not work'],
-                  blocks, terms, level='basics', part='ref', file='90a-wireshark-ref.gm')
+                  blocks, terms, level='intermediate', part='ref', file='90a-wireshark-ref.gm',
+                  needs=['capture', 'wireshark'],
+                  summary=[
+                      'Wireshark always shows the packet list, the packet details and the packet bytes. Clicking in one pane highlights the matching part of the other two.',
+                      'A capture filter decides which packets are saved. A packet it drops is gone for good. A display filter only hides saved packets.',
+                      'Mixing the two languages is the most common beginner mistake. Capture filters use the BPF syntax of `tcpdump`; display filters can ask about any field Wireshark understands.',
+                      'Fields such as `ip.addr` hold two values, and a test on a field the packet does not have is false.',
+                      'The section Fixing popular cheat-sheet mistakes corrects filters that circulate on popular cheat sheets and do not work.',
+                  ])

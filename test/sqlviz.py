@@ -1,13 +1,13 @@
 """The SQL workbench against the book: every stored result is what the engine in the page returns, every task accepts its own
 answer and refuses something else, and the buttons do what they say.
 
-usage: python3 test/sqlviz.py      (needs dist/ served on http://localhost:8765)
+usage: python3 test/sqlviz.py      (needs dist/ served, see test/served.py)
 """
 import json, os, sys
 from playwright.sync_api import sync_playwright
+from served import BASE, ORIGIN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = 'http://localhost:8765/index.html#'
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 problems = []
 
@@ -54,7 +54,7 @@ def main():
         page = browser.new_page(viewport={'width': 1100, 'height': 900})
         errors, outside = [], []
         page.on('pageerror', lambda e: errors.append(str(e)))
-        page.on('request', lambda r: outside.append(r.url) if not r.url.startswith(('http://localhost:8765/', 'data:', 'blob:')) else None)
+        page.on('request', lambda r: outside.append(r.url) if not r.url.startswith((ORIGIN, 'data:', 'blob:')) else None)
         page.goto(BASE + 'sql')
         page.wait_for_function('() => window.__sqllab')
         for i, (chapter, args) in enumerate(found):

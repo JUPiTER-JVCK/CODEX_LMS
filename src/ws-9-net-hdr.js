@@ -2,7 +2,7 @@
    Three frames built byte by byte (chapters/samples.py): a TCP SYN, a DNS query over UDP and a ping. Pick a layer
    (Ethernet, IPv4, TCP, UDP or ICMP), click a field to see its bits, and make things happen to the packet: pass it
    through a router (TTL - 1 and a new checksum), flip a bit in transit, flip a flag, recompute the checksum. The
-   checksum panel adds up the 16-bit words exactly as a receiver does. Used in How Networks Work, Packet Capture and
+   checksum panel adds up the 16-bit words exactly as a receiver does. Used in How Networks Work, Packet Capture with tcpdump and
    Wireshark. Styles: src/formats.add.css (hg-*). Nothing here makes a network request. */
 (function () {
   'use strict';

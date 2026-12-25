@@ -1,7 +1,7 @@
 from buildkit import *
 
 blocks = [
-    P('Ange Albertini has drawn more than a hundred file formats as posters: every byte in its place, coloured according to its task. You have met some of them in this book. In this project you write a program that draws such a poster for **your** file. On the way you learn more about formats than by reading ten specifications. And you get a tool that shows at a glance what other programs keep quiet about, for example that something is standing behind the end of a picture.'),
+    P('Ange Albertini has drawn more than a hundred file formats as posters: every byte in its place, coloured according to its task. You have met some of them in [File Formats](#formats). In this project you write a program that draws such a poster for **your** file. On the way you learn more about formats than by reading ten specifications. And you get a tool that shows at a glance what other programs keep quiet about, for example that something is standing behind the end of a picture.'),
     WIDGET('fileposter', project='poster', code='poster.py', samples=['samples/secret.png', 'samples/picture.png', 'samples/two-files.zip', 'samples/animation.gif', 'samples/tone.wav']),
     TABLE(['You need', 'Details'], [
         ['Time', 'two evenings'],
@@ -54,7 +54,7 @@ blocks = [
        ''',
        why='Three lines of a loop read half of all sound and video files. The length of each chunk is a claim, so it is compared with the end of the data before it is used. The byte of padding is forgotten by almost everybody once.'),
     H2('Draw', 'draw'),
-    P('SVG is a picture made of text. A rectangle is a line, a word is a line. So a program that can print can draw as well. The drawing part knows nothing about PNG or ZIP. It gets groups and fields, and puts them one below the other. That is why a new format costs only a new list and not one line of drawing.'),
+    P('SVG is a picture made of text. A rectangle is a line, a word is a line. So a program that can print can draw as well. [XML and Friends](#xml/svg) shows SVG as XML you can script. The drawing part knows nothing about PNG or ZIP. It gets groups and fields, and puts them one below the other. That is why a new format costs only a new list and not one line of drawing.'),
     TABLE(['Decision', 'Reason'], [
         ['Colours by **task**, not by position', 'Lengths are brown in every format, checks green, places pink. After three posters you read them without a legend.'],
         ['Every colour in two versions, for light and for dark paper', 'The same value would be glaring on one and unreadable on the other.'],
@@ -82,7 +82,7 @@ blocks = [
           Q('Why does everything go through a single function `take`?', [('So that every byte is recorded and nothing can be forgotten', True), ('Because it is faster', False)], 'And a test can check it.'),
           Q('An image viewer shows `secret.png` without complaint. Why?', [('It stops reading at the last chunk', True), ('It has checked the archive', False)], 'What comes after is not its concern. That is what makes hiding places.'),
           Q('What do you gain by separating reading and drawing?', [('A new format needs no new drawing code', True), ('Smaller files', False)], 'And another output, such as text or HTML, needs no new parser.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('All originals are at [corkami/pics](https://github.com/corkami/pics), under the licence CC BY 4.0. Next project: [Chat from Scratch](#pr-chat).'),
 ]
 
@@ -90,7 +90,14 @@ CHAPTER = chapter('pr-poster', 'B12: Draw a File',
                   'A program that turns any PNG, GIF, WAV, ZIP or ELF file into a poster, and finds what stands behind its end.', 'pr-siem', 150,
                   ['Write a parser that records what it reads', 'Prove that no byte is missing', 'Draw with SVG', 'Cope with damaged files'],
                   blocks, [('parser', 'a program that turns bytes into fields with a meaning'),
-                           ('chunk', 'a piece of a file with a type and a length in front'),
                            ('trailing data', 'bytes behind the official end of a file'),
-                           ('SVG', 'a picture format made of text that describes shapes')],
-                  part='proj', file='43p-1-12-poster.gm', section=SECTION)
+                           ],
+                  part='proj', file='43p-1-12-poster.gm', section=SECTION,
+                  needs=['formats', 'py-oop'],
+                  summary=[
+                      'The reader has one tool, take, which returns the next bytes and writes down where they were, what they are called and what they mean.',
+                      'Strung together, the fields must give exactly the original file, byte for byte, without a gap. Bytes behind the official end get a group of their own.',
+                      'SVG is a picture made of text, so a program that can print can draw. A new format costs only a new list.',
+                      'Damaged files are the normal case. The test cuts every sample at every place and changes random bytes, and the program must not crash or lose a byte.',
+                      'A name such as <script> must remain text. File names and contents come from strangers.',
+                  ])

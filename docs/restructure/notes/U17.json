@@ -1,0 +1,185 @@
+{
+ "unit": "U17",
+ "chapters": [
+  "ai-foundations",
+  "ai-transformer",
+  "ai-train",
+  "ai-inference",
+  "ai-images",
+  "ai-apis",
+  "ai-context",
+  "ai-rag",
+  "ai-agents",
+  "ai-mcp",
+  "ai-systems",
+  "ai-evals",
+  "ai-security"
+ ],
+ "base": "e6280e142dcc00574872bb61b53b0db50ba32d78",
+ "times": {
+  "ai-foundations": {"formula": 69.77, "rounded": 70, "stated": 70},
+  "ai-transformer": {"formula": 83.34, "rounded": 85, "stated": 85},
+  "ai-train": {"formula": 38.38, "rounded": 40, "stated": 40},
+  "ai-inference": {"formula": 81.06, "rounded": 80, "stated": 80},
+  "ai-images": {"formula": 32.77, "rounded": 35, "stated": 35},
+  "ai-apis": {"formula": 86.16, "rounded": 85, "stated": 85},
+  "ai-context": {"formula": 42.69, "rounded": 45, "stated": 45},
+  "ai-rag": {"formula": 77.74, "rounded": 80, "stated": 80},
+  "ai-agents": {"formula": 70.19, "rounded": 70, "stated": 70},
+  "ai-mcp": {"formula": 54.38, "rounded": 55, "stated": 55},
+  "ai-systems": {"formula": 58.80, "rounded": 60, "stated": 60},
+  "ai-evals": {"formula": 63.70, "rounded": 65, "stated": 65},
+  "ai-security": {"formula": 38.50, "rounded": 40, "stated": 40}
+ },
+ "errata": {
+  "E181": "already fixed before this unit. ai-transformer/today now says a model width of 512; a 512-token context limit came with later models such as BERT. Not edited here.",
+  "E182": "already fixed before this unit. ai-inference/fit now says the speed holds unless a smaller model guesses ahead. Not edited here.",
+  "E183": "already fixed before this unit. The inference opening now distinguishes a dense model from a mixture-of-experts model. Not edited here.",
+  "E184": "already fixed before this unit. ai-images/real is titled a few steps, matching num_inference_steps=2. Not edited here.",
+  "E185": "open. sentence-transformers is not installed. The ai-rag/real transcript was not changed.",
+  "E186": "already fixed before this unit. The lab table now says word matching finds the wrong passage. Not edited here.",
+  "E187": "already fixed before this unit. ai-agents-ex-rpc uses -32602 for an unknown tool. Not edited here.",
+  "E188": "already fixed before this unit. The by-hand server returns a protocol error for an unknown tool. Not edited here.",
+  "E189": "already fixed before this unit. ai-security/supply treats a GGUF chat template as code. Not edited here.",
+  "E360": "already fixed before this unit. The reading tip says five steps. Not edited here.",
+  "E361": "already fixed before this unit. The attention paragraph says this lab has no causal mask. Not edited here.",
+  "E362": "already fixed before this unit. The lab aigguf is back, with a 4-billion setting. Not edited here."
+ },
+ "errata_new": [],
+ "locked": [],
+ "later": [
+  [
+   "Nothing moved between chapters. C12, C13 and the MCP trim were already done in Phase 3. Audit moves of sections, exercises, labs and projects were not made again.",
+   "Audit U17; user rule for Phase 4"
+  ],
+  [
+   "JSON Schema stays in the glossary of ai-mcp. The audit asked for the entry in ai-context/structured. Moving a glossary term is later work.",
+   "Audit U17, ai-context/structured and ai-mcp glossary"
+  ],
+  [
+   "grader stays in the glossary of ai-systems. Phase 3 left it there. The audit asked for it in ai-evals.",
+   "Audit U17, C13"
+  ],
+  [
+   "ai-agents: a loop with a real local model of about twenty lines. Today the first one is in the project pr-agent.",
+   "Audit U17, Later"
+  ],
+  [
+   "ai-images and ai-transformer: a project each. They are the only two chapters of the unit without one.",
+   "Audit U17, Later"
+  ],
+  [
+   "ai-apis or ai-security: what a provider may do with the personal data in a request. ai-train/data speaks of personal data in training only.",
+   "Audit U17, Later"
+  ],
+  [
+   "ai-agents/tools and progress-test give the same stopping rule twice. memory and resume-task both say what to store. Each second telling adds something. Phase 4 did not merge them.",
+   "Audit U17, ai-agents Repeats"
+  ],
+  [
+   "ai-systems/orchestration and critical-path, and observability and trace-accounting, still tell overlapping-span accounting twice. Phase 3 already merged the subsections. The remaining double telling was left.",
+   "Audit U17, ai-systems Repeats"
+  ],
+  [
+   "crypto still has after cloud, and its opening does not look back at ai-security. crypto is outside this unit.",
+   "Book order; chapters outside this unit were not edited"
+  ],
+  [
+   "docs/wiki/Curriculum-and-Book-Map.md still says: to understand models, take ai-transformer, ai-inference and ai-train first. The book order is now transformer, train, inference.",
+   "Lead-only file"
+  ],
+  [
+   "The B08 box in data/placements.json already says the model is a download of 3.3 GB. The audit asked it to say that this is another 3.3 GB download, because Ollama was installed in ai-inference/real.",
+   "Audit U17, Project boxes B08; lead-only file"
+  ],
+  [
+   "No chapter in this unit has a Command reference. None has a run of three command cards.",
+   "STYLE.md"
+  ],
+  [
+   "No chapter had a Common mistakes section, and none was invented. No See it for real section was invented.",
+   "STYLE.md"
+  ]
+ ],
+ "facts": {
+  "ai-foundations": [
+   "opening: new link #ml-neural",
+   "tokens: new link #ai-agents/tools"
+  ],
+  "ai-transformer": [
+   "opening: new link #ai-foundations",
+   "attention: new only is E361, already fixed before this unit",
+   "today: new link #ai-inference/cache; 512-token is E181, already fixed; two is the RMSNorm sentence",
+   "real: four became five is E360, already fixed before this unit"
+  ],
+  "ai-train": [
+   "opening: new link #ai-transformer",
+   "stages: Four became four in the retitled heading",
+   "when: new links #ai-rag, #ai-context and #ai-context/structured, and two",
+   "rl: new never, the hidden-tests sentence"
+  ],
+  "ai-inference": [
+   "opening: new link #ai-train and billion times; only is E183, already fixed before this unit",
+   "fit: unless is E182, already fixed before this unit",
+   "cache: new link #ai-agents/tools"
+  ],
+  "ai-images": [
+   "opening: new link #ai-inference and after",
+   "provenance: new link #networks/tls-in-one-page",
+   "real: missing hundred is E184, already fixed before this unit"
+  ],
+  "ai-apis": [
+   "opening: new links #ai-images and #ai-agents/tools, tool_use, tool_calls and only",
+   "response-layers: Three became three in the retitled heading",
+   "gateway: new link #ai-inference/cache",
+   "ambiguous-delivery: new links #distributed/doubt and #apis/paging, and only"
+  ],
+  "ai-context": [
+   "opening: new link #ai-apis",
+   "budget: new not in the retitled heading"
+  ],
+  "ai-rag": [
+   "opening: new link #ai-context and not",
+   "search: Two became BM25 and two in the retitled heading; only is E186, already fixed before this unit"
+  ],
+  "ai-agents": [
+   "opening: new links #ai-rag and #ai-context/structured",
+   "tools: new link #ai-context/structured",
+   "environment: new link #sec-sandbox"
+  ],
+  "ai-mcp": [
+   "opening: new link #ai-agents",
+   "messages: Three became three in the retitled heading",
+   "by-hand: unknown-tool commands are E188, already fixed before this unit",
+   "risks: new link #apis/auth",
+   "practice: -32602 is E187, already fixed before this unit"
+  ],
+  "ai-systems": [
+   "opening: new link #ai-mcp",
+   "a2a: new A2A in the retitled heading"
+  ],
+  "ai-evals": [
+   "opening: new link #ai-systems",
+   "noise: #stats became #stats/intervals",
+   "pitfalls: new link #ai-evals/grader"
+  ],
+  "ai-security": [
+   "opening: new link #ai-evals",
+   "kinds: Two became two in the retitled heading",
+   "output: new link #sec-web/csp",
+   "owasp: Ten became 10 and ten in the retitled heading"
+  ]
+ },
+ "questions": [
+  "Should the JSON Schema glossary entry move from ai-mcp to ai-context?",
+  "Should the grader glossary entry move from ai-systems to ai-evals?",
+  "Should the B08 box say that the project model is another 3.3 GB download?"
+ ],
+ "not_run": [
+  "The second reader of Task 4.4 compared this unit with Phase 3 and reported NO FAIL.",
+  "test/blocks.py was not run: no example output changed.",
+  "test/links.py, npm test and the browser tests were not run.",
+  "E185 was not re-run: sentence-transformers is not installed.",
+  "The local model scripts in ai-transformer/real, ai-images/real and ai-rag/real were not run."
+ ]
+}

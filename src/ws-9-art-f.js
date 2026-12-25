@@ -1,4 +1,4 @@
-/* Opening pictures, part 6: Learn to Code and Python. The kit is in ws-9-art-a.js. */
+/* Opening pictures: Programming, Data Representation and Algorithms, and Python networking. The kit is in ws-9-art-a.js. */
 (function () {
   'use strict';
   var A = window.__art; if (!A) return;
@@ -6,7 +6,7 @@
   function flag(x, y, cls) { return line(x, y + 14, x, y - 14, 'sink w2') + path('M' + x + ' ' + (y - 14) + 'l18 6l-18 6z', cls); }
   function house(x, y, cls) { return path('M' + (x - 14) + ' ' + y + 'l14 -13l14 13z', 'ink') + box(x - 10, y, 20, 14, cls, 1); }
 
-  /* ---------- Learn to Code: Bit the robot ---------- */
+  /* ---------- Programming: Bit the robot ---------- */
   SC['code-hello'] = function () {
     var L = [['say("I am awake")', 1], ['roll(3)', 1], ['deliver()', 0]], o = '';
     L.forEach(function (l, i) { var y = 34 + i * 44; o += box(30, y, 200, 34, i === 1 ? 'a' : 'mu', 7) + text(62, y + 22, l[0], i === 1 ? 'tp' : 'tb') + text(48, y + 22, i + 1, (i === 1 ? 'tp' : 'tx') + ' mid'); });
@@ -133,13 +133,12 @@
     return o + T.map(function (t, i) { return text(t[1], 178, t[0], 'tb mid'); }).join('');
   };
   SC.algorithms = function () {
-    // merge sort, seen five times: the runs double in length until everything is in order
-    var R = rnd(27), k = 32, v = range(k), i, o = '', step = 1; for (i = k - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), t = v[i]; v[i] = v[j]; v[j] = t; }
-    range(5).forEach(function (f) {
-      var x0 = 26 + f * 146; v.forEach(function (h, q) { o += box(x0 + q * 3.95, 150 - (h + 2) * 3.7, 3.1, (h + 2) * 3.7, Math.floor(q / step) % 2 && step < k ? 'b' : 'a', 1, 'opacity=".9"'); });
-      o += text(x0 + 63, 172, f === 4 ? 'in order' : 'runs of ' + step, (f === 4 ? 'tok' : 'tx') + ' mid') + (f < 4 ? arrow(x0 + 129, 95, x0 + 143, 95, 'smu w2') : '');
-      var to = f === 3 ? k : step * [2, 2, 4][f], s; for (s = 0; s < k; s += to) { v.splice.apply(v, [s, to].concat(v.slice(s, s + to).sort(function (a, b) { return a - b; }))); } step = to;
-    });
+    // breadth-first search: the start, then every place one step away, then every place two steps away
+    var N = [[56, 95, 'A', 'a'], [150, 42, 'B', 'b'], [150, 148, 'C', 'b'], [250, 42, 'D', 'ok'], [250, 95, 'E', 'ok'], [250, 148, 'F', 'ok'], [360, 95, 'G', 'mu']];
+    var E = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [2, 5], [4, 6], [5, 6]], o = '';
+    E.forEach(function (e) { o += line(N[e[0]][0], N[e[0]][1], N[e[1]][0], N[e[1]][1], 'smu w2'); });
+    N.forEach(function (p) { o += dot(p[0], p[1], 16, p[3]) + text(p[0], p[1] + 5, p[2], (p[3] === 'mu' ? 'tb' : 'tp') + ' mid'); });
+    o += text(56, 178, 'start', 'tx mid') + text(150, 178, 'one step', 'tb mid') + text(250, 178, 'two steps', 'tok mid') + text(360, 28, 'three steps', 'tx mid');
     return o;
   };
   SC['py-net'] = function () {

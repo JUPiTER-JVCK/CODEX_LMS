@@ -1,0 +1,125 @@
+{
+ "unit": "G07",
+ "task": "3.3 G07: C12, inside a language model",
+ "ledger": "docs/restructure/notes/G07.csv (append the rows to ledger.csv)",
+ "follow": [
+  {
+   "file": "chapters/ch_found_formats.py",
+   "old": "[AI Foundations](#ai-foundations/gguf)",
+   "new": "[Running Models](#ai-inference/gguf)",
+   "why": "C12: the section gguf went to ai-inference. formats belongs to G12"
+  },
+  {
+   "file": "chapters/ch_data_06_ml.py",
+   "old": "comes to language models and model sizes later.",
+   "new": "comes to language models later, and [Running Models](#ai-inference) to model sizes.",
+   "why": "C12: the size of a model file is explained in ai-inference now"
+  },
+  {
+   "file": "test/aiviz.py",
+   "old": "('ai-foundations','aiattention',attention)",
+   "new": "('ai-transformer','aiattention',attention)",
+   "why": "C12: the lab moved"
+  },
+  {
+   "file": "test/aiviz.py",
+   "old": " ('ai-foundations','aigguf',gguf),",
+   "new": "",
+   "why": "C12: the lab aigguf left the book, merged with llmfit"
+  },
+  {
+   "file": "test/aiviz.py",
+   "old": "def gguf(lab, _):\n    lab.get_by_label('Parameters, billions').select_option('13')\n    lab.get_by_label('Bits per weight').select_option('16')\n    output(lab, 'Exceeds the stated memory budget', '24.21 GiB')\n\n\n",
+   "new": "",
+   "why": "C12: the check of that lab. The check of the calculation __aiviz.gguf in parity() stays"
+  },
+  {
+   "file": "docs/wiki/AI-Engineering-and-Agents.md",
+   "old": "| AI Foundations | Tokens, context window, weights, inference, open weights, GGUF, quantisation, prompt templates, embedding, attention, softmax, temperature, retrieval-augmented generation |",
+   "new": "| AI Foundations | Tokens, context window, weights, inference, open weights, chat template, embedding, softmax, temperature, beam search, retrieval-augmented generation |",
+   "why": "C12: tools/audit_phase9.py wants every term in the text of its chapter"
+  },
+  {
+   "file": "docs/wiki/AI-Engineering-and-Agents.md",
+   "old": "| Query, key, value, heads,",
+   "new": "| Query, key, value, attention, heads,",
+   "why": "C12: attention has its home there"
+  },
+  {
+   "file": "docs/wiki/AI-Engineering-and-Agents.md",
+   "old": "| Prefill, decode, KV cache, quantisation, speculative",
+   "new": "| Prefill, decode, KV cache, quantisation, GGUF, speculative",
+   "why": "C12: the section gguf"
+  },
+  {
+   "file": "docs/wiki/AI-Engineering-and-Agents.md",
+   "old": "compare its one-word memory with the attention matrix. Keep the draw fixed",
+   "new": "compare its one-word memory with the attention matrix in `#ai-transformer`. Back in `#ai-foundations`, keep the draw fixed",
+   "why": "C12: the matrix moved"
+  },
+  {
+   "file": "chapters/ch_data_06e_neural.py",
+   "old": "turns to networks that read text.",
+   "new": "turns to networks that read text. [Inside a Transformer](#ai-transformer/contextual-meaning) shows how a word takes its meaning from the others.",
+   "why": "C12: the section on one token with two meanings left ai-foundations. ml-neural belongs to G15"
+  }
+ ],
+ "placements": "No change. The four moved widgets and programs are part of the chapter sources, the art captions still fit, and no lab of these chapters stands under add.",
+ "redirects": {
+  "ai-foundations/attention": "ai-transformer/attention",
+  "ai-foundations/reproduce-the-highlighted-row": "ai-transformer/attention",
+  "ai-foundations/contextual-meaning": "ai-transformer/contextual-meaning",
+  "ai-foundations/why-stack-layers": "ai-transformer/why-stack-layers",
+  "ai-foundations/retrieval": "ai-rag/search",
+  "ai-foundations/gguf": "ai-inference/gguf",
+  "ai-foundations/account-for-the-first-token-and-the-thousandth": "ai-inference/account-for-the-first-token-and-the-thousandth",
+  "ai-foundations/where-precision-goes": "ai-inference/where-precision-goes",
+  "ai-foundations/ai-foundations-ex-cite": "ai-rag/ai-foundations-ex-cite",
+  "ai-foundations/ai-foundations-ex-gguf": "ai-inference/ai-foundations-ex-gguf",
+  "ai-foundations/ai-foundations-project": "ai-inference/ai-foundations-project",
+  "ai-foundations/set-a-limit": "ai-inference/set-a-limit",
+  "ai-foundations/compare-formats": "ai-inference/compare-formats",
+  "ai-foundations/record-a-measurement": "ai-inference/record-a-measurement",
+  "ai-foundations/real": "ai-inference/real"
+ },
+ "locked": [],
+ "errata": [
+  {
+   "chapter": "ai-transformer",
+   "place": "real",
+   "text": "The reading tip (moved from ai-foundations/reading) says \"the four boxes of scaled dot-product attention\". The box \"Read one row of attention\" that it used to stand under, and as far as I remember the figure in the paper, have five steps: MatMul, scale, mask, softmax, MatMul. From memory for the figure, minor."
+  },
+  {
+   "chapter": "ai-transformer",
+   "place": "attention",
+   "text": "The lab with \"bank\" (apex attention) uses no causal mask: every token attends to all six tokens. The paragraph above it says that attention lets a token collect information \"from earlier tokens\"."
+  },
+  {
+   "chapter": "ai-inference",
+   "place": "practice",
+   "text": "The project aiinf-project asks to use the lab to predict the speed limit for a 4-billion-weight model. The lab llmfit has no 4-billion entry (1.5, 3, 8, 14, 32 and 70)."
+  }
+ ],
+ "questions": [
+  "The experiment column in ai-rag/answer: four of the six cells come from the old table of ai-foundations. The cells for \"In the top 50, not in the top 5\" and \"It quotes last year's rule\" had no counterpart; they turn the cause in the same row into an action.",
+  "W.aigguf in src/ws-9-ai-a.js has no user now. It is left in place. The calculation behind it (__aiviz.gguf) is still tested by parity() in test/aiviz.py.",
+  "The project \"Choose a model for a local budget\" stands in ai-inference/practice and says \"a model already installed\". The installation is the next section, as for the project \"Measure your own machine\". The text of the project is unchanged.",
+  "For Gotti: merging the lab aigguf into llmfit loses the free field for available memory and the settings of exactly 4 bits and 7 billion weights (llmfit offers \"4-bit (about 4.5 with scales)\" and no 7-billion model). Is that acceptable?"
+ ],
+ "phase4": [
+  "The subsection \"Account for the first token and the thousandth\" stands in ai-inference/cache now and is about the size of the cache; a title could say so.",
+  "ai-inference has two projects of 45 minutes; its practice section could take one introduction.",
+  "ai-transformer/attention has two labs, a program and a warning box; it is the longest section of the chapter.",
+  "The section ai-foundations/reading is titled \"Reading the original work\"; the paper it was named for stands in ai-transformer/real now."
+ ],
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (map and hours in welcome, because of the new study times)",
+  "python3.12 tools/sync_docs.py (the table of labs in docs/wiki/Learn-to-Code-and-Interactive-Labs.md)"
+ ],
+ "times": {
+  "ai-foundations": "120 -> 70",
+  "ai-transformer": "110 -> 85",
+  "ai-inference": "95 -> 75",
+  "ai-rag": "105 -> 75"
+ }
+}

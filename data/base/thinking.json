@@ -1,0 +1,900 @@
+{
+ "id": "thinking",
+ "title": "Thinking Like a Programmer",
+ "sub": "Decompose problems, trace a program by hand, and pick the right algorithm and data structure",
+ "part": "found",
+ "num": "",
+ "time": 70,
+ "level": "core",
+ "goals": [
+  "Break a vague task into steps and write it as pseudocode or an ASCII flowchart",
+  "Explain linear versus binary search and what O(n) and O(log n) mean, with measurements",
+  "Choose between a list, dictionary, set, stack, queue, tree and graph for a networking task",
+  "Trace a program by hand with one row per step and one column per variable",
+  "Isolate a fault by cutting a pipeline or a script in half"
+ ],
+ "needs": [
+  "text",
+  "code-funcs",
+  "code-dicts"
+ ],
+ "summary": [
+  "Every program takes input, processes it and produces output.",
+  "To plan one, write the goal as one sentence and split it until each step is small enough to type and test by itself. Write the plan as pseudocode or a flowchart before the code.",
+  "A trace table has one row per step and one column per variable. The bug is usually in the row where the table and your expectation disagree.",
+  "Linear search checks items one by one. Binary search halves a sorted list with each look, so a million items take about twenty looks, and the same halving isolates a fault in a pipeline or a script.",
+  "Big-O says how the work grows with the size of the input. On big input, a loop inside a loop over the same data (O(n²)) is the first thing to look for.",
+  "Choose the container by the operation you need: a dictionary for lookup by key, a set for membership, a queue for arrival order. Measure before you optimise."
+ ],
+ "file": "05-thinking.gm",
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Bit's tasks were laid out in squares: you could see the goal and count the steps. Real tasks arrive as a vague sentence. Between that sentence and a program stands a plan, and making a plan is a skill separate from any language. In this chapter you will see what every program has in common, how to break a task apart, how to write the plan down before the code, how to check code by hand, and how to choose among the handful of algorithms and data structures that account for most real code.",
+   "line": 14
+  },
+  {
+   "t": "callout",
+   "kind": "try",
+   "title": "Keep a terminal open",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Most sections end with something to type. Make a folder for this chapter's experiments: `mkdir -p ~/lab/think && cd ~/lab/think`.",
+     "line": 1
+    }
+   ],
+   "line": 16
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Input, process, output: what every program does",
+   "id": "build",
+   "line": 19
+  },
+  {
+   "t": "p",
+   "text": "A **program** is a list of instructions plus the data they work on. Every program, from `ls` to a web browser, has the same outline: take **input**, **process** it, produce **output**. A pipeline such as `cat access.log | grep 404 | wc -l` is exactly that, three times in a row.",
+   "line": 21
+  },
+  {
+   "t": "p",
+   "text": "You write a program as **source code**. A compiler translates it into machine code, or an interpreter reads it and carries it out, as [How Computers Work](#computers/programs) showed. The part you control is the source text: its logic is the same whichever route it takes.",
+   "line": 23
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Decomposing a problem",
+   "id": "decompose",
+   "line": 36
+  },
+  {
+   "t": "p",
+   "text": "Beginners stall because they stare at the whole problem. Professionals do **top-down decomposition**: write the goal as one sentence, split it into 3 to 5 sub-goals, and split each until a step is something you could type in one line.",
+   "line": 38
+  },
+  {
+   "t": "p",
+   "text": "Take \"tell me whether my internet connection is working\". That is vague. Decompose it by the layers of a network, which [How Networks Work](#networks) explains later:",
+   "line": 40
+  },
+  {
+   "t": "ol",
+   "items": [
+    {
+     "text": "Is my interface up and does it have an IP address? (`ifconfig`)",
+     "children": []
+    },
+    {
+     "text": "Can I reach my router? (`ping` the gateway)",
+     "children": []
+    },
+    {
+     "text": "Can I reach something beyond it by IP? (`ping 1.1.1.1`)",
+     "children": []
+    },
+    {
+     "text": "Can I turn a name into an address? (`dig example.com`)",
+     "children": []
+    },
+    {
+     "text": "Can I fetch a web page? (`curl`)",
+     "children": []
+    }
+   ],
+   "line": 42
+  },
+  {
+   "t": "p",
+   "text": "Each step is now small, testable on its own and independent enough to run in a different order. That list is the design of `netcheck.zsh`, which you built in [Scripting](#scripting). Notice that the decomposition also tells you how to *diagnose*: the first failing step is where to look.",
+   "line": 48
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Pseudocode",
+   "id": "pseudocode",
+   "line": 50
+  },
+  {
+   "t": "p",
+   "text": "**Pseudocode** is the plan written in plain English with the shape of code: sequence, decisions, loops. It has no syntax rules, so there is no spelling to get wrong, and you can check the logic before you fight with a language.",
+   "line": 52
+  },
+  {
+   "t": "code",
+   "lang": "text",
+   "attrs": {},
+   "code": "set failures to 0\nfor each host in the list of hosts:\n    send one ping with a 2 second timeout\n    if the ping got a reply:\n        print \"OK\" and the host\n    else:\n        print \"FAIL\" and the host\n        add 1 to failures\nif failures is greater than 0:\n    exit with status 1",
+   "line": 54
+  },
+  {
+   "t": "p",
+   "text": "Every construct here exists in every language you will use: a **variable** (`failures`), a **loop** (`for each`), a **decision** (`if`/`else`), and an **action** that talks to the outside world (`ping`, `print`, `exit`).",
+   "line": 67
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Flowcharts in ASCII",
+   "id": "flowcharts-in-ascii",
+   "line": 69
+  },
+  {
+   "t": "p",
+   "text": "A flowchart shows the same logic as boxes and arrows, which helps when there are many branches. In the drawing below, a question between two diamonds (◇) is a decision, and the box `next host?` is the loop: it asks for the next host until there is none.",
+   "line": 71
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "            ┌───────────────┐\n            │ failures = 0  │\n            └───────┬───────┘\n                    ▼\n            ┌───────────────┐      no more hosts\n        ┌──▶│ next host?    ├──────────────────────┐\n        │   └───────┬───────┘                      ▼\n        │           ▼ yes                  ◇ failures > 0 ? ◇\n        │   ┌───────────────┐                 │ yes      │ no\n        │   │ ping host     │                 ▼          ▼\n        │   └───────┬───────┘          exit status 1   exit 0\n        │           ▼\n        │      ◇ reply? ◇\n        │     yes│     │no\n        │        ▼     ▼\n        │   print OK   print FAIL, failures += 1\n        │        │     │\n        └────────┴─────┘",
+   "line": 73
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "title": "Make the first version stupidly small",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Build the smallest thing that gives you one real answer, run it, then grow it. A script that pings one host and prints `up` or `down` is a working program. A script that does everything and has never run is a pile of guesses.",
+     "line": 1
+    }
+   ],
+   "line": 94
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Decomposition in a pipeline",
+   "id": "decomposition-in-a-pipeline",
+   "line": 97
+  },
+  {
+   "t": "p",
+   "text": "The same method works on the shell. The question \"which client made the most requests?\" decomposes into stages, and you check each before adding the next. This is the method from [Streams, Redirection & Pipes](#pipes) applied deliberately:",
+   "line": 99
+  },
+  {
+   "t": "code",
+   "lang": "term",
+   "attrs": {
+    "sim": true,
+    "filled": true
+   },
+   "code": "$ cd ~/lab\n$ cut -d' ' -f1 access.log | head -3\n45.33.32.156\n198.51.100.8\n172.16.5.9\n$ cut -d' ' -f1 access.log | sort | uniq -c | head -3\n   7 10.0.0.15\n  10 172.16.5.9\n  18 185.220.101.4\n$ cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -1\n  23 45.33.32.156",
+   "line": 101
+  },
+  {
+   "t": "p",
+   "text": "Stage by stage: extract the IP column, group identical IPs, count each group, rank the counts, keep one. If the final answer looked wrong, you would know which stage to test, because you tested them in order.",
+   "line": 108
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "The building blocks every language shares",
+   "id": "blocks",
+   "line": 110
+  },
+  {
+   "t": "p",
+   "text": "Whatever the syntax, a program is made of the same six ideas. If you recognise them, a new language is just new spelling.",
+   "line": 112
+  },
+  {
+   "t": "table",
+   "head": [
+    "Idea",
+    "What it means",
+    "zsh",
+    "Python"
+   ],
+   "rows": [
+    [
+     "**Variable**",
+     "a named box holding a value",
+     "`host=example.com`",
+     "`host = \"example.com\"`"
+    ],
+    [
+     "**Type**",
+     "what a value is: number, text, true/false, list, map",
+     "everything is text (zsh converts when you do arithmetic)",
+     "`int`, `float`, `str`, `bool`, `list`, `dict`"
+    ],
+    [
+     "**Expression**",
+     "something that produces a value",
+     "`$(( 2 + 3 ))`",
+     "`2 + 3`"
+    ],
+    [
+     "**Decision**",
+     "run code only if a condition holds",
+     "`if [[ $n -gt 3 ]]; then ...; fi`",
+     "`if n > 3:`"
+    ],
+    [
+     "**Loop**",
+     "repeat code",
+     "`for h in a b c; do ...; done`",
+     "`for h in [\"a\", \"b\", \"c\"]:`"
+    ],
+    [
+     "**Function**",
+     "a named, reusable block that takes inputs and returns output",
+     "`greet() { echo \"hi $1\"; }`",
+     "`def greet(name): return \"hi \" + name`"
+    ]
+   ],
+   "title": "",
+   "line": 114
+  },
+  {
+   "t": "p",
+   "text": "You met all of these with Bit; the types of value are in [Variables and Values](#code-vars/kinds), and naming a step is in [Functions](#code-funcs). Good names make a program read almost like its pseudocode, as the next one does. It puts IP addresses into three groups. A **private** address is for use inside a home or an office, a **loopback** address means the machine itself, and a **public** address belongs to the internet. [Addressing & Subnetting](#addressing) explains the ranges.",
+   "line": 124
+  },
+  {
+   "t": "p",
+   "text": "Some of the spelling may be new. `ip.split(\".\")[:2]` cuts the address at its dots and keeps the first two of the four parts, and `int(x) for x in ...` turns each of those into a number. In the last line, `{addr:<13}` fills the address up with spaces to 13 characters, so that the second column lines up.",
+   "line": 124
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "def classify(ip):\n    first, second = (int(x) for x in ip.split(\".\")[:2])\n    if first == 10:\n        return \"private\"\n    if first == 172 and 16 <= second <= 31:\n        return \"private\"\n    if first == 192 and second == 168:\n        return \"private\"\n    if first == 127:\n        return \"loopback\"\n    return \"public\"\n\nfor addr in [\"10.0.0.5\", \"172.31.9.1\", \"172.32.0.1\", \"192.168.1.23\", \"127.0.0.1\", \"8.8.8.8\"]:\n    print(f\"{addr:<13} {classify(addr)}\")",
+   "line": 128,
+   "out": "10.0.0.5      private\n172.31.9.1    private\n172.32.0.1    public\n192.168.1.23  private\n127.0.0.1     loopback\n8.8.8.8       public"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Trace tables: be the computer",
+   "id": "trace-tables-be-the-computer",
+   "line": 155
+  },
+  {
+   "t": "p",
+   "text": "When code misbehaves, stop guessing and **execute it by hand**. A trace table has one row per step and one column per variable. Fill it in exactly as the computer would, and the bug usually appears as the row where your expectation and the table disagree.",
+   "line": 157
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "total = 0\nfor n in [3, 5, 2]:\n    total = total + n\n    print(f\"n={n} total={total}\")\nprint(\"final\", total)",
+   "line": 159,
+   "out": "n=3 total=3\nn=5 total=8\nn=2 total=10\nfinal 10"
+  },
+  {
+   "t": "p",
+   "text": "The table for that program is:",
+   "line": 173
+  },
+  {
+   "t": "table",
+   "head": [
+    "Step",
+    "n",
+    "total after"
+   ],
+   "rows": [
+    [
+     "start",
+     "-",
+     "0"
+    ],
+    [
+     "iteration 1",
+     "3",
+     "3"
+    ],
+    [
+     "iteration 2",
+     "5",
+     "8"
+    ],
+    [
+     "iteration 3",
+     "2",
+     "10"
+    ]
+   ],
+   "title": "",
+   "line": 175
+  },
+  {
+   "t": "p",
+   "text": "Doing this on paper is slow even for ten lines, and that is the point: it forces you to read what the code *says* rather than what you meant.",
+   "line": 183
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Algorithms: what they do and what they cost",
+   "id": "algorithms",
+   "line": 185
+  },
+  {
+   "t": "p",
+   "text": "An **algorithm** is a precise procedure for solving a class of problem. You already use them: `sort` implements one, `grep` another. Two questions help you to judge any algorithm: what does it do, and how does its cost grow with the size of the input?",
+   "line": 187
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Searching: linear versus binary",
+   "id": "searching-linear-versus-binary",
+   "line": 189
+  },
+  {
+   "t": "p",
+   "text": "**Linear search** checks items one by one from the start until it finds the target. If the list has `n` items, you may need up to `n` checks.",
+   "line": 191
+  },
+  {
+   "t": "p",
+   "text": "**Binary search** requires a **sorted** list. Look at the middle item. If it is the target, done. If the target is smaller, discard the upper half; if larger, discard the lower half. Repeat on what is left. Each step halves the search space.",
+   "line": 193
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "  find 62 in   [ 3  9  14  22  31  47  55  62  70  81  90 ]\n   step 1:      ◂────────────── mid=47 ──────────────▸   62 > 47, keep right half\n   step 2:                       [ 55  62  70  81  90 ]   mid=70   62 < 70, keep left\n   step 3:                       [ 55  62 ]               mid=55   62 > 55, keep right\n   step 4:                          [ 62 ]                mid=62   found",
+   "line": 195
+  },
+  {
+   "t": "p",
+   "text": "You can count the work instead of taking that on trust. This program counts how many items each method looks at when the target is the last element:",
+   "line": 203
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "def linear(items, target):\n    steps = 0\n    for i, x in enumerate(items):\n        steps += 1\n        if x == target:\n            return i, steps\n    return -1, steps\n\ndef binary(items, target):\n    lo, hi, steps = 0, len(items) - 1, 0\n    while lo <= hi:\n        steps += 1\n        mid = (lo + hi) // 2\n        if items[mid] == target:\n            return mid, steps\n        if items[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1, steps\n\nprint(f\"{'n':>10} {'linear':>8} {'binary':>7}\")\nfor n in (10, 1000, 1_000_000):\n    items = list(range(n))\n    print(f\"{n:>10} {linear(items, n - 1)[1]:>8} {binary(items, n - 1)[1]:>7}\")",
+   "line": 205,
+   "out": "         n   linear  binary\n        10       10       4\n      1000     1000      10\n   1000000  1000000      20"
+  },
+  {
+   "t": "p",
+   "text": "A million items cost the linear search a million looks and the binary search about twenty. That gap is why databases keep indexes sorted, and why you sort before you search. Git, the subject of the [next chapter](#github), halves too: among thousands of saved versions, `git bisect` finds the change that broke a program in a dozen steps.",
+   "line": 239
+  },
+  {
+   "t": "widget",
+   "name": "algoracer",
+   "args": {},
+   "line": 239
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Isolating a fault: halving finds bugs too",
+   "id": "halving-finds-bugs-too",
+   "line": 239
+  },
+  {
+   "t": "p",
+   "text": "A bug can be searched for in the same way. To **isolate** it, look at the data in the middle of a pipeline: cut the pipeline at a `|`, or put `tee debug.txt` between two stages. In a script, comment out one half. Then go on with the half that holds the fault. The whole method is [the debugging loop](#code-debug/loop) you used with Bit.",
+   "line": 239
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Sorting",
+   "id": "sorting",
+   "line": 241
+  },
+  {
+   "t": "p",
+   "text": "Sorting puts items in order, which makes searching, deduplicating (`uniq`) and merging (`comm`, `join`) possible. The simplest algorithm, **selection sort**, repeatedly finds the smallest remaining item and swaps it to the front.",
+   "line": 243
+  },
+  {
+   "t": "p",
+   "text": "In the program below, `min(..., key=lambda j: data[j])` finds the position `j` whose value `data[j]` is the smallest. `lambda` writes a small function on the spot, without a name. The line after it swaps two values in one step:",
+   "line": 243
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "data = [5, 2, 9, 1]\nfor i in range(len(data) - 1):\n    smallest = min(range(i, len(data)), key=lambda j: data[j])\n    data[i], data[smallest] = data[smallest], data[i]\n    print(f\"pass {i + 1}: {data}\")",
+   "line": 245,
+   "out": "pass 1: [1, 2, 9, 5]\npass 2: [1, 2, 9, 5]\npass 3: [1, 2, 5, 9]"
+  },
+  {
+   "t": "p",
+   "text": "It does about `n * n / 2` comparisons, which is fine for 4 items and painful for a million. Real systems use algorithms like merge sort and Timsort (what Python's `sorted()` uses) that need about `n * log n` steps.",
+   "line": 258
+  },
+  {
+   "t": "p",
+   "text": "You will almost never write a sort yourself. What you decide is the **key**, the part of each item to sort by, and it helps to know what happens to items with equal keys. `sorted()` is **stable**: equal items keep their original order. The shell's `sort` is not stable by default (it breaks ties by comparing whole lines) until you add `-s`, which is what makes `sort -k2 | sort -s -k1,1` style tricks work: the second `sort` orders the lines by the first field, and lines with the same first field keep the order the first `sort` gave them. Write `-k1,1`, from field 1 to field 1, because `-k1` alone means from field 1 to the end of the line.",
+   "line": 258
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Complexity: how cost grows",
+   "id": "complexity-how-cost-grows",
+   "line": 260
+  },
+  {
+   "t": "p",
+   "text": "**Big-O notation** describes how an algorithm's work grows as `n` grows, ignoring constant factors: a method that always takes twice as many steps as another is still in the same class. Big-O lets you predict whether something will still be fast when the input is 1000 times larger.",
+   "line": 262
+  },
+  {
+   "t": "table",
+   "head": [
+    "Class",
+    "Name",
+    "Example",
+    "If n grows 10x, work grows"
+   ],
+   "rows": [
+    [
+     "O(1)",
+     "constant",
+     "look up a key in a dictionary, read `array[i]`",
+     "the same"
+    ],
+    [
+     "O(log n)",
+     "logarithmic",
+     "binary search",
+     "by a constant amount"
+    ],
+    [
+     "O(n)",
+     "linear",
+     "scan every line of a log",
+     "10x"
+    ],
+    [
+     "O(n log n)",
+     "linearithmic",
+     "a good sort",
+     "a little over 10x"
+    ],
+    [
+     "O(n²)",
+     "quadratic",
+     "compare every pair, nested loops over the same list",
+     "100x"
+    ]
+   ],
+   "title": "",
+   "line": 264
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "import math\nprint(f\"{'n':>9} {'log n':>6} {'n log n':>12} {'n^2':>16}\")\nfor n in (10, 100, 1000, 10_000, 1_000_000):\n    print(f\"{n:>9} {math.log2(n):>6.1f} {n * math.log2(n):>12.0f} {n * n:>16}\")",
+   "line": 273,
+   "out": "        n  log n      n log n              n^2\n       10    3.3           33              100\n      100    6.6          664            10000\n     1000   10.0         9966          1000000\n    10000   13.3       132877        100000000\n  1000000   19.9     19931569    1000000000000"
+  },
+  {
+   "t": "p",
+   "text": "At a million items, `n²` is a trillion operations, hours of work, while `n log n` is about twenty million, a fraction of a second. When a script is mysteriously slow on big input, look for a loop inside a loop over the same data.",
+   "line": 288
+  },
+  {
+   "t": "p",
+   "text": "Measure rather than guess, and optimise last: make the program correct, then measure it (`time` in the shell, `timeit` in Python), then fix the slowest part.",
+   "line": 290
+  },
+  {
+   "t": "p",
+   "text": "This block times a membership test, the question whether an item is in a container. It asks a list (O(n): a scan) and then a set (O(1): a hash lookup). A hash lookup calculates from the item itself where to look, so it does not have to scan. The numbers differ on every machine, so run it and read your own result:",
+   "line": 290
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {
+    "noout": "1"
+   },
+   "code": "import timeit\nn = 100_000\nas_list = list(range(n))\nas_set = set(as_list)\ntarget = n - 1\n# time for one lookup; the set is asked 200,000 times, because one answer is too quick for the clock\nt_list = timeit.timeit(lambda: target in as_list, number=200) / 200\nt_set = timeit.timeit(lambda: target in as_set, number=200_000) / 200_000\nprint(f\"list: {t_list * 1e6:,.1f} µs   set: {t_set * 1e6:.3f} µs   ratio: {t_list / t_set:,.0f}x\")",
+   "line": 292
+  },
+  {
+   "t": "p",
+   "text": "The ratio is typically above ten thousand. Choosing the right container, the next topic, often gains you more than clever code.",
+   "line": 303
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Data structures and where networking uses them",
+   "id": "structures",
+   "line": 305
+  },
+  {
+   "t": "p",
+   "text": "A **data structure** is a way of organising data so the operations you need are cheap. The choice usually matters more than the algorithm.",
+   "line": 307
+  },
+  {
+   "t": "table",
+   "head": [
+    "Structure",
+    "Idea",
+    "Fast at",
+    "Networking example"
+   ],
+   "rows": [
+    [
+     "**List / array**",
+     "ordered, indexed items",
+     "reading by position, appending",
+     "lines of a log, hops of a traceroute"
+    ],
+    [
+     "**Dictionary (hash map)**",
+     "key to value",
+     "lookup by key in O(1)",
+     "ARP table (IP to MAC), routing cache, requests per IP"
+    ],
+    [
+     "**Set**",
+     "unique items, no order",
+     "membership tests, removing duplicates",
+     "the set of blocked IPs, hosts seen so far"
+    ],
+    [
+     "**Stack**",
+     "last in, first out",
+     "undo, nested things",
+     "matching nested brackets, backtracking"
+    ],
+    [
+     "**Queue**",
+     "first in, first out",
+     "processing in arrival order",
+     "packets waiting at a router, a work queue of hosts to scan"
+    ],
+    [
+     "**Tree**",
+     "nodes with children, one root",
+     "hierarchy, prefix matching",
+     "DNS (root, TLD, domain), the filesystem, routing tries"
+    ],
+    [
+     "**Graph**",
+     "nodes joined by edges, cycles allowed",
+     "paths and connectivity",
+     "the internet: routers are nodes, links are edges"
+    ]
+   ],
+   "title": "",
+   "line": 309
+  },
+  {
+   "t": "p",
+   "text": "Some names in the last column belong to later chapters. An ARP table says which hardware address (MAC address) belongs to which IP address on your local network. A traceroute lists the routers between you and another machine, and each of them is one hop. A routing cache remembers the way to addresses that were used recently. A TLD, or top-level domain, is the last part of a name, such as `com`. A routing trie is a tree of address prefixes, in which a router looks for the longest one that matches.",
+   "line": 320
+  },
+  {
+   "t": "p",
+   "text": "The next program touches five of them: a dictionary as an ARP table, a set to remove duplicates, a queue to search a graph level by level, and a tree built from nested dictionaries. The search is called **breadth-first search**, and it finds the path with the fewest hops. `deque` comes from Python's own library and serves as the queue: `popleft()` takes out the item that has waited longest.",
+   "line": 320
+  },
+  {
+   "t": "code",
+   "lang": "run",
+   "attrs": {},
+   "code": "from collections import deque\n\narp = {\"192.168.1.1\": \"a4:2b:b0:5c:11:09\", \"192.168.1.50\": \"dc:a6:32:7e:41:b8\"}\nprint(arp[\"192.168.1.50\"])\n\nseen = set([\"10.0.0.5\", \"10.0.0.12\", \"10.0.0.5\", \"10.0.0.9\", \"10.0.0.12\"])\nprint(sorted(seen))\n\nlinks = {\n    \"laptop\": [\"router\"],\n    \"router\": [\"laptop\", \"isp\", \"nas\"],\n    \"isp\": [\"router\", \"core\"],\n    \"core\": [\"isp\", \"example\"],\n    \"nas\": [\"router\"],\n    \"example\": [\"core\"],\n}\n\ndef shortest_path(start, goal):\n    queue = deque([[start]])\n    visited = {start}\n    while queue:\n        path = queue.popleft()\n        if path[-1] == goal:\n            return path\n        for nxt in links[path[-1]]:\n            if nxt not in visited:\n                visited.add(nxt)\n                queue.append(path + [nxt])\n\nprint(\" -> \".join(shortest_path(\"laptop\", \"example\")))\n\ndns = {\"com\": {\"example\": {\"www\": \"93.184.216.34\"}}, \"org\": {\"wikipedia\": {}}}\nprint(dns[\"com\"][\"example\"][\"www\"])",
+   "line": 322,
+   "out": "dc:a6:32:7e:41:b8\n['10.0.0.12', '10.0.0.5', '10.0.0.9']\nlaptop -> router -> isp -> core -> example\n93.184.216.34"
+  },
+  {
+   "t": "p",
+   "text": "Routers solve the problem of the graph: they find a good path through a web of links. The tree is how DNS organises names, and why `www.example.com` is resolved right to left. You will use dictionaries and sets constantly in Python, covered properly in [Python data structures](#py-data).",
+   "line": 364
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Practice",
+   "id": "practice",
+   "line": 916
+  },
+  {
+   "t": "exercise",
+   "id": "thinking-ex-trace-the-loop",
+   "title": "Trace the loop",
+   "type": "think",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Trace this program by hand with a table of `a`, `b` and `r`. What does it print, and how many times does the loop body run?",
+     "line": 1
+    },
+    {
+     "t": "code",
+     "lang": "text",
+     "attrs": {},
+     "code": "a = 48\nb = 18\nwhile b != 0:\n    r = a mod b\n    a = b\n    b = r\nprint a",
+     "line": 3
+    }
+   ],
+   "hints": [
+    "`48 mod 18` is the remainder of 48 divided by 18, which is 12.",
+    "Row by row: start (48, 18); after one pass (18, 12); keep going until `b` is 0."
+   ],
+   "solution": "pass 1: r = 12, a = 18, b = 12\npass 2: r = 6,  a = 12, b = 6\npass 3: r = 0,  a = 6,  b = 0\nprints 6; the body ran 3 times",
+   "why": [
+    {
+     "t": "p",
+     "text": "This is Euclid's algorithm for the greatest common divisor, and the same idea underlies reducing fractions. The table makes it trivial to see; guessing from the code would not.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 918
+  },
+  {
+   "t": "exercise",
+   "id": "thinking-ex-binary-search",
+   "title": "Binary search",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `find(items, target)` that returns the index of `target` in the sorted list `items`, or -1 if it is absent, using binary search. The check passes a list that counts how often you read from it and fails if you read more than 40 times in a list of a million.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Keep two variables, `lo` and `hi`, for the part of the list that might still contain the target.",
+    "Loop while `lo <= hi`. Compare the middle item and move `lo` up or `hi` down by one."
+   ],
+   "solution": "def find(items, target):\n    lo, hi = 0, len(items) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if items[mid] == target:\n            return mid\n        if items[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+   "why": [
+    {
+     "t": "p",
+     "text": "The `lo <= hi` condition and the `+ 1` / `- 1` adjustments are where off-by-one bugs live. Testing the first item, the last item, a missing item and an empty list catches most of them.",
+     "line": 1
+    }
+   ],
+   "starter": "def find(items, target):\n    ...",
+   "check": "class CountingList(list):\n    reads = 0\n    def __getitem__(self, i):\n        CountingList.reads += 1\n        return super().__getitem__(i)\n    def __iter__(self):\n        raise AssertionError(\"do not loop over the list; use binary search\")\ndata = CountingList(range(0, 2_000_000, 2))\nCountingList.reads = 0\nassert find(data, 1_000_000) == 500_000, \"find(data, 1000000) should return 500000\"\nassert CountingList.reads <= 40, f\"too many reads ({CountingList.reads}); halve the range each step\"\nassert find(data, 3) == -1, \"3 is not in the list (only even numbers), expected -1\"\nassert find([], 5) == -1, \"empty list returns -1\"\nassert find([5], 5) == 0, \"single item\"\nassert find([1, 3, 5, 7], 7) == 3, \"last item\"\nassert find([1, 3, 5, 7], 1) == 0, \"first item\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 972
+  },
+  {
+   "t": "exercise",
+   "id": "thinking-ex-plan-before-you-code",
+   "title": "Plan before you code",
+   "type": "think",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write pseudocode (plain English, indented) for a script that watches your router: ping it once every 10 seconds, and print a message with the time when the router stops answering and another when it comes back. Then list the sub-steps you would test first.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "You need one piece of remembered state: was the router up at the last check?"
+   ],
+   "solution": "set was_up to true\nrepeat forever:\n    ping the router once with a 2 second timeout\n    if the ping got a reply:\n        if was_up is false: print the time and \"router is back\"\n        set was_up to true\n    else:\n        if was_up is true: print the time and \"router is down\"\n        set was_up to false\n    wait 10 seconds\ntest first: a single ping command, then its exit status, then the if/else on one host, then the loop",
+   "why": [
+    {
+     "t": "p",
+     "text": "The variable `was_up` makes the difference between printing on every failure and printing only on **changes**. State between iterations is what turns a loop into a monitor. In [Reachability and path](#net-reach) you build `latency-log`, a loop without that memory: it writes one line for every probe.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1015
+  },
+  {
+   "t": "exercise",
+   "id": "thinking-ex-fix-the-broken-pipeline",
+   "title": "Fix the broken pipeline",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "In `~/lab`, this pipeline is meant to show the three most common HTTP status codes in `access.log`. It prints a long list with many repeated counts instead. Reproduce it, work out which stage is wrong, and fix it.",
+     "line": 1
+    },
+    {
+     "t": "code",
+     "lang": "sh",
+     "attrs": {},
+     "code": "awk '{print $9}' access.log | uniq -c | sort -rn | head -3",
+     "line": 3
+    }
+   ],
+   "hints": [
+    "Cut the pipeline after `uniq -c` and look at the output. Are identical codes next to each other?",
+    "`uniq` only merges **adjacent** duplicate lines."
+   ],
+   "solution": "awk '{print $9}' access.log | sort | uniq -c | sort -rn | head -3",
+   "why": [
+    {
+     "t": "p",
+     "text": "Without `sort` the same status code appears in many separate runs, and `uniq -c` counts each run separately. You found it by isolating: run the first two stages alone and look.",
+     "line": 1
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 1037
+  },
+  {
+   "t": "checkpoint",
+   "id": "thinking-ch-thinking-checkpoint",
+   "title": "Thinking checkpoint",
+   "questions": [
+    {
+     "q": "Why must a list be sorted before binary search?",
+     "options": [
+      {
+       "text": "Binary search reads items from the end",
+       "ok": false
+      },
+      {
+       "text": "Sorted lists use less memory",
+       "ok": false
+      },
+      {
+       "text": "Each comparison with the middle item discards half the list only if order tells you which half",
+       "ok": true
+      },
+      {
+       "text": "Binary search only works on numbers",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "If the list is in random order, \"the target is smaller than the middle item\" tells you nothing about which side to keep.",
+     "line": 1080
+    },
+    {
+     "q": "A loop inside another loop, both over the same n-item list, has which complexity?",
+     "options": [
+      {
+       "text": "O(n)",
+       "ok": false
+      },
+      {
+       "text": "O(log n)",
+       "ok": false
+      },
+      {
+       "text": "O(n²)",
+       "ok": true
+      },
+      {
+       "text": "O(1)",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "For each of the n outer items the inner loop does n steps, so about n times n operations.",
+     "line": 1086
+    },
+    {
+     "q": "Which structure is the best fit for \"have I seen this IP before?\" over a million log lines?",
+     "options": [
+      {
+       "text": "A list, scanning from the start each time",
+       "ok": false
+      },
+      {
+       "text": "A set",
+       "ok": true
+      },
+      {
+       "text": "A queue",
+       "ok": false
+      },
+      {
+       "text": "A stack",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "A set answers membership tests in roughly constant time. A list needs a scan of up to a million items for every line.",
+     "line": 1092
+    }
+   ],
+   "line": 1078
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next",
+   "line": 1214
+  },
+  {
+   "t": "p",
+   "text": "You can now turn a vague sentence into a plan, and judge a method by how its cost grows. What is missing is a way to try an idea without losing the version that works. Next: [Git and GitHub](#github) keeps every version you save, so that you can compare them and go back. Its second half shows a change to other people before it joins the rest. After it, [Getting Started with Python](#py-start) begins eight chapters that go much deeper into the language you used with Bit.",
+   "line": 1215
+  }
+ ],
+ "terms": [
+  {
+   "term": "algorithm",
+   "def": "A precise, step-by-step procedure for solving a kind of problem",
+   "line": 1200
+  },
+  {
+   "term": "pseudocode",
+   "def": "A plan written in plain English with the shape of code: sequence, decisions and loops",
+   "line": 1201
+  },
+  {
+   "term": "Big-O",
+   "def": "A notation describing how an algorithm's cost grows with input size, such as O(n) or O(log n)",
+   "line": 1202
+  },
+  {
+   "term": "binary search",
+   "def": "Finding an item in a sorted list by repeatedly halving the range to examine",
+   "line": 1203
+  },
+  {
+   "term": "data structure",
+   "def": "A way of organising data so particular operations (lookup, ordering, traversal) are cheap",
+   "line": 1204
+  },
+  {
+   "term": "hash map",
+   "def": "A dictionary: a structure mapping keys to values with near-constant-time lookup",
+   "line": 1205
+  }
+ ]
+}

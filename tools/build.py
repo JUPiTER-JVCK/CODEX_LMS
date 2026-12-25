@@ -13,7 +13,8 @@ Inputs (all under the project root):
   src/ws-*.js       widgets for the chapters (one <script> each, in name order)
   src/packs/*.gz    large parts that only some chapters need, embedded compressed and unpacked by src/ws-0-packs.js
   data/posters/     corkami posters as AVIF, one inert element each (tools/posters.py)
-  data/book.json    existing chapters, vars, fixtures, missions
+  data/base/*.json  the older chapters, one file each, named after the chapter
+  data/book.json    vars, fixtures, missions
   data/parts.json   canonical part order and titles
   data/new/*.json   new chapters (built by chapters/*.py); each has an "after" key naming
                     the chapter it follows
@@ -91,6 +92,7 @@ def toc(book, parts):
         out.append({
             'id': c['id'], 'num': i, 'title': c['title'], 'sub': c.get('sub', ''), 'part': c.get('part', 'found'),
             **({'section': c['section']} if c.get('section') else {}),
+            **({'also': c['also']} if c.get('also') else {}),
             'time': c.get('time') or 0, 'level': c.get('level', ''),
             'sections': [{'id': b['id'], 'text': b['text'], 'level': b['level']}
                          for b in c['blocks'] if b['t'] == 'h' and b.get('level') == 2],
@@ -99,7 +101,7 @@ def toc(book, parts):
                       for b in c['blocks'] if b['t'] == 'cmd'],
             'items': item_ids(c),
         })
-    return {'version': 1, 'parts': [{'id': p, 'title': t} for p, t in parts], 'chapters': out, 'special': SPECIAL}
+    return {'version': 1, 'parts': [{'id': p, 'title': t} for p, t in parts], 'chapters': out, 'special': SPECIAL, 'redirects': json.loads(rd('data/redirects.json'))}
 
 
 def slug(s):
@@ -159,6 +161,17 @@ def place(chapters, parts):
         at = order.index(idents[0])
         if order[at:at + len(idents)] != idents:
             raise SystemExit(f'placements.json: {title!r} is not {idents} in the book, but {order[at:at + len(idents)]}')
+    # chapters that are listed in a second part as well: they stay where they are, and the readers show a second entry
+    names, seen = dict(parts), set()
+    for part, groups in plan.get('also', {}).items():
+        for group, idents in groups.items():
+            for ident in idents:
+                wrong = ('unknown part' if part not in names else 'unknown chapter' if ident not in by_id else 'its own part' if by_id[ident]['part'] == part
+                         else 'listed twice' if ident in seen else '')
+                if wrong:
+                    raise SystemExit(f'placements.json: also {part}/{group}/{ident}: {wrong}')
+                seen.add(ident)
+                by_id[ident]['also'] = {'part': part, 'group': group}
     for ident, caption in plan['art'].items():
         # an opening picture follows the first paragraphs of a chapter; src/ws-9-art-a.js draws it
         blocks = by_id[ident]['blocks']
@@ -191,6 +204,19 @@ def place(chapters, parts):
     return chapters
 
 
+def checked_redirects(redirects, book):
+    """data/redirects.json: {old place: new place}, each "chapter" or "chapter/section". The readers look up the whole old address first,
+    then its chapter alone, and then keep the section."""
+    from restructure import routes      # here, because restructure.py imports this file
+    live = routes(book)
+    for old, new in redirects.items():
+        if old in live:
+            raise SystemExit(f'redirects.json: {old} is still live')
+        if new not in live:
+            raise SystemExit(f'redirects.json: {old} leads to {new}, which does not exist')
+    return redirects
+
+
 def packs():
     """Inert elements the page reads on demand: the browser neither runs nor decodes them until something asks."""
     def element(ident, path):
@@ -201,14 +227,29 @@ def packs():
     return big, posters
 
 
-def assemble():
-    """The whole book: data/book.json, the generated chapters and the placements."""
-    book = json.loads(rd('data/book.json'))
-    parts = json.loads(rd('data/parts.json'))
-    new = []
-    for p in sorted(glob.glob(os.path.join(ROOT, 'data/new/*.json'))):
+def load_base():
+    """The chapters of data/base/ in the order of their file names, with the vars, fixtures and missions of data/book.json."""
+    chapters = []
+    for p in glob.glob(os.path.join(ROOT, 'data/base/*.json')):
         with open(p, encoding='utf-8') as f:
-            new.append(json.load(f))
+            chapters.append(json.load(f))
+    return {'chapters': sorted(chapters, key=lambda c: c['file']), **json.loads(rd('data/book.json'))}
+
+
+def save_base(chapter):
+    with open(os.path.join(ROOT, 'data/base', chapter['id'] + '.json'), 'w', encoding='utf-8') as f:
+        f.write(json.dumps(chapter, ensure_ascii=False, indent=1) + '\n')
+
+
+def assemble(new=None):
+    """The whole book: the chapters of data/base/, the generated ones (of data/new/, unless given) and the placements."""
+    book = load_base()
+    parts = json.loads(rd('data/parts.json'))
+    if new is None:
+        new = []
+        for p in sorted(glob.glob(os.path.join(ROOT, 'data/new/*.json'))):
+            with open(p, encoding='utf-8') as f:
+                new.append(json.load(f))
     if not new:
         sys.exit('data/new/ is empty. Run python3 tools/chapters.py first: it writes the chapters from chapters/.')
     book['chapters'] = place(merge_chapters(book['chapters'], new, parts), parts)
@@ -220,6 +261,8 @@ def build():
     book = assemble()
     parts = json.loads(rd('data/parts.json'))
     new = [None] * book.pop('new')
+    book['openers'] = json.loads(rd('data/part_openers.json'))
+    book['redirects'] = checked_redirects(json.loads(rd('data/redirects.json')), book)
     css = font_css() + rd('src/style.css')
     for p in sorted(glob.glob(os.path.join(ROOT, 'src/*.add.css'))):
         with open(p, encoding='utf-8') as f:

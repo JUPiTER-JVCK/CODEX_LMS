@@ -1,8 +1,10 @@
 from lib import *
 
 blocks = [
-    P('''An **API** (application programming interface) is a promise: send a request shaped like *this* and you get a response shaped
-    like *that*. The weather on your phone, the status page of your router and the price feed of a trading app are all programs talking
+    P('''[Building Servers with Node](#node-servers) left you with a JSON server that answers `GET /api/devices` and `POST /api/devices`.
+    [How the Web Works](#web-intro) already called such a contract an **API** (application programming interface): send a request shaped
+    like *this* and you get a response shaped like *that*. This chapter turns the server you can now write into a service other programs
+    can rely on. The weather on your phone, the status page of your router and the price feed of a trading app are all programs talking
     to other programs through web APIs. In this chapter you will call APIs from curl, JavaScript and Python, read every part of a
     response, design endpoints that other people can use without asking you questions, authenticate safely, survive rate limits and
     flaky networks, and verify webhooks. All the JavaScript runs against `lab.local`, a practice REST API built into this page, so you
@@ -44,7 +46,7 @@ blocks = [
                            they call you when something happens; check the signature first
     '''),
     P('''This chapter concentrates on REST, because it is the most common and because the other styles reuse the same ideas: URLs,
-    methods, status codes, headers, authentication and JSON. The last row has a chapter of its own later on: a language model sends its answer word by
+    methods, status codes, headers, authentication and JSON. The last row of the table, WebSockets / SSE, has a chapter of its own later on: a language model sends its answer word by
     word as server-sent events, and in [AI APIs](#ai-apis) you put such a stream back together.'''),
 
     H2('Resources, methods and status codes', 'rest'),
@@ -86,19 +88,9 @@ blocks = [
     pattern. (5) Send `GET /api/me` without and then with the token: which response header tells a client how to authenticate?'''),
 
     H2('Calling an API from code', 'fetch'),
-    P('''In JavaScript, `fetch` returns a `Response` as soon as the headers arrive. Two details trip everyone up: `fetch` only rejects
-    when the network fails, so a `404` or `500` still *resolves*, and the body is a stream you read once with `.json()` or `.text()`.
-    These boxes run against `lab.local`; relative URLs like `/api/devices` go to it.'''),
-    JSRUN('''
-    const res = await fetch('/api/devices?type=server');
-    console.log(res.status, res.ok, res.headers.get('content-type'));
-    console.log('total:', res.headers.get('x-total-count'));
-    const servers = await res.json();
-    for (const d of servers) console.log(`${d.id}  ${d.name.padEnd(14)} ${d.ip}`);
-
-    const missing = await fetch('/api/devices/99');
-    console.log(missing.status, missing.ok, await missing.json());
-    ''', browser=True),
+    P('''`fetch` resolves for every answer the browser lets you read, `404` and `500` included, so check `res.ok` yourself.
+    The boxes here run against `lab.local`, so relative URLs like `/api/devices` go to it.
+    [Asynchronous JavaScript](#js-async/fetch) shows a `404` that resolves beside a request that gets no answer at all.'''),
     P('Creating a resource means sending a body and saying what format it is in. The server answers `201` and a `Location` header:'),
     JSRUN('''
     const res = await fetch('/api/devices', {
@@ -168,7 +160,9 @@ blocks = [
                 return res.status, json.loads(raw) if raw else None
         except HTTPError as err:                # 4xx and 5xx land here
             return err.code, json.loads(err.read() or b"null")
-        except URLError as err:                 # DNS failure, refused, timeout
+        except TimeoutError as err:             # accepted the connection, then never answered
+            raise SystemExit(f"cannot reach {BASE}: {err}")
+        except URLError as err:                 # DNS failure, refused
             raise SystemExit(f"cannot reach {BASE}: {err.reason}")
 
 
@@ -235,18 +229,18 @@ blocks = [
        '''),
     CALLOUT('tip', 'Exploring an API before you code against it',
             'Writing a client is the second step. The first is finding out what the API really returns for this body, these headers and this token, and where its time goes. '
-            '[The HTTP Client Workbench](#httpclient) is a client for exactly that: headers you can switch on and off, a response you can search, the connection details beside it, and a `.http` collection you can keep in the repository next to the code that calls the API.'),
+            '[Web Studio: Requests](#httpclient), in Field Projects, is a client for exactly that: headers you can switch on and off, a response you can search, the connection details beside it, and a `.http` collection you can keep in the repository next to the code that calls the API.'),
 
-    H2('Authentication and authorization', 'auth'),
-    P('''**Authentication** answers "who are you?"; **authorization** answers "are you allowed to do this?". A `401` is a failed
-    authentication and a `403` a failed authorization. APIs use four main schemes:'''),
+    H2('Authentication and authorisation', 'auth'),
+    P('''**Authentication** answers "who are you?"; **authorisation** answers "are you allowed to do this?". A `401` is a failed
+    authentication and a `403` a failed authorisation. APIs use four main schemes:'''),
     TABLE(['Scheme', 'What travels with each request', 'Good for', 'Watch out'], [
         ['API key', '`X-API-Key: sk_live_…` or `Authorization: Bearer …`', 'server-to-server scripts and your own tools', 'long-lived: a leaked key works until someone revokes it'],
         ['Bearer token (often a JWT)', '`Authorization: Bearer eyJhbGci…`', 'logged-in users and short-lived access', 'anyone who holds the token is you until it expires'],
         ['OAuth 2.0', 'a token obtained after the user approves access on the provider\'s site', '"Sign in with…", letting an app act for a user', 'use the authorization-code flow with PKCE, never the old implicit flow'],
         ['mTLS', 'a client certificate during the TLS handshake', 'machine-to-machine inside companies', 'certificate management'],
     ]),
-    CALLOUT('tip', 'The cryptography behind these', '''Signed tokens and webhook signatures are HMACs, built by hand in [Hashing and MACs](#crypto-hashing/hmac-inside). The JWT bug where a token chooses its own algorithm is in [Digital Signatures](#crypto-signatures/pitfalls), and mutual TLS and client certificates are in [Digital Certificates and PKI](#crypto-pki/types).'''),
+    CALLOUT('tip', 'The cryptography behind these', '''An **HMAC** is a hash into which a shared secret is mixed, so only somebody who knows the secret can produce it. Webhook signatures and HS256 tokens are HMACs, built by hand in [Hashing and MACs](#crypto-hashing/hmac-inside); many signed tokens, including JWTs with RS256, ES256 or EdDSA, use a key pair. The JWT bug where a token chooses its own algorithm is in [Digital Signatures](#crypto-signatures/pitfalls), and mutual TLS and client certificates are in [Digital Certificates and PKI](#crypto-pki/types).'''),
     P('''A **JWT** (JSON Web Token, RFC 7519) is three base64url pieces joined by dots: a header, a JSON payload of **claims** and a
     signature. The payload is only *encoded*, not encrypted: anyone can read it. The signature is what stops anyone from *changing* it,
     and only a server that verifies it may trust the claims.'''),
@@ -268,8 +262,10 @@ blocks = [
     console.log('signature bytes:', b64urlDecode(signature).length, '(meaningless until a server verifies them)');
     '''),
     P('''Anyone could have written that token: decoding it proves nothing. [Hashing and MACs](#crypto-hashing) builds such a signature by hand with a shared key,
-    and in [Digital Identity](#sec-identity) you write the check a server has to make.'''),
+    and in [Authorisation and Sessions](#sec-access/oauth) you write the check a server has to make.'''),
     WIDGET('jwt'),
+    P('''A **hash** here is a one-way fingerprint: SHA-256 turns the verifier into a short string that can be compared later, and that
+    string cannot be turned back into the verifier. PKCE rests on that. The drawing sends only the hash.'''),
     ASCII('''
       ⟪w:OAuth 2.0 authorization code flow with PKCE⟫ ("Sign in with GitHub")
 
@@ -289,7 +285,7 @@ blocks = [
     the Keychain is a good store for scripts: `security add-generic-password -a "$USER" -s lab-api -w` asks for the secret, and
     `TOKEN=$(security find-generic-password -a "$USER" -s lab-api -w)` reads it back without it ever appearing in your shell history.'''),
 
-    H2('Pagination, filtering and idempotency', 'paging'),
+    H2('Pagination and idempotency keys', 'paging'),
     P('''A list endpoint cannot return a million rows, so APIs **paginate**. *Offset* pagination (`?limit=50&offset=100`) is simple but
     skips or repeats items when data changes between pages. *Cursor* pagination returns an opaque `next` token that says "continue after
     this item", which stays correct while data changes. Either way the client loops until there is no next page:'''),
@@ -321,8 +317,7 @@ blocks = [
     print(names)
     print("first cursor:", list_devices()["next"])
     '''),
-    P('''**Idempotent** means doing it twice has the same effect as doing it once. `GET`, `PUT` and `DELETE` are idempotent by design,
-    so a client may safely retry them after a timeout. `POST` is not: if a payment request times out, you cannot know whether it was
+    P('''Which methods are [idempotent](#http/methods) is decided in HTTP and TLS: doing the request twice has the same effect as doing it once, so a client may safely retry `GET`, `PUT` and `DELETE` after a timeout. `POST` is not: if a payment request times out, you cannot know whether it was
     charged. APIs solve this with an **idempotency key**: the client sends a unique `Idempotency-Key: 7c1e…` header, and the server
     stores the first response under that key and returns the same response for any repeat. Stripe and many payment APIs work this way.'''),
 
@@ -334,7 +329,8 @@ blocks = [
     WIDGET('ratelimit'),
     P('''Good clients retry only what is worth retrying (network errors, `429`, `502`, `503`, `504`), wait longer after each failure
     (**exponential backoff**), add randomness so a thousand clients do not retry in lockstep (**jitter**), honour `Retry-After`, and give
-    up after a few attempts. The practice server's `/api/flaky` fails every other call, which makes the pattern visible:'''),
+    up after a few attempts. [Reliability: Keep Small Problems Small](#reliability/bulkheads) adds the **circuit breaker**, a switch that stops calls to a failing service for a while. The practice server's `/api/flaky` fails
+    every other call, which shows retrying with backoff at work:'''),
     JSRUN('''
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const RETRY = new Set([429, 502, 503, 504]);
@@ -453,8 +449,11 @@ blocks = [
     H2('Webhooks: APIs that call you', 'webhooks'),
     P('''Polling ("anything new? anything new?") wastes requests and arrives late. With a **webhook**, you give a provider a URL and it
     `POST`s an event there the moment something happens. The problem is trust: anyone on the internet can POST to your URL. So providers
-    sign each delivery with a secret you share, usually an **HMAC** of the raw body in a header such as `X-Hub-Signature-256` (GitHub) or
-    `Stripe-Signature`. Your handler recomputes the HMAC and compares, in constant time, before believing a single field:'''),
+    sign each delivery with a secret you share. An **HMAC** is a hash into which that shared secret is mixed, so only somebody who knows
+    the secret can produce it. The signature is usually an HMAC of the raw body in a header such as `X-Hub-Signature-256` (GitHub) or
+    `Stripe-Signature`. Your handler recomputes the HMAC and compares, in constant time, before believing a single field. A
+    **constant-time** comparison takes the same time whether the first or the last character differs, so the time of the check does not
+    leak the correct signature:'''),
     RUN('''
     import hashlib, hmac, json
 
@@ -486,8 +485,10 @@ blocks = [
        def verify_webhook(secret, body, header):
            if not header or not header.startswith("sha256="):
                return False
+           if not header.isascii():
+               return False
            expected = "sha256=" + hmac.new(secret, body, hashlib.sha256).hexdigest()
-           return hmac.compare_digest(expected, header)
+           return hmac.compare_digest(expected.encode(), header.encode())
        ''',
        hints=['`hmac.new(key, msg, hashlib.sha256).hexdigest()`', 'Check the prefix first so a `None` header cannot crash the comparison.'],
        why='''`hmac.compare_digest` takes the same time whether the first or the last character differs, so an attacker cannot recover the
@@ -509,7 +510,10 @@ blocks = [
        assert verify_webhook(s, b, None) is False, "A missing header must return False"
        assert verify_webhook(s, b, good[7:]) is False, "A header without sha256= must fail"
        '''),
+]
 
+blocks += [
+    H2('Practice', 'practice'),
     CHECK('apis-ch-apis-checkpoint', 'APIs checkpoint',
           Q('`fetch(\'/api/devices/99\')` gets a 404. What does the promise do?', [('Rejects with a TypeError', False), ('Resolves with a Response whose ok is false', True), ('Resolves with null', False), ('Never settles', False)],
             '`fetch` rejects only for network failures. HTTP errors are successful round trips; check `res.ok` or `res.status` yourself.'),
@@ -528,15 +532,15 @@ blocks = [
             ['argparse', 'urllib', 'error handling', 'retries', 'Keychain'],
             P('''Build `devices`, a command-line tool for the `api_server.py` that [Server Basics](#servers) has you write, the way real CLI
             tools for cloud APIs are built: subcommands, readable tables, JSON output for scripts, sensible exit codes, retries and a token
-            that never touches your shell history. The tool talks to that server on port 8080, so if you are reading in order, write the
-            server first and come back to this project afterwards.'''),
+            that never touches your shell history. The tool talks to that server on port 8080. [Server Basics](#servers) comes after this
+            part, so write the server in that later chapter and come back to this project afterwards.'''),
             H3('1. Subcommands'),
             P('Use `argparse` subparsers so these work: `devices list`, `devices list --json`, `devices add NAME IP`, `devices health`. Reuse the `api()` function from `api_client.py`.'),
             H3('2. Output for people and for programs'),
             P('''`list` prints an aligned table; `list --json` prints raw JSON so the tool can be piped into `jq`. Errors go to stderr and the exit
             code is 0 for success, 1 for API errors (4xx and 5xx) and 2 for usage errors (argparse does this for you).'''),
             H3('3. Retries'),
-            P('Retry connection errors and 502, 503 and 504 up to three times with the `backoff()` function from this chapter. Print each retry to stderr.'),
+            P('Retry connection errors and 502, 503 and 504 only for requests that may be repeated, such as GET, PUT and DELETE, up to three times with the `backoff()` function from this chapter. Print each retry to stderr.'),
             H3('4. A token from the Keychain'),
             P('''Add an `Authorization: Bearer` header when a token exists. Read it with `subprocess.run(["security", "find-generic-password", "-a",
             os.environ["USER"], "-s", "lab-api", "-w"], capture_output=True, text=True)` and fall back to no token if the command fails. Add a
@@ -555,29 +559,25 @@ blocks = [
             '''),
             H3('5. Stretch goals'),
             UL('Add `devices watch` that polls every 10 seconds and prints only changes.', 'Make the base URL configurable with `--base` and an environment variable `DEVICES_API`.', 'Write tests that call your `api()` against the WSGI app pattern from Server Basics, with no network at all.')),
-]
-
-blocks += [
     H2("See it for real: a live API", "real"),
-    P("GitHub's public API needs no key for a few requests and shows most of what this chapter describes."),
+    P("GitHub's public API needs no key for a few requests and shows most of what this chapter describes. If GitHub is unreachable, the Express server from [Building Servers with Node](#node-servers) is the local fallback: `curl -sI http://127.0.0.1:3000/api/status` shows a status, headers and an `ETag`."),
     SH("curl -s https://api.github.com/zen; echo"),
     SH("curl -sI https://api.github.com/repos/python/cpython | grep -iE \"^(HTTP|content-type|x-ratelimit|etag)\""),
     SH("curl -s https://api.github.com/repos/python/cpython | python3 -m json.tool | head -30"),
     P("The first is a plain-text reply, the second shows the status, content type, rate-limit headers and an `ETag` for caching, and the third pretty-prints the JSON body. Ask again with `-H \"If-None-Match: ETAG\"` (use the value you saw) to get `304 Not Modified`."),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now read any API response by its status class, headers and body; call an API from curl, JavaScript and Python without ignoring failures; explain API keys, bearer tokens, JWTs and OAuth with PKCE and keep secrets out of code and history; page, retry and rate-limit safely; and design a predictable REST API with one error format and an OpenAPI description, and verify signed webhooks."),
-    P("Next: [Web Studio](#httpclient) shows every part of a request and its answer on one screen. After it come [TypeScript](#typescript), which can describe an API’s answers as types, and [React](#react), which draws them, and then [Server Basics](#servers) turns to the other side of the conversation: what makes a process a server, how to keep one running with launchd or systemd, how to read its logs and how nginx routes a request to it. For tokens as an alternative to cookies, see [Cookies, Tracking and Privacy](#cookies); the [LAN dashboard capstone](#web-capstone) later builds a REST API of the kind you designed here and puts a front end on it."),
+    P("An API promises answers of a certain shape, and nothing in JavaScript checks that you use them that way. Next: [TypeScript: Types, Narrowing & Contracts](#typescript) writes that shape down, and after it [React](#react) draws them. To see every part of a request and its answer on one screen, open [Web Studio: Requests](#httpclient) in Field Projects. For tokens as an alternative to cookies, see [Cookies, Tracking and Privacy](#cookies)."),
 ]
 
 terms = [
     ('API', 'application programming interface: the contract for how one program asks another for something'),
     ('REST', 'an API style that models resources at URLs and uses HTTP methods as verbs'),
-    ('endpoint', 'one URL plus method that an API exposes, such as GET /devices'),
-    ('idempotent', 'safe to repeat: doing it twice leaves the same state as doing it once'),
+    ('endpoint (API)', 'one URL plus method that an API exposes, such as GET /devices'),
     ('bearer token', 'a credential that grants access to whoever presents it in the Authorization header'),
     ('JWT', 'JSON Web Token: base64url header, claims and signature joined by dots'),
-    ('OAuth 2.0', 'a protocol for letting an app act on a user\'s behalf without seeing their password'),
+    ('OAuth 2.0', "a protocol that gives an app limited, revocable access to act on a user's behalf without seeing their password"),
     ('PKCE', 'Proof Key for Code Exchange: a per-login secret that stops stolen OAuth codes from being redeemed'),
     ('rate limit', 'a cap on requests per period, enforced with 429 Too Many Requests'),
     ('exponential backoff', 'waiting twice as long after each failed attempt, usually with random jitter'),
@@ -587,10 +587,18 @@ terms = [
 
 CHAPTER = chapter('apis', 'Web APIs',
                   'Call REST APIs from curl, JavaScript and Python, read every status and header, authenticate safely, page, retry and rate-limit, and verify webhooks',
-                  'servers', 120,
+                  'node-servers', 115,
                   ['Read any API response by its status class, headers and body, and choose the right status for your own endpoints',
                    'Call APIs from JavaScript and Python with error handling that refuses to ignore failures',
                    'Explain API keys, bearer tokens, JWTs and OAuth with PKCE, and keep secrets out of code and history',
                    'Page through large collections, retry only what is safe, and respect rate limits with backoff',
                    'Design a predictable REST API with one error format and an OpenAPI description, and verify signed webhooks'],
-                  blocks, terms, part='web', file='38-apis.gm')
+                  blocks, terms, part='web', file='38-apis.gm',
+                  needs=['js-deeper', 'http', 'node-servers'],
+                  summary=[
+                      'A REST API models resources at URLs and uses HTTP methods as verbs. The status code says what kind of answer the body is, and a client reads it before the body.',
+                      '`fetch` resolves for every HTTP answer the browser lets you read, so check `res.ok`. Python\'s `urllib` raises for 4xx and 5xx.',
+                      'A JWT payload is only encoded. PKCE sends a SHA-256 hash of a secret verifier, and that hash cannot be turned back into the verifier.',
+                      'Paginate large lists. Retry `GET`, `PUT` and `DELETE` after a timeout; give a `POST` an idempotency key if it must be retried.',
+                      'A webhook handler recomputes an HMAC of the raw body and compares it in constant time before believing a single field.',
+                  ])

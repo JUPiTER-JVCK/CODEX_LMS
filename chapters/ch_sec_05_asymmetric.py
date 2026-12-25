@@ -1,13 +1,13 @@
 from lib import *
 
-# Security part, section "Encryption", chapter 2 of 2. Asymmetric cryptography: RSA, Diffie-Hellman, elliptic curves, hybrid encryption, post-quantum.
+# Cryptography part, section "Algorithms". Asymmetric cryptography: RSA, Diffie-Hellman, elliptic curves, hybrid encryption.
 # The Diffie-Hellman explanation, its lab and its code moved here from the old single crypto chapter.
 
 blocks = [
-    P('''Symmetric encryption has one big problem: both sides need the same secret key, and you cannot send it over the network you are trying to protect. **Asymmetric** (or *public-key*) cryptography solves it with key **pairs**: a **private key** you never share and a **public key** you give to everyone. What one key does, only the other can undo. This chapter builds the three
-    big constructions from first principles, with code you can run: **RSA**, **Diffie-Hellman key exchange**, and **elliptic-curve** cryptography. It then shows how they combine with symmetric encryption (**hybrid** encryption, which is what every real protocol does) and what the arrival of quantum computers does to all of them. The next chapter covers the other thing key pairs do, digital signatures.'''),
+    P('''[Symmetric Encryption](#crypto-symmetric) left both sides needing the same secret key, and you cannot send it over the network you are trying to protect. **Asymmetric** (or *public-key*) cryptography solves it with key **pairs**: a **private key** you never share and a **public key** you give to everyone. What one key does, only the other can undo. This chapter builds the three
+    big constructions from first principles, with code you can run: **RSA**, **Diffie-Hellman key exchange**, and **elliptic-curve** cryptography. It then shows how they combine with symmetric encryption (**hybrid** encryption, which is what every real protocol does). The next chapter covers the other thing key pairs do, digital signatures.'''),
 
-    H2('The idea: two keys, one trapdoor', 'idea'),
+    H2('Public and private keys: two keys, one trapdoor', 'idea'),
     P('''Public-key cryptography rests on **one-way functions with a trapdoor**: operations that are easy in one direction and infeasible to reverse, unless you know a secret. Multiplying two large primes is easy; factoring the product is not (RSA). Raising a number to a power modulo a prime is easy; recovering the exponent is not (Diffie-Hellman). Adding a point to itself *k* times on an elliptic curve is easy; recovering *k* is not (ECC).
     The secret that makes the hard direction easy is the private key. Three operations come out of that:'''),
     TABLE(['Operation', 'Who uses which key', 'What it gives you', 'Example'], [
@@ -120,83 +120,7 @@ blocks = [
     forged = (c * pow(2, e, n)) % n
     print("receiver decrypts the tampered ciphertext to:", pow(forged, d, n), "(twice", m, ")")
     '''),
-    P('''Real systems **pad** the message with randomness and structure before the exponentiation, so equal messages encrypt differently and a tampered ciphertext no longer decrypts to something valid. The standard schemes are **OAEP** (for encryption) and **PSS** (for signatures), both of which hash and mask the message with a random seed. The older **PKCS#1 v1.5** padding is deterministic enough
-    to be attacked by a *padding oracle* (Bleichenbacher, 1998, and again as ROBOT in 2017). OAEP also limits the message: a 2048-bit key with SHA-256 can encrypt at most `256 − 2·32 − 2 = 190` bytes. That is the reason RSA never encrypts bulk data: it encrypts a short symmetric key, the hybrid pattern below.'''),
-    CALLOUT('danger', 'Randomness is part of the key', '''RSA fails badly when the primes are not random. If two devices ever generate keys with a common prime, anyone can compute `gcd(n₁, n₂)`, which is a prime factor of both, and both keys are broken without a single factoring operation. Researchers found exactly this on the internet in 2012, in routers and embedded devices that generated keys at first boot before they had collected entropy. You can do it yourself in the exercise below.'''),
-    EX('crypto-ex-toy-rsa', 'Build RSA', 'py',
-       '''Write `make_keys(p, q, e)` that returns `(n, d)`, and `rsa(m, key, n)` that computes `m` raised to `key` modulo `n` (the same operation encrypts, with `e`, and decrypts, with `d`). Check it with `p=61, q=53, e=17`, then with larger primes. Print the ciphertext of 65 and the decrypted result.''',
-       '''
-       def make_keys(p, q, e):
-           n = p * q
-           phi = (p - 1) * (q - 1)
-           d = pow(e, -1, phi)
-           return n, d
-
-       def rsa(m, key, n):
-           return pow(m, key, n)
-
-       n, d = make_keys(61, 53, 17)
-       c = rsa(65, 17, n)
-       print(c, rsa(c, d, n))
-       ''',
-       hints=['`pow(e, -1, phi)` is the modular inverse in Python 3.8 and later.', 'Encryption and decryption are the same function: `pow(m, exponent, n)`.'],
-       why='''That is the whole of textbook RSA. Everything a real library adds is *around* these three lines: choosing the primes safely, the padding, and constant-time arithmetic. When you read about an RSA flaw, ask which of those three it was in.''',
-       starter='''
-       def make_keys(p, q, e):
-           return 0, 0
-
-       def rsa(m, key, n):
-           return 0
-       ''',
-       check='''
-       n, d = make_keys(61, 53, 17)
-       assert (n, d) == (3233, 2753), "For p=61, q=53, e=17 the key is n=3233, d=2753. Got " + repr((n, d))
-       assert rsa(65, 17, n) == 2790, "65 encrypts to 2790"
-       assert rsa(2790, d, n) == 65, "and decrypts back"
-       n2, d2 = make_keys(1009, 1013, 65537)
-       assert rsa(rsa(123456, 65537, n2), d2, n2) == 123456, "Must work for other primes and for e=65537"
-       assert "2790" in out and "65" in out, "Print the ciphertext and the decrypted message"
-       '''),
-    EX('crypto-ex-shared-prime', 'Break two keys with one GCD', 'py',
-       '''Two servers generated RSA keys from a weak random-number generator, and their moduli `N1` and `N2` share a prime. You intercepted `C`, encrypted to the first server with `e = 65537`. Write `break_rsa(n1, n2, e, c)` that uses `math.gcd` to factor `n1`, computes the private exponent and returns the plaintext bytes. Print them.''',
-       '''
-       import math
-
-       N1 = 32764645244718654287636545541
-       N2 = 31436305194763553379558337859
-       E = 65537
-       C = 11531582862813410050354107462
-
-       def break_rsa(n1, n2, e, c):
-           p = math.gcd(n1, n2)                      # the shared prime
-           q = n1 // p
-           d = pow(e, -1, (p - 1) * (q - 1))
-           m = pow(c, d, n1)
-           return m.to_bytes((m.bit_length() + 7) // 8, "big")
-
-       print(break_rsa(N1, N2, E, C))
-       ''',
-       hints=['`math.gcd(n1, n2)` returns the prime the two moduli share; divide `n1` by it for the other prime.', 'Then do ordinary RSA key recovery: `φ = (p−1)(q−1)`, `d = pow(e, -1, φ)`, `m = pow(c, d, n1)`; convert with `m.to_bytes(length, "big")`.'],
-       why='''No factoring algorithm was needed: a GCD of two 95-bit numbers took microseconds. At internet scale the same idea (take the GCD of every pair of public keys you can collect) is what exposed tens of thousands of weak keys. The lesson is the one from [Cryptography Foundations](#crypto): the strength of a key is limited by how it was generated.''',
-       starter='''
-       import math
-
-       N1 = 32764645244718654287636545541
-       N2 = 31436305194763553379558337859
-       E = 65537
-       C = 11531582862813410050354107462
-
-       def break_rsa(n1, n2, e, c):
-           return b""
-       ''',
-       check='''
-       assert break_rsa(N1, N2, E, C) == b"vault: 4471", "The plaintext is 'vault: 4471'. Got " + repr(break_rsa(N1, N2, E, C))
-       assert "vault: 4471" in out, "Print the recovered plaintext"
-       import math
-       p, q, r = 1000003, 1000033, 1000037
-       m = int.from_bytes(b"hi", "big")
-       assert break_rsa(p * q, p * r, 65537, pow(m, 65537, p * q)) == b"hi", "Must work for any pair of moduli that share a prime"
-       '''),
+    P('''Real systems **pad** the message with randomness and structure before the exponentiation, so equal messages encrypt differently and a tampered ciphertext no longer decrypts to something valid. The standard schemes are **OAEP** (for encryption) and **PSS** (for signatures), both of which hash and mask the message with a random seed. PKCS#1 v1.5 encryption padding is random, but its format is rigid, so a server that reveals whether padding was valid can be used as a *padding oracle* (Bleichenbacher, 1998, and again as ROBOT in 2017). OAEP also limits the message: a 2048-bit key with SHA-256 can encrypt at most `256 − 2·32 − 2 = 190` bytes. That is the reason RSA never encrypts bulk data: it encrypts a short symmetric key, the hybrid pattern below.'''),
 
     H2('Diffie-Hellman: agreeing on a secret in public', 'dh'),
     P('''Diffie-Hellman lets two parties who have never met agree on a shared secret while an eavesdropper watches every message. Each side
@@ -272,7 +196,7 @@ blocks = [
         return result
 
     print("k*G for k = 1..19:", [mul(k, G) for k in range(1, 20)])
-    print("order of G:", next(k for k in range(1, 40) if mul(k, G) is None), " (19 points plus infinity)")
+    print("order of G:", next(k for k in range(1, 40) if mul(k, G) is None), " (18 points plus infinity)")
 
     alice, bob = 3, 7                                    # private keys
     A, B = mul(alice, G), mul(bob, G)                    # public keys, sent in the open
@@ -332,7 +256,7 @@ blocks = [
                                                                   recipient: ⟪g:PRIVATE key⟫ unwraps K, K decrypts the message
     '''),
     WIDGET('cryptoseq', name='hybrid'),
-    P('''The browser can do the key-agreement variant in a few lines: two parties each generate an ECDH key pair (P-256), exchange *only the public halves*, and each derives the same AES key. Alice encrypts a message for Bob; Bob decrypts it. Nothing secret was sent:'''),
+    P('''The browser can do the key-agreement variant in a few lines: two parties each generate an ECDH key pair (P-256), exchange *only the public halves*, and each derives the same AES key. This browser example asks `deriveKey` to turn the ECDH secret straight into an AES key; a real protocol runs that secret through HKDF first. Alice encrypts a message for Bob; Bob decrypts it. Nothing secret was sent:'''),
     JSRUN('''
     const enc = new TextEncoder(), dec = new TextDecoder();
     const ecdh = { name: 'ECDH', namedCurve: 'P-256' };
@@ -355,20 +279,10 @@ blocks = [
     ''', browser=True),
 
     H2('Quantum computers and post-quantum cryptography', 'pqc'),
-    P('''Everything in this chapter rests on two problems, factoring and discrete logarithms (in numbers or on a curve). In 1994 Peter Shor showed that a large, fault-tolerant **quantum computer** would solve both in polynomial time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography **at any key size**. No machine today can do it, but the data you encrypt now can be recorded now
-    and decrypted later ("harvest now, decrypt later"), so the transition has already started. The symmetric side is much safer: Grover's algorithm only halves the strength of a key, so AES-256 and SHA-384 or SHA-512 stay comfortable.'''),
-    P('''In August 2024 NIST published the first **post-quantum** standards, built on problems believed hard even for quantum computers:'''),
-    TABLE(['Standard', 'Algorithm', 'Replaces', 'Based on', 'Public key', 'Ciphertext or signature'], [
-        ['FIPS 203', '**ML-KEM** (Kyber)', 'ECDH, RSA key transport', 'module lattices', '1,184 bytes (ML-KEM-768)', '1,088 bytes'],
-        ['FIPS 204', '**ML-DSA** (Dilithium)', 'ECDSA, RSA signatures', 'module lattices', '1,952 bytes (ML-DSA-65)', '3,309 bytes'],
-        ['FIPS 205', '**SLH-DSA** (SPHINCS+)', 'a conservative backup for signatures', 'hash functions only', '32 bytes', '7,856 bytes (smallest variant) and up'],
-        ['for comparison', 'X25519 / Ed25519', '', 'elliptic curves', '32 bytes', '32 bytes / 64 bytes'],
-    ], 'Post-quantum standards and their sizes'),
-    P('''Look at the last two columns. Post-quantum keys and signatures are tens of times larger than elliptic-curve ones, which is a direct cost in TLS handshakes, certificates and DNSSEC. For key exchange, the internet is moving to **hybrid** key exchange: X25519 combined with ML-KEM, so a session is safe unless *both* are broken. Chrome, Edge and Firefox already offer `X25519MLKEM768` in TLS, and Apple's TLS stack, which Safari uses, has offered it since macOS 26 and iOS 26. NIST's transition
-    plan ([IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), final since October 2026) deprecates RSA and elliptic-curve public-key algorithms after 2030 and disallows them after 2035, so any system you build with a long life should be **crypto-agile**: able to swap algorithms without a redesign. A backup key-encapsulation method (HQC) was also selected in 2025.'''),
+    P('''Shor's algorithm on a large quantum computer would solve factoring and discrete logarithms, the two problems this chapter rests on, at any key size, and traffic recorded today could then be read. The **post-quantum** replacements rest on other problems, believed hard even for quantum computers, for example on finding points in a **lattice**, a regular grid in hundreds of dimensions: ML-KEM for agreeing on a key, which browsers already combine with X25519 in a **hybrid** key exchange, `X25519MLKEM768`, and ML-DSA for signatures. [Modern Cryptography](#crypto-modern) explains them.'''),
 
     H2('Generating and inspecting keys on your Mac', 'tools'),
-    P('''`openssl genpkey` makes keys of any type and `openssl pkey` prints them. Compare the sizes the chapter has been talking about. (The transcript uses OpenSSL 3 from Homebrew; macOS's own `openssl` is LibreSSL and has slightly different output.)'''),
+    P('''`openssl genpkey` makes keys of any type and `openssl pkey` prints them. Compare the sizes the chapter has been talking about. The transcript writes `ossl` for Homebrew's OpenSSL 3. Until [Digital Certificates and PKI](#crypto-pki) sets that alias, type `$(brew --prefix openssl@3)/bin/openssl` in its place. macOS's own `openssl` is LibreSSL and has slightly different output.'''),
     TERM('''
     $ ossl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out rsa.pem
     $ ossl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out ec.pem
@@ -395,6 +309,85 @@ blocks = [
                  'For SSH use `ssh-keygen -t ed25519`, which writes keys in OpenSSH\'s own format with a passphrase prompt.'],
         see=['openssl req', 'openssl x509', 'ssh-keygen'], tags=['keys', 'rsa', 'ecc']),
 
+]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('crypto-ex-toy-rsa', 'Build RSA', 'py',
+       '''Write `make_keys(p, q, e)` that returns `(n, d)`, and `rsa(m, key, n)` that computes `m` raised to `key` modulo `n` (the same operation encrypts, with `e`, and decrypts, with `d`). Check it with `p=61, q=53, e=17`, then with larger primes. Print the ciphertext of 65 and the decrypted result.''',
+       '''
+       def make_keys(p, q, e):
+           n = p * q
+           phi = (p - 1) * (q - 1)
+           d = pow(e, -1, phi)
+           return n, d
+
+       def rsa(m, key, n):
+           return pow(m, key, n)
+
+       n, d = make_keys(61, 53, 17)
+       c = rsa(65, 17, n)
+       print(c, rsa(c, d, n))
+       ''',
+       hints=['`pow(e, -1, phi)` is the modular inverse in Python 3.8 and later.', 'Encryption and decryption are the same function: `pow(m, exponent, n)`.'],
+       why='''That is the whole of textbook RSA. Everything a real library adds is *around* these three lines: choosing the primes safely, the padding, and constant-time arithmetic. When you read about an RSA flaw, ask which of those three it was in.''',
+       starter='''
+       def make_keys(p, q, e):
+           return 0, 0
+
+       def rsa(m, key, n):
+           return 0
+       ''',
+       check='''
+       n, d = make_keys(61, 53, 17)
+       assert (n, d) == (3233, 2753), "For p=61, q=53, e=17 the key is n=3233, d=2753. Got " + repr((n, d))
+       assert rsa(65, 17, n) == 2790, "65 encrypts to 2790"
+       assert rsa(2790, d, n) == 65, "and decrypts back"
+       n2, d2 = make_keys(1009, 1013, 65537)
+       assert rsa(rsa(123456, 65537, n2), d2, n2) == 123456, "Must work for other primes and for e=65537"
+       assert "2790" in out and "65" in out, "Print the ciphertext and the decrypted message"
+       '''),
+    CALLOUT('danger', 'Randomness is part of the key', '''RSA fails badly when the primes are not random. If two devices ever generate keys with a common prime, anyone can compute `gcd(n₁, n₂)`, which is a prime factor of both, and both keys are broken without a single factoring operation. Researchers found exactly this on the internet in 2012, in routers and embedded devices that generated keys at first boot before they had collected entropy. You can do it yourself in the exercise below.'''),
+    EX('crypto-ex-shared-prime', 'Break two keys with one GCD', 'py',
+       '''Two servers generated RSA keys from a weak random-number generator, and their moduli `N1` and `N2` share a prime. You intercepted `C`, encrypted to the first server with `e = 65537`. Write `break_rsa(n1, n2, e, c)` that uses `math.gcd` to factor `n1`, computes the private exponent and returns the plaintext bytes. Print them.''',
+       '''
+       import math
+
+       N1 = 32764645244718654287636545541
+       N2 = 31436305194763553379558337859
+       E = 65537
+       C = 11531582862813410050354107462
+
+       def break_rsa(n1, n2, e, c):
+           p = math.gcd(n1, n2)                      # the shared prime
+           q = n1 // p
+           d = pow(e, -1, (p - 1) * (q - 1))
+           m = pow(c, d, n1)
+           return m.to_bytes((m.bit_length() + 7) // 8, "big")
+
+       print(break_rsa(N1, N2, E, C))
+       ''',
+       hints=['`math.gcd(n1, n2)` returns the prime the two moduli share; divide `n1` by it for the other prime.', 'Then do ordinary RSA key recovery: `φ = (p−1)(q−1)`, `d = pow(e, -1, φ)`, `m = pow(c, d, n1)`; convert with `m.to_bytes(length, "big")`.'],
+       why='''No factoring algorithm was needed: a GCD of two 95-bit numbers took microseconds. At internet scale the same idea (take the GCD of every pair of public keys you can collect) is what exposed tens of thousands of weak keys. The lesson is the one from [Cryptography Foundations](#crypto): the strength of a key is limited by how it was generated.''',
+       starter='''
+       import math
+
+       N1 = 32764645244718654287636545541
+       N2 = 31436305194763553379558337859
+       E = 65537
+       C = 11531582862813410050354107462
+
+       def break_rsa(n1, n2, e, c):
+           return b""
+       ''',
+       check='''
+       assert break_rsa(N1, N2, E, C) == b"vault: 4471", "The plaintext is 'vault: 4471'. Got " + repr(break_rsa(N1, N2, E, C))
+       assert "vault: 4471" in out, "Print the recovered plaintext"
+       import math
+       p, q, r = 1000003, 1000033, 1000037
+       m = int.from_bytes(b"hi", "big")
+       assert break_rsa(p * q, p * r, 65537, pow(m, 65537, p * q)) == b"hi", "Must work for any pair of moduli that share a prime"
+       '''),
     EX('crypto-ex-ecdh-toy', 'Scalar multiplication and ECDH', 'py',
        '''The toy curve `y² = x³ + 2x + 2 (mod 17)` has base point `G = (5, 1)` of order 19. The function `add` is given. Write `mul(k, P)` using double-and-add, and `shared_secret(my_private, their_public)`. Print the shared secret when Alice (private key 3) and Bob (private key 7) exchange public keys.''',
        '''
@@ -456,7 +449,6 @@ blocks = [
        assert shared_secret(3, B) == shared_secret(7, A) == (6, 3), "Both sides must derive (6, 3)"
        assert "(6, 3)" in out, "Print the shared secret"
        '''),
-
     CHECK('crypto-ch-asymmetric-checkpoint', 'Asymmetric cryptography checkpoint',
           Q('Why do real systems use RSA or ECDH only to set up a key and then switch to AES?', [('AES is more secure', False), ('Asymmetric operations are hundreds of times slower and RSA can only encrypt a short message', True), ('RSA cannot be used over a network', False), ('AES keys are public', False)],
             'Hybrid encryption uses each tool for what it is good at: public-key for agreeing on or wrapping a key, symmetric for the data.'),
@@ -470,9 +462,6 @@ blocks = [
             'With ephemeral (EC)DH, each session key is derived from keys that are deleted afterwards, so a stolen certificate key reveals nothing about old traffic.'),
           Q('Which statement about quantum computers is correct?', [('They halve RSA key length requirements', False), ('Shor\'s algorithm would break RSA and elliptic curves at any size, while Grover only halves symmetric strength, so AES-256 stays safe', True), ('They break all hashes', False), ('They only affect Wi-Fi', False)],
             'Public-key schemes based on factoring and discrete logs need replacing (ML-KEM, ML-DSA). Symmetric keys and hashes just need a larger size.')),
-]
-
-blocks += [
     H2("See it for real: your own key pair", "real"),
     P("Make a throwaway key pair and look at it, then at the keys you already have."),
     H3("A throwaway key"),
@@ -489,8 +478,8 @@ blocks += [
     SH("ssh-add -l"),
     P("Only ever display `.pub` files."),
 
-    H2('Glossary and next steps'),
-    P("You can now explain public and private keys and the three jobs they do (encrypting, signing and agreeing on a key); generate and use a toy RSA key by hand and say why textbook RSA needs padding; run a Diffie-Hellman exchange and show how a man in the middle defeats it; do scalar multiplication on an elliptic curve and compare P-256, X25519, Ed25519 and secp256k1; and describe hybrid encryption and what quantum computers change."),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P("You can now explain public and private keys and the three jobs they do (encrypting, signing and agreeing on a key); generate and use a toy RSA key by hand and say why textbook RSA needs padding; run a Diffie-Hellman exchange and show how a man in the middle defeats it; do scalar multiplication on an elliptic curve and compare P-256, X25519, Ed25519 and secp256k1; and describe hybrid encryption."),
     P("Next: [Digital Signatures](#crypto-signatures) uses the same key pairs in the other direction: the private key signs and anyone with the public key can check it. Diffie-Hellman's weakness, not knowing whose key you are talking to, is the problem that signatures and then [certificates](#crypto-pki) address."),
 ]
 
@@ -501,22 +490,28 @@ terms = [
     ('modulus', 'the number n = p·q that is part of an RSA public key; its size in bits is the key size'),
     ('OAEP', 'optimal asymmetric encryption padding: the randomised padding that makes RSA encryption safe'),
     ('Diffie-Hellman', 'a key exchange in which two parties derive the same secret from public values, with no secret sent'),
-    ('man in the middle', 'an attacker who relays and alters a connection, running separate exchanges with each side'),
+    ('man in the middle (MITM)', 'an attacker who relays, reads and may alter a connection, running separate exchanges with each side, while both believe they are talking directly'),
     ('DHE / ECDHE', 'Diffie-Hellman (or its elliptic-curve form) with a fresh ephemeral key pair for each session'),
     ('forward secrecy', 'stealing a long-term key later does not expose sessions recorded earlier, because each session used an ephemeral key'),
     ('elliptic curve', 'a curve y² = x³ + ax + b over a finite field whose points form a group; the basis of ECDH, ECDSA and EdDSA'),
     ('ECDH', 'elliptic-curve Diffie-Hellman key agreement, for example X25519'),
     ('hybrid encryption', 'using a public-key method to agree on or wrap a symmetric key, which then encrypts the data'),
-    ('post-quantum cryptography', 'algorithms believed hard for quantum computers: ML-KEM, ML-DSA and SLH-DSA'),
-    ('harvest now, decrypt later', 'recording encrypted traffic today to decrypt it once quantum computers exist'),
 ]
 
 CHAPTER = chapter('crypto-asymmetric', 'Asymmetric Cryptography',
-                  'Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves, hybrid encryption and the post-quantum algorithms that replace them',
-                  'crypto-symmetric', 120,
+                  'Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves and hybrid encryption',
+                  'crypto-symmetric', 140,
                   ['Explain public and private keys, and the three things they are used for: encrypting, signing and agreeing on a key',
                    'Generate and use an RSA key by hand, and say why textbook RSA needs padding and why random primes matter',
                    'Run a Diffie-Hellman exchange, show how a man in the middle defeats it, and explain forward secrecy',
                    'Do scalar multiplication on an elliptic curve, and compare P-256, X25519, Ed25519 and secp256k1',
-                   'Describe hybrid encryption, and what Shor and Grover mean for key sizes and for the post-quantum standards'],
-                  blocks, terms, part='sec', file='41.05-asymmetric.gm')
+                   'Describe hybrid encryption, and say why quantum computers make replacements for RSA and elliptic curves necessary'],
+                  blocks, terms, part='sec', file='41.05-asymmetric.gm',
+                  needs=['crypto-symmetric', 'crypto', 'crypto-hashing'],
+                  summary=[
+                      'A key pair has a private key you never share and a public key you give to everyone. What one key does, only the other can undo.',
+                      'RSA rests on factoring. Textbook RSA needs padding, and primes that are not random let anyone factor two keys with one GCD.',
+                      'Diffie-Hellman lets two parties agree a secret in public. A man in the middle defeats it unless the keys are authenticated. An ephemeral pair gives forward secrecy.',
+                      'Elliptic curves give the same strength with shorter keys. Hybrid encryption uses the asymmetric step only to protect a symmetric key.',
+                      'A large quantum computer would break RSA, Diffie-Hellman and elliptic curves. Modern Cryptography explains the post-quantum replacements.',
+                  ])

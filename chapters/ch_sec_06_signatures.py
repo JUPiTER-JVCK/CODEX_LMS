@@ -1,10 +1,10 @@
 from lib import *
 
-# Security part, section "Trust and PKI", chapter 1 of 2. Digital signatures.
+# Cryptography part, section "Algorithms". Digital signatures.
 # The Ed25519 demo, the SSH signing transcript and the `ssh-keygen -Y` command card moved here from the old single crypto chapter.
 
 blocks = [
-    P('''A **digital signature** is the asymmetric answer to a MAC. Only the holder of a private key can produce it, and anyone with the matching public key can check it. It is how your Mac knows an app came from its developer, how a Git host marks a commit "verified", how package managers trust updates, how a firmware image is checked at boot, how a TLS server proves its identity, and how every
+    P('''[Asymmetric Cryptography](#crypto-asymmetric) used key pairs to agree on a secret and to wrap a key. A **digital signature** is the other job of those pairs, and the asymmetric answer to a MAC. Only the holder of a private key can produce it, and anyone with the matching public key can check it. It is how your Mac knows an app came from its developer, how a Git host marks a commit "verified", how package managers trust updates, how a firmware image is checked at boot, how a TLS server proves its identity, and how every
     transaction on a blockchain is authorised. This chapter explains what a signature does and does not prove, the algorithms behind it (RSA-PSS, ECDSA, EdDSA and the post-quantum ones), a famous way ECDSA fails (a repeated nonce hands over the private key), the real-world places you will meet signatures on a Mac, and the traps around using them (canonicalisation, algorithm confusion, and trusting the wrong key).'''),
 
     H2('What a signature proves', 'what'),
@@ -72,7 +72,7 @@ blocks = [
     Signature verification failed: incorrect signature
     Could not verify signature.
     '''),
-    P('''The `-n file` **namespace** is part of what gets signed, so a signature made for one purpose (say `git`) cannot be replayed as a
+    P('''`ssh-keygen -Y sign` writes the detached signature, and `ssh-keygen -Y verify` checks it. The `-n file` **namespace** is part of what gets signed, so a signature made for one purpose (say `git`) cannot be replayed as a
     signature for another. Protect a private key with a passphrase, and on a Mac let the Keychain remember it (`ssh-add --apple-use-keychain`).'''),
     CMD('ssh-keygen -Y', 'sec-crypto', 'mac', 'Sign files with an SSH key and verify those signatures, with no extra tools.',
         'ssh-keygen -Y sign -f KEY -n NAMESPACE FILE\nssh-keygen -Y verify -f ALLOWED_SIGNERS -I IDENTITY -n NAMESPACE -s FILE.sig < FILE',
@@ -94,6 +94,7 @@ blocks = [
         ['**ML-DSA** (FIPS 204)', 'lattices', '1,952 B (65)', '3,309 B', 'optional', 'post-quantum; the successor for general signing'],
         ['**SLH-DSA** (FIPS 205)', 'hash functions', '32 B', '7,856 B and up', 'optional', 'post-quantum; only needs a secure hash, conservative but large and slow'],
     ], 'Signature algorithms compared'),
+    P('''A **lattice** here is a regular grid of points in hundreds of dimensions. ML-DSA rests on problems about finding points in such a grid, believed hard even for a quantum computer. [Modern Cryptography](#crypto-modern) explains the post-quantum schemes.'''),
     P('''Signature sizes to scale. Elliptic-curve signatures are tiny; the post-quantum ones are tens of times larger, and every certificate chain and handshake carries several of them.'''),
     ASCII('''
       Ed25519                    ▍ 64 bytes
@@ -184,10 +185,82 @@ blocks = [
     print("recovered the PRIVATE KEY:", d_found == d)
     '''),
     P('''Two signatures with the same `k` have the same `r`, and from `s₁ = k⁻¹(z₁ + r·d)` and `s₂ = k⁻¹(z₂ + r·d)` the attacker solves for `k` (subtract), then for `d`. This is not a theory. In 2010 the hackers of fail0verflow showed that Sony had used a **constant** `k` for every PlayStation 3 firmware signature, and they computed Sony's private signing key; in 2013 a flaw in Android's `SecureRandom` made wallets repeat nonces and
-    Bitcoin was stolen; and even a *slightly biased* `k` (a few predictable bits across many signatures) leaks the key to lattice attacks. The defences:'''),
+    Bitcoin was stolen; and even a *slightly biased* `k` (a few predictable bits across many signatures) leaks the key to **lattice attacks**, which recover a secret from many approximate equations. The defences:'''),
     UL('**Deterministic nonces** (RFC 6979): derive `k` from the private key and the message with HMAC, so it is unique per message and needs no random-number generator at signing time. Most libraries now do this.',
        '**EdDSA (Ed25519)**, which is deterministic by design: the nonce is a hash of a secret prefix and the message.',
        '**A hardware module or a library you trust**, and never a hand-written signer with a clock-seeded `k`.'),
+
+    H2('Where signatures protect you on a Mac', 'real-world'),
+    TABLE(['What is signed', 'Signed by', 'Checked by', 'Try it'], [
+        ['**Apps and installers**', 'the developer\'s certificate (Apple Developer ID), plus Apple\'s **notarization** ticket', 'Gatekeeper, at first launch', '`codesign -dv --verbose=2 /Applications/Safari.app`, `spctl -a -vv /Applications/Safari.app`'],
+        ['**Installer packages**', 'a Developer ID Installer certificate', '`installer`, Gatekeeper', '`pkgutil --check-signature file.pkg`'],
+        ['**Git commits and tags**', 'your SSH or GPG key', 'GitHub ("Verified"), `git log --show-signature`', '`git config gpg.format ssh`, `git commit -S`'],
+        ['**Package indexes and updates**', 'the publisher or a transparency log (a public, append-only record of issued signatures or certificates)', 'Homebrew, apt, pip, Sigstore', '`brew install` checks hashes; `cosign verify`'],
+        ['**TLS handshakes**', 'the server\'s certificate key (CertificateVerify)', 'every browser and `curl`', '`openssl s_client -connect host:443`'],
+        ['**JWTs and API requests**', 'the identity provider\'s key (RS256, ES256, EdDSA)', 'the API server', 'the JWT lab in [the APIs chapter](#apis)'],
+        ['**Email**', 'DKIM (the domain\'s key), S/MIME or PGP (the sender\'s)', 'the receiving mail server or client', '[DNS Through an Attacker’s Eyes](#hack-dns)'],
+        ['**Firmware and boot**', 'the manufacturer\'s key', 'the boot ROM (Secure Boot, Apple\'s secure boot chain)', '`csrutil status`, `bputil`'],
+        ['**Blockchain transactions**', 'the sender\'s private key', 'every node', '[the blockchain chapter](#blockchain)'],
+    ], 'Signatures you rely on every day'),
+    TERM('''
+    $ codesign -dv --verbose=2 /Applications/Safari.app 2>&1 | grep -E "Identifier|Authority|TeamIdentifier|Timestamp"
+    Identifier=com.apple.Safari
+    Authority=Software Signing
+    Authority=Apple Code Signing Certification Authority
+    Authority=Apple Root CA
+    $ spctl -a -vv /Applications/Safari.app
+    /Applications/Safari.app: accepted
+    source=Apple System
+    $ git log -1 --show-signature
+    commit a41c9e2…
+    Good "git" signature for learner@mac with ED25519 key SHA256:D3GZuVzJm2EQTXV4Jl0NxcA6rISiWMZInk9GkZZ5EEA
+    '''),
+    P('''Look at the `Authority` lines: Safari's signature is checked against a **chain** (a signing certificate, an intermediate, and Apple's root), which is the subject of the next chapter. On this Mac, Safari’s signature prints `TeamIdentifier=not set` and no timestamp; a Developer ID app from another publisher is the example that shows the timestamp line. A signature made while the certificate was valid stays valid after the certificate expires when a trusted timestamping service (RFC 3161) vouches for *when* it was made. Without one, every signature would die with its key's certificate.'''),
+
+    H2('Pitfalls: signing the wrong thing, or trusting the wrong key', 'pitfalls'),
+    UL('**Sign exactly what you verify.** Signing a parsed or re-encoded form (JSON re-serialised, XML canonicalised in a different way) invites attacks where the verifier and the application see different content. XML signature wrapping and JSON key-order tricks have exploited this; sign the raw bytes, or a precisely specified canonical form.',
+       '**Order of signing and encrypting.** Signing, then encrypting, hides who signed; encrypting, then signing proves the signer saw the ciphertext only. Modern designs use an AEAD to bind the ciphertext and sign or authenticate the header too.',
+       '**Detached or embedded.** A detached signature (a `.sig` next to the file) is easy to strip and to forget to check; an embedded one travels with the data. Either way, the *verifier* must insist on it.',
+       '**Pin the algorithm.** Let the verifier decide which algorithm is acceptable. Do not let the message choose it, as the next example shows.',
+       '**Key trust.** A signature is only as good as your belief that the public key belongs to who you think. A key you copied from the same page as the file proves nothing; a key you verified out of band, or a certificate that chains to a root you trust, does.'),
+    P('''The best-known "let the message choose" bug is **algorithm confusion** in JSON Web Tokens. A server expects `RS256` (an RSA signature) and holds the public key. A careless library reads `alg` from the token's own header. The attacker sets `alg: HS256` and signs the token with HMAC using the *public key* as the HMAC secret, which they have, because it is public. The server, told to use HS256, uses the same public key as the secret and accepts the forged token:'''),
+    RUN('''
+    import base64, hashlib, hmac, json
+
+    b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+    unb64 = lambda s: base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
+    PUBLIC_KEY = b"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE...\\n-----END PUBLIC KEY-----\\n"   # public: everybody has it
+
+    def vulnerable_verify(token, key):
+        header, payload, sig = token.split(".")
+        alg = json.loads(unb64(header))["alg"]              # BUG: the attacker chooses the algorithm
+        if alg == "HS256":
+            good = b64(hmac.new(key, f"{header}.{payload}".encode(), hashlib.sha256).digest())
+            if hmac.compare_digest(good, sig):
+                return json.loads(unb64(payload))
+        raise ValueError("bad token")                        # (the RS256 branch is omitted here)
+
+    def safe_verify(token, key, allowed=("RS256",)):
+        alg = json.loads(unb64(token.split(".")[0]))["alg"]
+        if alg not in allowed:                               # the SERVER decides what is acceptable
+            raise ValueError("algorithm not allowed: " + alg)
+        raise NotImplementedError("RS256 signature check goes here")
+
+    h = b64(json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode())
+    p = b64(json.dumps({"sub": "mallory", "role": "admin"}, separators=(",", ":")).encode())
+    forged = f"{h}.{p}." + b64(hmac.new(PUBLIC_KEY, f"{h}.{p}".encode(), hashlib.sha256).digest())
+
+    print("vulnerable server accepts:", vulnerable_verify(forged, PUBLIC_KEY))
+    try:
+        safe_verify(forged, PUBLIC_KEY)
+    except ValueError as e:
+        print("pinned server rejects:    ", e)
+    '''),
+
+]
+
+blocks += [
+    H2('Practice', 'exercises'),
     EX('crypto-ex-nonce-reuse', 'Recover the key from a repeated nonce', 'py',
        '''A device signed two different messages with ECDSA and the **same nonce**. You have the group order `n`, the shared `r`, the two `s` values and the two message hashes `z`. Write `recover_private_key(n, r, s1, s2, z1, z2)` that returns the private key `d`. (You need only modular arithmetic: `pow(x, -1, n)` is the modular inverse.) Print it.''',
        '''
@@ -230,74 +303,6 @@ blocks = [
        sb = pow(k2, -1, N) * (zb + r2 * d2) % N
        assert recover_private_key(N, r2, sa, sb, za, zb) == d2, "Must follow the algebra, not special-case the sample"
        '''),
-
-    H2('Where signatures protect you on a Mac', 'real-world'),
-    TABLE(['What is signed', 'Signed by', 'Checked by', 'Try it'], [
-        ['**Apps and installers**', 'the developer\'s certificate (Apple Developer ID), plus Apple\'s **notarization** ticket', 'Gatekeeper, at first launch', '`codesign -dv --verbose=2 /Applications/Safari.app`, `spctl -a -vv /Applications/Safari.app`'],
-        ['**Installer packages**', 'a Developer ID Installer certificate', '`installer`, Gatekeeper', '`pkgutil --check-signature file.pkg`'],
-        ['**Git commits and tags**', 'your SSH or GPG key', 'GitHub ("Verified"), `git log --show-signature`', '`git config gpg.format ssh`, `git commit -S`'],
-        ['**Package indexes and updates**', 'the publisher or a transparency log', 'Homebrew, apt, pip, Sigstore', '`brew install` checks hashes; `cosign verify`'],
-        ['**TLS handshakes**', 'the server\'s certificate key (CertificateVerify)', 'every browser and `curl`', '`openssl s_client -connect host:443`'],
-        ['**JWTs and API requests**', 'the identity provider\'s key (RS256, ES256, EdDSA)', 'the API server', 'the JWT lab in [the APIs chapter](#apis)'],
-        ['**Email**', 'DKIM (the domain\'s key), S/MIME or PGP (the sender\'s)', 'the receiving mail server or client', '[DNS Through an Attacker’s Eyes](#hack-dns)'],
-        ['**Firmware and boot**', 'the manufacturer\'s key', 'the boot ROM (Secure Boot, Apple\'s secure boot chain)', '`csrutil status`, `bputil`'],
-        ['**Blockchain transactions**', 'the sender\'s private key', 'every node', '[the blockchain chapter](#blockchain)'],
-    ], 'Signatures you rely on every day'),
-    TERM('''
-    $ codesign -dv --verbose=2 /Applications/Safari.app 2>&1 | grep -E "Identifier|Authority|TeamIdentifier|Timestamp"
-    Identifier=com.apple.Safari
-    Authority=Software Signing
-    Authority=Apple Code Signing Certification Authority
-    Authority=Apple Root CA
-    $ spctl -a -vv /Applications/Safari.app
-    /Applications/Safari.app: accepted
-    source=Apple System
-    $ git log -1 --show-signature
-    commit a41c9e2…
-    Good "git" signature for learner@mac with ED25519 key SHA256:D3GZuVzJm2EQTXV4Jl0NxcA6rISiWMZInk9GkZZ5EEA
-    '''),
-    P('''Look at the `Authority` lines: Safari's signature is checked against a **chain** (a signing certificate, an intermediate, and Apple's root), which is the subject of the next chapter. And notice the **timestamp** that code-signing adds: a signature made while the certificate was valid stays valid after the certificate expires, because a trusted timestamping service (RFC 3161) vouches for *when* it was made. Without one, every signature would die with its key's certificate.'''),
-
-    H2('Pitfalls: signing the wrong thing, or trusting the wrong key', 'pitfalls'),
-    UL('**Sign exactly what you verify.** Signing a parsed or re-encoded form (JSON re-serialised, XML canonicalised in a different way) invites attacks where the verifier and the application see different content. XML signature wrapping and JSON key-order tricks have exploited this; sign the raw bytes, or a precisely specified canonical form.',
-       '**Order of signing and encrypting.** Signing, then encrypting, hides who signed; encrypting, then signing proves the signer saw the ciphertext only. Modern designs use an AEAD to bind the ciphertext and sign or authenticate the header too.',
-       '**Detached or embedded.** A detached signature (a `.sig` next to the file) is easy to strip and to forget to check; an embedded one travels with the data. Either way, the *verifier* must insist on it.',
-       '**Pin the algorithm.** Let the verifier decide which algorithm is acceptable. Do not let the message choose it, as the next example shows.',
-       '**Key trust.** A signature is only as good as your belief that the public key belongs to who you think. A key you copied from the same page as the file proves nothing; a key you verified out of band, or a certificate that chains to a root you trust, does.'),
-    P('''The best-known "let the message choose" bug is **algorithm confusion** in JSON Web Tokens. A server expects `RS256` (an RSA signature) and holds the public key. A careless library reads `alg` from the token's own header. The attacker sets `alg: HS256` and signs the token with HMAC using the *public key* as the HMAC secret, which they have, because it is public. The server, told to use HS256, uses the same public key as the secret and accepts the forged token:'''),
-    RUN('''
-    import base64, hashlib, hmac, json
-
-    b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b"=").decode()
-    unb64 = lambda s: base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
-    PUBLIC_KEY = b"-----BEGIN PUBLIC KEY-----\\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE...\\n-----END PUBLIC KEY-----\\n"   # public: everybody has it
-
-    def vulnerable_verify(token, key):
-        header, payload, sig = token.split(".")
-        alg = json.loads(unb64(header))["alg"]              # BUG: the attacker chooses the algorithm
-        if alg == "HS256":
-            good = b64(hmac.new(key, f"{header}.{payload}".encode(), hashlib.sha256).digest())
-            if hmac.compare_digest(good, sig):
-                return json.loads(unb64(payload))
-        raise ValueError("bad token")                        # (the RS256 branch is omitted here)
-
-    def safe_verify(token, key, allowed=("RS256",)):
-        alg = json.loads(unb64(token.split(".")[0]))["alg"]
-        if alg not in allowed:                               # the SERVER decides what is acceptable
-            raise ValueError("algorithm not allowed: " + alg)
-        raise NotImplementedError("RS256 signature check goes here")
-
-    h = b64(json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode())
-    p = b64(json.dumps({"sub": "mallory", "role": "admin"}, separators=(",", ":")).encode())
-    forged = f"{h}.{p}." + b64(hmac.new(PUBLIC_KEY, f"{h}.{p}".encode(), hashlib.sha256).digest())
-
-    print("vulnerable server accepts:", vulnerable_verify(forged, PUBLIC_KEY))
-    try:
-        safe_verify(forged, PUBLIC_KEY)
-    except ValueError as e:
-        print("pinned server rejects:    ", e)
-    '''),
-
     EX('crypto-ex-sign-and-verify', 'Sign and verify with ECDSA in the browser', 'js',
        '''Write `async function demo(message)` that generates an ECDSA P-256 key pair with Web Crypto (`{ name: 'ECDSA', namedCurve: 'P-256' }`), signs the UTF-8 bytes of `message` with SHA-256, and returns an object `{ ok, tampered, size }`: `ok` is whether the signature verifies for `message`, `tampered` is whether it verifies for `message + '!'`, and `size` is the signature length in bytes. Print the result of `demo('release 1.4.2')` and call it.''',
        '''
@@ -343,7 +348,6 @@ blocks = [
 (c) no. If the signature carries a trusted timestamp (RFC 3161), it proves the signature was made while the certificate was valid; an unexpired key plus a timestamp keeps it good. Without a timestamp, verifiers often reject it once the certificate has expired''',
        hints=['A signature moves the trust from "the file" to "the key". Ask where your belief about the key comes from.'],
        why='''Verification answers "was this signed by this key", never "is this key the right one". Keeping those two questions apart is the whole reason PKI (the next chapter) exists.'''),
-
     CHECK('crypto-ch-signatures-checkpoint', 'Digital signatures checkpoint',
           Q('What does a valid digital signature prove that a MAC does not?', [('That the message is secret', False), ('That only the private-key holder could have produced it, so a third party can verify it and the signer cannot easily deny it', True), ('That the message is fresh', False), ('That the hash is collision-resistant', False)],
             'A MAC is made and checked with one shared key, so either party could have made it. A signature adds non-repudiation: only one party holds the private key.'),
@@ -357,9 +361,6 @@ blocks = [
             'Never let the message choose the algorithm. The server should pin the allowed algorithm(s) for each key.'),
           Q('You verified a signature using a public key downloaded from the same web page as the file. What have you shown?', [('The file is genuine', False), ('Only that the file matches that key; an attacker who controls the page can replace both', True), ('The key is revoked', False), ('The signature is forged', False)],
             'Trust in a signature comes from trust in the key. That is established by out-of-band verification or by a certificate chain, not by the same channel.')),
-]
-
-blocks += [
     H2("See it for real: signatures on software and commits", "real"),
     P("A signature is checked every time you open an app. See the real ones."),
     H3("An app signature"),
@@ -373,7 +374,7 @@ blocks += [
     H3("A signed installer"),
     SH("pkgutil --check-signature ~/Downloads/some-installer.pkg"),
 
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say what a signature proves (integrity, authenticity, non-repudiation) and what it does not (confidentiality, freshness, whose key); compare RSA-PSS, ECDSA, Ed25519 and the post-quantum schemes; explain how a repeated ECDSA nonce reveals a private key; find the signatures that protect a Mac; and avoid algorithm confusion and signing the wrong thing."),
     P("Next: [Digital Certificates and PKI](#crypto-pki) takes on the question this chapter ends with, trusting the key: how a certificate binds a public key to a name, how a chain leads to a root you already trust, and what happens when that system fails. You build a small certificate authority of your own there."),
 ]
@@ -390,15 +391,23 @@ terms = [
     ('timestamping', 'a trusted third party signs the time at which something was signed, so the signature outlives the signing certificate (RFC 3161)'),
     ('notarization', 'Apple\'s scan-and-sign service that gives a developer-signed app a ticket Gatekeeper accepts'),
     ('algorithm confusion', 'a verification bug where the attacker\'s message chooses the algorithm, such as switching a JWT from RS256 to HS256'),
-    ('canonicalization', 'converting data to one exact byte form before signing, so verifier and signer see the same content'),
+    ('canonicalisation', 'converting data to one exact byte form before signing, so verifier and signer see the same content'),
 ]
 
 CHAPTER = chapter('crypto-signatures', 'Digital Signatures',
                   'What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key',
-                  'crypto-asymmetric', 100,
+                  'crypto-asymmetric', 80,
                   ['Explain what a digital signature proves (integrity, authenticity, non-repudiation) and what it does not (confidentiality, freshness, whose key)',
                    'Compare RSA-PSS, ECDSA, Ed25519 and the post-quantum signature schemes by key size, signature size and failure modes',
                    'Show how a repeated ECDSA nonce reveals the private key, and name the defences',
                    'Find the signatures that protect a Mac: code signing, notarization, Git commits, TLS and tokens',
-                   'Avoid algorithm confusion and signing the wrong thing, and say why trusting the key is a separate question']
-                  , blocks, terms, part='sec', file='41.06-signatures.gm')
+                   'Avoid algorithm confusion and signing the wrong thing, and say why trusting the key is a separate question'],
+                  blocks, terms, part='sec', file='41.06-signatures.gm',
+                  needs=['crypto-asymmetric', 'crypto-hashing', 'apis'],
+                  summary=[
+                      'A signature proves integrity, authenticity and non-repudiation. It does not prove confidentiality, freshness, or whose key it is.',
+                      'Sign the hash, not the long message. RSA-PSS, ECDSA and Ed25519 are the schemes in daily use; ML-DSA and SLH-DSA are the post-quantum ones.',
+                      'A repeated or biased ECDSA nonce leaks the private key. Deterministic nonces, Ed25519, or a library you trust are the defences.',
+                      'On a Mac, code signing, notarization, Git and TLS all check signatures. Algorithm confusion and signing a re-encoded form are the traps.',
+                      'Trust in a signature comes from trust in the key. Digital Certificates and PKI binds a public key to a name.',
+                  ])

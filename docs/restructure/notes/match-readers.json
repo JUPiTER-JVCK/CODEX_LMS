@@ -1,0 +1,102 @@
+{
+  "agent": "match-readers",
+  "branch": "cursor/match-readers-5c51",
+  "base": "679c2a95a1481e33e82fee4e3abae36520cc7d40",
+  "book": {
+    "chapters": 190,
+    "numbers": "000 to 189",
+    "parts": 18
+  },
+  "errata": [],
+  "progress_tests": [
+    {
+      "files": [
+        "test/navviz.py",
+        "test/reader.py",
+        "apps/tui/test/core.test.ts",
+        "apps/tui/test/app.test.ts",
+        "apps/tui/test/ux.test.ts"
+      ],
+      "finding": "No mismatch found. These files read the live book, toc.json or parts.json. They do not name a retired chapter ID, an old title or an old part. They were not edited."
+    }
+  ],
+  "left": [
+    {
+      "path": "docs/restructure/PLAN.md",
+      "owner": "lead",
+      "what": "D1, M13 and the Phase 5 contents task still say the finished book has 189 chapters. Section 4 still says the book runs from 000 to 188. The built book has 190 chapters, numbered 000 to 189."
+    },
+    {
+      "path": "src/engine.js",
+      "owner": "not match-readers",
+      "line": 1334,
+      "what": "Comment still says \"Web part\". The part is Web Development. DEFAULT_PARTS in the same file already match data/parts.json."
+    },
+    {
+      "path": "src/style.css",
+      "owner": "not match-readers",
+      "line": 197,
+      "what": "Comment still says \"web part\". The part is Web Development."
+    },
+    {
+      "path": "labs/rf/README.md",
+      "owner": "links",
+      "line": 3,
+      "what": "Still names the part RF & Wireless Instruments. The part is Wireless and Radio."
+    },
+    {
+      "path": "chapters/rf.py",
+      "owner": "chapters",
+      "line": 1,
+      "what": "Docstring still says \"RF and wireless instrument chapters\"."
+    },
+    {
+      "path": "chapters/ch_rf_01b_stack.py, chapters/ch_rf_03_sdr.py, chapters/ch_rf_03b_signals.py, chapters/ch_rf_04_decode.py, chapters/ch_rf_05_nrf.py",
+      "owner": "chapters",
+      "what": "File comments still say Part \"RF & Wireless Instruments\" and, in some of them, chapter n of 10. The part is Wireless and Radio and has 14 chapters."
+    },
+    {
+      "path": "chapters/ch_sec_01_foundations.py and the other chapters/ch_sec_*.py file comments",
+      "owner": "chapters",
+      "what": "File comments still say \"Security part\". Cryptography and the network-security chapters now sit in Cryptography or Defensive Security."
+    },
+    {
+      "path": "chapters/ch_9_cookies.py",
+      "owner": "chapters",
+      "line": 3,
+      "what": "File comment still says \"Web development part\". The part is Web Development."
+    },
+    {
+      "path": "chapters/ch_found_formats.py",
+      "owner": "chapters",
+      "line": 5,
+      "what": "File comment still says \"Foundations\". There is no Foundations part. formats is in Data Representation and Algorithms."
+    },
+    {
+      "path": "chapters/ch_itp_00_intro.py",
+      "owner": "chapters",
+      "line": 4,
+      "what": "File comment still says \"Projects part\". Field Projects are a part of their own."
+    },
+    {
+      "path": "docs/wiki/Learn-to-Code-and-Interactive-Labs.md",
+      "owner": "documents",
+      "what": "The wiki page name and heading still use \"Learn to Code\". The plan says to keep wiki page names, because other sites link to them."
+    },
+    {
+      "path": "data/base/next.json",
+      "owner": "chapters",
+      "what": "The stored older chapter still has \"Track 6: Web development depth\". The live next chapter is built from chapters/, not from data/base/."
+    }
+  ],
+  "allowed": [
+    "Retired IDs remain as exercise and checkpoint IDs (hack-identity-ex-mfa and the like) and in dist/toc.json redirects.",
+    "test/restructure.py quotes hack-identity as the C15 example.",
+    "tools/consistency.py keeps the old part names so M6 can still find them in chapter text.",
+    "CLAUDE.md quotes hack-identity-ex-mfa as the rule that IDs stay.",
+    "\"Privilege Escalation\" in src/ws-9-hack-h-modern.js is the MITRE ATT&CK tactic, not the old chapter title.",
+    "\"Foundations\" in apple/Tests/CodexCoreTests/CodexCoreTests.swift is the Cryptography section name.",
+    "Chapter numbers 187 and 189 in README, the wiki map and the Welcome map are the last two Reference numbers of a 190-chapter book.",
+    "docs/restructure/baseline.json, ledger.csv, notes, audit and phase3.json quote the old book."
+  ]
+}

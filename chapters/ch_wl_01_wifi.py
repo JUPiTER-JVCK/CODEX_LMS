@@ -1,18 +1,20 @@
 from lib import *
 from wl import *
 
-# Networking part, section "Wireless", chapter 1 of 5. Wi-Fi (802.11) and how it is secured. Uses the capture labs/wireless/wifi-wpa2.pcap
+# Wi-Fi (802.11) and how it is secured. Uses the capture labs/wireless/wifi-wpa2.pcap
 # (built by tools/wireless_caps.py and checked against tshark by test/wireless.py).
 C = 'wifi-wpa2'
+HDR = frame(C, 1)[8:32]      # the 802.11 header of the beacon, behind 8 bytes of Radiotap
+assert int.from_bytes(HDR[22:], 'little') == 100 << 4
 
 blocks = [
-    P('''Every network in this book so far ran over a cable you could point at. **Wireless** removes the cable and keeps everything else: addresses, frames, protocols. What changes is who can hear. A frame sent through the air is delivered to everybody in range, so the question every wireless protocol has to answer is *how do we keep the people who can hear us from reading, changing or imitating what we say?*
-    This chapter takes the most familiar wireless network, **Wi-Fi (IEEE 802.11)**, and follows one device from "there is a network here" to "my data is encrypted". It comes with a real capture file you can download and open in Wireshark and in a hex viewer, so every claim below is something you can check byte by byte. The next four chapters do the same for **Bluetooth**, **Zigbee, Thread and Matter**, and **LoRa**, and the last one pulls the testing methods together.'''),
+    P('''[RF Decoding and Spectrum Measurements](#sdr-decode) ended with finished fields and cautious claims. A chip can now do the receiving and hand you a complete frame. If you arrived from Networking instead, the same change appears from the other side: those networks could all have run over a cable you can point at. **Wireless** removes the cable and keeps everything else: addresses, frames, protocols. What changes is who can hear. A frame sent through the air is delivered to everybody in range, so the question every wireless protocol has to answer is *how do we keep the people who can hear us from reading, changing or imitating what we say?*
+    This chapter takes the most familiar wireless network, **Wi-Fi (IEEE 802.11)**, and follows one device from "there is a network here" to "my data is encrypted". From here on a finished frame arrives, and the question is what it reveals. The chapter comes with a real capture file you can download and open in Wireshark and in a hex viewer, so every claim below is something you can check byte by byte. The next chapters take the adapter, the driver and the capture itself. Later, [Bluetooth](#ble), [Zigbee, Thread and Matter](#lowpower) and [LoRa](#lora) ask the same security questions of other radios, and [Testing Wireless Security](#wltest) pulls the testing methods together.'''),
     CALLOUT('warn', 'Only test what is yours',
-            'Everything in these chapters runs on **capture files that come with the book** or on equipment you own. Listening to, joining or interfering with someone else\'s wireless network is illegal in most places, even if it is "open". [Rules, Law and Your Lab](#hack-rules) explains scope and authorisation; the last chapter of this section shows what a proper wireless assessment looks like.'),
+            'Everything in these chapters runs on **capture files that come with the book** or on equipment you own. Listening to, joining or interfering with someone else\'s wireless network is illegal in most places, even if it is "open". [Rules, Law and Your Lab](#hack-rules) explains scope and authorisation; [Testing Wireless Security](#wltest) shows what a proper wireless assessment looks like.'),
 
-    H2('The air is a shared cable', 'air'),
-    P('''Wi-Fi works in **unlicensed radio bands**: 2.4 GHz (channels 1 to 13 in most of the world, 1 to 11 in the United States), 5 GHz, and since Wi-Fi 6E also 6 GHz. Every device in range on a channel shares it, and only one can transmit at a time, so Wi-Fi uses **CSMA/CA** ("listen, wait for a gap, then send") instead of Ethernet\'s wired collision detection. The practical consequences matter for security:'''),
+    H2('Radio bands and channels: the air is a shared cable', 'air'),
+    P('''Wi-Fi works in **unlicensed radio bands**: 2.4 GHz (channels 1 to 13 in most of the world, 1 to 11 in the United States), 5 GHz, and since Wi-Fi 6E also 6 GHz. [How Networks Work](#networks/wi-fi-in-one-section) draws the channels to scale. The channel numbers at 2.4 GHz are 5 MHz apart, and a signal is about 20 MHz wide, so a network on channel 3 or 4 disturbs its neighbours on both sides. Channels 1, 6 and 11 sit far enough apart that they do not overlap at 20 MHz width. Where channels 1 to 13 are allowed, channels 1, 5, 9 and 13 also do not overlap at that width. Every device in range on a channel shares it, and only one can transmit at a time, so Wi-Fi uses **CSMA/CA** ("listen, wait for a gap, then send") instead of Ethernet\'s wired collision detection. The practical consequences matter for security:'''),
     UL('**Anyone in range hears every frame.** Encryption is the only thing that separates "heard" from "read".',
        '**Range is not a boundary.** A good antenna reads a network from far beyond the building, so "they would have to be outside" is not a control.',
        '**Anyone can transmit.** A radio does not check who it is talking to: a device can claim any address, which is why Wi-Fi has to authenticate management frames as well as data.',
@@ -47,7 +49,27 @@ blocks = [
     P('''The **BSSID** is the access point\'s radio address and identifies one network cell; the **SSID** is the human name ("LabNet") carried inside beacons. Several access points can share one SSID and still have different BSSIDs, which is how roaming works. Which of Address 1, 2 and 3 holds what depends on two bits in Frame Control, **To DS** and **From DS**: a frame going from a client to the access point has To DS set, one coming back has From DS set.'''),
     P('''The capture carries a **Radiotap** header in front of every frame. That header is not sent over the air; it is metadata the capturing radio adds (signal strength, channel, rate). Here it is the minimum 8 bytes, `00 00 08 00 00 00 00 00`: version 0, a length of 8, and no optional fields. Wireshark reads the length (the little-endian 16-bit number at offset 2) and knows the real 802.11 frame starts 8 bytes in. The same idea, a capture-only header before the real protocol, comes back in [the BLE chapter](#ble) (a "phdr") and [the LoRa chapter](#lora) (LoRaTap).'''),
     CALLOUT('try', 'Read a Frame Control field by hand',
-            'The first Beacon in the capture starts, after the 8 Radiotap bytes, with `80 00`. Write the bits of the first byte: `1000 0000`. Reading from the left, bits 7 to 4 are the **subtype** (`1000` = 8, Beacon) and bits 3 to 2 are the **type** (`00` = management). Bits 1 to 0 are the protocol version (0). The second byte holds the flags; `00` means: not To DS, not From DS, not retried, **not protected**. A beacon is always in the clear. The first exercise at the end of the chapter has you write that decoder.'),
+            'The first Beacon in the capture starts, after the 8 Radiotap bytes, with `80 00`. Write the bits of the first byte: `1000 0000`. Reading from the left, bits 7 to 4 are the **subtype** (`1000` = 8, Beacon) and bits 3 to 2 are the **type** (`00` = management). Bits 1 to 0 are the protocol version (0). The second byte holds the flags; `00` means: not To DS, not From DS, not retried, **not protected**. A beacon is always in the clear. The first two exercises at the end of the chapter have you write that decoder.'),
+
+    H3('The header of a beacon, byte by byte', 'machdr'),
+    P('''After the 8 bytes of Radiotap, the real frame begins. These are the 24 header bytes of packet 1:'''),
+    ANAT('The 802.11 header of packet 1', [(hexs(HDR[0:2]), 'frame control: type 0 (management), subtype 8 (beacon), no flags'), (hexs(HDR[2:4]), 'duration: 0 µs, nothing is reserved'), (hexs(HDR[4:10]), 'address 1, the receiver: everybody'), (hexs(HDR[10:16]), 'address 2, the transmitter'), (hexs(HDR[16:22]), 'address 3: the BSSID'), (hexs(HDR[22:24]), 'sequence control, little-endian: number 100, fragment 0')]),
+    P('''**Sequence control** packs two numbers into 16 bits. The low four bits are the fragment number and the high twelve are the **sequence number**, which the transmitter increases by one for each frame. Real stations keep separate counters for the priority classes of data frames, so compare beacons, or one class at a time. That small counter is a free diagnostic tool. If you see 10, 11, 12, 15 from one station, you missed two frames. If two sources with the same address use two unrelated counters, there are probably two transmitters, which is how you will find a forged frame [below](#wifi/pmf).'''),
+    P('''**Duration** is a reservation. It tells everybody how many microseconds the exchange will still take, acknowledgement included, and stations that hear it stay silent for that time. A sniffer sees the reservation even when it cannot decode the fast frame that follows.'''),
+    P('''The first byte alone already names the frame. PMF in the last column is the protection of management frames, which has [a section of its own](#wifi/pmf):'''),
+    TABLE(['Type', 'Subtype', 'First byte', 'Name', 'Usually encrypted?'], [
+        ['0 management', '0 / 1', '`00` / `10`', 'association request / response', 'no'],
+        ['0', '4 / 5', '`40` / `50`', 'probe request / response', 'no'],
+        ['0', '8', '`80`', 'beacon', 'no'],
+        ['0', '10 / 12', '`a0` / `c0`', 'disassociation / deauthentication', 'yes, if PMF is used'],
+        ['0', '11', '`b0`', 'authentication', 'no'],
+        ['0', '13', '`d0`', 'action', 'partly, if PMF is used'],
+        ['1 control', '11 / 12 / 13', '`b4` / `c4` / `d4`', 'RTS / CTS / acknowledgement', 'never'],
+        ['1', '8 / 9', '`84` / `94`', 'block acknowledgement request / answer', 'never'],
+        ['2 data', '0 / 8', '`08` / `88`', 'data / QoS data', 'yes'],
+        ['2', '4 / 12', '`48` / `c8`', 'null data: no contents, only the power-saving flag', 'nothing to encrypt'],
+    ], 'Frame types by their first byte'),
+    P('''This table shows what a passive listener learns even from a perfectly protected network: which stations exist, which vendor made them (unless the address is random), when they sleep, how much they send and when. Encryption protects contents, not the fact of communication. What stays visible is called **metadata**.'''),
 
     H2('Hands on: open the capture', 'capture'),
     P('''The workbench below holds **`wifi-wpa2.pcap`**, 13 frames from a made-up network named `LabNet` at made-up addresses. It is a real capture file in the real format: **Download .pcap** gives you the same bytes, which open in Wireshark on your Mac or Linux machine, and **Copy packet as hex** gives you one frame to feed to `xxd -r -p` or any hex editor. Click a field on the left and its bytes light up on the right; click a byte and the field it belongs to is selected. The **Bits** button shows every byte as eight binary digits, which is the form Frame Control flags and Key Information are defined in.'''),
@@ -57,6 +79,7 @@ blocks = [
         {'q': 'The frame control of packet 13 is c0 00. What is the subtype (name it in one word)?', 'ok': ['deauthentication', 'deauth'], 'hint': 'c0 is 1100 0000: the subtype is the top four bits, 12.'},
         {'q': 'Which packet number is the deauthentication that does not belong to the access point\'s own sequence counter?', 'ok': ['13'], 'hint': 'Compare the "Sequence control" fields of the access point\'s frames (the transmitter 02:00:5e:10:00:01). One of them jumps.'},
     ]),
+    P('''The tshark output printed in this chapter was produced with tshark 4.2. A current install is Wireshark 5.0. On 5.0 the packet list adds a second time, the gap from the packet before, starting with packet 2. The packet numbers and the frames are the same.'''),
     TERM('''
     $ tshark -r wifi-wpa2.pcap
         1   0.000000 02:00:5e:10:00:01 → Broadcast    802.11 87 Beacon frame, SN=100, FN=0, Flags=........, BI=100, SSID="LabNet"
@@ -91,7 +114,8 @@ blocks = [
     01 00  00 0f ac 02             one key-management method (AKM): type 2 = PSK, a passphrase
     80 00                          RSN capabilities 0x0080: bit 7 = management frame protection capable
     ''', sample=False),
-    P('''Authentication in Wi-Fi is the part that confuses everyone, because the **Authentication frames are not a password check**. With WPA2 and WPA3 they carry the *Open System* algorithm (0), a two-frame formality inherited from the original 802.11 and kept so that old and new devices share one join procedure. The real authentication happens afterwards. The order is:'''),
+    P('''Bit 7 of those capabilities means the access point can protect management frames. That protection is called **PMF** (protected management frames). The later section on management frames says what happens when the bit is only *capable* and not *required*.'''),
+    P('''Authentication in Wi-Fi is the part that confuses everyone, because on a WPA2 network the **Authentication frames are not a password check**. WPA2-Personal still uses Open System authentication; WPA3-Personal uses SAE, authentication algorithm 3. Open System is a two-frame formality inherited from the original 802.11 and kept so that old and new devices share one join procedure. On WPA2 the real authentication happens afterwards. The order is:'''),
     ASCII('''
       client                                          access point
         │  ⟪d:Probe Request (optional): "any networks here?"⟫ ─────▶│
@@ -105,7 +129,7 @@ blocks = [
         │◀═══ ⟪g:four-way handshake (EAPOL-Key messages 1 to 4)⟫ ═══▶│     packets 6 to 9
         │◀═══ ⟪g:encrypted data (CCMP)⟫ ═══════════════════════════▶│     packets 10, 11
     '''),
-    P('''The **Association Request** repeats the RSN element with the client\'s *choices* (one cipher, one key-management method), which is how the two agree. If you open packet 4 in the workbench you will see the same 22 bytes as in the beacon; a mismatch is why a client "sees the network but cannot join it".'''),
+    P('''The **Association Request** repeats the RSN element with the client\'s *choices* (one cipher, one key-management method), which is how the two agree. If you open packet 4 in the workbench you will see the same 22 bytes as in the beacon; a mismatch is why a client "sees the network but cannot join it". The Association Response in the drawing carries status 0, success, and **AID** 1: the association identifier the access point gives this client.'''),
 
     H2('WPA2-Personal: from a passphrase to a key for every frame', 'wpa2'),
     P('''Everything about WPA2-Personal rests on one shared secret, the **passphrase**. The passphrase is never sent. Instead both sides turn it into a 256-bit **pairwise master key (PMK)** with a deliberately slow function, and then the **four-way handshake** proves each side knows the PMK and mixes in fresh randomness to make this session\'s keys:'''),
@@ -121,7 +145,7 @@ blocks = [
             ├── ⟪y:KEK⟫  16 bytes   wraps the group key sent to the client
             └── ⟪y:TK⟫   16 bytes   the temporary key that encrypts and authenticates data frames
     '''),
-    P('''The four messages are ordinary data frames carrying an **EAPOL-Key** payload (EtherType `0x888e`). Open packets 6 to 9 in the workbench and compare the fields:'''),
+    P('''The four messages are ordinary data frames carrying an **EAPOL-Key** payload (EtherType `0x888e`). **EAPOL** is the Extensible Authentication Protocol over LAN: a way to carry authentication messages inside ordinary data frames. Open packets 6 to 9 in the workbench and compare the fields:'''),
     TABLE(['Msg', 'From', 'Key Information', 'What it carries', 'Why'], [
         ['1', 'AP to client', '`' + hexs(field(C, 6, 'Key information')[1]) + '` (0x008a): pairwise, **ack**', 'the **ANonce** (a random number from the access point); MIC all zero', 'gives the client what it needs to compute the PTK'],
         ['2', 'client to AP', '`' + hexs(field(C, 7, 'Key information')[1]) + '` (0x010a): pairwise, **MIC**', 'the **SNonce** and the client\'s RSN element; a **MIC** under the KCK', 'proves the client knows the PMK, and lets the AP compute the same PTK'],
@@ -222,7 +246,7 @@ blocks = [
     H2('WPA3: SAE, management frame protection and OWE', 'wpa3'),
     P('''**WPA3** (2018) changes the parts of WPA2 that aged badly, without changing the data encryption (WPA3-Personal still uses CCMP, and Wi-Fi 7 devices add the faster GCMP-256; WPA3-Enterprise has a stronger mode, below). Its main pieces:'''),
     TABLE(['Piece', 'Replaces', 'What it fixes'], [
-        ['**SAE** (Simultaneous Authentication of Equals), a password-authenticated key exchange from the "Dragonfly" family', 'the PSK four-way handshake as the *source of the PMK*', 'there is no recorded value that lets you test a password offline: every guess needs a live exchange with the real network. It also gives **forward secrecy**: recording traffic and learning the password later does not decrypt it'],
+        ['**SAE** (Simultaneous Authentication of Equals), a password-authenticated key exchange from the "Dragonfly" family', 'PBKDF2 as the *source of the PMK*', 'SAE produces the PMK; the four-way handshake then derives the session keys from that PMK. There is no recorded value that lets you test a password offline: every guess needs a live exchange with the real network. It also gives **forward secrecy**: recording traffic and learning the password later does not decrypt it'],
         ['**Protected Management Frames (PMF)**, 802.11w, now mandatory', 'unprotected deauthentication and disassociation', 'forged "go away" frames are rejected (below)'],
         ['**OWE** (Opportunistic Wireless Encryption), "Wi-Fi Enhanced Open"', 'open networks with no encryption at all', 'an unauthenticated Diffie-Hellman exchange gives every client its own keys: passive listening stops working, though it does *not* prove who the access point is'],
         ['**WPA3-Enterprise 192-bit mode**', 'the 128-bit enterprise suite', 'a fixed set of stronger algorithms (GCMP-256 and SHA-384 based key derivation) for high-assurance networks'],
@@ -235,8 +259,8 @@ blocks = [
 
     H2('Management frame protection and the deauthentication problem', 'pmf'),
     P('''Look again at packet 13. A **Deauthentication** frame says "you are no longer connected" and the receiver obeys it. In the original design this frame is **unauthenticated**: its source address is just a field, and any radio can write any value in it. Forging deauthentication frames is the oldest wireless nuisance, and it is also what attackers use to force a client to reconnect so that a handshake can be recorded.
-    **PMF** fixes it by treating deauthentication, disassociation and certain action frames as **robust management frames**: after the handshake they are encrypted and authenticated with the same CCMP machinery as data, and a receiver ignores an unprotected one. That is why the beacon\'s RSN capabilities in this capture say *management frame protection capable* (the `80 00` at the end of the RSN element): the access point supports it, but because it is only *capable*, not *required* (`0x0040` would also be set), a client that does not use PMF can still be kicked off by a forged frame, as packet 13 does.'''),
-    P('''Even without PMF a defender can spot a forgery. Real access points number every frame they send with a **sequence number** that counts up by one. A forger does not know the real counter, so its frames jump:'''),
+    **PMF** fixes it by treating deauthentication, disassociation and certain **action frames** as **robust management frames**. An action frame is a management frame that carries an action. Some action frames, such as spectrum and radio-measurement frames, carry a request or a report. Public Action frames can be sent before association. After the handshake the robust frames are encrypted and authenticated with the same CCMP machinery as data, and a receiver ignores an unprotected one. That is why the beacon\'s RSN capabilities in this capture say *management frame protection capable* (the `80 00` at the end of the RSN element): the access point supports it, but because it is only *capable*, not *required* (`0x0040` would also be set), a client that does not use PMF can still be kicked off by a forged frame, as packet 13 does.'''),
+    P('''Even without PMF a defender can spot a forgery. Management frames and each QoS traffic identifier keep their own sequence counters, so a gap is meaningful only inside one of those counters. A forger does not know the real counter, so its frames jump:'''),
     TERM('''
     $ tshark -r wifi-wpa2.pcap -Y 'wlan.sa == 02:00:5e:10:00:01' -T fields -e frame.number -e wlan.seq -e wlan.fc.type_subtype
     1	100	0x0008
@@ -248,10 +272,10 @@ blocks = [
     12	106	0x0008
     13	2305	0x000c
     ''', sample=False),
-    P('''Frames 1 to 12 form an unbroken 100 to 106 (the missing numbers are the client\'s frames, which have their own counter); frame 13 says 2305. Both come from the same transmitter address, but they cannot both be the access point. This is a real detection technique used by wireless intrusion detection systems, and the question in the workbench asks you to apply it. The subtype `0x000c` is 12, Deauthentication.'''),
+    P('''In this capture, frames 1 to 12 form an unbroken 100 to 106, including the QoS data frame in packet 11. A real access point would normally keep that QoS frame on its own counter. The missing numbers are the client\'s frames, which have their own counter. Frame 13 says 2305. Both come from the same transmitter address, but they cannot both be the access point. This is a real detection technique used by wireless intrusion detection systems, and the question in the workbench asks you to apply it. The subtype `0x000c` is 12, Deauthentication.'''),
 
     H2('Enterprise Wi-Fi: 802.1X and EAP', 'enterprise'),
-    P('''A shared passphrase has a structural problem: everyone who knows it can derive the same PMK, so anyone who leaves keeps the ability to decrypt, and one person\'s leak is everyone\'s. **WPA2/WPA3-Enterprise** replaces the passphrase with a per-user (or per-device) login using **802.1X**, introduced in the [Network Security Fundamentals](#netsec) chapter. The access point becomes a relay (the *authenticator*) between the client (the *supplicant*) and a **RADIUS** server (the *authentication server*), and they run an **EAP** method inside:'''),
+    P('''A shared passphrase has a structural problem: everyone who knows it can derive the same PMK, so anyone who leaves keeps the ability to decrypt, and one person\'s leak is everyone\'s. **WPA2/WPA3-Enterprise** replaces the passphrase with a per-user (or per-device) login using **802.1X**, introduced in the [Network Security Fundamentals](#netsec) chapter. On a wired network the switch port stays closed until the login succeeds. On Wi-Fi the access point takes the part of that switch. It becomes a relay (the *authenticator*) between the client (the *supplicant*) and a **RADIUS** server (the *authentication server*), and they run an **EAP** method inside:'''),
     TABLE(['EAP method', 'Client proves identity with', 'Server proves identity with', 'Notes'], [
         ['**EAP-TLS**', 'a client certificate', 'a server certificate', 'the strongest and the most work to deploy: no password to steal or guess'],
         ['**PEAP** (MSCHAPv2 inside)', 'a username and password', 'a server certificate', 'very common; only as safe as the client\'s habit of **validating the server certificate**'],
@@ -270,8 +294,25 @@ blocks = [
         ['Key reinstallation (KRACK, 2017)', 'a flaw in the handshake let an attacker make a client reuse a nonce', 'patch clients and access points (it was fixed in software)'],
         ['Transition mode downgrade', 'a WPA3 client can be pushed to WPA2', 'WPA3-only networks'],
     ], 'Wi-Fi weaknesses and what answers them'),
-    P('''All of these can be **checked without attacking anyone**: read your own access point\'s beacon, check whether its RSN element advertises PMF as *required* and the AKM as SAE or 802.1X, and look at your own captures. The last chapter of this section turns that into a repeatable assessment. The next chapter moves from the 100 metres of Wi-Fi to the 10 metres of **Bluetooth**, where the problem is the same but the answers are different: a different pairing model, a link layer with its own key hierarchy, and devices with no screen at all.'''),
+    P('''All of these can be **checked without attacking anyone**: read your own access point\'s beacon, check whether its RSN element advertises PMF as *required* and the AKM as SAE or 802.1X, and look at your own captures. [Testing Wireless Security](#wltest), later in this part, turns that into a repeatable assessment. [Bluetooth and Bluetooth Low Energy](#ble) moves from the 100 metres of Wi-Fi to the 10 metres of Bluetooth, where the problem is the same but the answers are different: a different pairing model, a link layer with its own key hierarchy, and devices with no screen at all.'''),
 
+    H2('Practice', 'practice'),
+    EX('rfdev-wifimon-ex-type', 'Name a frame from its first byte', 'py',
+       '''Write `frame_type(first)` for the first byte of an 802.11 header. Return a pair: the type as `"management"`, `"control"`, `"data"` or `"extension"`, and the subtype as a number. Bits 2 and 3 are the type and bits 4 to 7 the subtype.''',
+       '''
+       def frame_type(first):
+           names = ("management", "control", "data", "extension")
+           return names[first >> 2 & 3], first >> 4
+       ''',
+       hints=['Shift right by two and keep two bits with `& 3`.'],
+       why='The type sits in the middle of the byte, which is why the hex values in the table look irregular.',
+       starter='def frame_type(first):\n    return "management", first',
+       check='''
+       assert frame_type(0x80) == ("management", 8)
+       assert frame_type(0xD4) == ("control", 13)
+       assert frame_type(0x88) == ("data", 8)
+       assert frame_type(0xC0) == ("management", 12)
+       '''),
     EX('wifi-ex-fc', 'Decode a Frame Control field', 'py',
        '''Write `decode_fc(b0, b1)` that takes the two bytes of an 802.11 Frame Control field and returns a dict with `type` (`"management"`, `"control"` or `"data"`), `subtype` (the number 0 to 15), `to_ds`, `from_ds`, `retry` and `protected` (all booleans). Print the result for a beacon (`0x80, 0x00`) and for the QoS data frame in packet 10 (`0x88, 0x41`).''',
        '''
@@ -318,7 +359,7 @@ blocks = [
        print(accept(1, 1))
        ''',
        hints=['PN0 and PN1 come first in the header, then two bytes that are not part of the PN, then PN2 to PN5.', 'A replayed frame has the same PN as one already seen, so "higher" must be strictly higher.'],
-       why='''The first frame has PN 1, and playing the same frame again (`accept(1, 1)`) is rejected, because the counter did not go up. This is the whole of CCMP\'s replay protection: a counter that only goes up, authenticated along with the frame so an attacker cannot lower it. The same idea returns in every protocol in this section: BLE counts packets, Zigbee and Thread keep a frame counter, Matter a message counter, LoRaWAN a frame counter FCnt.''',
+       why='''The first frame has PN 1, and playing the same frame again (`accept(1, 1)`) is rejected, because the counter did not go up. This is the whole of CCMP\'s replay protection: a counter that only goes up, authenticated along with the frame so an attacker cannot lower it. The same idea returns in the protocols of the later chapters: BLE counts packets, Zigbee and Thread keep a frame counter, Matter a message counter, LoRaWAN a frame counter FCnt.''',
        starter='''
        def pn_from_header(h):
            return 0
@@ -341,8 +382,8 @@ tshark -r wifi-wpa2.pcap -Y 'wlan.fc.type_subtype == 0x000c' -T fields -e frame.
        why='''One deauthentication, frame 13, sequence number 2305 against a run of 100 to 106. In a real investigation you would also compare the signal strength from the Radiotap header (a forger is usually at a different distance than the real access point) and check whether the network requires PMF, which would have made the frame harmless.'''),
 
     CHECK('wifi-checkpoint', 'Wi-Fi checkpoint',
-          Q('In a WPA2 or WPA3 join, what do the Open System Authentication frames prove?', [('That the client knows the passphrase', False), ('Nothing about identity: the real authentication is the handshake that follows', True), ('That the access point is genuine', False), ('That the channel is free', False)],
-            'Authentication frames with algorithm 0 are a formality. The passphrase is proved only by the MICs in the four-way handshake (or by SAE or 802.1X).'),
+          Q('In a WPA2-Personal join, what do the Open System Authentication frames prove?', [('That the client knows the passphrase', False), ('Nothing about identity: the real authentication is the handshake that follows', True), ('That the access point is genuine', False), ('That the channel is free', False)],
+            'WPA2-Personal still uses Open System authentication, algorithm 0, which is a formality. The passphrase is proved only by the MICs in the four-way handshake. WPA3-Personal uses SAE, authentication algorithm 3, and those Authentication frames are the password check.'),
           Q('Why can an attacker who recorded a WPA2-Personal handshake test passphrase guesses without touching the network again?', [('Because the passphrase is sent in clear', False), ('Because the handshake contains the nonces and a MIC computed from the passphrase-derived key, so each guess can be checked locally', True), ('Because the SSID is secret', False), ('Because CCMP is weak', False)],
             'PMK = PBKDF2(passphrase, SSID). With both nonces and the MACs the PTK follows, and the MIC then confirms or rejects the guess. SAE removes the offline check.'),
           Q('Which feature makes a forged deauthentication frame harmless?', [('A longer SSID', False), ('Protected Management Frames, required on the network', True), ('Hiding the SSID', False), ('Changing channel', False)],
@@ -352,15 +393,14 @@ tshark -r wifi-wpa2.pcap -Y 'wlan.fc.type_subtype == 0x000c' -T fields -e frame.
           Q('An enterprise network uses PEAP and the phones are set to "trust any certificate". What is the risk?', [('None, the password is hashed', False), ('An evil twin with the same SSID can collect the credentials', True), ('The network will be slow', False), ('The handshake will fail', False)],
             'The server certificate is what proves the network is real. Without checking it the client sends its login to whoever asks.')),
 
-    CALLOUT('tip', 'With a real adapter', '[Know Your Wi-Fi Adapter](#rfdev-alfa) and [Wi-Fi Capture as Measurement](#rfdev-wifimon) show how to check what an adapter, its driver and your country setting allow before you trust an empty capture.'),
+    CALLOUT('tip', 'With a real adapter', '[Know Your Wi-Fi Adapter](#rfdev-alfa) and [Capture, Monitor Mode and Injection](#rfdev-wifimon) show how to check what an adapter, its driver and your country setting allow before you trust an empty capture.'),
 
-    H2('Glossary and next steps'),
-    P('''You can now read an 802.11 frame header and Frame Control, follow a join from beacon to encrypted data, derive the WPA2 keys from a passphrase and verify a handshake MIC, explain what CCMP uses to encrypt each frame and what stops replays, say what WPA3, PMF, OWE and 802.1X change, and spot a forged deauthentication from the sequence numbers. Next: [Bluetooth and Bluetooth Low Energy](#ble) takes the same questions, who may connect and how do we get keys, to a radio designed for small devices.'''),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P('''You can now read an 802.11 frame header and Frame Control, follow a join from beacon to encrypted data, derive the WPA2 keys from a passphrase and verify a handshake MIC, explain what CCMP uses to encrypt each frame and what stops replays, say what WPA3, PMF, OWE and 802.1X change, and spot a forged deauthentication from the sequence numbers. Your capture came from a file. You know what the frames say. Next: [Know Your Wi-Fi Adapter: Alfa AWUS036AXML](#rfdev-alfa) takes one adapter apart, so you can find out which of those frames it lets you see. Later, [Bluetooth and Bluetooth Low Energy](#ble) takes the questions of this chapter, who may connect and how do we get keys, to a radio designed for small devices.'''),
 ]
 
 terms = [
     ('802.11', 'the IEEE standard family for Wi-Fi'),
-    ('SSID / BSSID', 'the network name / the access point radio\'s own address'),
     ('beacon', 'a management frame an access point sends about every 102 ms to announce a network'),
     ('RSN element', 'the information element listing a network\'s ciphers and key-management methods (WPA2 and WPA3)'),
     ('PMK / PTK', 'pairwise master key (from the passphrase or 802.1X) / pairwise transient key (new for every association)'),
@@ -372,17 +412,25 @@ terms = [
     ('SAE', 'Simultaneous Authentication of Equals: WPA3\'s password-based key exchange, resistant to offline guessing'),
     ('PMF (802.11w)', 'protected management frames: authenticated and encrypted deauthentication and disassociation'),
     ('OWE', 'Opportunistic Wireless Encryption: unauthenticated Diffie-Hellman for open networks (Wi-Fi Enhanced Open)'),
-    ('802.1X / EAP', 'port-based authentication with a RADIUS server; EAP carries the login method (EAP-TLS, PEAP, ...)'),
     ('evil twin', 'a rogue access point imitating a real network\'s name to capture clients or credentials'),
+    ('sequence number (802.11)', 'a 12-bit counter in each 802.11 frame, increased by the transmitter'),
     ('Radiotap', 'the capture-only header added before an 802.11 frame with channel, signal strength and rate'),
 ]
 
 CHAPTER = chapter('wifi', 'Wi-Fi: 802.11 and Its Security',
                   'Frames and Frame Control, joining a network, the WPA2 four-way handshake and CCMP, WPA3 (SAE, PMF, OWE), 802.1X, and a real capture to open in Wireshark and a hex viewer',
-                  'troubleshoot', 90,
+                  'troubleshoot', 105,
                   ['Read an 802.11 frame header and Frame Control field, and follow a client from beacon to encrypted data',
                    'Derive the WPA2 keys from a passphrase, verify a handshake MIC, and say why a recorded handshake allows offline guessing',
                    'Explain how CCMP encrypts each frame, what the packet number is for, and how a single flipped bit is detected',
                    'Say what WPA3 (SAE, PMF, OWE) and 802.1X change, and why transition mode and unvalidated server certificates weaken them',
                    'Open the lab capture in Wireshark with decryption, and spot a forged deauthentication from sequence numbers'],
-                  blocks, terms, part='net', file='19a-wifi.gm', section='Wireless')
+                  blocks, terms, part='net', file='19a-wifi.gm', section='Wireless',
+                  needs=['crypto-symmetric', 'crypto-hashing', 'wireshark'],
+                  summary=[
+                      'Wi-Fi sends frames through the air, so anyone in range can hear them. Encryption is what separates heard from read.',
+                      'A client finds a network from a beacon, joins with Authentication and Association, and then runs the four-way handshake that proves both sides know the key.',
+                      'WPA2 turns a passphrase into a PMK with PBKDF2. A recorded handshake lets anyone test guesses offline. CCMP encrypts each data frame and drops a replayed packet number.',
+                      'WPA3 uses SAE to produce the PMK, so a guess needs a live exchange. PMF, when required, makes a forged deauthentication harmless. OWE encrypts open networks without proving who the access point is.',
+                      '802.1X replaces the shared passphrase with a per-user login. The access point relays that login to a RADIUS server. An unchecked server certificate lets an evil twin collect credentials.',
+                  ])

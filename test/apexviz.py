@@ -2,13 +2,13 @@
 
 A lab lives in a shadow root and is unpacked on first use, so this opens the chapters that hold labs and scrolls to each one.
 
-usage: python3 test/apexviz.py [i/n]      (needs dist/ served on http://localhost:8765; i/n runs one share of the chapters, 1/4 .. 4/4)
+usage: python3 test/apexviz.py [i/n]      (needs dist/ served, see test/served.py; i/n runs one share of the chapters, 1/4 .. 4/4)
 """
 import json, os, sys
 from playwright.sync_api import sync_playwright
+from served import ORIGIN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORIGIN = 'http://localhost:8765/'
 INSPECT = """(id) => {
   const card = document.querySelector('.apx-card[data-lab="' + id + '"]'), host = card.querySelector('.apx-host'), box = host.shadowRoot && host.shadowRoot.querySelector('.apx');
   if (!box) return {mounted: false};

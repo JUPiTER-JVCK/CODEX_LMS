@@ -1,0 +1,101 @@
+{
+  "unit": "match-progress",
+  "rows": ["M9", "M10", "M11", "M12"],
+  "base": "679c2a95a1481e33e82fee4e3abae36520cc7d40",
+  "measured": {
+    "chapters": 190,
+    "parts": 18,
+    "numbers": "000-189",
+    "second_listings": 35,
+    "practice_keys": 1346,
+    "practice_hub_rows": 924,
+    "baseline_progress_keys": 1343,
+    "baseline_keys_gone": ["rfdev-layers-ex-ad"],
+    "new_keys": [
+      "js-data-ch-javascript-data-checkpoint",
+      "js-async-ch-asynchronous-javascript-checkpoint",
+      "node-servers-ch-building-servers-checkpoint",
+      "hc-ch-explore"
+    ],
+    "missions": 36,
+    "puzzles": 29,
+    "glossary_definitions": 1697,
+    "web_glossary_rows": 1696,
+    "tui_glossary_rows": 1697,
+    "atlas_cards": 893
+  },
+  "loaded_totals": {
+    "everything_done_old_state": {
+      "saved_practice_keys": 1343,
+      "saved_missions": 36,
+      "saved_puzzles": 29,
+      "web_sidebar": "1342 of 1346",
+      "tui_header": "1342/1346",
+      "mac_sidebar": "1,342 of 1,346",
+      "why_1342": "1343 baseline keys minus rfdev-layers-ex-ad, which the new book no longer stores; the four new keys stay unticked"
+    },
+    "half_done": {
+      "web_sidebar": "671 of 1346",
+      "tui_header": "671/1346",
+      "mac_sidebar": "671 of 1,346"
+    },
+    "absorbed_last_page_hack_identity": {
+      "web_sidebar": "20 of 1346",
+      "mac_sidebar": "20 of 1,346",
+      "continue": "sec-identity"
+    },
+    "mac_app": {
+      "everything": "1,342 of 1,346, opened Common Mac Errors and Fixes, chapter 189",
+      "half": "671 of 1,346, opened DNS, chapter 42",
+      "absorbed": "20 of 1,346, opened Authentication, chapter 118"
+    }
+  },
+  "follow": [
+    {
+      "file": "src/engine.js",
+      "old": "      var seen = {}; terms = terms.filter(function (t) { var k = t.t.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });",
+      "new": "      var seen = Object.create(null); terms = terms.filter(function (t) { var k = t.t.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });",
+      "why": "The glossary page drops the term constructor from code-objects. seen is a plain object, so seen['constructor'] is Object.prototype.constructor and counts as already listed. The page then prints 1696 terms. The terminal glossary prints all 1697, including constructor. Search still finds constructor and opens code-objects."
+    },
+    {
+      "file": "src/ws-code-d-grid.js",
+      "old": "    reset(false); paintRef(); paintSol(); drawWorld();",
+      "new": "    reset(false); paintRef(); paintSol(); drawWorld();\n    if (K.S.done['bg:' + def.id]) {\n      root.classList.add('cxg-won');\n      resEl.className = 'cxg-res show';\n      resEl.innerHTML = worlds.length > 1\n        ? '<p class=\"cxg-msg ok\"><b>Solved on every map.</b></p>'\n        : '<p class=\"cxg-msg ok\"><b>Solved.</b> Bit did exactly what you asked.</p>';\n    }",
+      "why": "Solving a Bit puzzle writes bg:ID, and that key survives a reload. The widget never reads the saved key, so a returning reader sees every puzzle unsolved. Loaded on code-hello with every baseline puzzle ticked: four widgets, none with class cxg-won. Missions do restore: files showed all five as done."
+    },
+    {
+      "file": "src/engine.js",
+      "old": "  function loaded(x) { if (x && typeof x === 'object') { S.vals = x.vals || {}; S.done = x.done || {}; S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null; } }",
+      "new": "  function loaded(x) { if (x && typeof x === 'object') { S.vals = x.vals || {}; S.done = x.done || {}; S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null; if (S.done['rfdev-layers-ex-ad'] && (S.done['ble-ex-ad'] === undefined || S.done['ble-ex-ad'] === false)) S.done['ble-ex-ad'] = S.done['rfdev-layers-ex-ad']; } }",
+      "why": "ledger.csv merges rfdev-layers-ex-ad into ble-ex-ad. A save that ticked only the old key keeps the old key and leaves ble-ex-ad unchecked. The everything-done baseline also had ble-ex-ad, so that state still shows the surviving exercise as done."
+    },
+    {
+      "file": "apps/tui/src/state.ts",
+      "old": "        this.done = j.done && typeof j.done === \"object\" ? j.done : {};",
+      "new": "        this.done = j.done && typeof j.done === \"object\" ? j.done : {};\n        if (this.done[\"rfdev-layers-ex-ad\"] && (this.done[\"ble-ex-ad\"] === undefined || this.done[\"ble-ex-ad\"] === false)) this.done[\"ble-ex-ad\"] = this.done[\"rfdev-layers-ex-ad\"];",
+      "why": "The terminal reader loads the same state.json. After a save whose only tick for that exercise is rfdev-layers-ex-ad, Store.isDone('ble-ex-ad') is false."
+    },
+    {
+      "file": "apple/Sources/CodexCore/BookState.swift",
+      "old": "        done = (try? c.decodeIfPresent([String: JSONValue].self, forKey: .done)) ?? [:]",
+      "new": "        done = (try? c.decodeIfPresent([String: JSONValue].self, forKey: .done)) ?? [:]\n        if done[\"rfdev-layers-ex-ad\"] != nil, done[\"ble-ex-ad\"] == nil { done[\"ble-ex-ad\"] = done[\"rfdev-layers-ex-ad\"] }",
+      "why": "The Mac app sidebar counts toc items with BookState.isDone. A save whose only tick is rfdev-layers-ex-ad showed 0 of 1,346 in the Mac app, and ble-ex-ad stayed unticked."
+    }
+  ],
+  "errata": {
+    "PLAN M9 size": "not fixed here. The plan still says 1,343 keys for 921 practice items. The book now has 1,346 progress keys and 924 Practice Hub rows (exercises, checkpoints and projects). Project steps still have their own keys, which is why the sidebar total is 1,346 rather than 924.",
+    "PLAN chapter count": "not fixed here. The plan still says 189 chapters. The book, README, wiki, Welcome map, Contents, terminal --list and dist/toc.json all have 190 chapters, numbered 000-189. Blueprint Q1 split js-deeper into js-async."
+  },
+  "look": [
+    "M12 LOOK listed 46 glossary places. Each followed link opened the chapter that owns the term, except the missing web row for constructor.",
+    "Most LOOK lines are wording: the chapter uses SSID and BSSID, the phrase time to the first token, compare_digest, Pinning, MFA fatigue, SN and NESN, orphan, PTR, Crawl-delay, threat modelling, and LE Coded, while the script looks for the glossary spelling.",
+    "These chapters define the LOOK term in the key-terms list and explain the idea without that spelling in the body: capture promiscuous mode (the body teaches monitor mode), pr-map scope (project), pr-kv compaction, code-objects encapsulation, ai-context regression (the exercise asks what broke), code-capstone capstone (the title is Capstone: Bit's Delivery Run)."
+  ],
+  "checked": {
+    "M9": "Built three states from baseline.json and loaded them in the web reader on port 8773, in the terminal reader (App plus Store, and the real CLI), and in the Mac app. Everything done showed 1342 of 1346 in all three, and the last page opened fixes. Surviving exercise keys stayed ticked. All 36 mission keys and 29 puzzle keys stayed in storage. My Values and the theme survived. Half done showed 671 of 1346 and opened dns. Last page hack-identity opened sec-identity; hack-modern opened hack-priv; rfdev-layers opened lowpower.",
+    "M10": "Web sidebar, Contents and Practice Hub agreed on the loaded totals. A chapter listed twice showed the same tick on both rows, and the total counted it once. Terminal header, sidebar mark and Practice Hub showed the same 1342 of 1346. files showed 10/10 and the Done chips. The Mac app sidebar showed 1,342 of 1,346, then 671 of 1,346, then 20 of 1,346 for the three states.",
+    "M11": "consistency.py M11 passed. dist/toc.json, the web sidebar, Contents, previous and next, terminal --list, README part ranges, the wiki curriculum table and the Welcome map all list the same 190 chapters in the same order, numbered 000-189, in 18 parts. 35 chapters have a second listing. The Mac app bundle carries the same toc.json, and the open chapter showed CHAPTER 189, CHAPTER 42 and CHAPTER 118 for the three saved last pages.",
+    "M12": "consistency.py M12 passed with 46 LOOK places. Atlas 893 cards, none doubled by name and chapter; sampled cards appear on the linked chapter. Practice Hub 924 rows, none doubled; sampled links open. Search for constructor, inode, chmod and Wi-Fi opened the owning chapter or card. The web glossary is missing constructor. Search for the retired id Hack-Identity finds nothing; the hash #hack-identity still redirects."
+  },
+  "tests": "Owned tests were not wrong. test/navviz.py expects 1346 practice keys, 35 second listings and 190 chapters, and it passed. test/reader.py passed. apps/tui tests: 83 passed. No owned test was edited."
+}

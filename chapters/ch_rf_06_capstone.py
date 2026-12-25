@@ -1,6 +1,6 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 10 of 10. Lab: rfreport. It cites the fixtures and captures of chapters 1 to 9.
+# The last chapter of Wireless and Radio. Lab: rfreport. It cites the fixtures and captures of the chapters before it.
 ITEMS = [
     ('LabNet-6 requires protected management frames.', True, 'In scope. wifi-beacons.pcap, packets 3 and 6, wlan.rsn.capabilities.mfpr = 1.'),
     ('NextDoor uses WPA2.', False, 'The BSSID 02:99:99:00:00:09 is not on the asset list. Leave the neighbour out, even if the statement is true.'),
@@ -12,10 +12,10 @@ ITEMS = [
 ]
 
 blocks = [
-    P('''“What radio devices do I own, and what do they give away?” It is a small question with a surprisingly good answer: a list you can defend. In this capstone you combine the Wi-Fi adapter, the SDR and the nRF52840 dongle in one short report about an imaginary home lab.
-    A page full of decoded data is not a report. A report says what was allowed, what was observed, what it means and how somebody else can repeat it. You will plan the observation, put several clocks on one timeline, work through the layers, decide how serious each finding is, and read a complete sample report before you write your own.'''),
+    P('''[Testing Wireless Security](#wltest) ended by showing how to write one finding: what is wrong, how bad it is, and how somebody can repeat it. “What radio devices do I own, and what do they give away?” It is a small question with a surprisingly good answer: a list you can defend. In this capstone you combine the Wi-Fi adapter, the SDR and the nRF52840 dongle in one short report about an imaginary home lab.
+    A page full of decoded data is not a report. A report says what was allowed, what was observed, what it means and how somebody else can repeat it. You will plan the observation, put several clocks on one timeline, work through the layers, decide how serious each finding is with the [four questions](#wltest/severity), and read a complete sample report before you write your own.'''),
     permission(),
-    no_hardware('All evidence comes from the lab files of the previous nine chapters.'),
+    no_hardware('All evidence comes from the lab files of the earlier chapters on radio and its three instruments.'),
 
     H2('One question, three instruments', 'plan'),
     ASCII('''
@@ -27,7 +27,7 @@ blocks = [
                           ⟪d:CRC, other tool⟫
     '''),
     TABLE(['Instrument', 'Good question', 'Blind spot'], [
-        ['Wi-Fi adapter', 'Which of my access points require PMF?', 'one channel at a time; limits set by country and driver'],
+        ['Wi-Fi adapter', 'Which of my access points require PMF, protected management frames?', 'one channel at a time; limits set by country and driver'],
         ['RTL-SDR', 'Does my sensor transmit, and is its frequency steady?', 'short messages between sweeps; nothing above 1766 MHz'],
         ['nRF52840 dongle', 'How does my lock pair? Which channel does my mesh use?', 'one radio, one channel or one connection'],
     ], 'Choose the instrument by its blind spot'),
@@ -36,7 +36,7 @@ blocks = [
     H3('Plan the session before you plug anything in', 'session'),
     P('''Good evidence is mostly decided before the first packet. Write one line for each question, and choose instrument, place, channel, duration and *what would count as an answer*:'''),
     TABLE(['Question', 'Instrument and setting', 'How long', 'Answer if…'], [
-        ['Does each access point require PMF?', 'adapter, monitor mode, the AP’s own channel', '10 seconds each', 'the RSN element is read from two beacons'],
+        ['Does each access point require PMF?', 'adapter, monitor mode, the AP’s own channel', '10 seconds each', 'the RSN element, the list of a network’s ciphers and key methods, is read from two beacons'],
         ['How does the lock pair?', 'dongle with BLE sniffer firmware, 1 metre away', 'one pairing, repeated once', 'pairing request and response are both captured'],
         ['Does the sensor use a fixed ID?', 'SDR with `rtl_433`, own model only', 'one hour, then again after a battery change', 'two IDs can be compared'],
         ['Is the sensor’s carrier steady?', 'SDR with `rtl_power`, fixed gain', '40 minutes after a warm-up of 20', 'five sweeps and a reference carrier'],
@@ -71,7 +71,7 @@ blocks = [
         ['In the report', 'show the field you need, not the whole packet'],
         ['Later', 'state who may read the files and when they will be destroyed'],
     ], 'Data that you never collected cannot leak'),
-    P('''Cutting a file changes it. Hash the original and the cut version, and record the command that made one from the other. `editcap` and `tshark -w` are made for this, and [Capture and Traffic Analysis](#capture/files) shows them.'''),
+    P('''Cutting a file changes it. Hash the original and the cut version, and record the command that made one from the other. `editcap` and `tshark -w` are made for this, and [Wireshark Packet Analysis](#wireshark/pcap-format) shows them.'''),
 
     H2('One timeline from three clocks', 'timeline'),
     P('''Somebody presses the button on the phone. The lock opens, and at the same moment the sensor reports a draught. Did one follow the other? Three instruments recorded it, and each has its own clock. The Wi-Fi capture has the computer’s time. The dongle [counts from the moment you plugged it in](#rfdev-nrf/time). `rtl_433` prints whole seconds in local time. If you simply sort the numbers, you get a story that never happened.'''),
@@ -80,7 +80,7 @@ blocks = [
                        ⟪y:event A⟫                     ⟪y:event B⟫
       Wi-Fi          ──────●───────────────────────────●──────────▶   ⟪d:correct⟫
       BLE dongle     ───●───────────────────────────●─────────────▶   ⟪d:always 2.4 s early:⟫ ⟪b:offset⟫
-      SDR computer   ──────●─────────────────────────────●────────▶   ⟪d:runs too fast:⟫ ⟪r:drift⟫
+      SDR computer   ──────●─────────────────────────────●────────▶   ⟪d:runs slow by 15 ppm:⟫ ⟪r:drift⟫
     '''),
     P('''Two different errors are at work. An **offset** is the same all the time and disappears after one correction. **Drift** grows. To measure both, you need two events that *every* instrument can see, one at the beginning and one at the end. In radio work you can make such an event yourself: switch your own access point off and on, press a button on your own sensor, or start your own beacon. Then a straight line does the rest:'''),
     RUN('''
@@ -103,7 +103,7 @@ blocks = [
     And even a correct order does not show a cause. “After” is an observation. “Because” needs a repetition: do it ten times, and sometimes do *not* press the button.'''),
     CALLOUT('try', 'Merge captures', 'With files of the same link type, `mergecap -w all.pcapng a.pcap b.pcap` sorts by time stamp, and `editcap -t -2.4 in.pcap out.pcap` shifts one file by an offset first. pcapng can also hold *different* link types in one file, so Wi-Fi and BLE packets can stand in one list. Keep the originals.'),
 
-    H2('What does “not seen” mean?', 'absence'),
+    H2('Negative results: what does “not seen” mean?', 'absence'),
     P('''Absence is the hardest finding. You listened and heard nothing. How strong is that? There is a rule of thumb for it. If something was looked for *n* times under the same conditions and never seen, its true frequency is probably, at 95 per cent confidence, below about **3 divided by n**:'''),
     RUN('''
     for n in (5, 20, 100, 1000):
@@ -113,17 +113,17 @@ blocks = [
     # one message every ten minutes, a receiver that hears 70% of them
     for minutes in (10, 30, 60):
         chance = 1 - 0.3 ** (minutes // 10)
-        print(f"listening for {minutes} minutes finds the sensor with probability {chance:.0%}")
+        print(f"listening for {minutes} minutes finds the sensor with probability {chance:.2%}")
     '''),
     P('''The second part shows how to plan. If you want to say with some confidence that a certain kind of sensor is not there, you must first know how often it sends and how well you hear it. Prove that with a *known* device at the same place: **a negative result is only worth something if a positive one was possible.** So put your own sensor in the same corner first. If you cannot hear that one, silence means nothing.'''),
 
     H2('What may be reported?', 'evidence'),
     P('''A colleague has drafted seven lines. Some are true, some are unsupported, and at least one is true but none of your business. For each line ask three questions: is the asset in scope, was the evidence checked, and is the claim larger than the evidence?'''),
     WIDGET('rfreport', items=[{'text': t, 'keep': k, 'why': w} for t, k, w in ITEMS]),
-    P('''The most dangerous line is the one about the 6 GHz access point. It joins two correct facts, a silent receiver and a missing access point, with a “because” that nobody tested.'''),
+    P('''The most dangerous line is the one about the 6 GHz access point. It treats a missing access point as a correct fact, with a “because” that nobody tested. The lab never tested the access point, and the capture contains its beacons.'''),
 
     H2('Work through the layers', 'layers'),
-    P('''How do you know that you have not forgotten something? Walk up the stack for each asset. The table is the [layer-by-layer threat model](#rfdev-layers/diagnose) turned into a checklist, with the evidence that a *passive* observer can get:'''),
+    P('''How do you know that you have not forgotten something? Walk up the stack for each asset. The table is the [layer-by-layer threat model](#wltest/diagnose) turned into a checklist, with the evidence that a *passive* observer can get:'''),
     TABLE(['Layer', 'Wi-Fi access point', 'BLE lock', 'Sensor at 433 MHz', 'Zigbee network'], [
         ['Radio', 'channel, width, level', 'PHY, advertising interval', 'frequency, drift, line code', 'channel 11 to 26'],
         ['Identity', 'BSSID, SSID', 'address type: fixed or changing?', 'ID: does it survive a battery change?', 'PAN ID, extended PAN ID'],
@@ -132,17 +132,7 @@ blocks = [
         ['Behaviour', 'which stations, when', 'lengths and times', 'interval, gaps', 'who reports to whom'],
         ['Software', 'vendor elements', 'names, manufacturer data', 'model', 'stack profile'],
     ], 'What to look at, asset by asset'),
-    P('''An empty cell is information too. The 433 MHz sensor has no joining step at all, so any transmitter that knows the format can take its place. Write such a thing as a property of the design, not as an attack that you have carried out.'''),
-    H3('How serious is it?', 'severity'),
-    P('''A finding without a judgement leaves the reader alone, and a judgement without reasons is only a colour. Ask four questions and write the answers down:'''),
-    TABLE(['Question', 'Lock pairs with Just Works', 'Thermometer sends in the clear'], [
-        ['What can go wrong?', 'an active attacker present at pairing could sit in the middle', 'a neighbour can read, or imitate, a temperature'],
-        ['Who could do it?', 'somebody in radio range, at one particular moment, with some skill', 'anybody with a cheap receiver; imitation needs a transmitter'],
-        ['What would it cost you?', 'the key to a door', 'almost nothing, unless the heating obeys the sensor'],
-        ['What limits it?', 'it happens once; you can pair at home and watch', 'nothing technical'],
-        ['**Result**', '**medium**: pair in a controlled place; ask for a version with a passkey', '**low**; **medium** if it controls something'],
-    ], 'Two findings, judged with reasons'),
-    P('''The same missing protection is harmless in one device and serious in another. **Severity belongs to the use, not to the protocol.** [Defence, Detection and Reporting](#hack-blue/severity) goes further, with scoring systems.'''),
+    P('''An empty cell is information too. The 433 MHz sensor has no joining step at all, so any transmitter that knows the format can take its place. Write such a thing as a property of the design, not as an attack that you have carried out. How serious a finding is, you judge with the [four questions](#wltest/severity) from Testing Wireless Security.'''),
 
     H2('Evidence that can be repeated', 'chain'),
     P('''Hash a capture before you open it. If the hash still matches next month, you are discussing the same file. A hash does not show that the capture was made honestly or that the clock was right. Write those down separately.'''),
@@ -202,7 +192,7 @@ c2:5e:10:00:00:01,pairs without MITM protection,ble-pairing.pcap:btsmp.mitm_flag
     WIRELESS OBSERVATION REPORT                                 LAB-2026-12
 
     1  SUMMARY
-       Six devices were authorised and four were examined. Both Wi-Fi networks still accept the
+       Six devices were authorised and five were examined. LabNet and LabNet-5 still accept the
        older WPA2. The door lock can be paired without protection against an active attacker.
        We recommend re-pairing it in a controlled place and asking the maker about passkey support.
        Nothing was transmitted during this work.
@@ -242,10 +232,18 @@ c2:5e:10:00:00:01,pairs without MITM protection,ble-pairing.pcap:btsmp.mitm_flag
            Advice      Repeat with a reference carrier before the sensor is blamed.
            Limits      No reference was recorded.
 
+       F4  LabNet-6 requires protected management frames
+           Severity    low (confidence: high)
+           Observed    02:1a:11:00:00:03 requires PMF.
+           Evidence    wifi-beacons.pcap, packets 3 and 6, wlan.rsn.capabilities.mfpr
+           Meaning     A forged unprotected management frame would be ignored on this network.
+           Advice      Keep PMF required.
+           Limits      Beacons only. The observing computer did not survey 6 GHz itself.
+
     4  NOT EXAMINED
        lab-zigbee: a capture exists, and the network key was not used. Joining was not tested.
-       6 GHz: the adapter's country setting disabled the band on the observing computer. The beacon in
-       the file came from another source and is not part of the findings.
+       6 GHz: the adapter's country setting disabled the band on the observing computer, so a live
+       survey of that band was not done. The LabNet-6 beacon is in wifi-beacons.pcap from this capture.
 
     5  METHOD, TOOLS AND FILES
        Session log with versions and deviations: appendix A. SHA-256 of every file: appendix B.
@@ -255,7 +253,7 @@ c2:5e:10:00:00:01,pairs without MITM protection,ble-pairing.pcap:btsmp.mitm_flag
     TABLE(['Tempting sentence', 'What is wrong', 'Better'], [
         ['“The lock is insecure.”', 'a verdict without a measure', '“The lock pairs with Just Works (F2).”'],
         ['“An attacker could easily open the door.”', 'not tested; “easily” is a feeling', '“Somebody who records the pairing can calculate the keys.”'],
-        ['“All networks were checked.”', 'which, how, when?', '“Four of six authorised assets were examined.”'],
+        ['“All networks were checked.”', 'which, how, when?', '“Five of six authorised assets were examined.”'],
         ['“The tool reported no problems.”', 'hides who judged', '“No beacon in the file lacks an RSN element.”'],
         ['“Signal strength shows that the sensor is 12 m away.”', 'false precision', '“The level fell by 15 dB when the door was closed.”'],
     ], 'Five sentences to rewrite'),
@@ -368,15 +366,25 @@ The sentence about the neighbour is removed. It is outside the permission, wheth
           Q('What does a matching SHA-256 show?', [('The file has not changed since it was hashed', True), ('The capture was lawful', False), ('The sender is genuine', False)], 'It says nothing about how the file was made.'),
           Q('What is the main reason to add limits to a finding?', [('To protect the author from questions', False), ('So the reader knows what was not excluded', True), ('To make the report longer', False)], 'A finding without limits invites a larger conclusion than you measured.')),
 
-    H2('Sources and next steps', 'sources'),
+    H2('Sources', 'sources'),
     P('''The hardware statements come from Alfa’s product pages, the RTL-SDR Blog V3 datasheet, Nordic’s sniffer guides, the published source code of Linux, librtlsdr and Nordic’s update tool, the Zephyr board pages, Raytac’s user manual, and public driver discussions, all read in December 2026. Datasheets change and drivers change faster, so check before you quote a number.'''),
-    P('''To go deeper into the protocols, return to [BLE and 802.15.4, Layer by Layer](#rfdev-layers), [Wi-Fi](#wifi), [Bluetooth and BLE](#ble) and [Zigbee, Thread and Matter](#lowpower). To design protection tests, use [Testing Wireless Security](#wltest).
+
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P('''To go deeper into the protocols, return to [Wi-Fi](#wifi), [Bluetooth and BLE](#ble) and [Zigbee, Thread and Matter](#lowpower). To design protection tests, use [Testing Wireless Security](#wltest).
     Next in the book is Ethical Hacking. It starts with [Rules, Law and Your Lab](#hack-rules), where the scope and permission you practised here become formal rules of engagement.'''),
 ]
 
 CHAPTER = chapter('rf-capstone', 'RF Capstone: Scope, Evidence and a Wireless Report',
                   'Combine three instruments, keep to the asset list, separate findings from guesses, and write a report that can be repeated',
-                  'rfdev-layers', 150,
-                  ['Choose an instrument by its blind spot', 'Filter evidence by an authorised asset list', 'Correct offset and drift, and order events only where the accuracy allows it', 'Say how strong a negative result is', 'Judge severity from use, not from protocol names', 'Reject claims that are out of scope or larger than the evidence', 'Write findings with citations, confidence and limits', 'Name the kinds of law that apply to radio work'],
-                  blocks, [('asset list', 'the devices and networks you are authorised to observe'), ('evidence citation', 'a pointer to the exact file and field that support a statement'), ('confidence', 'how strongly the evidence supports a claim'), ('blind spot', 'what an instrument cannot observe'), ('clock offset', 'a constant difference between two clocks'), ('clock drift', 'a difference between two clocks that grows with time'), ('severity', 'how much harm a weakness could do in its actual use'), ('data minimisation', 'collecting and keeping only what the question needs')],
-                  part='rf', file='92f-rf-capstone.gm')
+                  'wltest', 105,
+                  ['Choose an instrument by its blind spot', 'Filter evidence by an authorised asset list', 'Correct offset and drift, and order events only where the accuracy allows it', 'Say how strong a negative result is', 'Reject claims that are out of scope or larger than the evidence', 'Write findings with citations, confidence and limits', 'Name the kinds of law that apply to radio work'],
+                  blocks, [('asset list', 'the devices and networks you are authorised to observe'), ('evidence citation', 'a pointer to the exact file and field that support a statement'), ('confidence', 'how strongly the evidence supports a claim'), ('blind spot', 'what an instrument cannot observe'), ('clock offset', 'a constant difference between two clocks'), ('clock drift', 'a difference between two clocks that grows with time'), ('data minimisation', 'collecting and keeping only what the question needs')],
+                  part='rf', file='92f-rf-capstone.gm',
+                  needs=['rfdev-wifimon', 'sdr-decode', 'wltest'],
+                  summary=[
+                      'A report says what was allowed, what was observed, what it means, and how somebody else can repeat it. A page of decoded data is not a report.',
+                      'Choose an instrument by its blind spot. Whatever is not on the asset list does not appear in the report by name, address or behaviour.',
+                      'Three instruments have three clocks. Two events that every instrument can see are enough to correct both offset and drift. Give each time its uncertainty, and do not order events that are closer than that.',
+                      '“Not seen” is a result only if a positive result was possible. Put a known device in the same place first.',
+                      'Hash a capture before you open it, and write down the instrument and the versions. Keep what you observed apart from what it means, and keep a claim no larger than the evidence.',
+                  ])

@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P("An average tells you one property of a sample. It does not tell you whether the values cluster tightly, whether the source missed an entire group, or whether one unusual record drives the result. Exploratory analysis starts by checking those conditions before making a claim."),
+    P("An average tells you one property of a sample. It does not tell you whether the values cluster tightly, whether the source missed an entire group, or whether one unusual record drives the result. Exploratory analysis starts by checking those conditions before making a claim. [Transactions](#db-tx) left the tables safe and fast; this chapter asks what the numbers in them can honestly say."),
     CALLOUT('tip', 'Write down the question first', 'State the unit, population and period you mean to describe. Keep that definition beside the notebook and any charts.'),
     TABLE(['Stage', 'Evidence to keep'], [
         ['Question and acquire', 'Population, sampling frame, source and date'],
@@ -28,9 +28,9 @@ blocks = [
         ('in milliseconds', 'Record the unit and where the timer starts and stops.'),
         ('for first attempts', 'Give each session one chance to enter the sample.'),
         ('during Monday’s shift', 'State the period, including the time zone in the actual report.'),
-        ('among completed requests', 'Make excluded timeouts visible and give their count alongside the statistic.'),
+        ('among completed requests', 'Make excluded time-outs visible and give their count alongside the statistic.'),
     ]),
-    H2('Who never made it into the sample?', 'selection'),
+    H2('Selection bias: who never made it into the sample?', 'selection'),
     P('A city places a survey link on the last screen of a journey planner. Of 200 respondents, 180 say they found the route they needed. The headline “90 per cent of travellers found a route” sounds precise. Follow one traveller who entered a destination, watched the search time out and closed the app. At which point could that person have answered the survey?'),
     P('Draw three circles on paper. The outer one represents everyone who tried the planner. Inside it are the people who reached the final screen. Inside that group are the people who chose to answer. The fraction 180 divided by 200 describes the innermost circle. Moving the conclusion outwards requires an argument about how the other people differ.'),
     P('Suppose exactly 500 people started, with one attempt each. We know the answers for 200. If every missing person failed, the proportion succeeding is 180 out of 500, or 36 per cent. If all 300 missing people succeeded, it is 480 out of 500, or 96 per cent. These are limits on what those responses alone establish, assuming truthful reporting. They are deliberately wide.'),
@@ -67,8 +67,8 @@ blocks = [
     '''),
     P('The empty bins matter. A category list that drops them would put the last dot next to the others. Change the final reading to 19 in the code and compare with the slider. Then select the four Anscombe samples. Describe the curve, the unusual point or the vertical stack before looking at any summaries.'),
     WIDGET('dsstats'),
-    P('''Anscombe’s quartet has four datasets with nearly the same means, variances, Pearson correlations and fitted straight lines. Scatter plots show a curve, a high-leverage point or an outlier. Report the distribution and plot the pairs before interpreting a single correlation.'''),
-    H2('How a measurement changes the story', 'measurement-error'),
+    P('''Anscombe’s quartet has four datasets with nearly the same means, variances, Pearson correlations and fitted straight lines. Pearson’s r, explained with the group comparisons below, measures linear association. Scatter plots show a curve, a high-leverage point that pulls a fitted line because it sits far from the others on the horizontal axis, or an outlier. Report the distribution and plot the pairs before interpreting a single correlation.'''),
+    H2('Measurement error: how a measurement changes the story', 'measurement-error'),
     P('A speed sensor reports a journey as taking exactly ten minutes. The timetable promises a journey of ten minutes or less. Is that a success? A stopwatch rounded to the nearest minute could have measured ten minutes and twenty seconds. A display that always rounds upwards would have shown eleven for the same journey. Before judging performance we need to know how the number was created.'),
     P('Consider four trips lasting 599, 600, 601 and 620 seconds. Two meet the six-hundred-second promise. Rounding each duration to the nearest minute first gives ten minutes for all four. The resulting dashboard doubles the apparent success rate. Try moving the threshold away from a round number and watch where the disagreement moves.'),
     RUN('''
@@ -82,7 +82,7 @@ blocks = [
     P('A second kind of error comes from a person pressing Stop slightly early or late. Repeated independent measurements can reduce the effect of these fluctuations on an average if they are centred on zero. They may still move individual trips across a deadline. Measure a few known intervals with both devices and plot the differences against duration. A constant gap suggests an offset. A gap that grows with the interval suggests that the clocks run at different rates.'),
     P('For the published report keep seconds through the calculation, state whether exactly 600 counts as on time and round only the displayed percentage. If the source has already discarded the seconds, report how many records lie in the ambiguous minute instead of inventing precision.'),
     H2('Compare groups before interpreting a correlation', 'groups'),
-    P('''Pearson r measures the strength and direction of linear association. A confounder such as site or time of day can affect both variables. Simpson’s paradox occurs when an aggregate comparison reverses or obscures a within-group comparison because group sizes differ. Show both the group counts and rates. A randomised A/B test reduces systematic assignment differences; interpret sampling uncertainty before acting on the measured difference.'''),
+    P('''Pearson r measures the strength and direction of linear association: +1 is a perfect rising line, 0 is no linear pattern, −1 is a perfect falling line. A confounder such as site or time of day can affect both variables. Simpson’s paradox, which [the next section](#datascience/mix) works through, occurs when an aggregate comparison reverses or obscures a within-group comparison because group sizes differ. Show both the group counts and rates. A randomised A/B test reduces systematic assignment differences; interpret sampling uncertainty before acting on the measured difference.'''),
     P('''Use scatter plots for paired measurements, histograms or dot plots for distributions, and clearly labelled bars for comparable totals. Start bars at zero when their length encodes magnitude. If using a truncated line-chart axis, label its scale to make the size of change clear.'''),
     H3('When is a percentile a promise?'),
     P('The service owner says “95% of requests finish in 100 ms”. Start with 20 sorted observations. Under the nearest-rank rule the 95th percentile is observation 19. A single slow request can be almost invisible to this measure. Change the last value to 50,000 in both editors. Then change the second-to-last value to 200.'),
@@ -101,7 +101,7 @@ blocks = [
         '''),
     P('Nearest rank takes the ceiling of `p × n` and counts from one. Other packages interpolate between adjacent observations. Record which convention your graph uses. A monthly percentile also cannot in general be recovered by averaging daily percentiles. Keep the distribution or an appropriate mergeable summary.'),
     CALLOUT('tip', 'Read a plot with a partner', 'Give one person only the 95th percentile and the other only the slowest time. Ask each whether to investigate a complaint about one very slow request. Then reveal the count of observations and the fraction that timed out.'),
-    H2('When every group improves and the average worsens', 'mix'),
+    H2('Simpson’s paradox: every group improves and the average worsens', 'mix'),
     P('Two versions of a server handle small thumbnails and large photos. A takes 20 ms for thumbnails and 100 ms for photos. B saves 10 ms on either size. An engineer sees 28 ms on A and 82 ms on B. Did the arithmetic fail?'),
     WIDGET('dsmix'),
     P('B received mostly large files. The weighted mean is `(10 × 10 + 90 × 90) / 100 = 82`. A received mostly small files. Its mean is `(90 × 20 + 10 × 100) / 100 = 28`. This reversal is an example of Simpson’s paradox. Choose **Match workloads**. The difference returns to 10 ms.'),
@@ -112,7 +112,7 @@ blocks = [
         ['What about equal traffic of both sizes?', '50% small and 50% large', '50 ms'],
     ]),
     P('A comparison on a common mix is called standardisation here. It still assumes the group means transfer. If B was tested on a quiet network and A in rush hour, matching sizes alone cannot isolate the software change. Random assignment within size groups would make a causal comparison more credible.'),
-    H2('How uncertain is the centre?', 'resampling'),
+    H2('The bootstrap: how uncertain is the centre?', 'resampling'),
     P('Use three values small enough to enumerate. Draw three requests with replacement from 10, 10 and 40. Each position can pick any of the three original records, including either of the two distinct tens. That gives 27 equally likely ordered draws.'),
     RUN('''
     from itertools import product
@@ -138,7 +138,7 @@ blocks = [
     ]),
     P('The second procedure exposes how strongly the answer depends on which passengers joined the survey. With only two people it cannot produce a dependable interval for the whole city. The small example makes the difference between the two procedures visible without requiring a simulation.'),
     P('For a larger study decide first whether you want a typical passenger or a typical journey. A frequent traveller may deserve more weight in the second question. If the uncertainty you want to capture comes from sampling passengers, draw passengers and keep their measurements together. If delays affect everyone on the same day, a shared day can create another source of dependence. Describe both sources before choosing how to resample.'),
-    H2('Did the new route actually help?', 'causal-comparison'),
+    H2('Cause and effect: did the new route actually help?', 'causal-comparison'),
     P('A bus operator changes a route on Monday. Average journey time falls from 32 minutes the week before to 26 minutes the week after. The operator claims a six-minute saving. Think of a second event that could have happened on Monday. School holidays began. Even the old route might have been faster on quieter streets.'),
     P('The missing quantity is the journey time the same passengers would have experienced that week if the operator had kept the old route. We cannot observe both histories for the same trip. We can look for another route exposed to similar changes in traffic whose timetable stayed fixed.'),
     TABLE(['Route', 'Before', 'After', 'Change'], [
@@ -212,13 +212,13 @@ blocks = [
     clean = data.dropna(subset=["milliseconds"])
     print(clean.groupby("site")["milliseconds"].agg(["count", "median", "std"]))
     '''),
-    P('''Pandas and Polars provide column-oriented filtering and grouping. NumPy provides numeric arrays and vectorised operations. The browser runs the equivalent small calculation with statistics and ordinary rows. In Jupyter, run the notebook from a fresh kernel in order and pin the environment. Export a script for unattended processing.'''),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    P('''Pandas and Polars provide column-oriented filtering and grouping. NumPy provides numeric arrays and vectorised operations. The browser runs the equivalent small calculation with statistics and ordinary rows. A notebook is a document of text and runnable cells; its kernel is the Python process that holds the variables. In Jupyter, run the notebook from a fresh kernel in order and pin the environment. Export a script for unattended processing.'''),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Next: [Probability and Statistics](#stats) shows how far you can trust a number that comes from a sample. Then [Data Mining](#datamining) looks for patterns. Review [CSV](#csv) and [SQL](#sql) for data preparation.'),
 ]
 
 CHAPTER = chapter('datascience', 'Data Science and Exploratory Analysis',
-                  'Measure distributions, detect bias and communicate the limits of a sample.', 'sql', 95,
+                  'Measure distributions, detect bias and communicate the limits of a sample.', 'db-tx', 75,
                   ['Document a cleaning rule', 'Read distribution and group summaries', 'Separate association from a causal claim'],
                   blocks, [('sampling unit', 'the entity selected at one draw from a population'),
                            ('Simpson’s paradox', 'an association that reverses direction after combining groups'),
@@ -226,4 +226,12 @@ CHAPTER = chapter('datascience', 'Data Science and Exploratory Analysis',
                            ('IQR', 'third quartile minus first quartile'),
                            ('confounder', 'a variable associated with both the exposure and the outcome'),
                            ('sampling frame', 'the source list or process from which the sample is drawn')],
-                  part='data', file='28.03-datascience.gm')
+                  part='data', file='28.03-datascience.gm',
+                  needs=['csv', 'sql', 'py-modules'],
+                  summary=[
+                      'Write down the question, the unit and the population before you clean. Keep a log of every row you change or drop.',
+                      'A survey that only reaches people who finished the journey describes those people, not everyone who started.',
+                      'Draw the distribution before you quote a mean. The median stays put when one reading runs away; the mean follows it.',
+                      'Simpson’s paradox is a change of weights: every group can improve while the average worsens.',
+                      'A bootstrap resamples observed units. Draw at the level that is independent, and do not treat an association as a cause without a comparison.',
+                  ])

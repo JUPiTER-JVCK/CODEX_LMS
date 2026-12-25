@@ -1,0 +1,50 @@
+[
+ {
+  "q": "Which nmap option skips host discovery and scans every address as if it were up?",
+  "options": [
+   {
+    "text": "-sn",
+    "ok": false
+   },
+   {
+    "text": "-Pn",
+    "ok": true
+   },
+   {
+    "text": "-F",
+    "ok": false
+   },
+   {
+    "text": "-n",
+    "ok": false
+   }
+  ],
+  "answers": [],
+  "why": "`-Pn` treats all hosts as online. `-sn` is the opposite: discovery only, no port scan.",
+  "line": 824
+ },
+ {
+  "q": "You may run nmap against...",
+  "options": [
+   {
+    "text": "any address as long as you use -T2",
+    "ok": false
+   },
+   {
+    "text": "your neighbor's router, if their Wi-Fi is open",
+    "ok": false
+   },
+   {
+    "text": "your own machines and networks, and scanme.nmap.org lightly",
+    "ok": true
+   },
+   {
+    "text": "your employer's network, if you are on the guest Wi-Fi",
+    "ok": false
+   }
+  ],
+  "answers": [],
+  "why": "Authorization is the rule, not the scan speed. Own machines and explicitly permitted targets only.",
+  "line": 830
+ }
+]

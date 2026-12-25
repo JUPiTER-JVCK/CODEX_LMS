@@ -6,11 +6,18 @@ Use the helpers in [chapters/lib.py](../../chapters/lib.py) to write chapter blo
 
 ## Shape of a chapter
 
-1. Open with a situation in which the reader needs the idea, not with a definition.
-2. Let the reader do something early: a lab, a short program, a file to open.
-3. Show the mechanism in small code that runs, then the tool that professionals use for it.
-4. Say where it breaks. Name the usual mistake and what it looks like.
-5. Finish with questions, a project the reader can keep, **See it for real** with commands for their own machine, and a glossary. The last paragraph links to the next chapter.
+Teaching chapters follow this order. A part the chapter does not have is not added to fill the shape, except **In short**. Project and Field Project chapters keep their own shape, with the same head and end. Reference chapters keep their own shape: Cheat Sheets, Cisco IOS and Wireshark Cheat Sheet end at Practice, Posters ends at Key terms and what comes next, and Common Mac Errors and Fixes ends at Checkpoint. The Hardware chapter is a placeholder. It shows the title, the subtitle, the sentence “This chapter is being written.”, and a link onward to Inside the Operating System.
+
+1. Title, subtitle, study time and level.
+2. **After this chapter you can** (the goals), then **Before this chapter** with at most three earlier chapters, where that line is present.
+3. An opening situation: why anyone needs the idea.
+4. Sections that explain, show and ask the reader to try. A lab, a short program or a file to open comes early. Show the mechanism in small code that runs, then the tool that professionals use for it.
+5. **Common mistakes**, where the chapter has them, then **In short**: three to six sentences.
+6. **Practice**: exercises, a checkpoint, and a project the reader can keep.
+7. **Command reference** for cards that would interrupt the text, then **Try it in the practice terminal** where that exists, then **See it for real** where that exists.
+8. **Key terms and what comes next**. The last paragraph links to the chapter that really comes next.
+
+Headings name the topic. Keep a heading’s ID when you change its words. British spelling in prose.
 
 Every exercise needs `hints` and `why`. A hint moves the reader one step and does not give the answer away. `why` says what the solution shows, not only that it works. Exercises in Python and JavaScript also need a `starter` that fails the check and a `check` whose messages help.
 
@@ -32,7 +39,7 @@ State versions and dates for anything that ages, such as a program, a price, a l
 
 ## Diagrams and widgets
 
-Keep ASCII boxes aligned on a monospace grid and run `python3 tools/lint_ascii.py --quiet`. For shared widgets, put logic in `packages/widgets`, register browser views in `packages/labs`, then rebuild with `npm run labs`. Use the existing placement scripts, or `data/placements.json` for a lab that belongs at the end of a section. Give each widget keyboard controls and readable feedback, and look at it in both themes and at 390 px.
+Keep ASCII boxes aligned on a monospace grid and run `python3 tools/lint_ascii.py --quiet`. For shared widgets, put logic in `packages/widgets`, register browser views in `packages/labs`, then rebuild with `npm run labs`. Write a lab into its chapter, or into `data/placements.json` if it belongs at the end of a section. Give each widget keyboard controls and readable feedback, and look at it in both themes and at 390 px.
 
 ## Before you commit
 

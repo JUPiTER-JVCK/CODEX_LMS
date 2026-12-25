@@ -1,8 +1,8 @@
 from more import *
 
 blocks = [
-    P('The chapter on linear models ended at a wall: a weighted sum can only draw a straight line. The way through the wall is almost insultingly simple. Feed the outputs of several such sums into another one, with a bend in between. This chapter builds that, trains it by hand, watches it learn, and ends with a network that reads your handwriting in this page.'),
-    H2('Watch one learn', 'watch'),
+    P('[Computer Vision with OpenCV](#opencv) slid a kernel whose numbers you chose by hand. [Linear Models from Scratch](#ml-linear) ended at a wall: a weighted sum can only draw a straight line. The way through the wall is almost insultingly simple. Feed the outputs of several such sums into another one, with a bend in between. This chapter builds that, trains it by hand, watches it learn, and ends with a network that reads your handwriting in this page.'),
+    H2('Hidden layers: watch a network learn', 'watch'),
     P('Before any theory, press **Train**. Two inputs go in on the left. Three neurons each draw one soft line. The last neuron combines them. After a few hundred passes the three lines have closed round the inner group.'),
     WIDGET('nnplay', title='Three neurons draw a triangle', data='ring', layers=1, neurons=3, act='tanh', rate=0.3),
     TABLE(['Try this', 'And explain'], [
@@ -12,8 +12,56 @@ blocks = [
         ['Spiral with 1 layer of 8, then 2 layers of 8', 'Which one learns the arms, and how many weights does each have?'],
         ['Ring with learning rate 3', 'What does the loss curve do?'],
     ]),
-    P('The second row is the key to everything. A sum of sums is just another sum. Without the bend, a network of a hundred layers is exactly as clever as one neuron. The bend is called the **activation function**. A popular one, ReLU, is nothing but “replace negative numbers by zero”.'),
-    H2('How it learns: who is to blame?', 'backprop'),
+    P('The second row is the key to everything. A sum of sums is just another sum. Without the bend, a network of a hundred layers is exactly as clever as one neuron. The bend is called the **activation function**. A popular one, the rectified linear unit or ReLU, is nothing but “replace negative numbers by zero”.'),
+    H2('Hidden layers: what a hidden layer adds to a straight line', 'hidden-layers'),
+    P('A small machine operates safely between two and eight degrees. A sensor value below two should trigger an alert. A value above eight should also trigger one. A technician plots readings of zero, five and ten on a line. The desired answers are alert, quiet, alert. Can a single weighted sum followed by one threshold draw that pattern?'),
+    P('If the weight is positive the score rises with temperature. Once the score passes the threshold it stays above it. A negative weight reverses the direction. A zero weight ignores temperature entirely. None can switch on at both ends and off in the middle. Training longer cannot give a straight line another bend.'),
+    P('Build two small detectors instead. One reports how far the reading falls below two, with a floor of zero. The other reports how far it rises above eight, also with a floor of zero. Each applies a linear expression followed by ReLU. Add the results and inspect the score.'),
+    RUN('''
+    def relu(x):
+        return max(0, x)
+
+    for t in [0, 2, 5, 8, 10]:
+        cold = relu(2 - t)
+        hot = relu(t - 8)
+        print(t, cold, hot, cold + hot)
+    ''', '0 2 0 2\n2 0 0 0\n5 0 0 0\n8 0 0 0\n10 0 2 2'),
+    P('The two intermediate values form a tiny hidden layer. The output is positive precisely outside the safe interval. Remove the two ReLU operations on paper. Adding `2 - t` to `t - 8` gives minus six for every input. That is the sum of sums again: without the bend the temperature cancels out of the score, and no further straight-line step can bring it back.'),
+    P('Here we supplied the weights and offsets because the operating limits were already known. A direct rule would be easy to maintain for this machine. Learning becomes useful when examples reveal complicated boundaries that we cannot state in advance. Even then, whether a network can express a useful rule and whether its training data actually teach that rule are separate questions.'),
+    H3('Wire a network that can separate opposites'),
+    P('Two door sensors should agree. Raise an alarm when exactly one is active. Plot the four possible inputs as corners of a square. The two alarms occupy opposite corners. Try drawing a single straight line with both alarms on one side and both quiet points on the other.'),
+    ASCII('''
+    second
+      1    alarm     quiet
+      0    quiet     alarm
+           0         1      first
+    '''),
+    P('One linear threshold cannot do this. Build two hidden features instead. The first asks whether the first input exceeds the second. The other asks the reverse. ReLU, `max(0, x)`, keeps only the positive evidence of each.'),
+    STEP('Two hidden units implement exclusive OR',
+         '''
+         for a in [0, 1]:
+             for b in [0, 1]:
+                 left = max(0, a - b)
+                 right = max(0, b - a)
+                 alarm = left + right
+                 print(a, b, alarm)
+         ''',
+         '''
+         for (const a of [0, 1]) {
+             for (const b of [0, 1]) {
+                 const left = Math.max(0, a - b);
+                 const right = Math.max(0, b - a);
+                 const alarm = left + right;
+                 console.log(a, b, alarm);
+             }
+         }
+         ''',
+         {3: 'The first unit uses weights +1 and −1.',
+          4: 'The second flips those weights.',
+          5: 'The output uses weights +1 and +1 on the two hidden values.',
+          'end': 'For both matching pairs the two hidden units are silent.'}),
+    P('Without the two max operations, adding the differences always gives zero. We chose the weights by hand. A training algorithm would start with different weights and use labelled examples to reduce a loss.'),
+    H2('Backpropagation: who is to blame?', 'backprop'),
     P('The network gave a wrong answer. It has thousands of weights. Which ones should change, and in which direction? You could nudge each weight a little and see whether the loss falls, but that needs one full calculation per weight. **Backpropagation** finds the answer for all weights in a single backward pass, by passing the blame from the output to the input.'),
     LAB('backprop', 'Follow one training example forwards, then follow the blame backwards. Press train and watch the loss.'),
     P('The rule is the chain rule from school. If turning weight w up by a little raises z by 3 times as much, and raising z raises the loss by 2 times as much, then turning w up raises the loss by 6 times as much. Every node needs to know only its own small piece. Here is an engine that does this for any calculation, in thirty lines.'),
@@ -55,8 +103,8 @@ blocks = [
     print("measured slope of w", round((((0.5 + nudge) * 3 - 1 - 2) ** 2 - loss.data) / nudge, 2))
     '''),
     P('PyTorch and JAX do this for tables of numbers instead of single ones, and on a graphics card. The idea is the same: write the forward calculation, and get the backward one for free. The last two lines are a habit worth copying. When you write your own gradient, check it by nudging.'),
-    H2('A network from nothing', 'scratch'),
-    P('Eight hidden neurons, two inputs, one output, and a problem no line can solve: is a point inside a circle? The code below is complete. Read the two marked lines, which are the whole of backpropagation for this network.'),
+    H2('Training from scratch: a network from nothing', 'scratch'),
+    P('Eight hidden neurons, two inputs, one output, and a problem no line can solve: is a point inside a circle? The code below is complete. Read the two marked lines, which are the whole of backpropagation for this network. The slope of **tanh** at a hidden value `h` is `1 - h²`: near zero the bend is steep, and far out it flattens, so a saturated neuron passes little blame backwards.'),
     RUN('''
     import random
     from math import exp, tanh
@@ -87,13 +135,14 @@ blocks = [
             right = sum((forward(p)[1] > 0.5) == y for p, y in test)
             print(f"after {epoch + 1:2} passes: {right} of {len(test)} unseen points right")
     '''),
-    H2('Pictures: look at small patches', 'conv'),
-    P('A photo of 1,000 by 1,000 pixels has a million inputs. A neuron connected to all of them has a million weights, and it would have to learn what an edge looks like separately at every position. **Convolution** shares: one small filter, say 5 by 5, slides over the whole picture and reports where it found its pattern. Twenty-five weights, used almost a million times.'),
+    P('This seed prints 96 right after 41 passes and 94 after 61. With 100 test points, a drop of two is the noise of that small set, not a collapse of the training.'),
+    H2('Convolution: look at small patches', 'conv'),
+    P('This is the kernel from [Kernels and edges](#opencv/kernel). The sliding step is the same. Only the numbers in the filter are learned from examples, instead of chosen by hand. A photo of 1,000 by 1,000 pixels has a million inputs. A neuron connected to all of them has a million weights, and it would have to learn what an edge looks like separately at every position. **Convolution** shares: one small filter, say 5 by 5, slides over the whole picture and reports where it found its pattern. Twenty-five weights, used almost a million times.'),
     P('A second layer slides over the reports of the first and finds combinations: a corner is two edges, a loop is several bends. Below is such a network with 5,994 weights. It was trained on 60,000 digits written by American pupils and census workers. Draw your own.'),
     WIDGET('digits'),
     P('Now try to break it. Draw a 7 with and without a bar. Draw a digit in the corner, very small, or lying on its side. Draw a letter. It will answer with confidence, because all it can say is one of ten digits. “None of these” was never among the options. Remember this whenever a system reports 99%.'),
     CALLOUT('note', 'Why your drawing is moved before it is read', 'The training pictures were centred and scaled to the same size. The lab does the same to yours, otherwise the network would fail on things it has never seen. A model is only as good as the match between its training data and its use.'),
-    H2('Making training work', 'practice-tricks'),
+    H2('Training tricks: making training work', 'practice-tricks'),
     TABLE(['Name', 'What it does', 'Why'], [
         ['Mini-batches', 'compute the gradient on 32 or 256 examples at a time', 'nearly as good a direction, thousands of times cheaper'],
         ['Adam', 'gives every weight its own step size from its recent gradients', 'less tuning of the learning rate'],
@@ -127,7 +176,7 @@ blocks = [
        ''',
        why='The same nine weights are used everywhere. That is why the filter finds an edge wherever it is, and why a layer needs so few weights. Libraries call this convolution, although strictly speaking the kernel would have to be flipped.'),
     EX('mlnn-ex-count', 'How many weights?', 'py',
-       'Write `count(layers)`, which returns the number of weights, offsets included. Each layer is a tuple: `("dense", inputs, outputs)` or `("conv", size, channels_in, channels_out)`, where size is the side of a square filter. Every output neuron or output channel has one offset.',
+       'Write `count(layers)`, which returns the number of weights, offsets included. Each layer is a tuple: `("dense", inputs, outputs)` or `("conv", size, channels_in, channels_out)`, where size is the side of a square filter. Every output neuron or output channel has one offset. An output channel here is one learned filter’s report: eight output channels means eight filters, each producing its own picture of where it found its pattern. OpenCV already used colour channels; a filter’s output channel is that new report.',
        '''
        def count(layers):
            total = 0
@@ -181,18 +230,27 @@ blocks = [
     epoch 3: 97.1% of 10,000 test digits
     '''),
     P('`loss.backward()` is the `Value.backward()` from above. Everything else you have now built yourself once. To go further, read [Neural Networks and Deep Learning](https://neuralnetworksanddeeplearning.com/), a free book that spends its whole length on this one data set.'),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Computer Vision](#opencv) works with pictures without learning, and [AI Foundations](#ai-foundations) turns to networks that read text.'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P('Your network looks at one picture of a fixed size and names it. A sentence has no fixed size, and the meaning of a word depends on the others. Next: [AI Foundations: Models, Tokens and Weights](#ai-foundations) turns to networks that read text. [Inside a Transformer](#ai-transformer/contextual-meaning) shows how a word takes its meaning from the others.'),
 ]
 
 CHAPTER = chapter('ml-neural', 'Neural Networks from Scratch',
-                  'Train a network live, write backpropagation yourself, and draw digits for one that runs in this page.', 'ml-unsup', 110,
+                  'Train a network live, write backpropagation yourself, and draw digits for one that runs in this page.', 'opencv', 75,
                   ['Explain what a hidden layer and an activation add', 'Write a tiny automatic differentiation engine', 'Train a network in plain Python', 'Say what convolution shares and why it matters'],
                   blocks, [('activation function', 'the bend between layers without which depth is useless'),
+                           ('ReLU', 'an activation returning the larger of zero and its input'),
                            ('backpropagation', 'computing the slope of the loss for all weights in one backward pass'),
-                           ('epoch', 'one pass over the training data'),
+                           ('epoch (training)', 'one pass over the training data'),
                            ('mini-batch', 'the small group of examples used for one step'),
                            ('convolution', 'sliding one small filter over a whole picture'),
                            ('feature map', 'the picture of where a filter found its pattern'),
                            ('data augmentation', 'training on shifted, turned or otherwise changed copies')],
-                  part='data', file='28.064-neural.gm')
+                  part='data', file='28.064-neural.gm',
+                  needs=['ml-linear', 'opencv', 'py-oop'],
+                  summary=[
+                      'A hidden layer with a bend can draw a boundary that no straight line can. Without the bend, a stack of layers is still one weighted sum.',
+                      'Backpropagation finds how the loss changes with every weight in one backward pass. The slope of tanh at a hidden value `h` is `1 - h²`.',
+                      'Convolution slides one small filter over the picture. It is the kernel from OpenCV, with the numbers learned from examples.',
+                      'On 100 test points, a drop from 96 right to 94 is the noise of that small set.',
+                      'A digit reader that must answer with one of ten digits can be confident and still wrong. The same layers can read text, where a sentence has no fixed size.',
+                  ])

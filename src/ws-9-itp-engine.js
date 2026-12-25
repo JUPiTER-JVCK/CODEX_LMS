@@ -1,4 +1,4 @@
-/* Projects part, "Field Projects (iTERMiNAL)" section: the rules and the arithmetic every lab uses (window.__itp).
+/* Field Projects (iTERMiNAL): the rules and the arithmetic every lab uses (window.__itp).
    Pure functions: bytes or text in, answer out, no DOM and nothing sent anywhere. test/itpviz.py checks each group
    against an independent implementation written in Python (zlib, hashlib, hmac, ipaddress, cryptography, the idna
    codec, lxml, pefile, lief) or against a port of the iTERMiNAL Swift source it models (version 7.3.3, commit 108f351).
@@ -629,14 +629,14 @@
   }
 
   /* ---------------------------------------------------------------- reach: bind address × where the client is */
-  var REACH_BINDS = [['loopback', '127.0.0.1 (this machine only)'], ['any', '0.0.0.0 / * (all interfaces)'], ['lan', '10.78.0.23 (the LAN address only)'], ['docker', '172.17.0.1 (the Docker bridge)']];
+  var REACH_BINDS = [['loopback', '127.0.0.1 (loopback on this machine)'], ['any', '0.0.0.0 / * (all interfaces)'], ['lan', '10.78.0.23 (the LAN address only)'], ['docker', '172.17.0.1 (the Docker bridge)']];
   var REACH_FROM = [['self', 'a program on this Mac'], ['container', 'a container on this Mac'], ['lan', 'another machine on the LAN'], ['internet', 'the internet, through the router'], ['tunnel', 'a colleague through your ssh -L forward']];
   // fw: the host firewall blocks inbound; fwd: the router forwards the port to this Mac; tunnel: an ssh -L on the colleague's side lands on this Mac's loopback.
   function reach(bind, from, o) {
     o = o || {};
     if (from === 'self') return { ok: bind !== 'docker' || true, why: bind === 'docker' ? 'This Mac owns the bridge address, so it can reach it.' : 'Anything on this machine reaches every address the machine owns.' };
     if (from === 'tunnel') return bind === 'loopback' || bind === 'any' ? { ok: true, why: 'The forward ends on this Mac at 127.0.0.1, so a loopback socket is reached: the tunnel is the only way in, and ssh decided who may use it.' } : { ok: false, why: 'The forward arrives at 127.0.0.1, and nothing listens there for this socket.' };
-    if (from === 'container') return bind === 'loopback' ? { ok: false, why: '127.0.0.1 inside a container is the container itself, not this Mac.' } : { ok: true, why: bind === 'docker' ? 'The bridge address is how containers reach the host.' : 'A container reaches the host through the bridge, and an all-interfaces socket answers there too.' };
+    if (from === 'container') return bind === 'loopback' ? { ok: null, why: 'A connection to 127.0.0.1 stays inside the container. Binding the host service to 127.0.0.1 does not guarantee containers cannot reach it: Docker Desktop may forward host.docker.internal to that service.' } : { ok: true, why: bind === 'docker' ? 'The bridge address is how containers reach the host.' : 'A container reaches the host through the bridge, and an all-interfaces socket answers there too.' };
     if (bind === 'loopback') return { ok: false, why: 'Packets for 127.0.0.1 never leave or enter through a network card.' };
     if (bind === 'docker') return { ok: false, why: 'The bridge exists only inside this Mac.' };
     if (o.fw) return { ok: false, why: 'Listening, but the host firewall drops the connection first.' };

@@ -1,16 +1,16 @@
-"""Browser tests for the Security part's cryptography, PKI, blockchain and network-security labs
+"""Browser tests for the Cryptography and Defensive Security labs
 (src/ws-9-crypto-a.js, src/ws-9-crypto-b.js, src/ws-9-crypto-c.js, and the cipher lab's tab filter in src/ws-2-crypto.js).
 
 Each lab is found in its chapter, driven with real clicks and typing, and its numbers are checked against facts that
 can be computed independently (a Caesar shift, a known RSA key, an ESP packet size, the first match of a firewall rule).
 Also checks both themes, that nothing overflows a phone-width screen and that nothing logs an error.
 
-usage: python3 test/cryptoviz.py [lab ...]          (needs dist/ served on http://localhost:8765)
+usage: python3 test/cryptoviz.py [lab ...]          (needs dist/ served, see test/served.py)
 """
 import sys
 from playwright.sync_api import sync_playwright
+from served import BASE
 
-BASE = 'http://localhost:8765/index.html#'
 problems = []
 CHAPTERS = ('crypto', 'crypto-classical', 'crypto-hashing', 'crypto-symmetric', 'crypto-asymmetric', 'crypto-signatures',
             'crypto-pki', 'blockchain', 'netsec', 'tls', 'ipsec')

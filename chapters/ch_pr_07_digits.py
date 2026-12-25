@@ -6,7 +6,7 @@ blocks = [
     P('This is a relative of what you are going to build. It uses a slightly different network, from the chapter [Neural Networks from Scratch](#ml-neural).'),
     TABLE(['You need', 'Details'], [
         ['Time', 'two evenings, one minute of which is training'],
-        ['Chapters', '[Neural Networks from Scratch](#ml-neural), [The DOM](#dom)'],
+        ['Chapters', '[Neural Networks from Scratch](#ml-neural), [The DOM](#dom); helpful: [Linear Models from Scratch](#ml-linear)'],
         ['Tools', '`python3 -m pip install scikit-learn`, a browser, Node.js for the tests'],
         ['You practise', 'training, making data harder, moving a model between languages, preparing input'],
     ]),
@@ -29,7 +29,7 @@ blocks = [
     243 of 10,000 wrong, for example number 115, 151, 158, 241, 247
     '''),
     P('Look at some of the wrong ones. With several you would hesitate too.'),
-    H2('Pack it', 'pack'),
+    H2('Quantisation: one byte per number', 'pack'),
     P('50,890 numbers with four bytes each are 200 KB. That is not much, but a page should load quickly. Do you need all the digits after the point? Divide by the largest value, multiply by 127, round. One byte per number remains, and a single scale to get back. This is the simplest form of **quantisation**, the same trick with which [large language models](#ai-inference) fit into a laptop.'),
     RUN('''
     import random
@@ -68,8 +68,8 @@ blocks = [
        hints=['`reduce` can start with the bias.', '`Math.exp(1000)` is Infinity, and Infinity divided by Infinity is not a number.'],
        starter='function layer(weights, bias, values) {\n  return weights.map((row) => row.reduce((sum, w, i) => sum + w * values[i], 0));\n}\n\nfunction softmax(values) {\n  const powers = values.map((v) => Math.exp(v));\n  const total = powers.reduce((a, b) => a + b);\n  return powers.map((p) => p / total);\n}',
        check='const r = layer([[1, 2], [-1, 0], [0.5, 0.5]], [1, 0, -1], [3, 4]);\nassert(JSON.stringify(r) === "[12,0,2.5]", JSON.stringify(r));\nconst s = softmax([1, 1, 1, 1]);\nassert(s.every((p) => Math.abs(p - 0.25) < 1e-12));\nconst big = softmax([1000, 999]);\nassert(Math.abs(big[0] - 0.7310585786) < 1e-6, "large numbers must not overflow: " + big);',
-       why='That is the whole network: two of these layers, and a softmax at the end to read. Everything it knows is in the numbers. With 64 neurons that is about 50,000 multiplications, and your browser needs less than a millisecond for them.'),
-    H2('The most important forty lines', 'normalise'),
+       why='That is the whole network: one of these layers, then a last layer with no zeroing, then softmax. Everything it knows is in the numbers. With 64 neurons that is about 50,000 multiplications, and your browser needs less than a millisecond for them.'),
+    H2('Preparing the input: the most important forty lines', 'normalise'),
     P('Now everything is right, and still the page reads miserably at first. The reason is not in the network. The pictures in MNIST were **prepared**: every digit was scaled to 20 pixels and placed so that its centre of gravity is in the middle. Your finger does not do that. If you do not treat the drawing in the same way, you show the network something it has never seen.'),
     SRC('digits', 'reader.js', 'export function normalise', '    out[r * SIZE + c]', 'reader.js (part)'),
     P('This is true far beyond digits: **the input in use must go through exactly the same preparation as the input in training**. When a model is excellent in the test and disappoints in practice, look here first. That is why the finished page shows a small picture labelled “what the network sees”. It is worth more than any debugger.'),
@@ -92,7 +92,7 @@ blocks = [
           Q('The network is right in 97% of the test pictures and hopeless with your drawings. What do you check first?', [('Whether your drawings are prepared like the training pictures', True), ('Whether more neurons help', False)], 'Look at the small picture.'),
           Q('Why are the answers of the page compared with those of the Python version and not with the right digits?', [('Because every difference shows a mistake in the transfer', True), ('Because the right digits are unknown', False)], 'The wrong answers must match as well.'),
           Q('What does augmentation tell the network?', [('Which differences are unimportant', True), ('Which digits are frequent', False)], 'A shifted seven is still a seven.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Yann LeCun, Corinna Cortes and Christopher Burges published MNIST in 1998. The [documentation of scikit-learn](https://scikit-learn.org/stable/modules/neural_networks_supervised.html) describes the training program used here. If you want to put larger models into a page, look at [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/) or [Transformers.js](https://huggingface.co/docs/transformers.js/index). Next project: [An Assistant on a Leash](#pr-agent).'),
 ]
 
@@ -101,6 +101,13 @@ CHAPTER = chapter('pr-digits', 'B07: Teach a Page to Read Digits',
                   ['Train a network and examine it honestly', 'Make training data harder on purpose', 'Carry a model from Python to JavaScript', 'Prepare the input exactly as in training'],
                   blocks, [('MNIST', 'a classic collection of 70,000 handwritten digits'),
                            ('augmentation', 'changing training examples at random in ways that do not change the answer'),
-                           ('quantisation', 'storing weights with fewer bits'),
                            ('training–serving skew', 'a difference between how data are prepared in training and in use')],
-                  part='proj', file='43p-1-07-digits.gm', section=SECTION)
+                  part='proj', file='43p-1-07-digits.gm', section=SECTION,
+                  needs=['ml-neural', 'dom'],
+                  summary=[
+                      'MNIST is 70,000 handwritten digits. A network trained on the original pictures scores 97.4% on the clean examination and 72.0% when the pictures are shifted, slanted and made bolder.',
+                      'Augmentation disturbs every picture in each round in a different way, so the network learns which differences do not change the digit.',
+                      'Quantisation stores one byte per number, with a single scale to get the values back.',
+                      'The page must give the same answers as the training program, including the wrong ones. Otherwise a mistake in the transfer stays hidden.',
+                      'The input in use must go through exactly the same preparation as the input in training. The small picture labelled what the network sees shows whether it did.',
+                  ])

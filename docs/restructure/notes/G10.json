@@ -1,0 +1,680 @@
+{
+ "unit": "G10",
+ "task": "3.3, C15, C16 and S3 (sceptic's report, P1 to P9)",
+ "ledger": "docs/restructure/notes/G10.csv (append the rows to ledger.csv)",
+ "chapters": {
+  "absorbed": [
+   "hack-identity",
+   "hack-modern"
+  ],
+  "new": [
+   "sec-access"
+  ],
+  "changed": [
+   "sec-identity",
+   "hack-priv",
+   "sec-supply"
+  ]
+ },
+ "follow": [
+  {
+   "file": "chapters/ch_hack_07_ssh.py",
+   "old": "                  'hack-identity', 100,\n",
+   "new": "                  'hack-physical', 100,\n",
+   "why": "C15: hack-identity is absorbed; build.py stops without this"
+  },
+  {
+   "file": "chapters/ch_hack_12_blue.py",
+   "old": "                  'hack-modern', 150,\n",
+   "new": "                  'hack-priv', 150,\n",
+   "why": "C16: hack-modern is absorbed; build.py stops without this"
+  },
+  {
+   "file": "chapters/ch_sec_14_web.py",
+   "old": "each tried out in a lab.', 'sec-identity', 105,",
+   "new": "each tried out in a lab.', 'sec-access', 105,",
+   "why": "S3: sec-web follows sec-access (placements.json already puts it there, this only keeps the argument true)"
+  },
+  {
+   "file": "chapters/ch_hack_01_rules.py",
+   "old": "# Ethical Hacking, chapter 1 of 12",
+   "new": "# Ethical Hacking, chapter 1 of 10",
+   "why": "comment: the part has ten chapters now"
+  },
+  {
+   "file": "chapters/ch_hack_02_osint.py",
+   "old": "# Ethical Hacking, chapter 2 of 12",
+   "new": "# Ethical Hacking, chapter 2 of 10",
+   "why": "comment: the part has ten chapters now"
+  },
+  {
+   "file": "chapters/ch_hack_03_dns.py",
+   "old": "# Ethical Hacking, chapter 3 of 12",
+   "new": "# Ethical Hacking, chapter 3 of 10",
+   "why": "comment: the part has ten chapters now"
+  },
+  {
+   "file": "chapters/ch_hack_04_enum.py",
+   "old": "# Ethical Hacking, chapter 4 of 12",
+   "new": "# Ethical Hacking, chapter 4 of 10",
+   "why": "comment: the part has ten chapters now"
+  },
+  {
+   "file": "chapters/ch_hack_05_physical.py",
+   "old": "# Ethical Hacking, chapter 5 of 12",
+   "new": "# Ethical Hacking, chapter 5 of 10",
+   "why": "comment: the part has ten chapters now"
+  },
+  {
+   "file": "chapters/ch_hack_07_ssh.py",
+   "old": "# Ethical Hacking, chapter 7 of 12",
+   "new": "# Ethical Hacking, chapter 6 of 10",
+   "why": "comment: the part has ten chapters now"
+  },
+  {
+   "file": "chapters/ch_hack_08_spoof.py",
+   "old": "# Ethical Hacking, chapter 8 of 12",
+   "new": "# Ethical Hacking, chapter 7 of 10",
+   "why": "comment: the part has ten chapters now"
+  },
+  {
+   "file": "chapters/ch_hack_09_web.py",
+   "old": "# Ethical Hacking, chapter 9 of 12",
+   "new": "# Ethical Hacking, chapter 8 of 10",
+   "why": "comment: the part has ten chapters now"
+  },
+  {
+   "file": "chapters/ch_hack_12_blue.py",
+   "old": "# Ethical Hacking, chapter 12 of 12",
+   "new": "# Ethical Hacking, chapter 10 of 10",
+   "why": "comment: the part has ten chapters now"
+  },
+  {
+   "file": "chapters/ch_hack_01_rules.py",
+   "old": "This is the first of twelve chapters on",
+   "new": "This is the first of ten chapters on",
+   "why": "the part has ten chapters after C15 and C16"
+  },
+  {
+   "file": "chapters/ch_hack_01_rules.py",
+   "old": "'[Physical access](#hack-physical), [Identity](#hack-identity), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web)'],",
+   "new": "'[Physical access](#hack-physical), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web); from Defensive Security, [Authentication](#sec-identity) and [the supply chain](#sec-supply)'],",
+   "why": "C15: hack-identity is absorbed"
+  },
+  {
+   "file": "chapters/ch_hack_01_rules.py",
+   "old": "['Post-exploitation', 'what can I reach from here, and could I stay?', '[Privilege escalation](#hack-priv)'],\n        ['The whole picture', 'where is the real exposure today: identity, cloud, supply chain?', '[Modern attack surface](#hack-modern)'],\n",
+   "new": "['Post-exploitation', 'what can I reach from here, on the machine, from a container and in the cloud, and could I stay?', '[Privilege escalation](#hack-priv)'],\n",
+   "why": "C16: hack-modern is absorbed"
+  },
+  {
+   "file": "chapters/ch_hack_04_enum.py",
+   "old": "'[User and Identity Security](#hack-identity)'],",
+   "new": "'[Authentication](#sec-identity), [Authorisation and Sessions](#sec-access/sessions)'],",
+   "why": "C15: hack-identity is absorbed"
+  },
+  {
+   "file": "chapters/ch_hack_04_enum.py",
+   "old": "Next: the table above named three doors this course has not opened yet. [Physical and Local Access](#hack-physical) and [User and Identity Security](#hack-identity) cover the two that are not about a specific network protocol; after those, the course returns",
+   "new": "Next: the table above named doors this course has not opened yet. [Physical and Local Access](#hack-physical) covers the one that has nothing to do with the network. The login itself you know from [Authentication](#sec-identity). After that, the course returns",
+   "why": "C15: hack-identity is absorbed"
+  },
+  {
+   "file": "chapters/ch_hack_05_physical.py",
+   "old": "Next: [User and Identity Security](#hack-identity) finishes the \"how do you actually get access\" question from the other end: not the machine\\'s hardware, but the account itself, and what makes one resistant to being taken over regardless of how it is reached. After that, the course returns to\n    specific network vectors in depth, starting with [SSH](#hack-ssh).",
+   "new": "Next: [SSH, Attack, Pivot, Defend](#hack-ssh) goes from the machine you can touch back to the one you reach over the network. What makes an account resistant to being taken over, regardless of how it is reached, you know from [Authentication](#sec-identity).",
+   "why": "C15: hack-identity is absorbed; the closing has to lead to hack-ssh"
+  },
+  {
+   "file": "chapters/ch_hack_12_blue.py",
+   "old": "['IAM wildcard-grant audit; container config audit; strict redirect-URI check', '[Modern Attack Surface](#hack-modern)', 'T1078.004, T1611, T1528', 'an over-broad cloud identity, a container built to escape, a token delivered to the wrong place'],",
+   "new": "['IAM wildcard-grant audit; container config audit', '[Privilege Escalation](#hack-priv/iam)', 'T1078.004 / T1611, Valid Accounts: Cloud Accounts / Escape to Host', 'an over-broad cloud identity, a container built to escape'],\n        ['Strict redirect-URI check', '[Authorisation and Sessions](#sec-access/redirect-uri)', 'T1528, Steal Application Access Token', 'a token delivered to the wrong place'],",
+   "why": "C16: hack-modern is absorbed; the names of the techniques are those of the lab hkcov. \"six chapters\" in the opening stays right: five of this part and sec-access"
+  },
+  {
+   "file": "chapters/ch_hack_12_blue.py",
+   "old": "or a cloud/container misconfiguration you deliberately introduced in\n            [The Modern Attack Surface](#hack-modern)).",
+   "new": "or a cloud/container misconfiguration you deliberately introduced, of the\n            kind [Privilege Escalation](#hack-priv/containers) audits).",
+   "why": "C16: hack-modern is absorbed"
+  },
+  {
+   "file": "chapters/ch_hack_12_blue.py",
+   "old": "web and API attacks, privilege escalation, the modern cloud and supply-chain surface, and, in this chapter,",
+   "new": "web and API attacks, privilege escalation on a machine, in containers and in the cloud, and, in this chapter,",
+   "why": "C16: hack-modern is absorbed"
+  },
+  {
+   "file": "chapters/ch_4_cloud.py",
+   "old": "the [Modern Attack Surface](#hack-modern) chapter audits IAM and containers the way a tester would.",
+   "new": "[Privilege Escalation](#hack-priv/iam) audits IAM and containers the way a tester would.",
+   "why": "C16: hack-modern is absorbed"
+  },
+  {
+   "file": "chapters/ch_ai_03_agents.py",
+   "old": "See [Cloud](#cloud) and [Modern Attack Surface](#hack-modern).",
+   "new": "See [Cloud](#cloud), [Containers](#containers) and, for the rights that are dangerous together, [AI Security](#ai-security/trifecta).",
+   "why": "C16: hack-modern is absorbed; the targets are those of U17, because hack-priv comes four parts later"
+  },
+  {
+   "file": "chapters/ch_2_apis.py",
+   "old": "in [Digital Identity](#sec-identity) you write the check",
+   "new": "in [Authorisation and Sessions](#sec-access/oauth) you write the check",
+   "why": "S3: the exercise secid-ex-jwt stands in sec-access"
+  },
+  {
+   "file": "data/base/next.json",
+   "old": "sessions and tokens ([Identity](#sec-identity))",
+   "new": "sessions and tokens ([Authorisation and Sessions](#sec-access))",
+   "why": "S3"
+  },
+  {
+   "file": "chapters/ch_sec_09_netsec.py",
+   "old": "Next: [Identity: Passkeys, Tickets, Tokens and Permissions](#sec-identity) is about proving who you are, and about what you may do afterwards.",
+   "new": "Next: [Authentication: Passwords, Passkeys and Tickets](#sec-identity) is about proving who you are, and the chapter after it about what you may do then.",
+   "why": "S3 and the new title. netsec belongs to G17: if that group has changed the paragraph, only the title and \"afterwards\" matter"
+  },
+  {
+   "file": "src/ws-9-hack-c-rules.js",
+   "old": "ch: [['hack-identity', 'Phishing'], ",
+   "new": "ch: [['sec-identity/phishing', 'Phishing'], ",
+   "why": "hkchain: C15: hack-identity is absorbed"
+  },
+  {
+   "file": "src/ws-9-hack-c-rules.js",
+   "old": "['hack-web', 'Web and API'], ['hack-identity', 'Identity']]",
+   "new": "['hack-web', 'Web and API'], ['sec-identity', 'Authentication']]",
+   "why": "hkchain: C15: hack-identity is absorbed"
+  },
+  {
+   "file": "src/ws-9-hack-c-rules.js",
+   "old": "ch: [['hack-modern', 'Cloud and supply chain'], ",
+   "new": "ch: [['hack-priv/iam', 'Cloud'], ['sec-supply', 'Supply chain'], ",
+   "why": "hkchain: C16: hack-modern is absorbed"
+  },
+  {
+   "file": "src/ws-9-hack-c-rules.js",
+   "old": "['hack-identity', 6, 'Identity', 'door'], ['hack-ssh', 7, 'SSH', 'door'], ['hack-spoof', 8, 'Spoofing', 'door'], ['hack-web', 9, 'Web and API', 'door'],\n    ['hack-priv', 10, 'Privilege escalation', 'post'], ['hack-modern', 11, 'Modern surface', 'whole'], ['hack-blue', 12, 'Report and capstone', 'end']",
+   "new": "['hack-ssh', 6, 'SSH', 'door'], ['hack-spoof', 7, 'Spoofing', 'door'], ['hack-web', 8, 'Web and API', 'door'],\n    ['hack-priv', 9, 'Privilege escalation', 'post'], ['hack-blue', 10, 'Report and capstone', 'end']",
+   "why": "hkmap: ten stops"
+  },
+  {
+   "file": "src/ws-9-hack-c-rules.js",
+   "old": " whole: 'The whole picture',",
+   "new": "",
+   "why": "hkmap: the phase has no chapter any more"
+  },
+  {
+   "file": "src/ws-9-hack-c-rules.js",
+   "old": "'The twelve chapters in order, grouped by phase of a test'",
+   "new": "'The ten chapters in order, grouped by phase of a test'",
+   "why": "hkmap"
+  },
+  {
+   "file": "src/ws-9-hack-d-dns.js",
+   "old": "ch: [['hack-identity', 'User and Identity Security']]",
+   "new": "ch: [['sec-identity', 'Authentication'], ['sec-access', 'Authorisation and Sessions']]",
+   "why": "hkdoors: C15: hack-identity is absorbed"
+  },
+  {
+   "file": "src/ws-9-hack-d-dns.js",
+   "old": "read the log side in chapter 7",
+   "new": "read the log side in the SSH chapter",
+   "why": "hkloop: the number has changed, the name cannot"
+  },
+  {
+   "file": "src/ws-9-hack-e-access.js",
+   "old": "/* Ethical Hacking, chapters 5 to 7: physical and local access; user and identity security; SSH.",
+   "new": "/* Physical and local access and SSH (Ethical Hacking), authentication and sessions (sec-identity, sec-access).",
+   "why": "comment"
+  },
+  {
+   "file": "src/ws-9-hack-e-access.js",
+   "old": "The answers are on social media and in the OSINT chapter\\'s sources.",
+   "new": "The answers are on social media and in other public sources.",
+   "why": "hkrecovery stands two parts before hack-osint now"
+  },
+  {
+   "file": "src/ws-9-hack-g-web.js",
+   "old": "(shared with chapter 11)",
+   "new": "(shared with hkiam)",
+   "why": "comment"
+  },
+  {
+   "file": "src/ws-9-hack-h-modern.js",
+   "old": "/* Ethical Hacking, chapters 11 and 12: the modern attack surface; defence, reporting and a capstone. Seven widgets:\n   hkiam        cloud IAM as the same attack-path graph as chapter 10:",
+   "new": "/* Containers and cloud (hack-priv), OAuth (sec-access), the supply chain (sec-supply); defence and reporting (hack-blue). Seven widgets:\n   hkiam        cloud IAM as the same attack-path graph as hkpath:",
+   "why": "comment"
+  },
+  {
+   "file": "src/ws-9-hack-h-modern.js",
+   "old": "title: 'Cloud IAM drawn the way chapter 10 drew file permissions'",
+   "new": "title: 'Cloud IAM drawn the way this chapter drew file permissions'",
+   "why": "hkiam stands in the same chapter as hkpath now"
+  },
+  {
+   "file": "src/ws-9-hack-h-modern.js",
+   "old": "A purely administrative way to steal a token, and the lesson is the same as the scope checker in chapter 1.",
+   "new": "A purely administrative way to steal a token. A phishing link is judged by its host. A redirect URI must match as a whole, because a different path on the right host is already wrong.",
+   "why": "hkoauth, P9 of the sceptic: the scope checker comes two parts later"
+  },
+  {
+   "file": "src/ws-9-hack-h-modern.js",
+   "old": "d: 'IAM wildcard-grant audit', ch: 'hack-modern'",
+   "new": "d: 'IAM wildcard-grant audit', ch: 'hack-priv/iam'",
+   "why": "hkcov"
+  },
+  {
+   "file": "src/ws-9-hack-h-modern.js",
+   "old": "d: 'Container configuration audit', ch: 'hack-modern'",
+   "new": "d: 'Container configuration audit', ch: 'hack-priv/containers'",
+   "why": "hkcov"
+  },
+  {
+   "file": "src/ws-9-hack-h-modern.js",
+   "old": "d: 'Strict redirect-URI check', ch: 'hack-modern'",
+   "new": "d: 'Strict redirect-URI check', ch: 'sec-access/redirect-uri'",
+   "why": "hkcov"
+  },
+  {
+   "file": "src/ws-9-hack-h-modern.js",
+   "old": "a block of 404s from one address (chapter 4)'",
+   "new": "a block of 404s from one address'",
+   "why": "hkcov: the entry has a link, so it needs no number"
+  },
+  {
+   "file": "src/ws-9-hack-h-modern.js",
+   "old": "link-versus-destination checks (chapter 6)', ch: 'hack-identity'",
+   "new": "link-versus-destination checks', ch: 'sec-identity/phishing'",
+   "why": "hkcov: C15: hack-identity is absorbed"
+  },
+  {
+   "file": "src/ws-9-hack-h-modern.js",
+   "old": "attach-and-vanish rule (chapter 5)'",
+   "new": "attach-and-vanish rule'",
+   "why": "hkcov"
+  },
+  {
+   "file": "src/ws-9-hack-b-hero.js",
+   "old": "    identity: function (id) {\n      return HK.node({ x: 70, y: 88, w: 100, h: 50, label: 'Account', icon: 'user', tone: 'acc' }) +\n        HK.link({ x1: 122, y1: 78, x2: 280, y2: 46, tone: 'ok', id: id, arrow: true }) + HK.node({ x: 360, y: 44, w: 150, h: 46, label: 'Login', sub: 'password + MFA', icon: 'lock', tone: 'ok' }) +\n        HK.link({ x1: 122, y1: 100, x2: 280, y2: 132, tone: 'bad', id: id, arrow: true, dash: true }) + HK.node({ x: 360, y: 132, w: 150, h: 46, label: 'Recovery', sub: 'the door beside it', icon: 'mail', tone: 'bad' }) +\n        HK.link({ x1: 436, y1: 44, x2: 560, y2: 80, tone: 'ok', id: id, arrow: true }) + HK.link({ x1: 436, y1: 132, x2: 560, y2: 98, tone: 'bad', id: id, arrow: true, dash: true }) +\n        HK.node({ x: 630, y: 88, w: 120, h: 50, label: 'Your data', icon: 'shield', tone: 'warn' }) + HK.text(580, 156, 'only as strong as the weaker door', 'hk-cap');\n    },\n",
+   "new": "",
+   "why": "the opening picture identity is not used any more (ledger rows)"
+  },
+  {
+   "file": "src/ws-9-hack-b-hero.js",
+   "old": "    identity: ['User and identity security', 'An account has two ways in, the login and the recovery flow beside it. It is only as strong as the weaker one.'],\n",
+   "new": "",
+   "why": "its caption"
+  },
+  {
+   "file": "src/ws-9-hack-b-hero.js",
+   "old": "    modern: function (id) {\n      return HK.node({ x: 110, y: 40, w: 150, h: 44, label: 'Identity provider', sub: 'one token, many doors', icon: 'key', tone: 'acc' }) + HK.node({ x: 360, y: 40, w: 150, h: 44, label: 'Cloud account', sub: 'roles and policies', icon: 'cloud', tone: 'warn' }) +\n        HK.node({ x: 610, y: 40, w: 150, h: 44, label: 'Containers', sub: 'one flag, the host', icon: 'box', tone: 'warn' }) + HK.node({ x: 235, y: 134, w: 170, h: 44, label: 'Build pipeline', sub: 'secrets + dependencies', icon: 'gear', tone: 'bad' }) +\n        HK.node({ x: 485, y: 134, w: 170, h: 44, label: 'Other people\\'s code', sub: 'packages you trust', icon: 'file', tone: 'bad' }) +\n        HK.link({ x1: 186, y1: 40, x2: 284, y2: 40, tone: 'acc', arrow: true, flow: true, id: id }) + HK.link({ x1: 436, y1: 40, x2: 534, y2: 40, tone: 'warn', arrow: true, id: id }) +\n        HK.link({ x1: 268, y1: 112, x2: 330, y2: 64, tone: 'bad', arrow: true, id: id }) + HK.link({ x1: 485, y1: 112, x2: 420, y2: 64, tone: 'bad', arrow: true, id: id }) + HK.link({ x1: 320, y1: 134, x2: 400, y2: 134, tone: 'bad', arrow: true, id: id });\n    },\n",
+   "new": "",
+   "why": "the opening picture modern is not used any more (ledger rows)"
+  },
+  {
+   "file": "src/ws-9-hack-b-hero.js",
+   "old": "    modern: ['The modern attack surface', 'Delegated trust: one token, one role or one pipeline can open every door it was scoped to.'],\n",
+   "new": "",
+   "why": "its caption"
+  },
+  {
+   "file": "src/ws-9-art-c.js",
+   "old": "  SC['sec-web'] = function () {",
+   "new": "  SC['sec-access'] = function () {\n    // the login is genuine; every record still has to be asked for by itself\n    var o = dot(92, 86, 50, 'a', 'opacity=\".14\"') + person(92, 92, 'a') + dot(134, 50, 12, 'panel') + path('M127 50l5 6l10 -13', 'sok w3') + text(92, 162, 'really Dana', 'tb mid');\n    o += arrow(152, 95, 282, 95, 'sa w2 flow') + box(290, 64, 150, 62, 'panel', 10) + box(290, 64, 150, 62, 'sa w2', 10) + text(365, 100, 'is it hers?', 'tb mid');\n    [['invoice 1042', 50, 'ok', 'hers'], ['invoice 1043', 140, 'bad', 'not hers']].forEach(function (d, i) {\n      o += path('M444 95C490 95 486 ' + d[1] + ' 536 ' + d[1], i ? 'sbad w2 dash' : 'sok w3 draw') + box(540, d[1] - 30, 130, 60, 'panel', 6) + box(540, d[1] - 30, 130, 60, 's' + d[2] + ' w2', 6) + text(554, d[1] - 8, d[0], 'tb', 'style=\"font-size:12px\"') + map(2, function (k) { return box(554, d[1] + 4 + k * 11, 92 - k * 34, 6, 'mu', 3); }) + text(682, d[1] + 5, d[3], 't' + d[2]);\n    });\n    return o + dot(490, 118, 10, 'panel') + cross(490, 118, 6);\n  };\n\n  SC['sec-web'] = function () {",
+   "why": "S3: the opening picture of the new chapter; its caption is under placements.art"
+  },
+  {
+   "file": "src/ws-9-art-c.js",
+   "old": "lock = A.lock, key = A.key, doc = A.doc;",
+   "new": "lock = A.lock, key = A.key, doc = A.doc, person = A.person;",
+   "why": "for the new picture"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "'hack-physical', 'hack-identity', 'hack-ssh', 'hack-spoof', 'hack-web', 'hack-priv', 'hack-modern', 'hack-blue']",
+   "new": "'hack-physical', 'hack-ssh', 'hack-spoof', 'hack-web', 'hack-priv', 'hack-blue']",
+   "why": "C15, C16"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "    'hack-identity': ['hkhero', 'hkmfa', 'hkrelay', 'hkrecovery', 'hkfix', 'hkphish'],\n",
+   "new": "",
+   "why": "C15: hack-identity is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "    'hack-priv': ['hkhero', 'hkbaseline', 'hkpath'],\n    'hack-modern': ['hkhero', 'hkiam', 'hkcontainer', 'hkoauth', 'hksupply'],\n",
+   "new": "    'hack-priv': ['hkhero', 'hkbaseline', 'hkpath', 'hkcontainer', 'hkiam'],\n",
+   "why": "C16: hack-modern is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "    'hack-blue': ['hkhero', 'hkcov', 'hkrisk', 'hkfinding', 'hkmap'],\n}\n",
+   "new": "    'hack-blue': ['hkhero', 'hkcov', 'hkrisk', 'hkfinding', 'hkmap'],\n}\n# models of this kind in Defensive Security, whose chapters open with another picture (test/artviz.py)\nELSEWHERE = {\n    'sec-identity': ['hkmfa', 'hkrelay', 'hkrecovery', 'hkphish'],\n    'sec-access': ['hkoauth', 'hkfix'],\n    'sec-supply': ['hksupply'],\n}\n",
+   "why": "five labs of hack-identity and two of hack-modern stand in part 13"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "    for ch in CHAPTERS:\n        pg.goto(BASE + ch)\n        pg.wait_for_timeout(450)\n        got =",
+   "new": "    for ch in CHAPTERS + list(ELSEWHERE):\n        pg.goto(BASE + ch)\n        pg.wait_for_timeout(450)\n        got =",
+   "why": "as above"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "expect(sorted(got) == sorted(WHERE[ch]),",
+   "new": "expect(sorted(got) == sorted((WHERE | ELSEWHERE)[ch]),",
+   "why": "as above"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "        hero = pg.locator('.hk-hero').first\n",
+   "new": "        if ch in ELSEWHERE:\n            continue\n        hero = pg.locator('.hk-hero').first\n",
+   "why": "as above"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "    for ch in CHAPTERS:\n        pg.goto(BASE + ch); pg.wait_for_timeout(450)\n        wide",
+   "new": "    for ch in CHAPTERS + list(ELSEWHERE):\n        pg.goto(BASE + ch); pg.wait_for_timeout(450)\n        wide",
+   "why": "as above"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "count() == 12 and l.locator('a[href=\"#hack-ssh\"]').count() == 1, 'hkmap: twelve stops, each a link'",
+   "new": "count() == 10 and l.locator('a[href=\"#hack-ssh\"]').count() == 1, 'hkmap: ten stops, each a link'",
+   "why": "hkmap"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "lab(pg, 'hack-identity', 'hkmfa')",
+   "new": "lab(pg, 'sec-identity', 'hkmfa')",
+   "why": "C15: hack-identity is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "lab(pg, 'hack-identity', 'hkrelay')",
+   "new": "lab(pg, 'sec-identity', 'hkrelay')",
+   "why": "C15: hack-identity is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "lab(pg, 'hack-identity', 'hkrecovery')",
+   "new": "lab(pg, 'sec-identity', 'hkrecovery')",
+   "why": "C15: hack-identity is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "lab(pg, 'hack-identity', 'hkfix')",
+   "new": "lab(pg, 'sec-access', 'hkfix')",
+   "why": "C15: hack-identity is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "lab(pg, 'hack-identity', 'hkphish')",
+   "new": "lab(pg, 'sec-identity', 'hkphish')",
+   "why": "C15: hack-identity is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "lab(pg, 'hack-modern', 'hkiam')",
+   "new": "lab(pg, 'hack-priv', 'hkiam')",
+   "why": "C16: hack-modern is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "lab(pg, 'hack-modern', 'hkcontainer')",
+   "new": "lab(pg, 'hack-priv', 'hkcontainer')",
+   "why": "C16: hack-modern is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "lab(pg, 'hack-modern', 'hkoauth')",
+   "new": "lab(pg, 'sec-access', 'hkoauth')",
+   "why": "C16: hack-modern is absorbed"
+  },
+  {
+   "file": "test/hackviz.py",
+   "old": "lab(pg, 'hack-modern', 'hksupply')",
+   "new": "lab(pg, 'sec-supply', 'hksupply')",
+   "why": "C16: hack-modern is absorbed"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "hack-physical hack-identity hack-ssh hack-spoof hack-web hack-priv hack-modern hack-blue wireshark nmap httpclient",
+   "new": "hack-physical hack-ssh hack-spoof hack-web hack-priv hack-blue wireshark nmap httpclient",
+   "why": "C15, C16: two of the older chapters are absorbed"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "# Placement. The 119 chapters that existed before the part was added: none may disappear, because readers have bookmarks and\n# saved progress under these ids.",
+   "new": "# Placement. 117 of the 119 chapters that existed before the part was added: none may disappear, because readers have bookmarks and\n# saved progress under these ids. The other two were absorbed in Phase 3 and have redirects.",
+   "why": "as above; if G13 brings a similar change, count again"
+  },
+  {
+   "file": "test/rf.py",
+   "old": "check(len(EXISTING) == 119 and not set(EXISTING) - {c['id'] for c in chapters}, 'the 119 older chapters keep their ids')",
+   "new": "check(len(EXISTING) == 117 and not set(EXISTING) - {c['id'] for c in chapters}, 'the 117 older chapters keep their ids')",
+   "why": "as above"
+  },
+  {
+   "file": "test/studioviz.py",
+   "old": "for chapter in ('ai-mcp', 'sec-identity', 'pr-ca'):",
+   "new": "for chapter in ('ai-mcp', 'sec-access', 'pr-ca'):",
+   "why": "S3: the login in steps stands in sec-access"
+  },
+  {
+   "file": "apps/tui/test/ux.test.ts",
+   "old": "assert.match(text(\"sec-identity\"), /Logging in with another service/);",
+   "new": "assert.match(text(\"sec-access\"), /Logging in with another service/);",
+   "why": "S3"
+  },
+  {
+   "file": "tools/restructure.py",
+   "old": "        if old in redirects:\n            if home and redirects[old] != home:",
+   "new": "        taken = {n for o, n in redirects.items() if o != old and o.partition('/')[2] == place}   # that place already is the home of another old place\n        if old in redirects:\n            if home and redirects[old] != home and home not in taken:",
+   "why": "two chapters lose a place of the same name, so the one new place cannot be the home of both"
+  },
+  {
+   "file": "src/engine.js",
+   "old": "'best: ' + best + '/' + b.questions.length",
+   "new": "'best: ' + Math.min(best, b.questions.length) + '/' + b.questions.length",
+   "why": "P4: hack-identity-checkpoint has four questions instead of five and hack-modern-checkpoint three. A reader with 5 of 5 would see \"best: 5/4\". What is stored does not change"
+  },
+  {
+   "file": "src/engine.js",
+   "old": "'best: ' + S.done[id] + '/' + qs.length",
+   "new": "'best: ' + Math.min(S.done[id], qs.length) + '/' + qs.length",
+   "why": "P4"
+  },
+  {
+   "file": "src/ws-9-hack-e-access.js",
+   "old": "WebAuthn enforces the exact-match idea cryptographically, at the browser, for every login.",
+   "new": "The browser checks which site it is really on, at every login. A look-alike address gets nothing.",
+   "why": "C15: the exact-match idea comes later now"
+  },
+  {
+   "file": "src/ws-9-hack-e-access.js",
+   "old": "The real name only <em>starts</em> the same way, which is the exact-match lesson again.",
+   "new": "The real name only <em>starts</em> the same way: compare the whole host.",
+   "why": "C15: the exact-match idea comes later now"
+  },
+  {
+   "file": "chapters/ch_pr_10_ca.py",
+   "old": "helpful: [Identity](#sec-identity)",
+   "new": "helpful: [Authentication](#sec-identity)",
+   "why": "S3: new title"
+  },
+  {
+   "file": "src/ws-9-hack-f-spoof.js",
+   "old": "/* Ethical Hacking, chapter 8:",
+   "new": "/* Ethical Hacking, chapter 7:",
+   "why": "the part has one chapter less before it"
+  },
+  {
+   "file": "src/ws-9-hack-g-web.js",
+   "old": "/* Ethical Hacking, chapters 9 and 10:",
+   "new": "/* Ethical Hacking, chapters 8 and 9:",
+   "why": "the part has one chapter less before it"
+  }
+ ],
+ "placements": {
+  "file": "data/placements.json",
+  "remove": [
+   [
+    "move",
+    "hack-identity"
+   ],
+   [
+    "move",
+    "hack-modern"
+   ],
+   [
+    "add",
+    "hack-modern"
+   ]
+  ],
+  "set": [
+   {
+    "path": [
+     "move",
+     "sec-access"
+    ],
+    "value": {
+     "part": "sec",
+     "file": "1165",
+     "section": ""
+    }
+   },
+   {
+    "path": [
+     "sections",
+     "Planning"
+    ],
+    "value": [
+     "sec-threat",
+     "netsec",
+     "sec-identity",
+     "sec-access"
+    ]
+   },
+   {
+    "path": [
+     "art",
+     "sec-access"
+    ],
+    "value": "The login is genuine. That does not make every invoice hers."
+   }
+  ],
+  "why": "sec-access stands directly after sec-identity. The lab identity of add/hack-modern/oauth stands in chapters/ch_sec_13b_access.py now, next to the lab jwt, because add would put it behind the box on consent phishing. also names no chapter of this group. The project boxes of sec-supply (P04) and hack-priv (P10) stay."
+ },
+ "redirects": {
+  "hack-identity": "sec-identity",
+  "hack-modern": "hack-priv",
+  "sec-identity/oauth": "sec-access/oauth",
+  "sec-identity/authorisation": "sec-access/authorisation",
+  "sec-identity/sessions": "sec-access/sessions",
+  "sec-identity/real": "sec-access/real",
+  "sec-identity/lab-logging-in-with-another-service": "sec-access/lab-logging-in-with-another-service",
+  "sec-identity/lab-jwt": "sec-access/lab-jwt",
+  "sec-identity/secid-ex-jwt": "sec-access/secid-ex-jwt",
+  "sec-identity/secid-check": "sec-access/secid-check",
+  "sec-identity/secid-project": "sec-access/secid-project",
+  "sec-identity/take-an-application": "sec-access/take-an-application",
+  "sec-identity/make-a-table": "sec-access/make-a-table",
+  "sec-identity/test-the-table": "sec-access/test-the-table",
+  "hack-identity/hack-identity-ex-fixation": "sec-access/hack-identity-ex-fixation",
+  "hack-modern/hack-modern-ex-redirect": "sec-access/hack-modern-ex-redirect",
+  "hack-modern/lab-identity": "sec-access/lab-identity",
+  "hack-identity/real": "sec-identity/real-accounts",
+  "hack-identity/fixation": "sec-access/fixation",
+  "hack-identity/least-priv": "sec-identity/kerberos",
+  "hack-identity/next": "sec-identity/glossary-and-next-steps",
+  "hack-modern/oauth": "sec-access/redirect-uri",
+  "hack-modern/supply": "sec-supply/less",
+  "hack-modern/packages": "sec-supply/packages"
+ },
+ "art": "sec-access gets a scene of its own: the follow entry for src/ws-9-art-c.js draws it, placements.json has its caption. The opening pictures of hack-identity (scene identity) and hack-modern (scene modern) go: the follow entry for src/ws-9-hack-b-hero.js removes them.",
+ "locked": [
+  {
+   "box": "aeaedff1288e, warn, \"Your own systems only\"",
+   "chapter": "hack-priv",
+   "place": "real",
+   "old": "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test.",
+   "new": "(deleted, one of the two copies)",
+   "why": "The box stands twice in this section now, once from hack-priv and once from hack-modern, word for word the same. One is enough. Both stay until Gotti decides. The third copy, in sec-identity/real-accounts, stays in any case: it came with hack-identity/real."
+  }
+ ],
+ "errata": [
+  {
+   "chapter": "sec-identity",
+   "place": "passkeys",
+   "text": "E218 stands unchanged, in the paragraph and in the glossary."
+  },
+  {
+   "chapter": "sec-identity",
+   "place": "mfa",
+   "text": "E265 moved here from hack-identity/mfa, unchanged: table, hint and solution of hack-identity-ex-mfa, lab hkmfa."
+  },
+  {
+   "chapter": "sec-identity",
+   "place": "recovery",
+   "text": "E266 moved here from hack-identity/recovery, unchanged."
+  },
+  {
+   "chapter": "sec-identity",
+   "place": "mfa, checkpoint, glossary",
+   "text": "E267 moved here from hack-identity/mfa. The wording \"real site's exact origin\" stands in the table, in an answer of hack-identity-checkpoint and in the glossary."
+  },
+  {
+   "chapter": "sec-access",
+   "place": "redirect-uri",
+   "text": "E277: the false half of the sentence in the solution of hack-modern-ex-redirect is left out (ledger row). Nothing is left to correct."
+  },
+  {
+   "chapter": "hack-priv",
+   "place": "containers",
+   "text": "E278: the half sentence on -p 127.0.0.1:3000:3000 is left out (ledger row). Nothing is left to correct."
+  },
+  {
+   "chapter": "hack-priv",
+   "place": "containers",
+   "text": "E279 and E280 moved here from hack-modern/containers, unchanged."
+  },
+  {
+   "chapter": "hack-priv",
+   "place": "path, post, checkpoint",
+   "text": "E275 and E276 stand unchanged."
+  },
+  {
+   "chapter": "sec-supply",
+   "place": "chain, sbom",
+   "text": "E224 and E225 stand unchanged."
+  }
+ ],
+ "phase4": [
+  "Section titles that U20 and U23b want changed are unchanged, for example the checkpoint title \"User and identity checkpoint\" in sec-identity.",
+  "hack-priv covers containers and cloud now. Its title could say so: \"Privilege Escalation: Machines, Containers and Cloud\".",
+  "sec-identity/kerberos names Active Directory without saying what it is.",
+  "The text of the lab hksupply in sec-supply/less repeats the sentence on version ranges that stands just above it.",
+  "hack-priv/path explains PATH again in short and links to computers and py-modules. The home is zsh-basics/resolve after G03."
+ ],
+ "generated": [
+  "python3.12 tools/add_v3_updates.py (map and hours in welcome)",
+  "python3.12 tools/sync_docs.py (README.md and four pages of docs/wiki)"
+ ],
+ "checked_no_change": "No mission names an absorbed chapter. src/ws-9-art-i.js, test/rfviz.py and test/navviz.py need no change for this group.",
+ "for_other_groups": [
+  {
+   "group": "G13",
+   "text": "G13 may change test/rf.py (list EXISTING) and tools/restructure.py too: apply the follow entries of both by hand if the old text is not found."
+  },
+  {
+   "group": "G17",
+   "text": "The follow entry for chapters/ch_sec_09_netsec.py may meet a change of G17."
+  }
+ ],
+ "questions": [
+  "The blueprint gives no titles for the two halves of S3. They are \"Authentication: Passwords, Passkeys and Tickets\" and \"Authorisation and Sessions\", after U20. Good?",
+  "U24b would lead the link of pr-ca to sec-access/authorisation. It still leads to sec-identity. Change it?",
+  "May one of the two equal boxes in hack-priv/real go (see locked)?"
+ ]
+}

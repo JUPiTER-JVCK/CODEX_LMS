@@ -1,4 +1,5 @@
 /* projfinder: every project in the book, collected from the chapters themselves, with filters and the reader's own progress.
+   args {title, about, part: the ID of a part that is chosen at the start}, all optional.
    shot: a screenshot of a finished project, args {src (data URI), w, h, alt, caption}. */
 (function () {
   'use strict';
@@ -23,7 +24,7 @@
     const progress = p => Array.from({ length: p.steps }, (_, i) => p.id + '#' + i).filter(k => done[k]).length;
     root.append(top, row);
     const used = [...new Map(list.map(p => [p.part, p.partName]))];
-    const part = V.select(top, 'Part', [['', 'All parts'], ...used], show, '');
+    const part = V.select(top, 'Part', [['', 'All parts'], ...used], show, used.some(([id]) => id === a.part) ? a.part : '');
     const level = V.select(top, 'Level', [['', 'Any'], ...ORDER.map(k => [k, LEVEL[k]])], show, '');
     const text = h('input', { type: 'search', placeholder: 'python, dns, backup …', 'aria-label': 'Search titles and skills' });
     top.append(h('label', {}, [h('span', { text: 'Search' }), text]));
@@ -36,7 +37,7 @@
     let shown = 12;
     function filtered() {
       const q = text.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      return list.filter(p => (!part.value || p.part === part.value) && (!level.value || p.level === level.value) && p.time <= time.value && (!big.checked || p.part === 'proj') &&
+      return list.filter(p => (!part.value || p.part === part.value) && (!level.value || p.level === level.value) && p.time <= time.value && (!big.checked || p.part === 'field' || p.part === 'proj') &&
         (!fresh.checked || !p.steps || progress(p) < p.steps) && q.every(w => (p.title + ' ' + p.from + ' ' + p.skills.join(' ')).toLowerCase().includes(w)));
     }
     function card(p) {

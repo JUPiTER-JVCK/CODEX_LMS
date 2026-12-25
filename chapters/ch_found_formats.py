@@ -2,7 +2,7 @@ from lib import *
 import corkami
 import samples
 
-# Foundations, after How Computers Work. What is inside a file: numbers, character sets, signatures, chunks, and why one file
+# Data Representation and Algorithms, after Algorithms. What is inside a file: numbers, character sets, signatures, chunks, and why one file
 # can be several kinds at once. Built on Ange Albertini's corkami work (formats, pocs, pics): the sample files are his
 # smallest valid files (data/corkami/mini), and the diagrams redraw ideas from his posters for this book.
 
@@ -10,7 +10,7 @@ PNG_B64 = corkami.b64('mini/png.png')
 POLY = corkami.polyglot()
 
 blocks = [
-    P('''[How Computers Work](#computers) showed that a file is a numbered row of bytes and that `xxd` lets you read them. This chapter asks the next question: **how does a program know what those bytes mean?** A JPEG, a PDF, a ZIP and an app are all just bytes. What makes each one *that kind* of file
+    P('''The last chapter chose methods for data while a program runs. When the program ends, a file remains, and somebody else has to make sense of its bytes. [How Computers Work](#computers) showed that a file is a numbered row of bytes and that `xxd` lets you read them. This chapter asks the next question: **how does a program know what those bytes mean?** A JPEG, a PDF, a ZIP and an app are all just bytes. What makes each one *that kind* of file
     is a **format**, an agreement about which byte means what, and a reader that follows it. You will see the agreements up close: a picture written as a list of numbers, the same byte meaning six different characters, the "magic" bytes that announce a type, the chunks that most formats are built from, and the
     real, smallest-possible files of a dozen formats, byte by byte. Then you will break the rule that a file has one type, with a single file that is a PNG, a PDF and a ZIP at once.'''),
     P('''Why it matters beyond curiosity: almost every security check that looks at an uploaded file, an email attachment or a download is a **file-format parser** making a decision, and almost every forensic tool is one too. Knowing how parsers read is what lets you see where two of them disagree. Much of this chapter draws on the
@@ -32,7 +32,7 @@ blocks = [
     P('''Text is numbers too, but *which* character a number means depends on a table, the **character set** (or encoding). [How Computers Work](#computers) introduced ASCII and UTF-8. ASCII only defines 128 values, so for decades every system filled the other 128 values of a byte in its own way, and IBM's mainframes
     never used ASCII at all. The same byte, `0xE9`, is `é` on Windows, `Θ` on an original IBM PC and `È` on a classic Mac. Pick a character set and click a byte:'''),
     WIDGET('charsets', **corkami.charsets()),
-    P('''Two things to take away. First, **a text file does not say which character set it uses**; the reader guesses, or is told by a header such as `Content-Type: text/html; charset=utf-8`. When the guess is wrong you get **mojibake**: `café` saved as UTF-8 and read as Windows-1252 becomes `cafÃ©`, because `é` is two bytes in UTF-8 and each byte is
+    P('''Two things to take away. First, **a text file does not say which character set it uses**; the reader guesses, or is told by a header such as `Content-Type: text/html; charset=utf-8`. HTTP is the protocol of the web; an **HTTP header** is a line of that request or reply, and `Content-Type` is the header that names the type and, for text, the character set. When the guess is wrong you get **mojibake**: `café` saved as UTF-8 and read as Windows-1252 becomes `cafÃ©`, because `é` is two bytes in UTF-8 and each byte is
     read as one character. Second, **UTF-8 won** precisely because its first 128 values *are* ASCII, so old files and protocols keep working, and every other character gets a multi-byte sequence that can never be mistaken for ASCII.'''),
     TABLE(['Character set', 'Where you still meet it', 'Byte 0x41', 'Byte 0xE9'], [
         ['ASCII (7-bit)', 'protocols: HTTP headers, SMTP, DNS names', '`A`', 'not defined'],
@@ -85,11 +85,11 @@ blocks = [
     "right": they answer different questions. Try a file of your own too; nothing leaves the page.'''),
     CALLOUT('warn', 'The extension is a hint, the bytes are the truth, and the reader decides',
             '''Three different things are easy to confuse: the **name** (`photo.jpg`, chosen by whoever saved it), the **signature** (what the first bytes claim), and what the **reader** actually does with the bytes. An upload filter that checks the extension, a virus scanner that checks the signature and a browser that renders the content
-            can each reach a different answer about the same file. Attacks live in those gaps; see [Hacking Web Apps](#hack-web) for file uploads.'''),
+            can each reach a different answer about the same file. Attacks live in those gaps; see [Web and API Attacks](#hack-web) for file uploads.'''),
 
     H2('Structure: headers, chunks and length fields', 'chunks'),
     P('''After the signature, almost every binary format is built from one idea: **type, length, value** (TLV). Each piece of the file says what it is and how long it is, followed by that many bytes of content. A reader that meets a type it does not know can simply jump over it, which is how formats grow new features without breaking old readers.
-    PNG calls the pieces **chunks**:'''),
+    PNG stores those lengths **big-endian**: the most significant byte first. PNG calls the pieces **chunks**:'''),
     ASCII('''
       ┌──────────────┬──────────────┬─────────────────────────────┬──────────────┐
       │ ⟪b:length⟫       │ ⟪m:type⟫         │ ⟪g:data⟫                        │ ⟪y:CRC-32⟫       │
@@ -101,7 +101,7 @@ blocks = [
                 └─ ⟪d:critical chunks are UPPERCASE; ancillary ones start lowercase and may be skipped⟫
     '''),
     P('''The case of each letter of a chunk type is a flag (bit 5, the one that separates `A` from `a`). A lowercase **first** letter means **ancillary**: "if you do not understand me, skip me", which is exactly what a reader does with `tEXt` (a comment) or a chunk it has never seen. That rule lets you hide anything inside a valid PNG, and you will use it below.
-    A lowercase second letter means private, the third is reserved and must be uppercase, and a lowercase fourth means "safe to copy when editing".'''),
+    A lowercase second letter means private, the third is reserved and must be uppercase, and a lowercase fourth means "safe to copy when editing". The four bytes after the data are a **CRC-32**, a 32-bit checksum: the remainder of treating those bytes as one large number and dividing by a fixed one. The next chapter builds that idea.'''),
     P('''Other formats use the same pattern with different spellings:'''),
     TABLE(['Format', 'Pieces', 'Type', 'Length', 'Skippable piece'], [
         ['PNG', 'chunks', '4 ASCII letters', '4 bytes, big-endian, before the type', 'any chunk with a lowercase first letter'],
@@ -185,8 +185,10 @@ blocks = [
     00000000: cafe babe 0000 0002                      ........
     '''),
 
+    *BLOCKS('formats-mac'),
+
     H2('Inside a JPEG', 'jpeg'),
-    P('''The JPEG segments above are only the wrapper. The picture itself is not stored as pixels at all. JPEG (1992) is built on two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves, and only one of them throws anything away:'''),
+    P('''The JPEG segments above are only the wrapper. The picture itself is not stored as pixels at all. JPEG (1992) is built on two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves. Two of them can throw data away: shrinking the colour, and rounding after the division:'''),
     ASCII('''
       RGB pixels
       ──▶ ⟪c:YCbCr⟫                 split brightness (Y) from colour (Cb, Cr)
@@ -197,6 +199,7 @@ blocks = [
       ──▶ ⟪g:zigzag + Huffman⟫      order coarse to fine, code the run of zeros in a few bits
       ──▶ .jpg
     '''),
+    P('''The DCT describes each block as a mixture of 64 patterns, from flat to finely chequered, and each weight says how much of one pattern the block holds. The last step in the diagram is [Huffman coding](#codes/huffman): short bit strings for frequent values. The next chapter builds it.'''),
     WIDGET('jpegdct', b64=samples.jpegs()['base']),
     P('''Things to try: drag the quality to 5 and the picture breaks into its 8 × 8 blocks; click a block on the edge of the monitor and see how many coefficients survive. Switch to **what was lost**: the errors sit on edges and text, never on flat areas. Switch to **Cb** or **Cr**, then compare 4:2:0 with 4:4:4: halving the colour removes three quarters of the colour numbers, and you can hardly see it.
     That is also why JPEG is the wrong format for screenshots, diagrams and text: sharp edges are exactly what it discards, and PNG keeps every pixel.'''),
@@ -229,7 +232,11 @@ blocks = [
             '''Look first: `exiftool photo.jpg` (from Homebrew) lists every tag, and `exiftool -all= photo.jpg` removes them. On an iPhone, the share sheet's **Options** can turn off location for one photo. For documents, Word and Pages can remove personal information when saving, and exporting a PDF afresh drops old versions. Remember that stripping cannot remove what is *in* the picture: a street sign, a reflection, the view from a window.'''),
 
     H2('Parse a PNG yourself', 'parse'),
-    P('''A parser for a TLV format is a loop: read the length and type, take that many bytes, check the CRC, jump to the next chunk. Here it is for the 84-byte PNG from above. Once the chunks are found, the pixel data is just the `IDAT` contents decompressed with zlib: one filter byte, then one bit per pixel for this black-and-white image. Run it:'''),
+    P('''A parser for a TLV format is a loop: read the length and type, take that many bytes, check the CRC, jump to the next chunk. Lengths and checksums are numbers stored as raw bytes, so first you need a way to turn bytes into numbers.'''),
+    H3('Numbers and bytes with struct', 'struct'),
+    *BLOCKS('formats-struct'),
+    H3('Walk the chunks', 'walk-the-chunks'),
+    P('''Here is the loop for the 84-byte PNG from above. Once the chunks are found, the pixel data is just the `IDAT` contents decompressed with zlib: one **filter byte** at the start of each row, which says how that row was predicted from the one above, then one bit per pixel for this black-and-white image. Run it:'''),
     RUN('''
     import base64, struct, zlib
 
@@ -275,23 +282,7 @@ blocks = [
     WIDGET('polyglot', b64=corkami.b64(POLY), name='polyglot.png'),
     P('''Download it and try it in Terminal: `file polyglot.png` says PNG, `unzip -l polyglot.png` lists `hello.txt`, and `open -a Preview polyglot.png` shows the image, while the same bytes renamed `polyglot.pdf` open as a page. A **polymock** (the widget in the magic section) only *looks* like many types to signature checks; a polyglot actually *works* as each.
     Albertini's [corkami/pocs](https://github.com/corkami/pocs) holds far stranger ones, valid in four or five formats at once, including files that are both a program and a document.'''),
-    TABLE(['Where polyglots matter', 'What goes wrong'], [
-        ['**File uploads**', 'a filter accepts `avatar.png` because it is a valid PNG; the server later serves it as HTML or runs it as a script'],
-        ['**Content filters and antivirus**', 'the scanner identifies the file as one harmless type; the program that opens it reads another'],
-        ['**Content-Security-Policy bypasses**', 'a file that is both an image and valid JavaScript can be loaded as a script from an allowed origin'],
-        ['**Forensics and evidence**', 'a tool reports one type and misses the archive hidden inside or after it'],
-        ['**Hash collisions**', 'combined with a weak hash, two files can share one digest yet show different content: [Hash Collisions](#crypto-collisions)'],
-    ], 'Why one file with two meanings is a security problem'),
-    CALLOUT('tip', 'Defending against format confusion',
-            '''Decide a file's type **once**, from its bytes, with one parser; then **re-encode** it (decode the image and write a fresh PNG) so nothing the parser skipped survives, and serve it with an explicit `Content-Type` and `X-Content-Type-Options: nosniff`. Strip or reject what you do not need, such as trailing data after `IEND` or a ZIP end record inside an image.'''),
-
-    H2('See it for real', 'real'),
-    P('''Every tool here is on a Mac already. Look at the first bytes of a few files you own, and see what `file` thinks of them:'''),
-    SH("xxd -l 16 ~/Desktop/*.png | head"),
-    SH("file ~/Downloads/* | head -20"),
-    SH("unzip -l ~/Downloads/*.docx 2>/dev/null | head"),
-    SH("tail -c 200 some.pdf"),
-    P('''A `.docx` is a ZIP of XML files, so `unzip -l` lists its parts. The end of a PDF shows `startxref` and `%%EOF`. Try `xxd` on a `.jpg`: the first bytes are `ffd8 ffe0` or `ffd8 ffe1` (an `APP1` segment, which holds the camera's EXIF data, often including where the photo was taken).'''),
+    P('''Where a filter, a scanner or a server takes such a file for one thing and the program that opens it reads another, the check has been fooled. [Strange Files](#sec-files) builds polyglots and shows a check that holds, and [Hash Collisions](#crypto-collisions) combines the trick with a broken hash function.'''),
 ]
 
 blocks += [
@@ -467,8 +458,6 @@ blocks += [
             '`é` is two bytes in UTF-8, `C3 A9`; Windows-1252 reads each byte as its own character, `Ã` and `©`. That is mojibake.'),
           Q('What makes a polyglot possible?', [('A bug in one operating system', False), ('Readers that start in different places and skip what they do not understand', True), ('Encryption', False), ('A file larger than 4 GB', False)],
             'PNG skips unknown ancillary chunks, PDF accepts its header anywhere in the first kilobyte, ZIP reads from the end. Each reader sees only its own parts.'),
-          Q('What is the safest way to accept an uploaded image?', [('Check that the name ends in .png', False), ('Check the first 8 bytes', False), ('Decode it with one image library and re-encode a fresh file, then serve it with an explicit type and nosniff', True), ('Scan it with two antivirus engines', False)],
-            'Re-encoding keeps only the pixels, so anything the decoder skipped (extra chunks, appended archives) is gone; an explicit `Content-Type` with `nosniff` stops the browser guessing.'),
           Q('Which step of JPEG compression actually loses information?', [('Converting RGB to YCbCr', False), ('The DCT', False), ('Dividing the DCT coefficients by the quantisation table and rounding', True), ('Huffman coding', False)],
             'The DCT only re-expresses 64 pixels as 64 pattern weights, and Huffman coding is lossless. Rounding after division is where detail goes, most of all for the fine patterns, which have the biggest divisors. (Shrinking the colour planes to 4:2:0 also discards data, but it is optional.)'),
           Q('You crop a photo and post it. What can still show the part you cut off?', [('Nothing: cropping removes those pixels', False), ('The Exif thumbnail, if the editor did not rebuild it', True), ('The quantisation table', False), ('The JPEG comment segment, always', False)],
@@ -476,21 +465,29 @@ blocks += [
           Q('An MP4 recording stopped when the phone\'s battery died. Why will it not play, although most of its bytes are there?', [('MP4 is encrypted', False), ('The `moov` box, the index of where each frame is, was going to be written at the end', True), ('The last frame is a key frame', False), ('MP4 needs a trailer like ZIP', False)],
             '`mdat` is just frames back to back; only `moov` says where each starts and how long it is. Recovery tools rebuild `moov` from a healthy file made by the same device.')),
 
-    H2('Glossary and next steps'),
+    H2('See it for real', 'real'),
+    P('''Every tool here is on a Mac already. Look at the first bytes of a few files you own, and see what `file` thinks of them:'''),
+    SH("xxd -l 16 ~/Desktop/*.png | head"),
+    SH("file ~/Downloads/* | head -20"),
+    SH("unzip -l ~/Downloads/*.docx 2>/dev/null | head"),
+    SH("tail -c 200 some.pdf"),
+    P('''A `.docx` is a ZIP of XML files, so `unzip -l` lists its parts. The end of a PDF shows `startxref` and `%%EOF`. Try `xxd` on a `.jpg`: the first bytes are `ffd8 ffe0` or `ffd8 ffe1` (an `APP1` segment, which holds the camera's EXIF data, often including where the photo was taken).'''),
+
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, explain what a JPEG encoder throws away and where a photo keeps its location, and build and explain a polyglot.'''),
-    P('''Next: [Codes](#codes) makes bytes shorter, safer and repairable: compression, check digits and QR codes. After it, [How Networks Work](#networks) moves the same bytes between machines, where every protocol header is another format. Later, [Hash Collisions](#crypto-collisions) combines this chapter with a broken hash function to make two different files share one MD5, and [Wireshark](#wireshark) reads the pcap format you saw here. For much more, Ange Albertini's
-    [corkami/formats](https://github.com/corkami/formats) and his posters in [corkami/pics](https://github.com/corkami/pics) (CC BY 4.0) draw dozens of formats byte by byte. Two later chapters come back to files: [OpenCV](#opencv) works on the pixels of a picture, and [AI Foundations](#ai-foundations/gguf) opens the file of a language model (GGUF).'''),
-    P('''To identify files for real, see [P01: What Is This File, Really?](#itp-magic). It sorts a USB stick’s worth of misnamed, truncated and disguised files by their bytes, and repairs one of them on a copy.'''),
+    P('''To identify files for real, see [P01: What Is Really on This USB Stick?](#itp-magic). It sorts a USB stick’s worth of misnamed, truncated and disguised files by their bytes, and repairs one of them on a copy.'''),
+    P('''A format says what the bytes mean. It does not say how to make them fewer, or how to notice that one is wrong. Next: [Codes: Shorter, Safer, Repairable](#codes) does both, with compression, check digits and QR codes. Later, [How Networks Work](#networks) moves the same bytes between machines, where every protocol header is another format. [Hash Collisions](#crypto-collisions) combines this chapter with a broken hash function to make two different files share one MD5, and [Wireshark](#wireshark) reads the pcap format you saw here. For much more, Ange Albertini's
+    [corkami/formats](https://github.com/corkami/formats) and his posters in [corkami/pics](https://github.com/corkami/pics) (CC BY 4.0) draw dozens of formats byte by byte. Two later chapters come back to files: [OpenCV](#opencv) works on the pixels of a picture, and [Running Models](#ai-inference/gguf) opens the file of a language model (GGUF).'''),
 ]
 
 terms = [
     ('file format', 'an agreement about what each byte of a file means, followed by every program that reads or writes it'),
-    ('magic number', 'a fixed byte sequence, usually at the start of a file, that identifies its format; also called a signature'),
+    ('magic number (file signature)', 'a fixed byte sequence, usually at the start of a file, that identifies its format; also called a signature'),
     ('character set', 'a table that maps byte values to characters; also called an encoding or code page'),
     ('mojibake', 'garbled text from decoding bytes with the wrong character set, such as cafÃ© for café'),
     ('EBCDIC', 'IBM\'s mainframe character set, unrelated to ASCII, still used in banking and airline systems'),
     ('TLV', 'type, length, value: the pattern most binary formats are built from, which lets readers skip pieces they do not understand'),
-    ('chunk', 'one TLV piece of a PNG (or RIFF) file: length, type, data and checksum'),
+    ('chunk (file format)', 'one TLV piece of a PNG (or RIFF) file: length, type, data and checksum'),
     ('ancillary chunk', 'a PNG chunk whose name starts with a lowercase letter; a reader may skip it'),
     ('end of central directory', 'the record at the end of a ZIP file where a reader starts; it points to the list of files'),
     ('xref table', 'the table near the end of a PDF that gives the byte offset of every object'),
@@ -507,7 +504,7 @@ terms = [
     ('YCbCr', 'brightness (Y) plus two colour differences (Cb, Cr): how JPEG and video store colour, so the colour can be kept at lower resolution'),
     ('chroma subsampling', 'storing colour at lower resolution than brightness; 4:2:0 keeps one colour sample per 2 × 2 pixels'),
     ('DCT', 'discrete cosine transform: rewrites an 8 × 8 block of pixels as the weights of 64 standard patterns'),
-    ('quantisation', 'dividing each DCT weight by a number from a table and rounding: the lossy step of JPEG, set by the quality'),
+    ('quantisation (JPEG)', 'dividing each DCT weight by a number from a table and rounding: the lossy step of JPEG, set by the quality'),
     ('progressive JPEG', 'a JPEG stored in several scans, coarse to fine, so a partial download shows the whole picture blurred'),
     ('Exif', 'camera metadata in a photo (camera, settings, time, GPS, thumbnail), stored as a small TIFF structure in a JPEG\'s APP1 segment'),
     ('IFD', 'image file directory: a list of 12-byte tag entries in TIFF and Exif, linked to other IFDs by offsets'),
@@ -515,13 +512,20 @@ terms = [
 ]
 
 CHAPTER = chapter('formats', 'File Formats',
-                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
-                  'computers', 80,
+                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
+                  'computers', 145,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
                    'Walk a chunked (type-length-value) format such as PNG by hand and in Python, and say why ZIP and PDF are read from the end',
                    'Find the signature, CPU and entry point in ELF, Mach-O and PE headers',
                    'Explain how JPEG stores a photo (YCbCr, 8 × 8 blocks, DCT, quantisation) and how WAV, MP3, MP4, tar and .docx are built',
                    'Find the metadata in a photo (Exif tags, GPS, thumbnail) and in other formats, and remove it before sharing',
-                   'Build and explain a polyglot, and say how an upload handler should defend against format confusion'],
-                  blocks, terms, level='basics', part='found', file='02a-formats.gm')
+                   'Recognise the file formats macOS is made of and look inside each with the right tool',
+                   'Build and explain a polyglot'],
+                  blocks, terms, level='intermediate', part='found', file='02a-formats.gm',
+                  needs=['computers', 'py-basics', 'py-modules'],
+                  summary=['A file is a numbered row of bytes. A format is the agreement that says what those bytes mean, and a reader that follows it.',
+                           'A text file does not name its character set. The wrong table turns UTF-8 café into mojibake.',
+                           'Readers look at the signature, not the file name. Most binary formats then use type, length and value, so a reader can skip a piece it does not know.',
+                           'ZIP and PDF are read from the end. JPEG throws data away when it shrinks the colour and when it rounds after dividing the DCT weights.',
+                           'One file can be a PNG, a PDF and a ZIP at once, because those readers start in different places and skip what they do not understand.'])

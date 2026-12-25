@@ -10,8 +10,8 @@ blocks = [
     P('You can start here on the page. The database below contains the real logs of that day.'),
     TABLE(['You need', 'Details'], [
         ['Time', 'an evening for the hunt, a second one for the desk'],
-        ['Chapters', '[Detection](#sec-detect), [SQL for Analysis](#sql-analytics), [Packet Capture](#capture)'],
-        ['Tools', '`pip install duckdb`; for your own recordings Zeek and Suricata'],
+        ['Chapters', '[Detection](#sec-detect), [SQL for Analysis](#sql-analytics), [Packet Capture with tcpdump](#capture)'],
+        ['Tools', '`python3 -m pip install duckdb`; for your own recordings Zeek and Suricata'],
         ['You practise', 'getting an overview, forming a suspicion, turning it into a rule, testing the rule'],
     ]),
     KIT('siem', 'The recording, the logs, the rules and the tests. The file truth.json contains the solution.', 'Detective’s desk'),
@@ -55,7 +55,7 @@ blocks = [
         'Names', 'zone is the end of the name. One line stands out. But look at the second one too: long random names can be harmless.', db='office', tasks=[
             ('Show three of the suspicious names in the order in which they were asked. Column: name.', "SELECT name FROM dns WHERE zone = 'sync-cdn.example' ORDER BY ts LIMIT 3;", 'ORDER BY ts', True),
             ('Each name carries 30 bytes. Estimate for zone sync-cdn.example how many bytes per second were carried out, rounded to whole bytes. Column: rate.', "SELECT round(count(*) * 30 / (max(ts) - min(ts))) AS rate FROM dns WHERE zone = 'sync-cdn.example';", 'Number of names times 30, divided by the duration.', False)]),
-    P('Delivery networks for pictures also use random names. The difference is in the number and in the length: a few dozen with 32 characters there, 260 with over 80 here. Twenty bytes per second sounds like nothing. But in a night that is more than half a megabyte, and a list of customers is not larger.'),
+    P('Delivery networks for pictures also use random names. The difference is in the number and in the length: a few dozen with 32 characters there, 260 with over 80 here. Twenty bytes per second sounds like nothing. But in a night that is more than half a megabyte, and a list of customers is not larger. The attack itself is in [DNS tunnelling](#hack-dns/tunnel).'),
     H2('From finding to rule', 'rules'),
     P('What you have found by hand once, the desk should do by itself every night. Each rule is a file: the question in SQL, and above it in words why it is suspicious and what to do. `hunt.py` loads the logs into DuckDB, runs every rule and writes a report that a colleague can understand without having seen the data.'),
     SRC('siem', 'rules/tunnel.sql', None, None, 'rules/tunnel.sql'),
@@ -91,7 +91,7 @@ blocks = [
           Q('Why does the rule for scans count different doors and not attempts?', [('Because the monitoring makes many attempts on few doors', True), ('Because attempts are not recorded', False)], 'You saw both next to each other.'),
           Q('You exclude port 123 from the rule for regular callers. What is the price?', [('An attacker who uses this port is not noticed', True), ('None', False)], 'So write down the exception, and check from time to time who uses it.'),
           Q('A rule has raised no alarm for six months. What does that mean?', [('Nothing, as long as you do not test it', True), ('The network is safe', False)], 'Perhaps the logs have not arrived since April.')),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The [documentation of Zeek](https://docs.zeek.org/) explains every column, above all `conn_state` and `history`. Recordings of real infections for practice are collected at [malware-traffic-analysis.net](https://www.malware-traffic-analysis.net/), with exercises and solutions. Next project: [Draw a File](#pr-poster).'),
 ]
 
@@ -101,6 +101,13 @@ CHAPTER = chapter('pr-siem', 'B11: A Detective’s Desk',
                   blocks, [('network sensor', 'a program that turns packets into a log of conversations'),
                            ('beaconing', 'regular calls of malicious software to its operator'),
                            ('DNS tunnel', 'data hidden in the names of DNS questions'),
-                           ('false positive', 'an alarm for something harmless'),
                            ('detection as code', 'keeping rules as tested files under version control')],
-                  part='proj', file='43p-1-11-siem.gm', section=SECTION)
+                  part='proj', file='43p-1-11-siem.gm', section=SECTION,
+                  needs=['sec-detect', 'sql-analytics', 'capture'],
+                  summary=[
+                      'Zeek turns a recording of packets into a table of conversations. Get to know what is normal before you look for evil.',
+                      'A scan is found by the number of different doors, not by the number of attempts. The monitoring knocks often on the same three.',
+                      'Malicious software that calls home at fixed intervals stands out by how little the gaps vary. Harmless clocks do the same, so the exceptions have to be named.',
+                      'Data hidden in DNS names show as many long random names. A rule that found something by hand should find it again every night, and a test should prove that.',
+                      'Signatures find known evil quickly. A rule about names still finds the attacker when the domain changes. Use both.',
+                  ])

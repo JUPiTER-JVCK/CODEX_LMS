@@ -559,7 +559,7 @@ blocks = [
         Router# show system insecure configuration
         Router# show system insecure profile
         Router# show system security mode'''),
-    P('''The first command lists what in **your** configuration is affected, the second what this release counts as insecure, and the third the current mode (from 26.1.1 on). An upgrade does not break a working network: if the old configuration contains such commands, the device adds the line `system mode insecure` by itself and carries on. Read that line as a list of things to do. Replace the commands one by one, then type `no system mode insecure`. Cisco keeps [the details for every feature](https://www.cisco.com/c/en/us/about/trust-center/resilient-infrastructure/insecure-feature-restrictions-on-ios-xe.html) on one page. Packet Tracer imitates older versions, which know nothing of all this.'''),
+    P('''The first command lists what in **your** configuration is affected, the second what this release counts as insecure, and the third the current mode (from 26.1.1 on). An upgrade does not break a working network: if the old configuration contains such commands, the device adds the line `system mode insecure` by itself and carries on. Read that line as a list of things to do. Replace the commands one by one, then type `no system mode insecure`. Cisco keeps [the details for every feature](https://www.cisco.com/site/us/en/about/trust-center/insecure-feature-restrictions-on-ios-xe.html) on one page. Packet Tracer imitates older versions, which know nothing of all this.'''),
 
     H2('Interfaces', 'interfaces'),
     TABLE(['Name', 'Short', 'Example', 'Notes'], [
@@ -676,6 +676,7 @@ blocks = [
     ,
 
     H2('VLANs and switching', 'switching'),
+    P('VLANs, trunks and spanning tree are taught in [Switching and Routing](#routing/lan).'),
     CMD('vlan', 'ios-sw', 'ios-sw', 'Create a VLAN and give it a name.',
         'vlan ID[,ID-ID] | name NAME',
         ['VLAN 1 exists and cannot be deleted; normal VLANs are 2 to 1001, extended 1006 to 4094 (VTP transparent or v3). The VLAN is '
@@ -870,6 +871,7 @@ blocks = [
     ,
 
     H2('Routing', 'routing'),
+    P('How routers learn the way is taught in [Switching and Routing](#routing/learning). BGP is taught in [Switching and Routing](#routing/bgp).'),
     TABLE(['Code', 'Source', 'Default administrative distance'], [
         ['`C` / `L`', 'connected network / local address (/32)', '0'],
         ['`S`', 'static route', '1'], ['`S*`', 'static default route', '1'],
@@ -893,8 +895,7 @@ blocks = [
             Gateway of last resort is 203.0.113.1 to network 0.0.0.0
 
             S*    0.0.0.0/0 [1/0] via 203.0.113.1
-                  192.168.50.0/24 is subnetted, 1 subnets
-            S        192.168.50.0 [1/0] via 10.0.12.2''')],
+            S        192.168.50.0/24 [1/0] via 10.0.12.2''')],
         see=['show ip route', 'router ospf'], tags=['routing'])
     ,
     CMD('show ip route', 'ios-show', 'ios-rt', 'The routing table: what the router will do with each destination.',
@@ -1095,6 +1096,7 @@ blocks = [
     ,
 
     H2('Access control lists', 'acl'),
+    P('ACLs as a firewall are taught in [Network Security Fundamentals](#netsec/firewalls).'),
     P('''An ACL is an ordered list of `permit` and `deny` lines. A packet is checked against each line in turn and the **first match
     wins**; if nothing matches, an invisible `deny any` at the end drops it. Place **standard** ACLs (source only) close to the
     destination and **extended** ACLs (source, destination, protocol, port) close to the source.'''),
@@ -1210,6 +1212,7 @@ blocks = [
     ,
 
     H2('DHCP and DNS services', 'dhcp'),
+    P('DHCP snooping is taught in [Network Security Fundamentals](#netsec).'),
     CMD('ip dhcp pool', 'ios-svc', 'ios', 'Run a DHCP server on the router or switch.',
         'ip dhcp excluded-address FIRST [LAST] | ip dhcp pool NAME | network PREFIX MASK | default-router IP | dns-server IP | domain-name NAME | lease DAYS [HOURS] [MIN]',
         ['Exclude the static addresses (gateway, servers, printers) **before** clients ask, or the router may hand them out. The pool\'s '
@@ -1589,10 +1592,8 @@ terms = [
     ('SVI', 'switched virtual interface: `interface vlan N`, an IP interface for a VLAN on a switch'),
     ('trunk', 'a switch link carrying several VLANs, each frame tagged with 802.1Q (except the native VLAN)'),
     ('native VLAN', 'the VLAN whose frames cross an 802.1Q trunk untagged; must match at both ends'),
-    ('wildcard mask', 'an inverted mask used by ACLs and OSPF: 0 bits must match, 1 bits are ignored'),
     ('administrative distance', 'how much a router trusts a route source; the lowest wins when sources offer the same prefix'),
     ('PAT', 'port address translation (NAT overload): many inside hosts share one public address'),
-    ('DHCP snooping', 'a switch feature that drops DHCP server messages on untrusted ports and records IP-to-port bindings'),
     ('ip helper-address', 'interface command that relays DHCP broadcasts to a server on another subnet'),
     ('err-disabled', 'a port state in which the switch has shut the port itself because of a violation'),
     ('configuration register', 'a 16-bit boot setting; 0x2102 is normal, 0x2142 skips the startup config'),
@@ -1600,10 +1601,18 @@ terms = [
 
 CHAPTER = chapter('cisco', 'Cisco IOS Cheat Sheet',
                   'Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples',
-                  'cheats', 30,
+                  'cheats', 50,
                   ['Tell from the prompt which IOS mode you are in and move between modes',
                    'Find, filter and save configuration with show, copy and output modifiers',
                    'Configure secure access, interfaces, VLANs, trunks and spanning tree on a switch',
                    'Configure static and dynamic routing, ACLs, NAT, DHCP and DNS on a router',
                    'Pick the right show command for a question and troubleshoot by interface status'],
-                  blocks, terms, level='basics', part='ref', file='90-cisco.gm')
+                  blocks, terms, level='intermediate', part='ref', file='90-cisco.gm',
+                  needs=['routing', 'addressing', 'netsec'],
+                  summary=[
+                      'This is a lookup page for the Cisco IOS command line. IOS is modal: the prompt tells you which commands that mode accepts.',
+                      'Each card gives the syntax, the options you will actually use, and a worked example with the output you should expect.',
+                      'The groups run from getting around the CLI, through saving, securing the box, interfaces, VLANs, routing, ACLs, NAT, DHCP and DNS, to watching and troubleshooting.',
+                      'Changes live in the running config until you copy them to the startup config.',
+                      'The checkpoint asks you to diagnose from the prompt, a trunk list, DHCP snooping and `show ip interface brief`.',
+                  ])

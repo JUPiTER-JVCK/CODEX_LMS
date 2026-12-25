@@ -1,0 +1,7 @@
+[
+ {
+  "t": "p",
+  "text": "`tcpdump` is the right tool for a quick look and for remote machines. For serious reading you want **Wireshark**: the same capture engine with a graphical interface that decodes thousands of protocols, colours by type, and lets you click a packet and see every field. **tshark** is its command-line twin, built for pipes.",
+  "line": 412
+ }
+]

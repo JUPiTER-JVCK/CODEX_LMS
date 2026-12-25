@@ -92,8 +92,8 @@ blocks = [
     (a big download, an upload, a TLS handshake with a large certificate chain). Large packets are dropped because they do not fit, and the ICMP message
     that should tell the sender to send smaller packets (**path MTU discovery**) is blocked somewhere. This is a **PMTU black hole**, and it is the first
     thing to suspect when "the VPN is connected but some sites hang".'''),
-    P('''Find the limit by pinging with the don\'t-fragment bit set (`-D`) and a payload size (`-s`). On a Mac, `-s` is the payload size, and 28 bytes of IP and
-    ICMP headers are added to it. With a tunnel MTU of 1420, the largest payload that passes is 1420 − 28 = 1392:'''),
+    P('''Find the limit with `ping -D -s`, as in [Reachability](#net-reach/mtu). The 28 bytes of IP and ICMP headers are added to the payload, so with a tunnel MTU of 1420
+    the largest payload that passes is 1420 − 28 = 1392:'''),
     TERM('''
         $ ping -D -c 1 -s 1392 10.8.0.1
         PING 10.8.0.1 (10.8.0.1): 1392 data bytes
@@ -111,9 +111,12 @@ blocks = [
 
     H2('WireGuard', 'wireguard'),
     P('''**WireGuard** is the newest of the common VPN protocols and the easiest to understand, because it has almost nothing to configure. Each device has a
-    **key pair**. Each device lists its **peers**, identified by their public keys, and for every peer says which addresses it may send and receive. There is no
+    [key pair](#networks/tls-in-one-page). Each device lists its **peers**, identified by their public keys, and for every peer says which addresses it may send and receive. There is no
     certificate authority, no negotiation of ciphers (there is exactly one suite), no user database and no connection state to keep for strangers: if a
     packet does not come from a known key, the UDP port simply does not answer.'''),
+    P('''The names in the table below are the fixed suite. A **Noise "IK" handshake** is a short exchange in which the initiator already knows the responder's
+    public key. **Curve25519** is the elliptic-curve key exchange. **BLAKE2s** is the hash, and **HKDF** is the step that turns shared secrets into session keys.
+    A **pre-shared key** is an extra secret both ends already know, mixed into that handshake.'''),
     TABLE(['Part', 'What WireGuard uses'], [
         ['Transport', 'UDP only, on one port you choose (51820 is the convention)'],
         ['Key exchange', 'Curve25519 elliptic-curve Diffie-Hellman in a Noise "IK" handshake with an optional pre-shared key'],
@@ -170,6 +173,9 @@ blocks = [
         PublicKey = <the Mac's public key>
         AllowedIPs = 10.8.0.2/32
     '''),
+    P('''The two `PostUp` commands are Linux tools. `sysctl -w net.ipv4.ip_forward=1` lets the Pi forward packets that are not for itself.
+    `iptables ... MASQUERADE` is network address translation: it rewrites the source of those packets to the Pi's own address, so the home LAN can answer.
+    NAT itself you already met in [How Networks Work](#networks).'''),
     FILE('mac: wg0.conf', '''
         [Interface]
         PrivateKey = <the Mac's private key>
@@ -268,63 +274,21 @@ blocks = [
                  'The `DNS` line replaces your DNS settings, and `down` puts them back. If the Mac loses its network name resolution after a crash, `networksetup -setdnsservers Wi-Fi Empty` resets it.'],
         see=['wg', 'wg genkey', 'route'], tags=['sudo']),
 
-    H2('Setting up a tunnel, step by step', 'handshakes'),
+    H2('Handshakes: how both ends agree on keys', 'handshakes'),
     P('''A tunnel is not usable until both ends have agreed on keys. Pick each protocol below and step through the messages. WireGuard does it in one round trip with nothing
     to negotiate. IKEv2 (the protocol IPsec uses) takes two, negotiates algorithms and has to bring up a control channel and a data channel. OpenVPN runs a whole TLS
     handshake inside its own packets. The differences explain most of their strengths and their weaknesses.'''),
     WIDGET('vpnshake'),
     CALLOUT('info', 'Why WireGuard is quiet',
             'A WireGuard server answers only packets that authenticate with a key it already knows. A port scan of its UDP port finds nothing: no banner, no error, no reply. That makes '
-            'it hard to discover from outside, which is one reason an exposed WireGuard server is a smaller target than an exposed SSL VPN appliance.'),
+            'it hard to discover from outside, which is one reason an exposed WireGuard server is a smaller target than an exposed SSL VPN appliance, a commercial gateway that speaks TLS.'),
 
     H2('IPsec and IKEv2', 'ipsec'),
-    P('''**IPsec** is the oldest and most widely supported VPN family. It is not one protocol but a suite. **IKE** (Internet Key Exchange; version 2 is current) authenticates the two ends
-    and agrees on keys. **ESP** (Encapsulating Security Payload, IP protocol 50) carries the encrypted packets. An older companion, **AH** (protocol 51), only authenticates and is rarely
-    used. Because ESP is not TCP or UDP, a NAT cannot track it, so when a NAT is detected, IKE and ESP move into **UDP port 4500** (**NAT traversal**, or NAT-T).'''),
-    CALLOUT('tip', 'IPsec in depth', '''This section is the overview. [IPsec in Depth](#ipsec) takes every piece apart: transport and tunnel mode, the ESP packet and its overhead (with a lab), security associations, the IKEv2 exchange and key derivation, the replay window, a strongSwan configuration and troubleshooting. [TLS](#tls) covers the protocol behind the TLS-based VPNs below.'''),
-    UL('**Tunnel mode** wraps the whole inner packet, with a new outer IP header. It is what VPNs and site-to-site links use.',
-       '**Transport mode** keeps the original IP header and protects only the payload. It is used between two hosts, often together with another tunnel such as L2TP.',
-       '**Traffic selectors** (in IKEv2) or the **crypto ACL** (on Cisco IKEv1 configurations) state which source and destination ranges the tunnel carries. If the two ends disagree, the tunnel comes up '
-       'and passes nothing.'),
-    TABLE(['Idea', 'What it is', 'Cisco IOS', 'strongSwan (Linux)'], [
-        ['IKE SA (IKEv1 "phase 1")', 'the authenticated, encrypted control channel', '`show crypto isakmp sa` or `show crypto ikev2 sa`', '`swanctl --list-sas` (the IKE_SA)'],
-        ['Child SA (IKEv1 "phase 2")', 'the ESP tunnel for one pair of traffic selectors', '`show crypto ipsec sa`', '`swanctl --list-sas` (CHILD_SA lines)'],
-        ['What goes in the tunnel', 'source and destination ranges, as traffic selectors', 'an access list named by `match address`', '`local_ts` and `remote_ts`'],
-        ['Who the peer is', 'its address and how it proves itself', '`set peer`, `crypto isakmp key` or a trustpoint', '`remote_addrs`, `auth`'],
-        ['Which algorithms', 'the proposals both ends will accept', '`crypto isakmp policy`, the transform set', '`proposals` and `esp_proposals`'],
-        ['Reset it', 'clear a stuck tunnel', '`clear crypto sa`', '`swanctl --terminate --ike NAME`'],
-    ], 'IPsec vocabulary on two platforms'),
-    P('''Routers and firewalls speak IPsec, so it is the common language for linking two sites. Below is a classic site-to-site configuration for a Cisco router, in the older IKEv1 crypto-map style that
-    you will meet most often in existing networks. Read it as a checklist of the questions every IPsec tunnel must answer: how do we authenticate, which algorithms, which traffic, and which peer?'''),
-    CODE('ios', '''
-        ! 1. How the two routers agree on keys (IKE phase 1)
-        crypto isakmp policy 10
-         encryption aes 256
-         hash sha256
-         authentication pre-share
-         group 14
-         lifetime 86400
-        crypto isakmp key USE-A-LONG-RANDOM-SECRET address 203.0.113.2
-        !
-        ! 2. How the data is protected (IPsec phase 2)
-        crypto ipsec transform-set TS esp-aes 256 esp-sha256-hmac
-         mode tunnel
-        !
-        ! 3. Which traffic goes in the tunnel: HQ LAN to branch LAN
-        access-list 110 permit ip 10.1.0.0 0.0.255.255 10.2.0.0 0.0.255.255
-        !
-        ! 4. Tie it together and apply it to the outside interface
-        crypto map VPNMAP 10 ipsec-isakmp
-         set peer 203.0.113.2
-         set transform-set TS
-         match address 110
-        interface GigabitEthernet0/0
-         crypto map VPNMAP
-    '''),
-    P('''The same logic, which the [Cisco IOS Cheat Sheet](#cisco) lists in its VPN prompts, is mirrored on the other router with the two networks reversed. Use `show crypto isakmp sa` to see whether
-    phase 1 is up (state `QM_IDLE`), `show crypto ipsec sa` to see packets being encrypted and decrypted, and note that **the tunnel is only built when interesting traffic first matches the ACL**.
-    New designs should prefer IKEv2 with a virtual tunnel interface, which is simpler and routes normally.'''),
-    P('''macOS and iOS include IKEv2 and L2TP/IPsec clients, set up in System Settings, VPN, or pushed by a management profile. Since macOS 26 and iOS 26 the IKEv2 client [no longer accepts](https://support.apple.com/en-us/124963) DES, 3DES, SHA-1 or Diffie-Hellman groups below 14, so a tunnel to an old gateway can stop working after an update; the remedy is to change the proposals on the gateway. From Terminal, `scutil --nc` lists and controls them:'''),
+    P('''**IPsec** is the oldest and most widely supported VPN family. Routers and firewalls speak it, so it is the common language for linking two sites with devices from different makers. It is not one
+    protocol but a suite. **IKE** (Internet Key Exchange; version 2 is current) authenticates the two ends and agrees on keys. **ESP** (Encapsulating Security Payload, IP protocol 50) carries the encrypted packets.
+    Because ESP is not TCP or UDP, a NAT cannot track it, so when a NAT is detected, IKE and ESP move into **UDP port 4500** (**NAT traversal**, or NAT-T).'''),
+    CALLOUT('tip', 'IPsec in depth', '''This section is the overview. [IPsec in Depth](#ipsec) takes every piece apart: transport and tunnel mode, the ESP packet and its overhead (with a lab), security associations, the IKEv2 exchange and key derivation, the replay window, a strongSwan and a Cisco configuration, and troubleshooting. [TLS](#tls) covers the protocol behind the TLS-based VPNs below.'''),
+    P('''macOS and iOS include IKEv2 and L2TP/IPsec clients, set up in System Settings, VPN, or pushed by a management profile. Since version 26 the IKEv2 client of both refuses old algorithms, which can stop a tunnel to an old gateway ([Choosing safe settings](#ipsec/safe)). From Terminal, `scutil --nc` lists and controls the VPNs of the Mac:'''),
     CMD('scutil --nc', 'net-vpn', 'mac', 'List, start, stop and inspect the VPN services configured in macOS (IKEv2, L2TP/IPsec and VPN apps that use the system framework).',
         'scutil --nc list | status SERVICE | start SERVICE | stop SERVICE | show SERVICE',
         ['`scutil --nc` is the command line for the same VPN list you see in System Settings. `SERVICE` is the name you gave the VPN or its identifier; quote it if it has spaces.',
@@ -340,7 +304,7 @@ blocks = [
         see=['wg', 'networksetup', 'scutil'], tags=['status']),
 
     H2('OpenVPN and TLS VPNs', 'openvpn'),
-    P('''**OpenVPN** builds a VPN out of TLS, the same technology as HTTPS: certificates for the two ends, a TLS handshake for the keys, and a separate encrypted data channel. A server hands every client
+    P('''**OpenVPN** builds a VPN out of TLS, the same technology as HTTPS: [certificates](#networks/tls-in-one-page) for the two ends, a TLS handshake for the keys, and a separate encrypted data channel. A server hands every client
     a small config file, usually named `client.ovpn`, and **pushes** the addresses, routes and DNS settings to it after it connects. It is flexible, runs on practically any system, and can use **TCP port 443**,
     which looks like web traffic and passes strict firewalls where UDP is blocked. The cost is a large code base, more tuning and lower speed than WireGuard.'''),
     FILE('client.ovpn', '''
@@ -452,7 +416,7 @@ blocks = [
        '**Treat configuration files as secrets and as code.** They contain private keys, and with `PostUp` or `up` scripts they can run commands as root.',
        '**Patch the edge.** VPN gateways sit on the Internet by design, and vulnerabilities in commercial VPN appliances are a favourite way into networks. Keep them patched, put them behind multi-factor sign-in and monitor them.',
        '**Do not expose a service just to use it from outside.** A VPN is usually a better answer than forwarding a port for a NAS, a camera or Home Assistant.',
-       '**Mind the trust you add.** A commercial VPN sees your traffic; a mesh service sees your device list; your employer sees everything on a work VPN. Pick the operator deliberately.'),
+       '**Mind the trust you add.** A commercial VPN sees your traffic; a mesh service, which joins your devices through a provider, sees your device list; your employer sees everything on a work VPN. Pick the operator deliberately.'),
     CALLOUT('try', 'Try the tools together',
             'On a lab machine you control, bring a tunnel up and take it down while a capture runs. Compare `wg show` counters with the bytes `tcpdump` sees on `en0`, and watch the keepalive appear every 25 seconds. '
             'Then break something on purpose (the wrong port, a mismatched key, an `AllowedIPs` missing the server\'s address) and read what changes in `wg show` each time.'),
@@ -698,7 +662,7 @@ blocks = [
             from [the SSH chapter](#ssh) (`{{remote}}`). You need to forward one UDP port on your router to it, and a way to reach your home address from outside (a public IPv4 address and a dynamic DNS name).'''),
             H3('1. Server'),
             P('''On the Pi, install WireGuard (`sudo apt install wireguard`), generate a key pair with `umask 077`, and write `/etc/wireguard/wg0.conf` with `Address = 10.8.0.1/24`, a `ListenPort`, and
-            `PostUp`/`PostDown` lines for IP forwarding and NAT. Start it with `sudo systemctl enable --now wg-quick@wg0`. Forward UDP 51820 on the router to the Pi.'''),
+            `PostUp`/`PostDown` lines for IP forwarding and NAT. Start it with `sudo systemctl enable --now wg-quick@wg0`. `systemctl` is the Linux service manager; this project needs a Linux machine, `apt` and that command. Forward UDP 51820 on the router to the Pi.'''),
             H3('2. Client'),
             P('''On the Mac, install `wireguard-tools`, generate a key pair, write `wg0.conf` as in this chapter, add the Mac\'s public key to the Pi with a `[Peer]` section, and bring the tunnel up with `sudo wg-quick up ./wg0.conf`.
             Do not use your home network to test: use a phone hotspot, which is a different network.'''),
@@ -742,15 +706,13 @@ blocks = [
     SH("sudo tcpdump -i en0 -n \"udp port 51820\""),
     P("Start a transfer through a WireGuard tunnel on its default port and the capture shows only UDP packets of the same sizes: the content is opaque to anyone on the network."),
 
-    H2('Glossary and next steps', 'next'),
-    P('''Next: [Switching and Routing](#routing) shows how packets find their way through the networks your tunnel crosses. Then [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults, and the [Wireshark chapter](#wireshark) lets you see tunnels from the outside. To go further into scanning
-    what your tunnel exposes, see the [Nmap chapter](#nmap).'''),
+    H2('Key terms and what comes next', 'next'),
+    P('''Next: [Switching and Routing](#routing) shows how packets find their way through the networks your tunnel crosses. Then [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults. You already met [Wireshark](#wireshark), which lets you see a tunnel from the outside, and [Nmap](#nmap), which can scan what the tunnel exposes. You can now say what a VPN hides, build a WireGuard tunnel and check it for leaks.'''),
 ]
 
 terms = [
     ('VPN', 'virtual private network: a virtual interface whose traffic is encrypted and carried inside packets to another machine'),
     ('tunnel', 'a link created by wrapping one network\'s packets inside the packets of another'),
-    ('encapsulation', 'putting a packet inside another packet as its payload'),
     ('full tunnel', 'a VPN that carries all of a device\'s traffic, usually by taking over the default route'),
     ('split tunnel', 'a VPN that carries only listed destinations; everything else leaves the ordinary way'),
     ('road warrior', 'a roaming client, such as a laptop, that connects into a home or office network through a VPN'),
@@ -760,15 +722,7 @@ terms = [
     ('AllowedIPs', 'WireGuard setting that is both the routing table and the access list for one peer'),
     ('handshake', 'the message exchange that authenticates two ends and produces the session keys'),
     ('PersistentKeepalive', 'a WireGuard setting that sends a small packet at a fixed interval so a NAT keeps the mapping open'),
-    ('forward secrecy', 'a property of key exchange that stops a stolen long-term key from decrypting traffic recorded earlier'),
-    ('IPsec', 'a suite of protocols (IKE and ESP) that authenticates and encrypts IP traffic; the common language of routers and firewalls'),
-    ('IKE', 'Internet Key Exchange: the IPsec protocol that authenticates the peers and agrees on keys'),
-    ('ESP', 'Encapsulating Security Payload: IP protocol 50, which carries IPsec\'s encrypted packets'),
-    ('security association', 'a one-way agreement between two IPsec peers: the keys and algorithms for a stream of packets (SA)'),
-    ('NAT traversal', 'wrapping ESP in UDP port 4500 so IPsec can pass through a NAT (NAT-T)'),
     ('OpenVPN', 'a TLS-based VPN with a control channel for the handshake and a separate encrypted data channel'),
-    ('utun', 'the name of the virtual tunnel interfaces on macOS, such as utun4'),
-    ('MTU', 'maximum transmission unit: the largest packet a link carries without fragmenting'),
     ('MSS clamping', 'lowering the TCP maximum segment size so that segments fit through a tunnel'),
     ('PMTU black hole', 'a path where large packets vanish because the ICMP message that would tell the sender to shrink them is blocked'),
     ('DNS leak', 'name lookups that bypass the VPN and reach a resolver outside the tunnel'),
@@ -778,10 +732,18 @@ terms = [
 
 CHAPTER = chapter('vpn', 'VPNs and Tunnels',
                   'What a VPN protects and what it does not, how a tunnel wraps and sizes packets, and how to build, read and check a WireGuard tunnel from your Mac',
-                  'ssh', 80,
+                  'ssh', 130,
                   ['Explain what a VPN does and does not protect, and who can see what with and without one',
                    'Describe how a tunnel encapsulates a packet, and calculate overhead, MTU and MSS',
                    'Write a WireGuard configuration, and read `wg show` to tell whether the tunnel works',
                    'Compare WireGuard, IPsec/IKEv2, OpenVPN and TLS VPNs and choose between them',
                    'Find DNS, IPv6 and routing leaks, and recognise VPN traffic in a packet capture'],
-                  blocks, terms, level='intermediate', part='net', file='18a-vpn.gm')
+                  blocks, terms, level='intermediate', part='net', file='18a-vpn.gm',
+                  needs=['ssh', 'net-reach', 'addressing'],
+                  summary=[
+                      'A VPN encrypts the path from your Mac to the VPN server. Whoever runs that server can see what the café and your ISP could have seen.',
+                      'A tunnel wraps an inner packet inside an outer one. The extra headers force a smaller MTU, and a PMTU black hole is small packets working while large ones hang.',
+                      'WireGuard names peers by public key. `AllowedIPs` is both the route and the access list, and `wg show` proves a handshake and rising transfer counts.',
+                      'IPsec is the common language of routers from different makers. OpenVPN can look like HTTPS on TCP 443. PPTP is broken.',
+                      'A green icon is not proof. Check DNS, IPv6 and the route of a real destination, and use a kill switch if a dropped tunnel must not fall back.',
+                  ])

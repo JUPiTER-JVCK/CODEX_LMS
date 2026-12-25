@@ -1,21 +1,22 @@
 from lib import *
 
-# Security part, section "Trust and PKI", chapter 2 of 2. Digital certificates and public-key infrastructure.
+# Cryptography part, section "Protocols". Digital certificates and public-key infrastructure.
 # The "your own certificate authority" lab, the `openssl req` command card, "Secrets in daily work", the "pick the right tool" exercise
 # and the vault project (same ids) moved here from the old single crypto chapter.
 
 blocks = [
-    P('''Everything so far assumed you *have* the right public key. Public-key cryptography proves that a message came from the holder of a private key, but a bare public key is just a number: nothing in it says it belongs to your bank. A **digital certificate** closes that gap by binding a public key to a name, with a signature from someone you trust. The system of authorities,
+    P('''[Digital Signatures](#crypto-signatures) ended with the question this chapter answers: trusting the key. Everything so far assumed you *have* the right public key. Public-key cryptography proves that a message came from the holder of a private key, but a bare public key is just a number: nothing in it says it belongs to your bank. A **digital certificate** closes that gap by binding a public key to a name, with a signature from someone you trust. The system of authorities,
     rules, software and procedures that makes this work at the scale of the internet is the **public-key infrastructure (PKI)**. This chapter takes a certificate apart field by field, follows the chain of trust from your browser's root store to a web server, builds a certificate authority of your own, covers how certificates are issued, renewed and *revoked*, looks at how the system has failed and how it is being guarded, and ends with how the **keys** themselves are stored and managed:
     hardware modules, escrow, rotation and secrets in daily work.'''),
 
+    P('[How Networks Work](#networks/web) showed certificates and the chain of trust in short. This chapter gives the long version.'),
     H2('The problem PKI solves: whose key is this?', 'trust'),
     P('''Suppose you are about to connect to `bank.example`, and a server hands you a public key. Three things could convince you it is the bank\'s, and each is a **trust model**:'''),
     TABLE(['Trust model', 'How you come to trust a key', 'Scales?', 'Where it is used'], [
         ['**Direct trust**', 'you verified it yourself, once, and remember it', 'no: one by one', 'SSH `known_hosts` (trust on first use, then alarm on change), pinned keys in an app, a VPN peer\'s key in WireGuard'],
         ['**Web of trust**', 'people you trust vouch for other people\'s keys by signing them', 'poorly: hard to explain and to revoke', 'PGP and GnuPG'],
         ['**Hierarchical PKI**', 'a **certificate authority** you already trust signs a statement "this key belongs to this name"', '**yes**', 'TLS and HTTPS, code signing, S/MIME email, 802.1X, IPsec and VPNs, Apple and Microsoft platform trust'],
-        ['**No identity at all**', 'the key *is* the identity; there is no name to bind (the address is a hash of the key)', 'n/a', 'blockchain accounts (see [the blockchain chapter](#blockchain))'],
+        ['**No identity at all**', 'the key *is* the identity; there is no name to bind (an older Bitcoin address is a hash of the key; a Taproot address contains the public key)', 'n/a', 'blockchain accounts (see [the blockchain chapter](#blockchain))'],
     ], 'Four ways to trust a key'),
     P('''The hierarchical model has one great strength and one great weakness. The strength is that you only have to trust a **few dozen root authorities** (shipped inside your operating system and browser) in order to verify an unlimited number of sites you have never seen. The weakness is the same fact turned around: any one of those authorities can vouch for *any* name, so one compromised or careless CA can undermine everybody. Much of the engineering in this chapter is about containing that risk.'''),
 
@@ -35,7 +36,7 @@ blocks = [
         ('Signed Certificate Timestamps', 'proof that the certificate was logged in public Certificate Transparency logs'),
         ('Signature Algorithm and Value', 'the issuer\'s signature over everything above, made with the issuer\'s **private** key'),
     ]),
-    P('''Print one with OpenSSL. (`ossl` is the alias for Homebrew's OpenSSL 3 that the certificate-authority lab below sets up; any recent `openssl` shows the same fields.) This is the certificate that lab produces:'''),
+    P('''Print one with OpenSSL. Until the certificate-authority lab below sets up `ossl`, the alias for Homebrew's OpenSSL 3, type `openssl`; any recent `openssl` shows the same fields. This is the certificate that lab produces, so the transcript uses `ossl`:'''),
     TERM('''
     $ ossl x509 -in server.crt -noout -text
     Certificate:
@@ -75,7 +76,7 @@ blocks = [
     ], 'Certificate file formats'),
 
     H2('See it for real: live certificates and your own files', 'real'),
-    P('''Every field in the table above can be read from a real certificate. Fetch one from a public site (a handful of requests is harmless) and save it as a PEM file:'''),
+    P('''Every field in the table above can be read from a real certificate, with two commands whose cards stand in [HTTP and TLS](#http): [`openssl s_client`](#http/cmd-openssl-s-client) and [`openssl x509`](#http/cmd-openssl-x509). Fetch one from a public site (a handful of requests is harmless) and save it as a PEM file:'''),
     SH('openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null | openssl x509 -out ~/example.pem'),
     P('''Print all of it with `openssl x509 -in ~/example.pem -noout -text`, or one field at a time by adding a flag after `-noout`:'''),
     TABLE(['Field in the anatomy', 'Add after `openssl x509 -in ~/example.pem -noout`'], [
@@ -93,7 +94,7 @@ blocks = [
     SH('openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null'),
     P('''Each entry has an `s:` (subject) and an `i:` (issuer). A certificate's issuer is the subject of the next one, up to a root your Mac already trusts. Your Mac's trusted roots are in the system keychain, so you can read one the same way:'''),
     SH('security find-certificate -a -c "ISRG Root X1" -p /System/Library/Keychains/SystemRootCertificates.keychain | openssl x509 -noout -subject -dates'),
-    P('''Prefer a window? Open **Keychain Access**, choose **System Roots** and double-click a certificate; in a browser, Chrome's button at the left of the address (**Connection is secure**, **Certificate is valid**), Safari's menu (**Safari**, **Connection Security Details…**, **Show Certificate**) and Firefox's padlock (**Connection secure**, **More information**, **View Certificate**) show the same fields. To see every certificate ever issued for a name, including ones its owner did not ask for, search for the domain on **crt.sh**, a public search of the Certificate Transparency logs described later in this chapter.'''),
+    P('''Prefer a window? Open **Keychain Access**, choose **System Roots** and double-click a certificate; a browser shows the same fields, and [HTTP and TLS](#http/in-a-browser) has the clicks for Chrome, Safari and Firefox. To see every certificate ever issued for a name, including ones its owner did not ask for, search for the domain on **crt.sh**, a public search of the Certificate Transparency logs described later in this chapter.'''),
     CALLOUT('warn', 'Certificates are public, keys are not', '''`openssl x509` reads only a certificate, which is safe to share. Never paste, upload or email a `.key` file or the contents of a `-----BEGIN PRIVATE KEY-----` block.'''),
 
     H2('The parts of a PKI', 'components'),
@@ -148,60 +149,6 @@ blocks = [
         ['self-signed', '`self-signed certificate` (verify error 18/19)', '`NET::ERR_CERT_AUTHORITY_INVALID`', 'a development certificate; or an attacker\'s'],
         ['revoked', '`certificate revoked`', '`NET::ERR_CERT_REVOKED`', 'the key was compromised or the certificate mis-issued'],
     ], 'Chain errors in the field'),
-    EX('crypto-ex-validate-chain', 'Validate a certificate chain', 'py',
-       '''Certificates are dicts with `subject`, `issuer`, `key` (its own key id), `signed_with` (the id of the key that signed it), `not_before`, `not_after` (ISO dates, which compare correctly as strings), `ca` (True or False) and `san` (a list of names). Write `validate_chain(chain, trusted, host, today)` for a chain given leaf first, and return a **list of error strings** (empty means valid).
-       Check, in this order: each certificate is within its dates; each non-leaf certificate is a CA; each certificate was signed by the next one in the chain (matching issuer name and `signed_with` equal to the next certificate\'s `key`); the last certificate\'s key is in `trusted`; and `host` matches a name in the leaf\'s `san` (a leading `*.` matches exactly one label).''',
-       '''
-       def name_matches(pattern, host):
-           p, h = pattern.lower().split("."), host.lower().split(".")
-           return len(p) == len(h) and all(a == b or (i == 0 and a == "*") for i, (a, b) in enumerate(zip(p, h)))
-
-       def validate_chain(chain, trusted, host, today):
-           errors = []
-           for i, c in enumerate(chain):
-               if not (c["not_before"] <= today <= c["not_after"]):
-                   errors.append(c["subject"] + ": expired or not yet valid")
-               if i > 0 and not c["ca"]:
-                   errors.append(c["subject"] + ": not a CA")
-               if i + 1 < len(chain):
-                   parent = chain[i + 1]
-                   if c["issuer"] != parent["subject"] or c["signed_with"] != parent["key"]:
-                       errors.append(c["subject"] + ": not signed by " + parent["subject"])
-           if chain[-1]["key"] not in trusted:
-               errors.append(chain[-1]["subject"] + ": root is not trusted")
-           if not any(name_matches(n, host) for n in chain[0]["san"]):
-               errors.append(host + ": not in the certificate's names")
-           return errors
-
-       root = {"subject": "Lab Root CA", "issuer": "Lab Root CA", "key": "R", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2036-01-01", "ca": True, "san": []}
-       inter = {"subject": "Lab Issuing CA", "issuer": "Lab Root CA", "key": "I", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2031-01-01", "ca": True, "san": []}
-       leaf = {"subject": "app.lab.example", "issuer": "Lab Issuing CA", "key": "L", "signed_with": "I", "not_before": "2026-11-01", "not_after": "2027-01-30", "ca": False, "san": ["app.lab.example", "*.apps.lab.example"]}
-       print(validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-11-29"))
-       print(validate_chain([leaf, root], {"R"}, "app.lab.example", "2026-11-29"))
-       ''',
-       hints=['Loop over the chain with `enumerate`. The leaf is index 0 and is not required to be a CA; every later certificate must be.', 'A wildcard matches one label only: split both names on `.`, require the same number of labels, and let only the first label be `*`.'],
-       why='''This is a simplified version of what every TLS client runs. Real validators also verify the signatures cryptographically, check revocation and key usage, and try several paths, but the shape is the same: a single failed step means the chain is not trusted, and the error tells you which one. A list of *all* errors, instead of stopping at the first, is how tools such as `openssl verify` and SSL Labs report.''',
-       starter='''
-       def validate_chain(chain, trusted, host, today):
-           return []
-
-       root = {"subject": "Lab Root CA", "issuer": "Lab Root CA", "key": "R", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2036-01-01", "ca": True, "san": []}
-       inter = {"subject": "Lab Issuing CA", "issuer": "Lab Root CA", "key": "I", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2031-01-01", "ca": True, "san": []}
-       leaf = {"subject": "app.lab.example", "issuer": "Lab Issuing CA", "key": "L", "signed_with": "I", "not_before": "2026-11-01", "not_after": "2027-01-30", "ca": False, "san": ["app.lab.example", "*.apps.lab.example"]}
-       ''',
-       check='''
-       ok = validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-11-29")
-       assert ok == [], "A good chain must give no errors. Got " + repr(ok)
-       assert validate_chain([leaf, inter, root], {"R"}, "x.apps.lab.example", "2026-11-29") == [], "*.apps.lab.example covers x.apps.lab.example"
-       assert validate_chain([leaf, inter, root], {"R"}, "a.b.apps.lab.example", "2026-11-29"), "A wildcard matches only one label"
-       assert validate_chain([leaf, inter, root], {"R"}, "apps.lab.example", "2026-11-29"), "A wildcard does not match the bare domain"
-       assert any("signed" in e for e in validate_chain([leaf, root], {"R"}, "app.lab.example", "2026-11-29")), "A missing intermediate means the leaf is not signed by the next certificate"
-       assert any("expired" in e for e in validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2027-03-01")), "Past not_after the chain is expired"
-       assert any("expired" in e for e in validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-10-01")), "Before not_before it is not yet valid"
-       assert any("trusted" in e for e in validate_chain([leaf, inter, root], set(), "app.lab.example", "2026-11-29")), "An unknown root is not trusted"
-       leaf2 = dict(leaf, ca=True); inter2 = dict(inter, ca=False)
-       assert any("not a CA" in e for e in validate_chain([leaf2, inter2, root], {"R"}, "app.lab.example", "2026-11-29")), "An intermediate that is not a CA cannot issue"
-       '''),
 
     H2('Kinds of certificates', 'types'),
     TABLE(['Dimension', 'The options', 'What to know'], [
@@ -304,8 +251,8 @@ blocks = [
     Verification: OK
     Negotiated TLS1.3 group: X25519MLKEM768
     '''),
-    UL('**`Negotiated TLS1.3 group: X25519MLKEM768`** is the key exchange, made for this connection only: steal the server key next year and you still cannot decrypt today\'s recording. That property is **forward secrecy**, and TLS 1.3 always has it. The group is the hybrid from [Asymmetric Cryptography](#crypto-asymmetric), an elliptic curve and a post-quantum lattice together. OpenSSL has chosen it by itself since version 3.5; older versions print `Server Temp Key: X25519`.',
-       '**`Signature type: ecdsa_secp256r1_sha256`** is the server proving it holds the private key of the certificate, the CertificateVerify step in the widget.',
+    UL('**`Negotiated TLS1.3 group: X25519MLKEM768`** is the key exchange, made for this connection only: steal the server key next year and you still cannot decrypt today\'s recording. That property is **forward secrecy**, and TLS 1.3 always has it. The group is the hybrid from [Asymmetric Cryptography](#crypto-asymmetric/pqc), an elliptic curve and a post-quantum lattice together. OpenSSL has chosen it by itself since version 3.5; older versions print `Server Temp Key: X25519`.',
+       '**`Signature type: ecdsa_secp256r1_sha256`** is the server proving it holds the private key of the certificate. That signature is the CertificateVerify step of the handshake, which the next chapter shows; the chain widget on this page checks the certificate.',
        '**Exit code 60** is curl\'s "certificate problem" code. Scripts should treat it as fatal, never retry with `-k`.',
        'A last line `unexpected eof while reading` is harmless here. Python\'s small server hangs up without the closing message that TLS asks for.'),
     CALLOUT('danger', 'Keep the CA key off everything that matters', '''Anyone with `ca.key` can mint a certificate for any name. If you add `ca.crt` to your Mac's System keychain as trusted (Keychain
@@ -339,7 +286,7 @@ blocks = [
     P('''Stapling is the one revocation mechanism that fixes the privacy and latency problems, and it is easiest to understand as a picture of who talks to whom:'''),
     WIDGET('cryptoseq', name='stapling'),
 
-    H2('When trust fails, and the guardrails', 'transparency'),
+    H2('When trust fails: Certificate Transparency and CAA', 'transparency'),
     P('''Because any trusted CA can issue a certificate for any name, a single failure has global reach. History is a list of exactly that:'''),
     TABLE(['Year', 'Event', 'What went wrong', 'Result'], [
         ['2008', '**RapidSSL, MD5**', 'researchers used an MD5 chosen-prefix collision to turn a certificate the CA signed into a rogue intermediate CA certificate ([Hash Collisions](#crypto-collisions))', 'CAs stopped signing with MD5; the attack is why serial numbers must be random'],
@@ -351,7 +298,7 @@ blocks = [
         ['2024', '**Entrust**', 'a pattern of compliance failures and slow incident response', 'distrusted by Chrome for new certificates'],
     ], 'When a CA fails'),
     P('''The ecosystem answered with controls that make a mis-issued certificate **visible** and, where possible, **impossible**:'''),
-    UL('**Certificate Transparency (CT).** Every publicly trusted certificate must be written to public, append-only **logs** (Merkle trees: the same structure you will build in [the blockchain chapter](#blockchain)) before browsers accept it; the log returns a signed **SCT** that the certificate carries. Domain owners watch the logs (`crt.sh`, or a monitor) and see any certificate issued for their names within minutes. This is also a goldmine for reconnaissance, which [the OSINT chapter](#hack-osint) exploits.',
+    UL('**Certificate Transparency (CT).** Every publicly trusted certificate must be written to public, append-only **logs** before browsers accept it. Those logs are **Merkle trees**: hash the entries in pairs, then hash those hashes, until one root remains, so a log can prove that one certificate was recorded. It is the same structure you will build in [the blockchain chapter](#blockchain). The log returns a signed **SCT** that the certificate carries. Domain owners watch the logs (`crt.sh`, or a monitor) and see any certificate issued for their names within minutes. This is also a goldmine for reconnaissance, which [the OSINT chapter](#hack-osint) exploits.',
        '**CAA records.** A DNS record such as `example.com. CAA 0 issue "letsencrypt.org"` tells CAs which of them may issue for the domain; CAs must check it and refuse otherwise.',
        '**Short lifetimes and automation**, so a mistake or a stolen key ages out quickly.',
        '**Name constraints** on private or constrained CAs: an enterprise intermediate that can only issue for `*.corp.example` cannot be abused for anything else.',
@@ -361,10 +308,10 @@ blocks = [
     H2('Protecting the keys: TPM, HSM, Secure Enclave and smart cards', 'hardware'),
     P('''A certificate is only as trustworthy as the secrecy of its private key, so the strongest protection is to make the key **impossible to copy**: keep it inside a device that performs signatures but never reveals it. The key never appears in memory the operating system or an attacker can read; if the computer is stolen or breached, the attacker can *use* the key while they have access but cannot take it away.'''),
     TABLE(['Device', 'What it is', 'What it protects', 'Where you meet it'], [
-        ['**TPM** (trusted platform module)', 'a small secure chip (or firmware) on a PC motherboard', 'disk-encryption keys, boot measurements, device certificates', 'BitLocker, Windows Hello, measured boot, attestation'],
-        ['**Secure Enclave**', 'a separate secure processor on Apple SoCs, with its own memory and a hardware random generator', 'Touch ID and Face ID data, FileVault keys, keys you create with `kSecAttrTokenIDSecureEnclave`', 'iPhone, Mac with Apple silicon, passkeys'],
+        ['**TPM** (trusted platform module)', 'a small secure chip (or firmware) on a PC motherboard', 'disk-encryption keys, boot measurements, device certificates', 'BitLocker, Windows Hello, measured boot (a record of what started), attestation (a signed report of those measurements)'],
+        ['**Secure Enclave**', 'a separate secure processor on Apple SoCs, with its own memory and a hardware random generator', 'Touch ID and Face ID data, FileVault keys, keys you create with `kSecAttrTokenIDSecureEnclave`', 'iPhone, Mac with Apple silicon, passkeys (a login key pair; a synced passkey is copied, encrypted, to the person\'s other devices)'],
         ['**HSM** (hardware security module)', 'a tamper-resistant appliance or cloud service (FIPS 140-3 certified) that holds and uses keys', 'a CA\'s root and issuing keys, payment keys, code-signing keys', 'CAs, banks, AWS CloudHSM, a cloud **KMS** backed by HSMs'],
-        ['**Smart card / security key**', 'a card or USB token (YubiKey) with a small secure element', 'a person\'s login, SSH or signing key; FIDO2 and passkeys', 'PIV smart cards, `ssh-keygen -t ed25519-sk`'],
+        ['**Smart card / security key**', 'a card or USB token (YubiKey) with a small secure element', 'a person\'s login, SSH or signing key; FIDO2 (the standard behind passkeys and security keys) and passkeys', 'PIV smart cards, `ssh-keygen -t ed25519-sk`'],
     ], 'Hardware that guards keys'),
     P('''A **key management system (KMS)** wraps this in a service: applications ask it to encrypt, decrypt or sign, and it never hands out the master key (the envelope-encryption pattern from [the symmetric chapter](#crypto-symmetric)). The master keys live in HSMs; you control *who may use them* with policies, and every use is logged.'''),
     H3('The key lifecycle, and escrow', 'lifecycle-keys'),
@@ -377,35 +324,9 @@ blocks = [
         ['**Revoke / retire**', 'revoke the certificate; stop trusting the key; remove it from every store', 'revoking the certificate but leaving the old key valid for decryption'],
         ['**Destroy**', 'securely erase it. Destroying the only key to an encrypted store is **crypto-shredding**: the data is gone for good', 'keeping copies "just in case"'],
     ]),
-    P('''**Key escrow** is the deliberate storing of a copy of a key with a trusted party so data can be recovered if the owner loses it: your FileVault recovery key escrowed to your organisation's MDM, or an enterprise holding copies of S/MIME decryption keys. The trade-off is plain: escrow protects against loss and against a departed employee, and creates a second place where the key can be stolen or compelled. Good escrow
-    splits the key so that **no single person** can use it. The classic way is **Shamir's secret sharing**: split a secret into *n* shares so that any *k* of them recover it, and any *k − 1* reveal nothing at all. It hides the secret as the constant term of a random polynomial of degree *k − 1*, and the shares are points on that polynomial:'''),
-    RUN('''
-    import random
-
-    P = 2**127 - 1                                                   # all arithmetic is modulo a prime
-
-    def split(secret, k, n, rng):
-        coeffs = [secret] + [rng.randrange(P) for _ in range(k - 1)]      # a random polynomial whose value at 0 is the secret
-        return [(x, sum(c * pow(x, i, P) for i, c in enumerate(coeffs)) % P) for x in range(1, n + 1)]
-
-    def combine(shares):                                              # Lagrange interpolation at x = 0
-        total = 0
-        for i, (xi, yi) in enumerate(shares):
-            num = den = 1
-            for j, (xj, _) in enumerate(shares):
-                if i != j:
-                    num = num * -xj % P
-                    den = den * (xi - xj) % P
-            total += yi * num * pow(den, -1, P)
-        return total % P
-
-    secret = int.from_bytes(b"root-ca-key-pass", 'big')              # the CA key's passphrase
-    shares = split(secret, k=3, n=5, rng=random.Random(7))           # five custodians, any three can recover
-    print("any 3 shares (1, 2, 3)  :", combine(shares[:3]).to_bytes(16, "big"))
-    print("any 3 shares (1, 3, 5)  :", combine([shares[0], shares[2], shares[4]]).to_bytes(16, "big"))
-    print("only 2 shares recover it:", combine(shares[:2]) == secret, " <- two points fit infinitely many polynomials")
-    '''),
-    P('''This is how a CA ceremony protects a root key: the HSM's activation secret is split among several officers, and no one of them can sign anything alone. The same *dual control and split knowledge* idea protects cryptocurrency keys (multisignature wallets) and the recovery of cloud KMS root keys.'''),
+    P('''**Key escrow** is the deliberate storing of a copy of a key with a trusted party so data can be recovered if the owner loses it: your FileVault recovery key escrowed to your organisation's MDM (mobile device management: the service that configures and recovers an organisation's devices), or an enterprise holding copies of S/MIME decryption keys. The trade-off is plain: escrow protects against loss and against a departed employee, and creates a second place where the key can be stolen or compelled. Good escrow
+    splits the key so that **no single person** can use it. The classic way is **Shamir's secret sharing**: split a secret into *n* shares so that any *k* of them recover it, and any *k − 1* reveal nothing at all. [Modern Cryptography](#crypto-modern/sharing) shows how it works.'''),
+    P('''A CA ceremony protects a root key in this way: the HSM's activation secret is split among several officers, and no one of them can sign anything alone. The same *dual control and split knowledge* idea protects cryptocurrency keys (multisignature wallets) and the recovery of cloud KMS root keys.'''),
     CMD('security', 'sec-crypto', 'mac', 'Read and change the macOS keychain: certificates, trust settings and stored secrets.',
         'security find-certificate -a [-c NAME] [-p] [KEYCHAIN]\nsecurity verify-cert -c FILE [-p ssl] [-s HOST]\nsecurity add-trusted-cert -d -r trustRoot -k KEYCHAIN FILE\nsecurity add-generic-password -a ACCOUNT -s SERVICE -w\nsecurity find-generic-password -a ACCOUNT -s SERVICE -w',
         ['`security` is the command-line door to the same Keychain that Keychain Access shows. Its certificate commands list what is trusted (`find-certificate`, `dump-trust-settings`), test a chain the way macOS would (`verify-cert`), and change trust (`add-trusted-cert`, which needs administrator rights and is how a lab CA, or malware, becomes trusted).',
@@ -423,6 +344,66 @@ blocks = [
        '**SSH and signing keys**: Ed25519, with a passphrase, one key per device so you can revoke one without the others.',
        '**Random values**: `secrets.token_urlsafe(32)` in Python or `crypto.getRandomValues` in JavaScript. Never `random` or `Math.random()` for anything security-related; they are predictable.',
        '**When something leaks**: revoke and rotate first, investigate second. Deleting a commit does not un-leak a key that was pushed.'),
+
+    ]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('crypto-ex-validate-chain', 'Validate a certificate chain', 'py',
+       '''Certificates are dicts with `subject`, `issuer`, `key` (its own key id), `signed_with` (the id of the key that signed it), `not_before`, `not_after` (ISO dates, which compare correctly as strings), `ca` (True or False) and `san` (a list of names). Write `validate_chain(chain, trusted, host, today)` for a chain given leaf first, and return a **list of error strings** (empty means valid).
+       Check, in this order: each certificate is within its dates; each non-leaf certificate is a CA; each certificate was signed by the next one in the chain (matching issuer name and `signed_with` equal to the next certificate\'s `key`); the last certificate\'s key is in `trusted`; and `host` matches a name in the leaf\'s `san` (a leading `*.` matches exactly one label).''',
+       '''
+       def name_matches(pattern, host):
+           p, h = pattern.lower().split("."), host.lower().split(".")
+           return len(p) == len(h) and all(a == b or (i == 0 and a == "*") for i, (a, b) in enumerate(zip(p, h)))
+
+       def validate_chain(chain, trusted, host, today):
+           errors = []
+           for i, c in enumerate(chain):
+               if not (c["not_before"] <= today <= c["not_after"]):
+                   errors.append(c["subject"] + ": expired or not yet valid")
+               if i > 0 and not c["ca"]:
+                   errors.append(c["subject"] + ": not a CA")
+               if i + 1 < len(chain):
+                   parent = chain[i + 1]
+                   if c["issuer"] != parent["subject"] or c["signed_with"] != parent["key"]:
+                       errors.append(c["subject"] + ": not signed by " + parent["subject"])
+           if chain[-1]["key"] not in trusted:
+               errors.append(chain[-1]["subject"] + ": root is not trusted")
+           if not any(name_matches(n, host) for n in chain[0]["san"]):
+               errors.append(host + ": not in the certificate's names")
+           return errors
+
+       root = {"subject": "Lab Root CA", "issuer": "Lab Root CA", "key": "R", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2036-01-01", "ca": True, "san": []}
+       inter = {"subject": "Lab Issuing CA", "issuer": "Lab Root CA", "key": "I", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2031-01-01", "ca": True, "san": []}
+       leaf = {"subject": "app.lab.example", "issuer": "Lab Issuing CA", "key": "L", "signed_with": "I", "not_before": "2026-11-01", "not_after": "2027-01-30", "ca": False, "san": ["app.lab.example", "*.apps.lab.example"]}
+       print(validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-11-29"))
+       print(validate_chain([leaf, root], {"R"}, "app.lab.example", "2026-11-29"))
+       ''',
+       hints=['Loop over the chain with `enumerate`. The leaf is index 0 and is not required to be a CA; every later certificate must be.', 'A wildcard matches one label only: split both names on `.`, require the same number of labels, and let only the first label be `*`.'],
+       why='''This is a simplified version of what every TLS client runs. Real validators also verify the signatures cryptographically, check revocation and key usage, and try several paths, but the shape is the same: a single failed step means the chain is not trusted, and the error tells you which one. A list of *all* errors, instead of stopping at the first, is how tools such as `openssl verify` and SSL Labs report.''',
+       starter='''
+       def validate_chain(chain, trusted, host, today):
+           return []
+
+       root = {"subject": "Lab Root CA", "issuer": "Lab Root CA", "key": "R", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2036-01-01", "ca": True, "san": []}
+       inter = {"subject": "Lab Issuing CA", "issuer": "Lab Root CA", "key": "I", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2031-01-01", "ca": True, "san": []}
+       leaf = {"subject": "app.lab.example", "issuer": "Lab Issuing CA", "key": "L", "signed_with": "I", "not_before": "2026-11-01", "not_after": "2027-01-30", "ca": False, "san": ["app.lab.example", "*.apps.lab.example"]}
+       ''',
+       check='''
+       ok = validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-11-29")
+       assert ok == [], "A good chain must give no errors. Got " + repr(ok)
+       assert validate_chain([leaf, inter, root], {"R"}, "x.apps.lab.example", "2026-11-29") == [], "*.apps.lab.example covers x.apps.lab.example"
+       assert validate_chain([leaf, inter, root], {"R"}, "a.b.apps.lab.example", "2026-11-29"), "A wildcard matches only one label"
+       assert validate_chain([leaf, inter, root], {"R"}, "apps.lab.example", "2026-11-29"), "A wildcard does not match the bare domain"
+       assert any("signed" in e for e in validate_chain([leaf, root], {"R"}, "app.lab.example", "2026-11-29")), "A missing intermediate means the leaf is not signed by the next certificate"
+       assert any("expired" in e for e in validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2027-03-01")), "Past not_after the chain is expired"
+       assert any("expired" in e for e in validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-10-01")), "Before not_before it is not yet valid"
+       assert any("trusted" in e for e in validate_chain([leaf, inter, root], set(), "app.lab.example", "2026-11-29")), "An unknown root is not trusted"
+       leaf2 = dict(leaf, ca=True); inter2 = dict(inter, ca=False)
+       assert any("not a CA" in e for e in validate_chain([leaf2, inter2, root], {"R"}, "app.lab.example", "2026-11-29")), "An intermediate that is not a CA cannot issue"
+       '''),
+
     EX('crypto-ex-pick-the-primitive', 'Pick the right tool', 'think',
        '''For each job, name the tool (encoding, hash, slow password hash, MAC, authenticated encryption, signature, or TLS) and one concrete
        algorithm: (a) store user passwords for a web app; (b) prove a downloaded installer is unmodified, given a checksum on a signed release
@@ -474,27 +455,25 @@ blocks = [
             H3('5. Stretch goals'),
             UL('Support changing the password without re-encrypting the notes: encrypt a random data key with the password-derived key (this is **envelope encryption**, exactly how cloud key services work).',
                'Store the password in the Keychain with `security` so `vault.py` can run unattended, and discuss what that changes about your threat model.')),
-]
 
-blocks += [
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now read an X.509 certificate field by field; follow and validate a chain from a leaf to a trusted root; build a certificate authority and serve HTTPS with a certificate it issued; compare CRL, OCSP, stapling and short-lived certificates and explain Certificate Transparency and CAA; and protect keys with hardware, escrow and a managed lifecycle."),
-    P("Next: [Blockchain](#blockchain) combines the pieces of the last several chapters (hashes, signatures and keys) with a different answer to the trust question: instead of an authority vouching for a key, many parties agree on a shared history that none of them can quietly rewrite. After that the Security part turns to the network, starting with [Network Security Fundamentals](#netsec); [TLS](#tls) is where certificates do their daily work."),
     P('''To debug real chains, see [P02: Why Does This HTTPS Connection Fail?](#itp-cert). It builds six servers from one lab CA, each failing in a different way, and you diagnose each one from what the client reports.'''),
+    P("A certificate tells you whose key you hold. It does not encrypt anything yet. Next: [TLS: Encryption in Transit](#tls) follows the conversation in which that certificate is shown, whenever your browser meets a server for the first time. Later, [Blockchain](#blockchain) gives a different answer to the trust question: instead of an authority vouching for a key, many parties agree on a shared history that none of them can quietly rewrite."),
 ]
 
 terms = [
     ('PKI', 'public-key infrastructure: the CAs, rules, software and procedures that bind public keys to identities and manage the keys'),
     ('certificate', 'a signed statement binding a public key to names, valid for a period, issued by a certificate authority'),
     ('X.509', 'the standard format for public-key certificates, used in TLS, code signing and S/MIME'),
-    ('CA', 'certificate authority: an entity whose signature on a certificate clients trust'),
+    ('certificate authority (CA)', 'an issuer whose signature on a certificate clients trust, to vouch for names and for other certificates'),
     ('root CA', 'a self-signed certificate authority shipped in a trust store; the anchor of a chain'),
     ('intermediate CA', 'a CA certified by a root (or another intermediate) that issues the end certificates'),
     ('chain of trust', 'the path of signatures from a leaf certificate through intermediates to a trusted root'),
     ('trust store', 'the list of root certificates an operating system or browser trusts'),
     ('subjectAltName (SAN)', 'the extension listing the DNS names and IP addresses a certificate is valid for; the field clients actually check'),
     ('wildcard certificate', 'a certificate for *.example.com that matches exactly one label in the left-most position'),
-    ('CSR', 'certificate signing request: a file with your public key and requested names, signed with the private key'),
+    ('certificate signing request (CSR)', 'a file with your public key and requested names, signed with your private key, that asks a CA for a certificate'),
     ('ACME', 'the protocol (RFC 8555) that automates domain validation and issuance, used by Let\'s Encrypt'),
     ('mutual TLS (mTLS)', 'TLS in which the client also presents a certificate and the server verifies it'),
     ('CRL', 'certificate revocation list: a signed list of revoked certificate serial numbers'),
@@ -506,16 +485,23 @@ terms = [
     ('TPM', 'trusted platform module: a secure chip that stores keys and measures the boot process'),
     ('Secure Enclave', 'the secure processor on Apple devices that holds keys and biometric data'),
     ('key escrow', 'storing a copy of a key with a trusted party so data can be recovered'),
-    ('Shamir\'s secret sharing', 'splitting a secret into n shares so that any k recover it and fewer reveal nothing'),
     ('crypto-shredding', 'destroying the only key to encrypted data so the data is unrecoverable'),
 ]
 
 CHAPTER = chapter('crypto-pki', 'Digital Certificates and PKI',
                   'Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own',
-                  'crypto-signatures', 130,
+                  'crypto-signatures', 95,
                   ['Read an X.509 certificate field by field, and say what each extension is for',
                    'Follow a chain from a leaf to a trusted root, name the roles in a PKI, and validate a chain step by step',
                    'Build your own certificate authority, issue a certificate with the right names and serve HTTPS with it',
                    'Compare CRL, OCSP, stapling and short-lived certificates, and explain Certificate Transparency and CAA',
                    'Protect keys with hardware and escrow, manage their lifecycle, and choose the right tool for each cryptographic job'],
-                  blocks, terms, part='sec', file='41.07-pki.gm')
+                  blocks, terms, part='sec', file='41.07-pki.gm',
+                  needs=['crypto-signatures', 'crypto-asymmetric', 'http'],
+                  summary=[
+                      'A digital certificate binds a public key to a name, with a signature from someone you already trust.',
+                      'A client follows a chain from a leaf to a root in its trust store, and checks names, dates, signatures and revocation.',
+                      'You can build a small certificate authority, issue a certificate with the right names, and serve HTTPS with it.',
+                      'Certificate Transparency logs are Merkle trees: hashes of pairs, then of those hashes, until one root remains, so a wrongly issued certificate can be seen.',
+                      'Hardware keeps a private key from being copied. Escrow stores a copy so the key can be recovered, and good escrow splits it so that no single person can use it.',
+                  ])

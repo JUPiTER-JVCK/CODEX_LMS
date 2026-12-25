@@ -1,0 +1,89 @@
+{
+ "unit": "G15",
+ "task": "3.3, C42 and C46 (ml); sceptic's report N, N1 to N6",
+ "ledger": "docs/restructure/notes/G15.csv (append the rows to ledger.csv)",
+ "ledger_changes": [
+  "Row a4048b96a8aa (ml/generalisation, the paragraph on perceptron, layers and backpropagation) stands in ledger.csv already and its reason is no longer the whole story. New reason: \"C42: two sentences and a link stay; the perceptron is explained in ml-linear, stacked layers in ml-neural/hidden-layers, and the closing of the chapter points to AI Foundations\".",
+  "Row 9294cb30d4ed (ml/glossary-and-next-steps) stands in ledger.csv already. New reason: \"AI Foundations and the number of model chapters in the new order; C42: takes the pointer to language models and their sizes from ml/generalisation\"."
+ ],
+ "chapters": {
+  "absorbed": [],
+  "new": [],
+  "changed": [
+   "ml",
+   "ml-linear",
+   "ml-neural",
+   "opencv",
+   "ai-train"
+  ]
+ },
+ "follow": [
+  {
+   "file": "chapters/ch_ai_01_foundations.py",
+   "old": "Softmax appears again, this time across the vocabulary.",
+   "new": "[Softmax](#ml-linear/logistic) turns these scores into probabilities, this time across the vocabulary.",
+   "why": "N5: softmax has its home in ml-linear/logistic. The new sentence still says that scores become probabilities, which the 66.5% further down needs. G07 works on this chapter at the same time: if it changed this sentence, the link goes where softmax is first named in sampling."
+  },
+  {
+   "file": "chapters/ch_ai_01_foundations.py",
+   "old": "The sigmoid `1 / (1 + exp(−w))` turns that number into a probability.",
+   "new": "The [sigmoid](#ml-linear/logistic) `1 / (1 + exp(−w))` turns that number into a probability.",
+   "why": "N5: nothing moves or shrinks in ai-foundations/predict, it gets a link back"
+  }
+ ],
+ "follow_ledger": [
+  "item,kind,from,to,action,reason",
+  "d9ffeb7f081e,paragraph,ai-foundations/predict,ai-foundations/predict,merged,\"N5: same paragraph, with a link from sigmoid to ml-linear/logistic\"",
+  "357e4b3bdb43,paragraph,ai-foundations/sampling,ai-foundations/sampling,merged,\"N5: same paragraph; softmax is linked to its home instead of announced again\""
+ ],
+ "placements": {},
+ "art": "nothing changes",
+ "redirects": {
+  "ml/hidden-layers": "ml-neural/hidden-layers",
+  "ml/wire-a-network-that-can-separate-opposites": "ml-neural/wire-a-network-that-can-separate-opposites",
+  "ml/lab-two-hidden-units-implement-exclusive-or": "ml-neural/lab-two-hidden-units-implement-exclusive-or"
+ },
+ "terms": [
+  "ReLU: from the glossary of ml to that of ml-neural, same definition",
+  "overfitting: from the glossary of ai-train to that of ml, same definition (N4)"
+ ],
+ "times": {
+  "ml": "115 -> 80 (formula 78)",
+  "ml-linear": "100 -> 65 (formula 63)",
+  "ml-neural": "110 -> 70 (formula 72)",
+  "opencv": "105 -> 80",
+  "ai-train": "100 -> 40 (formula 38; exception to rule 6, Q3 of the blueprint)"
+ },
+ "generated": [
+  "python3.12 tools/add_v3_updates.py: the row Time of welcome goes from about 250 hours to about 245",
+  "python3.12 tools/sync_docs.py: docs/wiki/Learn-to-Code-and-Interactive-Labs.md, the lab codestep moves from the row #ml to the row #ml-neural",
+  "After both, consistency.py reports 0 problems (M11, M16 and audit_phase9 fail until then)"
+ ],
+ "pr55": [
+  {
+   "file": "data/base/welcome.json",
+   "place": "welcome, table with the row Time (written by tools/add_v3_updates.py, not by follow)",
+   "old": "About 250 hours of reading and practice for the whole book, and another 70 for all the projects",
+   "new": "About 245 hours of reading and practice for the whole book, and another 70 for all the projects",
+   "why": "The new study times of the five chapters of G15. The other groups of wave 3 change times too, so the lead's run of the generator gives the final figure. PR 55 changed the same text (240 to 245 hours, on its own base)."
+  }
+ ],
+ "locked": [],
+ "errata": [],
+ "phase4": [
+  "ml/generalisation is still titled \"Generalisation, regularisation and networks\"; two sentences on networks are left (U16 proposes \"Generalisation and regularisation\").",
+  "ml-neural/conv does not mention opencv/kernel yet (D3, U16).",
+  "ml-neural opening: \"The chapter on linear models ended at a wall\" lies four chapters back (U16).",
+  "ml/fit uses \"residuals\" without saying what one is (U16)."
+ ],
+ "questions": [
+  "softmax is a glossary term of both ml-linear and ai-foundations (Task 3.5 or G07)."
+ ],
+ "for_other_groups": [
+  {
+   "group": "G07",
+   "chapter": "ai-foundations",
+   "text": "The two entries under follow touch predict and sampling."
+  }
+ ]
+}

@@ -1,36 +1,34 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 3 of 10: firmware, bus, driver, kernel and user space. Lab: rfstack (src/ws-9-rf-b.js).
+# Wireless and Radio part: firmware, bus, driver, kernel and user space. Lab: rfstack (src/ws-9-rf-b.js).
 # The load sequence, structures and pipe names follow the Linux source (drivers/net/wireless/mediatek/mt76, net/wireless/reg.c) and pc-nrfutil.
 
 blocks = [
-    P('''The adapter is plugged in, `lsusb` shows it, and there is no Wi-Fi interface. Somewhere between the plug and the network menu, something did not happen. Most advice on the internet at this point is a list of commands to try in the hope that one of them helps.
-    There is a better way, because the path is a fixed sequence of about ten steps, each step leaves a trace, and the first missing trace tells you where to look. This chapter walks the path from the [adapter you met](#rfdev-alfa) up to the program on your screen: firmware, driver, kernel frameworks, the messages between them, and the daemons on top. It then compares all three instruments of this part, because each of them treats firmware in a completely different way.'''),
+    P('''[Know Your Wi-Fi Adapter](#rfdev-alfa) left two boxes in the diagram closed: the firmware inside the chip and the driver that feeds it. The adapter is plugged in, `lsusb` shows it, and there is no Wi-Fi interface. Somewhere between the plug and the network menu, something did not happen. Most advice on the internet at this point is a list of commands to try in the hope that one of them helps.
+    There is a better way, because the path is a fixed sequence of eight steps, each step leaves a trace, and the first missing trace tells you where to look. This chapter walks the path from the adapter you met up to the program on your screen: firmware, driver, kernel frameworks, the messages between them, and the daemons on top. It then compares all three instruments of this part, because each of them treats firmware in a completely different way.'''),
     permission('This chapter reads and explains. Nothing in it transmits, and it never asks you to modify firmware.'),
     no_hardware('Firmware headers, kernel messages and netlink messages are built in Python on the page.'),
-    P('Evidence labels such as [DS] and [CR] are explained in [Know Your Wi-Fi Adapter](#rfdev-alfa/evidence). Here **[DS]** often means the published source code of Linux or of Nordic’s tools, which is the most direct documentation there is.'),
+    P('Evidence labels such as [DS] and [CR] are explained in [Radio from the Ground Up](#rf-physics). Here **[DS]** often means the published source code of Linux or of Nordic’s tools, which is the most direct documentation there is.'),
 
     H2('The whole path on one page', 'path'),
     ASCII('''
       ⟪d:where⟫          ⟪d:step⟫                                             ⟪d:trace you can look for⟫
 
-      ⟪y:hardware⟫    1  power, reset, enumeration                        lsusb
-      ⟪b:kernel⟫      2  modalias matched, module loaded                  lsmod, modinfo
-                  3  driver's probe function starts                   dmesg: "mt7921u ..."
-      ⟪y:firmware⟫    4  ROM patch downloaded and started                 dmesg: "HW/SW Version ..."
-                  5  main firmware downloaded and started             dmesg: "WM Firmware Version ..."
-      ⟪b:kernel⟫      6  radio registered with mac80211 and cfg80211      iw list
-                  7  country rules loaded and applied                 iw reg get
-                  8  network interface created                        ip link, iw dev
-      ⟪g:programs⟫    9  a manager takes the interface                    nmcli, wpa_cli
-                 10  scan, authenticate, associate, get an address    iw event, ip addr
+      ⟪y:hardware⟫    1  USB sees the device                              lsusb
+      ⟪b:kernel⟫      2  a module matched and loaded                      lsmod, modinfo
+      ⟪y:firmware⟫    3  ROM patch loaded                                 dmesg: "HW/SW Version ..."
+                  4  main firmware started                            dmesg: "WM Firmware Version ..."
+      ⟪b:kernel⟫      5  radio registered                                 iw list
+                  6  interface exists                                 iw dev
+                  7  channel allowed                                  iw reg get
+      ⟪g:programs⟫    8  connected, with an address                       iw dev link, ip addr
     '''),
-    P('''Read it like a staircase. If step 5 left a trace and step 6 did not, then the plug, the cable, the module and the firmware files are all fine, and you should stop suspecting them. This is the same habit as [troubleshooting a network](#troubleshoot) from the bottom layer up, applied to one computer.'''),
+    P('''Read it like a staircase. If step 4 left a trace and step 5 did not, then the plug, the cable, the module and the firmware files are all fine, and you should stop suspecting them. This is the same habit as [troubleshooting a network](#troubleshoot) from the bottom layer up, applied to one computer.'''),
     WIDGET('rfstack'),
     P('''Choose a fault and look at which traces remain. Two faults that feel the same to the user (“no Wi-Fi”) look completely different on the staircase.'''),
 
     H2('Step 2: how Linux finds the right driver', 'modalias'),
-    P('''Nobody tells Linux that `0e8d:7961` is a Wi-Fi adapter. When a USB interface appears, the kernel turns its descriptor into one line of text, a **modalias**. Every driver module carries a list of patterns for the devices it supports. A small program compares the line with all patterns and loads what fits.'''),
+    P('''Nobody tells Linux that `0e8d:7961` is a Wi-Fi adapter. When a USB interface appears, the kernel turns its descriptor into one line of text, a **modalias**. A **kernel module** is a part of the kernel that is loaded when it is needed. Every driver module carries a list of patterns for the devices it supports. A small program compares the line with all patterns and loads what fits.'''),
     ANAT('A modalias line for the Wi-Fi half of the adapter', [('usb:', 'the bus'), ('v0E8D', 'vendor'), ('p7961', 'product'), ('d0100', 'device release'), ('dcEFdsc02dp01', 'class, subclass and protocol of the whole device'), ('icFFiscFFipFF', '**class, subclass and protocol of this interface**'), ('in03', 'interface number')]),
     RUN('''
     from fnmatch import fnmatchcase
@@ -59,7 +57,7 @@ blocks = [
         gotchas=['“Module not found” can mean that your kernel is too old, or that your distribution ships extra drivers in a separate package.', 'A newer kernel may list more files than this example.'],
         notes=['Read-only. It transmits nothing and loads nothing. The sample output is shortened.'], see=['lsusb', 'dmesg', 'ethtool -i'], tags=['kernel', 'driver', 'firmware', 'rf']),
 
-    H2('Steps 3 to 5: waking the chip', 'firmware'),
+    H2('Steps 3 to 5: loading the firmware, waking the chip', 'firmware'),
     P('''Inside the MT7921 sits a small processor with its own memory. When power arrives, it runs a tiny program that was baked into the chip at the factory, the **boot ROM**. The ROM can do little more than answer commands and accept a download. The real program, which knows how to scan, save power and choose data rates, is not in the adapter at all. It lives on **your disk**, and the driver sends it across USB *every time* you plug in.'''),
     ASCII('''
       ⟪b:mt7921u driver⟫                                             ⟪y:chip⟫
@@ -102,7 +100,7 @@ blocks = [
     '''),
     P('''**Regions** are the reason that the file is not simply copied to one address. A firmware image is a set of pieces, each with its own place in the chip’s memory: code here, tables there. The header says where each one goes. You will see the same idea in the [nRF52840’s flash map](#rfdev-nrf/flash), and you met it before in [executable files](#formats/executables).'''),
     H3('Can you trust it?', 'trust'),
-    P('''The firmware is a closed program. The source is not published, and it runs in a device that hears everything around you. Three facts help to judge the risk. It arrives through your distribution’s signed packages, not from a website. It runs on the adapter’s processor and not on your computer’s, so it sees radio traffic but cannot simply read your memory: USB devices only answer when asked. And the computer sees the frames *after* the firmware has handled them, so a malicious or faulty firmware could hide or change what your sniffer shows you.
+    P('''The firmware is a closed program. The source is not published, and it runs in a device that hears everything around you. Three facts help to judge the risk. It arrives through your distribution’s signed packages, not from a website. It runs on the adapter’s processor and not on your computer’s, so it sees radio traffic but cannot simply read your memory: USB devices only answer when asked. A USB device can also present itself as a keyboard, and the computer trusts what that keyboard types ([Physical access](#hack-physical)). And the computer sees the frames *after* the firmware has handled them, so a malicious or faulty firmware could hide or change what your sniffer shows you.
     That last point is a limit of the instrument, and a serious report may say so. A second receiver with a different chip is the practical control.'''),
     H3('Files that are missing or too old', 'missing'),
     TABLE(['Message or symptom', 'Meaning', 'What to do'], [
@@ -133,7 +131,7 @@ blocks = [
                   └────────────────────────┴──────────────────────────────┘
     '''),
 
-    H2('Step 6: who does what in the kernel', 'frameworks'),
+    H2('Step 5: mac80211 and cfg80211, who does what in the kernel', 'frameworks'),
     P('''A Wi-Fi driver would be enormous if each one had to implement the whole standard. Linux divides the work among layers with clear borders:'''),
     TABLE(['Layer', 'Knows about', 'Does not know about'], [
         ['**nl80211**', 'the message format between programs and the kernel', 'radios'],
@@ -163,7 +161,7 @@ blocks = [
      │                      │                │ └──────┴──────┴───────────────┘       │
      └──────────────────────┴────────────────┴───────────────────────────────────────┘
     '''),
-    P('''The attributes are **TLVs**: type, length, value, in this case with the length first. You have met the pattern in the [tags of a beacon](#wifi/join), and you will meet it again in Bluetooth advertising. The point of the format is growth. A program that does not know an attribute can skip it, because the length says how far to jump. That is how `iw` from 2020 still works on a kernel from this year.'''),
+    P('''The attributes are **TLVs**: type, length, value, in this case with the length first. [Structure: headers, chunks and length fields](#formats/chunks) explains that padded form. You have met the pattern in the [tags of a beacon](#wifi/join), and you will meet it again in Bluetooth advertising. The point of the format is growth. A program that does not know an attribute can skip it, because the length says how far to jump. That is how `iw` from 2020 still works on a kernel from this year.'''),
     RUN('''
     import struct
 
@@ -202,7 +200,11 @@ blocks = [
         gotchas=['For drivers inside the kernel, `version` is simply the kernel version.'],
         notes=['Read-only. The sample output is synthetic, in the form that the mt76 source produces.'], see=['modinfo', 'dmesg', 'lsusb'], tags=['kernel', 'driver', 'firmware', 'rf']),
 
+    H2('Step 6: the interface exists', 'interface'),
+    P('''The radio is registered, and then the network interface exists. `iw dev` shows it. The kernel applies the country rules when it registers the radio, before this interface exists.'''),
+
     H2('Step 7: country rules with a signature', 'regdb'),
+    P('''The interface exists before this step. The lab then checks whether the channel is allowed. The country rules themselves were applied when the radio was registered.'''),
     P('''The table of permitted channels is not part of the driver. It is a file, `regulatory.db`, which the kernel loads in the same way as firmware. Beside it lies a second file, `regulatory.db.p7s`, a digital **signature**. The kernel checks it against keys that were compiled in, and refuses a table that does not match [DS: Linux source]. Changing one byte to allow yourself more power makes the whole table invalid. [Signatures](#crypto-signatures) explains how that works.'''),
     P('''Several opinions about your location are combined, and the kernel takes the **strictest** view where they overlap:'''),
     ASCII('''
@@ -212,8 +214,8 @@ blocks = [
     '''),
     P('''So `iw reg set` can fail to have the effect you expect, and setting a wrong country may give you *fewer* channels instead of more. Some adapters carry a rule of their own which the user cannot widen. When 6 GHz stays disabled, print `iw reg get` and look for a second block that begins with `phy#`: that is the adapter’s own opinion.'''),
 
-    H2('Steps 8 to 10: the programs on top', 'userspace'),
-    P('''With the interface in place, ordinary programs take over. On a desktop there are usually three at work, and knowing their names saves hours:'''),
+    H2('Step 8: connected, with an address', 'userspace'),
+    P('''With the interface in place and the channel allowed, ordinary programs take over. On a desktop there are usually three programs at work, and knowing their names saves hours:'''),
     TABLE(['Program', 'Job', 'When you notice it'], [
         ['NetworkManager (or `iwd`, `connman`)', 'policy: which network, when, with which address', 'it changes your interface back while you are trying to capture'],
         ['`wpa_supplicant` (or `iwd`)', 'the security protocol of a client: SAE, four-way handshake, 802.1X', 'wrong password; WPA3 not offered'],
@@ -229,7 +231,7 @@ blocks = [
     '''),
     CALLOUT('try', 'Watch your own computer join a network', 'In one terminal run `iw event -t`. In a second run `journalctl -f -u NetworkManager -u wpa_supplicant`. Then turn your own Wi-Fi off and on. You will see the scan, the authentication, the association, the handshake and the address, in the order of the diagram, each reported by the program that owns the step.'),
 
-    H2('One device in a virtual machine', 'vm'),
+    H2('USB passthrough: the adapter in a virtual machine', 'vm'),
     P('''On a Mac, the way to use this adapter is a Linux virtual machine with USB passed through [CR]. It helps to know what is passed. The host’s own drivers must let go of the device, and the virtual machine receives the raw USB conversation. The driver, firmware download and mac80211 of *the guest* then do all the work. The host sees no Wi-Fi interface at all.'''),
     ASCII('''
       ⟪d:macOS host⟫   USB controller ──▶ ⟪y:hypervisor captures the device⟫
@@ -242,7 +244,7 @@ blocks = [
        '**A “shared” or “bridged” network adapter is something else.** It gives the guest an Ethernet card. No monitor mode will ever appear there.'),
 
     H2('Three devices, three ideas of firmware', 'compare'),
-    P('''Now set the other two instruments beside the adapter. The differences decide how each one fails and what you must record:'''),
+    P('''Now set the other two instruments beside the adapter. The **nRF52840 dongle** is a USB Bluetooth sniffer; its own chapter comes later. The differences decide how each one fails and what you must record:'''),
     TABLE(['', 'Alfa adapter', 'RTL-SDR V3', 'nRF52840 dongle'], [
         ['Program in the device', 'loaded at every plug-in', 'none that you load: fixed logic, set up through registers', 'stored in flash; stays until you replace it'],
         ['Where the program comes from', 'your distribution', 'not applicable', '**you** choose and install it'],
@@ -269,7 +271,7 @@ blocks = [
     $ iw dev
     (nothing)
     '''),
-    OL('Step 1 is fine: USB sees the device.', 'Step 2 is fine: a line from `mt7921u` exists, so the module was loaded and matched.', 'Step 3 is fine: the probe ran far enough to ask for a file.', '**Step 4 failed**, with the exact file name and the reason: it does not exist.', 'Everything after it is a consequence. There is no radio, so there is no interface and `iw dev` prints nothing.'),
+    OL('Step 1 is fine: USB sees the device.', 'Step 2 is fine: a line from `mt7921u` exists, so the module was loaded and matched. The word **probe** in the log is the driver function that checks and starts a newly found device.', '**Step 3 failed**, with the exact file name and the reason: the ROM patch does not exist.', 'Everything after it is a consequence. There is no radio, so there is no interface and `iw dev` prints nothing.'),
     P('''The cure is to install the firmware package and plug the adapter in again. Notice what the diagnosis did *not* need: another cable, another port, a driver from a website or a reinstalled system. It needed the first missing step. The transcript is synthetic, but the pattern of messages is the usual one.'''),
 
     H2('Practice', 'practice'),
@@ -360,15 +362,23 @@ The driver is part of the kernel, so its version is the kernel’s version. But 
           Q('You edit one byte of `regulatory.db`. What happens?', [('You may use more power', False), ('The kernel rejects the file, because the signature no longer matches', True), ('Nothing: the file is only documentation', False)], 'The kernel checks the signature before using the table.'),
           Q('The SDR reports `usb_claim_interface error -6`. Best explanation?', [('Another driver already holds the device', True), ('The antenna is missing', False), ('The firmware is too old', False)], 'The kernel’s TV driver matched first.')),
 
-    H2('Glossary and next steps'),
-    P('''You can now point to the layer that failed and prove it. The adapter is running, the interface exists, and it claims to support monitor mode. [Capture, Monitor Mode and Injection](#rfdev-wifimon) finds out whether that is true.'''),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P('''You can now point to the layer that failed and prove it. The adapter is running, the interface exists, and it claims to support monitor mode. Next: [Capture, Monitor Mode and Injection](#rfdev-wifimon) finds out whether that is true.'''),
 ]
 
 CHAPTER = chapter('rfdev-stack', 'Firmware, Drivers and the Kernel: From USB Plug to Packet',
                   'Follow a radio device through driver matching, firmware loading, mac80211, nl80211 and the programs on top, and find the first step that failed',
-                  'rfdev-alfa', 95,
-                  ['Name the ten steps from plug to packet, and the trace each one leaves', 'Explain how a driver is chosen and how firmware is loaded', 'Read version and build time from a firmware file', 'Say what mac80211, cfg80211, nl80211 and wpa_supplicant each do', 'Compare the firmware model of three instruments and its security consequences'],
+                  'rfdev-alfa', 85,
+                  ['Name the eight steps from plug to packet, and the trace each one leaves', 'Explain how a driver is chosen and how firmware is loaded', 'Read version and build time from a firmware file', 'Say what mac80211, cfg80211, nl80211 and wpa_supplicant each do', 'Compare the firmware model of three instruments and its security consequences'],
                   blocks, [('modalias', 'a line of text that describes a device, matched against patterns in driver modules'), ('boot ROM', 'the small unchangeable program in a chip that runs first'), ('ROM patch', 'code loaded into RAM to correct the boot ROM'), ('probe', 'the driver function that checks and starts a newly found device'),
                            ('SoftMAC', 'a Wi-Fi design in which the host handles most of the 802.11 protocol'), ('FullMAC', 'a Wi-Fi design in which the device’s firmware handles the protocol'), ('cfg80211', 'the Linux layer for Wi-Fi configuration and country rules'), ('netlink', 'a message socket between programs and the Linux kernel'),
-                           ('TLV', 'type, length, value: a list format in which unknown entries can be skipped'), ('wpa_supplicant', 'the program that carries out Wi-Fi client security on many Linux systems'), ('hostapd', 'the program that runs a Wi-Fi access point on Linux'), ('regulatory.db', 'the signed table of radio rules by country that the Linux kernel loads'), ('USB passthrough', 'giving a virtual machine direct control of a USB device')],
-                  part='rf', file='92a5-rfdev-stack.gm')
+                           ('wpa_supplicant', 'the program that carries out Wi-Fi client security on many Linux systems'), ('hostapd', 'the program that runs a Wi-Fi access point on Linux'), ('regulatory.db', 'the signed table of radio rules by country that the Linux kernel loads'), ('USB passthrough', 'giving a virtual machine direct control of a USB device')],
+                  part='rf', file='92a5-rfdev-stack.gm', level='advanced',
+                  needs=['rfdev-alfa', 'wifi', 'formats'],
+                  summary=[
+                      'From the plug to a packet the path is eight steps. Each step leaves a trace. The first missing trace names the fault.',
+                      'Linux matches a driver by a modalias, a line of text made from the USB descriptor. A kernel module carries the patterns it supports.',
+                      'This adapter forgets its program at power-off. The driver loads two firmware files at every plug-in. The version and build time can be read from the files.',
+                      'mac80211 handles 802.11 frames. cfg80211 holds configuration and country rules. nl80211 is how programs talk to those layers.',
+                      'The three instruments of this part treat firmware differently. What you must record after a capture depends on which one you used.',
+                  ])

@@ -57,6 +57,17 @@ def OL(*items):
     return {'t': 'ol', 'items': _items(items), 'line': _ln()}
 
 
+def BLOCKS(name):
+    """The blocks stored in data/blocks/NAME.json, so that an older section can move into a chapter written in Python without being
+    retyped. Use it as *BLOCKS('name') in the list of blocks."""
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'blocks', name + '.json')
+    if not os.path.exists(path):
+        raise SystemExit(f'BLOCKS({name!r}): there is no data/blocks/{name}.json')
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
 AUTO = object()
 _cache = None
 
@@ -281,9 +292,14 @@ def BITGRID(id, title, goal, grid, win, py, js, sol_py, sol_js, hint='', tools=N
     return {'t': 'widget', 'name': 'bitgrid', 'args': a, 'line': _ln()}
 
 
-def chapter(id, title, sub, after, time, goals, blocks, terms, level='intermediate', part='srv', file=None, section=None):
+def chapter(id, title, sub, after, time, goals, blocks, terms, level='intermediate', part='srv', file=None, section=None,
+            needs=None, summary=None):
     c = {'id': id, 'title': title, 'sub': sub, 'part': part, 'num': '', 'time': time, 'level': level, 'goals': goals,
             'file': file or (id + '.gm'), 'blocks': blocks, 'terms': [{'term': a, 'def': b, 'line': _ln()} for a, b in terms], 'after': after}
     if section:
         c['section'] = section   # sub-heading inside the part's sidebar list
+    if needs:
+        c['needs'] = needs       # up to three earlier chapters, shown as "Before this chapter"
+    if summary:
+        c['summary'] = summary   # the "In short" box
     return c

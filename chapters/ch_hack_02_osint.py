@@ -1,7 +1,7 @@
 from lib import *
 import samples
 
-# Ethical Hacking, chapter 2 of 12.
+# Ethical Hacking, chapter 2 of 10.
 
 CT = '''
 CT = [
@@ -19,9 +19,9 @@ CT = [
 '''
 
 blocks = [
-    P('''A test begins long before the first scan. **Open-source intelligence (OSINT)** is everything you can learn from public sources: registries, search engines, certificate logs, code hosting, job adverts, documents and photographs. When it is done without sending
+    P('''[Rules, Law and Your Lab](#hack-rules) left you a written scope and a lab that cannot hurt anyone. A test begins long before the first scan. **Open-source intelligence (OSINT)** is everything you can learn from public sources: registries, search engines, certificate logs, code hosting, job adverts, documents and photographs. When it is done without sending
     the target a single packet it is called **passive reconnaissance**, and it matters for two opposite reasons. For an attacker it is cheap, quiet and legal-looking. For a defender it is the closest thing to an honest mirror: *this is what a stranger already knows about you
-    before they have tried anything.*'''),
+    before they have tried anything.* Fetching a page, `robots.txt` or response headers is a request to the target, so those steps are not passive.'''),
     WIDGET('hkhero', ch='osint'),
     CALLOUT('danger', 'Organisations, not individuals',
             'OSINT techniques work equally well on people, and that is where harm happens: stalking, harassment and "doxxing" all start as "just public information". In this course, practise on **your own** domains, accounts and photographs, on organisations that have '
@@ -32,9 +32,9 @@ blocks = [
     P('''Good reconnaissance is driven by questions, not by tools. Each question below has a public source, and each answer shapes the next step of an attack. Read down the "What it enables" column: it is the attacker\'s reasoning.'''),
     TABLE(['Question', 'Public sources', 'Tools', 'What it enables'], [
         ['Which names and addresses belong to the target?', 'registry data (WHOIS, RDAP), routing data (ASN), DNS, certificate logs', '`whois`, RDAP, `dig`, crt.sh, `subfinder`, `amass`', 'the list of things to scan; forgotten hosts'],
-        ['What software do they run?', 'HTTP headers, job adverts, page source, internet scanners', '`curl -I`, Wappalyzer, Shodan, Censys', 'which known flaws to try; which defaults to check'],
+        ['What software do they run?', 'HTTP headers, job adverts, page source, internet scanners', '`curl -I` (a request to the target), Wappalyzer, Shodan, Censys', 'which known flaws to try; which defaults to check'],
         ['Who works there, and how are addresses formed?', 'company site, LinkedIn, conference talks, public email lists', 'theHarvester, Hunter, search engines', 'phishing targets, user names for password attacks'],
-        ['What did they leave behind by accident?', 'code hosts, paste sites, search-engine caches, document metadata, backups', 'GitHub search, `gitleaks`, `trufflehog`, `exiftool`, Wayback Machine', 'passwords, API keys, internal names, usernames'],
+        ['What did they leave behind by accident?', 'code hosts, paste sites, search-engine caches, document metadata, backups', 'GitHub search, `gitleaks`, `trufflehog`, `exiftool`, Wayback Machine', 'passwords, API keys, internal names, user names'],
         ['Whose credentials are already out?', 'breach corpora', 'Have I Been Pwned (domain search for owners)', 'credential stuffing against login forms and SSH (see [SSH](#hack-ssh))'],
         ['What do they trust?', 'DNS records, SaaS verification strings, supplier lists, status pages', '`dig TXT`, `dig MX`, page source', 'which third party to attack or impersonate'],
     ], 'Reconnaissance as questions'),
@@ -60,19 +60,10 @@ blocks = [
         '''),
     P('''(The first and third outputs above are abridged and made up. Real registry output varies between registries. The second is the genuine shape of an RDAP answer.) The ASN is the key that unlocks **every address the organisation announces**: a query by AS number lists its prefixes,
     which is a scope list for a scanner and a map of where the organisation hosts things.'''),
-    CMD('whois', 'net-dns', 'mac', 'Ask a registry who holds a domain or an address block.',
-        'whois [-h SERVER] NAME_OR_ADDRESS',
-        ['`whois` sends the name to the right registry and prints the reply as text. For a domain you get the registrar, dates and name servers; for an address you get the network range, its owner and a contact. Use `-h` to pick a server, for example Team Cymru\'s `whois.cymru.com` '
-         'to map an address to its ASN.',
-         'The tool is passive from the *target\'s* point of view: it talks to the registry, never to the organisation. Do not use it to profile a private person; contact data is redacted for good reasons.'],
-        flags=[('-h HOST', 'ask a specific WHOIS server'), ('-p PORT', 'use another port'), ('-r', 'do not follow referrals (macOS)')],
-        examples=[('ex', 'Name servers and dates for a domain', "whois example.com | grep -iE 'name server|creation|expiry'"),
-                  ('ex', 'Which network owns this address?', 'whois 198.51.100.7 | grep -iE "netname|orgname|cidr|origin"')],
-        gotchas=['An address inside a cloud or hosting provider shows the provider, not the customer. Many unrelated sites share one address.'],
-        see=['dig', 'host'], tags=['recon', 'passive']),
+    P("A WHOIS query is passive from the *target's* point of view: it talks to the registry, never to the organisation. Do not use it to profile a private person; contact data is redacted for good reasons. An address inside a cloud or hosting provider shows the provider, not the customer. Many unrelated sites share one address. [The card for `whois`](#dns/cmd-whois) has the syntax."),
 
     H2('Certificate transparency: the guest list of the Internet', 'ct'),
-    P('''When a browser trusts a certificate it checks more than a signature: public certificate authorities must write every certificate they issue to **public, append-only Certificate Transparency (CT) logs**. The logs exist so that a mistaken or malicious certificate for your domain cannot stay secret.
+    P('''When a browser trusts a certificate it checks more than a signature: public certificate authorities must write every certificate they issue to **public, append-only Certificate Transparency (CT) logs**. The logs exist so that a mistaken or malicious certificate for your domain cannot stay secret. [Digital Certificates and PKI](#crypto-pki/transparency) is the home of how those logs work; here the question is what an attacker reads from them.
     Anyone can search them. For a reconnaissance, they are a gift: a certificate lists the names it covers, so **every host that ever got a publicly trusted certificate appears, including `staging`, `vpn`, `jenkins` and `hr-portal` that were never linked from a web page**. The site
     crt.sh turns the logs into a search box with a JSON mode.'''),
     WIDGET('hkct'),
@@ -113,7 +104,7 @@ for name in sorted(hosts):
     already record?" A query for your own network (`net:198.51.100.0/24` in Shodan, or `ssl.cert.subject.cn:"lab.test"`) lists every open port, product and version that a stranger could use to choose an attack, without having sent you a packet. The **Wayback Machine** adds time:
     pages and files you later deleted may still be retrievable, and old JavaScript files list API endpoints.'''),
     P('''Two small standards are overlooked in both directions. `robots.txt` was designed to ask well-behaved crawlers to stay away from paths; it is also a **list of the paths the owner would rather not be found**. `security.txt` (RFC 9116, at `/.well-known/security.txt`)
-    is the opposite: a place to publish a contact for people who find a flaw. Read the first one on any target, and publish the second on yours.'''),
+    is the opposite: a place to publish a contact for people who find a flaw. Fetching `robots.txt` is a request to the target. Read it only on a target you are allowed to request, and publish `security.txt` on yours.'''),
     RUN('''
         ROBOTS = """
         User-agent: *
@@ -135,12 +126,12 @@ for name in sorted(hosts):
     these patterns within minutes, so a leaked cloud key is usually abused before its owner notices. Attackers search code hosts for your company name and domain, and defenders run the same scanners on their own repositories before pushing.'''),
     SH('''
         brew install gitleaks trufflehog
-        gitleaks detect --source . --verbose                 # scan a repository, including its history
+        gitleaks git --verbose                               # scan a repository, including its history. detect is the old name
         trufflehog git file://. --only-verified              # also tests whether a found key still works
         git log -p -S'AKIA' -- .                             # search history yourself: who added a string, and when
         '''),
     P('''Scanners use two ideas, and you can build both. A **pattern** matches a known format: AWS access key IDs start `AKIA` and have 20 characters, GitHub personal tokens start `ghp_`, private keys start with a `-----BEGIN ... PRIVATE KEY-----` line.
-    An **entropy** check catches secrets with no fixed format: a random token uses many different characters, English words and placeholders such as `changeme` do not.'''),
+    An **entropy** check catches secrets with no fixed format: a random token uses many different characters, English words and placeholders such as `changeme` do not. [Codes: Shorter, Safer, Repairable](#codes/entropy) is the home of entropy as a measure; here it is used to spot a secret.'''),
     RUN('''
         import math
         from collections import Counter
@@ -153,17 +144,18 @@ for name in sorted(hosts):
             print(f"{entropy(s):4.2f} bits per character   {s}")
         '''),
     WIDGET('hkentropy'),
-    P('''Entropy alone raises false alarms (a long identifier or a hash is also "random") and patterns alone miss custom keys, which is why real tools combine both and why **verifying** a finding (does the key still work?) matters. Try it in the exercise below.'''),
-    P('''**Metadata** is the other accidental leak. A photograph from a phone carries the device model and, unless the setting is off, **GPS coordinates**; an Office document or PDF carries the author, the software, sometimes the folder path and the printer; a spreadsheet remembers deleted sheets.
-    `exiftool` reads all of it, and `exiftool -all=` strips it.'''),
+    P('''Entropy alone raises false alarms (a long identifier or a hash is also "random") and patterns alone miss custom keys, which is why real tools combine both and why **verifying** a finding (does the key still work?) matters. Try it in the secrets exercise in Practice.'''),
+    P('''**Metadata** is the other accidental leak. A photograph from a phone carries the device model and, unless the setting is off, **GPS coordinates**; an Office document or PDF carries the author, the software, sometimes the folder path and the printer; a spreadsheet can still hold a hidden sheet; a deleted sheet is removed when the file is saved.
+    `exiftool` reads all of it. `exiftool -all=` can remove metadata from a photo; a PDF keeps the old metadata, so export the PDF afresh, and DOCX or XLSX metadata has to be edited inside the archive because ExifTool only reads those files.'''),
     WIDGET('hkexif'),
-    P('''Where do those tags live? Inside the JPEG, before the picture: a small TIFF structure in the `APP1` segment, with the GPS position in its own directory and, often, a thumbnail made before any crop. Here is one photo taken apart; [File Formats](#formats) explains the structure byte by byte.'''),
+    P('''Where do those tags live? Inside the JPEG, before the picture: a small TIFF structure in the `APP1` segment, with the GPS position in its own directory and, often, a thumbnail made before any crop. Here is one photo taken apart; [File Formats](#formats) explained the structure byte by byte.'''),
     WIDGET('exifmap', b64=samples.jpegs()['photo'], title='One photo, taken apart', sub='A phone-style JPEG: the Exif tags a stranger can read, the thumbnail that still shows what was cropped out, and what is left after stripping. Click any tag to see its bytes.'),
-    CMD('exiftool', 'sec-audit', 'brew:exiftool', 'Read and remove metadata in photos, PDFs and Office documents.',
+    CMD('exiftool', 'sec-audit', 'brew:exiftool', 'Read metadata in photos, PDFs and Office documents, and remove it from a photo.',
         'exiftool [options] FILE...',
         ['`exiftool` prints every tag it can find. For a photo that usually includes the camera, the time and, if location services were on, the position. For documents it shows the author, the application and the creation and modification dates.',
-         'Use it before you publish a file (to see what you are giving away), and on files you collect during a test (to learn user names and software versions). On a Mac, `mdls FILE` shows what Spotlight indexed, including `kMDItemLatitude` and `kMDItemLongitude`.'],
-        flags=[('-gps:all', 'only the GPS tags'), ('-a -G1 -s', 'every tag with its group and short names'), ('-all= FILE', 'remove all metadata (writes a backup `FILE_original` unless `-overwrite_original`)'), ('-csv DIR', 'one row per file, for a whole folder')],
+         'Use it before you publish a file (to see what you are giving away), and on files you collect during a test (to learn user names and software versions). On a Mac, `mdls FILE` shows what Spotlight indexed, including `kMDItemLatitude` and `kMDItemLongitude`.',
+         '`exiftool -all=` can remove metadata from a photo; a PDF keeps the old metadata, so export the PDF afresh, and DOCX or XLSX metadata has to be edited inside the archive because ExifTool only reads those files.'],
+        flags=[('-gps:all', 'only the GPS tags'), ('-a -G1 -s', 'every tag with its group and short names'), ('-all= FILE', 'remove metadata from a photo (writes a backup `FILE_original` unless `-overwrite_original`)'), ('-csv DIR', 'one row per file, for a whole folder')],
         examples=[('ex', 'Where was this photo taken?', 'exiftool -gps:all photo.jpg', '''
             GPS Latitude                    : 51 deg 30' 26.00" N
             GPS Longitude                   : 0 deg 7' 39.00" W
@@ -177,6 +169,7 @@ for name in sorted(hosts):
     P('''Humans are the largest attack surface, and they publish themselves. A job advert asking for "experience with Okta, Palo Alto firewalls and Kubernetes on AWS" is a software inventory. A conference talk shows diagrams. A staff page, with a couple of known addresses
     such as `anna.berg@lab.test` and `omar.li@lab.test`, reveals the **address convention** (`first.last@`), so any name becomes a guessable address. This is how phishing lists are built, and it is why an authorised **phishing-awareness test** begins with the same step.
     As a defender, treat the staff list, the technology you advertise and the convention as things you cannot hide, and design controls (multi-factor authentication, mail filtering, rate limits, no guessable `admin@` accounts) on the assumption that an attacker knows them.'''),
+    H2('Practice', 'practice'),
     EX('hack-osint-ex-ct', 'Read a certificate log', 'py',
        '''`CT` is a list of certificates in the shape crt.sh returns. Write `hostnames(entries)`, returning a sorted list of the unique host names in the certificates: split `names` on newlines, drop wildcards (`*.`) and the bare domain `lab.test`. Write `first_seen(entries, name)`, the
        earliest `not_before` of any certificate covering `name`. Print each host that contains `dev`, `stag`, `vpn`, `jenkins`, `portal`, `grafana` or `old` in its first label as `NAME first seen DATE`.''',
@@ -359,7 +352,7 @@ exiftool -gps:all /tmp/share.jpg; echo "exit: $?"''',
     PROJECT('hack-osint-pr-footprint', 'Footprint a domain you own', 'intermediate', 75,
             ['whois', 'RDAP', 'certificate transparency', 'search operators', 'secret scanning', 'reporting'],
             P('''Build the one-page "what a stranger knows about me" report for a domain you own (or one whose owner has given you written permission). If you do not own a domain, use a hosted practice range, or the scope of a public bug-bounty programme, and follow its rules.
-            Do everything **passively**: no scans, no logins, no requests to the target beyond ordinary page views.'''),
+            Do everything **passively** where you can: no scans and no logins. An ordinary page view, `curl -I` and a fetch of `robots.txt` are requests to the target, so make them only where the scope allows.'''),
             H3('1. Registration and routing'),
             P('''Record the registrar, dates, name servers and the ASN and prefix that hold the site\'s address. Note anything that shows a personal name.'''),
             H3('2. Names'),
@@ -369,7 +362,7 @@ exiftool -gps:all /tmp/share.jpg; echo "exit: $?"''',
             H3('4. Leaks'),
             P('''Search a code host for your domain and organisation name, run `gitleaks` on your own repositories, and run `exiftool -r` over the documents on your website. Record everything, even if it turns out to be harmless.'''),
             H3('5. Reduce and re-check'),
-            P('''Choose the three cheapest fixes (for example publish `security.txt`, remove metadata from three PDFs, set up an alert for new certificates), do them, and repeat the relevant search to show the change. Write one paragraph on what you decided *not* to hide, and why.''')),
+            P('''Choose the three cheapest fixes (for example publish `security.txt`, export three PDFs afresh so the old metadata is gone, set up an alert for new certificates), do them, and repeat the relevant search to show the change. Write one paragraph on what you decided *not* to hide, and why.''')),
     H2("See it for real: passive recon on a public domain", "real"),
     P("Everything here asks public databases, not the target. Practise on `example.com`, `iana.org`, or a domain you own."),
     SH("whois example.com | head -30"),
@@ -382,10 +375,9 @@ exiftool -gps:all /tmp/share.jpg; echo "exit: $?"''',
     P("Photos can carry the camera, time and GPS position. Check your own before you post them."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
-    H2('Glossary and next steps', 'next'),
-    P('''Next: [DNS Through an Attacker\'s Eyes](#hack-dns) takes the names you have just collected and asks the name servers about them, which is the point where reconnaissance stops being passive. For the foundations of the protocol see [DNS](#dns); for what certificates are
-    and who signs them see [Digital Certificates and PKI](#crypto-pki/transparency).'''),
-]
+    H2('Key terms and what comes next', 'next'),
+    P('''Next: [DNS Through an Attacker\'s Eyes](#hack-dns) takes the names you have just collected and asks the name servers about them. A DNS query goes to a resolver, so it is not purely passive. For the foundations of the protocol see [DNS](#dns); for what certificates are
+    and who signs them see [Digital Certificates and PKI](#crypto-pki/transparency).'''),]
 
 terms = [
     ('OSINT', 'open-source intelligence: information gathered from public sources'),
@@ -393,24 +385,29 @@ terms = [
     ('WHOIS', 'a plain-text protocol (TCP 43) that returns the registered holder of a domain or address block'),
     ('RDAP', 'the Registration Data Access Protocol: the JSON-over-HTTPS successor to WHOIS'),
     ('ASN', 'autonomous system number: the identifier of a network that announces address blocks on the Internet'),
-    ('Certificate Transparency', 'public, append-only logs to which certificate authorities must write every certificate they issue'),
     ('crt.sh', 'a free search site for Certificate Transparency logs, with a JSON output'),
     ('Google dork', 'a search query using operators such as site:, filetype: and inurl: to find exposed content'),
     ('Shodan / Censys', 'search engines that continuously scan the Internet and record the banners and certificates they find'),
-    ('robots.txt', 'a file that asks crawlers to skip paths; also a list of what the owner would rather not be found'),
+    ('robots.txt', 'a public file in which a site asks crawlers to avoid certain paths: a request, not access control (RFC 9309); also a list of what the owner would rather not be found'),
     ('security.txt', 'a file at /.well-known/security.txt (RFC 9116) that tells researchers how to report a flaw'),
-    ('entropy', 'a measure of randomness; high-entropy strings in code are likely to be keys or tokens'),
-    ('metadata', 'data about a file stored inside it: author, software, time and sometimes location'),
-    ('EXIF', 'the tag format cameras use to store settings, time and GPS position inside a photo'),
+    ('metadata (files)', 'data about a file stored inside it: author, software, time and sometimes location'),
     ('footprint', 'everything an outsider can learn about an organisation from public sources'),
 ]
 
 CHAPTER = chapter('hack-osint', 'OSINT and Passive Reconnaissance',
                   'Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you',
                   'hack-rules', 100,
-                  ['Turn a target into a list of questions and answer them from public sources without touching the target',
+                  ['Turn a target into a list of questions and answer them from public sources, and say which later steps still send the target a request',
                    'Read registration, routing and Certificate Transparency data and combine sources that each see part of the picture',
                    'Find and measure leaked secrets with patterns and entropy, and know why history, not the current file, is what matters',
                    'Explain what metadata in photos and documents reveals, and remove it',
                    'Reduce your own footprint and set up alerts so that new exposure is noticed'],
-                  blocks, terms, level='intermediate', part='hack', file='43h-02-osint.gm')
+                  blocks, terms, level='intermediate', part='hack', file='43h-02-osint.gm',
+                  needs=['hack-rules', 'crypto-pki', 'dns'],
+                  summary=[
+                      'OSINT is what public sources already say about an organisation. Passive reconnaissance sends the target no packet. Fetching a page, robots.txt or response headers is a request to the target.',
+                      'Registration data, certificate logs, search engines and the zone file each see names the others miss, so testers combine them.',
+                      'A secret removed in the next commit is still in the history. Patterns catch known formats; entropy catches secrets with no fixed shape, and a finding is verified before it is trusted.',
+                      'Metadata in a photo or a document names the device, the author and sometimes the place. exiftool can strip a photo; a PDF keeps the old metadata, so export it afresh.',
+                      'Public does not mean harmless. Practise on your own domains and photographs, or inside a written scope, and never keep personal data longer than the report needs it.',
+                  ])

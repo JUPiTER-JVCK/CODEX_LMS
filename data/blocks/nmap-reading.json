@@ -1,0 +1,46 @@
+[
+ {
+  "t": "h",
+  "level": 3,
+  "text": "Reading a scan",
+  "id": "reading-a-scan",
+  "line": 481
+ },
+ {
+  "t": "p",
+  "text": "The lab file `scan.txt` is a saved scan of five devices. Read one block line by line:",
+  "line": 483
+ },
+ {
+  "t": "code",
+  "lang": "text",
+  "attrs": {},
+  "code": "Nmap scan report for pi.lan (192.168.1.50)\nHost is up (0.0043s latency).\nNot shown: 997 closed tcp ports (conn-refused)\nPORT     STATE SERVICE\n22/tcp   open  ssh\n80/tcp   open  http\n8080/tcp open  http-proxy",
+  "line": 485
+ },
+ {
+  "t": "p",
+  "text": "`pi.lan (192.168.1.50)` is the name (from reverse DNS) and address. `Host is up (0.0043s latency)` comes from the discovery phase. `Not shown: 997 closed tcp ports (conn-refused)` summarizes the ports nmap did not bother to list, and `conn-refused` is the reason, so this was a connect scan and the closed ports answered with a reset. The table lists everything else: `ssh` (22) means a login service, `http` (80) a web server, and `8080` an alternate web port such as a dashboard. The `SERVICE` name is only the registered name for the port number. `-sV` is what checks what is really there.",
+  "line": 495
+ },
+ {
+  "t": "p",
+  "text": "Compare it with `scan.txt` using the terminal below. Start by listing the hosts and the number of open ports on each:",
+  "line": 497
+ },
+ {
+  "t": "code",
+  "lang": "term",
+  "attrs": {
+   "sim": true,
+   "filled": true
+  },
+  "code": "$ cd ~/lab\n$ awk '/^Nmap scan report/ {print $5}' scan.txt\nrouter.lan\npi.lan\nnas.lan\nprinter.lan\nhomeassistant.lan\n$ awk '/^Nmap scan report/ {host=$NF; gsub(/[()]/,\"\",host)} /^[0-9]+\\/tcp +open/ {n[host]++} END {for (h in n) print n[h], h}' scan.txt | sort -rn\n4 192.168.1.60\n3 192.168.1.50\n3 192.168.1.1\n2 192.168.1.70\n1 192.168.1.90",
+  "line": 499
+ },
+ {
+  "t": "p",
+  "text": "The first `awk` prints the fifth word of each report line, the name. The second keeps the IP in a variable as it passes each report header (`gsub` strips the parentheses) and counts the `open` lines under it. The NAS at `.60` exposes the most services: ssh, two file-sharing ports (139 and 445) and a web interface on 5000. On a real network that is the host to review first.",
+  "line": 505
+ }
+]

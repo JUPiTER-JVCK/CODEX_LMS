@@ -1,4 +1,4 @@
-/* ===== Security part: Cryptography, Encryption, Trust and PKI, Blockchain and Network Security labs (src/ws-9-crypto-a.js, src/ws-9-crypto-b.js) ===== */
+/* ===== Cryptography and Defensive Security: cryptography, PKI, blockchain and network-security labs (src/ws-9-crypto-a.js, src/ws-9-crypto-b.js) ===== */
 :root{--cx-p:#a69bff}
 :root[data-theme="light"]{--cx-p:#5b4fd6}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--cx-p:#5b4fd6}}

@@ -29,7 +29,8 @@ _root = os.path.join(LABS, PJ)
 PAGES = sum(1 for d, _, fs in os.walk(_root) for f in fs if f.endswith('.html') and 'admin' not in d)
 
 blocks = [
-    P(f'''Somebody wants “all the prices from that site in a spreadsheet by Friday”. The data is on the pages, in plain sight, and copying it by hand would take a day and contain mistakes. A scraper takes an hour. A *polite* scraper takes an hour and a bit: it asks the site what it allows, goes slowly, stays on one site, and collects only what the question needs.
+    P(f'''[P08](#itp-api) drove the terminal from a script. This project uses the browser and Extract to collect data politely.
+    Somebody wants “all the prices from that site in a spreadsheet by Friday”. The data is on the pages, in plain sight, and copying it by hand would take a day and contain mistakes. A scraper takes an hour. A *polite* scraper takes an hour and a bit: it asks the site what it allows, goes slowly, stays on one site, and collects only what the question needs.
     This project extracts a catalogue from a small lab bookshop that you serve on your own Mac: {N} books on two pages, with prices, stock and a detail page each. You point at the data with CSS and XPath, plan a bounded crawl, and turn the result into a clean table, with every number checked against the page it came from.'''),
     about('the Web Studio’s Extract view (Text, Links, Tables, Structured data, Records and more; CSS, XPath, JSONPath and Regex queries with a 3-second limit)', 'Explore (ls, tree, find, get over the sitemap)', 'Crawl… (page, depth and delay limits; robots.txt obeyed)', 'the Data panel (JSON, YAML, TOML; JSONPath)'),
     danger('**Collect only what you may.** Read a site’s terms and its `robots.txt` before you fetch anything from it. Many sites forbid automated collection, and some data (names, emails, anything about people) is personal data under privacy law whatever the site allows.',
@@ -46,12 +47,12 @@ blocks = [
         ['Clean and keep the result', 'Data panel: JSON ↔ YAML ↔ TOML, JSONPath', '`jq`, Python `csv`'],
     ]),
 
-    H2('Ask the site first', 'ask'),
+    H2('robots.txt and sitemaps: ask the site first', 'ask'),
     P(f'''Two small files tell a polite client most of what it needs. `sitemap.xml` lists the pages the owner wants found. `robots.txt` lists what automated clients should leave alone, and how fast they may go. This shop disallows {", ".join("`" + d + "`" for d in DISALLOW)} and asks for a `Crawl-delay` of {CDELAY} second.'''),
     FILE('robots.txt', ROBOTS),
     P('''`robots.txt` is a request, not a lock: nothing stops a client from fetching `/admin/`. That is exactly why obeying it matters. It is how a site owner tells you where your visit would cost them or embarrass them, and ignoring it is the quickest way to get your address blocked, or worse.'''),
 
-    H2('Point at the data', 'select'),
+    H2('CSS selectors, XPath and JSON-LD: point at the data', 'select'),
     P(f'''Every book on a catalogue page sits in an `article.product_pod`. The obvious selector for its title is the link text, and it is wrong: the shop cuts long titles to fit (“A Field Guide t...”), which happens to {N_TRUNC} of the {N} books. The full title is in the link’s `title` attribute. Reading the page’s HTML, not just its look, is the first habit of extraction.'''),
     WIDGET('itpselect', project=PJ),
     CALLOUT('mac', 'The same in iTERMiNAL',
@@ -63,6 +64,7 @@ blocks = [
     P(f'''The shop has {PAGES} pages that a crawler may visit. With {CDELAY} second between requests, they take at least {PAGES - 1} seconds. That feels slow, and it is the point: a site with a thousand pages would take seventeen minutes at that rate, and the owner would barely notice you. Parallel requests would be faster for you and worse for them. For a real job, ask the owner for an export or an API first.'''),
     CALLOUT('gotcha', 'Bounds are part of the design',
             'Decide the page limit, the depth and the delay before the first request, and write them in the report. iTERMiNAL’s Crawl… makes you choose them (pages 10/25/50/100/200, depth 1 to 4, delay 0.5/1/2/5 s), keeps to one origin, follows same-origin redirects only, cuts each page at 2 MB and stops queueing at 5,000 links. A crawler without bounds is a denial-of-service tool with good intentions.'),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-extract-pr', 'Get the data out of the page', 'intermediate', 90, ['HTML', 'CSS selectors', 'XPath', 'JSON-LD', 'robots.txt', 'data cleaning', 'reporting'],
             H3('1. Question and scope'),
@@ -72,9 +74,9 @@ blocks = [
             H3('3. Choose the selectors'),
             P('''On `catalogue/page-1.html`, write and test a selector for each field: title (from the attribute), price, availability, detail link. Write each one in XPath too. Check them on page 2 before you trust them.'''),
             H3('4. Crawl'),
-            P('''Run Crawl… with your bounds, or `wget --wait=1 -r -l 2 --no-parent -e robots=on http://127.0.0.1:8000/catalogue/page-1.html`. Check in the server’s log that `/admin/` was never requested and that the requests are a second apart.'''),
+            P('''Run Crawl… with your bounds, or `wget --wait=1 -r -l 2 --no-parent -e robots=on http://127.0.0.1:8000/catalogue/page-1.html`. Check the log for the pages the shop links to, and use the lab, which adds `/admin/` and `/basket/`, to see that robots.txt was obeyed. Check that the requests are a second apart.'''),
             H3('5. Extract and clean'),
-            P('''Produce one row per book: title, price as a number, in stock (true or false), count available, category, UPC. Take the price from JSON-LD where you can and compare it with the visible price; any difference is a finding. Save as JSON, open it in the Data panel, and convert it to CSV or YAML for whoever asked.'''),
+            P('''Produce one row per book: title, price as a number, in stock (true or false), count available, category, UPC (the Universal Product Code printed on the book). Take the price from JSON-LD where you can and compare it with the visible price; any difference is a finding. Save as JSON, open it in the Data panel, and convert it to CSV or YAML for whoever asked.'''),
             H3('6. Check'),
             P(f'''Spot-check three rows against their pages by hand. Your totals should match: {N} books, {N_OUT} out of stock, £{TOTAL} for one of each, the dearest “{MAXP['title']}” at £{MAXP['price']}.'''),
             H3('7. Report'),
@@ -173,22 +175,19 @@ blocks = [
             [('The visible price, always', False), ('JSON-LD: it is meant for machines and changes less with the layout. Compare the two and report any difference', True), ('Whichever is first', False), ('Neither', False)],
             'Structured data is the owner’s machine-readable answer. A mismatch is worth reporting.')),
 
+
     H2('See it for real', 'real'),
     SH('cd ~/lab/itp/p09-shop && python3 -m http.server --bind 127.0.0.1 8000'),
     SH('curl -s http://127.0.0.1:8000/robots.txt'),
     SH("curl -s http://127.0.0.1:8000/catalogue/page-1.html | grep -o 'title=\"[^\"]*\"'"),
     P('''When the lab works, repeat the project on **books.toscrape.com**, a public site built for scraping practice, with the same bounds and the same report. Its pages use the same class names as the lab shop (`product_pod`, `price_color`), so your selectors carry over, and its answer is yours to check.'''),
 
-    H2('Glossary and next steps', 'next'),
-    P('''For HTTP itself, see [Web APIs](#apis); for the Web Studio’s other views, [Web Studio: HTTP, Site Explorer & Network](#httpclient). Next: [P10: Something is wrong on this machine](#itp-triage) is the last project, an incident to work through from start to finish.'''),
-]
+    H2('Key terms and what comes next', 'next'),
+    P('''To look HTTP up again, see [HTTP and TLS](#http); for the Web Studio’s other views, [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore). Next: [P10: Something is wrong on this machine](#itp-triage) is an incident to work through from start to finish.'''),]
 
 terms = [
     ('web scraping', 'collecting data from web pages with a program'),
-    ('robots.txt', 'a file at the root of a site that asks automated clients to avoid some paths and to slow down'),
-    ('sitemap', 'an XML list of the pages a site wants found'),
     ('CSS selector', 'a pattern that matches elements by tag, class, id, attribute and position'),
-    ('XPath', 'a path language for selecting nodes in an XML or HTML tree'),
     ('JSON-LD', 'structured data in a script tag, usually schema.org types, meant for machines'),
     ('crawl bounds', 'the page, depth, delay and origin limits a crawler keeps to'),
 ]
@@ -201,4 +200,11 @@ CHAPTER = chapter('itp-extract', 'P09: Get the Data Out of the Page',
                    'Prefer JSON-LD where a site provides it, and compare it with the page',
                    'Plan and run a crawl with page, depth, delay and origin bounds',
                    'Deliver a clean table whose totals are checked against the source'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-09-extract.gm', section=SECTION)
+                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-09-extract.gm', section=SECTION,
+                  needs=['xml', 'dom', 'httpclient-explore'],
+                  summary=[
+                      'A polite scraper asks the site first: robots.txt and the sitemap say what is offered and what should be left alone.',
+                      'Display text is for people and gets cut to fit. Attributes and JSON-LD are for machines.',
+                      'Bounds are part of the design: page limit, depth, delay and origin, chosen before the first request.',
+                      'The table is finished only when its totals match the pages they came from.',
+                  ])

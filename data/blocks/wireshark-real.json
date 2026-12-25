@@ -1,0 +1,80 @@
+[
+ {
+  "t": "h",
+  "level": 2,
+  "text": "See it for real: one capture, three ways to read it",
+  "id": "real",
+  "line": 791
+ },
+ {
+  "t": "p",
+  "text": "Capture something small and readable. `http://toscrape.com/` is served over plain HTTP, so a request to it is visible in full. `http://badssl.com/` redirects to HTTPS, so it does not show a plain request. If `toscrape.com` cannot be reached, serve a local page: run `python3 -m http.server 8000 --bind 127.0.0.1`, capture on `lo0`, and request `http://127.0.0.1:8000/`. In one tab start the capture (use your interface name in place of `en0`; the book's earlier `route` command prints it), in another run the `curl`, then stop the capture with [[Ctrl]]+[[C]]:",
+  "line": 791
+ },
+ {
+  "t": "code",
+  "lang": "sh",
+  "attrs": {},
+  "code": "sudo tcpdump -i en0 -n -s 0 -w ~/http-real.pcap \"tcp port 80\"",
+  "line": 791
+ },
+ {
+  "t": "code",
+  "lang": "sh",
+  "attrs": {},
+  "code": "curl -s http://toscrape.com/ -o /dev/null",
+  "line": 791
+ },
+ {
+  "t": "p",
+  "text": "Now read the same file three ways. The command line is on the left and the matching Wireshark action on the right. Open the file in Wireshark with `open -a Wireshark ~/http-real.pcap`.",
+  "line": 791
+ },
+ {
+  "t": "table",
+  "head": [
+   "I want to see",
+   "Command",
+   "In Wireshark"
+  ],
+  "rows": [
+   [
+    "every packet, one line each",
+    "`tcpdump -n -r ~/http-real.pcap`",
+    "the packet list"
+   ],
+   [
+    "the HTTP request",
+    "`tshark -r ~/http-real.pcap -Y http.request -T fields -e http.request.method -e http.host -e http.request.uri`",
+    "type `http.request` in the filter bar"
+   ],
+   [
+    "the whole conversation as text",
+    "`tshark -r ~/http-real.pcap -q -z follow,tcp,ascii,0`",
+    "right-click a packet, **Follow**, **TCP Stream**"
+   ],
+   [
+    "the HTML that came back, saved as files",
+    "`tshark -r ~/http-real.pcap -q --export-objects http,$HOME/http-objects`",
+    "**File**, **Export Objects**, **HTTP**"
+   ],
+   [
+    "who talked to whom",
+    "`tshark -r ~/http-real.pcap -q -z conv,tcp`",
+    "**Statistics**, **Conversations**"
+   ],
+   [
+    "size, duration and packet count",
+    "`capinfos ~/http-real.pcap`",
+    "**Statistics**, **Capture File Properties**"
+   ]
+  ],
+  "title": "Reading one capture file",
+  "line": 791
+ },
+ {
+  "t": "p",
+  "text": "Try the same with `https://toscrape.com/` instead and you will see only the handshake and encrypted records: [the case on encrypted traffic](#wireshark/tls) and [TLS: Encryption in Transit](#tls) explain why. Delete the files when you are done: `rm -r ~/http-real.pcap ~/http-objects`.",
+  "line": 791
+ }
+]

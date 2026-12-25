@@ -1,4 +1,4 @@
-/* Projects part, "Field Projects (iTERMiNAL)" section, labs part 2: P03 to P06.
+/* Field Projects (iTERMiNAL), labs part 2: P03 to P06.
    itppcap       P03  a capture, frame by frame: the ladder, every field with its bytes, and the pcap headers
    itpcsum       P03  the IPv4 header checksum, word by word, and what a router changes
    itpmacho      P04  a universal Mach-O: its slices, load commands, libraries and signature, clean against tampered
@@ -254,11 +254,11 @@
       var o = '<label class="itp-chk"><input type="checkbox" data-o="fw"' + (st.fw ? ' checked' : '') + '> The Mac’s firewall blocks incoming connections</label><label class="itp-chk"><input type="checkbox" data-o="fwd"' + (st.fwd ? ' checked' : '') + '> The router forwards this port to the Mac</label>';
       o += '<div class="itp-scroll"><table class="itp-t itp-grid"><caption class="sr">Can a client in each place connect to a socket bound to each address?</caption><thead><tr><th scope="col">Bound to</th>' + Fm.map(function (f) { return '<th scope="col">' + esc(f[1]) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         B.map(function (b, i) {
-          return '<tr><th scope="row"><code>' + esc(b[1]) + '</code></th>' + Fm.map(function (f, j) { var v = I().reach(b[0], f[0], st), on = st.cell[0] === i && st.cell[1] === j; return '<td class="' + (v.ok ? 'yes' : 'no') + (on ? ' on' : '') + '"><button type="button" data-c="' + i + ',' + j + '" aria-pressed="' + on + '" aria-label="' + esc(b[1] + ', from ' + f[1] + ': ' + (v.ok ? 'reachable' : 'not reachable')) + '">' + (v.ok ? '✓' : '✗') + '</button></td>'; }).join('') + '</tr>';
+          return '<tr><th scope="row"><code>' + esc(b[1]) + '</code></th>' + Fm.map(function (f, j) { var v = I().reach(b[0], f[0], st), on = st.cell[0] === i && st.cell[1] === j, state = v.ok === true ? 'reachable' : v.ok === false ? 'not reachable' : 'not guaranteed'; return '<td class="' + (v.ok === true ? 'yes' : v.ok === false ? 'no' : 'maybe') + (on ? ' on' : '') + '"><button type="button" data-c="' + i + ',' + j + '" aria-pressed="' + on + '" aria-label="' + esc(b[1] + ', from ' + f[1] + ': ' + state) + '">' + (v.ok === true ? '✓' : v.ok === false ? '✗' : '?') + '</button></td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>';
       var c = st.cell, v = I().reach(B[c[0]][0], Fm[c[1]][0], st);
-      o += verdict(v.ok ? (Fm[c[1]][0] === 'internet' ? 'bad' : 'ok') : 'mute', (v.ok ? 'Reachable' : 'Not reachable') + ': ' + B[c[0]][1].replace(/ \(.*/, '') + ' from ' + Fm[c[1]][1], esc(v.why));
-      o += '<p class="itp-fine">The rule of thumb: bind to <code>127.0.0.1</code> unless something else must connect, and then bind to the one address it needs, not to all of them. A firewall is a second line, not the first. Containers are the trap: <code>-p 5432:5432</code> means all interfaces.</p>';
+      o += verdict(v.ok === true ? (Fm[c[1]][0] === 'internet' ? 'bad' : 'ok') : v.ok === false ? 'mute' : 'warn', (v.ok === true ? 'Reachable' : v.ok === false ? 'Not reachable' : 'Not guaranteed') + ': ' + B[c[0]][1].replace(/ \(.*/, '') + ' from ' + Fm[c[1]][1], esc(v.why));
+      o += '<p class="itp-fine">The rule of thumb: bind to <code>127.0.0.1</code> unless something else must connect, and then bind to the one address it needs, not to all of them. A firewall is a second line, not the first. Binding to <code>127.0.0.1</code> does not guarantee containers cannot reach the service: Docker Desktop may forward <code>host.docker.internal</code> to it. Containers are the trap: <code>-p 5432:5432</code> means all interfaces.</p>';
       box.innerHTML = o;
     }
     box.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b) { st.cell = b.getAttribute('data-c').split(',').map(Number); draw(); focusSame(box, 'data-c', st.cell.join(',')); } });

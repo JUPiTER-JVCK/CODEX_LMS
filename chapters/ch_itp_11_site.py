@@ -22,7 +22,7 @@ blocks = [
     danger('**The changed files are inert.** The script in `live/js/cart.js` returns at once unless a lab sets a variable that nothing sets, and the address in it ends in `.example`, which does not exist. The two PHP fragments stop immediately. Open the files as text or bytes all the same, and not in a browser. That is the habit you want.',
            '**Never look for this on somebody else’s shop.** Comparing files on your own server is maintenance. Trying a file such as `.cache.php` on a foreign one is a break-in.'),
     weak('The shop allowed uploads by FTP, with a password shared with an agency. FTP sends it in the clear, nobody can say who used it, and it never expires.',
-         'Real fixes: deliver only from the build machine, with a key per person or none at all; make the web folder read-only for the web server; compare the fingerprints every night by yourself.'),
+         'Real fixes: deliver only from the build machine, with a key per person or none at all; make the web folder read-only for the web server; have a script compare the fingerprints every night.'),
 
     kit(PJ, 'Release 41 as it was delivered, the files as they were on the server this morning, the fingerprints written by the build machine, and three logs.'),
     toolbox([
@@ -33,8 +33,8 @@ blocks = [
         ['Put logs into one order', '#HEX → Evidence… → Correlate Logs… (up to 8 files with ISO times)', '`sort`, after you have brought all times into one zone'],
     ]),
 
-    H2('Preserve', 'preserve'),
-    P('''Before you open anything, make fingerprints of everything and put the copies out of reach. The list protects you later against the question “did **you** change that?”.'''),
+    H2('Preserve: fingerprints before you look', 'preserve'),
+    P('''Before you open anything, make fingerprints of everything and put the copies out of reach. [Field Projects: How They Work](#itp-intro/loop) already asked for that loop. The list protects you later against the question “did **you** change that?”.'''),
     SH('''
     cd ~/lab/itp/p11-site
     find . -type f -exec shasum -a 256 {} + | sort -k2 > ../p11-before.sha256
@@ -43,7 +43,7 @@ blocks = [
     CALLOUT('mac', 'The same in iTERMiNAL',
             'Open a file in #HEX, choose **Evidence…**, and type your name under *Actor name*. *Capture Original…* copies the file into a folder `….iterminal-evidence`, reads it twice to verify the SHA-256, makes the copy read-only, and records the file’s times, owner and extended attributes. Every later step (*Verify Copy and Record*, *Record Transfer*) is added to a chained log. The window itself says what this proves: “SHA-256 checks byte integrity. Authenticity and chain of custody require independent evidence.”'),
 
-    H2('What is different?', 'compare'),
+    H2('Compare with the release: what is different?', 'compare'),
     P('''The build machine wrote down the fingerprints of all eight files when it delivered release 41. This file is your measuring rod. It is worth something only because it did **not** lie on the web server. Whoever changes a page could otherwise have changed the list as well.'''),
     TERM('''
     $ cd live && shasum -a 256 -c ../release.sha256
@@ -64,7 +64,7 @@ blocks = [
     TABLE(['File', 'What was changed', 'Verdict'], [
         ['`css/site.css`', 'two numbers, larger buttons', 'harmless: `deploy.log` mentions the hotfix with a ticket number'],
         ['`js/cart.js`', f'{SAME} bytes as delivered, then one more line of {_js - SAME} bytes', '**the theft**'],
-        ['`img/logo.png`', 'a complete picture, and behind its end `<?php …`', 'a program in disguise, see [P01](#itp-magic) and [Strange Files](#sec-files)'],
+        ['`img/logo.png`', 'a complete picture, and behind its end `<?php …`', 'a program in disguise, see [P01](#itp-magic), [File Formats](#formats/polyglots) and [Strange Files](#sec-files)'],
         ['`img/.cache.php`', 'new, hidden by the dot at the beginning', '**a back door**'],
     ]),
     P('''Notice the first line of the table. Not everything that is different is evil. If you simply restored release 41, the buttons would be small again and the team would be annoyed. Each difference needs an explanation, and only what has none is suspicious.'''),
@@ -75,7 +75,7 @@ blocks = [
     '''),
     P('''The script waits until the form is sent, takes the card number and the expiry date, and appends them to the address of a picture one pixel in size. The browser asks for the picture, and the thief reads their own web log. The order itself works normally. This is a **card skimmer**, and the best protection against it is a [Content Security Policy](#sec-web/csp): with `img-src 'self'` the browser would not have asked.'''),
 
-    H2('When? The question of the time zone', 'zone'),
+    H2('Time zones: when did the change happen?', 'zone'),
     P('''File times do not help. The upload log shows why: after the upload somebody sent `MFMT 20260312140211`, “set the time of this file to 12 March, 14:02:11”. That is exactly the moment of the release. In the Finder the changed `cart.js` looks as old as all the others. A file’s time is a claim that anybody with write access can make.'''),
     P('''So the logs have to answer. There are three, and they do not speak the same language. `deploy.log` writes UTC with a `Z`. `web.log` writes local time with `+01:00`. `ftp.log` writes `2026-03-14 02:12:31`, and nothing else. In which zone? Nobody remembers.'''),
     P('''If you guess UTC, the uploads fall between 02:11 and 02:13, exactly into the nightly backup. “Ah, that was our own job.” The case would be closed, and wrongly. Try the possibilities, and look for one that contradicts itself.'''),
@@ -83,6 +83,10 @@ blocks = [
     P('''That is the strongest kind of evidence: not “probably local time”, but “every other assumption leads to something impossible”. A page cannot be delivered before it exists. The request for `/img/.cache.php` that failed and the one that succeeded hold the upload between them like a pair of tongs.'''),
     CALLOUT('gotcha', 'Correlate Logs… leaves such lines out of the order',
             'iTERMiNAL’s *Correlate Logs…* sorts lines that begin with an ISO time and a zone. A line without a zone is listed after them, with the words “Time zone unknown”, because the program does not guess. That is the right behaviour. First find out the zone, then make a **copy** of the log with `+01:00` added, note that you did it and why, and correlate the copy.'),
+
+    H2('Affected customers: who has to be told?', 'affected'),
+    P(f'''Now the question that matters most to the owner. `web.log` has {LINES} lines and {ORDERS} orders. Which customers had the changed script in their browser? The log contains the answer, because it notes the **size** of every answer. The delivered `cart.js` has {SAME} bytes, the changed one {_js}. Whoever received {_js} bytes and then sent an order has to be told.'''),
+    H2('Practice', 'practice'),
     EX('itp-site-ex1', 'Bring them into one order', 'py',
        'The lines of three logs are given as `(name, line)`. Those from `ftp` have no zone: they are local time, one hour ahead of UTC. Print all lines in the right order as `HH:MM:SS name rest`, in UTC.',
        '''
@@ -91,8 +95,8 @@ blocks = [
        lines = [("deploy", "2026-03-14T02:10:02Z backup started"),
                 ("ftp", "2026-03-14 02:12:31 STOR /js/cart.js"),
                 ("ftp", "2026-03-14 02:13:02 STOR /img/.cache.php"),
-                ("web", "2026-03-14T02:10:48+01:00 GET /img/.cache.php 404"),
-                ("web", "2026-03-14T02:15:10+01:00 GET /img/.cache.php 200")]
+                ("web", "2026-03-14T02:09:48+01:00 GET /img/.cache.php 404"),
+                ("web", "2026-03-14T02:14:10+01:00 GET /img/.cache.php 200")]
 
        events = []
        for name, line in lines:
@@ -113,22 +117,19 @@ blocks = [
        lines = [("deploy", "2026-03-14T02:10:02Z backup started"),
                 ("ftp", "2026-03-14 02:12:31 STOR /js/cart.js"),
                 ("ftp", "2026-03-14 02:13:02 STOR /img/.cache.php"),
-                ("web", "2026-03-14T02:10:48+01:00 GET /img/.cache.php 404"),
-                ("web", "2026-03-14T02:15:10+01:00 GET /img/.cache.php 200")]
+                ("web", "2026-03-14T02:09:48+01:00 GET /img/.cache.php 404"),
+                ("web", "2026-03-14T02:14:10+01:00 GET /img/.cache.php 200")]
 
        # sorts the text and not the time
        for name, line in sorted(lines, key=lambda x: x[1]):
            print(line[11:19], name, line[20:])
        ''',
        check='''
-       want = ["01:10:48 web", "01:12:31 ftp", "01:13:02 ftp", "01:15:10 web", "02:10:02 deploy"]
+       want = ["01:09:48 web", "01:12:31 ftp", "01:13:02 ftp", "01:14:10 web", "02:10:02 deploy"]
        got = [" ".join(l.split()[:2]) for l in out.strip().splitlines()]
        assert got == want, got
        ''',
        why='Three lines of code, and the backup is no longer a suspect.'),
-
-    H2('Who has to be told?', 'affected'),
-    P(f'''Now the question that matters most to the owner. `web.log` has {LINES} lines and {ORDERS} orders. Which customers had the changed script in their browser? The log contains the answer, because it notes the **size** of every answer. The delivered `cart.js` has {SAME} bytes, the changed one {_js}. Whoever received {_js} bytes and then sent an order has to be told.'''),
     EX('itp-site-ex2', 'Count the affected orders', 'terminal',
        f'In `logs/web.log`, find the addresses that received `/js/cart.js` with {_js} bytes, and count the orders (`POST /order`) of these addresses.',
        f"""grep 'cart.js" 200 {_js}$' logs/web.log | awk '{{print $2}}' | sort -u > /tmp/got-it; grep 'POST /order' logs/web.log | grep -cFf /tmp/got-it""",
@@ -152,6 +153,7 @@ blocks = [
           Q('The Finder shows 12 March for `cart.js`. What does that prove?', [('Nothing, the time can be set', True), ('That it is as old as the release', False)], 'The upload log even shows who set it.'),
           Q('How did you find out the zone of the upload log?', [('Every other assumption leads to a contradiction with the web log', True), ('From the settings of my own Mac', False)], 'The failed and the successful request enclose the upload.')),
 
+
     H2('See it for real', 'real'),
     SH("tail -c 330 live/js/cart.js; echo; strings -n 8 live/img/logo.png | tail -1"),
     SH("cmp release/img/logo.png live/img/logo.png"),
@@ -160,9 +162,8 @@ blocks = [
     ( cd /srv/www && shasum -a 256 -c --quiet /root/release.sha256 && diff <(cut -c67- /root/release.sha256 | sort) <(find . -type f | sed 's|^\\./||' | sort) ) || echo "the website was changed"
     '''),
 
-    H2('Glossary and next steps', 'next'),
-    P('''The attack in this project has a name, *Magecart*, after a group that stole cards in this way from thousands of shops from 2015 on, among them British Airways in 2018. Next: [P12: What does this phone still remember?](#itp-phone).'''),
-]
+    H2('Key terms and what comes next', 'next'),
+    P('''The attack in this project has a name, *Magecart*, after a group that stole cards in this way from thousands of shops from 2015 on, among them British Airways in 2018. The shop’s server forgot nothing that the logs recorded. Next: [P12: What does this phone still remember?](#itp-phone) asks what a phone still holds after its owner thinks it is gone.'''),]
 
 terms = [
     ('integrity check', 'comparing files with fingerprints that were made when they were known to be good'),
@@ -179,4 +180,11 @@ CHAPTER = chapter('itp-site', 'P11: Who Changed This Website, and What?',
                    'Separate legitimate changes from the attack',
                    'Bring logs with different time zones into one order, and justify it',
                    'Determine exactly who was affected'],
-                  blocks, terms, part='proj', file='43p-4-itp-11-site.gm', section=SECTION)
+                  blocks, terms, part='proj', file='43p-4-itp-11-site.gm', section=SECTION,
+                  needs=['defend', 'sec-web', 'itp-decode'],
+                  summary=[
+                      'Compare the live site with the release, and look for new files as well as changed ones.',
+                      'Not every difference is the attack. Each one needs an explanation.',
+                      'A file’s time is a claim. Logs with different zones have to be brought into one order, and the zone is found by contradiction.',
+                      'Count exactly who received the changed script. “All customers” and “a few” are both the wrong message.',
+                  ])

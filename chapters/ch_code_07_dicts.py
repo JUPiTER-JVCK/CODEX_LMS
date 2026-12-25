@@ -1,18 +1,25 @@
 from lib import *
 
 blocks = [
-    P('''Each of Bit's parcels has a label: `A`, `B`, `C`. Each label goes with an address. Keeping the addresses in a list would mean remembering that `A` is in slot 0 and `C` in slot 2, and
-    that is exactly the sort of bookkeeping computers are supposed to remove. What you want is to say "the address for `B`" and get it. That is a **dictionary**: a collection where you look
-    things up by **name** instead of by position.'''),
+    P('''A list finds things by position, and Bit's parcels are known by something else: each one has a label, `A`, `B` or `C`, and each
+    label goes with an address. Keeping the addresses in a list would mean remembering that `A` is in slot 0 and `C` in slot 2, and
+    that is exactly the sort of bookkeeping computers are supposed to remove.'''),
+    P('''What you want is to say "the address for `B`" and get it. That is a **dictionary**: a collection where you look things up by
+    **name** instead of by position.'''),
 
-    H2('Looking things up by name', 'why'),
-    CALLOUT('why', 'Why dictionaries exist', '''A list answers "what is the third thing?". A dictionary answers "what goes with *this*?". That second question is everywhere: the settings of an app, the headers of a web request, the columns of a database row, the details of a
-    user, the price of each product. Labelled data is how people naturally describe the world. Dictionaries are also **fast**: finding a key in a dictionary with a million entries takes about as long as in one with ten, while searching a list takes longer the more it holds.
-    (Python calls it a **dict**; JavaScript calls the everyday version an **object**. Other languages say *map*, *hash* or *associative array*. It is one idea with many names.)'''),
+    H2('Dictionaries: looking things up by name', 'why'),
+    CALLOUT('why', 'Why dictionaries exist', '''A list answers "what is the third thing?". A dictionary answers "what goes with *this*?". That
+    second question is everywhere: the settings of an app, the headers of a web request, the columns of a database row, the details of
+    a user, the price of each product. Labelled data is how people naturally describe the world.''',
+    '''Dictionaries are also **fast**: finding a key in a dictionary with a million entries takes about as long as in one with ten,
+    while searching a list takes longer the more it holds.''',
+    '''Python calls it a **dict**; JavaScript calls the everyday version an **object**. Other languages say *map*, *hash* or
+    *associative array*. It is one idea with many names.'''),
 
-    H2('Labels instead of positions', 'lookup'),
-    P('''A dictionary is a set of **entries**, each a **key** and its **value**, written `key: value`. The key is what you look up; the value is what you get back. You read an entry by putting the key in square brackets, like an index,
-    but the key is a label instead of a number. In the stepper a dictionary is drawn as a card with one row per entry.'''),
+    H2('Keys and values: labels instead of positions', 'lookup'),
+    P('''A dictionary is made of **entries**. Each entry is a **key** and its **value**, written `key: value`. The key is what you look up;
+    the value is what you get back. You read an entry by putting the key in square brackets, like an index, but the key is a label
+    instead of a number. In the stepper a dictionary is drawn as a card with one row per entry.'''),
     STEP('A tiny address book',
          '''
          address = {"A": "Oak Street", "B": "Mill Lane"}
@@ -29,6 +36,10 @@ blocks = [
          {1: 'One dictionary with two entries. Each row on the card is a key (the label) and the value it points to.',
           2: 'Look up the key `"B"`: the answer is {where}. No counting positions.', 3: 'Show it.',
           4: 'How many entries? Python `len(address)`; JavaScript counts the keys with `Object.keys(address).length`.'}),
+    P('''The table shows the everyday operations in both languages. JavaScript has a second
+    way to look something up, `d.A`. It works only when the key is a plain name that you write out yourself: `d.label` looks
+    for a key called `"label"`, not for the key that is stored in the box `label`. The programs in this chapter use square brackets, which work in both
+    cases.'''),
     TABLE(['', 'Python dict', 'JavaScript object'], [
         ['make one', '`{"A": 1, "B": 2}`', '`{ A: 1, B: 2 }`'],
         ['look up', '`d["A"]`', '`d["A"]` or `d.A`'],
@@ -39,8 +50,10 @@ blocks = [
         ['go through the entries', '`for k, v in d.items():`', '`for (const [k, v] of Object.entries(d)) {`'],
     ], 'Dictionaries side by side'),
 
-    H2('Adding, changing, removing', 'change'),
-    P('''Like a list, a dictionary can be changed in place. Assigning to a key that exists replaces its value; assigning to a key that does not exist **adds** an entry. The Memory card flashes when the dictionary changes.'''),
+    H2('Adding, changing and removing entries', 'change'),
+    P('''An address book that nobody can edit is soon out of date. Like a list, a dictionary can be changed in place. Assigning to a key
+    that exists replaces its value; assigning to a key that does not exist **adds** an entry. The Memory card flashes when the
+    dictionary changes.'''),
     STEP('Stock in the garage',
          '''
          stock = {"batteries": 3}
@@ -60,6 +73,8 @@ blocks = [
           4: 'Remove the `"parcels"` entry altogether.', 5: 'Five batteries left.'}),
     CALLOUT('gotcha', 'Asking for a key that is not there', '''In Python `stock["tyres"]` raises a **KeyError** and stops the program. In JavaScript it quietly gives `undefined`. Neither is a surprise to the language, but both are a surprise to you. To ask safely, check first
     (`if "tyres" in stock`) or give a default, as in the table above. The right choice depends on whether a missing key is a normal case or a bug.'''),
+    P('''Here is the second way, with a default. Python's `get` takes the key and the value you want if the key is missing. JavaScript
+    writes `??` after the look-up: if the left side gives `undefined` (or `null`), you get the right side instead.'''),
     TRY('Safe look-up with a default',
         '''
         stock = {"batteries": 3}
@@ -72,8 +87,10 @@ blocks = [
         console.log(stock["tyres"] ?? 0);
         '''),
 
-    H2('Going through a dictionary', 'loop'),
-    P('''Looping over a dictionary visits its **keys**, and from each key you can look up the value. When you want both at once, ask for the pairs: `.items()` in Python, `Object.entries()` in JavaScript.'''),
+    H2('Looping over a dictionary', 'loop'),
+    P('''You looped over a list to visit every item. Looping over a dictionary visits its **keys**, and from each key you can look up the
+    value. Python uses the same `for ... in` for both. JavaScript has two words: `for ... of`, which you know from
+    [Lists](#code-lists/each), goes through the items of a list, and `for ... in` goes through the keys of an object.'''),
     STEP('Add up the prices',
          '''
          prices = {"battery": 4, "parcel": 2}
@@ -93,6 +110,10 @@ blocks = [
          {1: 'Two products and their prices.', 2: 'The running total.',
           3: LOOP('The first key: `item` is {item}.', 'The next key: `item` is {item}.', 'No keys left.', 4),
           4: 'Look up this key\'s value in the dictionary and add it to the total: now {total}.', 5: 'Done.'}),
+    P('''When you want the key and the value at once, ask for the pairs: `.items()` in Python, `Object.entries()` in JavaScript. Each
+    round of the loop then gets one pair and puts its two halves into two boxes. Python writes the two names with a comma between them,
+    `for item, price in`; JavaScript puts them in square brackets, `const [item, price]`. The JavaScript loop says `of` here, because
+    `Object.entries()` gives a list of pairs.'''),
     TRY('Keys and values together',
         '''
         prices = {"battery": 4, "parcel": 2}
@@ -107,7 +128,8 @@ blocks = [
         '''),
 
     H2('Counting with a dictionary', 'count'),
-    P('''Here is the most useful thing a dictionary does in practice. You have a pile of things and you want to know **how many of each kind**. Keep a dictionary where the key is the kind and the value is the count. For every
+    P('''Looking up, adding and looping come together in the most useful thing a dictionary does in practice. You have a pile of things and
+    you want to know **how many of each kind**. Keep a dictionary where the key is the kind and the value is the count. For every
     thing: if its kind is already there, add one; if not, start it at one. Step through it and watch the card fill up.'''),
     STEP('Count the delivery outcomes',
          '''
@@ -137,12 +159,19 @@ blocks = [
           4: 'Have we seen this kind before? Is the key already in the dictionary?',
           5: 'Yes, so add one to its count.', 7: 'No, so this is the first of its kind: start it at 1.',
           8: 'Three results were `ok`.'}),
-    CALLOUT('why', 'This is how data analysis starts', '''Counting by category is the first step of nearly every question about data: how many web requests returned each status code, which words appear most in a text, how many packets each device sent.
-    You can already do exactly this in the shell with `sort | uniq -c` ([The Text-Processing Toolkit](#text)), and you will do it again in Python ([Python Data Structures](#py-data) has the shortcut `Counter`). The dictionary version is what the shortcuts are doing underneath.'''),
+    P('''One thing to know if you count in JavaScript: every object comes with a few built-in names, such as `constructor`, and `in` says
+    yes to those as well. The results in this log are safe. When the keys can be any word, as in a text, ask
+    `Object.hasOwn(counts, entry)` instead of `entry in counts`: it looks only at the entries of the object itself.'''),
+    CALLOUT('why', 'This is how data analysis starts', '''Counting by category is the first step of nearly every question about data: how many
+    web requests returned each status code, which words appear most in a text, how many packets each device sent.''',
+    '''You can already do exactly this in the shell with `sort | uniq -c` ([The Text-Processing Toolkit](#text)), and you will do it
+    again in Python ([Python Data Structures](#py-data) has the shortcut `Counter`). The dictionary version is what the shortcuts are
+    doing underneath.'''),
 
-    H2('Data inside data', 'nested'),
-    P('''Values can be anything, including lists and other dictionaries, so you can describe things as detailed as you like. The most common shape is a **list of dictionaries**: a list of things, each with the same labelled details,
-    like a table with one row per robot.'''),
+    H2('Nested data and JSON: data inside data', 'nested'),
+    P('''Until now each value was a number or a piece of text. Values can be anything, including lists and other dictionaries, so you can
+    describe things in as much detail as you like. The most common shape is a **list of dictionaries**: a list of things, each with the
+    same labelled details, like a table with one row per robot.'''),
     STEP('A fleet of robots',
          '''
          fleet = [{"name": "Bit", "energy": 20}, {"name": "Pip", "energy": 7}]
@@ -165,8 +194,12 @@ blocks = [
          {1: 'A list of two dictionaries. Each has the same two labels.', 2: 'Count the robots with low energy.',
           3: LOOP('First robot: `robot` is a whole dictionary.', 'Next robot.', 'Every robot has been checked.', 4),
           4: 'Look up this robot\'s `"energy"` and compare it.', 5: 'Below 10, so count it.', 6: 'One robot is running low.'}),
-    P('''When data has to go from one program to another, or be saved in a file, it is turned into text. The standard text format is **JSON** (JavaScript Object Notation), and it looks almost exactly like the dictionaries and lists
-    above. Python reads it with `json.loads`, JavaScript with `JSON.parse`. Both turn the text into real lists and dictionaries you can loop over. Almost every web service speaks JSON, and the [APIs chapter](#apis) is built on it.'''),
+    P('''When data has to go from one program to another, or be saved in a file, it is turned into text. The standard text format is
+    **JSON** (JavaScript Object Notation), and it looks almost exactly like the dictionaries and lists above. Almost every web service
+    speaks JSON, and the [APIs chapter](#apis) is built on it.'''),
+    P('''Python reads it with `json.loads`, JavaScript with `JSON.parse`. Both turn the text into real lists and dictionaries you can loop
+    over. In Python the tools for JSON come in a **module**, ready-made code that you load when you need it, and the
+    line `import json` at the top does the loading. In JavaScript `JSON` is always there.'''),
     TRY('From JSON text to a dictionary',
         '''
         import json
@@ -181,8 +214,11 @@ blocks = [
         '''),
 
     H2('Sets: have I seen this?', 'sets'),
-    P('''One more collection, small but handy: a **set** holds values with **no duplicates**, and it has no positions: you cannot ask for the third one. Its job is the question "is this in here?" and the answer to "how many *different* ones?". Adding something that is already
-    in a set does nothing. (If you print one, do not rely on the order. Python promises none at all; JavaScript shows the values in the order in which you added them.)'''),
+    P('''One more collection, small but handy: a **set** holds values with **no duplicates**, and it has no positions: you cannot ask for
+    the third one. Its job is the question "is this in here?" and the answer to "how many *different* ones?". Adding something that is
+    already in a set does nothing.'''),
+    P('''You make an empty set with `set()` in Python and `new Set()` in JavaScript, and `add` puts a value in. (If you print a set, do not
+    rely on the order. Python promises none at all; JavaScript shows the values in the order in which you added them.)'''),
     STEP('How many different numbers?',
          '''
          seen = set()
@@ -200,8 +236,20 @@ blocks = [
          {1: 'An empty set.', 2: LOOP('First number: {x}.', 'Next number: {x}.', 'All five numbers have been looked at.', 3), 3: 'Add it. If it is already in the set, nothing changes: no duplicates.',
           4: 'Five numbers went in but only three different ones came out.'}),
 
+    H2('Choosing a collection: list, dictionary or set', 'choose'),
+    P('''You now have three collections. To choose one, ask how you will find things in it: by position, by name, or only by asking
+    whether something is there.'''),
+    TABLE(['If you have...', 'Use', 'Because'], [
+        ['an ordered sequence, or order matters', 'a list', 'position is the meaning: the route, the queue, the lines of a file'],
+        ['things you look up by name or label', 'a dictionary', 'the label is the meaning: address by parcel, price by product'],
+        ['a collection of the same kind of thing', 'a list', 'a list of robots, a list of numbers'],
+        ['one thing with several named details', 'a dictionary', 'a robot with a name and an energy'],
+        ['only "have I seen this?" matters', 'a set', 'duplicates vanish, membership is quick'],
+    ], 'Choosing a collection'),
+
     H2('Bit keeps records', 'bit'),
-    P('''These missions are about data, not movement, so Bit stays put and **speaks**. Each one gives you data in the starter code and asks you to make Bit say something about it.'''),
+    P('''Dictionaries go to work for Bit now. These missions are about data, not movement, so Bit stays put and **speaks**. Each one gives
+    you data in the starter code and asks you to make Bit say something about it.'''),
     BITGRID('code-7-lookup', 'Mission 1: look up the address',
             'The dictionary `address` maps a label to a street. The parcel label is in the box `label`. Make Bit say the address for that label, and nothing else.',
             '''
@@ -238,15 +286,6 @@ blocks = [
             'fleet = [\n    {"name": "Bit", "energy": 20},\n    {"name": "Pip", "energy": 7},\n    {"name": "Dot", "energy": 3},\n]\n\nfor robot in fleet:\n    if robot["energy"] < 10:\n        say(robot["name"])',
             'const fleet = [\n  { name: "Bit", energy: 20 },\n  { name: "Pip", energy: 7 },\n  { name: "Dot", energy: 3 },\n];\n\nfor (const robot of fleet) {\n  if (robot["energy"] < 10) {\n    say(robot["name"]);\n  }\n}',
             hint='A loop over `fleet`; inside it, `if robot["energy"] < 10:` then `say(robot["name"])`.', tools=['say']),
-
-    H2('List or dictionary?', 'choose'),
-    TABLE(['If you have...', 'Use', 'Because'], [
-        ['an ordered sequence, or order matters', 'a list', 'position is the meaning: the route, the queue, the lines of a file'],
-        ['things you look up by name or label', 'a dictionary', 'the label is the meaning: address by parcel, price by product'],
-        ['a collection of the same kind of thing', 'a list', 'a list of robots, a list of numbers'],
-        ['one thing with several named details', 'a dictionary', 'a robot with a name and an energy'],
-        ['only "have I seen this?" matters', 'a set', 'duplicates vanish, membership is quick'],
-    ], 'Choosing a collection'),
 
     H2('Practice', 'practice'),
     EX('code-7-ex-count-letters', 'Count the letters', 'py',
@@ -291,29 +330,38 @@ blocks = [
             'JSON writes down the same lists, dictionaries, numbers, text and true/false values you have been using, as plain text any language can read.')),
 
     H2('Where this goes next', 'next'),
-    P('''You now have the main tools: boxes, decisions, loops, functions, lists and dictionaries. Next comes something every programmer meets daily and no course can avoid: things go wrong. The [next chapter](#code-debug) is about reading error messages,
-    finding bugs methodically and writing code that is harder to get wrong. After that, [one chapter on objects](#code-objects) shows how to build your own kinds of thing, and then the capstone puts everything together. For the full set of tools,
-    see [Python Data Structures](#py-data) and [JavaScript in Depth](#js-deeper), and for JSON in the wild, the [APIs chapter](#apis) and [XML and Friends](#xml).'''),
+    P('''For the full set of tools, see [Python Data Structures](#py-data) and [JavaScript Data](#js-data), and for JSON in the wild, the
+    [APIs chapter](#apis) and [XML and Friends](#xml).'''),
+    P('''You now have the main tools: boxes, decisions, loops, functions, lists and dictionaries. Next comes something every programmer
+    meets daily and no course can avoid: things go wrong. The [next chapter](#code-debug) is about reading error messages, finding bugs
+    methodically and writing code that is harder to get wrong. After that, [Objects and Classes](#code-objects) shows how to build your
+    own kinds of thing, and then the capstone puts everything together.'''),
 ]
 
 terms = [
     ('dictionary', 'a collection that stores values under keys so you can look them up by name; dict in Python'),
     ('object (JavaScript)', 'the everyday JavaScript kind of dictionary: named properties with values'),
-    ('key', 'the label you use to look a value up'),
+    ('key (dictionary)', 'the label you use to look a value up'),
     ('entry', 'one key and its value'),
     ('KeyError', 'the Python error for asking a dictionary for a key it does not have'),
     ('default value', 'a value used when a key is missing'),
     ('JSON', 'JavaScript Object Notation: a text format for lists, dictionaries, numbers, text and true/false that programs use to exchange data'),
-    ('set', 'a collection of unique values with no order'),
+    ('set', 'a collection of values with no duplicates and no positions'),
     ('nested data', 'data inside data, such as a list of dictionaries'),
 ]
 
 CHAPTER = chapter('code-dicts', 'Dictionaries',
                   'Storing and finding data by name: dictionaries, counting, nested data, JSON and sets, and choosing the right collection',
-                  'code-lists', 50,
+                  'code-lists', 115,
                   ['Store and look up values by key',
                    'Add, change and remove entries, and handle a missing key',
                    'Loop through a dictionary and count things with one',
                    'Combine lists and dictionaries into nested data, and recognise JSON',
                    'Choose between a list, a dictionary and a set'],
-                  blocks, terms, level='basics', part='code', file='11.07-code-dicts.gm')
+                  blocks, terms, level='basics', part='code', file='11.07-code-dicts.gm', needs=['code-loops', 'code-funcs', 'code-lists'],
+                  summary=['A dictionary keeps values under keys, so you look things up by name instead of by position.',
+                           'Assigning to a key adds an entry or replaces its value. Asking for a missing key is a KeyError in Python and `undefined` in JavaScript. If a missing key is a normal case, check first or give a default.',
+                           'A loop over a dictionary visits its keys. `.items()` and `Object.entries()` give each key together with its value.',
+                           'Counting how many there are of each kind is the classic job of a dictionary.',
+                           'Lists and dictionaries can hold each other, and JSON writes such data down as text.',
+                           'A set holds no duplicates, and its job is to tell you whether something is in it.'])

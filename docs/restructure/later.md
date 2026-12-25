@@ -1,0 +1,76 @@
+# Later
+
+New ideas during the content freeze (D14), and sections that still seem misplaced once Phase 4 has begun. Gotti gets this list after the release.
+
+| Idea | Where it came from |
+| --- | --- |
+| welcome has no section 'See it for real'. As an orientation chapter it may not need one. | Phase 4 wave 1, U01 |
+| setup has no section 'See it for real'. The whole chapter happens on the reader's Mac. | Phase 4 wave 1, U01 |
+| welcome/map: the tip 'Short on time?' could give two or three short paths by aim. The one path leaves out zsh-basics, which explains wildcards and quoting. | Phase 4 wave 1, audit U01 |
+| welcome/legend explains sixteen kinds of elements in one table before the reader has seen most of them. Fewer rows, with the rest where each kind first appears, would shorten the way to setup. | Phase 4 wave 1, audit U01 |
+| setup/lab: the box 'Do not create ~/lab yourself' stands in setup/pycharm and would do its work better directly before the Lab Kit. | Phase 4 wave 1, audit U01 |
+| labScript() in src/engine.js: leave out the first line of the Lab Kit, a comment, or move it into the function, so that pasting it prints no error. Then the sentence on `zsh: command not found: #` in setup/lab goes too. | Phase 4 wave 1, second reader of U01, R4 |
+| `computers` and `zsh-basics` have no section "See it for real". | Phase 4 wave 1, U02b |
+| `computers`: two or three conversions with pencil and paper; since the Python exercises moved, no exercise on binary numbers is left. | Phase 4 wave 1, U02b, audit U02a |
+| `computers/numbers`: a small lab for byte order, the only idea of the chapter without one. | Phase 4 wave 1, U02b, audit U02a |
+| `zsh-basics`: missions for its practice terminal; `files` and `pipes` have them. | Phase 4 wave 1, U02b, audit U02a |
+| `pipes` and `text` have no "See it for real" section. | Phase 4 wave 1, U02c |
+| `text/shape` covers eleven tools, but its heading names six. | Phase 4 wave 1, U02c |
+| `scripting`: an exercise that turns `triage.zsh` from `pipes` into a tool with options, as `pipes` promises. | Phase 4 wave 1, U02c |
+| The lab's `access.log` and `ips.txt` have no address in common. So `grep -F -f ips.txt access.log \| wc -l` prints 0, "IPs that are in both files" prints nothing, and the exercise "IPs in the log but not in the inventory" returns every client. | Phase 4 wave 1, U02c, run on the lab files |
+| The practice terminal now applies redirections left to right, before the command. `test/sim_redir.js` checks `> file 2>&1`, `2>&1 > file`, `sort data.txt > data.txt` and `> a > b`. | Phase 4 wave 1, U02c; fixed 24 December 2026 |
+| Missing in `src/sim.js`: here-documents, `>\|`, `find -print0`, `$pipestatus`, and any effect of `setopt pipefail` and `NO_CLOBBER`; the commands `join`, `fold`, `fmt`, `jq`, `xxd`, `base64`, `rg`, `fzf`. Wrong: `nl -ba` prints nothing, `uniq -f 1` takes `1` for a file, `grep --include` is refused, `paste - - -` prints each line three times. When one is mended, the paragraphs in `pipes/sim` and `text/sim` have to follow. | Phase 4 wave 1, U02c, second reader |
+| `scripting`: a note on which sections are enough for a first reading (first, vars, tests, loops). | Phase 4 wave 1, U02d, audit U02b |
+| `scripting` and `system` have no "See it for real" section, and `system` has no practice terminal. | Phase 4 wave 1, U02d, audit U02b |
+| The hints of seven missions (code-3-pick, code-3-wall, code-4-corridor, code-4-trail, code-5-there-back, code-5-walk, code-5-return) give most of the solution in code. Decide whether a hint should stop earlier. | Phase 4 wave 1, U03b, old branch |
+| The opening picture of code-loops shows roll(3), a command that Bit does not know. The one of code-hello shows roll(3) and deliver(). | Phase 4 wave 1, U03b, audit U03 |
+| The opening picture of code-objects calls the robots Bit, Ada and Rex; the text has Bit, Pip and Dot. | Phase 4 wave 1, U03c, U03 audit, carried over from the first try at wave 1 |
+| The exercises are fixed to one language: code-6-ex-evens, code-7-ex-total and code-9-ex-drain are JavaScript only. A reader who chose Python alone meets one JavaScript exercise per chapter. A version in both languages would keep the promise of code-hello. | Phase 4 wave 1, U03c, U03 audit, carried over |
+| `code-lists`, `code-dicts` and `code-objects` have no section 'Common mistakes'. Material for one, tried with Python 3.12 and Node 22, stands in docs/restructure/changes/U03c.md: words borrowed from the other language, `for k, v in d` without .items(), for ... of on an object, a method without self, a class called without new. | Phase 4 wave 1, U03c, The old branch had such sections; ruling for wave 1: none is invented |
+| code-lists, code-dicts and code-objects have no 'See it for real'. | Phase 4 wave 1, U03c, STYLE.md, the shape of a chapter |
+| The opening picture of code-debug could use the enrgy example of the text. | Phase 4 wave 1, U03d, audit U03 |
+| code-debug and code-capstone have no "See it for real". An idea for code-debug: read a real error message from a program of the reader's own. | Phase 4 wave 1, U03d, shape in STYLE.md |
+| `thinking` has no "See it for real" section. A candidate: time `sort`, `uniq` and a set on a large log on the student's own Mac. | Phase 4 wave 1, U04, chapter shape |
+| `thinking/structures`: a small lab for breadth-first search. Text and program are all there is. | Phase 4 wave 1, Audit U04 |
+| `github/actions`: the example workflow is for a Node project, and Node comes in part 8. The project `github-project` has a zsh workflow of its own now (E400); the section could show that one first. | Phase 4 wave 1, U04 |
+| `github`: an opening picture for both halves. Today's caption covers only the pull request. | Phase 4 wave 1, Audit U04 |
+| Lab `ghactions` shows Node 22 and 24 with the jobs lint, test and package, the workflow above it Node 24 and 26 with one job `check`. The text says now that the lab follows a different workflow; giving both the same jobs would be better. | Phase 4 wave 1, Audit U04 |
+| py-start, py-basics, py-flow and py-data still use addresses, ports and masks as the familiar examples. Networking now comes later. | Phase 4 wave 2, Audit U05a |
+| The mask anatomy in py-basics/operators is the same one computers/numbers has. Phase 4 moves nothing between chapters. | Phase 4 wave 2, Audit U05a |
+| C3 would move the PyCharm picture, two sentences and setup-ex-one-python-file-two-ways. C34 would move three exercises into py-basics and py-data. | Phase 4 wave 2, BLUEPRINT G03 and G04 |
+| py-files has no Common mistakes and no See it for real. | Phase 4 wave 2, U05b |
+| The caption of py-oop shows a generator chain and fits generators, not the chapter as a whole. | Phase 4 wave 2, Audit U05b |
+| algorithms: the opening picture showed merge sort, which this chapter does not teach. Replaced on 24 December 2026 with breadth-first search. | Phase 4 wave 2, Audit U06 |
+| os-internals/practice: the project says to run each step on a Linux machine. The student has not been given one yet. | Phase 4 wave 2, Audit U06 |
+| algorithms/graphs holds order, shortest paths, spanning trees and flow under one heading. | Phase 4 wave 2, Audit U06 |
+| B04 pr-search says the page needs The DOM, which is part 8. The box should say so. | Phase 4 wave 2, Audit U06 |
+| The labs layers, handshake, dns and http each stand in networks and again in the chapter about that protocol. | Phase 4 wave 2, Audit U07 |
+| net-local/hardware still has no transcript of sudo wdutil info. | Phase 4 wave 2, Audit U07 |
+| webproto: a second exercise. The programs that read HTTP/2 frames and Protocol Buffers are only run, never written. | Phase 4 wave 2, Audit U08 |
+| 422 Unprocessable Content is still missing from the http/methods table. | Phase 4 wave 2, Blueprint C8 |
+| capture: snaplen and promiscuous mode still stand only in the glossary. | Phase 4 wave 3, Audit U09 |
+| wireshark/tls: a small HTTPS server the student can start without crypto-pki. The Python run is now labelled as a recording. | Phase 4 wave 3, Audit U09 |
+| capture/conversation and the trace-url project still fetch example.com. Whether a site fetched once counts under rule 8 is open. | Phase 4 wave 3, Audit U09 |
+| vpn and routing have no Common mistakes section. None was invented. | Phase 4 wave 3, U10a |
+| routing and vpn projects need a Linux machine. The vpn project now says so. One shared pointer to where the student gets Linux is still later work. | Phase 4 wave 3, Audit U10 |
+| ssh/how: the lab SSH transport from sec-identity/ssh would help here. Not moved. | Phase 4 wave 3, Audit U10 |
+| troubleshoot has no section Common mistakes. None was invented. | Phase 4 wave 3, U10b |
+| troubleshoot/netdoctor: a link to py-net, where the student could write the same walk in Python. | Phase 4 wave 3, Audit U10 |
+| No chapter in U11 had a Common mistakes section, and none was invented. | Phase 4 wave 3, U11 |
+| datascience, opening picture: how far each point is from the line. The chapter never explains a fitted line. | Phase 4 wave 3, Audit U11 |
+| stats: one lab for power with a slider up to 5,000 trials. | Phase 4 wave 3, Audit U11 |
+| html/validate: the HTML and XML table still stands here. Phase 4 moves nothing between chapters. | Phase 4 wave 3, Audit U12 |
+| css stays one chapter of 205 minutes. A later cut before display is proposed and was not done. | Phase 4 wave 3, U12 |
+| js-data still holds js-basics-ex-format-a-port-table-with-padstart. Audit S4 said that exercise stays in js-basics. Phase 4 moves nothing between chapters. | Phase 4 wave 4, Audit U13a |
+| js-data and js-deeper: an opening picture each. Both would be new drawings. | Phase 4 wave 4, Audit U13a |
+| js-deeper, exercise Modules over HTTP: it starts python3 -m http.server 8000 without --bind 127.0.0.1, which the section itself uses. | Phase 4 wave 4, Audit U13a |
+| js-data checkpoint has two questions. The audit said two questions are few, and any more would be new text. | Phase 4 wave 4, Audit U13a |
+| cookies holds two subjects, the cookie and tracking. If it ever grows, the cut is before learn. | Phase 4 wave 4, Audit U13b |
+| A short section on service workers and offline pages. The lab in dom/storage is the only place in the book that shows them. | Phase 4 wave 4, Audit U13b |
+| xml stays one chapter of 190 minutes. Gotti chose that on 24 December 2026. | Phase 4 wave 4, U14a |
+| xml/mac still fetches developer.apple.com/news/rss/news.rss, which is not a practice site of rule 8 and has no local fallback. | Phase 4 wave 4, Audit U14a |
+| node/practice has two exercises and none on modules, files or npm. | Phase 4 wave 4, Audit U14a |
+| dom stays one chapter. Gotti chose that on 24 December 2026. On 25 December 2026 the stated time was put back to 205 minutes, matching the formula. | Phase 4 wave 4, U13b |
+| cloud: the aws card is marked brew:awscli, but no chapter writes the install command. | Phase 4 wave 4, Audit U15 |
+| containers/practice: kind is named, but the book does not say how to install it. | Phase 4 wave 4, Audit U15 |
+| ml-linear has one exercise and no project. | Phase 4 wave 4, Audit U16 |

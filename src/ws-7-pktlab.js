@@ -1,4 +1,4 @@
-/* Security part: the in-page packet analyser (Wireshark-style list, details tree, bytes, display filters,
+/* Networking part: the in-page packet analyser (Wireshark-style list, details tree, bytes, display filters,
    Follow TCP Stream, Conversations, challenges, and .pcap export). Uses window.__pcap and window.__pcapCols. */
 (function () {
   'use strict';

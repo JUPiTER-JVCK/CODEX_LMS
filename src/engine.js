@@ -3,7 +3,7 @@
   'use strict';
   var B = window.__BOOK || (window.__BOOK = JSON.parse(document.getElementById('book-data').textContent));
   var VARS = B.vars.vars, GROUPS = B.vars.groups, CH = B.chapters;
-  var PARTS = window.__PARTS || [['start', 'Start here'], ['found', 'Foundations'], ['zsh', 'The shell (zsh)'], ['code', 'Learn to Code'], ['net', 'Networking'], ['py', 'Python'], ['data', 'Data, SQL & Machine Learning'], ['web', 'Web development'], ['srv', 'Servers & Cloud'], ['ai', 'AI Engineering & Agents'], ['sec', 'Security'], ['rf', 'RF & Wireless Instruments'], ['hack', 'Ethical Hacking'], ['proj', 'Projects'], ['ref', 'Reference']];
+  var PARTS = window.__PARTS || [['start', 'Start here'], ['zsh', 'Computers and the Command Line'], ['code', 'Programming'], ['algo', 'Data Representation and Algorithms'], ['found', 'Hardware and Operating Systems'], ['net', 'Networking'], ['data', 'Databases and Data Analysis'], ['web', 'Web Development'], ['srv', 'Servers and Cloud'], ['mlearn', 'Machine Learning'], ['ai', 'AI Engineering'], ['cry', 'Cryptography'], ['sec', 'Defensive Security'], ['rf', 'Wireless and Radio'], ['hack', 'Ethical Hacking'], ['field', 'Field Projects (iTERMiNAL)'], ['proj', 'Build Projects and Capstones'], ['ref', 'Reference']];
   var KEY = 'ppp-v1';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -11,7 +11,7 @@
   function h(tag, attrs, kids) { var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { if (k === 'class') e.className = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }); (kids || []).forEach(function (c) { e.appendChild(c); }); return e; }
 
   /* ---------- state + persistence (adapter so a capability store can replace localStorage) ---------- */
-  var S = { vals: {}, done: {}, theme: '', last: '' };
+  var S = { vals: {}, done: {}, theme: '', last: '', open: null };   // open: the parts that are open in the sidebar, null until a chapter was opened
   var Store = window.__store || {
     load: function () { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } },
     save: function (s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
@@ -26,8 +26,8 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flushSave();
   });
-  function loaded(x) { if (x && typeof x === 'object') { S.vals = x.vals || {}; S.done = x.done || {}; S.theme = x.theme || ''; S.last = x.last || ''; } }
-  window.__applyState = function (x) { loaded(x); applyTheme(); refreshChips(); updateProgress(); };
+  function loaded(x) { if (x && typeof x === 'object') { S.vals = x.vals || {}; S.done = x.done || {}; S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null; if (S.done['rfdev-layers-ex-ad'] && (S.done['ble-ex-ad'] === undefined || S.done['ble-ex-ad'] === false)) S.done['ble-ex-ad'] = S.done['rfdev-layers-ex-ad']; } }
+  window.__applyState = function (x) { loaded(x); applyTheme(); refreshChips(); updateProgress(); showParts(); };
   if (window.__app) window.__setReaderTheme = function (theme) { S.theme = theme; applyTheme(); };
   loaded(Store.load && Store.load());
   var chapterVars = {};
@@ -336,7 +336,7 @@
   }
   function checkpointHTML(b) {
     var id = b.id, best = S.done[id];
-    var o = '<div class="cq" id="' + esc(id) + '" data-cq="' + esc(id) + '"><div class="eh"><span class="tag">Checkpoint</span><h4>' + inl(b.title) + '</h4><span class="badge" data-score>' + (best !== undefined ? 'best: ' + best + '/' + b.questions.length : 'not taken') + '</span></div>';
+    var o = '<div class="cq" id="' + esc(id) + '" data-cq="' + esc(id) + '"><div class="eh"><span class="tag">Checkpoint</span><h4>' + inl(b.title) + '</h4><span class="badge" data-score>' + (best !== undefined ? 'best: ' + Math.min(best, b.questions.length) + '/' + b.questions.length : 'not taken') + '</span></div>';
     b.questions.forEach(function (q, qi) {
       o += '<div class="q" data-q="' + qi + '"><div><strong>' + (qi + 1) + '.</strong> ' + inl(q.q) + '</div>';
       if (q.options && q.options.length) q.options.forEach(function (op, oi) { o += '<button class="opt" data-opt="' + oi + '" data-ok="' + (op.ok ? 1 : 0) + '">' + inl(op.text) + '</button>'; });
@@ -368,6 +368,8 @@
         case 'table': return tableHTML(b);
         case 'code': return codeBlock(b);
         case 'anatomy': return anatomyHTML(b);
+        case 'inshort': return '<section class="inshort"><h4>In short</h4><ul>' + b.items.map(function (x) { return '<li>' + inl(x) + '</li>'; }).join('') + '</ul></section>';
+        case 'keyterms': return '<dl class="keyterms">' + b.terms.map(function (t) { return '<div><dt>' + inl(t.term) + '</dt><dd>' + inl(t.def) + '</dd></div>'; }).join('') + '</dl>';
         case 'cmd': return cardHTML(b, ctx && ctx.ch);
         case 'exercise': return exerciseHTML(b);
         case 'checkpoint': return checkpointHTML(b);
@@ -380,7 +382,7 @@
 
   /* ---------- index + navigation ---------- */
   var BYID = {}, partIndex = new Map(PARTS.map(function (p, i) { return [p[0], i]; }));
-  var DOM = { start: 'found', found: 'found', code: 'code', zsh: 'zsh', net: 'net', py: 'py', data: 'data', web: 'web', srv: 'srv', ai: 'ai', sec: 'sec', hack: 'sec', proj: 'found', ref: 'ref', rf: 'net' };
+  var DOM = { start: 'found', found: 'found', code: 'code', zsh: 'zsh', net: 'net', py: 'py', data: 'data', web: 'web', srv: 'srv', ai: 'ai', sec: 'sec', hack: 'sec', proj: 'found', ref: 'ref', rf: 'net', algo: 'found', field: 'found', mlearn: 'ai', cry: 'sec' };
   CH.forEach(function (c) { BYID[c.id] = c; });
   CH.sort(function (a, b) {
     var ap = partIndex.get(a.part || 'found'), bp = partIndex.get(b.part || 'found');
@@ -410,19 +412,50 @@
     return count === 0 ? '' : count === ids.length ? '✓' : count + '/' + ids.length;
   }
   function updateProgress() {
-    var tot = 0, dn = 0; CH.forEach(function (c) { var ids = itemIds(c), d = ids.filter(isDone).length; tot += ids.length; dn += d; var el = $('[data-nav="' + c.id + '"] .ck'); if (el) el.textContent = ids.length && d === ids.length ? '✓' : (d ? d + '/' + ids.length : ''); });
+    var tot = 0, dn = 0; CH.forEach(function (c) { var ids = itemIds(c), d = ids.filter(isDone).length; tot += ids.length; dn += d; $$('[data-nav="' + c.id + '"] .ck').forEach(function (el) { el.textContent = ids.length && d === ids.length ? '✓' : (d ? d + '/' + ids.length : ''); }); });
     var bar = $('#pbar i'); if (bar) bar.style.width = (tot ? Math.round(dn * 100 / tot) : 0) + '%'; var pl = $('#plabel'); if (pl) pl.textContent = dn + ' of ' + tot + ' practice items done';
+  }
+  /* What stands under a part: its own chapters, then those also listed there (data/placements.json, "also"). Each group follows its heading. */
+  function partRows(part, all, heading, row) {
+    var o = '', last = '';
+    function add(c, group, also) { if (group !== last) { last = group; if (group) o += heading(group); } o += row(c, also); }
+    all.forEach(function (c) { if (c.part === part) add(c, c.section || ''); });
+    last = '';
+    all.forEach(function (c) { if (c.also && c.also.part === part) add(c, c.also.group, true); });
+    return o;
   }
   function buildNav() {
     var o = '<a id="brand" href="#contents" title="Table of contents"><b>CODEX_LMS</b><span>A hands-on course in computing</span></a><div class="pbar" id="pbar"><i></i></div><div id="plabel" style="padding:0 8px 6px;font:12px var(--font-ui);color:var(--mute)"></div>';
+    var all = chapterList().filter(function (c) { return !c.front; });
     PARTS.forEach(function (p) {
-      var list = chapterList().filter(function (c) { return c.part === p[0] && !c.front; });
-      if (!list.length) return;
-      o += '<div class="navgrp dom-' + p[0] + '" style="--dom:var(--c-' + DOM[p[0]] + ')">' + p[1] + '</div>';
-      var sec = '';
-      list.forEach(function (c) { if ((c.section || '') !== sec) { sec = c.section || ''; if (sec) o += '<div class="navsec dom-' + p[0] + '">' + esc(sec) + '</div>'; } o += '<a class="navl dom-' + p[0] + '" data-nav="' + c.id + '" href="#' + c.id + '"><span class="n">' + (c.special ? '' : String(c.idx).padStart(2, '0')) + '</span><span>' + esc(c.title) + '</span><span class="ck"></span></a>'; });
+      var list = partRows(p[0], all, function (sec) { return '<div class="navsec dom-' + p[0] + '">' + esc(sec) + '</div>'; }, function (c, also) {
+        return '<a class="navl dom-' + p[0] + (also ? ' also' : '') + '" data-nav="' + c.id + '" href="#' + c.id + '"><span class="n">' + (c.special ? '' : String(c.idx).padStart(2, '0')) + '</span><span>' + esc(c.title) + '</span><span class="ck"></span></a>';
+      });
+      if (list) o += '<button type="button" class="navgrp dom-' + p[0] + '" style="--dom:var(--c-' + DOM[p[0]] + ')" data-part="' + p[0] + '" aria-expanded="false" aria-controls="nav-' + p[0] + '">' + p[1] + '</button><div id="nav-' + p[0] + '" hidden>' + list + '</div>';
     });
     $('#side').innerHTML = o; updateProgress();
+  }
+  function openParts() { return S.open || (cur ? [findChapterFor(cur).part] : []); }
+  function showParts() {
+    var open = openParts();
+    $$('.navgrp').forEach(function (b) { var on = open.indexOf(b.getAttribute('data-part')) >= 0; b.setAttribute('aria-expanded', String(on)); b.nextElementSibling.hidden = !on; });
+  }
+  function togglePart(part) {
+    var open = openParts();
+    S.open = open.indexOf(part) >= 0 ? open.filter(function (p) { return p !== part; }) : open.concat(part);
+    save(); showParts();
+  }
+  function homeEntry(c) { return $('.navl[data-nav="' + c.id + '"]:not(.also)'); }
+  /* The page itself must not move, so this is not scrollIntoView. */
+  function scrollNavTo(el) {
+    var side = $('#side'), s = side.getBoundingClientRect(), r = el.getBoundingClientRect();
+    if (r.height && (r.top < s.top || r.bottom > s.bottom)) side.scrollTop += r.top - s.top - s.height / 3;
+  }
+  /* An old address leads to the place its content has now (data/redirects.json): the whole address first, then its chapter, keeping the section. */
+  function redirect(route) {
+    var to = B.redirects || {}, id = route.split('/')[0], has = Object.prototype.hasOwnProperty;
+    if (has.call(to, route)) return to[route];
+    return has.call(to, id) ? to[id].split('/')[0] + route.slice(id.length) : route;
   }
   function findChapterFor(id) { return BYID[id] || EXTRA.filter(function (e) { return e.id === id; })[0]; }
   function setDrawer(open) {
@@ -431,32 +464,68 @@
     menu.setAttribute('aria-expanded', String(open));
     if (wasOpen && !open) menu.focus();
   }
-  /* Scroll to an element and stay with it while labs and pictures above it take their size. The reader's own scrolling ends that at once. */
+  /* Scroll to an element and stay with it while labs and pictures above it take their size. The reader's own scrolling ends that at once. It also ends when nothing has moved for 3 seconds, and after 20 in any case. */
   function holdAt(t) {
-    var until = Date.now() + 3000, free = false, at = location.hash;
+    var last = Date.now() + 20000, until = Date.now() + 3000, free = false, at = location.hash;
     function let_go() { free = true; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { removeEventListener(n, let_go); }); }
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { addEventListener(n, let_go, { passive: true }); });
     t.scrollIntoView();
     var want = t.getBoundingClientRect().top;
     (function check() {
-      if (free || !t.isConnected || location.hash !== at || Date.now() > until) { let_go(); return; }
-      if (Math.abs(t.getBoundingClientRect().top - want) > 3) { t.scrollIntoView(); want = t.getBoundingClientRect().top; }
+      if (free || !t.isConnected || location.hash !== at || Date.now() > last) { let_go(); return; }
+      /* Look before giving up: a lab that keeps the page busy for longer than 3 seconds has often moved the target. */
+      if (Math.abs(t.getBoundingClientRect().top - want) > 3) { t.scrollIntoView(); want = t.getBoundingClientRect().top; until = Date.now() + 3000; }
+      else if (Date.now() > until) { let_go(); return; }
       setTimeout(check, 100);
     })();
   }
-  var cur = null;
+  var cur = null, reloaded = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+  /* Opening a chapter opens its part. A reload leaves the parts as the reader left them. */
+  function openHome(c) {
+    var open = openParts();
+    S.open = reloaded || open.indexOf(c.part) >= 0 ? open : open.concat(c.part);
+  }
+  var stay = null;     // the second entry of a chapter that was clicked last, and where it stood: it stays there
+  /* The sidebar shows the open chapter: at its home entry, or at the second entry if the reader came from there. */
+  function followNav(c) {
+    var home = homeEntry(c), second = stay && stay.id === c.id && $('.navl.also[data-nav="' + c.id + '"]');
+    if (second) $('#side').scrollTop += second.getBoundingClientRect().top - stay.top; else if (home) scrollNavTo(home);
+    stay = null;
+  }
   var leavers = [];
   window.__onLeave = function (cleanup) { leavers.push(cleanup); };
   function route() {
-    var hs = decodeURIComponent(location.hash.replace(/^#\/?/, '')), parts = hs.split('/'), id = parts[0] || 'contents', sec = parts.slice(1).join('/');
+    var asked = decodeURIComponent(location.hash.replace(/^#\/?/, '')), hs = redirect(asked);
+    if (hs !== asked) history.replaceState(history.state, '', '#' + hs);
+    var parts = hs.split('/'), id = parts[0] || 'contents', sec = parts.slice(1).join('/');
     var c = findChapterFor(id); if (!c) { id = CH[0] ? CH[0].id : 'atlas'; c = findChapterFor(id); }
     if (!c) return;
-    if (cur !== c.id) { showPage(c); cur = c.id; if (!c.special) { S.last = c.id; save(); } }
+    if (cur !== c.id) { showPage(c); cur = c.id; if (!c.special) S.last = c.id; if (!c.front) { openHome(c); save(); } showParts(); followNav(c); }
     if (sec) { setTimeout(function () { var t = document.getElementById(c.id + '/' + sec) || document.getElementById(sec); if (t) { holdAt(t); if (t.classList.contains('card') || t.classList.contains('ex') || t.classList.contains('cq')) { t.style.outline = '2px solid var(--accent)'; setTimeout(function () { t.style.outline = ''; }, 1600); } } }, 30); } else if (cur) window.scrollTo(0, 0);
+    reloaded = false;
     setDrawer(false);
     $$('.navl').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === c.id); });
     /* Native Apple app (apple/): tell the host which page is showing so its sidebar follows. */
     if (window.__app) { try { window.webkit.messageHandlers.codex.postMessage({ type: 'route', id: c.id, sec: sec, title: c.title }); } catch (e) { } }
+  }
+  /* The blocks of a chapter and what the reader adds to them: "In short" before the practice (or before the last heading),
+     and the chapter's terms under the last heading. */
+  function withAids(c) {
+    var out = (c.blocks || []).slice(), heads = [];
+    out.forEach(function (b, i) { if (b.t === 'h' && b.level === 2) heads.push(i); });
+    var last = heads.length ? heads[heads.length - 1] : out.length;
+    if (c.terms && c.terms.length) out.splice(heads.length ? last + 1 : last, 0, { t: 'keyterms', terms: c.terms });
+    if (c.summary && c.summary.length) {
+      var practice = heads.filter(function (i) { return /^Practice/.test(c.blocks[i].text); })[0];
+      out.splice(practice === undefined ? last : practice, 0, { t: 'inshort', items: c.summary });
+    }
+    return out;
+  }
+  /* The opening text of a part stands above its first chapter and on the Contents page. */
+  function opener(part) { return (B.openers || {})[part] || ''; }
+  function beforeLine(c) {
+    var needs = (c.needs || []).filter(function (id) { return BYID[id]; });
+    return needs.length ? '<p class="before"><b>Before this chapter</b> ' + needs.map(function (id) { return '<a href="#' + id + '">' + esc(BYID[id].title) + '</a>'; }).join('<span aria-hidden="true"> · </span>') + '</p>' : '';
   }
   function showPage(c) {
     leavers.splice(0).forEach(function (cleanup) { cleanup(); });
@@ -465,36 +534,36 @@
     var html;
     if (c.special) html = specialPage(c);
     else {
-      var head = '<header class="chead dom-' + dom + '"><div class="eyebrow">' + esc((PARTS.filter(function (p) { return p[0] === c.part; })[0] || ['', ''])[1] + (c.section ? ' · ' + c.section : '')) + (c.idx !== undefined ? ' · Chapter ' + c.idx : '') + '</div><h1 class="ct">' + inl(c.title) + '</h1>' + (c.sub ? '<p class="csub">' + inl(c.sub) + '</p>' : '') + '<div class="meta">' + (c.time ? '<span>' + c.time + ' min</span>' : '') + (c.level ? '<span>' + esc(c.level) + '</span>' : '') + '</div>' + (c.goals && c.goals.length ? '<div class="goals"><h4>After this chapter you can</h4><ul>' + c.goals.map(function (g) { return '<li>' + inl(g) + '</li>'; }).join('') + '</ul></div>' : '') + '</header>';
+      var head = '<header class="chead dom-' + dom + '"><div class="eyebrow">' + esc((PARTS.filter(function (p) { return p[0] === c.part; })[0] || ['', ''])[1] + (c.section ? ' · ' + c.section : '')) + (c.idx !== undefined ? ' · Chapter ' + c.idx : '') + (c.also ? ' · <a href="#contents/' + c.also.part + '">also in ' + esc(PARTS[partIndex.get(c.also.part)][1]) + '</a>' : '') + '</div><h1 class="ct">' + inl(c.title) + '</h1>' + (c.sub ? '<p class="csub">' + inl(c.sub) + '</p>' : '') + '<div class="meta">' + (c.time ? '<span>' + c.time + ' min</span>' : '') + (c.level ? '<span>' + esc(c.level) + '</span>' : '') + '</div>' + (c.goals && c.goals.length ? '<div class="goals"><h4>After this chapter you can</h4><ul>' + c.goals.map(function (g) { return '<li>' + inl(g) + '</li>'; }).join('') + '</ul></div>' : '') + beforeLine(c) + '</header>';
+      var opens = opener(c.part) && CH.filter(function (x) { return x.part === c.part; })[0] === c;
+      if (opens) head = '<aside class="opener"><h4>' + esc(PARTS[partIndex.get(c.part)][1]) + '</h4><p>' + esc(opener(c.part)) + '</p></aside>' + head;
       var prev = CH[c.idx - 1], next = CH[c.idx + 1];
-      html = head + renderBlocks(c.blocks, { ch: c.id }) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
+      html = head + renderBlocks(withAids(c), { ch: c.id }) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
     }
     pg.className = 'dom-' + dom; pg.innerHTML = html;
     hydrate(pg, c); if (c.id === 'contents') wireContents(pg);
     // section outline in sidebar
     $$('.subnav').forEach(function (e) { e.remove(); });
     var hs = c.special ? [] : (c.blocks || []).filter(function (b) { return b.t === 'h' && b.level === 2; });
-    var nav = $('[data-nav="' + c.id + '"]');
+    var nav = homeEntry(c);
     if (nav && hs.length) { var sn = h('div', { class: 'subnav', html: hs.map(function (x) { return '<a href="#' + c.id + '/' + x.id + '">' + esc(x.text) + '</a>'; }).join('') }); nav.after(sn); }
   }
 
   /* ---------- special pages ---------- */
   function allCmds() { var l = []; CH.forEach(function (c) { c.blocks.forEach(function (b) { if (b.t === 'cmd') l.push({ b: b, ch: c }); }); }); return l; }
   function contentsPage() {
-    var last = S.last && BYID[S.last], first = BYID.welcome || CH[0];
+    var last = S.last && BYID[redirect(S.last).split('/')[0]], first = BYID.welcome || CH[0];
     var tot = 0, mins = 0; CH.forEach(function (c) { tot++; mins += c.time || 0; });
     var o = '<header class="chead dom-start toc-head"><div class="eyebrow">CODEX_LMS</div><h1 class="ct">Contents</h1><p class="csub">' + tot + ' chapters in ' + PARTS.length + ' parts, from your first command to your own security projects.</p>' +
       '<div class="toc-go">' + (last && last !== first ? '<a class="btn" href="#' + last.id + '">Continue: ' + esc(last.title) + '</a><a class="btn sec" href="#' + first.id + '">Start from the beginning</a>' : '<a class="btn" href="#' + first.id + '">Start with ' + esc(first.title) + '</a>') + '<a class="btn sec" href="#atlas">Command Atlas</a><a class="btn sec" href="#practice">Practice Hub</a></div>' +
       '<input type="search" id="tocq" class="toc-q" placeholder="Filter chapters" aria-label="Filter chapters" autocomplete="off" spellcheck="false"></header><div id="toclist">';
     PARTS.forEach(function (p, pi) {
-      var list = CH.filter(function (c) { return c.part === p[0]; });
-      if (!list.length) return;
-      o += '<section class="toc-part" style="--dom:var(--c-' + DOM[p[0]] + ')"><h2 class="toc-ph"><span class="toc-pn">' + (pi + 1) + '</span>' + esc(p[1]) + '<small>' + list.length + (list.length === 1 ? ' chapter' : ' chapters') + '</small></h2><ol class="toc-ol">';
-      var sec = '';
-      list.forEach(function (c) {
-        if ((c.section || '') !== sec) { sec = c.section || ''; if (sec) o += '<li class="toc-sec">' + esc(sec) + '</li>'; }
+      var own = CH.filter(function (c) { return c.part === p[0]; }).length;
+      if (!own) return;
+      o += '<section class="toc-part" id="contents/' + p[0] + '" style="--dom:var(--c-' + DOM[p[0]] + ')"><h2 class="toc-ph"><span class="toc-pn">' + (pi + 1) + '</span>' + esc(p[1]) + '<small>' + own + (own === 1 ? ' chapter' : ' chapters') + '</small></h2>' + (opener(p[0]) ? '<p class="opener">' + esc(opener(p[0])) + '</p>' : '') + '<ol class="toc-ol">';
+      o += partRows(p[0], CH, function (sec) { return '<li class="toc-sec">' + esc(sec) + '</li>'; }, function (c) {
         var ids = itemIds(c), d = ids.filter(isDone).length;
-        o += '<li class="toc-li"><a href="#' + c.id + '"><span class="toc-n">' + String(c.idx).padStart(2, '0') + '</span><span class="toc-t"><b>' + inl(c.title) + '</b>' + (c.sub ? '<em>' + inl(c.sub) + '</em>' : '') + '</span><span class="toc-m">' + (ids.length && d === ids.length ? '✓' : (d ? d + '/' + ids.length : (c.time ? c.time + ' min' : ''))) + '</span></a></li>';
+        return '<li class="toc-li"><a href="#' + c.id + '"><span class="toc-n">' + String(c.idx).padStart(2, '0') + '</span><span class="toc-t"><b>' + inl(c.title) + '</b>' + (c.sub ? '<em>' + inl(c.sub) + '</em>' : '') + '</span><span class="toc-m">' + (ids.length && d === ids.length ? '✓' : (d ? d + '/' + ids.length : (c.time ? c.time + ' min' : ''))) + '</span></a></li>';
       });
       o += '</ol></section>';
     });
@@ -506,7 +575,7 @@
       var t = q.value.trim().toLowerCase(), any = false;
       $$('.toc-part', root).forEach(function (sec) {
         var n = 0; $$('.toc-li', sec).forEach(function (li) { var m = !t || li.textContent.toLowerCase().indexOf(t) >= 0; li.hidden = !m; if (m) n++; });
-        $$('.toc-sec', sec).forEach(function (x) { x.hidden = !!t; });
+        $$('.toc-sec, .opener', sec).forEach(function (x) { x.hidden = !!t; });
         sec.hidden = !n; if (n) any = true;
       });
       $('#tocnone', root).hidden = any;
@@ -519,7 +588,7 @@
     if (c.id === 'glossary') {
       var terms = []; CH.forEach(function (x) { (x.terms || []).forEach(function (t) { terms.push({ t: t.term, d: t.def, ch: x }); }); });
       terms.sort(function (a, b) { return a.t.toLowerCase() < b.t.toLowerCase() ? -1 : 1; });
-      var seen = {}; terms = terms.filter(function (t) { var k = t.t.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+      var seen = Object.create(null); terms = terms.filter(function (t) { var k = t.t.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
       return head + '<p>' + terms.length + ' terms. Each links to the chapter that introduces it.</p><div class="tw"><table><tbody>' + terms.map(function (t) { return '<tr><td><strong>' + inl(t.t) + '</strong></td><td>' + inl(t.d) + '</td><td><a href="#' + t.ch.id + '">' + esc(t.ch.title) + '</a></td></tr>'; }).join('') + '</tbody></table></div>';
     }
     if (c.id === 'atlas') return head + '<div class="wmount" data-w="atlas" data-args="{}"></div>';
@@ -637,7 +706,7 @@
     var ok = qs.filter(function (q) { return q.getAttribute('data-done') === 'ok'; }).length, id = cq.getAttribute('data-cq');
     if (S.done[id] === undefined || S.done[id] === false || ok > S.done[id]) { S.done[id] = ok; save(); updateProgress(); }
     var r = $('[data-final]', cq); r.className = 'res show ' + (ok === qs.length ? 'pass' : 'fail'); r.innerHTML = '<span class="okk">Score: ' + ok + ' / ' + qs.length + '</span> ' + (ok === qs.length ? 'Every answer correct.' : 'Read the explanations above, then click Try again.') + ' <button class="btn sec" data-act="cqreset">Try again</button>';
-    $('[data-score]', cq).textContent = 'best: ' + S.done[id] + '/' + qs.length;
+    $('[data-score]', cq).textContent = 'best: ' + Math.min(S.done[id], qs.length) + '/' + qs.length;
   }
   function norm(s) { return String(s).trim().toLowerCase().replace(/\s+/g, ' '); }
   function doAct(btn) {
@@ -729,8 +798,10 @@
     applyTheme(); buildNav(); buildIndex();
     
     document.addEventListener('click', function (e) {
-      var t = e.target && e.target.closest ? e.target.closest('#menu,#theme,#side a,#scrim') : null; if (!t) return;
+      var t = e.target && e.target.closest ? e.target.closest('#menu,#theme,#side a,#side .navgrp,#scrim') : null; if (!t) return;
       if (t.id === 'menu') { setDrawer(!document.body.classList.contains('nav')); return; }
+      if (t.classList.contains('navgrp')) { togglePart(t.getAttribute('data-part')); return; }
+      stay = t.classList.contains('also') ? { id: t.getAttribute('data-nav'), top: t.getBoundingClientRect().top } : null;
       if (t.id === 'scrim' || t.closest('#side')) { setDrawer(false); return; }
       if (t.id === 'theme') {
         S.theme = S.theme === 'light' ? 'dark' : S.theme === 'dark' ? '' : 'light'; applyTheme(); save();
@@ -754,7 +825,7 @@
     $('#skip').addEventListener('click', function () { var h = $('#page h1') || $('#page'); if (h !== $('#page')) h.setAttribute('tabindex', '-1'); h.focus(); });
     window.addEventListener('hashchange', route); route();
   }
-  window.__core = { $: $, $$: $$, h: h, esc: esc, inl: inl, hlSh: hlSh, hlIos: hlIos, hlPy: hlPy, autoSize: autoSize, hlJs: hlJs, hlMarkup: hlMarkup, hlCss: hlCss, subst: subst, val: val, setVal: setVal, varDef: varDef, VARS: VARS, GROUPS: GROUPS, copyText: copyText, toast: toast, S: S, save: save, chip: chip, refreshChips: refreshChips, allCmds: allCmds, cardHTML: cardHTML, cmdId: cmdId, CH: CH, BYID: BYID, hydrate: hydrate, renderBlocks: renderBlocks, updateProgress: updateProgress, copyBtn: copyBtn, phHTML: phHTML, slug: slug, CATN: CATN, cardDomain: cardDomain, osLabel: osLabel };
+  window.__core = { redirect: redirect, $: $, $$: $$, h: h, esc: esc, inl: inl, hlSh: hlSh, hlIos: hlIos, hlPy: hlPy, autoSize: autoSize, hlJs: hlJs, hlMarkup: hlMarkup, hlCss: hlCss, subst: subst, val: val, setVal: setVal, varDef: varDef, VARS: VARS, GROUPS: GROUPS, copyText: copyText, toast: toast, S: S, save: save, chip: chip, refreshChips: refreshChips, allCmds: allCmds, cardHTML: cardHTML, cmdId: cmdId, CH: CH, BYID: BYID, hydrate: hydrate, renderBlocks: renderBlocks, updateProgress: updateProgress, copyBtn: copyBtn, phHTML: phHTML, slug: slug, CATN: CATN, cardDomain: cardDomain, osLabel: osLabel };
   window.__boot = boot;
 })();
 
@@ -1260,7 +1331,7 @@
   };
 })();
 
-/* Web part: in-page JavaScript runner, HTML/CSS/JS playground with a DevTools drawer, and web widgets. */
+/* Web Development part: in-page JavaScript runner, HTML/CSS/JS playground with a DevTools drawer, and web widgets. */
 (function () {
   'use strict';
   var K = window.__core, $ = K.$, $$ = K.$$, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};
@@ -1638,11 +1709,26 @@
 
   /* ---------- specificity calculator ---------- */
   function specificity(sel) {
-    var s = sel.replace(/::?(not|is|has)\(([^)]*)\)/g, ' $2 ').replace(/:where\([^)]*\)/g, '');
-    var a = (s.match(/#[\w-]+/g) || []).length;
-    var b = (s.match(/\.[\w-]+/g) || []).length + (s.match(/\[[^\]]+\]/g) || []).length + (s.match(/:(?!:)[\w-]+(\([^)]*\))?/g) || []).filter(function (x) { return !/^:(before|after|first-line|first-letter)$/.test(x); }).length;
-    var c = (s.replace(/#[\w-]+|\.[\w-]+|\[[^\]]+\]|:[\w-]+(\([^)]*\))?/g, ' ').match(/(^|[\s>+~])[a-zA-Z][\w-]*/g) || []).length + (s.match(/::[\w-]+|:(before|after|first-line|first-letter)\b/g) || []).length;
-    return [a, b, c];
+    function plain(s) {
+      var a = (s.match(/#[\w-]+/g) || []).length;
+      var b = (s.match(/\.[\w-]+/g) || []).length + (s.match(/\[[^\]]+\]/g) || []).length + (s.match(/:(?!:)[\w-]+(\([^)]*\))?/g) || []).filter(function (x) { return !/^:(before|after|first-line|first-letter)$/.test(x); }).length;
+      var c = (s.replace(/#[\w-]+|\.[\w-]+|\[[^\]]+\]|:[\w-]+(\([^)]*\))?/g, ' ').match(/(^|[\s>+~])[a-zA-Z][\w-]*/g) || []).length + (s.match(/::[\w-]+|:(before|after|first-line|first-letter)\b/g) || []).length;
+      return [a, b, c];
+    }
+    function more(x, y) {
+      for (var i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i] ? x : y;
+      return x;
+    }
+    var s = sel.replace(/:where\([^)]*\)/g, '');
+    var extra = [0, 0, 0];
+    s = s.replace(/::?(?:not|is|has)\(([^)]*)\)/g, function (_, args) {
+      var best = [0, 0, 0];
+      args.split(',').forEach(function (arg) { best = more(best, specificity(arg.trim())); });
+      extra[0] += best[0]; extra[1] += best[1]; extra[2] += best[2];
+      return ' ';
+    });
+    var base = plain(s);
+    return [base[0] + extra[0], base[1] + extra[1], base[2] + extra[2]];
   }
   K.specificity = specificity;
   W.specificity = function () {

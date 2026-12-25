@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P("A log with a thousand readings can contain an unusual burst, recurring groups or combinations that tend to occur together. Data mining turns a defined question and prepared data into a pattern you can test on another sample."),
+    P("A log with a thousand readings can contain an unusual burst, recurring groups or combinations that tend to occur together. Data mining turns a defined question and prepared data into a pattern you can test on another sample. [Statistics](#stats) asked whether a difference was real; here the search itself can invent a pattern that is not there."),
     CALLOUT('note', 'Choose the features before the technique', 'Two features measured in different units can dominate a distance calculation. Check scaling and missing-value rules before interpreting clusters.'),
     TABLE(['Question', 'Technique', 'What to inspect'], [
         ['What stands out?', 'z-score, IQR or rolling baseline', 'Reference distribution and error rates'],
@@ -10,7 +10,7 @@ blocks = [
         ['Which documents are similar?', 'TF-IDF and cosine similarity', 'Vocabulary and token rules'],
     ]),
     H2('Prepare a representative input', 'prepare'),
-    P('''CRISP-DM starts with understanding the question and data, then preparation, modelling, evaluation and deployment. ETL extracts, transforms and loads a reproducible table. Scale continuous variables for distance, bin values only when the intervals have meaning, and one-hot encode unordered categories. A log transform can compress heavy positive tails; account explicitly for zero and negative values.'''),
+    P('''CRISP-DM is a cycle: understand the question and the data, then prepare, model, evaluate and deploy. ETL extracts, transforms and loads a reproducible table. Scale continuous variables for distance, bin values only when the intervals have meaning, and one-hot encode unordered categories: give each category its own column of 0 or 1. A log transform can compress heavy positive tails; account explicitly for zero and negative values.'''),
     H3('How many metres is a minute worth?'),
     P('Three deliveries are described by distance and delay. A trip of 2 km taking 10 minutes is the query. One candidate covers 2 km in 14 minutes. Another covers 3 km in 10 minutes. Choose the more similar trip before doing any arithmetic.'),
     RUN('''
@@ -23,7 +23,7 @@ blocks = [
                      for name, (km, mins) in trips.items()}
         print(distances, min(distances, key=distances.get))
     ''', "{'A': 4.0, 'B': 1.0} B\n{'A': 4.0, 'B': 1000.0} A"),
-    P('Converting kilometres to metres flips the ranking. No trip moved. One remedy is to express each difference in units of a meaningful tolerance, such as 500 metres and two minutes. Another is to subtract the training mean and divide by the training standard deviation. Handle constant features before dividing.'),
+    P('Converting kilometres to metres flips the ranking. No trip moved. One remedy is to express each difference in units of a meaningful tolerance, such as 500 metres and two minutes. Another is to subtract the training mean and divide by the training standard deviation: the mean and the spread of the data you learn from. Handle constant features before dividing.'),
     ANAT('Build a squared distance', [
         ('x − centre', 'Preserve the sign to distinguish high from low.'),
         ('÷ spread', 'Measure the departure in typical units of variation.'),
@@ -44,9 +44,9 @@ blocks = [
     P('For a display about books taken home together, collect a set of titles for each receipt. A set counts presence. If a teacher takes six copies of Birds on a single receipt, that is still one occasion on which an accompanying book could have been chosen. A stock planner interested in copies needs a different representation that preserves quantity.'),
     P('Write out the three sets. Two contain both nature titles. If we count individual scans as our denominator we might report two out of five. The opportunity to observe a pair was a checkout, so the relevant fraction is two out of three. This choice will flow into every association score we compute later.'),
     P('Inspect refunds, reversed scans and renewals before settling on a rule. A renewal can create a new record without any new visit to the display. Compare the leading pairs with and without renewals. A large change tells us the discovery depends on the definition of a visit. It may reveal a useful pattern in reading habits, but it answers a different question from the one the librarian asked.'),
-    H2('Find unusual points and groups', 'groups'),
+    H2('Outliers and clusters: find unusual points and groups', 'groups'),
     P('''A z-score divides distance from the mean by the standard deviation. IQR fences use quartiles instead. A rolling baseline compares with the recent history rather than the whole sample. Choose a window that reflects real seasonal changes and leave future values out of past checks.'''),
-    P('''K-means assigns points to the closest centroid and recomputes centroids as means. Inertia is the sum of squared distances to the assigned centroids. Adding clusters can lower inertia without improving interpretation. Plot it against k and inspect the elbow, test more than one seed and examine assignment stability. DBSCAN instead groups dense neighbours and can leave isolated points unassigned.'''),
+    P('''K-means assigns points to the closest centroid and recomputes centroids as means. Inertia is the sum of squared distances to the assigned centroids. Adding clusters can lower inertia without improving interpretation. Plot it against k and inspect the elbow, test more than one seed and examine assignment stability. [DBSCAN](#ml-unsup/dbscan) instead groups dense neighbours and can leave isolated points unassigned.'''),
     WIDGET('dmkmeans'),
     H3('Check one iteration on paper'),
     P('Reset the points. For (2, 2), squared distances to (2, 4) and (8, 5) are 4 and 45. Repeat for (4, 2). The first three points choose the first centre. Its new x coordinate is `(2 + 3 + 4) / 3 = 3` and its y coordinate is `5 / 3`. Step once and compare.'),
@@ -65,7 +65,7 @@ blocks = [
         ['One dense and one sparse cloud', 'One density radius may split one cloud or join them', 'Compare several radii and noise counts'],
         ['Many duplicate records', 'Repeated rows give one location extra weight', 'Trace duplicates back to collection events'],
     ]),
-    H2('Why a cluster can move when no point changes', 'initial-centres'),
+    H2('K-means and its starting points: a cluster can move when no point changes', 'initial-centres'),
     P('Mark five towns along a straight road at kilometres 0, 1, 4, 5 and 9. We want two groups whose members are close to their respective centres. K-means alternates two decisions. Give each town to its nearest centre, then move each centre to the mean position of its assigned towns. Why repeat these decisions instead of doing each once?'),
     P('Start the centres at 0 and 5. Their boundary is halfway at 2.5. The left group gets 0 and 1. The right group gets 4, 5 and 9. The new means are 0.5 and 6. Their new boundary is 3.25. No town changes sides. We have reached a stable assignment.'),
     P('Now start at 4 and 9. The first boundary is 6.5. The first four towns go left and the final town stays alone. The means move to 2.5 and 9. The boundary shifts to 5.75. Once again no town changes sides. We have two stable answers to the same problem.'),
@@ -92,11 +92,25 @@ blocks = [
     ]),
     P('Raise minimum support to 34%. The pair disappears even though neither individual item falls below the threshold. Any basket containing bread, milk and tea must already contain bread and milk. That subset relationship is why Apriori can safely skip the larger combination.'),
     CALLOUT('tip', 'Make the claim earn a second sample', 'Freeze the basket definition and rule before testing another week. A promotion, a different store or a change from orders to customers can all change the baseline. Report the number of matching baskets alongside lift.'),
-    H2('Compare text', 'text'),
-    P('''Tokenisation chooses the units to count. Decide how to handle case, punctuation, stop words and n-grams. Term frequency counts occurrences in a document, and inverse document frequency downweights terms that appear in many documents. Cosine similarity compares the direction of two resulting vectors rather than raw document length.'''),
+    H2('Compare text: TF-IDF and cosine similarity', 'text'),
+    P('''Tokenisation chooses the units to count. Decide how to handle case, punctuation, stop words (common words such as “the” that rarely distinguish documents) and n-grams (runs of n neighbouring tokens). Term frequency counts occurrences in a document, and inverse document frequency downweights terms that appear in many documents. Cosine similarity compares the direction of two resulting vectors rather than raw document length.'''),
     WIDGET('dmcosine'),
     P('Move the new log to (4, 2). The square lies twice as far from the origin, but the cosine is one. Now use (0, 0). An empty message has no direction. Decide whether your search system should exclude it or give it a special score.'),
+    H3('How a rare word earns its weight', 'word-weighting'),
+    P('Search three repair notes for a similar fault. The first reads “device fan rattles”, the second “device fan stalls” and the third “device cable loose”. A raw count gives device exactly as much weight as rattles in the first note. Yet seeing device tells you almost nothing about which note you have opened.'),
+    P('Begin with the number of documents containing each word. Device appears in three, fan in two and rattles in one. For a simple form of **inverse document frequency**, divide the number of documents by that count and take the natural logarithm. A word in every document gets log of one, or zero. A word in two of the three gets about 0.405. A word unique to one note gets about 1.099.'),
+    RUN('''
+    from math import log
+    notes = ["device fan rattles", "device fan stalls", "device cable loose"]
+    for word in notes[0].split():
+        seen = sum(word in note.split() for note in notes)
+        print(word, round(log(len(notes) / seen), 3))
+    ''', 'device 0.0\nfan 0.405\nrattles 1.099'),
+    P('Multiply a word’s count within one document by this weight to get a simple TF-IDF score. Implementations vary in how they scale counts, smooth the logarithm and normalise the finished vector. If your library produces different numbers, compare its formula with the one above before looking for an arithmetic mistake.'),
+    P('Now give each repair ticket a unique serial number. The serial is as rare as the most informative fault description. It earns an excellent weight despite telling us little about mechanical similarity. A spelling error can have the same effect. Consider separating structured identifiers from the prose before comparing the notes.'),
+    P('Finally add a thousand records from a library where the word device barely occurs. Our original three notes have not changed, but device now distinguishes them from most of the collection. Save the vocabulary and weights used to build an index so that later search queries are compared in the same coordinate system.'),
     H3('Which terms deserve a vote?'),
+    P('The code below smooths the weight you have just computed: it adds one to both document counts before dividing and then one to the logarithm, so a word in every message scores `1 + log(1)`, which is one and not zero.'),
     P('A word seen in every log rarely distinguishes two incidents. In the code below, add `system` to all three messages. The smoothed inverse document frequency gives that word weight one. A word found in only one of three messages receives `1 + log(4/2)`. Replace “up” with “down” and check whether the first two vectors coincide.'),
     RUN('''
     import math, re
@@ -117,20 +131,7 @@ blocks = [
     print([round(cosine(vectors[0], other), 3) for other in vectors[1:]])
     '''),
     P('The phrases “disk ready” and “disk not ready” share most words. Their close directions can hide opposite meanings. A two-word feature such as `not ready` preserves more context. Compare the [scikit-learn discussion of cosine similarity](https://scikit-learn.org/stable/modules/metrics.html) with its [clustering examples](https://scikit-learn.org/stable/modules/clustering.html) and identify which methods need a distance, a similarity or an explicit feature matrix.'),
-    H2('How a rare word earns its weight', 'word-weighting'),
-    P('Search three repair notes for a similar fault. The first reads “device fan rattles”, the second “device fan stalls” and the third “device cable loose”. A raw count gives device exactly as much weight as rattles in the first note. Yet seeing device tells you almost nothing about which note you have opened.'),
-    P('Begin with the number of documents containing each word. Device appears in three, fan in two and rattles in one. For a simple form of **inverse document frequency**, divide the number of documents by that count and take the natural logarithm. A word in every document gets log of one, or zero. A word in two of the three gets about 0.405. A word unique to one note gets about 1.099.'),
-    RUN('''
-    from math import log
-    notes = ["device fan rattles", "device fan stalls", "device cable loose"]
-    for word in notes[0].split():
-        seen = sum(word in note.split() for note in notes)
-        print(word, round(log(len(notes) / seen), 3))
-    ''', 'device 0.0\nfan 0.405\nrattles 1.099'),
-    P('Multiply a word’s count within one document by this weight to get a simple TF-IDF score. Implementations vary in how they scale counts, smooth the logarithm and normalise the finished vector. If your library produces different numbers, compare its formula with the one above before looking for an arithmetic mistake.'),
-    P('Now give each repair ticket a unique serial number. The serial is as rare as the most informative fault description. It earns an excellent weight despite telling us little about mechanical similarity. A spelling error can have the same effect. Consider separating structured identifiers from the prose before comparing the notes.'),
-    P('Finally add a thousand records from a library where the word device barely occurs. Our original three notes have not changed, but device now distinguishes them from most of the collection. Save the vocabulary and weights used to build an index so that later search queries are compared in the same coordinate system.'),
-    H2('A discovery that vanishes next month', 'multiple-comparisons'),
+    H2('Multiple comparisons: a discovery that vanishes next month', 'multiple-comparisons'),
     P('A shop sells one hundred different items. How many unordered pairs could appear on a receipt? The first item has ninety-nine possible partners. Multiplying by a hundred counts every pair twice, once from each direction. There are 4,950 pairs to inspect. A search through thousands of small counts offers plenty of opportunities for a spectacular coincidence.'),
     P('Suppose a screening rule flags five per cent of unrelated pairs by chance under a carefully specified model. If all 4,950 pairs were unrelated under that model, the expected number of flags would be 247.5. We do not need independence to add these expectations. We would need more information about dependence to describe how strongly the total fluctuates. A flagged pair alone is weak evidence after such a search.'),
     H3('Give the discovery a second chance to fail'),
@@ -219,7 +220,7 @@ blocks = [
             H3('Check stability'), P('Try two scales and two starting centroids. Record inertia and what changes. Compare a basket rule to its baseline and test it on a reserved batch.'),
             H3('Share only what is needed'), P('Report group counts and uncertainty. Remove identifiers and check whether small group combinations could re-identify participants. See [Cookies and Privacy](#cookies).')),
     H2('See it for real: reduced features', 'real'),
-    P('''Use a library implementation for large datasets and compare its parameters with this lab. PCA projects data onto orthogonal directions of greatest variance. It can compress correlated numeric features, but a direction of high variance may have little value for your question. Fit transformation parameters on the training data only.'''),
+    P('''Use a library implementation for large datasets and compare its parameters with this lab. PCA, principal component analysis, projects data onto orthogonal directions of greatest variance. [PCA](#ml-unsup/pca) is the home of that method. It can compress correlated numeric features, but a direction of high variance may have little value for your question. Fit transformation parameters on the training data only, the data you learn from.'''),
     FILE('cluster.py', '''
     from sklearn.cluster import KMeans
     from sklearn.preprocessing import StandardScaler
@@ -228,17 +229,26 @@ blocks = [
     scaled = StandardScaler().fit_transform(points)
     print(KMeans(n_clusters=2, n_init=10, random_state=7).fit_predict(scaled))
     '''),
-    H2('Glossary and next steps', 'glossary-and-next-steps'),
-    P('Next: [Streams and Sketches](#data-stream) finds patterns in data that is too large to keep. Then [Machine Learning](#ml) turns numeric features into predictions. Return to [Data Science](#datascience) for sampling.'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P('Next: [Streams and Sketches](#data-stream) finds patterns in data that is too large to keep. Later, after the web and the servers, [Machine Learning](#ml) turns numeric features into predictions. Return to [Data Science](#datascience) for sampling.'),
 ]
 
 CHAPTER = chapter('datamining', 'Data Mining and Pattern Discovery',
-                  'Explore anomalies, clusters, co-occurrence and text similarity.', 'datascience', 105,
+                  'Explore anomalies, clusters, co-occurrence and text similarity.', 'stats', 85,
                   ['Describe data preparation', 'Compare clusters and rules', 'Explain why a pattern needs independent validation'],
                   blocks, [('centroid', 'the coordinate-wise mean of the points in a group'),
                            ('support', 'the share of baskets containing the specified itemset'),
                            ('TF-IDF', 'a weight combining term frequency in a document with rarity across documents'),
                            ('inertia', 'sum of squared distances from points to their assigned centroid'),
                            ('lift', 'rule confidence divided by the overall occurrence rate of its consequent'),
-                           ('cosine similarity', 'normalised dot product between two vectors')],
-                  part='data', file='28.04-datamining.gm')
+                           ('cosine similarity', 'normalised dot product between two vectors'),
+    ('k-means', 'grouping by repeatedly assigning points to the nearest centre and moving the centres'),],
+                  part='data', file='28.04-datamining.gm',
+                  needs=['datascience', 'stats', 'py-data'],
+                  summary=[
+                      'Prepare the features before you choose a technique. Distance follows the largest scale unless you bring the columns to comparable units.',
+                      'Decide what counts as one event. A five-minute bucket and a receipt can tell different stories about the same scans.',
+                      'K-means assigns each point to the nearest centre and moves the centres. A different start can give a different stable grouping.',
+                      'Support, confidence and lift answer different questions. A common consequent can make confidence high without association.',
+                      'A search through thousands of pairs will find coincidences. Freeze the claim and test it on another sample.',
+                  ])

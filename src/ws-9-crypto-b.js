@@ -1,4 +1,4 @@
-/* Security part, Trust and PKI, Blockchain and Network Security chapters. Eight labs:
+/* Cryptography and Defensive Security: Digital Certificates and PKI, Blockchain and Network Security Fundamentals. Eight labs:
    sigflow    sign and verify with Ed25519, ECDSA or RSA-PSS in the browser; sizes, timing, tampering
    pkichain   validate a certificate chain step by step, with scenarios and the errors real tools report
    chainlab   a hash chain you can edit and mine, and a proof-of-work miner (tabs: chain, mine)

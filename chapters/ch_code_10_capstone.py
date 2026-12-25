@@ -62,16 +62,19 @@ console.log("report checked");
 '''
 
 blocks = [
-    P('''You now have every tool in the box: values and variables, decisions, loops, functions, lists, dictionaries, a way to find bugs, and your own objects. Now it is time to use them together, because that is what programs are:
-    not one idea, but several, each doing its part. This chapter has no new ideas. It has a job. Gridtown Parcel & Co. wants Bit to work a shift, and you are the programmer.'''),
+    P('''The toolbox is complete: values and variables, decisions, loops, functions, lists, dictionaries, a way to find bugs, and your
+    own objects. Now it is time to use the tools together, because that is what programs are: not one idea, but several, each doing
+    its part.'''),
+    P('''This chapter has no new ideas. It has a job. Gridtown Parcel & Co. wants Bit to work a shift, and you are the programmer.'''),
 
-    H2('The job', 'job'),
-    P('''Programs like this one are built the same way at any size. Before the first line, **decide what the pieces are**; then build and test the pieces one by one; then put them together. The table shows the plan for this shift and where
-    each idea from the part earns its keep.'''),
+    H2('The job: decide what the pieces are', 'job'),
+    P('''The shift has three delivery runs on the grid and, at the end, a report about the deliveries. Programs like this one are built
+    the same way at any size. Before the first line, **decide what the pieces are**. Then build and test the pieces one by one. Then
+    put them together. The table shows the plan for this shift and where each idea from Bit’s chapters earns its keep.'''),
     TABLE(['Idea', 'Chapter', 'Where it is used in the shift'], [
-        ['Boxes (variables)', '[Variables and Values](#code-vars)', 'keeping the number of trips, the energy, a count'],
+        ['Boxes (variables)', '[Variables and Values](#code-vars)', 'counting the trips (`trip`), the number of squares to walk (`n`), the finished `report`'],
         ['Decisions', '[Decisions](#code-decide)', 'is there a parcel here? am I on the dock?'],
-        ['Loops', '[Loops](#code-loops)', 'walk until the wall; repeat for each parcel'],
+        ['Loops', '[Loops](#code-loops)', 'walk until Bit is on the parcel; repeat for each parcel'],
         ['Functions', '[Functions](#code-funcs)', '`turn_around()`, `walk(n)`: skills with names'],
         ['Lists', '[Lists](#code-lists)', 'the list of parcels, the list of results'],
         ['Dictionaries', '[Dictionaries](#code-dicts)', 'counting deliveries by status for the report'],
@@ -80,8 +83,12 @@ blocks = [
     ], 'The toolbox, and where the shift uses it'),
 
     H2('Run 1: one delivery', 'run1'),
-    P('''A parcel waits at the far end of a corridor; the dock is at the start. Bit must walk to the parcel, pick it up, **turn around**, walk back to the dock and put the parcel down. The corridor is a different length on each map, so
-    count nothing: let Bit's sensors tell it when to stop. You wrote the `turn_around` skill in [Functions](#code-funcs).'''),
+    P('''The first run is the smallest piece that is still a delivery. A parcel waits at the far end of a corridor; the dock is at the
+    start. Bit must walk to the parcel, pick it up, **turn around**, walk back to the dock and put the parcel down. The corridor is a
+    different length on each map, so count nothing: let Bit's sensors tell it when to stop.'''),
+    P('''Two sensors do that here, and both work like `on_battery()`. `on_parcel()` is true when Bit stands on a parcel, and `on_dock()`
+    when it stands on the dock. `take()` picks up a parcel just as it picks up a battery, and `put_down()` puts the parcel down. (In
+    JavaScript: `onParcel()`, `onDock()`, `take()` and `putDown()`.) You wrote the `turn_around` skill in [Functions](#code-funcs).'''),
     BITGRID('code-10-run1', 'Run 1: one delivery',
             'Fetch the parcel from the end of the corridor and put it down on the dock (the blue square) where Bit started. Walk until Bit is on the parcel, take it, turn around, walk until it is on the dock, put it down. It has to work on every map.',
             '''
@@ -103,8 +110,10 @@ blocks = [
                   ''']),
 
     H2('Run 2: two parcels', 'run2'),
-    P('''Bit can only carry **one** parcel at a time, so with two parcels it has to make two trips. The trip is the same each time, which is a loop: *repeat the delivery twice*. This is the moment [Loops](#code-loops) and [Functions](#code-funcs) pay off:
-    the program is the same length as for one parcel, plus a `for` and a different number.'''),
+    P('''One delivery works, so do it again. Bit can only carry **one** parcel at a time, so with two parcels it has to make two trips.
+    The trip is the same each time, which is a loop: *repeat the delivery twice*. This is the moment [Loops](#code-loops) and
+    [Functions](#code-funcs) pay off: the program for two parcels is the one for a single parcel with a `for` around it and one
+    thing more, which you will find when the second trip starts. For ten parcels you would change only the number.'''),
     BITGRID('code-10-run2', 'Run 2: two parcels',
             'Deliver both parcels. Bit carries one at a time. After each delivery Bit stands on the dock facing the corridor again, so each trip starts the same way. On some maps the parcels are next to each other.',
             '''
@@ -125,8 +134,11 @@ blocks = [
                   ''']),
 
     H2('Run 3: round the ring', 'run3'),
-    P('''Now a place with a bend in it. Two parcels sit at two corners of the ring. The dock is in a third. Plan the route on paper first: how many squares between corners, where Bit takes the first parcel, which way it turns, and where it
-    drops it. You are limited to **20 lines**. The route has long repeated sections, so write a skill for each repeated thing.'''),
+    P('''The last run is in a place with bends in it. Two parcels sit at two corners of the ring. The dock is in a third. There is only
+    one map, so this time you can count. Plan the route on paper first: how many squares between corners, where Bit takes the first
+    parcel, which way it turns, and where it drops it.'''),
+    P('''You are limited to **20 lines**. Blank lines, comments and lines that hold only a closing bracket do not count. The route has long
+    repeated sections, so write a skill for each repeated thing.'''),
     BITGRID('code-10-run3', 'Run 3: round the ring',
             'Bit starts facing east at the top left. Collect the parcel at the top right and deliver it to the dock at the bottom left, then fetch the second parcel at the bottom right and deliver that too. Use at most **20 lines**: you will need `walk(n)` and `turn_around()`.',
             '''
@@ -147,51 +159,48 @@ blocks = [
     where the bug is, or just before it. That is the debugging loop from [Errors and Debugging](#code-debug), and it works on a robot exactly as it works on a program.'''),
 
     H2('Project: the delivery log', 'project'),
-    P('''Bit has been delivering parcels all shift, and the manager wants a report: how many deliveries were `ok`, how many were `late`. This is the part of a program that runs with no robot at all: records, counting and a small class. Here is a reference
-    version of the whole thing, in both languages. **Run it, read it line by line**, and notice how many of the earlier chapters are in it: a class, a method, a list of dictionaries, a counting dictionary, a loop, a function that returns a result and a test.'''),
+    P('''Bit has been delivering parcels all shift, and the manager wants a report: how many deliveries were `ok`, how many were `late`.
+    This is the part of a program that runs with no robot at all: records, counting and a small class.'''),
+    P('''Here is a reference version of the whole thing, in both languages. **Run it, read it line by line**, and notice how many of the
+    earlier chapters are in it: a class, a method, a list of dictionaries, a counting dictionary, a loop, a function that returns a
+    result and a test. The loop that starts with `for label, status in` goes through a list of pairs and puts the two halves of each
+    pair into two boxes, just as the loop over `.items()` did in [Dictionaries](#code-dicts/loop). In JavaScript the same line says
+    `const [label, status] of`.'''),
     TRY('The reference delivery log', REFERENCE_PY, REFERENCE_JS),
     PROJECT('code-10-pr-delivery-log', 'The delivery log', 'basics', 60,
             ['classes', 'lists', 'dictionaries', 'loops', 'functions', 'testing'],
-            P('''Build your **own** version of the delivery log. Do not copy the reference: use it only to check your understanding. Work in a file on your Mac (a Python file you run with `python3`, or a JavaScript file you run with `node`; the
-            [Setting Up Your Lab](#setup) chapter has the install steps), or in the practice areas above. Each step is small and ends with something you can run.'''),
+            P('''Build your **own** version of the delivery log. Do not copy the reference: use it only to check your understanding. Work in a file on your Mac or in the practice areas above, which run both languages.
+            On the Mac, run a Python file with `python3`, which you installed in [Setting Up Your Lab](#setup). A JavaScript file runs with `node`, which that chapter does not install: the steps are in [Node.js Fundamentals](#node/install). Each step is small and ends with something you can run.'''),
             H3('1. Model a delivery'),
             P('''A delivery has a **label** (a string, such as `"A"`) and a **status** (`"ok"` or `"late"`). Write it as a dictionary and put four of them in a list. Print the list. This is the data your report will work on.'''),
             H3('2. Count by status'),
-            P('''Write a function `summary(deliveries)` that takes your list and **returns** a dictionary with the number of deliveries for each status, for example `{"ok": 3, "late": 1}`. Use the counting pattern from [Dictionaries](#code-dicts). Do not print inside the function.'''),
+            P('''Write a function `summary(deliveries)` that takes your list and **returns** a dictionary with the number of deliveries for each status, for example `{"ok": 3, "late": 1}`. Use the counting pattern from [Dictionaries](#code-dicts/count). Do not print inside the function.'''),
             H3('3. Test it'),
-            P('''Write two `assert`s (or `console.assert`s) that check `summary` on a list you can count by hand, including an **empty list**, which should give an empty dictionary. Run them. Then deliberately break the function and check that a test fails.'''),
+            P('''Write two `assert`s (or `console.assert`s) that check `summary` on a list you can count by hand, including an **empty list**, which should give an empty dictionary. Run them. Then deliberately break the function and check that a test fails. (In JavaScript, look for `Assertion failed`. `console.assert` does not stop the program, so a last line such as "report checked" in the reference appears whether the tests passed or not, as you saw in [Errors and Debugging](#code-debug/tests).)'''),
+            P('''In JavaScript there is one more thing to know: `===` between two objects asks whether they are the same object, not whether their contents agree, so `summary([]) === {}` is false even when your function is right. Compare them as text, as the reference does: `JSON.stringify(summary([])) === JSON.stringify({})`, with the keys in the same order on both sides.'''),
             H3('4. Wrap it in a class'),
             P('''Write a class `Robot` that is built with a `name` and keeps its own list of deliveries. Give it a method `deliver(label, status)` that adds a delivery to the list, and a method `summary()` that returns the counts. Build two robots, give each different deliveries, and check their summaries are independent.'''),
             H3('5. Print the report'),
             P('''Loop over the summary and print one line per status in the form `ok: 3`. Then add a final line that says how many deliveries there were in total and what percentage were late. (A percentage needs a division; think about whether you need a whole number or a decimal, and what happens when there are no deliveries at all.)'''),
             H3('6. Stretch goals'),
             UL('Add a third status, `"damaged"`, and check that nothing else needs to change.',
-               'Make `deliver` refuse a status it does not know, with a clear error (look at how `raise` works in [Python’s error handling](#py-errors), or `throw` in JavaScript).',
-               'Save the list to a JSON file and read it back (see the [JSON examples](#code-dicts) and [Python on files](#py-files) and [JSON in JavaScript](#js-basics/json)).',
+               'Make `deliver` refuse a status it does not know, with a clear error (look at how `raise` works in [Python’s error handling](#py-errors/raise), or `throw` in JavaScript).',
+               'Save the list to a JSON file and read it back (see the [JSON examples](#code-dicts/nested) and [Files and Regular Expressions](#py-files) and [JSON in JavaScript](#js-data/json)).',
                'Write a function that returns the label of the *first* late delivery, or nothing if there are none.')),
 
-    H2('What you can read now', 'read'),
-    P('''Everything in the book is built from the pieces you have just used. This table says where each idea appears, in the shell you have already worked through and in the Python and JavaScript parts still to come, so you can see the whole book as the same few ideas in different places.'''),
+    H2('What you can read now: the same ideas in the rest of the book', 'read'),
+    P('''The shift is over. Everything in the book is built from the pieces you have just used.
+    The table shows where each idea appears: in the shell, which you have already worked through, and in the Python and JavaScript
+    chapters still to come. You can see the whole book as the same few ideas in different places.'''),
     TABLE(['Idea', 'In the shell (earlier)', 'In Python (later)', 'In JavaScript and the web (later)'], [
         ['Boxes and values', '[Shell variables](#zsh-basics)', '[Python Basics](#py-basics)', '[JavaScript Fundamentals](#js-basics)'],
         ['Decisions', '`if [[ ... ]]` in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
         ['Loops', '`for` and `while` in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript Fundamentals](#js-basics)'],
         ['Functions', 'shell functions in [Shell Scripting](#scripting)', '[Python Control Flow](#py-flow)', '[JavaScript in Depth](#js-deeper)'],
-        ['Lists and dictionaries', 'arrays and associative arrays in [Shell Scripting](#scripting)', '[Python Data Structures](#py-data)', '[JavaScript in Depth](#js-deeper), JSON in [APIs](#apis)'],
-        ['Debugging', '`set -x` and exit codes in [Shell Scripting](#scripting)', '[Errors, Debugging and Testing](#py-errors)', '[DevTools](#devtools)'],
+        ['Lists and dictionaries', 'arrays and associative arrays in [Shell Scripting](#scripting)', '[Python Data Structures](#py-data)', '[JavaScript Data](#js-data), JSON in [APIs](#apis)'],
+        ['Debugging', '`set -x` and the exit status in [Shell Scripting](#scripting)', '[Errors, Debugging and Testing](#py-errors)', '[DevTools](#devtools)'],
         ['Objects', '(not in the shell)', '[Classes and Idiomatic Python](#py-oop)', '[The DOM](#dom): every element is an object'],
     ], 'The same ideas, in the shell and later in the book'),
-
-    H2('Where to go next', 'next'),
-    P('''You can now read and write small programs in two languages, and you know the ideas well enough to learn a third in a weekend. Where next depends on what you are after.'''),
-    TABLE(['If you want to', 'Go to', 'Why'], [
-        ['carry on through the book in order', '[See Your Own Network](#net-local)', 'you now have the shell and two languages, and networking is the first place you use them together; servers and security build on it'],
-        ['go deeper in Python', '[Getting Started with Python](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
-        ['build things for the browser', '[How the Web Works](#web-intro)', 'HTML and CSS give the JavaScript something to control'],
-        ['understand what is behind a website', '[Server Basics](#servers) and [APIs](#apis)', 'servers are programs; APIs are functions called over a network'],
-        ['revisit the planning side', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts and git: the work around the code'],
-    ], 'A map for your next step'),
-    P('''Keep a habit that costs nothing: when you meet a new idea in the rest of the book, say which of Bit's chapters it is a version of. Most of the time the answer is "loops, with a different word".'''),
 
     H2('Practice', 'practice'),
     EX('code-10-ex-fizzbuzz', 'FizzBuzz', 'py',
@@ -212,8 +221,8 @@ blocks = [
        ['You want a program that reads a list of temperatures taken each hour and tells you the highest, the lowest and how many readings were above 20. Before writing any code, write the plan: which variables, what loop, which decisions, and what you would make into functions.'],
        'Boxes: `highest`, `lowest` (start both at the first reading), `above` (starts at 0). One loop over the list. In the loop: if a reading is greater than `highest`, replace it; if lower than `lowest`, replace it; if above 20, add one to `above`. Three functions would help: `highest(readings)`, `lowest(readings)`, `count_above(readings, limit)`. Edge cases: an empty list (what should happen?), and a list of one.',
        hints=['Each question ("highest?", "lowest?", "how many above?") is one of the patterns you have met: a champion-so-far or a counter.'],
-       why='Almost every program is a few of the patterns from this part, arranged for a purpose. Naming the patterns first makes the code short.'),
-    CHECK('code-10-ch-checkpoint', 'Learn to Code review',
+       why='Almost every program is a few of the patterns from Bit’s chapters, arranged for a purpose. Naming the patterns first makes the code short.'),
+    CHECK('code-10-ch-checkpoint', 'First programs review',
           Q('You need to repeat something until the way ahead is blocked, and you do not know how many steps that takes. Which tool fits?',
             [('A `while` loop that asks the sensor each time round', True), ('A `for` loop with a number you count by hand', False), ('Copying the same line many times', False), ('A dictionary', False)],
             '`while` repeats as long as something is true, which is exactly "until the way is blocked".'),
@@ -229,10 +238,23 @@ blocks = [
           Q('Why might you turn a dictionary and a group of functions into a class?',
             [('The functions all work on the same data and you want the rules kept together in one place', True), ('Classes are faster', False), ('Dictionaries cannot hold text', False), ('You have to, in Python', False)],
             'A class keeps the data and the code that uses it together, so the rules (such as "energy can never go below zero") live in one place.'),
-          Q('Which statement about Python and JavaScript, from this part, is true?',
+          Q('Which statement about Python and JavaScript, from Bit’s chapters, is true?',
             [('The ideas (boxes, decisions, loops, functions, collections, objects) are the same; the spelling differs', True), ('They have nothing in common', False), ('Only Python has loops', False), ('Only JavaScript can have functions', False)],
-            'You wrote every example twice with the same structure. Learning a second language is mostly learning new spelling for ideas you already have.')),
-    P('Next: the networking part starts with [See Your Own Network](#net-local). If you want to keep writing programs first, go on to [Getting Started with Python](#py-start).'),
+            'Every example in Bit’s chapters came in both languages, with the same structure. Learning a second language is mostly learning new spelling for ideas you already have.')),
+
+    H2('Where this goes next', 'next'),
+    P('''You can now read and write small programs, in Python, in JavaScript or in both, and you know the ideas well enough to learn another language in a weekend. Where next depends on what you are after.'''),
+    TABLE(['If you want to', 'Go to', 'Why'], [
+        ['carry on through the book in order', '[Thinking Like a Programmer](#thinking)', 'pseudocode, flowcharts, algorithms and data structures: the work around the code'],
+        ['go deeper in Python', '[Getting Started with Python](#py-start)', 'a full tour of the language, with the exercises that tell you whether you really have it'],
+        ['build things for the browser', '[How the Web Works](#web-intro)', 'HTML and CSS give the JavaScript something to control'],
+        ['understand what is behind a website', '[Server Basics](#servers) and [APIs](#apis)', 'servers are programs; APIs are functions called over a network'],
+    ], 'A map for your next step'),
+    P('''Keep a habit that costs nothing: when you meet a new idea in the rest of the book, say which of Bit's chapters it is a version
+    of. Most of the time the answer is "loops, with a different word".'''),
+    P('''In this chapter the plan was given to you. In your own programs you have to find it first, and later you want to know what you
+    changed and why. Next: [Thinking Like a Programmer](#thinking) shows how to break a task apart, and [Git and GitHub](#github)
+    after it keeps the history.'''),
 ]
 
 terms = [
@@ -242,11 +264,17 @@ terms = [
 ]
 
 CHAPTER = chapter('code-capstone', 'Capstone: Bit’s Delivery Run',
-                  'Use every idea from the part together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests',
-                  'code-objects', 70,
+                  'Use every idea from Bit’s chapters together: three delivery runs for Bit and a small project that builds a delivery report with a class, a list, a dictionary and tests',
+                  'code-objects', 60,
                   ['Break a job into pieces and map each piece to a tool you know',
                    'Combine loops, decisions, sensors and functions to solve a task that works on many maps',
                    'Build a small program with a class, a list of dictionaries, a counting dictionary and tests',
                    'Say where each idea appears in the shell, in Python and in JavaScript',
                    'Choose what to learn next'],
-                  blocks, terms, level='basics', part='code', file='11.10-code-capstone.gm')
+                  blocks, terms, level='basics', part='code', file='11.10-code-capstone.gm',
+                  needs=['code-funcs', 'code-dicts', 'code-objects'],
+                  summary=['A program is planned before it is written: decide what the pieces are, build and test them one by one, then put them together.',
+                           'A `while` loop with a sensor works on a corridor of any length, a `for` loop repeats a whole trip, and small functions such as `walk(n)` keep the program short.',
+                           'A report needs no robot: a class keeps the deliveries, a dictionary counts them by status, and a test checks the counts.',
+                           'When a run goes wrong, step through it and find the first step that differs from what you predicted.',
+                           'Most of these ideas were already in the shell, and all of them come back in the Python and JavaScript chapters.'])

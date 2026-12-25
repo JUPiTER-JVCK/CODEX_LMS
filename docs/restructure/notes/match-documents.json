@@ -1,0 +1,31 @@
+{
+  "agent": "match-documents",
+  "branch": "cursor/match-documents-5c51",
+  "base": "679c2a95a1481e33e82fee4e3abae36520cc7d40",
+  "book": {
+    "parts": 18,
+    "chapters": 190
+  },
+  "welcome_and_next": "Read in the built book. Map, running threads, Short on time, nine tracks and the I-can-now checklist already use the new parts, titles and order. No source change.",
+  "locked_boxes": "No warning-box text was changed.",
+  "errata": [],
+  "for_other_owners": [
+    {
+      "file": "docs/restructure/PLAN.md",
+      "note": "D1 and the Phase 5 checklist still say 189 chapters. The finished book has 190, including Hardware."
+    },
+    {
+      "file": "labs/rf/README.md",
+      "note": "The first sentence still calls the part RF & Wireless Instruments. The book part is Wireless and Radio."
+    },
+    {
+      "file": "docs/restructure/PLAN.md",
+      "note": "Section 7 row M9 still says 1,343 saved-progress keys. The sidebar of the built book says 0 of 1346 practice items done."
+    }
+  ],
+  "not_checked_here": [
+    "Release asset names on GitHub were not downloaded.",
+    "The Apple app and the terminal reader were checked in source, not by running those apps.",
+    "Authoring-guide rules for hints, why, starter and check were not re-read against every exercise."
+  ]
+}

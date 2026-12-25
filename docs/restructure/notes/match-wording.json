@@ -1,0 +1,47 @@
+{
+  "agent": "match-wording",
+  "branch": "cursor/match-wording-5c51",
+  "base": "679c2a95a1481e33e82fee4e3abae36520cc7d40",
+  "rows": ["M5", "M6", "M13", "M19"],
+  "read": {
+    "M5": 71,
+    "M6": 379,
+    "note": "consistency.py --list printed 71 M5 places and 379 M6 places. Every LOOK line was read, and the paragraph around each place was checked."
+  },
+  "errata": [
+    {
+      "id": "E430",
+      "chapter": "httpclient",
+      "state": "left as it stands. The sentence does not name a wrong chapter, figure or file."
+    },
+    {
+      "id": "E431",
+      "chapter": "httpclient",
+      "state": "left as it stands. The sentence does not name a wrong chapter, figure or file."
+    }
+  ],
+  "locked": [
+    {
+      "chapter": "formats",
+      "box": "warn: The extension is a hint, the bytes are the truth, and the reader decides",
+      "old": "see [Hacking Web Apps](#hack-web) for file uploads.",
+      "new": "see [Web and API Attacks](#hack-web) for file uploads.",
+      "why": "Plan rule 10 allows the title inside a link to change. The target stays #hack-web. Only that title was changed. The rest of the box is word for word. File uploads are taught in hack-web under File uploads."
+    }
+  ],
+  "links": [],
+  "follow": [
+    "Teaching-chapter study times now match the formula, nearest five. README, wiki, contents and art that print those times belong to the documents agent and the lead.",
+    "hardware keeps time 0. The chapter still says only that it is being written.",
+    "welcome and next are owned by the documents agent. Their M6 places were read. No false claim in those two chapters was repaired here.",
+    "M11 still fails in this environment because dist/ was restored before the commit, and the terminal reader needs npm ci. That row is not this agent's.",
+    "Informal short link texts such as See your own network, Packet Capture and Python chapters still point at the right targets. They are not always the current full titles. M2 already passed for links whose text is a full title.",
+    "lowpower capture titles say see the chapter. That string comes from tools/wireless_caps.py and labs/wireless/manifest.json, which this agent does not edit."
+  ],
+  "left": [
+    "The py-files gotcha still says the csv newline rule is shown in the command reference. The CSV cards there show newline=\"\". The box was left word for word.",
+    "ssh rsync card: see the diagram above. The ASCII trailing-slash drawing still stands above that card.",
+    "hack-rules project: see the table. The pieces of a home lab table names the container runtime and the hypervisor.",
+    "A few teaching chapters state a formula time under 45 minutes: sec-threat 35, ai-train 40, ai-images 35, ai-security 40. The stated times match the formula. They were not changed."
+  ]
+}

@@ -1,22 +1,22 @@
 from lib import *
 
-# Security part, section "Cryptography", chapter 1 of 4. The vocabulary and the limits every later chapter leans on.
+# Cryptography part, section "Foundations". The vocabulary and the limits every later chapter leans on.
 # Earlier versions of this chapter were the single "Encryption: Hashes, Keys, Signatures and TLS" chapter. Its content now
 # lives in the chapters that follow (classical ciphers, hashing, symmetric, asymmetric, signatures, PKI, TLS); the id `crypto`
 # and the id of every exercise and checkpoint that existed are unchanged, so saved progress and links keep working.
 
 blocks = [
-    P('''Cryptography is what lets you type a password on café Wi-Fi, download software you can trust, push code with a key instead of a
+    P('''[Attacking and Defending AI Systems](#ai-security) left you deciding what an assistant may do. Limits and permissions still do not tell you whether a message was changed on the way, or who really sent it. You have already used the tools that can, without this vocabulary: TLS in [HTTP and TLS](#http), keys in [Remote Access with SSH](#ssh), signed webhooks in [Web APIs](#apis). Cryptography is what lets you type a password on café Wi-Fi, download software you can trust, push code with a key instead of a
     password, and call an API that nobody can tamper with in transit. This part of the book builds it up from the vocabulary to the working
     protocols. This first chapter is the foundation under all of it: what the words *plaintext*, *ciphertext* and *clear text* really mean, what
     an attacker is trying to do, what a **key length** buys you and why it is not the whole story, where **entropy** comes from and what
     happens when a "random" number can be **predicted**, and what cryptography costs in time, bytes and battery. The chapters after it
-    take each tool in turn: classical ciphers, hashing, symmetric and asymmetric encryption, signatures, certificates and PKI, then
-    blockchain, TLS and IPsec.'''),
+    take each tool in turn: classical ciphers, hashing, symmetric and asymmetric encryption, signatures, certificates and PKI, then TLS, IPsec and private messages, and at the end post-quantum cryptography and blockchain.'''),
     CALLOUT('danger', 'The first rule: do not invent your own', '''Every primitive in this part is easy to call and easy to misuse: a reused nonce, a missing authentication tag, a
     password stored with a fast hash, a key made from the clock. Use high-level, maintained tools and libraries (TLS, SSH, age, libsodium, your platform's
     crypto API) and treat home-made schemes as a learning exercise only, never as protection for anything real. Several chapters here have you
     build a weak cipher on purpose. That is so you can see how it breaks, not so you can use it.'''),
+    P('''A **nonce** is a number used once: a value that must never repeat with the same key. [Symmetric Encryption](#crypto-symmetric) shows what a repeated nonce does to AES-GCM.'''),
 
     H2('What cryptography is for', 'goals'),
     P('''Encryption gets all the attention, but it is one tool serving one of several goals. Name the goal first and the tool follows:'''),
@@ -27,6 +27,7 @@ blocks = [
         ['**Non-repudiation**', 'Can the sender later deny having made it?', 'digital signature (with a trusted clock and a protected key)', 'a signed contract; a signed Git commit'],
         ['**Availability**', 'Will the service still answer?', 'not cryptography: capacity, redundancy', 'but lost keys, expired certificates and expensive handshakes all reduce it'],
     ], 'Security goals and the tools that serve them'),
+    P('''An **AEAD tag** is the authentication tag of authenticated encryption with associated data: a check value that detects a changed ciphertext. AES-GCM is the usual example, and [Symmetric Encryption](#crypto-symmetric) builds it.'''),
     P('''Confidentiality, integrity and availability together are the **CIA triad**. Authentication and non-repudiation are what turn "this data is intact"
     into "and it came from them". Most real incidents are not a broken cipher but a goal that nobody protected: encrypted data with no integrity check, or
     a perfectly good certificate on a server that holds a stolen key.'''),
@@ -88,19 +89,6 @@ blocks = [
     '''),
     P('''The same message, five ways. Only the second line is protected, and only by a toy cipher that you will learn to break in the next chapter. The packet lab in the
     Wireshark chapter shows the practical side: a login over HTTP is **clear text** on the wire, and `tls.record` bytes are **ciphertext**.'''),
-    EX('crypto-ex-classify-the-text', 'Clear text, ciphertext or something else?', 'think',
-       '''Classify each item as **plaintext**, **ciphertext**, **clear text** (exposed, with no cipher), **encoded**, or **hash**, and say why: (a) `Authorization: Basic YWxpY2U6aHVudGVyMg==` in an
-       HTTP request seen on café Wi-Fi; (b) the bytes `17 03 03 00 5a 9f 3a 71 …` inside a TCP segment to port 443; (c) the line `password=hunter2` in `/var/log/app.log`; (d) the column value
-       `$argon2id$v=19$m=19456,t=2,p=1$…` in a users table; (e) a file whose first bytes are `Salted__` made by `openssl enc -aes-256-cbc -pbkdf2`; (f) `API_KEY=sk_live_…` committed to a Git repository.''',
-       '''(a) clear text: base64 is an *encoding*, so anyone decodes it to alice:hunter2 (and "Basic" auth over HTTP sends it with every request)
-(b) ciphertext: a TLS application-data record (type 0x17); its plaintext is the HTTP exchange
-(c) clear text: no cipher was ever involved; anyone who can read the log can read the password
-(d) hash: a salted Argon2id password hash. There is no key and nothing to decrypt; an attacker can only guess
-(e) ciphertext: OpenSSL's salted file format. The password is the key; the file can be decrypted by anyone who knows it
-(f) clear text, and it is now in the history for ever: rotate the key, do not just delete the line''',
-       hints=['Ask: is there a key, and who has it? If there is no cipher, nothing is "decrypted": it is clear text, encoded text or a hash.'],
-       why='''Clear text is a statement about exposure; ciphertext is a statement about what a cipher produced. Encoding and hashing change how data looks without protecting it
-       (encoding) or without being reversible at all (hashing). Spotting which one you are looking at is the first step in every capture analysis and every code review.'''),
 
     H2('Anatomy of a cipher, and what an attacker does', 'anatomy'),
     P('''A **cipher** is a pair of algorithms, encrypt and decrypt, that take a **key**. The key is the only secret. This is **Kerckhoffs's principle** (1883, restated by Shannon as
@@ -147,8 +135,8 @@ blocks = [
         print(f"{name:19} {block_bits:3}-bit block: repeats expected after 2^{block_bits // 2} blocks = {blocks * block_bits // 8 / 1e9:,.3g} GB")
     '''),
     P('''**Security strength** is the honest version of key length: the number of bits of work the *best known attack* needs. For a symmetric cipher with no shortcut, strength equals key length. For
-    everything else it is lower. A 2048-bit RSA key has about 112 bits of strength, because an attacker factors the modulus with a sub-exponential algorithm instead of guessing keys.
-    That is why public-key keys look so long next to symmetric ones. NIST's equivalences (SP 800-57):'''),
+    everything else it is lower. A 2048-bit RSA key has about 112 bits of strength, because an attacker factors the **modulus**, the public number n = p·q of an RSA key, with a sub-exponential algorithm instead of guessing keys.
+    That is why public-key keys look so long next to symmetric ones. An **elliptic curve** here is a curve whose points can be added; a key is a point on that curve, not a modulus. NIST's equivalences (SP 800-57):'''),
     TABLE(['Strength', 'Symmetric', 'RSA / Diffie-Hellman modulus', 'Elliptic curve', 'Hash (collisions)', 'Status'], [
         ['112 bits', '3-key 3DES (retired since 2024)', 'RSA-2048', 'about 224 bits', 'SHA-224', 'acceptable today; being phased out by about 2030'],
         ['128 bits', 'AES-128', 'RSA-3072', 'P-256, X25519, Ed25519', 'SHA-256', 'the everyday target for new systems'],
@@ -176,13 +164,13 @@ blocks = [
     threat: AES-256 does not protect a message if the password that unlocks it is `summer2026`.'''),
     CALLOUT('deep', 'What quantum computers change, and what they do not', '''Two quantum algorithms matter. **Grover's algorithm** speeds up exhaustive search by a square root, so it halves the strength of symmetric keys and hashes: AES-128 drops to about 64 bits
     against a large quantum computer, AES-256 to about 128. The fix is simply to use 256-bit keys for long-lived secrets. **Shor's algorithm** is much worse: it solves factoring and discrete logarithms in polynomial
-    time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography *at any key size*. That is a replacement problem, not a lengthening problem, and it is the reason for the post-quantum standards in [the asymmetric chapter](#crypto-asymmetric).
+    time, which would break RSA, Diffie-Hellman and elliptic-curve cryptography *at any key size*. That is a replacement problem, not a lengthening problem, and it is the reason for the post-quantum standards in [Modern Cryptography](#crypto-modern/lattice).
     Because attackers can record encrypted traffic today and decrypt it later ("harvest now, decrypt later"), anything that must stay secret for decades is already affected.'''),
     H3('Block size, digest size and the other sizes', 'sizes'),
     P('''"Size" in cryptography means several different things, and each one has its own limit and its own cost:'''),
     TABLE(['What', 'Typical sizes', 'Why the size matters'], [
         ['**Key**', '128 or 256 bits (symmetric); 2048-bit RSA, 256-bit ECC (asymmetric)', 'sets the brute-force cost (above)'],
-        ['**Block** (block ciphers)', '64 bits (DES, 3DES, Blowfish); 128 bits (AES)', 'repeated blocks leak information after about 2^(n/2) blocks: 32 GB with a 64-bit block (the **Sweet32** attack on TLS and OpenVPN), unreachable with a 128-bit one'],
+        ['**Block** (block ciphers)', '64 bits (DES, 3DES, Blowfish); 128 bits (AES)', 'repeated blocks leak information after about 2^(n/2) blocks: repeats start after about 2^32 blocks, which is 32 GiB, about 34.4 GB, with a 64-bit block (the **Sweet32** attack on TLS and OpenVPN), unreachable with a 128-bit one'],
         ['**Digest** (hash output)', '256 or 512 bits (SHA-2); 128 (MD5) and 160 (SHA-1) are broken', 'collisions cost 2^(n/2): a 128-bit digest gives only 64 bits of collision resistance'],
         ['**Nonce / IV**', '96 bits (AES-GCM); 24 bytes (XChaCha20)', 'stop after 2^32 messages with random 96-bit nonces under one key: up to there, the chance that two were equal stays below one in four billion'],
         ['**Tag** (MAC / AEAD)', '128 bits; sometimes truncated to 96 (IPsec) or 64', 'a short tag is cheaper but easier to forge by guessing'],
@@ -193,6 +181,7 @@ blocks = [
 
     H2('Entropy: where unpredictability comes from', 'entropy'),
     P('''Every key, nonce, salt and session token is only as good as the unpredictability of the process that made it. That unpredictability is **entropy**, and the word has two meanings that are worth keeping apart:'''),
+    P('''[Codes: Shorter, Safer, Repairable](#codes/entropy) already measured Shannon entropy of a source. What is new here is the entropy of a secret: a property of *how the secret was generated*, not of how the string looks.'''),
     UL('**Shannon entropy** measures a *distribution*: the average information, in bits per symbol, of a source, H = −Σ p·log₂ p. A coin that always lands heads has 0 bits; a fair coin has 1 bit; a fair byte has 8. You can *measure* it from a sample.',
        '**Security entropy** (for passwords and keys) is **log₂ of the number of equally likely possibilities, from the attacker\'s point of view**. A key chosen uniformly from 2¹²⁸ values has 128 bits. Crucially it is a property of *how the secret was generated*, not of how the string looks, and you cannot measure it by looking at one value.'),
     RUN('''
@@ -232,7 +221,7 @@ blocks = [
     WIDGET('entropylab'),
     H3('Sources of randomness: TRNG, PRNG and CSPRNG', 'rng'),
     TABLE(['Kind', 'How it works', 'Predictable?', 'Use for'], [
-        ['**TRNG** (true random number generator)', 'measures a physical process: thermal noise, ring-oscillator jitter, timing of interrupts and keystrokes (Intel `RDRAND`, the Apple Secure Enclave TRNG)', 'no, but the raw bits are biased and slow', 'seeding the next kind'],
+        ['**TRNG** (true random number generator)', 'measures a physical process: thermal noise, ring-oscillator jitter, timing of interrupts and keystrokes (the Apple Secure Enclave TRNG). Intel `RDSEED` returns seed bits from the hardware source; `RDRAND` returns output of a generator that those bits seed', 'no', 'seeding the next kind'],
         ['**PRNG** (pseudo-random)', 'expands a small seed with a fixed formula: Mersenne Twister (Python `random`, PHP `mt_rand`), linear congruential generators (`rand()`), xorshift (`Math.random()`)', '**yes**: a few outputs reveal the whole state', 'simulations, games, shuffling for fun. Never secrets'],
         ['**CSPRNG** (cryptographically secure)', 'a PRNG built from a cipher or hash (ChaCha20, AES-CTR, HMAC-DRBG, Fortuna), re-seeded from TRNG entropy by the operating system', 'no: even with all past outputs, the next one is infeasible to guess', 'keys, nonces, salts, tokens, IDs'],
     ], 'Three kinds of random'),
@@ -276,90 +265,6 @@ blocks = [
         ['2013', 'Android `SecureRandom`', 'a bug made the generator repeat; Bitcoin wallets reused ECDSA nonces and lost funds', 'a CSPRNG is only secure when it is used correctly'],
         ['2013–2014', 'Dual_EC_DRBG', 'a NIST-standardised generator with constants that could hide a backdoor; later withdrawn', 'who chose the parameters matters'],
     ], 'Famous randomness failures'),
-    EX('crypto-ex-entropy-bits', 'Count the bits', 'py',
-       '''Write three functions. `shannon_entropy(s)` returns the Shannon entropy of the string in **bits per character** (0 for an empty or one-letter-only string). `generator_bits(choices, picks)` returns the entropy in bits of picking
-       `picks` items independently and uniformly from `choices` options. `years_to_crack(bits, guesses_per_second)` returns the **average** time in years to find the secret by guessing (half the key space). Use a year of 365.25 days.''',
-       '''
-       import math
-       from collections import Counter
-
-       def shannon_entropy(s):
-           n = len(s)
-           return sum(-c / n * math.log2(c / n) for c in Counter(s).values())
-
-       def generator_bits(choices, picks):
-           return picks * math.log2(choices)
-
-       def years_to_crack(bits, guesses_per_second):
-           return 2 ** (bits - 1) / guesses_per_second / (365.25 * 24 * 3600)
-
-       print(round(generator_bits(7776, 4), 1), "bits for 4 diceware words")
-       print(years_to_crack(40, 1e9), "years for 40 bits at a billion guesses a second")
-       ''',
-       hints=['`Counter(s).values()` gives how often each character occurs; each probability is `count / len(s)`.', 'Average guesses is `2 ** (bits - 1)`; divide by the guess rate to get seconds, then by seconds per year.'],
-       why='''Three numbers cover most password and key arguments: what the *generator* contributes (`generator_bits`), what an attacker can try per second, and therefore how long the average case takes. Notice that `shannon_entropy` is about a string and `generator_bits` is about a process:
-       only the second tells you how strong a secret is.''',
-       starter='''
-       import math
-       from collections import Counter
-
-       def shannon_entropy(s):
-           return 0.0
-
-       def generator_bits(choices, picks):
-           return 0.0
-
-       def years_to_crack(bits, guesses_per_second):
-           return 0.0
-       ''',
-       check='''
-       assert shannon_entropy("aaaa") == 0, "One repeated symbol carries no information"
-       assert abs(shannon_entropy("abab") - 1.0) < 1e-9, "Two equally likely symbols give 1 bit"
-       assert abs(shannon_entropy("abcd") - 2.0) < 1e-9, "Four equally likely symbols give 2 bits"
-       assert abs(generator_bits(7776, 4) - 51.7) < 0.1, "4 words from 7776 is about 51.7 bits"
-       assert abs(generator_bits(10, 4) - 13.29) < 0.01, "A 4-digit PIN is about 13.3 bits"
-       y = years_to_crack(40, 1e9)
-       assert abs(y - 1.742e-5) < 1e-7, "Half of 2**40, at a billion a second, in years: " + repr(y)
-       assert years_to_crack(56, 1e12) < 0.01, "DES at a trillion keys a second takes about a day"
-       '''),
-    EX('crypto-ex-predict-the-lcg', 'Predict the next "random" number', 'py',
-       '''A server makes tokens with a linear congruential generator, `x = (a * x + c) % m`, and you know `m = 2**31` but not `a` or `c`. You have seen three consecutive tokens. Write `crack_lcg(x0, x1, x2, m)` that returns `(a, c)`, then use them to predict
-       the next token and print it. (Hint: subtract the equations to eliminate `c`, then use `pow(d, -1, m)` for the modular inverse.)''',
-       '''
-       m = 2 ** 31
-       TOKENS = [1744812643, 2118039136, 1250236185]
-
-       def crack_lcg(x0, x1, x2, m):
-           a = ((x2 - x1) * pow(x1 - x0, -1, m)) % m
-           c = (x1 - a * x0) % m
-           return a, c
-
-       a, c = crack_lcg(*TOKENS, m)
-       print((a * TOKENS[-1] + c) % m)
-       ''',
-       hints=['From `x1 = a*x0 + c` and `x2 = a*x1 + c`, subtracting gives `x2 - x1 = a * (x1 - x0)`.', 'Divide by `(x1 - x0)` with `pow(x1 - x0, -1, m)`; then `c = x1 - a * x0 (mod m)`.'],
-       why='''Three outputs were enough to recover the generator completely, and the next token is then certain. A CSPRNG hides its state behind a one-way function, so seeing outputs gives you no such equations. This is the same reason you never use `rand()` for session tokens.''',
-       starter='''
-       m = 2 ** 31
-       TOKENS = [1744812643, 2118039136, 1250236185]
-
-       def crack_lcg(x0, x1, x2, m):
-           return 0, 0
-
-       a, c = crack_lcg(*TOKENS, m)
-       print((a * TOKENS[-1] + c) % m)
-       ''',
-       check='''
-       a, c = crack_lcg(1744812643, 2118039136, 1250236185, 2 ** 31)
-       assert (a, c) == (1103515245, 12345), "Expected the multiplier and increment. Got " + repr((a, c))
-       assert "2114626526" in out, "Print the predicted next token, 2114626526"
-       n2 = 2 ** 32
-       s0 = 7
-       s1 = (1664525 * s0 + 1013904223) % n2
-       s2 = (1664525 * s1 + 1013904223) % n2
-       a2, c2 = crack_lcg(s0, s1, s2, n2)
-       assert (a2, c2) == (1664525, 1013904223), "crack_lcg must work for any modulus, not only 2**31"
-       '''),
 
     H2('The cost of cryptography: overhead and limits', 'overhead'),
     P('''Cryptography is not free, and the cost explains many of the design choices in the chapters ahead. It is paid in CPU time, bytes on the wire, round trips, memory, battery and, above all, in the complexity and key management that someone has to run. These are the limits to keep in mind whenever you choose an algorithm:'''),
@@ -377,14 +282,6 @@ blocks = [
     P('''Measure rather than guess. The lab below runs the real operations in your browser's Web Crypto implementation, so it shows the cost on *your* hardware. Expect hashing and AES to be hundreds to thousands of megabytes per second (the CPU has instructions for them), RSA signing to be
     hundreds of operations a second, and a password hash to take a deliberate, large fraction of a second:'''),
     WIDGET('cryptobench'),
-    EX('crypto-ex-constraints', 'Choose under constraints', 'think',
-       '''Say what you would use, and why, in each case: (a) a battery-powered soil sensor sends 20 bytes every 10 minutes over a radio link whose maximum payload is 51 bytes, from a microcontroller with no AES hardware; (b) a phone app calls the same API about
-       a thousand times a day; (c) an archive of medical records must stay confidential for 30 years.''',
-       '''(a) a pre-shared key per device and an AEAD built for small devices: ChaCha20-Poly1305 or Ascon-AEAD128, with a counter as the nonce (not 12 random bytes) so it adds only a few bytes. 20 bytes + a 16-byte tag still fits in 51. No public-key operation per message
-(b) TLS 1.3 with ECDHE (X25519): one round trip, forward secrecy, and session resumption so most requests skip the full handshake; keep connections open (HTTP/2 or HTTP/3)
-(c) AES-256, so Grover's algorithm still leaves a wide margin; keys in an HSM or cloud KMS with envelope encryption, plans to rotate and re-encrypt, and any public-key wrapping done with a post-quantum hybrid, because the data can be harvested now and decrypted later''',
-       hints=['Ask what is scarce (bytes, battery, time) and what must last (the secret, the key). Then pick the *cheapest* primitive that meets the goal.'],
-       why='''Cryptography choices are engineering trade-offs: a 28-byte AES-GCM overhead is nothing on a laptop and everything on a 51-byte radio frame; a 2 ms handshake is nothing once per session and everything once per request. Start from the constraint, not the algorithm.'''),
 
     H2('Where cryptography is applied: at rest, in transit and in use', 'where'),
     P('''Once you know *what* to protect, the next question is *where*. The same data can be protected at several levels, and each level protects against a different thing. Choosing one is a matter of what attacker you are defending against:'''),
@@ -437,6 +334,115 @@ blocks = [
     '''),
     P('''The picture changes by at most 1 out of 255 per pixel, so nobody notices, and the message comes back out. But anyone who *knows to look* reads it just as easily: steganography is hiding, not locking. Combine it with encryption if the content matters.'''),
 
+]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('crypto-ex-classify-the-text', 'Clear text, ciphertext or something else?', 'think',
+       '''Classify each item as **plaintext**, **ciphertext**, **clear text** (exposed, with no cipher), **encoded**, or **hash**, and say why: (a) `Authorization: Basic YWxpY2U6aHVudGVyMg==` in an
+       HTTP request seen on café Wi-Fi; (b) the bytes `17 03 03 00 5a 9f 3a 71 …` inside a TCP segment to port 443; (c) the line `password=hunter2` in `/var/log/app.log`; (d) the column value
+       `$argon2id$v=19$m=19456,t=2,p=1$…` in a users table; (e) a file whose first bytes are `Salted__` made by `openssl enc -aes-256-cbc -pbkdf2`; (f) `API_KEY=sk_live_…` committed to a Git repository.''',
+       '''(a) clear text: base64 is an *encoding*, so anyone decodes it to alice:hunter2 (and "Basic" auth over HTTP sends it with every request)
+(b) ciphertext: a TLS application-data record (type 0x17); its plaintext is the HTTP exchange
+(c) clear text: no cipher was ever involved; anyone who can read the log can read the password
+(d) hash: a salted Argon2id password hash. There is no key and nothing to decrypt; an attacker can only guess
+(e) ciphertext: OpenSSL's salted file format. The password is the key; the file can be decrypted by anyone who knows it
+(f) clear text, and it is now in the history for ever: rotate the key, do not just delete the line''',
+       hints=['Ask: is there a key, and who has it? If there is no cipher, nothing is "decrypted": it is clear text, encoded text or a hash.'],
+       why='''Clear text is a statement about exposure; ciphertext is a statement about what a cipher produced. Encoding and hashing change how data looks without protecting it
+       (encoding) or without being reversible at all (hashing). Spotting which one you are looking at is the first step in every capture analysis and every code review.'''),
+    EX('crypto-ex-entropy-bits', 'Count the bits', 'py',
+       '''Write three functions. `shannon_entropy(s)` returns the Shannon entropy of the string in **bits per character** (0 for an empty or one-letter-only string). `generator_bits(choices, picks)` returns the entropy in bits of picking
+       `picks` items independently and uniformly from `choices` options. `years_to_crack(bits, guesses_per_second)` returns the **average** time in years to find the secret by guessing (half the key space). Use a year of 365.25 days.''',
+       '''
+       import math
+       from collections import Counter
+
+       def shannon_entropy(s):
+           n = len(s)
+           return sum(-c / n * math.log2(c / n) for c in Counter(s).values())
+
+       def generator_bits(choices, picks):
+           return picks * math.log2(choices)
+
+       def years_to_crack(bits, guesses_per_second):
+           return 2 ** (bits - 1) / guesses_per_second / (365.25 * 24 * 3600)
+
+       print(round(generator_bits(7776, 4), 1), "bits for 4 diceware words")
+       print(years_to_crack(40, 1e9), "years for 40 bits at a billion guesses a second")
+       ''',
+       hints=['`Counter(s).values()` gives how often each character occurs; each probability is `count / len(s)`.', 'Average guesses is `2 ** (bits - 1)`; divide by the guess rate to get seconds, then by seconds per year.'],
+       why='''Three numbers cover most password and key arguments: what the *generator* contributes (`generator_bits`), what an attacker can try per second, and therefore how long the average case takes. Notice that `shannon_entropy` is about a string and `generator_bits` is about a process:
+       only the second tells you how strong a secret is.''',
+       starter='''
+       import math
+       from collections import Counter
+
+       def shannon_entropy(s):
+           return 0.0
+
+       def generator_bits(choices, picks):
+           return 0.0
+
+       def years_to_crack(bits, guesses_per_second):
+           return 0.0
+       ''',
+       check='''
+       assert shannon_entropy("aaaa") == 0, "One repeated symbol carries no information"
+       assert abs(shannon_entropy("abab") - 1.0) < 1e-9, "Two equally likely symbols give 1 bit"
+       assert abs(shannon_entropy("abcd") - 2.0) < 1e-9, "Four equally likely symbols give 2 bits"
+       assert abs(generator_bits(7776, 4) - 51.7) < 0.1, "4 words from 7776 is about 51.7 bits"
+       assert abs(generator_bits(10, 4) - 13.29) < 0.01, "A 4-digit PIN is about 13.3 bits"
+       y = years_to_crack(40, 1e9)
+       assert abs(y - 1.742e-5) < 1e-7, "Half of 2**40, at a billion a second, in years: " + repr(y)
+       assert years_to_crack(56, 1e12) < 0.01, "DES at a trillion keys a second takes about a day"
+       '''),
+    EX('crypto-ex-predict-the-lcg', 'Predict the next "random" number', 'py',
+       '''A server makes tokens with a linear congruential generator, `x = (a * x + c) % m`, and you know `m = 2**31` but not `a` or `c`. You have seen three consecutive tokens. Write `crack_lcg(x0, x1, x2, m)` that returns `(a, c)`, then use them to predict
+       the next token and print it. A **modular inverse** of `d` modulo `m` is a number `x` such that `d * x` leaves remainder 1 when divided by `m`. (Hint: subtract the equations to eliminate `c`, then use `pow(d, -1, m)` for the modular inverse.)''',
+       '''
+       m = 2 ** 31
+       TOKENS = [1744812643, 2118039136, 1250236185]
+
+       def crack_lcg(x0, x1, x2, m):
+           a = ((x2 - x1) * pow(x1 - x0, -1, m)) % m
+           c = (x1 - a * x0) % m
+           return a, c
+
+       a, c = crack_lcg(*TOKENS, m)
+       print((a * TOKENS[-1] + c) % m)
+       ''',
+       hints=['From `x1 = a*x0 + c` and `x2 = a*x1 + c`, subtracting gives `x2 - x1 = a * (x1 - x0)`.', 'Divide by `(x1 - x0)` with `pow(x1 - x0, -1, m)`; then `c = x1 - a * x0 (mod m)`.'],
+       why='''Three outputs were enough to recover the generator completely, and the next token is then certain. A CSPRNG hides its state behind a one-way function, so seeing outputs gives you no such equations. This is the same reason you never use `rand()` for session tokens.''',
+       starter='''
+       m = 2 ** 31
+       TOKENS = [1744812643, 2118039136, 1250236185]
+
+       def crack_lcg(x0, x1, x2, m):
+           return 0, 0
+
+       a, c = crack_lcg(*TOKENS, m)
+       print((a * TOKENS[-1] + c) % m)
+       ''',
+       check='''
+       a, c = crack_lcg(1744812643, 2118039136, 1250236185, 2 ** 31)
+       assert (a, c) == (1103515245, 12345), "Expected the multiplier and increment. Got " + repr((a, c))
+       assert "2114626526" in out, "Print the predicted next token, 2114626526"
+       n2 = 2 ** 32
+       s0 = 7
+       s1 = (1664525 * s0 + 1013904223) % n2
+       s2 = (1664525 * s1 + 1013904223) % n2
+       a2, c2 = crack_lcg(s0, s1, s2, n2)
+       assert (a2, c2) == (1664525, 1013904223), "crack_lcg must work for any modulus, not only 2**31"
+       '''),
+    EX('crypto-ex-constraints', 'Choose under constraints', 'think',
+       '''Say what you would use, and why, in each case: (a) a battery-powered soil sensor sends 20 bytes every 10 minutes over a radio link whose maximum payload is 51 bytes, from a microcontroller with no AES hardware; (b) a phone app calls the same API about
+       a thousand times a day; (c) an archive of medical records must stay confidential for 30 years.''',
+       '''(a) a pre-shared key per device and an AEAD built for small devices: ChaCha20-Poly1305 or Ascon-AEAD128, with a counter as the nonce (not 12 random bytes) so it adds only a few bytes. 20 bytes + a 16-byte tag still fits in 51. No public-key operation per message
+(b) TLS 1.3 with ECDHE (X25519): one round trip, forward secrecy, and session resumption so most requests skip the full handshake; keep connections open (HTTP/2 or HTTP/3)
+(c) AES-256, so Grover's algorithm still leaves a wide margin; keys in an HSM (hardware security module) or cloud KMS (key management service) with envelope encryption (a master key wraps the data keys), plans to rotate and re-encrypt, and any public-key wrapping done with a post-quantum hybrid, because the data can be harvested now and decrypted later. [Symmetric Encryption](#crypto-symmetric/keys) builds the wrapping; [Digital Certificates and PKI](#crypto-pki) stores the master key.''',
+       hints=['Ask what is scarce (bytes, battery, time) and what must last (the secret, the key). Then pick the *cheapest* primitive that meets the goal.'],
+       why='''Cryptography choices are engineering trade-offs: a 28-byte AES-GCM overhead is nothing on a laptop and everything on a 51-byte radio frame; a 2 ms handshake is nothing once per session and everything once per request. Start from the constraint, not the algorithm.'''),
     CHECK('crypto-ch-foundations-checkpoint', 'Foundations checkpoint',
           Q('A system stores `base64(password)`. How protected are the passwords?', [('Strongly encrypted', False), ('Hashed but unsalted', False), ('Not at all: anyone can decode base64', True), ('Protected unless the attacker has a quantum computer', False)],
             'Encoding has no key. It is a representation, not a protection.'),
@@ -450,12 +456,9 @@ blocks = [
             'The Mersenne Twister is not a CSPRNG: its output is a reversible function of its state. Use `secrets` or `os.urandom` for anything that must be unpredictable.'),
           Q('Why do long-lived secrets favour AES-256 over AES-128?', [('AES-128 is already broken', False), ('Grover\'s algorithm halves the strength of symmetric keys against a quantum computer, leaving AES-256 with a wide margin', True), ('AES-256 is much faster', False), ('AES-128 cannot be used with TLS', False)],
             'AES-128 is secure today. Grover would reduce it to about 64 bits against a large quantum computer; AES-256 keeps about 128. Shor\'s algorithm, by contrast, breaks RSA and elliptic curves entirely.')),
-]
-
-blocks += [
-    H2('Glossary and next steps'),
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say which security goal a tool serves and tell encoding, hashing, MACs, encryption, signatures and key derivation apart; use plaintext, ciphertext and clear text precisely; compare key length, key space and security strength across symmetric, RSA and elliptic-curve keys; measure entropy and tell a TRNG, a PRNG and a CSPRNG apart; and weigh the overhead of cryptography and the level (disk, file, field, transit) at which to apply it."),
-    P("Next: [Classical Ciphers](#crypto-classical) puts these ideas to work on the oldest ciphers: you break Caesar, substitution and Vigenère ciphers by counting letters, then meet XOR, the operation under every modern cipher. The tools that follow are [Hashing and MACs](#crypto-hashing), then modern [Symmetric Encryption](#crypto-symmetric)."),
+    P("Next: [Classical Ciphers](#crypto-classical) puts these ideas to work on the oldest ciphers: you break Caesar, substitution and Vigenère ciphers by counting letters, then meet XOR, the operation under every modern cipher."),
 ]
 
 terms = [
@@ -463,11 +466,11 @@ terms = [
     ('ciphertext', 'the output of encryption: bytes that look random and are unreadable without the key'),
     ('clear text', 'data stored or sent with no protection at all, so anyone who can see it can read it (also "cleartext")'),
     ('cipher', 'an algorithm for encryption and decryption, controlled by a key'),
-    ('key', 'the secret value that controls a cipher; its length in bits sets the size of the key space'),
+    ('key (cryptography)', 'the secret value that controls a cipher; its length in bits sets the size of the key space'),
     ('key space', 'the number of possible keys: 2 to the power of the key length'),
     ('security strength', 'the number of bits of work the best known attack needs; equal to the key length only if there is no shortcut'),
     ('Kerckhoffs\'s principle', 'a system must stay secure even if everything about it except the key is public'),
-    ('entropy', 'a measure of unpredictability; in security, log2 of the number of equally likely possibilities from the attacker\'s point of view'),
+    ('entropy (security)', "a measure of unpredictability; in security, log2 of the number of equally likely possibilities from the attacker's point of view. High-entropy strings in code are likely to be keys or tokens"),
     ('CSPRNG', 'cryptographically secure pseudo-random number generator: seeded from real entropy, with outputs that cannot be predicted from earlier ones'),
     ('brute force', 'trying every possible key (or password) until one works'),
     ('birthday bound', 'about 2 to the power n/2 items before a repeat is expected among 2 to the power n possibilities; limits block and digest sizes'),
@@ -478,10 +481,18 @@ terms = [
 
 CHAPTER = chapter('crypto', 'Cryptography Foundations',
                   'What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable "random" numbers break everything, and what cryptography costs',
-                  'cloud', 110,
+                  'ai-security', 100,
                   ['Say which security goal a tool serves, and tell encoding, hashing, MACs, encryption, signatures and key derivation apart',
                    'Use plaintext, ciphertext and clear text correctly, and classify what you see in a capture or a log',
                    'Explain key length, key space, block size, digest size and security strength, and compare symmetric, RSA and elliptic-curve keys',
                    'Measure entropy, tell a TRNG from a PRNG and a CSPRNG, and show how a predictable generator is broken',
                    'Weigh the computational overhead, size and latency of cryptography, and choose the level (disk, file, field, transit) at which to apply it'],
-                  blocks, terms, part='sec', file='41.01-foundations.gm')
+                  blocks, terms, level='core', part='sec', file='41.01-foundations.gm',
+                  needs=['codes', 'computers', 'py-modules'],
+                  summary=[
+                      'Name the security goal first. Confidentiality, integrity, authentication, non-repudiation and availability each need a different tool, and encoding is not one of them.',
+                      'Plaintext is the readable input to a cipher, ciphertext is the unreadable output, and clear text is data with no protection at all.',
+                      'Key length is an upper bound. Security strength is the work of the best known attack, so a 2048-bit RSA modulus is about as strong as a 112-bit symmetric key.',
+                      'Entropy is a property of how a secret was generated. A CSPRNG seeded from real entropy is the only generator fit for keys, nonces and tokens.',
+                      'Cryptography costs time, bytes and battery. Apply it at the level that matches the attacker: disk, file, field or transit.',
+                  ])
