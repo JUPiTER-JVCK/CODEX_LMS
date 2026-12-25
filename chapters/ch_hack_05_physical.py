@@ -36,7 +36,7 @@ blocks = [
     H2('USB: a port that trusts whatever it is told', 'usb'),
     P('''USB was designed so that plugging something in should "just work", and the cost of that convenience is the trust it extends. A USB **mass-storage** device gets read access the moment it is mounted, which is enough for the oldest physical attack there is: plug in a drive, copy files off (or
     malware on), unplug, leave. A more targeted device exploits a different assumption: the **Human Interface Device (HID)** class, used by keyboards and mice, is trusted implicitly, because the operating system has no way to ask "are you really a keyboard, or a program pretending to be one?" A device that
-    enumerates as a keyboard can simply **type**, at machine speed, once it is plugged into an unlocked session and, on a Mac laptop with Apple silicon, once the accessory is allowed to connect. It can then open a terminal and run whatever its author wrote into it. [Firmware, Drivers and the Kernel](#rfdev-stack) already showed that a USB device announces itself with a descriptor and that any device can claim any identity. This is the idea behind "BadUSB" and commercial red-team tools built on it; this course does not give you a payload to
+    enumerates as a keyboard can simply **type**, at machine speed, once it is plugged into an unlocked session and, on a Mac laptop with Apple silicon, once the accessory is allowed to connect. It can then open a terminal and run whatever its author wrote into it. [Know Your Wi-Fi Adapter: Alfa AWUS036AXML](#rfdev-alfa) already showed the USB device descriptor, and that any device can claim any ID. This is the idea behind "BadUSB" and commercial red-team tools built on it; this course does not give you a payload to
     build one, because the interesting, teachable half is the trust gap itself and the defence, not the firmware.'''),
     CALLOUT('why', 'Why "is this a keyboard?" is the wrong question to be able to ask',
             'The honest answer is that the operating system has no reliable way to tell a real keyboard from a tiny computer pretending to be one; both send the identical HID protocol. That is exactly the shape of every earlier chapter\'s protocol lens, moved onto a cable: ARP believes any reply, a resolver '
@@ -234,7 +234,7 @@ CHAPTER = chapter('hack-physical', 'Physical and Local Access',
                   summary=[
                       'Physical access skips the network checklist. A machine you can touch is a different door from a port that answers over the network.',
                       'An unlocked, unattended session is the fastest door. A short lock that asks for the password again closes it.',
-                      'A USB port trusts the class a device claims. A keyboard-class device can type, and a defender looks at how long it stayed attached.',
+                      'A USB port trusts the class a device claims. A keyboard-class device can type on an unlocked session, and on a Mac laptop with Apple silicon once the accessory is allowed to connect. A defender looks at how long it stayed attached.',
                       'A firmware password and Secure Boot raise the cost of starting another system. Only full-disk encryption protects the data once someone controls the boot.',
                       'A tailgated door or a convincing pretext reaches the same result without a technical bypass. The defence is a visitor policy that is actually enforced.',
                   ])

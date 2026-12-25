@@ -212,7 +212,7 @@ for name, rtype, data in parse(ZONE):
         print(spoofable("v=spf1 mx -all", "v=DMARC1; p=reject; rua=mailto:dmarc@lab.test"))
         print(spoofable("v=spf1 mx -all", "v=DMARC1; p=none"))
         '''),
-    P('''[P05: What Does This Phishing Kit Hide?](#itp-decode) reads the message headers an attacker forges and the ones a receiver uses to catch them. The project box at the end of this chapter is the place to start that work.'''),
+    P('''[P05: What Does This Phishing Kit Hide?](#itp-decode/headers) reads the message headers an attacker forges and the ones a receiver uses to catch them.'''),
     H2('Practice', 'practice'),
     EX('hack-dns-ex-wildcard', 'Brute-force subdomains without being fooled', 'py',
        '''Write `enumerate_hosts(domain, words, resolve)` that returns a dictionary of `{name: address}` for the names that **really** exist. First ask `resolve` for a name that cannot exist (for example `zz-no-such-host.DOMAIN`). If it answers, that address is the wildcard

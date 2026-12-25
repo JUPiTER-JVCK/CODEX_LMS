@@ -131,7 +131,7 @@ for name in sorted(hosts):
         git log -p -S'AKIA' -- .                             # search history yourself: who added a string, and when
         '''),
     P('''Scanners use two ideas, and you can build both. A **pattern** matches a known format: AWS access key IDs start `AKIA` and have 20 characters, GitHub personal tokens start `ghp_`, private keys start with a `-----BEGIN ... PRIVATE KEY-----` line.
-    An **entropy** check catches secrets with no fixed format: a random token uses many different characters, English words and placeholders such as `changeme` do not. [Codes and Compression](#codes/entropy) is the home of entropy as a measure; here it is used to spot a secret.'''),
+    An **entropy** check catches secrets with no fixed format: a random token uses many different characters, English words and placeholders such as `changeme` do not. [Codes: Shorter, Safer, Repairable](#codes/entropy) is the home of entropy as a measure; here it is used to spot a secret.'''),
     RUN('''
         import math
         from collections import Counter
