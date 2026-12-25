@@ -1,6 +1,6 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 3 of 10: firmware, bus, driver, kernel and user space. Lab: rfstack (src/ws-9-rf-b.js).
+# Wireless and Radio part: firmware, bus, driver, kernel and user space. Lab: rfstack (src/ws-9-rf-b.js).
 # The load sequence, structures and pipe names follow the Linux source (drivers/net/wireless/mediatek/mt76, net/wireless/reg.c) and pc-nrfutil.
 
 blocks = [

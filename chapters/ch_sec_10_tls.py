@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, section "Network Security", chapter 2 of 3. TLS in depth. The TLS 1.3 handshake widget, the CertificateVerify question
+# Cryptography part, section "Protocols". TLS in depth. The TLS 1.3 handshake widget, the CertificateVerify question
 # and the SNI definition moved here from the old single crypto chapter; the lab server it uses is the one built in the PKI chapter.
 
 blocks = [

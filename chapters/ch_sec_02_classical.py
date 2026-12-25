@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, section "Cryptography", chapter 2 of 3. Classical ciphers: substitution, transposition and the XOR cipher.
+# Cryptography part, section "Foundations". Classical ciphers: substitution, transposition and the XOR cipher.
 # The Caesar text, the cipher lab's Caesar tab and the "crack a Caesar cipher" exercise (same id) moved here from the old single crypto chapter.
 
 TEXT = '''The security of a cipher must not depend on keeping the method secret. It must depend only on the key, and the key must be long and random enough that an enemy cannot guess it. Frequency analysis broke every simple substitution cipher centuries ago, because a letter that is common in the language stays common after it is replaced by another letter. The Vigenere cipher tried to hide those counts by using several shifts in turn, but a patient analyst finds the length of the key and then solves each column on its own.'''

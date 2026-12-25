@@ -1,7 +1,7 @@
 from lib import *
 import corkami
 
-# Security part, Cryptography, after Hashing and MACs. What "MD5 and SHA-1 are broken" means in practice: how collisions are
+# Cryptography part, section "Algorithms", after Hashing and MACs. What "MD5 and SHA-1 are broken" means in practice: how collisions are
 # built, the two kinds of attack, how a collision becomes two files that show different things, and how to detect and avoid them.
 # Built on corkami/collisions by Ange Albertini and Marc Stevens; the pairs are theirs (data/corkami/coll, see NOTICE.md).
 

@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, section "Trust and PKI", chapter 2 of 2. Digital certificates and public-key infrastructure.
+# Cryptography part, section "Protocols". Digital certificates and public-key infrastructure.
 # The "your own certificate authority" lab, the `openssl req` command card, "Secrets in daily work", the "pick the right tool" exercise
 # and the vault project (same ids) moved here from the old single crypto chapter.
 

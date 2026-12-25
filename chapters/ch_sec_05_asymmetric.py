@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, section "Encryption", chapter 2 of 2. Asymmetric cryptography: RSA, Diffie-Hellman, elliptic curves, hybrid encryption.
+# Cryptography part, section "Algorithms". Asymmetric cryptography: RSA, Diffie-Hellman, elliptic curves, hybrid encryption.
 # The Diffie-Hellman explanation, its lab and its code moved here from the old single crypto chapter.
 
 blocks = [

@@ -153,6 +153,15 @@ final class CodexCoreTests: XCTestCase {
         XCTAssertEqual(fields["vals"], .object(["host": .string("my.example")]))
     }
 
+    func testMergedExerciseKeepsTheOldTick() {
+        let json = #"{"done":{"rfdev-layers-ex-ad":1}}"#
+        let s = BookState.decode(Data(json.utf8))
+        XCTAssertTrue(s.isDone("ble-ex-ad"))
+        XCTAssertTrue(s.isDone("rfdev-layers-ex-ad"))
+        let already = BookState.decode(Data(#"{"done":{"rfdev-layers-ex-ad":1,"ble-ex-ad":false}}"#.utf8))
+        XCTAssertTrue(already.isDone("ble-ex-ad"))
+    }
+
     func testBadStateGivesFreshState() {
         XCTAssertEqual(BookState.decode(Data("not json".utf8)), BookState())
         XCTAssertEqual(BookState.decode(Data("{}".utf8)), BookState())

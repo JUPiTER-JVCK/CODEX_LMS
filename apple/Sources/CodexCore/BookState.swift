@@ -82,6 +82,17 @@ public struct BookState: Codable, Hashable, Sendable {
         for key in c.allKeys where !CodingKey.knownFields.contains(key.stringValue) {
             extraFields[key.stringValue] = try c.decode(JSONValue.self, forKey: key)
         }
+        // rfdev-layers-ex-ad was merged into ble-ex-ad. A save that ticked only the old id keeps that exercise done.
+        if kept(done["rfdev-layers-ex-ad"]) && !kept(done["ble-ex-ad"]), let old = done["rfdev-layers-ex-ad"] {
+            done["ble-ex-ad"] = old
+        }
+    }
+
+    private func kept(_ value: JSONValue?) -> Bool {
+        switch value {
+        case .none, .some(.null), .some(.bool(false)): return false
+        default: return true
+        }
     }
 
     public func encode(to encoder: Encoder) throws {

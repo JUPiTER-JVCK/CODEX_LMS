@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, section "Blockchain". A blockchain is applied cryptography: hash chains, Merkle trees, proof of work, key pairs and signatures.
+# Cryptography part, section "Further topics". A blockchain is applied cryptography: hash chains, Merkle trees, proof of work, key pairs and signatures.
 # Every labs and exercise here builds on the hashing, asymmetric and signatures chapters; the secp256k1 code is the same curve code as in those chapters.
 
 blocks = [

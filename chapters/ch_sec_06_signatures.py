@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, section "Trust and PKI", chapter 1 of 2. Digital signatures.
+# Cryptography part, section "Algorithms". Digital signatures.
 # The Ed25519 demo, the SSH signing transcript and the `ssh-keygen -Y` command card moved here from the old single crypto chapter.
 
 blocks = [

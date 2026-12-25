@@ -1,6 +1,6 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 8 of 10. Fixture: nrf_boards.json. Captures: ble-pairing and zigbee-join (labs/wireless).
+# Wireless and Radio part. Fixture: nrf_boards.json. Captures: ble-pairing and zigbee-join (labs/wireless).
 # test/wireless.py runs every `$ command` transcript in this file with a real tshark.
 BO = data('nrf_boards.json')['boards']
 

@@ -1,6 +1,6 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 5 of 10. Labs: rfiq, rffold (src/ws-9-rf.js). tools/rf_fixtures.py --iq writes a full-size tone.
+# Wireless and Radio part. Labs: rfiq, rffold (src/ws-9-rf.js). tools/rf_fixtures.py --iq writes a full-size tone.
 blocks = [
     P('''[Radio from the Ground Up](#rf-physics) estimated whether a signal should arrive, and what is left of it. The wave itself was still hidden. A Wi-Fi adapter, later in this part, gives you finished frames. If something is wrong with the signal itself, it gives you nothing. A **software-defined radio** (SDR) hands over the raw measurements and leaves the rest to software, so the same small receiver can show an FM station, a weather sensor or an aircraft.
     This chapter explains those measurements with the **RTL-SDR Blog V3**, a receiver only: it has no transmit chain [DS]. You will follow a wave through tuner, sampler, filter and USB, turn bytes into a signal, find a tone in it, set the gain sensibly, and see how a signal can turn up at a frequency where nobody is transmitting. [Radio from the Ground Up](#rf-physics) has the background on decibels, noise and overload.'''),

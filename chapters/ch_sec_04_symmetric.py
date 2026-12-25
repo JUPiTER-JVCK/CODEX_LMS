@@ -1,7 +1,7 @@
 from lib import *
 import corkami
 
-# Security part, section "Encryption", chapter 1 of 2. Symmetric encryption: block and stream ciphers, AES, modes of operation, AEAD.
+# Cryptography part, section "Algorithms". Symmetric encryption: block and stream ciphers, AES, modes of operation, AEAD.
 # The AES-GCM section (nonce-reuse demo, the `age` tip) and the encryption checkpoint (same id) moved here from the old single crypto chapter.
 
 blocks = [

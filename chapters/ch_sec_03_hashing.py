@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, section "Cryptography", chapter 3 of 3. Hashes, MACs and password storage.
+# Cryptography part, section "Algorithms". Hashes, MACs and password storage.
 # The hash, password and HMAC sections, and the SHA-256 exercise (same id), moved here from the old single crypto chapter.
 
 blocks = [
