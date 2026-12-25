@@ -11,11 +11,23 @@
   "Configure a server with npm scripts and .env, answer CORS preflights, debug with --inspect and test with node --test",
   "Send server-sent events and clean up when a visitor leaves"
  ],
+ "needs": [
+  "node",
+  "http",
+  "js-async"
+ ],
+ "summary": [
+  "`node:http` calls your handler with a request and a response. Every path must end the response, and `Content-Length` counts bytes.",
+  "Express is a chain of middleware. Each function ends the response or calls `next()`. An error handler has four parameters.",
+  "CORS headers tell a browser which page origin may read the answer. They are not authentication: `curl` can still call the API.",
+  "Keep secrets in `.env`, debug with the inspector on localhost, and test a server with `node --test` and `fetch`.",
+  "Server-sent events keep a response open. Clean up timers when the visitor leaves, and slow a producer when the reader falls behind."
+ ],
  "file": "37a-node-servers.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "[Node.js](#node) used Node as a scripting tool. Here it answers requests. You build a JSON API twice, first on the bare `node:http` module and then with Express, and add `.env` files, CORS, the inspector and the built-in test runner. The chapter ends with TypeScript, SQLite and server-sent events. Every server below was started for real, and every transcript is what `curl` printed."
+   "text": "[Node.js Fundamentals](#node) used Node as a scripting tool: a program that reads its input and ends. Here the same runtime keeps running and answers requests. You build a JSON API twice, first on the bare `node:http` module and then with Express, and add `.env` files, CORS, the inspector and the built-in test runner. The chapter ends with TypeScript, SQLite and server-sent events. Every server below was started for real, and every transcript is what `curl` printed."
   },
   {
    "t": "callout",
@@ -199,6 +211,10 @@
     }
    ],
    "line": 1244
+  },
+  {
+   "t": "p",
+   "text": "`http.createServer()` calls your handler with a request and a response for every request. `response.writeHead()` sends the status and headers. `server.listen()` binds a port and starts accepting connections. The cards stand in the [Command reference](#node-servers/ref-http-server)."
   },
   {
    "t": "h",
@@ -483,6 +499,10 @@
    "line": 1812
   },
   {
+   "t": "p",
+   "text": "`express()` creates an application with a middleware stack. `app.use()` adds middleware. `app.get()` registers a route for one method and path: `:name` captures one segment into `req.params.name` as a string, and `req.query` holds the query. `express.json()` parses JSON bodies into `req.body`. `express.static()` serves files from a folder. `express.Router()` groups routes under a prefix. Express 5 writes a wildcard as `/*splat`, not `*`. An Express error handler has four parameters and sends one consistent response. The cards stand in the [Command reference](#node-servers/ref-express)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Configuration: environment variables and .env",
@@ -491,7 +511,7 @@
   },
   {
    "t": "p",
-   "text": "Configuration that differs between machines (port, bind address, data folder, API tokens) belongs in environment variables, read through `process.env`. Typing them before every command gets old, so projects keep them in a `.env` file, and Node reads it natively: `--env-file` since Node 20.6 and `process.loadEnvFile()` since 20.12, so the old `dotenv` package is no longer needed.",
+   "text": "Configuration that differs between machines (port, bind address, data folder, API tokens: secrets a client sends to prove it may call the API) belongs in environment variables, read through `process.env`. Typing them before every command gets old, so projects keep them in a `.env` file, and Node reads it natively: `--env-file` since Node 20.6 and `process.loadEnvFile()` since 20.12, so the old `dotenv` package is no longer needed.",
    "line": 1927
   },
   {
@@ -505,7 +525,7 @@
   },
   {
    "t": "p",
-   "text": "Variables already set in the real environment win over the file, so `PORT=9000 node --env-file=.env ...` uses 9000. `--env-file-if-exists=.env` (Node 22.9+) tolerates a missing file; in code, wrap `process.loadEnvFile()` in `try` and ignore `ENOENT`, as the capstone's `server.js` does.",
+   "text": "Variables already set in the real environment win over the file, so `PORT=9000 node --env-file=.env ...` uses 9000. `--env-file-if-exists=.env` (Node 22.9+) tolerates a missing file; in code, wrap `process.loadEnvFile()` in `try` and ignore `ENOENT`, as `server.js` in the [Capstone: a LAN Dashboard](#web-capstone) will.",
    "line": 1942
   },
   {
@@ -601,7 +621,7 @@
   },
   {
    "t": "p",
-   "text": "CORS is **not authentication**: anyone with `curl` can still call your API. `Access-Control-Allow-Origin: *` suits public read-only data; for an API that changes things, list the origins you serve. A page and API from the same server, as in the capstone, need no CORS headers at all.",
+   "text": "CORS is **not authentication**: anyone with `curl` can still call your API. `Access-Control-Allow-Origin: *` suits public read-only data; for an API that changes things, list the origins you serve. A page and API from the same server, as in the [Capstone: a LAN Dashboard](#web-capstone), need no CORS headers at all.",
    "line": 2002
   },
   {
@@ -821,8 +841,12 @@
   },
   {
    "t": "p",
-   "text": "The report names the test, file, line, actual (404) and expected (200) values. When output is piped, Node 22 prints TAP (`ok 1 - ...`) instead (Node 23 and later keep this spec format); `--test-reporter=spec` forces the readable form.",
+   "text": "The report names the test, file, line, actual (404) and expected (200) values. When output is piped, Node 22 prints TAP (Test Anything Protocol: one `ok` or `not ok` line per test) (`ok 1 - ...`) instead (Node 23 and later keep this spec format); `--test-reporter=spec` forces the readable form.",
    "line": 2210
+  },
+  {
+   "t": "p",
+   "text": "`node --test` runs the built-in test runner. `node:assert` throws when a check fails. `fetch()` in Node is the same WHATWG API as in the browser, without CORS or a cookie jar. The cards stand in the [Command reference](#node-servers/ref-testing)."
   },
   {
    "t": "h",
@@ -833,7 +857,7 @@
   },
   {
    "t": "p",
-   "text": "Three things that used to need a package are part of Node today. The first is TypeScript. Since version 22.18, `node counts.mts` simply runs: Node deletes the type annotations and starts what is left. It does not check them, which remains the job of `tsc --noEmit`. For the few parts of TypeScript that cannot just be deleted, such as `enum`, use the package `tsx`. [TypeScript](#typescript) explains the difference.",
+   "text": "Three things that used to need a package are part of Node today. The first is TypeScript. Since version 22.18, `node counts.mts` simply runs: Node deletes the type annotations (a `: string` after a name, which writes down the type of a value) and starts what is left. It does not check them, which remains the job of `tsc --noEmit`. For the few parts of TypeScript that cannot just be deleted, such as `enum`, use the package `tsx`. [TypeScript](#typescript) explains the difference.",
    "line": 2
   },
   {
@@ -1116,7 +1140,7 @@
    "why": [
     {
      "t": "p",
-     "text": "The verify commands print `{\"id\":4,\"name\":\"printer\",\"ip\":\"192.168.1.70\",\"type\":\"unknown\"} 201` and `{\"error\":\"device 9 not found\"} 404`. 400 means the body cannot be parsed; 422 means it parsed but breaks the rules, the convention the capstone and the practice server share.",
+     "text": "The verify commands print `{\"id\":4,\"name\":\"printer\",\"ip\":\"192.168.1.70\",\"type\":\"unknown\"} 201` and `{\"error\":\"device 9 not found\"} 404`. 400 means the body cannot be parsed; 422 means it parsed but breaks the rules, the convention the [Capstone: a LAN Dashboard](#web-capstone) and the practice server share.",
      "line": 1
     }
    ],
@@ -1211,7 +1235,7 @@
    "why": [
     {
      "t": "p",
-     "text": "Six tests in two suites pass in about 300 ms. Exporting the app instead of starting it lets the test own the server's lifetime and port, so it never collides with a server you left running on 3000. The capstone does the same with a factory function.",
+     "text": "Six tests in two suites pass in about 300 ms. Exporting the app instead of starting it lets the test own the server's lifetime and port, so it never collides with a server you left running on 3000. The [Capstone: a LAN Dashboard](#web-capstone) will do the same with a factory function.",
      "line": 1
     }
    ],
@@ -1458,7 +1482,7 @@
    "how": [
     {
      "t": "p",
-     "text": "The returned `app` is itself a function `(req, res)` you could pass to `http.createServer(app)`, which is what `app.listen` does internally (and what the capstone does, so tests can control the server). `req` and `res` are the Node objects with extra methods: `req.params`, `req.query`, `req.body`, `req.get()`, `req.is()`, `res.status()`, `res.json()`, `res.send()`, `res.set()`, `res.type()`, `res.location()`, `res.sendStatus()`.",
+     "text": "The returned `app` is itself a function `(req, res)` you could pass to `http.createServer(app)`, which is what `app.listen` does internally (and what the [Capstone: a LAN Dashboard](#web-capstone) will do, so tests can control the server). `req` and `res` are the Node objects with extra methods: `req.params`, `req.query`, `req.body`, `req.get()`, `req.is()`, `res.status()`, `res.json()`, `res.send()`, `res.set()`, `res.type()`, `res.location()`, `res.sendStatus()`.",
      "line": 1
     }
    ],
@@ -1551,7 +1575,7 @@
    "how": [
     {
      "t": "p",
-     "text": "The path is matched against `req.path`; `:name` captures one segment into `req.params.name` as a string, so convert numbers yourself. Several handlers can be chained (validation, then the action). `express.Router()` groups routes under a prefix, as the capstone does with `app.use('/api', api)`. Express 5 changed wildcard syntax: `*` alone is gone, write `/*splat`.",
+     "text": "The path is matched against `req.path`; `:name` captures one segment into `req.params.name` as a string, so convert numbers yourself. Several handlers can be chained (validation, then the action). `express.Router()` groups routes under a prefix, as the [Capstone: a LAN Dashboard](#web-capstone) will with `app.use('/api', api)`. Express 5 changed wildcard syntax: `*` alone is gone, write `/*splat`.",
      "line": 1
     }
    ],

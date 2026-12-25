@@ -1,6 +1,6 @@
 {
  "id": "node",
- "title": "Node.js",
+ "title": "Node.js Fundamentals",
  "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files, processes and npm packages",
  "part": "web",
  "num": "",
@@ -12,11 +12,22 @@
   "Read and write files, stream a log through a Node script inside a zsh pipeline, and run other programs without shell injection",
   "Manage packages with npm, and read semver ranges and the lockfile"
  ],
+ "needs": [
+  "xml",
+  "js-deeper",
+  "scripting"
+ ],
+ "summary": [
+  "Node.js runs JavaScript outside the browser, with files, processes and the network, on one thread and an event loop.",
+  "ES modules and CommonJS are two module systems. The file extension and the nearest `package.json` decide which one loads a `.js` file.",
+  "Read and write files with the promise API, stream a log through a pipeline, and start another program with an argument array, never a shell string built from data.",
+  "npm records the ranges you accept in `package.json` and the exact tree, with integrity hashes, in `package-lock.json`."
+ ],
  "file": "37-node.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "The JavaScript you wrote in the browser chapters ran inside a page, with a DOM and a sandbox around it. Node.js takes the same language and the same engine, removes the page, and gives you the operating system instead: files, processes, sockets, environment variables, exit codes. In this chapter you will use Node as a scripting tool that sits in zsh pipelines like `awk` does, run other programs safely and manage packages with npm. Building servers is the subject of [the next chapter](#node-servers).",
+   "text": "[XML and Friends](#xml) treated documents as trees you parse, query and build. The JavaScript you wrote in the browser chapters ran inside a page, with a DOM and a sandbox around it. Node.js takes the same language and the same engine, removes the page, and gives you the operating system instead: files, processes, sockets, environment variables, exit codes. In this chapter you will use Node as a scripting tool that sits in zsh pipelines like `awk` does, run other programs safely and manage packages with npm. Building servers is the subject of [the next chapter](#node-servers).",
    "line": 14
   },
   {
@@ -430,6 +441,10 @@
    "line": 238
   },
   {
+   "t": "p",
+   "text": "`process.argv` is the argument array. `util.parseArgs()` turns those strings into options. `process.env` holds the environment as strings. `process.exitCode` is the status the process reports when it ends naturally. `process.stdout.write()` writes bytes without the newline `console.log` adds. The cards stand in the [Command reference](#node/ref-process)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Modules: ES modules and CommonJS",
@@ -569,6 +584,10 @@
    "line": 419
   },
   {
+   "t": "p",
+   "text": "`import` loads an ES module, a CommonJS module, a built-in or a package. `require()` loads a CommonJS module synchronously. `import.meta.dirname` is the folder of the current ES module. The cards stand in the [Command reference](#node/ref-modules)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Files, paths and the operating system",
@@ -661,6 +680,10 @@
    "line": 523
   },
   {
+   "t": "p",
+   "text": "`fs.readFile()` reads a whole file. `fs.writeFile()` creates or replaces one: the parent folder must exist (`mkdir` first), and data you cannot lose is written to a temporary file and then `rename`d over the original, so readers never see half of one. `fs.readdir()` lists a folder. `fs.stat()` reports size, times and type. `path.join()` joins path segments. `node:os` reports facts about the machine. The cards stand in the [Command reference](#node/ref-fs)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Events, streams and Node in a zsh pipeline",
@@ -705,7 +728,7 @@
    "how": [
     {
      "t": "p",
-     "text": "An emitter keeps a map from event name to an array of listeners. `emit` calls them synchronously, in order, with the arguments you pass, and returns whether there were any. Extend `EventEmitter` to give your own classes events, as the monitor in the [web capstone](#web-capstone) does. More than 10 listeners for one event prints a possible-leak warning, because adding a listener per request and never removing it is a classic memory leak.",
+     "text": "An emitter keeps a map from event name to an array of listeners. `emit` calls them synchronously, in order, with the arguments you pass, and returns whether there were any. Extend `EventEmitter` to give your own classes events, as the monitor in the [Capstone: a LAN Dashboard](#web-capstone) will. More than 10 listeners for one event prints a possible-leak warning, because adding a listener per request and never removing it is a classic memory leak.",
      "line": 1
     }
    ],
@@ -829,6 +852,10 @@
    "line": 810
   },
   {
+   "t": "p",
+   "text": "`readline.createInterface()` splits a stream into lines. `fs.createReadStream()` reads a file in chunks. `stream.pipeline()` connects streams, forwards errors and cleans up. The cards stand in the [Command reference](#node/ref-streams)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Running other programs: node:child_process",
@@ -875,6 +902,10 @@
     }
    ],
    "line": 926
+  },
+  {
+   "t": "p",
+   "text": "`child_process.execFile()` runs a program with an argument array and no shell. `child_process.exec()` runs a command string through `/bin/sh` and is never for untrusted data. `child_process.spawn()` starts a program and talks to it through streams. The cards stand in the [Command reference](#node/ref-child)."
   },
   {
    "t": "h",
@@ -1090,6 +1121,10 @@
    "line": 1440
   },
   {
+   "t": "p",
+   "text": "`npm init` writes a `package.json`. `npm pkg` reads or changes its fields. `npm install` installs a package and records it. `npm ci` installs exactly what the lockfile records. `npm outdated` lists newer versions. `npm audit` checks known advisories. `npx` runs a command from a package. The cards stand in the [Command reference](#node/ref-npm)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Common mistakes",
@@ -1224,7 +1259,7 @@
   {
    "t": "checkpoint",
    "id": "node-ch-node-js-checkpoint",
-   "title": "Node.js checkpoint",
+   "title": "Node.js Fundamentals checkpoint",
    "questions": [
     {
      "q": "Your `package.json` has `\"type\": \"module\"`. Which file is loaded as CommonJS?",
@@ -1756,7 +1791,7 @@
    "how": [
     {
      "t": "p",
-     "text": "Opens the file for writing (creating it, truncating it), writes everything, closes it. The parent folder must exist (`mkdir` first). A crash halfway leaves a truncated file, so data you cannot lose is written to a temporary file and then `rename`d over the original, which is atomic on the same volume: readers see the old file or the new one, never half of one. The capstone's store does exactly that.",
+     "text": "Opens the file for writing (creating it, truncating it), writes everything, closes it. The parent folder must exist (`mkdir` first). A crash halfway leaves a truncated file, so data you cannot lose is written to a temporary file and then `rename`d over the original, which is atomic on the same volume: readers see the old file or the new one, never half of one. The [Capstone: a LAN Dashboard](#web-capstone) will store its data the same way.",
      "line": 1
     }
    ],
