@@ -61,6 +61,7 @@ blocks = [
     WIDGET('itpdsstore', project=PJ),
     P('''This one remembers ''' + str(len(DS['gone'])) + ''' names that are not on the stick: ''' + GONE + '''. That is a **lead**: someone kept files with those names in this folder, and they are gone. It does not tell you when, who deleted them, or what was in them. Write it exactly that carefully. (#HEX → Structure parses `.DS_Store` too; `python3 -m pip install ds_store` gives a reader for the command line.)'''),
 
+    H2('Practice', 'practice'),
     PROJECT('itp-magic-pr', 'What is really on this USB stick?', 'core', 90, ['file signatures', 'polyglots', 'entropy', 'CRC repair', 'metadata', 'reporting'],
             H3('1. Question and scope'),
             P('''In `report.md`: the question (“What is on the stick, and is anything on it a concern?”) and the scope (“the eleven files in `p01-usb`; nothing is run; repairs on copies only”).'''),
@@ -130,7 +131,7 @@ terms = [
 
 CHAPTER = chapter('itp-magic', 'P01: What Is Really on This USB Stick?',
                   'Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone',
-                  'itp-intro', 90,
+                  'httpclient-explore', 90,
                   ['Identify a file from its signature and say when the name and the bytes disagree',
                    'Find and extract an archive appended to an image, and explain why both readers accept the file',
                    'Use entropy and a Hilbert map to tell text, structure, compressed and encrypted data apart',

@@ -97,6 +97,7 @@ blocks = [
     CALLOUT('note', 'The labs on these pages are models',
             'Each lab runs in this page, on the project’s own files, and follows the tool’s rules as they are written in its source. A model can be wrong where the program is right, so when you do a project, do it in the real tool (or with the real command) and use the lab to understand what you see.'),
 
+    H2('Practice', 'practice'),
     CHECK('itp-intro-check', 'Before you start',
           Q('You are given a laptop’s disk image to examine. What is the first thing you do with it?',
             [('Open it and look for anything suspicious', False), ('Record its SHA-256 and work on a copy', True), ('Run an antivirus scan over it', False), ('Ask an AI assistant to summarise it', False)],
@@ -120,7 +121,7 @@ terms = [
 
 CHAPTER = chapter('itp-intro', 'Field Projects: How They Work',
                   'Thirteen real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report',
-                  'defend', 30,
+                  'hack-blue', 30,
                   ['Say what each of the thirteen Field Projects asks and what it needs',
                    'Follow the five-step loop and say which mistake each step prevents',
                    'Set up the lab folder, record the hashes of what you received, and keep notes as you work',

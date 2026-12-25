@@ -544,7 +544,7 @@ terms = [
 
 CHAPTER = chapter('httpclient', 'Web Studio: Requests',
                   'Send and read requests, keep them in shareable collections with safe secrets, and read the connection and the certificate: the Requests mode of iTERMiNAL’s HTTP client, and the real work it is for',
-                  'nmap', 105,
+                  'itp-intro', 105,
                   ['Say what a workbench is for compared with curl, and match Requests, Site Explorer and Network to real jobs',
                    'Explain the client’s safety rules (nothing sent by itself, no plain http off this Mac, no certificate overrides) and why each exists',
                    'Build, send, cancel and read a request, copy it as cURL safely, and use the Connection tab to find which phase is slow',
