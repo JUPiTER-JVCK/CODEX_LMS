@@ -7,7 +7,7 @@ blocks = [
     P('''Symmetric encryption has one big problem: both sides need the same secret key, and you cannot send it over the network you are trying to protect. **Asymmetric** (or *public-key*) cryptography solves it with key **pairs**: a **private key** you never share and a **public key** you give to everyone. What one key does, only the other can undo. This chapter builds the three
     big constructions from first principles, with code you can run: **RSA**, **Diffie-Hellman key exchange**, and **elliptic-curve** cryptography. It then shows how they combine with symmetric encryption (**hybrid** encryption, which is what every real protocol does). The next chapter covers the other thing key pairs do, digital signatures.'''),
 
-    H2('The idea: two keys, one trapdoor', 'idea'),
+    H2('Public and private keys: two keys, one trapdoor', 'idea'),
     P('''Public-key cryptography rests on **one-way functions with a trapdoor**: operations that are easy in one direction and infeasible to reverse, unless you know a secret. Multiplying two large primes is easy; factoring the product is not (RSA). Raising a number to a power modulo a prime is easy; recovering the exponent is not (Diffie-Hellman). Adding a point to itself *k* times on an elliptic curve is easy; recovering *k* is not (ECC).
     The secret that makes the hard direction easy is the private key. Three operations come out of that:'''),
     TABLE(['Operation', 'Who uses which key', 'What it gives you', 'Example'], [
@@ -121,81 +121,6 @@ blocks = [
     print("receiver decrypts the tampered ciphertext to:", pow(forged, d, n), "(twice", m, ")")
     '''),
     P('''Real systems **pad** the message with randomness and structure before the exponentiation, so equal messages encrypt differently and a tampered ciphertext no longer decrypts to something valid. The standard schemes are **OAEP** (for encryption) and **PSS** (for signatures), both of which hash and mask the message with a random seed. PKCS#1 v1.5 encryption padding is random, but its format is rigid, so a server that reveals whether padding was valid can be used as a *padding oracle* (Bleichenbacher, 1998, and again as ROBOT in 2017). OAEP also limits the message: a 2048-bit key with SHA-256 can encrypt at most `256 − 2·32 − 2 = 190` bytes. That is the reason RSA never encrypts bulk data: it encrypts a short symmetric key, the hybrid pattern below.'''),
-    CALLOUT('danger', 'Randomness is part of the key', '''RSA fails badly when the primes are not random. If two devices ever generate keys with a common prime, anyone can compute `gcd(n₁, n₂)`, which is a prime factor of both, and both keys are broken without a single factoring operation. Researchers found exactly this on the internet in 2012, in routers and embedded devices that generated keys at first boot before they had collected entropy. You can do it yourself in the exercise below.'''),
-    EX('crypto-ex-toy-rsa', 'Build RSA', 'py',
-       '''Write `make_keys(p, q, e)` that returns `(n, d)`, and `rsa(m, key, n)` that computes `m` raised to `key` modulo `n` (the same operation encrypts, with `e`, and decrypts, with `d`). Check it with `p=61, q=53, e=17`, then with larger primes. Print the ciphertext of 65 and the decrypted result.''',
-       '''
-       def make_keys(p, q, e):
-           n = p * q
-           phi = (p - 1) * (q - 1)
-           d = pow(e, -1, phi)
-           return n, d
-
-       def rsa(m, key, n):
-           return pow(m, key, n)
-
-       n, d = make_keys(61, 53, 17)
-       c = rsa(65, 17, n)
-       print(c, rsa(c, d, n))
-       ''',
-       hints=['`pow(e, -1, phi)` is the modular inverse in Python 3.8 and later.', 'Encryption and decryption are the same function: `pow(m, exponent, n)`.'],
-       why='''That is the whole of textbook RSA. Everything a real library adds is *around* these three lines: choosing the primes safely, the padding, and constant-time arithmetic. When you read about an RSA flaw, ask which of those three it was in.''',
-       starter='''
-       def make_keys(p, q, e):
-           return 0, 0
-
-       def rsa(m, key, n):
-           return 0
-       ''',
-       check='''
-       n, d = make_keys(61, 53, 17)
-       assert (n, d) == (3233, 2753), "For p=61, q=53, e=17 the key is n=3233, d=2753. Got " + repr((n, d))
-       assert rsa(65, 17, n) == 2790, "65 encrypts to 2790"
-       assert rsa(2790, d, n) == 65, "and decrypts back"
-       n2, d2 = make_keys(1009, 1013, 65537)
-       assert rsa(rsa(123456, 65537, n2), d2, n2) == 123456, "Must work for other primes and for e=65537"
-       assert "2790" in out and "65" in out, "Print the ciphertext and the decrypted message"
-       '''),
-    EX('crypto-ex-shared-prime', 'Break two keys with one GCD', 'py',
-       '''Two servers generated RSA keys from a weak random-number generator, and their moduli `N1` and `N2` share a prime. You intercepted `C`, encrypted to the first server with `e = 65537`. Write `break_rsa(n1, n2, e, c)` that uses `math.gcd` to factor `n1`, computes the private exponent and returns the plaintext bytes. Print them.''',
-       '''
-       import math
-
-       N1 = 32764645244718654287636545541
-       N2 = 31436305194763553379558337859
-       E = 65537
-       C = 11531582862813410050354107462
-
-       def break_rsa(n1, n2, e, c):
-           p = math.gcd(n1, n2)                      # the shared prime
-           q = n1 // p
-           d = pow(e, -1, (p - 1) * (q - 1))
-           m = pow(c, d, n1)
-           return m.to_bytes((m.bit_length() + 7) // 8, "big")
-
-       print(break_rsa(N1, N2, E, C))
-       ''',
-       hints=['`math.gcd(n1, n2)` returns the prime the two moduli share; divide `n1` by it for the other prime.', 'Then do ordinary RSA key recovery: `φ = (p−1)(q−1)`, `d = pow(e, -1, φ)`, `m = pow(c, d, n1)`; convert with `m.to_bytes(length, "big")`.'],
-       why='''No factoring algorithm was needed: a GCD of two 95-bit numbers took microseconds. At internet scale the same idea (take the GCD of every pair of public keys you can collect) is what exposed tens of thousands of weak keys. The lesson is the one from [Cryptography Foundations](#crypto): the strength of a key is limited by how it was generated.''',
-       starter='''
-       import math
-
-       N1 = 32764645244718654287636545541
-       N2 = 31436305194763553379558337859
-       E = 65537
-       C = 11531582862813410050354107462
-
-       def break_rsa(n1, n2, e, c):
-           return b""
-       ''',
-       check='''
-       assert break_rsa(N1, N2, E, C) == b"vault: 4471", "The plaintext is 'vault: 4471'. Got " + repr(break_rsa(N1, N2, E, C))
-       assert "vault: 4471" in out, "Print the recovered plaintext"
-       import math
-       p, q, r = 1000003, 1000033, 1000037
-       m = int.from_bytes(b"hi", "big")
-       assert break_rsa(p * q, p * r, 65537, pow(m, 65537, p * q)) == b"hi", "Must work for any pair of moduli that share a prime"
-       '''),
 
     H2('Diffie-Hellman: agreeing on a secret in public', 'dh'),
     P('''Diffie-Hellman lets two parties who have never met agree on a shared secret while an eavesdropper watches every message. Each side
@@ -384,6 +309,85 @@ blocks = [
                  'For SSH use `ssh-keygen -t ed25519`, which writes keys in OpenSSH\'s own format with a passphrase prompt.'],
         see=['openssl req', 'openssl x509', 'ssh-keygen'], tags=['keys', 'rsa', 'ecc']),
 
+]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('crypto-ex-toy-rsa', 'Build RSA', 'py',
+       '''Write `make_keys(p, q, e)` that returns `(n, d)`, and `rsa(m, key, n)` that computes `m` raised to `key` modulo `n` (the same operation encrypts, with `e`, and decrypts, with `d`). Check it with `p=61, q=53, e=17`, then with larger primes. Print the ciphertext of 65 and the decrypted result.''',
+       '''
+       def make_keys(p, q, e):
+           n = p * q
+           phi = (p - 1) * (q - 1)
+           d = pow(e, -1, phi)
+           return n, d
+
+       def rsa(m, key, n):
+           return pow(m, key, n)
+
+       n, d = make_keys(61, 53, 17)
+       c = rsa(65, 17, n)
+       print(c, rsa(c, d, n))
+       ''',
+       hints=['`pow(e, -1, phi)` is the modular inverse in Python 3.8 and later.', 'Encryption and decryption are the same function: `pow(m, exponent, n)`.'],
+       why='''That is the whole of textbook RSA. Everything a real library adds is *around* these three lines: choosing the primes safely, the padding, and constant-time arithmetic. When you read about an RSA flaw, ask which of those three it was in.''',
+       starter='''
+       def make_keys(p, q, e):
+           return 0, 0
+
+       def rsa(m, key, n):
+           return 0
+       ''',
+       check='''
+       n, d = make_keys(61, 53, 17)
+       assert (n, d) == (3233, 2753), "For p=61, q=53, e=17 the key is n=3233, d=2753. Got " + repr((n, d))
+       assert rsa(65, 17, n) == 2790, "65 encrypts to 2790"
+       assert rsa(2790, d, n) == 65, "and decrypts back"
+       n2, d2 = make_keys(1009, 1013, 65537)
+       assert rsa(rsa(123456, 65537, n2), d2, n2) == 123456, "Must work for other primes and for e=65537"
+       assert "2790" in out and "65" in out, "Print the ciphertext and the decrypted message"
+       '''),
+    CALLOUT('danger', 'Randomness is part of the key', '''RSA fails badly when the primes are not random. If two devices ever generate keys with a common prime, anyone can compute `gcd(n₁, n₂)`, which is a prime factor of both, and both keys are broken without a single factoring operation. Researchers found exactly this on the internet in 2012, in routers and embedded devices that generated keys at first boot before they had collected entropy. You can do it yourself in the exercise below.'''),
+    EX('crypto-ex-shared-prime', 'Break two keys with one GCD', 'py',
+       '''Two servers generated RSA keys from a weak random-number generator, and their moduli `N1` and `N2` share a prime. You intercepted `C`, encrypted to the first server with `e = 65537`. Write `break_rsa(n1, n2, e, c)` that uses `math.gcd` to factor `n1`, computes the private exponent and returns the plaintext bytes. Print them.''',
+       '''
+       import math
+
+       N1 = 32764645244718654287636545541
+       N2 = 31436305194763553379558337859
+       E = 65537
+       C = 11531582862813410050354107462
+
+       def break_rsa(n1, n2, e, c):
+           p = math.gcd(n1, n2)                      # the shared prime
+           q = n1 // p
+           d = pow(e, -1, (p - 1) * (q - 1))
+           m = pow(c, d, n1)
+           return m.to_bytes((m.bit_length() + 7) // 8, "big")
+
+       print(break_rsa(N1, N2, E, C))
+       ''',
+       hints=['`math.gcd(n1, n2)` returns the prime the two moduli share; divide `n1` by it for the other prime.', 'Then do ordinary RSA key recovery: `φ = (p−1)(q−1)`, `d = pow(e, -1, φ)`, `m = pow(c, d, n1)`; convert with `m.to_bytes(length, "big")`.'],
+       why='''No factoring algorithm was needed: a GCD of two 95-bit numbers took microseconds. At internet scale the same idea (take the GCD of every pair of public keys you can collect) is what exposed tens of thousands of weak keys. The lesson is the one from [Cryptography Foundations](#crypto): the strength of a key is limited by how it was generated.''',
+       starter='''
+       import math
+
+       N1 = 32764645244718654287636545541
+       N2 = 31436305194763553379558337859
+       E = 65537
+       C = 11531582862813410050354107462
+
+       def break_rsa(n1, n2, e, c):
+           return b""
+       ''',
+       check='''
+       assert break_rsa(N1, N2, E, C) == b"vault: 4471", "The plaintext is 'vault: 4471'. Got " + repr(break_rsa(N1, N2, E, C))
+       assert "vault: 4471" in out, "Print the recovered plaintext"
+       import math
+       p, q, r = 1000003, 1000033, 1000037
+       m = int.from_bytes(b"hi", "big")
+       assert break_rsa(p * q, p * r, 65537, pow(m, 65537, p * q)) == b"hi", "Must work for any pair of moduli that share a prime"
+       '''),
     EX('crypto-ex-ecdh-toy', 'Scalar multiplication and ECDH', 'py',
        '''The toy curve `y² = x³ + 2x + 2 (mod 17)` has base point `G = (5, 1)` of order 19. The function `add` is given. Write `mul(k, P)` using double-and-add, and `shared_secret(my_private, their_public)`. Print the shared secret when Alice (private key 3) and Bob (private key 7) exchange public keys.''',
        '''
@@ -445,7 +449,6 @@ blocks = [
        assert shared_secret(3, B) == shared_secret(7, A) == (6, 3), "Both sides must derive (6, 3)"
        assert "(6, 3)" in out, "Print the shared secret"
        '''),
-
     CHECK('crypto-ch-asymmetric-checkpoint', 'Asymmetric cryptography checkpoint',
           Q('Why do real systems use RSA or ECDH only to set up a key and then switch to AES?', [('AES is more secure', False), ('Asymmetric operations are hundreds of times slower and RSA can only encrypt a short message', True), ('RSA cannot be used over a network', False), ('AES keys are public', False)],
             'Hybrid encryption uses each tool for what it is good at: public-key for agreeing on or wrapping a key, symmetric for the data.'),
@@ -459,9 +462,6 @@ blocks = [
             'With ephemeral (EC)DH, each session key is derived from keys that are deleted afterwards, so a stolen certificate key reveals nothing about old traffic.'),
           Q('Which statement about quantum computers is correct?', [('They halve RSA key length requirements', False), ('Shor\'s algorithm would break RSA and elliptic curves at any size, while Grover only halves symmetric strength, so AES-256 stays safe', True), ('They break all hashes', False), ('They only affect Wi-Fi', False)],
             'Public-key schemes based on factoring and discrete logs need replacing (ML-KEM, ML-DSA). Symmetric keys and hashes just need a larger size.')),
-]
-
-blocks += [
     H2("See it for real: your own key pair", "real"),
     P("Make a throwaway key pair and look at it, then at the keys you already have."),
     H3("A throwaway key"),

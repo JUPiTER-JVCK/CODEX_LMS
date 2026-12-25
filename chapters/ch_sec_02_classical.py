@@ -122,62 +122,6 @@ blocks = [
     print("recovered key:", key)
     print("plaintext    :", vigenere(cipher, key, -1)[:50], "...")
     '''.replace('@TEXT@', TEXT)),
-    EX('crypto-ex-vigenere-key-length', 'Find the key length', 'py',
-       '''Implement `ioc(s)` (the index of coincidence: the sum of `count * (count - 1)` over the letters, divided by `n * (n - 1)`) and `guess_key_length(ct, max_len=10)`. For each length `L` from 1 to `max_len`, split the text into `L` columns
-       (`ct[i::L]`), average the columns' indexes, and return the **smallest** `L` whose average is at least 90% of the best average (multiples of the true length score high too, so you want the smallest). Print the guess for `CT`.''',
-       '''
-       from collections import Counter
-
-       CT = ("VPTZITWZXACFHIRPTYGZBBWKPWIKIGGVSVRBGMEPRXVPTTIKJWSZITTMIPXDWAIKIGGVSV"
-             "RCAWCALVMMNHRUVPTRIPOCHAFVNWCNEEFZPUHFOMCVYXJBWHXRPMCLQPEICUSKICTZWZVN"
-             "GLULGVRFEECTNZMJDZDRIVXMGFWZOXALWLDAIPXLVQDUGZRPTYGVPBJYMVUIVVFVEIJZIR"
-             "NMIAIIVPPAMJEWBTSEKVIOICCVVBEXGAIHCJEWBTSECNILVZVQHYIGNIRLHSAICVXYGZAL"
-             "XKGZIOIMKOTUIIGKXWLVTBGPIUVWWPHVVPDZITQCCAWSACHPRXUMKLVRNAWPJKUQCAYIPJ"
-             "JAEGCBXLRKCVPSCJVNXUHJVPTSIEIBWVJKJMZLCRPLIOIEUWACIJGIROGFNCBUSEKBHVAE")
-
-       def ioc(s):
-           n = len(s)
-           return sum(c * (c - 1) for c in Counter(s).values()) / (n * (n - 1))
-
-       def guess_key_length(ct, max_len=10):
-           avg = {}
-           for L in range(1, max_len + 1):
-               avg[L] = sum(ioc(ct[i::L]) for i in range(L)) / L
-           best = max(avg.values())
-           return min(L for L, v in avg.items() if v >= 0.9 * best)
-
-       print(guess_key_length(CT))
-       ''',
-       hints=['A column is `ct[i::L]`. Average `ioc` over the `L` columns for each `L`.', 'Multiples of the true length score high too, so take the smallest length whose average is within 90% of the maximum.'],
-       why='''The index of coincidence turns "does this look like English" into a number, so the machine can search. The same trick recovers the key length of a repeating-key XOR later in this chapter: any repeating key leaves a repeating signature.''',
-       starter='''
-       from collections import Counter
-
-       CT = ("VPTZITWZXACFHIRPTYGZBBWKPWIKIGGVSVRBGMEPRXVPTTIKJWSZITTMIPXDWAIKIGGVSV"
-             "RCAWCALVMMNHRUVPTRIPOCHAFVNWCNEEFZPUHFOMCVYXJBWHXRPMCLQPEICUSKICTZWZVN"
-             "GLULGVRFEECTNZMJDZDRIVXMGFWZOXALWLDAIPXLVQDUGZRPTYGVPBJYMVUIVVFVEIJZIR"
-             "NMIAIIVPPAMJEWBTSEKVIOICCVVBEXGAIHCJEWBTSECNILVZVQHYIGNIRLHSAICVXYGZAL"
-             "XKGZIOIMKOTUIIGKXWLVTBGPIUVWWPHVVPDZITQCCAWSACHPRXUMKLVRNAWPJKUQCAYIPJ"
-             "JAEGCBXLRKCVPSCJVNXUHJVPTSIEIBWVJKJMZLCRPLIOIEUWACIJGIROGFNCBUSEKBHVAE")
-
-       def ioc(s):
-           return 0.0
-
-       def guess_key_length(ct, max_len=10):
-           return 1
-
-       print(guess_key_length(CT))
-       ''',
-       check='''
-       assert abs(ioc("AAAA") - 1.0) < 1e-9, "Four identical letters have index 1.0"
-       assert guess_key_length(CT) == 6, "CT was encrypted with a 6-letter key. Got " + repr(guess_key_length(CT))
-       def vig(t, k):
-           return "".join(chr((ord(c) - 65 + ord(k[i % len(k)]) - 65) % 26 + 65) for i, c in enumerate(t))
-       plain = "".join(c for c in ("The security of a cipher must not depend on keeping the method secret. It must depend only on the key, and the key must be long and random enough that an enemy cannot guess it. Frequency analysis broke every simple substitution cipher centuries ago, because a letter that is common in the language stays common after it is replaced by another letter. The Vigenere cipher tried to hide those counts by using several shifts in turn, but a patient analyst finds the length of the key and then solves each column on its own.").upper() if c.isalpha())
-       for key in ("LEMON", "KEY", "SECRET"):
-           assert guess_key_length(vig(plain, key)) == len(key), "Wrong length for key " + key
-       assert "6" in out, "Print the guess"
-       '''),
 
     H2('Transposition: rearranging instead of replacing', 'transposition'),
     P('''A transposition cipher never changes a letter; it shuffles their positions by a rule that the key controls. The **rail fence** writes the message in a zigzag across *n* rails and reads it off row by row. `WEAREDISCOVEREDFLEEATONCE` on three rails becomes
@@ -215,7 +159,7 @@ blocks = [
         ['about 0.038 (flat)', 'a long or random key, a **one-time pad**, or a modern cipher', 'no statistical shortcut; look for key reuse or a weak key instead'],
     ], 'Reading the index of coincidence'),
 
-    H2('XOR: the operation under every modern cipher', 'xor'),
+    H2('XOR, the one-time pad and stream ciphers', 'xor'),
     P('''**XOR** (exclusive or, written `^` in Python and JavaScript and ⊕ in textbooks) compares two bits and answers 1 when they *differ*. It is the one operation that you will find inside AES-GCM, ChaCha20, IPsec's ESP, TLS, hash functions and a good share of malware. Four properties explain why:'''),
     TABLE(['A', 'B', 'A ⊕ B'], [['0', '0', '0'], ['0', '1', '1'], ['1', '0', '1'], ['1', '1', '0']], 'XOR truth table'),
     UL('**It undoes itself:** `(A ⊕ K) ⊕ K = A`. The same operation encrypts and decrypts.',
@@ -293,56 +237,6 @@ blocks = [
     print("recovered key :", key.hex())
     print("matches the file:", xor(hidden, key) == program)
     '''),
-    EX('crypto-ex-xor-known-plaintext', 'Recover an XOR key from a known prefix', 'py',
-       '''A tool "encrypted" a log file by XORing it with a repeating 4-byte key. Every line of that log starts with the date `2026-`, and the file's first bytes are `2026-11-29`. Write `recover_key(ct, known, key_len)` that returns the key, and `decrypt(ct, key)`
-       that returns the plaintext. Print the decrypted log.''',
-       '''
-       CT_HEX = ("2dba31e332bb32f82db323e52db032e125ba34f56cf96bb144bc32e742b02393"
-                 "7ee36fb07baa73b46cf974ba6dee23b370f823a770e577f579f86cb83fb833e6"
-                 "31ba2de42eb92dec15b833e729a732e432b83af52fb839e42bb033ec3ff970bd"
-                 "7bd135e42dd739f559eb6ab97aee23a57ef970a270f867f579e571f56de56ca1"
-                 "3fec71ba72aa31e52ca433fb2ebb30fb268031e52dbc2ee42ea731ec3fba31ef"
-                 "2ebe39e42daa70a677ee58e32eb85eef3fcb60b67afa77b07baa73b46cf974ba"
-                 "6dee23b370f823b17afa6fba66aa65a770e723e426b22de02ea432e52fa437df")
-       CT = bytes.fromhex(CT_HEX)
-
-       def recover_key(ct, known, key_len):
-           return bytes(c ^ p for c, p in zip(ct, known))[:key_len]
-
-       def decrypt(ct, key):
-           return bytes(b ^ key[i % len(key)] for i, b in enumerate(ct))
-
-       key = recover_key(CT, b"2026-11-29", 4)
-       print(decrypt(CT, key).decode())
-       ''',
-       hints=['`key[i] = ct[i] ^ known[i]` for the first `key_len` bytes.', 'Decrypt with the key repeated: index it with `i % len(key)`.'],
-       why='''The cipher was never attacked directly; a guess about the *plaintext* was enough. Real systems leak known plaintext constantly: protocol headers, file magic numbers, the fixed first lines of an email, the zero padding at the end of a block. A cipher must be secure even when the attacker knows (or chooses) much of the plaintext, and a repeating XOR is not.''',
-       starter='''
-       CT_HEX = ("2dba31e332bb32f82db323e52db032e125ba34f56cf96bb144bc32e742b02393"
-                 "7ee36fb07baa73b46cf974ba6dee23b370f823a770e577f579f86cb83fb833e6"
-                 "31ba2de42eb92dec15b833e729a732e432b83af52fb839e42bb033ec3ff970bd"
-                 "7bd135e42dd739f559eb6ab97aee23a57ef970a270f867f579e571f56de56ca1"
-                 "3fec71ba72aa31e52ca433fb2ebb30fb268031e52dbc2ee42ea731ec3fba31ef"
-                 "2ebe39e42daa70a677ee58e32eb85eef3fcb60b67afa77b07baa73b46cf974ba"
-                 "6dee23b370f823b17afa6fba66aa65a770e723e426b22de02ea432e52fa437df")
-       CT = bytes.fromhex(CT_HEX)
-
-       def recover_key(ct, known, key_len):
-           return b""
-
-       def decrypt(ct, key):
-           return ct
-       ''',
-       check='''
-       def x(d, k):
-           return bytes(b ^ k[i % len(k)] for i, b in enumerate(d))
-       key = recover_key(x(b"2026-11-29 02:14 sshd: Failed password", b"\\x1f\\x8a\\x03\\xd5"), b"2026-11-29", 4)
-       assert key == b"\\x1f\\x8a\\x03\\xd5", "Wrong key: " + repr(key)
-       assert decrypt(x(b"hello world", b"ab"), b"ab") == b"hello world", "decrypt must repeat the key"
-       k3 = recover_key(x(b"%PDF-1.7 rest of file", b"Xz9"), b"%PDF-", 3)
-       assert k3 == b"Xz9", "recover_key must work for other key lengths"
-       assert out.startswith("2026-11-29"), "Print the decrypted log, which starts with the date"
-       '''),
 
     H3('The one-time pad and the two-time pad', 'otp'),
     P('''Take XOR to its limit and use a key that is **truly random, as long as the message, used exactly once, and kept secret**. That is the **one-time pad**, and Shannon proved in 1949 that it is perfectly secret: the ciphertext tells an attacker *nothing* about the plaintext, because every plaintext of that length is
@@ -410,6 +304,130 @@ blocks = [
     '''),
     CALLOUT('warn', 'Encryption alone does not stop tampering', '''The last line is the reason every real cipher in this book is paired with an integrity check. The tampered message decrypts without any error, to a plausible, different one. Confidentiality and integrity are different goals. **Authenticated encryption** (AES-GCM, ChaCha20-Poly1305) adds a tag that
     detects the change, and is the subject of [the symmetric-encryption chapter](#crypto-symmetric). Never use a cipher that has no authentication to protect anything an attacker could benefit from changing.'''),
+
+    H2('What the classical ciphers teach', 'summary'),
+    TABLE(['Cipher', 'Key', 'Key space', 'Broken by', 'The lesson'], [
+        ['Caesar / ROT13', 'a shift', '25', 'trying all keys', 'a small key space falls to brute force'],
+        ['Affine', 'two numbers', '312', 'trying all keys, or two known letters', 'a slightly larger key space is still tiny'],
+        ['General substitution', 'a permutation', '26! ≈ 2⁸⁸', 'frequency analysis', 'a big key space does not hide plaintext statistics'],
+        ['Vigenère', 'a word', '26ᴸ', 'key length (Kasiski, index of coincidence), then columns', 'a short repeating key is several weak ciphers'],
+        ['Rail fence / columnar', 'rails or a permutation', 'small', 'anagramming; the counts are untouched', 'rearranging alone preserves the symbol counts'],
+        ['XOR, repeating key', 'bytes', '256ᴸ', 'key length via index of coincidence; known plaintext', 'XOR is linear, and a repeating key leaks'],
+        ['One-time pad', 'random, as long as the message', 'huge', 'only by **reusing the pad**', 'perfect secrecy needs perfect key handling'],
+        ['Stream cipher (keystream XOR)', 'a short key plus a nonce', '2¹²⁸–2²⁵⁶', 'nonce reuse; no integrity', 'security depends on never repeating (key, nonce)'],
+    ], 'Classical ciphers, their weakness and what to remember'),
+    CALLOUT('why', 'Why start here?', '''Every modern attack is a descendant of one of these. Brute force and the birthday bound are limits on key and block sizes. Frequency analysis becomes statistical attacks on biased generators. Known-plaintext and chosen-plaintext attacks decide what a cipher must survive. And the two-time pad is the same bug as a reused nonce in [AES-GCM](#crypto-symmetric) or in [ECDSA](#crypto-signatures). Keep this table in mind when you reach them.'''),
+
+]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('crypto-ex-vigenere-key-length', 'Find the key length', 'py',
+       '''Implement `ioc(s)` (the index of coincidence: the sum of `count * (count - 1)` over the letters, divided by `n * (n - 1)`) and `guess_key_length(ct, max_len=10)`. For each length `L` from 1 to `max_len`, split the text into `L` columns
+       (`ct[i::L]`), average the columns' indexes, and return the **smallest** `L` whose average is at least 90% of the best average (multiples of the true length score high too, so you want the smallest). Print the guess for `CT`.''',
+       '''
+       from collections import Counter
+
+       CT = ("VPTZITWZXACFHIRPTYGZBBWKPWIKIGGVSVRBGMEPRXVPTTIKJWSZITTMIPXDWAIKIGGVSV"
+             "RCAWCALVMMNHRUVPTRIPOCHAFVNWCNEEFZPUHFOMCVYXJBWHXRPMCLQPEICUSKICTZWZVN"
+             "GLULGVRFEECTNZMJDZDRIVXMGFWZOXALWLDAIPXLVQDUGZRPTYGVPBJYMVUIVVFVEIJZIR"
+             "NMIAIIVPPAMJEWBTSEKVIOICCVVBEXGAIHCJEWBTSECNILVZVQHYIGNIRLHSAICVXYGZAL"
+             "XKGZIOIMKOTUIIGKXWLVTBGPIUVWWPHVVPDZITQCCAWSACHPRXUMKLVRNAWPJKUQCAYIPJ"
+             "JAEGCBXLRKCVPSCJVNXUHJVPTSIEIBWVJKJMZLCRPLIOIEUWACIJGIROGFNCBUSEKBHVAE")
+
+       def ioc(s):
+           n = len(s)
+           return sum(c * (c - 1) for c in Counter(s).values()) / (n * (n - 1))
+
+       def guess_key_length(ct, max_len=10):
+           avg = {}
+           for L in range(1, max_len + 1):
+               avg[L] = sum(ioc(ct[i::L]) for i in range(L)) / L
+           best = max(avg.values())
+           return min(L for L, v in avg.items() if v >= 0.9 * best)
+
+       print(guess_key_length(CT))
+       ''',
+       hints=['A column is `ct[i::L]`. Average `ioc` over the `L` columns for each `L`.', 'Multiples of the true length score high too, so take the smallest length whose average is within 90% of the maximum.'],
+       why='''The index of coincidence turns "does this look like English" into a number, so the machine can search. The same trick recovers the key length of a repeating-key XOR later in this chapter: any repeating key leaves a repeating signature.''',
+       starter='''
+       from collections import Counter
+
+       CT = ("VPTZITWZXACFHIRPTYGZBBWKPWIKIGGVSVRBGMEPRXVPTTIKJWSZITTMIPXDWAIKIGGVSV"
+             "RCAWCALVMMNHRUVPTRIPOCHAFVNWCNEEFZPUHFOMCVYXJBWHXRPMCLQPEICUSKICTZWZVN"
+             "GLULGVRFEECTNZMJDZDRIVXMGFWZOXALWLDAIPXLVQDUGZRPTYGVPBJYMVUIVVFVEIJZIR"
+             "NMIAIIVPPAMJEWBTSEKVIOICCVVBEXGAIHCJEWBTSECNILVZVQHYIGNIRLHSAICVXYGZAL"
+             "XKGZIOIMKOTUIIGKXWLVTBGPIUVWWPHVVPDZITQCCAWSACHPRXUMKLVRNAWPJKUQCAYIPJ"
+             "JAEGCBXLRKCVPSCJVNXUHJVPTSIEIBWVJKJMZLCRPLIOIEUWACIJGIROGFNCBUSEKBHVAE")
+
+       def ioc(s):
+           return 0.0
+
+       def guess_key_length(ct, max_len=10):
+           return 1
+
+       print(guess_key_length(CT))
+       ''',
+       check='''
+       assert abs(ioc("AAAA") - 1.0) < 1e-9, "Four identical letters have index 1.0"
+       assert guess_key_length(CT) == 6, "CT was encrypted with a 6-letter key. Got " + repr(guess_key_length(CT))
+       def vig(t, k):
+           return "".join(chr((ord(c) - 65 + ord(k[i % len(k)]) - 65) % 26 + 65) for i, c in enumerate(t))
+       plain = "".join(c for c in ("The security of a cipher must not depend on keeping the method secret. It must depend only on the key, and the key must be long and random enough that an enemy cannot guess it. Frequency analysis broke every simple substitution cipher centuries ago, because a letter that is common in the language stays common after it is replaced by another letter. The Vigenere cipher tried to hide those counts by using several shifts in turn, but a patient analyst finds the length of the key and then solves each column on its own.").upper() if c.isalpha())
+       for key in ("LEMON", "KEY", "SECRET"):
+           assert guess_key_length(vig(plain, key)) == len(key), "Wrong length for key " + key
+       assert "6" in out, "Print the guess"
+       '''),
+    EX('crypto-ex-xor-known-plaintext', 'Recover an XOR key from a known prefix', 'py',
+       '''A tool "encrypted" a log file by XORing it with a repeating 4-byte key. Every line of that log starts with the date `2026-`, and the file's first bytes are `2026-11-29`. Write `recover_key(ct, known, key_len)` that returns the key, and `decrypt(ct, key)`
+       that returns the plaintext. Print the decrypted log.''',
+       '''
+       CT_HEX = ("2dba31e332bb32f82db323e52db032e125ba34f56cf96bb144bc32e742b02393"
+                 "7ee36fb07baa73b46cf974ba6dee23b370f823a770e577f579f86cb83fb833e6"
+                 "31ba2de42eb92dec15b833e729a732e432b83af52fb839e42bb033ec3ff970bd"
+                 "7bd135e42dd739f559eb6ab97aee23a57ef970a270f867f579e571f56de56ca1"
+                 "3fec71ba72aa31e52ca433fb2ebb30fb268031e52dbc2ee42ea731ec3fba31ef"
+                 "2ebe39e42daa70a677ee58e32eb85eef3fcb60b67afa77b07baa73b46cf974ba"
+                 "6dee23b370f823b17afa6fba66aa65a770e723e426b22de02ea432e52fa437df")
+       CT = bytes.fromhex(CT_HEX)
+
+       def recover_key(ct, known, key_len):
+           return bytes(c ^ p for c, p in zip(ct, known))[:key_len]
+
+       def decrypt(ct, key):
+           return bytes(b ^ key[i % len(key)] for i, b in enumerate(ct))
+
+       key = recover_key(CT, b"2026-11-29", 4)
+       print(decrypt(CT, key).decode())
+       ''',
+       hints=['`key[i] = ct[i] ^ known[i]` for the first `key_len` bytes.', 'Decrypt with the key repeated: index it with `i % len(key)`.'],
+       why='''The cipher was never attacked directly; a guess about the *plaintext* was enough. Real systems leak known plaintext constantly: protocol headers, file magic numbers, the fixed first lines of an email, the zero padding at the end of a block. A cipher must be secure even when the attacker knows (or chooses) much of the plaintext, and a repeating XOR is not.''',
+       starter='''
+       CT_HEX = ("2dba31e332bb32f82db323e52db032e125ba34f56cf96bb144bc32e742b02393"
+                 "7ee36fb07baa73b46cf974ba6dee23b370f823a770e577f579f86cb83fb833e6"
+                 "31ba2de42eb92dec15b833e729a732e432b83af52fb839e42bb033ec3ff970bd"
+                 "7bd135e42dd739f559eb6ab97aee23a57ef970a270f867f579e571f56de56ca1"
+                 "3fec71ba72aa31e52ca433fb2ebb30fb268031e52dbc2ee42ea731ec3fba31ef"
+                 "2ebe39e42daa70a677ee58e32eb85eef3fcb60b67afa77b07baa73b46cf974ba"
+                 "6dee23b370f823b17afa6fba66aa65a770e723e426b22de02ea432e52fa437df")
+       CT = bytes.fromhex(CT_HEX)
+
+       def recover_key(ct, known, key_len):
+           return b""
+
+       def decrypt(ct, key):
+           return ct
+       ''',
+       check='''
+       def x(d, k):
+           return bytes(b ^ k[i % len(k)] for i, b in enumerate(d))
+       key = recover_key(x(b"2026-11-29 02:14 sshd: Failed password", b"\\x1f\\x8a\\x03\\xd5"), b"2026-11-29", 4)
+       assert key == b"\\x1f\\x8a\\x03\\xd5", "Wrong key: " + repr(key)
+       assert decrypt(x(b"hello world", b"ab"), b"ab") == b"hello world", "decrypt must repeat the key"
+       k3 = recover_key(x(b"%PDF-1.7 rest of file", b"Xz9"), b"%PDF-", 3)
+       assert k3 == b"Xz9", "recover_key must work for other key lengths"
+       assert out.startswith("2026-11-29"), "Print the decrypted log, which starts with the date"
+       '''),
     EX('crypto-ex-flip-the-amount', 'Change the amount without the key', 'py',
        '''A stream cipher produced the ciphertext of `pay alice $100`. You do not know the key, but you know the plaintext format and that the digit `1` of the amount is at byte 11. Write `forge(ct, pos, old, new)` that returns a copy of `ct` where that byte is changed so the receiver decrypts `new` in place of `old`. Print the forged ciphertext as hex.''',
        '''
@@ -445,20 +463,6 @@ blocks = [
        assert dec(forge(CT, 4, "a", "A")) == b"pay Alice $100", "forge must work at any position, for any characters"
        assert forge(CT, 11, "1", "9") != CT and len(forge(CT, 11, "1", "9")) == len(CT), "Return a modified copy of the same length"
        '''),
-
-    H2('What the classical ciphers teach', 'summary'),
-    TABLE(['Cipher', 'Key', 'Key space', 'Broken by', 'The lesson'], [
-        ['Caesar / ROT13', 'a shift', '25', 'trying all keys', 'a small key space falls to brute force'],
-        ['Affine', 'two numbers', '312', 'trying all keys, or two known letters', 'a slightly larger key space is still tiny'],
-        ['General substitution', 'a permutation', '26! ≈ 2⁸⁸', 'frequency analysis', 'a big key space does not hide plaintext statistics'],
-        ['Vigenère', 'a word', '26ᴸ', 'key length (Kasiski, index of coincidence), then columns', 'a short repeating key is several weak ciphers'],
-        ['Rail fence / columnar', 'rails or a permutation', 'small', 'anagramming; the counts are untouched', 'rearranging alone preserves the symbol counts'],
-        ['XOR, repeating key', 'bytes', '256ᴸ', 'key length via index of coincidence; known plaintext', 'XOR is linear, and a repeating key leaks'],
-        ['One-time pad', 'random, as long as the message', 'huge', 'only by **reusing the pad**', 'perfect secrecy needs perfect key handling'],
-        ['Stream cipher (keystream XOR)', 'a short key plus a nonce', '2¹²⁸–2²⁵⁶', 'nonce reuse; no integrity', 'security depends on never repeating (key, nonce)'],
-    ], 'Classical ciphers, their weakness and what to remember'),
-    CALLOUT('why', 'Why start here?', '''Every modern attack is a descendant of one of these. Brute force and the birthday bound are limits on key and block sizes. Frequency analysis becomes statistical attacks on biased generators. Known-plaintext and chosen-plaintext attacks decide what a cipher must survive. And the two-time pad is the same bug as a reused nonce in [AES-GCM](#crypto-symmetric) or in [ECDSA](#crypto-signatures). Keep this table in mind when you reach them.'''),
-
     CHECK('crypto-ch-classical-checkpoint', 'Classical ciphers checkpoint',
           Q('A general substitution cipher has 26! (about 4 × 10²⁶) keys. Why is it still easy to break?', [('26! is smaller than it looks', False), ('Each plaintext letter always maps to the same ciphertext letter, so letter frequencies and patterns survive', True), ('Substitution ciphers use a short key', False), ('Computers can try 4 × 10²⁶ keys instantly', False)],
             'A big key space stops brute force, not statistics. The plaintext\'s letter counts show straight through a one-to-one substitution.'),
@@ -472,7 +476,6 @@ blocks = [
             'All four conditions are needed: random, as long as the message, never reused, secret. Drop any one and the proof no longer applies.'),
           Q('An attacker flips one bit of a stream-cipher ciphertext. What does the receiver see?', [('An error', False), ('The same bit flipped in the plaintext, with no error', True), ('Complete garbage', False), ('Nothing: the message is dropped', False)],
             'Stream ciphers and CTR mode are malleable. That is why they must be combined with a MAC or used as AEAD.')),
-
     PROJECT('crypto-pr-cipher-breaker', 'breaker.py: identify and break a classical cipher', 'intermediate', 45,
             ['index of coincidence', 'frequency analysis', 'XOR', 'CLI design'],
             P('''Write `breaker.py`, a command-line tool that reads a ciphertext from a file or standard input and reports what it probably is and what the plaintext probably says. Everything you need is in this chapter.'''),
@@ -486,9 +489,6 @@ blocks = [
             P('''Print the best three candidates with their scores and the method that produced them, and exit non-zero if nothing scores above a threshold you choose and can defend.'''),
             H3('4. Test it'),
             P('''Write a test file that builds ciphertexts with a Caesar shift, a Vigenère key, a one-byte XOR and a three-byte XOR, and checks that `breaker.py` recovers each. Then feed it a file encrypted with `age` or `openssl enc` and confirm it reports "looks random" instead of inventing an answer. That last check is the point: a modern cipher gives an attacker no statistical foothold.''')),
-]
-
-blocks += [
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain substitution and transposition, confusion and diffusion; break Caesar, general substitution and Vigenère ciphers with frequency analysis and the index of coincidence; use XOR correctly and break single-byte and repeating-key XOR; explain why reusing a one-time pad is fatal; and say why encryption without authentication can be tampered with."),
     P("Next: [Hashing and MACs](#crypto-hashing) answers a different question: not how to hide a message but how to prove it has not changed. It covers what a hash promises and how it fails, why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder. The malleability you saw here is the reason authenticated encryption exists, and it returns in [Symmetric Encryption](#crypto-symmetric)."),

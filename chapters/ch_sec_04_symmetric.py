@@ -213,93 +213,6 @@ blocks = [
     P('''In CBC mode the message is padded to a multiple of 16 bytes (PKCS#7: add *n* bytes each with the value *n*), and each plaintext block is XORed with the previous *ciphertext* block before encryption. Because CBC has no tag, a decryption error is the only feedback, and that is enough. If the server says "bad padding" in one way and "bad data"
     in another, an attacker can send modified ciphertexts and, from the error alone, decrypt a message one byte at a time, about 128 requests per byte, **without the key**. This is a **padding oracle** (Vaudenay, 2002), and it has broken ASP.NET (2010), TLS (Lucky13, 2013; POODLE, 2014) and many applications.'''),
     CALLOUT('warn', 'The fix is not "better error messages"', '''Hiding the error type helps a little (timing still leaks), but the real fix is to stop decrypting data before it is authenticated: use an **AEAD** mode (GCM, ChaCha20-Poly1305), or at least encrypt first and then MAC the ciphertext and verify the MAC before touching the padding.'''),
-    EX('crypto-ex-detect-ecb', 'Spot the ECB ciphertext', 'py',
-       '''Four captured messages are 64 bytes each (hex below). Three were encrypted with a good mode; one was encrypted with AES-ECB. Write `has_repeated_block(data, size=16)` that returns `True` if any 16-byte block appears twice, and `find_ecb(hex_list)` that returns the index of the first ciphertext that has one. Print that index.''',
-       '''
-       CIPHERTEXTS = [
-           "c31cd02cd40ea9c2e76f5006423b278967a4c298a1be5420efece425792ae33e8fe4bc9f13babbda6dfaa9593725a4557c799b009d99c815a0efe179c5a8df8e",
-           "b5d93f2785c58d1678268abfb11e7b5098b06d12d5f2e461edb42f80908caec8596b88baac76c0ca4d476bf72a81f31b596b88baac76c0ca4d476bf72a81f31b",
-           "45d26624b30a5c5cf587e9a6c1314dcdb2befe4fedfb233de287265723a7c69ff0ec22856eadfc148300ed114df02ba99fd6b2d550460cceef27b3830a34f6be",
-           "1f676a153d10cc6638b5fae0d04a59ae20f7ce38f057930181f2cde30f1b41e425a322edcdaa6e55c88c5d72e3aaffc85861ea4a1378fa658d57942ac34ac4da",
-       ]
-
-       def has_repeated_block(data, size=16):
-           blocks = [data[i:i + size] for i in range(0, len(data), size)]
-           return len(blocks) != len(set(blocks))
-
-       def find_ecb(hex_list):
-           for i, h in enumerate(hex_list):
-               if has_repeated_block(bytes.fromhex(h)):
-                   return i
-           return None
-
-       print(find_ecb(CIPHERTEXTS))
-       ''',
-       hints=['Cut the bytes into blocks with a slice step of 16, then compare `len(blocks)` with `len(set(blocks))`.', '`bytes.fromhex(h)` turns the hex text into bytes.'],
-       why='''You detected the weak mode from ciphertext alone, no key needed. Any time two 16-byte blocks of a ciphertext are equal, ECB is almost certainly in use (random blocks collide with probability about 2⁻¹²⁸). The same one-line test is how security scanners flag ECB in captured data.''',
-       starter='''
-       CIPHERTEXTS = [
-           "c31cd02cd40ea9c2e76f5006423b278967a4c298a1be5420efece425792ae33e8fe4bc9f13babbda6dfaa9593725a4557c799b009d99c815a0efe179c5a8df8e",
-           "b5d93f2785c58d1678268abfb11e7b5098b06d12d5f2e461edb42f80908caec8596b88baac76c0ca4d476bf72a81f31b596b88baac76c0ca4d476bf72a81f31b",
-           "45d26624b30a5c5cf587e9a6c1314dcdb2befe4fedfb233de287265723a7c69ff0ec22856eadfc148300ed114df02ba99fd6b2d550460cceef27b3830a34f6be",
-           "1f676a153d10cc6638b5fae0d04a59ae20f7ce38f057930181f2cde30f1b41e425a322edcdaa6e55c88c5d72e3aaffc85861ea4a1378fa658d57942ac34ac4da",
-       ]
-
-       def has_repeated_block(data, size=16):
-           return False
-
-       def find_ecb(hex_list):
-           return None
-       ''',
-       check='''
-       assert find_ecb(CIPHERTEXTS) == 1, "The second ciphertext repeats a block. Got " + repr(find_ecb(CIPHERTEXTS))
-       assert has_repeated_block(b"A" * 16 + b"B" * 16 + b"A" * 16), "A repeated block does not have to be adjacent"
-       assert not has_repeated_block(bytes(range(64))), "64 distinct bytes in 16-byte blocks have no repeat"
-       assert not has_repeated_block(b"x" * 15), "A message shorter than one block cannot repeat"
-       assert has_repeated_block(b"abcd" * 4, 4) and not has_repeated_block(b"abcdefgh", 4), "The block size must be a parameter"
-       assert find_ecb([bytes(range(48)).hex(), "ab" * 16 + "cd" * 16]) is None, "Return None when no ciphertext repeats a block"
-       assert out.strip() == "1", "Print the index"
-       '''),
-    EX('crypto-ex-pkcs7', 'PKCS#7 padding, and refusing bad padding', 'py',
-       '''CBC needs the message padded to a multiple of the block size. Write `pad(data, block=16)`, which appends *n* bytes of value *n* (a full extra block if the length is already a multiple), and `unpad(data, block=16)`, which removes the padding and raises `ValueError("bad padding")`
-       if the last byte is 0 or larger than the block size, or the last *n* bytes are not all equal to *n*.''',
-       '''
-       def pad(data, block=16):
-           n = block - len(data) % block
-           return data + bytes([n]) * n
-
-       def unpad(data, block=16):
-           if not data or len(data) % block:
-               raise ValueError("bad padding")
-           n = data[-1]
-           if not 1 <= n <= block or data[-n:] != bytes([n]) * n:
-               raise ValueError("bad padding")
-           return data[:-n]
-
-       print(pad(b"YELLOW SUBMARINE!!"))
-       print(unpad(pad(b"x" * 16)) == b"x" * 16)
-       ''',
-       hints=['`block - len(data) % block` is the number of padding bytes, and it is `block` (not 0) when the data already fills a block.', 'Validate before you slice: the last byte says how many bytes to remove, so check that they are all that value.'],
-       why='''Every `unpad` that is slightly too forgiving, or that reports *which* check failed, can become an oracle. Padding is also why the first rule of CBC is to authenticate the ciphertext before you unpad it.''',
-       starter='''
-       def pad(data, block=16):
-           return data
-
-       def unpad(data, block=16):
-           return data
-       ''',
-       check='''
-       assert pad(b"YELLOW SUBMARINE!!") == b"YELLOW SUBMARINE!!" + bytes([14]) * 14, "18 bytes need 14 bytes of padding"
-       assert pad(b"x" * 16) == b"x" * 16 + bytes([16]) * 16, "A full block of data gets a full block of padding"
-       assert pad(b"") == bytes([16]) * 16, "Empty data is padded to one block"
-       assert unpad(pad(b"hello")) == b"hello", "unpad must undo pad"
-       for bad in (b"x" * 15 + b"\\x00", b"x" * 14 + b"\\x03\\x03", b"x" * 15 + b"\\x11", b"short"):
-           try:
-               unpad(bad)
-           except ValueError:
-               continue
-           raise AssertionError("unpad must reject " + repr(bad))
-       '''),
 
     H2('Authenticated encryption: AES-GCM and ChaCha20-Poly1305', 'aead'),
     P('''Encryption alone keeps a message secret but does not stop anyone changing it, as you saw with the XOR cipher. Today the right mode is an **AEAD** (authenticated encryption with associated data), such as **AES-GCM** or **ChaCha20-Poly1305**. An AEAD takes a
@@ -395,7 +308,7 @@ blocks = [
     P('''The fix is to **commit to the key**: derive the encryption key and a separate commitment value from the master key with a KDF, store the commitment with the ciphertext and check it before decrypting, or use a scheme designed to be committing. If one ciphertext must mean one message for everyone who can decrypt it, ask whether your AEAD commits; the default ones do not.
     [Hash Collisions](#crypto-collisions) is the same lesson about hashes: a check that two parties agree is only as strong as the uniqueness behind it.'''),
 
-    H2('Where symmetric keys come from', 'keys'),
+    H2('Where symmetric keys come from: HKDF and envelope encryption', 'keys'),
     P('''An AES key is just random bytes, and the strength of everything above rests on how it was made and kept. There are three honest sources:'''),
     UL('**Generated randomly** by a CSPRNG (`os.urandom(32)`, `crypto.getRandomValues`, `openssl rand`), then stored in a keychain, a secret manager or a hardware module. This is the best source.',
        '**Derived from a password** with a slow KDF (Argon2id, scrypt, PBKDF2), as the cipher lab does. The key is only as strong as the password, so the KDF cost matters (see [the hashing chapter](#crypto-hashing)).',
@@ -466,6 +379,97 @@ blocks = [
     Confirm passphrase:
     '''),
 
+]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('crypto-ex-detect-ecb', 'Spot the ECB ciphertext', 'py',
+       '''Four captured messages are 64 bytes each (hex below). Three were encrypted with a good mode; one was encrypted with AES-ECB. Write `has_repeated_block(data, size=16)` that returns `True` if any 16-byte block appears twice, and `find_ecb(hex_list)` that returns the index of the first ciphertext that has one. Print that index.''',
+       '''
+       CIPHERTEXTS = [
+           "c31cd02cd40ea9c2e76f5006423b278967a4c298a1be5420efece425792ae33e8fe4bc9f13babbda6dfaa9593725a4557c799b009d99c815a0efe179c5a8df8e",
+           "b5d93f2785c58d1678268abfb11e7b5098b06d12d5f2e461edb42f80908caec8596b88baac76c0ca4d476bf72a81f31b596b88baac76c0ca4d476bf72a81f31b",
+           "45d26624b30a5c5cf587e9a6c1314dcdb2befe4fedfb233de287265723a7c69ff0ec22856eadfc148300ed114df02ba99fd6b2d550460cceef27b3830a34f6be",
+           "1f676a153d10cc6638b5fae0d04a59ae20f7ce38f057930181f2cde30f1b41e425a322edcdaa6e55c88c5d72e3aaffc85861ea4a1378fa658d57942ac34ac4da",
+       ]
+
+       def has_repeated_block(data, size=16):
+           blocks = [data[i:i + size] for i in range(0, len(data), size)]
+           return len(blocks) != len(set(blocks))
+
+       def find_ecb(hex_list):
+           for i, h in enumerate(hex_list):
+               if has_repeated_block(bytes.fromhex(h)):
+                   return i
+           return None
+
+       print(find_ecb(CIPHERTEXTS))
+       ''',
+       hints=['Cut the bytes into blocks with a slice step of 16, then compare `len(blocks)` with `len(set(blocks))`.', '`bytes.fromhex(h)` turns the hex text into bytes.'],
+       why='''You detected the weak mode from ciphertext alone, no key needed. Any time two 16-byte blocks of a ciphertext are equal, ECB is almost certainly in use (random blocks collide with probability about 2⁻¹²⁸). The same one-line test is how security scanners flag ECB in captured data.''',
+       starter='''
+       CIPHERTEXTS = [
+           "c31cd02cd40ea9c2e76f5006423b278967a4c298a1be5420efece425792ae33e8fe4bc9f13babbda6dfaa9593725a4557c799b009d99c815a0efe179c5a8df8e",
+           "b5d93f2785c58d1678268abfb11e7b5098b06d12d5f2e461edb42f80908caec8596b88baac76c0ca4d476bf72a81f31b596b88baac76c0ca4d476bf72a81f31b",
+           "45d26624b30a5c5cf587e9a6c1314dcdb2befe4fedfb233de287265723a7c69ff0ec22856eadfc148300ed114df02ba99fd6b2d550460cceef27b3830a34f6be",
+           "1f676a153d10cc6638b5fae0d04a59ae20f7ce38f057930181f2cde30f1b41e425a322edcdaa6e55c88c5d72e3aaffc85861ea4a1378fa658d57942ac34ac4da",
+       ]
+
+       def has_repeated_block(data, size=16):
+           return False
+
+       def find_ecb(hex_list):
+           return None
+       ''',
+       check='''
+       assert find_ecb(CIPHERTEXTS) == 1, "The second ciphertext repeats a block. Got " + repr(find_ecb(CIPHERTEXTS))
+       assert has_repeated_block(b"A" * 16 + b"B" * 16 + b"A" * 16), "A repeated block does not have to be adjacent"
+       assert not has_repeated_block(bytes(range(64))), "64 distinct bytes in 16-byte blocks have no repeat"
+       assert not has_repeated_block(b"x" * 15), "A message shorter than one block cannot repeat"
+       assert has_repeated_block(b"abcd" * 4, 4) and not has_repeated_block(b"abcdefgh", 4), "The block size must be a parameter"
+       assert find_ecb([bytes(range(48)).hex(), "ab" * 16 + "cd" * 16]) is None, "Return None when no ciphertext repeats a block"
+       assert out.strip() == "1", "Print the index"
+       '''),
+    EX('crypto-ex-pkcs7', 'PKCS#7 padding, and refusing bad padding', 'py',
+       '''CBC needs the message padded to a multiple of the block size. Write `pad(data, block=16)`, which appends *n* bytes of value *n* (a full extra block if the length is already a multiple), and `unpad(data, block=16)`, which removes the padding and raises `ValueError("bad padding")`
+       if the last byte is 0 or larger than the block size, or the last *n* bytes are not all equal to *n*.''',
+       '''
+       def pad(data, block=16):
+           n = block - len(data) % block
+           return data + bytes([n]) * n
+
+       def unpad(data, block=16):
+           if not data or len(data) % block:
+               raise ValueError("bad padding")
+           n = data[-1]
+           if not 1 <= n <= block or data[-n:] != bytes([n]) * n:
+               raise ValueError("bad padding")
+           return data[:-n]
+
+       print(pad(b"YELLOW SUBMARINE!!"))
+       print(unpad(pad(b"x" * 16)) == b"x" * 16)
+       ''',
+       hints=['`block - len(data) % block` is the number of padding bytes, and it is `block` (not 0) when the data already fills a block.', 'Validate before you slice: the last byte says how many bytes to remove, so check that they are all that value.'],
+       why='''Every `unpad` that is slightly too forgiving, or that reports *which* check failed, can become an oracle. Padding is also why the first rule of CBC is to authenticate the ciphertext before you unpad it.''',
+       starter='''
+       def pad(data, block=16):
+           return data
+
+       def unpad(data, block=16):
+           return data
+       ''',
+       check='''
+       assert pad(b"YELLOW SUBMARINE!!") == b"YELLOW SUBMARINE!!" + bytes([14]) * 14, "18 bytes need 14 bytes of padding"
+       assert pad(b"x" * 16) == b"x" * 16 + bytes([16]) * 16, "A full block of data gets a full block of padding"
+       assert pad(b"") == bytes([16]) * 16, "Empty data is padded to one block"
+       assert unpad(pad(b"hello")) == b"hello", "unpad must undo pad"
+       for bad in (b"x" * 15 + b"\\x00", b"x" * 14 + b"\\x03\\x03", b"x" * 15 + b"\\x11", b"short"):
+           try:
+               unpad(bad)
+           except ValueError:
+               continue
+           raise AssertionError("unpad must reject " + repr(bad))
+       '''),
     EX('crypto-ex-choose-the-mode', 'Choose the mode', 'think',
        '''Choose a cipher or mode for each, and say what could go wrong with the obvious alternative: (a) a 2 TB laptop disk that needs random access to any sector and has no room for per-sector tags; (b) messages sent between two services over a socket; (c) a legacy system that stores records with AES-CBC and no MAC, and cannot be rewritten this quarter;
        (d) a database column holding a 16-byte customer number that you need to look up by value.''',
@@ -475,7 +479,6 @@ blocks = [
 (d) deterministic encryption, because the same input must give the same output, so it will reveal which records are equal: use a purpose-built mode (AES-SIV) or a keyed hash (HMAC) of the value for the lookup column, and keep real encryption for the data; plain ECB or CBC with a fixed IV is not the answer''',
        hints=['For each case ask: does it need random access? integrity? to be searchable? Then ask what the attacker gains if the cipher is deterministic or unauthenticated.'],
        why='''There is no best mode, only the mode that fits the constraint without giving something away. XTS gives up integrity to be length-preserving, deterministic encryption gives up equality privacy to be searchable, and an AEAD gives up nothing but a few bytes. Name what you are giving up.'''),
-
     CHECK('crypto-ch-encryption-checkpoint', 'Symmetric encryption checkpoint',
           Q('What does AES-GCM decryption do if one bit of the ciphertext changed?', [('Returns plaintext with one wrong character', False), ('Returns plaintext with one wrong block', False), ('Refuses: the tag check fails and no plaintext is returned', True), ('Silently ignores the change', False)],
             'GCM is authenticated encryption. The tag covers every bit, and decryption is all or nothing.'),
@@ -489,9 +492,6 @@ blocks = [
             'A padding oracle abuses CBC with PKCS#7 padding when the server reveals whether the padding was valid. Authenticated encryption, or a MAC checked before decryption, removes it.'),
           Q('You must pick for a battery-powered sensor with no AES hardware. Which is the best default?', [('AES-256-ECB', False), ('ChaCha20-Poly1305 or Ascon-AEAD128', True), ('DES', False), ('RC4', False)],
             'A stream-style AEAD that is fast in software and constant-time fits constrained hardware; the others are unsafe or broken.')),
-]
-
-blocks += [
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now compare DES, 3DES, AES and ChaCha20 and say which to use; describe an AES round and run a verified AES-128 in Python; choose a mode of operation, recognise ECB and a padding oracle, and say why an AEAD is the default; derive keys with HKDF and explain envelope encryption; and encrypt data on a Mac at the right level."),
     P("Next: [Asymmetric Cryptography](#crypto-asymmetric) solves the problem this chapter leaves open: both sides of a symmetric cipher need the same key, so how do two strangers agree on one? Key pairs, RSA, Diffie-Hellman and elliptic curves answer it, and hybrid encryption (an asymmetric exchange that sets up a symmetric key) is the pattern behind most protocols."),

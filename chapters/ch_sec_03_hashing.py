@@ -21,7 +21,7 @@ blocks = [
     128 bits of collision resistance (safe), but a 128-bit hash like MD5 gives at best 64 bits, which is within reach of a determined attacker even if the function had no other flaws.'''),
     P('''Hashing is not encryption: there is no key and no way to run it backwards, so you cannot "decrypt" a hash. You can only **guess** inputs and compare. That distinction drives the password half of this chapter: an attacker with a stolen hash is not decrypting anything, only guessing very fast.'''),
 
-    H2('Hashes: fingerprints for data', 'hashes'),
+    H2('Hash functions in use: SHA-256, broken hashes and length extension', 'hashes'),
     P('''Any change to the input, even a single bit, changes about half of the output bits. This **avalanche effect** is what makes a hash a reliable fingerprint:'''),
     RUN('''
     import hashlib
@@ -311,6 +311,10 @@ blocks = [
     P('''A MAC proves the sender knew the key and that the message is intact, but it does **not** prove *which* of two key-holders sent it (both can compute it) and it does not stop **replay**: a valid message is valid every time it is sent again. Replay needs a timestamp or counter *inside* the authenticated data.
     The asymmetric version, where only one party can produce the tag and anyone can check it, is a **digital signature**, covered in [the signatures chapter](#crypto-signatures).'''),
 
+]
+
+blocks += [
+    H2('Practice', 'practice'),
     EX('crypto-ex-sha256-in-the-browser', 'SHA-256 in the browser', 'js',
        '''Write `async function sha256hex(text)` that returns the SHA-256 digest of the UTF-8 bytes of `text` as a lowercase hex string,
        using `crypto.subtle.digest`. Inside an `async` function `main`, print the digest of `hello` and call `main()`.''',
@@ -346,7 +350,6 @@ blocks = [
        assert((await sha256hex('é')).length === 64, 'Hash the UTF-8 bytes and pad every byte to two hex digits.');
        assert(out.includes('2cf24dba5fb0a30e'), 'Print the digest of hello.');
        '''),
-
     EX('crypto-ex-verify-manifest', 'Write shasum -c', 'py',
        '''A release ships a manifest that maps file names to SHA-256 digests. Write `verify(manifest, files)` that returns a dict mapping each name **in the manifest** to `"OK"` (the file's digest matches), `"FAILED"` (it does not) or `"MISSING"` (the file is not in `files`). Then print one `name: STATUS` line per
        entry, sorted by name, like `shasum -c`.''',
@@ -434,7 +437,6 @@ blocks = [
        assert not verify_webhook(S, body, ts + 1, good, now=ts + 100), "The timestamp is part of what is signed"
        assert verify_webhook(S, body, ts, good, now=ts + 1000, tolerance=2000), "tolerance must be a parameter"
        '''),
-
     CHECK('crypto-ch-hashing-checkpoint', 'Hashing and MACs checkpoint',
           Q('Why is a plain `sha256(password)` a poor way to store passwords?', [('SHA-256 is broken', False), ('It is fast, so stolen hashes can be guessed at billions per second, and without a salt equal passwords share a hash', True), ('Its output is too short', False), ('It cannot handle Unicode', False)],
             'SHA-256 is a fine hash, but password storage needs a per-user salt and a deliberately slow, memory-hard function such as Argon2id, scrypt or bcrypt.'),
@@ -448,9 +450,6 @@ blocks = [
             'The parameters and salt travel with the hash, so verification needs nothing else and you can raise the cost for new passwords without breaking old ones.'),
           Q('You verify a webhook signature with `signature == expected`. What is the problem?', [('Nothing', False), ('The comparison can return early, leaking how much of the tag was right (a timing side channel); use a constant-time compare', True), ('`==` is slower than `compare_digest`', False), ('Strings cannot be compared', False)],
             'An early-exit comparison lets an attacker recover a valid tag byte by byte. `hmac.compare_digest` takes the same time wherever the difference is.')),
-]
-
-blocks += [
     H2("See it for real: hash a file and verify a download", "real"),
     P("Hashes are everywhere in real life: download pages, package managers and `git`. Compute them yourself."),
     SH("echo -n hello | shasum -a 256"),

@@ -87,19 +87,6 @@ blocks = [
     '''),
     P('''The same message, five ways. Only the second line is protected, and only by a toy cipher that you will learn to break in the next chapter. The packet lab in the
     Wireshark chapter shows the practical side: a login over HTTP is **clear text** on the wire, and `tls.record` bytes are **ciphertext**.'''),
-    EX('crypto-ex-classify-the-text', 'Clear text, ciphertext or something else?', 'think',
-       '''Classify each item as **plaintext**, **ciphertext**, **clear text** (exposed, with no cipher), **encoded**, or **hash**, and say why: (a) `Authorization: Basic YWxpY2U6aHVudGVyMg==` in an
-       HTTP request seen on café Wi-Fi; (b) the bytes `17 03 03 00 5a 9f 3a 71 …` inside a TCP segment to port 443; (c) the line `password=hunter2` in `/var/log/app.log`; (d) the column value
-       `$argon2id$v=19$m=19456,t=2,p=1$…` in a users table; (e) a file whose first bytes are `Salted__` made by `openssl enc -aes-256-cbc -pbkdf2`; (f) `API_KEY=sk_live_…` committed to a Git repository.''',
-       '''(a) clear text: base64 is an *encoding*, so anyone decodes it to alice:hunter2 (and "Basic" auth over HTTP sends it with every request)
-(b) ciphertext: a TLS application-data record (type 0x17); its plaintext is the HTTP exchange
-(c) clear text: no cipher was ever involved; anyone who can read the log can read the password
-(d) hash: a salted Argon2id password hash. There is no key and nothing to decrypt; an attacker can only guess
-(e) ciphertext: OpenSSL's salted file format. The password is the key; the file can be decrypted by anyone who knows it
-(f) clear text, and it is now in the history for ever: rotate the key, do not just delete the line''',
-       hints=['Ask: is there a key, and who has it? If there is no cipher, nothing is "decrypted": it is clear text, encoded text or a hash.'],
-       why='''Clear text is a statement about exposure; ciphertext is a statement about what a cipher produced. Encoding and hashing change how data looks without protecting it
-       (encoding) or without being reversible at all (hashing). Spotting which one you are looking at is the first step in every capture analysis and every code review.'''),
 
     H2('Anatomy of a cipher, and what an attacker does', 'anatomy'),
     P('''A **cipher** is a pair of algorithms, encrypt and decrypt, that take a **key**. The key is the only secret. This is **Kerckhoffs's principle** (1883, restated by Shannon as
@@ -275,6 +262,92 @@ blocks = [
         ['2013', 'Android `SecureRandom`', 'a bug made the generator repeat; Bitcoin wallets reused ECDSA nonces and lost funds', 'a CSPRNG is only secure when it is used correctly'],
         ['2013–2014', 'Dual_EC_DRBG', 'a NIST-standardised generator with constants that could hide a backdoor; later withdrawn', 'who chose the parameters matters'],
     ], 'Famous randomness failures'),
+
+    H2('The cost of cryptography: overhead and limits', 'overhead'),
+    P('''Cryptography is not free, and the cost explains many of the design choices in the chapters ahead. It is paid in CPU time, bytes on the wire, round trips, memory, battery and, above all, in the complexity and key management that someone has to run. These are the limits to keep in mind whenever you choose an algorithm:'''),
+    TABLE(['Limit', 'What it means', 'Example and what to do about it'], [
+        ['**Computational overhead** (speed)', 'public-key operations are hundreds to thousands of times slower than symmetric ones; slow password hashes are slow *on purpose*', 'TLS uses RSA or ECDHE only to agree a key, then AES or ChaCha20 for the data (**hybrid** encryption)'],
+        ['**Size**', 'keys, signatures and certificate chains add bytes to every handshake; post-quantum ones add kilobytes', 'a certificate chain can be 3–5 kB; ECC and Ed25519 keep it small; compression and resumption help'],
+        ['**Latency**', 'each handshake costs round trips before the first byte of data', 'TLS 1.3 needs 1 round trip instead of 2; session resumption and 0-RTT shorten it further'],
+        ['**Power and constrained devices**', 'sensors, smart cards and tags have little CPU, memory and battery', 'ChaCha20 is fast without AES hardware; NIST standardised the **Ascon** family (SP 800-232) for constrained devices; use ECC rather than RSA'],
+        ['**Weak and short keys**', 'old limits (40-bit "export" keys, 56-bit DES, 512-bit RSA) stay in code and get downgraded to', 'disable them; test with `nmap --script ssl-enum-ciphers`'],
+        ['**Time and longevity**', 'data may need to stay secret longer than the algorithm stays safe', 'pick margin for the data\'s lifetime; plan **crypto agility** (the ability to swap algorithms) and post-quantum hybrids'],
+        ['**Reuse**', 'the same key, nonce, IV or password in two places multiplies every other weakness', 'one key per purpose; a fresh nonce for every message; unique passwords'],
+        ['**Predictability / entropy**', 'a flawed generator makes the strongest algorithm irrelevant', 'use the OS CSPRNG; never seed from the clock'],
+        ['**Resource vs. security constraints**', 'every control costs something, so the right level depends on what you protect and from whom', 'full-disk encryption on a laptop is nearly free; per-field encryption in a database costs queries, indexes and operations. Decide with a threat model'],
+    ], 'The limits of cryptography'),
+    P('''Measure rather than guess. The lab below runs the real operations in your browser's Web Crypto implementation, so it shows the cost on *your* hardware. Expect hashing and AES to be hundreds to thousands of megabytes per second (the CPU has instructions for them), RSA signing to be
+    hundreds of operations a second, and a password hash to take a deliberate, large fraction of a second:'''),
+    WIDGET('cryptobench'),
+
+    H2('Where cryptography is applied: at rest, in transit and in use', 'where'),
+    P('''Once you know *what* to protect, the next question is *where*. The same data can be protected at several levels, and each level protects against a different thing. Choosing one is a matter of what attacker you are defending against:'''),
+    TABLE(['Level', 'What it encrypts', 'Protects against', 'Does not protect against'], [
+        ['**Full-disk**', 'the whole drive, below the file system (FileVault, BitLocker, LUKS)', 'a lost or stolen powered-off laptop', 'malware or a logged-in attacker: the disk is unlocked while it runs'],
+        ['**Partition / volume**', 'one partition or APFS volume, or an encrypted disk image (VeraCrypt, `hdiutil`)', 'someone with the device while that volume is locked', 'anything while the volume is mounted'],
+        ['**File / folder**', 'individual files with a tool such as `age` or GPG', 'a leaked backup or cloud copy; other users on the same machine', 'metadata (names, sizes, times) and anyone with the passphrase'],
+        ['**Database**', 'the database files (transparent data encryption) or whole tablespaces', 'stolen database files and backups', 'a SQL injection or a stolen application credential: the database decrypts for them'],
+        ['**Record / field**', 'individual values (a card number, a national ID) encrypted by the application with its own keys', 'a database administrator and a dumped database', 'a compromised application; costs search and indexing'],
+        ['**In transit**', 'data on the move: TLS, SSH, IPsec, WireGuard, Wi-Fi encryption', 'anyone on the path', 'an endpoint that is compromised or malicious'],
+        ['**In use**', 'data while it is processed: hardware enclaves and confidential computing; **homomorphic encryption** computes on ciphertext but is still slow and niche', 'a hostile host or cloud operator', 'bugs in the enclave; side channels'],
+    ], 'Levels of encryption'),
+    P('''Follow one piece of data from your laptop to a database and back. Each hop is protected by something different, and each protection ends where the next begins: a stolen laptop, a café network, a compromised server process and a leaked backup are four different attackers.'''),
+    ASCII('''
+          ⟪g:AT REST⟫                  ⟪y:IN TRANSIT⟫                 ⟪r:IN USE⟫                    ⟪g:AT REST⟫
+      ┌───────────────┐  Wi-Fi, TLS  ┌──────────────┐    TLS     ┌────────────────┐   SQL    ┌─────────────────┐
+      │ laptop disk   │ ════════════▶│ the path     │═══════════▶│ server memory  │═════════▶│ database, backup│
+      │ ⟪b:FileVault⟫     │              │ café, ISP    │            │ keys and data  │          │ ⟪b:TDE, field keys⟫ │
+      └───────────────┘              └──────────────┘            └────────────────┘          └─────────────────┘
+       ⟪d:stolen, powered-off⟫         ⟪d:anyone on the⟫               ⟪d:enclaves, or not⟫            ⟪d:stolen copies of⟫
+       ⟪d:laptops⟫                     ⟪d:path⟫                        ⟪d:at all⟫                      ⟪d:the files⟫
+    '''),
+    H3('Hiding is not protecting: obfuscation, steganography, tokenization and masking', 'obfuscation'),
+    P('''Several techniques *look* like encryption and are not. They have real uses, but the guarantee is different and weaker:'''),
+    TABLE(['Technique', 'What it does', 'Real use', 'The catch'], [
+        ['**Obfuscation**', 'makes code or data hard to read (renaming, packing, XOR with a constant)', 'slowing casual copying; malware authors', 'reversible by anyone patient; no key is secret'],
+        ['**Steganography**', 'hides the *existence* of a message inside a harmless carrier: the low bits of image pixels, audio or video', 'covert channels, watermarking', 'detectable by statistics; says nothing about confidentiality unless you also encrypt'],
+        ['**Tokenization**', 'swaps a sensitive value (a card number) for a random token that means nothing, and keeps the mapping in a locked vault', 'payment systems (PCI DSS scope reduction)', 'security moves to the vault; the token is only safe while the vault is'],
+        ['**Data masking**', 'shows or stores a partial or fake value (`•••• 1234`, a scrambled test dataset)', 'screens, logs, test environments', 'masked data can sometimes be re-identified; it is not a way to *store* the original'],
+    ], 'Look-alikes'),
+    RUN('''
+    cover = bytes((i * 37 + 11) % 256 for i in range(160))          # stand-in for 160 grey pixels of an image
+    secret = b"meet at 9"
+    bits = [(byte >> k) & 1 for byte in secret for k in range(7, -1, -1)]
+
+    stego = bytearray(cover)
+    for i, bit in enumerate(bits):
+        stego[i] = (stego[i] & 0xFE) | bit                          # overwrite the lowest bit of each pixel
+
+    print("pixels changed:", sum(a != b for a, b in zip(cover, stego)), "of", len(cover))
+    print("largest change to any pixel:", max(abs(a - b) for a, b in zip(cover, stego)), "(out of 255: invisible)")
+
+    out = bytearray()
+    for i in range(0, len(secret) * 8, 8):
+        v = 0
+        for b in stego[i:i + 8]:
+            v = (v << 1) | (b & 1)
+        out.append(v)
+    print("recovered:", bytes(out))
+    '''),
+    P('''The picture changes by at most 1 out of 255 per pixel, so nobody notices, and the message comes back out. But anyone who *knows to look* reads it just as easily: steganography is hiding, not locking. Combine it with encryption if the content matters.'''),
+
+]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('crypto-ex-classify-the-text', 'Clear text, ciphertext or something else?', 'think',
+       '''Classify each item as **plaintext**, **ciphertext**, **clear text** (exposed, with no cipher), **encoded**, or **hash**, and say why: (a) `Authorization: Basic YWxpY2U6aHVudGVyMg==` in an
+       HTTP request seen on café Wi-Fi; (b) the bytes `17 03 03 00 5a 9f 3a 71 …` inside a TCP segment to port 443; (c) the line `password=hunter2` in `/var/log/app.log`; (d) the column value
+       `$argon2id$v=19$m=19456,t=2,p=1$…` in a users table; (e) a file whose first bytes are `Salted__` made by `openssl enc -aes-256-cbc -pbkdf2`; (f) `API_KEY=sk_live_…` committed to a Git repository.''',
+       '''(a) clear text: base64 is an *encoding*, so anyone decodes it to alice:hunter2 (and "Basic" auth over HTTP sends it with every request)
+(b) ciphertext: a TLS application-data record (type 0x17); its plaintext is the HTTP exchange
+(c) clear text: no cipher was ever involved; anyone who can read the log can read the password
+(d) hash: a salted Argon2id password hash. There is no key and nothing to decrypt; an attacker can only guess
+(e) ciphertext: OpenSSL's salted file format. The password is the key; the file can be decrypted by anyone who knows it
+(f) clear text, and it is now in the history for ever: rotate the key, do not just delete the line''',
+       hints=['Ask: is there a key, and who has it? If there is no cipher, nothing is "decrypted": it is clear text, encoded text or a hash.'],
+       why='''Clear text is a statement about exposure; ciphertext is a statement about what a cipher produced. Encoding and hashing change how data looks without protecting it
+       (encoding) or without being reversible at all (hashing). Spotting which one you are looking at is the first step in every capture analysis and every code review.'''),
     EX('crypto-ex-entropy-bits', 'Count the bits', 'py',
        '''Write three functions. `shannon_entropy(s)` returns the Shannon entropy of the string in **bits per character** (0 for an empty or one-letter-only string). `generator_bits(choices, picks)` returns the entropy in bits of picking
        `picks` items independently and uniformly from `choices` options. `years_to_crack(bits, guesses_per_second)` returns the **average** time in years to find the secret by guessing (half the key space). Use a year of 365.25 days.''',
@@ -359,23 +432,6 @@ blocks = [
        a2, c2 = crack_lcg(s0, s1, s2, n2)
        assert (a2, c2) == (1664525, 1013904223), "crack_lcg must work for any modulus, not only 2**31"
        '''),
-
-    H2('The cost of cryptography: overhead and limits', 'overhead'),
-    P('''Cryptography is not free, and the cost explains many of the design choices in the chapters ahead. It is paid in CPU time, bytes on the wire, round trips, memory, battery and, above all, in the complexity and key management that someone has to run. These are the limits to keep in mind whenever you choose an algorithm:'''),
-    TABLE(['Limit', 'What it means', 'Example and what to do about it'], [
-        ['**Computational overhead** (speed)', 'public-key operations are hundreds to thousands of times slower than symmetric ones; slow password hashes are slow *on purpose*', 'TLS uses RSA or ECDHE only to agree a key, then AES or ChaCha20 for the data (**hybrid** encryption)'],
-        ['**Size**', 'keys, signatures and certificate chains add bytes to every handshake; post-quantum ones add kilobytes', 'a certificate chain can be 3–5 kB; ECC and Ed25519 keep it small; compression and resumption help'],
-        ['**Latency**', 'each handshake costs round trips before the first byte of data', 'TLS 1.3 needs 1 round trip instead of 2; session resumption and 0-RTT shorten it further'],
-        ['**Power and constrained devices**', 'sensors, smart cards and tags have little CPU, memory and battery', 'ChaCha20 is fast without AES hardware; NIST standardised the **Ascon** family (SP 800-232) for constrained devices; use ECC rather than RSA'],
-        ['**Weak and short keys**', 'old limits (40-bit "export" keys, 56-bit DES, 512-bit RSA) stay in code and get downgraded to', 'disable them; test with `nmap --script ssl-enum-ciphers`'],
-        ['**Time and longevity**', 'data may need to stay secret longer than the algorithm stays safe', 'pick margin for the data\'s lifetime; plan **crypto agility** (the ability to swap algorithms) and post-quantum hybrids'],
-        ['**Reuse**', 'the same key, nonce, IV or password in two places multiplies every other weakness', 'one key per purpose; a fresh nonce for every message; unique passwords'],
-        ['**Predictability / entropy**', 'a flawed generator makes the strongest algorithm irrelevant', 'use the OS CSPRNG; never seed from the clock'],
-        ['**Resource vs. security constraints**', 'every control costs something, so the right level depends on what you protect and from whom', 'full-disk encryption on a laptop is nearly free; per-field encryption in a database costs queries, indexes and operations. Decide with a threat model'],
-    ], 'The limits of cryptography'),
-    P('''Measure rather than guess. The lab below runs the real operations in your browser's Web Crypto implementation, so it shows the cost on *your* hardware. Expect hashing and AES to be hundreds to thousands of megabytes per second (the CPU has instructions for them), RSA signing to be
-    hundreds of operations a second, and a password hash to take a deliberate, large fraction of a second:'''),
-    WIDGET('cryptobench'),
     EX('crypto-ex-constraints', 'Choose under constraints', 'think',
        '''Say what you would use, and why, in each case: (a) a battery-powered soil sensor sends 20 bytes every 10 minutes over a radio link whose maximum payload is 51 bytes, from a microcontroller with no AES hardware; (b) a phone app calls the same API about
        a thousand times a day; (c) an archive of medical records must stay confidential for 30 years.''',
@@ -384,58 +440,6 @@ blocks = [
 (c) AES-256, so Grover's algorithm still leaves a wide margin; keys in an HSM or cloud KMS with envelope encryption, plans to rotate and re-encrypt, and any public-key wrapping done with a post-quantum hybrid, because the data can be harvested now and decrypted later''',
        hints=['Ask what is scarce (bytes, battery, time) and what must last (the secret, the key). Then pick the *cheapest* primitive that meets the goal.'],
        why='''Cryptography choices are engineering trade-offs: a 28-byte AES-GCM overhead is nothing on a laptop and everything on a 51-byte radio frame; a 2 ms handshake is nothing once per session and everything once per request. Start from the constraint, not the algorithm.'''),
-
-    H2('Where cryptography is applied: at rest, in transit and in use', 'where'),
-    P('''Once you know *what* to protect, the next question is *where*. The same data can be protected at several levels, and each level protects against a different thing. Choosing one is a matter of what attacker you are defending against:'''),
-    TABLE(['Level', 'What it encrypts', 'Protects against', 'Does not protect against'], [
-        ['**Full-disk**', 'the whole drive, below the file system (FileVault, BitLocker, LUKS)', 'a lost or stolen powered-off laptop', 'malware or a logged-in attacker: the disk is unlocked while it runs'],
-        ['**Partition / volume**', 'one partition or APFS volume, or an encrypted disk image (VeraCrypt, `hdiutil`)', 'someone with the device while that volume is locked', 'anything while the volume is mounted'],
-        ['**File / folder**', 'individual files with a tool such as `age` or GPG', 'a leaked backup or cloud copy; other users on the same machine', 'metadata (names, sizes, times) and anyone with the passphrase'],
-        ['**Database**', 'the database files (transparent data encryption) or whole tablespaces', 'stolen database files and backups', 'a SQL injection or a stolen application credential: the database decrypts for them'],
-        ['**Record / field**', 'individual values (a card number, a national ID) encrypted by the application with its own keys', 'a database administrator and a dumped database', 'a compromised application; costs search and indexing'],
-        ['**In transit**', 'data on the move: TLS, SSH, IPsec, WireGuard, Wi-Fi encryption', 'anyone on the path', 'an endpoint that is compromised or malicious'],
-        ['**In use**', 'data while it is processed: hardware enclaves and confidential computing; **homomorphic encryption** computes on ciphertext but is still slow and niche', 'a hostile host or cloud operator', 'bugs in the enclave; side channels'],
-    ], 'Levels of encryption'),
-    P('''Follow one piece of data from your laptop to a database and back. Each hop is protected by something different, and each protection ends where the next begins: a stolen laptop, a café network, a compromised server process and a leaked backup are four different attackers.'''),
-    ASCII('''
-          ⟪g:AT REST⟫                  ⟪y:IN TRANSIT⟫                 ⟪r:IN USE⟫                    ⟪g:AT REST⟫
-      ┌───────────────┐  Wi-Fi, TLS  ┌──────────────┐    TLS     ┌────────────────┐   SQL    ┌─────────────────┐
-      │ laptop disk   │ ════════════▶│ the path     │═══════════▶│ server memory  │═════════▶│ database, backup│
-      │ ⟪b:FileVault⟫     │              │ café, ISP    │            │ keys and data  │          │ ⟪b:TDE, field keys⟫ │
-      └───────────────┘              └──────────────┘            └────────────────┘          └─────────────────┘
-       ⟪d:stolen, powered-off⟫         ⟪d:anyone on the⟫               ⟪d:enclaves, or not⟫            ⟪d:stolen copies of⟫
-       ⟪d:laptops⟫                     ⟪d:path⟫                        ⟪d:at all⟫                      ⟪d:the files⟫
-    '''),
-    H3('Hiding is not protecting: obfuscation, steganography, tokenization and masking', 'obfuscation'),
-    P('''Several techniques *look* like encryption and are not. They have real uses, but the guarantee is different and weaker:'''),
-    TABLE(['Technique', 'What it does', 'Real use', 'The catch'], [
-        ['**Obfuscation**', 'makes code or data hard to read (renaming, packing, XOR with a constant)', 'slowing casual copying; malware authors', 'reversible by anyone patient; no key is secret'],
-        ['**Steganography**', 'hides the *existence* of a message inside a harmless carrier: the low bits of image pixels, audio or video', 'covert channels, watermarking', 'detectable by statistics; says nothing about confidentiality unless you also encrypt'],
-        ['**Tokenization**', 'swaps a sensitive value (a card number) for a random token that means nothing, and keeps the mapping in a locked vault', 'payment systems (PCI DSS scope reduction)', 'security moves to the vault; the token is only safe while the vault is'],
-        ['**Data masking**', 'shows or stores a partial or fake value (`•••• 1234`, a scrambled test dataset)', 'screens, logs, test environments', 'masked data can sometimes be re-identified; it is not a way to *store* the original'],
-    ], 'Look-alikes'),
-    RUN('''
-    cover = bytes((i * 37 + 11) % 256 for i in range(160))          # stand-in for 160 grey pixels of an image
-    secret = b"meet at 9"
-    bits = [(byte >> k) & 1 for byte in secret for k in range(7, -1, -1)]
-
-    stego = bytearray(cover)
-    for i, bit in enumerate(bits):
-        stego[i] = (stego[i] & 0xFE) | bit                          # overwrite the lowest bit of each pixel
-
-    print("pixels changed:", sum(a != b for a, b in zip(cover, stego)), "of", len(cover))
-    print("largest change to any pixel:", max(abs(a - b) for a, b in zip(cover, stego)), "(out of 255: invisible)")
-
-    out = bytearray()
-    for i in range(0, len(secret) * 8, 8):
-        v = 0
-        for b in stego[i:i + 8]:
-            v = (v << 1) | (b & 1)
-        out.append(v)
-    print("recovered:", bytes(out))
-    '''),
-    P('''The picture changes by at most 1 out of 255 per pixel, so nobody notices, and the message comes back out. But anyone who *knows to look* reads it just as easily: steganography is hiding, not locking. Combine it with encryption if the content matters.'''),
-
     CHECK('crypto-ch-foundations-checkpoint', 'Foundations checkpoint',
           Q('A system stores `base64(password)`. How protected are the passwords?', [('Strongly encrypted', False), ('Hashed but unsalted', False), ('Not at all: anyone can decode base64', True), ('Protected unless the attacker has a quantum computer', False)],
             'Encoding has no key. It is a representation, not a protection.'),
@@ -449,9 +453,6 @@ blocks = [
             'The Mersenne Twister is not a CSPRNG: its output is a reversible function of its state. Use `secrets` or `os.urandom` for anything that must be unpredictable.'),
           Q('Why do long-lived secrets favour AES-256 over AES-128?', [('AES-128 is already broken', False), ('Grover\'s algorithm halves the strength of symmetric keys against a quantum computer, leaving AES-256 with a wide margin', True), ('AES-256 is much faster', False), ('AES-128 cannot be used with TLS', False)],
             'AES-128 is secure today. Grover would reduce it to about 64 bits against a large quantum computer; AES-256 keeps about 128. Shor\'s algorithm, by contrast, breaks RSA and elliptic curves entirely.')),
-]
-
-blocks += [
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say which security goal a tool serves and tell encoding, hashing, MACs, encryption, signatures and key derivation apart; use plaintext, ciphertext and clear text precisely; compare key length, key space and security strength across symmetric, RSA and elliptic-curve keys; measure entropy and tell a TRNG, a PRNG and a CSPRNG apart; and weigh the overhead of cryptography and the level (disk, file, field, transit) at which to apply it."),
     P("Next: [Classical Ciphers](#crypto-classical) puts these ideas to work on the oldest ciphers: you break Caesar, substitution and Vigenère ciphers by counting letters, then meet XOR, the operation under every modern cipher. The tools that follow are [Hashing and MACs](#crypto-hashing), then modern [Symmetric Encryption](#crypto-symmetric)."),
