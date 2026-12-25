@@ -69,7 +69,7 @@ blocks = [
     '''),
     P('Read the three factors. **Rarity**: “the” is in every piece and says almost nothing. **Repetition**: the second “power” counts less than the first. **Length**: a long piece contains many words by accident.'),
     H3('Merging two rankings'),
-    P('A BM25 score of 5.4 and a similarity of 0.5 cannot be added. Ranks can. **Reciprocal rank fusion** gives each piece 1/(60 + rank) from every list in which it appears and adds up.'),
+    P('A BM25 score of 5.4 and a similarity of 0.5 cannot be added. Ranks can. **Reciprocal rank fusion** gives each piece 1/(60 + rank) from every list in which it appears, with rank 1 for the first place, and adds up.'),
     EX('airag-ex-rrf', 'Merge two rankings', 'py',
        'Write `fuse(rankings, k=60)`. `rankings` is a list of lists of IDs, best first. Each list gives an ID `1 / (k + rank)`, with rank 1 for the first place. Return all IDs from the highest to the lowest sum. Break ties by ID.',
        '''
@@ -188,7 +188,7 @@ blocks = [
         by_meaning = [r[0] for r in db.execute("SELECT id FROM meaning WHERE v MATCH ? AND k = 20 ORDER BY distance", (q,))]
         score = {}
         for ranking in (by_words, by_meaning):
-            for rank, i in enumerate(ranking):
+            for rank, i in enumerate(ranking, 1):
                 score[i] = score.get(i, 0) + 1 / (60 + rank)
         for i in sorted(score, key=score.get, reverse=True)[:k]:
             file, text = db.execute("SELECT file, text FROM piece WHERE id = ?", (i,)).fetchone()
@@ -204,9 +204,9 @@ blocks = [
     $ python3 search.py index notes
     20 pieces
     $ python3 search.py how do I get my phone online
-    0.0314  notes/part2.md: When the electricity fails. The battery in the server room carries the switches and the ga
-    0.0167  notes/part1.md: Joining the staff wireless. Choose the network HARBOUR-STAFF on your handset or laptop, si
-    0.0164  notes/part3.md: Signing in with a second factor. Everybody uses a passkey. If your handset is broken, the
+    0.0309  notes/part2.md: When the electricity fails. The battery in the server room carries the switches and the ga
+    0.0164  notes/part1.md: Joining the staff wireless. Choose the network HARBOUR-STAFF on your handset or laptop, si
+    0.0161  notes/part3.md: Signing in with a second factor. Everybody uses a passkey. If your handset is broken, the
     '''),
     P('It is the ranking you saw in the lab. On a Mac, the Python that ships with Homebrew can load SQLite extensions. The one from python.org may not. The [sqlite-vec documentation](https://alexgarcia.xyz/sqlite-vec/python.html) says what to do then.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
@@ -220,7 +220,7 @@ CHAPTER = chapter('ai-rag', 'Retrieval: Answer from Your Own Documents',
                            ('chunk (retrieval)', 'a piece of a document that is indexed and retrieved as a unit'),
                            ('BM25', 'a word-matching score that rewards rare words and discounts length'),
                            ('hybrid search', 'merging the results of word matching and embedding search'),
-                           ('reciprocal rank fusion', 'merging rankings by adding 1/(60 + rank)'),
+                           ('reciprocal rank fusion', 'merging rankings by adding 1/(60 + rank), with rank 1 for the first place'),
                            ('reranker', 'a model that scores question and passage together'),
                            ('recall at k', 'the share of questions whose answer is among the first k results')],
                   part='ai', file='40b-022-rag.gm',

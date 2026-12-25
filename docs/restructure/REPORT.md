@@ -59,7 +59,7 @@ Three fresh readers read 30 chapters: the first chapter of each part except empt
 
 ## Still open
 
-E129, E185 and E295 were not reproduced. The Safari check of the cookie presets was not run. E415, the BadUSB glossary sentence, stays until Gotti answers.
+E129 was not reproduced. The Safari check of the cookie presets was not run. The Stanford link `https://nlp.stanford.edu/IR-book/` did not open on this Mac. Gotti said those three can wait, and they stay open. E415 uses the glossary sentence Gotti gave. E185: `search.py` counts ranks from 1, and the printed scores are the old ranks shifted by one. E295: the loopback sentences say that binding to `127.0.0.1` does not guarantee containers cannot reach the service, because Docker Desktop may forward `host.docker.internal` to it. The checkpoint answer is unchanged. The repository description still says 14 parts and 119 chapters. Gotti approved changing only those counts to 18 parts and 190 chapters, in Task 6.3.
 
 The wireless chapters and the Wireshark chapter now say that the printed tshark output was produced with 4.2, and what a current 5.0 install prints differently. The printed transcripts are unchanged. The Thread display-filter table names `wpan.aux_sec.frame_counter` for tshark 4.2 and `mle.aux_sec.frame_counter` for tshark 5.0. `replay_lab.lua` reads whichever of those two names the installed tshark has. `wltest` is 60 minutes, the formula rounded to the nearest five.
 
