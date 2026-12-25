@@ -19,7 +19,7 @@ blocks = [
     TABLE(['Group', 'Chapter'], [
         ['Images, archives, documents', '[File Formats](#formats), [Codes](#codes), [XML and Friends](#xml), [Strange Files](#sec-files)'],
         ['Programs', '[File Formats](#formats/executables)'],
-        ['Data and metadata', '[Digital Certificates and PKI](#crypto-pki) for ASN.1, [HTTP/2, QUIC and HTTP/3](#webproto/grpc) for Protocol Buffers, [File Formats](#formats/mac-formats) for the binary property list'],
+        ['Data and metadata', '[Digital Certificates and PKI](#crypto-pki) for ASN.1, [HTTP/2, QUIC and HTTP/3](#webproto/grpc) for Protocol Buffers, [File Formats](#formats/metadata) for Exif, [File Formats](#formats/mac-formats) for the binary property list'],
         ['Cryptography', '[Symmetric Encryption](#crypto-symmetric)'],
         ['Disks and devices', '[P01: What Is Really on This USB Stick?](#itp-magic), [Firmware on the nRF52840 Dongle](#rfdev-nrf), [Physical and Local Access](#hack-physical)'],
         ['Sound and video', 'this gallery'],
