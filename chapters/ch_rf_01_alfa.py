@@ -110,7 +110,7 @@ blocks = [
             print(f"band {band}  channel {channel:3} = {centre(band, channel)} MHz")
     '''),
     TABLE(['Band', 'Width per channel here', 'What is special'], [
-        ['2.4 GHz', '20 or 40 MHz [DS]', 'long range; only three channels that do not overlap; shared with Bluetooth, Zigbee and microwave ovens'],
+        ['2.4 GHz', '20 or 40 MHz [DS]', 'long range; at 20 MHz width, channels 1, 6 and 11 do not overlap, and where channels 1 to 13 are allowed, 1, 5, 9 and 13 also do not overlap; shared with Bluetooth, Zigbee and microwave ovens'],
         ['5 GHz', '20, 40 or 80 MHz [DS]', 'much more room; some channels are shared with radar and need **DFS**: listen first, and leave if radar appears'],
         ['6 GHz', '20, 40 or 80 MHz [DS]', 'the newest and cleanest; WPA3 is mandatory; strict power rules; often switched off by [the country table](#rfdev-alfa/regdomain)'],
     ], 'Three bands with three characters'),

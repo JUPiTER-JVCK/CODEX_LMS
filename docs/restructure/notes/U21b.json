@@ -9,7 +9,7 @@
  "base": "a943c128cd3899ca6efe0d5cf4902d090a769c3a",
  "times": {
   "wifi": {"formula": 102.98, "rounded": 105, "stated": 105},
-  "rfdev-alfa": {"formula": 118.71, "rounded": 120, "stated": 120},
+  "rfdev-alfa": {"formula": 118.82, "rounded": 120, "stated": 120},
   "rfdev-stack": {"formula": 86.74, "rounded": 85, "stated": 85},
   "rfdev-wifimon": {"formula": 107.71, "rounded": 110, "stated": 110}
  },
@@ -22,9 +22,8 @@
   "E237": "already fixed. rfdev-stack/firmware still says a USB device can present itself as a keyboard, with a link to Physical access.",
   "E238": "already gone. The metadata sentence is no longer in rfdev-wifimon."
  },
- "errata_new": [
-  "rfdev-alfa/channels, table cell already at the unit start: \"only three channels that do not overlap\". Where channels 1 to 13 are allowed, 1, 5, 9 and 13 also do not overlap at 20 MHz. The cell was not changed: a changed table cell fails check. Lead: please add an errata row. This unit did not edit errata.md."
- ],
+ "errata_new": [],
+ "ledger": "docs/restructure/notes/U21b.csv, 1 row. The channels table of rfdev-alfa now matches wifi/air. check --phase 4 still reports the old table until the lead copies the row into ledger.csv.",
  "locked": [],
  "later": [
   [
@@ -68,7 +67,7 @@
  "follow": [
   "after fields: leave wifi and rfdev-alfa until the lead can change ble and sdr-basics in the same build. The build of this unit succeeded with the old after fields.",
   "rfdev-alfa level is intermediate. rfdev-stack level is advanced. Blueprint Q8.",
-  "Study times, nearest five: wifi 105, rfdev-alfa 120, rfdev-stack 85, rfdev-wifimon 110. Formula values were 102.98, 118.71, 86.74, 107.71.",
+  "Study times, nearest five: wifi 105, rfdev-alfa 120, rfdev-stack 85, rfdev-wifimon 110. Formula values were 102.98, 118.82, 86.74, 107.71.",
   "Practice heading added in wifi. Item IDs stay. The other three chapters already had Practice.",
   "No run of three or more command cards. Cards stay in the text. Card IDs stay.",
   "wifi locked box 2d4dcacb7084 was already changed with Gotti's yes. It was not changed further.",
@@ -89,7 +88,7 @@
   ],
   "rfdev-alfa": [
    "opening: looks back to wifi. SDR sentence now says the reader has already met it.",
-   "channels: table cell unchanged. New paragraph links #wifi/air and repeats 2.4 GHz, 5 MHz and 20 MHz. It no longer says only three channels do not overlap.",
+   "channels: table cell now names channels 1, 5, 6, 9, 11 and 13, matching wifi/air. Old words: only three channels that do not overlap. New paragraph still links #wifi/air and repeats 2.4 GHz, 5 MHz and 20 MHz.",
    "stack: new link #rfdev-wifimon/regression for channel context",
    "enumeration: new link #rfdev-wifimon/timing. C21 did not move the section.",
    "port: new code If 3, the interface number in the lsusb tree"
