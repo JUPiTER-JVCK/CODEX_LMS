@@ -1,10 +1,12 @@
 # Research brief: Windows and Active Directory
 
-This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. Every command is **UNTESTED**. No Windows command was executed. No event-log export was collected. Any output shape is a sketch, not a captured run.
+This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. Every Windows command is **UNTESTED**. No event log was collected on a Windows machine. Any command output in this brief is a sketch of structure, not a captured run.
 
 Access date for sources fetched for this brief: **25 December 2026** (America/New_York).
 
-The reader’s machine is a Mac. The chapter uses supplied exports. A Windows virtual machine is optional, and product names for that path are **LIKELY TO CHANGE**.
+Decided by Gotti: title **Windows and Active Directory**; the chapter sits after `#sec-access`; needs `#sec-identity`, `#sec-access` and `#files`; the project is 90 minutes. The chapter ID is not decided. The research file stays `win-ad.md`.
+
+The reader’s machine is a Mac. Real tools are taught. The project has a full offline route on supplied exports.
 
 ---
 
@@ -12,30 +14,35 @@ The reader’s machine is a Mac. The chapter uses supplied exports. A Windows vi
 
 ### Position
 
-Proposed, not decided: after `#sec-identity`, inside Defensive Security. `#sec-identity` already names Kerberos, Active Directory, a service account, the domain controller, and two attacks. This chapter must not reteach that paragraph and must not add attack steps.
+After `#sec-access`. That chapter ends with sessions. This chapter asks who signed in on a Windows network, which token they received, and how an account became an administrator. `#sec-identity` already teaches the Kerberos cinema analogy, names Active Directory, a service account and the domain controller, and names Kerberoasting and the golden ticket in two sentences. This chapter links that section for the basics and then teaches the domain protocols, the logs, and the defender’s response. It does not repeat the cinema paragraph.
 
-The research file is `win-ad.md`. The chapter ID and the title are questions for Gotti, in section 9.
+`#sec-access` is authorisation for applications: OAuth, broken access control, sessions. Windows tokens and access-control lists are a different mechanism. One sentence and a link.
+
+`#files` is the home of Unix owners and mode bits. One contrast with an access-control list.
 
 ### After this chapter the reader can
 
-- Say what a security identifier is, and why a renamed account is still the same account.
-- Explain an access token, and why an administrator’s desktop process does not hold the full administrator token until elevation.
-- Read a discretionary access-control list well enough to tell an empty list from a missing list.
-- Read a supplied Security-log export and separate a successful logon from a failed one, and an interactive logon from a network logon.
-- Place a user, a computer, an organisational unit and a Group Policy link on one domain sketch.
-- Say why a daily account should not sit in Domain Admins, and which machine holds the directory.
+- Read a PowerShell pipeline as objects, and use `Get-WinEvent` to select Security events.
+- Read a user and a group, on a Windows machine or from a supplied export.
+- Say what a SID is, what an access token holds, and why an administrator’s desktop uses a filtered token until elevation.
+- Step an access check through a DACL, including a deny that must come before an allow.
+- Follow a domain logon through Kerberos, and say when NTLM is used instead. Link `#sec-identity` for the ticket idea.
+- Read events 4624, 4625, 4662, 4672, 4720, 4728, 4732, 4740, 4768, 4769, 4771 and 4776.
+- Place Group Policy in local, site, domain and OU order, including enforced links and blocked inheritance.
+- For password spraying, Kerberoasting, pass-the-hash, DCSync, a golden ticket, and an account added to an admin group: say what the abuse depends on, which logs can show it, how a defender looks for it, and how to reduce it. No attack tool commands.
+- Say which Windows 11 options Microsoft currently documents for a Mac with an Apple M-series chip, and that the fetched Microsoft page does not cover Intel Macs.
 
 ### Before this chapter
 
-Proposed needs, at most three: `#sec-identity`, `#files`, `#sec-access`. `#sec-identity` is the home of Kerberos. `#files` is the home of Unix permissions, which this chapter contrasts with once. `#sec-access` is the home of authorisation. Gotti has not confirmed this list.
+`#sec-identity`, `#sec-access`, `#files`. Decided.
 
 ### Time and level
 
-Intermediate. Planned chapter time: 170 minutes. The project is outside that total. The formula is the one already used in the book: 200 words = 1 minute, 6 lines of code = 1 minute, a runnable example +0.5, an interactive lab 5, a Python exercise 12, a thinking exercise 5, a checkpoint question 1. Command cards and the project count as 0.
+Intermediate. Planned chapter time: 170 minutes, by the formula in section 3. The project is 90 minutes and is outside that total.
 
 ### What this chapter is not
 
-It is not a second Kerberos lesson. It is not a guide to credential theft, ticket forgery, or password guessing. `#sec-identity` already names Kerberoasting and the golden ticket in two sentences. This chapter links there and stops. It does not describe tools that extract credentials. It does not ask the reader to join a real organisation’s domain.
+It is not a second Kerberos introduction. It is not a set of attack procedures. It names each abuse, the condition it needs, the events a defender can read, and the controls that reduce it. It does not give tool commands, password lists, ticket formats to forge, or steps for copying secrets. The reader practises on labelled lab exports. An optional home lab is only on a Windows machine the reader is allowed to use.
 
 ---
 
@@ -43,127 +50,158 @@ It is not a second Kerberos lesson. It is not a guide to credential theft, ticke
 
 ### Already covered
 
-- `#sec-identity` teaches Kerberos with the cinema analogy, names Active Directory, a service account and the domain controller, and names two ticket attacks only at that level. Chapter source: `chapters/ch_sec_13_identity.py`.
-- `#sec-access` is the authorisation chapter. This brief did not re-read every section. The coding agent checks it before writing a second permission lesson.
-- `#files` teaches Unix owners and mode bits. Windows permissions are a contrast, not a replacement.
-- `#defend` is “Defending Your Mac and Servers”. It is not a Windows directory chapter. Link it only if the text mentions defending a machine the reader owns.
+Read for this revision:
+
+- `#sec-identity`, `chapters/ch_sec_13_identity.py`. Kerberos is the cinema: one login, a day pass, a ticket for each film. Active Directory is named as Microsoft’s directory. A service account should not be used for an interactive login. The two attack names and the two defences — long service passwords, and guarding the domain controller — are already there. The chapter has a ticket lab.
+- `#sec-access`, `chapters/ch_sec_13b_access.py`. Authorisation is “is it yours?”. The models are roles, attributes and relations. Sessions and session fixation are the rest. Nothing in that chapter is a Windows token or a DACL.
+- `#files`. The source file was not found under `chapters/` in the earlier search. The curriculum map and the restructure audit `docs/restructure/audit/U02a.md` say the chapter teaches the Mac file tree and who may do what, including mode bits. Cite the map. Do not claim a source file that was not found.
+- `#sec-detect`, read because the win-ad project is a log investigation. That chapter already teaches log sources, correlation, thresholds, false alarms, and “do not switch the machine off, because memory is evidence.” It uses SSH and a SIEM lab. It does not teach Windows event IDs. Link it for thresholds and false alarms. Do not repeat the SIEM lesson.
+- `#hack-blue` turns earlier attacks into a detection inventory and teaches report severity. Link it for the report habit only if the project text needs it. Do not repeat the inventory.
 
 ### What is new
 
-Security identifiers, access tokens, User Account Control, NTFS access-control lists, Security-log events 4624 and 4625, domains, organisational units, Group Policy links, and a least-privilege reading of Domain Admins. The Mac reader does this from supplied files.
+PowerShell objects and pipelines; `Get-WinEvent`; reading users and groups; SIDs and tokens in a domain; UAC; DACL order; Kerberos ticket requests as events; NTLM; the twelve event IDs; Group Policy processing order; six abuses read from the defender’s side; an optional Mac home lab.
 
 ---
 
 ## 3. Section outline with the time budget
 
+### Formula
+
+Minutes = words / 200 + lines of code / 6 + 0.5 for each runnable example + 12 for a Python or JavaScript exercise + 5 for a terminal or thinking exercise + 1 for a checkpoint question + 5 for a lab. Command cards, pictures and the project count as 0.
+
 ### Mix
 
-| Piece | Count | Minutes |
+| Item | Count | Minutes |
 | --- | ---: | ---: |
-| Prose, about 4,400 words | | 22 |
-| Runnable examples | 4 | 2 |
-| Labs | 6 | 30 |
-| Python exercises | 2 | 24 |
-| Thinking exercises | 5 | 25 |
-| Checkpoint | 8 | 8 |
-| Worked reading of one export | | 59 |
+| Prose | 12,500 words | 12,500 / 200 = **62.5** |
+| Code | 54 lines | 54 / 6 = **9** |
+| Runnable examples | 3 | 3 × 0.5 = **1.5** |
+| Labs | 8 | 8 × 5 = **40** |
+| Python exercises | 2 | 2 × 12 = **24** |
+| Terminal or thinking | 5 | 5 × 5 = **25** |
+| Checkpoint questions | 8 | 8 × 1 = **8** |
 | **Total** | | **170** |
 
-The 59 minutes are the sections themselves: reading a SID, a token, an ACL, a log line and a domain sketch, with the labs beside them. Recount after the chapter exists.
+**62.5 + 9 + 1.5 + 40 + 24 + 25 + 8 = 170 minutes.**
 
-### Section budgets
+### Section budgets (must sum to 170)
 
-| Section | Minutes |
-| --- | ---: |
-| Opening and the Mac path | 8 |
-| Accounts, SIDs and tokens | 28 |
-| UAC and elevation | 22 |
-| NTFS lists | 24 |
-| Security log | 32 |
-| Domain, OU and Group Policy | 32 |
-| Least privilege and the domain controller | 16 |
-| Practice, apart from the project | included above as exercises |
-| **Chapter total** | **170** |
+| Section | Words | Code lines | Runnables | Labs | Py | Term | Q | Minutes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Opening situation and picture | 500 | 0 | 0 | 0 | 0 | 0 | 0 | 2.500 |
+| PowerShell: objects and the pipeline | 1,100 | 18 | 1 | 1 | 0 | 0 | 0 | 14.000 |
+| SIDs, tokens and UAC | 1,000 | 6 | 0 | 1 | 0 | 0 | 0 | 11.000 |
+| Access-control lists and their order | 900 | 0 | 0 | 1 | 0 | 0 | 0 | 9.500 |
+| Kerberos in a domain, and NTLM | 1,400 | 0 | 0 | 1 | 0 | 0 | 0 | 12.000 |
+| Security events and Get-WinEvent | 1,500 | 12 | 1 | 1 | 0 | 0 | 0 | 15.000 |
+| Domain, groups and Group Policy | 1,100 | 0 | 0 | 1 | 0 | 0 | 0 | 10.500 |
+| Six abuses, read by a defender | 2,400 | 0 | 0 | 1 | 0 | 0 | 0 | 17.000 |
+| Users and groups | 900 | 12 | 1 | 1 | 0 | 0 | 0 | 12.000 |
+| Optional home lab | 500 | 6 | 0 | 0 | 0 | 0 | 0 | 3.500 |
+| Common mistakes, In short, See it for real, terms | 400 | 0 | 0 | 0 | 0 | 0 | 0 | 2.000 |
+| Practice | 800 | 0 | 0 | 0 | 2 | 5 | 8 | 61.000 |
+| **Sum** | **12,500** | **54** | **3** | **8** | **2** | **5** | **8** | **170** |
 
-Practice minutes sit inside the section that teaches the idea, except the project.
+Word check: 500+1100+1000+900+1400+1500+1100+2400+900+500+400+800 = 12,500. Line check: 18+6+12+12+6 = 54.
+
+The path from a new account to an administrator is taught in the events section and the defender section, practised in Lab 8, and tested once in Python exercise A. It is not a checkpoint question.
 
 ### Chapter shape
 
-The shape in `docs/restructure/STYLE.md`. See it for real uses the supplied export. It does not assume a Windows machine.
+The shape in `docs/restructure/STYLE.md`. See it for real uses `Get-WinEvent` when the reader has a Windows machine, and the supplied export otherwise. The project works offline.
 
 ---
 
 ## 4. Research notes per section, with sources
 
-### Versions, licences, platforms
+### PowerShell
 
-| Item | What was read | Source |
-| --- | --- | --- |
-| AD DS overview | A directory stores users, computers and shared resources. Domain controllers in a domain replicate a copy of that domain’s directory. | https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview |
-| SIDs | A SID identifies an account or group. A domain SID is the domain SID plus a relative identifier. SIDs are not reused. An access token holds the user’s SID and group SIDs. | https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/security-identifiers |
-| UAC | An administrator sign-in creates a standard token and an administrator token. The desktop uses the standard token until elevation. | https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works |
-| ACLs | A missing DACL grants full access to everyone. An empty DACL denies all access. A SACL records audit attempts. | https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists |
-| NTFS | NTFS is the default file system on modern Windows and uses ACLs. | https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview |
-| Event 4624 | A successful logon is logged on the computer that was accessed, where the session was created. | https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624 |
-| Event 4625 | A failed logon is logged on the computer where the attempt was made. The same page lists logon types, including 2 Interactive, 3 Network and 10 RemoteInteractive. | https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625 |
-| Group Policy | A GPO has a container in the domain and a template in SYSVOL. Links can be site, domain or OU. Computer policy applies at startup. User policy applies at sign-in. Higher links are inherited by default. | https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview |
-| Securing AD | Least privilege, secure administrative hosts, and protection of domain controllers. The page names credential theft as a risk. It does not need to be turned into a procedure here. | https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory |
-| Autoruns | Version 14.31, published 9 December 2026, Windows tool. Not required. | https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns |
+PowerShell passes objects, not text. An object has a type, properties and methods. `Get-Member` lists them. In a pipeline, each command receives objects and passes objects on. https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_objects and https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines, both accessed 25 December 2026.
 
-The Autoruns licence text was not fetched. Do not invent it. **LIKELY TO CHANGE:** the version and the download size.
+`Get-WinEvent` reads event logs. `-LogName Security` selects the Security log. `-FilterHashtable` filters, including by `Id`. `-MaxEvents` limits the count. The cmdlet page’s examples include a Security-log query. https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent, accessed 25 December 2026.
 
-Windows evaluation downloads, virtual-machine products and their prices were not checked. Do not name a free Windows download until someone reads the current Microsoft page.
+Illustrative shape, **UNTESTED**, not a captured run:
 
-### Opening situation
+```
+Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4624 } -MaxEvents 20 |
+  Select-Object TimeCreated, Id
+```
 
-A colleague sends a folder: a user list, one ACL export, and a Security-log extract from a lab domain called `LAB`. The names are invented for the book. The reader has to say who signed in, from where, and which account has more rights than its daily work needs.
+The reader on a Mac uses the supplied export. The command is still taught, because the home lab and See it for real use it.
 
-### SIDs and tokens
+Reading users and groups: `Get-LocalUser` and `Get-LocalGroupMember` are the local commands. Domain cmdlets such as `Get-ADUser` need the Active Directory module, which a stock Windows client may not have. This brief did not fetch those cmdlet pages. The chapter may name the local commands only after the coding agent reads their pages. Until then, the taught path is the supplied user and group export, plus `Get-WinEvent` for the log. Mark the unread cmdlet pages in section 8.
 
-People use names. Windows uses SIDs. Renaming an account does not create a new SID. Deleting an account and creating another with the same name creates a new SID, and the old access does not follow. The SID page says this for a domain user who leaves and returns.
+### SIDs, tokens, UAC
 
-The token is built at sign-in. It carries the user SID and the group SIDs. A later permission check uses the token, not the typed name.
+A SID identifies an account or group. A domain SID is the domain SID plus a relative identifier. SIDs are not reused. An access token holds the user SID and group SIDs. https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/security-identifiers, accessed 25 December 2026.
 
-Teaching SID for the exercises: `S-1-5-21-100-200-300-1104`. The last number is the relative identifier. Well-known SIDs are a different shape. The chapter says that once and does not make the exercise parse every well-known SID.
+UAC: an administrator sign-in creates a standard token and an administrator token. The desktop uses the standard token until elevation. https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works, accessed 25 December 2026.
 
-### UAC
+### DACL order
 
-The UAC page says that, by default, an administrator’s applications run with the standard token, and that elevation asks for consent or credentials. The desktop process is the parent, so ordinary programs inherit the standard token. The chapter may say that. It must not describe how to bypass the prompt.
+If an object has no DACL, access is granted. If it has a DACL, the system reads ACEs in order. A matching deny of a requested right stops the check and denies access. Allows accumulate until every requested right is granted. If the list ends with a right still not granted, access is denied. Order matters: a deny that sits after an allow may never be read. https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object, accessed 25 December 2026. The ACL overview says an empty DACL denies everyone. https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists, accessed 25 December 2026.
 
-### NTFS lists
+### Kerberos in a domain, and NTLM
 
-`#files` already taught that a Unix file has an owner and mode bits. One contrast is enough: an NTFS object carries a list of entries, each naming a trustee and allowing, denying or auditing a right.
+Link `#sec-identity/kerberos` for the ticket idea. This chapter adds the domain events.
 
-The ACL page’s two edge cases belong in the chapter, because they surprise a reader who thinks “empty means open”:
+4768: a domain controller writes this when the KDC issues a TGT. A failure has a result code other than `0x0`. Failures with result codes `0x10` and `0x18` are not written as 4768; 4771 is written instead. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4768, accessed 25 December 2026. Windows Server 2016 and later show an updated 4768 after the 14 January 2025 update. The chapter says the fields can differ by update, and the project fixture states which shape it uses.
 
-- no DACL: full access to everyone;
-- empty DACL: no access.
+4769: a domain controller writes this for a service-ticket request. Ticket encryption type `0x17` is RC4-HMAC. The monitoring note says that, starting with Windows Vista and Windows Server 2008, a type other than `0x11` and `0x12` should be monitored, because those two are the AES types expected since those versions. Failure code `0x20` means an expired service ticket and is usually informational. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769, accessed 25 December 2026.
 
-Do not add a full inheritance algorithm. The coding agent may mention that child objects inherit unless inheritance is blocked, and must not invent the order of Deny and Allow. A TechNet Magazine article describes one evaluation order. It was not fetched in full for this brief. Leave the order out until that page, or a current replacement, is read.
+4771: Kerberos pre-authentication failed. Written only on domain controllers. Not written if the account has “Do not require Kerberos preauthentication”. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4771, accessed 25 December 2026.
 
-### Security log
+NTLM is a challenge/response protocol. The client hashes the password, the server sends a challenge, the client returns a response, and the domain controller checks it. The password is not sent. Negotiate prefers Kerberos and falls back to NTLM. Stand-alone logon uses NTLM. https://learn.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm, accessed 25 December 2026.
 
-4624 means a logon session was created on the accessed computer. 4625 means a logon failed on the computer where the attempt was made. Logon type 2 is interactive. Type 3 is network. Type 10 is Remote Desktop. A successful network logon is not a person sitting at that keyboard.
+4776: written when credentials are validated with NTLM, on the computer that is authoritative for those credentials. For a domain account, that is a domain controller. The event shows the source workstation, not the destination server. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4776, accessed 25 December 2026.
 
-The 4625 page also contains monitoring advice that names attack tools. Do not copy that advice into the chapter. The chapter teaches the fields a reader needs: event ID, time, account, logon type, and the computer that wrote the event.
+### The other events
 
-Supplied exports are labelled as lab fixtures. They are not a recording of a real organisation.
+- 4624: a logon session was created, on the computer that was accessed. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+- 4625: a logon failed, on the computer where the attempt was made. Logon type 2 is interactive, 3 is network, 10 is Remote Desktop. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625
+- 4662: an operation was performed on a directory object, only if the SACL asks for it. Written on domain controllers. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4662
+- 4672: special privileges were assigned to a new logon. SYSTEM logons produce many of these. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4672
+- 4720: a user account was created. The event names the creator and the new account’s SID. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720
+- 4732: a member was added to a security-enabled local group. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4732
+- 4728: the dedicated page returned 404 on 25 December 2026. Microsoft’s Audit Security Group Management page says 4728 is the same event as 4732, for a global security group, and that it is generated only for domain groups. https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-security-group-management. Appendix L lists 4728 as “A member was added to a security-enabled global group.” https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor
+- 4740: a user account was locked out. The caller computer name is recorded. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4740
 
-### Domain, OU and Group Policy
+All of those pages were accessed 25 December 2026, except 4728, which was read through the two pages named above.
 
-A domain is the boundary named on the AD DS page. A domain controller holds the directory and replicates it. An organisational unit is a container inside the domain. The Group Policy page says an OU is the lowest-level container to which Group Policy settings are assigned, and that links on a parent are inherited by default.
+### Group Policy
 
-The lab’s “block inheritance” toggle is a teaching control. The Group Policy Processing page was not fetched. Do not print a full precedence order, and do not describe enforcement, until that page is read.
+Processing order: local GPO, then site, then domain, then OUs, parent before child. A later policy can override an earlier one. The closest container overrides a higher one, unless the higher link is enforced or the lower container blocks inheritance. Enforced wins over block inheritance. A container can have more than one link; the lowest link order has precedence. Computer policy applies at startup. User policy applies at sign-in. https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing, accessed 25 December 2026.
 
-### Least privilege
+### Six abuses, defender’s side
 
-The securing-AD page says to protect Enterprise Admins, Domain Admins and Administrators, and not to use highly privileged accounts for everyday work. The chapter uses that recommendation. It does not list ways to obtain those rights.
+No tool commands. The mechanism is only what a defender needs in order to read a log and choose a control. `#sec-identity` already names Kerberoasting and the golden ticket. This section links those sentences and adds the logs and the controls.
 
-`#sec-identity` already says a service account should not be used for an interactive login, and that the domain controller should be guarded. Link those sentences. Do not repeat the attack names as a new lesson.
+**Password spraying.** The abuse tries one common password against many accounts, so that no single account reaches the lockout threshold. What it leaves: many 4625 or 4771 events, often from one source, spread across accounts, inside a short window. A lockout, 4740, may appear for an account that was tried too often. Detection: count distinct accounts with a failure from one source, not only failures of one account. `#sec-detect` already teaches that one failure is noise and a burst is not. Stop: ban common passwords, require a second factor, and set lockout so that a spray still trips a cross-account rule. Do not print a password list or a tool.
+
+**Kerberoasting.** `#sec-identity` already says a weak service-account password can be guessed offline from a service ticket. What it leaves: 4769 requests for service accounts. A ticket encryption type of `0x17` is the RC4 type on the 4769 page, and that page says to monitor types other than the AES types `0x11` and `0x12`. One 4769 is normal. A burst of service-ticket requests for many service accounts, or RC4 where AES is expected, is the pattern to investigate. Stop: long random service passwords, or a managed service account, and AES. Do not describe how to request or crack a ticket.
+
+**Pass-the-hash.** NTLM credentials include a hash of the password. The NTLM page says the client proves it has the hash, and the password is not sent. If someone else has that hash, the same proof can be made without the password. This brief does not describe how a hash is taken from a machine. What it leaves: a network logon, 4624 type 3, and a 4776 on the domain controller, for an account that should not be signing in from that workstation. Detection: NTLM logons for privileged accounts, and logons from unexpected workstations. Stop: Credential Guard, where the edition and hardware allow it. The Credential Guard page says it protects NTLM hashes and Kerberos tickets, and that it helps against pass-the-hash. It is not supported as a recommendation on domain controllers. Starting with Windows 11 22H2, it is enabled by default on domain-joined non-DC systems that meet the requirements. https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/, accessed 25 December 2026. Also: unique local administrator passwords, and fewer privileged logons on ordinary workstations.
+
+**DCSync.** A domain controller replicates directory data. The AD DS overview says domain controllers replicate a copy of the domain. https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview, accessed 25 December 2026. The abuse is a request for that replication by an account that is not a domain controller. What it can leave: 4662, if the directory object’s SACL audits the operation. The 4662 page does not use the name DCSync. The chapter must not invent the replication-right GUIDs. Section 8 records that those GUIDs were not read from a Microsoft page. Detection, once the GUIDs are cited: a 4662 whose subject is not a domain controller. Stop: only domain controllers hold replication rights. Review 4662 on the domain object.
+
+**Golden ticket.** `#sec-identity` already says theft of the ticket-signing key lets someone print day passes. The defender’s problem is that a forged ticket is meant to be accepted as a real one. This brief did not find a Microsoft event page that says one event proves a golden ticket. The chapter says that, and it does not invent a detection recipe. Stop: guard the domain controller, limit who can reach it, and follow Microsoft’s guidance to rotate the ticket-signing account after a compromise of that key. The rotation procedure was not read for this brief. Do not print the steps until a Microsoft page for that rotation is read. Do not describe how a ticket is forged.
+
+**Adding an account to an admin group.** 4720 if the account is new. 4728 if the group is a domain global group such as Domain Admins. 4732 if the group is a local group such as Administrators. The subject is who made the change. A later 4624 and 4672 show that account signing in with special privileges. Detection: every add to Domain Admins, Enterprise Admins and Administrators. Appendix L marks 4728 as low potential criticality on its own; the chapter says one add is investigated when the group is an admin group, and quotes that the appendix says environments differ. Stop: few members, a change alert, and no daily account in those groups.
+
+### Optional home lab
+
+Microsoft’s page “Options for using Windows 11 with Mac computers with Apple M1, M2, and M3 chips”, accessed 25 December 2026: Windows 365 can stream Windows 11 to M-series Macs; Parallels Desktop versions 18, 19 and 20 are authorized to run Arm versions of Windows 11 Pro and Enterprise on M1, M2 and M3. Nested virtualisation is not supported in that Parallels setup, including Windows Sandbox and virtualisation-based security. A separate Windows licence is required. https://support.microsoft.com/en-us/windows/experience/platform-variants/options-for-using-windows-11-with-mac-computers-with-apple-m1-m2-and-m3-chips
+
+That page does not mention Intel Macs, M4 or M5. Do not fill those gaps from a vendor blog. **LIKELY TO CHANGE:** Parallels versions, Windows 365 prices, and the chip list.
+
+Windows 11 minimum requirements on Microsoft’s specifications page, accessed 25 December 2026, include a 64-bit processor, 4 GB RAM, 64 GB storage, UEFI with Secure Boot, and TPM 2.0. https://www.microsoft.com/en-us/windows/windows-11-specifications That page is about a PC. It is not a Mac install guide.
+
+The home lab is optional. The chapter and the project do not require it. Prices and product names are **LIKELY TO CHANGE**.
 
 ### What is simplified
 
-The labs use short SIDs and a small domain. Real domains have more groups, trusts and policy settings. The chapter says so.
+Lab SIDs and the lab domain are teaching fixtures. A real domain has more groups, trusts and audit settings. Many of the events above are written only if the matching audit policy is on. Appendix L says default logging varies by version. The chapter says a missing event can mean auditing was off.
 
 ---
 
@@ -171,204 +209,225 @@ The labs use short SIDs and a small domain. Real domains have more groups, trust
 
 ### Main analogy
 
-A SID is the account’s staff number. The name on the badge can change. The number does not. The access token is the badge the door actually reads. Group Policy is a notice pinned on a corridor: everyone whose office is down that corridor sees it, unless the corridor door is marked as not passing notices on. Say once that the analogy is not the directory.
+The token is the badge. The DACL is the list on the door, read from the top. Group Policy is a stack of notices, and the last notice that is allowed to speak wins. A log is the visitor book. Say once that none of these is the directory itself.
 
 ### Pictures
 
-Original drawings only: a SID broken into authority, domain numbers and RID; two tokens for one administrator; a DACL with one allow and one deny; a domain with one OU and one linked GPO. Do not copy Microsoft diagrams.
+Original drawings: a pipeline of three commands; a token; a DACL read in order; a TGT request and a service-ticket request; the LSDOU order; a timeline from 4720 to 4728 to 4624. Do not copy Microsoft diagrams.
 
 ### Accessibility rules for every lab
 
 Offline. Keyboard. One column at about 390 px. Light and dark, state not by colour alone. Reduced motion: step buttons. Say when the lab is a simplified model.
 
-### Lab 1 — Name and SID (comparison)
+### Lab 1 — Build a pipeline (step-through)
 
-- **Teaches:** the SID identifies the account; the name does not.
-- **Reader controls:** rename the account; or delete it and create the same name again.
-- **On screen:** the SID before and after.
-- **Rules:** rename keeps `S-1-5-21-1-2-3-1104`. Delete and recreate issues a new SID. The lab SIDs are teaching values.
-- **Failure to discover:** treat the recreated name as the old account.
-- **Sketch:** name field, SID line, two buttons.
-- **Simplified:** no real directory.
+- **Teaches:** each stage receives objects and passes objects on.
+- **Reader controls:** add or remove a `Where-Object` stage and a `Select-Object` stage; step the pipeline one object at a time.
+- **On screen:** the object entering a stage, the property the stage reads, and the objects that leave.
+- **Rules:** the teaching input is four event objects with `Id` 4624, 4625, 4624, 4740. A filter `Id -eq 4624` passes the first and third. `Select-Object Id` then drops every other property. If the select runs before the filter, the filter has no `Id` left to read and the lab reports that the property is gone.
+- **Failure to discover:** put `Select-Object` before the filter and see the filter fail.
+- **Sketch:** pipeline slots, Step, the current object.
+- **Simplified:** four objects, two properties.
 
-### Lab 2 — Which token (comparison)
+### Lab 2 — Token after a rename (step-through)
 
-- **Teaches:** an administrator’s ordinary program uses the filtered token.
-- **Reader controls:** standard user, administrator at the desktop, administrator after elevation.
-- **On screen:** which token the program holds.
-- **Rules:** administrator and not elevated → filtered token. Administrator and elevated → administrator token. Standard user → standard token.
-- **Failure to discover:** say the desktop already holds the full administrator token.
-- **Sketch:** three role buttons and one token line.
-- **Simplified:** no real elevation prompt.
+- **Teaches:** the token carries SIDs; a rename does not change them.
+- **Reader controls:** rename the account; step sign-in; open the token.
+- **On screen:** name, SID, group SIDs, filtered or full token.
+- **Rules:** rename keeps SID `S-1-5-21-1-2-3-1104`. An administrator who has not elevated has the filtered token. Elevation is a separate step.
+- **Failure to discover:** read the new name as a new account, or read the desktop token as the full administrator token.
+- **Sketch:** account card, Step, token panel.
+- **Simplified:** two groups.
 
-### Lab 3 — Empty list or missing list (fault to diagnose)
+### Lab 3 — Step the DACL (step-through)
 
-- **Teaches:** a missing DACL and an empty DACL are opposite cases.
-- **Reader controls:** missing DACL, empty DACL, or a list with one trustee.
-- **On screen:** everyone, nobody, or the listed trustee.
-- **Rules:** missing → everyone. Empty → nobody. One trustee → that trustee only.
-- **Failure to discover:** read the empty list as “no restrictions”.
-- **Sketch:** three list states and one result.
-- **Simplified:** one object, no inheritance.
+- **Teaches:** the check reads ACEs in order and stops at the first deny of a requested right.
+- **Reader controls:** reorder three ACEs; choose the user; step the check.
+- **On screen:** the ACE being read, and allow, deny, or still checking.
+- **Rules:** ACE order in the failing case is allow Everyone read, then deny the user read. The allow is read first, read is granted, and the deny is never reached. Moving the deny above the allow makes the same user denied.
+- **Failure to discover:** leave the deny below the allow and expect the deny to win.
+- **Sketch:** ACE list, Move up, Step.
+- **Simplified:** one right, read.
 
-### Lab 4 — Read the logon (fault to diagnose)
+### Lab 4 — Kerberos or NTLM (investigation)
 
-- **Teaches:** event ID and logon type answer different questions.
-- **Reader controls:** pick a supplied line.
-- **On screen:** success or failure, and interactive, network or remote interactive.
-- **Rules:** 4624 with type 2 is an interactive success. 4624 with type 3 is a network success. 4625 is a failed logon. The lines are fixtures.
-- **Failure to discover:** call a type 3 success a person at the keyboard.
-- **Sketch:** log lines and a classification.
-- **Simplified:** five fields only.
+- **Teaches:** which events a domain logon can write, and which machine writes them.
+- **Reader controls:** choose a domain logon or a local logon; choose Kerberos available or not; open the event list the lab says should exist.
+- **On screen:** 4768 and 4769 on the domain controller for Kerberos; 4776 when NTLM validated the credential; 4624 on the computer that was accessed.
+- **Rules:** a domain Kerberos logon shows 4768 then 4769 on the domain controller, and 4624 on the target. If Kerberos cannot be used, the lab shows 4776 instead of 4768. A local logon does not show 4768.
+- **Failure to discover:** look for 4768 on the workstation, or expect 4768 for a local logon.
+- **Sketch:** three machines and an event tray the reader opens.
+- **Simplified:** one successful logon, no trusts.
 
-### Lab 5 — Where the policy applies (step-through)
+### Lab 5 — Filter the export (investigation)
 
-- **Teaches:** an OU link reaches that OU and, by default, its children.
-- **Reader controls:** computer OU; block inheritance on or off.
-- **On screen:** applied or not applied.
-- **Rules:** link on `Staff` applies to `Staff` and to `Staff/Laptops` unless inheritance is blocked. It does not apply to `Servers`.
-- **Failure to discover:** leave inheritance blocked and expect the child OU to receive the link.
-- **Sketch:** small tree and one result.
-- **Simplified:** one link, no site or domain link, no precedence order.
+- **Teaches:** `Get-WinEvent` selection, done here on the supplied export.
+- **Reader controls:** choose event IDs; set a time window; step through the matching rows.
+- **On screen:** the matching rows, and the rows the filter hid.
+- **Rules:** the fixture has 4624, 4625, 4720, 4728 and 4740. A filter of 4625 inside the spray window shows the failures. A filter that also hides 4728 removes the admin-group add from view.
+- **Failure to discover:** filter so narrowly that the group add disappears, then conclude nobody became an administrator.
+- **Sketch:** ID ticks, time window, row stepper.
+- **Simplified:** twenty fixture rows.
 
-### Lab 6 — Daily account (fault to diagnose)
+### Lab 6 — Which policy wins (build)
 
-- **Teaches:** Domain Admins is not a daily group.
-- **Reader controls:** membership of a daily account.
-- **On screen:** within the daily role, or too much privilege.
-- **Rules:** daily account outside Domain Admins passes. Membership fails.
-- **Failure to discover:** accept Domain Admins because the person is an administrator sometimes.
-- **Sketch:** account card and group list.
-- **Simplified:** one group decides the lab result. Real privilege reviews look at more groups.
+- **Teaches:** local, site, domain, OU; later wins unless enforced or blocked.
+- **Reader controls:** set a value at local, domain and OU; mark the domain link enforced; block inheritance on the OU; apply.
+- **On screen:** the winning value and the link that supplied it.
+- **Rules:** with no enforced link and no block, the OU value wins. If the domain link is enforced, the domain value wins even when the OU blocks inheritance. If the OU blocks inheritance and the domain link is not enforced, the OU’s own value wins and the domain value does not apply.
+- **Failure to discover:** block inheritance and expect it to defeat an enforced domain link.
+- **Sketch:** three link cards and two toggles.
+- **Simplified:** one setting.
 
-Six labs. Kinds: comparison, fault, step-through.
+### Lab 7 — Spray or burst (adjust)
+
+- **Teaches:** a spray is many accounts; a burst is many failures of one account.
+- **Reader controls:** slide the time window; set the distinct-account threshold; step the failures.
+- **On screen:** failures per account, distinct accounts, and spray, burst, or neither.
+- **Rules:** the fixture has eight accounts with one failure each from one source in ten minutes, and one other account with six failures. At a threshold of five distinct accounts, the eight are a spray. The six failures of one account are a burst, not a spray. A window of one minute splits the eight and the spray disappears.
+- **Failure to discover:** count only total failures, or shrink the window until the spray no longer meets the threshold.
+- **Sketch:** timeline, two sliders, classification.
+- **Simplified:** teaching thresholds, not a quoted standard.
+
+### Lab 8 — Who became an administrator (investigation)
+
+- **Teaches:** the path is a sequence: create or find the account, add it to the group, then see it sign in.
+- **Reader controls:** order the events; mark the creator, the member and the group; check the later logon.
+- **On screen:** the path, or the missing event.
+- **Rules:** the fixture path is 4720 for `helpdesk`, then 4728 adding `helpdesk` to `Domain Admins`, then 4624 and 4672 for `helpdesk`. A second fixture has the 4728 but no later 4624. The lab accepts “added, not yet seen signing in” for that fixture. A fixture with 4732 into a local Administrators group is a local admin path, not Domain Admins.
+- **Failure to discover:** stop at the successful logon and miss the earlier group add, or call a local 4732 a Domain Admins change.
+- **Sketch:** event cards the reader orders, and a path line.
+- **Simplified:** one domain, two groups.
+
+Eight labs. Kinds: step-through, investigation, build, adjust.
 
 ---
 
 ## 6. Exercises and checkpoint questions with answers
 
-Hints move one step. Commands **UNTESTED**. The checks below were run against each starter and each solution. See section 8.
+Hints move one step. Commands **UNTESTED**. The checks were run against each starter and each solution. See section 8.
 
-### Python exercise A — Read a teaching SID
+### Python exercise A — The path to administrator
 
-**Task.** `parse_sid(text)` accepts a string such as `S-1-5-21-100-200-300-1104`. It returns a dict with `authority` 5, `subauthorities` `[21, 100, 200, 300]` and `rid` 1104. Raise `ValueError` if the string does not start with `S-1-` or if a field is not an integer.
+**Task.** `admin_path(events)` receives a list of dicts. Each dict has `id`, `time`, and the fields that event needs: `subject`, `member`, `group`, `account`. Return a dict with `member`, `group`, `added_by`, and `signed_in`. `signed_in` is true only if a 4624 for that member occurs after the group add. Consider only groups `Domain Admins` and `Administrators`. If several such adds exist, use the earliest. Raise `ValueError` if no such add exists. Ignore a 4728 or 4732 for any other group.
 
-**Starter.** Treat the fourth field as the RID. The teaching SID then returns 21, and the check fails.
+**Starter.** Return the account of the last 4624. That fails when the administrator logon is not the account that was added, and when the add has no later logon.
 
-**Hint.** The RID is the last field, not the first number after `S-1`.
+**Hint.** Find the group add first. The logon is evidence about that member, not a substitute for the add.
 
-**Solution sketch.** Split on `-`. Check the prefix. Convert the remaining fields. The authority is the first of those. The RID is the last. The middle fields are the subauthorities.
+**Solution sketch.** Keep events whose id is 4728 or 4732 and whose group is one of the two admin groups. Take the earliest by time. Look for a later 4624 whose account equals that member. Return the four fields.
 
-**Why.** The name is not in the SID. The last number is the part that distinguishes this account inside its domain.
+**Why.** A successful administrator logon does not say how the account got the group. The add event names who changed the membership.
 
-### Python exercise B — Classify a logon line
+### Python exercise B — Spray or burst
 
-**Task.** `event_kind(event_id, logon_type)` returns `"interactive"`, `"network"` or `"remote-interactive"` for event 4624 with types 2, 3 or 10. Event 4625 returns `"failed"`, whatever the type. Any other event ID raises `ValueError`. An unknown type on 4624 raises `ValueError`.
+**Task.** `classify_failures(events, window_seconds, spray_accounts)` looks at events with id 4625 or 4771. It finds the densest window of `window_seconds`. Inside that window, if the number of distinct accounts is at least `spray_accounts`, return `"spray"`. Else if any one account has at least 5 failures, return `"burst"`. Else return `"ordinary"`. A window that is both a spray and a burst returns `"spray"`, because the cross-account pattern is the one a per-account lockout misses.
 
-**Starter.** Return `"interactive"` for both 4624 and 4625. The network check and the failure check fail.
+**Starter.** Count all failures and return `"burst"` if the total is at least 5. The spray fixture has eight failures across eight accounts and is classified as a burst, so the check fails.
 
-**Hint.** Decide the event ID before the logon type.
+**Hint.** Count distinct accounts inside one window. A total is not a spray.
 
-**Why.** A failed network logon and a successful network logon are different facts. Neither one is a person at the keyboard.
+**Solution sketch.** Collect failure times and accounts. For each failure as a window start, count failures and distinct accounts in the next `window_seconds`. Keep the window with the most distinct accounts, and break ties by failure count. Then apply the three rules.
+
+**Why.** Lockout watches one account. A spray stays under that limit on each account and still shows up as many accounts.
 
 ### Thinking 1
 
-**Task.** An account `alex` was deleted, and a new account `alex` was created. A file still allows the old SID. Can the new `alex` open it?
+**Task.** A pipeline selects `Id` and then filters on `TimeCreated`. Why does the filter see nothing useful?
 
-**Answer.** No. The new account has a new SID. The name matching is not the permission check.
+**Answer.** `Select-Object Id` passes on objects that no longer have `TimeCreated`.
 
-**Why.** The SID page says a SID is not reused.
+**Why.** The pipeline carries the objects the previous command emitted.
 
 ### Thinking 2
 
-**Task.** An administrator is reading mail. Which token does that mail program hold, before any elevation?
+**Task.** A deny ACE sits below an allow ACE for the same read. The user matches both. What does the access check do?
 
-**Answer.** The standard token. Elevation is a separate step.
+**Answer.** It reads the allow first, grants read, and stops. The deny is not reached.
 
-**Why.** The UAC page says administrator applications run as a standard user until elevation.
+**Why.** The check stops when the requested rights are granted or denied. Order matters.
 
 ### Thinking 3
 
-**Task.** A file has a DACL with no entries. Who can open it?
+**Task.** A workstation log shows 4624 type 3. The reader looks on that workstation for 4768 and finds none. Does that prove Kerberos was not used?
 
-**Answer.** Nobody. A missing DACL would be the opposite case.
+**Answer.** No. 4768 is written on the domain controller, not on the workstation.
 
-**Why.** The ACL page states both edge cases.
+**Why.** The 4768 page says the event is generated only on domain controllers.
 
 ### Thinking 4
 
-**Task.** A 4624 event has logon type 3. What may the reader not conclude?
+**Task.** Eight accounts each fail once from one source. One account fails six times. Which pattern does a per-account lockout miss?
 
-**Answer.** That a person signed in at that computer’s keyboard. Type 3 is a network logon.
+**Answer.** The eight single failures. Each account stays under a lockout of five. The six failures are the pattern lockout is built for.
 
-**Why.** The logon-type table on the 4625 page separates type 2 from type 3.
+**Why.** Spraying spreads the failures across accounts.
 
 ### Thinking 5
 
-**Task.** `#sec-identity` already says a service account should not be used for an interactive login. What does this chapter add?
+**Task.** `#sec-identity` already says to guard the domain controller. What does this chapter add for a golden ticket?
 
-**Answer.** How to see that account in a directory and a log: its SID, its groups, and whether a logon line is interactive. It does not add an attack procedure.
+**Answer.** That a forged ticket is meant to look valid, that this brief found no Microsoft page naming one event as proof, and that the signing key and the domain controller are the things to protect. It does not add a forging procedure.
 
-**Why.** One concept, one home.
+**Why.** The earlier chapter owns the name and the two-sentence defence. This chapter owns the log caution.
 
 ### Checkpoint
 
-1. **What does Windows use internally to identify an account?** Its SID.
-2. **Does renaming an account change its SID?** No.
-3. **What does an access token carry?** The user’s SID and the SIDs of the user’s groups.
-4. **Before elevation, which token does an administrator’s desktop program use?** The standard token.
-5. **What does an empty DACL grant?** No access.
-6. **Where is a successful logon event 4624 written?** On the computer that was accessed, where the session was created.
-7. **What is an organisational unit?** A container in the domain, and the lowest-level container to which Group Policy settings are assigned.
-8. **Should a daily account be a member of Domain Admins?** No.
+1. **What does a PowerShell pipeline pass from one command to the next?** Objects.
+2. **Which cmdlet reads the Security log?** `Get-WinEvent`.
+3. **Does renaming an account change its SID?** No.
+4. **Where is a DACL read from?** From the first ACE, in order.
+5. **Where is event 4768 written?** On a domain controller.
+6. **What does event 4776 record?** An NTLM credential validation, on the computer that is authoritative for the account.
+7. **In Group Policy, which link wins over block inheritance?** An enforced link.
+8. **Which event says a member was added to a domain global group?** 4728.
 
-Logon type 3 is not a checkpoint. Lab 4 and thinking 4 already test it.
+The spray rule is not a checkpoint. Lab 7 and exercise B already test it.
 
 ---
 
 ## 7. The project
 
-**Question.** Who signed in to this lab domain, and which account has more rights than its work needs?
+**Question.** Who logged in, and how did they become an administrator?
 
 **Level.** Intermediate.  
-**Time.** Proposed 75 minutes. Not decided. Not part of the chapter total.  
-**Needs.** This chapter. No Windows machine. The supplied exports.
+**Time.** 90 minutes. Decided. Not part of the chapter total.  
+**Needs.** This chapter. A Windows machine is optional. The supplied exports are enough.
 
 ### Files to ship
 
-- A user list with names, SIDs and groups.
-- One ACL export for a folder.
-- A Security-log extract with 4624 and 4625 lines.
-- A short domain sketch: domain, two OUs, one GPO link.
-- A note that every file is a lab fixture.
+- A Security-log export with the twelve event IDs used in the chapter, labelled as a lab fixture.
+- A user and group export.
+- A short note of which audit policies the fixture assumes.
+- Recorded hashes of those files.
 
 ### Loop
 
 1. **Question.** Write the question above.
-2. **Collect.** Hash the shipped files with `shasum -a 256`. **UNTESTED.**
-3. **Inspect.** Match names to SIDs. Classify each log line. Read the ACL. Mark any daily account in Domain Admins.
-4. **Explain.** Say what each finding does and does not show. A type 3 logon is not a keyboard logon. A renamed account is not a new SID.
-5. **Report.** One page: the question, the hashes, the findings, and the limit of the fixtures.
+2. **Collect.** Hash the exports with `shasum -a 256`. **UNTESTED.** If a Windows lab exists, the reader may also run the taught `Get-WinEvent` filter and keep that output. The offline route uses the export.
+3. **Inspect.** Separate Kerberos failures from NTLM failures. Find the spray or the burst. Find 4720, 4728 or 4732, and the later 4624 and 4672.
+4. **Explain.** Say who signed in, which account was added to which admin group, who made the add, and what the logs do not prove.
+5. **Report.** The question, the hashes, the timeline, and the limits.
 
 ### Expected evidence
 
-Hashes, the classified lines, and a sentence that the files are fixtures.
+Hashes, a timeline, and a sentence that a missing event can mean auditing was off.
 
 ### Rubric
 
-The report separates a fact in the export from a guess. It does not describe an attack.
+The report names the group-add event, not only the later logon. It does not include attack commands. It stays inside the fixture.
 
 ### Stretch
 
-Say which GPO link applies to a named computer, using the Lab 5 rule, and name the inheritance limit.
+Say whether any 4769 in the fixture uses encryption type `0x17`, and what the 4769 page says to monitor. Do not call that proof of Kerberoasting by itself.
 
 ### Offline route
 
-The whole project works offline. No account. No domain join.
+The whole project works from the exports. No Windows machine. No account. `Get-WinEvent` is the real tool on the optional lab, with the export as the offline route.
 
 ### iTERMiNAL
 
-`#HEX` or the Bytes panel may show an export as bytes. Ordinary command beside it: `shasum -a 256`. Do not claim a panel parses Windows event logs unless the fact sheet says so. This brief did not find that claim.
+`#HEX` may show an export as bytes. Ordinary command: `shasum -a 256`. Do not claim a panel parses Windows events unless the fact sheet says so.
 
 ---
 
@@ -378,69 +437,81 @@ The whole project works offline. No account. No domain join.
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| Lab rules and Python exercises | `python3 docs/expand/research/win-ad-checks.py` printed `all checks passed`. Each lab’s success case and failure case passed. Both solutions passed. Both starters failed. | The script tests the brief’s rules. It does not test a finished lab widget. |
+| Lab rules, Python exercises and the time table | `python3 docs/expand/research/win-ad-checks.py` printed `all checks passed`. Each of the eight labs passed its success case and its failure case. Both solutions passed. Both starters failed. The section table summed to 170. | The script tests the brief’s rules and the planned minutes. It does not test a finished lab. |
 
 ### Could not verify
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| Any Windows command | Not executed. The research machine is a Mac. | Every Windows command stays UNTESTED. The chapter can stay on supplied exports. |
-| Group Policy processing order | The overview was read. The processing page was not. | Do not print precedence, enforcement or a block-inheritance command. |
-| ACL evaluation order | The ACL overview was read. The detailed Deny and Allow order was not. | Teach missing versus empty. Do not teach the full order yet. |
-| Windows download and VM products | Not checked. | No product, price or free-tier claim. |
-| Autoruns licence | Download page read. Licence text not read. | Do not state the licence. |
-| Real event-log fields on a current Windows build | Documentation examples only. | Fixtures must be built and then read. Do not invent a live export. |
-| `#sec-access` overlap | Not re-read line by line. | Coding agent checks before writing permissions. |
+| Any Windows command | Not executed. | `Get-WinEvent` and every other Windows command stay UNTESTED. |
+| Event 4728 page | The usual event URL returned 404. The group-management page and Appendix L were read instead. | Cite those two pages. Recheck the event URL on the day of writing. |
+| Replication-right GUIDs for DCSync detection | Not read from a Microsoft page. | Do not print the GUIDs until they are cited. |
+| Golden-ticket detection | No Microsoft event page said one event proves it. | Say the logs may not prove it. Do not invent a recipe. |
+| krbtgt rotation steps | Not read. | Do not print the steps yet. |
+| `Get-LocalUser`, `Get-ADUser` | Cmdlet pages not fetched. | Do not print those commands until the pages are read. |
+| Intel Macs, M4, M5 | The Microsoft Mac page names M1, M2 and M3 only. | Do not claim the other machines. |
+| `#files` source | Not found under `chapters/`. | Cite the map. |
+| Fixture bytes | Not built. | Do not invent export rows. |
 
 ### Risks
 
-- The chapter can slide from reading a log into an attack procedure. Stop at the fields and the defence already recommended by Microsoft.
-- `#sec-identity` already names two attacks. Repeating them here would give them a second home.
-- A Mac reader cannot run Event Viewer. The supplied export is the course.
-- Lab fixtures that look like a real company will be mistaken for evidence. Label them.
+- The defender section can slide into attack steps. The handoff forbids tool commands and forging steps.
+- `#sec-identity` already names two attacks. This chapter links that paragraph and adds logs and controls.
+- Audit policy can be off. A missing event is not proof that nothing happened.
+- A Mac reader cannot run `Get-WinEvent`. The export is the course. The command is still taught.
+- The Microsoft Mac page is narrower than current hardware. Say what the page says.
 
 ### Easy to oversimplify
 
-- “The account name is the identity.” False. The SID is.
-- “An administrator is always elevated.” False.
-- “An empty permission list means everyone.” False.
-- “A successful logon means someone sat at the machine.” False for type 3.
-- “Child OUs always receive the parent’s policy.” False when the lab blocks inheritance. The real processing rules still need the unread page.
+- “The pipeline passes text.” False. It passes objects.
+- “A deny always wins.” False if an earlier allow already ended the check.
+- “4768 is on the workstation.” False.
+- “Five failures are a spray.” A spray is many accounts.
+- “A 4672 means an attack.” SYSTEM produces 4672 often.
+- “One 4769 proves Kerberoasting.” False.
 
 ---
 
 ## 9. Handoff to the coding agent
 
-Do not choose file names, lab IDs or widget structure until Gotti has answered the questions below. Do not edit `#sec-identity` except to add a link, and only if the lead asks for that link in the same change.
+Do not choose file names, lab IDs or widget structure. The chapter ID is still open. Title, position, prerequisites and project time are decided.
 
-### Questions only Gotti can answer
+### Decisions already made
 
-1. Where does the chapter sit? Proposed: after `#sec-identity`.
-2. What are the chapter ID and title? The research file is `win-ad.md`. No ID is decided.
-3. Are the three prerequisites `#sec-identity`, `#files` and `#sec-access`?
-4. Is the project 75 minutes?
-5. May the chapter stay entirely on supplied exports, with a Windows machine optional?
+1. Title: Windows and Active Directory.
+2. Position: after `#sec-access`.
+3. Needs: `#sec-identity`, `#sec-access`, `#files`.
+4. Project: 90 minutes. Question: “Who logged in, and how did they become an administrator?”
+5. Real tools are taught. The project has a full offline route.
 
-### Deliverables, after those answers
+### Still open
 
-1. **Chapter shell** in the book’s shape. Finish: goals, needs, opening, sections, mistakes, In short, Practice, See it for real, key terms.
-2. **SID and token section, Lab 1, Lab 2, Python A.** Finish: rename keeps the SID; the desktop token is filtered.
-3. **NTFS section and Lab 3.** Finish: missing DACL and empty DACL give opposite results. Link `#files` once.
-4. **Log section, Lab 4, Python B.** Finish: 4624 and 4625; type 3 is not a keyboard logon. No attack-tool list.
-5. **Domain and Group Policy section and Lab 5.** Finish: OU link and default inheritance. No precedence order until the processing page is read.
-6. **Least-privilege section and Lab 6.** Finish: daily account outside Domain Admins. Link `#sec-identity` for Kerberos. No new attack steps.
-7. **Five thinking exercises and eight checkpoint questions** as section 6.
-8. **Project** with fixture labels, hashes, and an offline route.
-9. **Time recount.** Finish: 160–180. The plan is 170.
-10. **Links** to `#sec-identity`, `#files`, and `#sec-access` if that prerequisite is confirmed.
+The chapter ID.
+
+### Deliverables
+
+1. **Chapter shell** in the book’s shape. Finish: goals, needs, opening, sections, mistakes, In short, Practice, command reference, See it for real, terms.
+2. **PowerShell section and Lab 1.** Finish: objects, pipeline order, and the select-before-filter failure.
+3. **SID, token, UAC section and Lab 2.**
+4. **DACL section and Lab 3.** Finish: a deny below an allow does not win.
+5. **Kerberos and NTLM section and Lab 4.** Link `#sec-identity/kerberos`. Finish: 4768 is on the domain controller.
+6. **Events section, Get-WinEvent, Lab 5.** Finish: all twelve event IDs appear, each with the machine that writes it where the page says so.
+7. **Group Policy section and Lab 6.** Finish: LSDOU, enforced, block inheritance.
+8. **Defender section and Lab 7.** Finish: the six abuses, each with logs, detection and a stop. No tool commands.
+9. **Users and groups section and Lab 8.** Finish: the path from the add to the logon.
+10. **Optional home lab.** Finish: only what the Microsoft Mac page says, marked LIKELY TO CHANGE.
+11. **Python A and B, five thinking exercises, eight checkpoint questions.**
+12. **Project**, 90 minutes, offline route.
+13. **Time recount** to 160–180. The plan is 170.
+14. **Links** to `#sec-identity`, `#sec-access`, `#files`, `#sec-detect`.
 
 ### Dependencies
 
-- The questions in this section come before the chapter ID is written into the book.
-- 2 before 4 and 6.
-- 3 before the project’s ACL step.
-- 5 before the stretch.
-- 9 last.
+- 2 before 6 and 9.
+- 5 before 6.
+- 6 before 8 and 9.
+- 12 after 8 and 9.
+- 13 last.
 
 ---
 
