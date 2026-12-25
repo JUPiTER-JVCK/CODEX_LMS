@@ -14,7 +14,7 @@ blocks = [
     CALLOUT('warn', 'Only test what is yours',
             'The capture in this chapter is made up. If you later look at real Bluetooth devices, use your own, in your own space. Interfering with, tracking or connecting to other people\'s devices is illegal in most places. Real BLE sniffing needs special hardware (a Bluetooth LE sniffer dongle) and, for connections, catching the connection request on air, which is why captures of other people\'s sessions are rare and are not what this chapter is about.'),
 
-    H2('Two radios, one name', 'family'),
+    H2('Bluetooth Classic and Low Energy: two radios, one name', 'family'),
     TABLE(['', 'Bluetooth Classic (BR/EDR)', 'Bluetooth Low Energy'], [
         ['Radio', '79 channels, 1 MHz wide, hopping about 1600 times a second', '40 channels, 2 MHz wide: 3 for advertising, 37 for data'],
         ['Use', 'continuous streams: audio, file transfer', 'short, occasional messages; sensors, locks, trackers'],
@@ -118,7 +118,7 @@ blocks = [
     '''),
     P('''Everything after this packet is a **connection event**: once per interval the two devices meet on a channel and exchange one or more packets. The access address makes this connection\'s packets unmistakable and is, with the CRC initial value, the **only protection against someone injecting packets into the link before encryption starts**: both are random per connection and visible to anyone who heard the `CONNECT_IND`.'''),
 
-    H3('When does the link give up?', 'ble-timing'),
+    H3('Supervision timeout: when does the link give up?', 'ble-timing'),
     P('''Three numbers from `CONNECT_IND` shape the life of a connection. The **interval** is the time between events. The **latency** says how many events the peripheral may sleep through. The **supervision timeout** says how long silence is tolerated:'''),
     RUN('''
     raw = bytes.fromhex("%s")                       # interval, latency, timeout from packet 4
@@ -150,7 +150,7 @@ blocks = [
         ['`LL_ENC_REQ`, `LL_START_ENC_REQ`', 'switch encryption on', 'from here on you see lengths and times only'],
         ['`LL_TERMINATE_IND`', 'goodbye, with a reason', 'the difference between “ended” and “lost”'],
     ], 'Link-layer control messages to look for'),
-    H3('Where next? Two hopping rules', 'ble-hop'),
+    H3('Channel hopping: two rules', 'ble-hop'),
     P('''Both devices calculate the next channel, and nobody announces it. There are two rules. Rule 1, **channel selection algorithm #1**, adds a fixed step: `next = (last + hop) mod 37`. If the result is a channel that is switched off in the **channel map**, it is replaced by an allowed one, chosen by index. The hop increment here is 5, so the unmapped channel goes 5, 10, 15, 20, 25, 30, 35, then 40 mod 37 = 3, 8, 13, and so on. The capture starts at the third connection event (the first two, on data channels 5 and 10, are not in the file), so its first packet, 5, is on data channel 15.'''),
     P('''The pseudo-header records the **RF channel index** (the frequency, `(MHz - 2402) / 2`), which is the data channel number plus one for channels 0 to 10 and plus two above that, because the advertising channel 38 sits at RF index 12 between them. So packets 5 to 9 are on RF channels 17, 22, 27, 32 and 37, and packet 10 wraps to RF channel 4 (data channel 3). You can read this straight from the first byte of each frame in the hex view.'''),
     P('''Rule 2, introduced with Bluetooth 5, mixes the event number with a value from the access address and gives a sequence without a visible pattern. It respects the channel map too. This program calculates both:'''),
@@ -377,6 +377,7 @@ blocks = [
        '**Behaviour on error:** does a failed pairing or an oversize packet crash the device?'),
     P('''[The testing chapter](#wltest) turns these into a checklist and a method. Next: the low-power mesh protocols that sit in smart homes, [Zigbee, Thread and Matter](#lowpower), which solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
 
+    H2('Practice', 'practice'),
     EX('ble-ex-ad', 'Parse the advertising data', 'py',
        '''Advertising data is a list of AD structures, each `length, type, value` where `length` counts the type byte plus the value. A length of 0 ends the list. Write `parse_ad(data)` that returns a list of `(type, value_bytes)` and raises `ValueError` if a structure runs past the end. Use it on the lock\'s advertising data, `02 01 06 08 09 4c 61 62 4c 6f 63 6b 03 03 0f 18`. Print the device name (type `0x09`) decoded as text.''',
        '''
@@ -516,7 +517,7 @@ terms = [
 
 CHAPTER = chapter('ble', 'Bluetooth and Bluetooth Low Energy',
                   'The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer',
-                  'wifi', 125,
+                  'rfdev-wifimon', 125,
                   ['Calculate the airtime of the four BLE PHYs',
                    'Read a BLE advertisement and a CONNECT_IND, check a CRC, and compute both hopping rules',
                    'Decode ATT messages, and say what stays visible after encryption',

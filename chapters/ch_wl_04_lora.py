@@ -21,7 +21,7 @@ blocks = [
     ], 'The two names'),
     P('''The radio parameters trade **range** against **speed**. A **spreading factor (SF)** from 7 to 12 sets how long one chirp lasts. Each step up doubles the length and packs only one more bit into the chirp: at SF7 a chirp takes about 1 ms and carries 7 bits, at SF12 about 33 ms and 12 bits. A higher SF is therefore heard much further, but the same message takes far longer on the air. In a 125 kHz channel SF7 carries about 5.5 kbit/s and SF12 about 0.3 kbit/s, and a frame at SF12 occupies the channel for more than a second. That matters for security twice: devices are only allowed to transmit a small fraction of the time (in Europe around 1 percent per sub-band, the **duty cycle**), so every byte of overhead is expensive, which is why LoRaWAN uses a 4-byte MIC and a 16-bit counter on the air; and a slow, long frame is easy to record and replay.'''),
 
-    H2('The network: who does what', 'arch'),
+    H2('Gateways and servers: who does what in the network', 'arch'),
     ASCII('''
       ⟪g:end device⟫ ))) ⟪b:gateway⟫ ──(IP)──▶ ⟪b:network server⟫ ──▶ ⟪y:join server⟫  (holds the root key)
       (sensor)      ⟪d:forwards every frame it hears⟫      checks the MIC and the counter,      │
@@ -143,6 +143,7 @@ blocks = [
        '**Over-the-air updates:** is firmware signed, and delivered in a way that cannot be replayed or rolled back?'),
     P('''[Testing wireless security](#wltest) collects these checklists into a method.'''),
 
+    H2('Practice', 'practice'),
     EX('lora-ex-b0', 'Build the blocks the MIC and the keystream start from', 'py',
        '''The MIC and the payload encryption of a data frame both start from a 16-byte block built from the frame\'s header values (no AES is needed for this step). Write `b0(direction, devaddr, fcnt, length)` for the MIC: `0x49`, four zero bytes, the direction (0 uplink, 1 downlink), the DevAddr as 4 bytes least significant first, the 32-bit frame counter as 4 bytes least significant first, a zero byte, and the length of the message (the frame without its MIC). Write `a_block(direction, devaddr, fcnt, i)` for the keystream: the same, but starting with `0x01` and ending with the block number `i` (starting at 1) in place of the length. Print `b0(0, 0x260b1234, 0, 19).hex()` for the first uplink of the capture, whose message is 19 bytes long (1 MHDR, 4 DevAddr, 1 FCtrl, 2 FCnt, 1 FPort, 10 payload).''',
        '''
