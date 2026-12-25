@@ -2,7 +2,7 @@ from more import *
 
 blocks = [
     P('You changed a sentence in the prompt. You try three questions, the answers look better, and you ship it. On Monday the support team reports that the assistant now apologises in every message and gets dates wrong. Nobody had tried a date. This chapter replaces “looks better” by a number, and then spends some time on how that number can mislead you.'),
-    H2('What does good mean?', 'define'),
+    H2('Success criteria: what does good mean?', 'define'),
     P('Before you can measure, you have to say what counts as success, in a way two people would judge alike. “Helpful” is not a criterion. “Names the correct office and its opening hours” is one. If you and a colleague grade ten answers separately and disagree on four, rewrite the criterion before you write any code.'),
     TABLE(['Kind of check', 'Works for', 'Example'], [
         ['Exact comparison', 'labels, numbers, names', '`answer == "00:15"`'],
@@ -12,10 +12,10 @@ blocks = [
         ['A person', 'taste, risk, everything new', 'read twenty answers every week'],
     ]),
     P('Use the first kind that works. For agents, judge the **result** and not the path: is the ticket closed, does the file exist, do the tests pass? There are many good ways to get there, and a test that demands particular steps punishes the clever ones.'),
-    H2('A test set that resembles life', 'dataset'),
+    H2('Held-out cases: a test set that resembles life', 'dataset'),
     P('Collect real inputs. Then add what real users will do and you would rather not think about: an empty message, a question in another language, two questions at once, a request that must be refused, a question whose answer is “I don’t know”. Thirty good cases beat three hundred invented ones that all sound like you.'),
     P('Split the cases in two. Tune your prompt on the first part. Look at the second part only before a release. If you use every case for tuning, you will end up with a prompt that is very good at those cases.'),
-    H2('How much is 83%?', 'noise'),
+    H2('Intervals and paired tests: how much is 83%?', 'noise'),
     P('Your assistant passes 25 of 30 cases. After a change it passes 27. Is it better? The [statistics chapter](#stats) had the tool for this: an interval.'),
     RUN('''
     from math import sqrt
@@ -58,7 +58,7 @@ blocks = [
     ''', 'new wins 3, old wins 1:  0.62\nnew wins 9, old wins 1:  0.021\nnew wins 40, old wins 31: 0.34\nnew wins 12, old wins 8:  0.50'),
     P('Nine against one is convincing. Forty against thirty-one is not, although forty sounds like a lot. Twelve against eight, from the table above, is not either: a fair coin splits at least that unevenly half of the time. And whatever the test says, read the cases that got worse. One of them may be the one that matters.'),
     P('Start with the eight regressions. Suppose seven involve a missing West response. The candidate has learned to provide a confident total from East alone. The twelve improvements might all be better spelling of building names. Counting these outcomes equally expresses a value judgement. Decide which failures block release before seeing which version benefits.'),
-    H2('Ask more than once', 'repeat'),
+    H2('Repeated trials: ask more than once', 'repeat'),
     P('The same question can get a right answer today and a wrong one tomorrow. Run every case several times, for example three. Then you can ask different questions: how often is it right on average, does it get there at least once, and is it right **every time**? A task with the outcomes pass, fail, pass looks promising if someone can inspect the alternatives and choose a good one. It looks risky if a scheduled job must succeed unattended every time. For something that runs unattended, only the last question counts.'),
     P('The lab holds recorded trials of four tasks of the inventory assistant. Change just the passing rule in this panel.'),
     WIDGET('aieval'),
@@ -73,7 +73,7 @@ blocks = [
     H3('What belongs in the next evaluation?'),
     P('Keep a small permanent set of cases representing each confirmed failure mechanism. Vary the site, quantities and wording so that the candidate cannot pass simply by returning a familiar number. Include a case where zero is a real observation and another where a timed-out lookup produced no observation at all. They should lead to different reports.'),
     P('When the underlying service varies, run repeated trials for both versions under comparable conditions. A pattern that vanishes on the second run deserves a different investigation from a failure reproduced on every replay. Keep fresh examples aside to estimate performance after development. As soon as the team reads a case and tunes the assistant around it, the case has begun teaching the team, even if no model weights changed.'),
-    H2('A model as judge', 'judge'),
+    H2('Judge models: a model as judge', 'judge'),
     P('For free text you can let another model grade. It is fast and never tired, and it has habits: it likes long answers, it likes the first of two, it likes text that sounds like its own. Treat it as a new employee. Before you trust it, let it grade fifty answers that you have graded yourself, and compare.'),
     RUN('''
     # person says, judge says -> how many of 100 answers
@@ -96,7 +96,7 @@ blocks = [
         ['Swap the order', 'when comparing two answers, ask twice, once each way round, and count only agreements'],
         ['Hide the author', 'never say which answer comes from the new version'],
     ]),
-    H2('Debug a grader that rewards the wrong answer', 'grader'),
+    H2('Graders: debug one that rewards the wrong answer', 'grader'),
     P('A grader can be a program, and a program can be fooled. The inventory fixture with East = 5 and West = 2 expects a count of seven. A quick substring test passes “There are 17 monitors” and “There are seven monitors” can fail it. Instead, ask the adapter for a structured observation and compare the value with the reference data. Run this check in both languages and change one result at a time.'),
     TRY('Catch a lucky guess',
         '''
@@ -123,7 +123,7 @@ blocks = [
     P('Add West to the source list. The check accepts the answer, yet a model could have invented both names. In a stronger test take the evidence list from successful tool spans recorded by the host. Separate result accuracy, policy compliance and cost. One weighted score can hide a failure on the most important dimension.'),
     CALLOUT('tip', 'Calibrate the grader', 'Keep one known good run and at least two intentionally flawed ones. Try a right count with a missing lookup and a wrong count with both lookups. If either passes, improve the grader before comparing releases.'),
     P('A right count with a missing lookup has to fail. That does not break the rule to [judge the result and not the path](#ai-evals/define): a missing lookup is missing evidence, not a different way to the answer.'),
-    H2('More than right or wrong', 'cost'),
+    H2('Cost per solved task: more than right or wrong', 'cost'),
     P('A version that is right 2% more often and costs five times as much may be a bad trade. Record the time, the tokens and the price with every run, and divide by the number of tasks **solved**, not attempted. A cheap model that needs three attempts and a person to clean up afterwards is not cheap.'),
     EX('aiev-ex-cost', 'Cost per solved task', 'py',
        'Each run is a dictionary with `task`, `ok` and `cost`. A task may have several runs, because failed ones were repeated. Write `cost_per_solved(runs)`: the total cost of all runs, failures included, divided by the number of tasks with at least one success. Return `None` if nothing was solved.',
@@ -138,13 +138,13 @@ blocks = [
        starter='def cost_per_solved(runs):\n    return sum(r["cost"] for r in runs) / len(runs)',
        check='r = [{"task": 1, "ok": False, "cost": 2}, {"task": 1, "ok": True, "cost": 2}, {"task": 2, "ok": True, "cost": 1}, {"task": 3, "ok": False, "cost": 5}]\nassert cost_per_solved(r) == 5.0\nassert cost_per_solved(r[:1]) is None\nassert cost_per_solved([]) is None',
        why='A cheap model that needs four attempts can be more expensive than a good one that needs one. That becomes visible only if the failures are paid for by the successes.'),
-    H2('How test results go bad', 'pitfalls'),
+    H2('Evaluation pitfalls: how test results go bad', 'pitfalls'),
     UL('**The answers leaked.** Public benchmarks are on the web, and the web is training data. A high score on a famous test may be memory. Your own cases, never published, are worth more.',
        '**The test became the goal.** After fifty rounds of tuning on the same thirty cases the score measures your patience. Replace some cases every month with new ones from real use.',
        '**The environment helped.** An agent found last week’s solution in the version history, or changed the test instead of the code. Read complete transcripts of a few runs, successful ones included.',
        '**The grader was wrong.** When a score looks too good or too bad, suspect the grader first. An exact comparison may reject “00:15 Uhr” or accept an empty answer.',
        '**The world moved.** A question about “the current price” had the right answer in spring.'),
-    H2('Watch it in real use', 'production'),
+    H2('Production monitoring: watch it in real use', 'production'),
     P('Tests before release tell you what you thought of. Real use tells you the rest. Record each request with its version, look at a random sample every week, and make it easy for users to say “this was wrong”. Every such report becomes a new test case. After a year, this collection is the most valuable part of the system. Models can be bought.'),
     H2('Practice', 'practice'),
     EX('ai-systems-ex-grade', 'Count tasks that passed reliably', 'py',

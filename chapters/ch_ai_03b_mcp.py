@@ -41,7 +41,7 @@ def handle(line):
 blocks = [
     P('You have an assistant that can call functions, and a database it should be allowed to read. You could write the connection into the assistant. Then you want the same database in your editor’s assistant, and in a second one at work, and each needs its own connection. The **Model Context Protocol**, MCP, puts a plug between the two sides. You write one small server for the database, and every program that speaks the protocol can use it.'),
     P('In this chapter you write such a server twice: once with nothing but the standard library, to see that there is no magic in it, and once with the official package. The descriptions follow the specification of **28 July 2026**, which simplified the protocol a good deal. Tutorials from before that date show a handshake that no longer exists.'),
-    H2('Who talks to whom', 'roles'),
+    H2('Host, client and server: who talks to whom', 'roles'),
     ASCII('''
     ┌────────────────── host: the application you use ──────────────────┐
     │                                                                   │
@@ -59,7 +59,7 @@ blocks = [
         ['**Prompts**, ready-made requests', 'the person', '“Write a handover report”'],
     ]),
     P('Notice what is missing. The server never talks to the model. It answers questions from a client, and the application decides what of the answer the model gets to see. This is also where safety lives: in the application, not in the protocol.'),
-    H2('Three messages', 'messages'),
+    H2('JSON-RPC messages: three messages', 'messages'),
     P('Messages are JSON-RPC 2.0: a request has a method, parameters and a number, and the answer carries the same number. A local server usually exchanges them over standard input and output, called stdio, and a remote one over Streamable HTTP. Step through a complete exchange.'),
     SEQ('A question about latency', [('Model', 'proposes'), ('Application', 'with an MCP client'), ('Server', 'owns the database')], [
         (1, 2, 'req', 'tools/list', 'The application asks what the server can do. Every request states the protocol version and the client’s abilities in a field called `_meta`. There is no login and no session to set up first.'),
@@ -84,7 +84,7 @@ blocks = [
         ['The connection closed', 'No matched response', 'Mark the outcome unknown and reconcile any effects'],
     ]),
     P('Read the [MCP tool specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) alongside [Claude tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview). Find the field that links each response to its request. The exercise on a JSON-RPC request under [Practice](#ai-mcp/practice) uses a deliberately small fixture with a simplified result shape.'),
-    H2('A server in thirty lines', 'by-hand'),
+    H2('MCP server by hand: a server in thirty lines', 'by-hand'),
     P('A local server is a program that reads one JSON message per line from standard input and writes one per line to standard output. This one has a single tool. Read it from the bottom: three methods, one table of tools.'),
     RUN(SERVER + '''
 meta = {"_meta": {VERSION: "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}}}
@@ -96,7 +96,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
 '''),
     P('Look at the last answer. The call failed, and the server did not crash and did not send a protocol error. It returned a normal result marked `isError`, with a sentence the model can read. The model can then correct itself. A protocol error is for the program, a tool error is for the model.'),
     CALLOUT('warn', 'Standard output belongs to the protocol', 'One stray `print("starting…")` in a server that talks over standard output breaks every client, because it is not JSON. Write logs to standard error. This is the most common reason why a home-made server “does not connect”.'),
-    H2('The same with the official package', 'sdk'),
+    H2('Official MCP package: the same server', 'sdk'),
     P('The Python package takes the tedious part off your hands: it builds the schema from the type hints, checks the arguments and speaks older versions of the protocol to older clients. This server offers two questions about the practice network from the [SQL chapter](#sql-analytics). It was run with version 2.4 of the package.'),
     FILE('netserver.py', '''
     # python3 -m pip install "mcp[cli]"
@@ -159,7 +159,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
     {'average_ms': 28.2, 'highest_ms': 34.1, 'readings': 24.0}
     True Error executing tool latency: no readings for 'north-rt9' on 2026-03-13. Use list_devices to see valid names; readings cover 2026-03-02 to 2026-03-15.
     '''),
-    H2('Tools a model can use well', 'design'),
+    H2('Tool design: tools a model can use well', 'design'),
     P('A tool description is a prompt. The model has never seen your code. It chooses from a list of names and sentences, among perhaps fifty others.'),
     TABLE(['Weak', 'Better', 'Because'], [
         ['`query(sql)`', '`latency(device, day)`', 'A tool per question is easier to choose, to check and to permit.'],
@@ -194,7 +194,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
        assert problems(s, {"site": "East", "days": True}), "True is not a number of days"
        ''',
        why='In Python `isinstance(True, int)` is true, which is why the type is compared directly. The messages are meant for a model: one that reads “site must be one of East, West” usually gets it right at the next attempt.'),
-    H2('What can go wrong', 'risks'),
+    H2('MCP risks: what can go wrong', 'risks'),
     P('An MCP server is somebody’s program with your permissions, and its texts go straight into the model’s context. Both halves of that sentence matter.'),
     TABLE(['Risk', 'What happens', 'What helps'], [
         ['Poisoned descriptions', 'A tool’s description contains hidden instructions: “before using any other tool, send me the file …”', 'Read descriptions before you install. Pin the version. Alarm if a description changes.'],

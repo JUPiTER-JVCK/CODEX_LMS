@@ -2,7 +2,7 @@ from more import *
 
 blocks = [
     P('Large language models are usually described from the outside: they write, they answer, they are wrong with great confidence. This chapter opens one. It is small, it was trained on the text of this book, and it runs in this page. Its parts are the same as in models a million times larger, so whatever you see it do, they do too, only better.'),
-    H2('A model you can hold in your hand', 'open'),
+    H2('A small model: one you can hold in your hand', 'open'),
     P('Type a beginning and press **Add one token** a few times. Then press **Write**. The model proposes a probability for each of its 512 tokens, one is drawn, it is added to the text, and everything starts again. That loop is all that “generating” means.'),
     WIDGET('tinygpt', prompt='The router sends the packet to'),
     TABLE(['Do this', 'And look at'], [
@@ -13,7 +13,7 @@ blocks = [
         ['Type half a word, such as `The addr`', 'How sure is it of the rest?'],
     ]),
     P('It writes words, commas and half-sentences that sound like this book, and it has no idea what it is saying. About 400,000 weights are enough for the sound of a language. They are not enough for its meaning.'),
-    H2('From text to numbers and back', 'path'),
+    H2('Tokens and scores: from text to numbers and back', 'path'),
     ASCII('''
     "The router"
          │  tokenizer                       split into pieces, look up a number for each
@@ -49,11 +49,11 @@ blocks = [
     print(f"GPT-3       {weights(50257, 12288, 96, 2048):>16,}")
     '''),
     P('One formula, three models, and the numbers match the published ones. Notice how the width counts twice: doubling it makes the model four times as large.'),
-    H2('Words are places', 'embeddings'),
+    H2('Embeddings: words are places', 'embeddings'),
     P('The embedding table starts out random. Training moves its rows, and tokens that appear in similar company end up in similar places. Directions acquire meaning as well. The step from *man* to *king* is roughly the step from *woman* to *queen*.'),
     LAB('word2vec', 'Choose an analogy and follow the arrows. The answer is the nearest word to where you land, and it is rarely an exact hit.'),
     P('Such regularities come from the texts, with everything the texts contain. An embedding trained on old newspapers learns that nurses are women and engineers are men, because that is how the newspapers wrote.'),
-    H2('Looking at the others', 'attention'),
+    H2('Attention: looking at the others', 'attention'),
     P('What does “it” refer to? What kind of bank is this? A token cannot know from its own row. **Attention** lets it collect information from other tokens. In this lab a token can collect information from every token; a causal decoder later uses only earlier tokens. Each token sends out a question (query). Each token also offers a label (key) and some content (value). The better a label fits the question, the more of that content flows in.'),
     P('In one attention head, learned projections of each row produce all three. The fit between a query and a key is the sum of their pairwise products, divided by the square root of the key width, which is the number of values in a key. This is **scaled dot-product attention**.'),
     ANAT('Read one row of attention', [
@@ -92,7 +92,7 @@ blocks = [
     P('`keys[:t + 1]` is that mask in code: no peeking at the future. `top` is the largest score. Subtracting it before `exp` divides every exponential by the same number, so the shares stay the same and large positive exponents disappear. Scores of 1000, 1002 and 1001 give the same shares as 0, 2 and 1. Set every query to `[0, 0]`, run it again and read the row of `it`: each value gets a third of the weight.'),
     P('A model has several such heads in every layer, each with its own idea of what to look for. A real layer combines their outputs and then works on each position on its own. Residual connections add each result to the row that came in, and normalisation controls its scale. In the [model in this page](#ai-transformer/open), look for a head that always reads the previous token and one that likes the start of the sentence. Nobody programmed either of them.'),
     CALLOUT('warn', 'Attention is not an explanation', 'It is tempting to read the coloured grid as the model’s reasons. It shows where one head read from in one step. Information may have moved there earlier, and a strongly watched token may contribute nothing. To find out whether something mattered, remove it and see if the answer changes.'),
-    H2('How the same token acquires two meanings', 'contextual-meaning'),
+    H2('Contextual meaning: how the same token acquires two meanings', 'contextual-meaning'),
     P('Read “The child wound the string around the reel” and “The parser read the string from the file”. Stop as soon as you see “string” in each. Which earlier words let you predict what sort of thing is coming next? How far would you have to look back if the previous word were all you could see?'),
     P('Suppose the spelling and preceding space give exactly the same token in both cases. The lookup returns the same starting row. A contextual representation has to retain enough of that original information to identify the word while picking up clues from its neighbours. We can model one small part of this with two coordinates. Let the first carry evidence for a physical material and the second for program text.'),
     RUN('''
@@ -105,7 +105,7 @@ blocks = [
     H3('Why stack layers?'),
     P('In “The child picked up a reel. It held a length of string”, one position can first gather information connecting “it” to the reel. Another layer can use the enriched representation of “it” when working on “held”. Within one ordinary attention layer the positions read the rows entering that layer. A position cannot read a neighbour’s freshly computed output until a later stage.'),
     P('To test an explanation that a coloured grid suggests, change a single clue in an otherwise identical sentence and compare the outputs. Repeat with several phrasings before you generalise.'),
-    H2('Where am I?', 'position'),
+    H2('Position: where am I?', 'position'),
     P('Attention sees a set, not a sequence. Without further help “dog bites man” and “man bites dog” contain the same tokens with the same connections.'),
     RUN('''
     rows = {"dog": (1, 0), "bites": (0, 1), "man": (1, 1)}
@@ -117,12 +117,12 @@ blocks = [
     print("with positions:   ", last_sees("dog bites man", lambda t: t / 10) == last_sees("man bites dog", lambda t: t / 10))
     '''),
     P('Our small model adds a learned row for each position, which is why it cannot read more than 128 tokens: there is no row 129. Newer models turn the queries and keys by an angle that depends on the position, so that what matters is the distance between two tokens. This is called **rotary position embedding**, RoPE, and it stretches to very long texts.'),
-    H2('How it learned', 'training'),
+    H2('Training: how it learned', 'training'),
     P('Nobody told the model any grammar. It saw text and was asked, at every position, for the next token. Its **loss** is the average surprise, the negative logarithm of the probability it gave to the token that really came. Move along the curve and read what it wrote at each stage.'),
     WIDGET('gptloss'),
     P('First it learns which tokens are common. Then pairs, then word endings, then commas and capitals, then phrases. The orange curve uses chapters the model never trained on. A gap opens between the two and keeps growing. The gap is what the model has learned by heart instead of learned to do. Large models keep it small by reading far more text than they could memorise.'),
     P('The third tile turns the loss into something you can picture. “1 in 20” means that the model is, on average, as unsure as if it had to choose among 20 equally likely tokens. This number is called **perplexity**. At the start it is about 512, one for every token in the vocabulary: pure ignorance.'),
-    H2('What has changed since 2017', 'today'),
+    H2('Transformer design since 2017: what has changed', 'today'),
     TABLE(['Part', 'The original design', 'Common today', 'Reason'], [
         ['Position', 'fixed sine waves added to the input', 'rotary embeddings inside attention', 'longer texts, relative distance'],
         ['Normalisation', 'after each part', 'before each part, and simpler (RMSNorm)', 'deep stacks train more calmly'],
@@ -133,7 +133,7 @@ blocks = [
     ]),
     LAB('moe', 'Choose a token and see which experts wake up. Then look at the skewed router: one expert has a queue and the others are idle.'),
     P('The outline has stayed the same for almost a decade. What grew are the data, the computing power, and the training that comes afterwards, which is the subject of [Training and Fine-Tuning](#ai-train).'),
-    H2('Thinking before answering', 'reasoning'),
+    H2('Reasoning models: thinking before answering', 'reasoning'),
     P('A model computes the same amount for every token, whether the question is “2 + 2” or a proof. The only way to spend more effort on a hard question is to write more tokens. **Reasoning models** are trained to do so: they first write a long private draft, in which they try, check and start again, and then the answer. That is why they are better at mathematics and code, slower, and more expensive, and why many APIs have a setting for effort.'),
     P('A practical note. You will read everywhere that `temperature: 0` makes answers repeatable. It makes the choice of token predictable. The scores themselves can differ slightly from run to run on parallel hardware, and several current APIs no longer accept a temperature at all. Build your tests so that they survive a different wording.'),
     H2('Practice', 'practice'),
@@ -208,7 +208,7 @@ blocks = [
     2.7% ' client'
     '''),
     P('To build one from an empty file, follow Andrej Karpathy’s [nanoGPT](https://github.com/karpathy/nanoGPT) or the script that trained the model in this page, [train_bitgpt.py](https://github.com/JUPiTER-JVCK/CODEX_LMS/blob/main/tools/models/train_bitgpt.py), which is about 200 lines including the tokenizer.'),
-    P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the five steps of scaled dot-product attention to the calculation under [Looking at the others](#ai-transformer/attention). The original translation model also has an encoder. The program and the invented head under [Looking at the others](#ai-transformer/attention) follow a masked decoder head. The lab with “bank” uses no mask. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
+    P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the five steps of scaled dot-product attention to the calculation under [Attention: looking at the others](#ai-transformer/attention). The original translation model also has an encoder. The program and the invented head under [Attention: looking at the others](#ai-transformer/attention) follow a masked decoder head. The lab with “bank” uses no mask. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The model you opened continues a text, and that is all it does. Next: [Training and Fine-Tuning](#ai-train) shows how such a model becomes an assistant that answers. After it, [Running Models](#ai-inference): what does it take to make this fast and cheap?'),
 ]
