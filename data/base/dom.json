@@ -408,290 +408,8 @@
    "line": 203
   },
   {
-   "t": "cmd",
-   "name": "document.getElementById()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Return the element whose id attribute matches, or null.",
-   "syntax": "document.getElementById(id) -> Element | null",
-   "how": [
-    {
-     "t": "p",
-     "text": "The fastest lookup there is: engines keep a hash map from id to element, so the cost does not grow with page size. The argument is the bare id, **without** `#`. Ids should be unique; if a page breaks that rule, you get the first one in document order.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "It exists on `document` (and on `DocumentFragment`), not on ordinary elements. Use `el.querySelector('#id')` when you need to search inside a subtree.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "select",
-    "id"
-   ],
-   "see": [
-    "element.querySelector()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Grab the firmware version on the router page",
-     "code": "const fw = document.getElementById('fw').textContent;",
-     "out": "",
-     "anat": null,
-     "line": 230
-    },
-    {
-     "kind": "pipe",
-     "desc": "Look up, check, then use: avoid the null crash",
-     "code": "document.getElementById('fw')?.textContent.trim() ?? 'unknown'",
-     "out": "",
-     "anat": null,
-     "line": 232
-    }
-   ],
-   "gotchas": [
-    "`getElementById('#fw')` returns `null`: the `#` belongs to CSS selectors, not to this method."
-   ],
-   "notes": [],
-   "line": 220
-  },
-  {
-   "t": "cmd",
-   "name": "element.querySelector()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Return the first descendant that matches a CSS selector, or null.",
-   "syntax": "element.querySelector(selectors) -> Element | null",
-   "how": [
-    {
-     "t": "p",
-     "text": "The engine walks the subtree in document order and returns the first element matching the selector list. Any selector works: ids, classes, attributes (`[data-ip^=\"192.168.\"]`), combinators and pseudo-classes such as `:checked`, `:not()`, `:has()`. Called on `document` it searches the whole page; called on an element it searches only below that element, which is faster and avoids matching the wrong copy of a repeated widget.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "An invalid selector throws a `SyntaxError` (a `DOMException`), so a typo fails loudly. Pseudo-elements like `::before` never match because they are not nodes.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "select",
-    "css"
-   ],
-   "see": [
-    "element.querySelectorAll()",
-    "document.getElementById()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "First offline row in the clients table",
-     "code": "const row = document.querySelector('#clients tr.offline');",
-     "out": "",
-     "anat": null,
-     "line": 248
-    },
-    {
-     "kind": "ex",
-     "desc": "The checked radio button of a group",
-     "code": "const proto = document.querySelector('input[name=\"proto\"]:checked')?.value;",
-     "out": "",
-     "anat": null,
-     "line": 250
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find, then read, then transform",
-     "code": "document.querySelector('#clients tr.offline td:nth-child(2)').textContent.split('.').map(Number)",
-     "out": "",
-     "anat": null,
-     "line": 252
-    }
-   ],
-   "gotchas": [
-    "Ids that start with a digit are invalid in selectors: `querySelector('#4')` throws. Use `getElementById('4')` or `CSS.escape('4')`."
-   ],
-   "notes": [],
-   "line": 238
-  },
-  {
-   "t": "cmd",
-   "name": "element.querySelectorAll()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Return every descendant matching a CSS selector as a static NodeList.",
-   "syntax": "element.querySelectorAll(selectors) -> NodeList",
-   "how": [
-    {
-     "t": "p",
-     "text": "Returns all matches in document order as a **static** `NodeList`: a snapshot that does not update when the tree changes, which makes it safe to loop over while you modify elements. When nothing matches you get an empty list, not `null`, so `.length` and `forEach` are always safe.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "A `NodeList` has `forEach`, `entries`, `keys` and `values`, but not `map`, `filter` or `reduce`. Spread it into an array (`[...list]`) or use `Array.from(list, fn)` to chain array methods.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "select",
-    "css",
-    "nodelist"
-   ],
-   "see": [
-    "element.querySelector()",
-    "element.children"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Count the client rows",
-     "code": "document.querySelectorAll('#clients tr[data-mac]').length",
-     "out": "",
-     "anat": null,
-     "line": 268
-    },
-    {
-     "kind": "pipe",
-     "desc": "Rows to records: select, convert, map, filter",
-     "code": "[...document.querySelectorAll('#clients tr[data-mac]')].map((tr) => ({ name: tr.cells[0].textContent, ip: tr.cells[1].textContent })).filter((d) => d.ip.startsWith('192.168.1.'))",
-     "out": "",
-     "anat": null,
-     "line": 270
-    },
-    {
-     "kind": "pipe",
-     "desc": "Act on every match",
-     "code": "document.querySelectorAll('#clients tr.offline').forEach((tr) => tr.classList.add('flagged'));",
-     "out": "",
-     "anat": [
-      {
-       "tok": "[...",
-       "exp": "spread the NodeList into a real Array"
-      },
-      {
-       "tok": "document.querySelectorAll('#clients tr[data-mac]')",
-       "exp": "static snapshot of the matching rows"
-      },
-      {
-       "tok": "]",
-       "exp": "end of the array literal"
-      },
-      {
-       "tok": ".map((tr)",
-       "exp": "tr.cells[0].textContent) => one string per row: the text of the first cell"
-      }
-     ],
-     "line": 272
-    }
-   ],
-   "gotchas": [
-    "`document.querySelectorAll('li').map(...)` throws `TypeError: ... .map is not a function`. Convert first."
-   ],
-   "notes": [],
-   "line": 258
-  },
-  {
-   "t": "cmd",
-   "name": "element.closest()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Walk up from an element (starting with itself) and return the first ancestor that matches a selector.",
-   "syntax": "element.closest(selectors) -> Element | null",
-   "how": [
-    {
-     "t": "p",
-     "text": "`closest` tests the element itself, then its parent, grandparent and so on up to `<html>`, and returns the first match or `null`. It is the workhorse of **event delegation**: the click target may be a `<b>` or an icon deep inside a row, and `e.target.closest('tr')` climbs to the row that holds the data.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Because it includes the starting element, `li.closest('li')` returns `li` itself.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "select",
-    "ancestors",
-    "delegation"
-   ],
-   "see": [
-    "element.matches()",
-    "element.addEventListener()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "From a clicked button to its row's data",
-     "code": "const ip = button.closest('tr').dataset.ip;",
-     "out": "",
-     "anat": null,
-     "line": 293
-    },
-    {
-     "kind": "pipe",
-     "desc": "Delegated handler: target to record to action",
-     "code": "table.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-ip]'); if (tr) console.log('ping', tr.dataset.ip); });",
-     "out": "",
-     "anat": null,
-     "line": 295
-    }
-   ],
-   "gotchas": [
-    "`closest` can climb past your container into the rest of the page. Check `container.contains(found)` when the same selector could match outside it."
-   ],
-   "notes": [],
-   "line": 283
-  },
-  {
-   "t": "cmd",
-   "name": "element.matches()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Test whether an element would be selected by a CSS selector.",
-   "syntax": "element.matches(selectors) -> boolean",
-   "how": [
-    {
-     "t": "p",
-     "text": "Runs the selector against one element and returns `true` or `false`. Useful inside event handlers (`if (e.target.matches('button.remove'))`) and filters, and it understands the full selector syntax, including `:checked`, `:disabled`, `:focus-visible` and attribute operators.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "select",
-    "test"
-   ],
-   "see": [
-    "element.closest()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Is this row offline?",
-     "code": "row.matches('.offline, [data-state=\"offline\"]')",
-     "out": "",
-     "anat": null,
-     "line": 309
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep only the elements that match a second selector",
-     "code": "[...document.querySelectorAll('input')].filter((el) => el.matches(':invalid')).map((el) => el.name)",
-     "out": "",
-     "anat": null,
-     "line": 311
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 301
+   "t": "p",
+   "text": "The cards of `document.getElementById()`, `element.querySelector()`, `element.querySelectorAll()`, `element.closest()` and `element.matches()` stand in the [Command reference](#dom/ref-select). `getElementById` takes a bare id, without `#`, and returns one element or `null`. `querySelector` returns the first match or `null`. `querySelectorAll` returns a static `NodeList`, empty when nothing matches, never `null`. `closest` walks up from the element, including the element itself. `matches` tests one element against a selector."
   },
   {
    "t": "h",
@@ -1076,222 +794,8 @@
    "line": 535
   },
   {
-   "t": "cmd",
-   "name": "element.getAttribute()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Read an attribute's string value as written in the markup; setAttribute, removeAttribute, hasAttribute and toggleAttribute change it.",
-   "syntax": "el.getAttribute(name) -> string | null    el.setAttribute(name, value)    el.removeAttribute(name)    el.hasAttribute(name)    el.toggleAttribute(name, force?)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Attributes are name/value string pairs stored on the element. `getAttribute` returns the exact string (or `null` if absent); `setAttribute` converts the value to a string and stores it. Boolean attributes such as `hidden`, `disabled` and `checked` mean \"present = true\" regardless of value, so `setAttribute('disabled', 'false')` **disables** the element; use `removeAttribute` or `toggleAttribute(name, false)`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Reach for properties (`input.value`, `a.href`, `el.hidden`) when you want live, typed state, and for attributes when you want the markup itself: custom attributes, ARIA (`aria-expanded`), or values that CSS attribute selectors watch.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "attributes"
-   ],
-   "see": [
-    "element.dataset",
-    "element.classList"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Mark a toggle button as expanded for screen readers",
-     "code": "button.setAttribute('aria-expanded', String(open));",
-     "out": "",
-     "anat": null,
-     "line": 550
-    },
-    {
-     "kind": "ex",
-     "desc": "Compare the written href with the resolved one",
-     "code": "console.log(a.getAttribute('href'), a.href);",
-     "out": "",
-     "anat": null,
-     "line": 552
-    },
-    {
-     "kind": "pipe",
-     "desc": "Collect an attribute from many elements",
-     "code": "[...document.querySelectorAll('#clients tr[data-mac]')].map((tr) => tr.getAttribute('data-mac')).join('\\n')",
-     "out": "",
-     "anat": null,
-     "line": 554
-    }
-   ],
-   "gotchas": [
-    "`setAttribute('checked', '')` on a checkbox the user has already clicked changes nothing visible: after interaction the `checked` property is the source of truth."
-   ],
-   "notes": [],
-   "line": 540
-  },
-  {
-   "t": "cmd",
-   "name": "element.dataset",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Read and write data-* attributes through a camelCase object (DOMStringMap).",
-   "syntax": "el.dataset.camelName  /  el.dataset.camelName = value  /  delete el.dataset.camelName",
-   "how": [
-    {
-     "t": "p",
-     "text": "`dataset` maps each `data-*` attribute to a property: strip `data-`, then turn each `-x` into `X`. `data-device-id=\"3\"` becomes `dataset.deviceId === '3'`. Writing a property creates or updates the attribute, `delete` removes it. It is the standard place to keep the id or key of the record an element represents, so event handlers can find it.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Values are always strings. Spread it (`{ ...el.dataset }`) for a plain object you can log or send.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "attributes",
-    "data"
-   ],
-   "see": [
-    "element.getAttribute()",
-    "element.closest()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Remember which device a row shows",
-     "code": "li.dataset.id = device.id;",
-     "out": "",
-     "anat": null,
-     "line": 570
-    },
-    {
-     "kind": "pipe",
-     "desc": "From a click to an API call",
-     "code": "list.addEventListener('click', (e) => { const li = e.target.closest('li[data-id]'); if (li) fetch(`/api/devices/${li.dataset.id}`).then((r) => r.json()).then(console.log); });",
-     "out": "",
-     "anat": null,
-     "line": 572
-    }
-   ],
-   "gotchas": [
-    "`dataset.online` holding `'false'` is truthy. Compare strings (`=== 'true'`) or convert explicitly."
-   ],
-   "notes": [],
-   "line": 560
-  },
-  {
-   "t": "cmd",
-   "name": "element.classList",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Add, remove, toggle and test CSS classes on an element through a DOMTokenList.",
-   "syntax": "el.classList.add(...names)  .remove(...names)  .toggle(name, force?)  .contains(name)  .replace(old, new)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`classList` is a live view of the `class` attribute split on whitespace. Unlike string surgery on `className`, it never duplicates or mangles other classes. `toggle(name)` flips the class and returns the new state; `toggle(name, condition)` forces it on when the condition is truthy and off otherwise, which turns \"if/else add/remove\" into one line.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "classes",
-    "css"
-   ],
-   "see": [
-    "element.style",
-    "element.dataset"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Grey out offline devices",
-     "code": "li.classList.toggle('offline', !device.online);",
-     "out": "",
-     "anat": null,
-     "line": 586
-    },
-    {
-     "kind": "pipe",
-     "desc": "Mark every row whose state cell says offline",
-     "code": "document.querySelectorAll('#clients tr').forEach((tr) => tr.classList.toggle('offline', tr.cells[2]?.textContent === 'offline'));",
-     "out": "",
-     "anat": null,
-     "line": 588
-    }
-   ],
-   "gotchas": [
-    "`classList.add('a b')` throws an `InvalidCharacterError`: pass separate arguments, `add('a', 'b')`."
-   ],
-   "notes": [],
-   "line": 578
-  },
-  {
-   "t": "cmd",
-   "name": "element.style",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Read and write an element's inline style declarations; getComputedStyle() reads the final values after the cascade.",
-   "syntax": "el.style.prop = value   el.style.setProperty('--name', value)   getComputedStyle(el).prop",
-   "how": [
-    {
-     "t": "p",
-     "text": "`el.style` is the element's **inline** `style` attribute as an object with camelCase properties (`backgroundColor` for `background-color`). It only shows what was set inline, so `el.style.color` is usually `''` even when a stylesheet makes the text red. Values are strings with units: `el.style.width = 40 + '%'`. Custom properties need `setProperty('--bar', '40%')`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`getComputedStyle(el)` returns the resolved values after every stylesheet, inheritance and inline rule, in absolute units (`rgb(...)`, `px`). It is read-only and forces style calculation, so do not call it in tight loops.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "css",
-    "inline style",
-    "computed"
-   ],
-   "see": [
-    "element.classList"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Drive a CSS custom property from data",
-     "code": "meter.style.setProperty('--load', `${Math.round(status.load[0] * 100)}%`);",
-     "out": "",
-     "anat": null,
-     "line": 604
-    },
-    {
-     "kind": "ex",
-     "desc": "What colour is this text really?",
-     "code": "getComputedStyle(document.querySelector('.offline td')).color",
-     "out": "",
-     "anat": null,
-     "line": 606
-    },
-    {
-     "kind": "pipe",
-     "desc": "Measure, then react",
-     "code": "if (parseFloat(getComputedStyle(panel).height) > 300) panel.classList.add('scroll');",
-     "out": "",
-     "anat": null,
-     "line": 608
-    }
-   ],
-   "gotchas": [
-    "Setting an invalid value is silently ignored (`el.style.width = '40'` without a unit does nothing). Check in Elements if a style \"does not work\"."
-   ],
-   "notes": [],
-   "line": 594
+   "t": "p",
+   "text": "The cards of `element.getAttribute()`, `element.dataset`, `element.classList` and `element.style` stand in the [Command reference](#dom/ref-attrs). `getAttribute` returns the attribute string as written, or `null`. `dataset` maps `data-*` attributes to camelCase names, and every value is a string. `classList` adds, removes, toggles and tests classes. `element.style` reads and writes inline declarations; `getComputedStyle()` reads the values after the cascade."
   },
   {
    "t": "h",
@@ -1415,351 +919,8 @@
    "out": "<h2>beforebegin</h2><ul id=\"list\"><li>afterbegin</li><li>original</li><li>beforeend</li></ul><p>afterend</p>\n[ 'afterbegin', 'original', 'pi 192.168.1.50' ]"
   },
   {
-   "t": "cmd",
-   "name": "document.createElement()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Create a new, detached element with the given tag name.",
-   "syntax": "document.createElement(tagName, options?) -> HTMLElement",
-   "how": [
-    {
-     "t": "p",
-     "text": "Returns an element that belongs to the document but is not in the tree yet, so nothing renders until you insert it. Set its text with `textContent`, attributes with `setAttribute` or properties, then attach it with `append`, `before` and friends. In an HTML document the tag name is lower-cased and the element is in the HTML namespace.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`Object.assign(document.createElement('a'), { href: '/api/status', textContent: 'status' })` is a compact way to create and configure in one expression.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "create",
-    "nodes"
-   ],
-   "see": [
-    "element.append()",
-    "template.content.cloneNode()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A list item for one device, safely",
-     "code": "const li = document.createElement('li'); li.textContent = `${d.name} ${d.ip}`; list.append(li);",
-     "out": "",
-     "anat": null,
-     "line": 713
-    },
-    {
-     "kind": "pipe",
-     "desc": "Data to elements in one chain",
-     "code": "list.append(...devices.map((d) => Object.assign(document.createElement('li'), { textContent: d.name })));",
-     "out": "",
-     "anat": null,
-     "line": 715
-    }
-   ],
-   "gotchas": [
-    "SVG elements need `document.createElementNS('http://www.w3.org/2000/svg', 'rect')`; `createElement('rect')` makes an unknown HTML element that never draws (see [SVG](#xml/svg))."
-   ],
-   "notes": [],
-   "line": 703
-  },
-  {
-   "t": "cmd",
-   "name": "element.append()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Insert nodes or strings after the last child of an element (prepend inserts before the first).",
-   "syntax": "parent.append(...nodesOrStrings)    parent.prepend(...nodesOrStrings)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Accepts any number of `Node`s and strings; strings become `Text` nodes, never HTML, so `append(userInput)` is XSS-safe. A node that is already in the document is **moved**, not copied. A `DocumentFragment` argument inserts its children and leaves the fragment empty.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The older `appendChild(node)` takes exactly one node, rejects strings and returns the inserted node.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "insert",
-    "nodes"
-   ],
-   "see": [
-    "element.before()",
-    "document.createDocumentFragment()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A label and a value inside one element",
-     "code": "li.append(device.name, ' ', ipCode);",
-     "out": "",
-     "anat": null,
-     "line": 731
-    },
-    {
-     "kind": "pipe",
-     "desc": "Fetch, map to elements, insert all at once",
-     "code": "fetch('/api/devices').then((r) => r.json()).then((ds) => list.append(...ds.map((d) => Object.assign(document.createElement('li'), { textContent: d.name }))));",
-     "out": "",
-     "anat": null,
-     "line": 733
-    }
-   ],
-   "gotchas": [
-    "`list.append('<b>x</b>')` shows the literal text `<b>x</b>`. That is the point; build an element if you want bold."
-   ],
-   "notes": [],
-   "line": 721
-  },
-  {
-   "t": "cmd",
-   "name": "element.before()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Insert nodes or strings just before (or with after(), just after) an element, as its siblings.",
-   "syntax": "el.before(...nodesOrStrings)    el.after(...nodesOrStrings)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Places the new nodes immediately before or after `el` in its parent. It works like `append` (strings become text, existing nodes move) and replaces the old `parent.insertBefore(node, el.nextSibling)` dance.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "insert",
-    "siblings"
-   ],
-   "see": [
-    "element.append()",
-    "element.remove()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Insert a heading above the table",
-     "code": "table.before(Object.assign(document.createElement('h2'), { textContent: 'Clients' }));",
-     "out": "",
-     "anat": null,
-     "line": 747
-    },
-    {
-     "kind": "pipe",
-     "desc": "Add an error message right after the field that failed",
-     "code": "form.querySelectorAll(':invalid').forEach((input) => input.after(Object.assign(document.createElement('small'), { className: 'err', textContent: input.validationMessage })));",
-     "out": "",
-     "anat": null,
-     "line": 749
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 739
-  },
-  {
-   "t": "cmd",
-   "name": "element.remove()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Detach an element from the tree; replaceWith() swaps it for other nodes and replaceChildren() empties or refills a parent.",
-   "syntax": "el.remove()    el.replaceWith(...nodesOrStrings)    parent.replaceChildren(...nodesOrStrings)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`remove()` takes the element out of its parent. The object still exists while you hold a reference, so you can insert it elsewhere later. Its event listeners are garbage-collected with it once nothing points at it. `replaceWith` removes the element and inserts the given nodes in its place in one step.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`replaceChildren()` with no arguments removes every child, the clean way to clear a list before re-rendering; with arguments it clears and appends in one operation, so the user never sees an empty intermediate state.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "remove",
-    "replace"
-   ],
-   "see": [
-    "element.append()",
-    "element.children"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Remove a deleted device's row",
-     "code": "document.querySelector(`li[data-id=\"${id}\"]`)?.remove();",
-     "out": "",
-     "anat": null,
-     "line": 764
-    },
-    {
-     "kind": "pipe",
-     "desc": "Re-render a list from new data in one swap",
-     "code": "list.replaceChildren(...devices.map(renderRow));",
-     "out": "",
-     "anat": null,
-     "line": 766
-    }
-   ],
-   "gotchas": [
-    "Removing items while looping over a **live** collection (`children`, `getElementsBy...`) skips elements. Loop over a static copy: `[...list.children].forEach((li) => li.remove())`."
-   ],
-   "notes": [],
-   "line": 754
-  },
-  {
-   "t": "cmd",
-   "name": "element.insertAdjacentHTML()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Parse an HTML string and insert the nodes at one of four positions relative to an element.",
-   "syntax": "el.insertAdjacentHTML('beforebegin' | 'afterbegin' | 'beforeend' | 'afterend', html)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Parses the string as HTML in the context of the element and inserts the result without touching existing children, so it is faster than `innerHTML +=` and keeps listeners on the old nodes. The positions are named after the element's tags: `beforebegin` (before the opening tag, a sibling), `afterbegin` (first child), `beforeend` (last child), `afterend` (after the closing tag, a sibling).",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The companions `insertAdjacentElement(pos, el)` and `insertAdjacentText(pos, text)` insert a node or plain text at the same positions without parsing.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "insert",
-    "html",
-    "xss"
-   ],
-   "see": [
-    "element.innerHTML",
-    "element.append()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Add a static notice at the top of a panel",
-     "code": "panel.insertAdjacentHTML('afterbegin', '<p class=\"note\">Polling paused</p>');",
-     "out": "",
-     "anat": null,
-     "line": 782
-    },
-    {
-     "kind": "pipe",
-     "desc": "Append escaped rows from data",
-     "code": "tbody.insertAdjacentHTML('beforeend', devices.map((d) => `<tr><td>${escapeHTML(d.name)}</td></tr>`).join(''));",
-     "out": "",
-     "anat": null,
-     "line": 784
-    }
-   ],
-   "gotchas": [
-    "It is an HTML sink: the same XSS rules as `innerHTML` apply. Escape every value or use `insertAdjacentText`."
-   ],
-   "notes": [],
-   "line": 772
-  },
-  {
-   "t": "cmd",
-   "name": "document.createDocumentFragment()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Create an empty, parentless container to build many nodes before inserting them in one operation.",
-   "syntax": "document.createDocumentFragment() -> DocumentFragment",
-   "how": [
-    {
-     "t": "p",
-     "text": "A fragment is a minimal document-like node with no parent and no rendering. Nodes appended to it do not touch the live page, so building a big list inside it costs no style or layout work. When you append the fragment to the document, its children move into the tree in one operation and the fragment becomes empty, ready for reuse.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "batch",
-    "performance"
-   ],
-   "see": [
-    "template.content.cloneNode()",
-    "element.append()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Build 254 host rows off-screen",
-     "code": "const frag = document.createDocumentFragment(); for (let i = 1; i < 255; i++) frag.append(Object.assign(document.createElement('li'), { textContent: `192.168.1.${i}` })); list.append(frag);",
-     "out": "",
-     "anat": null,
-     "line": 798
-    },
-    {
-     "kind": "pipe",
-     "desc": "Fill a fragment from data, then swap it in",
-     "code": "list.replaceChildren(devices.reduce((frag, d) => (frag.append(renderRow(d)), frag), document.createDocumentFragment()));",
-     "out": "",
-     "anat": null,
-     "line": 800
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 790
-  },
-  {
-   "t": "cmd",
-   "name": "template.content.cloneNode()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Deep-copy the inert markup inside a template element so you can fill it with data and insert it.",
-   "syntax": "document.querySelector('template').content.cloneNode(true) -> DocumentFragment",
-   "how": [
-    {
-     "t": "p",
-     "text": "The `<template>` element's children are parsed into a separate `DocumentFragment` (`.content`) owned by an inert document: nothing renders, images do not load, scripts do not run, and `template.children` is empty. Each `cloneNode(true)` gives you a fresh deep copy of that fragment. Query inside the copy, set `textContent` and attributes, then append it. `document.importNode(tpl.content, true)` does the same and adopts the nodes into the document.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "template",
-    "create",
-    "batch"
-   ],
-   "see": [
-    "document.createDocumentFragment()",
-    "document.createElement()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "One row per device from a template",
-     "code": "const row = tpl.content.cloneNode(true); row.querySelector('.name').textContent = d.name; tbody.append(row);",
-     "out": "",
-     "anat": null,
-     "line": 813
-    },
-    {
-     "kind": "pipe",
-     "desc": "Template to fragment to page, for a whole list",
-     "code": "tbody.replaceChildren(...devices.map((d) => { const r = tpl.content.cloneNode(true); r.querySelector('.name').textContent = d.name; return r; }));",
-     "out": "",
-     "anat": null,
-     "line": 815
-    }
-   ],
-   "gotchas": [
-    "Call `cloneNode(true)`. With `false` (or no argument in old code) you get an empty fragment."
-   ],
-   "notes": [],
-   "line": 805
+   "t": "p",
+   "text": "The cards of `document.createElement()`, `element.append()`, `element.before()`, `element.remove()`, `element.insertAdjacentHTML()`, `document.createDocumentFragment()` and `template.content.cloneNode()` stand in the [Command reference](#dom/ref-create). `createElement` makes a detached element. `append` and `before` insert nodes or strings; strings become text, never HTML. `remove` detaches an element. `insertAdjacentHTML` parses HTML at one of four positions and is an XSS sink. A `DocumentFragment` builds many nodes off the page. `template.content.cloneNode(true)` copies the inert markup of a `<template>`."
   },
   {
    "t": "h",
@@ -2066,336 +1227,8 @@
    "line": 995
   },
   {
-   "t": "cmd",
-   "name": "element.addEventListener()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Register a function to be called whenever an event of the given type reaches the element.",
-   "syntax": "target.addEventListener(type, listener, { once, capture, passive, signal } | useCapture)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Adds `listener` to the target's list for `type`. When an event of that type is dispatched and its path passes through the target in the matching phase (bubble by default, capture with `capture: true`), the browser calls the listener with the event object; `this` inside a `function` listener is `e.currentTarget` (arrow functions keep the outer `this`). Several listeners can share a type. On the target, capture listeners run first, then the other listeners, and each group runs in registration order. Adding the very same function twice for the same type and phase is ignored.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The older `el.onclick = fn` property holds exactly one handler and a second assignment silently replaces the first. Prefer `addEventListener`.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "events",
-    "listener",
-    "options"
-   ],
-   "see": [
-    "element.removeEventListener()",
-    "event.target",
-    "event.preventDefault()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "React to a button click",
-     "code": "document.querySelector('#refresh').addEventListener('click', () => load());",
-     "out": "",
-     "anat": null,
-     "line": 1007
-    },
-    {
-     "kind": "ex",
-     "desc": "One-time handler",
-     "code": "video.addEventListener('playing', () => console.log('first play'), { once: true });",
-     "out": "",
-     "anat": null,
-     "line": 1009
-    },
-    {
-     "kind": "pipe",
-     "desc": "Select many, attach to each (fine for a fixed set; use delegation for dynamic lists)",
-     "code": "document.querySelectorAll('button.ping').forEach((b) => b.addEventListener('click', () => ping(b.closest('tr').dataset.ip)));",
-     "out": "",
-     "anat": null,
-     "line": 1011
-    },
-    {
-     "kind": "pipe",
-     "desc": "Remove a whole group of listeners with one abort",
-     "code": "const ac = new AbortController(); window.addEventListener('resize', onResize, { signal: ac.signal }); document.addEventListener('keydown', onKey, { signal: ac.signal }); ac.abort();",
-     "out": "",
-     "anat": [
-      {
-       "tok": "document.querySelectorAll('button.ping')",
-       "exp": "static list of the ping buttons"
-      },
-      {
-       "tok": ".forEach((b)",
-       "exp": "=> for each button b"
-      },
-      {
-       "tok": "b.addEventListener('click',",
-       "exp": "attach a click listener to that button"
-      },
-      {
-       "tok": "()",
-       "exp": "ping(b.closest('tr').dataset.ip)) => on click, climb to the row and ping its IP"
-      },
-      {
-       "tok": ")",
-       "exp": "end of forEach"
-      }
-     ],
-     "line": 1013
-    }
-   ],
-   "gotchas": [
-    "`addEventListener('click', load())` **calls** `load` immediately and registers its return value. Pass the function itself: `load` or `() => load()`."
-   ],
-   "notes": [],
-   "line": 997
-  },
-  {
-   "t": "cmd",
-   "name": "element.removeEventListener()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Unregister a listener previously added with the same type, function and capture flag.",
-   "syntax": "target.removeEventListener(type, listener, { capture } | useCapture)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The browser finds the listener by the triple (type, function object, capture flag). It must be the **same function object**, so an inline arrow function can never be removed: the arrow you pass to `removeEventListener` is a new function. Keep a named reference, or use the `signal` option and an `AbortController`, which removes any number of listeners with one `abort()` call.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "events",
-    "cleanup"
-   ],
-   "see": [
-    "element.addEventListener()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Stop listening to scroll after the first time the footer is reached",
-     "code": "function onScroll() { if (nearBottom()) { loadMore(); window.removeEventListener('scroll', onScroll); } } window.addEventListener('scroll', onScroll, { passive: true });",
-     "out": "",
-     "anat": null,
-     "line": 1033
-    },
-    {
-     "kind": "pipe",
-     "desc": "Teardown with an AbortController",
-     "code": "const ac = new AbortController(); el.addEventListener('click', handler, { signal: ac.signal }); ac.signal.addEventListener('abort', () => console.log('listeners removed')); ac.abort();",
-     "out": "",
-     "anat": null,
-     "line": 1035
-    }
-   ],
-   "gotchas": [
-    "A listener added with `{ capture: true }` is only removed by a call that also passes `{ capture: true }`."
-   ],
-   "notes": [],
-   "line": 1025
-  },
-  {
-   "t": "cmd",
-   "name": "event.target",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "The element where the event started; currentTarget is the element whose listener is running.",
-   "syntax": "event.target    event.currentTarget",
-   "how": [
-    {
-     "t": "p",
-     "text": "When you click the `<b>` inside an `<li>` inside a `<ul>` that has the listener, `e.target` is the `<b>` and `e.currentTarget` is the `<ul>`. `target` stays the same for the whole journey; `currentTarget` changes at each stop and is `null` once dispatch is over (so read it synchronously, not after an `await`).",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "For delegation, start at `target` and climb with `closest()` to the item you care about.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "events",
-    "delegation"
-   ],
-   "see": [
-    "element.closest()",
-    "element.addEventListener()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Which row and which container?",
-     "code": "ul.addEventListener('click', (e) => console.log(e.target.tagName, e.currentTarget.id));",
-     "out": "",
-     "anat": null,
-     "line": 1051
-    },
-    {
-     "kind": "pipe",
-     "desc": "Target to item to data to request",
-     "code": "ul.addEventListener('click', (e) => { const id = e.target.closest('li')?.dataset.id; if (id) fetch(`/api/devices/${id}`).then((r) => r.json()).then((d) => console.log(d.name, d.ip)); });",
-     "out": "",
-     "anat": null,
-     "line": 1053
-    }
-   ],
-   "gotchas": [
-    "`e.target` can be a text-level element such as `<b>`, `<svg>` or `<img>` inside your item. Never compare it directly with the item; use `closest()`."
-   ],
-   "notes": [],
-   "line": 1041
-  },
-  {
-   "t": "cmd",
-   "name": "event.preventDefault()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Cancel the browser's default action for this event, such as following a link or submitting a form.",
-   "syntax": "event.preventDefault()    event.defaultPrevented",
-   "how": [
-    {
-     "t": "p",
-     "text": "Many events have a built-in consequence that runs after all listeners: a `submit` navigates to the form's `action`, a click on a link follows `href`, a `keydown` types a character, a checkbox click toggles it. Calling `preventDefault()` in any listener during dispatch cancels that consequence (if the event is cancelable). `defaultPrevented` tells later listeners that someone already did.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "It does **not** stop propagation; other listeners still run.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "events",
-    "forms",
-    "links"
-   ],
-   "see": [
-    "event.stopPropagation()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Handle a form with JavaScript instead of a page load",
-     "code": "form.addEventListener('submit', (e) => { e.preventDefault(); save(new FormData(form)); });",
-     "out": "",
-     "anat": null,
-     "line": 1069
-    },
-    {
-     "kind": "pipe",
-     "desc": "Intercept links into an in-page router",
-     "code": "document.addEventListener('click', (e) => { const a = e.target.closest('a[data-route]'); if (a) { e.preventDefault(); show(a.getAttribute('href')); } });",
-     "out": "",
-     "anat": null,
-     "line": 1071
-    }
-   ],
-   "gotchas": [
-    "Has no effect in a listener registered with `passive: true` (Chrome logs a warning) or on events that are not cancelable."
-   ],
-   "notes": [],
-   "line": 1059
-  },
-  {
-   "t": "cmd",
-   "name": "event.stopPropagation()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Stop the event from reaching any further elements on its capture or bubble path.",
-   "syntax": "event.stopPropagation()    event.stopImmediatePropagation()",
-   "how": [
-    {
-     "t": "p",
-     "text": "Dispatch continues to the remaining listeners on the current element, then stops: ancestors (bubbling) or descendants (capturing) never see the event. `stopImmediatePropagation()` also skips the remaining listeners on the current element. Use it sparingly: a click that never reaches `document` breaks every \"close the menu when you click elsewhere\" handler.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "events",
-    "propagation"
-   ],
-   "see": [
-    "event.preventDefault()",
-    "event.target"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A delete button inside a clickable row",
-     "code": "delBtn.addEventListener('click', (e) => { e.stopPropagation(); remove(id); });",
-     "out": "",
-     "anat": null,
-     "line": 1085
-    },
-    {
-     "kind": "pipe",
-     "desc": "Prefer checking the target over stopping propagation",
-     "code": "row.addEventListener('click', (e) => { if (e.target.closest('button')) return; select(row); });",
-     "out": "",
-     "anat": null,
-     "line": 1087
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1077
-  },
-  {
-   "t": "cmd",
-   "name": "element.dispatchEvent()",
-   "cat": "web-dom",
-   "os": "browser",
-   "sum": "Fire an event at an element yourself, including CustomEvent objects that carry your own data.",
-   "syntax": "target.dispatchEvent(new CustomEvent(type, { detail, bubbles, cancelable })) -> boolean",
-   "how": [
-    {
-     "t": "p",
-     "text": "Runs the full capture, target and bubble path **synchronously**: every listener has finished before `dispatchEvent` returns. It returns `false` if a listener called `preventDefault()` on a cancelable event. Events you create default to `bubbles: false`, so pass `bubbles: true` when ancestors should hear them. `isTrusted` is `false` for these. A `CustomEvent` with a namespaced type (`device:selected`) and a `detail` payload lets one part of a page announce something without knowing who listens.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "events",
-    "custom events"
-   ],
-   "see": [
-    "element.addEventListener()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Announce a selection",
-     "code": "li.dispatchEvent(new CustomEvent('device:selected', { detail: { id: 3 }, bubbles: true }));",
-     "out": "",
-     "anat": null,
-     "line": 1100
-    },
-    {
-     "kind": "pipe",
-     "desc": "Listen high, dispatch low",
-     "code": "document.addEventListener('device:selected', (e) => fetch(`/api/devices/${e.detail.id}`).then((r) => r.json()).then(showDetails));",
-     "out": "",
-     "anat": null,
-     "line": 1102
-    }
-   ],
-   "gotchas": [
-    "Dispatching `new Event('click')` does not trigger default actions such as following a link; `el.click()` does run the activation behaviour."
-   ],
-   "notes": [],
-   "line": 1092
+   "t": "p",
+   "text": "The cards of `element.addEventListener()`, `element.removeEventListener()`, `event.target`, `event.preventDefault()`, `event.stopPropagation()` and `element.dispatchEvent()` stand in the [Command reference](#dom/ref-events). `addEventListener` registers a listener; on the target, capture listeners run first, then the other listeners, and each group runs in registration order. `removeEventListener` needs the same function object and the same capture flag. `event.target` is where the event started; `currentTarget` is the element whose listener is running. `preventDefault` cancels the browser's default action and does not stop propagation. `stopPropagation` stops the event reaching further elements. `dispatchEvent` fires an event yourself."
   },
   {
    "t": "h",
@@ -2943,150 +1776,8 @@
    "line": 1612
   },
   {
-   "t": "cmd",
-   "name": "new MutationObserver()",
-   "cat": "web-api",
-   "os": "browser",
-   "sum": "Get batched, asynchronous callbacks when nodes, attributes or text change inside an observed subtree.",
-   "syntax": "const mo = new MutationObserver((records, observer) => {...}); mo.observe(target, { childList, attributes, characterData, subtree, attributeFilter, attributeOldValue }); mo.disconnect(); mo.takeRecords()",
-   "how": [
-    {
-     "t": "p",
-     "text": "You choose what to watch with the options object: `childList` (children added or removed), `attributes` (optionally limited by `attributeFilter`), `characterData` (text changes), and `subtree` to include all descendants. Each `MutationRecord` has `type`, `target`, `addedNodes`, `removedNodes`, `attributeName` and, if requested, `oldValue`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Records are queued and delivered as a **microtask** after the current script, so the callback sees the final state of a burst of changes. `disconnect()` stops observing; `takeRecords()` empties the queue synchronously.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "observer",
-    "mutations"
-   ],
-   "see": [
-    "new IntersectionObserver()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Log rows added to a table by someone else's script",
-     "code": "new MutationObserver((rs) => rs.forEach((r) => r.addedNodes.forEach((n) => console.log('added', n.textContent)))).observe(tbody, { childList: true });",
-     "out": "",
-     "anat": null,
-     "line": 1650
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count changes by type",
-     "code": "new MutationObserver((rs) => console.log(Object.groupBy(rs, (r) => r.type))).observe(document.body, { childList: true, attributes: true, subtree: true });",
-     "out": "",
-     "anat": null,
-     "line": 1652
-    }
-   ],
-   "gotchas": [
-    "Changing the observed subtree inside the callback queues new records and can loop forever. Disconnect first, or guard with a flag."
-   ],
-   "notes": [],
-   "line": 1640
-  },
-  {
-   "t": "cmd",
-   "name": "new IntersectionObserver()",
-   "cat": "web-api",
-   "os": "browser",
-   "sum": "Get a callback when observed elements start or stop intersecting the viewport or a scroll container.",
-   "syntax": "const io = new IntersectionObserver((entries) => {...}, { root, rootMargin, threshold }); io.observe(el); io.unobserve(el); io.disconnect()",
-   "how": [
-    {
-     "t": "p",
-     "text": "The browser computes intersections during its rendering steps, off your JavaScript, and calls back with `IntersectionObserverEntry` objects (`target`, `isIntersecting`, `intersectionRatio`, `boundingClientRect`). `root` is the scrolling ancestor (default: the viewport), `rootMargin` grows or shrinks it like CSS margins (start loading 200 px early), and `threshold` lists the visible fractions that trigger callbacks (`[0, 0.5, 1]`). It replaces scroll listeners that call `getBoundingClientRect()` on every frame.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "observer",
-    "lazy loading",
-    "scroll"
-   ],
-   "see": [
-    "new MutationObserver()",
-    "requestAnimationFrame()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Lazy-load images when they come close",
-     "code": "const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; io.unobserve(e.target); } }), { rootMargin: '200px' });",
-     "out": "",
-     "anat": null,
-     "line": 1666
-    },
-    {
-     "kind": "pipe",
-     "desc": "Observe many elements at once",
-     "code": "document.querySelectorAll('img[data-src]').forEach((img) => io.observe(img));",
-     "out": "",
-     "anat": null,
-     "line": 1668
-    }
-   ],
-   "gotchas": [
-    "For plain images, the HTML attribute `loading=\"lazy\"` already does this without any script."
-   ],
-   "notes": [],
-   "line": 1658
-  },
-  {
-   "t": "cmd",
-   "name": "requestAnimationFrame()",
-   "cat": "web-api",
-   "os": "browser",
-   "sum": "Run a function right before the browser's next repaint, once.",
-   "syntax": "const id = requestAnimationFrame((timestamp) => {...}); cancelAnimationFrame(id)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The callback runs in the rendering step of the event loop, just before style, layout and paint, usually 60 times a second (more on ProMotion displays) and **not at all** in background tabs. That makes it the right place for visual updates driven by JavaScript: you do your writes once per frame, aligned with the display, instead of whenever a timer or message happens to fire. The `timestamp` argument lets you animate by elapsed time instead of by frame count. For a continuous animation, call it again from inside the callback.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "animation",
-    "rendering",
-    "performance"
-   ],
-   "see": [
-    "new IntersectionObserver()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Coalesce many updates into one write per frame",
-     "code": "let queued = false; function schedule() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } }",
-     "out": "",
-     "anat": null,
-     "line": 1682
-    },
-    {
-     "kind": "pipe",
-     "desc": "Animate a meter towards a target value over time",
-     "code": "const start = performance.now(); requestAnimationFrame(function step(t) { const p = Math.min((t - start) / 500, 1); meter.style.transform = `scaleX(${p})`; if (p < 1) requestAnimationFrame(step); });",
-     "out": "",
-     "anat": null,
-     "line": 1684
-    }
-   ],
-   "gotchas": [
-    "It does not run in hidden tabs, so never use it for work that must continue there (polling, timers)."
-   ],
-   "notes": [],
-   "line": 1674
+   "t": "p",
+   "text": "The cards of `new MutationObserver()`, `new IntersectionObserver()` and `requestAnimationFrame()` stand in the [Command reference](#dom/ref-perf). A `MutationObserver` delivers batched, asynchronous callbacks when a subtree changes. An `IntersectionObserver` reports when an element enters or leaves the viewport or a scroll container. `requestAnimationFrame` runs a function once, just before the next repaint."
   },
   {
    "t": "h",
@@ -3527,6 +2218,1375 @@
    "t": "p",
    "text": "**Next:** [Cookies, Tracking and Privacy](#cookies) looks at the small pieces of data a browser keeps for each site (the other side of `document.cookie` and `Set-Cookie`), how logins depend on them, and how they and other signals are used to follow you around the web. After that, [XML and Friends](#xml) takes the same tree-and-selector skills to XML: parsing feeds and device inventories with `DOMParser`, querying them with XPath, drawing SVG, and reading the property lists your Mac is full of.",
    "line": 2100
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The DOM method cards of this chapter. They are for looking a method up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Selecting elements",
+   "id": "ref-select"
+  },
+  {
+   "t": "cmd",
+   "name": "document.getElementById()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Return the element whose id attribute matches, or null.",
+   "syntax": "document.getElementById(id) -> Element | null",
+   "how": [
+    {
+     "t": "p",
+     "text": "The fastest lookup there is: engines keep a hash map from id to element, so the cost does not grow with page size. The argument is the bare id, **without** `#`. Ids should be unique; if a page breaks that rule, you get the first one in document order.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "It exists on `document` (and on `DocumentFragment`), not on ordinary elements. Use `el.querySelector('#id')` when you need to search inside a subtree.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "select",
+    "id"
+   ],
+   "see": [
+    "element.querySelector()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Grab the firmware version on the router page",
+     "code": "const fw = document.getElementById('fw').textContent;",
+     "out": "",
+     "anat": null,
+     "line": 230
+    },
+    {
+     "kind": "pipe",
+     "desc": "Look up, check, then use: avoid the null crash",
+     "code": "document.getElementById('fw')?.textContent.trim() ?? 'unknown'",
+     "out": "",
+     "anat": null,
+     "line": 232
+    }
+   ],
+   "gotchas": [
+    "`getElementById('#fw')` returns `null`: the `#` belongs to CSS selectors, not to this method."
+   ],
+   "notes": [],
+   "line": 220
+  },
+  {
+   "t": "cmd",
+   "name": "element.querySelector()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Return the first descendant that matches a CSS selector, or null.",
+   "syntax": "element.querySelector(selectors) -> Element | null",
+   "how": [
+    {
+     "t": "p",
+     "text": "The engine walks the subtree in document order and returns the first element matching the selector list. Any selector works: ids, classes, attributes (`[data-ip^=\"192.168.\"]`), combinators and pseudo-classes such as `:checked`, `:not()`, `:has()`. Called on `document` it searches the whole page; called on an element it searches only below that element, which is faster and avoids matching the wrong copy of a repeated widget.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "An invalid selector throws a `SyntaxError` (a `DOMException`), so a typo fails loudly. Pseudo-elements like `::before` never match because they are not nodes.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "select",
+    "css"
+   ],
+   "see": [
+    "element.querySelectorAll()",
+    "document.getElementById()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "First offline row in the clients table",
+     "code": "const row = document.querySelector('#clients tr.offline');",
+     "out": "",
+     "anat": null,
+     "line": 248
+    },
+    {
+     "kind": "ex",
+     "desc": "The checked radio button of a group",
+     "code": "const proto = document.querySelector('input[name=\"proto\"]:checked')?.value;",
+     "out": "",
+     "anat": null,
+     "line": 250
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find, then read, then transform",
+     "code": "document.querySelector('#clients tr.offline td:nth-child(2)').textContent.split('.').map(Number)",
+     "out": "",
+     "anat": null,
+     "line": 252
+    }
+   ],
+   "gotchas": [
+    "Ids that start with a digit are invalid in selectors: `querySelector('#4')` throws. Use `getElementById('4')` or `CSS.escape('4')`."
+   ],
+   "notes": [],
+   "line": 238
+  },
+  {
+   "t": "cmd",
+   "name": "element.querySelectorAll()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Return every descendant matching a CSS selector as a static NodeList.",
+   "syntax": "element.querySelectorAll(selectors) -> NodeList",
+   "how": [
+    {
+     "t": "p",
+     "text": "Returns all matches in document order as a **static** `NodeList`: a snapshot that does not update when the tree changes, which makes it safe to loop over while you modify elements. When nothing matches you get an empty list, not `null`, so `.length` and `forEach` are always safe.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "A `NodeList` has `forEach`, `entries`, `keys` and `values`, but not `map`, `filter` or `reduce`. Spread it into an array (`[...list]`) or use `Array.from(list, fn)` to chain array methods.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "select",
+    "css",
+    "nodelist"
+   ],
+   "see": [
+    "element.querySelector()",
+    "element.children"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Count the client rows",
+     "code": "document.querySelectorAll('#clients tr[data-mac]').length",
+     "out": "",
+     "anat": null,
+     "line": 268
+    },
+    {
+     "kind": "pipe",
+     "desc": "Rows to records: select, convert, map, filter",
+     "code": "[...document.querySelectorAll('#clients tr[data-mac]')].map((tr) => ({ name: tr.cells[0].textContent, ip: tr.cells[1].textContent })).filter((d) => d.ip.startsWith('192.168.1.'))",
+     "out": "",
+     "anat": null,
+     "line": 270
+    },
+    {
+     "kind": "pipe",
+     "desc": "Act on every match",
+     "code": "document.querySelectorAll('#clients tr.offline').forEach((tr) => tr.classList.add('flagged'));",
+     "out": "",
+     "anat": [
+      {
+       "tok": "[...",
+       "exp": "spread the NodeList into a real Array"
+      },
+      {
+       "tok": "document.querySelectorAll('#clients tr[data-mac]')",
+       "exp": "static snapshot of the matching rows"
+      },
+      {
+       "tok": "]",
+       "exp": "end of the array literal"
+      },
+      {
+       "tok": ".map((tr)",
+       "exp": "tr.cells[0].textContent) => one string per row: the text of the first cell"
+      }
+     ],
+     "line": 272
+    }
+   ],
+   "gotchas": [
+    "`document.querySelectorAll('li').map(...)` throws `TypeError: ... .map is not a function`. Convert first."
+   ],
+   "notes": [],
+   "line": 258
+  },
+  {
+   "t": "cmd",
+   "name": "element.closest()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Walk up from an element (starting with itself) and return the first ancestor that matches a selector.",
+   "syntax": "element.closest(selectors) -> Element | null",
+   "how": [
+    {
+     "t": "p",
+     "text": "`closest` tests the element itself, then its parent, grandparent and so on up to `<html>`, and returns the first match or `null`. It is the workhorse of **event delegation**: the click target may be a `<b>` or an icon deep inside a row, and `e.target.closest('tr')` climbs to the row that holds the data.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Because it includes the starting element, `li.closest('li')` returns `li` itself.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "select",
+    "ancestors",
+    "delegation"
+   ],
+   "see": [
+    "element.matches()",
+    "element.addEventListener()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "From a clicked button to its row's data",
+     "code": "const ip = button.closest('tr').dataset.ip;",
+     "out": "",
+     "anat": null,
+     "line": 293
+    },
+    {
+     "kind": "pipe",
+     "desc": "Delegated handler: target to record to action",
+     "code": "table.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-ip]'); if (tr) console.log('ping', tr.dataset.ip); });",
+     "out": "",
+     "anat": null,
+     "line": 295
+    }
+   ],
+   "gotchas": [
+    "`closest` can climb past your container into the rest of the page. Check `container.contains(found)` when the same selector could match outside it."
+   ],
+   "notes": [],
+   "line": 283
+  },
+  {
+   "t": "cmd",
+   "name": "element.matches()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Test whether an element would be selected by a CSS selector.",
+   "syntax": "element.matches(selectors) -> boolean",
+   "how": [
+    {
+     "t": "p",
+     "text": "Runs the selector against one element and returns `true` or `false`. Useful inside event handlers (`if (e.target.matches('button.remove'))`) and filters, and it understands the full selector syntax, including `:checked`, `:disabled`, `:focus-visible` and attribute operators.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "select",
+    "test"
+   ],
+   "see": [
+    "element.closest()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Is this row offline?",
+     "code": "row.matches('.offline, [data-state=\"offline\"]')",
+     "out": "",
+     "anat": null,
+     "line": 309
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep only the elements that match a second selector",
+     "code": "[...document.querySelectorAll('input')].filter((el) => el.matches(':invalid')).map((el) => el.name)",
+     "out": "",
+     "anat": null,
+     "line": 311
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 301
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Attributes, classes and styles",
+   "id": "ref-attrs"
+  },
+  {
+   "t": "cmd",
+   "name": "element.getAttribute()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Read an attribute's string value as written in the markup; setAttribute, removeAttribute, hasAttribute and toggleAttribute change it.",
+   "syntax": "el.getAttribute(name) -> string | null    el.setAttribute(name, value)    el.removeAttribute(name)    el.hasAttribute(name)    el.toggleAttribute(name, force?)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Attributes are name/value string pairs stored on the element. `getAttribute` returns the exact string (or `null` if absent); `setAttribute` converts the value to a string and stores it. Boolean attributes such as `hidden`, `disabled` and `checked` mean \"present = true\" regardless of value, so `setAttribute('disabled', 'false')` **disables** the element; use `removeAttribute` or `toggleAttribute(name, false)`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Reach for properties (`input.value`, `a.href`, `el.hidden`) when you want live, typed state, and for attributes when you want the markup itself: custom attributes, ARIA (`aria-expanded`), or values that CSS attribute selectors watch.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "attributes"
+   ],
+   "see": [
+    "element.dataset",
+    "element.classList"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Mark a toggle button as expanded for screen readers",
+     "code": "button.setAttribute('aria-expanded', String(open));",
+     "out": "",
+     "anat": null,
+     "line": 550
+    },
+    {
+     "kind": "ex",
+     "desc": "Compare the written href with the resolved one",
+     "code": "console.log(a.getAttribute('href'), a.href);",
+     "out": "",
+     "anat": null,
+     "line": 552
+    },
+    {
+     "kind": "pipe",
+     "desc": "Collect an attribute from many elements",
+     "code": "[...document.querySelectorAll('#clients tr[data-mac]')].map((tr) => tr.getAttribute('data-mac')).join('\\n')",
+     "out": "",
+     "anat": null,
+     "line": 554
+    }
+   ],
+   "gotchas": [
+    "`setAttribute('checked', '')` on a checkbox the user has already clicked changes nothing visible: after interaction the `checked` property is the source of truth."
+   ],
+   "notes": [],
+   "line": 540
+  },
+  {
+   "t": "cmd",
+   "name": "element.dataset",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Read and write data-* attributes through a camelCase object (DOMStringMap).",
+   "syntax": "el.dataset.camelName  /  el.dataset.camelName = value  /  delete el.dataset.camelName",
+   "how": [
+    {
+     "t": "p",
+     "text": "`dataset` maps each `data-*` attribute to a property: strip `data-`, then turn each `-x` into `X`. `data-device-id=\"3\"` becomes `dataset.deviceId === '3'`. Writing a property creates or updates the attribute, `delete` removes it. It is the standard place to keep the id or key of the record an element represents, so event handlers can find it.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Values are always strings. Spread it (`{ ...el.dataset }`) for a plain object you can log or send.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "attributes",
+    "data"
+   ],
+   "see": [
+    "element.getAttribute()",
+    "element.closest()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Remember which device a row shows",
+     "code": "li.dataset.id = device.id;",
+     "out": "",
+     "anat": null,
+     "line": 570
+    },
+    {
+     "kind": "pipe",
+     "desc": "From a click to an API call",
+     "code": "list.addEventListener('click', (e) => { const li = e.target.closest('li[data-id]'); if (li) fetch(`/api/devices/${li.dataset.id}`).then((r) => r.json()).then(console.log); });",
+     "out": "",
+     "anat": null,
+     "line": 572
+    }
+   ],
+   "gotchas": [
+    "`dataset.online` holding `'false'` is truthy. Compare strings (`=== 'true'`) or convert explicitly."
+   ],
+   "notes": [],
+   "line": 560
+  },
+  {
+   "t": "cmd",
+   "name": "element.classList",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Add, remove, toggle and test CSS classes on an element through a DOMTokenList.",
+   "syntax": "el.classList.add(...names)  .remove(...names)  .toggle(name, force?)  .contains(name)  .replace(old, new)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`classList` is a live view of the `class` attribute split on whitespace. Unlike string surgery on `className`, it never duplicates or mangles other classes. `toggle(name)` flips the class and returns the new state; `toggle(name, condition)` forces it on when the condition is truthy and off otherwise, which turns \"if/else add/remove\" into one line.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "classes",
+    "css"
+   ],
+   "see": [
+    "element.style",
+    "element.dataset"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Grey out offline devices",
+     "code": "li.classList.toggle('offline', !device.online);",
+     "out": "",
+     "anat": null,
+     "line": 586
+    },
+    {
+     "kind": "pipe",
+     "desc": "Mark every row whose state cell says offline",
+     "code": "document.querySelectorAll('#clients tr').forEach((tr) => tr.classList.toggle('offline', tr.cells[2]?.textContent === 'offline'));",
+     "out": "",
+     "anat": null,
+     "line": 588
+    }
+   ],
+   "gotchas": [
+    "`classList.add('a b')` throws an `InvalidCharacterError`: pass separate arguments, `add('a', 'b')`."
+   ],
+   "notes": [],
+   "line": 578
+  },
+  {
+   "t": "cmd",
+   "name": "element.style",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Read and write an element's inline style declarations; getComputedStyle() reads the final values after the cascade.",
+   "syntax": "el.style.prop = value   el.style.setProperty('--name', value)   getComputedStyle(el).prop",
+   "how": [
+    {
+     "t": "p",
+     "text": "`el.style` is the element's **inline** `style` attribute as an object with camelCase properties (`backgroundColor` for `background-color`). It only shows what was set inline, so `el.style.color` is usually `''` even when a stylesheet makes the text red. Values are strings with units: `el.style.width = 40 + '%'`. Custom properties need `setProperty('--bar', '40%')`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`getComputedStyle(el)` returns the resolved values after every stylesheet, inheritance and inline rule, in absolute units (`rgb(...)`, `px`). It is read-only and forces style calculation, so do not call it in tight loops.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "css",
+    "inline style",
+    "computed"
+   ],
+   "see": [
+    "element.classList"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Drive a CSS custom property from data",
+     "code": "meter.style.setProperty('--load', `${Math.round(status.load[0] * 100)}%`);",
+     "out": "",
+     "anat": null,
+     "line": 604
+    },
+    {
+     "kind": "ex",
+     "desc": "What colour is this text really?",
+     "code": "getComputedStyle(document.querySelector('.offline td')).color",
+     "out": "",
+     "anat": null,
+     "line": 606
+    },
+    {
+     "kind": "pipe",
+     "desc": "Measure, then react",
+     "code": "if (parseFloat(getComputedStyle(panel).height) > 300) panel.classList.add('scroll');",
+     "out": "",
+     "anat": null,
+     "line": 608
+    }
+   ],
+   "gotchas": [
+    "Setting an invalid value is silently ignored (`el.style.width = '40'` without a unit does nothing). Check in Elements if a style \"does not work\"."
+   ],
+   "notes": [],
+   "line": 594
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Creating and inserting",
+   "id": "ref-create"
+  },
+  {
+   "t": "cmd",
+   "name": "document.createElement()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Create a new, detached element with the given tag name.",
+   "syntax": "document.createElement(tagName, options?) -> HTMLElement",
+   "how": [
+    {
+     "t": "p",
+     "text": "Returns an element that belongs to the document but is not in the tree yet, so nothing renders until you insert it. Set its text with `textContent`, attributes with `setAttribute` or properties, then attach it with `append`, `before` and friends. In an HTML document the tag name is lower-cased and the element is in the HTML namespace.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`Object.assign(document.createElement('a'), { href: '/api/status', textContent: 'status' })` is a compact way to create and configure in one expression.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "create",
+    "nodes"
+   ],
+   "see": [
+    "element.append()",
+    "template.content.cloneNode()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A list item for one device, safely",
+     "code": "const li = document.createElement('li'); li.textContent = `${d.name} ${d.ip}`; list.append(li);",
+     "out": "",
+     "anat": null,
+     "line": 713
+    },
+    {
+     "kind": "pipe",
+     "desc": "Data to elements in one chain",
+     "code": "list.append(...devices.map((d) => Object.assign(document.createElement('li'), { textContent: d.name })));",
+     "out": "",
+     "anat": null,
+     "line": 715
+    }
+   ],
+   "gotchas": [
+    "SVG elements need `document.createElementNS('http://www.w3.org/2000/svg', 'rect')`; `createElement('rect')` makes an unknown HTML element that never draws (see [SVG](#xml/svg))."
+   ],
+   "notes": [],
+   "line": 703
+  },
+  {
+   "t": "cmd",
+   "name": "element.append()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Insert nodes or strings after the last child of an element (prepend inserts before the first).",
+   "syntax": "parent.append(...nodesOrStrings)    parent.prepend(...nodesOrStrings)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Accepts any number of `Node`s and strings; strings become `Text` nodes, never HTML, so `append(userInput)` is XSS-safe. A node that is already in the document is **moved**, not copied. A `DocumentFragment` argument inserts its children and leaves the fragment empty.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The older `appendChild(node)` takes exactly one node, rejects strings and returns the inserted node.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "insert",
+    "nodes"
+   ],
+   "see": [
+    "element.before()",
+    "document.createDocumentFragment()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A label and a value inside one element",
+     "code": "li.append(device.name, ' ', ipCode);",
+     "out": "",
+     "anat": null,
+     "line": 731
+    },
+    {
+     "kind": "pipe",
+     "desc": "Fetch, map to elements, insert all at once",
+     "code": "fetch('/api/devices').then((r) => r.json()).then((ds) => list.append(...ds.map((d) => Object.assign(document.createElement('li'), { textContent: d.name }))));",
+     "out": "",
+     "anat": null,
+     "line": 733
+    }
+   ],
+   "gotchas": [
+    "`list.append('<b>x</b>')` shows the literal text `<b>x</b>`. That is the point; build an element if you want bold."
+   ],
+   "notes": [],
+   "line": 721
+  },
+  {
+   "t": "cmd",
+   "name": "element.before()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Insert nodes or strings just before (or with after(), just after) an element, as its siblings.",
+   "syntax": "el.before(...nodesOrStrings)    el.after(...nodesOrStrings)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Places the new nodes immediately before or after `el` in its parent. It works like `append` (strings become text, existing nodes move) and replaces the old `parent.insertBefore(node, el.nextSibling)` dance.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "insert",
+    "siblings"
+   ],
+   "see": [
+    "element.append()",
+    "element.remove()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Insert a heading above the table",
+     "code": "table.before(Object.assign(document.createElement('h2'), { textContent: 'Clients' }));",
+     "out": "",
+     "anat": null,
+     "line": 747
+    },
+    {
+     "kind": "pipe",
+     "desc": "Add an error message right after the field that failed",
+     "code": "form.querySelectorAll(':invalid').forEach((input) => input.after(Object.assign(document.createElement('small'), { className: 'err', textContent: input.validationMessage })));",
+     "out": "",
+     "anat": null,
+     "line": 749
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 739
+  },
+  {
+   "t": "cmd",
+   "name": "element.remove()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Detach an element from the tree; replaceWith() swaps it for other nodes and replaceChildren() empties or refills a parent.",
+   "syntax": "el.remove()    el.replaceWith(...nodesOrStrings)    parent.replaceChildren(...nodesOrStrings)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`remove()` takes the element out of its parent. The object still exists while you hold a reference, so you can insert it elsewhere later. Its event listeners are garbage-collected with it once nothing points at it. `replaceWith` removes the element and inserts the given nodes in its place in one step.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`replaceChildren()` with no arguments removes every child, the clean way to clear a list before re-rendering; with arguments it clears and appends in one operation, so the user never sees an empty intermediate state.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "remove",
+    "replace"
+   ],
+   "see": [
+    "element.append()",
+    "element.children"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Remove a deleted device's row",
+     "code": "document.querySelector(`li[data-id=\"${id}\"]`)?.remove();",
+     "out": "",
+     "anat": null,
+     "line": 764
+    },
+    {
+     "kind": "pipe",
+     "desc": "Re-render a list from new data in one swap",
+     "code": "list.replaceChildren(...devices.map(renderRow));",
+     "out": "",
+     "anat": null,
+     "line": 766
+    }
+   ],
+   "gotchas": [
+    "Removing items while looping over a **live** collection (`children`, `getElementsBy...`) skips elements. Loop over a static copy: `[...list.children].forEach((li) => li.remove())`."
+   ],
+   "notes": [],
+   "line": 754
+  },
+  {
+   "t": "cmd",
+   "name": "element.insertAdjacentHTML()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Parse an HTML string and insert the nodes at one of four positions relative to an element.",
+   "syntax": "el.insertAdjacentHTML('beforebegin' | 'afterbegin' | 'beforeend' | 'afterend', html)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Parses the string as HTML in the context of the element and inserts the result without touching existing children, so it is faster than `innerHTML +=` and keeps listeners on the old nodes. The positions are named after the element's tags: `beforebegin` (before the opening tag, a sibling), `afterbegin` (first child), `beforeend` (last child), `afterend` (after the closing tag, a sibling).",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The companions `insertAdjacentElement(pos, el)` and `insertAdjacentText(pos, text)` insert a node or plain text at the same positions without parsing.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "insert",
+    "html",
+    "xss"
+   ],
+   "see": [
+    "element.innerHTML",
+    "element.append()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Add a static notice at the top of a panel",
+     "code": "panel.insertAdjacentHTML('afterbegin', '<p class=\"note\">Polling paused</p>');",
+     "out": "",
+     "anat": null,
+     "line": 782
+    },
+    {
+     "kind": "pipe",
+     "desc": "Append escaped rows from data",
+     "code": "tbody.insertAdjacentHTML('beforeend', devices.map((d) => `<tr><td>${escapeHTML(d.name)}</td></tr>`).join(''));",
+     "out": "",
+     "anat": null,
+     "line": 784
+    }
+   ],
+   "gotchas": [
+    "It is an HTML sink: the same XSS rules as `innerHTML` apply. Escape every value or use `insertAdjacentText`."
+   ],
+   "notes": [],
+   "line": 772
+  },
+  {
+   "t": "cmd",
+   "name": "document.createDocumentFragment()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Create an empty, parentless container to build many nodes before inserting them in one operation.",
+   "syntax": "document.createDocumentFragment() -> DocumentFragment",
+   "how": [
+    {
+     "t": "p",
+     "text": "A fragment is a minimal document-like node with no parent and no rendering. Nodes appended to it do not touch the live page, so building a big list inside it costs no style or layout work. When you append the fragment to the document, its children move into the tree in one operation and the fragment becomes empty, ready for reuse.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "batch",
+    "performance"
+   ],
+   "see": [
+    "template.content.cloneNode()",
+    "element.append()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Build 254 host rows off-screen",
+     "code": "const frag = document.createDocumentFragment(); for (let i = 1; i < 255; i++) frag.append(Object.assign(document.createElement('li'), { textContent: `192.168.1.${i}` })); list.append(frag);",
+     "out": "",
+     "anat": null,
+     "line": 798
+    },
+    {
+     "kind": "pipe",
+     "desc": "Fill a fragment from data, then swap it in",
+     "code": "list.replaceChildren(devices.reduce((frag, d) => (frag.append(renderRow(d)), frag), document.createDocumentFragment()));",
+     "out": "",
+     "anat": null,
+     "line": 800
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 790
+  },
+  {
+   "t": "cmd",
+   "name": "template.content.cloneNode()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Deep-copy the inert markup inside a template element so you can fill it with data and insert it.",
+   "syntax": "document.querySelector('template').content.cloneNode(true) -> DocumentFragment",
+   "how": [
+    {
+     "t": "p",
+     "text": "The `<template>` element's children are parsed into a separate `DocumentFragment` (`.content`) owned by an inert document: nothing renders, images do not load, scripts do not run, and `template.children` is empty. Each `cloneNode(true)` gives you a fresh deep copy of that fragment. Query inside the copy, set `textContent` and attributes, then append it. `document.importNode(tpl.content, true)` does the same and adopts the nodes into the document.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "template",
+    "create",
+    "batch"
+   ],
+   "see": [
+    "document.createDocumentFragment()",
+    "document.createElement()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "One row per device from a template",
+     "code": "const row = tpl.content.cloneNode(true); row.querySelector('.name').textContent = d.name; tbody.append(row);",
+     "out": "",
+     "anat": null,
+     "line": 813
+    },
+    {
+     "kind": "pipe",
+     "desc": "Template to fragment to page, for a whole list",
+     "code": "tbody.replaceChildren(...devices.map((d) => { const r = tpl.content.cloneNode(true); r.querySelector('.name').textContent = d.name; return r; }));",
+     "out": "",
+     "anat": null,
+     "line": 815
+    }
+   ],
+   "gotchas": [
+    "Call `cloneNode(true)`. With `false` (or no argument in old code) you get an empty fragment."
+   ],
+   "notes": [],
+   "line": 805
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Events",
+   "id": "ref-events"
+  },
+  {
+   "t": "cmd",
+   "name": "element.addEventListener()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Register a function to be called whenever an event of the given type reaches the element.",
+   "syntax": "target.addEventListener(type, listener, { once, capture, passive, signal } | useCapture)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Adds `listener` to the target's list for `type`. When an event of that type is dispatched and its path passes through the target in the matching phase (bubble by default, capture with `capture: true`), the browser calls the listener with the event object; `this` inside a `function` listener is `e.currentTarget` (arrow functions keep the outer `this`). Several listeners can share a type. On the target, capture listeners run first, then the other listeners, and each group runs in registration order. Adding the very same function twice for the same type and phase is ignored.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The older `el.onclick = fn` property holds exactly one handler and a second assignment silently replaces the first. Prefer `addEventListener`.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "events",
+    "listener",
+    "options"
+   ],
+   "see": [
+    "element.removeEventListener()",
+    "event.target",
+    "event.preventDefault()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "React to a button click",
+     "code": "document.querySelector('#refresh').addEventListener('click', () => load());",
+     "out": "",
+     "anat": null,
+     "line": 1007
+    },
+    {
+     "kind": "ex",
+     "desc": "One-time handler",
+     "code": "video.addEventListener('playing', () => console.log('first play'), { once: true });",
+     "out": "",
+     "anat": null,
+     "line": 1009
+    },
+    {
+     "kind": "pipe",
+     "desc": "Select many, attach to each (fine for a fixed set; use delegation for dynamic lists)",
+     "code": "document.querySelectorAll('button.ping').forEach((b) => b.addEventListener('click', () => ping(b.closest('tr').dataset.ip)));",
+     "out": "",
+     "anat": null,
+     "line": 1011
+    },
+    {
+     "kind": "pipe",
+     "desc": "Remove a whole group of listeners with one abort",
+     "code": "const ac = new AbortController(); window.addEventListener('resize', onResize, { signal: ac.signal }); document.addEventListener('keydown', onKey, { signal: ac.signal }); ac.abort();",
+     "out": "",
+     "anat": [
+      {
+       "tok": "document.querySelectorAll('button.ping')",
+       "exp": "static list of the ping buttons"
+      },
+      {
+       "tok": ".forEach((b)",
+       "exp": "=> for each button b"
+      },
+      {
+       "tok": "b.addEventListener('click',",
+       "exp": "attach a click listener to that button"
+      },
+      {
+       "tok": "()",
+       "exp": "ping(b.closest('tr').dataset.ip)) => on click, climb to the row and ping its IP"
+      },
+      {
+       "tok": ")",
+       "exp": "end of forEach"
+      }
+     ],
+     "line": 1013
+    }
+   ],
+   "gotchas": [
+    "`addEventListener('click', load())` **calls** `load` immediately and registers its return value. Pass the function itself: `load` or `() => load()`."
+   ],
+   "notes": [],
+   "line": 997
+  },
+  {
+   "t": "cmd",
+   "name": "element.removeEventListener()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Unregister a listener previously added with the same type, function and capture flag.",
+   "syntax": "target.removeEventListener(type, listener, { capture } | useCapture)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The browser finds the listener by the triple (type, function object, capture flag). It must be the **same function object**, so an inline arrow function can never be removed: the arrow you pass to `removeEventListener` is a new function. Keep a named reference, or use the `signal` option and an `AbortController`, which removes any number of listeners with one `abort()` call.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "events",
+    "cleanup"
+   ],
+   "see": [
+    "element.addEventListener()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Stop listening to scroll after the first time the footer is reached",
+     "code": "function onScroll() { if (nearBottom()) { loadMore(); window.removeEventListener('scroll', onScroll); } } window.addEventListener('scroll', onScroll, { passive: true });",
+     "out": "",
+     "anat": null,
+     "line": 1033
+    },
+    {
+     "kind": "pipe",
+     "desc": "Teardown with an AbortController",
+     "code": "const ac = new AbortController(); el.addEventListener('click', handler, { signal: ac.signal }); ac.signal.addEventListener('abort', () => console.log('listeners removed')); ac.abort();",
+     "out": "",
+     "anat": null,
+     "line": 1035
+    }
+   ],
+   "gotchas": [
+    "A listener added with `{ capture: true }` is only removed by a call that also passes `{ capture: true }`."
+   ],
+   "notes": [],
+   "line": 1025
+  },
+  {
+   "t": "cmd",
+   "name": "event.target",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "The element where the event started; currentTarget is the element whose listener is running.",
+   "syntax": "event.target    event.currentTarget",
+   "how": [
+    {
+     "t": "p",
+     "text": "When you click the `<b>` inside an `<li>` inside a `<ul>` that has the listener, `e.target` is the `<b>` and `e.currentTarget` is the `<ul>`. `target` stays the same for the whole journey; `currentTarget` changes at each stop and is `null` once dispatch is over (so read it synchronously, not after an `await`).",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "For delegation, start at `target` and climb with `closest()` to the item you care about.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "events",
+    "delegation"
+   ],
+   "see": [
+    "element.closest()",
+    "element.addEventListener()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Which row and which container?",
+     "code": "ul.addEventListener('click', (e) => console.log(e.target.tagName, e.currentTarget.id));",
+     "out": "",
+     "anat": null,
+     "line": 1051
+    },
+    {
+     "kind": "pipe",
+     "desc": "Target to item to data to request",
+     "code": "ul.addEventListener('click', (e) => { const id = e.target.closest('li')?.dataset.id; if (id) fetch(`/api/devices/${id}`).then((r) => r.json()).then((d) => console.log(d.name, d.ip)); });",
+     "out": "",
+     "anat": null,
+     "line": 1053
+    }
+   ],
+   "gotchas": [
+    "`e.target` can be a text-level element such as `<b>`, `<svg>` or `<img>` inside your item. Never compare it directly with the item; use `closest()`."
+   ],
+   "notes": [],
+   "line": 1041
+  },
+  {
+   "t": "cmd",
+   "name": "event.preventDefault()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Cancel the browser's default action for this event, such as following a link or submitting a form.",
+   "syntax": "event.preventDefault()    event.defaultPrevented",
+   "how": [
+    {
+     "t": "p",
+     "text": "Many events have a built-in consequence that runs after all listeners: a `submit` navigates to the form's `action`, a click on a link follows `href`, a `keydown` types a character, a checkbox click toggles it. Calling `preventDefault()` in any listener during dispatch cancels that consequence (if the event is cancelable). `defaultPrevented` tells later listeners that someone already did.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "It does **not** stop propagation; other listeners still run.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "events",
+    "forms",
+    "links"
+   ],
+   "see": [
+    "event.stopPropagation()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Handle a form with JavaScript instead of a page load",
+     "code": "form.addEventListener('submit', (e) => { e.preventDefault(); save(new FormData(form)); });",
+     "out": "",
+     "anat": null,
+     "line": 1069
+    },
+    {
+     "kind": "pipe",
+     "desc": "Intercept links into an in-page router",
+     "code": "document.addEventListener('click', (e) => { const a = e.target.closest('a[data-route]'); if (a) { e.preventDefault(); show(a.getAttribute('href')); } });",
+     "out": "",
+     "anat": null,
+     "line": 1071
+    }
+   ],
+   "gotchas": [
+    "Has no effect in a listener registered with `passive: true` (Chrome logs a warning) or on events that are not cancelable."
+   ],
+   "notes": [],
+   "line": 1059
+  },
+  {
+   "t": "cmd",
+   "name": "event.stopPropagation()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Stop the event from reaching any further elements on its capture or bubble path.",
+   "syntax": "event.stopPropagation()    event.stopImmediatePropagation()",
+   "how": [
+    {
+     "t": "p",
+     "text": "Dispatch continues to the remaining listeners on the current element, then stops: ancestors (bubbling) or descendants (capturing) never see the event. `stopImmediatePropagation()` also skips the remaining listeners on the current element. Use it sparingly: a click that never reaches `document` breaks every \"close the menu when you click elsewhere\" handler.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "events",
+    "propagation"
+   ],
+   "see": [
+    "event.preventDefault()",
+    "event.target"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A delete button inside a clickable row",
+     "code": "delBtn.addEventListener('click', (e) => { e.stopPropagation(); remove(id); });",
+     "out": "",
+     "anat": null,
+     "line": 1085
+    },
+    {
+     "kind": "pipe",
+     "desc": "Prefer checking the target over stopping propagation",
+     "code": "row.addEventListener('click', (e) => { if (e.target.closest('button')) return; select(row); });",
+     "out": "",
+     "anat": null,
+     "line": 1087
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1077
+  },
+  {
+   "t": "cmd",
+   "name": "element.dispatchEvent()",
+   "cat": "web-dom",
+   "os": "browser",
+   "sum": "Fire an event at an element yourself, including CustomEvent objects that carry your own data.",
+   "syntax": "target.dispatchEvent(new CustomEvent(type, { detail, bubbles, cancelable })) -> boolean",
+   "how": [
+    {
+     "t": "p",
+     "text": "Runs the full capture, target and bubble path **synchronously**: every listener has finished before `dispatchEvent` returns. It returns `false` if a listener called `preventDefault()` on a cancelable event. Events you create default to `bubbles: false`, so pass `bubbles: true` when ancestors should hear them. `isTrusted` is `false` for these. A `CustomEvent` with a namespaced type (`device:selected`) and a `detail` payload lets one part of a page announce something without knowing who listens.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "events",
+    "custom events"
+   ],
+   "see": [
+    "element.addEventListener()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Announce a selection",
+     "code": "li.dispatchEvent(new CustomEvent('device:selected', { detail: { id: 3 }, bubbles: true }));",
+     "out": "",
+     "anat": null,
+     "line": 1100
+    },
+    {
+     "kind": "pipe",
+     "desc": "Listen high, dispatch low",
+     "code": "document.addEventListener('device:selected', (e) => fetch(`/api/devices/${e.detail.id}`).then((r) => r.json()).then(showDetails));",
+     "out": "",
+     "anat": null,
+     "line": 1102
+    }
+   ],
+   "gotchas": [
+    "Dispatching `new Event('click')` does not trigger default actions such as following a link; `el.click()` does run the activation behaviour."
+   ],
+   "notes": [],
+   "line": 1092
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Observers and animation frames",
+   "id": "ref-perf"
+  },
+  {
+   "t": "cmd",
+   "name": "new MutationObserver()",
+   "cat": "web-api",
+   "os": "browser",
+   "sum": "Get batched, asynchronous callbacks when nodes, attributes or text change inside an observed subtree.",
+   "syntax": "const mo = new MutationObserver((records, observer) => {...}); mo.observe(target, { childList, attributes, characterData, subtree, attributeFilter, attributeOldValue }); mo.disconnect(); mo.takeRecords()",
+   "how": [
+    {
+     "t": "p",
+     "text": "You choose what to watch with the options object: `childList` (children added or removed), `attributes` (optionally limited by `attributeFilter`), `characterData` (text changes), and `subtree` to include all descendants. Each `MutationRecord` has `type`, `target`, `addedNodes`, `removedNodes`, `attributeName` and, if requested, `oldValue`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Records are queued and delivered as a **microtask** after the current script, so the callback sees the final state of a burst of changes. `disconnect()` stops observing; `takeRecords()` empties the queue synchronously.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "observer",
+    "mutations"
+   ],
+   "see": [
+    "new IntersectionObserver()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Log rows added to a table by someone else's script",
+     "code": "new MutationObserver((rs) => rs.forEach((r) => r.addedNodes.forEach((n) => console.log('added', n.textContent)))).observe(tbody, { childList: true });",
+     "out": "",
+     "anat": null,
+     "line": 1650
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count changes by type",
+     "code": "new MutationObserver((rs) => console.log(Object.groupBy(rs, (r) => r.type))).observe(document.body, { childList: true, attributes: true, subtree: true });",
+     "out": "",
+     "anat": null,
+     "line": 1652
+    }
+   ],
+   "gotchas": [
+    "Changing the observed subtree inside the callback queues new records and can loop forever. Disconnect first, or guard with a flag."
+   ],
+   "notes": [],
+   "line": 1640
+  },
+  {
+   "t": "cmd",
+   "name": "new IntersectionObserver()",
+   "cat": "web-api",
+   "os": "browser",
+   "sum": "Get a callback when observed elements start or stop intersecting the viewport or a scroll container.",
+   "syntax": "const io = new IntersectionObserver((entries) => {...}, { root, rootMargin, threshold }); io.observe(el); io.unobserve(el); io.disconnect()",
+   "how": [
+    {
+     "t": "p",
+     "text": "The browser computes intersections during its rendering steps, off your JavaScript, and calls back with `IntersectionObserverEntry` objects (`target`, `isIntersecting`, `intersectionRatio`, `boundingClientRect`). `root` is the scrolling ancestor (default: the viewport), `rootMargin` grows or shrinks it like CSS margins (start loading 200 px early), and `threshold` lists the visible fractions that trigger callbacks (`[0, 0.5, 1]`). It replaces scroll listeners that call `getBoundingClientRect()` on every frame.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "observer",
+    "lazy loading",
+    "scroll"
+   ],
+   "see": [
+    "new MutationObserver()",
+    "requestAnimationFrame()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Lazy-load images when they come close",
+     "code": "const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.src = e.target.dataset.src; io.unobserve(e.target); } }), { rootMargin: '200px' });",
+     "out": "",
+     "anat": null,
+     "line": 1666
+    },
+    {
+     "kind": "pipe",
+     "desc": "Observe many elements at once",
+     "code": "document.querySelectorAll('img[data-src]').forEach((img) => io.observe(img));",
+     "out": "",
+     "anat": null,
+     "line": 1668
+    }
+   ],
+   "gotchas": [
+    "For plain images, the HTML attribute `loading=\"lazy\"` already does this without any script."
+   ],
+   "notes": [],
+   "line": 1658
+  },
+  {
+   "t": "cmd",
+   "name": "requestAnimationFrame()",
+   "cat": "web-api",
+   "os": "browser",
+   "sum": "Run a function right before the browser's next repaint, once.",
+   "syntax": "const id = requestAnimationFrame((timestamp) => {...}); cancelAnimationFrame(id)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The callback runs in the rendering step of the event loop, just before style, layout and paint, usually 60 times a second (more on ProMotion displays) and **not at all** in background tabs. That makes it the right place for visual updates driven by JavaScript: you do your writes once per frame, aligned with the display, instead of whenever a timer or message happens to fire. The `timestamp` argument lets you animate by elapsed time instead of by frame count. For a continuous animation, call it again from inside the callback.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "animation",
+    "rendering",
+    "performance"
+   ],
+   "see": [
+    "new IntersectionObserver()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Coalesce many updates into one write per frame",
+     "code": "let queued = false; function schedule() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } }",
+     "out": "",
+     "anat": null,
+     "line": 1682
+    },
+    {
+     "kind": "pipe",
+     "desc": "Animate a meter towards a target value over time",
+     "code": "const start = performance.now(); requestAnimationFrame(function step(t) { const p = Math.min((t - start) / 500, 1); meter.style.transform = `scaleX(${p})`; if (p < 1) requestAnimationFrame(step); });",
+     "out": "",
+     "anat": null,
+     "line": 1684
+    }
+   ],
+   "gotchas": [
+    "It does not run in hidden tabs, so never use it for work that must continue there (polling, timers)."
+   ],
+   "notes": [],
+   "line": 1674
   }
  ],
  "terms": [

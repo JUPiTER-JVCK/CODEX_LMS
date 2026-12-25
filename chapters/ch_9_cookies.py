@@ -288,7 +288,7 @@ blocks = [
             'Inferences are probabilities, not facts. Profiles are often wrong (a gift for someone else, a shared computer, a curious week). Sensitive categories (health, religion, politics, sexual orientation, finances) '
             'are regulated in many places for good reason. And a model trained on one group’s habits can treat another group unfairly, with no one intending it.'),
 
-    H2('Reducing what is collected', 'defend'),
+    H2('Tracking protection: reducing what is collected', 'defend'),
     P('''You cannot see most tracking, so defences work on whole classes at once. In rough order of effort and payoff on a Mac:'''),
     TABLE(['What you do', 'What it stops', 'What it does not stop'], [
         ['Use Safari or Firefox with their default tracking protection on', 'cross-site cookies, known tracker requests, much script-written storage', 'tracking by login, server-side tracking, most fingerprinting'],
