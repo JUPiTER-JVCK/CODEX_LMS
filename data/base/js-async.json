@@ -1,20 +1,32 @@
 {
  "id": "js-async",
  "title": "Asynchronous JavaScript: Promises and fetch",
- "sub": "The event loop, promises, async and await, and fetch with status checks, timeouts and retries",
+ "sub": "The event loop, promises, async and await, and fetch with status checks, time-outs and retries",
  "part": "web",
  "num": "",
  "time": 105,
  "level": "intermediate",
  "goals": [
   "Predict the output order of synchronous code, microtasks and timers",
-  "Fetch JSON with status checks, timeouts and retries using promises and async/await"
+  "Fetch JSON with status checks, time-outs and retries using promises and async/await"
+ ],
+ "needs": [
+  "js-deeper",
+  "js-data",
+  "web-intro"
+ ],
+ "summary": [
+  "JavaScript runs your code on one thread. After the script, and after every task, the event loop runs all queued microtasks before it takes the next task.",
+  "A promise starts pending and settles once, fulfilled or rejected. `then` returns a new promise. `Promise.all` waits for every input; `allSettled` reports each outcome and never rejects.",
+  "An `async` function always returns a promise. `await` pauses that function, not the program. Start independent requests together; `await` inside `forEach` does not wait.",
+  "`fetch` rejects when no response arrived, and also when a CORS check hides a response that did arrive. A 404 is a successful fetch of an error page, so check `res.ok`.",
+  "`fetch` has no time-out option. An `AbortController` cancels the request. Retry 503 and 429 with a pause; do not retry 400 or 404."
  ],
  "file": "33a-js-async.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "JavaScript's one thread never stops to wait, which is why almost every web API returns a promise. This chapter shows how that works: the event loop that takes turns, promises for results that are not there yet, `async` and `await`, and `fetch` with status checks, timeouts and retries against the practice server. Every output below is exact; run the boxes, then change them."
+   "text": "[JavaScript in Depth](#js-deeper) left you with closures, `this`, modules and errors. JavaScript's one thread never stops to wait, which is why almost every web API returns a promise. This chapter shows how that works: the event loop that takes turns, promises for results that are not there yet, `async` and `await`, and `fetch` with status checks, time-outs and retries against the practice server. Every output below is exact; run the boxes, then change them."
   },
   {
    "t": "h",
@@ -80,12 +92,700 @@
    "line": 1189
   },
   {
+   "t": "p",
+   "text": "`setTimeout` runs a function once, as a task, after at least the given delay; `clearTimeout` cancels it. The delay is a minimum. `setTimeout(obj.method, 100)` loses `this`. `setInterval` repeats until `clearInterval`; keep the id. For polling, a chain of `setTimeout` calls is safer than `setInterval`, which keeps firing while a slow request is still pending. `queueMicrotask` queues a function as a microtask, after the current code and before any timer. A microtask that keeps queueing microtasks starves the task queue. The timer and microtask cards stand in the [Command reference](#js-async/ref-event-loop)."
+  },
+  {
    "t": "code",
    "lang": "jsrun",
    "attrs": {},
    "code": "let ticks = 0;\nconst id = setInterval(() => {\n  ticks += 1;\n  console.log('poll', ticks);\n  if (ticks === 3) {\n    clearInterval(id);\n    console.log('stopped');\n  }\n}, 100);",
    "line": 1191,
    "out": "poll 1\npoll 2\npoll 3\nstopped"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Promises",
+   "id": "promises",
+   "line": 1274
+  },
+  {
+   "t": "p",
+   "text": "Before promises, asynchronous APIs took a **callback**. Node's convention is error-first: `callback(err, result)`. One step is fine; several dependent steps nest into a pyramid, and every level must handle its own errors. A **Promise** is an object representing a result that will exist later. It starts **pending** and settles exactly once, either **fulfilled** with a value or **rejected** with a reason (normally an `Error`). You attach reactions with `then`, `catch` and `finally`, and they run as microtasks, even if the promise had already settled.",
+   "line": 1276
+  },
+  {
+   "t": "code",
+   "lang": "ascii",
+   "attrs": {},
+   "code": "                      resolve(value)\n                   ┌──────────────────▶  ⟪g:fulfilled⟫  ──▶ .then(onFulfilled) callbacks\n   new Promise ──▶ pending                       (each .then returns a new promise)\n                   └──────────────────▶  ⟪r:rejected⟫   ──▶ .catch(onRejected) callbacks\n                      reject(error) or a throw     .finally runs either way",
+   "line": 1278
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "function resolveHost(name, callback) {\n  setTimeout(() => {\n    const table = { router: '192.168.1.1', pi: '192.168.1.50' };\n    if (name in table) callback(null, table[name]);\n    else callback(new Error(`NXDOMAIN ${name}`));\n  }, 20);\n}\nresolveHost('pi', (err, ip) => console.log('callback:', err ? err.message : ip));\n\nfunction resolveHostP(name) {\n  return new Promise((resolve, reject) => {\n    resolveHost(name, (err, ip) => (err ? reject(err) : resolve(ip)));\n  });\n}\nresolveHostP('router').then((ip) => console.log('promise:', ip));\nresolveHostP('tv').catch((err) => console.log('promise rejected:', err.message));",
+   "line": 1286,
+   "out": "callback: 192.168.1.50\npromise: 192.168.1.1\npromise rejected: NXDOMAIN tv"
+  },
+  {
+   "t": "p",
+   "text": "`resolveHostP` is the standard way to wrap a callback API (\"promisify\" it; Node ships `util.promisify` for error-first callbacks).",
+   "line": 1310
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Promise chaining: then returns a new promise",
+   "id": "chaining",
+   "line": 1312
+  },
+  {
+   "t": "p",
+   "text": "`then` returns a **new** promise that settles with whatever its callback returns. Return a plain value and the next `then` receives it; return a promise and the chain waits for it; throw and the chain skips to the next `catch`. A `catch` that returns normally puts the chain back on the success path.",
+   "line": 1314
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const sleep = (ms, value) => new Promise((resolve) => setTimeout(() => resolve(value), ms));\nsleep(20, 3)\n  .then((n) => n * 2)\n  .then((n) => sleep(20, n + 1))\n  .then((n) => {\n    if (n > 5) throw new RangeError(`too big: ${n}`);\n    return n;\n  })\n  .then((n) => console.log('never reached', n))\n  .catch((err) => {\n    console.log('caught', err.name, err.message);\n    return 'recovered';\n  })\n  .finally(() => console.log('finally: clean up'))\n  .then((v) => console.log('after catch:', v));",
+   "line": 1316,
+   "out": "caught RangeError too big: 7\nfinally: clean up\nafter catch: recovered"
+  },
+  {
+   "t": "p",
+   "text": "A rejection that no `catch` handles is reported as an **unhandled rejection**: the browser console shows `Uncaught (in promise)`, and Node prints the error and exits with status 1. Always end a chain with `catch`, or `await` it inside `try`.",
+   "line": 1339
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Running promises together",
+   "id": "running-promises-together",
+   "line": 1341
+  },
+  {
+   "t": "table",
+   "head": [
+    "Combinator",
+    "Settles when",
+    "Result",
+    "Use it for"
+   ],
+   "rows": [
+    [
+     "`Promise.all(ps)`",
+     "all fulfil, or the first rejects",
+     "array of values in input order",
+     "independent requests that must all succeed"
+    ],
+    [
+     "`Promise.allSettled(ps)`",
+     "all have settled",
+     "array of `{ status, value }` or `{ status, reason }`",
+     "batch jobs where some may fail"
+    ],
+    [
+     "`Promise.race(ps)`",
+     "the first settles, either way",
+     "that value or reason",
+     "time-outs"
+    ],
+    [
+     "`Promise.any(ps)`",
+     "the first fulfils, or all reject",
+     "that value, or an `AggregateError`",
+     "the fastest of several mirrors"
+    ]
+   ],
+   "title": "",
+   "line": 1343
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const getJSON = (url) =>\n  fetch(url).then((r) => {\n    if (!r.ok) throw new Error(`${r.status} for ${url}`);\n    return r.json();\n  });\nconst [status, servers] = await Promise.all([getJSON('/api/status'), getJSON('/api/devices?type=server')]);\nconsole.log(status.online, 'of', status.devices, 'online;', servers.map((d) => d.name));\n\nconst results = await Promise.allSettled([getJSON('/api/devices/3'), getJSON('/api/devices/9'), getJSON('/api/error')]);\nconsole.log(results.map((r) => (r.status === 'fulfilled' ? r.value.name : r.reason.message)));\n\ntry {\n  await Promise.all([getJSON('/api/devices/1'), getJSON('/api/devices/9')]);\n} catch (err) {\n  console.log('all() rejected:', err.message);\n}\n\nconst timeout = (ms) => new Promise((_, reject) => setTimeout(() => reject(new Error(`timeout after ${ms} ms`)), ms));\nconst raced = await Promise.race([getJSON('/api/slow?ms=1500'), timeout(300)]).catch((err) => err.message);\nconsole.log('race:', raced);\n\nconsole.log('any:', (await Promise.any([getJSON('/api/error'), getJSON('/api/devices/1')])).name);\ntry {\n  await Promise.any([getJSON('/api/error'), getJSON('/api/devices/9')]);\n} catch (err) {\n  console.log(err.name, err.errors.map((e) => e.message));\n}",
+   "line": 1351,
+   "out": "5 of 6 online; [ 'pi', 'homeassistant' ]\n[ 'pi', '404 for /api/devices/9', '500 for /api/error' ]\nall() rejected: 404 for /api/devices/9\nrace: timeout after 300 ms\nany: router\nAggregateError [ '500 for /api/error', '404 for /api/devices/9' ]"
+  },
+  {
+   "t": "p",
+   "text": "`Promise.all` rejects as soon as one input rejects, but it cannot cancel the others: they keep running and their results are thrown away. The race shows the same thing: the slow request still completed 1.2 seconds after the time-out won, which is why real time-outs use `AbortController` (in the fetch section) to actually stop the request.",
+   "line": 1389
+  },
+  {
+   "t": "p",
+   "text": "Creating a promise does not run code in the background: the executor runs immediately, on the one thread. `then` callbacks always run as microtasks. `Promise.all` waits; the requests are already running, and the result array matches input order. `allSettled` never rejects. `race` settles like the first input, fulfilled or rejected, and does not cancel the losers. `any` fulfils with the first success, or rejects with an `AggregateError` if all reject. The promise cards stand in the [Command reference](#js-async/ref-promises)."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "async and await",
+   "id": "async",
+   "line": 1507
+  },
+  {
+   "t": "p",
+   "text": "`async` and `await` let you write promise code that reads top to bottom. An **async function** always returns a promise: returning a value fulfils it, throwing rejects it. Inside it, **`await p`** pauses that function (not the program) until `p` settles, then evaluates to the value or throws the rejection, so ordinary `try`/`catch` handles asynchronous errors. While the function is paused, the event loop runs other code; its continuation is queued as a microtask when the promise settles. In ES modules, including every jsrun box except the one classic-script box in JavaScript Fundamentals, `await` also works at the top level.",
+   "line": 1509
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "async function deviceName(id) {\n  const res = await fetch(`/api/devices/${id}`);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  const device = await res.json();\n  return device.name;\n}\nconst p = deviceName(3);\nconsole.log(p);\nconsole.log(await p);\ntry {\n  await deviceName(42);\n} catch (err) {\n  console.log('caught:', err.message);\n}",
+   "line": 1511,
+   "out": "Promise { <pending> }\npi\ncaught: HTTP 404"
+  },
+  {
+   "t": "p",
+   "text": "Logging `p` without `await` shows `Promise { <pending> }`: forgetting `await` is the most common async bug, and the symptom is a promise where you expected data.",
+   "line": 1533
+  },
+  {
+   "t": "widget",
+   "name": "eventloop",
+   "args": {
+    "preset": "async"
+   },
+   "line": 1535
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Sequential or parallel",
+   "id": "sequential-or-parallel",
+   "line": 1537
+  },
+  {
+   "t": "p",
+   "text": "`await` in a loop waits for each request before starting the next. When the requests are independent, start them all and await them together:",
+   "line": 1539
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const ids = [1, 3, 6];\nconst t0 = Date.now();\nconst one = [];\nfor (const id of ids) {\n  const d = await (await fetch(`/api/devices/${id}`)).json();\n  one.push(d.name);\n}\nconst sequentialMs = Date.now() - t0;\nconst t1 = Date.now();\nconst all = await Promise.all(ids.map(async (id) => (await (await fetch(`/api/devices/${id}`)).json()).name));\nconst parallelMs = Date.now() - t1;\nconsole.log(one, all, 'sequential took over twice as long:', sequentialMs > parallelMs * 2);",
+   "line": 1541,
+   "out": "[ 'router', 'pi', 'homeassistant' ] [ 'router', 'pi', 'homeassistant' ] sequential took over twice as long: true"
+  },
+  {
+   "t": "p",
+   "text": "Each practice-server response takes about 40 ms, so the loop took about 120 ms and the parallel version about 40. Against a real API over Wi-Fi the difference is the same in shape and larger in size. Use the loop only when each request needs the previous result, or when you must limit the load on the server.",
+   "line": 1559
+  },
+  {
+   "t": "p",
+   "text": "The callback-taking array methods do not understand promises. `forEach` with an `async` callback starts every call and returns immediately, without waiting:",
+   "line": 1561
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const names = [];\n[1, 3].forEach(async (id) => {\n  const d = await (await fetch(`/api/devices/${id}`)).json();\n  names.push(d.name);\n});\nconsole.log('right after forEach:', names);\nawait new Promise((resolve) => setTimeout(resolve, 200));\nconsole.log('200 ms later:', names);",
+   "line": 1563,
+   "out": "right after forEach: []\n200 ms later: [ 'router', 'pi' ]"
+  },
+  {
+   "t": "p",
+   "text": "Use `for...of` with `await` for sequential work and `Promise.all(arr.map(async ...))` for parallel work. `for await (const x of source)` loops over **async iterables**, such as a response body stream in Node, awaiting each item.",
+   "line": 1578
+  },
+  {
+   "t": "cmd",
+   "name": "async function",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Declare a function that always returns a promise and may use await inside.",
+   "syntax": "async function f() { ... }    const f = async (x) => { ... }    class C { async load() { ... } }",
+   "how": [
+    {
+     "t": "p",
+     "text": "The body runs synchronously until the first `await`; from then on the function is suspended and resumed by microtasks. `return v` fulfils the returned promise with `v` (or follows it, if `v` is a promise); `throw` rejects it. Callers either `await` the result or attach `then`/`catch`. Arrow functions and methods can be async too.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "async",
+    "functions"
+   ],
+   "see": [
+    "await",
+    "Promise"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Return and throw become fulfil and reject",
+     "code": "async function check(port) {\n  if (port > 65535) throw new RangeError(`bad port ${port}`);\n  return `${port} ok`;\n}\nconsole.log(await check(22));\ncheck(70000).catch((e) => console.log('rejected:', e.message));",
+     "out": "22 ok\nrejected: bad port 70000",
+     "anat": null,
+     "line": 1589
+    },
+    {
+     "kind": "pipe",
+     "desc": "An async step in a pipeline",
+     "code": "const labels = await Promise.all(devices.map(async (d) => `${d.name}: ${(await fetch(`/api/devices/${d.id}`)).status}`));",
+     "out": "",
+     "anat": null,
+     "line": 1599
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1580,
+   "id": "js-async-function"
+  },
+  {
+   "t": "cmd",
+   "name": "await",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Pause an async function (or module) until a promise settles, then continue with its value or throw its error.",
+   "syntax": "const value = await promise;",
+   "how": [
+    {
+     "t": "p",
+     "text": "Allowed inside async functions and at the top level of ES modules. A non-promise value is wrapped and returned on the next microtask. A rejection becomes a thrown exception at the `await`, so `try`/`catch`/`finally` work as they do for synchronous code. Each `await` gives other queued work a chance to run, so state may have changed when the function resumes.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "async"
+   ],
+   "see": [
+    "async function",
+    "Promise.all()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Await values, promises and failures",
+     "code": "console.log(await 5, await Promise.resolve('resolved'));\ntry { await Promise.reject(new Error('refused')); } catch (e) { console.log('caught', e.message); }",
+     "out": "5 resolved\ncaught refused",
+     "anat": null,
+     "line": 1612
+    },
+    {
+     "kind": "pipe",
+     "desc": "Two awaits in one expression: response, then body",
+     "code": "const status = await (await fetch('/api/status')).json();",
+     "out": "",
+     "anat": null,
+     "line": 1618
+    }
+   ],
+   "gotchas": [
+    "`await` inside `forEach`, `map` or `filter` callbacks does not make the outer code wait. Use `for...of`, or `await Promise.all(arr.map(async ...))`."
+   ],
+   "notes": [],
+   "line": 1604
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "fetch: requests, status and the body",
+   "id": "fetch",
+   "line": 1624
+  },
+  {
+   "t": "p",
+   "text": "`fetch(url, options)` sends an HTTP request and returns a promise for a **Response**. The promise fulfils as soon as the status line and headers arrive; the body is read separately with `json()`, `text()`, `blob()` or `arrayBuffer()`, each returning another promise. The key rule: **`fetch` rejects when no response arrived, and also when a CORS check hides a response that did arrive** (DNS failure, refused connection, abort). A 404 or 500 is a successful fetch of an error page, so you must check `res.ok` (true for 200 to 299) or `res.status` yourself.",
+   "line": 1626
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const res = await fetch('/api/devices?type=server');\nconsole.log(res.ok, res.status, res.statusText, res.url);\nconsole.log(res.headers.get('content-type'), res.headers.get('x-total-count'));\nconst servers = await res.json();\nconsole.log(servers.map((d) => d.ip));\ntry {\n  await res.text();\n} catch (err) {\n  console.log('second read of the body:', err.name);\n}\nconst missing = await fetch('/api/devices/9');\nconsole.log(missing.ok, missing.status, await missing.json());\ntry {\n  await fetch('http://printer.invalid/status');\n} catch (err) {\n  console.log('no response at all:', err.name);\n}",
+   "line": 1628,
+   "out": "true 200 OK http://lab.local/api/devices?type=server\napplication/json; charset=utf-8 2\n[ '192.168.1.50', '192.168.1.90' ]\nsecond read of the body: TypeError\nfalse 404 { error: 'device 9 not found' }\nno response at all: TypeError"
+  },
+  {
+   "t": "p",
+   "text": "A body is a stream and can be read once (`res.clone()` before reading if you need it twice). Header names are case-insensitive. Network failures reject with a `TypeError` whose message depends on the browser (\"Failed to fetch\" in Chrome, \"Load failed\" in Safari), so test the type, not the text.",
+   "line": 1656
+  },
+  {
+   "t": "p",
+   "text": "The promise fulfils with `res.status`, `res.ok`, `res.statusText`, `res.headers` and `res.url`. Read the body with `json()`, `text()`, `blob()` or `arrayBuffer()`, once. `res.json()` ignores `Content-Type`, so check it when an error page might come back as HTML. A `204 No Content` response has no body to parse. `if (res.status === 200)` misses 201 and 204; use `res.ok` for any success. `fetch` is global in browsers and in Node 18+. The `fetch`, `json` and `AbortController` cards stand in the [Command reference](#js-async/ref-fetch)."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Sending data and headers",
+   "id": "sending-data-and-headers",
+   "line": 1658
+  },
+  {
+   "t": "p",
+   "text": "To send JSON, set `method`, a `Content-Type` header and a string body made by `JSON.stringify`. The practice server answers a valid new device with `201 Created` and a `Location` header, and invalid input with `400` or `422` and a JSON error body, which your code should read and show:",
+   "line": 1660
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "async function addDevice(device) {\n  const res = await fetch('/api/devices', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(device),\n  });\n  const body = await res.json();\n  if (!res.ok) return `${res.status} ${body.error}`;\n  return `${res.status} created id ${body.id} at ${res.headers.get('location')}`;\n}\nconsole.log(await addDevice({ name: 'camera', ip: '192.168.1.80', type: 'camera' }));\nconsole.log(await addDevice({ name: 'tv' }));\nconsole.log(await addDevice({ name: 'tv', ip: '192.168.1' }));\n\nconst url = new URL('/api/echo', 'http://lab.local');\nurl.searchParams.set('q', 'pi & nas');\nconst echo = await (await fetch(url, { method: 'PUT', headers: { 'X-Lab': 'yes' }, body: '{\"a\":1}' })).json();\nconsole.log(echo);\n\nconst anon = await fetch('/api/me');\nconsole.log(anon.status, anon.headers.get('www-authenticate'), (await anon.json()).error);\nconst me = await fetch('/api/me', { headers: { Authorization: 'Bearer lab-token' } });\nconsole.log(me.status, await me.json());",
+   "line": 1662,
+   "out": "201 created id 7 at /api/devices/7\n400 name and ip are required\n422 ip is not an IPv4 address\n{\n  method: 'PUT',\n  path: '/api/echo',\n  query: { q: 'pi & nas' },\n  headers: { 'x-lab': 'yes' },\n  body: { a: 1 }\n}\n401 Bearer missing or wrong token\n200 { user: 'learner', role: 'admin' }"
+  },
+  {
+   "t": "anatomy",
+   "title": "A POST request with a JSON body",
+   "tokens": [
+    {
+     "tok": "await fetch('/api/devices', {",
+     "exp": "send a request to this URL; the second argument holds the options"
+    },
+    {
+     "tok": "method: 'POST',",
+     "exp": "the HTTP method (GET is the default)"
+    },
+    {
+     "tok": "headers: { 'Content-Type': 'application/json' },",
+     "exp": "tell the server how the body is encoded"
+    },
+    {
+     "tok": "body: JSON.stringify(device)",
+     "exp": "the body must be a string (or FormData, Blob, URLSearchParams)"
+    },
+    {
+     "tok": "})",
+     "exp": "the promise fulfils with a Response once the headers arrive, whatever the status"
+    }
+   ],
+   "line": 1702
+  },
+  {
+   "t": "p",
+   "text": "`URLSearchParams` encoded `pi & nas` safely; building query strings by concatenation breaks on `&`, `=` and spaces. The echo endpoint shows exactly what your code sent.",
+   "line": 1710
+  },
+  {
+   "t": "callout",
+   "kind": "danger",
+   "title": "Client code is public",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "`lab-token` is a practice value. A real API key or password in browser JavaScript is readable by anyone who opens DevTools (Sources and Network show everything the page loads and sends). Keep secrets on a server you control and let it call the API; in Node, read them from environment variables, never from committed files.",
+     "line": 1
+    }
+   ],
+   "line": 1712
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Time-outs and cancellation: AbortController",
+   "id": "timeouts-and-cancellation",
+   "line": 1715
+  },
+  {
+   "t": "p",
+   "text": "`fetch` has no time-out option. An **AbortController** provides a signal you pass to `fetch`; calling `abort()` cancels the request, closes the connection and rejects the promise with an `AbortError`:",
+   "line": 1717
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "async function fetchJSON(url, ms) {\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(), ms);\n  try {\n    const res = await fetch(url, { signal: controller.signal });\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    return await res.json();\n  } finally {\n    clearTimeout(timer);\n  }\n}\nconsole.log(await fetchJSON('/api/slow?ms=200', 1000));\ntry {\n  await fetchJSON('/api/slow?ms=3000', 500);\n} catch (err) {\n  console.log(err.name);\n}",
+   "line": 1719,
+   "out": "{ waited: 200 }\nAbortError"
+  },
+  {
+   "t": "p",
+   "text": "The `finally` clears the timer on both paths. Modern runtimes also offer `AbortSignal.timeout(ms)`, a ready-made signal that aborts after `ms` and rejects the fetch with a `TimeoutError` instead of an `AbortError`, and `AbortSignal.any([a, b])` to combine a user's cancel button with a time-out.",
+   "line": 1743
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Retrying: pause after a transient failure",
+   "id": "retrying",
+   "line": 1745
+  },
+  {
+   "t": "p",
+   "text": "Transient failures (503, 429, a dropped Wi-Fi connection) deserve a retry with a pause; permanent ones (400, 404) do not. `/api/flaky` fails every other call with `503` and a `Retry-After` header in seconds:",
+   "line": 1747
+  },
+  {
+   "t": "code",
+   "lang": "jsrun",
+   "attrs": {},
+   "code": "const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nasync function getWithRetry(url, attempts = 3) {\n  for (let i = 1; i <= attempts; i++) {\n    const res = await fetch(url);\n    if (res.ok) return res.json();\n    if (res.status !== 503 && res.status !== 429) throw new Error(`HTTP ${res.status}, not retrying`);\n    const wait = Number(res.headers.get('retry-after') ?? 1) * 1000;\n    console.log(`attempt ${i}: ${res.status}, retrying in ${wait} ms`);\n    if (i < attempts) await sleep(wait);\n  }\n  throw new Error(`gave up after ${attempts} attempts`);\n}\nconsole.log(await getWithRetry('/api/flaky'));",
+   "line": 1749,
+   "out": "attempt 1: 503, retrying in 1000 ms\n{ ok: true, attempt: 2 }"
+  },
+  {
+   "t": "p",
+   "text": "Real clients add **exponential backoff** (double the wait each time) with some random jitter, so that thousands of clients do not retry at the same instant. Now watch requests happen. Click both buttons a few times, then select a row in the Network pane to see its headers and body:",
+   "line": 1769
+  },
+  {
+   "t": "code",
+   "lang": "webplay",
+   "attrs": {
+    "title": "fetch and the Network pane",
+    "height": "200",
+    "devtools": "network,console",
+    "open": "network"
+   },
+   "code": "<button id=\"load\">Load online devices</button>\n<button id=\"flaky\">Call /api/flaky</button>\n<ul id=\"out\"></ul>\n--- js\nconst out = document.querySelector('#out');\nfunction show(text) {\n  const li = document.createElement('li');\n  li.textContent = text;\n  out.append(li);\n}\ndocument.querySelector('#load').addEventListener('click', async () => {\n  const res = await fetch('/api/devices?online=true');\n  const list = await res.json();\n  show(`${res.status}: ${list.map((d) => d.name).join(', ')}`);\n});\ndocument.querySelector('#flaky').addEventListener('click', async () => {\n  const res = await fetch('/api/flaky');\n  show(`flaky answered ${res.status} (Retry-After: ${res.headers.get('retry-after') ?? 'none'})`);\n});",
+   "line": 1771
+  },
+  {
+   "t": "p",
+   "text": "In the Network pane, compare a `503` and a `200` from `/api/flaky` and find the `Retry-After` response header. Then switch to the Console and type `await (await fetch('/api/me', { headers: { Authorization: 'Bearer lab-token' } })).json()`; the request appears in Network with your `Authorization` header.",
+   "line": 1793
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "mistakes",
+   "line": 2113
+  },
+  {
+   "t": "ul",
+   "items": [
+    {
+     "text": "**Forgetting `await`.** You get `Promise { <pending> }` instead of data, and errors become unhandled rejections.",
+     "children": []
+    },
+    {
+     "text": "**Treating a 404 as a fetch failure.** `fetch` resolves for every HTTP status. Check `res.ok`.",
+     "children": []
+    },
+    {
+     "text": "**`await` inside `forEach`.** Nothing waits. Use `for...of` or `Promise.all(arr.map(async ...))`.",
+     "children": []
+    },
+    {
+     "text": "**Awaiting independent requests one by one.** Start them together with `Promise.all`.",
+     "children": []
+    },
+    {
+     "text": "**Secrets in client JavaScript.** Private fields and minified code are still readable in DevTools.",
+     "children": []
+    }
+   ],
+   "line": 2115
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Practice",
+   "id": "practice",
+   "line": 2128
+  },
+  {
+   "t": "p",
+   "text": "The JavaScript exercises are checked in the page. They run as classic scripts: async code goes in an `async function main()` that the program calls.",
+   "line": 2130
+  },
+  {
+   "t": "exercise",
+   "id": "js-deeper-ex-fetch-in-parallel-with-promise-all",
+   "title": "Fetch in parallel with Promise.all",
+   "type": "js",
+   "lang": "javascript",
+   "task": [
+    {
+     "t": "p",
+     "text": "The starter works but awaits its two requests one after the other. Rewrite `summary()` so that it starts both requests at once and awaits them together with `Promise.all`. It must still return exactly `5/6 online; offline: nas; servers: pi, homeassistant` (built from `/api/status` and `/api/devices`), which the program prints.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Create both promises before any `await`: `const [statusRes, devicesRes] = await Promise.all([fetch('/api/status'), fetch('/api/devices')]);`",
+    "Reading the two bodies can be parallel too: `Promise.all([statusRes.json(), devicesRes.json()])`. Or map each URL to `fetch(url).then((r) => r.json())` and await one `Promise.all`."
+   ],
+   "solution": "async function summary() {\n  const [status, devices] = await Promise.all(\n    ['/api/status', '/api/devices'].map((url) => fetch(url).then((r) => r.json())),\n  );\n  const offline = devices.filter((d) => !d.online).map((d) => d.name).join(', ');\n  const servers = devices.filter((d) => d.type === 'server').map((d) => d.name).join(', ');\n  return `${status.online}/${status.devices} online; offline: ${offline}; servers: ${servers}`;\n}\n\nasync function main() {\n  console.log(await summary());\n}\nmain();",
+   "why": [
+    {
+     "t": "p",
+     "text": "Calling `fetch` starts a request immediately; `await` only waits. The starter awaited the first response before even sending the second request, so the total time was the sum of both round trips. `Promise.all` waits for both while they run concurrently, so the total is the slower of the two. The check replaced `fetch` with a wrapper that counts requests in flight, which is the same technique test frameworks call a spy.",
+     "line": 1
+    }
+   ],
+   "starter": "async function summary() {\n  const status = await (await fetch('/api/status')).json();\n  const devices = await (await fetch('/api/devices')).json();\n  const offline = devices.filter((d) => !d.online).map((d) => d.name).join(', ');\n  const servers = devices.filter((d) => d.type === 'server').map((d) => d.name).join(', ');\n  return `${status.online}/${status.devices} online; offline: ${offline}; servers: ${servers}`;\n}\n\nasync function main() {\n  console.log(await summary());\n}\nmain();",
+   "check": "assert(typeof summary === 'function', 'Define an async function named summary.');\nassert(out.trim() === '5/6 online; offline: nas; servers: pi, homeassistant', 'Print exactly: 5/6 online; offline: nas; servers: pi, homeassistant');\nconst realFetch = globalThis.fetch;\nlet inFlight = 0;\nlet maxInFlight = 0;\nglobalThis.fetch = (...args) => {\n  inFlight++;\n  maxInFlight = Math.max(maxInFlight, inFlight);\n  return realFetch(...args).finally(() => inFlight--);\n};\ntry {\n  await summary();\n} finally {\n  globalThis.fetch = realFetch;\n}\nassert(maxInFlight >= 2, 'Both requests should be in flight at the same time: start them before awaiting (Promise.all).');",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 2132
+  },
+  {
+   "t": "exercise",
+   "id": "js-deeper-ex-retry-fn-attempts-against-api-flaky",
+   "title": "retry(fn, attempts) against /api/flaky",
+   "type": "js",
+   "lang": "javascript",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `async function retry(fn, attempts)` that calls `fn()` (which returns a promise) and returns its result. If it rejects, call it again, up to `attempts` calls in total. If every call fails, throw the **last** error. Then use it with `getFlaky`, which throws on any non-OK response, to print `{\"ok\":true,\"attempt\":2}`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Use a `for` loop from 1 to `attempts`. Inside, `try { return await fn(); } catch (err) { lastError = err; }`.",
+    "The `await` in `return await fn()` matters: without it the rejection happens after the `try` block has already returned, so `catch` never sees it. After the loop, `throw lastError`."
+   ],
+   "solution": "async function getFlaky() {\n  const res = await fetch('/api/flaky');\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n\nasync function retry(fn, attempts) {\n  let lastError;\n  for (let i = 1; i <= attempts; i++) {\n    try {\n      return await fn();\n    } catch (err) {\n      lastError = err;\n    }\n  }\n  throw lastError;\n}\n\nasync function main() {\n  try {\n    console.log(JSON.stringify(await retry(getFlaky, 3)));\n  } catch (err) {\n    console.log('failed:', err.message);\n  }\n}\nmain();",
+   "why": [
+    {
+     "t": "p",
+     "text": "`retry` knows nothing about HTTP; it retries any async operation, which makes it reusable for DNS lookups or database connections. `return await` inside `try` is the one place where the `await` before `return` changes behaviour: it makes the rejection happen inside the `try`. A production version would add a delay between attempts (exponential backoff) and only retry errors that can succeed on a second try.",
+     "line": 1
+    }
+   ],
+   "starter": "async function getFlaky() {\n  const res = await fetch('/api/flaky');\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n\nasync function retry(fn, attempts) {\n  return fn();   // no retrying yet\n}\n\nasync function main() {\n  try {\n    console.log(JSON.stringify(await retry(getFlaky, 3)));\n  } catch (err) {\n    console.log('failed:', err.message);\n  }\n}\nmain();",
+   "check": "assert(typeof retry === 'function', 'Define a function named retry.');\nassert(out.trim() === '{\"ok\":true,\"attempt\":2}', 'Print {\"ok\":true,\"attempt\":2}. Got: ' + out.trim());\nlet calls = 0;\nconst v = await retry(async () => { calls++; if (calls < 3) throw new Error('no ' + calls); return 'yes'; }, 5);\nassert(v === 'yes' && calls === 3, 'Stop calling fn as soon as it succeeds (expected 3 calls, got ' + calls + ').');\ncalls = 0;\nlet err = null;\ntry { await retry(async () => { calls++; throw new Error('fail ' + calls); }, 2); } catch (e) { err = e; }\nassert(err !== null && err.message === 'fail 2', 'When every attempt fails, throw the last error.');\nassert(calls === 2, 'Call fn at most attempts times (got ' + calls + ').');",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 2187
+  },
+  {
+   "t": "exercise",
+   "id": "js-deeper-ex-predict-the-order",
+   "title": "Predict the order",
+   "type": "js",
+   "lang": "javascript",
+   "task": [
+    {
+     "t": "p",
+     "text": "Read the program and, **without running it first**, fill `prediction` with the letters in the order they will be pushed into `order`. Then run it and use Check. The check compares your prediction with the real order.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "First list the letters logged synchronously, in program order. Remember that an async function body runs synchronously up to its first `await`.",
+    "Then the microtasks, in the order they were queued. Last the timers, in order; the second timer's callback queues a microtask that runs right after it."
+   ],
+   "solution": "const order = [];\nconst log = (x) => order.push(x);\n\nsetTimeout(() => log('A'), 0);\nPromise.resolve().then(() => log('B'));\n(async () => {\n  log('C');\n  await null;\n  log('D');\n})();\nqueueMicrotask(() => log('E'));\nlog('F');\nsetTimeout(() => Promise.resolve().then(() => log('G')), 0);\n\nconst prediction = ['C', 'F', 'B', 'D', 'E', 'A', 'G'];",
+   "why": [
+    {
+     "t": "p",
+     "text": "Synchronous code first: `C` (the async body before its `await`) and `F`. Then the microtask queue drains in queue order: `B` (queued by `then`), `D` (the continuation queued by `await null`), `E`. Only then does the loop take tasks: the first timer logs `A`; the second timer's callback queues a microtask, which runs before the next task, logging `G`. The rule to remember: all microtasks before the next task, and an `await` always pauses at least until the microtask queue gets to it.",
+     "line": 1
+    }
+   ],
+   "starter": "const order = [];\nconst log = (x) => order.push(x);\n\nsetTimeout(() => log('A'), 0);\nPromise.resolve().then(() => log('B'));\n(async () => {\n  log('C');\n  await null;\n  log('D');\n})();\nqueueMicrotask(() => log('E'));\nlog('F');\nsetTimeout(() => Promise.resolve().then(() => log('G')), 0);\n\nconst prediction = [];   // for example ['A', 'B', ...]",
+   "check": "assert(Array.isArray(prediction) && prediction.length === 7, 'Put all seven letters in prediction.');\nconst right = prediction.filter((x, i) => x === order[i]).length;\nassert(right === 7, `Not yet: ${right} of 7 positions are right. Re-read the hints and try again.`);",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 2255
+  },
+  {
+   "t": "checkpoint",
+   "id": "js-async-ch-asynchronous-javascript-checkpoint",
+   "title": "Asynchronous JavaScript checkpoint",
+   "questions": [
+    {
+     "q": "What does this print? `setTimeout(() => console.log('t'), 0); Promise.resolve().then(() => console.log('p')); console.log('s');`",
+     "options": [
+      {
+       "text": "t p s",
+       "ok": false
+      },
+      {
+       "text": "s t p",
+       "ok": false
+      },
+      {
+       "text": "s p t",
+       "ok": true
+      },
+      {
+       "text": "p s t",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Synchronous code first, then all microtasks (the promise callback), then the next task (the timer).",
+     "line": 2452
+    },
+    {
+     "q": "`await fetch('/api/devices/9')` gets a 404 response. What happens?",
+     "options": [
+      {
+       "text": "The promise rejects with a TypeError",
+       "ok": false
+      },
+      {
+       "text": "The promise fulfils with a Response whose ok is false and status is 404",
+       "ok": true
+      },
+      {
+       "text": "It returns null",
+       "ok": false
+      },
+      {
+       "text": "The browser retries automatically",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "fetch rejects when no HTTP response arrives, and also when a CORS check hides a response that did arrive. HTTP error statuses must be checked with `res.ok` or `res.status`.",
+     "line": 2464
+    },
+    {
+     "q": "Which combinator waits for every promise and never rejects?",
+     "options": [
+      {
+       "text": "`Promise.all`",
+       "ok": false
+      },
+      {
+       "text": "`Promise.allSettled`",
+       "ok": true
+      },
+      {
+       "text": "`Promise.race`",
+       "ok": false
+      },
+      {
+       "text": "`Promise.any`",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "`allSettled` reports each outcome as `{ status, value }` or `{ status, reason }`.",
+     "line": 2470
+    }
+   ],
+   "line": 2450
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The timer, promise and fetch cards of this chapter. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "The event loop",
+   "id": "ref-event-loop"
   },
   {
    "t": "cmd",
@@ -226,117 +926,9 @@
   },
   {
    "t": "h",
-   "level": 2,
+   "level": 3,
    "text": "Promises",
-   "id": "promises",
-   "line": 1274
-  },
-  {
-   "t": "p",
-   "text": "Before promises, asynchronous APIs took a **callback**. Node's convention is error-first: `callback(err, result)`. One step is fine; several dependent steps nest into a pyramid, and every level must handle its own errors. A **Promise** is an object representing a result that will exist later. It starts **pending** and settles exactly once, either **fulfilled** with a value or **rejected** with a reason (normally an `Error`). You attach reactions with `then`, `catch` and `finally`, and they run as microtasks, even if the promise had already settled.",
-   "line": 1276
-  },
-  {
-   "t": "code",
-   "lang": "ascii",
-   "attrs": {},
-   "code": "                      resolve(value)\n                   ┌──────────────────▶  ⟪g:fulfilled⟫  ──▶ .then(onFulfilled) callbacks\n   new Promise ──▶ pending                       (each .then returns a new promise)\n                   └──────────────────▶  ⟪r:rejected⟫   ──▶ .catch(onRejected) callbacks\n                      reject(error) or a throw     .finally runs either way",
-   "line": 1278
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "function resolveHost(name, callback) {\n  setTimeout(() => {\n    const table = { router: '192.168.1.1', pi: '192.168.1.50' };\n    if (name in table) callback(null, table[name]);\n    else callback(new Error(`NXDOMAIN ${name}`));\n  }, 20);\n}\nresolveHost('pi', (err, ip) => console.log('callback:', err ? err.message : ip));\n\nfunction resolveHostP(name) {\n  return new Promise((resolve, reject) => {\n    resolveHost(name, (err, ip) => (err ? reject(err) : resolve(ip)));\n  });\n}\nresolveHostP('router').then((ip) => console.log('promise:', ip));\nresolveHostP('tv').catch((err) => console.log('promise rejected:', err.message));",
-   "line": 1286,
-   "out": "callback: 192.168.1.50\npromise: 192.168.1.1\npromise rejected: NXDOMAIN tv"
-  },
-  {
-   "t": "p",
-   "text": "`resolveHostP` is the standard way to wrap a callback API (\"promisify\" it; Node ships `util.promisify` for error-first callbacks).",
-   "line": 1310
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Chaining",
-   "id": "chaining",
-   "line": 1312
-  },
-  {
-   "t": "p",
-   "text": "`then` returns a **new** promise that settles with whatever its callback returns. Return a plain value and the next `then` receives it; return a promise and the chain waits for it; throw and the chain skips to the next `catch`. A `catch` that returns normally puts the chain back on the success path.",
-   "line": 1314
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const sleep = (ms, value) => new Promise((resolve) => setTimeout(() => resolve(value), ms));\nsleep(20, 3)\n  .then((n) => n * 2)\n  .then((n) => sleep(20, n + 1))\n  .then((n) => {\n    if (n > 5) throw new RangeError(`too big: ${n}`);\n    return n;\n  })\n  .then((n) => console.log('never reached', n))\n  .catch((err) => {\n    console.log('caught', err.name, err.message);\n    return 'recovered';\n  })\n  .finally(() => console.log('finally: clean up'))\n  .then((v) => console.log('after catch:', v));",
-   "line": 1316,
-   "out": "caught RangeError too big: 7\nfinally: clean up\nafter catch: recovered"
-  },
-  {
-   "t": "p",
-   "text": "A rejection that no `catch` handles is reported as an **unhandled rejection**: the browser console shows `Uncaught (in promise)`, and Node prints the error and exits with status 1. Always end a chain with `catch`, or `await` it inside `try`.",
-   "line": 1339
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Running promises together",
-   "id": "running-promises-together",
-   "line": 1341
-  },
-  {
-   "t": "table",
-   "head": [
-    "Combinator",
-    "Settles when",
-    "Result",
-    "Use it for"
-   ],
-   "rows": [
-    [
-     "`Promise.all(ps)`",
-     "all fulfil, or the first rejects",
-     "array of values in input order",
-     "independent requests that must all succeed"
-    ],
-    [
-     "`Promise.allSettled(ps)`",
-     "all have settled",
-     "array of `{ status, value }` or `{ status, reason }`",
-     "batch jobs where some may fail"
-    ],
-    [
-     "`Promise.race(ps)`",
-     "the first settles, either way",
-     "that value or reason",
-     "timeouts"
-    ],
-    [
-     "`Promise.any(ps)`",
-     "the first fulfils, or all reject",
-     "that value, or an `AggregateError`",
-     "the fastest of several mirrors"
-    ]
-   ],
-   "title": "",
-   "line": 1343
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const getJSON = (url) =>\n  fetch(url).then((r) => {\n    if (!r.ok) throw new Error(`${r.status} for ${url}`);\n    return r.json();\n  });\nconst [status, servers] = await Promise.all([getJSON('/api/status'), getJSON('/api/devices?type=server')]);\nconsole.log(status.online, 'of', status.devices, 'online;', servers.map((d) => d.name));\n\nconst results = await Promise.allSettled([getJSON('/api/devices/3'), getJSON('/api/devices/9'), getJSON('/api/error')]);\nconsole.log(results.map((r) => (r.status === 'fulfilled' ? r.value.name : r.reason.message)));\n\ntry {\n  await Promise.all([getJSON('/api/devices/1'), getJSON('/api/devices/9')]);\n} catch (err) {\n  console.log('all() rejected:', err.message);\n}\n\nconst timeout = (ms) => new Promise((_, reject) => setTimeout(() => reject(new Error(`timeout after ${ms} ms`)), ms));\nconst raced = await Promise.race([getJSON('/api/slow?ms=1500'), timeout(300)]).catch((err) => err.message);\nconsole.log('race:', raced);\n\nconsole.log('any:', (await Promise.any([getJSON('/api/error'), getJSON('/api/devices/1')])).name);\ntry {\n  await Promise.any([getJSON('/api/error'), getJSON('/api/devices/9')]);\n} catch (err) {\n  console.log(err.name, err.errors.map((e) => e.message));\n}",
-   "line": 1351,
-   "out": "5 of 6 online; [ 'pi', 'homeassistant' ]\n[ 'pi', '404 for /api/devices/9', '500 for /api/error' ]\nall() rejected: 404 for /api/devices/9\nrace: timeout after 300 ms\nany: router\nAggregateError [ '500 for /api/error', '404 for /api/devices/9' ]"
-  },
-  {
-   "t": "p",
-   "text": "`Promise.all` rejects as soon as one input rejects, but it cannot cancel the others: they keep running and their results are thrown away. The race shows the same thing: the slow request still completed 1.2 seconds after the timeout won, which is why real timeouts use `AbortController` (in the fetch section) to actually stop the request.",
-   "line": 1389
+   "id": "ref-promises"
   },
   {
    "t": "cmd",
@@ -614,328 +1206,9 @@
   },
   {
    "t": "h",
-   "level": 2,
-   "text": "async and await",
-   "id": "async",
-   "line": 1507
-  },
-  {
-   "t": "p",
-   "text": "`async` and `await` let you write promise code that reads top to bottom. An **async function** always returns a promise: returning a value fulfils it, throwing rejects it. Inside it, **`await p`** pauses that function (not the program) until `p` settles, then evaluates to the value or throws the rejection, so ordinary `try`/`catch` handles asynchronous errors. While the function is paused, the event loop runs other code; its continuation is queued as a microtask when the promise settles. In ES modules, including every jsrun box, `await` also works at the top level.",
-   "line": 1509
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "async function deviceName(id) {\n  const res = await fetch(`/api/devices/${id}`);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  const device = await res.json();\n  return device.name;\n}\nconst p = deviceName(3);\nconsole.log(p);\nconsole.log(await p);\ntry {\n  await deviceName(42);\n} catch (err) {\n  console.log('caught:', err.message);\n}",
-   "line": 1511,
-   "out": "Promise { <pending> }\npi\ncaught: HTTP 404"
-  },
-  {
-   "t": "p",
-   "text": "Logging `p` without `await` shows `Promise { <pending> }`: forgetting `await` is the most common async bug, and the symptom is a promise where you expected data.",
-   "line": 1533
-  },
-  {
-   "t": "widget",
-   "name": "eventloop",
-   "args": {
-    "preset": "async"
-   },
-   "line": 1535
-  },
-  {
-   "t": "h",
    "level": 3,
-   "text": "Sequential or parallel",
-   "id": "sequential-or-parallel",
-   "line": 1537
-  },
-  {
-   "t": "p",
-   "text": "`await` in a loop waits for each request before starting the next. When the requests are independent, start them all and await them together:",
-   "line": 1539
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const ids = [1, 3, 6];\nconst t0 = Date.now();\nconst one = [];\nfor (const id of ids) {\n  const d = await (await fetch(`/api/devices/${id}`)).json();\n  one.push(d.name);\n}\nconst sequentialMs = Date.now() - t0;\nconst t1 = Date.now();\nconst all = await Promise.all(ids.map(async (id) => (await (await fetch(`/api/devices/${id}`)).json()).name));\nconst parallelMs = Date.now() - t1;\nconsole.log(one, all, 'sequential took over twice as long:', sequentialMs > parallelMs * 2);",
-   "line": 1541,
-   "out": "[ 'router', 'pi', 'homeassistant' ] [ 'router', 'pi', 'homeassistant' ] sequential took over twice as long: true"
-  },
-  {
-   "t": "p",
-   "text": "Each practice-server response takes about 40 ms, so the loop took about 120 ms and the parallel version about 40. Against a real API over Wi-Fi the difference is the same in shape and larger in size. Use the loop only when each request needs the previous result, or when you must limit the load on the server.",
-   "line": 1559
-  },
-  {
-   "t": "p",
-   "text": "The callback-taking array methods do not understand promises. `forEach` with an `async` callback starts every call and returns immediately, without waiting:",
-   "line": 1561
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const names = [];\n[1, 3].forEach(async (id) => {\n  const d = await (await fetch(`/api/devices/${id}`)).json();\n  names.push(d.name);\n});\nconsole.log('right after forEach:', names);\nawait new Promise((resolve) => setTimeout(resolve, 200));\nconsole.log('200 ms later:', names);",
-   "line": 1563,
-   "out": "right after forEach: []\n200 ms later: [ 'router', 'pi' ]"
-  },
-  {
-   "t": "p",
-   "text": "Use `for...of` with `await` for sequential work and `Promise.all(arr.map(async ...))` for parallel work. `for await (const x of source)` loops over **async iterables**, such as a response body stream in Node, awaiting each item.",
-   "line": 1578
-  },
-  {
-   "t": "cmd",
-   "name": "async function",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Declare a function that always returns a promise and may use await inside.",
-   "syntax": "async function f() { ... }    const f = async (x) => { ... }    class C { async load() { ... } }",
-   "how": [
-    {
-     "t": "p",
-     "text": "The body runs synchronously until the first `await`; from then on the function is suspended and resumed by microtasks. `return v` fulfils the returned promise with `v` (or follows it, if `v` is a promise); `throw` rejects it. Callers either `await` the result or attach `then`/`catch`. Arrow functions and methods can be async too.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "async",
-    "functions"
-   ],
-   "see": [
-    "await",
-    "Promise"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Return and throw become fulfil and reject",
-     "code": "async function check(port) {\n  if (port > 65535) throw new RangeError(`bad port ${port}`);\n  return `${port} ok`;\n}\nconsole.log(await check(22));\ncheck(70000).catch((e) => console.log('rejected:', e.message));",
-     "out": "22 ok\nrejected: bad port 70000",
-     "anat": null,
-     "line": 1589
-    },
-    {
-     "kind": "pipe",
-     "desc": "An async step in a pipeline",
-     "code": "const labels = await Promise.all(devices.map(async (d) => `${d.name}: ${(await fetch(`/api/devices/${d.id}`)).status}`));",
-     "out": "",
-     "anat": null,
-     "line": 1599
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1580,
-   "id": "js-async-function"
-  },
-  {
-   "t": "cmd",
-   "name": "await",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Pause an async function (or module) until a promise settles, then continue with its value or throw its error.",
-   "syntax": "const value = await promise;",
-   "how": [
-    {
-     "t": "p",
-     "text": "Allowed inside async functions and at the top level of ES modules. A non-promise value is wrapped and returned on the next microtask. A rejection becomes a thrown exception at the `await`, so `try`/`catch`/`finally` work as they do for synchronous code. Each `await` gives other queued work a chance to run, so state may have changed when the function resumes.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "async"
-   ],
-   "see": [
-    "async function",
-    "Promise.all()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Await values, promises and failures",
-     "code": "console.log(await 5, await Promise.resolve('resolved'));\ntry { await Promise.reject(new Error('refused')); } catch (e) { console.log('caught', e.message); }",
-     "out": "5 resolved\ncaught refused",
-     "anat": null,
-     "line": 1612
-    },
-    {
-     "kind": "pipe",
-     "desc": "Two awaits in one expression: response, then body",
-     "code": "const status = await (await fetch('/api/status')).json();",
-     "out": "",
-     "anat": null,
-     "line": 1618
-    }
-   ],
-   "gotchas": [
-    "`await` inside `forEach`, `map` or `filter` callbacks does not make the outer code wait. Use `for...of`, or `await Promise.all(arr.map(async ...))`."
-   ],
-   "notes": [],
-   "line": 1604
-  },
-  {
-   "t": "h",
-   "level": 2,
    "text": "fetch in depth",
-   "id": "fetch",
-   "line": 1624
-  },
-  {
-   "t": "p",
-   "text": "`fetch(url, options)` sends an HTTP request and returns a promise for a **Response**. The promise fulfils as soon as the status line and headers arrive; the body is read separately with `json()`, `text()`, `blob()` or `arrayBuffer()`, each returning another promise. The key rule: **`fetch` rejects when no response arrived, and also when a CORS check hides a response that did arrive** (DNS failure, refused connection, abort). A 404 or 500 is a successful fetch of an error page, so you must check `res.ok` (true for 200 to 299) or `res.status` yourself.",
-   "line": 1626
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const res = await fetch('/api/devices?type=server');\nconsole.log(res.ok, res.status, res.statusText, res.url);\nconsole.log(res.headers.get('content-type'), res.headers.get('x-total-count'));\nconst servers = await res.json();\nconsole.log(servers.map((d) => d.ip));\ntry {\n  await res.text();\n} catch (err) {\n  console.log('second read of the body:', err.name);\n}\nconst missing = await fetch('/api/devices/9');\nconsole.log(missing.ok, missing.status, await missing.json());\ntry {\n  await fetch('http://printer.invalid/status');\n} catch (err) {\n  console.log('no response at all:', err.name);\n}",
-   "line": 1628,
-   "out": "true 200 OK http://lab.local/api/devices?type=server\napplication/json; charset=utf-8 2\n[ '192.168.1.50', '192.168.1.90' ]\nsecond read of the body: TypeError\nfalse 404 { error: 'device 9 not found' }\nno response at all: TypeError"
-  },
-  {
-   "t": "p",
-   "text": "A body is a stream and can be read once (`res.clone()` before reading if you need it twice). Header names are case-insensitive. Network failures reject with a `TypeError` whose message depends on the browser (\"Failed to fetch\" in Chrome, \"Load failed\" in Safari), so test the type, not the text.",
-   "line": 1656
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Sending data and headers",
-   "id": "sending-data-and-headers",
-   "line": 1658
-  },
-  {
-   "t": "p",
-   "text": "To send JSON, set `method`, a `Content-Type` header and a string body made by `JSON.stringify`. The practice server answers a valid new device with `201 Created` and a `Location` header, and invalid input with `400` or `422` and a JSON error body, which your code should read and show:",
-   "line": 1660
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "async function addDevice(device) {\n  const res = await fetch('/api/devices', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(device),\n  });\n  const body = await res.json();\n  if (!res.ok) return `${res.status} ${body.error}`;\n  return `${res.status} created id ${body.id} at ${res.headers.get('location')}`;\n}\nconsole.log(await addDevice({ name: 'camera', ip: '192.168.1.80', type: 'camera' }));\nconsole.log(await addDevice({ name: 'tv' }));\nconsole.log(await addDevice({ name: 'tv', ip: '192.168.1' }));\n\nconst url = new URL('/api/echo', 'http://lab.local');\nurl.searchParams.set('q', 'pi & nas');\nconst echo = await (await fetch(url, { method: 'PUT', headers: { 'X-Lab': 'yes' }, body: '{\"a\":1}' })).json();\nconsole.log(echo);\n\nconst anon = await fetch('/api/me');\nconsole.log(anon.status, anon.headers.get('www-authenticate'), (await anon.json()).error);\nconst me = await fetch('/api/me', { headers: { Authorization: 'Bearer lab-token' } });\nconsole.log(me.status, await me.json());",
-   "line": 1662,
-   "out": "201 created id 7 at /api/devices/7\n400 name and ip are required\n422 ip is not an IPv4 address\n{\n  method: 'PUT',\n  path: '/api/echo',\n  query: { q: 'pi & nas' },\n  headers: { 'x-lab': 'yes' },\n  body: { a: 1 }\n}\n401 Bearer missing or wrong token\n200 { user: 'learner', role: 'admin' }"
-  },
-  {
-   "t": "anatomy",
-   "title": "A POST request with a JSON body",
-   "tokens": [
-    {
-     "tok": "await fetch('/api/devices', {",
-     "exp": "send a request to this URL; the second argument holds the options"
-    },
-    {
-     "tok": "method: 'POST',",
-     "exp": "the HTTP method (GET is the default)"
-    },
-    {
-     "tok": "headers: { 'Content-Type': 'application/json' },",
-     "exp": "tell the server how the body is encoded"
-    },
-    {
-     "tok": "body: JSON.stringify(device)",
-     "exp": "the body must be a string (or FormData, Blob, URLSearchParams)"
-    },
-    {
-     "tok": "})",
-     "exp": "the promise fulfils with a Response once the headers arrive, whatever the status"
-    }
-   ],
-   "line": 1702
-  },
-  {
-   "t": "p",
-   "text": "`URLSearchParams` encoded `pi & nas` safely; building query strings by concatenation breaks on `&`, `=` and spaces. The echo endpoint shows exactly what your code sent.",
-   "line": 1710
-  },
-  {
-   "t": "callout",
-   "kind": "danger",
-   "title": "Client code is public",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "`lab-token` is a practice value. A real API key or password in browser JavaScript is readable by anyone who opens DevTools (Sources and Network show everything the page loads and sends). Keep secrets on a server you control and let it call the API; in Node, read them from environment variables, never from committed files.",
-     "line": 1
-    }
-   ],
-   "line": 1712
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Timeouts and cancellation",
-   "id": "timeouts-and-cancellation",
-   "line": 1715
-  },
-  {
-   "t": "p",
-   "text": "`fetch` has no timeout option. An **AbortController** provides a signal you pass to `fetch`; calling `abort()` cancels the request, closes the connection and rejects the promise with an `AbortError`:",
-   "line": 1717
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "async function fetchJSON(url, ms) {\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(), ms);\n  try {\n    const res = await fetch(url, { signal: controller.signal });\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    return await res.json();\n  } finally {\n    clearTimeout(timer);\n  }\n}\nconsole.log(await fetchJSON('/api/slow?ms=200', 1000));\ntry {\n  await fetchJSON('/api/slow?ms=3000', 500);\n} catch (err) {\n  console.log(err.name);\n}",
-   "line": 1719,
-   "out": "{ waited: 200 }\nAbortError"
-  },
-  {
-   "t": "p",
-   "text": "The `finally` clears the timer on both paths. Modern runtimes also offer `AbortSignal.timeout(ms)`, a ready-made signal that aborts after `ms` and rejects the fetch with a `TimeoutError` instead of an `AbortError`, and `AbortSignal.any([a, b])` to combine a user's cancel button with a timeout.",
-   "line": 1743
-  },
-  {
-   "t": "h",
-   "level": 3,
-   "text": "Retrying",
-   "id": "retrying",
-   "line": 1745
-  },
-  {
-   "t": "p",
-   "text": "Transient failures (503, 429, a dropped Wi-Fi connection) deserve a retry with a pause; permanent ones (400, 404) do not. `/api/flaky` fails every other call with `503` and a `Retry-After` header in seconds:",
-   "line": 1747
-  },
-  {
-   "t": "code",
-   "lang": "jsrun",
-   "attrs": {},
-   "code": "const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\nasync function getWithRetry(url, attempts = 3) {\n  for (let i = 1; i <= attempts; i++) {\n    const res = await fetch(url);\n    if (res.ok) return res.json();\n    if (res.status !== 503 && res.status !== 429) throw new Error(`HTTP ${res.status}, not retrying`);\n    const wait = Number(res.headers.get('retry-after') ?? 1) * 1000;\n    console.log(`attempt ${i}: ${res.status}, retrying in ${wait} ms`);\n    if (i < attempts) await sleep(wait);\n  }\n  throw new Error(`gave up after ${attempts} attempts`);\n}\nconsole.log(await getWithRetry('/api/flaky'));",
-   "line": 1749,
-   "out": "attempt 1: 503, retrying in 1000 ms\n{ ok: true, attempt: 2 }"
-  },
-  {
-   "t": "p",
-   "text": "Real clients add **exponential backoff** (double the wait each time) with some random jitter, so that thousands of clients do not retry at the same instant. Now watch requests happen. Click both buttons a few times, then select a row in the Network pane to see its headers and body:",
-   "line": 1769
-  },
-  {
-   "t": "code",
-   "lang": "webplay",
-   "attrs": {
-    "title": "fetch and the Network pane",
-    "height": "200",
-    "devtools": "network,console",
-    "open": "network"
-   },
-   "code": "<button id=\"load\">Load online devices</button>\n<button id=\"flaky\">Call /api/flaky</button>\n<ul id=\"out\"></ul>\n--- js\nconst out = document.querySelector('#out');\nfunction show(text) {\n  const li = document.createElement('li');\n  li.textContent = text;\n  out.append(li);\n}\ndocument.querySelector('#load').addEventListener('click', async () => {\n  const res = await fetch('/api/devices?online=true');\n  const list = await res.json();\n  show(`${res.status}: ${list.map((d) => d.name).join(', ')}`);\n});\ndocument.querySelector('#flaky').addEventListener('click', async () => {\n  const res = await fetch('/api/flaky');\n  show(`flaky answered ${res.status} (Retry-After: ${res.headers.get('retry-after') ?? 'none'})`);\n});",
-   "line": 1771
-  },
-  {
-   "t": "p",
-   "text": "In the Network pane, compare a `503` and a `200` from `/api/flaky` and find the `Retry-After` response header. Then switch to the Console and type `await (await fetch('/api/me', { headers: { Authorization: 'Bearer lab-token' } })).json()`; the request appears in Network with your `Authorization` header.",
-   "line": 1793
+   "id": "ref-fetch"
   },
   {
    "t": "cmd",
@@ -1086,223 +1359,8 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Common mistakes",
-   "id": "mistakes",
-   "line": 2113
-  },
-  {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Forgetting `await`.** You get `Promise { <pending> }` instead of data, and errors become unhandled rejections.",
-     "children": []
-    },
-    {
-     "text": "**Treating a 404 as a fetch failure.** `fetch` resolves for every HTTP status. Check `res.ok`.",
-     "children": []
-    },
-    {
-     "text": "**`await` inside `forEach`.** Nothing waits. Use `for...of` or `Promise.all(arr.map(async ...))`.",
-     "children": []
-    },
-    {
-     "text": "**Awaiting independent requests one by one.** Start them together with `Promise.all`.",
-     "children": []
-    },
-    {
-     "text": "**Secrets in client JavaScript.** Private fields and minified code are still readable in DevTools.",
-     "children": []
-    }
-   ],
-   "line": 2115
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "Practice",
-   "id": "practice",
-   "line": 2128
-  },
-  {
-   "t": "p",
-   "text": "The JavaScript exercises are checked in the page. They run as classic scripts: async code goes in an `async function main()` that the program calls.",
-   "line": 2130
-  },
-  {
-   "t": "exercise",
-   "id": "js-deeper-ex-fetch-in-parallel-with-promise-all",
-   "title": "Fetch in parallel with Promise.all",
-   "type": "js",
-   "lang": "javascript",
-   "task": [
-    {
-     "t": "p",
-     "text": "The starter works but awaits its two requests one after the other. Rewrite `summary()` so that it starts both requests at once and awaits them together with `Promise.all`. It must still return exactly `5/6 online; offline: nas; servers: pi, homeassistant` (built from `/api/status` and `/api/devices`), which the program prints.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Create both promises before any `await`: `const [statusRes, devicesRes] = await Promise.all([fetch('/api/status'), fetch('/api/devices')]);`",
-    "Reading the two bodies can be parallel too: `Promise.all([statusRes.json(), devicesRes.json()])`. Or map each URL to `fetch(url).then((r) => r.json())` and await one `Promise.all`."
-   ],
-   "solution": "async function summary() {\n  const [status, devices] = await Promise.all(\n    ['/api/status', '/api/devices'].map((url) => fetch(url).then((r) => r.json())),\n  );\n  const offline = devices.filter((d) => !d.online).map((d) => d.name).join(', ');\n  const servers = devices.filter((d) => d.type === 'server').map((d) => d.name).join(', ');\n  return `${status.online}/${status.devices} online; offline: ${offline}; servers: ${servers}`;\n}\n\nasync function main() {\n  console.log(await summary());\n}\nmain();",
-   "why": [
-    {
-     "t": "p",
-     "text": "Calling `fetch` starts a request immediately; `await` only waits. The starter awaited the first response before even sending the second request, so the total time was the sum of both round trips. `Promise.all` waits for both while they run concurrently, so the total is the slower of the two. The check replaced `fetch` with a wrapper that counts requests in flight, which is the same technique test frameworks call a spy.",
-     "line": 1
-    }
-   ],
-   "starter": "async function summary() {\n  const status = await (await fetch('/api/status')).json();\n  const devices = await (await fetch('/api/devices')).json();\n  const offline = devices.filter((d) => !d.online).map((d) => d.name).join(', ');\n  const servers = devices.filter((d) => d.type === 'server').map((d) => d.name).join(', ');\n  return `${status.online}/${status.devices} online; offline: ${offline}; servers: ${servers}`;\n}\n\nasync function main() {\n  console.log(await summary());\n}\nmain();",
-   "check": "assert(typeof summary === 'function', 'Define an async function named summary.');\nassert(out.trim() === '5/6 online; offline: nas; servers: pi, homeassistant', 'Print exactly: 5/6 online; offline: nas; servers: pi, homeassistant');\nconst realFetch = globalThis.fetch;\nlet inFlight = 0;\nlet maxInFlight = 0;\nglobalThis.fetch = (...args) => {\n  inFlight++;\n  maxInFlight = Math.max(maxInFlight, inFlight);\n  return realFetch(...args).finally(() => inFlight--);\n};\ntry {\n  await summary();\n} finally {\n  globalThis.fetch = realFetch;\n}\nassert(maxInFlight >= 2, 'Both requests should be in flight at the same time: start them before awaiting (Promise.all).');",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 2132
-  },
-  {
-   "t": "exercise",
-   "id": "js-deeper-ex-retry-fn-attempts-against-api-flaky",
-   "title": "retry(fn, attempts) against /api/flaky",
-   "type": "js",
-   "lang": "javascript",
-   "task": [
-    {
-     "t": "p",
-     "text": "Write `async function retry(fn, attempts)` that calls `fn()` (which returns a promise) and returns its result. If it rejects, call it again, up to `attempts` calls in total. If every call fails, throw the **last** error. Then use it with `getFlaky`, which throws on any non-OK response, to print `{\"ok\":true,\"attempt\":2}`.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "Use a `for` loop from 1 to `attempts`. Inside, `try { return await fn(); } catch (err) { lastError = err; }`.",
-    "The `await` in `return await fn()` matters: without it the rejection happens after the `try` block has already returned, so `catch` never sees it. After the loop, `throw lastError`."
-   ],
-   "solution": "async function getFlaky() {\n  const res = await fetch('/api/flaky');\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n\nasync function retry(fn, attempts) {\n  let lastError;\n  for (let i = 1; i <= attempts; i++) {\n    try {\n      return await fn();\n    } catch (err) {\n      lastError = err;\n    }\n  }\n  throw lastError;\n}\n\nasync function main() {\n  try {\n    console.log(JSON.stringify(await retry(getFlaky, 3)));\n  } catch (err) {\n    console.log('failed:', err.message);\n  }\n}\nmain();",
-   "why": [
-    {
-     "t": "p",
-     "text": "`retry` knows nothing about HTTP; it retries any async operation, which makes it reusable for DNS lookups or database connections. `return await` inside `try` is the one place where the `await` before `return` changes behaviour: it makes the rejection happen inside the `try`. A production version would add a delay between attempts (exponential backoff) and only retry errors that can succeed on a second try.",
-     "line": 1
-    }
-   ],
-   "starter": "async function getFlaky() {\n  const res = await fetch('/api/flaky');\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n\nasync function retry(fn, attempts) {\n  return fn();   // no retrying yet\n}\n\nasync function main() {\n  try {\n    console.log(JSON.stringify(await retry(getFlaky, 3)));\n  } catch (err) {\n    console.log('failed:', err.message);\n  }\n}\nmain();",
-   "check": "assert(typeof retry === 'function', 'Define a function named retry.');\nassert(out.trim() === '{\"ok\":true,\"attempt\":2}', 'Print {\"ok\":true,\"attempt\":2}. Got: ' + out.trim());\nlet calls = 0;\nconst v = await retry(async () => { calls++; if (calls < 3) throw new Error('no ' + calls); return 'yes'; }, 5);\nassert(v === 'yes' && calls === 3, 'Stop calling fn as soon as it succeeds (expected 3 calls, got ' + calls + ').');\ncalls = 0;\nlet err = null;\ntry { await retry(async () => { calls++; throw new Error('fail ' + calls); }, 2); } catch (e) { err = e; }\nassert(err !== null && err.message === 'fail 2', 'When every attempt fails, throw the last error.');\nassert(calls === 2, 'Call fn at most attempts times (got ' + calls + ').');",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 2187
-  },
-  {
-   "t": "exercise",
-   "id": "js-deeper-ex-predict-the-order",
-   "title": "Predict the order",
-   "type": "js",
-   "lang": "javascript",
-   "task": [
-    {
-     "t": "p",
-     "text": "Read the program and, **without running it first**, fill `prediction` with the letters in the order they will be pushed into `order`. Then run it and use Check. The check compares your prediction with the real order.",
-     "line": 1
-    }
-   ],
-   "hints": [
-    "First list the letters logged synchronously, in program order. Remember that an async function body runs synchronously up to its first `await`.",
-    "Then the microtasks, in the order they were queued. Last the timers, in order; the second timer's callback queues a microtask that runs right after it."
-   ],
-   "solution": "const order = [];\nconst log = (x) => order.push(x);\n\nsetTimeout(() => log('A'), 0);\nPromise.resolve().then(() => log('B'));\n(async () => {\n  log('C');\n  await null;\n  log('D');\n})();\nqueueMicrotask(() => log('E'));\nlog('F');\nsetTimeout(() => Promise.resolve().then(() => log('G')), 0);\n\nconst prediction = ['C', 'F', 'B', 'D', 'E', 'A', 'G'];",
-   "why": [
-    {
-     "t": "p",
-     "text": "Synchronous code first: `C` (the async body before its `await`) and `F`. Then the microtask queue drains in queue order: `B` (queued by `then`), `D` (the continuation queued by `await null`), `E`. Only then does the loop take tasks: the first timer logs `A`; the second timer's callback queues a microtask, which runs before the next task, logging `G`. The rule to remember: all microtasks before the next task, and an `await` always pauses at least until the microtask queue gets to it.",
-     "line": 1
-    }
-   ],
-   "starter": "const order = [];\nconst log = (x) => order.push(x);\n\nsetTimeout(() => log('A'), 0);\nPromise.resolve().then(() => log('B'));\n(async () => {\n  log('C');\n  await null;\n  log('D');\n})();\nqueueMicrotask(() => log('E'));\nlog('F');\nsetTimeout(() => Promise.resolve().then(() => log('G')), 0);\n\nconst prediction = [];   // for example ['A', 'B', ...]",
-   "check": "assert(Array.isArray(prediction) && prediction.length === 7, 'Put all seven letters in prediction.');\nconst right = prediction.filter((x, i) => x === order[i]).length;\nassert(right === 7, `Not yet: ${right} of 7 positions are right. Re-read the hints and try again.`);",
-   "verify": "",
-   "stdin": "",
-   "page": "",
-   "line": 2255
-  },
-  {
-   "t": "checkpoint",
-   "id": "js-async-ch-asynchronous-javascript-checkpoint",
-   "title": "Asynchronous JavaScript checkpoint",
-   "questions": [
-    {
-     "q": "What does this print? `setTimeout(() => console.log('t'), 0); Promise.resolve().then(() => console.log('p')); console.log('s');`",
-     "options": [
-      {
-       "text": "t p s",
-       "ok": false
-      },
-      {
-       "text": "s t p",
-       "ok": false
-      },
-      {
-       "text": "s p t",
-       "ok": true
-      },
-      {
-       "text": "p s t",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "Synchronous code first, then all microtasks (the promise callback), then the next task (the timer).",
-     "line": 2452
-    },
-    {
-     "q": "`await fetch('/api/devices/9')` gets a 404 response. What happens?",
-     "options": [
-      {
-       "text": "The promise rejects with a TypeError",
-       "ok": false
-      },
-      {
-       "text": "The promise fulfils with a Response whose ok is false and status is 404",
-       "ok": true
-      },
-      {
-       "text": "It returns null",
-       "ok": false
-      },
-      {
-       "text": "The browser retries automatically",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "fetch rejects when no HTTP response arrives, and also when a CORS check hides a response that did arrive. HTTP error statuses must be checked with `res.ok` or `res.status`.",
-     "line": 2464
-    },
-    {
-     "q": "Which combinator waits for every promise and never rejects?",
-     "options": [
-      {
-       "text": "`Promise.all`",
-       "ok": false
-      },
-      {
-       "text": "`Promise.allSettled`",
-       "ok": true
-      },
-      {
-       "text": "`Promise.race`",
-       "ok": false
-      },
-      {
-       "text": "`Promise.any`",
-       "ok": false
-      }
-     ],
-     "answers": [],
-     "why": "`allSettled` reports each outcome as `{ status, value }` or `{ status, reason }`.",
-     "line": 2470
-    }
-   ],
-   "line": 2450
+   "text": "Key terms and what comes next",
+   "id": "next"
   },
   {
    "t": "p",

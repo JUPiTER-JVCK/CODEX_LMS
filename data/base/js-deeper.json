@@ -12,11 +12,23 @@
   "Split code into ES modules and explain why the browser loads them only over HTTP",
   "Parse and rewrite text with JavaScript regular expressions and named groups"
  ],
+ "needs": [
+  "js-data",
+  "py-oop",
+  "web-intro"
+ ],
+ "summary": [
+  "A closure is a function together with the scope it was written in. `let` in a `for` header gives each later callback its own binding; `var` shares one.",
+  "`this` is decided by how a function is called, not by where it was written. An arrow function takes `this` from the surrounding code.",
+  "Objects inherit through the prototype chain. A class is that constructor-and-prototype pattern, with private fields, accessors, static members and `extends`.",
+  "A Map keeps keys of any type in insertion order. A module is a file with its own scope; the browser loads module scripts only over HTTP, because `file://` has origin `null`.",
+  "A regular expression is written `/pattern/flags`. A regex with `g` remembers `lastIndex`, so `test` on the same pattern can alternate between true and false."
+ ],
  "file": "33-js-deeper.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "The last two chapters covered values and the collections that hold them. This one covers the parts of JavaScript that make it a different language from Python rather than Python with braces: functions that remember where they were created, a `this` decided at call time, objects that inherit from other objects, and modules loaded over the network. You will build a `Device` class with private fields, an iterable `Subnet` and a log parser with named regex groups. Every output below is exact; run the boxes, then change them.",
+   "text": "The last two chapters, [JavaScript Fundamentals](#js-basics) and [JavaScript Data](#js-data), left you with values and the collections that hold them. This chapter covers the parts of JavaScript that make it a different language from Python rather than Python with braces: functions that remember where they were created, a `this` decided at call time, objects that inherit from other objects, and modules loaded over the network. You will build a `Device` class with private fields, an iterable `Subnet` and a log parser with named regex groups. Every output below is exact; run the boxes, then change them.",
    "line": 14
   },
   {
@@ -67,13 +79,13 @@
   {
    "t": "h",
    "level": 3,
-   "text": "The loop and closure trap",
+   "text": "The loop and closure trap: var shares one binding",
    "id": "the-loop-and-closure-trap",
    "line": 81
   },
   {
    "t": "p",
-   "text": "`var` creates one variable for the whole function, while `let` in a `for` header creates a new binding for every iteration. Callbacks that run later see the variable as it is *then*:",
+   "text": "`var` creates one variable for the whole function, while `let` in a `for` header creates a new binding for every iteration. `setTimeout` asks the host to run a function later, as a task, after at least the given delay ([Asynchronous JavaScript](#js-async/event-loop) explains the queues). Callbacks that run later see the variable as it is *then*:",
    "line": 83
   },
   {
@@ -305,7 +317,7 @@
   {
    "t": "h",
    "level": 3,
-   "text": "prototype versus __proto__",
+   "text": "prototype versus __proto__: two similar names",
    "id": "prototype-versus-proto",
    "line": 260
   },
@@ -437,6 +449,22 @@
    "line": 392
   },
   {
+   "t": "p",
+   "text": "A class is not hoisted the way a function declaration is: using one above its declaration throws a `ReferenceError`. Calling a class without `new` throws a `TypeError`. Class bodies are always strict. Fields are initialised on each instance just before the constructor body runs, and in a subclass right after `super()` returns."
+  },
+  {
+   "t": "p",
+   "text": "`extends` sets two prototype links: instance methods through the prototypes, and static methods through the classes. A subclass without a constructor gets one that passes all arguments through. Prefer composition when the relationship is \"has a\" rather than \"is a\"."
+  },
+  {
+   "t": "p",
+   "text": "A private name must be declared in the class body. Outside it, `obj.#secret` is a syntax error, and the field does not appear in `Object.keys`, `JSON.stringify` or `console.log`. `#name in obj` is a brand check. Private fields hide data from other code, not from the user: anything in browser JavaScript can be read in DevTools."
+  },
+  {
+   "t": "p",
+   "text": "A getter without a setter makes the property read-only; assignment throws a `TypeError` in strict code. Inside a static method, `this` is the class, so `new this(...)` in a parent's factory builds the right subclass. `instanceof` walks the prototype chain. Primitives are never instances. Objects from another realm can fail `instanceof Array`; `Array.isArray` works across realms. The class cards stand in the [Command reference](#js-deeper/ref-classes)."
+  },
+  {
    "t": "table",
    "head": [
     "Python",
@@ -482,283 +510,6 @@
    ],
    "title": "",
    "line": 398
-  },
-  {
-   "t": "cmd",
-   "name": "class",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Declare a constructor function and its prototype methods with class syntax.",
-   "syntax": "class Name { field = value; #private; constructor(args) { ... } method() { ... } get x() { ... } static make() { ... } }",
-   "how": [
-    {
-     "t": "p",
-     "text": "The `constructor` runs on `new Name(...)`; fields are initialized on each instance just before the constructor body runs (in a subclass, right after `super()` returns). Methods, getters and setters go on `Name.prototype`. Class bodies are always strict mode, and classes are not hoisted the way function declarations are: using one above its declaration throws a `ReferenceError`. Calling a class without `new` throws a `TypeError`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "classes",
-    "objects"
-   ],
-   "see": [
-    "extends",
-    "#private class fields",
-    "static"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A minimal class",
-     "code": "class Port {\n  proto = 'tcp';\n  constructor(number) { this.number = number; }\n  toString() { return `${this.number}/${this.proto}`; }\n}\nconst ssh = new Port(22);\nconsole.log(ssh, String(ssh), `${new Port(443)}`, typeof Port);",
-     "out": "Port { proto: 'tcp', number: 22 } 22/tcp 443/tcp function",
-     "anat": null,
-     "line": 419
-    },
-    {
-     "kind": "pipe",
-     "desc": "Build instances from data and use their methods in a chain",
-     "code": "const ports = [22, 443, 8080].map((n) => new Port(n)).map(String).join(', ');",
-     "out": "",
-     "anat": null,
-     "line": 429
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 411
-  },
-  {
-   "t": "cmd",
-   "name": "extends",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Make a class inherit from another class (or constructor); super calls the parent.",
-   "syntax": "class Child extends Parent { constructor(...args) { super(...args); ... } method() { return super.method(); } }",
-   "how": [
-    {
-     "t": "p",
-     "text": "`extends` sets two prototype links: `Child.prototype` inherits from `Parent.prototype` (instance methods) and `Child` inherits from `Parent` (static methods). In a constructor, `super(...)` runs the parent constructor and must be called before `this` is touched; a subclass without a constructor gets one that passes all arguments through. Elsewhere, `super.name` reaches the parent's version of a method or accessor.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "classes",
-    "inheritance"
-   ],
-   "see": [
-    "class",
-    "instanceof"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Override and extend a method",
-     "code": "class Host { constructor(n) { this.name = n; } describe() { return `host ${this.name}`; } }\nclass Server extends Host { describe() { return `${super.describe()} (server)`; } }\nconst s = new Server('pi');\nconsole.log(s.describe(), s instanceof Host, Object.getPrototypeOf(Server) === Host);",
-     "out": "host pi (server) true true",
-     "anat": null,
-     "line": 442
-    },
-    {
-     "kind": "pipe",
-     "desc": "Treat a mixed list of subclasses uniformly",
-     "code": "const report = [new Host('printer'), new Server('pi')].map((h) => h.describe()).join('\\n');",
-     "out": "",
-     "anat": null,
-     "line": 449
-    }
-   ],
-   "gotchas": [
-    "Prefer composition (an object that holds another) when the relationship is \"has a\" rather than \"is a\"; deep class hierarchies are hard to change."
-   ],
-   "notes": [],
-   "line": 434
-  },
-  {
-   "t": "cmd",
-   "name": "#private class fields",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Fields and methods whose names start with # are accessible only inside the class body.",
-   "syntax": "class C { #secret = 1; #helper() {} static #count = 0; read() { return this.#secret; } static has(o) { return #secret in o; } }",
-   "how": [
-    {
-     "t": "p",
-     "text": "Privacy is enforced by the language: outside the class, `obj.#secret` is a syntax error, the field does not appear in `Object.keys`, `JSON.stringify` or `console.log`, and proxies and reflection cannot reach it. Every private name must be declared in the class body. `#name in obj` checks whether an object was constructed by this class (a brand check) without throwing.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "classes",
-    "encapsulation"
-   ],
-   "see": [
-    "class",
-    "get / set accessors"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Private state behind a public method",
-     "code": "class Token {\n  #value;\n  constructor(v) { this.#value = v; }\n  masked() { return this.#value.slice(0, 3) + '***'; }\n}\nconst t = new Token('lab-token');\nconsole.log(t, t.masked(), Object.keys(t), JSON.stringify(t));",
-     "out": "Token {} lab*** [] {}",
-     "anat": null,
-     "line": 464
-    },
-    {
-     "kind": "pipe",
-     "desc": "Expose a computed, read-only view of private data",
-     "code": "const masked = tokens.map((t) => t.masked()).join(', ');",
-     "out": "",
-     "anat": null,
-     "line": 474
-    }
-   ],
-   "gotchas": [
-    "Private fields hide data from other code, not from the user. Anything in browser JavaScript, private or not, can be read in DevTools; never ship secrets to the client."
-   ],
-   "notes": [],
-   "line": 455,
-   "id": "js-private-fields"
-  },
-  {
-   "t": "cmd",
-   "name": "get / set accessors",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Define a property whose reads and writes run functions.",
-   "syntax": "get name() { return ...; }    set name(value) { ... }",
-   "how": [
-    {
-     "t": "p",
-     "text": "An accessor looks like a data property to the caller (`dev.ip`, `dev.ip = x`) but runs code: a getter computes a value on every read, a setter can validate or convert on every write. A getter without a setter makes the property read-only (assignment silently fails in sloppy code and throws a `TypeError` in strict code). They work in classes and object literals alike, and `console.log` shows them as `[Getter]`, `[Setter]` or `[Getter/Setter]` when they are own properties.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "classes",
-    "properties"
-   ],
-   "see": [
-    "class",
-    "#private class fields"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A computed property and a validated one",
-     "code": "const link = {\n  bits: 1e9,\n  get gbps() { return this.bits / 1e9; },\n  set mbps(v) { if (v <= 0) throw new RangeError('speed must be positive'); this.bits = v * 1e6; },\n};\nlink.mbps = 2500;\nconsole.log(link.gbps, link);",
-     "out": "2.5 { bits: 2500000000, gbps: [Getter], mbps: [Setter] }",
-     "anat": null,
-     "line": 489
-    },
-    {
-     "kind": "pipe",
-     "desc": "Accessors read like fields in a pipeline",
-     "code": "const fast = links.filter((l) => l.gbps >= 1).map((l) => l.name);",
-     "out": "",
-     "anat": null,
-     "line": 499
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 480,
-   "id": "js-accessors"
-  },
-  {
-   "t": "cmd",
-   "name": "static",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Declare methods and fields on the class itself rather than on instances.",
-   "syntax": "class C { static count = 0; static #registry = new Map(); static from(data) { return new this(data); } }",
-   "how": [
-    {
-     "t": "p",
-     "text": "Static members are reached through the class (`Device.fromLine(...)`), not through instances. Typical uses are **factory methods** that build instances from other formats, counters and registries shared by all instances, and constants. Inside a static method, `this` is the class it was called on, so `new this(...)` in a parent's factory builds the right subclass. Static members are inherited by subclasses through `extends`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "classes"
-   ],
-   "see": [
-    "class"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A static factory and a static counter",
-     "code": "class Host {\n  static created = 0;\n  constructor(name, ip) { this.name = name; this.ip = ip; Host.created++; }\n  static parse(text) { const [name, ip] = text.split(' '); return new this(name, ip); }\n}\nconsole.log(Host.parse('pi 192.168.1.50'), Host.parse('nas 192.168.1.60').ip, Host.created);",
-     "out": "Host { name: 'pi', ip: '192.168.1.50' } 192.168.1.60 2",
-     "anat": null,
-     "line": 512
-    },
-    {
-     "kind": "pipe",
-     "desc": "Parse many lines with a static factory",
-     "code": "const hosts = 'pi 192.168.1.50\\nnas 192.168.1.60'.split('\\n').map((l) => Host.parse(l));",
-     "out": "",
-     "anat": null,
-     "line": 521
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 504
-  },
-  {
-   "t": "cmd",
-   "name": "instanceof",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Test whether a constructor's prototype appears in an object's prototype chain.",
-   "syntax": "object instanceof Constructor -> boolean",
-   "how": [
-    {
-     "t": "p",
-     "text": "`x instanceof C` walks `x`'s prototype chain looking for `C.prototype`. It works for classes, built-ins (`Array`, `Date`, `Map`, `Error` and its subclasses) and old constructor functions. Primitives are never instances (`'pi' instanceof String` is false). It is the normal way to choose a branch in a `catch` block by error type.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "classes",
-    "types"
-   ],
-   "see": [
-    "typeof",
-    "extends"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Classes, built-ins and primitives",
-     "code": "class Device {}\nclass Router extends Device {}\nconst r = new Router();\nconsole.log(r instanceof Router, r instanceof Device, r instanceof Object, [] instanceof Array, 'pi' instanceof String);",
-     "out": "true true true true false",
-     "anat": null,
-     "line": 534
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep only the instances of one class from a mixed list",
-     "code": "const routers = inventory.filter((x) => x instanceof Router).map((r) => r.name);",
-     "out": "",
-     "anat": null,
-     "line": 541
-    }
-   ],
-   "gotchas": [
-    "Objects from another realm (an iframe, a Node `vm` context) have different built-in prototypes, so `instanceof Array` can be false for a real array. `Array.isArray` works across realms."
-   ],
-   "notes": [],
-   "line": 526
   },
   {
    "t": "h",
@@ -846,141 +597,8 @@
    "line": 0
   },
   {
-   "t": "cmd",
-   "name": "Map",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "A key-value collection with keys of any type, kept in insertion order.",
-   "syntax": "new Map(iterableOfPairs?)    m.set(k, v)  m.get(k)  m.has(k)  m.delete(k)  m.clear()  m.size",
-   "how": [
-    {
-     "t": "p",
-     "text": "Keys are compared with SameValueZero (like `===`, except that `NaN` equals `NaN`), so two different objects are two different keys even if they look alike. `set` returns the map, so calls chain. Iterating yields `[key, value]` pairs in insertion order; `keys()`, `values()` and `entries()` return iterators. Convert with `new Map(Object.entries(obj))` and `Object.fromEntries(map)`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "collections",
-    "dictionary"
-   ],
-   "see": [
-    "Set",
-    "Object.fromEntries()",
-    "Object.groupBy()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Count, look up and convert",
-     "code": "const m = new Map([['ssh', 22]]).set('https', 443).set('ssh', 2222);\nconsole.log(m, m.get('ssh'), m.size, [...m.values()], Object.fromEntries(m));",
-     "out": "Map(2) { 'ssh' => 2222, 'https' => 443 } 2222 2 [ 2222, 443 ] { ssh: 2222, https: 443 }",
-     "anat": null,
-     "line": 612
-    },
-    {
-     "kind": "pipe",
-     "desc": "Top talkers from log lines, sorted by count",
-     "code": "const top = [...lines.reduce((m, l) => m.set(l.split(' ')[0], (m.get(l.split(' ')[0]) ?? 0) + 1), new Map())].toSorted((a, b) => b[1] - a[1]).slice(0, 3);",
-     "out": "",
-     "anat": null,
-     "line": 617
-    }
-   ],
-   "gotchas": [
-    "`m[key] = value` does not use the Map; it creates an ordinary property on the Map object. Always use `set` and `get`."
-   ],
-   "notes": [],
-   "line": 604
-  },
-  {
-   "t": "cmd",
-   "name": "Set",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "A collection of unique values, kept in insertion order.",
-   "syntax": "new Set(iterable?)    s.add(v)  s.has(v)  s.delete(v)  s.size    a.union(b)  a.intersection(b)  a.difference(b)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Adding a value that is already present does nothing, so `new Set(array)` removes duplicates and `[...new Set(array)]` turns the result back into an array. `has` is a constant-time lookup, much faster than `array.includes` on large lists. The set-algebra methods return new Sets and accept any set-like argument.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "collections"
-   ],
-   "see": [
-    "Map",
-    "... (spread and rest)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "De-duplicate and compare port sets",
-     "code": "const scanned = new Set([22, 80, 443, 3389]);\nconst expected = new Set([22, 443]);\nconsole.log(scanned.difference(expected), expected.isSubsetOf(scanned), [...new Set('mississippi')].join(''));",
-     "out": "Set(2) { 80, 3389 } true misp",
-     "anat": null,
-     "line": 631
-    },
-    {
-     "kind": "pipe",
-     "desc": "Unique client IPs from a log, sorted",
-     "code": "const ips = [...new Set(lines.map((l) => l.split(' ')[0]))].toSorted();",
-     "out": "",
-     "anat": null,
-     "line": 637
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 623
-  },
-  {
-   "t": "cmd",
-   "name": "Object.groupBy()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Group the items of an iterable by the key a callback returns (Map.groupBy returns a Map).",
-   "syntax": "Object.groupBy(items, (item, index) => key)    Map.groupBy(items, (item, index) => key)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Each item lands in the array for its key, in the original order. `Object.groupBy` returns an object with **no prototype** (so `console.log` labels it `[Object: null prototype]`) and string keys; `Map.groupBy` returns a Map, which keeps non-string keys such as numbers or objects intact. Available in Node 21+, Chrome 117+, Safari 17.4+ and Firefox 119+; elsewhere use `reduce`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "collections",
-    "grouping"
-   ],
-   "see": [
-    "Array.prototype.reduce()",
-    "Map"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Group devices by online state",
-     "code": "const devs = [{ n: 'pi', up: true }, { n: 'nas', up: false }, { n: 'router', up: true }];\nconsole.log(Object.groupBy(devs, (d) => (d.up ? 'up' : 'down')));",
-     "out": "[Object: null prototype] {\n  up: [ { n: 'pi', up: true }, { n: 'router', up: true } ],\n  down: [ { n: 'nas', up: false } ]\n}",
-     "anat": null,
-     "line": 650
-    },
-    {
-     "kind": "pipe",
-     "desc": "Group, then count per group",
-     "code": "const counts = Object.fromEntries(Object.entries(Object.groupBy(devices, (d) => d.type)).map(([t, list]) => [t, list.length]));",
-     "out": "",
-     "anat": null,
-     "line": 658
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 642
+   "t": "p",
+   "text": "Map keys are compared with SameValueZero, like `===` except that `NaN` equals `NaN`. `m[key] = value` does not use the Map; it creates an ordinary property. Always use `set` and `get`. `new Set(array)` removes duplicates. `Object.groupBy` returns an object with no prototype and string keys; `Map.groupBy` keeps non-string keys. The Map, Set and `groupBy` cards stand in the [Command reference](#js-deeper/ref-map-set)."
   },
   {
    "t": "h",
@@ -991,7 +609,7 @@
   },
   {
    "t": "p",
-   "text": "`for...of`, spread, array destructuring, `Array.from`, `new Map(...)`, `new Set(...)` and `Promise.all` all accept any **iterable**: an object with a method under the key `Symbol.iterator` that returns an **iterator**. An iterator is an object with a `next()` method that returns `{ value, done }` each time it is called. Arrays, strings, Maps, Sets and NodeLists are iterable; plain objects are not.",
+   "text": "`for...of`, spread, array destructuring, `Array.from`, `new Map(...)`, `new Set(...)` and `Promise.all` all accept any **iterable**: an object with a method under the key `Symbol.iterator` that returns an **iterator**. An iterator is an object with a `next()` method that returns `{ value, done }` each time it is called. `Promise.all` waits for several promises together ([Asynchronous JavaScript](#js-async/promises)). Arrays, strings, Maps, Sets and NodeLists (lists of elements from the page) are iterable; plain objects are not.",
    "line": 665
   },
   {
@@ -1453,7 +1071,7 @@
   },
   {
    "t": "p",
-   "text": "Three browser rules differ from Node and Python. Specifiers must be URLs: `'./net.js'` with the `./` and the extension, never `'net'`. A **bare specifier** such as `'lodash'` works only with an import map or a bundler (Vite, esbuild), which resolve npm packages. And every module is a separate HTTP request, which bundlers combine for production.",
+   "text": "Three browser rules differ from Node and Python. Specifiers must be URLs: `'./net.js'` with the `./` and the extension, never `'net'`. A **bare specifier** such as `'lodash'` works only with an import map or a bundler (Vite, esbuild), which resolve npm packages. npm is the Node package manager ([Node.js](#node/npm)). A bundler is a tool that combines modules into fewer files. And every module is a separate HTTP request, which bundlers combine for production.",
    "line": 1040
   },
   {
@@ -1474,6 +1092,10 @@
    "line": 0
   },
   {
+   "t": "p",
+   "text": "Named exports are imported by their exact names. One default export is imported under any name the importer picks. Exports are static: they must appear at the top level, never inside `if` or functions. Static imports are hoisted: the whole module graph is linked before any of its code runs. Dynamic `import()` is an expression, may use a computed specifier, and returns the same cached namespace on later calls. The export, import and `import()` cards stand in the [Command reference](#js-deeper/ref-modules)."
+  },
+  {
    "t": "h",
    "level": 3,
    "text": "CommonJS, briefly",
@@ -1491,144 +1113,6 @@
    "attrs": {},
    "code": "// net.cjs: the CommonJS way (Node only)\nfunction ipToInt(ip) {\n  return ip.split('.').reduce((n, octet) => n * 256 + Number(octet), 0);\n}\nmodule.exports = { ipToInt };\n// elsewhere: const { ipToInt } = require('./net.cjs');",
    "line": 1055
-  },
-  {
-   "t": "cmd",
-   "name": "export",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Make a module's declarations available to importers, by name or as the default.",
-   "syntax": "export const x = 1;    export function f() {}    export { a, b as c };    export default value;    export * from './other.js';",
-   "how": [
-    {
-     "t": "p",
-     "text": "Named exports are imported by their exact names; a module can have any number. One **default** export per module is imported under any name the importer picks. `export { name } from './x.js'` and `export * from './x.js'` re-export another module's bindings, which is how a folder offers a single entry file. Exports are static: they must appear at the top level, never inside `if` or functions.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "modules"
-   ],
-   "see": [
-    "import",
-    "import()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Named and default exports seen through a namespace (a data: URL stands in for a file)",
-     "code": "const src = 'export const port = 22; export default function hello() { return \"hi\"; }';\nconst mod = await import('data:text/javascript,' + encodeURIComponent(src));\nconsole.log(Object.keys(mod), mod.port, mod.default());",
-     "out": "[ 'default', 'port' ] 22 hi",
-     "anat": null,
-     "line": 1072
-    },
-    {
-     "kind": "pipe",
-     "desc": "Gather a module's exports and pass them on as one object",
-     "code": "import * as net from './net.js'; export const helpers = { ...net, version: 1 };",
-     "out": "",
-     "anat": null,
-     "line": 1078
-    }
-   ],
-   "gotchas": [
-    "Prefer named exports for libraries: they are checked by name, autocomplete well and rename consistently, while every importer can call a default export something different."
-   ],
-   "notes": [],
-   "line": 1064
-  },
-  {
-   "t": "cmd",
-   "name": "import",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Bring another module's exports into this module's scope.",
-   "syntax": "import def from './m.js';    import { a, b as c } from './m.js';    import * as ns from './m.js';    import './side-effect.js';",
-   "how": [
-    {
-     "t": "p",
-     "text": "Static imports are hoisted: the whole module graph is fetched, parsed and linked before any of its code runs, which is why a missing export is reported before the first line executes. Specifiers are URLs in browsers (relative paths need `./` or `../` and the file extension) and paths or package names in Node (`'node:fs'` for built-ins). Imported bindings are live and read-only.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "modules"
-   ],
-   "see": [
-    "export",
-    "import()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A static import with a default and a named export (a data: URL stands in for a file)",
-     "code": "import hello, { port } from 'data:text/javascript,export const port = 22; export default () => \"hi\";';\nconsole.log(port, hello());",
-     "out": "22 hi",
-     "anat": null,
-     "line": 1092
-    },
-    {
-     "kind": "pipe",
-     "desc": "Import helpers and chain them in the importing module",
-     "code": "import { ipToInt } from './net.js';\nconst sorted = ips.toSorted((a, b) => ipToInt(a) - ipToInt(b));",
-     "out": "",
-     "anat": null,
-     "line": 1097
-    }
-   ],
-   "gotchas": [
-    "Opening a page with `<script type=\"module\">` from `file://` fails with a CORS error in Chrome. Serve the folder with `python3 -m http.server`."
-   ],
-   "notes": [],
-   "line": 1084
-  },
-  {
-   "t": "cmd",
-   "name": "import()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Load a module at run time; returns a promise for its namespace object.",
-   "syntax": "const ns = await import(specifier)    import(specifier).then((ns) => ...)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Unlike the `import` statement, `import()` is an expression usable anywhere, including inside functions and conditionals, and the specifier may be computed. The module is fetched and evaluated the first time; later calls get the same cached namespace. It works in classic scripts and CommonJS too, which makes it the bridge from old code to ES modules.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "modules",
-    "async"
-   ],
-   "see": [
-    "import",
-    "async function"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Load the same module twice: evaluated once, cached",
-     "code": "const url = 'data:text/javascript,' + encodeURIComponent('console.log(\"evaluating\"); export const loadedAt = 1;');\nconst a = await import(url);\nconst b = await import(url);\nconsole.log(a === b, a.loadedAt);",
-     "out": "evaluating\ntrue 1",
-     "anat": null,
-     "line": 1113
-    },
-    {
-     "kind": "pipe",
-     "desc": "Choose a module by feature, then use it",
-     "code": "const { format } = await import(navigator.language.startsWith('de') ? './fmt-de.js' : './fmt-en.js');",
-     "out": "",
-     "anat": null,
-     "line": 1121
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1104,
-   "id": "js-dynamic-import"
   },
   {
    "t": "h",
@@ -1786,6 +1270,10 @@
    "line": 1935
   },
   {
+   "t": "p",
+   "text": "`new RegExp(string)` needs doubled backslashes, and user text must be escaped first (`RegExp.escape`). Without `g`, `match` returns the first match with its groups; with `g` it returns every matched string and the groups are lost. No match gives `null`. `matchAll` needs `g` and yields full match objects. `replace` with a regex replaces the first match unless `g` is set; `replaceAll` with a regex requires `g`. The regex cards stand in the [Command reference](#js-deeper/ref-regex)."
+  },
+  {
    "t": "callout",
    "kind": "note",
    "title": "Differences from Python's re",
@@ -1803,232 +1291,6 @@
    "name": "regex",
    "args": {},
    "line": 1940
-  },
-  {
-   "t": "cmd",
-   "name": "RegExp",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "A regular expression object, written as a /pattern/flags literal or built with new RegExp(string, flags).",
-   "syntax": "/pattern/flags    new RegExp(patternString, flags)    re.source  re.flags  re.lastIndex",
-   "how": [
-    {
-     "t": "p",
-     "text": "Literals are compiled when the script loads and are best for fixed patterns. The constructor builds patterns at run time, for example from user input, but the string needs doubled backslashes and any user text must be escaped first (`RegExp.escape(text)`, in every browser since May 2025 and in Node since version 24; in older code you will see `text.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')`). A regex with `g` or `y` is stateful through `lastIndex`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex",
-    "text"
-   ],
-   "see": [
-    "RegExp.prototype.test()",
-    "String.prototype.matchAll()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Literal versus constructor",
-     "code": "const lit = /192\\.168\\.\\d+\\.\\d+/;\nconst built = new RegExp('192\\\\.168\\\\.\\\\d+\\\\.\\\\d+');\nconsole.log(lit.source === built.source, lit.test('ip 192.168.1.50'), /a/gi.flags);",
-     "out": "true true gi",
-     "anat": null,
-     "line": 1950
-    },
-    {
-     "kind": "pipe",
-     "desc": "Build a pattern from a list of hostnames",
-     "code": "const re = new RegExp(`^(?:${['pi', 'nas', 'router'].join('|')})\\\\.lan$`); const ok = ['pi.lan', 'tv.lan'].filter((h) => re.test(h));",
-     "out": "",
-     "anat": null,
-     "line": 1956
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1942
-  },
-  {
-   "t": "cmd",
-   "name": "RegExp.prototype.test()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Return true if the pattern matches somewhere in the string.",
-   "syntax": "re.test(string) -> boolean",
-   "how": [
-    {
-     "t": "p",
-     "text": "The fastest way to ask \"does it match?\". Anchor with `^` and `$` to validate a whole string. With the `g` or `y` flag, `test` starts at `lastIndex` and updates it, so repeated calls on the same regex alternate between true and false; validation patterns should not have `g`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex",
-    "validation"
-   ],
-   "see": [
-    "RegExp",
-    "String.prototype.match()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Validate whole strings",
-     "code": "const mac = /^[0-9a-f]{2}(:[0-9a-f]{2}){5}$/i;\nconsole.log(mac.test('DC:A6:32:4F:10:50'), mac.test('dc:a6:32:4f:10'), /\\d/.test('eth0'));",
-     "out": "true false true",
-     "anat": null,
-     "line": 1969
-    },
-    {
-     "kind": "pipe",
-     "desc": "Filter lines that look like errors",
-     "code": "const errors = logText.split('\\n').filter((line) => /\\b(ERROR|FATAL)\\b/.test(line));",
-     "out": "",
-     "anat": null,
-     "line": 1974
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1961
-  },
-  {
-   "t": "cmd",
-   "name": "String.prototype.match()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Match a string against a regex: the first match with its groups, or every matched string with the g flag.",
-   "syntax": "str.match(regex) -> array | null",
-   "how": [
-    {
-     "t": "p",
-     "text": "Without `g`, the result is like `exec`: index 0 is the whole match, 1 onward are the groups, plus `index`, `input` and `groups` properties. With `g`, it is a plain array of every matched substring and the groups are lost. No match gives `null`, not an empty array, so guard with `?? []` before using array methods.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex",
-    "extraction"
-   ],
-   "see": [
-    "String.prototype.matchAll()",
-    "RegExp.prototype.test()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Groups without g, all matches with g",
-     "code": "const m = 'up 3 days, load 0.42'.match(/up (\\d+) days/);\nconsole.log(m[0], m[1], m.index);\nconsole.log('ports 22, 80 and 443'.match(/\\d+/g), 'none here'.match(/\\d+/g));",
-     "out": "up 3 days 3 0\n[ '22', '80', '443' ] null",
-     "anat": null,
-     "line": 1987
-    },
-    {
-     "kind": "pipe",
-     "desc": "Extract all IPs from text and de-duplicate",
-     "code": "const ips = [...new Set(text.match(/\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b/g) ?? [])];",
-     "out": "",
-     "anat": null,
-     "line": 1994
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1979
-  },
-  {
-   "t": "cmd",
-   "name": "String.prototype.matchAll()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Return an iterator of every match object, with groups, for a global regex.",
-   "syntax": "str.matchAll(regexWithG) -> iterator of match arrays",
-   "how": [
-    {
-     "t": "p",
-     "text": "Each item is a full match object (index 0, numbered groups, `.index`, `.groups`), which `match` with `g` throws away. The regex must have the `g` flag, or a `TypeError` is thrown. The result is an iterator: loop over it with `for...of` or spread it into an array; it does not touch the original regex's `lastIndex`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex",
-    "extraction"
-   ],
-   "see": [
-    "String.prototype.match()",
-    "Object.fromEntries()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Key-value pairs from a config line",
-     "code": "const line = 'host=pi port=22 user=admin';\nfor (const m of line.matchAll(/(?<key>\\w+)=(?<value>\\S+)/g)) console.log(m.groups.key, '->', m.groups.value);",
-     "out": "host -> pi\nport -> 22\nuser -> admin",
-     "anat": null,
-     "line": 2007
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn all key=value pairs into an object",
-     "code": "const conf = Object.fromEntries([...line.matchAll(/(\\w+)=(\\S+)/g)].map((m) => [m[1], m[2]]));",
-     "out": "",
-     "anat": null,
-     "line": 2014
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1999
-  },
-  {
-   "t": "cmd",
-   "name": "String.prototype.replace() with a RegExp",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Replace regex matches using a template with $1 and $<name>, or a function that computes each replacement.",
-   "syntax": "str.replace(regex, replacementString | (match, ...groups, index, input, groups) => string)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Without `g` only the first match is replaced; with `g` every match is. In a replacement string, `$&` is the whole match, `$1` to `$99` are numbered groups and `$<name>` is a named group. A replacement function receives the match, then each group, then the index, the input and the groups object, and returns the replacement text. `replaceAll` with a regex requires `g`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "regex",
-    "editing"
-   ],
-   "see": [
-    "String.prototype.replaceAll()",
-    "RegExp"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Template and function replacements",
-     "code": "console.log('2026-10-05'.replace(/(\\d+)-(\\d+)-(\\d+)/, '$3.$2.$1'));\nconsole.log('rtt=11.8421ms rtt=3.1ms'.replace(/\\d+\\.\\d+/g, (n) => Number(n).toFixed(1)));",
-     "out": "05.10.2026\nrtt=11.8ms rtt=3.1ms",
-     "anat": null,
-     "line": 2028
-    },
-    {
-     "kind": "pipe",
-     "desc": "Anonymise the last octet of every IP in a log before sharing it",
-     "code": "const shared = logText.replace(/\\b(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\.\\d{1,3}\\b/g, '$1.0');",
-     "out": "",
-     "anat": null,
-     "line": 2034
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 2019,
-   "id": "js-replace-regexp"
   },
   {
    "t": "h",
@@ -2394,6 +1656,824 @@
     }
    ],
    "line": 2450
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The class, Map, module and regex cards of this chapter. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Classes",
+   "id": "ref-classes"
+  },
+  {
+   "t": "cmd",
+   "name": "class",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Declare a constructor function and its prototype methods with class syntax.",
+   "syntax": "class Name { field = value; #private; constructor(args) { ... } method() { ... } get x() { ... } static make() { ... } }",
+   "how": [
+    {
+     "t": "p",
+     "text": "The `constructor` runs on `new Name(...)`; fields are initialized on each instance just before the constructor body runs (in a subclass, right after `super()` returns). Methods, getters and setters go on `Name.prototype`. Class bodies are always strict mode, and classes are not hoisted the way function declarations are: using one above its declaration throws a `ReferenceError`. Calling a class without `new` throws a `TypeError`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "classes",
+    "objects"
+   ],
+   "see": [
+    "extends",
+    "#private class fields",
+    "static"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A minimal class",
+     "code": "class Port {\n  proto = 'tcp';\n  constructor(number) { this.number = number; }\n  toString() { return `${this.number}/${this.proto}`; }\n}\nconst ssh = new Port(22);\nconsole.log(ssh, String(ssh), `${new Port(443)}`, typeof Port);",
+     "out": "Port { proto: 'tcp', number: 22 } 22/tcp 443/tcp function",
+     "anat": null,
+     "line": 419
+    },
+    {
+     "kind": "pipe",
+     "desc": "Build instances from data and use their methods in a chain",
+     "code": "const ports = [22, 443, 8080].map((n) => new Port(n)).map(String).join(', ');",
+     "out": "",
+     "anat": null,
+     "line": 429
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 411
+  },
+  {
+   "t": "cmd",
+   "name": "extends",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Make a class inherit from another class (or constructor); super calls the parent.",
+   "syntax": "class Child extends Parent { constructor(...args) { super(...args); ... } method() { return super.method(); } }",
+   "how": [
+    {
+     "t": "p",
+     "text": "`extends` sets two prototype links: `Child.prototype` inherits from `Parent.prototype` (instance methods) and `Child` inherits from `Parent` (static methods). In a constructor, `super(...)` runs the parent constructor and must be called before `this` is touched; a subclass without a constructor gets one that passes all arguments through. Elsewhere, `super.name` reaches the parent's version of a method or accessor.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "classes",
+    "inheritance"
+   ],
+   "see": [
+    "class",
+    "instanceof"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Override and extend a method",
+     "code": "class Host { constructor(n) { this.name = n; } describe() { return `host ${this.name}`; } }\nclass Server extends Host { describe() { return `${super.describe()} (server)`; } }\nconst s = new Server('pi');\nconsole.log(s.describe(), s instanceof Host, Object.getPrototypeOf(Server) === Host);",
+     "out": "host pi (server) true true",
+     "anat": null,
+     "line": 442
+    },
+    {
+     "kind": "pipe",
+     "desc": "Treat a mixed list of subclasses uniformly",
+     "code": "const report = [new Host('printer'), new Server('pi')].map((h) => h.describe()).join('\\n');",
+     "out": "",
+     "anat": null,
+     "line": 449
+    }
+   ],
+   "gotchas": [
+    "Prefer composition (an object that holds another) when the relationship is \"has a\" rather than \"is a\"; deep class hierarchies are hard to change."
+   ],
+   "notes": [],
+   "line": 434
+  },
+  {
+   "t": "cmd",
+   "name": "#private class fields",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Fields and methods whose names start with # are accessible only inside the class body.",
+   "syntax": "class C { #secret = 1; #helper() {} static #count = 0; read() { return this.#secret; } static has(o) { return #secret in o; } }",
+   "how": [
+    {
+     "t": "p",
+     "text": "Privacy is enforced by the language: outside the class, `obj.#secret` is a syntax error, the field does not appear in `Object.keys`, `JSON.stringify` or `console.log`, and proxies and reflection cannot reach it. Every private name must be declared in the class body. `#name in obj` checks whether an object was constructed by this class (a brand check) without throwing.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "classes",
+    "encapsulation"
+   ],
+   "see": [
+    "class",
+    "get / set accessors"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Private state behind a public method",
+     "code": "class Token {\n  #value;\n  constructor(v) { this.#value = v; }\n  masked() { return this.#value.slice(0, 3) + '***'; }\n}\nconst t = new Token('lab-token');\nconsole.log(t, t.masked(), Object.keys(t), JSON.stringify(t));",
+     "out": "Token {} lab*** [] {}",
+     "anat": null,
+     "line": 464
+    },
+    {
+     "kind": "pipe",
+     "desc": "Expose a computed, read-only view of private data",
+     "code": "const masked = tokens.map((t) => t.masked()).join(', ');",
+     "out": "",
+     "anat": null,
+     "line": 474
+    }
+   ],
+   "gotchas": [
+    "Private fields hide data from other code, not from the user. Anything in browser JavaScript, private or not, can be read in DevTools; never ship secrets to the client."
+   ],
+   "notes": [],
+   "line": 455,
+   "id": "js-private-fields"
+  },
+  {
+   "t": "cmd",
+   "name": "get / set accessors",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Define a property whose reads and writes run functions.",
+   "syntax": "get name() { return ...; }    set name(value) { ... }",
+   "how": [
+    {
+     "t": "p",
+     "text": "An accessor looks like a data property to the caller (`dev.ip`, `dev.ip = x`) but runs code: a getter computes a value on every read, a setter can validate or convert on every write. A getter without a setter makes the property read-only (assignment silently fails in sloppy code and throws a `TypeError` in strict code). They work in classes and object literals alike, and `console.log` shows them as `[Getter]`, `[Setter]` or `[Getter/Setter]` when they are own properties.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "classes",
+    "properties"
+   ],
+   "see": [
+    "class",
+    "#private class fields"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A computed property and a validated one",
+     "code": "const link = {\n  bits: 1e9,\n  get gbps() { return this.bits / 1e9; },\n  set mbps(v) { if (v <= 0) throw new RangeError('speed must be positive'); this.bits = v * 1e6; },\n};\nlink.mbps = 2500;\nconsole.log(link.gbps, link);",
+     "out": "2.5 { bits: 2500000000, gbps: [Getter], mbps: [Setter] }",
+     "anat": null,
+     "line": 489
+    },
+    {
+     "kind": "pipe",
+     "desc": "Accessors read like fields in a pipeline",
+     "code": "const fast = links.filter((l) => l.gbps >= 1).map((l) => l.name);",
+     "out": "",
+     "anat": null,
+     "line": 499
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 480,
+   "id": "js-accessors"
+  },
+  {
+   "t": "cmd",
+   "name": "static",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Declare methods and fields on the class itself rather than on instances.",
+   "syntax": "class C { static count = 0; static #registry = new Map(); static from(data) { return new this(data); } }",
+   "how": [
+    {
+     "t": "p",
+     "text": "Static members are reached through the class (`Device.fromLine(...)`), not through instances. Typical uses are **factory methods** that build instances from other formats, counters and registries shared by all instances, and constants. Inside a static method, `this` is the class it was called on, so `new this(...)` in a parent's factory builds the right subclass. Static members are inherited by subclasses through `extends`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "classes"
+   ],
+   "see": [
+    "class"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A static factory and a static counter",
+     "code": "class Host {\n  static created = 0;\n  constructor(name, ip) { this.name = name; this.ip = ip; Host.created++; }\n  static parse(text) { const [name, ip] = text.split(' '); return new this(name, ip); }\n}\nconsole.log(Host.parse('pi 192.168.1.50'), Host.parse('nas 192.168.1.60').ip, Host.created);",
+     "out": "Host { name: 'pi', ip: '192.168.1.50' } 192.168.1.60 2",
+     "anat": null,
+     "line": 512
+    },
+    {
+     "kind": "pipe",
+     "desc": "Parse many lines with a static factory",
+     "code": "const hosts = 'pi 192.168.1.50\\nnas 192.168.1.60'.split('\\n').map((l) => Host.parse(l));",
+     "out": "",
+     "anat": null,
+     "line": 521
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 504
+  },
+  {
+   "t": "cmd",
+   "name": "instanceof",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Test whether a constructor's prototype appears in an object's prototype chain.",
+   "syntax": "object instanceof Constructor -> boolean",
+   "how": [
+    {
+     "t": "p",
+     "text": "`x instanceof C` walks `x`'s prototype chain looking for `C.prototype`. It works for classes, built-ins (`Array`, `Date`, `Map`, `Error` and its subclasses) and old constructor functions. Primitives are never instances (`'pi' instanceof String` is false). It is the normal way to choose a branch in a `catch` block by error type.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "classes",
+    "types"
+   ],
+   "see": [
+    "typeof",
+    "extends"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Classes, built-ins and primitives",
+     "code": "class Device {}\nclass Router extends Device {}\nconst r = new Router();\nconsole.log(r instanceof Router, r instanceof Device, r instanceof Object, [] instanceof Array, 'pi' instanceof String);",
+     "out": "true true true true false",
+     "anat": null,
+     "line": 534
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep only the instances of one class from a mixed list",
+     "code": "const routers = inventory.filter((x) => x instanceof Router).map((r) => r.name);",
+     "out": "",
+     "anat": null,
+     "line": 541
+    }
+   ],
+   "gotchas": [
+    "Objects from another realm (an iframe, a Node `vm` context) have different built-in prototypes, so `instanceof Array` can be false for a real array. `Array.isArray` works across realms."
+   ],
+   "notes": [],
+   "line": 526
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Map and Set",
+   "id": "ref-map-set"
+  },
+  {
+   "t": "cmd",
+   "name": "Map",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "A key-value collection with keys of any type, kept in insertion order.",
+   "syntax": "new Map(iterableOfPairs?)    m.set(k, v)  m.get(k)  m.has(k)  m.delete(k)  m.clear()  m.size",
+   "how": [
+    {
+     "t": "p",
+     "text": "Keys are compared with SameValueZero (like `===`, except that `NaN` equals `NaN`), so two different objects are two different keys even if they look alike. `set` returns the map, so calls chain. Iterating yields `[key, value]` pairs in insertion order; `keys()`, `values()` and `entries()` return iterators. Convert with `new Map(Object.entries(obj))` and `Object.fromEntries(map)`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "collections",
+    "dictionary"
+   ],
+   "see": [
+    "Set",
+    "Object.fromEntries()",
+    "Object.groupBy()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Count, look up and convert",
+     "code": "const m = new Map([['ssh', 22]]).set('https', 443).set('ssh', 2222);\nconsole.log(m, m.get('ssh'), m.size, [...m.values()], Object.fromEntries(m));",
+     "out": "Map(2) { 'ssh' => 2222, 'https' => 443 } 2222 2 [ 2222, 443 ] { ssh: 2222, https: 443 }",
+     "anat": null,
+     "line": 612
+    },
+    {
+     "kind": "pipe",
+     "desc": "Top talkers from log lines, sorted by count",
+     "code": "const top = [...lines.reduce((m, l) => m.set(l.split(' ')[0], (m.get(l.split(' ')[0]) ?? 0) + 1), new Map())].toSorted((a, b) => b[1] - a[1]).slice(0, 3);",
+     "out": "",
+     "anat": null,
+     "line": 617
+    }
+   ],
+   "gotchas": [
+    "`m[key] = value` does not use the Map; it creates an ordinary property on the Map object. Always use `set` and `get`."
+   ],
+   "notes": [],
+   "line": 604
+  },
+  {
+   "t": "cmd",
+   "name": "Set",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "A collection of unique values, kept in insertion order.",
+   "syntax": "new Set(iterable?)    s.add(v)  s.has(v)  s.delete(v)  s.size    a.union(b)  a.intersection(b)  a.difference(b)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Adding a value that is already present does nothing, so `new Set(array)` removes duplicates and `[...new Set(array)]` turns the result back into an array. `has` is a constant-time lookup, much faster than `array.includes` on large lists. The set-algebra methods return new Sets and accept any set-like argument.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "collections"
+   ],
+   "see": [
+    "Map",
+    "... (spread and rest)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "De-duplicate and compare port sets",
+     "code": "const scanned = new Set([22, 80, 443, 3389]);\nconst expected = new Set([22, 443]);\nconsole.log(scanned.difference(expected), expected.isSubsetOf(scanned), [...new Set('mississippi')].join(''));",
+     "out": "Set(2) { 80, 3389 } true misp",
+     "anat": null,
+     "line": 631
+    },
+    {
+     "kind": "pipe",
+     "desc": "Unique client IPs from a log, sorted",
+     "code": "const ips = [...new Set(lines.map((l) => l.split(' ')[0]))].toSorted();",
+     "out": "",
+     "anat": null,
+     "line": 637
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 623
+  },
+  {
+   "t": "cmd",
+   "name": "Object.groupBy()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Group the items of an iterable by the key a callback returns (Map.groupBy returns a Map).",
+   "syntax": "Object.groupBy(items, (item, index) => key)    Map.groupBy(items, (item, index) => key)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Each item lands in the array for its key, in the original order. `Object.groupBy` returns an object with **no prototype** (so `console.log` labels it `[Object: null prototype]`) and string keys; `Map.groupBy` returns a Map, which keeps non-string keys such as numbers or objects intact. Available in Node 21+, Chrome 117+, Safari 17.4+ and Firefox 119+; elsewhere use `reduce`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "collections",
+    "grouping"
+   ],
+   "see": [
+    "Array.prototype.reduce()",
+    "Map"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Group devices by online state",
+     "code": "const devs = [{ n: 'pi', up: true }, { n: 'nas', up: false }, { n: 'router', up: true }];\nconsole.log(Object.groupBy(devs, (d) => (d.up ? 'up' : 'down')));",
+     "out": "[Object: null prototype] {\n  up: [ { n: 'pi', up: true }, { n: 'router', up: true } ],\n  down: [ { n: 'nas', up: false } ]\n}",
+     "anat": null,
+     "line": 650
+    },
+    {
+     "kind": "pipe",
+     "desc": "Group, then count per group",
+     "code": "const counts = Object.fromEntries(Object.entries(Object.groupBy(devices, (d) => d.type)).map(([t, list]) => [t, list.length]));",
+     "out": "",
+     "anat": null,
+     "line": 658
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 642
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Modules",
+   "id": "ref-modules"
+  },
+  {
+   "t": "cmd",
+   "name": "export",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Make a module's declarations available to importers, by name or as the default.",
+   "syntax": "export const x = 1;    export function f() {}    export { a, b as c };    export default value;    export * from './other.js';",
+   "how": [
+    {
+     "t": "p",
+     "text": "Named exports are imported by their exact names; a module can have any number. One **default** export per module is imported under any name the importer picks. `export { name } from './x.js'` and `export * from './x.js'` re-export another module's bindings, which is how a folder offers a single entry file. Exports are static: they must appear at the top level, never inside `if` or functions.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "modules"
+   ],
+   "see": [
+    "import",
+    "import()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Named and default exports seen through a namespace (a data: URL stands in for a file)",
+     "code": "const src = 'export const port = 22; export default function hello() { return \"hi\"; }';\nconst mod = await import('data:text/javascript,' + encodeURIComponent(src));\nconsole.log(Object.keys(mod), mod.port, mod.default());",
+     "out": "[ 'default', 'port' ] 22 hi",
+     "anat": null,
+     "line": 1072
+    },
+    {
+     "kind": "pipe",
+     "desc": "Gather a module's exports and pass them on as one object",
+     "code": "import * as net from './net.js'; export const helpers = { ...net, version: 1 };",
+     "out": "",
+     "anat": null,
+     "line": 1078
+    }
+   ],
+   "gotchas": [
+    "Prefer named exports for libraries: they are checked by name, autocomplete well and rename consistently, while every importer can call a default export something different."
+   ],
+   "notes": [],
+   "line": 1064
+  },
+  {
+   "t": "cmd",
+   "name": "import",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Bring another module's exports into this module's scope.",
+   "syntax": "import def from './m.js';    import { a, b as c } from './m.js';    import * as ns from './m.js';    import './side-effect.js';",
+   "how": [
+    {
+     "t": "p",
+     "text": "Static imports are hoisted: the whole module graph is fetched, parsed and linked before any of its code runs, which is why a missing export is reported before the first line executes. Specifiers are URLs in browsers (relative paths need `./` or `../` and the file extension) and paths or package names in Node (`'node:fs'` for built-ins). Imported bindings are live and read-only.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "modules"
+   ],
+   "see": [
+    "export",
+    "import()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A static import with a default and a named export (a data: URL stands in for a file)",
+     "code": "import hello, { port } from 'data:text/javascript,export const port = 22; export default () => \"hi\";';\nconsole.log(port, hello());",
+     "out": "22 hi",
+     "anat": null,
+     "line": 1092
+    },
+    {
+     "kind": "pipe",
+     "desc": "Import helpers and chain them in the importing module",
+     "code": "import { ipToInt } from './net.js';\nconst sorted = ips.toSorted((a, b) => ipToInt(a) - ipToInt(b));",
+     "out": "",
+     "anat": null,
+     "line": 1097
+    }
+   ],
+   "gotchas": [
+    "Opening a page with `<script type=\"module\">` from `file://` fails with a CORS error in Chrome. Serve the folder with `python3 -m http.server`."
+   ],
+   "notes": [],
+   "line": 1084
+  },
+  {
+   "t": "cmd",
+   "name": "import()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Load a module at run time; returns a promise for its namespace object.",
+   "syntax": "const ns = await import(specifier)    import(specifier).then((ns) => ...)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Unlike the `import` statement, `import()` is an expression usable anywhere, including inside functions and conditionals, and the specifier may be computed. The module is fetched and evaluated the first time; later calls get the same cached namespace. It works in classic scripts and CommonJS too, which makes it the bridge from old code to ES modules.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "modules",
+    "async"
+   ],
+   "see": [
+    "import",
+    "async function"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Load the same module twice: evaluated once, cached",
+     "code": "const url = 'data:text/javascript,' + encodeURIComponent('console.log(\"evaluating\"); export const loadedAt = 1;');\nconst a = await import(url);\nconst b = await import(url);\nconsole.log(a === b, a.loadedAt);",
+     "out": "evaluating\ntrue 1",
+     "anat": null,
+     "line": 1113
+    },
+    {
+     "kind": "pipe",
+     "desc": "Choose a module by feature, then use it",
+     "code": "const { format } = await import(navigator.language.startsWith('de') ? './fmt-de.js' : './fmt-en.js');",
+     "out": "",
+     "anat": null,
+     "line": 1121
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1104,
+   "id": "js-dynamic-import"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Regular expressions",
+   "id": "ref-regex"
+  },
+  {
+   "t": "cmd",
+   "name": "RegExp",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "A regular expression object, written as a /pattern/flags literal or built with new RegExp(string, flags).",
+   "syntax": "/pattern/flags    new RegExp(patternString, flags)    re.source  re.flags  re.lastIndex",
+   "how": [
+    {
+     "t": "p",
+     "text": "Literals are compiled when the script loads and are best for fixed patterns. The constructor builds patterns at run time, for example from user input, but the string needs doubled backslashes and any user text must be escaped first (`RegExp.escape(text)`, in every browser since May 2025 and in Node since version 24; in older code you will see `text.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')`). A regex with `g` or `y` is stateful through `lastIndex`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex",
+    "text"
+   ],
+   "see": [
+    "RegExp.prototype.test()",
+    "String.prototype.matchAll()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Literal versus constructor",
+     "code": "const lit = /192\\.168\\.\\d+\\.\\d+/;\nconst built = new RegExp('192\\\\.168\\\\.\\\\d+\\\\.\\\\d+');\nconsole.log(lit.source === built.source, lit.test('ip 192.168.1.50'), /a/gi.flags);",
+     "out": "true true gi",
+     "anat": null,
+     "line": 1950
+    },
+    {
+     "kind": "pipe",
+     "desc": "Build a pattern from a list of hostnames",
+     "code": "const re = new RegExp(`^(?:${['pi', 'nas', 'router'].join('|')})\\\\.lan$`); const ok = ['pi.lan', 'tv.lan'].filter((h) => re.test(h));",
+     "out": "",
+     "anat": null,
+     "line": 1956
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1942
+  },
+  {
+   "t": "cmd",
+   "name": "RegExp.prototype.test()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Return true if the pattern matches somewhere in the string.",
+   "syntax": "re.test(string) -> boolean",
+   "how": [
+    {
+     "t": "p",
+     "text": "The fastest way to ask \"does it match?\". Anchor with `^` and `$` to validate a whole string. With the `g` or `y` flag, `test` starts at `lastIndex` and updates it, so repeated calls on the same regex alternate between true and false; validation patterns should not have `g`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex",
+    "validation"
+   ],
+   "see": [
+    "RegExp",
+    "String.prototype.match()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Validate whole strings",
+     "code": "const mac = /^[0-9a-f]{2}(:[0-9a-f]{2}){5}$/i;\nconsole.log(mac.test('DC:A6:32:4F:10:50'), mac.test('dc:a6:32:4f:10'), /\\d/.test('eth0'));",
+     "out": "true false true",
+     "anat": null,
+     "line": 1969
+    },
+    {
+     "kind": "pipe",
+     "desc": "Filter lines that look like errors",
+     "code": "const errors = logText.split('\\n').filter((line) => /\\b(ERROR|FATAL)\\b/.test(line));",
+     "out": "",
+     "anat": null,
+     "line": 1974
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1961
+  },
+  {
+   "t": "cmd",
+   "name": "String.prototype.match()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Match a string against a regex: the first match with its groups, or every matched string with the g flag.",
+   "syntax": "str.match(regex) -> array | null",
+   "how": [
+    {
+     "t": "p",
+     "text": "Without `g`, the result is like `exec`: index 0 is the whole match, 1 onward are the groups, plus `index`, `input` and `groups` properties. With `g`, it is a plain array of every matched substring and the groups are lost. No match gives `null`, not an empty array, so guard with `?? []` before using array methods.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex",
+    "extraction"
+   ],
+   "see": [
+    "String.prototype.matchAll()",
+    "RegExp.prototype.test()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Groups without g, all matches with g",
+     "code": "const m = 'up 3 days, load 0.42'.match(/up (\\d+) days/);\nconsole.log(m[0], m[1], m.index);\nconsole.log('ports 22, 80 and 443'.match(/\\d+/g), 'none here'.match(/\\d+/g));",
+     "out": "up 3 days 3 0\n[ '22', '80', '443' ] null",
+     "anat": null,
+     "line": 1987
+    },
+    {
+     "kind": "pipe",
+     "desc": "Extract all IPs from text and de-duplicate",
+     "code": "const ips = [...new Set(text.match(/\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b/g) ?? [])];",
+     "out": "",
+     "anat": null,
+     "line": 1994
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1979
+  },
+  {
+   "t": "cmd",
+   "name": "String.prototype.matchAll()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Return an iterator of every match object, with groups, for a global regex.",
+   "syntax": "str.matchAll(regexWithG) -> iterator of match arrays",
+   "how": [
+    {
+     "t": "p",
+     "text": "Each item is a full match object (index 0, numbered groups, `.index`, `.groups`), which `match` with `g` throws away. The regex must have the `g` flag, or a `TypeError` is thrown. The result is an iterator: loop over it with `for...of` or spread it into an array; it does not touch the original regex's `lastIndex`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex",
+    "extraction"
+   ],
+   "see": [
+    "String.prototype.match()",
+    "Object.fromEntries()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Key-value pairs from a config line",
+     "code": "const line = 'host=pi port=22 user=admin';\nfor (const m of line.matchAll(/(?<key>\\w+)=(?<value>\\S+)/g)) console.log(m.groups.key, '->', m.groups.value);",
+     "out": "host -> pi\nport -> 22\nuser -> admin",
+     "anat": null,
+     "line": 2007
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn all key=value pairs into an object",
+     "code": "const conf = Object.fromEntries([...line.matchAll(/(\\w+)=(\\S+)/g)].map((m) => [m[1], m[2]]));",
+     "out": "",
+     "anat": null,
+     "line": 2014
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1999
+  },
+  {
+   "t": "cmd",
+   "name": "String.prototype.replace() with a RegExp",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Replace regex matches using a template with $1 and $<name>, or a function that computes each replacement.",
+   "syntax": "str.replace(regex, replacementString | (match, ...groups, index, input, groups) => string)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Without `g` only the first match is replaced; with `g` every match is. In a replacement string, `$&` is the whole match, `$1` to `$99` are numbered groups and `$<name>` is a named group. A replacement function receives the match, then each group, then the index, the input and the groups object, and returns the replacement text. `replaceAll` with a regex requires `g`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "regex",
+    "editing"
+   ],
+   "see": [
+    "String.prototype.replaceAll()",
+    "RegExp"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Template and function replacements",
+     "code": "console.log('2026-10-05'.replace(/(\\d+)-(\\d+)-(\\d+)/, '$3.$2.$1'));\nconsole.log('rtt=11.8421ms rtt=3.1ms'.replace(/\\d+\\.\\d+/g, (n) => Number(n).toFixed(1)));",
+     "out": "05.10.2026\nrtt=11.8ms rtt=3.1ms",
+     "anat": null,
+     "line": 2028
+    },
+    {
+     "kind": "pipe",
+     "desc": "Anonymise the last octet of every IP in a log before sharing it",
+     "code": "const shared = logText.replace(/\\b(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\.\\d{1,3}\\b/g, '$1.0');",
+     "out": "",
+     "anat": null,
+     "line": 2034
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 2019,
+   "id": "js-replace-regexp"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
   },
   {
    "t": "p",
