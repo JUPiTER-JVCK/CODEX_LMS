@@ -4,7 +4,7 @@
  "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
  "part": "web",
  "num": "",
- "time": 205,
+ "time": 200,
  "level": "intermediate",
  "goals": [
   "Walk the node tree and pick elements with getElementById, querySelector(All), closest and matches",

@@ -57,6 +57,7 @@ blocks = [
     docker logs -f labapi
     docker stop labapi && docker rm labapi
     '''),
+    P('`docker stop labapi` takes about 10 seconds. `api_server.py` does not handle the stop signal yet, so Docker waits and then ends the process.'),
     ANAT('Publishing a container port', [
         ('docker run', 'create and start a container'),
         ('-d', 'detached: run in the background and print the container ID'),
@@ -65,7 +66,7 @@ blocks = [
         ('labapi:1.0', 'image name and tag: never deploy `latest`, you cannot tell what it was'),
     ]),
     CALLOUT('gotcha', 'Inside a container, 127.0.0.1 is the container', '''`api_server.py` binds to `127.0.0.1`, which inside the container means "only programs in this container". Docker forwards
-    published ports to the container's network interface, so the server must bind to `0.0.0.0`. Change the two lines in `__main__` to read
+    published ports to the container's network interface, so the server must bind to `0.0.0.0`. Add `import os` at the top of the file, then change the two lines in `__main__` to read
     `os.environ.get("HOST", "127.0.0.1")` and `int(os.environ.get("PORT", 8080))`. This is the most common "works locally, not in Docker"
     problem.'''),
     CMD('docker', 'srv-ctr', 'docker', 'Build container images and run, inspect, log and stop containers.',
@@ -122,6 +123,7 @@ blocks = [
     docker build -t hello:1 .
     docker run -d --name hello -p 127.0.0.1:8080:8080 hello:1
     '''),
+    P('The build can print `useradd warning: app\'s uid 10001 is greater than SYS_UID_MAX 999`. That warning is expected. The process still runs as uid 10001.'),
     TABLE(['Rule', 'Because'], [
         ['Small base (`-slim`, distroless) and a fixed version', 'fewer programs an attacker can use, and the same result tomorrow'],
         ['Never as root', 'if somebody gets out, they are nobody'],

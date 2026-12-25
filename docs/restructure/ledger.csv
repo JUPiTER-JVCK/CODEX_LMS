@@ -1287,3 +1287,4 @@ e78088168c81,table,react/identity,react/identity,merged,"Same table; unmount is 
 9f61f226c3ab,table,terraform/state,terraform/state,merged,"Same table; quotas are named as the provider limits on how many objects you may have"
 afc504f87483,table,distributed/fallacies,distributed/fallacies,merged,"Same table; British spelling of time-out"
 servers-ex-symptom-to-layer,exercise,servers/journey,servers/journey,changed,"British spelling of time-out, and the solution says the Let's Encrypt files come from a public certificate authority"
+8eb125261df8,code,servers/real,servers/real,merged,"Gotti, 24 December 2026: servers/real now runs python3 -m http.server 8000 --bind 127.0.0.1 (E414)"

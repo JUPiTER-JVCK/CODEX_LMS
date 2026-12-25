@@ -13,9 +13,9 @@
    "stated": 115
   },
   "dom": {
-   "formula": 204,
+   "formula": 204.38,
    "rounded": 205,
-   "stated": 205
+   "stated": 200
   },
   "cookies": {
    "formula": 172,
@@ -24,7 +24,7 @@
   }
  },
  "dom_split": {
-  "decision": "Leave dom whole. Do not split in this unit.",
+  "decision": "Leave dom whole. Gotti chose that on 24 December 2026 and set the stated time to 200. The formula on this text is 204.38 and rounds to 205.",
   "formula": 204,
   "proposal": "If Gotti later wants a cut, cut before render. The first chapter keeps tree, select, content, attrs, create, events, forms and the practice that belongs to them. The new chapter gets render, storage, perf and the remaining practice. The cut is not clean: the checkpoint mixes both halves; the XSS home stays in the first half; the service worker lab sits in storage.",
   "keeps_if_cut": "tree, select, content, attrs, create, events, forms, and the practice that belongs to them",
@@ -83,7 +83,7 @@
   "No glossary term was added, moved or dropped. HttpOnly and SameSite stay defined in cookies. layout thrashing stays defined in dom."
  ],
  "follow": [
-  "Study times: devtools formula 116 stated 115; dom formula 204 stated 205; cookies formula 172 stated 170. cookies keeps its project of 90 minutes. dom is over 180 and was not split.",
+  "Study times: devtools formula 116 stated 115; dom formula 204.38, rounded 205, stated 200 by Gotti on 24 December 2026; cookies formula 172 stated 170. cookies keeps its project of 90 minutes. dom is over 180 and was not split.",
   "needs: devtools js-deeper, css, http; dom html, js-deeper, devtools; cookies http, devtools, dom.",
   "Cards moved to Command reference: devtools console-api and utilities; dom select, attrs, create, events, perf. Card IDs are unchanged. Isolated cards stayed: Copy as cURL, debugger, document.cookie, element.children, textContent, innerHTML, FormData, setCustomValidity, localStorage.setItem, curl -c, sqlite3.",
   "http is still titled HTTP and TLS, so the cookies links keep that title. C7 waits for the lead.",
@@ -116,8 +116,8 @@
  },
  "questions": [
   "C22: the sqlite3 card stayed in cookies/forensics, as the unit brief asked. Should it still move to sql later?",
-  "cookies/real still looks at github.com, with echo.py as the local fallback. Rule 8 names badssl.com and toscrape.com. Keep the live look?",
-  "dom is 205 minutes. The split proposal is in dom_split. Do you want that cut later?",
+  "cookies/real keeps the live github.com lookup. Gotti answered on 24 December 2026 and added github.com to the rule 8 exception.",
+  "dom stays whole. Gotti set the stated time to 200 on 24 December 2026. The formula rounds to 205.",
   "C7: http is still titled HTTP and TLS. Retitle the cookies links when the lead retitles http."
  ],
  "not_run": [

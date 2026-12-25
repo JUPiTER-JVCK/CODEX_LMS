@@ -10101,7 +10101,7 @@
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 205,
+   "time": 200,
    "level": "intermediate",
    "sections": [
     {
@@ -11337,7 +11337,7 @@
    "sub": "Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx",
    "part": "srv",
    "section": "Running services",
-   "time": 105,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {

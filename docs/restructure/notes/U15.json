@@ -10,8 +10,8 @@
   ],
   "base": "ec8d8f4da17360d268ddc87660a16a77e8520cba",
   "times": {
-    "servers": {"formula": 103, "rounded": 105, "stated": 105},
-    "containers": {"formula": 100, "rounded": 100, "stated": 100},
+    "servers": {"formula": 109.34, "rounded": 110, "stated": 110},
+    "containers": {"formula": 100.31, "rounded": 100, "stated": 100},
     "cloud": {"formula": 65, "rounded": 65, "stated": 65},
     "terraform": {"formula": 90, "rounded": 90, "stated": 90},
     "distributed": {"formula": 129, "rounded": 130, "stated": 130},
@@ -20,7 +20,7 @@
   "docker_install": "The commands in this section need Docker. On a Mac this book names three ways to get the `docker` command: Docker Desktop, OrbStack and Colima. Colima installs with Homebrew: `brew install colima docker`, then `colima start`. Docker Desktop and OrbStack also provide the `docker` command and a Linux virtual machine for the containers. Check the licence terms of Docker Desktop before you use it for work.",
   "hello_build": "Those two files live in `labs/containers/hello/` of this book's repository. Put them in a folder of their own, then build the image `hello:1` and start a container named `hello` from it. Later sections use that image and that container. docker build -t hello:1 . ; docker run -d --name hello -p 127.0.0.1:8080:8080 hello:1",
   "errata": {
-    "E295": "open. The locked gotcha in containers/containers still says that inside a container 127.0.0.1 is the container. Docker is not installed, so the sentence was not tested and was not changed.",
+    "E295": "open. It is about a host service bound to 127.0.0.1 and a container. Gotti's answer of 24 December 2026 changed only the import os sentence in the locked box. E295 was not closed.",
     "E001": "already fixed before this unit. servers/linux step 4 uses a drop-in before 50-cloud-init.conf. Facts still reports the old /etc/ssh/sshd_config wording against Phase 3.",
     "E171": "already fixed before this unit. The firewall step allows port 80.",
     "E172": "already fixed before this unit. The scheduler exercise says place(nodes, props, pods).",
@@ -32,11 +32,13 @@
       "id": "E414",
       "chapter": "servers",
       "place": "real",
-      "text": "python3 -m http.server 8000 without --bind listens on every interface. reliability/real already uses --bind 127.0.0.1 for the same reason (E004). Not changed: this unit did not re-run the servers transcript, and an unproven correction is out of scope.",
-      "state": "open"
+      "text": "python3 -m http.server 8000 without --bind listens on every interface. reliability/real already uses --bind 127.0.0.1 for the same reason (E004).",
+      "state": "fixed 24 December 2026. Gotti: add --bind 127.0.0.1 and use the real transcript."
     }
   ],
-  "locked": [],
+  "locked": [
+    "ff70dd6b5ada: Gotti said yes on 24 December 2026. The box now says to add import os at the top of the file, then change the two lines. Nothing else in the box changed."
+  ],
   "later": [
     [
       "cloud: installing the aws and gcloud commands. The aws card is marked brew:awscli, but no chapter writes the install command.",
@@ -124,12 +126,12 @@
     ]
   },
   "questions": [
-    "E295 stays open until Docker can be tested.",
-    "E414: should servers/real bind to 127.0.0.1, as reliability/real already does?",
+    "E295 stays open. It was not the subject of the 24 December 2026 answer.",
+    "E414 is fixed: servers/real binds to 127.0.0.1, and the transcript is from that run.",
     "Should the after fields of servers, containers and cloud be updated when the lead rebuilds, or left as the build's insertion keys?"
   ],
   "not_run": [
-    "Docker is not installed on this machine. The hello:1 build was not tested. docker history hello:1 and docker run hello:1 were not run.",
+    "Mac Docker setup was not tested on this machine. A Linux runner built hello:1. See the Actions run of 24 December 2026.",
     "E295 was not tested.",
     "test/blocks.py was not run: no dist/ server was started in this worktree, and no runnable example output was changed."
   ],

@@ -110,6 +110,7 @@ blocks = [
     code, and writing headers before the body. Save it as `~/lab/api_server.py` (in PyCharm: right-click the `lab` folder, New, Python
     File).'''),
     FILE('api_server.py', API_SERVER),
+    P('The project [devices: a command-line client for your API](#apis/apis-pr-devices-a-command-line-client) talks to this server.'),
     P('Start it in one Terminal tab and leave it running. Its log goes to that tab:'),
     SH('cd ~/lab && python3 api_server.py'),
     P('In a second tab, talk to it. This transcript is from a real run; your `Date` and Python version will differ:'),
@@ -679,12 +680,55 @@ blocks += [
     H2("See it for real: a server you can read", "real"),
     P("Run a tiny real server and look at it from every side the chapter describes."),
     P("In one tab:"),
-    SH("python3 -m http.server 8000"),
+    SH("python3 -m http.server 8000 --bind 127.0.0.1"),
     P("In a second tab, ask for the same thing three ways:"),
     SH("curl -v http://localhost:8000/"),
     SH("sudo lsof -nP -iTCP:8000 -sTCP:LISTEN"),
     SH("ps aux | grep \"[h]ttp.server\""),
-    P("The first is the conversation, the second names the process that owns the port, and the third shows the same process in the process list. Press [[Ctrl]]+[[C]] in the first tab to stop it, then run `curl` again to see the connection refused."),
+    P("The first is the conversation, the second names the process that owns the port, and the third shows the same process in the process list. This transcript is from a real run on 25 December 2026, on a direct connection. Your Date, PID and Python version will differ. The folder held a small `index.html`. `localhost` tried `::1` first and was refused, because this server listens only on `127.0.0.1`."),
+    TERM('''
+    $ curl -v http://localhost:8000/
+    * Host localhost:8000 was resolved.
+    * IPv6: ::1
+    * IPv4: 127.0.0.1
+    *   Trying [::1]:8000...
+    * connect to ::1 port 8000 from ::1 port 63693 failed: Connection refused
+    *   Trying 127.0.0.1:8000...
+    * Connected to localhost (127.0.0.1) port 8000
+    > GET / HTTP/1.1
+    > Host: localhost:8000
+    > User-Agent: curl/8.7.1
+    > Accept: */*
+    >
+    * Request completely sent off
+    * HTTP 1.0, assume close after body
+    < HTTP/1.0 200 OK
+    < Server: SimpleHTTP/0.6 Python/3.14.8
+    < Date: Fri, 25 Dec 2026 05:15:40 GMT
+    < Content-type: text/html
+    < Content-Length: 6
+    < Last-Modified: Fri, 25 Dec 2026 05:00:05 GMT
+    <
+    hello
+    $ sudo lsof -nP -iTCP:8000 -sTCP:LISTEN
+    COMMAND     PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+    python3.1 24719 lume    5u  IPv4 0x1354c090477085be      0t0  TCP 127.0.0.1:8000 (LISTEN)
+    $ ps aux | grep "[h]ttp.server"
+    lume             24719  23.2  0.4 435335312  38960   ??  SN    9:15PM   0:00.20 python3 -m http.server 8000 --bind 127.0.0.1
+    '''),
+    P("Press [[Ctrl]]+[[C]] in the first tab to stop it, then run `curl` again to see the connection refused."),
+    TERM('''
+    $ curl -v http://localhost:8000/
+    * Host localhost:8000 was resolved.
+    * IPv6: ::1
+    * IPv4: 127.0.0.1
+    *   Trying [::1]:8000...
+    * connect to ::1 port 8000 from ::1 port 63695 failed: Connection refused
+    *   Trying 127.0.0.1:8000...
+    * connect to 127.0.0.1 port 8000 from 127.0.0.1 port 63696 failed: Connection refused
+    * Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server
+    curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server
+    '''),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say what makes a process a server and choose the right bind address; write and test a JSON API with the standard library; keep a service running with a LaunchAgent on macOS or a systemd unit on Linux and read its logs; secure a fresh Linux server in its first fifteen minutes; and name the failing layer from the symptom a client sees and predict which nginx location answers a request."),
@@ -705,7 +749,7 @@ terms = [
 
 CHAPTER = chapter('servers', 'Server Basics',
                   'Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx',
-                  'node', 105,
+                  'node', 110,
                   ['Explain what makes a process a server and choose the right bind address for it',
                    'Write and test a JSON API with the standard library, and test application code without a network',
                    'Keep a server running with a LaunchAgent on macOS or a systemd unit on Linux, and read its logs',
