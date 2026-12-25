@@ -11,7 +11,7 @@ Follow the fifteen chapters of the parts Databases and Data Analysis and Machine
 | `#sql-analytics` | Solve the six questions from the operations desk | Any query that returns the same rows counts as correct |
 | `#db-engine` | Give `events` an index and explain the same query | SCAN becomes SEARCH |
 | `#db-tx` | Let two programs sell the last seat | Both read one free seat, both write zero, and both confirm |
-| `#datascience` | Compare two server versions on mixed file sizes | A saves 10 ms on either size, yet the observed means reverse |
+| `#datascience` | Compare two server versions on mixed file sizes | B saves 10 ms on either size, yet the observed means reverse |
 | `#stats` | Look at the data ten times and stop at the first good moment | The false alarms multiply |
 | `#datamining` | Move the new log to (4, 2) | The square lies twice as far from the origin, and the cosine stays at one |
 | `#ml` | Compare one vote with three at 30 °C | Two normal neighbours outvote one fault |

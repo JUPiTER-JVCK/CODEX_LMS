@@ -6,7 +6,7 @@ Use the helpers in [chapters/lib.py](../../chapters/lib.py) to write chapter blo
 
 ## Shape of a chapter
 
-Teaching chapters follow this order. A part the chapter does not have is not added to fill the shape, except **In short**. Project, Field Project and Reference chapters keep their own shape, with the same head and end. The empty Hardware chapter has only its title and the link onward.
+Teaching chapters follow this order. A part the chapter does not have is not added to fill the shape, except **In short**. Project and Field Project chapters keep their own shape, with the same head and end. Reference chapters keep their own shape: Cheat Sheets, Cisco IOS and Wireshark Cheat Sheet end at Practice, Posters ends at Key terms and what comes next, and Common Mac Errors and Fixes ends at Checkpoint. The Hardware chapter is a placeholder. It shows the title, the subtitle, the sentence “This chapter is being written.”, and a link onward to Inside the Operating System.
 
 1. Title, subtitle, study time and level.
 2. **After this chapter you can** (the goals), then **Before this chapter** with at most three earlier chapters, where that line is present.
