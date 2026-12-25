@@ -13,7 +13,7 @@ blocks = [
     '''),
     TABLE(['You need', 'Details'], [
         ['Time', 'two evenings'],
-        ['Chapters', '[Python Data Structures](#py-data), [Files and Regular Expressions](#py-files), [Data Structures](#structures); for the page [The DOM](#dom)'],
+        ['Chapters', '[Python Data Structures](#py-data), [Files and Regular Expressions](#py-files), [Data Structures](#structures), [Algorithms: Eight Ideas That Keep Coming Back](#algorithms); for the page [The DOM](#dom)'],
         ['Tools', 'Python; nothing to install'],
         ['You practise', 'an inverted index, ranking, measuring quality, a small web server'],
     ]),
@@ -134,4 +134,12 @@ CHAPTER = chapter('pr-search', 'B04: A Search Engine for Your Notes',
                            ('stemming', 'cutting off endings so that forms of a word match'),
                            ('mean reciprocal rank', 'the average of 1 divided by the place of the right answer'),
                            ('snippet', 'the passage shown with a hit')],
-                  part='proj', file='43p-1-04-search.gm', section=SECTION)
+                  part='proj', file='43p-1-04-search.gm', section=SECTION,
+                  needs=['py-data', 'py-files', 'structures'],
+                  summary=[
+                      'An inverted index lists, for every word, the texts in which it occurs. The search engine reads the notes once and then looks in that register.',
+                      'Stemming cuts off endings so that baking and baked match. The question goes through the same stemming as the text.',
+                      'BM25 ranks the hits: a rare word counts more, repeats count less and less, and a long text gets no bonus for its length.',
+                      'Twenty questions with their right notes measure the search. A change that repairs one question can break two others.',
+                      'A small web page asks after every letter. Late answers are thrown away, and notes are written as text.',
+                  ])

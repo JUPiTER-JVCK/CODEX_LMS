@@ -51,7 +51,7 @@ blocks = [
     H2('Caching: remember until the TTL runs out', 'cache'),
     P('Every answer carries a **TTL**, the number of seconds for which it may be kept. So we keep it. Two things are easily forgotten. The number of the question belongs to the asker, so it must be replaced. And the TTL has to **count down**. If we kept handing out the full time, an entry could live twice as long as its owner intended.'),
     SRC('dns', 'wire.py', 'def aged', '    return bytes(out)'),
-    P('A page opens, and ten devices or tabs ask for the same name in the same instant. Without precautions ten questions go upstream. So the first is noted in `running`, and the others wait for its answer. You know this trick from [Reliability](#reliability/bulkheads).'),
+    P('A page opens, and ten devices or tabs ask for the same name in the same instant. Without precautions ten questions go upstream. So the first is noted in `running`, and the others wait for its answer. The trick has a name: request coalescing, in [Reliability](#reliability/bulkheads).'),
     SRC('dns', 'dnsd.py', '        if key not in self.running:', '            fresh = await asyncio.shield', 'dnsd.py (part): ask once for everybody'),
     H2('DNS over HTTPS: ask somebody who knows', 'upstream'),
     P('For everything else we need a server that knows. If `--upstream` is an IP address, the question travels as it always has, open and readable for everybody on the way. If it is an address with `https://`, exactly the same bytes become the content of a web request. That is all there is to **DNS over HTTPS**.'),
@@ -96,4 +96,12 @@ CHAPTER = chapter('pr-dns', 'B03: A DNS Server That Says No',
                            ('upstream (DNS)', 'the server that is asked when one’s own does not know the answer'),
                            ('TTL (DNS)', 'the number of seconds for which an answer may be kept'),
                            ('truncated', 'the mark on an answer that did not fit, so that the asker repeats the question over TCP')],
-                  part='proj', file='43p-1-03-dns.gm', section=SECTION)
+                  part='proj', file='43p-1-03-dns.gm', section=SECTION,
+                  needs=['dns', 'py-net'],
+                  summary=[
+                      'A DNS message is a small block of bytes. Names are stored with a length in front of each part, and a pointer can stand in for a name that has already been written.',
+                      'A block list answers some names with 0.0.0.0. A name below a listed name is blocked too; a name that only ends with the same letters is not.',
+                      'Every answer carries a TTL. The server keeps it, counts the TTL down, and asks upstream only once when several askers want the same name.',
+                      'DNS over HTTPS puts the same bytes into a web request. An upstream URL with an IP address avoids looking the name up in the open.',
+                      'Tests replace the upstream and the clock, so they need no network.',
+                  ])

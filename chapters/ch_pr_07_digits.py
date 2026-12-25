@@ -6,7 +6,7 @@ blocks = [
     P('This is a relative of what you are going to build. It uses a slightly different network, from the chapter [Neural Networks from Scratch](#ml-neural).'),
     TABLE(['You need', 'Details'], [
         ['Time', 'two evenings, one minute of which is training'],
-        ['Chapters', '[Neural Networks from Scratch](#ml-neural), [The DOM](#dom)'],
+        ['Chapters', '[Neural Networks from Scratch](#ml-neural), [The DOM](#dom); helpful: [Linear Models from Scratch](#ml-linear)'],
         ['Tools', '`python3 -m pip install scikit-learn`, a browser, Node.js for the tests'],
         ['You practise', 'training, making data harder, moving a model between languages, preparing input'],
     ]),
@@ -102,4 +102,12 @@ CHAPTER = chapter('pr-digits', 'B07: Teach a Page to Read Digits',
                   blocks, [('MNIST', 'a classic collection of 70,000 handwritten digits'),
                            ('augmentation', 'changing training examples at random in ways that do not change the answer'),
                            ('training–serving skew', 'a difference between how data are prepared in training and in use')],
-                  part='proj', file='43p-1-07-digits.gm', section=SECTION)
+                  part='proj', file='43p-1-07-digits.gm', section=SECTION,
+                  needs=['ml-neural', 'dom'],
+                  summary=[
+                      'MNIST is 70,000 handwritten digits. A network trained on the original pictures fails when a person draws a little crooked or too far to the left.',
+                      'Augmentation disturbs every picture in each round in a different way, so the network learns which differences do not change the digit.',
+                      'Quantisation stores one byte per number, with a single scale to get the values back.',
+                      'The page must give the same answers as the training program, including the wrong ones. Otherwise a mistake in the transfer stays hidden.',
+                      'The input in use must go through exactly the same preparation as the input in training. The small picture labelled what the network sees shows whether it did.',
+                  ])

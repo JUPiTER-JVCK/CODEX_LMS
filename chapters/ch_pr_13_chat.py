@@ -129,4 +129,12 @@ CHAPTER = chapter('pr-chat', 'B13: Chat from Scratch',
                            ('control frame', 'a short frame for closing, ping or pong'),
                            ('backpressure', 'the slowness of a receiver reaching the sender'),
                            ('heartbeat', 'regular signs of life with which vanished connections are noticed')],
-                  level='advanced', part='proj', file='43p-1-13-chat.gm', section=SECTION)
+                  level='advanced', part='proj', file='43p-1-13-chat.gm', section=SECTION,
+                  needs=['webproto', 'py-net', 'dom'],
+                  summary=[
+                      'A WebSocket begins as an ordinary web request. The server proves that it understood the handshake, and from then on both may speak at any time.',
+                      'The server checks the header Origin, because browsers do not apply the same-origin rule to WebSockets.',
+                      'A message may come in pieces, a ping may stand in between, and the length is a claim that is compared before memory is reserved.',
+                      'Each person gets a mailbox and a task of their own, so one slow reader cannot hold up the others. A heartbeat notices a connection that has silently died.',
+                      'A test client that breaks the rules finds mistakes that a browser never shows. A test with somebody else’s client is still needed.',
+                  ])

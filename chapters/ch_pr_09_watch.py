@@ -37,7 +37,7 @@ blocks = [
     '''),
     P('Name, labels in curly brackets, number. That is the entire format, and that is why there are hundreds of ready-made sources, from the washing machine to the database.'),
     H2('Your own figures', 'exporter'),
-    P('The processor load is measured by everybody. The interesting question is what matters to **you**. Did the backup from [B01](#pr-backup) run? It writes the time of its last success into a file. We turn that into a figure.'),
+    P('The processor load is measured by everybody. The interesting question is what matters to **you**. Did the backup from [B01](#pr-backup) run? It writes the time of its last success into a file. We turn that into a figure. If that file is missing, because B01 has not been built, the exporter reports 0 and the alarm BackupTooOld fires.'),
     SRC('watch', 'exporter.py', 'def metric', '        return 0', 'exporter.py (part)'),
     CALLOUT('tip', 'Report the time, not the age', '“The last success was at 1797921188” is better than “the backup is 5 hours old”. If your program hangs, the age stays at five hours for ever and looks healthy. The time does not change either, but the rule compares it with the clock, and the age grows by itself.'),
     EX('prwatch-ex-metric', 'Write the format', 'py',
@@ -122,4 +122,12 @@ CHAPTER = chapter('pr-watch', 'B09: Watch Your Own Systems',
                            ('PromQL', 'the query language of Prometheus'),
                            ('gauge and counter', 'a figure that goes up and down, and one that only grows'),
                            ('dashboard', 'a page of pictures arranged so that it answers questions')],
-                  part='proj', file='43p-1-09-watch.gm', section=SECTION)
+                  part='proj', file='43p-1-09-watch.gm', section=SECTION,
+                  needs=['containers', 'reliability'],
+                  summary=[
+                      'Prometheus fetches figures from every source. If a source does not answer, that is noticed as well.',
+                      'An exporter of your own turns a fact that matters to you, such as the time of the last backup, into a figure.',
+                      'PromQL asks questions of whole series of figures. rate turns a counter that only grows into a speed.',
+                      'An alarm is for a person who has to do something now. for: 2m removes most false alarms, and do says what to do.',
+                      'Alarms are tested like a program: promtool plays a course of events through without waiting for a failure.',
+                  ])

@@ -15,7 +15,7 @@ blocks = [
     ]),
     TABLE(['You need', 'Details'], [
         ['Time', 'an evening for the number, a second one for the page'],
-        ['Chapters', '[SQL for Analysis](#sql-analytics), [Probability and Statistics](#stats)'],
+        ['Chapters', '[SQL for Analysis](#sql-analytics), [Data Science and Exploratory Analysis](#datascience), [Probability and Statistics](#stats)'],
         ['Tools', '`python3 -m pip install duckdb`; about 60 MB of data'],
         ['You practise', 'cleaning real data, trends with honest uncertainty, drawing with SVG'],
     ]),
@@ -89,7 +89,7 @@ blocks = [
     P('Even perfectly clean numbers can lie. In Adelaide the early readings come from a different kind of stand, which showed higher values on sunny days, and the station was moved away and decades later back again. In New York the city grew round the park. In Uppsala nobody was at fault: the readings between 1866 and 1960 are simply not in **this** collection, although they exist elsewhere.'),
     P('Weather services correct such breaks by comparing neighbouring stations. Those versions are called *homogenised*. For your question that means: write next to the result which data you used and what you know about the station. And look at a second one nearby. If both say the same, that is worth more than any formula.'),
     H2('One number, and how certain it is', 'trend'),
-    P('The slope of the line is quickly computed. The important part is the question behind it. If the weather had rolled its dice differently, how different could the slope have been? We take the deviations from the line, shuffle them anew two thousand times, compute the slope each time, and look at where the middle 95% lie. You know this from [Data Science](#datascience).'),
+    P('The slope of the line is quickly computed. The important part is the question behind it. If the weather had rolled its dice differently, how different could the slope have been? We take the deviations from the line, shuffle them anew two thousand times, compute the slope each time, and look at where the middle 95% lie. You know this from [Data Science](#datascience/resampling).'),
     P('With one refinement. A warm year is often followed by another. If we shuffled the years one by one, we would destroy that connection and pretend to be more certain than we are. So we shuffle **blocks** of five years.'),
     SRC('climate', 'climate.py', 'def trend(points', 'return s * 10'),
     TERM('''
@@ -102,7 +102,7 @@ blocks = [
     '''),
     P('Read the third line aloud. It contains the answer, its uncertainty and its limits. “It is getting warmer” would have been shorter, and nobody could check it.'),
     H2('One picture', 'stripes'),
-    P('The climate scientist Ed Hawkins had an idea in 2018 that has since been knitted, printed on ties and painted on trams: one stripe per year, blue for cold, red for warm, without axis or number. In SVG it is a single line of code per stripe. The colours run from blue through a pale tone to red. The pale one stands for normal, so the eye sees at once on which side a year lies.'),
+    P('The climate scientist Ed Hawkins had an idea in 2018 that has since been knitted, printed on ties and painted on trams: one stripe per year, blue for cold, red for warm, without axis or number. In SVG it is a single line of code per stripe. [XML and Friends](#xml/svg) shows SVG as a picture made of text. The colours run from blue through a pale tone to red. The pale one stands for normal, so the eye sees at once on which side a year lies.'),
     SRC('climate', 'climate.py', 'def colour(x)', "    return f'<svg"),
     P('Each stripe has a `<title>`. If you point at it, the year and the temperature appear, and a screen reader has something to read.'),
     H2('Build it', 'build'),
@@ -134,4 +134,12 @@ CHAPTER = chapter('pr-climate', 'B05: One Question, Real Data',
                            ('homogenised', 'corrected for changes of place or instrument'),
                            ('block bootstrap', 're-drawing whole stretches of data so that neighbouring values stay together'),
                            ('cherry-picking', 'showing only the part of the data that suits the claim')],
-                  part='proj', file='43p-1-05-climate.gm', section=SECTION)
+                  part='proj', file='43p-1-05-climate.gm', section=SECTION,
+                  needs=['sql-analytics', 'datascience', 'stats'],
+                  summary=[
+                      'Pin the question down before you see a single number: one station, the mean of a calendar year, the slope over the last 50 years, and the range of that slope.',
+                      'Cleaning takes most of the time. Values are in tenths of a degree, a quality flag throws a day out, and a year counts only with all twelve months.',
+                      'Even clean numbers can lie when a station moved or a stretch of years is missing. Write which data you used, and look at a second station nearby.',
+                      'The bootstrap shuffles the deviations from the line. Whole blocks of five years stay together, because a warm year is often followed by another.',
+                      'One stripe per year, blue for cold and red for warm, is a picture that needs no words.',
+                  ])

@@ -12,7 +12,7 @@ blocks = [
     '''),
     TABLE(['You need', 'Details'], [
         ['Time', 'three evenings'],
-        ['Chapters', '[Files](#py-files), [Inside a Database](#db-engine), [Transactions, Locks and Recovery](#db-tx)'],
+        ['Chapters', '[Files](#py-files), [Inside a Database](#db-engine), [Transactions, Locks and Recovery](#db-tx); helpful: [Streams and Sketches](#data-stream/membership)'],
         ['Tools', 'Python; nothing to install'],
         ['You practise', 'binary formats, promises to the disk, merging, tests that look for the worst case'],
     ]),
@@ -71,7 +71,7 @@ blocks = [
        ''',
        why='Everything after the first bad line is thrown away, even if it looks good. If the power went during a write, nobody knows what stands behind it. The returned length is needed to cut the file there, so that the next entry does not follow the rubbish.'),
     H2('fsync: when is it really on the disk?', 'sync'),
-    P('`write` returns, and the data are … somewhere. First in the memory of your program. After `flush` in that of the operating system. After `fsync` with the disk, which often has a memory of its own. Only at the end of this chain are they safe.'),
+    P('`write` returns, and the data are … somewhere. First in the memory of your program. After `flush` in that of the operating system. After `fsync` with the disk, which often has a memory of its own. Only at the end of this chain are they safe. [Transactions, Locks and Recovery](#db-tx/wal) is the home of the write-ahead log that this store is built on.'),
     SRC('kv', 'kv.py', 'def sync(file)', '    os.close(fd)'),
     CALLOUT('mac', 'On a Mac fsync is not enough', 'Apple says so openly in the manual page: `fsync` hands the data to the drive, and the drive may keep them for a while. If you want to be certain, you need the special call `F_FULLFSYNC`. SQLite has a setting for it (`PRAGMA fullfsync`), which is off by default.'),
     P('The price is high. On the machine on which this book is built the store manages 60,000 writes per second without waiting, and 4,300 with it. Every database has a switch for this. Now you know what it does, and what you give up if you turn it.'),
@@ -131,4 +131,12 @@ CHAPTER = chapter('pr-kv', 'B06: A Database That Survives the Plug',
                            ('sorted table', 'a file with sorted entries that is never changed after it was written'),
                            ('tombstone', 'an entry that says that a key was deleted'),
                            ('compaction (storage)', 'merging several tables into one and dropping what is out of date')],
-                  level='advanced', part='proj', file='43p-1-06-kv.gm', section=SECTION)
+                  level='advanced', part='proj', file='43p-1-06-kv.gm', section=SECTION,
+                  needs=['py-files', 'db-engine', 'db-tx'],
+                  summary=[
+                      'The store never changes a value in the middle of a file. It only appends. That arrangement is a log-structured merge tree.',
+                      'Each record begins with a checksum. If the checksum does not match, the record does not exist, and everything after the first bad line is thrown away.',
+                      'write returning is not enough. Only after fsync are the data on the disk, and on a Mac even that may need F_FULLFSYNC.',
+                      'A tombstone records that a key is gone. The mark may disappear only when no older table can still contain the value.',
+                      'The test replaces the three functions that touch the disk and lets the power fail at every contact.',
+                  ])

@@ -11,7 +11,7 @@ blocks = [
     '''),
     TABLE(['You need', 'Details'], [
         ['Time', 'an afternoon'],
-        ['Chapters', '[Files, Folders & Permissions](#files), [Shell Scripting in zsh](#scripting); helpful: [Symmetric Encryption](#crypto-symmetric)'],
+        ['Chapters', '[Files, Folders & Permissions](#files), [Shell Scripting in zsh](#scripting), [System, Processes & macOS Tools](#system); helpful: [Symmetric Encryption](#crypto-symmetric), [Python Data Structures](#py-data)'],
         ['Tools', '`brew install restic jq`, an external disk or a second computer'],
         ['You practise', 'reliable scripts, scheduling, encryption, testing the emergency'],
     ]),
@@ -28,7 +28,7 @@ blocks = [
     ]),
     P('From this comes the old rule **3-2-1**: three copies, on two different kinds of storage, one of them somewhere else. A modern addition is a zero at the end: zero errors in the last restore test.'),
     H2('Deduplication: how can a year of states fit on one disk?', 'dedup'),
-    P('`restic` cuts files into pieces, gives each piece its fingerprint as a name, and stores every piece only once. If you save the same 50 GB every day and change 20 MB, the copy grows by 20 MB. The clever part is **where** it cuts. If it cut after every million bytes, one letter inserted at the beginning would move all borders, and every piece would be new. So it cuts where the **content** says so.'),
+    P('`restic` cuts files into pieces, gives each piece its fingerprint as a name, and stores every piece only once. If you save the same 50 GB every day and change 20 MB, the copy grows by 20 MB. The clever part is **where** it cuts. If it cut after every million bytes, one letter inserted at the beginning would move all borders, and every piece would be new. So it cuts where the **content** says so. The program below is Python. The backup itself works without it.'),
     RUN('''
     import hashlib, random
     random.seed(3)
@@ -121,7 +121,7 @@ blocks = [
             H3('Decide'), P('Write down which folders would really hurt to lose. Look at their size with `du -sh`. Choose two destinations, one of them somewhere else.'),
             H3('Save by hand'), P('Install restic, create both repositories, save once. Put the password on paper, into an envelope, with a second person who is trustworthy.'),
             H3('Write the script'), P('Build `run` and test it with a throw-away folder. Unplug the disk while it is running and look at the message.'),
-            H3('Add the test'), P('Write `test`. Then spoil an original on purpose as in the last section, and do not give up until the script notices.'),
+            H3('Add the test'), P('Write `test`. Then spoil an original on purpose as in the section The test, and do not give up until the script notices.'),
             H3('Schedule it'), P('Install the job. Look at the log the next day.'),
             H3('The fire drill'), P('The most important step. Take another computer, or a fresh user account, and the sheet of paper. Restore one folder without using anything from your own computer. Note how long it took and what was missing. Put a date for the next drill into your calendar, half a year from now.')),
     H2('Practice', 'practice'),
@@ -147,4 +147,12 @@ CHAPTER = chapter('pr-backup', 'B01: A Backup You Have Tested',
                            ('retention', 'the rule for which old states are kept'),
                            ('canary (backup check)', 'a small known file or value whose fate shows whether everything is in order'),
                            ('append-only', 'storage that accepts new data and does not allow old data to be changed or deleted')],
-                  level='basics', part='proj', file='43p-1-01-backup.gm', section=SECTION)
+                  level='basics', part='proj', file='43p-1-01-backup.gm', section=SECTION,
+                  needs=['files', 'scripting', 'system'],
+                  summary=[
+                      'A good backup is planned from the accident backwards. The rule 3-2-1 asks for three copies, on two kinds of storage, one of them somewhere else, and for zero errors in the last restore test.',
+                      'restic stores equal pieces of data only once, so a year of states can fit on one disk.',
+                      'A script that never runs reports no errors. The time of the last success is the question that counts.',
+                      'After every run the script restores a canary and a sample of files and compares them with the originals.',
+                      'launchd runs the job every day. A second repository belongs in another place.',
+                  ])

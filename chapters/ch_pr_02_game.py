@@ -6,7 +6,7 @@ blocks = [
     P('The editors above contain the real files. Change something and press **Run**. Set `THRUST` to 900, or let a large rock break into five. If you spoil it, press **Reset**.'),
     TABLE(['You need', 'Details'], [
         ['Time', 'about two evenings'],
-        ['Chapters', '[JavaScript Fundamentals](#js-basics), [JavaScript Data](#js-data), [The DOM](#dom); helpful: [Objects and Classes](#code-objects)'],
+        ['Chapters', '[JavaScript Fundamentals](#js-basics), [JavaScript Data](#js-data), [JavaScript in Depth](#js-deeper), [The DOM](#dom); helpful: [Objects and Classes](#code-objects)'],
         ['Tools', 'a browser, an editor, Node.js for the tests'],
         ['You practise', 'vectors, the game loop, separating rules from drawing, testing'],
     ]),
@@ -59,12 +59,12 @@ blocks = [
     H2('For everybody', 'everybody'),
     TABLE(['Consideration', 'How the game deals with it'], [
         ['No keyboard', 'Four buttons appear on devices with a touch screen (`@media (pointer: coarse)`).'],
-        ['Motion makes some people ill', 'If the system says `prefers-reduced-motion`, there is no shaking, there are few sparks, and the stars stand still.'],
+        ['Motion makes some people ill', 'If the system says `prefers-reduced-motion`, there is no shaking, there are few sparks, and the stars stand still. [CSS](#css/motion) shows the media query.'],
         ['Keys belong to the page', 'Arrow keys and space scroll. So they are taken over only while the game is running.'],
         ['Somebody looks away', 'Losing the focus pauses the game.'],
     ]),
     H2('Test it', 'tests'),
-    P('The most interesting test plays by itself: ten thousand steps with random keys, and after each one a check that nothing is outside. The random numbers come from a small formula with a fixed start. So a failing test fails again in exactly the same way.'),
+    P('The most interesting test plays by itself: ten thousand steps with random keys, and after each one a check that nothing is outside. The random numbers come from a small formula with a fixed start. So a failing test fails again in exactly the same way. `node --test` is the test runner of Node, explained in [Building Servers with Node](#node-servers/testing).'),
     SRC('game', 'world.test.js', 'test("ten thousand steps', None, 'world.test.js (part)'),
     TERM('''
     $ node --test
@@ -78,7 +78,7 @@ blocks = [
     '''),
     H2('Build it', 'build'),
     PROJECT('prgame-project', 'Drift, step by step', 'intermediate', 180, ['JavaScript', 'canvas', 'vectors', 'testing'],
-            H3('An empty sky'), P('Create `index.html` with a canvas and start a local server with `python3 -m http.server`. Modules do not load from a double-clicked file. Paint the background and ninety stars.'),
+            H3('An empty sky'), P('Create `index.html` with a canvas and start a local server with `python3 -m http.server`. Modules do not load from a double-clicked file, as [JavaScript in Depth](#js-deeper/modules) explains. Paint the background and ninety stars.'),
             H3('A ship that drifts'), P('Write `wrap`, `move` and the steering in `world.js`. Draw a triangle. Fly for a while. If it feels too heavy or too quick, change `THRUST` and `DRAG`. This feeling is worth more than any effect.'),
             H3('Rocks'), P('Write `newRock` with a random outline. Let three of them drift. Draw them twice at the edge.'),
             H3('Shots and hits'), P('Write `touching`. Let rocks break in two. Then write the first test for it.'),
@@ -105,4 +105,12 @@ CHAPTER = chapter('pr-game', 'B02: A Game in the Browser',
                   blocks, [('game loop', 'the repeated cycle of reading input, moving everything on, and drawing'),
                            ('fixed time step', 'advancing the rules in equal portions of time, independent of the screen'),
                            ('collision radius', 'the circle used instead of the exact outline when testing for contact')],
-                  part='proj', file='43p-1-02-game.gm', section=SECTION)
+                  part='proj', file='43p-1-02-game.gm', section=SECTION,
+                  needs=['js-basics', 'js-deeper', 'dom'],
+                  summary=[
+                      'The rules of the game live in world.js and know nothing of screens and keys. game.js draws, listens and makes noise. Because the rules stand alone, they can be tested without a browser.',
+                      'Every thing has a place and a speed. After a short time it is a little further on. The world has no edges: what leaves on the right comes in on the left.',
+                      'The rules advance in portions of exactly one sixtieth of a second, so the game behaves the same on every screen.',
+                      'Sound is an oscillator that slides from one pitch to another. Browsers allow it only after a click or a key.',
+                      'The tests play by themselves with random keys from a fixed start, so a failure can be repeated.',
+                  ])
