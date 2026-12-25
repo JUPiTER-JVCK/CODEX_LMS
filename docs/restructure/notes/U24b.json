@@ -1,0 +1,229 @@
+{
+ "unit": "U24b",
+ "chapters": [
+  "itp-cert",
+  "itp-pcap",
+  "itp-binary",
+  "itp-decode",
+  "itp-inventory",
+  "itp-tunnels",
+  "itp-api",
+  "itp-extract",
+  "itp-triage",
+  "itp-site",
+  "itp-phone",
+  "itp-slow"
+ ],
+ "base": "a943c128cd3899ca6efe0d5cf4902d090a769c3a",
+ "times": {
+  "itp-cert": {"formula": 43.15, "rounded": 45, "stated": 90},
+  "itp-pcap": {"formula": 41.94, "rounded": 40, "stated": 75},
+  "itp-binary": {"formula": 36.37, "rounded": 35, "stated": 90},
+  "itp-decode": {"formula": 43.90, "rounded": 45, "stated": 90},
+  "itp-inventory": {"formula": 42.94, "rounded": 45, "stated": 90},
+  "itp-tunnels": {"formula": 46.09, "rounded": 45, "stated": 90},
+  "itp-api": {"formula": 44.42, "rounded": 45, "stated": 120},
+  "itp-extract": {"formula": 43.17, "rounded": 45, "stated": 90},
+  "itp-triage": {"formula": 50.20, "rounded": 50, "stated": 120},
+  "itp-site": {"formula": 47.39, "rounded": 45, "stated": 120},
+  "itp-phone": {"formula": 54.86, "rounded": 55, "stated": 120},
+  "itp-slow": {"formula": 33.61, "rounded": 35, "stated": 90}
+ },
+ "errata": {
+  "E019": "already fixed before this unit. The certificate commands still use Homebrew OpenSSL.",
+  "E020": "already fixed. The API steps still say to create a scoped grant and pass it with --token-stdin or ITERMINAL_TOKEN.",
+  "E112": "already fixed. itp-tunnels still states 90 minutes.",
+  "E285": "already fixed in itp-intro, which this unit does not edit.",
+  "E291": "already fixed. Step 5 still says to use Check Certificate.",
+  "E292": "already fixed. The symbols paragraph still names two Rust schemes.",
+  "E293": "already fixed. The SPF line still names the MAIL FROM domain example-payroll.test.",
+  "E294": "already fixed. The decode close points to hack-dns/mail. The extract close points to HTTP and then P10.",
+  "E295": "open Phase 6 check. The sentence \"a service bound to 127.0.0.1 on the host is invisible to containers\" was not changed. Docker is not installed, so the Docker Desktop case was not tested.",
+  "E296": "already fixed. The API project still says this project needs the app.",
+  "E297": "already fixed. Step 4 still says to check the log for the pages the shop links to, and to use the lab for robots.txt.",
+  "E298": "already fixed. robots.txt still names http://127.0.0.1:8000/.",
+  "E299": "already fixed. The opening still says one night, from 01:58 to 02:11.",
+  "E300": "already fixed. The log paragraph still says the password login came after the failures counted from the log.",
+  "E301": "already fixed. The log paragraph still says 10 different user names on Failed password lines.",
+  "E302": "already fixed. The site exercise still uses the project times 02:09:48 and 02:14:10.",
+  "E303": "already fixed with Gotti's yes. The locked box still says have a script compare the fingerprints every night. This unit did not change the box.",
+  "E304": "already fixed. The phone chapter still says messages.db-wal was still there after sqlite3 opened the copy.",
+  "E305": "already fixed. The header exercise why still says Four values.",
+  "E306": "already fixed. The Waiting row still says the round trip to the server, then the work of the server."
+ },
+ "errata_new": [],
+ "locked": [],
+ "later": [
+  [
+   "Audit U24b asked to trim itp-pcap/files, itp-inventory/bind and itp-tunnels/kinds. Phase 3 had already trimmed the pcap file section. Sceptic S5 kept the bind table and asked only for a link, which this unit added. Sceptic F8 and the ledger keep the tunnels table; C26 added the link to ssh/tunnels. Nothing moved between chapters.",
+   "Audit U24b, consolidation map; user rule for Phase 4"
+  ],
+  [
+   "No chapter in this unit had a Common mistakes section, and none was invented. See it for real was already present in every chapter and was not invented.",
+   "STYLE.md"
+  ],
+  [
+   "No command-card run of three or more stands in these chapters.",
+   "Task 4.2"
+  ],
+  [
+   "Project boxes, the line Comes after, and a heading of its own for each project stay lead or later work. Practice now collects the project, so a reader who skips an optional section still meets it under Practice.",
+   "Audit U24b, Later and Project boxes"
+  ],
+  [
+   "itp-intro still labels P13 as core. The chapter and its project are now intermediate. itp-intro is not in this unit.",
+   "Blueprint: itp-slow becomes intermediate; shared file"
+  ],
+  [
+   "data/placements.json still says the itp-api box: Five locks stand in between. The locks table has nine rows. The caption change is lead work.",
+   "Audit U24b, itp-api"
+  ],
+  [
+   "P06 still has no box that says to start the published compose ports only at home and stop them at once. Step 3 already says to start the compose project only on a network you control. A locked box would need Gotti.",
+   "Audit U24b, Later"
+  ],
+  [
+   "The healthy certificate in itp-cert is valid until 1 December 2027. The files need new dates before that.",
+   "Audit U24b, Later"
+  ],
+  [
+   "itp-tunnels still does not say how to get docker/itp-lab without knowing the repository.",
+   "Audit U24b, Later"
+  ],
+  [
+   "hack-dns/mail pointing back to itp-decode/headers is outside this unit.",
+   "Audit U24b, consolidation map"
+  ]
+ ],
+ "placements": [
+  "data/placements.json, itp-api: the caption still says Five locks stand in between, and you decide which of them open. The audit asked for a caption without a number. This unit did not edit placements."
+ ],
+ "redirects": [],
+ "terms": [
+  "No glossary term was moved or dropped in this unit."
+ ],
+ "follow": [
+  "after fields: itp-cert itp-magic, then each chapter the one before it, itp-slow itp-phone. The build succeeded; no cycle. itp-cert already followed itp-magic at the unit start.",
+  "itp-slow level is intermediate, including the project label. itp-phone and itp-site omit level, and the default is intermediate, which the audit agrees.",
+  "Field projects keep the time the project states. Formula values are in times. Projects are exempt from rule 6.",
+  "Practice headings added. Item IDs stay. Level-3 headings inside each project stay in the same order.",
+  "itp-site: the sentence that states the affected count now stands after itp-site-ex2 and before the project, as it did at the unit start.",
+  "Locked danger, warn and gotcha boxes match the unit start word for word.",
+  "README and contents tables are generated by the lead.",
+  "The second reader of Task 4.4 has not run."
+ ],
+ "facts": {
+  "itp-cert": [
+   "opening: new link #itp-magic and P01, the transition from the previous chapter",
+   "checks: new link #crypto-pki/validation",
+   "serve and real: Homebrew OpenSSL is E019, already fixed before this unit",
+   "serve: the project, exercise itp-cert-ex2 and the checkpoint moved to practice. 629 to 307 words, because those items moved. The six cases, the Homebrew commands and the Check Certificate paragraph stay",
+   "practice is new. Step 5 Check Certificate is E291, already fixed",
+   "next: the theory links stay. The wording is now to look them up again"
+  ],
+  "itp-pcap": [
+   "opening: new link #itp-cert and P02",
+   "files: the title names the pcap format. The Phase 3 trim stays",
+   "read: the title names DNS, handshake and HTTP. Twelve stays, because the facts script tracks that word",
+   "csum: project, both exercises and the checkpoint moved to practice",
+   "practice is new"
+  ],
+  "itp-binary": [
+   "opening: new link #itp-pcap and P03",
+   "formats: Three became three in the retitled heading. New link #formats/executables. The registry clause is the audit gloss",
+   "load and symbols: titles name the topic. IDs stay",
+   "symbols: two Rust names are E292, already fixed",
+   "symbols: project, both exercises and the checkpoint moved to practice",
+   "practice is new"
+  ],
+  "itp-decode": [
+   "opening: new link #itp-binary and P04",
+   "headers: new link #hack-dns/mail. smtp.mailfrom and example-payroll.test are E293, already fixed",
+   "layers: new link #crypto-classical/xor. Base64 and 256 were already the work of the section; the sentence now says scoring all 256 keys",
+   "jwt: new links #apis/auth and #sec-access/oauth",
+   "jwt: project, exercise and checkpoint moved to practice",
+   "next: #hack-spoof was already replaced by #hack-dns/mail, E294",
+   "practice is new"
+  ],
+  "itp-inventory": [
+   "opening: new link #itp-decode and P05",
+   "bind: new links #ports/sockets and #ports/where-a-server-listens. The table stays, S5. lsof and [::]:8000 name the spellings the table already showed",
+   "bind: the 127.0.0.1 sentence is E295, not tested",
+   "proxmox: project, both exercises and the checkpoint moved to practice. 461 to 177 words, because those items moved. The Proxmox paragraph stays, with the audit glosses",
+   "practice is new. Start the compose project only on a network you control was already in the unit start"
+  ],
+  "itp-tunnels": [
+   "opening: new link #itp-inventory and P06",
+   "kinds: the table stays. The link to ssh/tunnels was already there",
+   "jump: new link #ssh/config, and one sentence that agent forwarding would lend the bastion the agent",
+   "background: project, both exercises and the checkpoint moved to practice",
+   "practice is new",
+   "the first goal now says who can reach the listener, as the audit asked after C26"
+  ],
+  "itp-api": [
+   "opening: new link #itp-tunnels. P07 and the only sentence that the socket exists only in the app were already in the chapter, E296",
+   "locks: Space is explained as a workspace",
+   "framing: new link #py-net/framing. Exercise itp-api-ex1 moved to practice",
+   "events: OSC 633 is explained in the prose. The gotcha keeps its words",
+   "exec: project, exercise and checkpoint moved to practice. 764 to 176 words, because those items moved. The host.exec limits and the refusal stay",
+   "real: the grep for api.token was already gone, E020",
+   "practice is new. Grant steps are E020, already fixed"
+  ],
+  "itp-extract": [
+   "opening: new link #itp-api and P08",
+   "ask: robots.txt now names 127.0.0.1, E298, already fixed",
+   "crawl: project, both exercises and the checkpoint moved to practice. 465 to 153 words, because those items moved. The bounds paragraph and the gotcha stay",
+   "crawl: missing never is E297, already fixed. The lab check now stands in practice",
+   "practice is new. UPC is explained. Step 4 is E297",
+   "next: #apis was already replaced by #http, E294"
+  ],
+  "itp-triage": [
+   "opening: new link #itp-extract and P09. 01:58 and 02:11 are E299, already fixed",
+   "order: new link #defend/ir",
+   "log: 11 became 10, E301, already fixed",
+   "path: new link #hack-priv/path",
+   "assistant: prompt injection is named, with a link to #ai-security/kinds",
+   "assistant: project, both exercises and the checkpoint moved to practice",
+   "practice is new",
+   "next: the sentence with the next project now stands last"
+  ],
+  "itp-site": [
+   "preserve: new link #itp-intro/loop. The new before is the retitled heading",
+   "compare: new link #formats/polyglots",
+   "zone: exercise itp-site-ex1 moved to practice. 518 to 276 words, because the exercise moved. The three logs and the contradiction stay",
+   "zone: the old exercise times are E302, already fixed. Practice has 02:09:48 and 02:14:10",
+   "affected: exercise, the count sentence, the project and the checkpoint moved to practice. The count sentence still follows the exercise",
+   "next: new after, the transition to the phone",
+   "practice is new"
+  ],
+  "itp-phone": [
+   "opening: new link #itp-site and P11",
+   "careful: the wal transcript is E304, already fixed. New link #db-tx/wal",
+   "epoch: new link #scripting and 1970, the Unix time the next paragraph already used",
+   "epoch: exercise itp-phone-ex1 moved to practice",
+   "deleted: project, exercise itp-phone-ex2 and the checkpoint moved to practice. 667 to 460 words, because those items moved. The page explanation, the lab table and the locked warn box stay",
+   "practice is new. Four values is E305, already fixed",
+   "next: the transition to the slow page"
+  ],
+  "itp-slow": [
+   "opening: new link #itp-phone and P12",
+   "phases: five stays in the retitled heading. New link #http/timing. The Waiting row is E306, already fixed. Exercise itp-slow-ex1 moved to practice",
+   "ward: four is the retitled heading",
+   "hidden: Two stays in the retitled heading, because the facts script tracks that word",
+   "treatment: project and checkpoint moved to practice. 360 to 163 words, because those items moved. The treatment table and the nine-tenths paragraph stay",
+   "practice is new",
+   "next already led to pr-map at the unit start"
+  ]
+ },
+ "questions": [
+  "Should data/placements.json drop the number from the itp-api caption Five locks stand in between?",
+  "Should itp-intro label P13 intermediate, to match the chapter?",
+  "Should P06 get a locked box that the compose project is only for a network you control?"
+ ],
+ "not_run": [
+  "The second reader of Task 4.4 has not run.",
+  "E295 was not tested. Docker is not installed.",
+  "test/blocks.py ran for all twelve chapters. No example output changed, so --update was not run.",
+  "The browser reader was not opened beyond the blocks tests."
+ ]
+}
