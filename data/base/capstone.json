@@ -14,11 +14,23 @@
   "Make a tool behave in pipelines with exit codes, quiet mode, stdin and JSON or CSV output",
   "Review your own code against a rubric"
  ],
+ "needs": [
+  "py-net",
+  "py-modules",
+  "py-files"
+ ],
+ "summary": [
+  "`netkit` is one command with five subcommands. Each module returns data, and only `cli.py` prints, reads `sys.argv` and exits.",
+  "The command contract fixes stdout, stderr, the three formats, quiet mode and the exit statuses 0, 1 and 2, so the tool can sit in a pipeline.",
+  "The `src/` layout and an editable install make the tests import the installed package. Rows of dicts are the common currency of table, CSV and JSON.",
+  "Tests cover pure functions with saved text, one real loopback socket, and the CLI through `cli.main` and `capsys`.",
+  "A release check installs the package into a fresh virtual environment. A review against the rubric is how you read your own code a day later."
+ ],
  "file": "44-capstone.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "You will build `netkit`, one command with five subcommands: `subnet` (from [Addressing](#addressing)), `ping` (from [Reachability](#net-reach)), `dns` (from [DNS](#dns)), `scan` (from [Python for networking](#py-net) and [Ports](#ports)) and `logs` (from [Python files](#py-files) and the loganalyzer). Each one started as a shell pipeline or a script. Here they become a single package with a shared output layer, tests and an installable entry point, so that `netkit scan 127.0.0.1 -p 8000-9000 -f json | jq` just works.",
+   "text": "[Ship It](#pr-ship) published pages that other people can open. Here the same care goes into a command that other people can install. You will build `netkit`, one command with five subcommands: `subnet` (from [Addressing](#addressing)), `ping` (from [Reachability](#net-reach)), `dns` (from [DNS](#dns)), `scan` (from [Python for networking](#py-net); [Ports and Sockets](#ports) is where a port was first open or closed, and [Nmap](#nmap) is where scanning is taught) and `logs` (from [Python files](#py-files) and the loganalyzer). Each one started as a shell pipeline or a script. Here they become a single package with a shared output layer, tests and an installable entry point, so that `netkit scan 127.0.0.1 -p 8000-9000 -f json | jq` just works.",
    "line": 14
   },
   {
@@ -61,7 +73,7 @@
    "t": "table",
    "head": [
     "Rule",
-    "Behavior"
+    "Behaviour"
    ],
    "rows": [
     [
@@ -129,7 +141,7 @@
   },
   {
    "t": "p",
-   "text": "The `src/` layout puts the package one level down. Tests then import the **installed** package, not whatever happens to be in the current directory, which catches missing files and wrong imports before users do.",
+   "text": "The `src/` layout puts the package one level down. Tests then import the **installed** package, not whatever happens to be in the current folder, which catches missing files and wrong imports before users do.",
    "line": 75
   },
   {
@@ -215,7 +227,7 @@
   },
   {
    "t": "p",
-   "text": "Every command returns `list[dict]` with identical keys per row. A table needs column headers and aligned cells, CSV needs a header row and one value per column, and JSON needs serializable values. All three are views of the same rows, so `output.render` is 25 lines instead of five formatters. The cost is that nested data must be flattened first, which is why `logs` emits `section,key,value` rows instead of a nested dict. That shape is also friendlier to `awk`, as the pipe examples show.",
+   "text": "Every command returns `list[dict]` with identical keys per row. A table needs column headers and aligned cells, CSV needs a header row and one value per column, and JSON needs serialisable values. All three are views of the same rows, so `output.render` is 25 lines instead of five formatters. The cost is that nested data must be flattened first, which is why `logs` emits `section,key,value` rows instead of a nested dict. That shape is also friendlier to `awk`, as the pipe examples show.",
    "line": 103
   },
   {
@@ -695,7 +707,7 @@
     },
     {
      "t": "p",
-     "text": "`scan.py` is the scanner from [Python for networking](#py-net), reorganized so that it returns `ScanResult` objects and enforces the address rule in one place (`scan` raises `PermissionError` for public addresses unless `allow_public=True`).",
+     "text": "`scan.py` is the scanner from [Python for networking](#py-net), reorganised so that it returns `ScanResult` objects and enforces the address rule in one place (`scan` raises `PermissionError` for public addresses unless `allow_public=True`).",
      "line": 542
     },
     {
@@ -995,7 +1007,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "In `subnet.py` change `net.num_addresses - 2` to `net.num_addresses - 1`. Run `pytest -q` and read the output: pytest shows the assertion, both values, and the line. Fix the code, not the test. This is the whole point of the suite: the next time you touch `describe`, you will know within a second whether you broke it.",
+       "text": "This is the same task as the exercise `capstone-ex-break-a-test-on-purpose` in Practice. In `subnet.py` change `net.num_addresses - 2` to `net.num_addresses - 1`. Run `pytest -q` and read the output: pytest shows the assertion, both values, and the line. Fix the code, not the test. This is the whole point of the suite: the next time you touch `describe`, you will know within a second whether you broke it.",
        "line": 1
       }
      ],
@@ -1024,7 +1036,7 @@
     },
     {
      "t": "p",
-     "text": "Finally run the release check: a **fresh** virtual environment proves the package installs without anything left over from development.",
+     "text": "Finally run the release check: a **fresh** virtual environment proves the package installs without anything left over from development. The exercise `capstone-ex-fresh-install-proof` in Practice asks for the same proof, with `pip show` to see where the files were copied.",
      "line": 1215
     },
     {
@@ -1138,7 +1150,7 @@
    ],
    "rows": [
     [
-     "Behavior",
+     "Behaviour",
      "some commands crash on bad input",
      "handles bad input, exit codes inconsistent",
      "every failure path has a message and the right exit code"
@@ -1424,7 +1436,7 @@
    "why": [
     {
      "t": "p",
-     "text": "Testing the CLI without a network works by replacing the one function that touches the network. The same trick tests a DNS failure, a timeout or a flapping host, which you could never reproduce on demand with real pings.",
+     "text": "Testing the CLI without a network works by replacing the one function that touches the network. The same trick tests a DNS failure, a time-out or a flapping host, which you could never reproduce on demand with real pings.",
      "line": 1
     }
    ],
@@ -1590,7 +1602,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Capstone: a LAN dashboard](#web-capstone) is the web counterpart, a full-stack app built from the web chapters, and [Where to go from here](#next) maps what to learn after this book.",
+   "text": "Next: [Capstone: a LAN dashboard](#web-capstone) is the web counterpart, a full-stack app built from the web chapters. If you came from the project box in [Python for networking](#py-net), come back to the dashboard when you have read [Web APIs](#apis).",
    "line": 1439
   }
  ],
