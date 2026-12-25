@@ -1862,7 +1862,7 @@
   },
   {
    "t": "p",
-   "text": "Some things from this chapter need your own Terminal. The simulation does not know here-documents (`<<`), `>|`, `find -print0` or `$pipestatus`, and `setopt` has no effect in it, so `pipefail` and `NO_CLOBBER` do nothing. It also does not follow the order of redirections: there, `> file 2>&1` leaves the errors on the screen, `2>&1 > file` puts them in the file, and `sort data.txt > data.txt` does not empty the file. Try these three in Terminal, in a scratch folder."
+   "text": "Some things from this chapter need your own Terminal. The simulation does not know here-documents (`<<`), `>|`, `find -print0` or `$pipestatus`, and `setopt` has no effect in it, so `pipefail` and `NO_CLOBBER` do nothing. It does follow the order of redirections: `> file 2>&1` puts the errors in the file, `2>&1 > file` leaves them on the screen, and `sort data.txt > data.txt` empties the file before `sort` reads it. It does not know MULTIOS: `echo hi > a.txt > b.txt` writes `hi` only to `b.txt`, and leaves `a.txt` empty. Try `setopt NO_CLOBBER` in Terminal, in a scratch folder."
   },
   {
    "t": "widget",
