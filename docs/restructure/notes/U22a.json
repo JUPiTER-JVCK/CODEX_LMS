@@ -80,7 +80,7 @@
   "lowpower": [
    "opening: new link #ble",
    "stack: new IPv6, 6LoWPAN and 127-byte, the first-use sentence",
-   "zigbee: new 5 and after, the capture has no transport-key packet. vs phase3 also missing 20 seconds and new 22 seconds: E239, already fixed before this unit",
+   "zigbee: new 5 and after, the capture has no transport-key packet. New 2, 3, 0x1a2b and 64-bit: packet 2 names the PAN and packet 3 carries the joiner address. vs phase3 also missing 20 seconds and new 22 seconds: E239, already fixed before this unit",
    "thread: new link #tls. vs phase3 also 4, 61616, 61631: E243, already fixed",
    "wpan-mac vs phase3: new not is E242, already fixed, locked words unchanged in this unit",
    "practice is new; the layers checkpoint and the other practice items moved there"
