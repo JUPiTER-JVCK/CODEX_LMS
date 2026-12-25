@@ -29,7 +29,7 @@ blocks = [
     P('''Compare the two dumps: the same values with their bytes reversed, except the 2-byte version numbers and the 4-byte fields, which reverse in their own widths. Reading a capture by hand starts with that first word.'''),
     P("#HEX opens both kinds and lets you look at everything, but it refuses to save a changed capture. Work on a copy all the same, and keep the original with its hash."),
 
-    H2('DNS, handshake, HTTP: twelve frames, one conversation', 'read'),
+    H2('DNS, handshake, HTTP: Twelve frames, one conversation', 'read'),
     WIDGET('itppcap', project=PJ),
     P('''Follow it as a story, using the Time column (seconds since the first frame):'''),
     OL('**DNS.** Your Mac (`10.78.0.23`) asks the resolver (`10.78.0.1`) for `shop.example` over UDP port 53, and gets `192.0.2.80` back 12.4 ms later. The name in a DNS packet is a list of length-prefixed labels (`04 shop 07 example 00`), and the answer refers back to it with a two-byte **pointer** (`C0 0C`: offset 12 in the DNS message).',

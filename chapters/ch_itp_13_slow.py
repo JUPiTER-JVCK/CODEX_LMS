@@ -38,7 +38,7 @@ blocks = [
         ['Measure with several at the same time', '—', '`measure.py URL -n 10 -p 10`, `hey`, `k6`'],
     ]),
 
-    H2('Request phases: name, connect, TLS, waiting, loading', 'phases'),
+    H2('The five request phases: name, connect, TLS, waiting, loading', 'phases'),
     TABLE(['Phase', 'What happens', 'If it is long, look at'], [
         ['Name', 'the DNS question', 'the DNS server; the second time it should be gone'],
         ['Connect', 'one round trip', 'the distance, the Wi-Fi'],
@@ -62,7 +62,7 @@ blocks = [
     P('''Three patients, each a little over a second. Whoever looks only at the total sees three equal cases. Look at the columns: the first waits, the second loads, the third is sent from door to door. These are three different illnesses.'''),
     WIDGET('itpslow', project=PJ),
 
-    H2('Tail latency and load: two that hide', 'hidden'),
+    H2('Tail latency and load: Two that hide', 'hidden'),
     P(f'''The last two patients are healthy, as long as you measure **once**. `/search` answers in {SEARCH[len(SEARCH) // 2]:.0f} ms. Whoever measures five times is satisfied. Of {len(SEARCH)} measurements, however, {sum(t > 1000 for t in SEARCH)} took {SEARCH[-1] / 1000:.1f} seconds. The average is {AVERAGE:.0f} ms, a value that **nobody** ever experienced. That is why you state the middle and the slow end, never the average alone. See [Reliability](#reliability/tail).'''),
     TERM(f'''
     $ python3 measure.py http://127.0.0.1:8076/search -n {len(SEARCH)}
