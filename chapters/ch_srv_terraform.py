@@ -9,7 +9,7 @@ blocks = [
         ['State', 'Bindings from resource addresses to real objects and recent attributes', 'The backend, with restricted access'],
         ['Plan', 'Proposed changes for this configuration and observation', 'The tool, reviewed before apply'],
     ]),
-    H2('Describe the objects', 'hcl'),
+    H2('HCL: describe the objects', 'hcl'),
     P('''The terraform block selects a compatible tool version, provider requirements and backend. Provider blocks configure access to a service. A resource manages an object, while a data block reads existing information. Variables accept input, locals name expressions and outputs return selected values to consumers.'''),
     FILE('main.tf', '''
     terraform {
@@ -97,7 +97,7 @@ blocks = [
         ['+/-', 'Create then destroy replacement', 'Can both objects exist at once?'],
     ]),
     WIDGET('tfplan'),
-    H2('Read a disagreement between three records', 'drift-decisions'),
+    H2('Drift: read a disagreement between three records', 'drift-decisions'),
     P('A service had three workers after the last successful apply. Someone raised it to five in the service console during a busy afternoon. The configuration still says three. Open a fresh ordinary plan with access to the service. What should the tool suggest? First separate three statements that often get compressed into the word “current”.'),
     P('The configuration describes the desired count under review. The saved state records a previous understanding of the object bound to a particular address. The provider can read what the service reports now. During a normal plan with refresh enabled the observed five can become the starting point for a proposed move back to three.'),
     TABLE(['Source', 'Worker count', 'Question to ask'], [

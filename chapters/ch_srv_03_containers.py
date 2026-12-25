@@ -12,7 +12,7 @@ def _file(name):
 blocks = [
     P('A container feels like a small computer. It has its own files, its own name, its own process number 1, its own network. It is none of that. It is an ordinary process on your server which the kernel tells a few well-chosen lies. In this chapter you first build a container without Docker, from three commands. Then Docker builds an image from a program of yours and runs it as a container. After that you look at what images, limits and networks really are, and finally you let a hundred of them run on several machines without having to look after each one.'),
     P('It uses the parts from [Inside the Operating System](#os-internals). [Cloud Computing](#cloud), the next chapter, runs containers on machines you rent.'),
-    H2('A container by hand', 'byhand'),
+    H2('Namespaces: a container by hand', 'byhand'),
     P('Linux can give a process a private view of certain things. Each such view is called a **namespace**: one for process numbers, one for the host name, one for mounted files, one for the network, and a few more. On any Linux machine this is enough:'),
     TERM('''
     $ sudo unshare --fork --pid --mount-proc --uts --mount sh -c 'hostname box; hostname; ps aux'
@@ -120,11 +120,11 @@ blocks = [
         ['A `.dockerignore` with `.git`, `.env`, `node_modules`', 'otherwise all of it travels into the image'],
         ['Data in a **volume**', 'everything else is lost at the next update'],
     ]),
-    H2('Limits', 'limits'),
+    H2('cgroups: limits on processor and memory', 'limits'),
     P('A namespace hides, it does not restrict. A container that sees nothing can still eat all the memory of the machine. The second half of the trick is called **cgroups**.'),
     LAB('cgroups', 'Compare the three limits. Too much CPU: slowed down. Too much memory: killed. Too many processes: refused.'),
     P('Note the difference between the first two. CPU can be taken away and given back. Memory cannot. So a process that hits its memory limit dies, with status 137, that is 128 + 9, and in its log there is nothing. `docker inspect` says `OOMKilled: true`.'),
-    H2('How it gets to the network', 'network'),
+    H2('Container networks: how it gets to the network', 'network'),
     LAB('bridgenet', 'Send a packet to the neighbour and one to the internet. Compare the sender’s address on the way. Then switch MASQUERADE off.'),
     P('Containers in the same Docker network find each other **by name**: Docker runs a small DNS server for them. So a program connects to `db`, not to an address. As with the bind address [above](#containers/containers), `localhost` inside a container means the container itself. Forgetting this is the most frequent mistake of the first week, for example when a program looks for its database there.'),
     H2('Several together: Compose', 'compose'),
@@ -176,7 +176,7 @@ blocks = [
     P('**Readiness** asks “may I send you visitors?”. **Liveness** asks “must I shoot you?”. The second must never depend on a database. If the database is slow, restarting your programs makes nothing better and everything worse.'),
     H3('How many?'),
     LAB('autoscale', 'Step through the day. Up quickly, down slowly. What would happen the other way round?'),
-    H2('Exchange a wheel while driving', 'rollout'),
+    H2('Rolling updates: exchange a wheel while driving', 'rollout'),
     P('A new version is ready. How does it get out without anybody noticing?'),
     LAB('deployments', 'Compare the four methods. Which needs twice the machines? Which hits only one visitor in twenty if the new version is broken?'),
     P('All of them require that two versions can run side by side for some time. Above all that concerns the database. Change it in steps: first add the new column, then deploy the program that uses it, and remove the old one a week later.'),
@@ -193,7 +193,7 @@ blocks = [
     closed cleanly
     '''),
     P('A process 1 that does **not** handle the signal ignores it. Then `docker stop` waits for ten seconds and pulls the plug. If your containers always take exactly ten seconds to stop, this is why.'),
-    H2('Do I need this?', 'need'),
+    H2('One server, Compose or Kubernetes: do I need this?', 'need'),
     TABLE(['Your situation', 'Good enough'], [
         ['One small service', 'one server and a systemd unit'],
         ['A few services, one machine', 'Docker Compose'],

@@ -336,6 +336,8 @@ blocks = [
     P('''You do not have to choose. A common path is to learn Linux, services and networking on a Raspberry Pi or a homelab VM, where
     mistakes cost nothing, then reproduce the same service in the cloud with Terraform. Tools such as Tailscale or Cloudflare Tunnel connect
     the two without opening ports on your router.'''),
+
+    H2('Practice', 'practice'),
     EX('cloud-ex-design-a-small-deployment', 'Design a small deployment', 'think',
        '''You are deploying the lab API with a PostgreSQL database for a small team. Describe: which subnets the API, the database and a load
        balancer go in; the inbound rules of each security group; how the API gets the database password; how you would deploy a new version;
@@ -388,7 +390,7 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
 ]
 
 blocks += [
-    H2("See it for real: the cloud from your terminal", "real"),
+    H2("See it for real: your cloud account", "real"),
     H3("Your cloud account"),
     SH("aws sts get-caller-identity"),
     SH("gcloud config list"),
