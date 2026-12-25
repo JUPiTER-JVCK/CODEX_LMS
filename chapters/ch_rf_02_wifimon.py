@@ -83,11 +83,12 @@ blocks = [
         ['11', 'Antenna', '1', '1', 'which antenna; 0 is the first'],
         ['14', 'RX flags', '2', '2', 'reception problems'],
         ['19', 'MCS', '3', '1', 'rate information for 802.11n'],
-        ['20', 'A-MPDU status', '8', '4', 'this frame was part of an aggregate: several frames sent as one transmission'],
+        ['20', 'A-MPDU status', '8', '4', 'this frame was part of an aggregate'],
         ['21', 'VHT', '12', '2', 'rate information for 802.11ac'],
         ['23', 'HE', '12', '2', 'rate information for 802.11ax'],
         ['31', '(another word follows)', '', '', 'the present flags continue for 32 more bits'],
     ], 'The Radiotap fields you will meet most often'),
+    P('''An **aggregate** here is several frames sent as one transmission. Bit 20 says this frame was part of one.'''),
     P('''Two traps hide in this table. The first is **alignment**: a 2-byte field starts at an even position, counted from the start of the header, and a gap is filled with a padding byte. In packet 1 the rate ends at byte 9 and the channel begins at byte 10, so no padding was needed. Take the rate away, and the channel still begins at 10, after one byte of padding. The second is the **sign**: `d7` is 215 as a plain number and −41 as a signed one.'''),
     RUN('''
     FIELDS = {0: ("tsft", 8, 8), 1: ("flags", 1, 1), 2: ("rate", 1, 1), 3: ("channel", 4, 2), 4: ("fhss", 2, 1),

@@ -87,7 +87,7 @@
   ],
   "rfdev-alfa": [
    "opening: looks back to wifi. SDR sentence now says the reader has already met it.",
-   "channels: new link #wifi/air",
+   "channels: table cell unchanged. New paragraph links #wifi/air",
    "stack: new link #rfdev-wifimon/regression for channel context",
    "enumeration: new link #rfdev-wifimon/timing. C21 did not move the section.",
    "port: new code If 3, the interface number in the lsusb tree",
@@ -107,7 +107,7 @@
   "rfdev-wifimon": [
    "opening: new link #rfdev-stack. The tags of a beacon stay in this chapter, so the opening still names them.",
    "modes: hcxdumptool is named as a Wi-Fi capture tool. The card stays later in the chapter.",
-   "tapbytes: aggregate is explained in the table cell",
+   "tapbytes: table cell unchanged. New paragraph explains aggregate",
    "regression: new 6.18 is the heading, which now names the topic. The body already had 6.18.",
    "injection: new link #rfdev-wifimon/tags. The audit of a beacon stayed in this chapter.",
    "glossary: next is ble. SDR Fundamentals is now a look back."
