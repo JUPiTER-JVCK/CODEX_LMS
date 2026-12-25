@@ -160,7 +160,7 @@
  ],
  "not_run": [
   "This editor does not approve its own text. The second-reader answers are in changes/U23b.md.",
-  "test/blocks.py was not run: Playwright is not installed in this environment, and dist/ was not rebuilt. No RUN block of these five chapters was edited, so no expected output changed.",
+  "test/blocks.py ran for hack-ssh, hack-spoof, hack-web, hack-priv and hack-blue after the second-reader fixes: problems 0. No RUN block of these five chapters was edited.",
   "Juice Shop was not started. The /api/Users/:id and /rest/user routes were read in the project's server.ts, the same source E273 used.",
   "The browser reader was not opened.",
   "github.com in hack-web/real was not replaced. The suspected rule-8 issue is in notes, not proved as a broken command.",
