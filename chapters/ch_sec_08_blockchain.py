@@ -4,7 +4,7 @@ from lib import *
 # Every labs and exercise here builds on the hashing, asymmetric and signatures chapters; the secp256k1 code is the same curve code as in those chapters.
 
 blocks = [
-    P('''A blockchain is not a new kind of cryptography. It is a particular *arrangement* of the tools you have just learned: hashes link records into a chain so that history cannot be altered quietly, a Merkle tree lets you prove one record belongs to a huge set, digital signatures authorise every change, key pairs stand in for identities, and a **consensus** rule lets thousands of computers that do
+    P('''[Modern Cryptography](#crypto-modern) ended with people who share a secret and know each other. A blockchain is not a new kind of cryptography. It is a particular *arrangement* of hashes, signatures and keys: hashes link records into a chain so that history cannot be altered quietly, a Merkle tree lets you prove one record belongs to a huge set, digital signatures authorise every change, key pairs stand in for identities, and a **consensus** rule lets thousands of computers that do
     not trust each other agree on one history without a referee. This chapter builds each of those pieces yourself (a hash chain, a Merkle tree, a proof-of-work miner, a wallet and a signed ledger), explains what they do and do not guarantee, covers the attacks and failures that have cost real money, and ends with the question that matters most: *when is a blockchain actually the right tool?*'''),
 
     H2('What a blockchain is, and what it is made of', 'what'),
@@ -141,12 +141,12 @@ blocks = [
     '''),
     P('''Try different difficulties in the lab and see the measured hash rate and the time it takes. The economic argument follows from the numbers: to rewrite a block that is *k* blocks deep, an attacker must redo the work of those *k* blocks *and* outpace the honest network, so the more blocks that pile on top (**confirmations**), the more it would cost. If an attacker ever controls more than half of the computing power, they can out-run everyone: a **51% attack**, which has hit smaller proof-of-work chains (Ethereum Classic and Bitcoin Gold both suffered one).'''),
     WIDGET('chainlab', tab='mine'),
-    P('''Why does waiting for confirmations help? Because the attacker has to *outrun* the honest chain from behind. The chart is the probability that an attacker with a given share of the hash power ever catches up, for each number of confirmations. Slide the share toward 50% and watch the lines stop falling.'''),
+    P('''Why does waiting for confirmations help? Because the attacker has to *outrun* the honest chain from behind. The chart is the probability that an attacker with a given share of the hash power ever catches up, for each number of confirmations. Slide the share towards 50% and watch the lines stop falling.'''),
     WIDGET('forklab'),
     TABLE(['Consensus', 'How a block is agreed', 'Strengths', 'Weaknesses'], [
         ['**Proof of work** (Bitcoin)', 'the first to find a valid hash wins; the valid chain with the most accumulated work is the one nodes follow', 'simple, open to anyone, proven under attack', 'enormous energy use; slow; large miners dominate'],
         ['**Proof of stake** (Ethereum since 2022)', 'validators who locked up (staked) coins are chosen to propose and vote; cheating loses the stake (**slashing**)', 'about 99% less energy; faster finality', 'wealth concentrates; more complex; "nothing at stake" had to be solved'],
-        ['**Byzantine fault tolerance** (PBFT, Tendermint, Raft for crash faults)', 'a known set of validators vote in rounds; a supermajority decides', 'fast, final in seconds, no mining', 'needs a known, limited set of participants: permissioned or semi-open'],
+        ['**Byzantine fault tolerance** (PBFT and Tendermint: voting among a known set of validators; Raft for crash faults, from [Distributed Systems](#distributed/consensus))', 'a known set of validators vote in rounds; a supermajority decides', 'fast, final in seconds, no mining', 'needs a known, limited set of participants: permissioned or semi-open'],
         ['**Proof of authority**', 'a few approved identities sign blocks', 'simple, cheap, fast', 'trusts the authorities; not decentralised'],
     ], 'Ways to agree on the next block'),
 
@@ -192,7 +192,7 @@ blocks = [
     weak = int.from_bytes(hashlib.sha256(b"password123").digest(), "big") % n
     print("brainwallet 'password123' gives the address:", address_from(weak)[1], " <- bots check these phrases all day")
     '''),
-    P('''The private key *is* the money, and the only protection is its entropy and its secrecy. There is no bank, no reset, no refund: lose the key and the coins are gone; leak it and they are taken. That puts [the foundations chapter](#crypto)'s lessons at the centre. A key made from a guessable phrase (a **brainwallet**) is emptied within seconds by bots; a key from a weak random-number generator has lost real money more than once (Android's `SecureRandom` in 2013; the Profanity vanity-address tool in 2022). Several practices exist for exactly this reason:'''),
+    P('''The private key *is* the money, and the only protection is its entropy and its secrecy. There is no bank, no reset, no refund: lose the key and the coins are gone; leak it and they are taken. That puts [the foundations chapter](#crypto)'s lessons at the centre. A key made from a guessable phrase (a **brainwallet**) is emptied within seconds by bots; a key from a weak random-number generator has lost real money more than once (Android's `SecureRandom` in 2013; the Profanity vanity-address tool in 2022). Several practices exist for exactly this reason. They follow the drawing of the seed.'''),
     P('''All of a wallet's keys come from one random number, through two standard steps. This is why the seed phrase is the whole wallet:'''),
     ASCII('''
       ⟪y:128-256 bits of entropy⟫ ──▶ ⟪b:12-24 words⟫ (BIP-39) ──▶ ⟪b:512-bit seed⟫ ──▶ ⟪c:master key⟫ (BIP-32)
@@ -257,7 +257,7 @@ blocks = [
     P('''Each rejection is one of the earlier chapters at work. The forged sender fails because the key does not hash to the address; the edited amount fails because a signature covers every field (integrity); the replay fails because of the nonce (freshness, which a signature alone does not give); the overspend fails because of the ledger rule. The one thing no signature can stop is the **double spend**: signing two valid transactions that spend the same coins and sending them to different parts of the network. That is the problem the chain, and its consensus, exists to solve: whichever transaction ends up in the agreed history wins, and the other is rejected for lack of balance.'''),
 
     H2('Smart contracts and what they add', 'contracts'),
-    P('''A **smart contract** is a program stored on the chain, run by every node, whose result everyone must agree on. Ethereum's contracts run on the EVM and pay **gas** for every step so that no one can loop forever. Because the chain is append-only, a deployed contract usually **cannot be patched**, and because it holds money, bugs are attacked within minutes. The famous case is **reentrancy**: a contract sends money to the caller *before* updating its own records, and the caller's code calls back in and withdraws again, and again. The DAO lost tens of millions of dollars this way in 2016. Spot the bug:'''),
+    P('''A **smart contract** is a program stored on the chain, run by every node, whose result everyone must agree on. Ethereum's contracts run on the EVM and pay **gas** for every step so that no one can loop forever. The file below is **Solidity**, the language of those contracts. Because the chain is append-only, a deployed contract usually **cannot be patched**, and because it holds money, bugs are attacked within minutes. The famous case is **reentrancy**: a contract sends money to the caller *before* updating its own records, and the caller's code calls back in and withdraws again, and again. The DAO lost tens of millions of dollars this way in 2016. Spot the bug:'''),
     FILE('Wallet.sol', '''
     // VULNERABLE: the external call happens before the balance is zeroed
     function withdraw() public {
@@ -284,7 +284,7 @@ blocks = [
         ['**Sybil / eclipse**', 'an attacker floods the network with fake nodes, or isolates a victim from honest peers', 'eclipse attacks on Bitcoin and Ethereum nodes', 'peer diversity; fixed connection rules'],
         ['**Weak or reused randomness**', 'predictable private keys or reused ECDSA nonces', 'Android `SecureRandom` 2013; Profanity 2022', 'a CSPRNG; deterministic nonces; hardware'],
         ['**A lying signing screen**', 'the people who hold the keys approve a transaction that is not the one their screen shows', 'Bybit 2025: changed code in the web page of its wallet service, about $1.5 billion', 'a hardware wallet that decodes and shows what it signs; a second look on an independent device'],
-        ['**Stolen keys and seed phrases**', 'phishing, malware, clipboard hijackers that swap an address, fake wallet apps, SIM swaps against exchange accounts', 'countless; the dominant loss in practice', 'hardware wallets, multisig, checking addresses, never sharing a seed'],
+        ['**Stolen keys and seed phrases**', 'phishing, malware, clipboard hijackers that swap an address, fake wallet apps, SIM swaps (taking over a phone number so a login code arrives at the attacker) against exchange accounts', 'countless; the dominant loss in practice', 'hardware wallets, multisig, checking addresses, never sharing a seed'],
         ['**Smart-contract bugs**', 'reentrancy, access-control mistakes, arithmetic errors', 'The DAO 2016', 'audits, formal verification, small deployments'],
         ['**Bridge and validator compromise**', 'the keys or logic that move assets between chains are attacked', 'Ronin 2022 (validator keys stolen, about $600 million); Wormhole 2022 (a signature-verification flaw)', 'more validators, hardware keys, rigorous verification'],
         ['**Deanonymisation**', 'transaction graphs link addresses to people through exchanges and patterns', 'routine blockchain analytics', 'treat the ledger as public; privacy tools carry legal risk'],
@@ -325,6 +325,10 @@ blocks = [
     print("Publish or sign the head hash somewhere else, and the intruder cannot rebuild the tail either.")
     '''),
 
+    ]
+
+blocks += [
+    H2('Practice', 'practice'),
     EX('blockchain-ex-verify-chain', 'Find the first tampered block', 'py',
        '''Each block is a dict with `index`, `prev`, `data` and `nonce`; its hash is the SHA-256 hex of `f"{index}|{prev}|{data}|{nonce}"`, and a block is valid only if that hash starts with `ZEROS` zeros. Write `first_bad_block(chain)` that returns the **index of the first invalid block**, or `None` if the chain is sound. A block is bad if its `prev` is not the hash of the block before (the first block's `prev` must be 64 zeros) or its own hash lacks the required zeros.''',
        '''
@@ -390,6 +394,7 @@ blocks = [
        s = build(["a", "b", "c"]); s[0]["prev"] = "1" * 64
        assert first_bad_block(s) == 0, "The first block must link to 64 zeros"
        '''),
+
     EX('blockchain-ex-merkle-root', 'Compute a Merkle root', 'py',
        '''Write `merkle_root(leaves)` for a list of byte strings: hash each leaf with SHA-256, then repeatedly hash neighbouring pairs (concatenate the two 32-byte digests, then hash). If a level has an odd number of hashes, pair the last one with itself. Return the root as a hex string. Print the root for the leaves `tx0` to `tx4`.''',
        '''
@@ -421,6 +426,7 @@ blocks = [
        assert merkle_root(leaf(5)) == "16eef23ee6e2c2a9a42a944da0f25b543af1d834b60e594d60c417ed4e38cb1a", "Five leaves"
        assert "16eef23e" in out, "Print the root for five leaves"
        '''),
+
     EX('blockchain-ex-find-nonce', 'Mine a block', 'py',
        '''Write `mine(data, zeros)` that finds the smallest integer `nonce` such that the SHA-256 hex digest of `data + str(nonce)` (the text of `data` followed by the decimal nonce) starts with `zeros` zero characters, and returns the nonce. Mine `"block 7 prev=ab12"` with 4 zeros and print the nonce.''',
        '''
@@ -450,12 +456,13 @@ blocks = [
        assert mine("x", 1) == mine("x", 1) and hashlib.sha256(("x" + str(mine("x", 2))).encode()).hexdigest().startswith("00"), "Must work for other data and difficulties"
        assert "3143" in out, "Print the nonce"
        '''),
+
     EX('blockchain-ex-right-tool', 'Does this need a blockchain?', 'think',
-       '''Say whether each needs a blockchain, or something simpler, and why: (a) a hospital wants a tamper-evident log of who opened each patient record; (b) a group of competing shipping companies and customs agencies want one shared, trusted record of container handovers, with no single company in control; (c) a shop wants to store its customers\' order history; (d) a software team wants proof that a build artifact was not changed after release.''',
+       '''Say whether each needs a blockchain, or something simpler, and why: (a) a hospital wants a tamper-evident log of who opened each patient record; (b) a group of competing shipping companies and customs agencies want one shared, trusted record of container handovers, with no single company in control; (c) a shop wants to store its customers\' order history; (d) a software team wants proof that a build artefact was not changed after release.''',
        '''(a) no: one operator writes it. A hash-chained, signed log (head hash published or stored off-site) gives tamper evidence at a fraction of the cost
 (b) possibly yes: several parties, mutual distrust, and no neutral operator, so a shared ledger (probably permissioned, not public) can fit. Check first whether a neutral consortium database would do
 (c) no: it is private data written by one party, and a blockchain conflicts with deleting customer data on request
-(d) no: sign the artifact (Sigstore, `codesign`) and record it in a transparency log. That is signatures plus a Merkle log, with no consensus needed''',
+(d) no: sign the artefact (Sigstore, `codesign`) and record it in a transparency log. That is signatures plus a Merkle log, with no consensus needed''',
        hints=['Use the four questions in the chapter: a shared record, mutual distrust with no referee, tamper evidence, and tolerance for public, slow, permanent data.'],
        why='''The cheap, boring part of the design, a hash-chained log with signatures, does most of the useful work in most cases. Consensus (the expensive part) is justified only when no one can be trusted to hold the log.'''),
 
@@ -484,9 +491,7 @@ blocks = [
             P('''`minichain.py send alice bob 5` appends a signed transaction to a pending list; `minichain.py mine` takes the pending, valid transactions, includes a Merkle root of them in the block header, and mines. Compute balances by replaying the whole chain, and refuse a block that spends more than a sender has.'''),
             H3('4. Attack it'),
             P('''Write tests that (a) edit an old amount, (b) replay a transaction, (c) double-spend the same balance in two transactions, (d) forge a sender, and (e) re-mine an old block and show that the *next* block rejects it. Then add a second node that keeps its own chain file and accept the valid chain with the most accumulated work: you have just built the fork-choice rule.''')),
-]
 
-blocks += [
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain a blockchain as hash-linked blocks, a Merkle tree, a consensus rule and signed transactions; build and verify a hash chain and compute Merkle roots and proofs; describe keys, addresses and wallets; name the main blockchain attacks and failures; and decide when a blockchain, or just a signed hash-chained log, is the right tool."),
     P("You have now followed cryptography from plaintext and ciphers through hashes, encryption, signatures and certificates to a system built from all of them. Where blockchains lost money, the cryptography mostly held. Keys, code and people did not. Next: [Threat Modelling: Think Before You Build](#sec-threat) is a way to find such weak places before others do. Then [Network Security Fundamentals](#netsec) applies the tools of this part to a network."),
@@ -514,10 +519,18 @@ terms = [
 
 CHAPTER = chapter('blockchain', 'Blockchain',
                   'Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool',
-                  'crypto-pki', 120,
+                  'crypto-modern', 130,
                   ['Explain a blockchain as hash-linked blocks, a Merkle tree, a consensus rule and signed transactions',
                    'Build and verify a hash chain in Python, and show why editing history is detected and expensive',
                    'Compute Merkle roots and proofs, and compare proof of work, proof of stake and permissioned consensus',
                    'Describe keys, addresses and wallets, why entropy and key custody decide who owns the coins, and how a signed transaction is checked',
                    'Name the main blockchain attacks and failures, and decide when a blockchain, or just a signed hash-chained log, is the right tool'],
-                  blocks, terms, part='sec', file='41.08-blockchain.gm')
+                  blocks, terms, part='sec', file='41.08-blockchain.gm',
+                  needs=['crypto-hashing', 'crypto-signatures', 'crypto-asymmetric'],
+                  summary=[
+                      'A blockchain is an append-only, tamper-evident, replicated log of blocks linked by hashes.',
+                      'A Merkle tree commits to many transactions with one root, and a short proof shows that one of them is included.',
+                      'Proof of work makes rewriting history expensive. Nodes follow the valid chain with the most accumulated work.',
+                      'An address is derived from a key pair. An older Bitcoin address is a hash of the public key; a Taproot address contains the public key itself.',
+                      'Most losses came from keys, code and people. A blockchain is the right tool only when several parties who distrust each other need one shared history.',
+                  ])
