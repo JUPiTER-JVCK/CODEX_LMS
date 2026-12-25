@@ -9828,7 +9828,7 @@
     {
      "id": "cmd-fetch",
      "name": "fetch()",
-     "sum": "Send an HTTP request and get a promise for the Response; rejects only on network failure.",
+     "sum": "Send an HTTP request and get a promise for the Response; rejects when no response arrived, and also when a CORS check hides a response that did arrive.",
      "cat": "web-api"
     },
     {
@@ -12530,7 +12530,7 @@
     },
     {
      "id": "real",
-     "text": "See it for real: one hundred steps on your own machine",
+     "text": "See it for real: a few steps on your own machine",
      "level": 2
     },
     {
@@ -15528,12 +15528,17 @@
     },
     {
      "id": "frameworks",
-     "text": "Step 6: who does what in the kernel",
+     "text": "Step 5: who does what in the kernel",
      "level": 2
     },
     {
      "id": "nl80211",
      "text": "How programs talk to the kernel: nl80211",
+     "level": 2
+    },
+    {
+     "id": "interface",
+     "text": "Step 6: the interface exists",
      "level": 2
     },
     {
@@ -15543,7 +15548,7 @@
     },
     {
      "id": "userspace",
-     "text": "Steps 8 to 10: the programs on top",
+     "text": "Step 8: connected, with an address",
      "level": 2
     },
     {
@@ -16321,7 +16326,7 @@
     {
      "id": "cmd-exiftool",
      "name": "exiftool",
-     "sum": "Read and remove metadata in photos, PDFs and Office documents.",
+     "sum": "Read metadata in photos, PDFs and Office documents, and remove it from a photo.",
      "cat": "sec-audit"
     }
    ],
