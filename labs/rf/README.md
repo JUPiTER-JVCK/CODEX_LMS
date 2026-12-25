@@ -1,6 +1,6 @@
 # RF lab files
 
-These files belong to the part **RF & Wireless Instruments** (`#rf-physics` to `#rf-capstone`). Everything here is **synthetic**: the addresses, callsigns, names and readings are invented, and nothing was recorded from the air or from a real machine.
+These files belong to the part **Wireless and Radio** (`#rf-physics` to `#rf-capstone`). Everything here is **synthetic**: the addresses, callsigns, names and readings are invented, and nothing was recorded from the air or from a real machine.
 
 | File | Used in | Contents |
 | --- | --- | --- |

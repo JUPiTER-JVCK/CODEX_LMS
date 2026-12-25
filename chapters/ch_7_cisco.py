@@ -559,7 +559,7 @@ blocks = [
         Router# show system insecure configuration
         Router# show system insecure profile
         Router# show system security mode'''),
-    P('''The first command lists what in **your** configuration is affected, the second what this release counts as insecure, and the third the current mode (from 26.1.1 on). An upgrade does not break a working network: if the old configuration contains such commands, the device adds the line `system mode insecure` by itself and carries on. Read that line as a list of things to do. Replace the commands one by one, then type `no system mode insecure`. Cisco keeps [the details for every feature](https://www.cisco.com/c/en/us/about/trust-center/resilient-infrastructure/insecure-feature-restrictions-on-ios-xe.html) on one page. Packet Tracer imitates older versions, which know nothing of all this.'''),
+    P('''The first command lists what in **your** configuration is affected, the second what this release counts as insecure, and the third the current mode (from 26.1.1 on). An upgrade does not break a working network: if the old configuration contains such commands, the device adds the line `system mode insecure` by itself and carries on. Read that line as a list of things to do. Replace the commands one by one, then type `no system mode insecure`. Cisco keeps [the details for every feature](https://www.cisco.com/site/us/en/about/trust-center/insecure-feature-restrictions-on-ios-xe.html) on one page. Packet Tracer imitates older versions, which know nothing of all this.'''),
 
     H2('Interfaces', 'interfaces'),
     TABLE(['Name', 'Short', 'Example', 'Notes'], [
