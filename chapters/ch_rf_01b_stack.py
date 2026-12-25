@@ -201,10 +201,10 @@ blocks = [
         notes=['Read-only. The sample output is synthetic, in the form that the mt76 source produces.'], see=['modinfo', 'dmesg', 'lsusb'], tags=['kernel', 'driver', 'firmware', 'rf']),
 
     H2('Step 6: the interface exists', 'interface'),
-    P('''The radio is registered, and then the network interface exists. `iw dev` shows it. The country rules are applied after that.'''),
+    P('''The radio is registered, and then the network interface exists. `iw dev` shows it. The kernel applies the country rules when it registers the radio, before this interface exists.'''),
 
     H2('Step 7: country rules with a signature', 'regdb'),
-    P('''The interface exists before this step. The lab then checks whether the channel is allowed: that is when the country rules are applied.'''),
+    P('''The interface exists before this step. The lab then checks whether the channel is allowed. The country rules themselves were applied when the radio was registered.'''),
     P('''The table of permitted channels is not part of the driver. It is a file, `regulatory.db`, which the kernel loads in the same way as firmware. Beside it lies a second file, `regulatory.db.p7s`, a digital **signature**. The kernel checks it against keys that were compiled in, and refuses a table that does not match [DS: Linux source]. Changing one byte to allow yourself more power makes the whole table invalid. [Signatures](#crypto-signatures) explains how that works.'''),
     P('''Several opinions about your location are combined, and the kernel takes the **strictest** view where they overlap:'''),
     ASCII('''

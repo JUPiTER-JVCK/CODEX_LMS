@@ -114,7 +114,7 @@ blocks = [
         ['5 GHz', '20, 40 or 80 MHz [DS]', 'much more room; some channels are shared with radar and need **DFS**: listen first, and leave if radar appears'],
         ['6 GHz', '20, 40 or 80 MHz [DS]', 'the newest and cleanest; WPA3 is mandatory; strict power rules; often switched off by [the country table](#rfdev-alfa/regdomain)'],
     ], 'Three bands with three characters'),
-    P('''Why only three 2.4 GHz channels do not overlap is in [Wi-Fi](#wifi/air): the numbers are 5 MHz apart and a signal is about 20 MHz wide.'''),
+    P('''Why some 2.4 GHz channels overlap, and which ones do not, is in [Wi-Fi](#wifi/air): the numbers are 5 MHz apart and a signal is about 20 MHz wide.'''),
     P('''Wide channels are made by bonding neighbours. One of the 20 MHz pieces is the **primary channel**: beacons and handshakes travel there. If you set a monitor interface to the wrong 20 MHz piece of an 80 MHz network, you miss the beacons, so take the primary channel from a scan and not from the centre frequency of the wide channel.
     At 6 GHz there are up to 59 channels of 20 MHz, and listening on each in turn is slow. So 802.11ax marks every fourth one, starting with channel 5, as a **preferred scanning channel** (PSC), where access points are encouraged to put their primary. An access point with several bands also mentions its 6 GHz sibling in its 2.4 and 5 GHz beacons. If 6 GHz is disabled on your computer, those mentions may be the only evidence of it that you can collect.'''),
     TABLE(['Limit', '2.4 GHz', '5 GHz', '6 GHz', 'Evidence'], [
