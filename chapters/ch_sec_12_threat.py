@@ -32,7 +32,7 @@ blocks = [
     ]),
     P('Not every question suits every symbol. A person cannot be “disclosed”, and an arrow cannot gain privileges. The lab knows which ones make sense. Walk round the shop, read the threats, and only then look at the list of controls.'),
     WIDGET('threatlab'),
-    P('One of the controls in the lab is passkeys for customers and staff: a login that uses a key pair instead of a password, which [Identity](#sec-identity/passkeys) explains.'),
+    P('One of the controls in the lab is passkeys for customers and staff: a login that uses a key pair instead of a password, which [Authentication: Passwords, Passkeys and Tickets](#sec-identity/passkeys) explains.'),
     TABLE(['Try', 'And think about'], [
         ['Switch on only TLS, which many people call “making it secure”', 'How many threats are left?'],
         ['Find the three controls that reduce the total risk most', 'Is it the three you would have built first?'],
@@ -40,7 +40,7 @@ blocks = [
         ['Compare the shop and the support tool', 'Which one would you attack, and which one gets more attention in most companies?'],
     ]),
     H2('Ranking risks: how bad is it?', 'risk'),
-    P('Thirty-nine threats are too many for one week. Sort them. Risk combines how **likely** something is with how much it would **hurt**. Three steps for each are enough: low, middle, high. More precise numbers only pretend to know what nobody knows. One of the names in the exercise below is passkeys: a login that uses a key pair instead of a password, which [Identity](#sec-identity/passkeys) explains.'),
+    P('Thirty-nine threats are too many for one week. Sort them. Risk combines how **likely** something is with how much it would **hurt**. Three steps for each are enough: low, middle, high. More precise numbers only pretend to know what nobody knows. One of the names in the exercise below is passkeys: a login that uses a key pair instead of a password, which [Authentication: Passwords, Passkeys and Tickets](#sec-identity/passkeys) explains.'),
     EX('secth-ex-rank', 'Sort the list', 'py',
        'Each threat is a dictionary with `name`, `likely` and `impact` (1 to 3), and `cost`, the days needed to fix it. Write `plan(threats, days)`: go through the threats from the highest risk (likely × impact) to the lowest, the cheaper one first if two are equal, and pick each one that still fits into the remaining days. Return the names in that order.',
        '''
@@ -132,7 +132,7 @@ blocks = [
     '''),
     P('The [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/) fits on one page. The [OWASP cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) has a compact procedure.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Your drawing shows where data crosses from one place to another. Next: [Network Security Fundamentals](#netsec) puts the first controls on those lines. [Identity](#sec-identity) is the answer to the first letter.'),
+    P('Your drawing shows where data crosses from one place to another. Next: [Network Security Fundamentals](#netsec) puts the first controls on those lines. [Authentication: Passwords, Passkeys and Tickets](#sec-identity) is the answer to the first letter.'),
 ]
 
 CHAPTER = chapter('sec-threat', 'Threat Modelling: Think Before You Build',

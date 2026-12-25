@@ -207,11 +207,11 @@ blocks = [
     '''),
     P('On an Apple chip you will find two instructions, `add w0, w1, w0` and `ret`. If you want to build a whole computer from NAND gates up to its operating system, the free course [Nand to Tetris](https://www.nand2tetris.org/) is the best there is. The visual [6502 simulator](http://www.visual6502.org/) shows a real processor from 1975 at work, every transistor of it.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('You have built a computer out of switches, but only as an idea. Next: [Hardware](#hardware) turns to the physical parts, the ones you can hold in your hand.'),
+    P('You have built a computer out of switches, but only as an idea. Next: [Hardware](#hardware).'),
 ]
 
 CHAPTER = chapter('machine', 'Inside the Machine: From One Switch to a Program',
-                  'Build a computer from a single kind of switch, program it, and learn why memory decides how fast it is.', 'computers', 132,
+                  'Build a computer from a single kind of switch, program it, and learn why memory decides how fast it is.', 'computers', 130,
                   ['Build logic, an adder and a memory cell from one gate', 'Trace a program through fetch, decode, execute', 'Write a small program in machine code', 'Explain why the order in which data are read decides the speed'],
                   blocks, [('transistor', 'a switch controlled by a voltage, the basic part of every chip'),
                            ('logic gate', 'a small circuit that computes a yes-or-no function such as NAND'),

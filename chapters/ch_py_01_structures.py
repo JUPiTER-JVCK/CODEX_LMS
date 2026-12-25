@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('The last chapter treated a list, a dictionary and a set as tools you already know how to call. A program looks up a million addresses in a list and runs for three hours. Somebody changes two characters, and it takes a second. The two characters are `{}` instead of `[]`. This chapter is about such changes. It shows what really happens inside the containers you have been using, why each is quick at some things and hopeless at others, and how to choose. You will build the most important ones yourself, once, so that afterwards you can use the ready-made ones with a clear conscience.'),
+    P('[Python Data Structures](#py-data) treated a list, a dictionary and a set as tools you already know how to call. A program looks up a million addresses in a list and runs for three hours. Somebody changes two characters, and it takes a second. The two characters are `{}` instead of `[]`. This chapter is about such changes. It shows what really happens inside the containers you have been using, why each is quick at some things and hopeless at others, and how to choose. You will build the most important ones yourself, once, so that afterwards you can use the ready-made ones with a clear conscience.'),
     P('Two sentences from [Thinking Like a Programmer](#thinking/complexity-how-cost-grows) are enough as preparation. **O(n)** means: twice the data, twice the work. **O(log n)** means: twice the data, one step more.'),
     H2('The dictionary: where would it be if it were here?', 'hash'),
     P('Looking for a name in a list, you ask every entry. A **hash table** turns the question round. It computes from the name a number, takes the remainder, and that is the shelf on which the thing must lie. One step, whether there are ten entries or ten million.'),
@@ -197,7 +197,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('structures', 'Data Structures: Shape Decides Speed',
-                  'Build a dictionary, a heap and a tree, and see why two characters can save three hours.', 'py-oop', 87,
+                  'Build a dictionary, a heap and a tree, and see why two characters can save three hours.', 'py-oop', 85,
                   ['Explain why a dictionary finds in one step', 'Choose the right container for a task', 'Use a heap, a trie and union-find', 'Say what stable and adaptive sorting mean'],
                   blocks, [('hash table', "a structure that computes from the key where the value lies; Python's dict and set are built on it"),
                            ('collision (hash table)', 'two keys whose hash leads to the same place'),

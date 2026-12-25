@@ -1760,7 +1760,7 @@
   },
   {
    "t": "p",
-   "text": "The [Python files chapter](#py-files) shows the same read-parse-print shape for CSV and JSON.",
+   "text": "The [Files and Regular Expressions](#py-files) chapter shows the same read-parse-print shape for CSV and JSON.",
    "line": 1201
   },
   {

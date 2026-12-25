@@ -4,7 +4,7 @@
  "sub": "Read every field macOS tells you about interfaces, addresses, routes, neighbours and DNS, and pipe it into variables",
  "part": "net",
  "num": "",
- "time": 101,
+ "time": 100,
  "level": "core",
  "goals": [
   "Read an ifconfig block field by field and say what each line means",
@@ -272,7 +272,7 @@
     ],
     [
      "`mtu 1500`",
-     "Maximum transmission unit, see [Networks](#networks). Tunnels often show smaller values such as 1380 because they add headers."
+     "Maximum transmission unit, see [How Networks Work](#networks). Tunnels often show smaller values such as 1380 because they add headers."
     ],
     [
      "`options=...`",
@@ -630,7 +630,7 @@
    "how": [
     {
      "t": "p",
-     "text": "macOS runs a configuration agent that performs DHCP (the DORA exchange from [Networks](#networks): Discover, Offer, Request, Acknowledge) and keeps the lease. `ipconfig` talks to that agent. `getifaddr` prints just the IPv4 address, which makes it the cleanest way to get your IP into a script. `getpacket` prints the last DHCP ACK decoded, including the options the router handed out: subnet mask, router, DNS servers, lease time.",
+     "text": "macOS runs a configuration agent that performs DHCP (the DORA exchange from [How Networks Work](#networks): Discover, Offer, Request, Acknowledge) and keeps the lease. `ipconfig` talks to that agent. `getifaddr` prints just the IPv4 address, which makes it the cleanest way to get your IP into a script. `getpacket` prints the last DHCP ACK decoded, including the options the router handed out: subnet mask, router, DNS servers, lease time.",
      "line": 1
     },
     {

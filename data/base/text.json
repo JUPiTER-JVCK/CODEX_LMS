@@ -1690,7 +1690,7 @@
   },
   {
    "t": "p",
-   "text": "Remember that this regex matches anything that looks like four numbers, including `999.999.999.999`. For strict validation use Python's `ipaddress` module ([Python files and pipelines](#py-files)).",
+   "text": "Remember that this regex matches anything that looks like four numbers, including `999.999.999.999`. For strict validation use Python's `ipaddress` module ([Files and Regular Expressions](#py-files)).",
    "line": 941
   },
   {

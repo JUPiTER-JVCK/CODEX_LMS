@@ -5,7 +5,7 @@ from lib import *
 
 blocks = [
     P('''[Privilege Escalation: Machines, Containers and Cloud](#hack-priv) asked what you can reach once you are on a machine. This last chapter of the part asks how you would notice, and how you write it down so someone can act. Every chapter in this course has ended the same way: here is the attack, and here is what it leaves for the defender to see. First, a single table that turns the headline exercises of this part into a detection inventory, because scattered
-    knowledge is not the same as a plan. Then the complete test report: [Wireless Security Testing](#wltest/report) taught you to write one finding, and [the RF capstone](#rf-capstone/sample) showed a whole report; here you write one for a whole engagement, since a finding nobody can act on changes nothing. Finally, a capstone that asks you to run a small version of the whole course, end to end, on your own lab, and report on it.'''),
+    knowledge is not the same as a plan. Then the complete test report: [Testing Wireless Security](#wltest/report) taught you to write one finding, and [the RF capstone](#rf-capstone/sample) showed a whole report; here you write one for a whole engagement, since a finding nobody can act on changes nothing. Finally, a capstone that asks you to run a small version of the whole course, end to end, on your own lab, and report on it.'''),
 
     WIDGET('hkhero', ch='blue'),
     H2('From finding to detection: closing the loop', 'detect'),
@@ -27,7 +27,7 @@ blocks = [
     so go back to that section rather than have it repeated here.'''),
 
     H2('Severity: how bad is this, really?', 'severity'),
-    P('''A list of findings with no ranking is not useful: a reader needs to know what to fix **first**. [Wireless Security Testing](#wltest/severity) asked four questions behind a judgement, and the rule that **severity belongs to the use, not to the protocol**. Full CVSS scoring (the industry-standard Common Vulnerability Scoring System) weighs eight or more factors and is worth learning for formal work, but a defensible rubric for most reports needs
+    P('''A list of findings with no ranking is not useful: a reader needs to know what to fix **first**. [Testing Wireless Security](#wltest/severity) asked four questions behind a judgement, and the rule that **severity belongs to the use, not to the protocol**. Full CVSS scoring (the industry-standard Common Vulnerability Scoring System) weighs eight or more factors and is worth learning for formal work, but a defensible rubric for most reports needs
     only two honest estimates: **how hard is this to exploit**, and **how bad is it if someone does**.'''),
     TABLE(['Impact \\ Likelihood', 'Low', 'Medium', 'High'], [
         ['**High** (full compromise, data breach, root/admin)', 'Medium', 'High', 'Critical'],
@@ -65,7 +65,7 @@ blocks = [
         ['Findings', 'the engineers who will fix them', 'one entry per finding: title, severity, affected target, evidence, business impact, and a specific, actionable fix'],
         ['Appendix', 'anyone who needs to reproduce or verify a finding later', 'full raw output, request/response pairs, scan results'],
     ], 'The shape of a report'),
-    P('''A finding earns its place by answering four questions: what did you find, how do you know, why it matters to this organisation, and what should change. [Wireless Security Testing](#wltest/report) listed the parts of a single finding, and the table above is the home of the complete report those findings sit in. A fix
+    P('''A finding earns its place by answering four questions: what did you find, how do you know, why it matters to this organisation, and what should change. [Testing Wireless Security](#wltest/report) listed the parts of a single finding, and the table above is the home of the complete report those findings sit in. A fix
     that says "harden the server" is not a fix; "set `PasswordAuthentication no` in `/etc/ssh/sshd_config` on web01 and restart sshd" is.'''),
     CALLOUT('tip', 'Hash your evidence when you collect it',
             '''Record a **SHA-256** of every file you keep as evidence (captures, logs, screenshots, disk images) at the moment you collect it, in your notes and in the report's appendix: `shasum -a 256 evidence/* > evidence/SHA256SUMS`. From the parent folder, anyone can later run `shasum -a 256 -c evidence/SHA256SUMS` to show nothing changed. Do not rely on MD5 or SHA-1 alone, even though older forensic tools still print them:
@@ -228,6 +228,6 @@ CHAPTER = chapter('hack-blue', 'Defence and Reporting',
                   summary=[
                       'A detection without the log, metric or event it needs is not running. Map each detector you built to the technique it watches for.',
                       'Rank findings by how hard they are to exploit and how bad the harm is. Severity belongs to the use, not to the protocol.',
-                      'A complete test report has a fixed shape: executive summary, scope, findings, appendix. The parts of a single finding were taught in Wireless Security Testing.',
+                      'A complete test report has a fixed shape: executive summary, scope, findings, appendix. The parts of a single finding were taught in Testing Wireless Security.',
                       'The capstone runs the course once on your own lab: scope, two attack classes, detection, and a written report a stranger can read.',
                   ])
