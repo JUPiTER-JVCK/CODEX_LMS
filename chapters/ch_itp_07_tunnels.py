@@ -7,7 +7,8 @@ from itp import *
 PJ = 'p07-tunnels'
 
 blocks = [
-    P('''The database, the admin page and the old desktop you need are on a network you cannot reach from where you sit. Usually that is how it should be. One machine, the **bastion** (or jump host), is reachable over SSH, and everything else is reached *through* it. Do that well and you open exactly one door and leave no copies of your keys behind. Do it carelessly and you publish an internal service to a café's Wi-Fi, or hand your SSH agent to whoever has root on the bastion.
+    P('''[P06](#itp-inventory) listed what was listening. This project is the other side: getting to a service on purpose.
+    The database, the admin page and the old desktop you need are on a network you cannot reach from where you sit. Usually that is how it should be. One machine, the **bastion** (or jump host), is reachable over SSH, and everything else is reached *through* it. Do that well and you open exactly one door and leave no copies of your keys behind. Do it carelessly and you publish an internal service to a café's Wi-Fi, or hand your SSH agent to whoever has root on the bastion.
     This project builds a small lab with a bastion and two internal hosts. You reach a web page and a desktop that listen only on their own loopback addresses, and you can say, for every leg of the path, who is listening and what can be read.'''),
     about('SSH hosts with jump hosts (ProxyJump, up to 5)', 'local, remote and SOCKS forwards (always bound to 127.0.0.1, ports 1024 to 65535)', 'background tunnels (Settings → Connections)', 'agent forwarding choices (As in ~/.ssh/config, Never, Ask each time, Always)', 'the VNC viewer and “Go through” an SSH host'),
     danger('**Lab only.** Every tunnel in this project goes to the `itp-lab` containers on your own Mac. Tunnelling into a network you do not run can break its owner’s rules even when you have a login: ask first, in writing.',
@@ -53,11 +54,11 @@ blocks = [
     H2('Jump hosts and your keys', 'jump'),
     P('''There are three ways to get from your Mac to `itp-web` through the bastion. Only one of them leaves nothing behind on the bastion.'''),
     WIDGET('itpagent'),
-    P('''With **ProxyJump**, your Mac asks the bastion for a plain TCP connection to `10.79.0.20:22` (a `direct-tcpip` channel) and then runs a second, complete SSH session *through* it. The bastion relays encrypted bytes. It never sees your key, your agent or what you type on `itp-web`. It does see that you connected, when, and which address you asked for; its sshd logs each login with the key’s fingerprint (`./lab.sh logs bastion`).'''),
+    P('''With **ProxyJump**, your Mac asks the bastion for a plain TCP connection to `10.79.0.20:22` (a `direct-tcpip` channel) and then runs a second, complete SSH session *through* it. The bastion relays encrypted bytes. It never sees your key, your agent or what you type on `itp-web`. It does see that you connected, when, and which address you asked for; its sshd logs each login with the key’s fingerprint (`./lab.sh logs bastion`). Agent forwarding, which [Remote Access with SSH](#ssh/config) explains, is the other tool: it would lend the bastion your agent.'''),
     CALLOUT('mac', 'The same in iTERMiNAL',
             'An SSH host’s **Jump hosts** list becomes `-o ProxyJump=a,b` (up to five; not for Mosh). **Agent forwarding** has four choices: *As in ~/.ssh/config*, *Never* (`ForwardAgent=no`), *Ask each time I connect* (the sheet’s default button is **Don’t Forward**) and *Always* (`-A`). For this project, set the bastion to **Never**. Every forward the app makes is bound to `127.0.0.1`, so the café mistake is not possible from its Forward sheet.'),
 
-    H2('A desktop through the tunnel', 'vnc'),
+    H2('VNC: a desktop through the tunnel', 'vnc'),
     P('''VNC (the RFB protocol) is old and simple. With the usual “VNC authentication”, the server sends a 16-byte challenge that the viewer encrypts with DES, using the password **cut to 8 bytes** as the key. After that, the screen and your keystrokes travel unencrypted. That is acceptable on a loopback address and nowhere else, which is why `itp-vnc` listens on its own `127.0.0.1:5900` and you reach it with a forward:'''),
     SH('ssh -N -L 5901:127.0.0.1:5900 itp-vnc     # then: open vnc://127.0.0.1:5901   (password: itp-lab1)'),
     P('''iTERMiNAL’s viewer says the same thing when you connect directly: *“This connection is not encrypted, and a VNC password protects little on a network others can watch: use “Go through” an SSH host …”*. Choose **Go through → SSH: itp-vnc** and it builds the forward for you. The default **Open with** is the System app (Screen Sharing); the built-in viewer speaks RFB 3.3, 3.7 and 3.8 with no security or VNC authentication.'''),
@@ -149,7 +150,7 @@ blocks = [
     SH('./lab.sh down'),
 
     H2('Key terms and what comes next', 'next'),
-    P('''For SSH from the ground up, see [Remote Access with SSH](#ssh); for VPNs and other tunnels, [VPNs and Tunnels](#vpn); for what an attacker does with a foothold on a bastion, [SSH, Attack, Pivot, Defend](#hack-ssh). Next: [P08: Make the terminal do the boring part](#itp-api) drives iTERMiNAL itself from a script.'''),]
+    P('''To look SSH up again, see [Remote Access with SSH](#ssh); for VPNs and other tunnels, [VPNs and Tunnels](#vpn); for what an attacker does with a foothold on a bastion, [SSH, Attack, Pivot, Defend](#hack-ssh). Next: [P08: Make the terminal do the boring part](#itp-api) drives iTERMiNAL itself from a script.'''),]
 
 terms = [
     ('ProxyJump', 'an SSH option that reaches a host through another by relaying a second SSH session through the first'),
@@ -160,9 +161,16 @@ terms = [
 CHAPTER = chapter('itp-tunnels', 'P07: How Do I Reach the Machine I Cannot Reach?',
                   'Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg',
                   'itp-inventory', 90,
-                  ['Explain -L, -R and -D by where the listener is and where the connection is opened',
+                  ['Say for -L, -R and -D where the listener is and who can reach it',
                    'Reach a host through a bastion with ProxyJump, and explain why agent forwarding is the wrong tool',
                    'Keep every forward on 127.0.0.1 and prove it with lsof',
                    'Carry VNC inside SSH, and say what VNC alone exposes',
                    'Run a tunnel that fails loudly, and know what a background tunnel does when the connection drops'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-07-tunnels.gm', section=SECTION)
+                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-07-tunnels.gm', section=SECTION,
+                  needs=['ssh', 'containers', 'hack-ssh'],
+                  summary=[
+                      'Every forward is a listener at one end and a connection at the other. Ask where the listener is, and who can reach it.',
+                      'ProxyJump leaves the bastion relaying encrypted bytes. Agent forwarding would lend it your agent.',
+                      'VNC sends the screen and keystrokes unencrypted. Reach it through SSH, on loopback.',
+                      'A tunnel that fails loudly is safer than one that quietly carries on without the forward.',
+                  ])

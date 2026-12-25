@@ -28,7 +28,8 @@ FREE, PAGES, PSIZE = int.from_bytes(_head[36:40], 'big'), int.from_bytes(_head[2
 assert len(RUNS) == 2 and RUNS[1][0] == RUNS[1][1], RUNS
 
 blocks = [
-    P('''Mrs Lund’s phone fell into the harbour. A friend was able to copy the database of her messaging app from it, and now it lies on your desk. She has two wishes. The last messages of that evening are missing when she opens the copy. And on the day before she deleted one by mistake, the one with the door code of the holiday house. She does not remember which message was next to it, but she would like to have it back.'''),
+    P('''[P11](#itp-site) compared a website with its release. A phone is another store of records, and it forgets less than its owner thinks.
+    Mrs Lund’s phone fell into the harbour. A friend was able to copy the database of her messaging app from it, and now it lies on your desk. She has two wishes. The last messages of that evening are missing when she opens the copy. And on the day before she deleted one by mistake, the one with the door code of the holiday house. She does not remember which message was next to it, but she would like to have it back.'''),
     P('''Half of all apps, on phones as on computers, keep their data in **SQLite**: messages, calls, browser history, photos, notes. Whoever can read this format can answer a surprising number of questions. In this project you learn its three secrets: a second file in which the newest things are, times that seem to come from other planets, and a very relaxed attitude to deleting.'''),
     about('#HEX (Hex, Strings, Find, Inspector)', '#HEX → Evidence…', 'Bytes → Timestamps'),
     danger('**These are somebody’s most private data.** Mrs Lund asked for it and was present, and `about.txt` says so. Without the owner’s consent, reading somebody’s messages is a crime in most countries, even within a family and even if you know the code of the phone. If somebody asks you to do it “just to be sure”, say no.',
@@ -45,8 +46,8 @@ blocks = [
         ['Keep the original provably unchanged', '#HEX → Evidence… → Capture Original…', '`shasum -a 256`, `chmod 400`'],
     ]),
 
-    H2('Do not open it!', 'careful'),
-    P('''The first impulse is `sqlite3 messages.db`. That would be a mistake that cannot be undone. Next to the database lies `messages.db-wal`. In it are the newest changes, which the app had not yet merged. SQLite merges them itself as soon as somebody opens the database. On this Mac, opening the copy with sqlite3 merged the log, and `messages.db-wal` was still there afterward. Try it with a copy of the copy:'''),
+    H2('The write-ahead log: do not open it!', 'careful'),
+    P('''The first impulse is `sqlite3 messages.db`. That would be a mistake that cannot be undone. Next to the database lies `messages.db-wal`. [Transactions, Locks and Recovery](#db-tx/wal) explains the write-ahead log. In it are the newest changes, which the app had not yet merged. SQLite merges them itself as soon as somebody opens the database. On this Mac, opening the copy with sqlite3 merged the log, and `messages.db-wal` was still there afterward. Try it with a copy of the copy:'''),
     TERM(f'''
     $ mkdir try && cp messages.db messages.db-wal try/
     $ ls try
@@ -66,14 +67,14 @@ blocks = [
     '''),
     P(f'''{N} messages without the log, {N + 4} with it. This is the first of Mrs Lund’s wishes. The four messages of the last evening were never lost. Whoever copies only the file ending in `.db` from a phone loses the most recent part every time.'''),
 
-    H2('Times from other planets', 'epoch'),
-    P(f'''The database has three tables. Messages, calls and visited pages each have a time, and each is different: `{D1}`, `{S1}` and `{V1}`. Three teams of programmers, three calendars.'''),
+    H2('Time formats: times from other planets', 'epoch'),
+    P(f'''The database has three tables. Messages, calls and visited pages each have a time, and each is different: `{D1}`, `{S1}` and `{V1}`. Three teams of programmers, three calendars. Unix time, seconds from 1970, is the one [Shell Scripting in zsh](#scripting) already used.'''),
     WIDGET('itpepoch', samples=[[str(D1), 'message.date'], [str(S1), 'call.start'], [str(V1), 'visit.time']]),
     P('''Unix counts seconds from 1970. Apple counts from the first of January 2001, and in newer databases not seconds but billionths of seconds. Chrome counts millionths from the year 1601, because the calendar in Windows begins there. With a wrong guess you land in the year 1995 or 2057. The art is to recognise the size of the number at a glance: ten digits, thirteen, seventeen, eighteen.'''),
     TERM("$ sqlite3 -readonly 'file:messages.db?immutable=1' \"\n    " + STORY_SQL + '"\n' + ''.join('%s\n' % '|'.join(row) for row in STORY)),
     P('''Now everything is in one order, and the story of an evening becomes visible: which message, which call, which page looked up afterwards. Note what `datetime` returns: UTC. For the family’s memory (“it was after dinner”) you have to convert to local time, and write that down.'''),
 
-    H2('Deleted is not gone', 'deleted'),
+    H2('Deleted records: deleted is not gone', 'deleted'),
     P(f'''Now the door code. Look at the numbers of the messages. They are handed out in order, and two stretches are missing: {RUNS[0][0]} to {RUNS[0][1]}, and a single one, number {SINGLE}. The long stretch is advertising that she cleaned up in one go. The single one is what we are looking for.'''),
     SH('''
     sqlite3 -readonly 'file:messages.db?immutable=1' "SELECT id - 1 AS missing_before, person, text FROM message m
@@ -177,7 +178,7 @@ blocks = [
     P('''Apple seconds since 2001, with fractions. In Chrome the file is called `History`, and `last_visit_time` counts microseconds from 1601. Delete the folder afterwards.'''),
 
     H2('Key terms and what comes next', 'next'),
-    P('''The [description of the file format](https://www.sqlite.org/fileformat2.html) is one of the best specifications there are, and the lab above is written from it. For real cases there are free tools such as [iLEAPP and ALEAPP](https://github.com/abrignoni/iLEAPP), which know hundreds of app databases. Next: [P13: Why is this page so slow?](#itp-slow).'''),]
+    P('''The [description of the file format](https://www.sqlite.org/fileformat2.html) is one of the best specifications there are, and the lab above is written from it. For real cases there are free tools such as [iLEAPP and ALEAPP](https://github.com/abrignoni/iLEAPP), which know hundreds of app databases. The phone remembered more than its owner thought. Next: [P13: Why is this page so slow?](#itp-slow) asks where time goes when a page feels slow.'''),]
 
 terms = [
     ('write-ahead log (SQLite WAL file)', 'a second file next to a SQLite database that holds the newest changes until they are merged'),
@@ -194,4 +195,11 @@ CHAPTER = chapter('itp-phone', 'P12: What Does This Phone Still Remember?',
                    'Recognise time formats by the size of the number',
                    'Find deleted records in free space, and say exactly what the find proves',
                    'Keep to what the owner of the data has allowed'],
-                  blocks, terms, part='proj', file='43p-4-itp-12-phone.gm', section=SECTION)
+                  blocks, terms, part='proj', file='43p-4-itp-12-phone.gm', section=SECTION,
+                  needs=['db-engine', 'db-tx', 'formats'],
+                  summary=[
+                      'Do not open the original database. The write-ahead log holds the newest changes, and opening the file merges them.',
+                      'Times in a phone database come from several calendars. Recognise the size of the number before you convert it.',
+                      'A deleted SQLite record leaves its bytes until something else needs the space.',
+                      'Say what the find proves, and keep to what the owner of the data allowed.',
+                  ])

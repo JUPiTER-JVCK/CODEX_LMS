@@ -24,7 +24,8 @@ TEN = sorted(x['total'] for x in M['till10'])
 PARTS = sum(x['total'] for x in M['parts'])
 
 blocks = [
-    P('''“The website is slow.” Hardly any report is as frequent, and hardly any is as useless. Is it slow for everybody? Always? The first time only? Which page? And above all: **where** does the time go? There are at least six different illnesses with the same symptom, and the treatment for one makes another worse. In this project you get a ward with six patients. You examine each, make a diagnosis, and only then think about the treatment.'''),
+    P('''[P12](#itp-phone) asked what a phone still remembered. This last Field Project asks where time goes when a page feels slow.
+    “The website is slow.” Hardly any report is as frequent, and hardly any is as useless. Is it slow for everybody? Always? The first time only? Which page? And above all: **where** does the time go? There are at least six different illnesses with the same symptom, and the treatment for one makes another worse. In this project you get a ward with six patients. You examine each, make a diagnosis, and only then think about the treatment.'''),
     about('Web Studio → Requests → Connection (DNS, Connect, TLS, Request, Waiting, Download)', 'Web Studio → Requests: sending the same request again and comparing', 'the terminal beside it for `measure.py`'),
     danger('**Measure your own servers.** `slow.py` runs on your computer and is reachable only from there. A single request to a foreign website is a visit. Hundreds in parallel are an attack, whatever you meant by them.'),
 
@@ -37,7 +38,7 @@ blocks = [
         ['Measure with several at the same time', '—', '`measure.py URL -n 10 -p 10`, `hey`, `k6`'],
     ]),
 
-    H2('The five phases of a request', 'phases'),
+    H2('Request phases: name, connect, TLS, waiting, loading', 'phases'),
     TABLE(['Phase', 'What happens', 'If it is long, look at'], [
         ['Name', 'the DNS question', 'the DNS server; the second time it should be gone'],
         ['Connect', 'one round trip', 'the distance, the Wi-Fi'],
@@ -45,12 +46,12 @@ blocks = [
         ['**Waiting**', 'the round trip to the server, then the work of the server', 'the distance, the program and its database'],
         ['**Loading**', 'the bytes arrive', 'the size and the line'],
     ]),
-    P('''The first three depend on the way, Waiting depends on the distance and on the server, and Loading depends on the amount. That is why the first measurement already excludes most suspects. `curl` measures all of them. The numbers are counted from the start, so the length of a phase is the difference between two of them:'''),
+    P('''The first three depend on the way, Waiting depends on the distance and on the server, and Loading depends on the amount. That is why the first measurement already excludes most suspects. [HTTP and TLS](#http/timing) is the home of these phases. `curl` measures all of them. The numbers are counted from the start, so the length of a phase is the difference between two of them:'''),
     SH('''
     curl -so /dev/null https://example.com -w 'name    %{time_namelookup}\\nconnect %{time_connect}\\ntls     %{time_appconnect}\\nfirst   %{time_starttransfer}\\ntotal   %{time_total}\\nbytes   %{size_download}\\n'
     '''),
 
-    H2('The ward', 'ward'),
+    H2('Measure four slow pages: the ward', 'ward'),
     SH('''
     cd ~/lab/itp/p13-slow
     python3 slow.py &                                            # http://127.0.0.1:8076/
@@ -61,7 +62,7 @@ blocks = [
     P('''Three patients, each a little over a second. Whoever looks only at the total sees three equal cases. Look at the columns: the first waits, the second loads, the third is sent from door to door. These are three different illnesses.'''),
     WIDGET('itpslow', project=PJ),
 
-    H2('Two that hide', 'hidden'),
+    H2('Tail latency and load: two that hide', 'hidden'),
     P(f'''The last two patients are healthy, as long as you measure **once**. `/search` answers in {SEARCH[len(SEARCH) // 2]:.0f} ms. Whoever measures five times is satisfied. Of {len(SEARCH)} measurements, however, {sum(t > 1000 for t in SEARCH)} took {SEARCH[-1] / 1000:.1f} seconds. The average is {AVERAGE:.0f} ms, a value that **nobody** ever experienced. That is why you state the middle and the slow end, never the average alone. See [Reliability](#reliability/tail).'''),
     TERM(f'''
     $ python3 measure.py http://127.0.0.1:8076/search -n {len(SEARCH)}
@@ -102,7 +103,7 @@ blocks = [
        check='a = dict(namelookup=0.012, connect=0.047, appconnect=0.121, starttransfer=1.325, total=1.331)\nassert phases(a) == {"name": 12, "connect": 35, "tls": 74, "waiting": 1204, "loading": 6}, phases(a)\nassert longest(a) == "waiting"\nb = dict(namelookup=0.001, connect=0.002, appconnect=0, starttransfer=0.004, total=1.319)\nassert phases(b)["tls"] == 0 and phases(b)["waiting"] == 2 and longest(b) == "loading"',
        why='“total” is always the largest number and says nothing. The differences say everything.'),
 
-    PROJECT('itp-slow-pr', 'Six patients, six diagnoses', 'core', 90, ['HTTP', 'performance', 'measurement', 'diagnosis'],
+    PROJECT('itp-slow-pr', 'Six patients, six diagnoses', 'intermediate', 90, ['HTTP', 'performance', 'measurement', 'diagnosis'],
             H3('1. Question and scope'), P('''For each patient: where does the time go, why, and what would help? Scope: the server on your own computer.'''),
             H3('2. The healthy one first'), P('''Measure `/ok` ten times. That is your ruler: how fast is this computer when nothing is wrong?'''),
             H3('3. Examine'), P('''Each page five times. Fill in the first three columns of `chart.txt`. Do not write a diagnosis yet.'''),
@@ -139,4 +140,12 @@ CHAPTER = chapter('itp-slow', 'P13: Why Is This Page So Slow?',
                    'Tell six causes of slowness apart',
                    'Recognise problems that appear only rarely or only under load',
                    'Propose a treatment that fits the diagnosis, and prove that it helped'],
-                  blocks, terms, level='core', part='proj', file='43p-4-itp-13-slow.gm', section=SECTION)
+                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-13-slow.gm', section=SECTION,
+                  needs=['http', 'reliability', 'stats'],
+                  summary=[
+                      'Split a request into name, connect, TLS, waiting and loading. The length of a phase is the difference between two curl times.',
+                      'Six illnesses share the same symptom. The treatment for one makes another worse.',
+                      'A single measurement hides the rare slow case and the case that appears only under load.',
+                      'State the middle and the slow end, never the average alone.',
+                      'Treat one cause, measure before and after, and write what you could not measure.',
+                  ])
