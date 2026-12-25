@@ -1,6 +1,6 @@
 # Research brief: Docker in Depth
 
-This file is a research brief for a later coding agent. It is not the finished chapter. The prose of the brief uses British spelling. Every command below is **UNTESTED**. No command in this brief was executed. Any output shown is a **sketch of structure**, not a captured run.
+This file is a research brief for a later coding agent. It is not the finished chapter. The prose of the brief uses British spelling. Most commands below are **UNTESTED**. The research machine ran a few client commands and one failed `colima start`; those results are in section 8, and they are not a substitute for a run on the author’s Mac. Any other output shown is a **sketch of structure**, not a captured run.
 
 Access date for sources fetched for this revision: **25 December 2026** (America/New_York). Earlier fetches for the first draft used the same date; where a page was not re-fetched, the first-draft access date still stands and is named in section 4.
 
@@ -198,14 +198,38 @@ The coding agent must re-check these numbers on the day the chapter is written.
 
 Any of Docker Desktop, OrbStack and Colima works. **Examples use Colima.**
 
-Colima README, accessed 25 December 2026: Intel and Apple silicon; `brew install colima`; Docker runtime needs the Docker client (`brew install docker`); `colima start`; default VM 2 CPUs, 2 GiB memory, 100 GiB disk; Rosetta option `--vm-type=vz --vz-rosetta` needs Colima v0.5.3 or later and macOS 13 or later on Apple silicon. Latest release recorded above is v0.10.3.
+Colima’s installation page, accessed 25 December 2026: Intel and Apple silicon; `brew install colima`; the Docker runtime also needs the Docker client (`brew install docker`); `docker compose` needs the separate formula `docker-compose`; `docker buildx` needs `docker-buildx`. Homebrew’s formula pages, accessed the same day, say each plugin is found only after `cliPluginsExtraDirs` in `~/.docker/config.json` names the plugin directory. The formula text writes that directory as `$HOMEBREW_PREFIX/lib/docker/cli-plugins`. Docker does not expand `$HOMEBREW_PREFIX`. The chapter must write the real path: `/opt/homebrew/lib/docker/cli-plugins` on Apple silicon, and `/usr/local/lib/docker/cli-plugins` on Intel. If `~/.docker/config.json` already exists, add the key. Do not overwrite the file. Colima’s page also shows a symlink method into `~/.docker/cli-plugins`. Teach one method. This brief uses `cliPluginsExtraDirs`, because that is what the Homebrew formulae print.
 
-Example start, **UNTESTED**:
+`colima start` starts the VM. The first-draft README notes still stand for the default VM size and for Rosetta: `--vm-type=vz --vz-rosetta` needs Colima v0.5.3 or later and macOS 13 or later on Apple silicon. Latest Colima release recorded above is v0.10.3. Homebrew stable versions recorded on 25 December 2026: docker 29.10.2, docker-compose 5.8.1, docker-buildx 0.39.1.
+
+`#containers` and `#hack-rules` currently print `brew install colima docker` and then `colima start`. That pair does not install Compose or Buildx, and it does not set `cliPluginsExtraDirs`. `docker compose` then fails, and a Dockerfile that uses `RUN --mount` needs BuildKit, which the Buildx plugin provides. The same change that adds this chapter must correct those install lines. See the handoff.
+
+Example start. The research machine installed the four Homebrew packages and confirmed the plugin path. `colima start` failed there because virtualisation was not available, so the start, the `RUN --mount` check and a Trivy scan of a local image stay **UNTESTED**. Section 8 records what did run.
 
 ```
-brew install colima docker
+brew install colima docker docker-compose docker-buildx
+mkdir -p ~/.docker
+```
+
+Then put this in `~/.docker/config.json`, using the Homebrew prefix of that Mac, and keeping any keys already in the file:
+
+```
+{
+  "cliPluginsExtraDirs": [
+    "/opt/homebrew/lib/docker/cli-plugins"
+  ]
+}
+```
+
+```
 colima start
+docker compose version
+docker buildx version
 ```
+
+`RUN --mount=type=cache` and `RUN --mount=type=bind` are BuildKit features. After Buildx is visible, a small Dockerfile that uses `RUN --mount=type=cache` is the check. The check is not done by reading the version string alone.
+
+Trivy reads a local image from the Docker engine. Colima’s socket is not `/var/run/docker.sock`. `colima start` normally creates a Docker context named `colima`. Trivy v0.65.0 and later can follow the current Docker context; the project issue that added that behaviour is [trivy#9166](https://github.com/aquasecurity/trivy/issues/9166). Older Trivy needed `DOCKER_HOST` set to the Colima socket. The chapter teaches the current context, and also says to run `docker context ls` if `trivy image` cannot see an image that `docker image ls` shows. Do not tell the reader to symlink the socket onto `/var/run/docker.sock`. That step needs administrator rights and hides which engine is in use.
 
 Docker Desktop licence, one dated sentence for the chapter: on 25 December 2026, Docker’s licence page said Desktop is free for personal use, education, non-commercial open source, and small businesses with fewer than 250 employees and less than $10 million annual revenue, and otherwise needs a paid subscription. https://docs.docker.com/subscription/desktop-license/ **LIKELY TO CHANGE.**
 
@@ -309,7 +333,16 @@ A secret deleted in a later layer remains in the earlier layer. `#containers` al
 
 ### Multi-stage builds and platforms
 
-Each `FROM` starts a stage. `COPY --from=` copies an artefact. `docker build --target` stops at a named stage. First draft: [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/), accessed 25 December 2026.
+Each `FROM` starts a stage. `COPY --from=` copies an artefact. `docker build --target` stops at a named stage. [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/), accessed 25 December 2026. That page says BuildKit builds only the stages the target depends on. It does not state the cache rule for a later stage.
+
+**Cache across stages.** The earlier draft of this brief said a later stage reruns from its first instruction when it copies from a changed stage. That is wrong.
+
+- Inside one stage, a changed instruction and every later instruction in that stage run again. Instructions before the change stay cached. [Build cache invalidation](https://docs.docker.com/build/cache/invalidation/), accessed 25 December 2026.
+- A later stage that does not read the changed stage keeps its own cache.
+- A later stage that does read the changed stage keeps every instruction before its first `COPY --from` of that stage, provided those earlier instructions did not themselves change. The rerun starts at that `COPY --from` line, and then continues through the rest of that stage.
+- `COPY` is not keyed only on the instruction text. The invalidation page says the builder calculates a checksum from the copied files, and ignores modification time. So BuildKit may keep the `COPY --from` line cached when the earlier stage ran again but the copied files did not change. If that line stays cached, the lines after it can stay cached too, as long as nothing else in the later stage changed.
+
+Python exercise A uses this rule. The exercise model must include the checksum case: the earlier stage is marked changed, and the copied bytes are marked either changed or unchanged.
 
 **Platforms.** Containers share the host kernel, so the code in the container must match the host architecture. Docker’s multi-platform page, accessed 25 December 2026: you cannot run a `linux/amd64` container on an arm64 host without emulation. https://docs.docker.com/build/building/multi-platform/
 
@@ -587,23 +620,35 @@ Every exercise needs a hint that moves one step, a solution, and a `why`. Coding
 
 This is the **one** exercise that tests the cache rule. It is harder than returning every index from the first change.
 
-**Task.** A build is a list of stages. Each stage is a list of `(instruction, token)`. `rebuilds(stages, stage_index, instr_index)` returns the pairs `(s, i)` that run on the second build. Rules:
+**Task.** A build is a list of stages. Each stage is a list of instructions. An instruction is `("RUN", text)` or `("COPYFROM", stage_name)`. `rebuilds(stages, stage_index, instr_index, copied_changed)` returns the pairs `(s, i)` that run on the second build. `copied_changed` is true when the bytes the later `COPY --from` reads are different after the earlier stage reruns. Rules:
 
-- Inside one stage, instructions before the changed index stay cached. The changed instruction and every later instruction in that stage run.
-- A later stage runs from its first instruction if it `COPY --from` the changed stage, or if any instruction in it ran. Model `COPY --from` as an instruction whose token is the name of the earlier stage.
-- A later stage that does not copy from the changed stage, and whose own tokens did not change, stays cached.
+- Inside the changed stage, instructions before `instr_index` stay cached. The changed instruction and every later instruction in that stage run.
+- A later stage that has no `COPY --from` of the changed stage stays cached, if its own instructions did not change.
+- A later stage that copies from the changed stage keeps every instruction before the first such `COPY --from`.
+- If `copied_changed` is true, that `COPY --from` and every later instruction in the later stage run.
+- If `copied_changed` is false, the `COPY --from` may stay cached, and the later instructions stay cached too when nothing else in that stage changed. The exercise treats “may” as “does”: unchanged copied bytes leave the `COPY --from` cached.
 
-**Hint.** First compute which stages ran. A stage runs if it is the changed stage, or if it copies from a stage that ran.
+**Checks.**
 
-**Solution sketch.** Mark the changed stage dirty from `instr_index` to the end. Then walk later stages in order. If a stage contains `COPY --from` a dirty stage, mark that whole stage dirty. Return every instruction of a fully dirty stage, and the suffix of the changed stage.
+- Change stage 0 at index 1. Stage 1 is `RUN install`, then `COPYFROM` stage 0, then `RUN test`. With `copied_changed` true, the result is the suffix of stage 0 from index 1, plus stage 1 from the `COPYFROM` line onward. The `RUN install` line of stage 1 is not in the result.
+- The same build with `copied_changed` false returns only the suffix of stage 0.
+- A third stage that never copies from stage 0 returns nothing.
 
-**Why.** A multi-stage build does not reset the cache at the next `FROM` when the later stage copies the earlier result. The suffix rule alone is not enough.
+**Hint.** Do not mark the whole later stage dirty. Find the first `COPYFROM` of the changed stage, and only then look at `copied_changed`.
 
-**Starter.** Return only the suffix of the changed stage and ignore later stages. That fails a check whose second stage copies from the first.
+**Solution sketch.** Collect the suffix of the changed stage. For each later stage, find the first instruction `("COPYFROM", changed_name)`. If there is none, add nothing. If there is one and `copied_changed` is true, add that instruction and every instruction after it. If `copied_changed` is false, add nothing from that stage.
+
+**Why.** The next `FROM` starts a new cache chain. Copying a changed stage does not throw away the lines that come before the copy. And a rerun of the earlier stage is not enough to invalidate the copy: the copied bytes have to change.
+
+**Starter.** Mark every instruction of a later stage that contains `COPYFROM` of the changed stage. That fails the check that `RUN install` stays cached. A second starter that returns only the suffix of the changed stage fails the check where the copied bytes changed.
+
+The checks in this brief were run against both starters and the solution. See section 8.
 
 ### Python exercise B — Publish string
 
 **Task.** `who_can_reach(publish)` returns `"nobody outside the container network"`, `"this Mac only"`, or `"any host that can route to this Mac"` for `None`, `"8080:80"`, or `"127.0.0.1:8080:80"`.
+
+**Starter.** Return `"this Mac only"` for every publish string that is not `None`. The checks for `None` and for `"8080:80"` fail.
 
 **Hint.** Three fields mean a host address was written.
 
@@ -726,11 +771,22 @@ Containers panel only: list, Compose groups, port chips, Inspect in the Data pan
 
 ## 8. Risks, disputed points and anything you could not verify
 
+### Checked on the research machine
+
+| Item | What happened | Consequence |
+| --- | --- | --- |
+| `colima start --cpu 2 --memory 2` | Failed. `sysctl -n kern.hv_support` printed `0`. The hostagent log said `Invalid virtual machine configuration. Virtualization is not available on this hardware.` | Do not treat this machine as a Colima test. The author’s Mac still has to run the start. |
+| Docker CLI plugins | Without `cliPluginsExtraDirs`, `docker compose version` and `docker buildx version` each printed `docker: unknown command`. A temporary Docker config naming `/opt/homebrew/lib/docker/cli-plugins` made them print `Docker Compose version 5.8.1` and `github.com/docker/buildx v0.39.1 Homebrew`. `brew --prefix` printed `/opt/homebrew`. | The plugin setting is required on this Homebrew install. The reader’s own `~/.docker/config.json` was not written. |
+| Client versions | `trivy --version` printed `Version: 0.77.0`. `docker --version` printed `Docker version 29.10.2, build 57d3ebd50e`. | These are client strings, not a scan and not a build. |
+| Lab rules and Python exercises | `python3 docs/expand/research/docker-checks.py` printed `all checks passed`. Each lab’s success case and failure case passed. Exercise A’s solution passed, and both wrong starters failed the checks. Exercise B’s solution passed, and its starter failed. | The script tests the brief’s rules. It does not test a finished lab widget. |
+
 ### Could not verify
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| Commands in this brief | Not executed | Every command stays UNTESTED |
+| Most commands in this brief | Not executed | Those commands stay UNTESTED |
+| `RUN --mount` and Trivy against a local image | Not run. The engine did not start. | Both checks stay open for a Mac that can start Colima. |
+| Multi-stage cache across `COPY --from` | No image was built. The exercise model in `docker-checks.py` follows the rule in section 4. | The coding agent confirms the rule with a real BuildKit build before the chapter states it as observed output. |
 | Whether `docker history` on current BuildKit prints the `ARG` value, and in which column | Docs say it is visible; no run was made | Teach the Dockerfile warning; do not invent history output |
 | Whether a default local `docker build` on the reader’s Colima attaches min provenance | Docs say min is the default and attestations need the containerd image store or a non-docker driver | Say “default min, when attestations are stored”; do not claim every local build stores them |
 | Engine 29.10.2 and Desktop 4.103.0 | Recorded in the first draft; not re-fetched in this revision | Recheck on the day of writing |
@@ -801,12 +857,13 @@ Do not choose Python module names, lab IDs, heading IDs or widget file structure
 14. **Less-privilege section.** Finish: socket equals engine control; `--cap-drop`, `--read-only`, `no-new-privileges`; no exercise tells the reader to mount the socket.
 15. **Debugging section.** Finish: the ladder; stats has an ordinary command; the ten-second stop points back to `labapi` and to PID 1.
 16. **Upkeep section.** Finish: `docker system df`; the prune table; the four restart policies; named volumes survive default prune.
-17. **Common mistakes, In short, command reference, See it for real, key terms.** Finish: See it for real assumes Colima or another runtime and uses the reader’s own `docker history`. Commands stay UNTESTED until the author runs them and stores real output.
-18. **Python exercises A and B** with starter, check, hints, why. Finish: A’s starter fails because it ignores the second stage; B checks the three publish cases.
+17. **Common mistakes, In short, command reference, See it for real, key terms.** Finish: See it for real assumes Colima or another runtime and uses the reader’s own `docker history`. Commands stay UNTESTED until the author runs them and stores real output, except the client commands section 8 records.
+18. **Python exercises A and B** with starter, check, hints, why. Finish: A keeps the lines before `COPY --from`, reruns from that line only when the copied bytes changed, and both wrong starters fail; B checks the three publish cases.
 19. **Five terminal or thinking exercises** as section 6. Finish: none of them is the old “build hello” recall or the leftover-secret recall; none retests the cache suffix.
 20. **Eight checkpoint questions** as section 6. Finish: question 3 is the `labapi` stop; no question is the cache rule.
 21. **Project**, 90 minutes, offline route, no tarballs. Finish: the loop; base image in the evidence; no real secrets; Containers panel only with ordinary commands.
 22. **Cloud link.** Finish: `#cloud` no longer tells the reader to install and run Trivy as a fresh lesson; it links to `#docker`. Same change.
+22a. **Install lines in earlier chapters.** Finish: `#containers` and `#hack-rules` no longer stop at `brew install colima docker`. Both name `docker-compose` and `docker-buildx`, and both say to add `cliPluginsExtraDirs` with the real Homebrew prefix, not the literal text `$HOMEBREW_PREFIX`. Same change as the new chapter. Do not rewrite the rest of those chapters.
 23. **Links** to `#containers`, `#files`, `#servers`, `#cloud`, `#itp-inventory`, `#itp-intro`. Finish: no second lesson on namespaces, cgroups, Kubernetes, Apple `container`, or browser DevTools.
 24. **Time recount** after the chapter exists. Finish: 160–180, project excluded. This brief plans 170.
 25. **Curriculum map note** for the lead. Finish: the coding agent does not edit `data/parts.json` or generated wiki tables.
@@ -827,7 +884,7 @@ Do not choose Python module names, lab IDs, heading IDs or widget file structure
 - 17 after 15 and 16.
 - 18–20 after the sections they test.
 - 21 after 6, 13, 14 and 16.
-- 22 in the same change as 1.
+- 22 and 22a in the same change as 1.
 - 24 after the text is stable. 25 last.
 
 ### Still open
