@@ -12291,31 +12291,31 @@
    "part": "ai",
    "section": "Large models",
    "time": 70,
-   "level": "intermediate",
+   "level": "core",
    "sections": [
     {
      "id": "predict",
-     "text": "Teach a predictor with five scraps of text",
+     "text": "Bigram model: teach a predictor with five scraps of text",
      "level": 2
     },
     {
      "id": "tokens",
-     "text": "Count tokens and map costs",
+     "text": "Tokens: count them and map costs",
      "level": 2
     },
     {
      "id": "embedding-space",
-     "text": "How a number comes to stand for a word",
+     "text": "Embeddings: how a number comes to stand for a word",
      "level": 2
     },
     {
      "id": "sampling",
-     "text": "From a score to the next word",
+     "text": "Sampling: from a score to the next word",
      "level": 2
     },
     {
      "id": "sequence-scores",
-     "text": "Why the most likely first word can lose",
+     "text": "Beam search: why the most likely first word can lose",
      "level": 2
     },
     {
@@ -12325,7 +12325,7 @@
     },
     {
      "id": "reading",
-     "text": "Reading the original work",
+     "text": "Byte-pair encoding and context windows: reading the original work",
      "level": 2
     },
     {
@@ -12353,47 +12353,47 @@
    "sections": [
     {
      "id": "open",
-     "text": "A model you can hold in your hand",
+     "text": "A small model: one you can hold in your hand",
      "level": 2
     },
     {
      "id": "path",
-     "text": "From text to numbers and back",
+     "text": "Tokens and scores: from text to numbers and back",
      "level": 2
     },
     {
      "id": "embeddings",
-     "text": "Words are places",
+     "text": "Embeddings: words are places",
      "level": 2
     },
     {
      "id": "attention",
-     "text": "Looking at the others",
+     "text": "Attention: looking at the others",
      "level": 2
     },
     {
      "id": "contextual-meaning",
-     "text": "How the same token acquires two meanings",
+     "text": "Contextual meaning: how the same token acquires two meanings",
      "level": 2
     },
     {
      "id": "position",
-     "text": "Where am I?",
+     "text": "Position: where am I?",
      "level": 2
     },
     {
      "id": "training",
-     "text": "How it learned",
+     "text": "Training: how it learned",
      "level": 2
     },
     {
      "id": "today",
-     "text": "What has changed since 2017",
+     "text": "Transformer design since 2017: what has changed",
      "level": 2
     },
     {
      "id": "reasoning",
-     "text": "Thinking before answering",
+     "text": "Reasoning models: thinking before answering",
      "level": 2
     },
     {
@@ -12431,42 +12431,42 @@
    "sections": [
     {
      "id": "stages",
-     "text": "Four stages",
+     "text": "From pretraining to assistant: four stages",
      "level": 2
     },
     {
      "id": "scale",
-     "text": "How much is a lot?",
+     "text": "Training cost: how much is a lot?",
      "level": 2
     },
     {
      "id": "finetune",
-     "text": "Teach a habit: fine-tuning",
+     "text": "Fine-tuning: teach a habit",
      "level": 2
     },
     {
      "id": "lora",
-     "text": "Change a little of everything: LoRA",
+     "text": "LoRA: change a little of everything",
      "level": 2
     },
     {
      "id": "when",
-     "text": "Which tool for which problem?",
+     "text": "Prompt, retrieval or fine-tuning? Which tool for which problem",
      "level": 2
     },
     {
      "id": "preferences",
-     "text": "Better and worse: learning from preferences",
+     "text": "Preference training: better and worse",
      "level": 2
     },
     {
      "id": "rl",
-     "text": "Learning by doing",
+     "text": "Reinforcement learning: learning by doing",
      "level": 2
     },
     {
      "id": "data",
-     "text": "Good data, briefly",
+     "text": "Training data: good data, briefly",
      "level": 2
     },
     {
@@ -12501,47 +12501,47 @@
    "sub": "Predict whether a model fits and how fast it can be, then measure it on your own machine.",
    "part": "ai",
    "section": "Large models",
-   "time": 75,
+   "time": 80,
    "level": "intermediate",
    "sections": [
     {
      "id": "fit",
-     "text": "Will it fit, and how fast can it go?",
+     "text": "Memory and speed: will it fit, and how fast can it go?",
      "level": 2
     },
     {
      "id": "phases",
-     "text": "Reading and writing are different work",
+     "text": "Prefill and decode: reading and writing are different work",
      "level": 2
     },
     {
      "id": "cache",
-     "text": "Never read the same thing twice",
+     "text": "KV cache and prompt caching: never read the same thing twice",
      "level": 2
     },
     {
      "id": "quantise",
-     "text": "Fewer bits",
+     "text": "Quantisation: fewer bits",
      "level": 2
     },
     {
      "id": "gguf",
-     "text": "Check an open-weight file",
+     "text": "GGUF: check an open-weight file",
      "level": 2
     },
     {
      "id": "speculative",
-     "text": "Guess ahead and check",
+     "text": "Speculative decoding: guess ahead and check",
      "level": 2
     },
     {
      "id": "batching",
-     "text": "Serving many people",
+     "text": "Batching: serving many people",
      "level": 2
     },
     {
      "id": "hardware",
-     "text": "The machine underneath",
+     "text": "Hardware: the machine underneath",
      "level": 2
     },
     {
@@ -12580,12 +12580,12 @@
    "sub": "Watch a diffusion model work in a world of two-pixel pictures, then scale the idea up.",
    "part": "ai",
    "section": "Large models",
-   "time": 75,
+   "time": 35,
    "level": "intermediate",
    "sections": [
     {
      "id": "plane",
-     "text": "A world of two-pixel pictures",
+     "text": "Diffusion in a world of two-pixel pictures",
      "level": 2
     },
     {
@@ -12595,22 +12595,22 @@
     },
     {
      "id": "guidance",
-     "text": "Obeying a prompt",
+     "text": "Guidance: obeying a prompt",
      "level": 2
     },
     {
      "id": "latent",
-     "text": "From two pixels to a million",
+     "text": "Latent diffusion: from two pixels to a million",
      "level": 2
     },
     {
      "id": "vision",
-     "text": "The other direction: models that see",
+     "text": "Vision: models that see",
      "level": 2
     },
     {
      "id": "provenance",
-     "text": "Real or made?",
+     "text": "Content Credentials: real or made?",
      "level": 2
     },
     {
@@ -12642,42 +12642,42 @@
    "sub": "Put a controlled application boundary around model requests.",
    "part": "ai",
    "section": "Building with models",
-   "time": 95,
+   "time": 85,
    "level": "intermediate",
    "sections": [
     {
      "id": "endpoint",
-     "text": "Design the endpoint",
+     "text": "Endpoint: design the request boundary",
      "level": 2
     },
     {
      "id": "turn-history",
-     "text": "What the server remembers between turns",
+     "text": "Turn history: what the server remembers between turns",
      "level": 2
     },
     {
      "id": "streams",
-     "text": "Assemble an event stream",
+     "text": "Event streams: assemble an event stream",
      "level": 2
     },
     {
      "id": "response-layers",
-     "text": "Three kinds of success in one reply",
+     "text": "Response layers: three kinds of success in one reply",
      "level": 2
     },
     {
      "id": "request-timeline",
-     "text": "Where the waiting time goes",
+     "text": "Request timeline: where the waiting time goes",
      "level": 2
     },
     {
      "id": "gateway",
-     "text": "Route by policy",
+     "text": "Model gateways: routing, prices and retries",
      "level": 2
     },
     {
      "id": "ambiguous-delivery",
-     "text": "When a request disappears halfway through",
+     "text": "Ambiguous delivery: when a request disappears halfway through",
      "level": 2
     },
     {
@@ -12714,37 +12714,37 @@
    "sub": "Give a model what a new colleague would need, get output a program can use, and test it.",
    "part": "ai",
    "section": "Building with models",
-   "time": 85,
-   "level": "intermediate",
+   "time": 45,
+   "level": "core",
    "sections": [
     {
      "id": "brief",
-     "text": "Write it like a note to a new colleague",
+     "text": "Writing a prompt: a note to a new colleague",
      "level": 2
     },
     {
      "id": "examples",
-     "text": "Show one, explain the edge",
+     "text": "Few-shot examples: show one, explain the edge",
      "level": 2
     },
     {
      "id": "structured",
-     "text": "Output for programs",
+     "text": "Structured output: answers for programs",
      "level": 2
     },
     {
      "id": "budget",
-     "text": "Context is a budget",
+     "text": "Context budget: what helps, not what fits",
      "level": 2
     },
     {
      "id": "long",
-     "text": "Long tasks: forget on purpose",
+     "text": "Compaction: long tasks, forget on purpose",
      "level": 2
     },
     {
      "id": "prompts-as-code",
-     "text": "Treat prompts like code",
+     "text": "Prompts as code: treat them like a program",
      "level": 2
     },
     {
@@ -12780,47 +12780,47 @@
    "sub": "Find the passage that answers the question, prove that you found it, and know when there is none.",
    "part": "ai",
    "section": "Building with models",
-   "time": 75,
+   "time": 80,
    "level": "intermediate",
    "sections": [
     {
      "id": "pipeline",
-     "text": "The whole pipeline",
+     "text": "Retrieval pipeline: the whole pipeline",
      "level": 2
     },
     {
      "id": "chunks",
-     "text": "Cut without cutting the answer",
+     "text": "Chunking: cut without cutting the answer",
      "level": 2
     },
     {
      "id": "search",
-     "text": "Two ways to search",
+     "text": "BM25 and embeddings: two ways to search",
      "level": 2
     },
     {
      "id": "ann",
-     "text": "A million vectors",
+     "text": "Vector search: a million vectors",
      "level": 2
     },
     {
      "id": "rerank",
-     "text": "Look twice",
+     "text": "Reranking: look twice",
      "level": 2
     },
     {
      "id": "answer",
-     "text": "Answer with sources, or not at all",
+     "text": "Answers with sources: or not at all",
      "level": 2
     },
     {
      "id": "evaluate",
-     "text": "Measure the search on its own",
+     "text": "Recall and rank: measure the search on its own",
      "level": 2
     },
     {
      "id": "need",
-     "text": "Do you need this at all?",
+     "text": "When retrieval is the wrong tool: do you need this at all?",
      "level": 2
     },
     {
@@ -12862,47 +12862,47 @@
    "sections": [
     {
      "id": "workflow",
-     "text": "Which step needs a model?",
+     "text": "Workflow or agent: which step needs a model?",
      "level": 2
     },
     {
      "id": "evidence-plan",
-     "text": "What would count as a complete answer?",
+     "text": "Evidence plan: what would count as a complete answer?",
      "level": 2
     },
     {
      "id": "tools",
-     "text": "Dispatch one operation",
+     "text": "Tool calls: dispatch one operation",
      "level": 2
     },
     {
      "id": "environment",
-     "text": "Control the execution environment",
+     "text": "Sandbox: control the execution environment",
      "level": 2
     },
     {
      "id": "consistent-reads",
-     "text": "How six screens become eight on paper",
+     "text": "Consistent reads: how six screens become eight on paper",
      "level": 2
     },
     {
      "id": "memory",
-     "text": "Manage memory and state",
+     "text": "Memory and state: manage them",
      "level": 2
     },
     {
      "id": "resume-task",
-     "text": "Remembering a task after an interruption",
+     "text": "Checkpoints: remembering a task after an interruption",
      "level": 2
     },
     {
      "id": "mcp",
-     "text": "Hooks, MCP and skills",
+     "text": "Hooks and skills",
      "level": 2
     },
     {
      "id": "progress-test",
-     "text": "How does an agent know when to stop?",
+     "text": "Stopping rules: how does an agent know when to stop?",
      "level": 2
     },
     {
@@ -12938,37 +12938,37 @@
    "sub": "Write a tool server by hand, then with the official package, and design tools a model can use.",
    "part": "ai",
    "section": "Building with models",
-   "time": 54,
+   "time": 55,
    "level": "intermediate",
    "sections": [
     {
      "id": "roles",
-     "text": "Who talks to whom",
+     "text": "Host, client and server: who talks to whom",
      "level": 2
     },
     {
      "id": "messages",
-     "text": "Three messages",
+     "text": "JSON-RPC messages: three messages",
      "level": 2
     },
     {
      "id": "by-hand",
-     "text": "A server in thirty lines",
+     "text": "MCP server by hand: a server in thirty lines",
      "level": 2
     },
     {
      "id": "sdk",
-     "text": "The same with the official package",
+     "text": "Official MCP package: the same server",
      "level": 2
     },
     {
      "id": "design",
-     "text": "Tools a model can use well",
+     "text": "Tool design: tools a model can use well",
      "level": 2
     },
     {
      "id": "risks",
-     "text": "What can go wrong",
+     "text": "MCP risks: what can go wrong",
      "level": 2
     },
     {
@@ -13004,47 +13004,47 @@
    "sub": "Coordinate agents while preserving limits, authority and evidence.",
    "part": "ai",
    "section": "Building with models",
-   "time": 59,
+   "time": 60,
    "level": "intermediate",
    "sections": [
     {
      "id": "replay",
-     "text": "Design a test you can replay",
+     "text": "Replay fixtures: design a test you can replay",
      "level": 2
     },
     {
      "id": "sdk",
-     "text": "Build a minimal SDK",
+     "text": "SDK: build a minimal runtime",
      "level": 2
     },
     {
      "id": "adapter-contract",
-     "text": "Who owns the meaning of a result?",
+     "text": "Provider adapters: who owns the meaning of a result?",
      "level": 2
     },
     {
      "id": "orchestration",
-     "text": "Coordinate specialised workers",
+     "text": "Orchestration: coordinate specialised workers",
      "level": 2
     },
     {
      "id": "critical-path",
-     "text": "Find the slow path through a team",
+     "text": "Critical path: find the slow path through a team",
      "level": 2
     },
     {
      "id": "a2a",
-     "text": "Communicate between agents",
+     "text": "A2A: communicate between agents",
      "level": 2
     },
     {
      "id": "observability",
-     "text": "Make decisions observable",
+     "text": "Observability: make decisions observable",
      "level": 2
     },
     {
      "id": "trace-accounting",
-     "text": "Read a trace like a timeline",
+     "text": "Trace accounting: read a trace like a timeline",
      "level": 2
     },
     {
@@ -13080,52 +13080,52 @@
    "sub": "Turn “looks better” into a number, and know how far to trust that number.",
    "part": "ai",
    "section": "Quality and safety",
-   "time": 64,
+   "time": 65,
    "level": "intermediate",
    "sections": [
     {
      "id": "define",
-     "text": "What does good mean?",
+     "text": "Success criteria: what does good mean?",
      "level": 2
     },
     {
      "id": "dataset",
-     "text": "A test set that resembles life",
+     "text": "Held-out cases: a test set that resembles life",
      "level": 2
     },
     {
      "id": "noise",
-     "text": "How much is 83%?",
+     "text": "Intervals and paired tests: how much is 83%?",
      "level": 2
     },
     {
      "id": "repeat",
-     "text": "Ask more than once",
+     "text": "Repeated trials: ask more than once",
      "level": 2
     },
     {
      "id": "judge",
-     "text": "A model as judge",
+     "text": "Judge models: a model as judge",
      "level": 2
     },
     {
      "id": "grader",
-     "text": "Debug a grader that rewards the wrong answer",
+     "text": "Graders: debug one that rewards the wrong answer",
      "level": 2
     },
     {
      "id": "cost",
-     "text": "More than right or wrong",
+     "text": "Cost per solved task: more than right or wrong",
      "level": 2
     },
     {
      "id": "pitfalls",
-     "text": "How test results go bad",
+     "text": "Evaluation pitfalls: how test results go bad",
      "level": 2
     },
     {
      "id": "production",
-     "text": "Watch it in real use",
+     "text": "Production monitoring: watch it in real use",
      "level": 2
     },
     {
@@ -13161,47 +13161,47 @@
    "sub": "Fool an assistant with one mail, then build it so that being fooled does no harm.",
    "part": "ai",
    "section": "Quality and safety",
-   "time": 100,
+   "time": 40,
    "level": "intermediate",
    "sections": [
     {
      "id": "lab",
-     "text": "One poisoned mail",
+     "text": "Prompt injection: one poisoned mail",
      "level": 2
     },
     {
      "id": "kinds",
-     "text": "Two attacks with similar names",
+     "text": "Jailbreak and prompt injection: two attacks with similar names",
      "level": 2
     },
     {
      "id": "trifecta",
-     "text": "The dangerous triangle",
+     "text": "The lethal trifecta: private data, strangers' text and a way out",
      "level": 2
     },
     {
      "id": "taint",
-     "text": "Follow the data",
+     "text": "Taint tracking: follow the data",
      "level": 2
     },
     {
      "id": "output",
-     "text": "The answer is untrusted too",
+     "text": "Untrusted output: the answer is untrusted too",
      "level": 2
     },
     {
      "id": "owasp",
-     "text": "Ten risks, one table",
+     "text": "OWASP Top 10: ten risks, one table",
      "level": 2
     },
     {
      "id": "supply",
-     "text": "Where did this model come from?",
+     "text": "Model supply chain: where did this model come from?",
      "level": 2
     },
     {
      "id": "redteam",
-     "text": "Test it like an attacker",
+     "text": "Red teaming: test it like an attacker",
      "level": 2
     },
     {
@@ -13236,8 +13236,8 @@
    "sub": "What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable \"random\" numbers break everything, and what cryptography costs",
    "part": "cry",
    "section": "Foundations",
-   "time": 110,
-   "level": "intermediate",
+   "time": 100,
+   "level": "core",
    "sections": [
     {
      "id": "goals",
@@ -13275,6 +13275,11 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
@@ -13296,7 +13301,7 @@
    "sub": "Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication",
    "part": "cry",
    "section": "Foundations",
-   "time": 90,
+   "time": 115,
    "level": "intermediate",
    "sections": [
     {
@@ -13326,12 +13331,17 @@
     },
     {
      "id": "xor",
-     "text": "XOR: the operation under every modern cipher",
+     "text": "XOR, the one-time pad and stream ciphers",
      "level": 2
     },
     {
      "id": "summary",
      "text": "What the classical ciphers teach",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -13369,7 +13379,7 @@
     },
     {
      "id": "hashes",
-     "text": "Hashes: fingerprints for data",
+     "text": "Hash functions in use: SHA-256, broken hashes and length extension",
      "level": 2
     },
     {
@@ -13385,6 +13395,11 @@
     {
      "id": "macs",
      "text": "MACs: integrity with a shared key",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -13420,7 +13435,7 @@
    "sub": "What \"MD5 and SHA-1 are broken\" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5",
    "part": "cry",
    "section": "Algorithms",
-   "time": 75,
+   "time": 50,
    "level": "advanced",
    "sections": [
     {
@@ -13440,7 +13455,7 @@
     },
     {
      "id": "exploit",
-     "text": "From noise to two meaningful files",
+     "text": "Exploiting a collision: from noise to two meaningful files",
      "level": 2
     },
     {
@@ -13456,6 +13471,11 @@
     {
      "id": "detect",
      "text": "Detecting collisions, and what to use instead",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -13507,7 +13527,7 @@
     },
     {
      "id": "keys",
-     "text": "Where symmetric keys come from",
+     "text": "Where symmetric keys come from: HKDF and envelope encryption",
      "level": 2
     },
     {
@@ -13518,6 +13538,11 @@
     {
      "id": "mac",
      "text": "Encrypting data on your Mac",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -13541,12 +13566,12 @@
    "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves and hybrid encryption",
    "part": "cry",
    "section": "Algorithms",
-   "time": 135,
+   "time": 140,
    "level": "intermediate",
    "sections": [
     {
      "id": "idea",
-     "text": "The idea: two keys, one trapdoor",
+     "text": "Public and private keys: two keys, one trapdoor",
      "level": 2
     },
     {
@@ -13577,6 +13602,11 @@
     {
      "id": "tools",
      "text": "Generating and inspecting keys on your Mac",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -13612,7 +13642,7 @@
    "sub": "What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key",
    "part": "cry",
    "section": "Algorithms",
-   "time": 100,
+   "time": 80,
    "level": "intermediate",
    "sections": [
     {
@@ -13643,6 +13673,11 @@
     {
      "id": "pitfalls",
      "text": "Pitfalls: signing the wrong thing, or trusting the wrong key",
+     "level": 2
+    },
+    {
+     "id": "exercises",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -13728,7 +13763,7 @@
     },
     {
      "id": "transparency",
-     "text": "When trust fails, and the guardrails",
+     "text": "When trust fails: Certificate Transparency and CAA",
      "level": 2
     },
     {
@@ -13739,6 +13774,11 @@
     {
      "id": "secrets",
      "text": "Secrets in daily work",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -13779,7 +13819,7 @@
    "sub": "The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac",
    "part": "cry",
    "section": "Protocols",
-   "time": 110,
+   "time": 65,
    "level": "intermediate",
    "sections": [
     {
@@ -13804,7 +13844,7 @@
     },
     {
      "id": "identity",
-     "text": "Identity, names and policy",
+     "text": "SNI, ECH, HSTS and mutual TLS: identity, names and policy",
      "level": 2
     },
     {
@@ -13820,6 +13860,11 @@
     {
      "id": "beyond",
      "text": "Other ways data is protected in transit",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -13848,7 +13893,7 @@
    "part": "cry",
    "section": "Protocols",
    "time": 110,
-   "level": "intermediate",
+   "level": "advanced",
    "sections": [
     {
      "id": "where",
@@ -13906,6 +13951,11 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "real",
      "text": "See it for real: IKE and ESP on the wire",
      "level": 2
@@ -13932,27 +13982,27 @@
    "sub": "From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.",
    "part": "cry",
    "section": "Protocols",
-   "time": 80,
+   "time": 70,
    "level": "intermediate",
    "sections": [
     {
      "id": "x3dh",
-     "text": "Writing to somebody who is asleep",
+     "text": "X3DH: writing to somebody who is asleep",
      "level": 2
     },
     {
      "id": "ratchet",
-     "text": "A new key for every message",
+     "text": "The double ratchet: a new key for every message",
      "level": 2
     },
     {
      "id": "groups",
-     "text": "Groups",
+     "text": "Group chats with MLS",
      "level": 2
     },
     {
      "id": "metadata",
-     "text": "What the envelope tells",
+     "text": "Metadata: what the envelope tells",
      "level": 2
     },
     {
@@ -13962,12 +14012,12 @@
     },
     {
      "id": "censorship",
-     "text": "Getting past a wall",
+     "text": "Censorship and bridges: getting past a wall",
      "level": 2
     },
     {
      "id": "less",
-     "text": "Collect less",
+     "text": "Data minimisation and k-anonymity: collect less",
      "level": 2
     },
     {
@@ -14004,42 +14054,42 @@
    "sections": [
     {
      "id": "quantum",
-     "text": "The machine that does not exist yet",
+     "text": "Quantum computers: the machine that does not exist yet",
      "level": 2
     },
     {
      "id": "harvest",
-     "text": "Recorded today, read in 2035",
+     "text": "Harvest now, decrypt later: recorded today, read in 2035",
      "level": 2
     },
     {
      "id": "lattice",
-     "text": "Hide a secret in noise",
+     "text": "Learning with errors and ML-KEM: hide a secret in noise",
      "level": 2
     },
     {
      "id": "bb84",
-     "text": "A key from physics",
+     "text": "Quantum key distribution: a key from physics",
      "level": 2
     },
     {
      "id": "sharing",
-     "text": "Three of five",
+     "text": "Secret sharing: three of five",
      "level": 2
     },
     {
      "id": "zk",
-     "text": "Prove it without saying it",
+     "text": "Zero-knowledge proofs: prove it without saying it",
      "level": 2
     },
     {
      "id": "compute",
-     "text": "Calculate with what you cannot see",
+     "text": "Homomorphic encryption and multi-party computation: calculate with what you cannot see",
      "level": 2
     },
     {
      "id": "vrf",
-     "text": "Dice nobody can load",
+     "text": "Verifiable random functions: dice nobody can load",
      "level": 2
     },
     {
@@ -14076,7 +14126,7 @@
    "sub": "Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool",
    "part": "cry",
    "section": "Further topics",
-   "time": 120,
+   "time": 130,
    "level": "intermediate",
    "sections": [
     {
@@ -14125,6 +14175,11 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
@@ -14151,7 +14206,7 @@
    "part": "sec",
    "section": "Planning",
    "time": 35,
-   "level": "intermediate",
+   "level": "core",
    "sections": [
     {
      "id": "questions",
@@ -14160,22 +14215,22 @@
     },
     {
      "id": "dfd",
-     "text": "Draw how the data flow",
+     "text": "Data-flow diagrams: draw where the data go",
      "level": 2
     },
     {
      "id": "stride",
-     "text": "Six nasty questions",
+     "text": "STRIDE: six nasty questions",
      "level": 2
     },
     {
      "id": "risk",
-     "text": "How bad is it?",
+     "text": "Ranking risks: how bad is it?",
      "level": 2
     },
     {
      "id": "principles",
-     "text": "Build it so that mistakes hurt less",
+     "text": "Design principles: build it so that mistakes hurt less",
      "level": 2
     },
     {
@@ -14264,6 +14319,11 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "real",
      "text": "See it for real: your own firewall and neighbours",
      "level": 2
@@ -14293,12 +14353,12 @@
    "sections": [
     {
      "id": "factors",
-     "text": "Prove it: know, have, are",
+     "text": "Authentication factors: know, have, are",
      "level": 2
     },
     {
      "id": "totp",
-     "text": "The six digits",
+     "text": "One-time codes (TOTP): the six digits",
      "level": 2
     },
     {
@@ -14376,7 +14436,7 @@
     },
     {
      "id": "authorisation",
-     "text": "And is it yours?",
+     "text": "Authorisation: and is it yours?",
      "level": 2
     },
     {
@@ -14386,7 +14446,7 @@
     },
     {
      "id": "sessions",
-     "text": "Staying logged in",
+     "text": "Sessions: staying logged in",
      "level": 2
     },
     {
@@ -14428,12 +14488,12 @@
    "sections": [
     {
      "id": "injection",
-     "text": "Data that turn into code",
+     "text": "Injection: data that turn into code",
      "level": 2
     },
     {
      "id": "csp",
-     "text": "If a script gets in anyway: CSP",
+     "text": "Content Security Policy: if a script gets in anyway",
      "level": 2
     },
     {
@@ -14448,42 +14508,42 @@
     },
     {
      "id": "framing",
-     "text": "Pages inside pages",
+     "text": "Clickjacking: pages inside pages",
      "level": 2
     },
     {
      "id": "hsts",
-     "text": "The first step must be encrypted too",
+     "text": "HSTS: the first step must be encrypted too",
      "level": 2
     },
     {
      "id": "sri",
-     "text": "Scripts from elsewhere",
+     "text": "Subresource integrity: scripts from elsewhere",
      "level": 2
     },
     {
      "id": "redirect",
-     "text": "Links that lie",
+     "text": "Open redirects: links that lie",
      "level": 2
     },
     {
      "id": "deep",
-     "text": "Data that reach too deep",
+     "text": "XXE and prototype pollution: data that reach too deep",
      "level": 2
     },
     {
      "id": "complexity",
-     "text": "Small inputs, enormous work",
+     "text": "ReDoS and hash flooding: small inputs, enormous work",
      "level": 2
     },
     {
      "id": "isolation",
-     "text": "Your own process, your own memory",
+     "text": "Site isolation: your own process, your own memory",
      "level": 2
     },
     {
      "id": "headers",
-     "text": "One page of headers",
+     "text": "Security headers on one page",
      "level": 2
     },
     {
@@ -14516,42 +14576,42 @@
    "sub": "Play every round of the arms race between overflows and defences, down to the processor.",
    "part": "sec",
    "section": "Systems and applications",
-   "time": 95,
+   "time": 80,
    "level": "intermediate",
    "sections": [
     {
      "id": "layout",
-     "text": "A program is one long row of bytes",
+     "text": "Stack and heap: a program is one long row of bytes",
      "level": 2
     },
     {
      "id": "overflow",
-     "text": "Round one: write past the end",
+     "text": "Round one, the buffer overflow: write past the end",
      "level": 2
     },
     {
      "id": "nx",
-     "text": "Round two: data must not run",
+     "text": "Round two, NX: data must not run",
      "level": 2
     },
     {
      "id": "rop",
-     "text": "Round three: use the code that is already there",
+     "text": "Round three, return-oriented programming: use the code that is already there",
      "level": 2
     },
     {
      "id": "aslr",
-     "text": "Round four: move the furniture",
+     "text": "Round four, ASLR: move the furniture",
      "level": 2
     },
     {
      "id": "canary",
-     "text": "Round five: a tripwire",
+     "text": "Round five, the stack canary: a tripwire",
      "level": 2
     },
     {
      "id": "cfi",
-     "text": "Round six: only planned jumps",
+     "text": "Round six, shadow stacks: only planned jumps",
      "level": 2
     },
     {
@@ -14561,7 +14621,7 @@
     },
     {
      "id": "spectre",
-     "text": "Below the program: the processor itself",
+     "text": "Spectre, Meltdown and Rowhammer: below the program",
      "level": 2
     },
     {
@@ -14593,7 +14653,7 @@
    "sub": "Take away everything a program does not need, so that taking it over is worth little.",
    "part": "sec",
    "section": "Systems and applications",
-   "time": 85,
+   "time": 45,
    "level": "intermediate",
    "sections": [
     {
@@ -14603,17 +14663,17 @@
     },
     {
      "id": "capabilities",
-     "text": "Root in forty pieces",
+     "text": "Linux capabilities: root in forty pieces",
      "level": 2
     },
     {
      "id": "seccomp",
-     "text": "Which questions may it ask the kernel?",
+     "text": "Seccomp: which questions may it ask the kernel?",
      "level": 2
     },
     {
      "id": "ebpf",
-     "text": "Programs that run inside the kernel",
+     "text": "eBPF: programs that run inside the kernel",
      "level": 2
     },
     {
@@ -14628,12 +14688,12 @@
     },
     {
      "id": "self",
-     "text": "Give up your rights yourself",
+     "text": "Privilege separation: give up your rights yourself",
      "level": 2
     },
     {
      "id": "macos",
-     "text": "On your Mac",
+     "text": "The App Sandbox: on your Mac",
      "level": 2
     },
     {
@@ -14673,17 +14733,17 @@
    "sections": [
     {
      "id": "chain",
-     "text": "Where can it go wrong?",
+     "text": "Supply chain attacks: where can it go wrong?",
      "level": 2
     },
     {
      "id": "less",
-     "text": "Take in less, and slowly",
+     "text": "Choosing packages: take in less, and slowly",
      "level": 2
     },
     {
      "id": "lock",
-     "text": "Write down exactly what you use",
+     "text": "Lock files: write down exactly what you use",
      "level": 2
     },
     {
@@ -14693,22 +14753,22 @@
     },
     {
      "id": "sigstore",
-     "text": "Who built this? Signatures without keys",
+     "text": "Sigstore and provenance: who built this?",
      "level": 2
     },
     {
      "id": "reproducible",
-     "text": "Same source, same bytes",
+     "text": "Reproducible builds: same source, same bytes",
      "level": 2
     },
     {
      "id": "attest",
-     "text": "Is the machine itself genuine?",
+     "text": "Remote attestation: is the machine itself genuine?",
      "level": 2
     },
     {
      "id": "pipeline",
-     "text": "Your own pipeline",
+     "text": "CI/CD: your own pipeline",
      "level": 2
     },
     {
@@ -14743,7 +14803,7 @@
    "sub": "Build a file that is two files, let real parsers open it, and design a check it cannot pass.",
    "part": "sec",
    "section": "Systems and applications",
-   "time": 38,
+   "time": 40,
    "level": "intermediate",
    "sections": [
     {
@@ -14753,7 +14813,7 @@
     },
     {
      "id": "build",
-     "text": "Build one",
+     "text": "Polyglots: build one",
      "level": 2
     },
     {
@@ -14768,7 +14828,7 @@
     },
     {
      "id": "differential",
-     "text": "Two readers, one archive",
+     "text": "Parser differentials: two readers, one archive",
      "level": 2
     },
     {
@@ -14778,17 +14838,17 @@
     },
     {
      "id": "bombs",
-     "text": "Files that explode",
+     "text": "Decompression bombs: files that explode",
      "level": 2
     },
     {
      "id": "zipslip",
-     "text": "Names that walk away",
+     "text": "Zip Slip: names that walk away",
      "level": 2
     },
     {
      "id": "defence",
-     "text": "A check that holds",
+     "text": "Safe uploads: a check that holds",
      "level": 2
     },
     {
@@ -14828,37 +14888,37 @@
    "sections": [
     {
      "id": "sources",
-     "text": "Notice what?",
+     "text": "Log sources: notice what?",
      "level": 2
     },
     {
      "id": "ids",
-     "text": "Known evil and strange behaviour",
+     "text": "Signatures, anomalies and behaviour",
      "level": 2
     },
     {
      "id": "correlation",
-     "text": "One event means nothing, twenty mean something",
+     "text": "SIEM and correlation: one event means nothing, twenty mean something",
      "level": 2
     },
     {
      "id": "tune",
-     "text": "Write a rule for a whole day",
+     "text": "Tuning a detection rule: a whole day",
      "level": 2
     },
     {
      "id": "cost",
-     "text": "What an alarm costs",
+     "text": "False alarms: what an alarm costs",
      "level": 2
     },
     {
      "id": "honeypot",
-     "text": "A door nobody should open",
+     "text": "Honeypots: a door nobody should open",
      "level": 2
     },
     {
      "id": "knocking",
-     "text": "Doors that do not look like doors",
+     "text": "Port knocking: doors that do not look like doors",
      "level": 2
     },
     {
@@ -14903,7 +14963,7 @@
    "sections": [
     {
      "id": "threats",
-     "text": "Think like a defender: threats before tools",
+     "text": "The stages of an attack: MITRE ATT&CK",
      "level": 2
     },
     {
@@ -14929,6 +14989,16 @@
     {
      "id": "ir",
      "text": "When something goes wrong: incident response",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
      "level": 2
     },
     {

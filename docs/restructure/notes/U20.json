@@ -86,7 +86,7 @@
  "placements": [],
  "redirects": [],
  "terms": [
-  "cross-site scripting (XSS) added to the glossary of sec-web, as the audit asked after C17.",
+  "cross-site scripting stays defined in dom. The audit asked for the entry in sec-web. A second glossary definition fails check --terms, so the lead removed it. The prose of sec-web still names the term.",
   "No glossary term was moved or dropped in this unit."
  ],
  "follow": [

@@ -165,7 +165,6 @@ CHAPTER = chapter('sec-web', 'The Browser’s Defences',
                   blocks, [
                            ('Content Security Policy (CSP)', 'a header that lists what a page may load and run: where scripts, frames and other content may come from'),
                            ('nonce (CSP)', 'a random value used once, here to mark the scripts you wrote'),
-                           ('cross-site scripting (XSS)', 'attacker script that runs in another user’s browser because glued text landed in a page'),
                            ('CSRF', 'a foreign page making your browser send a request with your cookies'),
                            ('subresource integrity', 'stating the hash a loaded script must have'),
                            ('ReDoS', 'stopping a server with a text on which a regular expression takes exponential time')],
