@@ -86,7 +86,6 @@ blocks = [
 
     H2('Affected customers: who has to be told?', 'affected'),
     P(f'''Now the question that matters most to the owner. `web.log` has {LINES} lines and {ORDERS} orders. Which customers had the changed script in their browser? The log contains the answer, because it notes the **size** of every answer. The delivered `cart.js` has {SAME} bytes, the changed one {_js}. Whoever received {_js} bytes and then sent an order has to be told.'''),
-    P(f'''The number is **{AFFECTED}**. Not all {ORDERS}, and not “some”. In the European Union the supervisory authority must be informed within 72 hours of the discovery, the affected people without delay if there is a high risk to them, and with card data there is. So write down when you learned of it: 10:41 local time on 14 March.'''),
     H2('Practice', 'practice'),
     EX('itp-site-ex1', 'Bring them into one order', 'py',
        'The lines of three logs are given as `(name, line)`. Those from `ftp` have no zone: they are local time, one hour ahead of UTC. Print all lines in the right order as `HH:MM:SS name rest`, in UTC.',
@@ -136,6 +135,7 @@ blocks = [
        f"""grep 'cart.js" 200 {_js}$' logs/web.log | awk '{{print $2}}' | sort -u > /tmp/got-it; grep 'POST /order' logs/web.log | grep -cFf /tmp/got-it""",
        hints=['The address is the second field.', '`grep -F -f FILE` looks for all lines of a file, literally. `-c` counts.'],
        why=f'{AFFECTED} of {ORDERS}. “All customers of the last week” would have been a frightening message to many who were never affected, “a few” an empty one.'),
+    P(f'''The number is **{AFFECTED}**. Not all {ORDERS}, and not “some”. In the European Union the supervisory authority must be informed within 72 hours of the discovery, the affected people without delay if there is a high risk to them, and with card data there is. So write down when you learned of it: 10:41 local time on 14 March.'''),
 
     PROJECT('itp-site-pr', 'What was changed on this website?', 'intermediate', 120, ['integrity', 'file comparison', 'logs', 'time zones', 'evidence', 'reporting'],
             H3('1. Question and scope'), P('''Write down the four questions: what, when, by whom, who is affected. Scope: the copies in the kit. The server itself stays switched off.'''),
