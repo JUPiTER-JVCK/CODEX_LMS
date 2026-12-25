@@ -9,9 +9,9 @@
  "base": "a943c128cd3899ca6efe0d5cf4902d090a769c3a",
  "times": {
   "wifi": {"formula": 102.84, "rounded": 105, "stated": 105},
-  "rfdev-alfa": {"formula": 118.58, "rounded": 120, "stated": 120},
+  "rfdev-alfa": {"formula": 118.70, "rounded": 120, "stated": 120},
   "rfdev-stack": {"formula": 86.68, "rounded": 85, "stated": 85},
-  "rfdev-wifimon": {"formula": 107.64, "rounded": 110, "stated": 110}
+  "rfdev-wifimon": {"formula": 107.71, "rounded": 110, "stated": 110}
  },
  "errata": {
   "E232": "already fixed. wifi/join still says WPA2-Personal uses Open System and WPA3-Personal uses SAE, authentication algorithm 3.",
@@ -66,7 +66,7 @@
  "follow": [
   "after fields: leave wifi and rfdev-alfa until the lead can change ble and sdr-basics in the same build. The build of this unit succeeded with the old after fields.",
   "rfdev-alfa level is intermediate. rfdev-stack level is advanced. Blueprint Q8.",
-  "Study times, nearest five: wifi 105, rfdev-alfa 120, rfdev-stack 85, rfdev-wifimon 110. Formula values were 102.84, 118.58, 86.68, 107.64.",
+  "Study times, nearest five: wifi 105, rfdev-alfa 120, rfdev-stack 85, rfdev-wifimon 110. Formula values were 102.84, 118.70, 86.68, 107.71.",
   "Practice heading added in wifi. Item IDs stay. The other three chapters already had Practice.",
   "No run of three or more command cards. Cards stay in the text. Card IDs stay.",
   "wifi locked box 2d4dcacb7084 was already changed with Gotti's yes. It was not changed further.",
@@ -77,7 +77,7 @@
   "wifi": [
    "opening: new link #sdr-decode, so the chapter follows the radio chapters. A reader from Networking is named in the same opening.",
    "air: new 5 MHz, 20 MHz, channels 1, 3, 4, 6 and 11, and only/not, the overlap reason the caption needs. The drawing stays in networks.",
-   "join: missing bare WPA3 against phase3 is E232, already fixed. The join list still says WPA2 and WPA3. New 1 is AID 1. New 7 is bit 7 of the RSN capabilities. New only/not explain capable and required.",
+   "join: missing bare WPA3 against phase3 is E232, already fixed. The join list still says WPA2 and WPA3. New 0 and 1 are status 0 and AID 1, already in the drawing. New 7 is bit 7 of the RSN capabilities. New only/not explain capable and required.",
    "wpa2: EAPOL is spelled out. No number changed.",
    "wpa3: new PBKDF2 against phase3 is E233, already fixed.",
    "pmf: new 11 and only against phase3 are E234, already fixed. New after is the action-frame sentence.",
@@ -87,11 +87,12 @@
   ],
   "rfdev-alfa": [
    "opening: looks back to wifi. SDR sentence now says the reader has already met it.",
-   "channels: table cell unchanged. New paragraph links #wifi/air",
+   "channels: table cell unchanged. New paragraph links #wifi/air and repeats 2.4 GHz, 5 MHz, 20 MHz, three, only and not, the overlap reason from wifi/air",
    "stack: new link #rfdev-wifimon/regression for channel context",
    "enumeration: new link #rfdev-wifimon/timing. C21 did not move the section.",
    "port: new code If 3, the interface number in the lsusb tree",
-   "facts against phase3 were empty apart from this unit's new links and If 3"
+   "port: If 3 is the interface number already named in the tree",
+   "facts leftovers against phase3 are these new links, numbers and limiting words, plus If 3"
   ],
   "rfdev-stack": [
    "opening and goals: missing ten and new eight are E236, already fixed. New two is the two closed boxes from rfdev-alfa.",
@@ -107,7 +108,7 @@
   "rfdev-wifimon": [
    "opening: new link #rfdev-stack. The tags of a beacon stay in this chapter, so the opening still names them.",
    "modes: hcxdumptool is named as a Wi-Fi capture tool. The card stays later in the chapter.",
-   "tapbytes: table cell unchanged. New paragraph explains aggregate",
+   "tapbytes: table cell unchanged. New paragraph explains aggregate. New 20 is bit 20, already in the table",
    "regression: new 6.18 is the heading, which now names the topic. The body already had 6.18.",
    "injection: new link #rfdev-wifimon/tags. The audit of a beacon stayed in this chapter.",
    "glossary: next is ble. SDR Fundamentals is now a look back."
