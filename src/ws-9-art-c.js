@@ -1,4 +1,4 @@
-/* Opening pictures, part 3: the security chapters. The kit is in ws-9-art-a.js. */
+/* Opening pictures: Cryptography, Defensive Security and Ethical Hacking. The kit is in ws-9-art-a.js. */
 (function () {
   'use strict';
   var A = window.__art; if (!A) return;

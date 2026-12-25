@@ -1,4 +1,4 @@
-/* Learn to Code part: paired editors.
+/* Programming part: paired editors.
    codetry  the same small program in Python and in JavaScript, both editable and runnable in the page.
             "Run both" compares what the two print, which is the point: different spelling, same idea.
    args = {title, py, js, out, note}   out is what the Python version prints (recorded when the book is built) */

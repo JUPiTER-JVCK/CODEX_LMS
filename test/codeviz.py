@@ -1,4 +1,4 @@
-"""Browser tests for the Learn to Code part: the code stepper, the paired editors and Bit's grid world.
+"""Browser tests for the Programming part: the code stepper, the paired editors and Bit's grid world.
 
 usage: python3 test/codeviz.py        (needs dist/ served, see test/served.py)
 

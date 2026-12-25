@@ -1,4 +1,4 @@
-/* Projects part, "Field Projects (iTERMiNAL)" section, labs part 2: P03 to P06.
+/* Field Projects (iTERMiNAL), labs part 2: P03 to P06.
    itppcap       P03  a capture, frame by frame: the ladder, every field with its bytes, and the pcap headers
    itpcsum       P03  the IPv4 header checksum, word by word, and what a router changes
    itpmacho      P04  a universal Mach-O: its slices, load commands, libraries and signature, clean against tampered

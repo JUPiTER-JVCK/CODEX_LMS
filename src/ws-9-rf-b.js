@@ -1,4 +1,4 @@
-/* RF and wireless instrument chapters, second set: link budget, driver stack, line codes, protocol overhead. Models only: nothing here talks to a radio. */
+/* Wireless and Radio chapters, second set: link budget, driver stack, line codes, protocol overhead. Models only: nothing here talks to a radio. */
 (function () {
   'use strict';
   const W = window.__widgets;

@@ -1,4 +1,4 @@
-/* Projects part, "Field Projects (iTERMiNAL)" section: the rules and the arithmetic every lab uses (window.__itp).
+/* Field Projects (iTERMiNAL): the rules and the arithmetic every lab uses (window.__itp).
    Pure functions: bytes or text in, answer out, no DOM and nothing sent anywhere. test/itpviz.py checks each group
    against an independent implementation written in Python (zlib, hashlib, hmac, ipaddress, cryptography, the idna
    codec, lxml, pefile, lief) or against a port of the iTERMiNAL Swift source it models (version 7.3.3, commit 108f351).

@@ -1,4 +1,4 @@
-/* RF and wireless instrument chapters. Models only: nothing here talks to a radio. The data comes from labs/rf through the widget arguments. */
+/* Wireless and Radio chapters. Models only: nothing here talks to a radio. The data comes from labs/rf through the widget arguments. */
 (function () {
   'use strict';
   const W = window.__widgets;

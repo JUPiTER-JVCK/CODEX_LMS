@@ -1,4 +1,4 @@
-/* Security part: log triage drill. Read one real-format log line at a time and decide: normal, noise, or investigate now. */
+/* Defensive Security part: log triage drill. Read one real-format log line at a time and decide: normal, noise, or investigate now. */
 (function () {
   'use strict';
   if (!window.__core) return;

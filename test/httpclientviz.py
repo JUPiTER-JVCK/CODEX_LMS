@@ -1,4 +1,4 @@
-"""Browser tests for the HTTP Client Workbench chapter (src/ws-9-httpclient*.js).
+"""Browser tests for the Web Studio chapters (src/ws-9-httpclient*.js).
 
 The rules behind the labs (window.__hc) are compared with independent work done here in Python: a second implementation, written from the iTERMiNAL
 Swift source (DownloadPolicy.isLocalHost, AssistantDestination.isLoopback, RobotsTxtParser, RobotsRules), checked against the engine on hundreds of generated

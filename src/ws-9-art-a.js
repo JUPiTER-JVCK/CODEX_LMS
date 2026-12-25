@@ -43,7 +43,7 @@
   function laptop(x, y, cls) { return box(x - 30, y - 22, 60, 38, cls, 4) + box(x - 25, y - 17, 50, 28, 'panel', 2) + path('M' + (x - 38) + ' ' + (y + 20) + 'h76l-5 6h-66z', cls); }
   function server(x, y, cls) { return map(3, function (i) { return box(x - 24, y - 24 + i * 17, 48, 14, cls, 3) + dot(x + 16, y - 17 + i * 17, 2.2, 'panel') + box(x - 18, y - 19 + i * 17, 18, 4, 'panel', 2, 'opacity=".6"'); }); }
   function person(x, y, cls) { return dot(x, y - 13, 9, cls) + path('M' + (x - 16) + ' ' + (y + 18) + 'a16 18 0 0 1 32 0z', cls); }
-  // Bit, the robot of the Learn to Code part
+  // Bit, the robot of the Programming part
   function robot(x, y, s, cls) { return group(line(0, -27, 0, -36, 's' + cls + ' w3') + dot(0, -38, 3.6, 'b') + box(-17, -27, 34, 25, cls, 8) + dot(-7, -15, 3.8, 'panel') + dot(7, -15, 3.8, 'panel') + box(-13, 1, 26, 20, cls, 6) + dot(-9, 24, 4.4, 'ink') + dot(9, 24, 4.4, 'ink'), '', 'transform="translate(' + n(x) + ' ' + n(y) + ') scale(' + s + ')"'); }
   window.__art = { SC: SC, n: n, rnd: rnd, gauss: gauss, range: range, map: map, dot: dot, box: box, line: line, path: path, text: text, group: group, poly: poly, curve: curve, arc: arc, arrow: arrow, delay: delay, tag: tag, cross: cross, tick: tick, lock: lock, key: key, doc: doc, laptop: laptop, server: server, person: person, robot: robot };
 
