@@ -87,6 +87,7 @@ blocks = [
             'Switch on **Local-only AI** for the Space you work in. It then accepts only an address on this computer, written `127.0.0.1` or `[::1]`, never falls back to a remote model, and asks you before it takes over imported settings. Whatever goes to a model, local or not, passes through **Review AI Request** first, from all nine places in the app that use one. There you see exactly what will be sent, after masking, and can change it or leave parts out. '
             'A request holds at most 256 KiB. The key for a service stays in the Keychain and is sent only to the address it belongs to; redirects are refused.'),
     P('''The command notes are advice, and the source says so: *“no warning does not mean safe”*. They notice `sudo` (“Runs with administrator rights.”), `rm -r` (“Deletes folders and everything in them.”), `curl … | sh` (“Runs a script straight from the network.”), `git push --force` (“Overwrites history on the remote.”) and a short list of others. A dry run such as `git push --force --dry-run` gets no note, because it changes nothing. But a missing note proves nothing by itself: read the command, and ask what it will do.'''),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-triage-pr', 'Something is wrong on this machine', 'intermediate', 120, ['incident response', 'log analysis', 'PATH', 'evidence', 'containment', 'reporting'],
             H3('1. Question and scope'),
@@ -171,6 +172,7 @@ blocks = [
             [('Accept it', False), ('Check the log yourself: it contains text written to mislead whoever reads it', True), ('Ask the assistant again', False), ('Delete the log', False)],
             'Logs are untrusted input. Summaries are a starting point, never the evidence.')),
 
+
     H2('See it for real', 'real'),
     SH('type -a sudo; echo "$PATH" | tr : "\\n"'),
     SH("grep 'Accepted' auth.log"),
@@ -178,8 +180,7 @@ blocks = [
     SH('sh teardown.sh && command -v sudo'),
 
     H2('Key terms and what comes next', 'next'),
-    P('''The next project takes the same question to a website: [P11: Who changed this website, and what?](#itp-site). For the attacker’s side of the SSH half, see [SSH, Attack, Pivot, Defend](#hack-ssh); for hardening the machine afterwards, [Defending Your Mac and Servers](#defend); for a bigger build that puts several of these skills together, the [capstone](#capstone).'''),
-]
+    P('''The next project takes the same question to a website: [P11: Who changed this website, and what?](#itp-site). For the attacker’s side of the SSH half, see [SSH, Attack, Pivot, Defend](#hack-ssh); for hardening the machine afterwards, [Defending Your Mac and Servers](#defend); for a bigger build that puts several of these skills together, the [capstone](#capstone).'''),]
 
 terms = [
     ('shim', 'a small program that stands in front of another, usually passing the call on'),

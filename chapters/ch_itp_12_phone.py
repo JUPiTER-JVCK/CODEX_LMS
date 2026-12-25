@@ -72,6 +72,26 @@ blocks = [
     P('''Unix counts seconds from 1970. Apple counts from the first of January 2001, and in newer databases not seconds but billionths of seconds. Chrome counts millionths from the year 1601, because the calendar in Windows begins there. With a wrong guess you land in the year 1995 or 2057. The art is to recognise the size of the number at a glance: ten digits, thirteen, seventeen, eighteen.'''),
     TERM("$ sqlite3 -readonly 'file:messages.db?immutable=1' \"\n    " + STORY_SQL + '"\n' + ''.join('%s\n' % '|'.join(row) for row in STORY)),
     P('''Now everything is in one order, and the story of an evening becomes visible: which message, which call, which page looked up afterwards. Note what `datetime` returns: UTC. For the family’s memory (“it was after dinner”) you have to convert to local time, and write that down.'''),
+
+    H2('Deleted is not gone', 'deleted'),
+    P(f'''Now the door code. Look at the numbers of the messages. They are handed out in order, and two stretches are missing: {RUNS[0][0]} to {RUNS[0][1]}, and a single one, number {SINGLE}. The long stretch is advertising that she cleaned up in one go. The single one is what we are looking for.'''),
+    SH('''
+    sqlite3 -readonly 'file:messages.db?immutable=1' "SELECT id - 1 AS missing_before, person, text FROM message m
+      WHERE NOT EXISTS (SELECT 1 FROM message WHERE id = m.id - 1) AND id > 1"
+    '''),
+    P(f'''A SQLite file consists of **pages**, here {PAGES} of {PSIZE:,} bytes. On each page the records stand from the back to the front, and at the beginning there is a list of where each one starts. If you delete a record, its entry disappears from the list, and its place is marked as free. The text itself is not touched, until something new needs the space. Whole pages that have become empty go on a list of free pages, here {FREE}.'''),
+    WIDGET('itpdb', project=PJ),
+    TABLE(['Try', 'What you see'], [
+        ['Search for `code`', 'The message is there, twice even: when the page became full, SQLite moved half of it to a new one and left the old copy behind.'],
+        ['The dashed page', 'It belongs to nobody. All of it is old advertising.'],
+        ['Page 1', 'The register of the tables. The commands that created them are stored as text.'],
+        ['Compare “records” and “texts in free space” of one page', 'The free space shows what was there before, sometimes only half of it, where something new has been written over it.'],
+    ]),
+    P('''In the terminal `strings messages.db | grep -i code` is enough for this find. But the lab shows more: **where** it stands. That is the difference between “somewhere in the file” and “in the free space of the page that belongs to the table `message`, between the messages of ''' + (f'{int(NEAR[0][0])} January' if NEAR[0] == NEAR[1] else f'{int(NEAR[0][0])} and {int(NEAR[1][0])} January') + '''”. The second one you can defend.'''),
+    CALLOUT('warn', 'What you may conclude and what not',
+            'You found a text. That it was a message, from Birgit and from that week, follows from its surroundings: the name stands directly in front of it, and the number is missing in the list. Say it like that. Fragments can also come from drafts, from another app that shares the file, or from an old copy. “In the free space there is …” is a finding. “She was told …” is a conclusion, and it needs its reasons.'),
+    P('''And the other way round, for yourself: if **you** delete something, it is not gone. `VACUUM` rewrites the whole database without the gaps, and `secure_delete` overwrites with zeros at once. Whoever builds an app for private messages should switch it on.'''),
+    H2('Practice', 'practice'),
     EX('itp-phone-ex1', 'Recognise the calendar', 'py',
        'Write `when(value)`, which returns the time as a `datetime` in UTC. Try six calendars in this order: Unix seconds, Unix milliseconds, Apple seconds and Apple nanoseconds (both from 2001), WebKit microseconds and Windows steps of 100 nanoseconds (both from 1601). Return the first reading whose year is between 2005 and 2035. If none fits, raise `ValueError`.',
        '''
@@ -105,25 +125,6 @@ blocks = [
            raise AssertionError("5 is not a plausible time")
        ''',
        why='For 9 digits two readings can be plausible: 789241642 is 1995 for Unix and 2026 for Apple. That is why the years are limited.'),
-
-    H2('Deleted is not gone', 'deleted'),
-    P(f'''Now the door code. Look at the numbers of the messages. They are handed out in order, and two stretches are missing: {RUNS[0][0]} to {RUNS[0][1]}, and a single one, number {SINGLE}. The long stretch is advertising that she cleaned up in one go. The single one is what we are looking for.'''),
-    SH('''
-    sqlite3 -readonly 'file:messages.db?immutable=1' "SELECT id - 1 AS missing_before, person, text FROM message m
-      WHERE NOT EXISTS (SELECT 1 FROM message WHERE id = m.id - 1) AND id > 1"
-    '''),
-    P(f'''A SQLite file consists of **pages**, here {PAGES} of {PSIZE:,} bytes. On each page the records stand from the back to the front, and at the beginning there is a list of where each one starts. If you delete a record, its entry disappears from the list, and its place is marked as free. The text itself is not touched, until something new needs the space. Whole pages that have become empty go on a list of free pages, here {FREE}.'''),
-    WIDGET('itpdb', project=PJ),
-    TABLE(['Try', 'What you see'], [
-        ['Search for `code`', 'The message is there, twice even: when the page became full, SQLite moved half of it to a new one and left the old copy behind.'],
-        ['The dashed page', 'It belongs to nobody. All of it is old advertising.'],
-        ['Page 1', 'The register of the tables. The commands that created them are stored as text.'],
-        ['Compare “records” and “texts in free space” of one page', 'The free space shows what was there before, sometimes only half of it, where something new has been written over it.'],
-    ]),
-    P('''In the terminal `strings messages.db | grep -i code` is enough for this find. But the lab shows more: **where** it stands. That is the difference between “somewhere in the file” and “in the free space of the page that belongs to the table `message`, between the messages of ''' + (f'{int(NEAR[0][0])} January' if NEAR[0] == NEAR[1] else f'{int(NEAR[0][0])} and {int(NEAR[1][0])} January') + '''”. The second one you can defend.'''),
-    CALLOUT('warn', 'What you may conclude and what not',
-            'You found a text. That it was a message, from Birgit and from that week, follows from its surroundings: the name stands directly in front of it, and the number is missing in the list. Say it like that. Fragments can also come from drafts, from another app that shares the file, or from an old copy. “In the free space there is …” is a finding. “She was told …” is a conclusion, and it needs its reasons.'),
-    P('''And the other way round, for yourself: if **you** delete something, it is not gone. `VACUUM` rewrites the whole database without the gaps, and `secure_delete` overwrites with zeros at once. Whoever builds an app for private messages should switch it on.'''),
 
     PROJECT('itp-phone-pr', 'What does this phone still remember?', 'intermediate', 120, ['SQLite', 'forensics', 'time formats', 'hex', 'privacy'],
             H3('1. Question and scope'), P('''Write down the two wishes and who gave them to you. Everything else is out of scope. Fingerprints of both files. Work on copies.'''),
@@ -166,6 +167,7 @@ blocks = [
           Q('What happens to a deleted record in SQLite, if nothing else is set?', [('Its place is given back and the bytes stay until they are needed', True), ('It is overwritten with zeros', False)], '`secure_delete` would do the latter.'),
           Q('A jealous husband asks you to look at the phone of his wife “only for her safety”. What do you do?', [('Refuse', True), ('Look, but report only what is dangerous', False)], 'Consent comes from the owner of the data and from nobody else.')),
 
+
     H2('See it for real: your own Mac remembers', 'real'),
     P('''Your browser keeps its history in this format. Copy first, because the browser has it open. Safari’s file needs *Full Disk Access* for the terminal.'''),
     SH('''
@@ -175,8 +177,7 @@ blocks = [
     P('''Apple seconds since 2001, with fractions. In Chrome the file is called `History`, and `last_visit_time` counts microseconds from 1601. Delete the folder afterwards.'''),
 
     H2('Key terms and what comes next', 'next'),
-    P('''The [description of the file format](https://www.sqlite.org/fileformat2.html) is one of the best specifications there are, and the lab above is written from it. For real cases there are free tools such as [iLEAPP and ALEAPP](https://github.com/abrignoni/iLEAPP), which know hundreds of app databases. Next: [P13: Why is this page so slow?](#itp-slow).'''),
-]
+    P('''The [description of the file format](https://www.sqlite.org/fileformat2.html) is one of the best specifications there are, and the lab above is written from it. For real cases there are free tools such as [iLEAPP and ALEAPP](https://github.com/abrignoni/iLEAPP), which know hundreds of app databases. Next: [P13: Why is this page so slow?](#itp-slow).'''),]
 
 terms = [
     ('write-ahead log (SQLite WAL file)', 'a second file next to a SQLite database that holds the newest changes until they are merged'),

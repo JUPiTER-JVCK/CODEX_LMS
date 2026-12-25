@@ -61,6 +61,7 @@ blocks = [
     P('''In iTERMiNAL, use **Network → Host Lookup**: type `localhost`, set the port to 8443 and press **Check Certificate**. It shows the chain the server sent and, because your Mac does not trust the lab CA, the system’s refusal and its reason. That is what you want: a tool that looks at a broken certificate and still refuses it. A request in Requests mode to the same address fails, and there is no button to make it succeed.'''),
     CALLOUT('mac', 'Trusting the lab CA for one command only',
             'macOS tools read the keychain; OpenSSL-based tools read a file. For this project, pass `ca.pem` to each command (`curl --cacert`, `openssl -CAfile`, Python’s `ssl.create_default_context(cafile="ca.pem")`). Do not double-click it into your keychain. If you have, open Keychain Access, find “Example Lab Root CA” and delete it.'),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-cert-pr', 'Why does this HTTPS connection fail?', 'intermediate', 90, ['x509', 'chains', 'TLS errors', 'DER', 'fingerprints', 'reporting'],
             H3('1. Question and scope'),
@@ -104,6 +105,7 @@ blocks = [
             [('PEM is encrypted', False), ('The fingerprint is defined over the DER bytes; PEM is a text wrapping of them', True), ('SHA-256 cannot hash text', False), ('It is not useless: both are the same', False)],
             'Hash the DER. Every tool that shows a fingerprint does.')),
 
+
     H2('See it for real: a public test site', 'real'),
     P('''`badssl.com` is a site run so people can see broken certificates on purpose. Look, compare the wording with your lab, and do not override anything.'''),
     SH('curl -sI https://expired.badssl.com/ ; echo "exit $?"'),
@@ -112,8 +114,7 @@ blocks = [
     P('''If you have no network, the six lab cases are the same failures. If the public site changes (they do renew their certificates), trust your lab results.'''),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P03: What happened on the wire?](#itp-pcap) goes one layer down, to the packets a connection is made of. For the theory behind this project, read [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls).'''),
-]
+    P('''Next: [P03: What happened on the wire?](#itp-pcap) goes one layer down, to the packets a connection is made of. For the theory behind this project, read [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls).'''),]
 
 terms = [
     ('root certificate', 'a self-signed CA certificate in a client’s trust store: the end of every path'),

@@ -58,6 +58,7 @@ blocks = [
     P('''The link carries a `session=` value that starts `eyJ`: a **JSON Web Token**. Its first two parts are Base64URL JSON that anyone can read; the third is a signature that only the holder of the key could make. The kit’s settings contained a `jwt_secret`. Does it sign this token?'''),
     WIDGET('itpjwt', project=PJ),
     P('''It does, which tells you the link and the attachment are one campaign, built by one kit. In a real case the token’s claims (who it targets, when it was made) go into your timeline, and the secret goes to whoever runs the real service it imitates, in case it was stolen from them.'''),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-decode-pr', 'What does this phishing kit hide?', 'intermediate', 90, ['email headers', 'URL parsing', 'IDN', 'encodings', 'XOR', 'JWT', 'indicators'],
             H3('1. Question and scope'),
@@ -116,14 +117,14 @@ blocks = [
             [('As a clickable link, so colleagues can check it', False), ('Defanged: hxxps://collect[.]evil[.]test/p', True), ('Base64-encoded', False), ('Left out, to be safe', False)],
             'Defanged indicators can be copied and searched but not clicked by accident.')),
 
+
     H2('See it for real: decoding from the shell', 'real'),
     SH("grep -o 'var d = \"[^\"]*' invoice-2026-0412.html | cut -d'\"' -f2 | base64 -d | gunzip | python3 -c \"import sys;print(bytes(b^0x5a for b in sys.stdin.buffer.read()).decode())\""),
     SH("python3 -c \"print('xn--pyroll-example-vtl'.encode().decode('idna'))\""),
     SH("echo 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9' | base64 -d; echo"),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P06: What is listening, and who can reach it?](#itp-inventory) turns from what arrives to what you expose. For more on mail authentication see [DNS mail](#hack-dns/mail); for the encodings, [Cryptography Foundations](#crypto).'''),
-]
+    P('''Next: [P06: What is listening, and who can reach it?](#itp-inventory) turns from what arrives to what you expose. For more on mail authentication see [DNS mail](#hack-dns/mail); for the encodings, [Cryptography Foundations](#crypto).'''),]
 
 terms = [
     ('phishing', 'a message that imitates someone trusted to get the reader to act: click, sign in, pay, open'),

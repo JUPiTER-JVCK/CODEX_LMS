@@ -53,6 +53,18 @@ blocks = [
 
     H2('Lines, not messages', 'framing'),
     P('''A Unix socket is a stream of bytes, not a series of messages. One `recv()` can return half a line, or three and a half. The protocol puts each JSON object on its own line, so the client keeps a buffer, cuts complete lines off the front, and keeps the rest for the next read. The app does the same on its side and refuses a line longer than 1 MiB with one error before closing the connection: without a limit, a client that never sends a newline would make the app buffer forever.'''),
+
+    H2('What the app tells you', 'events'),
+    P('''After `subscribe`, the connection also receives **events**, objects with `event` and `data` and no `id`. An unscoped credential can see up to 27 event types: sessions starting and exiting, tabs and panes, browser navigation, `http.sent`, `host.exec`, `automation.fired`, and `session.command.finished` with the exit status of each command. A client must therefore expect an event while it is waiting for a reply, which is why `itpctl.Client.read()` keeps a queue.'''),
+    WIDGET('itptimeline', project=PJ),
+    CALLOUT('gotcha', 'No zsh integration, no command events',
+            '`session.command.finished` comes from shell integration marks (OSC 633) that iTERMiNAL’s **zsh** integration writes. Each A, C, D, E and P mark carries the same per-launch 128-bit nonce. In bash, fish or a shell with integration turned off, the event never arrives, and a script that waits for it waits forever. Give every wait a timeout.'),
+
+    H2('Commands on a host, with nobody watching', 'exec'),
+    P('''`host.exec` runs one command on a saved SSH host and returns its output and exit status, with no terminal at all. It is built to be hard to misuse: the host must have **Allow scripted commands** ticked by you (an imported host never has it); ssh runs with BatchMode and no tty, no stdin, no agent and no forwards; a command is at most 4,000 characters or 100 words; it times out after 30 seconds by default (1 to 120); each stream is cut at 200,000 characters; three can run at once; and **API activity** in Settings → Security records the last 500 outcomes across API commands, including time, client label, command and decision.'''),
+    SH('iterminalctl exec --timeout 10 itp-web uptime; echo "exit $?"'),
+    P('''Untick the host and run it again: you get *“itp-web doesn't allow scripted commands. Tick “Allow scripted commands” for it in Settings → Connections …”* and exit status 125. Make that refusal part of your report: it is evidence the lock works.'''),
+    H2('Practice', 'practice'),
     EX('itp-api-ex1', 'Cut a stream into lines', 'py',
        'Write `feed(chunk)`: add the bytes to a buffer and return the complete lines (without the newline), keeping any partial line for the next call. Skip blank lines.',
        '''
@@ -92,17 +104,6 @@ blocks = [
        hints=['Split once at the first newline, keep the rest in `buf`, and loop while a newline remains.'],
        why='This is `Lines` in `itpctl.py`, and the same idea as the app’s RequestLineBuffer. Every line-based protocol over TCP or a Unix socket needs it.'),
 
-    H2('What the app tells you', 'events'),
-    P('''After `subscribe`, the connection also receives **events**, objects with `event` and `data` and no `id`. An unscoped credential can see up to 27 event types: sessions starting and exiting, tabs and panes, browser navigation, `http.sent`, `host.exec`, `automation.fired`, and `session.command.finished` with the exit status of each command. A client must therefore expect an event while it is waiting for a reply, which is why `itpctl.Client.read()` keeps a queue.'''),
-    WIDGET('itptimeline', project=PJ),
-    CALLOUT('gotcha', 'No zsh integration, no command events',
-            '`session.command.finished` comes from shell integration marks (OSC 633) that iTERMiNAL’s **zsh** integration writes. Each A, C, D, E and P mark carries the same per-launch 128-bit nonce. In bash, fish or a shell with integration turned off, the event never arrives, and a script that waits for it waits forever. Give every wait a timeout.'),
-
-    H2('Commands on a host, with nobody watching', 'exec'),
-    P('''`host.exec` runs one command on a saved SSH host and returns its output and exit status, with no terminal at all. It is built to be hard to misuse: the host must have **Allow scripted commands** ticked by you (an imported host never has it); ssh runs with BatchMode and no tty, no stdin, no agent and no forwards; a command is at most 4,000 characters or 100 words; it times out after 30 seconds by default (1 to 120); each stream is cut at 200,000 characters; three can run at once; and **API activity** in Settings → Security records the last 500 outcomes across API commands, including time, client label, command and decision.'''),
-    SH('iterminalctl exec --timeout 10 itp-web uptime; echo "exit $?"'),
-    P('''Untick the host and run it again: you get *“itp-web doesn't allow scripted commands. Tick “Allow scripted commands” for it in Settings → Connections …”* and exit status 125. Make that refusal part of your report: it is evidence the lock works.'''),
-
     PROJECT('itp-api-pr', 'Make the terminal do the boring part', 'advanced', 120, ['Unix sockets', 'JSON lines', 'events', 'browser automation', 'least privilege', 'secrets handling'],
             H3('1. Question and scope'),
             P('''“Can a script set up my working tabs, run my checks and tell me the result, without weakening my Mac?” Scope: your own Mac, the lab page, and `itp-web` from P07 as the only host allowed scripted commands.'''),
@@ -139,14 +140,14 @@ blocks = [
             [('uptime failed', False), ('It timed out', False), ('It could not run: for example, the host does not allow scripted commands', True), ('The token is wrong', False)],
             '124 is a timeout, 125 means the command could not run at all; otherwise you get the command’s own exit status.')),
 
+
     H2('See it for real', 'real'),
     SH('ls -la ~/Library/Application\\ Support/iTERMiNAL/ | grep -E "api\\.sock"'),
     SH('iterminalctl ping && iterminalctl app.info'),
 
 
     H2('Key terms and what comes next', 'next'),
-    P('''For HTTP APIs, which this is not, see [Web APIs](#apis); for scripts in general, [Shell Scripting in zsh](#scripting). Next: [P09: Get the data out of the page](#itp-extract) uses the browser and Extract to collect data politely.'''),
-]
+    P('''For HTTP APIs, which this is not, see [Web APIs](#apis); for scripts in general, [Shell Scripting in zsh](#scripting). Next: [P09: Get the data out of the page](#itp-extract) uses the browser and Extract to collect data politely.'''),]
 
 terms = [
     ('Unix domain socket', 'a local socket that is a file: only processes on the same machine with permission on the file can connect'),

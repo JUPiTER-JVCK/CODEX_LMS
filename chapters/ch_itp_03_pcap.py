@@ -44,6 +44,7 @@ blocks = [
     WIDGET('itpcsum', project=PJ),
     CALLOUT('note', 'Neither #HEX nor Wireshark checks it by default',
             'iTERMiNAL’s packet dissector shows the checksum field but does not validate it. Wireshark turned IP, TCP and UDP checksum validation off by default because offloading made so many good packets look bad. When you need it, `tshark -o ip.check_checksum:TRUE -o tcp.check_checksum:TRUE` turns it on.'),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-pcap-pr', 'What happened on the wire?', 'intermediate', 75, ['pcap', 'Ethernet', 'IPv4', 'TCP', 'DNS', 'timing'],
             H3('1. Question and scope'),
@@ -114,6 +115,7 @@ blocks = [
             [('An error code', False), ('A pointer to the name at offset 12 of the DNS message', True), ('The TTL', False), ('A compressed IP address', False)],
             'The top two bits set (C0) mark a pointer; the remaining 14 bits are the offset, which is where the question’s name starts.')),
 
+
     H2('See it for real: capture your own', 'real'),
     P('''On your own Mac and your own network, capture one request to a site you run (or to `localhost`), then read it with the same eyes.'''),
     SH("sudo tcpdump -i lo0 -w mine.pcap 'tcp port 8000'   # in one window; Ctrl-C when done"),
@@ -122,8 +124,7 @@ blocks = [
     P('''On loopback (`lo0`) the link type is BSD loopback, not Ethernet: the first four bytes of each frame are the address family. #HEX → Structure reads that too.'''),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P04: What will this program load and do?](#itp-binary) reads another structured file, an executable, without running it. To go further with captures, [Wireshark Packet Analysis](#wireshark) covers filters, streams and statistics.'''),
-]
+    P('''Next: [P04: What will this program load and do?](#itp-binary) reads another structured file, an executable, without running it. To go further with captures, [Wireshark Packet Analysis](#wireshark) covers filters, streams and statistics.'''),]
 
 terms = [
     ('pcapng', 'the newer capture format made of typed blocks, with room for comments and several interfaces'),

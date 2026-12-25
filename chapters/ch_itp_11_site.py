@@ -83,6 +83,11 @@ blocks = [
     P('''That is the strongest kind of evidence: not “probably local time”, but “every other assumption leads to something impossible”. A page cannot be delivered before it exists. The request for `/img/.cache.php` that failed and the one that succeeded hold the upload between them like a pair of tongs.'''),
     CALLOUT('gotcha', 'Correlate Logs… leaves such lines out of the order',
             'iTERMiNAL’s *Correlate Logs…* sorts lines that begin with an ISO time and a zone. A line without a zone is listed after them, with the words “Time zone unknown”, because the program does not guess. That is the right behaviour. First find out the zone, then make a **copy** of the log with `+01:00` added, note that you did it and why, and correlate the copy.'),
+
+    H2('Who has to be told?', 'affected'),
+    P(f'''Now the question that matters most to the owner. `web.log` has {LINES} lines and {ORDERS} orders. Which customers had the changed script in their browser? The log contains the answer, because it notes the **size** of every answer. The delivered `cart.js` has {SAME} bytes, the changed one {_js}. Whoever received {_js} bytes and then sent an order has to be told.'''),
+    P(f'''The number is **{AFFECTED}**. Not all {ORDERS}, and not “some”. In the European Union the supervisory authority must be informed within 72 hours of the discovery, the affected people without delay if there is a high risk to them, and with card data there is. So write down when you learned of it: 10:41 local time on 14 March.'''),
+    H2('Practice', 'practice'),
     EX('itp-site-ex1', 'Bring them into one order', 'py',
        'The lines of three logs are given as `(name, line)`. Those from `ftp` have no zone: they are local time, one hour ahead of UTC. Print all lines in the right order as `HH:MM:SS name rest`, in UTC.',
        '''
@@ -126,15 +131,11 @@ blocks = [
        assert got == want, got
        ''',
        why='Three lines of code, and the backup is no longer a suspect.'),
-
-    H2('Who has to be told?', 'affected'),
-    P(f'''Now the question that matters most to the owner. `web.log` has {LINES} lines and {ORDERS} orders. Which customers had the changed script in their browser? The log contains the answer, because it notes the **size** of every answer. The delivered `cart.js` has {SAME} bytes, the changed one {_js}. Whoever received {_js} bytes and then sent an order has to be told.'''),
     EX('itp-site-ex2', 'Count the affected orders', 'terminal',
        f'In `logs/web.log`, find the addresses that received `/js/cart.js` with {_js} bytes, and count the orders (`POST /order`) of these addresses.',
        f"""grep 'cart.js" 200 {_js}$' logs/web.log | awk '{{print $2}}' | sort -u > /tmp/got-it; grep 'POST /order' logs/web.log | grep -cFf /tmp/got-it""",
        hints=['The address is the second field.', '`grep -F -f FILE` looks for all lines of a file, literally. `-c` counts.'],
        why=f'{AFFECTED} of {ORDERS}. “All customers of the last week” would have been a frightening message to many who were never affected, “a few” an empty one.'),
-    P(f'''The number is **{AFFECTED}**. Not all {ORDERS}, and not “some”. In the European Union the supervisory authority must be informed within 72 hours of the discovery, the affected people without delay if there is a high risk to them, and with card data there is. So write down when you learned of it: 10:41 local time on 14 March.'''),
 
     PROJECT('itp-site-pr', 'What was changed on this website?', 'intermediate', 120, ['integrity', 'file comparison', 'logs', 'time zones', 'evidence', 'reporting'],
             H3('1. Question and scope'), P('''Write down the four questions: what, when, by whom, who is affected. Scope: the copies in the kit. The server itself stays switched off.'''),
@@ -152,6 +153,7 @@ blocks = [
           Q('The Finder shows 12 March for `cart.js`. What does that prove?', [('Nothing, the time can be set', True), ('That it is as old as the release', False)], 'The upload log even shows who set it.'),
           Q('How did you find out the zone of the upload log?', [('Every other assumption leads to a contradiction with the web log', True), ('From the settings of my own Mac', False)], 'The failed and the successful request enclose the upload.')),
 
+
     H2('See it for real', 'real'),
     SH("tail -c 330 live/js/cart.js; echo; strings -n 8 live/img/logo.png | tail -1"),
     SH("cmp release/img/logo.png live/img/logo.png"),
@@ -161,8 +163,7 @@ blocks = [
     '''),
 
     H2('Key terms and what comes next', 'next'),
-    P('''The attack in this project has a name, *Magecart*, after a group that stole cards in this way from thousands of shops from 2015 on, among them British Airways in 2018. Next: [P12: What does this phone still remember?](#itp-phone).'''),
-]
+    P('''The attack in this project has a name, *Magecart*, after a group that stole cards in this way from thousands of shops from 2015 on, among them British Airways in 2018. Next: [P12: What does this phone still remember?](#itp-phone).'''),]
 
 terms = [
     ('integrity check', 'comparing files with fingerprints that were made when they were known to be good'),

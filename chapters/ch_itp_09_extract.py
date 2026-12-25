@@ -63,6 +63,7 @@ blocks = [
     P(f'''The shop has {PAGES} pages that a crawler may visit. With {CDELAY} second between requests, they take at least {PAGES - 1} seconds. That feels slow, and it is the point: a site with a thousand pages would take seventeen minutes at that rate, and the owner would barely notice you. Parallel requests would be faster for you and worse for them. For a real job, ask the owner for an export or an API first.'''),
     CALLOUT('gotcha', 'Bounds are part of the design',
             'Decide the page limit, the depth and the delay before the first request, and write them in the report. iTERMiNAL’s Crawl… makes you choose them (pages 10/25/50/100/200, depth 1 to 4, delay 0.5/1/2/5 s), keeps to one origin, follows same-origin redirects only, cuts each page at 2 MB and stops queueing at 5,000 links. A crawler without bounds is a denial-of-service tool with good intentions.'),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-extract-pr', 'Get the data out of the page', 'intermediate', 90, ['HTML', 'CSS selectors', 'XPath', 'JSON-LD', 'robots.txt', 'data cleaning', 'reporting'],
             H3('1. Question and scope'),
@@ -173,6 +174,7 @@ blocks = [
             [('The visible price, always', False), ('JSON-LD: it is meant for machines and changes less with the layout. Compare the two and report any difference', True), ('Whichever is first', False), ('Neither', False)],
             'Structured data is the owner’s machine-readable answer. A mismatch is worth reporting.')),
 
+
     H2('See it for real', 'real'),
     SH('cd ~/lab/itp/p09-shop && python3 -m http.server --bind 127.0.0.1 8000'),
     SH('curl -s http://127.0.0.1:8000/robots.txt'),
@@ -180,8 +182,7 @@ blocks = [
     P('''When the lab works, repeat the project on **books.toscrape.com**, a public site built for scraping practice, with the same bounds and the same report. Its pages use the same class names as the lab shop (`product_pod`, `price_color`), so your selectors carry over, and its answer is yours to check.'''),
 
     H2('Key terms and what comes next', 'next'),
-    P('''For HTTP itself, see [HTTP and TLS](#http); for the Web Studio’s other views, [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore). Next: [P10: Something is wrong on this machine](#itp-triage) is an incident to work through from start to finish.'''),
-]
+    P('''For HTTP itself, see [HTTP and TLS](#http); for the Web Studio’s other views, [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore). Next: [P10: Something is wrong on this machine](#itp-triage) is an incident to work through from start to finish.'''),]
 
 terms = [
     ('web scraping', 'collecting data from web pages with a program'),

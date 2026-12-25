@@ -46,6 +46,7 @@ blocks = [
     H2('Proxmox: one more layer (optional)', 'proxmox'),
     P('''If your lab runs on Proxmox, the inventory has a third level: the host, its guests (VMs and containers), and what each guest listens on. iTERMiNAL’s Proxmox settings take an API token (ID and secret, kept in the keychain), connect on port 8006 and list guests with the addresses their guest agent reports. You enter the token under Settings → Connections and find the guests in Web Studio under **Network → Proxmox**. Because Proxmox uses a self-signed certificate by default, you either trust the system store or **pin** the leaf by its SHA-256 (Fetch Certificate, then Trust This Certificate) after you have compared the fingerprint on the host itself (`pvenode cert info`). That is P02’s lesson, used for real.'''),
     P('''For each guest, add an SSH host and list its sockets the same way. If you have no Proxmox, the `pve-1` entry in `inventory.yaml` shows what the rows would look like.'''),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-inventory-pr', 'What is listening, and who can reach it?', 'intermediate', 90, ['sockets', 'bind addresses', 'containers', 'inventory', 'YAML', 'reporting'],
             H3('1. Question and scope'),
@@ -111,6 +112,7 @@ blocks = [
             [('Always', False), ('Not necessarily: IPv6 can give the Mac a public address, and UPnP can open ports', True), ('Only if the firewall is on', False), ('Yes, because NAT is a firewall', False)],
             'NAT hides IPv4 by accident, not by design. Check IPv6 and UPnP before you rely on it.')),
 
+
     H2('See it for real: your own Mac', 'real'),
     SH('lsof -nP -iTCP -sTCP:LISTEN'),
     SH("docker ps --format '{{.Names}}\\t{{.Ports}}'"),
@@ -118,8 +120,7 @@ blocks = [
     SH('dns-sd -B _ssh._tcp local.   # Ctrl-C to stop'),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P07: How do I reach the machine I cannot reach?](#itp-tunnels) is the other side of this project: getting to a service on purpose, through one well-guarded door. For scanning from the outside, see [Scanning with Nmap](#nmap); for the checklist this inventory feeds, [Defending Your Mac and Servers](#defend).'''),
-]
+    P('''Next: [P07: How do I reach the machine I cannot reach?](#itp-tunnels) is the other side of this project: getting to a service on purpose, through one well-guarded door. For scanning from the outside, see [Scanning with Nmap](#nmap); for the checklist this inventory feeds, [Defending Your Mac and Servers](#defend).'''),]
 
 terms = [
     ('all interfaces', 'binding to 0.0.0.0 or [::] (shown as *), so every address of the machine accepts connections'),

@@ -49,23 +49,6 @@ blocks = [
     SH('''
     curl -so /dev/null https://example.com -w 'name    %{time_namelookup}\\nconnect %{time_connect}\\ntls     %{time_appconnect}\\nfirst   %{time_starttransfer}\\ntotal   %{time_total}\\nbytes   %{size_download}\\n'
     '''),
-    EX('itp-slow-ex1', 'From points in time to phases', 'py',
-       '`t` contains the values of `curl` in seconds since the start: `namelookup`, `connect`, `appconnect` (0 without TLS), `starttransfer`, `total`. Write `phases(t)`, which returns a dictionary with the **length** of `name`, `connect`, `tls`, `waiting` and `loading` in whole milliseconds, and `longest(t)`, which returns the name of the longest phase.',
-       '''
-       def phases(t):
-           secured = t["appconnect"] or t["connect"]
-           points = {"name": (0, t["namelookup"]), "connect": (t["namelookup"], t["connect"]), "tls": (t["connect"], secured),
-                     "waiting": (secured, t["starttransfer"]), "loading": (t["starttransfer"], t["total"])}
-           return {name: round((b - a) * 1000) for name, (a, b) in points.items()}
-
-       def longest(t):
-           p = phases(t)
-           return max(p, key=p.get)
-       ''',
-       hints=['Each value contains all those before it.', 'Without TLS `appconnect` is 0. Then waiting begins at `connect`.'],
-       starter='def phases(t):\n    return {"name": round(t["namelookup"] * 1000), "connect": round(t["connect"] * 1000), "tls": round(t["appconnect"] * 1000), "waiting": round(t["starttransfer"] * 1000), "loading": round(t["total"] * 1000)}\n\ndef longest(t):\n    p = phases(t)\n    return max(p, key=p.get)',
-       check='a = dict(namelookup=0.012, connect=0.047, appconnect=0.121, starttransfer=1.325, total=1.331)\nassert phases(a) == {"name": 12, "connect": 35, "tls": 74, "waiting": 1204, "loading": 6}, phases(a)\nassert longest(a) == "waiting"\nb = dict(namelookup=0.001, connect=0.002, appconnect=0, starttransfer=0.004, total=1.319)\nassert phases(b)["tls"] == 0 and phases(b)["waiting"] == 2 and longest(b) == "loading"',
-       why='“total” is always the largest number and says nothing. The differences say everything.'),
 
     H2('The ward', 'ward'),
     SH('''
@@ -100,6 +83,24 @@ blocks = [
         ['one at a time', 'remove the lock, more connections to the database', 'optimising the single request'],
     ]),
     P(f'''The right-hand column is the more important one. In the fourth case each of the 20 files takes {PARTS / 20:.0f} ms, and together they need {PARTS / 1000:.1f} seconds. If you made each a tenth faster, you would save a tenth. If they are fetched side by side, you save nine tenths.'''),
+    H2('Practice', 'practice'),
+    EX('itp-slow-ex1', 'From points in time to phases', 'py',
+       '`t` contains the values of `curl` in seconds since the start: `namelookup`, `connect`, `appconnect` (0 without TLS), `starttransfer`, `total`. Write `phases(t)`, which returns a dictionary with the **length** of `name`, `connect`, `tls`, `waiting` and `loading` in whole milliseconds, and `longest(t)`, which returns the name of the longest phase.',
+       '''
+       def phases(t):
+           secured = t["appconnect"] or t["connect"]
+           points = {"name": (0, t["namelookup"]), "connect": (t["namelookup"], t["connect"]), "tls": (t["connect"], secured),
+                     "waiting": (secured, t["starttransfer"]), "loading": (t["starttransfer"], t["total"])}
+           return {name: round((b - a) * 1000) for name, (a, b) in points.items()}
+
+       def longest(t):
+           p = phases(t)
+           return max(p, key=p.get)
+       ''',
+       hints=['Each value contains all those before it.', 'Without TLS `appconnect` is 0. Then waiting begins at `connect`.'],
+       starter='def phases(t):\n    return {"name": round(t["namelookup"] * 1000), "connect": round(t["connect"] * 1000), "tls": round(t["appconnect"] * 1000), "waiting": round(t["starttransfer"] * 1000), "loading": round(t["total"] * 1000)}\n\ndef longest(t):\n    p = phases(t)\n    return max(p, key=p.get)',
+       check='a = dict(namelookup=0.012, connect=0.047, appconnect=0.121, starttransfer=1.325, total=1.331)\nassert phases(a) == {"name": 12, "connect": 35, "tls": 74, "waiting": 1204, "loading": 6}, phases(a)\nassert longest(a) == "waiting"\nb = dict(namelookup=0.001, connect=0.002, appconnect=0, starttransfer=0.004, total=1.319)\nassert phases(b)["tls"] == 0 and phases(b)["waiting"] == 2 and longest(b) == "loading"',
+       why='“total” is always the largest number and says nothing. The differences say everything.'),
 
     PROJECT('itp-slow-pr', 'Six patients, six diagnoses', 'core', 90, ['HTTP', 'performance', 'measurement', 'diagnosis'],
             H3('1. Question and scope'), P('''For each patient: where does the time go, why, and what would help? Scope: the server on your own computer.'''),
@@ -116,6 +117,7 @@ blocks = [
           Q('A page redirects five times. The round trip is 150 ms. What does that cost?', [('At least 750 ms before the page even begins', True), ('Nothing, redirects have no content', False)], 'Every stop is a complete request.'),
           Q('What is wrong with “the average is 160 ms”?', [('It hides that most are at 40 ms and a few at 1,500 ms', True), ('Nothing, if it was measured often enough', False)], 'State the middle and the slow end.')),
 
+
     H2('See it for real', 'real'),
     SH('''
     # ten measurements of your own page: waiting time and total
@@ -123,8 +125,7 @@ blocks = [
     '''),
 
     H2('Key terms and what comes next', 'next'),
-    P('''That is the last Field Project. In these projects you investigated. Next: [Projects: Find Yours](#pr-map) turns this round: now you build. If you want to know before your users do that a page has become slow, choose [Watch Your Own Systems](#pr-watch) there. The [map of all thirteen](#itp-intro) shows which Field Projects you skipped, and later the [capstone](#capstone) puts the tools of the whole book into one program of your own.'''),
-]
+    P('''That is the last Field Project. In these projects you investigated. Next: [Projects: Find Yours](#pr-map) turns this round: now you build. If you want to know before your users do that a page has become slow, choose [Watch Your Own Systems](#pr-watch) there. The [map of all thirteen](#itp-intro) shows which Field Projects you skipped, and later the [capstone](#capstone) puts the tools of the whole book into one program of your own.'''),]
 
 terms = [
     ('median', 'the middle value: half of all measurements are quicker, half slower'),

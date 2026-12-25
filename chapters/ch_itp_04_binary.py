@@ -51,6 +51,7 @@ blocks = [
     P('''C++ and Rust compilers **mangle** function names so that two functions with the same name in different places, or with different argument types, get different symbols. The result is unreadable but exact: `__ZN7network6client4sendEPKhm` is `network::client::send(unsigned char const*, unsigned long)`. The numbers are the lengths of the names that follow. Demangle `symbols.txt` with Bytes → Symbol Demangler or `c++filt -_` (the `-_` drops the extra underscore macOS puts in front).'''),
     SH("awk '{print $3}' symbols.txt | c++filt -_"),
     P('''Symbols are a map of what a program does, if it still has them. This list mentions a network client, a SHA-256 routine and an `updater` with `fetch`, `download`, `install` and `schedule`: a program that downloads and installs something on a schedule. That is fine for a package manager and a big finding for a program that is supposed to print “hello”. The list has two Rust names: the fetch download symbol uses v0, and the schedule symbol uses the older mangling with a hash. `c++filt` reads both.'''),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-binary-pr', 'What will this program load and do?', 'intermediate', 90, ['ELF', 'Mach-O', 'PE', 'load commands', 'imports', 'entropy', 'code signing'],
             H3('1. Question and scope'),
@@ -93,6 +94,7 @@ blocks = [
             [('updater::install()', True), ('update::rinstall()', False), ('install(updater)', False), ('updater7install', False)],
             'N…E is a nested name; each part is its length then its text: 7 updater, 7 install; v means no arguments.')),
 
+
     H2('See it for real: your own programs', 'real'),
     P('''Look at programs you already have. Reading them changes nothing.'''),
     SH('otool -L /usr/bin/ssh'),
@@ -101,8 +103,7 @@ blocks = [
     SH('otool -l /Applications/Safari.app/Contents/MacOS/Safari | grep -A2 LC_RPATH'),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P05: What does this phishing kit hide?](#itp-decode) peels a different kind of hidden content: text wrapped in layers of encoding. [File Formats](#formats) has more on executable headers, and [Privilege Escalation](#hack-priv) on what an attacker does with a writable path.'''),
-]
+    P('''Next: [P05: What does this phishing kit hide?](#itp-decode) peels a different kind of hidden content: text wrapped in layers of encoding. [File Formats](#formats) has more on executable headers, and [Privilege Escalation](#hack-priv) on what an attacker does with a writable path.'''),]
 
 terms = [
     ('static analysis', 'examining a program’s file without running it'),

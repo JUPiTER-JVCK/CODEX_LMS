@@ -67,6 +67,7 @@ blocks = [
     P('''iTERMiNAL’s **Background tunnels** (Settings → Connections) keep a named tunnel, the host it goes through, its kind, and whether to **Start when iTERMiNAL opens**. They need key login, because nobody is there to type a password. When a connection drops they are **not** restarted: the row says *“The connection ended. Start it again to reopen it.”* That is a deliberate choice. A tunnel that quietly reconnects forever is one nobody remembers is open. For an overview, open Web Studio: **Network** lists the saved hosts under SSH and the tunnels under Tunnels.'''),
     weak('This lab gives every host one user (`lab`) and one key, and prints the VNC password in its README. The host keys are made when each image is built, so `./lab.sh reset` gives you the “REMOTE HOST IDENTIFICATION HAS CHANGED” warning, which on any real host means *stop and find out why*.',
          'On real systems: a key per person and per device, removed when the person leaves; `AllowTcpForwarding` limited to the people who need it (`PermitOpen` can limit where forwards may go); a VNC server that is never on a network address at all; and host keys checked against a known fingerprint the first time, not just accepted.'),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-tunnels-pr', 'Reach the internal box, and prove nothing else opened', 'intermediate', 90, ['SSH', 'ProxyJump', 'port forwarding', 'VNC', 'least exposure', 'reporting'],
             H3('1. Question and scope'),
@@ -140,6 +141,7 @@ blocks = [
             [('Restarts it forever', False), ('Restarts it six times', False), ('Leaves it stopped and says so, until you start it again', True), ('Deletes it', False)],
             '“The connection ended. Start it again to reopen it.” Auto-reconnect, which is off by default, is for terminal sessions, not saved tunnels.')),
 
+
     H2('See it for real', 'real'),
     SH('ssh -G itp-web | grep -iE "^(proxyjump|forwardagent|localforward) "   # what ssh will actually do'),
     SH('lsof -nP -iTCP -sTCP:LISTEN | grep -E ":(8088|5901) "'),
@@ -147,8 +149,7 @@ blocks = [
     SH('./lab.sh down'),
 
     H2('Key terms and what comes next', 'next'),
-    P('''For SSH from the ground up, see [Remote Access with SSH](#ssh); for VPNs and other tunnels, [VPNs and Tunnels](#vpn); for what an attacker does with a foothold on a bastion, [SSH, Attack, Pivot, Defend](#hack-ssh). Next: [P08: Make the terminal do the boring part](#itp-api) drives iTERMiNAL itself from a script.'''),
-]
+    P('''For SSH from the ground up, see [Remote Access with SSH](#ssh); for VPNs and other tunnels, [VPNs and Tunnels](#vpn); for what an attacker does with a foothold on a bastion, [SSH, Attack, Pivot, Defend](#hack-ssh). Next: [P08: Make the terminal do the boring part](#itp-api) drives iTERMiNAL itself from a script.'''),]
 
 terms = [
     ('ProxyJump', 'an SSH option that reaches a host through another by relaying a second SSH session through the first'),
