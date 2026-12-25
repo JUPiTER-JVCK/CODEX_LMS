@@ -75,7 +75,7 @@ blocks = [
     console.log(queue.reduce((pending, update) => update(pending), snapshot));
     ''', '2'),
     P('This JavaScript model reduces functions in insertion order. In React keep updater functions pure. If you also need to send a booking request, perform it in the relevant event handler. The state calculation may be called again in development to help expose mistakes.'),
-    H2('Which component should remember the selection?', 'state-owner'),
+    H2('Lifting state up: which component should remember the selection?', 'state-owner'),
     P('A device list highlights the selected row. Beside it a details panel shows the selected device, and a toolbar has a Clear button. If the row stores its own selected flag, clicking a second row has to tell the first to switch off. The details panel must find the row that currently believes it is selected. Clearing the choice requires visiting every possible owner.'),
     P('Draw a small tree with a board at the top and list, details and toolbar underneath. The first place where all three branches meet is the board. Give that component a single selected ID, with an explicit empty value when nothing is selected. The board can pass the ID down to the list and a callback that lets a row request a change.'),
     CODE('tsx', '''
@@ -91,7 +91,7 @@ blocks = [
     P('In this sketch the list calls `onPick` with a device ID. The parent handles the change and renders the children with the next selection. The details panel needs an empty view because the search can return undefined. Storing an entire second copy of the selected device would introduce a synchronisation problem when new readings arrive for that same ID.'),
     P('Now filter the list so the selected row is hidden. Should the details panel remain open? A technician comparing readings may want the choice to survive filtering. Another product might require every visible detail to have a visible row. Searching the full device collection implements the first interpretation. Searching only the filtered rows hides the details under the second. The selection can still reappear when the filter is removed unless the ID is also cleared.'),
     P('This choice illustrates why lifting state up is a design tool. It puts the rule where the components that depend on it can share one answer.'),
-    H2('Why a timer remembers yesterday’s screen', 'render-closures'),
+    H2('Closures and renders: why a timer remembers yesterday’s screen', 'render-closures'),
     P('A technician selects East, presses “Remind me” and immediately switches to West. Three seconds later a message says “Check East”. Some developers call this a stale value. The technician may consider it exactly right. Before changing the program, ask which moment the reminder is supposed to describe.'),
     P('Consider the handler below inside a component. During one render, `site` is the string East. React receives a button whose click handler was created during that call to the component. When the button is pressed, the handler schedules another function for later. JavaScript keeps that function connected to the surrounding variables it uses. This relationship is a **closure**.'),
     CODE('tsx', '''
@@ -108,7 +108,7 @@ blocks = [
     P('For “Remind me to check the site I selected”, capturing the original site is useful. For “Show how many reminders are still outstanding”, an old count could be a problem. Suppose three timers begin when the count is zero. If each later sets the completed count to `count + 1` using that captured zero, all three ask for one.'),
     P('A functional update such as `setCompleted(n => n + 1)` describes a change to the pending count. React can apply three such changes in sequence. The callback can still use its captured site to identify the correct reminder. One part of the same event deliberately remembers the past while another requests an update based on the latest count.'),
     P('Draw the sequence again with two reminders set for East and one for West. Label the three callbacks with their original sites. Then write the pending count beside each completion. This separates the identity of the task from the order in which it finishes.'),
-    H2('Which row owns the draft?', 'identity'),
+    H2('Keys: which row owns the draft?', 'identity'),
     P('Suppose a technician is editing the Router row when a sort puts Switch first. With a key based on position, the first child of the same type can keep its draft even though it now represents Switch. With stable device IDs, React can follow the Router child to its new place among siblings.'),
     WIDGET('reacttree'),
     TABLE(['Edit', 'Identity', 'What happens to local state?'], [
@@ -154,7 +154,7 @@ blocks = [
     render();
     ''', title='Who owns these notes?', tabs='js,html,css', height='180'),
     P('Here a map explicitly keeps the inputs alive. React also considers the element type, parent and which children remain mounted. Inspect the two values this example uses as keys. Why would a random key generated on each render clear both drafts?'),
-    H2('Why a copied list can still change the old screen', 'shared-references'),
+    H2('Immutable updates: why a copied list can still change the old screen', 'shared-references'),
     P('A maintenance board shows a list of devices and a second panel comparing the current selection with a saved version. You copy the array, mark a device repaired and update the list. Suddenly the saved version also says repaired. How can a copy reach back into the past?'),
     P('Imagine an array as a row of numbered slips, each bearing directions to a device card. Spreading an array into a new one copies the slips. Both rows still lead to the same cards. Replacing a slip in one row affects only that row. Writing on a card changes what everyone following either slip will read.'),
     JSRUN('''
@@ -199,7 +199,7 @@ blocks = [
       return { record, error };
     }
     ''', literal=True),
-    H2('When the slower search wins the race', 'effect-race'),
+    H2('Race conditions in effects: when the slower search wins', 'effect-race'),
     P('A search box requests devices after the selected site changes. At time zero the visitor chooses East. A hundred milliseconds later they choose West. West replies after another hundred milliseconds. East takes a full second. A handler that always displays the last reply leaves the West heading above East’s devices.'),
     TABLE(['Elapsed time', 'Event', 'What the visitor wants'], [
         ['0 ms', 'East request begins', 'East'],

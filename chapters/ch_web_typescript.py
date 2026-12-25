@@ -9,7 +9,7 @@ blocks = [
         ['Object', '{ id: string; online?: boolean }', 'Named fields with optional presence'],
         ['Union and intersection', 'Ready | Failed, Device & Tagged', 'One of several alternatives, or both contracts together'],
     ]),
-    H2('Describe a contract', 'contracts'),
+    H2('Interfaces and type aliases: describe a contract', 'contracts'),
     P('''An interface names an object contract and can be extended. A type alias can also name tuples, unions and mapped types. An optional property can be absent. A readonly property prevents reassignment through that view; an object can still change through another mutable reference.'''),
     CODE('ts', '''
     interface Device {
@@ -45,7 +45,7 @@ blocks = [
         ('string', 'The supplied value contains text where a boolean was expected. Fix the producer or parse the value.'),
     ]),
     P('Change the string to `false`. Then remove the property altogether. The first edit displays “down” and the second “unmeasured”. Optional means the field may be missing. Turn on `exactOptionalPropertyTypes` to distinguish omission from explicitly writing `undefined` when the declared value type excludes it.'),
-    H2('What exactly has the compiler promised?', 'assignability'),
+    H2('Structural typing: what exactly has the compiler promised?', 'assignability'),
     P('A device card displays a name and an online indicator. The inventory service returns thirty fields for each device. Should the card’s author have to describe all thirty? Consider what happens when a future version of the service stops reporting the purchase order. A display that never used that field should be able to keep working.'),
     P('In TypeScript an object type describes the properties a caller can rely on. Think of a value moving through a doorway. To call the following function, the value needs a string name and a boolean status. The function can use either property without asking again. The manufacturer, serial number and date of purchase play no part in the calculation.'),
     CODE('ts', '''
@@ -97,7 +97,7 @@ blocks = [
     case "retrying": return "Attempt " + result.attempt;
     '''),
     P('Check **Handle retrying** and trace the remaining possibilities. A default branch that always returned “unknown” would have hidden this new case. Exhaustiveness is especially useful when a protocol gains a state and several screens must change together.'),
-    H2('Making impossible screens difficult to describe', 'state-union'),
+    H2('State as a union: making impossible screens difficult to describe', 'state-union'),
     P('A device panel can be waiting for a reply, showing a device or explaining a failure. Begin with three independently editable properties. A boolean says whether the panel is loading. A device and an error message can each be present or absent. How many combinations have we given the caller?'),
     P('There are two choices for each property, so there are eight combinations if we consider only presence. Some are easy to draw. A spinner alone makes sense. A device alone makes sense. Now draw a screen with the spinner, a device and an error all at once. Is that a stale device after a refresh failure, or did somebody forget to clear two properties?'),
     CODE('ts', '''
@@ -144,7 +144,7 @@ blocks = [
       console.log(id, match?.ports ?? "missing");
     }
     ''', 'r2 0\nr3 missing'),
-    H2('Trace a type through a function call', 'generic-inference'),
+    H2('keyof and indexed types: trace a type through a function call', 'generic-inference'),
     P('Imagine a dashboard that lets a visitor choose which device property to display. Selecting `name` should produce a string. Selecting `online` should produce a boolean. We could declare a result of `string | boolean` for both calls. That would cover every possible value while forgetting something the caller already knows when it names a particular field.'),
     CODE('ts', '''
     function readField<T, K extends keyof T>(row: T, key: K): T[K] {
@@ -189,7 +189,7 @@ blocks = [
     const value: unknown = JSON.parse('{"id":"r1","online":false}');
     if (isDevice(value)) console.log(value.id, value.online ?? "unknown");
     '''),
-    H2('When a lookup has no answer', 'missing-values'),
+    H2('Missing values: when a lookup has no answer', 'missing-values'),
     P('A rack of devices is numbered from zero. A visitor types position 7. The application holds an array of three names. What comes back from `names[7]`? At runtime JavaScript produces `undefined` for that missing element. Many learners are surprised to find that an ordinary TypeScript array lookup can nevertheless be treated as returning a string.'),
     P('An array type tells the checker what kind of elements it contains. A general numeric index might arrive from a text box at runtime. The usual array type carries no proof that this particular position exists. Enable `noUncheckedIndexedAccess` alongside strict checking to make this uncertainty visible on ordinary indexed reads. This option needs separate attention even in a strict project.'),
     CODE('ts', '''

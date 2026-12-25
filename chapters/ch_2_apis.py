@@ -281,7 +281,7 @@ blocks = [
     the Keychain is a good store for scripts: `security add-generic-password -a "$USER" -s lab-api -w` asks for the secret, and
     `TOKEN=$(security find-generic-password -a "$USER" -s lab-api -w)` reads it back without it ever appearing in your shell history.'''),
 
-    H2('Pagination, filtering and idempotency', 'paging'),
+    H2('Pagination and idempotency keys', 'paging'),
     P('''A list endpoint cannot return a million rows, so APIs **paginate**. *Offset* pagination (`?limit=50&offset=100`) is simple but
     skips or repeats items when data changes between pages. *Cursor* pagination returns an opaque `next` token that says "continue after
     this item", which stays correct while data changes. Either way the client loops until there is no next page:'''),
@@ -504,7 +504,10 @@ blocks = [
        assert verify_webhook(s, b, None) is False, "A missing header must return False"
        assert verify_webhook(s, b, good[7:]) is False, "A header without sha256= must fail"
        '''),
+]
 
+blocks += [
+    H2('Practice', 'practice'),
     CHECK('apis-ch-apis-checkpoint', 'APIs checkpoint',
           Q('`fetch(\'/api/devices/99\')` gets a 404. What does the promise do?', [('Rejects with a TypeError', False), ('Resolves with a Response whose ok is false', True), ('Resolves with null', False), ('Never settles', False)],
             '`fetch` rejects only for network failures. HTTP errors are successful round trips; check `res.ok` or `res.status` yourself.'),
@@ -550,9 +553,6 @@ blocks = [
             '''),
             H3('5. Stretch goals'),
             UL('Add `devices watch` that polls every 10 seconds and prints only changes.', 'Make the base URL configurable with `--base` and an environment variable `DEVICES_API`.', 'Write tests that call your `api()` against the WSGI app pattern from Server Basics, with no network at all.')),
-]
-
-blocks += [
     H2("See it for real: a live API", "real"),
     P("GitHub's public API needs no key for a few requests and shows most of what this chapter describes."),
     SH("curl -s https://api.github.com/zen; echo"),
