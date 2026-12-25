@@ -524,18 +524,16 @@ test("an old address opens the place its content has now", () => {
 });
 
 test("--dump follows a sample of old section addresses in the book", () => {
-  const sample = [
-    "hack-identity/fixation",
-    "thinking/git",
-    "thinking/where-bugs-live",
-    "networks/ifconfig-intro",
-    "rfdev-layers/ble-hop",
-    "sec-identity/test-the-table",
-    "ports/step-1-wake-the-arp-table",
-    "js-basics/keys-are-strings-and-their-order-has-a-rule",
-    "node/cmd-express-static",
-    "httpclient/hc-ex-robots",
-  ];
+  const sections = Object.keys(book.redirects).filter((key) => key.includes("/"));
+  const live = new Set(book.chapters.map((c) => c.id));
+  const retired = sections.filter((key) => !live.has(key.split("/")[0]));
+  const sample = [...new Set([
+    ...retired.filter((_, i) => i % Math.max(1, Math.floor(retired.length / 6)) === 0).slice(0, 6),
+    ...sections.filter((_, i) => i % 40 === 0),
+    sections.find((key) => book.redirects[key] === "sec-access/fixation")!,
+  ])];
+  assert.ok(sample.length >= 8, "the sample has several old section addresses");
+  assert.ok(sample.some((key) => !live.has(key.split("/")[0])), "the sample includes a retired chapter");
   for (const old of sample) {
     const dest = book.redirects[old];
     assert.ok(dest, old + " is a redirect");

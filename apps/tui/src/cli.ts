@@ -68,7 +68,7 @@ export function docToText(doc: Doc): string {
   return doc.lines.map((l) => spansText(l.spans).replace(/\s+$/, "")).join("\n");
 }
 
-/** `--dump` takes a chapter, or a section address such as `hack-identity/fixation`. The section is looked up after the redirect, and the chapter that holds it now is printed. */
+/** `--dump` takes a chapter, or a section address written `chapter/section`. The address is followed through the redirects, and the chapter that holds that section now is printed. */
 export function dumpTarget(book: Book, id: string): string {
   const route = id.includes("#") || !id.includes("/") ? id : id.replace("/", "#");
   return redirected(book, route).split("#")[0];
