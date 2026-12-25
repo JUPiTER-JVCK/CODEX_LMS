@@ -11,7 +11,7 @@ blocks = [
         ['You practise', 'vectors, the game loop, separating rules from drawing, testing'],
     ]),
     KIT('game', 'Six files. Save them if you want to compare with your own, but type the important parts yourself: that is where the learning is.', 'Drift'),
-    H2('Rules and drawing: the most important decision', 'split'),
+    H2('Rules and drawing: two files, the most important decision', 'split'),
     P('`world.js` contains the **rules**: where everything is, how it moves, what happens when two things touch. It knows nothing of screens and keys. `game.js` contains the rest: it draws, listens and makes noise.'),
     P('Why the trouble? Because you can test rules on their own. You can run ten thousand steps in a tenth of a second and check that nothing ever leaves the world. And because you can exchange one half: a different look, a second player, a computer that plays by itself.'),
     ASCII('''

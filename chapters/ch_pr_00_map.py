@@ -21,7 +21,7 @@ blocks = [
         ['B13', '[Chat from Scratch](#pr-chat)', 'a chat for your home, down to the last bit', 'WebSocket, asyncio', '[The DOM](#dom)'],
         ['B14', '[Ship It](#pr-ship)', 'any of these on the internet, checked with every change', 'git, CI', '[Server Basics](#servers)'],
     ]),
-    P('The [Field Projects](#itp-intro), the part before this one, are of a different kind. There you do not build, you **investigate**: a strange USB stick, a failing connection, a hacked machine. And the [capstones](#capstone) are larger tasks: every file of `netkit` is printed in full.'),
+    P('The [Field Projects](#itp-intro), the part before this one, are of a different kind. There you do not build, you **investigate**: a strange USB stick, a failing connection, a hacked machine. And the [capstones](#capstone) are larger tasks with more instructions than the build projects: the source of `netkit` stands in the chapter, and so does the source of the LAN dashboard.'),
     H2('Which one first?', 'first'),
     TABLE(['You are', 'Begin with', 'Then'], [
         ['new to all of this', 'B01', 'B02, B04, B14'],
