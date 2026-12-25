@@ -75,7 +75,7 @@ blocks = [
     H2('What you need to capture each radio', 'hardware'),
     P('''You can learn from the lab files with nothing but a laptop. To look at real equipment you need a **receiver for the right radio**, and the receiver decides what you can see:'''),
     TABLE(['Radio', 'What captures it', 'What to remember'], [
-        ['Wi-Fi', 'a Wi-Fi adapter whose driver supports **monitor mode**, the mode that delivers every frame heard on a channel; Wireshark with the Radiotap link type', 'you must be on the right channel; encrypted frames stay encrypted; to decrypt you need the passphrase **and** to have caught the handshake'],
+        ['Wi-Fi', 'a Wi-Fi adapter whose driver supports **monitor mode**, which delivers every frame the radio can decode on its channel, as [Capture, Monitor Mode and Injection](#rfdev-wifimon/modes) showed; Wireshark with the Radiotap link type', 'you must be on the right channel; encrypted frames stay encrypted; to decrypt you need the passphrase **and** to have caught the handshake'],
         ['Bluetooth LE', 'a sniffer dongle (a development board with sniffer firmware) and its Wireshark plug-in; link type 256', 'to follow a connection the sniffer has to catch the `CONNECT_IND`; once encrypted, you see nothing without the key'],
         ['Zigbee, Thread', 'an 802.15.4 sniffer dongle; link type 195; keys entered in Wireshark\'s preferences', 'set the radio channel (11 to 26); a joining device is the one moment keys may be exposed'],
         ['Matter', 'a capture on the IP network that carries it (Wi-Fi, Ethernet, or the Thread mesh through an 802.15.4 sniffer)', 'sessions are encrypted; with your own devices, developer builds can log keys'],

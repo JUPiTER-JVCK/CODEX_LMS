@@ -1,0 +1,103 @@
+{
+ "unit": "U22b",
+ "chapters": [
+  "rfdev-nrf",
+  "wltest",
+  "rf-capstone"
+ ],
+ "base": "a943c128cd3899ca6efe0d5cf4902d090a769c3a",
+ "times": {
+  "rfdev-nrf": {"formula": 125.03, "rounded": 125, "stated": 125},
+  "wltest": {"formula": 55.11, "rounded": 55, "stated": 55},
+  "rf-capstone": {"formula": 104.06, "rounded": 105, "stated": 105, "project": 120, "note": "Capstone. The chapter keeps its own shape. The project states 120 minutes. The formula is recorded beside the stated chapter time. restructure.py time prints 104 because that command prints whole minutes."}
+ },
+ "errata": {
+  "E245": "already fixed. The checkpoint still asks how to make the application wait for an update, and still says the bootloader runs first on every boot.",
+  "E246": "already fixed. The report example still rates this lock medium.",
+  "E247": "already fixed. wltest/severity and rf-capstone/sample still call this lock medium. C23 already moved severity to wltest.",
+  "E248": "already fixed. The Lua paragraph still says the CCMP header is not encrypted, so the packet number can be read before any key is applied.",
+  "E249": "already fixed. The protocol caption still says the same four questions.",
+  "E250": "already fixed. The evidence paragraph still says the dangerous line treats a missing access point as a correct fact.",
+  "E251": "already fixed. findings.csv and the sample report still include LabNet-6 as F4.",
+  "E252": "already fixed. The timeline drawing still says the SDR computer runs slow by 15 ppm.",
+  "E253": "already fixed. The absence program still prints the probability with two decimals, so 60 minutes is 99.93%."
+ },
+ "errata_new": [],
+ "locked": [
+  {
+   "box": "permission() danger, Receive only what you may receive",
+   "chapter": "rf-capstone",
+   "old": "Work with your own devices and networks, equipment you have written permission to test, or broadcasts meant for the public. The law on receiving, recording and publishing radio traffic differs by country, and being able to hear a signal does not make it yours to record. The fuller summary is in [the capstone](#rf-capstone/law), and the course rules are in [Rules, Law and Your Lab](#hack-rules).",
+   "new": "Work with your own devices and networks, equipment you have written permission to test, or broadcasts meant for the public. The law on receiving, recording and publishing radio traffic differs by country, and being able to hear a signal does not make it yours to record. The fuller summary is in [the legal frame](#rf-capstone/law), and the course rules are in [Rules, Law and Your Lab](#hack-rules).",
+   "why": "The same helper stands in nine instrument chapters and in the capstone itself. In the capstone the link points at the chapter the reader is already in. Only the title inside the link would change. Not applied. The same helper in rfdev-nrf is left word for word."
+  }
+ ],
+ "later": [
+  [
+   "Audit U22 asked to trim rfdev-nrf/follow to two sentences and a link, because the last paragraph repeats ble/encrypt. The paragraph reads the pairing from tshark output, which is new here. The tshark reading stays, and a link to ble/encrypt was added. Nothing moved between chapters.",
+   "Audit U22, rfdev-nrf Repeats; Phase 4 moves nothing"
+  ],
+  [
+   "Audit U22 asked Cryptography to add AES-CMAC in crypto-symmetric. That chapter is not in this unit. crypto-symmetric already has the CMAC sentences. wltest/matrix now links to them.",
+   "Audit U22, new row AES-CMAC"
+  ],
+  [
+   "wltest glossary still defines monitor mode and coordinated disclosure. rfdev-wifimon/modes teaches monitor mode and has no glossary entry. hack-rules teaches coordinated disclosure later and has no glossary entry. A dropped definition would leave the glossary without the term. Not moved.",
+   "Audit U22, wltest glossary-and-the-end-of-the-section"
+  ],
+  [
+   "rf-capstone/law still names only rules of the United States. The sample session log says country DE.",
+   "Audit U22, Later"
+  ],
+  [
+   "wltest: the text still proposes reading the Wi-Fi packet number in the Lua script. That could become an exercise.",
+   "Audit U22, Later"
+  ],
+  [
+   "The note You do not need the hardware, from the helper no_hardware(), still says the command cards are for readers who own the device. rf-capstone has no command card. The helper is shared with chapters outside this unit. Not changed.",
+   "Audit U22, rf-capstone False after the reorder"
+  ],
+  [
+   "No chapter in this unit had a Common mistakes section, and none was invented.",
+   "STYLE.md"
+  ],
+  [
+   "No See it for real section was invented.",
+   "STYLE.md"
+  ]
+ ],
+ "placements": [],
+ "redirects": [],
+ "terms": [
+  "No glossary term was added, moved or dropped. CONNECT_IND and LE Secure Connections stay defined in ble. AES-CMAC stays explained in crypto-symmetric. monitor mode stays defined in wltest."
+ ],
+ "follow": [
+  "after fields: rfdev-nrf lora, wltest rfdev-nrf, rf-capstone wltest. The build succeeded; no cycle. Book order is lora, rfdev-nrf, wltest, rf-capstone, hack-rules.",
+  "Study times, nearest five: rfdev-nrf 125 (formula 125.03), wltest 55 (formula 55.11), rf-capstone 105 (formula 104.06). The capstone project still states 120 minutes.",
+  "Practice heading added in wltest. Item IDs stay.",
+  "Cards moved to Command reference: rfdev-nrf west build, nrfutil pkg generate, nrfutil dfu usb-serial under ref-dfu; nrfutil ble-sniffer under ref-sniffer. Card IDs and card words stay.",
+  "rf-capstone now ends with Key terms and what comes next, ID glossary-and-next-steps. The sources heading is Sources, ID sources. The closing still leads to hack-rules.",
+  "README and contents tables are generated by the lead.",
+  "The second reader of Task 4.4 was not run. This unit editor does not approve its own text."
+ ],
+ "facts": {
+  "rfdev-nrf": [],
+  "wltest": [],
+  "rf-capstone": []
+ },
+ "questions": [
+  "Should the permission helper in the capstone say the legal frame, rather than the capstone, when the box already stands in the capstone? The exact old and new words are under locked. Not applied.",
+  "Should wltest keep the glossary entries monitor mode and coordinated disclosure until wifi, rfdev-wifimon or hack-rules define them?"
+ ],
+ "not_run": [
+  "The second reader of Task 4.4 was not run.",
+  "test/blocks.py was not run: Playwright is not installed in this environment, and no example output changed.",
+  "test/wireless.py was not run: tshark is not installed.",
+  "The browser reader was not opened. test/links.py --static reported that 2534 internal links resolve."
+ ],
+ "shape": [
+  "rfdev-nrf: headings flash, boot, dfu, extcap and failures retitled. IDs stay. Four cards to Command reference. after lora.",
+  "wltest: headings lua and report retitled. IDs stay. Practice heading added. after rfdev-nrf.",
+  "rf-capstone: heading absence retitled. ID stays. Sources heading no longer says next steps. ID sources stays. Closing under Key terms. after wltest. Capstone keeps project, practice and sources."
+ ]
+}

@@ -5,7 +5,7 @@ from rf import *
 BO = data('nrf_boards.json')['boards']
 
 blocks = [
-    P('''[LoRa and LoRaWAN](#lora) followed a sensor from its join to an encrypted reading. The Bluetooth and 802.15.4 captures in the wireless chapters came ready-made. A [Wi-Fi adapter](#rfdev-alfa) and a [software-defined radio](#sdr-basics) receive whatever their driver or decoder allows. A small USB dongle with an **nRF52840** chip is different: it becomes whatever program you load. It can be a Bluetooth Low Energy sniffer in the morning and an 802.15.4 sniffer in the afternoon, never both at once.
+    P('''[LoRa and LoRaWAN](#lora) followed a sensor from its join to an encrypted reading. The Bluetooth and 802.15.4 captures in the wireless chapters came ready-made. The first two instruments, a [Wi-Fi adapter](#rfdev-alfa) and a [software-defined radio](#sdr-basics), receive whatever their driver or decoder allows. A small USB dongle with an **nRF52840** chip is different: it becomes whatever program you load. It can be a Bluetooth Low Energy sniffer in the morning and an 802.15.4 sniffer in the afternoon, never both at once.
     That makes it the best of the three for learning what firmware *is*. You will look at the chip, see how the processor finds its first instruction, read an image file byte by byte, follow an update across USB, and then use the result as a sniffer.
     This chapter uses the Raytac **MDBT50Q-CX-40**. It is a relative of Nordic’s own dongle, and close enough to run its firmware. It is also different enough to make people think that a perfectly good flash has failed.'''),
     permission('**In this chapter:** sniffing your own peripherals and your own mesh network. Firmware that advertises or connects **transmits**, so use it with your own devices only.'),
@@ -59,7 +59,7 @@ blocks = [
         ['Protection', 'a lock on the debug port', 'stops reading the program out through the debug pins, in chips where it has been switched on'],
     ], 'What is on the chip'),
     H3('The radio is a machine with states', 'radio'),
-    P('''Software does not handle single bits here. The program writes settings into **registers**, named memory cells that control a hardware block, gives the radio the address of a buffer in RAM, and starts it. The hardware finds the **preamble**, the known start of a packet, checks the address, undoes the [whitening](#sdr-signals/whitening), stores the bytes and calculates the CRC. Then it interrupts the processor: *a packet is ready*.'''),
+    P('''Software does not handle single bits here. The program writes settings into **registers**, named memory cells that control a hardware block, gives the radio the address of a buffer in RAM, and starts it. The hardware finds the **preamble**, the known start of a packet, checks the address, undoes the [whitening](#sdr-signals/whitening), stores the bytes and calculates the CRC, the remainder check that [RF Decoding and Spectrum Measurements](#sdr-decode) explained. Then it interrupts the processor: *a packet is ready*.'''),
     ASCII('''
                     ⟪b:start receiver⟫            ⟪d:ready⟫             ⟪b:start⟫
       ⟪y:DISABLED⟫ ──────────────────▶ ⟪y:RAMP-UP⟫ ──────▶ ⟪y:RX IDLE⟫ ──────▶ ⟪g:RECEIVING⟫
@@ -176,7 +176,7 @@ blocks = [
     H2('Firmware updates (DFU): put a program on it', 'dfu'),
     P('''**DFU** means device firmware update. Hold **SW1** while you plug the dongle in, and the small factory bootloader runs instead of your program. It accepts a package over USB. Keep these three stages apart:'''),
     OL('**Get** a firmware image, or build one for the correct board.', '**Package** it: the image, a hardware version and a description the bootloader can check.', '**Send** it over USB while the bootloader is running. Then replug **without** the button.'),
-    P('''Build with `west build` for one exact board. Pack the image with `nrfutil pkg generate`. Send the package with `nrfutil dfu usb-serial` while the bootloader is running. The cards are in the [command reference](#rfdev-nrf/ref-dfu).'''),
+    P('''`west build` builds a Zephyr program for one exact board. `nrfutil pkg generate` packs the image for the Open USB DFU bootloader. `nrfutil dfu usb-serial` sends that package while the bootloader is running. The cards are in the [command reference](#rfdev-nrf/ref-dfu).'''),
 
     H3('What the bootloader checks', 'package'),
     P('''Open the package that `nrfutil` made, and you find a normal zip file with three parts: the image, a short description called the **init packet**, and a list of contents. The init packet is what the bootloader reads first:'''),
@@ -242,7 +242,7 @@ blocks = [
         ['Your own Zephyr program', 'advertise, connect and transmit', 'be called passive'],
     ], 'One dongle, three instruments'),
     P('''Nordic lists its own dongle, not the Raytac one, for the 802.15.4 sniffer. The chip, button and USB connection match, so the same firmware is likely to run, but this course has not tested it: **[LD]**. Raytac’s own guide does use Nordic’s dongle build of the Bluetooth sniffer [DS].'''),
-    P('''Install Nordic’s Bluetooth LE sniffer support for Wireshark with `nrfutil ble-sniffer`. The card is in the [command reference](#rfdev-nrf/ref-sniffer).'''),
+    P('''`nrfutil ble-sniffer` installs and sets up Nordic’s Bluetooth LE sniffer support for Wireshark. The card is in the [command reference](#rfdev-nrf/ref-sniffer).'''),
 
     H2('Extcap: from the air into Wireshark', 'extcap'),
     P('''The dongle is not a network interface, and Wireshark knows nothing about serial ports. Between them stands the **extcap** program. When Wireshark starts, it runs every program in its extcap folder and asks a few questions on the command line:'''),
@@ -262,7 +262,7 @@ blocks = [
     P('''Each packet gets its time from the **dongle**, close to the antenna, and that is good: USB delivers packets in bundles, a millisecond or more late. But the dongle’s clock starts at zero when it is plugged in and drifts by some millionths. The extcap translates it into the computer’s time. Differences between packets are therefore exact to microseconds. The absolute time is only as good as the clock of your computer at the start. Remember this when you [compare captures from different instruments](#rf-capstone/timeline).'''),
 
     H2('Follow one Bluetooth connection', 'ble'),
-    P('''Bluetooth LE advertises on three channels and then moves to 37 others, changing channel for every connection event. The new schedule is announced in one packet, `CONNECT_IND`. A single radio that misses this packet has no schedule and usually loses the connection. The capture from [Bluetooth and BLE](#ble) contains it:'''),
+    P('''Bluetooth LE advertises on three channels and then moves to 37 others, changing channel for every connection event. The new schedule is announced in one packet, `CONNECT_IND`, which creates the connection and carries its parameters, as [Bluetooth and Bluetooth Low Energy](#ble/connect) showed. A single radio that misses this packet has no schedule and usually loses the connection. The capture from [Bluetooth and BLE](#ble) contains it:'''),
     WCAP('ble-pairing', questions=[
         {'q': 'Which packet announces the hop schedule?', 'ok': ['4', 'packet 4'], 'hint': 'Look for CONNECT_IND.'},
         {'q': 'What is the hop increment?', 'ok': ['5'], 'hint': 'It is a field in the last byte of CONNECT_IND.'}]),
@@ -287,7 +287,7 @@ blocks = [
         need = early_us(30, missed, 100)
         print(f"{missed:3} events missed: clocks may differ by {need:6.0f} us", "" if need < 150 else "  <- more than the usual gap between packets")
     '''),
-    P('''After a hundred missed events, a wall or a passing person is enough, the sniffer has to guess. It also loses the connection if the devices change something in a packet that it missed: a new channel map, a new interval or a move to the faster 2M PHY. These changes are announced once, for a certain moment in the future. Whoever misses the announcement is out. A gap in a sniffer’s capture is therefore **not** proof that the devices stopped talking.'''),
+    P('''After a hundred missed events, a wall or a passing person is enough, the sniffer has to guess. It also loses the connection if the devices change something in a packet that it missed: a new channel map, a new interval or a move to the faster 2M PHY, one of the four radio modes of [Bluetooth and Bluetooth Low Energy](#ble/ble-phy). These changes are announced once, for a certain moment in the future. Whoever misses the announcement is out. A gap in a sniffer’s capture is therefore **not** proof that the devices stopped talking.'''),
 
     P('''This is the older of two hopping rules (channel selection algorithm 1), with every channel in use. The newer rule looks random but is also computed from values in the connection. [Bluetooth and Bluetooth Low Energy](#ble/ble-hop) calculates both.'''),
     P('''Can a passive listener read the encrypted part? That depends on how the devices paired, so read the pairing packets. The columns are packet, input and output capability, requirements, Secure Connections and MITM protection:'''),
@@ -304,7 +304,7 @@ blocks = [
     P('''Find the channel in your own hub’s settings, or listen for a minute on each. Confirm the network with its **PAN ID**, the 16-bit network number, before you record more:'''),
     WCAP('zigbee-join', questions=[
         {'q': 'What is the PAN ID?', 'ok': ['0x1a2b', '1a2b'], 'hint': 'It is in the MAC header of the first packets.'}]),
-    P('''Seeing Zigbee frames is not the same as reading them. The network layer is encrypted. In [Zigbee, Thread and Matter](#lowpower) you decrypt this capture with a lab key that is printed on the page. On your own network you supply your own key. The sniffer does not find it for you.'''),
+    P('''Seeing Zigbee frames is not the same as reading them. The network layer is encrypted. In [Zigbee, Thread and Matter](#lowpower) you decrypted this capture with a lab key that is printed on the page. On your own network you supply your own key. The sniffer does not find it for you.'''),
 
     H2('Troubleshooting: before you blame the device', 'failures'),
     TABLE(['Symptom', 'Likely cause', 'Next step'], [

@@ -366,7 +366,7 @@ The sentence about the neighbour is removed. It is outside the permission, wheth
           Q('What does a matching SHA-256 show?', [('The file has not changed since it was hashed', True), ('The capture was lawful', False), ('The sender is genuine', False)], 'It says nothing about how the file was made.'),
           Q('What is the main reason to add limits to a finding?', [('To protect the author from questions', False), ('So the reader knows what was not excluded', True), ('To make the report longer', False)], 'A finding without limits invites a larger conclusion than you measured.')),
 
-    H2('Sources and next steps', 'sources'),
+    H2('Sources', 'sources'),
     P('''The hardware statements come from Alfa’s product pages, the RTL-SDR Blog V3 datasheet, Nordic’s sniffer guides, the published source code of Linux, librtlsdr and Nordic’s update tool, the Zephyr board pages, Raytac’s user manual, and public driver discussions, all read in December 2026. Datasheets change and drivers change faster, so check before you quote a number.'''),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
