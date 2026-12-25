@@ -230,7 +230,7 @@
   },
   {
    "t": "p",
-   "text": "`async` and `await` let you write promise code that reads top to bottom. An **async function** always returns a promise: returning a value fulfils it, throwing rejects it. Inside it, **`await p`** pauses that function (not the program) until `p` settles, then evaluates to the value or throws the rejection, so ordinary `try`/`catch` handles asynchronous errors. While the function is paused, the event loop runs other code; its continuation is queued as a microtask when the promise settles. In ES modules, including every jsrun box, `await` also works at the top level.",
+   "text": "`async` and `await` let you write promise code that reads top to bottom. An **async function** always returns a promise: returning a value fulfils it, throwing rejects it. Inside it, **`await p`** pauses that function (not the program) until `p` settles, then evaluates to the value or throws the rejection, so ordinary `try`/`catch` handles asynchronous errors. While the function is paused, the event loop runs other code; its continuation is queued as a microtask when the promise settles. In ES modules, including every jsrun box except the one classic-script box in JavaScript Fundamentals, `await` also works at the top level.",
    "line": 1509
   },
   {
