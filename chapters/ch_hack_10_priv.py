@@ -3,7 +3,7 @@ from lib import *
 # Ethical Hacking, privilege escalation. Uses ~/lab/sec/suid*.txt mission: hack-priv-suid (already defined).
 
 blocks = [
-    P('''Every earlier chapter answered some version of "how do I get in?" This one answers the question that follows it: once you are in, as some account, on some machine, what can you reach that you should not be able to, and what would let you stay? **Privilege escalation** is finding a path from
+    P('''[Web and API Attacks](#hack-web) answered "how do I get access?" through the application. This chapter answers the question that follows it: once you are in, as some account, on some machine, what can you reach that you should not be able to, and what would let you stay? **Privilege escalation** is finding a path from
     the access you have to access you were not meant to have; **post-exploitation** is everything else you do once you are there, legitimately, under your test\'s scope. Both are overwhelmingly about **configuration**, not clever exploits: a permission granted a little too widely, a script that trusts
     something a lower-privileged user can change, a credential left lying around from an earlier session. The same question then goes beyond the single machine, to containers and to a cloud account.'''),
     WIDGET('hkhero', ch='priv'),
@@ -21,7 +21,7 @@ blocks = [
         ['Which programs run with the file owner\'s privilege?', '`find / -perm -4000 -type f 2>/dev/null` (SUID), `-perm -2000` (SGID)', 'anything **not** from the operating system\'s own set, or an old version of something that is'],
         ['What capabilities, short of full root, has a binary been given?', '`getcap -r / 2>/dev/null`', 'a capability such as `cap_setuid` on a program a low-privileged user can run'],
         ['What runs automatically, and as whom?', '`crontab -l`, `/etc/cron.d/`, `systemctl list-timers`, `launchctl list` (macOS)', 'a root job that reads or runs a file a lower-privileged user can write to'],
-        ['Is anything in my command search path writable by me, ahead of the real binary?', '`echo $PATH`; see the PATH exercise below', 'a writable directory earlier in PATH than the real one, for a command a privileged script calls unqualified'],
+        ['Is anything in my command search path writable by me, ahead of the real binary?', '`echo $PATH`; see the PATH exercise under [Practice](#hack-priv/practice)', 'a writable directory earlier in PATH than the real one, for a command a privileged script calls unqualified'],
         ['What is in my own and other readable home directories?', 'shell history, `.ssh/`, saved browser profiles, `.aws/credentials`, `.env` files', 'a credential or key left over from an earlier, more privileged session'],
         ['Who else is logged in, and what is running?', '`w`, `ps aux`, `lsof -i`', 'a privileged process you can attach to, or a service only reachable from this box'],
     ], 'A read-only privilege-escalation checklist'),
@@ -29,7 +29,7 @@ blocks = [
         'sudo -l        sudo -l -U OTHERUSER',
         ['`sudo -l` prints the rules in `/etc/sudoers` and `/etc/sudoers.d/` that apply to you: which commands, as which user, and whether a password is required (`NOPASSWD`). A rule that names a specific, narrow script is usually fine. A rule that names an interpreter, an editor, an archiving tool or anything '
          'else general-purpose is a finding, because a program that can read or write arbitrary files, or spawn a sub-shell, running as root under `NOPASSWD`, is root access with one extra step.',
-         'The project **GTFOBins** (gtfobins.github.io) catalogues, for a huge list of ordinary Unix programs, exactly what each one can be made to do when run with elevated privilege: read a file, write a file, or get a shell. It is the standard reference for recognising a risky sudo rule (or a risky SUID '
+         'The project **GTFOBins** (gtfobins.github.io), a public catalogue of what ordinary Unix programs can be made to do when run with elevated privilege, lists for a huge list of those programs: read a file, write a file, or get a shell. It is the standard reference for recognising a risky sudo rule (or a risky SUID '
          'binary) by name, and the standard reference defenders use to review their own sudoers files before an attacker does.'],
         flags=[('-l', 'list your own rules'), ('-U USER', 'list another user\'s rules, if you are allowed to'), ('-ll', 'a longer listing with the matching rule\'s source file')],
         examples=[('ex', 'What am I allowed to run as root?', 'sudo -l', '''
@@ -66,7 +66,7 @@ blocks = [
 
     WIDGET('hkpath'),
     H2('Windows privilege escalation, briefly', 'windows'),
-    P('''This book, and this course, are Mac-first, but a real engagement often includes Windows hosts, and the same three ideas (narrow privilege, trust a path not a name, compare against a baseline) reappear in Windows-specific clothing.'''),
+    P('''This book, and this course, are Mac-first, but a real engagement often includes Windows hosts, and the same three ideas (narrow privilege, trust a path not a name, compare against a baseline) reappear in Windows-specific clothing. A **registry policy** is a setting Windows stores for the whole machine. An **`.msi`** file is a Windows installer package. **RDP** is Remote Desktop, the Windows remote-desktop protocol.'''),
     TABLE(['Weakness', 'What goes wrong'], [
         ['Unquoted service path', 'a service binary path with spaces and no quotes (`C:\\Program Files\\My App\\service.exe`) lets Windows try `C:\\Program.exe` first; dropping a file there, if the directory is writable, runs as the service\'s account'],
         ['Weak service permissions', 'a low-privileged user can reconfigure a service that runs as `SYSTEM` (change its binary path or arguments) instead of merely starting or stopping it'],
@@ -388,7 +388,7 @@ crontab -l 2>&1 | tee ~/lab/engagement/recon/crontab.txt''',
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next, and last: [Defence and Reporting](#hack-blue) turns everything this course has covered around one more time, toward detection and response, and asks you to write the one document that makes a test worth having done: the report.'''),
+    P('''Next: [Defence and Reporting](#hack-blue) turns everything this course has covered around one more time, towards detection and response, and asks you to write the one document that makes a test worth having done: the report.'''),
 ]
 
 terms = [
@@ -405,7 +405,7 @@ terms = [
     ('RBAC (role-based access control)', 'in Kubernetes, the rules governing which users and service accounts may act on which cluster resources'),
 ]
 
-CHAPTER = chapter('hack-priv', 'Privilege Escalation',
+CHAPTER = chapter('hack-priv', 'Privilege Escalation: Machines, Containers and Cloud',
                   'A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, risky container flags, over-broad cloud IAM policies, and local credential hunting, lateral movement and persistence on your own scope',
                   'hack-web', 105,
                   ['Tell horizontal and vertical privilege escalation apart and place a finding correctly',
@@ -415,4 +415,12 @@ CHAPTER = chapter('hack-priv', 'Privilege Escalation',
                    'Recognise the container flags (privileged, host namespaces, socket mounts, unpinned images) that turn a sandbox into a path to the host',
                    'Audit an IAM policy for over-broad grants, including a wildcard resource paired with named actions',
                    'Carry out credential hunting, lateral movement and persistence review only within an engagement\'s scope, and clean up afterward'],
-                  blocks, terms, level='intermediate', part='hack', file='43h-10-priv.gm')
+                  blocks, terms, level='intermediate', part='hack', file='43h-10-priv.gm',
+                  needs=['files', 'defend', 'hack-ssh'],
+                  summary=[
+                      'Privilege escalation is a path from the access you have to access you were not meant to have. It is usually configuration, not a clever exploit.',
+                      'Read sudo, SUID, capabilities, cron and PATH. Compare today’s SUID list with a saved baseline: the question becomes what is new.',
+                      'A writable folder early in PATH is harmless until a privileged process calls a command by name without a full path.',
+                      'A container flag or a cloud IAM wildcard repeats the same idea: something that grants more than the job needs.',
+                      'What you do with access stays inside the rules of engagement. Clean up, and write what you removed into the report.',
+                  ])

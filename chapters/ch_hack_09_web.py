@@ -7,7 +7,7 @@ from lib import *
 # logic run on data given in the exercise, never a live exploit against a server.
 
 blocks = [
-    P('''[Active Reconnaissance](#hack-enum) found the web services and the paths worth a closer look. This chapter is about what happens once you look: the handful of mistakes, repeated across almost every framework and every decade, that turn an ordinary request into
+    P('''[Spoofing and Man-in-the-Middle](#hack-spoof) was about the network layers underneath a connection. This chapter moves up to the application itself. [Active Reconnaissance](#hack-enum) found the web services and the paths worth a closer look. What follows is what happens once you look: the handful of mistakes, repeated across almost every framework and every decade, that turn an ordinary request into
     unauthorised access. Web and API weaknesses are where most real breaches happen today, not because they are exotic, but because a web application has more places to make a small trust mistake than almost anything else you will test.'''),
     WIDGET('hkhero', ch='web'),
     CALLOUT('deep', 'Protocol lens: the server\'s only job is to not trust the client',
@@ -35,8 +35,8 @@ blocks = [
     second statement entirely. The parameterised version sends the text `SELECT * FROM users WHERE name = ? AND active = 1` to the database **once**, as fixed structure, with the value bound afterwards; the database never re-parses the value as part of the query, so there is no quote to close and
     no clause to inject, whatever the string contains. [SQL](#sql/transactions) shows how a program binds its values, and [Web Security](#sec-web/injection) has the same rule for HTML, the shell and addresses.'''),
     WIDGET('hksqli'),
-    P('''A defender who cannot immediately fix every query still benefits from a second layer: input that *looks* like it is trying to break out of a string is worth flagging, even though, as the exercise below says plainly, that is a safety net and not the fix.'''),
-    P('''The same structural idea reaches past SQL. **Command injection** (user input reaching a shell command), **LDAP injection**, **NoSQL injection** (a JSON operator such as `{"$ne": null}` where a plain value was expected) and **template injection** (user input evaluated as template syntax) are
+    P('''A defender who cannot immediately fix every query still benefits from a second layer: input that *looks* like it is trying to break out of a string is worth flagging, even though, as the Practice exercise on that safety net says plainly, that is a safety net and not the fix.'''),
+    P('''The same structural idea reaches past SQL. **Command injection** (user input reaching a shell command), **LDAP injection** (the same glue, against a directory service), **NoSQL injection** (a JSON operator such as `{"$ne": null}` where a plain value was expected) and **template injection** (user input evaluated as template syntax) are
     all the identical mistake in a different interpreter: data that is allowed to change the structure of a command, instead of being treated as an inert value inside one. Looking for "a place where my input and the application\'s own logic are parsed by the same interpreter" finds most of them.'''),
 
     H2('Cross-site scripting and forged requests: a quick recap from the other side', 'xss-csrf'),
@@ -49,7 +49,7 @@ blocks = [
     H2('Broken access control: IDOR and BOLA', 'bola'),
     P('''Authentication answers "who are you?"; **authorisation** answers "are you allowed to do this, to this specific thing?" A huge share of real findings are a server that checks the first question and quietly skips the second. The classic shape is an **insecure direct object reference
     (IDOR)**: a URL or API call names a resource by an ID (`/invoices/1042`, `?user_id=88`), and changing that ID returns somebody else\'s data because nothing on the server checked that the logged-in user owns `1042`. The OWASP API Security project calls the same bug **BOLA**, broken object-level
-    authorisation, which is worth knowing because API documentation and automated scanners increasingly use that name.'''),
+    authorisation, which is worth knowing because API documentation and automated scanners increasingly use that name. [Authorisation and Sessions](#sec-access/authorisation) showed the same invoice from the defender’s side.'''),
     WIDGET('hkidor'),
     P('''The fix is equally simple to state and easy to skip in practice: **every** request that touches a specific resource must check, on the server, that the authenticated caller is allowed to touch that specific resource, not merely that they are logged in at all. A UI that only shows a
     "your orders" link is not a control; it is a suggestion the API itself must still enforce.'''),
@@ -90,6 +90,7 @@ blocks = [
         '''),
     P('''That loop is a one-line, read-only version of the IDOR check: sequential IDs that all answer `200` on a **product** catalogue are expected (it is meant to be public); the same loop against `/rest/user/<id>` or an order endpoint, returning other people\'s data without you having logged in
     as them, is the finding.'''),
+    P('''**HTTP request smuggling** is a different API-shaped fault: two servers on the same path read the same bytes and disagree about where one request ends. The lab below steps through the two classic disagreements, CL.TE (one server trusts `Content-Length`, the next trusts `Transfer-Encoding`) and TE.CL (the other way round), and shows the leftover bytes that land on the next visitor.'''),
     H2('File uploads: when one file is two things', 'uploads'),
     P('''An upload form is a parser decision made on the attacker's bytes. The server usually checks *something*: the extension, the `Content-Type` the browser sent (written by the client, so worthless), or the first bytes. Then another program, an image library, a browser, a PDF viewer, an unzip step, the web server deciding whether to *execute* the file, reads the same bytes and may decide differently.
     [File Formats](#formats) showed why that is so easy: readers start in different places and skip what they do not understand, so one file can be a valid PNG **and** a PDF **and** a ZIP. Each row below is a real class of finding:'''),
@@ -168,7 +169,7 @@ blocks = [
            print(user, path)
        ''',
        hints=['A set comprehension with a condition reads almost like the sentence describing the rule.', 'Public, shared resources are supposed to be reachable by everyone, so exclude that path prefix explicitly.'],
-       why='''This is the same shape of check as [the SSH chapter](#hack-ssh)’s log classifier and [the DNS chapter](#hack-dns)’s zone audit: compare a field that represents "who is asking" against a field that represents "who should be allowed", and report the mismatches. A real access-control test automates exactly this
+       why='''This is the same shape of check as [the DNS chapter](#hack-dns)’s zone audit: compare a field that represents "who is asking" against a field that represents "who should be allowed", and report the mismatches. [The SSH chapter](#hack-ssh)’s log classifier compares counts, not owners. A real access-control test automates exactly this
        by replaying a logged-in user’s own requests with another user’s ID substituted in, and watching whether anything comes back.''',
        starter='''
        REQUESTS = [
@@ -423,4 +424,12 @@ CHAPTER = chapter('hack-web', 'Web and API Attacks',
                    'Find IDOR/BOLA findings by comparing who is asking against who should be allowed, and state the server-side fix',
                    'Validate a fetch target against private, loopback and link-local ranges, and explain how DNS rebinding defeats a check-then-fetch design',
                    'Recognise mass assignment, excessive data exposure and missing rate limits as API-shaped versions of access-control and guessing problems already covered'],
-                  blocks, terms, level='intermediate', part='hack', file='43h-09-web.gm')
+                  blocks, terms, level='intermediate', part='hack', file='43h-09-web.gm',
+                  needs=['sql', 'sec-web', 'sec-access'],
+                  summary=[
+                      'SQL injection is data that changes the structure of a query. A parameterised query keeps the text and the values apart.',
+                      'One unescaped place on a page can undo a site’s CSRF tokens. IDOR and BOLA are a missing check that the logged-in user owns the named resource.',
+                      'SSRF makes the server fetch an address the attacker could not reach. Judge the resolved address, not the name, and connect to that address.',
+                      'Mass assignment, excessive data exposure and missing rate limits are API-shaped versions of the same trust mistakes.',
+                      'Two servers that disagree about where a request ends can leave leftover bytes for the next visitor. That is HTTP request smuggling.',
+                  ])
