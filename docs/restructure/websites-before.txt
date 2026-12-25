@@ -1,0 +1,49 @@
+Websites of the old book, checked before the restructure is blamed for a dead link.
+
+Date: 24 December 2026.
+Old book: worktree of backup/pre-restructure at 2cefb8776c737d6eda273eb8d9df9213a815ddf2. Nothing was committed to that branch.
+Command, from that worktree: python3.12 tools/chapters.py && python3.12 test/links.py --static --outside
+The old test/links.py has no --static option, so the script also ran its browser checks. Port 8765 served the old book's dist/index.html for that run.
+Machine: macOS 26.6.2. The checker uses curl. A site that curl refused was opened in a browser before it was called dead.
+
+Checker output:
+
+ok   1738 internal links resolve []
+ok   17 links into this repository name files that exist []
+ok   links to the outside use https []
+      403 https://bgp.tools/ (in routing)
+      403 https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html (in opencv)
+      403 https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html (in opencv)
+      403 https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55 (in os-internals)
+      000 https://nlp.stanford.edu/IR-book/ (in pr-search)
+      000 https://picoctf.org/ (in next)
+      403 https://www.cisco.com/c/en/us/about/trust-center/resilient-infrastructure/insecure-feature-restrictions-on-ios-xe.html (in cisco)
+ok   #distributed/lab-raft at 1180 px stops at its target [62, 9536, 17771]
+ok   #tcp/tcp-ex-bdp at 1180 px stops at its target [62, 8261, 14481]
+ok   #machine/mach-ex-program at 1180 px stops at its target [62, 8221, 18051]
+ok   #net-reach/cmd-ping at 1180 px stops at its target [62, 3620, 26568]
+ok   #ai-transformer/lab-attention at 1180 px stops at its target [62, 5493, 11684]
+ok   #crypto-pki/transparency at 1180 px stops at its target [62, 18798, 26098]
+ok   #routing/practice at 1180 px stops at its target [62, 18614, 19513]
+ok   #stats/bayes at 1180 px stops at its target [62, 7082, 11485]
+ok   #distributed/lab-raft at 390 px stops at its target [62, 13414, 24050]
+ok   #tcp/tcp-ex-bdp at 390 px stops at its target [62, 12165, 20077]
+ok   #machine/mach-ex-program at 390 px stops at its target [62, 10769, 23155]
+ok   #net-reach/cmd-ping at 390 px stops at its target [62, 4958, 36032]
+ok   #ai-transformer/lab-attention at 390 px stops at its target [62, 6759, 14493]
+ok   #crypto-pki/transparency at 390 px stops at its target [62, 25196, 34882]
+FAIL #routing/practice at 390 px stops at its target [1696, 24452, 27352]
+ok   #stats/bayes at 390 px stops at its target [62, 8944, 14023]
+problems: 1
+
+The FAIL line is the old book's own anchor check at 390 px. It is not a website.
+
+Browser, for each address curl did not accept:
+
+- https://bgp.tools/ opened. Heading: Browse the Internet ecosystem. curl 403 is the site refusing the program.
+- https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html opened in Safari as OpenCV 4.13.0, Morphological Transformations. Headless Chromium stayed on a Cloudflare check.
+- https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html opened in Safari as OpenCV 4.13.0, Smoothing Images. Headless Chromium stayed on a Cloudflare check.
+- https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55 opened in Safari. Title: Linux Performance Analysis in 60,000 Milliseconds. Headless Chromium was blocked by Cloudflare.
+- https://www.cisco.com/c/en/us/about/trust-center/resilient-infrastructure/insecure-feature-restrictions-on-ios-xe.html opened, and the browser ended at https://www.cisco.com/site/us/en/about/trust-center/insecure-feature-restrictions-on-ios-xe.html. Heading: Insecure Feature Restrictions on IOS XE.
+- https://nlp.stanford.edu/IR-book/ did not open on this machine. Safari: can't establish a secure connection to the server nlp.stanford.edu. Chromium: ERR_CONNECTION_CLOSED. The name resolved. This is not recorded as a dead site.
+- https://picoctf.org/ did not open on this machine. Safari: can't find the server picoctf.org. Chromium: ERR_NAME_NOT_RESOLVED. This is not recorded as a dead site.
