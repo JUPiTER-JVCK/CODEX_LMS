@@ -259,7 +259,7 @@ Also listed here, Projects: P04: What Will This Program Load and Do? (`#itp-bina
 | 146 | SSH, Attack, Pivot, Defend | `#hack-ssh` |
 | 147 | Spoofing and Man-in-the-Middle | `#hack-spoof` |
 | 148 | Web and API Attacks | `#hack-web` |
-| 149 | Privilege Escalation | `#hack-priv` |
+| 149 | Privilege Escalation: Machines, Containers and Cloud | `#hack-priv` |
 | 150 | Defence and Reporting | `#hack-blue` |
 
 Also listed here, Wireless: Capture, Monitor Mode and Injection: Capabilities and Limits (`#rfdev-wifimon`), Testing Wireless Security (`#wltest`).

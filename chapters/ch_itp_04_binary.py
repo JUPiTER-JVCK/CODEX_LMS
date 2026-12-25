@@ -9,7 +9,8 @@ PJ = 'p04-bin'
 CLEAN, SUS = meta(PJ, 'hello-mac'), meta(PJ, 'hello-mac-suspect')
 
 blocks = [
-    P('''A shared folder has a program called `hello` that everyone on the team uses. Someone noticed that the copy on the share is ''' + str(SUS['size'] - CLEAN['size']) + ''' bytes bigger than the one built last week. Is it the same program? What will it load, and what could it do?
+    P('''[P03](#itp-pcap) read a capture as a conversation of frames. Another structured file is an executable.
+    A shared folder has a program called `hello` that everyone on the team uses. Someone noticed that the copy on the share is ''' + str(SUS['size'] - CLEAN['size']) + ''' bytes bigger than the one built last week. Is it the same program? What will it load, and what could it do?
     You will answer without ever running it. Executables are structured files like any other: a header, a list of instructions for the loader, sections of code and data, and a list of the libraries and functions they use. Reading those is **static analysis**, and it is where every examination of a program starts.'''),
     about('#HEX → Structure for ELF, Mach-O (thin and universal) and PE (imports, Rich header, the certificate table)', '#HEX → Map with entropy colouring', 'the Bytes panel’s Symbol Demangler (Itanium C++, Rust legacy and v0)'),
     danger('**Static analysis only.** Do not run, open, double-click or “just try” any file in this project, even though the book made them and they are harmless. Make that a habit you never break: a program you are examining is run, if ever, in a disposable virtual machine with no network and no shared folders, and that is not part of this project.',
@@ -26,8 +27,8 @@ blocks = [
         ['Turn mangled names into readable ones', 'Bytes → Symbol Demangler', '`c++filt -_`, `rustfilt`'],
     ]),
 
-    H2('Three formats, one idea', 'formats'),
-    P('''Linux uses **ELF**, macOS uses **Mach-O**, Windows uses **PE**. They look different and say the same things: what CPU the code is for, where execution starts, which pieces are code and which are data (and with what permissions), and which libraries must be found before the program can start.'''),
+    H2('ELF, Mach-O and PE: three formats, one idea', 'formats'),
+    P('''Linux uses **ELF**, macOS uses **Mach-O**, Windows uses **PE**. [File Formats](#formats/executables) is the home of the three. They look different and say the same things: what CPU the code is for, where execution starts, which pieces are code and which are data (and with what permissions), and which libraries must be found before the program can start.'''),
     TABLE(['Question', 'ELF (Linux)', 'Mach-O (macOS)', 'PE (Windows)'], [
         ['Signature', '`7F 45 4C 46`', '`CF FA ED FE` (64-bit), `CA FE BA BE` (universal)', '`4D 5A` (“MZ”), then `PE\\0\\0` at the offset stored at 0x3C'],
         ['Libraries it needs', '`DT_NEEDED` entries in `.dynamic`', '`LC_LOAD_DYLIB` load commands', 'the import table, one entry per DLL'],
@@ -36,9 +37,9 @@ blocks = [
         ['Signature of the builder', 'none built in', '`LC_CODE_SIGNATURE`', 'the certificate table (Authenticode)'],
     ], title='Where each answer lives'),
     WIDGET('itpsections', project=PJ),
-    P('''The ELF and Mach-O builds are what small programs look like: modest entropy everywhere, code read-execute, data read-write. The Windows build is different. One section, `.packed`, is **writable and executable** at once and nearly random. Programs normally never need memory that is both, because that is exactly what lets data become code. Packers need it: they ship compressed or encrypted code and unpack it into that section at run time, which is also how malware hides from a quick look. Add the imports, which include writing to the registry (`RegSetValueExA`) for a program whose only job is to print a line, and the file has earned a closer look by someone with a sandbox.'''),
+    P('''The ELF and Mach-O builds are what small programs look like: modest entropy everywhere, code read-execute, data read-write. The Windows build is different. One section, `.packed`, is **writable and executable** at once and nearly random. Programs normally never need memory that is both, because that is exactly what lets data become code. Packers need it: they ship compressed or encrypted code and unpack it into that section at run time, which is also how malware hides from a quick look. Add the imports, which include writing to the registry (`RegSetValueExA`), Windows’ store of configuration, for a program whose only job is to print a line, and the file has earned a closer look by someone with a sandbox.'''),
 
-    H2('What will it load?', 'load'),
+    H2('Load commands and dylib hijacking: what will it load?', 'load'),
     P('''On a Mac, a **universal** binary is a small big-endian header listing **slices**, each a complete program for one CPU (here `x86_64` and `arm64`), aligned on 16 KB boundaries. Inside each slice, the **load commands** tell `dyld` what to map and what to load before `main` runs. Compare the build with the copy from the share:'''),
     WIDGET('itpmacho', project=PJ),
     P('''The copy adds two libraries. `/usr/local/lib/libhelper.dylib` is outside the system folders: whoever can write to `/usr/local/lib` decides what runs inside `hello`. `@rpath/libupdate.dylib` is worse, because `@rpath` means “try each folder in the program’s `LC_RPATH` list”, and the copy adds one: `/tmp/.cache/lib`, a hidden folder under `/tmp`, which **every** user can write to. This is **dylib hijacking**: put a library with the right name where the loader will look, and your code runs with the program’s rights every time anyone starts it.'''),
@@ -47,10 +48,11 @@ blocks = [
     CALLOUT('mac', 'iTERMiNAL checks its own tools this way',
             'iTERMiNAL bundles a few command-line tools (`rg`, `bat`, `imgcat`, `btop`, `spf`). Its release build refuses to ship any of them if it links a library anywhere but `/usr/lib` or `/System/Library`: the same rule the lab applies to `hello`.'),
 
-    H2('Names inside the program', 'symbols'),
+    H2('Mangled symbols: names inside the program', 'symbols'),
     P('''C++ and Rust compilers **mangle** function names so that two functions with the same name in different places, or with different argument types, get different symbols. The result is unreadable but exact: `__ZN7network6client4sendEPKhm` is `network::client::send(unsigned char const*, unsigned long)`. The numbers are the lengths of the names that follow. Demangle `symbols.txt` with Bytes → Symbol Demangler or `c++filt -_` (the `-_` drops the extra underscore macOS puts in front).'''),
     SH("awk '{print $3}' symbols.txt | c++filt -_"),
     P('''Symbols are a map of what a program does, if it still has them. This list mentions a network client, a SHA-256 routine and an `updater` with `fetch`, `download`, `install` and `schedule`: a program that downloads and installs something on a schedule. That is fine for a package manager and a big finding for a program that is supposed to print “hello”. The list has two Rust names: the fetch download symbol uses v0, and the schedule symbol uses the older mangling with a hash. `c++filt` reads both.'''),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-binary-pr', 'What will this program load and do?', 'intermediate', 90, ['ELF', 'Mach-O', 'PE', 'load commands', 'imports', 'entropy', 'code signing'],
             H3('1. Question and scope'),
@@ -93,6 +95,7 @@ blocks = [
             [('updater::install()', True), ('update::rinstall()', False), ('install(updater)', False), ('updater7install', False)],
             'N…E is a nested name; each part is its length then its text: 7 updater, 7 install; v means no arguments.')),
 
+
     H2('See it for real: your own programs', 'real'),
     P('''Look at programs you already have. Reading them changes nothing.'''),
     SH('otool -L /usr/bin/ssh'),
@@ -101,8 +104,7 @@ blocks = [
     SH('otool -l /Applications/Safari.app/Contents/MacOS/Safari | grep -A2 LC_RPATH'),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [P05: What does this phishing kit hide?](#itp-decode) peels a different kind of hidden content: text wrapped in layers of encoding. [File Formats](#formats) has more on executable headers, and [Privilege Escalation](#hack-priv) on what an attacker does with a writable path.'''),
-]
+    P('''Next: [P05: What does this phishing kit hide?](#itp-decode) peels a different kind of hidden content: text wrapped in layers of encoding. To look the headers up again, see [File Formats](#formats); for what an attacker does with a writable path, [Privilege Escalation: Machines, Containers and Cloud](#hack-priv).'''),]
 
 terms = [
     ('static analysis', 'examining a program’s file without running it'),
@@ -124,4 +126,12 @@ CHAPTER = chapter('itp-binary', 'P04: What Will This Program Load and Do?',
                    'Use section permissions and entropy to spot packed code',
                    'Say what an ad-hoc code signature does and does not prove',
                    'Demangle C++ and Rust symbols and read them as a map of what a program does'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-04-binary.gm', section=SECTION)
+                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-04-binary.gm', section=SECTION,
+                  needs=['formats', 'crypto-signatures', 'sec-memory'],
+                  summary=[
+                      'ELF, Mach-O and PE look different and answer the same questions: CPU, entry point, code and data, and the libraries the program needs.',
+                      'A tampered copy can add a library from a folder anyone can write to. That is dylib hijacking.',
+                      'An ad-hoc signature proves the bytes have not changed since someone signed them. It does not prove who that was.',
+                      'A writable and executable section with high entropy is the shape of packed code.',
+                      'Mangled names are a map of what a program does, if the symbols are still there.',
+                  ])

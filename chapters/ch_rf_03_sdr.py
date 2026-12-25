@@ -2,7 +2,7 @@ from rf import *
 
 # Part "RF & Wireless Instruments", chapter 5 of 10. Labs: rfiq, rffold (src/ws-9-rf.js). tools/rf_fixtures.py --iq writes a full-size tone.
 blocks = [
-    P('''A Wi-Fi adapter gives you finished frames. If something is wrong with the signal itself, it gives you nothing. A **software-defined radio** (SDR) hands over the raw measurements and leaves the rest to software, so the same small receiver can show an FM station, a weather sensor or an aircraft.
+    P('''[Radio from the Ground Up](#rf-physics) estimated whether a signal should arrive, and what is left of it. The wave itself was still hidden. A Wi-Fi adapter, later in this part, gives you finished frames. If something is wrong with the signal itself, it gives you nothing. A **software-defined radio** (SDR) hands over the raw measurements and leaves the rest to software, so the same small receiver can show an FM station, a weather sensor or an aircraft.
     This chapter explains those measurements with the **RTL-SDR Blog V3**, a receiver only: it has no transmit chain [DS]. You will follow a wave through tuner, sampler, filter and USB, turn bytes into a signal, find a tone in it, set the gain sensibly, and see how a signal can turn up at a frequency where nobody is transmitting. [Radio from the Ground Up](#rf-physics) has the background on decibels, noise and overload.'''),
     permission(),
     no_hardware('You will generate the samples yourself in Python.'),
@@ -25,9 +25,9 @@ blocks = [
         ['Bias tee', '4.5 V on the antenna connector, about 180 mA, switched by software', '[DS]'],
         ['Transmit', 'none', '[DS]'],
     ], 'RTL-SDR Blog V3'),
-    P('''The V3 works with the usual `librtlsdr` software. The maker’s own fork adds a tuner fix for use above about 1.5 GHz and switches to direct sampling by itself below 24 MHz [DS]. The later **V4** has a different tuner and an upconverter for shortwave, and needs that fork or an equivalent, so check which model a guide is written for.'''),
+    P('''MS/s means million samples a second. The V3 works with the usual `librtlsdr` software. The maker’s own fork adds a tuner fix for use above about 1.5 GHz and switches to direct sampling by itself below 24 MHz [DS]. The later **V4** has a different tuner and an upconverter for shortwave, and needs that fork or an equivalent, so check which model a guide is written for.'''),
 
-    H2('Follow the wave through the box', 'chain'),
+    H2('The receiver chain: follow the wave through the box', 'chain'),
     P('''Each stage does one simple thing. The numbers below come from the source code of the driver library, `librtlsdr`, so you can look every one of them up [DS]:'''),
     ASCII('''
       ⟪d:stage⟫                         ⟪d:example: an FM station at 100.1 MHz⟫
@@ -66,7 +66,7 @@ blocks = [
     P('''The second line reveals the weakness. A strong transmitter on the *other* side of the oscillator, at 107.24 MHz, also differs by 3.57 MHz and lands on top of your station. That is the **image**. The tracking filter must remove it before the mixer, and it is not perfect. A false station that sits 7.14 MHz away from a strong one is worth suspecting.'''),
     P('''Two consequences of this design are visible every day. The sampler works on an intermediate frequency and makes I and Q digitally, so I and Q match exactly, and this receiver shows almost no spike in the middle of the spectrum. SDRs that convert straight to zero with analogue parts often do show one. And tuner and sampler share **one 28.8 MHz clock**, so a clock error moves everything together, in proportion to the frequency.'''),
     H3('What is not in the box', 'nofirmware'),
-    P('''The RTL2832U was designed to receive digital television, and for that it contains a complete demodulator. SDR use switches that part off with a few register settings and takes the samples from just before it. There is **no firmware to load** and nothing to update. The driver `librtlsdr` is an ordinary user-space library that sets registers over USB. [Firmware, Drivers and the Kernel](#rfdev-stack/compare) compares this with the other two instruments.
+    P('''The RTL2832U was designed to receive digital television, and for that it contains a complete demodulator. SDR use switches that part off with a few register settings and takes the samples from just before it. There is **no firmware to load** and nothing to update. The driver `librtlsdr` is an ordinary user-space library that sets registers over USB. Later, [Firmware, Drivers and the Kernel](#rfdev-stack/compare) compares this with the other two instruments.
     One small memory does exist, an **EEPROM** with the USB ID, the maker’s name, the product name and a serial number. If you own two receivers, give them different serial numbers, or your scripts will sooner or later mix them up:'''),
     CMD('rtl_eeprom', 'net-rf', 'brew:librtlsdr', 'Show or change the names and serial number stored in an RTL-SDR.', 'rtl_eeprom [-d INDEX] [-s SERIAL] [-r FILE]',
         ['Without options it prints what is stored. Back up the contents with `-r` before any change, and replug the receiver afterwards. Other tools can then select it with `-d SERIAL`.', '**Platform.** macOS and Linux, part of the `rtl-sdr` tools.'],
@@ -75,10 +75,11 @@ blocks = [
         gotchas=['The tool itself warns: use at your own risk, above all `-w`. A wrong ID can make the driver ignore the receiver.', 'The rtl-sdr-blog driver recognises its own models by their names, so do not change the maker and product texts.'],
         notes=['Reading is read-only. Writing changes your own device permanently until you write it back.'], see=['rtl_test', 'lsusb'], tags=['sdr', 'rtl-sdr', 'usb', 'rf']),
 
-    H2('Two numbers for every moment', 'iq'),
+    H2('I/Q samples: two numbers for every moment', 'iq'),
     P('''Imagine a wheel with one spoke, seen from the front. Its **horizontal** position and its **vertical** position together tell you where the spoke points. Watch only one of them and you cannot tell whether the wheel turns left or right.
     A radio sample works the same way. **I** (in-phase) and **Q** (quadrature) are the two positions. The receiver is tuned to a centre frequency. A signal slightly above it turns the spoke one way, and a signal slightly below turns it the other way. The length of the spoke is the strength of the signal.'''),
-    P('''The V3 sends each position as one unsigned byte: I, Q, I, Q and so on. Zero volts is near 127.5, so subtract that and divide:'''),
+    P('''Python stores such a pair as a **complex number**: `complex(I, Q)`. The real part is I and the imaginary part is Q. Python writes the imaginary unit as `j`, so `1+2j` means I is 1 and Q is 2.
+    The V3 sends each position as one unsigned byte: I, Q, I, Q and so on. Zero volts is near 127.5, so subtract that and divide:'''),
     RUN('''
     raw = bytes([208, 128, 128, 208, 47, 128, 128, 47])
 
@@ -193,7 +194,7 @@ blocks = [
         gotchas=['There is no password and no encryption. Anybody who can reach the port can retune your receiver and **switch on the bias tee**. Keep it on 127.0.0.1 and use an [SSH tunnel](#ssh).', 'Wi-Fi with short interruptions gives short holes in the samples.'],
         notes=['Receive only. Offer it to your own devices, not to the internet.'], see=['rtl_test', 'rtl_sdr', 'rtl_biast'], tags=['sdr', 'rtl-sdr', 'tcp', 'rf']),
 
-    H2('Find the tone', 'fft'),
+    H2('Fourier transform and waterfall: find the tone', 'fft'),
     P('''To find how fast the wheel turns, compare the samples with test wheels that turn at known speeds. The one that stays in step gives the largest sum. That is a **discrete Fourier transform**. An FFT computes the same answer faster. With `n` samples, the test speeds are `rate / n` apart; one step is a **bin**.'''),
     RUN('''
     import cmath, random
@@ -306,7 +307,7 @@ blocks = [
     WIDGET('rffold'),
     P('''20 MHz and 8.8 MHz give the same samples. No software can separate them afterwards. A filter before the receiver can. The V3 datasheet gives the upper limit as 24 MHz in one place and about 28.8 MHz in another, so treat 24 MHz as the switching point and check anything above it.'''),
 
-    H2('The switch that puts power on the antenna', 'bias'),
+    H2('Bias tee: the switch that puts power on the antenna', 'bias'),
     P('''A **bias tee** sends direct current up the antenna cable to feed a small amplifier near the antenna. Many antennas are a short circuit for direct current, and the datasheet warns against switching the bias tee on into one. The V3 has protection, but protection is not a reason to test it.'''),
     CMD('rtl_biast', 'net-rf', 'brew:librtlsdr', 'Switch the bias tee: 4.5 V on the antenna connector of an RTL-SDR Blog V3.', 'rtl_biast -b 0|1',
         ['Use it only when a powered amplifier that accepts this voltage is connected. Switch it off before you change the antenna.', '**Platform.** macOS and Linux, with a librtlsdr build that includes this tool.'],
@@ -354,9 +355,9 @@ blocks = [
 
     H2('When it does not work', 'trouble'),
     TABLE(['Symptom', 'Layer', 'First check'], [
-        ['`No supported devices found`', 'USB', '`lsusb`: is `0bda:2838` listed? Try another port'],
-        ['`usb_claim_interface error -6`', 'kernel driver', 'the TV driver has the device: blacklist `dvb_usb_rtl28xxu`, then replug [CR]'],
-        ['`usb_open error -3`', 'permissions', 'install the udev rules of the package, then replug'],
+        ['`No supported devices found`', 'USB', '`lsusb` lists USB devices, as the Wi-Fi adapter chapter will show: is `0bda:2838` listed? Try another port'],
+        ['`usb_claim_interface error -6`', 'kernel driver', 'the TV driver has the device: blacklist `dvb_usb_rtl28xxu` (tell the kernel to leave that driver unloaded), then replug [CR]'],
+        ['`usb_open error -3`', 'permissions', 'install the udev rules of the package (the Linux files that say who may open the device), then replug'],
         ['Found, but only noise', 'antenna', 'the connector: is there a centre pin? A strong FM station is a good test'],
         ['Everything is slightly off frequency', 'clock', 'measure the ppm error'],
         ['Ghost signals', 'overload or an image', 'the 10 dB test; retune by 1 MHz and see what moves'],
@@ -501,15 +502,23 @@ blocks = [
           Q('When may you switch the bias tee on?', [('Whenever the signal is weak', False), ('With a compatible powered amplifier connected', True), ('Before you connect any antenna', False)], 'It supplies direct current, and many antennas short it.')),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You can turn bytes into samples and samples into a spectrum. The next chapter, [Signals and Line Codes](#sdr-signals), turns samples into bits: how a sender writes ones and zeros on a wave, and how you read them back from a recording of an unknown device.'''),
+    P('''You can turn bytes into samples and samples into a spectrum. Next: [Signals and Line Codes](#sdr-signals) turns samples into bits: how a sender writes ones and zeros on a wave, and how you read them back from a recording of an unknown device.'''),
 ]
 
 CHAPTER = chapter('sdr-basics', 'SDR Fundamentals: RTL-SDR V3 and IQ Samples',
                   'Turn raw receiver bytes into complex samples, find a tone, choose a sample rate, and recognise an alias',
-                  'rfdev-wifimon', 130,
+                  'rf-physics', 145,
                   ['Follow a signal through mixer, sampler, filter and USB', 'Explain I and Q, and convert 8-bit samples', 'Relate sample rate to the visible band and the bin width', 'Find a tone and state the uncertainty', 'Recognise aliases, including the 14.4 MHz fold', 'Set the gain from the samples, and test for overload', 'Use the bias tee and rtl_tcp safely'],
                   blocks, [('SDR', 'software-defined radio: a receiver that hands samples to a program'), ('I/Q', 'two values for each moment that give a signal’s position on a circle'), ('baseband', 'a signal shifted down so that the tuned frequency sits at zero'),
                            ('alias (sampling)', 'a signal that appears at a false frequency because of sampling'), ('direct sampling', 'sampling the antenna signal without a tuner'), ('bias tee', 'a circuit that puts direct current on the antenna cable to power an amplifier'),
                            ('TCXO', 'a temperature-compensated crystal oscillator, used as a stable clock'), ('ppm', 'parts per million; 1 ppm of 100 MHz is 100 Hz'), ('FFT bin', 'one frequency step in a spectrum: sample rate divided by number of samples'), ('mixer', 'a stage that multiplies a signal by a tone and so shifts its frequency'), ('intermediate frequency (IF)', 'the fixed frequency to which a tuner moves every station'),
                            ('image', 'an unwanted frequency that the mixer moves to the same place as the wanted one'), ('decimation', 'filtering a signal and keeping fewer samples'), ('window', 'a smooth fade applied to samples before a Fourier transform'), ('waterfall (radio)', 'a picture of spectra over time'), ('clipping', 'samples cut off at the largest value the converter can write'), ('EEPROM', 'a small permanent memory; here it holds the receiver’s names and serial number')],
-                  part='rf', file='92c-sdr-basics.gm')
+                  part='rf', file='92c-sdr-basics.gm',
+                  needs=['rf-physics', 'py-basics', 'py-modules'],
+                  summary=[
+                      'A software-defined radio hands over raw measurements and leaves the rest to software. The RTL-SDR Blog V3 is a receiver only: it has no transmit chain.',
+                      'The tuner moves every station to one intermediate frequency. The sampler then makes two numbers for every moment, I and Q, which together give the position of a pointer on a circle.',
+                      'The sample rate is the width of the window you can see. A signal outside that window can wrap round and appear as an alias. Changing the sample rate is a practical test: a real signal keeps its frequency and an alias moves.',
+                      'A discrete Fourier transform compares the samples with test wheels that turn at known speeds. A waterfall stacks those spectra over time. Gain is set from the samples: too little and the signal hides in rounding, too much and the samples are cut off.',
+                      'Below about 24 MHz the V3 samples the antenna signal directly, and the spectrum folds at 14.4 MHz. The bias tee puts power on the antenna cable and is switched on only with a compatible amplifier. A clock error moves every frequency in proportion.',
+                  ])

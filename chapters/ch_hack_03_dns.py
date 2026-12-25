@@ -17,7 +17,7 @@ mx1.lab.test.        300  IN A     192.0.2.20
 '''
 
 blocks = [
-    P('''[DNS](#dns) showed how a name becomes an address. This chapter asks what else a name server tells a stranger, how its answers can be forged or abused, and how a defender uses the same protocol to catch an intruder. DNS deserves a chapter of its own
+    P('''[OSINT and Passive Reconnaissance](#hack-osint) collected names from public sources. [DNS](#dns) showed how a name becomes an address. This chapter asks what else a name server tells a stranger, how its answers can be forged or abused, and how a defender uses the same protocol to catch an intruder. DNS deserves a chapter of its own
     because nearly every attack touches it: reconnaissance reads it, phishing impersonates through it, malware calls home over it and a stolen name is a stolen identity.'''),
     WIDGET('hkhero', ch='dns'),
     CALLOUT('deep', 'Protocol lens: the one service every network allows out',
@@ -31,7 +31,7 @@ blocks = [
         ['`MX`', 'say where mail goes', 'the mail provider (Google, Microsoft, a filtering gateway); a self-hosted server to attack'],
         ['`TXT`', 'hold arbitrary text', '`v=spf1 include:...` lists every service allowed to send mail; `google-site-verification=`, `atlassian-domain-verification=` and `MS=` strings reveal which SaaS the company uses'],
         ['`CNAME`', 'alias one name to another', 'what a host really is (a cloud app, a CDN, a ticket system); a target that no longer exists is a **takeover** opportunity'],
-        ['`SRV`', 'locate a service by name', '`_ldap._tcp.dc._msdcs`, `_kerberos._tcp` and `_sip._tcp` reveal directory servers, domain controllers and phone systems'],
+        ['`SRV`', 'locate a service by name', '`_ldap._tcp.dc._msdcs`, `_kerberos._tcp` and `_sip._tcp` reveal directory servers, domain controllers (see [Authentication](#sec-identity/kerberos)) and phone systems'],
         ['`PTR`', 'map an address back to a name', 'names such as `fw-edge-01.lab.test` or `prod-db-3`, which describe a whole address range'],
         ['`SOA`', 'describe the zone and its serial number', 'the admin contact, and whether the zone changes often (the serial is usually a date)'],
         ['`CAA`', 'say which authorities may issue certificates', 'the certificate authority in use; absence means any may issue'],
@@ -95,7 +95,7 @@ for name, rtype, data in parse(ZONE):
         print("alias to someone else's service:", name, "->", data)
 '''),
 
-    H2('Finding names the zone will not tell you', 'enum'),
+    H2('Subdomain enumeration: finding names the zone will not tell you', 'enum'),
     P('''Most servers refuse transfers, so testers ask a different way: guess. **Subdomain enumeration** takes a wordlist (`www`, `mail`, `dev`, `vpn`, `staging`, thousands more), asks the resolver for `WORD.lab.test` and keeps the names that answer. Passive sources (CT logs, search engines,
     from the last chapter) feed the same list. A defender cannot prevent guessing, only make sure that what answers has no reason to be secret.'''),
     P('''Two traps catch beginners. First, a **wildcard record** (`*.lab.test`) makes *every* guess answer, so the output is meaningless unless you first ask for a name that cannot exist and discard anything that returns the same address. Second, large scans send many queries from your address,
@@ -109,7 +109,111 @@ for name, rtype, data in parse(ZONE):
         examples=[('ex', 'Guess subdomains of a lab domain and show addresses', 'gobuster dns --domain lab.test -w words.txt --resolver 127.0.0.1:5353 -t 10')],
         gotchas=['Older instructions write `-d` for the domain. Since version 3.7 `-d` is the pause between requests.', 'A wildcard answer is not a finding. Compare what you get with the answer for a random name.'],
         see=['dig', 'nmap -sL'], tags=['recon', 'dns']),
-    P('''Try the logic yourself. `resolve(name)` below stands in for a real resolver for a zone that has three real hosts and a wildcard that answers for everything else.'''),
+    P('''Try the logic yourself in the wildcard exercise in Practice. `resolve(name)` there stands in for a real resolver for a zone that has three real hosts and a wildcard that answers for everything else.'''),
+    P('''**Reverse lookups** are the same idea in the other direction. An address block is a smaller search space than a name list, and `PTR` records often describe each machine. `nmap -sL` (a *list scan*) asks the resolver for the names of every address in a range and sends **nothing to the targets**. The query still goes to the resolver, so the lookup is not purely passive:'''),
+    CMD('nmap -sL', 'sec-scan', 'brew:nmap', 'List the hosts in a range and their reverse DNS names without sending any probe to them.',
+        'nmap -sL [-R] [--dns-servers IP] target',
+        ['A list scan does reverse DNS only. It is the quietest way to turn an address range into names, and the names (`vpn-gw`, `prod-db-3`, `printer-2nd-floor`) are often more useful than the addresses. It prints a line for every address, including those with no name.',
+         'Add `-n` to skip DNS (a plain listing of the targets, to check your scope file), or `-R` to look up even addresses nmap would otherwise skip.'],
+        flags=[('-R', 'always resolve, even for hosts nmap thinks are down'), ('--dns-servers IP', 'use this resolver'), ('-n', 'no DNS: just expand the target list')],
+        examples=[('ex', 'Check a scope file before scanning', 'nmap -sL -n -iL ~/lab/engagement/scope/scope.txt'),
+                  ('ex', 'Names for a /28 you own', 'nmap -sL 192.168.1.0/28')],
+        see=['nmap', 'dig -x'], tags=['recon', 'dns']),
+
+    H2('Dangling records and subdomain takeover', 'takeover'),
+    P('''Look again at the two aliases in the zone: `old-shop` points at `shops.saasco.test` and `portal` at `lab-portal.cloudapp.test`. Each is a promise: "this name is run by that provider". Suppose the company cancels the shop service but forgets the DNS record.
+    The record now points at **a resource that nobody owns**. If the provider lets anyone register that resource name, an attacker signs up, and `old-shop.lab.test` is now theirs to fill with anything, **under the company\'s own domain**, with its cookies, its reputation and sometimes a valid certificate.
+    This is a **subdomain takeover**. Nothing was hacked: a record outlived the thing it described.'''),
+    P('''You test for it with two questions. Does the alias target still exist (`dig +short` prints only the answer, so an empty result is not the word NXDOMAIN; read the status line of a normal `dig` to see NXDOMAIN), and does the provider show its "nothing here" page when you fetch it (each service has a fingerprint; the community project *can-i-take-over-xyz* tracks them)?
+    The defence is process: **remove the DNS record before you cancel the service**, keep an inventory of records that point outside your zone, and re-check it on a schedule.'''),
+    WIDGET('hkzone'),
+    CALLOUT('danger', 'Prove it without causing harm',
+            'Claiming a dangling resource to demonstrate a takeover is only acceptable where the engagement or bug-bounty rules say so, and then only with a harmless page that names you and the programme. Otherwise the evidence is the DNS answer and the provider\'s error page; stop there, and report.'),
+
+    H2('Tunnelling and exfiltration through DNS', 'tunnel'),
+    P('''A name server run by an attacker answers questions about the attacker\'s own domain. If malware inside your network asks a question about `<data>.t.evil.test`, your ordinary resolver forwards it, politely, to the attacker\'s name server, which reads `<data>` and replies with the next instruction.
+    No direct connection to the attacker ever appears, and the firewall that blocked everything else lets it pass. A label can be up to 63 characters and a full name up to 253, and because DNS ignores case the data is encoded in a case-free alphabet such as base32.
+    Tools such as `iodine` and `dnscat2` build whole tunnels this way. iodine’s published measurements start around 131 kilobits per second downstream, far above a few hundred bytes per second, and that is enough for commands, keys and slow theft.'''),
+    RUN('''
+        import base64
+
+        def labels(data: bytes, domain: str, size=40):
+            enc = base64.b32encode(data).decode().rstrip("=").lower()
+            return [enc[i:i + size] + "." + domain for i in range(0, len(enc), size)]
+
+        for q in labels(b"alice:bb834ec54553cd09d92f34ced6aa5c15", "t.lab-c2.test"):
+            print(len(q), q)
+        '''),
+    P('''You do not need that code to be good, only to see the shape it leaves. **Look at the logs for names that are long, random and numerous, asked repeatedly by one client under one parent domain, often as `TXT` or `NULL` records** (which carry the most data per answer).
+    The defender\'s measurements are therefore label length, entropy, the count of *distinct* names under one parent and the record types. The practice terminal holds a resolver log with a tunnel in it (`~/lab/sec/dns.txt`); one pipeline finds it.'''),
+    TERM('''
+        $ awk '{print length($4), $4}' sec/dns.txt | sort -rn | head -3
+        86 utgsyaldresyorsi2svmurgdf2kuib7x46w26zyi2x7ppp5a3ubu.szw6wd7kvtebrij5x3h.t.lab-c2.test
+        85 jvd3p5bdquhu55xviyqw3ddj5if47ykfjaxnuudhsg663icaojuq.23rz5ustcmqtok5wsh.t.lab-c2.test
+        84 5avjv2bmnn6vayuicyap7ycwz74lgtzvoz4342tmfl5jef4eslgn.aa4cthr2wah2revwp.t.lab-c2.test
+        $ awk '$3=="TXT" {print $2}' sec/dns.txt | sort | uniq -c
+          14 192.168.1.50
+        '''),
+    P('''Do not trust length alone: a benign cloud service also asks for long names, as one line of that log shows (`e2c4a0d4-...telemetry.vendor.test`). It repeats the *same* name, though, and it is made of hex and hyphens, not unique base32 chunks. A good rule needs two or three signals at once.'''),
+    WIDGET('hkdnslog'),
+    P('''Detection by volume is only half the answer; the other half is **not letting the question out**. Force every machine to use your own resolver (block outbound port 53 and 853 at the firewall), log every query, and filter known-bad and newly registered domains with a sinkhole such as Pi-hole or a response-policy zone.
+    The Pi in the lab is exactly such a resolver, and it is the machine the log shows tunnelling, which is the next lesson: the defender\'s tools sit where the attacker would like to be.'''),
+
+    H2('Forging answers: cache poisoning and why it got hard', 'poison'),
+    P('''A resolver caches answers, so a forged answer that it accepts is served to every client until it expires. The resolver accepts a reply if it arrives from the right server, to the right port, with the right **16-bit transaction ID**, before the real answer. In 2008 Dan Kaminsky showed that the attacker can ask for names that cannot be cached
+    (`r4nd0m.lab.test`) and so race as often as they like, which meant guessing a 16-bit number, with a fixed source port, within seconds. The fix was to randomise the **source port** as well, adding about 16 more bits. Compute how much each defence helps.'''),
+    RUN('''
+        def success(bits, forged_per_race, races):
+            p = 1 / 2 ** bits                                  # chance that one forged reply matches
+            per_race = 1 - (1 - p) ** forged_per_race          # at least one of the replies in a race matches
+            return 1 - (1 - per_race) ** races                 # at least one race is won
+
+        cases = [("transaction ID only (fixed port)", 16),
+                 ("ID plus random source port", 32),
+                 ("also random upper/lower case (0x20), 10 letters", 42)]
+        for label, bits in cases:
+            chance = success(bits, 200, 10_000) * 100
+            print(f"{label:50} {chance:12.6f} % after 10,000 races of 200 forged replies")
+        '''),
+    WIDGET('hkpoison'),
+    P('''Randomisation made forgery by a *remote* attacker impractical; it does nothing against an attacker **on the path** who sees the question and can answer it first. That case (and the spoofing of ARP and DHCP that puts an attacker on the path in the first place) is the topic of
+    [Spoofing and Man-in-the-Middle](#hack-spoof). A related trick is **DNS rebinding**: a name can answer one lookup with a public address and a later lookup with a local one, so a check that trusted the first answer can be aimed at a machine the checker can reach. [Web and API Attacks](#hack-web) is the home of that trick. Two newer protections address different halves of the problem, and they are often confused:'''),
+    TABLE(['Protection', 'Protects', 'Does not protect'], [
+        ['**DNSSEC** (`RRSIG`, `DNSKEY`, `DS`)', 'the **data**: the zone owner signs records, a validating resolver checks the chain from the root, so a forged answer fails even from an on-path attacker', 'the path between you and your resolver (unless you trust it), privacy of the query, and the many zones that are not signed'],
+        ['**DoT / DoH** (encrypted DNS)', 'the **transport** between client and resolver: nobody on the Wi-Fi can read or alter the question and answer', 'whether the answer is true, and it moves visibility from your network to the resolver operator (and hides DNS from your own monitoring)'],
+    ], 'DNSSEC and encrypted DNS are different things'),
+    TERM('''
+        $ dig +dnssec +noall +comments +answer lab.test A | grep -E 'flags|RRSIG'
+        ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+        lab.test.    300 IN RRSIG A 13 2 300 20261101000000 20261011000000 2371 lab.test. dK2q...
+        '''),
+    P('''The `ad` flag means *authenticated data*: the resolver validated the signature chain. Seeing it in the answer from a resolver you trust is the evidence. (Output is illustrative; `lab.test` is not signed in reality.) [DNS](#dns/macos) already sketched encrypted DNS and DNSSEC; the table above is what each of them does not protect.'''),
+
+    H2('SPF, DKIM and DMARC: who may speak for a domain?', 'mail'),
+    P('''Email was designed with no check that the `From` address is genuine. Three DNS records were added later to repair that, and each has a mode in which it does nothing:'''),
+    TABLE(['Record', 'Says', 'Weak setting', 'Result'], [
+        ['**SPF** (`TXT v=spf1`)', 'which servers may send mail for the envelope domain', '`~all` (soft fail), `?all` (neutral) or `+all` (anyone)', 'a forged message is flagged at most, not rejected'],
+        ['**DKIM** (`selector._domainkey`)', 'the public key that verifies a signature on the message', 'no signing, or a short or shared key', 'nothing proves the content came from the domain'],
+        ['**DMARC** (`_dmarc`)', 'what to do when SPF and DKIM do not **align with the visible `From` domain**', '`p=none` (report only)', 'receivers deliver forged mail and send you a report'],
+    ], 'The three records that stop spoofed mail'),
+    WIDGET('hkmail'),
+    RUN('''
+        def spoofable(spf, dmarc):
+            """Could a stranger send mail that claims this domain and have it delivered?"""
+            spf_hard = spf.strip().endswith("-all")
+            policy = dict(p.strip().split("=", 1) for p in dmarc.split(";") if "=" in p).get("p", "none")
+            if policy in ("quarantine", "reject"):
+                return "no: DMARC says " + policy
+            if not spf_hard:
+                return "yes: SPF is not a hard fail and DMARC is p=" + policy
+            return "partly: SPF fails closed, but DMARC is p=none, so receivers decide"
+
+        print(spoofable("v=spf1 mx include:_spf.mailer.test ~all", "v=DMARC1; p=none; rua=mailto:dmarc@lab.test"))
+        print(spoofable("v=spf1 mx -all", "v=DMARC1; p=reject; rua=mailto:dmarc@lab.test"))
+        print(spoofable("v=spf1 mx -all", "v=DMARC1; p=none"))
+        '''),
+    P('''[P05: What Does This Phishing Kit Hide?](#itp-decode/headers) reads the message headers an attacker forges and the ones a receiver uses to catch them.'''),
+    H2('Practice', 'practice'),
     EX('hack-dns-ex-wildcard', 'Brute-force subdomains without being fooled', 'py',
        '''Write `enumerate_hosts(domain, words, resolve)` that returns a dictionary of `{name: address}` for the names that **really** exist. First ask `resolve` for a name that cannot exist (for example `zz-no-such-host.DOMAIN`). If it answers, that address is the wildcard
        answer: discard any guess that returns it. Then print the real hosts for `WORDS`, sorted by name, as `name address`.''',
@@ -154,25 +258,6 @@ for name, rtype, data in parse(ZONE):
        assert enumerate_hosts("x.test", ["www", "ftp"], plain) == {"www.x.test": "192.0.2.1"}, "with no wildcard, every answer counts"
        assert out.strip().split("\\n") == ["dev.lab.test 192.0.2.41", "vpn.lab.test 192.0.2.30", "www.lab.test 192.0.2.10"], repr(out)
        '''),
-    P('''**Reverse lookups** are the same idea in the other direction. An address block is a smaller search space than a name list, and `PTR` records often describe each machine. `nmap -sL` (a *list scan*) asks the resolver for the names of every address in a range and sends **nothing to the targets**. The query still goes to the resolver, so the lookup is not purely passive:'''),
-    CMD('nmap -sL', 'sec-scan', 'brew:nmap', 'List the hosts in a range and their reverse DNS names without sending any probe to them.',
-        'nmap -sL [-R] [--dns-servers IP] target',
-        ['A list scan does reverse DNS only. It is the quietest way to turn an address range into names, and the names (`vpn-gw`, `prod-db-3`, `printer-2nd-floor`) are often more useful than the addresses. It prints a line for every address, including those with no name.',
-         'Add `-n` to skip DNS (a plain listing of the targets, to check your scope file), or `-R` to look up even addresses nmap would otherwise skip.'],
-        flags=[('-R', 'always resolve, even for hosts nmap thinks are down'), ('--dns-servers IP', 'use this resolver'), ('-n', 'no DNS: just expand the target list')],
-        examples=[('ex', 'Check a scope file before scanning', 'nmap -sL -n -iL ~/lab/engagement/scope/scope.txt'),
-                  ('ex', 'Names for a /28 you own', 'nmap -sL 192.168.1.0/28')],
-        see=['nmap', 'dig -x'], tags=['recon', 'dns']),
-
-    H2('Dangling records and subdomain takeover', 'takeover'),
-    P('''Look again at the two aliases in the zone: `old-shop` points at `shops.saasco.test` and `portal` at `lab-portal.cloudapp.test`. Each is a promise: "this name is run by that provider". Suppose the company cancels the shop service but forgets the DNS record.
-    The record now points at **a resource that nobody owns**. If the provider lets anyone register that resource name, an attacker signs up, and `old-shop.lab.test` is now theirs to fill with anything, **under the company\'s own domain**, with its cookies, its reputation and sometimes a valid certificate.
-    This is a **subdomain takeover**. Nothing was hacked: a record outlived the thing it described.'''),
-    P('''You test for it with two questions. Does the alias target still exist (`dig +short` prints only the answer, so an empty result is not the word NXDOMAIN; read the status line of a normal `dig` to see NXDOMAIN), and does the provider show its "nothing here" page when you fetch it (each service has a fingerprint; the community project *can-i-take-over-xyz* tracks them)?
-    The defence is process: **remove the DNS record before you cancel the service**, keep an inventory of records that point outside your zone, and re-check it on a schedule.'''),
-    WIDGET('hkzone'),
-    CALLOUT('danger', 'Prove it without causing harm',
-            'Claiming a dangling resource to demonstrate a takeover is only acceptable where the engagement or bug-bounty rules say so, and then only with a harmless page that names you and the programme. Otherwise the evidence is the DNS answer and the provider\'s error page; stop there, and report.'),
     EX('hack-dns-ex-zone-audit', 'Audit a zone', 'py',
        '''Write `audit(zone_text)` that returns a sorted list of findings, one string per finding, from these rules: `non-production NAME` for an `A` record whose first label is `dev`, `staging`, `test`, `jenkins` or `backup`; `private-address NAME ADDRESS` for an `A` record with a private address;
        `external-cname NAME TARGET` for a `CNAME` whose target is not inside `lab.test`; `spf-softfail lab.test` for a SPF `TXT` that ends in `~all` or `?all`; `dmarc-monitor-only NAME` for a DMARC record with `p=none`. Strip trailing dots and quotes. Print the findings.''',
@@ -225,33 +310,6 @@ for f in audit(ZONE):
        assert audit('lab.test. 3600 IN TXT "v=spf1 mx -all"') == [], "a hard-fail SPF record is fine"
        assert out.strip().split("\\n")[0] == "dmarc-monitor-only _dmarc.lab.test", repr(out)
        '''),
-
-    H2('Tunnelling and exfiltration through DNS', 'tunnel'),
-    P('''A name server run by an attacker answers questions about the attacker\'s own domain. If malware inside your network asks a question about `<data>.t.evil.test`, your ordinary resolver forwards it, politely, to the attacker\'s name server, which reads `<data>` and replies with the next instruction.
-    No direct connection to the attacker ever appears, and the firewall that blocked everything else lets it pass. A label can be up to 63 characters and a full name up to 253, and because DNS ignores case the data is encoded in a case-free alphabet such as base32.
-    Tools such as `iodine` and `dnscat2` build whole tunnels this way. iodine’s published measurements start around 131 kilobits per second downstream, far above a few hundred bytes per second, and that is enough for commands, keys and slow theft.'''),
-    RUN('''
-        import base64
-
-        def labels(data: bytes, domain: str, size=40):
-            enc = base64.b32encode(data).decode().rstrip("=").lower()
-            return [enc[i:i + size] + "." + domain for i in range(0, len(enc), size)]
-
-        for q in labels(b"alice:bb834ec54553cd09d92f34ced6aa5c15", "t.lab-c2.test"):
-            print(len(q), q)
-        '''),
-    P('''You do not need that code to be good, only to see the shape it leaves. **Look at the logs for names that are long, random and numerous, asked repeatedly by one client under one parent domain, often as `TXT` or `NULL` records** (which carry the most data per answer).
-    The defender\'s measurements are therefore label length, entropy, the count of *distinct* names under one parent and the record types. The practice terminal holds a resolver log with a tunnel in it (`~/lab/sec/dns.txt`); one pipeline finds it.'''),
-    TERM('''
-        $ awk '{print length($4), $4}' sec/dns.txt | sort -rn | head -3
-        86 utgsyaldresyorsi2svmurgdf2kuib7x46w26zyi2x7ppp5a3ubu.szw6wd7kvtebrij5x3h.t.lab-c2.test
-        85 jvd3p5bdquhu55xviyqw3ddj5if47ykfjaxnuudhsg663icaojuq.23rz5ustcmqtok5wsh.t.lab-c2.test
-        84 5avjv2bmnn6vayuicyap7ycwz74lgtzvoz4342tmfl5jef4eslgn.aa4cthr2wah2revwp.t.lab-c2.test
-        $ awk '$3=="TXT" {print $2}' sec/dns.txt | sort | uniq -c
-          14 192.168.1.50
-        '''),
-    P('''Do not trust length alone: a benign cloud service also asks for long names, as one line of that log shows (`e2c4a0d4-...telemetry.vendor.test`). It repeats the *same* name, though, and it is made of hex and hyphens, not unique base32 chunks. A good rule needs two or three signals at once.'''),
-    WIDGET('hkdnslog'),
     EX('hack-dns-ex-tunnel', 'Catch the tunnel', 'py',
        '''`LOG` is a resolver log in the format `time client type name`. For each `(client, parent)` pair, where the parent is the last two labels of the name, flag the pair when it has **at least 6 queries**, **every name is different**, and the **average length of the part before the parent is over 25 characters**.
        Print `CLIENT PARENT COUNT` for each flagged pair, sorted. The ordinary lookups and the repeated telemetry name must not be flagged.''',
@@ -321,69 +379,12 @@ for f in audit(ZONE):
        assert flagged("09:00:00 10.0.0.1 A a.example.test") == []
        assert out.strip() == "192.168.1.50 lab-c2.test 7", repr(out)
        '''),
-    P('''Detection by volume is only half the answer; the other half is **not letting the question out**. Force every machine to use your own resolver (block outbound port 53 and 853 at the firewall), log every query, and filter known-bad and newly registered domains with a sinkhole such as Pi-hole or a response-policy zone.
-    The Pi in the lab is exactly such a resolver, and it is the machine the log shows tunnelling, which is the next lesson: the defender\'s tools sit where the attacker would like to be.'''),
-
-    H2('Forging answers: cache poisoning and why it got hard', 'poison'),
-    P('''A resolver caches answers, so a forged answer that it accepts is served to every client until it expires. The resolver accepts a reply if it arrives from the right server, to the right port, with the right **16-bit transaction ID**, before the real answer. In 2008 Dan Kaminsky showed that the attacker can ask for names that cannot be cached
-    (`r4nd0m.lab.test`) and so race as often as they like, which meant guessing a 16-bit number, with a fixed source port, within seconds. The fix was to randomise the **source port** as well, adding about 16 more bits. Compute how much each defence helps.'''),
-    RUN('''
-        def success(bits, forged_per_race, races):
-            p = 1 / 2 ** bits                                  # chance that one forged reply matches
-            per_race = 1 - (1 - p) ** forged_per_race          # at least one of the replies in a race matches
-            return 1 - (1 - per_race) ** races                 # at least one race is won
-
-        cases = [("transaction ID only (fixed port)", 16),
-                 ("ID plus random source port", 32),
-                 ("also random upper/lower case (0x20), 10 letters", 42)]
-        for label, bits in cases:
-            chance = success(bits, 200, 10_000) * 100
-            print(f"{label:50} {chance:12.6f} % after 10,000 races of 200 forged replies")
-        '''),
-    WIDGET('hkpoison'),
-    P('''Randomisation made forgery by a *remote* attacker impractical; it does nothing against an attacker **on the path** who sees the question and can answer it first. That case (and the spoofing of ARP and DHCP that puts an attacker on the path in the first place) is the topic of
-    [Spoofing and Man-in-the-Middle](#hack-spoof). Two newer protections address different halves of the problem, and they are often confused:'''),
-    TABLE(['Protection', 'Protects', 'Does not protect'], [
-        ['**DNSSEC** (`RRSIG`, `DNSKEY`, `DS`)', 'the **data**: the zone owner signs records, a validating resolver checks the chain from the root, so a forged answer fails even from an on-path attacker', 'the path between you and your resolver (unless you trust it), privacy of the query, and the many zones that are not signed'],
-        ['**DoT / DoH** (encrypted DNS)', 'the **transport** between client and resolver: nobody on the Wi-Fi can read or alter the question and answer', 'whether the answer is true, and it moves visibility from your network to the resolver operator (and hides DNS from your own monitoring)'],
-    ], 'DNSSEC and encrypted DNS are different things'),
-    TERM('''
-        $ dig +dnssec +noall +comments +answer lab.test A | grep -E 'flags|RRSIG'
-        ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
-        lab.test.    300 IN RRSIG A 13 2 300 20261101000000 20261011000000 2371 lab.test. dK2q...
-        '''),
-    P('''The `ad` flag means *authenticated data*: the resolver validated the signature chain. Seeing it in the answer from a resolver you trust is the evidence. (Output is illustrative; `lab.test` is not signed in reality.)'''),
-
-    H2('Mail and DNS: who may speak for a domain?', 'mail'),
-    P('''Email was designed with no check that the `From` address is genuine. Three DNS records were added later to repair that, and each has a mode in which it does nothing:'''),
-    TABLE(['Record', 'Says', 'Weak setting', 'Result'], [
-        ['**SPF** (`TXT v=spf1`)', 'which servers may send mail for the envelope domain', '`~all` (soft fail), `?all` (neutral) or `+all` (anyone)', 'a forged message is flagged at most, not rejected'],
-        ['**DKIM** (`selector._domainkey`)', 'the public key that verifies a signature on the message', 'no signing, or a short or shared key', 'nothing proves the content came from the domain'],
-        ['**DMARC** (`_dmarc`)', 'what to do when SPF and DKIM do not **align with the visible `From` domain**', '`p=none` (report only)', 'receivers deliver forged mail and send you a report'],
-    ], 'The three records that stop spoofed mail'),
-    WIDGET('hkmail'),
-    RUN('''
-        def spoofable(spf, dmarc):
-            """Could a stranger send mail that claims this domain and have it delivered?"""
-            spf_hard = spf.strip().endswith("-all")
-            policy = dict(p.strip().split("=", 1) for p in dmarc.split(";") if "=" in p).get("p", "none")
-            if policy in ("quarantine", "reject"):
-                return "no: DMARC says " + policy
-            if not spf_hard:
-                return "yes: SPF is not a hard fail and DMARC is p=" + policy
-            return "partly: SPF fails closed, but DMARC is p=none, so receivers decide"
-
-        print(spoofable("v=spf1 mx include:_spf.mailer.test ~all", "v=DMARC1; p=none; rua=mailto:dmarc@lab.test"))
-        print(spoofable("v=spf1 mx -all", "v=DMARC1; p=reject; rua=mailto:dmarc@lab.test"))
-        print(spoofable("v=spf1 mx -all", "v=DMARC1; p=none"))
-        '''),
-    P('''The chapter on spoofing returns to this with the message headers an attacker forges and the ones a receiver uses to catch them.'''),
     EX('hack-dns-ex-terminal', 'Who is asking for TXT records?', 'terminal',
-       '''Use the resolver log `~/lab/sec/dns.txt` (practice terminal, directory `~/lab`). Print how many `TXT` queries each client made, and then the single longest query name.''',
+       '''Use the resolver log `~/lab/sec/dns.txt` (practice terminal, folder `~/lab`). Print how many `TXT` queries each client made, and then the single longest query name.''',
        '''awk '$3=="TXT" {print $2}' sec/dns.txt | sort | uniq -c
 awk '{print length($4), $4}' sec/dns.txt | sort -rn | head -1''',
        hints=['Field 3 is the record type and field 2 the client.', '`length($4)` is the number of characters in the name.'],
-       why='''Two pipelines turn a log into a lead: *who* (one client sent every TXT query) and *what* (the longest name is machine-made). The next step is not to delete anything but to find out what that machine is, which is the subject of [the defence chapter](#hack-blue).''',
+       why='''Two pipelines turn a log into a lead: *who* (one client sent every TXT query) and *what* (the longest name is machine-made). The next step is not to delete anything but to find out what that machine is, which is the subject of [Detection: Notice in Time](#sec-detect).''',
        verify='''awk '$3=="TXT" {print $2}' sec/dns.txt | sort | uniq -c | grep -q "14 192.168.1.50" && echo OK'''),
     CHECK('hack-dns-checkpoint', 'DNS checkpoint',
           Q('A name server answers an AXFR request from a stranger with the whole zone. What is the correct description?',
@@ -424,8 +425,7 @@ awk '{print length($4), $4}' sec/dns.txt | sort -rn | head -1''',
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [Active Reconnaissance](#hack-enum) connects to the services you have discovered and asks each one what it is. For how spoofed DNS answers are really delivered, jump ahead to [Spoofing and Man-in-the-Middle](#hack-spoof).'''),
-]
+    P('''Next: [Active Reconnaissance](#hack-enum) connects to the services you have discovered and asks each one what it is. For how spoofed DNS answers are really delivered, jump ahead to [Spoofing and Man-in-the-Middle](#hack-spoof).'''),]
 
 terms = [
     ('AXFR', 'a DNS request that asks a server for a complete copy of a zone, used to sync secondary servers'),
@@ -447,10 +447,18 @@ terms = [
 
 CHAPTER = chapter('hack-dns', 'DNS Through an Attacker\'s Eyes',
                   'What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email',
-                  'hack-osint', 110,
+                  'hack-osint', 125,
                   ['Read what each DNS record type reveals and use it for reconnaissance',
                    'Test for open zone transfers, enumerate subdomains without being fooled by wildcards and spot a dangling record',
                    'Explain how DNS carries data out of a network and write a detector for it',
                    'Explain why cache poisoning became hard, what DNSSEC and encrypted DNS each protect, and what they do not',
                    'Judge from SPF and DMARC whether a domain can be impersonated in mail'],
-                  blocks, terms, level='intermediate', part='hack', file='43h-03-dns.gm')
+                  blocks, terms, level='intermediate', part='hack', file='43h-03-dns.gm',
+                  needs=['dns', 'hack-osint', 'hack-rules'],
+                  summary=[
+                      'A DNS query goes to a resolver, so it is not purely passive. Each record type was invented for a harmless reason and doubles as intelligence.',
+                      'A name server that answers a zone transfer to anyone hands over every host in the zone. When transfers are refused, testers guess names, and a wildcard makes every guess answer unless a name that cannot exist is tried first.',
+                      'A CNAME that outlives the service it named is a subdomain takeover if someone else can register that resource. Remove the record before you cancel the service.',
+                      'DNS can carry data out as long, unique names under one parent. Cache poisoning became hard when the source port was randomised. DNSSEC protects the data; encrypted DNS protects the path to the resolver.',
+                      'SPF, DKIM and DMARC say who may send mail for a domain, and each has a mode in which it does nothing.',
+                  ])

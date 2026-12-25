@@ -11,13 +11,23 @@
   "Choose one next track (security, Linux, packets, automation, Python, the web, data, AI or radio) and a first project for it",
   "Keep a weekly practice routine that fits around other things",
   "Read primary documentation (man pages, PEPs, RFCs) instead of searching for summaries",
-  "Practice offensive skills only on systems built or authorized for it"
+  "Practise offensive skills only on systems built or authorised for it"
+ ],
+ "needs": [
+  "web-capstone"
+ ],
+ "summary": [
+  "The inventory table is a review list: each row is a skill, a proof you can do it, and the chapter where it lives.",
+  "Nine tracks begin where the book ends. One of them is enough to start, and each track names a first project.",
+  "A weekly routine of review, building and reading beats a schedule that depends on motivation.",
+  "Primary sources are man pages, PEPs and RFCs. A home lab and the listed platforms are where new skills are practised.",
+  "Offensive practice stays on systems built for it, on virtual machines you built, and on machines you own. A written scope that names hosts, dates and allowed actions is what separates a penetration test from an intrusion."
  ],
  "file": "46-next.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "You started with a terminal prompt and a question about what a packet is. You now read `tcpdump` output, resolve names by hand, write zsh scripts, parse logs with `awk`, talk to servers in Python, and ship a tested package. If you also worked through the other parts, you write small programs in two languages, answer questions with SQL, train a model and judge it honestly, give a language model tools and limits, call and build web APIs, use cryptography correctly, read a TLS handshake and test a system the way an attacker would, with permission and in your own lab. This chapter does not teach anything new. It shows where each road leads, what to read, where to practice safely, and how to keep going without a schedule that depends on motivation.",
+   "text": "[Capstone: a LAN Dashboard](#web-capstone) left a page and a server that are both yours. You started with a terminal prompt and a question about what a packet is. You now read `tcpdump` output, resolve names by hand, write zsh scripts, parse logs with `awk`, talk to servers in Python, and ship a tested package. You write small programs in two languages, answer questions with SQL, train a model and judge it honestly, give a language model tools and limits, call and build web APIs, use cryptography correctly, read a TLS handshake and test a system the way an attacker would, with permission and in your own lab. This chapter does not teach anything new. It shows where each road leads, what to read, where to practise safely, and how to keep going without a schedule that depends on motivation.",
    "line": 13
   },
   {
@@ -41,7 +51,7 @@
    ],
    "rows": [
     [
-     "Move through the filesystem and manage permissions",
+     "Move through the file system and manage permissions",
      "`find ... -exec`, `chmod 640`, read `ls -l`",
      "[Files](#files)"
     ],
@@ -68,17 +78,27 @@
     [
      "Write, step through and debug small programs in Python and JavaScript",
      "a delivery program with a class, a list of dictionaries, a counting dictionary and tests, working on many maps",
-     "[Meet Bit: Your First Program](#code-hello) to [Bit’s capstone](#code-capstone)"
+     "First programs, from [Meet Bit: Your First Program](#code-hello) to [Bit’s capstone](#code-capstone)"
     ],
     [
-     "Read and do subnet maths",
-     "plan a VLSM layout by hand",
-     "[Addressing](#addressing)"
+     "Write Python with files, errors, modules, classes",
+     "`loganalyzer.py`, `ipcalc.py` package",
+     "[Getting started with Python](#py-start) to [OOP](#py-oop)"
+    ],
+    [
+     "Choose a data structure, and predict how an algorithm grows",
+     "a hash map or a heap used for a reason; a search that stays fast at a million rows",
+     "[Data Structures](#structures), [Algorithms](#algorithms)"
     ],
     [
      "Recognise a file by its bytes",
      "a PNG read chunk by chunk; one file that is valid in two formats",
      "[File Formats](#formats), [Strange Files](#sec-files)"
+    ],
+    [
+     "Read and do subnet maths",
+     "plan a VLSM layout by hand",
+     "[Addressing](#addressing)"
     ],
     [
      "Inspect your network from the CLI",
@@ -91,6 +111,16 @@
      "[Reachability](#net-reach)"
     ],
     [
+     "Find ports and services",
+     "`lsof -i`, `nc -z`, `nmap` on your own LAN",
+     "[Ports](#ports), [Nmap](#nmap)"
+    ],
+    [
+     "Say how a packet finds its way, and what TCP does when it is lost",
+     "a routing table read by longest prefix; a sequence number and a window explained",
+     "[TCP](#tcp), [Switching and Routing](#routing)"
+    ],
+    [
      "Query DNS precisely",
      "`dig +trace`, compare resolvers",
      "[DNS](#dns)"
@@ -98,17 +128,17 @@
     [
      "Speak HTTP and TLS",
      "`curl -w` timings, certificate expiry",
-     "[HTTP](#http)"
-    ],
-    [
-     "Find ports and services",
-     "`lsof -i`, `nc -z`, `nmap` on your own LAN",
-     "[Ports](#ports), [Nmap](#nmap)"
+     "[HTTP and TLS](#http), [TLS](#tls)"
     ],
     [
      "Capture and read packets",
      "`tcpdump` filters, Wireshark follow stream",
      "[Capture](#capture), [Wireshark](#wireshark)"
+    ],
+    [
+     "Dissect captures, scan like an auditor and probe a service",
+     "a display filter for a scan or a DNS exfiltration; two nmap scans diffed; a site mapped from `robots.txt`",
+     "[Wireshark](#wireshark), [Nmap](#nmap), [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore)"
     ],
     [
      "Work on remote machines",
@@ -126,24 +156,9 @@
      "[Troubleshooting](#troubleshoot)"
     ],
     [
-     "Say how a packet finds its way, and what TCP does when it is lost",
-     "a routing table read by longest prefix; a sequence number and a window explained",
-     "[TCP](#tcp), [Switching and Routing](#routing)"
-    ],
-    [
-     "Write Python with files, errors, modules, classes",
-     "`loganalyzer.py`, `ipcalc.py` package",
-     "[Getting started with Python](#py-start) to [OOP](#py-oop)"
-    ],
-    [
      "Program sockets and parse packets",
      "`portscan.py`, header parser",
      "[Python networking](#py-net)"
-    ],
-    [
-     "Choose a data structure, and predict how an algorithm grows",
-     "a hash map or a heap used for a reason; a search that stays fast at a million rows",
-     "[Data Structures](#structures), [Algorithms](#algorithms)"
     ],
     [
      "Answer a question with SQL, and say why a query is slow",
@@ -154,11 +169,6 @@
      "Explore data and judge a model honestly",
      "every excluded row accounted for; a baseline; a score on data the model never saw",
      "[Data Science](#datascience) to [Streams and Sketches](#data-stream), and [Machine Learning](#ml) to [Neural Networks from Scratch](#ml-neural)"
-    ],
-    [
-     "Structure, test and ship a tool",
-     "`netkit` with pytest",
-     "[Capstone](#capstone)"
     ],
     [
      "Build and style web pages",
@@ -206,11 +216,6 @@
      "[Web APIs](#apis)"
     ],
     [
-     "Ship a full-stack app",
-     "the LAN dashboard",
-     "[Web capstone](#web-capstone)"
-    ],
-    [
      "Run a service and plan a small cloud setup",
      "a supervised service with a health check; VPC reachability predicted from the routes; an IAM policy read and written",
      "[Server Basics](#servers), [Cloud](#cloud)"
@@ -241,11 +246,6 @@
      "[Rules, Law and Your Lab](#hack-rules) to [Defence and Reporting](#hack-blue)"
     ],
     [
-     "Dissect captures, scan like an auditor and probe a service",
-     "a display filter for a scan or a DNS exfiltration; two nmap scans diffed; a site mapped from `robots.txt`",
-     "[Wireshark](#wireshark), [Nmap](#nmap), [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore)"
-    ],
-    [
      "Audit and harden a Mac and a Linux server, and respond to an incident",
      "a baseline you can diff; fail2ban and Lynis run; log lines triaged",
      "[Defending Your Mac and Servers](#defend)"
@@ -264,6 +264,16 @@
      "Finish something of your own",
      "one build project that passes its tests and that you can show to somebody",
      "[Projects: Find Yours](#pr-map)"
+    ],
+    [
+     "Structure, test and ship a tool",
+     "`netkit` with pytest",
+     "[Capstone](#capstone)"
+    ],
+    [
+     "Ship a full-stack app",
+     "the LAN dashboard",
+     "[Web capstone](#web-capstone)"
     ]
    ],
    "title": "",
@@ -337,14 +347,14 @@
   },
   {
    "t": "p",
-   "text": "The Cryptography, Defensive Security and Ethical Hacking parts and the projects already take you a long way down this track, so do them first if you skipped them: [Cryptography Foundations](#crypto) and the chapters after it, [Network Security Fundamentals](#netsec), [Rules, Law and Your Lab](#hack-rules) and [Defending Your Mac and Servers](#defend). What this track adds is practice on systems that are not made up. Work on these, in this order:",
+   "text": "The Cryptography, Defensive Security, Ethical Hacking and Field Projects parts already take you a long way down this track, so do them first if you skipped them: [Cryptography Foundations](#crypto) and the chapters after it, [Network Security Fundamentals](#netsec), [Rules, Law and Your Lab](#hack-rules) and [Defending Your Mac and Servers](#defend). What this track adds is practice on systems that are not made up. Work on these, in this order:",
    "line": 65
   },
   {
    "t": "ul",
    "items": [
     {
-     "text": "**Threat modelling**: what is valuable, who could attack it, how. [Rules, Law and Your Lab](#hack-rules) gives you the kill chain and ATT&CK as a shared vocabulary; now draw your home network and mark where an attacker could be: the Wi-Fi, a malicious web page, a compromised IoT device, a stolen laptop.",
+     "text": "**Threat modelling**: what is valuable, who could attack it, how. [Threat Modelling: Think Before You Build](#sec-threat) is the home of that drawing. [Rules, Law and Your Lab](#hack-rules) gives you the kill chain and ATT&CK as a shared vocabulary; now draw your home network and mark where an attacker could be: the Wi-Fi, a malicious web page, a compromised IoT device, a stolen laptop.",
      "children": []
     },
     {
@@ -983,7 +993,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Places to practice",
+   "text": "Places to practise",
    "id": "practice-sites",
    "line": 202
   },
@@ -1068,7 +1078,7 @@
     [
      "[OverTheWire “Bandit”](https://overthewire.org/wargames/bandit/)",
      "SSH into a series of Linux wargame levels, each a small shell puzzle",
-     "The shell, files, permissions, `ssh`, pipes. Start here, it matches [Computers and the Command Line](#zsh-basics)."
+     "The shell, files, permissions, `ssh`, pipes. Start here, it matches Computers and the Command Line, from [How Computers Work](#computers)."
     ],
     [
      "[picoCTF](https://picoctf.org/)",
@@ -1152,7 +1162,7 @@
     [
      "Python Institute PCEP and PCAP",
      "Python entry and associate level",
-     "The [Python chapters](#py-start) of this book"
+     "The Python section of Programming, from [Getting Started with Python](#py-start)"
     ],
     [
      "Linux Foundation or CompTIA Linux+",
@@ -1199,7 +1209,7 @@
    "t": "ul",
    "items": [
     {
-     "text": "**Computer Networking: A Top-Down Approach** (Kurose and Ross). The standard university text, organized from applications down; pairs well with what you did hands-on.",
+     "text": "**Computer Networking: A Top-Down Approach** (Kurose and Ross). The standard university text, organised from applications down; pairs well with what you did hands-on.",
      "children": []
     },
     {
@@ -1265,7 +1275,7 @@
      "children": []
     },
     {
-     "text": "**Black Hat Python** (Justin Seitz and Tim Arnold). Networking and packet manipulation in Python, written for security work; use it only on authorized systems.",
+     "text": "**Black Hat Python** (Justin Seitz and Tim Arnold). Networking and packet manipulation in Python, written for security work; use it only on authorised systems.",
      "children": []
     },
     {
@@ -1531,7 +1541,7 @@
      "line": 329
     },
     {
-     "q": "You want to practice scanning and exploitation skills. Which is acceptable?",
+     "q": "You want to practise scanning and exploitation skills. Which is acceptable?",
      "options": [
       {
        "text": "Your neighbour's router, since it uses default credentials",
@@ -1625,7 +1635,7 @@
   },
   {
    "t": "p",
-   "text": "Tick these off for real. For each, run the command, do not just recognize it.",
+   "text": "Tick these off for real. For each, run the command, do not just recognise it.",
    "line": 361
   },
   {
@@ -1732,7 +1742,7 @@
   },
   {
    "t": "p",
-   "text": "Back to the start: [Welcome](#welcome), or open the [Command Atlas](#atlas) to look up any command from this book.",
+   "text": "Next: [Cheat Sheets](#cheats) gathers the commands of the book in one place. Back to the start: [Welcome](#welcome), or open the [Command Atlas](#atlas) to look up any command from this book.",
    "line": 390
   }
  ],

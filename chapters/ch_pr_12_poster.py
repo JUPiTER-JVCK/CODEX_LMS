@@ -1,7 +1,7 @@
 from buildkit import *
 
 blocks = [
-    P('Ange Albertini has drawn more than a hundred file formats as posters: every byte in its place, coloured according to its task. You have met some of them in this book. In this project you write a program that draws such a poster for **your** file. On the way you learn more about formats than by reading ten specifications. And you get a tool that shows at a glance what other programs keep quiet about, for example that something is standing behind the end of a picture.'),
+    P('Ange Albertini has drawn more than a hundred file formats as posters: every byte in its place, coloured according to its task. You have met some of them in [File Formats](#formats). In this project you write a program that draws such a poster for **your** file. On the way you learn more about formats than by reading ten specifications. And you get a tool that shows at a glance what other programs keep quiet about, for example that something is standing behind the end of a picture.'),
     WIDGET('fileposter', project='poster', code='poster.py', samples=['samples/secret.png', 'samples/picture.png', 'samples/two-files.zip', 'samples/animation.gif', 'samples/tone.wav']),
     TABLE(['You need', 'Details'], [
         ['Time', 'two evenings'],
@@ -54,7 +54,7 @@ blocks = [
        ''',
        why='Three lines of a loop read half of all sound and video files. The length of each chunk is a claim, so it is compared with the end of the data before it is used. The byte of padding is forgotten by almost everybody once.'),
     H2('Draw', 'draw'),
-    P('SVG is a picture made of text. A rectangle is a line, a word is a line. So a program that can print can draw as well. The drawing part knows nothing about PNG or ZIP. It gets groups and fields, and puts them one below the other. That is why a new format costs only a new list and not one line of drawing.'),
+    P('SVG is a picture made of text. A rectangle is a line, a word is a line. So a program that can print can draw as well. [XML and Friends](#xml/svg) shows SVG as XML you can script. The drawing part knows nothing about PNG or ZIP. It gets groups and fields, and puts them one below the other. That is why a new format costs only a new list and not one line of drawing.'),
     TABLE(['Decision', 'Reason'], [
         ['Colours by **task**, not by position', 'Lengths are brown in every format, checks green, places pink. After three posters you read them without a legend.'],
         ['Every colour in two versions, for light and for dark paper', 'The same value would be glaring on one and unreadable on the other.'],
@@ -92,4 +92,12 @@ CHAPTER = chapter('pr-poster', 'B12: Draw a File',
                   blocks, [('parser', 'a program that turns bytes into fields with a meaning'),
                            ('trailing data', 'bytes behind the official end of a file'),
                            ],
-                  part='proj', file='43p-1-12-poster.gm', section=SECTION)
+                  part='proj', file='43p-1-12-poster.gm', section=SECTION,
+                  needs=['formats', 'py-oop'],
+                  summary=[
+                      'The reader has one tool, take, which returns the next bytes and writes down where they were, what they are called and what they mean.',
+                      'Strung together, the fields must give exactly the original file, byte for byte, without a gap. Bytes behind the official end get a group of their own.',
+                      'SVG is a picture made of text, so a program that can print can draw. A new format costs only a new list.',
+                      'Damaged files are the normal case. The test cuts every sample at every place and changes random bytes, and the program must not crash or lose a byte.',
+                      'A name such as <script> must remain text. File names and contents come from strangers.',
+                  ])

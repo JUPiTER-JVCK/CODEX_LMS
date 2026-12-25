@@ -28,13 +28,13 @@ blocks = [
             'break compatibility with everything built on top. What has changed is what sits above it: TLS now protects most of what used to be plain text on the wire, so being on the path is far less rewarding than it was in 2010. It is not, however, nothing, which is the thread running through this chapter.'),
 
     H2('ARP: a question with no way to check the answer', 'arp'),
-    P('''[How Networks Work](#networks) introduced ARP: a device that needs a neighbour\'s hardware address broadcasts "who has 192.168.1.1?" and the owner replies "that\'s me, at this MAC". Nothing in the protocol proves the reply came from the real owner, and most operating systems will even
+    P('''[How Networks Work](#networks) introduced ARP: a device that needs a neighbour\'s hardware address broadcasts "who has 192.168.1.1?" and the owner replies "that\'s me, at this MAC". You have already seen the same mechanism in the packets of [Wireshark, case 3](#wireshark/case-arp). Nothing in the protocol proves the reply came from the real owner, and most operating systems will even
     accept a reply that **nobody asked for** (a "gratuitous ARP") and update their cache on the strength of it alone. ARP spoofing exploits exactly that: send a victim an unsolicited reply claiming to be the router, and its outbound traffic now goes to you first. Do the same to the router, claiming to be
     the victim, and you can relay traffic in both directions, reading and optionally altering it before passing it on. That is the mechanism behind the term **man-in-the-middle**: not a single clever trick, but one cheap forgery that moves you onto a path you were never on.'''),
     WIDGET('hkarp'),
-    P('''The practice terminal\'s `sec/arp.txt` (one of the lab files listed in [Rules, Law and Your Lab](#hack-rules)) is a Mac\'s ARP cache during exactly this. Read it the way [the DNS chapter](#hack-dns) read a resolver log: look for the one fact that should never be true.'''),
+    P('''The practice terminal\'s `sec/arp.txt` (one of the lab files listed in [Rules, Law and Your Lab](#hack-rules)) is a Mac\'s ARP cache during exactly this. Read it the way [the DNS chapter](#hack-dns) read a resolver log: look for a MAC that answers for a name that is not its own.'''),
     WIDGET('sim', cwd='~/lab', chapter='hack-spoof'),
-    P('''One MAC address answers for two different names and addresses: the router and the Pi. The Pi is claiming the router’s address; `pi.lan` is still the Pi’s own name and MAC. A device cannot be in two places on the network at once, so either an inventory label is wrong, or the Pi is poisoning the other side’s cache
+    P('''One MAC address answers for two different names and addresses: the router and the Pi. The Pi is claiming the router’s address; `pi.lan` is still the Pi’s own name and MAC. One MAC on two names is a lead, not a verdict: a router using proxy ARP, or one interface with several addresses, can legitimately answer for both. Here the Pi is poisoning the other side’s cache
     to sit on the path. Build the same check as structured data, which is what a monitoring agent would actually run:'''),
     RUN(ARP_TABLE.strip() + '''
 
@@ -48,6 +48,66 @@ for mac, owners in sorted(by_mac.items()):
     if len(owners) > 1:
         print(f"{mac} answers for {len(owners)} identities:", ", ".join(f"{n} ({ip})" for n, ip in owners))
 '''),
+    TABLE(['Defence', 'What it does'], [
+        ['Static ARP entries', 'pin the gateway\'s MAC on the hosts that matter most; a forged reply is then simply ignored'],
+        ['arpwatch / arp-scan, run continuously', 'alert on exactly the change the second Practice exercise detects, before you notice symptoms yourself'],
+        ['Dynamic ARP Inspection (managed switches)', 'the switch itself learns, from DHCP, which MAC may claim which address, and drops anything else'],
+        ['802.1X (port-based network access control)', 'a device must authenticate to the switch before it can send anything at all, which removes most casual spoofing'],
+        ['TLS everywhere', 'does not stop the interception, but makes what is intercepted unreadable and untamperable, which is the TLS section below'],
+    ], 'Defending against ARP spoofing'),
+
+    H2('MAC flooding and rogue DHCP: two neighbours of ARP spoofing', 'neighbours'),
+    P('''ARP is not the only "first answer wins" weak point on a local network, and a defender who only watches for one misses the others.'''),
+    TABLE(['Attack', 'What happens', 'Defence'], [
+        ['**MAC flooding**', 'a switch\'s address table (CAM table) has limited space; filling it with fake addresses can make the switch fail open and broadcast everything to every port, like an old hub, which removes the isolation switching was meant to provide', 'port security: a limit on how many MAC addresses a switch port will learn'],
+        ['**Rogue DHCP**', 'a second DHCP server on the segment answers client requests faster than the real one, handing out an attacker-controlled address as the default gateway and DNS server, which is a single lease away from full traffic interception', 'DHCP snooping: a switch learns which ports are allowed to answer DHCP requests and drops offers from anywhere else'],
+    ], 'MAC flooding and rogue DHCP'),
+    P('''Notice the shape: both are, like ARP spoofing, an unauthenticated broadcast message that a device accepts because nothing says it should not. The fix in every case is the same idea applied at a different layer: let the **switch**, which sits in a position of actual trust, decide
+    who is allowed to say what, instead of trusting every device\'s word for itself.'''),
+
+    H2('TLS: what being on the path still buys an attacker', 'tls'),
+    P('''Fifteen years ago, a successful ARP spoof against an office network handed the attacker plain-text email, cookies and sometimes passwords, because most of the web was still HTTP. [Digital Certificates and PKI](#crypto-pki) and [TLS](#tls) cover why that changed: a certificate, checked against a
+    browser\'s trusted roots, proves the server is who the domain name says it is, and the session key that follows is derived so that even someone relaying every packet cannot read or quietly modify the payload. An on-path attacker today mostly sees **metadata**, not content:'''),
+    TABLE(['An on-path attacker can usually see', 'An on-path attacker usually cannot, against current TLS'], [
+        ['Which IP addresses and ports you talk to', 'The content of an HTTPS request or response'],
+        ['DNS queries you make, if not yet encrypted (see [DNS](#hack-dns))', 'Modify an HTTPS response without the browser noticing and refusing it'],
+        ['The server name in the TLS handshake (SNI: Server Name Indication, the host name the client asks for), unless Encrypted Client Hello is in use (the handshake extension that encrypts that name; [TLS](#tls/identity))', 'Read cookies, tokens or form data sent over HTTPS'],
+        ['Traffic volume, timing and rough size (enough for some traffic-analysis attacks)', 'Forge a certificate for a domain it does not control, without a compromised or coerced certificate authority'],
+    ], 'What on-path position does and does not give an attacker'),
+    WIDGET('hktls'),
+    P('''It can still cause real damage short of reading content. Replacing an **unencrypted** redirect or resource (an `http://` login page, or a software update fetched without integrity checking) is still fully live, which is what **SSL stripping** did at scale before **HSTS** (HTTP Strict Transport Security, the `Strict-Transport-Security` header taught in [TLS](#tls/identity) and [Web Security](#sec-web/hsts))
+    and browser preload lists closed most of that gap by refusing to ever downgrade a known HTTPS site to plain HTTP. An on-path attacker can also simply **drop or delay** packets, which no amount of encryption prevents; that is a different class of harm (denial of service) and out of scope for a test unless
+    your rules of engagement say otherwise.'''),
+    CALLOUT('why', 'Why encrypted DNS and encrypted SNI are debated, not universal',
+            'If TLS already protects the content, why go further and encrypt the DNS query and the server name too? Because an on-path attacker, or anyone further along the path such as an ISP, still learns **which sites you visit** from the plain-text query and the SNI field, even when they cannot read a single byte '
+            'of the page. DNS over HTTPS/TLS and Encrypted Client Hello close that remaining gap, and [the DNS chapter](#hack-dns) covered the trade-off: moving that visibility from your own network, where you might monitor it, to whichever resolver you now trust instead.'),
+    P('''A short, make-believe illustration of what each layer stops, using data you are given rather than anything captured live:'''),
+    RUN('''
+        EXCHANGES = [
+            {"label": "plain HTTP, no MITM",        "encrypted": False, "attacker_on_path": False},
+            {"label": "plain HTTP, attacker on path", "encrypted": False, "attacker_on_path": True},
+            {"label": "HTTPS, attacker on path",      "encrypted": True,  "attacker_on_path": True},
+        ]
+
+        def exposure(e):
+            if not e["attacker_on_path"]:
+                return "nothing extra exposed"
+            if not e["encrypted"]:
+                return "content fully readable and alterable"
+            return "metadata only (addresses, timing, SNI); content protected"
+
+        for e in EXCHANGES:
+            print(f"{e['label']:28} -> {exposure(e)}")
+        '''),
+
+    H2('IP spoofing and reflection attacks', 'ipspoof'),
+    P('''ARP spoofing forges a **local** mapping between an address and a hardware address. A related but different trick forges the **source IP address** inside a packet itself, something the sender of a UDP packet is free to lie about because, unlike TCP, there is no handshake that proves the sender
+    can also receive at that address. This matters to a defender for two reasons rather than one. First, it is how **reflection and amplification** work: a small forged request sent to an open service with a large reply (DNS, NTP, memcached have all been used this way) causes that service to flood the
+    *forged* address with traffic many times the request\'s size, which is the mechanism behind a class of denial-of-service attack. This course does not cover running one; the only thing worth knowing as a defender is the single standard fix, **BCP 38 / source address validation**: an ISP or network operator
+    configures its edge routers to drop any outgoing packet whose source address could not legitimately originate from that network. Second, and more directly testable in your own lab, a service that trusts a client\'s claimed IP address for anything (an allow-list, a "trusted internal network" check, a rate limit
+    key) is trusting a field the client can set to whatever it likes unless something upstream has already validated it.'''),
+    WIDGET('hkreflect'),
+    H2('Practice', 'practice'),
     EX('hack-spoof-ex-identities', 'Which identities are being impersonated?', 'py',
        '''Write `spoofed_identities(table)`, returning a sorted list of the **names** (not MAC addresses) that are being impersonated. `table` is a list of `(name, ip, mac)` triples. A name is impersonated when another entry uses the same MAC and that name is not the owner of the MAC. The Pi’s own MAC is `dc:a6:32:7e:41:b8`, and `pi.lan` is still the Pi’s own name. Do not list a name that still belongs to that MAC. A MAC with only one name is not a finding. Print each impersonated name.''',
        ARP_TABLE.strip() + '''
@@ -127,65 +187,6 @@ for name in spoofed_identities(ARP_TABLE):
        assert changes([(0, "x", "aa")]) == [], "a single observation has no prior value to compare"
        assert out.strip() == "90: a4:2b:b0:5c:11:09 -> dc:a6:32:7e:41:b8", repr(out)
        '''),
-    TABLE(['Defence', 'What it does'], [
-        ['Static ARP entries', 'pin the gateway\'s MAC on the hosts that matter most; a forged reply is then simply ignored'],
-        ['arpwatch / arp-scan, run continuously', 'alert on exactly the change the second exercise detects, before you notice symptoms yourself'],
-        ['Dynamic ARP Inspection (managed switches)', 'the switch itself learns, from DHCP, which MAC may claim which address, and drops anything else'],
-        ['802.1X (port-based network access control)', 'a device must authenticate to the switch before it can send anything at all, which removes most casual spoofing'],
-        ['TLS everywhere', 'does not stop the interception, but makes what is intercepted unreadable and untamperable, which is the next section'],
-    ], 'Defending against ARP spoofing'),
-
-    H2('Two neighbours of ARP spoofing', 'neighbours'),
-    P('''ARP is not the only "first answer wins" weak point on a local network, and a defender who only watches for one misses the others.'''),
-    TABLE(['Attack', 'What happens', 'Defence'], [
-        ['**MAC flooding**', 'a switch\'s address table (CAM table) has limited space; filling it with fake addresses can make the switch fail open and broadcast everything to every port, like an old hub, which removes the isolation switching was meant to provide', 'port security: a limit on how many MAC addresses a switch port will learn'],
-        ['**Rogue DHCP**', 'a second DHCP server on the segment answers client requests faster than the real one, handing out an attacker-controlled address as the default gateway and DNS server, which is a single lease away from full traffic interception', 'DHCP snooping: a switch learns which ports are allowed to answer DHCP requests and drops offers from anywhere else'],
-    ], 'MAC flooding and rogue DHCP'),
-    P('''Notice the shape: both are, like ARP spoofing, an unauthenticated broadcast message that a device accepts because nothing says it should not. The fix in every case is the same idea applied at a different layer: let the **switch**, which sits in a position of actual trust, decide
-    who is allowed to say what, instead of trusting every device\'s word for itself.'''),
-
-    H2('What being on the path actually buys today', 'tls'),
-    P('''Fifteen years ago, a successful ARP spoof against an office network handed the attacker plain-text email, cookies and sometimes passwords, because most of the web was still HTTP. [HTTP and TLS](#http) and [Encryption](#crypto) cover why that changed: a certificate, checked against a
-    browser\'s trusted roots, proves the server is who the domain name says it is, and the session key that follows is derived so that even someone relaying every packet cannot read or quietly modify the payload. An on-path attacker today mostly sees **metadata**, not content:'''),
-    TABLE(['An on-path attacker can usually see', 'An on-path attacker usually cannot, against current TLS'], [
-        ['Which IP addresses and ports you talk to', 'The content of an HTTPS request or response'],
-        ['DNS queries you make, if not yet encrypted (see [DNS](#hack-dns))', 'Modify an HTTPS response without the browser noticing and refusing it'],
-        ['The server name in the TLS handshake (SNI), unless Encrypted Client Hello is in use', 'Read cookies, tokens or form data sent over HTTPS'],
-        ['Traffic volume, timing and rough size (enough for some traffic-analysis attacks)', 'Forge a certificate for a domain it does not control, without a compromised or coerced certificate authority'],
-    ], 'What on-path position does and does not give an attacker'),
-    WIDGET('hktls'),
-    P('''It can still cause real damage short of reading content. Replacing an **unencrypted** redirect or resource (an `http://` login page, or a software update fetched without integrity checking) is still fully live, which is what **SSL stripping** did at scale before **HSTS** (`Strict-Transport-Security`)
-    and browser preload lists closed most of that gap by refusing to ever downgrade a known HTTPS site to plain HTTP. An on-path attacker can also simply **drop or delay** packets, which no amount of encryption prevents; that is a different class of harm (denial of service) and out of scope for a test unless
-    your rules of engagement say otherwise.'''),
-    CALLOUT('why', 'Why encrypted DNS and encrypted SNI are debated, not universal',
-            'If TLS already protects the content, why go further and encrypt the DNS query and the server name too? Because an on-path attacker, or anyone further along the path such as an ISP, still learns **which sites you visit** from the plain-text query and the SNI field, even when they cannot read a single byte '
-            'of the page. DNS over HTTPS/TLS and Encrypted Client Hello close that remaining gap, and [the DNS chapter](#hack-dns) covered the trade-off: moving that visibility from your own network, where you might monitor it, to whichever resolver you now trust instead.'),
-    P('''A short, make-believe illustration of what each layer stops, using data you are given rather than anything captured live:'''),
-    RUN('''
-        EXCHANGES = [
-            {"label": "plain HTTP, no MITM",        "encrypted": False, "attacker_on_path": False},
-            {"label": "plain HTTP, attacker on path", "encrypted": False, "attacker_on_path": True},
-            {"label": "HTTPS, attacker on path",      "encrypted": True,  "attacker_on_path": True},
-        ]
-
-        def exposure(e):
-            if not e["attacker_on_path"]:
-                return "nothing extra exposed"
-            if not e["encrypted"]:
-                return "content fully readable and alterable"
-            return "metadata only (addresses, timing, SNI); content protected"
-
-        for e in EXCHANGES:
-            print(f"{e['label']:28} -> {exposure(e)}")
-        '''),
-
-    H2('A note on forged source addresses', 'ipspoof'),
-    P('''ARP spoofing forges a **local** mapping between an address and a hardware address. A related but different trick forges the **source IP address** inside a packet itself, something the sender of a UDP packet is free to lie about because, unlike TCP, there is no handshake that proves the sender
-    can also receive at that address. This matters to a defender for two reasons rather than one. First, it is how **reflection and amplification** work: a small forged request sent to an open service with a large reply (DNS, NTP, memcached have all been used this way) causes that service to flood the
-    *forged* address with traffic many times the request\'s size, which is the mechanism behind a class of denial-of-service attack. This course does not cover running one; the only thing worth knowing as a defender is the single standard fix, **BCP 38 / source address validation**: an ISP or network operator
-    configures its edge routers to drop any outgoing packet whose source address could not legitimately originate from that network. Second, and more directly testable in your own lab, a service that trusts a client\'s claimed IP address for anything (an allow-list, a "trusted internal network" check, a rate limit
-    key) is trusting a field the client can set to whatever it likes unless something upstream has already validated it.'''),
-    WIDGET('hkreflect'),
     CHECK('hack-spoof-checkpoint', 'Spoofing checkpoint',
           Q('Why does an unsolicited ("gratuitous") ARP reply work at all?',
             [('ARP requires a signature that is easy to forge', False), ('Most systems accept and cache an ARP reply even when they never asked the question', True), ('It only works over Wi-Fi', False), ('ARP is encrypted but the key is public', False)],
@@ -241,10 +242,18 @@ terms = [
 
 CHAPTER = chapter('hack-spoof', 'Spoofing and Man-in-the-Middle',
                   'ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses',
-                  'hack-ssh', 90,
+                  'hack-ssh', 75,
                   ['Explain why ARP, DHCP and old DNS all trust the first believable answer, and what that enables',
                    'Detect ARP spoofing from a single snapshot and from a time series, and say what each method cannot tell you by itself',
                    'Name the switch-level defences (port security, DHCP snooping, 802.1X) and which attack each one stops',
                    'State precisely what current TLS protects an on-path attacker from, and what it still exposes',
                    'Explain, without running one, why UDP source-address forgery enables reflection attacks and what fixes it at the network edge'],
-                  blocks, terms, level='intermediate', part='hack', file='43h-08-spoof.gm')
+                  blocks, terms, level='intermediate', part='hack', file='43h-08-spoof.gm',
+                  needs=['networks', 'wireshark', 'tls'],
+                  summary=[
+                      'ARP, DHCP and old DNS accept the first believable answer. That design is what spoofing uses.',
+                      'A forged ARP reply can put an attacker on the path. One MAC answering for a name that is not its own is a lead, not a verdict.',
+                      'MAC flooding and rogue DHCP are the same first-answer gap, one layer up, at the switch.',
+                      'TLS keeps the content of a connection private from someone on the path. Addresses, timing and often the server name remain visible.',
+                      'UDP lets a sender put any source address in a packet. BCP 38 drops those packets at the network edge.',
+                  ])

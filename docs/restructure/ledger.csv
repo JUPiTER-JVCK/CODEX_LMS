@@ -1314,3 +1314,43 @@ netsec-ex-match-controls,exercise,netsec/matrix,netsec/practice,changed,Device p
 canonicalization,term,crypto-signatures,crypto-signatures,merged,"British spelling: the glossary entry is now canonicalisation, with the same definition"
 62c3e11cf499,table,crypto-pki/trust,crypto-pki/trust,merged,"Same table; the blockchain row says an older Bitcoin address is a hash of the key, and a Taproot address contains the public key"
 64b9e6cecdd6,table,blockchain/what,blockchain/what,merged,"Same table; addresses name the Taproot exception, and consensus follows the valid chain with the most accumulated work, or a finalised chain"
+1401c8c41f06,table,hack-ssh/keys,hack-ssh/keys,merged,"Same table; timeout is now time-out, and the agent-forwarding row says see the paragraph below, because the explanation is the next paragraph."
+e61b17ac0efa,table,hack-spoof/arp,hack-spoof/arp,merged,"Same table; the second exercise is now the second Practice exercise, and TLS is the TLS section below."
+04734285b1e4,table,hack-spoof/tls,hack-spoof/tls,merged,"Same table; SNI and Encrypted Client Hello are glossed, with a link to tls/identity."
+66d8653b75e5,table,hack-priv/enum,hack-priv/enum,merged,Same table; the PATH exercise now stands under Practice.
+d9d29a9f9fd4,table,rfdev-alfa/channels,rfdev-alfa/channels,merged,"Same table; the 2.4 GHz cell no longer says only three channels do not overlap. At 20 MHz, 1, 6 and 11 do not overlap, and where 1 to 13 are allowed, 1, 5, 9 and 13 also do not (wifi/air)"
+04ab6f3977ef,table,wltest/hardware,wltest/hardware,merged,"Same table; the Wi-Fi cell says monitor mode delivers every frame the radio can decode on its channel, with a link to rfdev-wifimon/modes."
+879616768975,table,httpclient/extract,httpclient-explore/extract,merged,"Same table; JSON-LD is glossed as structured data in a script tag, usually schema.org."
+5bb1477c287f,table,httpclient/lookup,httpclient-explore/lookup,merged,Same table; the TXT row links to hack-dns/mail for what those records say.
+76a8d4be4637,table,httpclient/lookup,httpclient-explore/lookup,merged,Same table; timeout is now time-out.
+64e8e18bb30d,table,httpclient/lookup,httpclient-explore/lookup,merged,Same table; hostname is now host name.
+987e04582ebf,table,rf-physics/waves,rf-physics/waves,merged,"Same table; the HF cell says direct sampling comes later in this part, and the UHF cell glosses ADS-B as aircraft identity and position."
+cadb77cefb16,table,rf-physics/decibels,rf-physics/decibels,merged,Same table; the dBm cell says Radiotap is the capture header a Wi-Fi radio adds.
+0895162bf662,table,rf-physics/modulation,rf-physics/modulation,merged,"Same table; each chapter link now says later, because those chapters come after this one."
+f300cc863fed,table,rf-physics/sharing,rf-physics/sharing,merged,"Same table; CSMA/CA is spelled out, and the ADS-B row links the CRC to codes/checks."
+d2ea659137f4,table,sdr-basics/trouble,sdr-basics/trouble,merged,"Same table; lsusb, the dvb_usb_rtl28xxu blacklist and the udev rules are glossed."
+625dd47ccd98,table,sdr-signals/demod,sdr-signals/demod,merged,Same table; ASK is glossed as amplitude-shift keying.
+4eee2506bde8,table,sdr-decode/levels,sdr-decode/levels,merged,Same table; Radiotap is glossed as the capture header a Wi-Fi radio adds.
+64e909f8aa86,table,rf-capstone/plan,rf-capstone/plan,merged,Same table; PMF is glossed as protected management frames.
+b5abaadc2bc9,table,rf-capstone/plan,rf-capstone/plan,merged,Same table; the RSN element is glossed as the list of a network's ciphers and key methods.
+631714d9061e,table,rf-capstone/sample,rf-capstone/sample,merged,Same table; the rewritten sentence now says five of six authorised assets were examined.
+f1e2659c3965,table,hack-rules/lab,hack-rules/lab,merged,Same table; the attacker-machine cell glosses raw sockets.
+c0ad3f4fe5b4,table,hack-dns/records,hack-dns/records,merged,Same table; the SRV row links domain controllers to sec-identity/kerberos.
+303f328e31b3,table,pr-backup,pr-backup,merged,"Same table; the chapters cell adds system, and helpful adds py-data."
+44a81310381a,table,pr-game/everybody,pr-game/everybody,merged,Same table; the reduced-motion row links to css/motion.
+308b36736c4c,table,pr-search,pr-search,merged,Same table; the chapters cell adds algorithms.
+bb14932aee79,table,pr-climate,pr-climate,merged,Same table; the chapters cell adds datascience.
+20d687e82bcf,table,pr-kv,pr-kv,merged,Same table; helpful adds data-stream/membership.
+c5c87269472a,table,pr-digits,pr-digits,merged,Same table; helpful adds ml-linear.
+932d4f73f796,lab,pr-ship,pr-ship,merged,"Same lab; the introduction says the sample projects.json expects the folders of B02 and B07, and that build.py stops if the digits entry stays when B07 is unfinished."
+1041baa87d45,table,itp-api/locks,itp-api/locks,merged,Same table; a Space is glossed as a workspace in iTERMiNAL.
+74d5c9bcc396,table,itp-site/compare,itp-site/compare,merged,Same table; the disguised-picture row also links formats/polyglots.
+115f708810fa,table,capstone/design,capstone/design,merged,Same table; Behavior is now Behaviour.
+7bef4c082d8c,table,capstone/review,capstone/review,merged,Same table; Behavior is now Behaviour.
+a9ee9e4a4e47,table,wireshark-ref/capture-syntax,wireshark-ref/capture-syntax,merged,Same table; the Monitor row says monitor mode is taught in rfdev-wifimon.
+67769d470585,table,posters/where,posters/where,merged,"Same table; the rows now name the chapters that show a poster, including formats/executables, and Sound, Fonts and History point at this gallery."
+80b0c35e42a8,table,pr-game,pr-game,merged,Same table; the chapters cell adds js-deeper.
+05aba7d96f9e,table,pr-ca,pr-ca,merged,Same table; the chapters cell adds py-net.
+54a0add8ef84,table,pr-ship,pr-ship,merged,Same table; the chapters cell names HTML and B02: A Game in the Browser.
+47c01d286da6,table,next/inventory,next/inventory,merged,"Same skills; filesystem is file system, and the HTTP row names HTTP and TLS and TLS."
+aefe30934da7,table,next/certs,next/certs,merged,"Same table; the Python row names the Python section, from Getting Started with Python."

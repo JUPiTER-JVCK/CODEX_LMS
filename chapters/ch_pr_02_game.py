@@ -1,17 +1,17 @@
 from buildkit import *
 
 blocks = [
-    P('A small ship, drifting rocks, and no brakes. At the end of this project you will have written a complete game: three hundred lines of JavaScript, no library, no pictures, no sound files. It runs in every browser, on a phone as well. Play it first. Then we take it apart.'),
+    P('A small ship, drifting rocks, and no brakes. At the end of this project you will have written a complete game in six files. The rules and the drawing are world.js and game.js, 244 lines together, no library, no pictures, no sound files. It runs in every browser, on a phone as well. Play it first. Then we take it apart.'),
     PLAY('game', ['world.js', 'game.js'], 'Drift: the finished game, and its code', 560),
     P('The editors above contain the real files. Change something and press **Run**. Set `THRUST` to 900, or let a large rock break into five. If you spoil it, press **Reset**.'),
     TABLE(['You need', 'Details'], [
         ['Time', 'about two evenings'],
-        ['Chapters', '[JavaScript Fundamentals](#js-basics), [JavaScript Data](#js-data), [The DOM](#dom); helpful: [Objects and Classes](#code-objects)'],
+        ['Chapters', '[JavaScript Fundamentals](#js-basics), [JavaScript Data](#js-data), [JavaScript in Depth](#js-deeper), [The DOM](#dom); helpful: [Objects and Classes](#code-objects)'],
         ['Tools', 'a browser, an editor, Node.js for the tests'],
         ['You practise', 'vectors, the game loop, separating rules from drawing, testing'],
     ]),
     KIT('game', 'Six files. Save them if you want to compare with your own, but type the important parts yourself: that is where the learning is.', 'Drift'),
-    H2('The most important decision: two files', 'split'),
+    H2('Rules and drawing: two files, the most important decision', 'split'),
     P('`world.js` contains the **rules**: where everything is, how it moves, what happens when two things touch. It knows nothing of screens and keys. `game.js` contains the rest: it draws, listens and makes noise.'),
     P('Why the trouble? Because you can test rules on their own. You can run ten thousand steps in a tenth of a second and check that nothing ever leaves the world. And because you can exchange one half: a different look, a second player, a computer that plays by itself.'),
     ASCII('''
@@ -44,7 +44,7 @@ blocks = [
     P('Rocks look jagged, but for the calculation they are circles. Two circles touch if the distance between their centres is smaller than the sum of their radii. Players do not notice the inaccuracy, and it is thousands of times quicker than comparing outlines.'),
     SRC('game', 'world.js', 'for (const shot of world.shots) {', 'world.rocks = world.rocks.filter', 'world.js (part): shots and rocks'),
     P('Two details. A hit rock is first marked with `gone` and removed after the loop, because taking things out of a list while you walk through it makes you skip others. And the rules do not make a sound themselves. They write down what happened in `events`. The other file decides what that sounds like.'),
-    H2('The clock', 'clock'),
+    H2('The game loop: a clock with a fixed step', 'clock'),
     P('Browsers ask for a new picture 60, 120 or 144 times a second, and sometimes far less often, if the machine is busy. The rules must not depend on that. So real time is collected and spent in portions of exactly one sixtieth of a second.'),
     SRC('game', 'game.js', 'const DT = 1 / 60;', 'shake *= 0.9;', 'game.js (part): the clock'),
     P('The `Math.min(0.1, …)` is for the case that somebody switches to another tab for an hour. Without it, the game would try to make up for 216,000 steps on return.'),
@@ -59,12 +59,12 @@ blocks = [
     H2('For everybody', 'everybody'),
     TABLE(['Consideration', 'How the game deals with it'], [
         ['No keyboard', 'Four buttons appear on devices with a touch screen (`@media (pointer: coarse)`).'],
-        ['Motion makes some people ill', 'If the system says `prefers-reduced-motion`, there is no shaking, there are few sparks, and the stars stand still.'],
+        ['Motion makes some people ill', 'If the system says `prefers-reduced-motion`, there is no shaking, there are few sparks, and the stars stand still. [CSS](#css/motion) shows the media query.'],
         ['Keys belong to the page', 'Arrow keys and space scroll. So they are taken over only while the game is running.'],
         ['Somebody looks away', 'Losing the focus pauses the game.'],
     ]),
     H2('Test it', 'tests'),
-    P('The most interesting test plays by itself: ten thousand steps with random keys, and after each one a check that nothing is outside. The random numbers come from a small formula with a fixed start. So a failing test fails again in exactly the same way.'),
+    P('The most interesting test plays by itself: ten thousand steps with random keys, and after each one a check that nothing is outside. The random numbers come from a small formula with a fixed start. So a failing test fails again in exactly the same way. `node --test` is the test runner of Node, explained in [Building Servers with Node](#node-servers/testing).'),
     SRC('game', 'world.test.js', 'test("ten thousand steps', None, 'world.test.js (part)'),
     TERM('''
     $ node --test
@@ -78,7 +78,7 @@ blocks = [
     '''),
     H2('Build it', 'build'),
     PROJECT('prgame-project', 'Drift, step by step', 'intermediate', 180, ['JavaScript', 'canvas', 'vectors', 'testing'],
-            H3('An empty sky'), P('Create `index.html` with a canvas and start a local server with `python3 -m http.server`. Modules do not load from a double-clicked file. Paint the background and ninety stars.'),
+            H3('An empty sky'), P('Create `index.html` with a canvas and start a local server with `python3 -m http.server`. Modules do not load from a double-clicked file, as [JavaScript in Depth](#js-deeper/modules) explains. Paint the background and ninety stars.'),
             H3('A ship that drifts'), P('Write `wrap`, `move` and the steering in `world.js`. Draw a triangle. Fly for a while. If it feels too heavy or too quick, change `THRUST` and `DRAG`. This feeling is worth more than any effect.'),
             H3('Rocks'), P('Write `newRock` with a random outline. Let three of them drift. Draw them twice at the edge.'),
             H3('Shots and hits'), P('Write `touching`. Let rocks break in two. Then write the first test for it.'),
@@ -100,9 +100,17 @@ blocks = [
 ]
 
 CHAPTER = chapter('pr-game', 'B02: A Game in the Browser',
-                  'Three hundred lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.', 'pr-backup', 180,
+                  '244 lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.', 'pr-backup', 180,
                   ['Separate the rules of a program from its surface', 'Move things with vectors at a fixed rate', 'Test a game without a browser', 'Make it playable on a phone and for sensitive eyes'],
                   blocks, [('game loop', 'the repeated cycle of reading input, moving everything on, and drawing'),
                            ('fixed time step', 'advancing the rules in equal portions of time, independent of the screen'),
                            ('collision radius', 'the circle used instead of the exact outline when testing for contact')],
-                  part='proj', file='43p-1-02-game.gm', section=SECTION)
+                  part='proj', file='43p-1-02-game.gm', section=SECTION,
+                  needs=['js-basics', 'js-deeper', 'dom'],
+                  summary=[
+                      'The rules of the game live in world.js and know nothing of screens and keys. game.js draws, listens and makes noise. Because the rules stand alone, they can be tested without a browser.',
+                      'Every thing has a place and a speed. After a short time it is a little further on. The world has no edges: what leaves on the right comes in on the left.',
+                      'The rules advance in portions of exactly one sixtieth of a second, so the game behaves the same on every screen.',
+                      'Sound is an oscillator that slides from one pitch to another. Browsers allow it only after a click or a key.',
+                      'The tests play by themselves with random keys from a fixed start, so a failure can be repeated.',
+                  ])

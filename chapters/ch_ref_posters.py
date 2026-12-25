@@ -14,14 +14,17 @@ blocks = [
         ['fields that are always zero', 'Reserved for the future, or a place where something could hide?'],
         ['the same value twice', 'What happens if the two disagree?'],
     ]),
-    P('The last two questions lead straight to [Strange Files](#sec-files). If you want to draw such a poster yourself, project [B12](#pr-poster) shows how.'),
+    P('The last two questions lead straight to [Strange Files](#sec-files). What a reader does with further bytes is taught in [File Formats](#formats/polyglots). If you want to draw such a poster yourself, project [B12](#pr-poster) shows how.'),
     H2('Where they are used', 'where'),
     TABLE(['Group', 'Chapter'], [
-        ['Images, archives, documents', '[File Formats](#formats), [Codes](#codes), [Strange Files](#sec-files)'],
-        ['Programs', '[P04: What Will This Program Load and Do?](#itp-binary), [Inside the Machine](#machine)'],
-        ['Data and metadata', '[Digital Certificates and PKI](#crypto-pki) for ASN.1, [HTTP/2, QUIC and HTTP/3](#webproto/grpc) for Protocol Buffers'],
+        ['Images, archives, documents', '[File Formats](#formats), [Codes](#codes), [XML and Friends](#xml), [Strange Files](#sec-files)'],
+        ['Programs', '[File Formats](#formats/executables)'],
+        ['Data and metadata', '[Digital Certificates and PKI](#crypto-pki) for ASN.1, [HTTP/2, QUIC and HTTP/3](#webproto/grpc) for Protocol Buffers, [File Formats](#formats/metadata) for Exif, [File Formats](#formats/mac-formats) for the binary property list'],
         ['Cryptography', '[Symmetric Encryption](#crypto-symmetric)'],
-        ['Disks and devices', '[P01: What Is Really on This USB Stick?](#itp-magic)'],
+        ['Disks and devices', '[P01: What Is Really on This USB Stick?](#itp-magic), [Firmware on the nRF52840 Dongle](#rfdev-nrf), [Physical and Local Access](#hack-physical)'],
+        ['Sound and video', 'this gallery'],
+        ['Fonts', 'this gallery'],
+        ['History', 'this gallery'],
     ]),
     CHECK('posters-check', 'Can you read them?',
           Q('In a ZIP archive the names of the files occur twice. Where?', [('In front of each file and in the directory at the end', True), ('In the first and in the second half of each name', False)], 'And if the two disagree, two programs see two different archives.'),
@@ -32,9 +35,16 @@ blocks = [
 ]
 
 CHAPTER = chapter('posters', 'Poster Gallery: File Formats',
-                  f'{len(INDEX)} file formats, drawn byte by byte by Ange Albertini.', 'wireshark-ref', 30,
+                  f'{len(INDEX)} file formats, drawn byte by byte by Ange Albertini.', 'wireshark-ref', 5,
                   ['Recognise the building plan of a file', 'Compare formats of the same kind', 'Find places where something could hide'],
                   blocks, [
                            ('header (file)', 'the first part of a file, which describes the rest'),
                            ('footer', 'the last part of a file, which some formats are read from')],
-                  level='basics', part='ref', file='90b-posters.gm')
+                  level='basics', part='ref', file='90b-posters.gm',
+                  needs=['formats'],
+                  summary=[
+                      'Ange Albertini draws file formats byte by byte. This gallery holds 126 of those posters.',
+                      'To read one, look for a signature, a length or a place, the byte order, the last bytes, fields that are always zero, and the same value twice.',
+                      'What a reader does with further bytes is taught in File Formats. Files with two meanings are taught in Strange Files.',
+                      'The table names the chapters that already show a poster of that group. Sound and video, fonts and history stand only in this gallery.',
+                  ])

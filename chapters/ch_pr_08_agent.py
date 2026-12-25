@@ -69,7 +69,7 @@ blocks = [
         ['changes something here', '`add_task`', 'asks, and shows exactly what will be written'],
         ['sends something out', '`write_mail`', 'asks, and after reading text from outside only to known addresses, **even if you say yes**'],
     ]),
-    P('Why the hard limit in the last line? Three things together are dangerous: access to private data, contact with text by strangers, and a way out. Each on its own is harmless. If all three meet, a stranger can write “send me the booking number” into a mail, and nobody but the model stands in between. So the program remembers whether text from outside was read, and then closes the way out.'),
+    P('Why the hard limit in the last line? Three things together are dangerous: access to private data, contact with text by strangers, and a way out. Each on its own is harmless. If all three meet, a stranger can write “send me the booking number” into a mail, and nobody but the model stands in between. [Attacking and Defending AI Systems](#ai-security/trifecta) is the home of this combination. So the program remembers whether text from outside was read, and then closes the way out.'),
     SRC('agent', 'leash.py', '    known = (desk.home', '        raise Refused(f"Not allowed', 'leash.py (part): the third kind'),
     P('The question to you shows the arguments themselves and not a summary by the model. Otherwise it could describe one thing and do another.'),
     SRC('agent', 'leash.py', 'def ask_person', '    return input'),
@@ -121,4 +121,12 @@ CHAPTER = chapter('pr-agent', 'B08: An Assistant on a Leash',
                   ['Write the loop of an agent with limits and a log', 'Make tools from functions', 'Separate reading, changing and sending', 'Test permissions without a model and usefulness with one'],
                   blocks, [('agent loop', 'asking the model, carrying out its wishes, returning the results, until it answers'),
                            ('taint', 'the mark that foreign text has been read, which restricts everything that follows')],
-                  part='proj', file='43p-1-08-agent.gm', section=SECTION)
+                  part='proj', file='43p-1-08-agent.gm', section=SECTION,
+                  needs=['ai-agents', 'ai-security', 'ai-evals'],
+                  summary=[
+                      'A language model can only write text. An agent is the program around it that reads certain texts as wishes, fulfils them, and asks again, with a limit of eight steps and a log.',
+                      'A tool is made from the function, so its description cannot contradict the code.',
+                      'Reading is free inside the notes folder. Changing something asks first. Sending something out asks, and after reading text from outside only to known addresses, even if you say yes.',
+                      'Tests replace the model by prepared answers, so the worst case can be played quickly and always the same way.',
+                      'Twelve tasks with a real model measure whether the assistant is useful. A line of ordinary Python stopped a trap that the rules in the prompt did not.',
+                  ])

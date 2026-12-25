@@ -400,7 +400,7 @@ blocks += [
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
-    P("Everything in this chapter was clicked or typed once, and nobody could repeat it from memory. Next: [Terraform and OpenTofu: Infrastructure as Code](#terraform) takes the files you just read apart: state, graph and plan. For what a container is made of, go back to [Containers and Kubernetes](#containers). Later, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, [Privilege Escalation](#hack-priv/iam) audits IAM and containers the way a tester would."),
+    P("Everything in this chapter was clicked or typed once, and nobody could repeat it from memory. Next: [Terraform and OpenTofu: Infrastructure as Code](#terraform) takes the files you just read apart: state, graph and plan. For what a container is made of, go back to [Containers and Kubernetes](#containers). Later, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, [Privilege Escalation: Machines, Containers and Cloud](#hack-priv/iam) audits IAM and containers the way a tester would."),
 ]
 
 terms = [

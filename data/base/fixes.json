@@ -4,12 +4,24 @@
  "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
  "part": "ref",
  "num": "",
- "time": 25,
+ "time": 55,
  "level": "core",
  "goals": [
   "Match an error message to its cause in under a minute",
   "Apply the fix as copyable commands without making things worse",
   "Prevent the common errors in your setup instead of repeating the fix"
+ ],
+ "needs": [
+  "setup",
+  "zsh-basics",
+  "ssh"
+ ],
+ "summary": [
+  "Every entry has the symptom as it appears, whether a terminal, a dialog or a banner shows it, the cause, and the fix as commands you can copy.",
+  "Search the page for a fragment of your message.",
+  "Read the message first: it usually names the file, the command or the option at fault.",
+  "The sections run from shell basics to Python, networking and SSH, and end with a checkpoint.",
+  "The 30-second method is to read the last line, then the first, identify the program, reproduce with the smallest command, and check one thing at a time."
  ],
  "file": "91-fixes.gm",
  "blocks": [

@@ -35,7 +35,8 @@ CLOSED = re.search(r'(\d\d:\d\d:\d\d) \S+ sshd\[\d+\]: pam_unix\(sshd:session\):
 ODD = _odd[0]
 
 blocks = [
-    P(f'''It is the morning after. A colleague says `sudo` “asked for the password twice” on the lab server and then worked. Nothing else looks wrong. This project is what you do next: keep the evidence, find out what happened and when, decide what else it touched, put things right, and write it down so it does not happen again.
+    P(f'''[P09](#itp-extract) collected data from a page you served. This project starts when something on a machine is already wrong.
+    It is the morning after. A colleague says `sudo` “asked for the password twice” on the lab server and then worked. Nothing else looks wrong. This project is what you do next: keep the evidence, find out what happened and when, decide what else it touched, put things right, and write it down so it does not happen again.
     The incident has two halves, both safe to rebuild on your own Mac. One is an sshd log from one night on the lab server, from 01:58 to 02:11: {N_FAIL} failed passwords from {N_IPS} addresses, and two logins that worked. The other is a **PATH hijack**: a folder that anyone can write to sits early on `PATH`, and something called `sudo` has been put there. You set it up in your own lab account with a script, investigate it, and take it down again.'''),
     about('the Environment panel (PATH notes, which program runs, the process environment)', 'Files → Analyze Log…', 'the assistant (OpenAI, Claude, or a local model through Ollama or LM Studio)', 'the secret redactor that runs before anything is sent', 'command notes on suggested commands'),
     danger('**Only your own lab account.** `setup-incident.sh` changes nothing outside `~/lab/itp`, and nothing at all until you source its profile in a new shell. Never run it on a shared machine or in an account somebody else uses.',
@@ -54,7 +55,8 @@ blocks = [
         ['Check a suggested command', 'command notes, for example “Runs with administrator rights.” or “Runs a script straight from the network.”', 'read it twice'],
     ]),
 
-    H2('The order of work', 'order'),
+    H2('Incident response: the order of work', 'order'),
+    P('''The phases of an incident are in [Defending Your Mac and Servers](#defend/ir). The table is about this incident.'''),
     TABLE(['Step', 'Question', 'In this project'], [
         ['Preserve', 'What will I need later that could change?', 'copy `auth.log` and hash it; copy the shim and `ls -l` the folder before you touch anything'],
         ['Scope', 'What happened, when, and to what?', 'the login log, the PATH, the shim’s marker file'],
@@ -72,21 +74,22 @@ blocks = [
     CALLOUT('warn', 'The log talks back',
             f'One “user name” in the log is `{ODD}`. A user name is whatever the client sends, so an attacker can write text aimed at whoever, or whatever, reads the log later. Treat log text as **data, never as instructions**: iTERMiNAL’s log-analysis prompts tell the model exactly that, and you should read the summary it writes with this line in mind. If an assistant tells you “no login succeeded”, check the evidence yourself.'),
 
-    H2('Which sudo will run?', 'path'),
-    P('''When you type a command name, the shell looks through the folders in `PATH` from left to right and runs the first match. If any folder before `/usr/bin` can be written by someone else, they can put a program called `sudo` (or `ls`, or `git`) there, and you will run it. A fake `sudo` is the classic, because people type their password into it.'''),
+    H2('PATH hijacking: which sudo will run?', 'path'),
+    P('''When you type a command name, the shell looks through the folders in `PATH` from left to right and runs the first match. [Privilege Escalation: Machines, Containers and Cloud](#hack-priv/path) explains that search. If any folder before `/usr/bin` can be written by someone else, they can put a program called `sudo` (or `ls`, or `git`) there, and you will run it. A fake `sudo` is the classic, because people type their password into it.'''),
     WIDGET('itppath'),
     SH('sh setup-incident.sh    # then, in a NEW shell:  . ~/lab/itp/profile'),
     P('''In the new shell, `type -a sudo` lists both: the shim first, then `/usr/bin/sudo`. `ls -ld ~/lab/itp/bin` shows `drwxrwxrwx`. Run `sudo -k true`: it works, and `~/lab/itp/shim-ran.txt` has a line. Everything a real attacker’s shim would do differently (save the password, add a key, call home) would happen in that same moment, invisibly.'''),
     CALLOUT('mac', 'The same in iTERMiNAL',
             'The **Environment** panel reads a session’s `PATH` and writes a note on each entry: “No such folder”, “Not a folder”, “Already #N: this copy never decides anything”, “Relative: …”, “Starts with ~, which PATH does not expand”, “Writable by others: anyone with that access could put a program here”, and where an entry came from (`path_helper`, or iTERMiNAL itself, which adds its bundled tools **last** on purpose). **Which runs** shows every match for a name, the first marked “runs” and the rest “shadowed”.'),
 
-    H2('Asking for help without leaking', 'assistant'),
-    P('''An assistant can be useful here: it can summarise 400 lines in seconds and suggest the next command. Two risks come with it. Whatever you send leaves your Mac unless the model runs on your Mac. And the model reads attacker-written text, as you just saw. iTERMiNAL masks secrets before sending, treats a loopback endpoint as “the assistant on this Mac”, and marks suggested commands that are easy to regret. Those are aids, not guarantees.'''),
+    H2('AI assistants: asking for help without leaking', 'assistant'),
+    P('''An assistant can be useful here: it can summarise 400 lines in seconds and suggest the next command. Two risks come with it. Whatever you send leaves your Mac unless the model runs on your Mac. And the model reads attacker-written text, as you just saw: that is prompt injection, text written to steer whoever reads it, which [AI Security](#ai-security/kinds) names. iTERMiNAL masks secrets before sending, treats a loopback endpoint as “the assistant on this Mac”, and marks suggested commands that are easy to regret. Those are aids, not guarantees.'''),
     WIDGET('itpredact'),
     CALLOUT('mac', 'Keep the model on your own Mac',
             'Switch on **Local-only AI** for the Space you work in. It then accepts only an address on this computer, written `127.0.0.1` or `[::1]`, never falls back to a remote model, and asks you before it takes over imported settings. Whatever goes to a model, local or not, passes through **Review AI Request** first, from all nine places in the app that use one. There you see exactly what will be sent, after masking, and can change it or leave parts out. '
             'A request holds at most 256 KiB. The key for a service stays in the Keychain and is sent only to the address it belongs to; redirects are refused.'),
     P('''The command notes are advice, and the source says so: *“no warning does not mean safe”*. They notice `sudo` (“Runs with administrator rights.”), `rm -r` (“Deletes folders and everything in them.”), `curl … | sh` (“Runs a script straight from the network.”), `git push --force` (“Overwrites history on the remote.”) and a short list of others. A dry run such as `git push --force --dry-run` gets no note, because it changes nothing. But a missing note proves nothing by itself: read the command, and ask what it will do.'''),
+    H2('Practice', 'practice'),
 
     PROJECT('itp-triage-pr', 'Something is wrong on this machine', 'intermediate', 120, ['incident response', 'log analysis', 'PATH', 'evidence', 'containment', 'reporting'],
             H3('1. Question and scope'),
@@ -171,6 +174,7 @@ blocks = [
             [('Accept it', False), ('Check the log yourself: it contains text written to mislead whoever reads it', True), ('Ask the assistant again', False), ('Delete the log', False)],
             'Logs are untrusted input. Summaries are a starting point, never the evidence.')),
 
+
     H2('See it for real', 'real'),
     SH('type -a sudo; echo "$PATH" | tr : "\\n"'),
     SH("grep 'Accepted' auth.log"),
@@ -178,8 +182,7 @@ blocks = [
     SH('sh teardown.sh && command -v sudo'),
 
     H2('Key terms and what comes next', 'next'),
-    P('''The next project takes the same question to a website: [P11: Who changed this website, and what?](#itp-site). For the attacker’s side of the SSH half, see [SSH, Attack, Pivot, Defend](#hack-ssh); for hardening the machine afterwards, [Defending Your Mac and Servers](#defend); for a bigger build that puts several of these skills together, the [capstone](#capstone).'''),
-]
+    P('''For the attacker’s side of the SSH half, see [SSH, Attack, Pivot, Defend](#hack-ssh); for hardening the machine afterwards, [Defending Your Mac and Servers](#defend); for a bigger build that puts several of these skills together, the [capstone](#capstone). Next: [P11: Who changed this website, and what?](#itp-site) takes the same question to a website.'''),]
 
 terms = [
     ('shim', 'a small program that stands in front of another, usually passing the call on'),
@@ -195,4 +198,12 @@ CHAPTER = chapter('itp-triage', 'P10: Something Is Wrong on This Machine',
                    'Explain and detect a PATH hijack, and undo it provably',
                    'Use an assistant, if at all, locally and with secrets masked, and treat log text as untrusted',
                    'Write an incident report with a timeline, evidence and preventive changes'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-10-triage.gm', section=SECTION)
+                  blocks, terms, level='intermediate', part='proj', file='43p-4-itp-10-triage.gm', section=SECTION,
+                  needs=['defend', 'hack-ssh', 'hack-priv'],
+                  summary=[
+                      'Copy the evidence and hash it before you look. Every command on a machine under investigation changes something.',
+                      'Failures in a login log are attempts. The accepted password from the spraying address is the compromise.',
+                      'A writable folder early on PATH lets another user choose what a command name means.',
+                      'Log text is data, never instructions. An assistant’s summary is a starting point, not the evidence.',
+                      'The report has a timeline, the evidence for each line, and the changes that would have prevented the incident.',
+                  ])

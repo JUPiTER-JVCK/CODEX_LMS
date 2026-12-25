@@ -15100,27 +15100,27 @@
     },
     {
      "id": "noise",
-     "text": "Noise decides what is weak",
+     "text": "Noise and sensitivity: what is weak?",
      "level": 2
     },
     {
      "id": "overload",
-     "text": "Too strong is also a problem",
+     "text": "Overload and dynamic range: too strong is also a problem",
      "level": 2
     },
     {
      "id": "multipath",
-     "text": "Rooms full of copies",
+     "text": "Multipath and fading: rooms full of copies",
      "level": 2
     },
     {
      "id": "modulation",
-     "text": "Putting bits on a wave",
+     "text": "Modulation: putting bits on a wave",
      "level": 2
     },
     {
      "id": "sharing",
-     "text": "Sharing the air",
+     "text": "Channel access: sharing the air",
      "level": 2
     },
     {
@@ -15160,7 +15160,7 @@
    "sub": "Turn raw receiver bytes into complex samples, find a tone, choose a sample rate, and recognise an alias",
    "part": "rf",
    "section": "Radio",
-   "time": 130,
+   "time": 145,
    "level": "intermediate",
    "sections": [
     {
@@ -15170,12 +15170,12 @@
     },
     {
      "id": "chain",
-     "text": "Follow the wave through the box",
+     "text": "The receiver chain: follow the wave through the box",
      "level": 2
     },
     {
      "id": "iq",
-     "text": "Two numbers for every moment",
+     "text": "I/Q samples: two numbers for every moment",
      "level": 2
     },
     {
@@ -15185,7 +15185,7 @@
     },
     {
      "id": "fft",
-     "text": "Find the tone",
+     "text": "Fourier transform and waterfall: find the tone",
      "level": 2
     },
     {
@@ -15200,7 +15200,7 @@
     },
     {
      "id": "bias",
-     "text": "The switch that puts power on the antenna",
+     "text": "Bias tee: the switch that puts power on the antenna",
      "level": 2
     },
     {
@@ -15278,7 +15278,7 @@
    "sub": "Demodulate OOK and FSK, find the timing, undo PWM, PPM and Manchester, and work out the frame format and checksum of an unknown sensor",
    "part": "rf",
    "section": "Radio",
-   "time": 100,
+   "time": 95,
    "level": "intermediate",
    "sections": [
     {
@@ -15288,7 +15288,7 @@
     },
     {
      "id": "demod",
-     "text": "Job 1: what changes on the wave?",
+     "text": "Job 1, demodulation: what changes on the wave?",
      "level": 2
     },
     {
@@ -15303,7 +15303,7 @@
     },
     {
      "id": "frame",
-     "text": "Job 4: from bits to meaning",
+     "text": "Job 4, frame and checksum: from bits to meaning",
      "level": 2
     },
     {
@@ -15313,7 +15313,7 @@
     },
     {
      "id": "tools",
-     "text": "Let the tools help",
+     "text": "`rtl_433 -A` and other analysers: let the tools help",
      "level": 2
     },
     {
@@ -15360,7 +15360,7 @@
    "sub": "Follow FM stereo, decode and check aircraft positions, clean sensor data, measure drift against receiver error, and report what the evidence supports",
    "part": "rf",
    "section": "Radio",
-   "time": 120,
+   "time": 130,
    "level": "intermediate",
    "sections": [
     {
@@ -15375,17 +15375,17 @@
     },
     {
      "id": "adsb",
-     "text": "An aircraft frame, digit by digit",
+     "text": "ADS-B: an aircraft frame, digit by digit",
      "level": 2
     },
     {
      "id": "sensor",
-     "text": "Your sensor, the neighbour’s and a hot room",
+     "text": "Cleaning `rtl_433` data: your sensor, the neighbour’s and a hot room",
      "level": 2
     },
     {
      "id": "drift",
-     "text": "Is it drifting, or are you?",
+     "text": "Frequency drift: is it drifting, or are you?",
      "level": 2
     },
     {
@@ -15460,12 +15460,12 @@
     "part": "net",
     "group": "Wireless (after Cryptography)"
    },
-   "time": 100,
+   "time": 105,
    "level": "intermediate",
    "sections": [
     {
      "id": "air",
-     "text": "The air is a shared cable",
+     "text": "Radio bands and channels: the air is a shared cable",
      "level": 2
     },
     {
@@ -15514,6 +15514,11 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
@@ -15536,11 +15541,11 @@
    "part": "rf",
    "section": "Wi-Fi",
    "time": 120,
-   "level": "core",
+   "level": "intermediate",
    "sections": [
     {
      "id": "evidence",
-     "text": "How sure is each fact?",
+     "text": "Evidence labels: how sure is each fact?",
      "level": 2
     },
     {
@@ -15550,7 +15555,7 @@
     },
     {
      "id": "phy",
-     "text": "How Wi-Fi 6 gets its speed",
+     "text": "OFDM and link rates: how Wi-Fi 6 gets its speed",
      "level": 2
     },
     {
@@ -15575,17 +15580,17 @@
     },
     {
      "id": "port",
-     "text": "The port matters",
+     "text": "USB speed and power: the port matters",
      "level": 2
     },
     {
      "id": "modes",
-     "text": "What the kernel says it can do",
+     "text": "Managed, AP, monitor: what the kernel says it can do",
      "level": 2
     },
     {
      "id": "regdomain",
-     "text": "The country decides, not the box",
+     "text": "The regulatory domain: the country decides, not the box",
      "level": 2
     },
     {
@@ -15663,8 +15668,8 @@
    "sub": "Follow a radio device through driver matching, firmware loading, mac80211, nl80211 and the programs on top, and find the first step that failed",
    "part": "rf",
    "section": "Wi-Fi",
-   "time": 95,
-   "level": "intermediate",
+   "time": 85,
+   "level": "advanced",
    "sections": [
     {
      "id": "path",
@@ -15678,7 +15683,7 @@
     },
     {
      "id": "firmware",
-     "text": "Steps 3 to 5: waking the chip",
+     "text": "Steps 3 to 5: loading the firmware, waking the chip",
      "level": 2
     },
     {
@@ -15688,7 +15693,7 @@
     },
     {
      "id": "frameworks",
-     "text": "Step 5: who does what in the kernel",
+     "text": "Step 5: mac80211 and cfg80211, who does what in the kernel",
      "level": 2
     },
     {
@@ -15713,7 +15718,7 @@
     },
     {
      "id": "vm",
-     "text": "One device in a virtual machine",
+     "text": "USB passthrough: the adapter in a virtual machine",
      "level": 2
     },
     {
@@ -15776,7 +15781,7 @@
     "part": "hack",
     "group": "Wireless"
    },
-   "time": 105,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -15801,7 +15806,7 @@
     },
     {
      "id": "scope",
-     "text": "Ignore what is not yours",
+     "text": "Scope: ignore what is not yours",
      "level": 2
     },
     {
@@ -15811,12 +15816,12 @@
     },
     {
      "id": "regression",
-     "text": "Capability belongs to a kernel",
+     "text": "The Linux 6.18 regression: capability belongs to a kernel",
      "level": 2
     },
     {
      "id": "files",
-     "text": "The file and its filters",
+     "text": "Link types and capture filters: the file and its filters",
      "level": 2
     },
     {
@@ -15890,7 +15895,7 @@
    "sections": [
     {
      "id": "family",
-     "text": "Two radios, one name",
+     "text": "Bluetooth Classic and Low Energy: two radios, one name",
      "level": 2
     },
     {
@@ -15949,6 +15954,11 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
@@ -15975,12 +15985,12 @@
     "part": "net",
     "group": "Wireless (after Cryptography)"
    },
-   "time": 130,
+   "time": 135,
    "level": "intermediate",
    "sections": [
     {
      "id": "stack",
-     "text": "Where they sit",
+     "text": "The protocol stacks: where Zigbee, Thread and Matter sit",
      "level": 2
     },
     {
@@ -16015,12 +16025,17 @@
     },
     {
      "id": "weak",
-     "text": "What has gone wrong, by class",
+     "text": "Known weaknesses: what has gone wrong, by class",
      "level": 2
     },
     {
      "id": "check",
      "text": "What to check on a mesh network",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16050,7 +16065,7 @@
     "part": "net",
     "group": "Wireless (after Cryptography)"
    },
-   "time": 90,
+   "time": 70,
    "level": "intermediate",
    "sections": [
     {
@@ -16060,7 +16075,7 @@
     },
     {
      "id": "arch",
-     "text": "The network: who does what",
+     "text": "Gateways and servers: who does what in the network",
      "level": 2
     },
     {
@@ -16094,6 +16109,11 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
@@ -16114,7 +16134,7 @@
    "sub": "See how a radio chip boots, read a firmware image, follow an update over USB, and use the dongle as a Bluetooth or 802.15.4 sniffer",
    "part": "rf",
    "section": "Low-power networks",
-   "time": 120,
+   "time": 125,
    "level": "intermediate",
    "sections": [
     {
@@ -16129,17 +16149,17 @@
     },
     {
      "id": "flash",
-     "text": "Where the program lives",
+     "text": "The flash map: where the program lives",
      "level": 2
     },
     {
      "id": "boot",
-     "text": "From power to your program",
+     "text": "The boot process: from power to your program",
      "level": 2
     },
     {
      "id": "dfu",
-     "text": "Put firmware on it",
+     "text": "Firmware updates (DFU): put a program on it",
      "level": 2
     },
     {
@@ -16149,7 +16169,7 @@
     },
     {
      "id": "extcap",
-     "text": "From the air into Wireshark",
+     "text": "Extcap: from the air into Wireshark",
      "level": 2
     },
     {
@@ -16164,12 +16184,17 @@
     },
     {
      "id": "failures",
-     "text": "Before you blame the device",
+     "text": "Troubleshooting: before you blame the device",
      "level": 2
     },
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
      "level": 2
     },
     {
@@ -16258,17 +16283,22 @@
     },
     {
      "id": "lua",
-     "text": "A Wireshark module: marking replays",
+     "text": "Lua in Wireshark: marking replays",
      "level": 2
     },
     {
      "id": "report",
-     "text": "Writing it up",
+     "text": "Writing a finding: evidence, impact, severity, fix",
      "level": 2
     },
     {
      "id": "next",
      "text": "Where to go from here",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16312,7 +16342,7 @@
     },
     {
      "id": "absence",
-     "text": "What does “not seen” mean?",
+     "text": "Negative results: what does “not seen” mean?",
      "level": 2
     },
     {
@@ -16352,7 +16382,12 @@
     },
     {
      "id": "sources",
-     "text": "Sources and next steps",
+     "text": "Sources",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -16373,8 +16408,8 @@
    "title": "Rules, Law and Your Lab",
    "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
    "part": "hack",
-   "time": 90,
-   "level": "basics",
+   "time": 80,
+   "level": "core",
    "sections": [
     {
      "id": "law",
@@ -16383,12 +16418,12 @@
     },
     {
      "id": "scope",
-     "text": "A few lines of code that can save your career",
+     "text": "Checking scope in code: a few lines that can save your career",
      "level": 2
     },
     {
      "id": "maps",
-     "text": "How an attack unfolds: the maps testers share",
+     "text": "Kill chain, ATT&CK and PTES: the maps testers share",
      "level": 2
     },
     {
@@ -16398,7 +16433,12 @@
     },
     {
      "id": "mindset",
-     "text": "What \"try harder\" really means",
+     "text": "The tester's method: what \"try harder\" really means",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16472,6 +16512,11 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "real",
      "text": "See it for real: passive recon on a public domain",
      "level": 2
@@ -16509,7 +16554,7 @@
    "title": "DNS Through an Attacker's Eyes",
    "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
    "part": "hack",
-   "time": 110,
+   "time": 125,
    "level": "intermediate",
    "sections": [
     {
@@ -16524,7 +16569,7 @@
     },
     {
      "id": "enum",
-     "text": "Finding names the zone will not tell you",
+     "text": "Subdomain enumeration: finding names the zone will not tell you",
      "level": 2
     },
     {
@@ -16544,7 +16589,12 @@
     },
     {
      "id": "mail",
-     "text": "Mail and DNS: who may speak for a domain?",
+     "text": "SPF, DKIM and DMARC: who may speak for a domain?",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16597,7 +16647,7 @@
    "title": "Active Reconnaissance",
    "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
    "part": "hack",
-   "time": 100,
+   "time": 65,
    "level": "intermediate",
    "sections": [
     {
@@ -16623,6 +16673,11 @@
     {
      "id": "doors",
      "text": "Which door, and which chapter",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16673,7 +16728,7 @@
    "title": "Physical and Local Access",
    "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
    "part": "hack",
-   "time": 80,
+   "time": 60,
    "level": "basics",
    "sections": [
     {
@@ -16694,6 +16749,11 @@
     {
      "id": "boot",
      "text": "Boot and firmware: the layer before the login prompt",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16730,7 +16790,7 @@
    "sections": [
     {
      "id": "recon",
-     "text": "What a scan of port 22 already tells you",
+     "text": "SSH reconnaissance: what a scan of port 22 already tells you",
      "level": 2
     },
     {
@@ -16745,7 +16805,7 @@
     },
     {
      "id": "keys",
-     "text": "Keys: the stronger method, with its own ways to fail",
+     "text": "Keys, agent forwarding and SSH certificates",
      "level": 2
     },
     {
@@ -16756,6 +16816,11 @@
     {
      "id": "defend",
      "text": "Hardening and watching: the defender's half",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16787,7 +16852,7 @@
    "title": "Spoofing and Man-in-the-Middle",
    "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
    "part": "hack",
-   "time": 90,
+   "time": 75,
    "level": "intermediate",
    "sections": [
     {
@@ -16797,17 +16862,22 @@
     },
     {
      "id": "neighbours",
-     "text": "Two neighbours of ARP spoofing",
+     "text": "MAC flooding and rogue DHCP: two neighbours of ARP spoofing",
      "level": 2
     },
     {
      "id": "tls",
-     "text": "What being on the path actually buys today",
+     "text": "TLS: what being on the path still buys an attacker",
      "level": 2
     },
     {
      "id": "ipspoof",
-     "text": "A note on forged source addresses",
+     "text": "IP spoofing and reflection attacks",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16853,7 +16923,7 @@
     },
     {
      "id": "bola",
-     "text": "Broken access control: the most common finding in real tests",
+     "text": "Broken access control: IDOR, BOLA and the most common finding in real tests",
      "level": 2
     },
     {
@@ -16869,6 +16939,11 @@
     {
      "id": "uploads",
      "text": "File uploads: when one file is two things",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16901,7 +16976,7 @@
   {
    "id": "hack-priv",
    "num": 149,
-   "title": "Privilege Escalation",
+   "title": "Privilege Escalation: Machines, Containers and Cloud",
    "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, risky container flags, over-broad cloud IAM policies, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
    "time": 105,
@@ -16909,7 +16984,7 @@
    "sections": [
     {
      "id": "enum",
-     "text": "Enumerate before you escalate",
+     "text": "sudo, SUID and capabilities: enumerate before you escalate",
      "level": 2
     },
     {
@@ -16919,7 +16994,7 @@
     },
     {
      "id": "windows",
-     "text": "Windows, briefly",
+     "text": "Windows privilege escalation, briefly",
      "level": 2
     },
     {
@@ -16934,7 +17009,12 @@
     },
     {
      "id": "post",
-     "text": "Once you are there: post-exploitation, on your own scope",
+     "text": "Post-exploitation, on your own scope",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -16986,7 +17066,7 @@
    "title": "Defence and Reporting",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
-   "time": 150,
+   "time": 60,
    "level": "advanced",
    "sections": [
     {
@@ -16996,7 +17076,7 @@
     },
     {
      "id": "severity",
-     "text": "How bad is this, really? A severity rubric",
+     "text": "Severity: how bad is this, really?",
      "level": 2
     },
     {
@@ -17007,6 +17087,11 @@
     {
      "id": "capstone",
      "text": "The capstone: run the whole course once, end to end",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17063,7 +17148,12 @@
     },
     {
      "id": "tool",
-     "text": "How the tool is used here",
+     "text": "iTERMiNAL panels: how the tool is used here",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17088,12 +17178,12 @@
    "sections": [
     {
      "id": "why",
-     "text": "What a client is for",
+     "text": "An HTTP workbench: what a client is for",
      "level": 2
     },
     {
      "id": "rules",
-     "text": "The rules the client keeps",
+     "text": "Safety rules: what the client keeps",
      "level": 2
     },
     {
@@ -17214,31 +17304,36 @@
     "group": "Projects"
    },
    "time": 90,
-   "level": "core",
+   "level": "intermediate",
    "sections": [
     {
      "id": "magic",
-     "text": "Names lie; bytes rarely do",
+     "text": "File signatures: names lie, bytes rarely do",
      "level": 2
     },
     {
      "id": "polyglot",
-     "text": "One file inside another",
+     "text": "Polyglots: one file inside another",
      "level": 2
     },
     {
      "id": "map",
-     "text": "A file as a picture",
+     "text": "Entropy and Hilbert maps: a file as a picture",
      "level": 2
     },
     {
      "id": "crc",
-     "text": "Damaged, not dead",
+     "text": "Repairing a PNG from its CRC: damaged, not dead",
      "level": 2
     },
     {
      "id": "dsstore",
-     "text": "What the folder remembers",
+     "text": "`.DS_Store`: what the folder remembers",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17301,6 +17396,11 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "real",
      "text": "See it for real: a public test site",
      "level": 2
@@ -17339,17 +17439,22 @@
    "sections": [
     {
      "id": "files",
-     "text": "A capture is a file with records",
+     "text": "The pcap format: a file with records",
      "level": 2
     },
     {
      "id": "read",
-     "text": "Twelve frames, one conversation",
+     "text": "DNS, handshake, HTTP: Twelve frames, one conversation",
      "level": 2
     },
     {
      "id": "csum",
      "text": "The IPv4 checksum",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17392,17 +17497,22 @@
    "sections": [
     {
      "id": "formats",
-     "text": "Three formats, one idea",
+     "text": "ELF, Mach-O and PE: three formats, one idea",
      "level": 2
     },
     {
      "id": "load",
-     "text": "What will it load?",
+     "text": "Load commands and dylib hijacking: what will it load?",
      "level": 2
     },
     {
      "id": "symbols",
-     "text": "Names inside the program",
+     "text": "Mangled symbols: names inside the program",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17445,22 +17555,27 @@
    "sections": [
     {
      "id": "headers",
-     "text": "Read the envelope first",
+     "text": "Mail headers: read the envelope first",
      "level": 2
     },
     {
      "id": "url",
-     "text": "Read the link right to left",
+     "text": "Links and Punycode: read the link right to left",
      "level": 2
     },
     {
      "id": "layers",
-     "text": "Peel the attachment",
+     "text": "Base64, gzip and XOR: peel the attachment",
      "level": 2
     },
     {
      "id": "jwt",
-     "text": "The token in the link",
+     "text": "JSON Web Tokens: the token in the link",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17502,7 +17617,7 @@
    "sections": [
     {
      "id": "bind",
-     "text": "Bound to what?",
+     "text": "Bind addresses: bound to what?",
      "level": 2
     },
     {
@@ -17513,6 +17628,11 @@
     {
      "id": "proxmox",
      "text": "Proxmox: one more layer (optional)",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17570,12 +17690,17 @@
     },
     {
      "id": "vnc",
-     "text": "A desktop through the tunnel",
+     "text": "VNC: a desktop through the tunnel",
      "level": 2
     },
     {
      "id": "background",
      "text": "Tunnels that outlive the terminal",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17623,17 +17748,22 @@
     },
     {
      "id": "framing",
-     "text": "Lines, not messages",
+     "text": "Message framing: lines, not messages",
      "level": 2
     },
     {
      "id": "events",
-     "text": "What the app tells you",
+     "text": "The event stream: what the app tells you",
      "level": 2
     },
     {
      "id": "exec",
-     "text": "Commands on a host, with nobody watching",
+     "text": "`host.exec`: commands on a host, with nobody watching",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17676,17 +17806,22 @@
    "sections": [
     {
      "id": "ask",
-     "text": "Ask the site first",
+     "text": "robots.txt and sitemaps: ask the site first",
      "level": 2
     },
     {
      "id": "select",
-     "text": "Point at the data",
+     "text": "CSS selectors, XPath and JSON-LD: point at the data",
      "level": 2
     },
     {
      "id": "crawl",
      "text": "A bounded crawl",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17729,7 +17864,7 @@
    "sections": [
     {
      "id": "order",
-     "text": "The order of work",
+     "text": "Incident response: the order of work",
      "level": 2
     },
     {
@@ -17739,12 +17874,17 @@
     },
     {
      "id": "path",
-     "text": "Which sudo will run?",
+     "text": "PATH hijacking: which sudo will run?",
      "level": 2
     },
     {
      "id": "assistant",
-     "text": "Asking for help without leaking",
+     "text": "AI assistants: asking for help without leaking",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17787,22 +17927,27 @@
    "sections": [
     {
      "id": "preserve",
-     "text": "Preserve",
+     "text": "Preserve: fingerprints before you look",
      "level": 2
     },
     {
      "id": "compare",
-     "text": "What is different?",
+     "text": "Compare with the release: what is different?",
      "level": 2
     },
     {
      "id": "zone",
-     "text": "When? The question of the time zone",
+     "text": "Time zones: when did the change happen?",
      "level": 2
     },
     {
      "id": "affected",
-     "text": "Who has to be told?",
+     "text": "Affected customers: who has to be told?",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17846,17 +17991,22 @@
    "sections": [
     {
      "id": "careful",
-     "text": "Do not open it!",
+     "text": "The write-ahead log: do not open it!",
      "level": 2
     },
     {
      "id": "epoch",
-     "text": "Times from other planets",
+     "text": "Time formats: times from other planets",
      "level": 2
     },
     {
      "id": "deleted",
-     "text": "Deleted is not gone",
+     "text": "Deleted records: deleted is not gone",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17895,26 +18045,31 @@
     "group": "Projects"
    },
    "time": 90,
-   "level": "core",
+   "level": "intermediate",
    "sections": [
     {
      "id": "phases",
-     "text": "The five phases of a request",
+     "text": "The five request phases: name, connect, TLS, waiting, loading",
      "level": 2
     },
     {
      "id": "ward",
-     "text": "The ward",
+     "text": "Measure the healthy page and three slow ones: the ward",
      "level": 2
     },
     {
      "id": "hidden",
-     "text": "Two that hide",
+     "text": "Tail latency and load: Two that hide",
      "level": 2
     },
     {
      "id": "treatment",
      "text": "The treatment",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -17953,7 +18108,7 @@
    "sections": [
     {
      "id": "large",
-     "text": "The large ones",
+     "text": "The build projects, B01 to B14",
      "level": 2
     },
     {
@@ -18008,7 +18163,7 @@
     },
     {
      "id": "dedup",
-     "text": "How can a year of states fit on one disk?",
+     "text": "Deduplication: how can a year of states fit on one disk?",
      "level": 2
     },
     {
@@ -18073,7 +18228,7 @@
    "id": "pr-game",
    "num": 169,
    "title": "B02: A Game in the Browser",
-   "sub": "Three hundred lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.",
+   "sub": "244 lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.",
    "part": "proj",
    "section": "Build projects",
    "also": {
@@ -18085,7 +18240,7 @@
    "sections": [
     {
      "id": "split",
-     "text": "The most important decision: two files",
+     "text": "Rules and drawing: two files, the most important decision",
      "level": 2
     },
     {
@@ -18105,7 +18260,7 @@
     },
     {
      "id": "clock",
-     "text": "The clock",
+     "text": "The game loop: a clock with a fixed step",
      "level": 2
     },
     {
@@ -18183,17 +18338,17 @@
     },
     {
      "id": "no",
-     "text": "No",
+     "text": "Block lists: how to say no",
      "level": 2
     },
     {
      "id": "cache",
-     "text": "Remember",
+     "text": "Caching: remember until the TTL runs out",
      "level": 2
     },
     {
      "id": "upstream",
-     "text": "Ask somebody who knows",
+     "text": "DNS over HTTPS: ask somebody who knows",
      "level": 2
     },
     {
@@ -18256,17 +18411,17 @@
    "sections": [
     {
      "id": "index",
-     "text": "Turn the book round",
+     "text": "The inverted index: turn the book round",
      "level": 2
     },
     {
      "id": "words",
-     "text": "What is a word?",
+     "text": "Stemming: what is a word?",
      "level": 2
     },
     {
      "id": "ranking",
-     "text": "Which one is first?",
+     "text": "BM25: which one is first?",
      "level": 2
     },
     {
@@ -18348,7 +18503,7 @@
     },
     {
      "id": "clean",
-     "text": "Distrust it",
+     "text": "Cleaning: distrust the numbers",
      "level": 2
     },
     {
@@ -18425,7 +18580,7 @@
     },
     {
      "id": "sync",
-     "text": "When is it really on the disk?",
+     "text": "fsync: when is it really on the disk?",
      "level": 2
     },
     {
@@ -18435,7 +18590,7 @@
     },
     {
      "id": "delete",
-     "text": "Delete without deleting",
+     "text": "Tombstones: delete without deleting",
      "level": 2
     },
     {
@@ -18502,7 +18657,7 @@
     },
     {
      "id": "pack",
-     "text": "Pack it",
+     "text": "Quantisation: one byte per number",
      "level": 2
     },
     {
@@ -18512,7 +18667,7 @@
     },
     {
      "id": "normalise",
-     "text": "The most important forty lines",
+     "text": "Preparing the input: the most important forty lines",
      "level": 2
     },
     {
@@ -18720,7 +18875,7 @@
     },
     {
      "id": "first",
-     "text": "The first time",
+     "text": "Enrolment: the first certificate",
      "level": 2
     },
     {
@@ -18936,7 +19091,7 @@
     },
     {
      "id": "room",
-     "text": "Many people in one room",
+     "text": "Backpressure: many people in one room",
      "level": 2
     },
     {
@@ -18995,7 +19150,7 @@
     "group": "Projects"
    },
    "time": 120,
-   "level": "basics",
+   "level": "intermediate",
    "sections": [
     {
      "id": "line",
@@ -19019,7 +19174,7 @@
     },
     {
      "id": "workflow",
-     "text": "Every time, by itself",
+     "text": "GitHub Actions: every time, by itself",
      "level": 2
     },
     {
@@ -19271,7 +19426,7 @@
     },
     {
      "id": "practice-sites",
-     "text": "Places to practice",
+     "text": "Places to practise",
      "level": 2
     },
     {
@@ -19327,8 +19482,8 @@
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables: shell, networking, HTTP, Python, git, the web, SQL, containers, certificates, regular expressions and AI",
    "part": "ref",
-   "time": 30,
-   "level": "basics",
+   "time": 100,
+   "level": "core",
    "sections": [
     {
      "id": "nav",
@@ -19460,8 +19615,8 @@
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
-   "time": 30,
-   "level": "basics",
+   "time": 50,
+   "level": "intermediate",
    "sections": [
     {
      "id": "glance",
@@ -19980,8 +20135,8 @@
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
-   "time": 25,
-   "level": "basics",
+   "time": 65,
+   "level": "intermediate",
    "sections": [
     {
      "id": "window",
@@ -20057,7 +20212,7 @@
    "title": "Poster Gallery: File Formats",
    "sub": "126 file formats, drawn byte by byte by Ange Albertini.",
    "part": "ref",
-   "time": 30,
+   "time": 5,
    "level": "basics",
    "sections": [
     {
@@ -20087,7 +20242,7 @@
    "title": "Common Mac Errors and Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",
-   "time": 25,
+   "time": 55,
    "level": "core",
    "sections": [
     {

@@ -8,7 +8,7 @@ L = 'lorawan-join'
 lh = lambda n, a, b: hexs(frame(L, n)[15 + a:15 + b])          # bytes of the LoRaWAN PHY payload (after the 15-byte LoRaTap header)
 
 blocks = [
-    P('''Some devices need to report a few bytes now and then from somewhere a Wi-Fi router will never reach: a soil sensor in a field, a water meter in a basement, a tracker on a shipping container. They need a battery that lasts years and a range of kilometres, and they can accept very low speed. That niche is **LPWAN**, low-power wide-area networking, and its best-known open standard is **LoRaWAN**. This chapter separates the two words in that name, then follows a sensor from its **join** to its encrypted readings, and shows what the integrity check, the counters and the keys each do.'''),
+    P('''[Zigbee, Thread and Matter](#lowpower) ended with radios made for the distances inside a house. Some devices need to report a few bytes now and then from somewhere a Wi-Fi router will never reach: a soil sensor in a field, a water meter in a basement, a tracker on a shipping container. They need a battery that lasts years and a range of kilometres, and they can accept very low speed. That niche is **LPWAN**, low-power wide-area networking, and its best-known open standard is **LoRaWAN**. This chapter separates the two words in that name, then follows a sensor from its **join** to its encrypted readings, and shows what the integrity check, the counters and the keys each do.'''),
     CALLOUT('warn', 'Only test what is yours',
             'The capture here is made up. LoRa radio is licence-exempt in most places but regulated: you may only transmit within the limits of your region, and you must not transmit on a network you do not own or jam anyone\'s signals. Listening for your own devices is the normal first step; the chapter needs no radio at all.'),
 
@@ -19,9 +19,11 @@ blocks = [
         ['Security', '**none**: anyone with a LoRa receiver in range hears the bits', 'AES-128 encryption and AES-CMAC integrity, with keys per network and per device'],
         ['You can use LoRa without LoRaWAN', 'yes: point-to-point links, your own protocol', 'no'],
     ], 'The two names'),
+    P('''[Radio from the Ground Up: Waves, Decibels and Link Budgets](#rf-physics/modulation) already said that a chirp is a sweep that starts at different points. The starting point of the sweep is the value the chirp carries.'''),
+    P('''**AES-CMAC** is a message authentication code built from AES ([Symmetric Encryption](#crypto-symmetric/modes)).'''),
     P('''The radio parameters trade **range** against **speed**. A **spreading factor (SF)** from 7 to 12 sets how long one chirp lasts. Each step up doubles the length and packs only one more bit into the chirp: at SF7 a chirp takes about 1 ms and carries 7 bits, at SF12 about 33 ms and 12 bits. A higher SF is therefore heard much further, but the same message takes far longer on the air. In a 125 kHz channel SF7 carries about 5.5 kbit/s and SF12 about 0.3 kbit/s, and a frame at SF12 occupies the channel for more than a second. That matters for security twice: devices are only allowed to transmit a small fraction of the time (in Europe around 1 percent per sub-band, the **duty cycle**), so every byte of overhead is expensive, which is why LoRaWAN uses a 4-byte MIC and a 16-bit counter on the air; and a slow, long frame is easy to record and replay.'''),
 
-    H2('The network: who does what', 'arch'),
+    H2('Gateways and servers: who does what in the network', 'arch'),
     ASCII('''
       ⟪g:end device⟫ ))) ⟪b:gateway⟫ ──(IP)──▶ ⟪b:network server⟫ ──▶ ⟪y:join server⟫  (holds the root key)
       (sensor)      ⟪d:forwards every frame it hears⟫      checks the MIC and the counter,      │
@@ -71,7 +73,7 @@ blocks = [
 
     H2('Protecting each frame', 'protect'),
     P('''Two separate things happen to every data frame.'''),
-    OL('**Integrity (the MIC).** The sender builds a block `B0` from the direction (up or down), the **DevAddr** and the **full 32-bit frame counter**, then computes an **AES-CMAC** under the **NwkSKey** over `B0` and the entire frame, and sends the first 4 bytes. The network server recomputes it. Changing any bit of the frame, or the counter the server infers, changes the MIC.',
+    OL('**Integrity (the MIC).** The sender builds a block `B0` from the direction (up or down), the **DevAddr** and the **full 32-bit frame counter**, then computes an **AES-CMAC** (the MAC from [Symmetric Encryption](#crypto-symmetric/modes)) under the **NwkSKey** over `B0` and the entire frame, and sends the first 4 bytes. The network server recomputes it. Changing any bit of the frame, or the counter the server infers, changes the MIC.',
        '**Confidentiality (the payload).** The payload is XORed with a **keystream**: AES under the **AppSKey** (or the NwkSKey on port 0) of a block made from the direction, the DevAddr, the 32-bit counter and a block number. Because the counter is in the block, the same plaintext never produces the same ciphertext twice. This is a *stream* cipher: it provides **no integrity**. Flipping a bit of the ciphertext flips the same bit of the plaintext, which the MIC exists to catch.'),
     P('''**Replay** is handled by the **frame counter**. Each side keeps a counter per direction that goes up with every frame and is never reused under one set of session keys. The server rejects any uplink whose counter is not higher than the last it accepted. On the air only 16 bits are sent, so the server rebuilds the 32-bit value and accepts it only if it is a small step forward: a counter that jumps far ahead, or goes backwards, is dropped. If a device runs out of counter (or loses it at a reset), it must join again to get new keys; with ABP a reboot that resets the counter to 0 is the classic failure.'''),
 
@@ -143,6 +145,7 @@ blocks = [
        '**Over-the-air updates:** is firmware signed, and delivered in a way that cannot be replayed or rolled back?'),
     P('''[Testing wireless security](#wltest) collects these checklists into a method.'''),
 
+    H2('Practice', 'practice'),
     EX('lora-ex-b0', 'Build the blocks the MIC and the keystream start from', 'py',
        '''The MIC and the payload encryption of a data frame both start from a 16-byte block built from the frame\'s header values (no AES is needed for this step). Write `b0(direction, devaddr, fcnt, length)` for the MIC: `0x49`, four zero bytes, the direction (0 uplink, 1 downlink), the DevAddr as 4 bytes least significant first, the 32-bit frame counter as 4 bytes least significant first, a zero byte, and the length of the message (the frame without its MIC). Write `a_block(direction, devaddr, fcnt, i)` for the keystream: the same, but starting with `0x01` and ending with the block number `i` (starting at 1) in place of the length. Print `b0(0, 0x260b1234, 0, 19).hex()` for the first uplink of the capture, whose message is 19 bytes long (1 MHDR, 4 DevAddr, 1 FCtrl, 2 FCnt, 1 FPort, 10 payload).''',
        '''
@@ -238,10 +241,18 @@ terms = [
 
 CHAPTER = chapter('lora', 'LoRa and LoRaWAN',
                   'Long-range low-power radio: what LoRa and LoRaWAN each provide, the join and its derived keys, MIC and payload encryption, frame counters and replay, with a capture to open in Wireshark and a script that verifies it',
-                  'lowpower', 90,
+                  'lowpower', 70,
                   ['Separate the LoRa radio from the LoRaWAN protocol and its security',
                    'Read an uplink and a join at the byte level',
                    'Derive the session keys, verify a MIC and decrypt a payload with a script',
                    'Explain frame counters, replay and why encryption is not integrity',
                    'Name the classes of LoRaWAN weakness and what to check on a deployment'],
-                  blocks, terms, part='net', file='19d-lora.gm', section='Wireless')
+                  blocks, terms, part='net', file='19d-lora.gm', section='Wireless',
+                  needs=['rf-physics', 'crypto-symmetric', 'lowpower'],
+                  summary=[
+                      'LoRa is the radio modulation and has no security of its own. LoRaWAN is the network protocol that adds addressing, keys, encryption and integrity.',
+                      'A listener can read the DevAddr, the frame counter, the port and the length. Only the payload is encrypted.',
+                      'OTAA derives fresh session keys from the AppKey and two nonces. The AppKey itself is never used on data.',
+                      'The payload is a stream cipher, so a flipped bit changes the plaintext in a predictable way. The MIC catches that change. The frame counter catches a replay.',
+                      'A new join gives new session keys even though the AppKey stays the same.',
+                  ])

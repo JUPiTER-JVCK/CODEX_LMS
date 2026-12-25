@@ -12,8 +12,9 @@
 - **Done:** the three follow-ups from the wave 2 answers. Gotti merged PR 73 into `restructure/v2` at `8181d72`.
 - **Done:** the clean-up before wave 4. Gotti merged PR 74 into `restructure/v2` at `ec8d8f4` on 24 December 2026.
 - **Done:** Task 4.4, wave 4 (U13a, U13b, U14a, U14b, U15, U16: 25 chapters). Gotti merged PR 75 into `restructure/v2` at `e6280e1` on 25 December 2026. `node` is titled Node.js Fundamentals. `containers` says how to install Docker and builds `hello:1`. A Linux runner built `hello:1`. Mac Docker setup is still untested. `xml` stays one chapter of 190 minutes. `dom` stays one chapter, and its stated time is 205 minutes, matching the formula.
-- **Now:** Task 4.4, wave 5 (U17, U18, U19, U20: 37 chapters), for one draft pull request into `restructure/v2`. Gotti decided on 25 December 2026 that `sec-privacy` keeps the title Private Messages and Hidden Paths. Welcome says about 255 hours of reading and practice, and another 70 for the projects.
-- **Next:** wave 6, after Gotti merges the wave 5 pull request. Do not start it before that.
+- **Done:** Task 4.4, wave 5 (U17, U18, U19, U20: 37 chapters). Gotti merged PR 76 into `restructure/v2` at `a943c12` on 25 December 2026. Gotti decided that `sec-privacy` keeps the title Private Messages and Hidden Paths. Welcome says about 255 hours of reading and practice, and another 70 for the projects.
+- **Now:** Task 4.4, waves 6 and 7 together (U21 to U26: 63 chapters), for one draft pull request into `restructure/v2`. On 25 December 2026 Gotti approved locked box `77112984b1ee` in `hack-physical`. The box now has the words in `locked-changes.md`. E424 is corrected: `open` fetches robots.txt and the sitemaps that file names, and fetches the typed page only when Add links from pages I fetch to the map is on.
+- **Next:** Phase 5, after Gotti merges the waves 6 and 7 pull request. Do not start it before that.
 
 ## Wave 2 answers, 24 December 2026
 
