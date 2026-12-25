@@ -65,58 +65,12 @@ blocks = [
         ['**ECDSA** or **RSA** signatures with SHA-256 or better', 'MD5 and SHA-1 signatures; `TLS_*_SHA` CBC suites'],
         ['protocol **TLS 1.3** and **TLS 1.2**', 'SSL 3.0, TLS 1.0 and 1.1'],
     ], 'A short rule for reading a server\'s offer'),
-    EX('tls-ex-parse-suite', 'Decode a cipher suite', 'py',
-       '''Write `parse_suite(name)` that takes a name such as `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256` (TLS 1.2 style) or `TLS_AES_256_GCM_SHA384` (TLS 1.3 style) and returns a dict with `kex`, `auth`, `cipher`, `mode`, `hash`, `forward_secrecy` and `aead`. For TLS 1.3 names, `kex` and `auth` are `None` and `forward_secrecy` is `True`. Forward secrecy is true for `DHE` and `ECDHE`; `aead` is true for modes `GCM`, `CCM`, `CCM_8` and `POLY1305`. Print the result for `TLS_RSA_WITH_AES_256_CBC_SHA`.''',
-       '''
-       def parse_suite(name):
-           rest = name[4:] if name.startswith("TLS_") else name
-           if "_WITH_" in rest:
-               left, right = rest.split("_WITH_")
-               toks = left.split("_")
-               kex = toks[0]
-               auth = toks[1] if len(toks) > 1 else toks[0]
-               tls13 = False
-           else:
-               right, kex, auth, tls13 = rest, None, None, True
-           parts = right.split("_")
-           digest, mid = parts[-1], parts[:-1]
-           mode = None
-           for m in ("CCM_8", "GCM", "CBC", "CCM", "POLY1305"):
-               width = len(m.split("_"))
-               if "_".join(mid[-width:]) == m:
-                   mode, mid = m, mid[:-width]
-                   break
-           return {"kex": kex, "auth": auth, "cipher": "_".join(mid), "mode": mode, "hash": digest,
-                   "forward_secrecy": tls13 or kex in ("DHE", "ECDHE"),
-                   "aead": mode in ("GCM", "CCM", "CCM_8", "POLY1305")}
-
-       print(parse_suite("TLS_RSA_WITH_AES_256_CBC_SHA"))
-       ''',
-       hints=['Split on `_WITH_` first. Everything before it is the key exchange and authentication; everything after is cipher, mode and hash. A name with no `_WITH_` is a TLS 1.3 suite.', 'The hash is the last `_`-separated token; the mode is a known word just before it (`GCM`, `CBC`, `CCM`, `CCM_8`, `POLY1305`).'],
-       why='''Parsing the name is exactly what scanners (`nmap --script ssl-enum-ciphers`, SSL Labs) do before they grade a server. The two properties the question really asks are the ones in the dict: `forward_secrecy` (is a recorded session safe if the key leaks later?) and `aead` (does the cipher detect tampering?). A suite with `kex = RSA` fails the first, and one with `mode = CBC` fails the second.''',
-       starter='''
-       def parse_suite(name):
-           return {}
-       ''',
-       check='''
-       r = parse_suite("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256")
-       assert r == {"kex": "ECDHE", "auth": "RSA", "cipher": "AES_128", "mode": "GCM", "hash": "SHA256", "forward_secrecy": True, "aead": True}, "TLS 1.2 GCM suite wrong: " + repr(r)
-       r = parse_suite("TLS_RSA_WITH_AES_256_CBC_SHA")
-       assert (r["kex"], r["auth"], r["mode"], r["hash"], r["forward_secrecy"], r["aead"]) == ("RSA", "RSA", "CBC", "SHA", False, False), "Static RSA with CBC: no forward secrecy, not AEAD. Got " + repr(r)
-       r = parse_suite("TLS_AES_256_GCM_SHA384")
-       assert (r["kex"], r["auth"], r["cipher"], r["mode"], r["hash"], r["forward_secrecy"], r["aead"]) == (None, None, "AES_256", "GCM", "SHA384", True, True), "TLS 1.3 suite wrong: " + repr(r)
-       r = parse_suite("TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256")
-       assert (r["auth"], r["cipher"], r["mode"], r["aead"]) == ("ECDSA", "CHACHA20", "POLY1305", True), "ChaCha20-Poly1305 wrong: " + repr(r)
-       r = parse_suite("TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA")
-       assert (r["cipher"], r["forward_secrecy"], r["aead"]) == ("3DES_EDE", True, False), "3DES suite wrong: " + repr(r)
-       assert "'kex': 'RSA'" in out, "Print the parsed dict"
-       '''),
 
     H2('Forward secrecy, resumption and 0-RTT', 'fs'),
     P('''**Forward secrecy** means that stealing a server's long-term key next year does not decrypt traffic someone recorded today. In TLS 1.3 it is automatic, because the session keys come from an *ephemeral* key exchange, and the long-term key is used only to **sign**, never to decrypt. In TLS 1.2 with static RSA key transport, by contrast, the client encrypted the session secret to the server's certificate key, so one stolen key (Heartbleed made that a live fear in 2014) unlocked every recorded session. That is why `TLS_RSA_WITH_*` suites are on the "avoid" list. A stolen long-term key does not open recorded TLS 1.3 sessions; a future quantum computer still can, unless the key exchange is a hybrid group.'''),
     P('''**Session resumption** avoids repeating the full handshake: after the first connection the server gives the client a **session ticket**, an encrypted blob holding the resumption secret, which the client can present next time. It saves latency and CPU. In TLS 1.3 a resumed session normally runs a new key exchange, so a stolen **ticket key** does not open that session; only 0-RTT data is protected by the ticket alone. **0-RTT** (early data) lets a returning client send its first request in the very first flight, saving a round trip, but that data can be **replayed** by an attacker, so a server must accept it only for requests that are safe to repeat (a `GET`, never a payment).'''),
 
-    H2('Identity, names and policy', 'identity'),
+    H2('SNI, ECH, HSTS and mutual TLS: identity, names and policy', 'identity'),
     UL('**Certificate validation** is [the PKI chapter](#crypto-pki) in action: the client builds the chain, checks signatures, dates, name and revocation, then confirms the server holds the key through `CertificateVerify`. A client that skips any step (`curl -k`, `verify=False`, a disabled hostname check in an app) has thrown away authentication, and with it the whole point of TLS.',
        '**SNI** (Server Name Indication) is the host name the client asks for, sent in the ClientHello so one IP address can serve many sites. It is sent in clear, so a network observer sees *which site* you visit even though the contents are encrypted. **ECH** (Encrypted Client Hello, RFC 9849 since 2026) encrypts it; the large browsers and some CDNs support it.',
        '**ALPN** negotiates the application protocol inside TLS (`h2`, `http/1.1`, `h3`), so HTTP/2 needs no extra round trip.',
@@ -213,6 +167,57 @@ blocks = [
         ['**S/MIME, PGP**', 'message', 'certificates, or the web of trust', 'encrypted and signed email: protects the message after delivery, which TLS does not'],
     ], 'The protocols that protect data in transit'),
 
+    ]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('tls-ex-parse-suite', 'Decode a cipher suite', 'py',
+       '''Write `parse_suite(name)` that takes a name such as `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256` (TLS 1.2 style) or `TLS_AES_256_GCM_SHA384` (TLS 1.3 style) and returns a dict with `kex`, `auth`, `cipher`, `mode`, `hash`, `forward_secrecy` and `aead`. For TLS 1.3 names, `kex` and `auth` are `None` and `forward_secrecy` is `True`. Forward secrecy is true for `DHE` and `ECDHE`; `aead` is true for modes `GCM`, `CCM`, `CCM_8` and `POLY1305`. Print the result for `TLS_RSA_WITH_AES_256_CBC_SHA`.''',
+       '''
+       def parse_suite(name):
+           rest = name[4:] if name.startswith("TLS_") else name
+           if "_WITH_" in rest:
+               left, right = rest.split("_WITH_")
+               toks = left.split("_")
+               kex = toks[0]
+               auth = toks[1] if len(toks) > 1 else toks[0]
+               tls13 = False
+           else:
+               right, kex, auth, tls13 = rest, None, None, True
+           parts = right.split("_")
+           digest, mid = parts[-1], parts[:-1]
+           mode = None
+           for m in ("CCM_8", "GCM", "CBC", "CCM", "POLY1305"):
+               width = len(m.split("_"))
+               if "_".join(mid[-width:]) == m:
+                   mode, mid = m, mid[:-width]
+                   break
+           return {"kex": kex, "auth": auth, "cipher": "_".join(mid), "mode": mode, "hash": digest,
+                   "forward_secrecy": tls13 or kex in ("DHE", "ECDHE"),
+                   "aead": mode in ("GCM", "CCM", "CCM_8", "POLY1305")}
+
+       print(parse_suite("TLS_RSA_WITH_AES_256_CBC_SHA"))
+       ''',
+       hints=['Split on `_WITH_` first. Everything before it is the key exchange and authentication; everything after is cipher, mode and hash. A name with no `_WITH_` is a TLS 1.3 suite.', 'The hash is the last `_`-separated token; the mode is a known word just before it (`GCM`, `CBC`, `CCM`, `CCM_8`, `POLY1305`).'],
+       why='''Parsing the name is exactly what scanners (`nmap --script ssl-enum-ciphers`, SSL Labs) do before they grade a server. The two properties the question really asks are the ones in the dict: `forward_secrecy` (is a recorded session safe if the key leaks later?) and `aead` (does the cipher detect tampering?). A suite with `kex = RSA` fails the first, and one with `mode = CBC` fails the second.''',
+       starter='''
+       def parse_suite(name):
+           return {}
+       ''',
+       check='''
+       r = parse_suite("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256")
+       assert r == {"kex": "ECDHE", "auth": "RSA", "cipher": "AES_128", "mode": "GCM", "hash": "SHA256", "forward_secrecy": True, "aead": True}, "TLS 1.2 GCM suite wrong: " + repr(r)
+       r = parse_suite("TLS_RSA_WITH_AES_256_CBC_SHA")
+       assert (r["kex"], r["auth"], r["mode"], r["hash"], r["forward_secrecy"], r["aead"]) == ("RSA", "RSA", "CBC", "SHA", False, False), "Static RSA with CBC: no forward secrecy, not AEAD. Got " + repr(r)
+       r = parse_suite("TLS_AES_256_GCM_SHA384")
+       assert (r["kex"], r["auth"], r["cipher"], r["mode"], r["hash"], r["forward_secrecy"], r["aead"]) == (None, None, "AES_256", "GCM", "SHA384", True, True), "TLS 1.3 suite wrong: " + repr(r)
+       r = parse_suite("TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256")
+       assert (r["auth"], r["cipher"], r["mode"], r["aead"]) == ("ECDSA", "CHACHA20", "POLY1305", True), "ChaCha20-Poly1305 wrong: " + repr(r)
+       r = parse_suite("TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA")
+       assert (r["cipher"], r["forward_secrecy"], r["aead"]) == ("3DES_EDE", True, False), "3DES suite wrong: " + repr(r)
+       assert "'kex': 'RSA'" in out, "Print the parsed dict"
+       '''),
+
     EX('tls-ex-read-the-error', 'Diagnose the handshake', 'think',
        '''For each failure say what is wrong and the safe fix: (a) `curl: (60) SSL certificate problem: unable to get local issuer certificate`, against a server that works in your browser; (b) `curl: (35) ... alert protocol version` when a very old appliance is called with a modern client; (c) `curl: (60) SSL: no alternative certificate subject name matches target host name 'api.example.com'` and the certificate lists `*.example.com` and `example.com` only for a request to `api.v2.example.com`; (d) a security scan reports your server accepts `TLS_RSA_WITH_AES_128_CBC_SHA`.''',
        '''(a) the server did not send the intermediate certificate (the browser fetches it through AIA, curl does not), or curl does not trust a private CA. Fix the server's chain (send leaf + intermediates) or give curl the CA with --cacert. Never use -k
@@ -235,9 +240,7 @@ blocks = [
             'TLS hides the content and the certificate, not the destination or the traffic shape.'),
           Q('Heartbleed (2014) was a bug in OpenSSL, not in TLS itself. What was the right response for an affected server?', [('Patch only', False), ('Patch, then revoke and replace certificates and rotate keys, because private keys may have leaked from memory', True), ('Turn off TLS', False), ('Lower the key length', False)],
             'A memory-disclosure bug can expose the private key, so patching alone does not undo what attackers may already have read.')),
-]
 
-blocks += [
     H2("See it for real: a live TLS session", "real"),
     P("Look at the version, the cipher and the handshake of a real connection."),
     H3("Version and cipher"),

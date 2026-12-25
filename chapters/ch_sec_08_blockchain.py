@@ -325,6 +325,10 @@ blocks = [
     print("Publish or sign the head hash somewhere else, and the intruder cannot rebuild the tail either.")
     '''),
 
+    ]
+
+blocks += [
+    H2('Practice', 'practice'),
     EX('blockchain-ex-verify-chain', 'Find the first tampered block', 'py',
        '''Each block is a dict with `index`, `prev`, `data` and `nonce`; its hash is the SHA-256 hex of `f"{index}|{prev}|{data}|{nonce}"`, and a block is valid only if that hash starts with `ZEROS` zeros. Write `first_bad_block(chain)` that returns the **index of the first invalid block**, or `None` if the chain is sound. A block is bad if its `prev` is not the hash of the block before (the first block's `prev` must be 64 zeros) or its own hash lacks the required zeros.''',
        '''
@@ -390,6 +394,7 @@ blocks = [
        s = build(["a", "b", "c"]); s[0]["prev"] = "1" * 64
        assert first_bad_block(s) == 0, "The first block must link to 64 zeros"
        '''),
+
     EX('blockchain-ex-merkle-root', 'Compute a Merkle root', 'py',
        '''Write `merkle_root(leaves)` for a list of byte strings: hash each leaf with SHA-256, then repeatedly hash neighbouring pairs (concatenate the two 32-byte digests, then hash). If a level has an odd number of hashes, pair the last one with itself. Return the root as a hex string. Print the root for the leaves `tx0` to `tx4`.''',
        '''
@@ -421,6 +426,7 @@ blocks = [
        assert merkle_root(leaf(5)) == "16eef23ee6e2c2a9a42a944da0f25b543af1d834b60e594d60c417ed4e38cb1a", "Five leaves"
        assert "16eef23e" in out, "Print the root for five leaves"
        '''),
+
     EX('blockchain-ex-find-nonce', 'Mine a block', 'py',
        '''Write `mine(data, zeros)` that finds the smallest integer `nonce` such that the SHA-256 hex digest of `data + str(nonce)` (the text of `data` followed by the decimal nonce) starts with `zeros` zero characters, and returns the nonce. Mine `"block 7 prev=ab12"` with 4 zeros and print the nonce.''',
        '''
@@ -450,6 +456,7 @@ blocks = [
        assert mine("x", 1) == mine("x", 1) and hashlib.sha256(("x" + str(mine("x", 2))).encode()).hexdigest().startswith("00"), "Must work for other data and difficulties"
        assert "3143" in out, "Print the nonce"
        '''),
+
     EX('blockchain-ex-right-tool', 'Does this need a blockchain?', 'think',
        '''Say whether each needs a blockchain, or something simpler, and why: (a) a hospital wants a tamper-evident log of who opened each patient record; (b) a group of competing shipping companies and customs agencies want one shared, trusted record of container handovers, with no single company in control; (c) a shop wants to store its customers\' order history; (d) a software team wants proof that a build artifact was not changed after release.''',
        '''(a) no: one operator writes it. A hash-chained, signed log (head hash published or stored off-site) gives tamper evidence at a fraction of the cost
@@ -484,9 +491,7 @@ blocks = [
             P('''`minichain.py send alice bob 5` appends a signed transaction to a pending list; `minichain.py mine` takes the pending, valid transactions, includes a Merkle root of them in the block header, and mines. Compute balances by replaying the whole chain, and refuse a block that spends more than a sender has.'''),
             H3('4. Attack it'),
             P('''Write tests that (a) edit an old amount, (b) replay a transaction, (c) double-spend the same balance in two transactions, (d) forge a sender, and (e) re-mine an old block and show that the *next* block rejects it. Then add a second node that keeps its own chain file and accept the valid chain with the most accumulated work: you have just built the fork-choice rule.''')),
-]
 
-blocks += [
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain a blockchain as hash-linked blocks, a Merkle tree, a consensus rule and signed transactions; build and verify a hash chain and compute Merkle roots and proofs; describe keys, addresses and wallets; name the main blockchain attacks and failures; and decide when a blockchain, or just a signed hash-chained log, is the right tool."),
     P("You have now followed cryptography from plaintext and ciphers through hashes, encryption, signatures and certificates to a system built from all of them. Where blockchains lost money, the cryptography mostly held. Keys, code and people did not. Next: [Threat Modelling: Think Before You Build](#sec-threat) is a way to find such weak places before others do. Then [Network Security Fundamentals](#netsec) applies the tools of this part to a network."),

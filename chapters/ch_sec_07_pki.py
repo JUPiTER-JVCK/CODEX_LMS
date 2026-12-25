@@ -149,60 +149,6 @@ blocks = [
         ['self-signed', '`self-signed certificate` (verify error 18/19)', '`NET::ERR_CERT_AUTHORITY_INVALID`', 'a development certificate; or an attacker\'s'],
         ['revoked', '`certificate revoked`', '`NET::ERR_CERT_REVOKED`', 'the key was compromised or the certificate mis-issued'],
     ], 'Chain errors in the field'),
-    EX('crypto-ex-validate-chain', 'Validate a certificate chain', 'py',
-       '''Certificates are dicts with `subject`, `issuer`, `key` (its own key id), `signed_with` (the id of the key that signed it), `not_before`, `not_after` (ISO dates, which compare correctly as strings), `ca` (True or False) and `san` (a list of names). Write `validate_chain(chain, trusted, host, today)` for a chain given leaf first, and return a **list of error strings** (empty means valid).
-       Check, in this order: each certificate is within its dates; each non-leaf certificate is a CA; each certificate was signed by the next one in the chain (matching issuer name and `signed_with` equal to the next certificate\'s `key`); the last certificate\'s key is in `trusted`; and `host` matches a name in the leaf\'s `san` (a leading `*.` matches exactly one label).''',
-       '''
-       def name_matches(pattern, host):
-           p, h = pattern.lower().split("."), host.lower().split(".")
-           return len(p) == len(h) and all(a == b or (i == 0 and a == "*") for i, (a, b) in enumerate(zip(p, h)))
-
-       def validate_chain(chain, trusted, host, today):
-           errors = []
-           for i, c in enumerate(chain):
-               if not (c["not_before"] <= today <= c["not_after"]):
-                   errors.append(c["subject"] + ": expired or not yet valid")
-               if i > 0 and not c["ca"]:
-                   errors.append(c["subject"] + ": not a CA")
-               if i + 1 < len(chain):
-                   parent = chain[i + 1]
-                   if c["issuer"] != parent["subject"] or c["signed_with"] != parent["key"]:
-                       errors.append(c["subject"] + ": not signed by " + parent["subject"])
-           if chain[-1]["key"] not in trusted:
-               errors.append(chain[-1]["subject"] + ": root is not trusted")
-           if not any(name_matches(n, host) for n in chain[0]["san"]):
-               errors.append(host + ": not in the certificate's names")
-           return errors
-
-       root = {"subject": "Lab Root CA", "issuer": "Lab Root CA", "key": "R", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2036-01-01", "ca": True, "san": []}
-       inter = {"subject": "Lab Issuing CA", "issuer": "Lab Root CA", "key": "I", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2031-01-01", "ca": True, "san": []}
-       leaf = {"subject": "app.lab.example", "issuer": "Lab Issuing CA", "key": "L", "signed_with": "I", "not_before": "2026-11-01", "not_after": "2027-01-30", "ca": False, "san": ["app.lab.example", "*.apps.lab.example"]}
-       print(validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-11-29"))
-       print(validate_chain([leaf, root], {"R"}, "app.lab.example", "2026-11-29"))
-       ''',
-       hints=['Loop over the chain with `enumerate`. The leaf is index 0 and is not required to be a CA; every later certificate must be.', 'A wildcard matches one label only: split both names on `.`, require the same number of labels, and let only the first label be `*`.'],
-       why='''This is a simplified version of what every TLS client runs. Real validators also verify the signatures cryptographically, check revocation and key usage, and try several paths, but the shape is the same: a single failed step means the chain is not trusted, and the error tells you which one. A list of *all* errors, instead of stopping at the first, is how tools such as `openssl verify` and SSL Labs report.''',
-       starter='''
-       def validate_chain(chain, trusted, host, today):
-           return []
-
-       root = {"subject": "Lab Root CA", "issuer": "Lab Root CA", "key": "R", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2036-01-01", "ca": True, "san": []}
-       inter = {"subject": "Lab Issuing CA", "issuer": "Lab Root CA", "key": "I", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2031-01-01", "ca": True, "san": []}
-       leaf = {"subject": "app.lab.example", "issuer": "Lab Issuing CA", "key": "L", "signed_with": "I", "not_before": "2026-11-01", "not_after": "2027-01-30", "ca": False, "san": ["app.lab.example", "*.apps.lab.example"]}
-       ''',
-       check='''
-       ok = validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-11-29")
-       assert ok == [], "A good chain must give no errors. Got " + repr(ok)
-       assert validate_chain([leaf, inter, root], {"R"}, "x.apps.lab.example", "2026-11-29") == [], "*.apps.lab.example covers x.apps.lab.example"
-       assert validate_chain([leaf, inter, root], {"R"}, "a.b.apps.lab.example", "2026-11-29"), "A wildcard matches only one label"
-       assert validate_chain([leaf, inter, root], {"R"}, "apps.lab.example", "2026-11-29"), "A wildcard does not match the bare domain"
-       assert any("signed" in e for e in validate_chain([leaf, root], {"R"}, "app.lab.example", "2026-11-29")), "A missing intermediate means the leaf is not signed by the next certificate"
-       assert any("expired" in e for e in validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2027-03-01")), "Past not_after the chain is expired"
-       assert any("expired" in e for e in validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-10-01")), "Before not_before it is not yet valid"
-       assert any("trusted" in e for e in validate_chain([leaf, inter, root], set(), "app.lab.example", "2026-11-29")), "An unknown root is not trusted"
-       leaf2 = dict(leaf, ca=True); inter2 = dict(inter, ca=False)
-       assert any("not a CA" in e for e in validate_chain([leaf2, inter2, root], {"R"}, "app.lab.example", "2026-11-29")), "An intermediate that is not a CA cannot issue"
-       '''),
 
     H2('Kinds of certificates', 'types'),
     TABLE(['Dimension', 'The options', 'What to know'], [
@@ -340,7 +286,7 @@ blocks = [
     P('''Stapling is the one revocation mechanism that fixes the privacy and latency problems, and it is easiest to understand as a picture of who talks to whom:'''),
     WIDGET('cryptoseq', name='stapling'),
 
-    H2('When trust fails, and the guardrails', 'transparency'),
+    H2('When trust fails: Certificate Transparency and CAA', 'transparency'),
     P('''Because any trusted CA can issue a certificate for any name, a single failure has global reach. History is a list of exactly that:'''),
     TABLE(['Year', 'Event', 'What went wrong', 'Result'], [
         ['2008', '**RapidSSL, MD5**', 'researchers used an MD5 chosen-prefix collision to turn a certificate the CA signed into a rogue intermediate CA certificate ([Hash Collisions](#crypto-collisions))', 'CAs stopped signing with MD5; the attack is why serial numbers must be random'],
@@ -398,6 +344,66 @@ blocks = [
        '**SSH and signing keys**: Ed25519, with a passphrase, one key per device so you can revoke one without the others.',
        '**Random values**: `secrets.token_urlsafe(32)` in Python or `crypto.getRandomValues` in JavaScript. Never `random` or `Math.random()` for anything security-related; they are predictable.',
        '**When something leaks**: revoke and rotate first, investigate second. Deleting a commit does not un-leak a key that was pushed.'),
+
+    ]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('crypto-ex-validate-chain', 'Validate a certificate chain', 'py',
+       '''Certificates are dicts with `subject`, `issuer`, `key` (its own key id), `signed_with` (the id of the key that signed it), `not_before`, `not_after` (ISO dates, which compare correctly as strings), `ca` (True or False) and `san` (a list of names). Write `validate_chain(chain, trusted, host, today)` for a chain given leaf first, and return a **list of error strings** (empty means valid).
+       Check, in this order: each certificate is within its dates; each non-leaf certificate is a CA; each certificate was signed by the next one in the chain (matching issuer name and `signed_with` equal to the next certificate\'s `key`); the last certificate\'s key is in `trusted`; and `host` matches a name in the leaf\'s `san` (a leading `*.` matches exactly one label).''',
+       '''
+       def name_matches(pattern, host):
+           p, h = pattern.lower().split("."), host.lower().split(".")
+           return len(p) == len(h) and all(a == b or (i == 0 and a == "*") for i, (a, b) in enumerate(zip(p, h)))
+
+       def validate_chain(chain, trusted, host, today):
+           errors = []
+           for i, c in enumerate(chain):
+               if not (c["not_before"] <= today <= c["not_after"]):
+                   errors.append(c["subject"] + ": expired or not yet valid")
+               if i > 0 and not c["ca"]:
+                   errors.append(c["subject"] + ": not a CA")
+               if i + 1 < len(chain):
+                   parent = chain[i + 1]
+                   if c["issuer"] != parent["subject"] or c["signed_with"] != parent["key"]:
+                       errors.append(c["subject"] + ": not signed by " + parent["subject"])
+           if chain[-1]["key"] not in trusted:
+               errors.append(chain[-1]["subject"] + ": root is not trusted")
+           if not any(name_matches(n, host) for n in chain[0]["san"]):
+               errors.append(host + ": not in the certificate's names")
+           return errors
+
+       root = {"subject": "Lab Root CA", "issuer": "Lab Root CA", "key": "R", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2036-01-01", "ca": True, "san": []}
+       inter = {"subject": "Lab Issuing CA", "issuer": "Lab Root CA", "key": "I", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2031-01-01", "ca": True, "san": []}
+       leaf = {"subject": "app.lab.example", "issuer": "Lab Issuing CA", "key": "L", "signed_with": "I", "not_before": "2026-11-01", "not_after": "2027-01-30", "ca": False, "san": ["app.lab.example", "*.apps.lab.example"]}
+       print(validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-11-29"))
+       print(validate_chain([leaf, root], {"R"}, "app.lab.example", "2026-11-29"))
+       ''',
+       hints=['Loop over the chain with `enumerate`. The leaf is index 0 and is not required to be a CA; every later certificate must be.', 'A wildcard matches one label only: split both names on `.`, require the same number of labels, and let only the first label be `*`.'],
+       why='''This is a simplified version of what every TLS client runs. Real validators also verify the signatures cryptographically, check revocation and key usage, and try several paths, but the shape is the same: a single failed step means the chain is not trusted, and the error tells you which one. A list of *all* errors, instead of stopping at the first, is how tools such as `openssl verify` and SSL Labs report.''',
+       starter='''
+       def validate_chain(chain, trusted, host, today):
+           return []
+
+       root = {"subject": "Lab Root CA", "issuer": "Lab Root CA", "key": "R", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2036-01-01", "ca": True, "san": []}
+       inter = {"subject": "Lab Issuing CA", "issuer": "Lab Root CA", "key": "I", "signed_with": "R", "not_before": "2026-01-01", "not_after": "2031-01-01", "ca": True, "san": []}
+       leaf = {"subject": "app.lab.example", "issuer": "Lab Issuing CA", "key": "L", "signed_with": "I", "not_before": "2026-11-01", "not_after": "2027-01-30", "ca": False, "san": ["app.lab.example", "*.apps.lab.example"]}
+       ''',
+       check='''
+       ok = validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-11-29")
+       assert ok == [], "A good chain must give no errors. Got " + repr(ok)
+       assert validate_chain([leaf, inter, root], {"R"}, "x.apps.lab.example", "2026-11-29") == [], "*.apps.lab.example covers x.apps.lab.example"
+       assert validate_chain([leaf, inter, root], {"R"}, "a.b.apps.lab.example", "2026-11-29"), "A wildcard matches only one label"
+       assert validate_chain([leaf, inter, root], {"R"}, "apps.lab.example", "2026-11-29"), "A wildcard does not match the bare domain"
+       assert any("signed" in e for e in validate_chain([leaf, root], {"R"}, "app.lab.example", "2026-11-29")), "A missing intermediate means the leaf is not signed by the next certificate"
+       assert any("expired" in e for e in validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2027-03-01")), "Past not_after the chain is expired"
+       assert any("expired" in e for e in validate_chain([leaf, inter, root], {"R"}, "app.lab.example", "2026-10-01")), "Before not_before it is not yet valid"
+       assert any("trusted" in e for e in validate_chain([leaf, inter, root], set(), "app.lab.example", "2026-11-29")), "An unknown root is not trusted"
+       leaf2 = dict(leaf, ca=True); inter2 = dict(inter, ca=False)
+       assert any("not a CA" in e for e in validate_chain([leaf2, inter2, root], {"R"}, "app.lab.example", "2026-11-29")), "An intermediate that is not a CA cannot issue"
+       '''),
+
     EX('crypto-ex-pick-the-primitive', 'Pick the right tool', 'think',
        '''For each job, name the tool (encoding, hash, slow password hash, MAC, authenticated encryption, signature, or TLS) and one concrete
        algorithm: (a) store user passwords for a web app; (b) prove a downloaded installer is unmodified, given a checksum on a signed release
@@ -449,9 +455,7 @@ blocks = [
             H3('5. Stretch goals'),
             UL('Support changing the password without re-encrypting the notes: encrypt a random data key with the password-derived key (this is **envelope encryption**, exactly how cloud key services work).',
                'Store the password in the Keychain with `security` so `vault.py` can run unattended, and discuss what that changes about your threat model.')),
-]
 
-blocks += [
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now read an X.509 certificate field by field; follow and validate a chain from a leaf to a trusted root; build a certificate authority and serve HTTPS with a certificate it issued; compare CRL, OCSP, stapling and short-lived certificates and explain Certificate Transparency and CAA; and protect keys with hardware, escrow and a managed lifecycle."),
     P('''To debug real chains, see [P02: Why Does This HTTPS Connection Fail?](#itp-cert). It builds six servers from one lab CA, each failing in a different way, and you diagnose each one from what the client reports.'''),

@@ -85,30 +85,6 @@ blocks = [
     print("a tiny 1-byte packet with CBC:      ", esp_size(1, "aes-cbc + hmac-sha1")[1], "bytes: padding and headers dominate small packets")
     '''),
     P('''A note on **AH**. It was designed to authenticate the whole packet, including the immutable fields of the outer IP header, but that same property makes it fail whenever a NAT rewrites an address, and ESP with an AEAD gives encryption *and* integrity of everything inside. In practice, "IPsec" means ESP.'''),
-    EX('ipsec-ex-esp-size', 'How big is the encrypted packet?', 'py',
-       '''Write `esp_size(payload, iv_len, align, icv_len, tunnel=True, nat_t=False)` that returns the total bytes on the wire for an IPv4 packet. The ESP packet is: 8 bytes (SPI and sequence number) + `iv_len` + `payload` + padding + 2 (pad length and next header) + `icv_len`. The padding is the smallest number of bytes, from 0 up, that makes `payload + padding + 2` a multiple of `align`. In tunnel mode add a 20-byte outer IP header; if `nat_t` is true add 8 bytes for the UDP header. Print the size for a 1400-byte payload with AES-GCM (`iv_len=8, align=4, icv_len=16`).''',
-       '''
-       def esp_size(payload, iv_len, align, icv_len, tunnel=True, nat_t=False):
-           pad = (-(payload + 2)) % align
-           esp = 8 + iv_len + payload + pad + 2 + icv_len
-           return esp + (20 if tunnel else 0) + (8 if nat_t else 0)
-
-       print(esp_size(1400, 8, 4, 16))
-       ''',
-       hints=['The padding is `(-(payload + 2)) % align`, which is 0 when `payload + 2` already fills whole blocks.', 'Add the outer 20-byte IP header only in tunnel mode, and the 8-byte UDP header only when NAT traversal is on.'],
-       why='''A 1400-byte inner packet becomes 1456 bytes on the wire: the 56 bytes are why a VPN's inner MTU is lower than the link's, why full-size packets get fragmented, and why the VPN chapter's advice to **clamp TCP MSS** matters. For a 1-byte payload the packet is 72 bytes: encryption makes small packets proportionally expensive.''',
-       starter='''
-       def esp_size(payload, iv_len, align, icv_len, tunnel=True, nat_t=False):
-           return 0
-       ''',
-       check='''
-       assert esp_size(1400, 8, 4, 16) == 1456, "AES-GCM tunnel, 1400 bytes: 1456. Got " + str(esp_size(1400, 8, 4, 16))
-       assert esp_size(1400, 8, 4, 16, tunnel=False) == 1436, "Transport mode has no outer IP header"
-       assert esp_size(1400, 8, 4, 16, nat_t=True) == 1464, "NAT traversal adds the 8-byte UDP header"
-       assert esp_size(1, 16, 16, 12) == 72, "1 byte with AES-CBC and HMAC-SHA1-96: 13 bytes of padding. Got " + str(esp_size(1, 16, 16, 12))
-       assert esp_size(1398, 8, 4, 16) == 1452 and esp_size(1399, 8, 4, 16) == 1456 and esp_size(1400, 8, 4, 16) == 1456, "Padding fills to the alignment: 1398 needs 0, 1399 needs 3, 1400 needs 2, so 1399 and 1400 land on the same size"
-       assert "1456" in out, "Print the size"
-       '''),
 
     H2('Security associations: one-way agreements', 'sa'),
     P('''A **security association (SA)** is a one-way agreement: *"packets from here to there, identified by this SPI, use this cipher and this key, until this lifetime runs out, and carry sequence numbers from this counter."* Because it is one-way, a working tunnel needs **two** SAs, one per direction, each with its own SPI and its own keys. They come in two layers:'''),
@@ -198,84 +174,9 @@ blocks = [
     '''),
     P('''Try the negotiation yourself. Choose what each side will accept and see which proposal wins, or why none does. The lab also flags algorithms you should not be offering:'''),
     WIDGET('ikeneg'),
-    EX('ipsec-ex-negotiate', 'Pick the proposal', 'py',
-       '''A proposal is a tuple `(encryption, integrity_or_prf, dh_group)`. Write `negotiate(initiator, responder, weak)` that returns the **first proposal in the initiator's list** (the initiator's order is its preference) that appears in the responder's list **and contains no algorithm from the `weak` set**, or `None` if there is no such proposal (IKE answers `NO_PROPOSAL_CHOSEN`).''',
-       '''
-       WEAK = {"des", "3des", "md5", "sha1", "modp768", "modp1024", "modp1536"}
-
-       def negotiate(initiator, responder, weak=WEAK):
-           for proposal in initiator:
-               if proposal in responder and not (set(proposal) & weak):
-                   return proposal
-           return None
-
-       I = [("aes256gcm16", "prfsha384", "ecp384"), ("aes128gcm16", "prfsha256", "curve25519"), ("3des", "sha1", "modp1024")]
-       R = [("aes128gcm16", "prfsha256", "curve25519"), ("3des", "sha1", "modp1024")]
-       print(negotiate(I, R))
-       ''',
-       hints=['Walk the initiator\'s list in order; the first proposal that passes both tests wins.', '`set(proposal) & weak` is non-empty when the proposal uses a weak algorithm.'],
-       why='''The result depends on order and on the intersection, which is why a mismatch is one of the commonest reasons a tunnel will not come up. The weak-set check is what a hardened gateway does, so that a downgraded offer fails instead of quietly agreeing to 3DES and a 1024-bit group.''',
-       starter='''
-       WEAK = {"des", "3des", "md5", "sha1", "modp768", "modp1024", "modp1536"}
-
-       def negotiate(initiator, responder, weak=WEAK):
-           return None
-       ''',
-       check='''
-       I = [("aes256gcm16", "prfsha384", "ecp384"), ("aes128gcm16", "prfsha256", "curve25519"), ("3des", "sha1", "modp1024")]
-       R = [("aes128gcm16", "prfsha256", "curve25519"), ("3des", "sha1", "modp1024")]
-       assert negotiate(I, R) == ("aes128gcm16", "prfsha256", "curve25519"), "The first mutual, non-weak proposal wins. Got " + repr(negotiate(I, R))
-       assert negotiate([("3des", "sha1", "modp1024")], R) is None, "A mutual proposal made of weak algorithms must be refused"
-       assert negotiate(I, [("aes192", "sha256", "modp2048")]) is None, "No overlap: NO_PROPOSAL_CHOSEN"
-       assert negotiate(list(reversed(I[:2])), R) == ("aes128gcm16", "prfsha256", "curve25519"), "Initiator order is its preference"
-       assert negotiate([("des", "sha256", "ecp256")], [("des", "sha256", "ecp256")]) is None, "One weak algorithm in a proposal is enough to refuse it"
-       assert "aes128gcm16" in out, "Print the chosen proposal"
-       '''),
 
     H2('Anti-replay: sequence numbers and the sliding window', 'replay'),
     P('''Encryption and a MAC stop forgery, but not **replay**: an attacker can capture a valid packet and send it again. ESP defends with its sequence number. The sender increments it for every packet; the receiver keeps a **sliding window** of the highest numbers seen (commonly 32 or 64 packets wide, larger on fast links) and **drops** a packet that is *older than the window*, or *already seen* inside it. Packets reordered by the network still arrive within the window. When the 32-bit counter would wrap, a new SA must be negotiated, or **extended sequence numbers (ESN)** make the counter 64 bits wide.'''),
-    EX('ipsec-ex-replay-window', 'Implement the replay window', 'py',
-       '''Write a class `ReplayWindow(size)` with a method `check(seq)` that returns `True` if the packet should be **accepted** and records it, and `False` if it should be **dropped**. Rules: sequence number 0 is never valid; a number higher than any seen is accepted and slides the window up; a number within `size` of the highest seen is accepted once (a repeat is dropped); a number `size` or more below the highest is too old and dropped.''',
-       '''
-       class ReplayWindow:
-           def __init__(self, size=64):
-               self.size, self.top, self.seen = size, 0, set()
-
-           def check(self, seq):
-               if seq == 0:
-                   return False
-               if seq > self.top:
-                   self.top = seq
-                   self.seen = {s for s in self.seen if s > seq - self.size}
-                   self.seen.add(seq)
-                   return True
-               if seq <= self.top - self.size or seq in self.seen:
-                   return False
-               self.seen.add(seq)
-               return True
-
-       w = ReplayWindow(8)
-       print([(s, w.check(s)) for s in [1, 2, 3, 3, 5, 4, 12, 4, 10, 9, 1, 13]])
-       ''',
-       hints=['Keep the highest number seen, and a set of the numbers already accepted inside the window.', 'When a new highest arrives, forget set members that have fallen out of the window (`s <= seq - size`).'],
-       why='''With a window of 8, after 12 arrives the window is 5 to 12: a late `10` or `9` is still fine, but `4` and `1` are too old. A real implementation uses a bitmap, but the logic is this. Notice what it cannot do: it only works because the sequence number is *authenticated*; an attacker cannot forge a fresh number without the key.''',
-       starter='''
-       class ReplayWindow:
-           def __init__(self, size=64):
-               self.size = size
-
-           def check(self, seq):
-               return False
-       ''',
-       check='''
-       w = ReplayWindow(8)
-       got = [w.check(s) for s in [1, 2, 3, 3, 5, 4, 12, 4, 10, 9, 1, 13]]
-       assert got == [True, True, True, False, True, True, True, False, True, True, False, True], "Unexpected decisions: " + repr(got)
-       assert not ReplayWindow(8).check(0), "Sequence number 0 is never valid"
-       w2 = ReplayWindow(4)
-       assert [w2.check(s) for s in [10, 7, 6, 10]] == [True, True, False, False], "7 is inside a window of 4 below 10, 6 is too old, and 10 is a repeat"
-       assert "True" in out, "Print the decisions"
-       '''),
 
     H2('Authentication choices and their traps', 'auth'),
     TABLE(['Method', 'How it works', 'Strengths', 'Traps'], [
@@ -400,6 +301,112 @@ blocks = [
     P('''The VPN clients of Apple enforce a part of this table. Since macOS 26 and iOS 26 the IKEv2 client [no longer accepts](https://support.apple.com/en-us/124963) DES, 3DES, SHA-1 or Diffie-Hellman groups below 14, so a tunnel to an old gateway can stop working after an update; the remedy is to change the proposals on the gateway.'''),
     P('''For when to prefer WireGuard or an OpenVPN/TLS-based VPN over IPsec, and what each costs to configure, see the comparison in [the VPNs and Tunnels chapter](#vpn). IPsec's strength is interoperability: when the other end is a vendor router, firewall or cloud VPN gateway, it is usually the common language, and now you can read both its configuration and its packets.'''),
 
+    ]
+
+blocks += [
+    H2('Practice', 'practice'),
+    EX('ipsec-ex-esp-size', 'How big is the encrypted packet?', 'py',
+       '''Write `esp_size(payload, iv_len, align, icv_len, tunnel=True, nat_t=False)` that returns the total bytes on the wire for an IPv4 packet. The ESP packet is: 8 bytes (SPI and sequence number) + `iv_len` + `payload` + padding + 2 (pad length and next header) + `icv_len`. The padding is the smallest number of bytes, from 0 up, that makes `payload + padding + 2` a multiple of `align`. In tunnel mode add a 20-byte outer IP header; if `nat_t` is true add 8 bytes for the UDP header. Print the size for a 1400-byte payload with AES-GCM (`iv_len=8, align=4, icv_len=16`).''',
+       '''
+       def esp_size(payload, iv_len, align, icv_len, tunnel=True, nat_t=False):
+           pad = (-(payload + 2)) % align
+           esp = 8 + iv_len + payload + pad + 2 + icv_len
+           return esp + (20 if tunnel else 0) + (8 if nat_t else 0)
+
+       print(esp_size(1400, 8, 4, 16))
+       ''',
+       hints=['The padding is `(-(payload + 2)) % align`, which is 0 when `payload + 2` already fills whole blocks.', 'Add the outer 20-byte IP header only in tunnel mode, and the 8-byte UDP header only when NAT traversal is on.'],
+       why='''A 1400-byte inner packet becomes 1456 bytes on the wire: the 56 bytes are why a VPN's inner MTU is lower than the link's, why full-size packets get fragmented, and why the VPN chapter's advice to **clamp TCP MSS** matters. For a 1-byte payload the packet is 72 bytes: encryption makes small packets proportionally expensive.''',
+       starter='''
+       def esp_size(payload, iv_len, align, icv_len, tunnel=True, nat_t=False):
+           return 0
+       ''',
+       check='''
+       assert esp_size(1400, 8, 4, 16) == 1456, "AES-GCM tunnel, 1400 bytes: 1456. Got " + str(esp_size(1400, 8, 4, 16))
+       assert esp_size(1400, 8, 4, 16, tunnel=False) == 1436, "Transport mode has no outer IP header"
+       assert esp_size(1400, 8, 4, 16, nat_t=True) == 1464, "NAT traversal adds the 8-byte UDP header"
+       assert esp_size(1, 16, 16, 12) == 72, "1 byte with AES-CBC and HMAC-SHA1-96: 13 bytes of padding. Got " + str(esp_size(1, 16, 16, 12))
+       assert esp_size(1398, 8, 4, 16) == 1452 and esp_size(1399, 8, 4, 16) == 1456 and esp_size(1400, 8, 4, 16) == 1456, "Padding fills to the alignment: 1398 needs 0, 1399 needs 3, 1400 needs 2, so 1399 and 1400 land on the same size"
+       assert "1456" in out, "Print the size"
+       '''),
+
+    EX('ipsec-ex-negotiate', 'Pick the proposal', 'py',
+       '''A proposal is a tuple `(encryption, integrity_or_prf, dh_group)`. Write `negotiate(initiator, responder, weak)` that returns the **first proposal in the initiator's list** (the initiator's order is its preference) that appears in the responder's list **and contains no algorithm from the `weak` set**, or `None` if there is no such proposal (IKE answers `NO_PROPOSAL_CHOSEN`).''',
+       '''
+       WEAK = {"des", "3des", "md5", "sha1", "modp768", "modp1024", "modp1536"}
+
+       def negotiate(initiator, responder, weak=WEAK):
+           for proposal in initiator:
+               if proposal in responder and not (set(proposal) & weak):
+                   return proposal
+           return None
+
+       I = [("aes256gcm16", "prfsha384", "ecp384"), ("aes128gcm16", "prfsha256", "curve25519"), ("3des", "sha1", "modp1024")]
+       R = [("aes128gcm16", "prfsha256", "curve25519"), ("3des", "sha1", "modp1024")]
+       print(negotiate(I, R))
+       ''',
+       hints=['Walk the initiator\'s list in order; the first proposal that passes both tests wins.', '`set(proposal) & weak` is non-empty when the proposal uses a weak algorithm.'],
+       why='''The result depends on order and on the intersection, which is why a mismatch is one of the commonest reasons a tunnel will not come up. The weak-set check is what a hardened gateway does, so that a downgraded offer fails instead of quietly agreeing to 3DES and a 1024-bit group.''',
+       starter='''
+       WEAK = {"des", "3des", "md5", "sha1", "modp768", "modp1024", "modp1536"}
+
+       def negotiate(initiator, responder, weak=WEAK):
+           return None
+       ''',
+       check='''
+       I = [("aes256gcm16", "prfsha384", "ecp384"), ("aes128gcm16", "prfsha256", "curve25519"), ("3des", "sha1", "modp1024")]
+       R = [("aes128gcm16", "prfsha256", "curve25519"), ("3des", "sha1", "modp1024")]
+       assert negotiate(I, R) == ("aes128gcm16", "prfsha256", "curve25519"), "The first mutual, non-weak proposal wins. Got " + repr(negotiate(I, R))
+       assert negotiate([("3des", "sha1", "modp1024")], R) is None, "A mutual proposal made of weak algorithms must be refused"
+       assert negotiate(I, [("aes192", "sha256", "modp2048")]) is None, "No overlap: NO_PROPOSAL_CHOSEN"
+       assert negotiate(list(reversed(I[:2])), R) == ("aes128gcm16", "prfsha256", "curve25519"), "Initiator order is its preference"
+       assert negotiate([("des", "sha256", "ecp256")], [("des", "sha256", "ecp256")]) is None, "One weak algorithm in a proposal is enough to refuse it"
+       assert "aes128gcm16" in out, "Print the chosen proposal"
+       '''),
+
+    EX('ipsec-ex-replay-window', 'Implement the replay window', 'py',
+       '''Write a class `ReplayWindow(size)` with a method `check(seq)` that returns `True` if the packet should be **accepted** and records it, and `False` if it should be **dropped**. Rules: sequence number 0 is never valid; a number higher than any seen is accepted and slides the window up; a number within `size` of the highest seen is accepted once (a repeat is dropped); a number `size` or more below the highest is too old and dropped.''',
+       '''
+       class ReplayWindow:
+           def __init__(self, size=64):
+               self.size, self.top, self.seen = size, 0, set()
+
+           def check(self, seq):
+               if seq == 0:
+                   return False
+               if seq > self.top:
+                   self.top = seq
+                   self.seen = {s for s in self.seen if s > seq - self.size}
+                   self.seen.add(seq)
+                   return True
+               if seq <= self.top - self.size or seq in self.seen:
+                   return False
+               self.seen.add(seq)
+               return True
+
+       w = ReplayWindow(8)
+       print([(s, w.check(s)) for s in [1, 2, 3, 3, 5, 4, 12, 4, 10, 9, 1, 13]])
+       ''',
+       hints=['Keep the highest number seen, and a set of the numbers already accepted inside the window.', 'When a new highest arrives, forget set members that have fallen out of the window (`s <= seq - size`).'],
+       why='''With a window of 8, after 12 arrives the window is 5 to 12: a late `10` or `9` is still fine, but `4` and `1` are too old. A real implementation uses a bitmap, but the logic is this. Notice what it cannot do: it only works because the sequence number is *authenticated*; an attacker cannot forge a fresh number without the key.''',
+       starter='''
+       class ReplayWindow:
+           def __init__(self, size=64):
+               self.size = size
+
+           def check(self, seq):
+               return False
+       ''',
+       check='''
+       w = ReplayWindow(8)
+       got = [w.check(s) for s in [1, 2, 3, 3, 5, 4, 12, 4, 10, 9, 1, 13]]
+       assert got == [True, True, True, False, True, True, True, False, True, True, False, True], "Unexpected decisions: " + repr(got)
+       assert not ReplayWindow(8).check(0), "Sequence number 0 is never valid"
+       w2 = ReplayWindow(4)
+       assert [w2.check(s) for s in [10, 7, 6, 10]] == [True, True, False, False], "7 is inside a window of 4 below 10, 6 is too old, and 10 is a repeat"
+       assert "True" in out, "Print the decisions"
+       '''),
+
     EX('ipsec-ex-symptoms', 'Read the symptom', 'think',
        '''Say what each situation means and the first thing to check: (a) `swanctl --list-sas` shows the IKE SA `ESTABLISHED` and the Child SA `INSTALLED`, but the `in` packet counter is 0 and `out` climbs; (b) the log says `no matching proposal found`; (c) the tunnel works from the office but not from a hotel, and a capture shows only UDP port 500 packets going out; (d) a security review finds an old site-to-site tunnel using `3des-sha1-modp1024` and a PSK of eight lowercase letters.''',
        '''(a) traffic is leaving but nothing is arriving: the far end is not sending replies back through the tunnel (a missing route or firewall rule there, or the replies are being NATed or sent outside the tunnel). Check routes and firewall on the remote gateway, and capture for ESP in both directions
@@ -422,9 +429,7 @@ blocks = [
             'ESP authenticates the sequence number, so an attacker cannot make a replayed packet look new.'),
           Q('Why is IKEv1 aggressive mode with a pre-shared key a known weakness?', [('It uses UDP', False), ('The peer identity and a hash of the PSK are exposed, so an attacker can capture them and crack a weak PSK offline', True), ('It cannot use NAT', False), ('It does not use Diffie-Hellman', False)],
             'Offline guessing against a captured hash costs nothing against the gateway. Use IKEv2 with certificates or a long random PSK.')),
-]
 
-blocks += [
     H2("See it for real: IKE and ESP on the wire", "real"),
     P("If you have an IPsec or IKEv2 VPN, you can watch the two halves of this chapter: the negotiation, then the encrypted payload."),
     SH("scutil --nc list"),
