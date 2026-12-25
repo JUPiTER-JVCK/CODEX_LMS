@@ -5,7 +5,7 @@ from rf import *
 BO = data('nrf_boards.json')['boards']
 
 blocks = [
-    P('''The first two instruments receive whatever their driver or decoder allows. A small USB dongle with an **nRF52840** chip is different: it becomes whatever program you load. It can be a Bluetooth Low Energy sniffer in the morning and an 802.15.4 sniffer in the afternoon, never both at once.
+    P('''[LoRa and LoRaWAN](#lora) followed a sensor from its join to an encrypted reading. The Bluetooth and 802.15.4 captures in the wireless chapters came ready-made. A [Wi-Fi adapter](#rfdev-alfa) and a [software-defined radio](#sdr-basics) receive whatever their driver or decoder allows. A small USB dongle with an **nRF52840** chip is different: it becomes whatever program you load. It can be a Bluetooth Low Energy sniffer in the morning and an 802.15.4 sniffer in the afternoon, never both at once.
     That makes it the best of the three for learning what firmware *is*. You will look at the chip, see how the processor finds its first instruction, read an image file byte by byte, follow an update across USB, and then use the result as a sniffer.
     This chapter uses the Raytac **MDBT50Q-CX-40**. It is a relative of Nordic’s own dongle, and close enough to run its firmware. It is also different enough to make people think that a perfectly good flash has failed.'''),
     permission('**In this chapter:** sniffing your own peripherals and your own mesh network. Firmware that advertises or connects **transmits**, so use it with your own devices only.'),
@@ -19,7 +19,9 @@ blocks = [
                                              │ loaded by
                                     ⟪y:DFU bootloader⟫  ⟪d:hold SW1 while plugging in⟫
     '''),
+    P('''The drawing names two things this chapter unpacks. **DFU** is a device firmware update: a way to put a new program on the dongle. An **extcap** is an external capture program that adds an interface to Wireshark. Both come back later, with the bootloader and with the sniffer.'''),
     P('''Two names are easily confused. A **SoC** (system on a chip) is the nRF52840 itself. A **board** is the chip plus an antenna, a button and lights, wired to particular pins. Firmware is built for a board: it switches *pins*, and has no idea which lights are fitted.'''),
+    P('''**Zephyr** is an operating system for small devices. A build names a Zephyr target, so that the program uses the pins of that board.'''),
     TABLE(['', 'Raytac MDBT50Q-CX-40', 'Nordic PCA10059'], [
         ['Chip', 'nRF52840', 'nRF52840'],
         ['Button', '`P1.06`', '`P1.06`'],
@@ -32,7 +34,7 @@ blocks = [
     CALLOUT('gotcha', 'Documentation can be copied too', 'The Zephyr page for the Raytac dongle describes a fading **red** light in the bootloader. The same page lists only a **blue** one. The sentence was probably inherited from the Nordic page. When two statements on one page disagree, look at the board. Zephyr also marks this board as not actively maintained.'),
 
     H2('Inside the nRF52840', 'soc'),
-    P('''One small chip holds a whole computer and a radio. Every block below is described in Nordic’s public product specification [DS]. That openness is rare. For the Wi-Fi adapter’s chip there is no such document.'''),
+    P('''One small chip holds a whole computer and a radio. Every block below is described in Nordic’s public product specification [DS]. That openness is rare. For the Wi-Fi adapter’s chip there is no such document. The pins labelled **GPIO** are general-purpose input and output pins: the program can set them high or low, or read them.'''),
     ASCII('''
       ┌────────────────────────── ⟪b:nRF52840⟫ ──────────────────────────────┐
       │                                                                  │
@@ -57,7 +59,7 @@ blocks = [
         ['Protection', 'a lock on the debug port', 'stops reading the program out through the debug pins, in chips where it has been switched on'],
     ], 'What is on the chip'),
     H3('The radio is a machine with states', 'radio'),
-    P('''Software does not handle single bits here. The program writes settings into **registers**, gives the radio the address of a buffer in RAM, and starts it. The hardware finds the preamble, checks the address, undoes the [whitening](#sdr-signals/whitening), stores the bytes and calculates the CRC. Then it interrupts the processor: *a packet is ready*.'''),
+    P('''Software does not handle single bits here. The program writes settings into **registers**, named memory cells that control a hardware block, gives the radio the address of a buffer in RAM, and starts it. The hardware finds the **preamble**, the known start of a packet, checks the address, undoes the [whitening](#sdr-signals/whitening), stores the bytes and calculates the CRC. Then it interrupts the processor: *a packet is ready*.'''),
     ASCII('''
                     ⟪b:start receiver⟫            ⟪d:ready⟫             ⟪b:start⟫
       ⟪y:DISABLED⟫ ──────────────────▶ ⟪y:RAMP-UP⟫ ──────▶ ⟪y:RX IDLE⟫ ──────▶ ⟪g:RECEIVING⟫
@@ -109,7 +111,7 @@ blocks = [
     '''),
     P('''**MBR** stands for master boot record. It is tiny, it never changes, and its main job is to pass control on. Your program must start at `0x1000`, not at zero, and it must end before the bootloader. Build for the wrong map and the program is linked for addresses where it does not lie: every jump goes to the wrong place. This is what the board target in the build command settles for you.'''),
     H3('The first eight bytes', 'vectors'),
-    P('''How does a processor know where to begin? A Cortex-M reads two 32-bit numbers from the start of the program. The first is the **initial stack pointer**, an address in RAM. The second is the address of the first instruction, the **reset vector**. You can check any image for this chip with four simple questions:'''),
+    P('''How does a processor know where to begin? A Cortex-M reads two 32-bit numbers from the start of the program. The first is the **initial stack pointer**, an address in RAM. The second is the address of the first instruction, the **reset vector**. That address is stored with its lowest bit set, because the processor starts in **Thumb mode**, the compact instruction set of a Cortex-M. You can check any image for this chip with four simple questions:'''),
     RUN('''
     import struct
 
@@ -168,7 +170,7 @@ blocks = [
                                          ▼
                                    jump to ⟪g:0x1000⟫ ──▶ your program ──▶ a ⟪g:new USB name⟫
     '''),
-    P('''The bootloader always runs first, for a moment. This has a comforting consequence: **a bad application cannot lock you out**. Whatever nonsense you flash into the green area, the button brings the bootloader back. Only overwriting the red areas is serious. Then you need a debug probe on the small pads of the board.
+    P('''The bootloader always runs first, for a moment. This has a comforting consequence: **a bad application cannot lock you out**. Whatever nonsense you flash into the green area, the button brings the bootloader back. Only overwriting the red areas is serious. Then you need a **debug probe**, a small adapter that talks to the chip through its debug pins, on the small pads of the board.
     It also explains why the dongle seems to be two different USB devices. The bootloader has its own USB identity (`1915:521f` in Nordic’s tools [DS]) and your program has another. The computer sees one device leave and a different one arrive.'''),
 
     H2('Firmware updates (DFU): put a program on it', 'dfu'),
@@ -294,7 +296,7 @@ blocks = [
     5	0x03	0x01	False	False
     6	0x03	0x01	False	False
     ''', sample=False),
-    P('''Secure Connections is off on both sides, so this is **legacy** pairing. Capability `0x03` means no keyboard and no display, so the method is Just Works and the temporary key is zero. Somebody who recorded the complete pairing can calculate the keys. With **LE Secure Connections**, the devices agree on a key that never crosses the air, and a recording alone is not enough.'''),
+    P('''Secure Connections is off on both sides, so this is **legacy** pairing. Capability `0x03` means no keyboard and no display, so the method is Just Works and the temporary key is zero. Somebody who recorded the complete pairing can calculate the keys, as [Bluetooth and Bluetooth Low Energy](#ble/encrypt) showed. With **LE Secure Connections**, the devices agree on a key that never crosses the air, and a recording alone is not enough.'''),
 
     H2('Listen on the right channel', 'channel'),
     P('''Zigbee and Thread use IEEE **802.15.4**. In the 2.4 GHz band it has sixteen channels, 11 to 26, and a network normally stays on one. Your sniffer also sits on one. If they differ, the capture is empty, and an empty capture looks exactly like a network that is switched off.'''),
@@ -476,10 +478,18 @@ blocks = [
 
 CHAPTER = chapter('rfdev-nrf', 'Firmware on the nRF52840 Dongle: Flash, Boot and Sniff',
                   'See how a radio chip boots, read a firmware image, follow an update over USB, and use the dongle as a Bluetooth or 802.15.4 sniffer',
-                  'lora', 120,
+                  'lora', 125,
                   ['Tell a chip from a board, and predict which lights respond', 'Draw the flash map, and check an image before flashing it', 'Explain the build, package and update steps, and what a bootloader should verify', 'State what each sniffer firmware can and cannot do', 'Judge from pairing packets what a passive listener could read', 'Explain an empty 802.15.4 capture'],
                   blocks, [('SoC', 'system on a chip: processor, memory and radio in one component'), ('board target', 'the name that tells a build system which board’s pins to use'), ('DFU', 'device firmware update'), ('bootloader', 'a small program that starts first and can replace the main program'),
                            ('MBR (nRF52)', 'the first 4 KB of flash, which pass control to the bootloader'), ('reset vector', 'the address of the first instruction of a program'), ('Intel HEX', 'a text format for firmware images that includes addresses'), ('init packet', 'the description of an update that the bootloader checks first'), ('SLIP', 'a way to mark the end of messages on a serial line'),
                            ('devicetree', 'a description of the hardware of a board, used when a program is built'), ('Kconfig', 'the options that choose which software is built in'), ('MCUboot', 'an open bootloader with two slots and signed images'), ('extcap', 'an external capture program that adds an interface to Wireshark'), ('hop increment', 'how many channels a connection moves at each event under the first hopping rule'),
                            ('PAN ID', 'the 16-bit number of an 802.15.4 network'), ],
-                  part='rf', file='92e-rfdev-nrf.gm')
+                  part='rf', file='92e-rfdev-nrf.gm',
+                  needs=['machine', 'ble', 'lowpower'],
+                  summary=[
+                      'A SoC is the chip. A board is that chip with its antenna, button and lights. Firmware is built for a board, and the name the device reports on USB is the test, not the lights.',
+                      'Flash is a map of addresses. The MBR, your program, storage and the factory bootloader each own a range. A Cortex-M starts from the stack pointer and the reset vector, and Thumb mode requires the lowest bit of that address to be set.',
+                      'DFU puts a packaged image on the dongle while the factory bootloader is running. A hash finds a damaged transfer. A product bootloader should also check a signature, and an open bootloader that accepts any package would be a serious finding.',
+                      'One radio hears one frequency at a time. A Bluetooth sniffer must catch CONNECT_IND to follow a connection. An empty 802.15.4 capture may mean the wrong channel, not that the network is switched off.',
+                      'What a passive listener can read depends on how the devices paired. Legacy Just Works pairing, fully recorded, lets that listener calculate the keys. LE Secure Connections does not send the shared key on the air.',
+                  ])

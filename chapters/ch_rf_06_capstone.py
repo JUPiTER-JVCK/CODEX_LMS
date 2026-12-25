@@ -12,8 +12,8 @@ ITEMS = [
 ]
 
 blocks = [
-    P('''“What radio devices do I own, and what do they give away?” It is a small question with a surprisingly good answer: a list you can defend. In this capstone you combine the Wi-Fi adapter, the SDR and the nRF52840 dongle in one short report about an imaginary home lab.
-    A page full of decoded data is not a report. A report says what was allowed, what was observed, what it means and how somebody else can repeat it. You will plan the observation, put several clocks on one timeline, work through the layers, decide how serious each finding is, and read a complete sample report before you write your own.'''),
+    P('''[Testing Wireless Security](#wltest) ended with one finding: what is wrong, how bad it is, and how somebody can repeat it. “What radio devices do I own, and what do they give away?” It is a small question with a surprisingly good answer: a list you can defend. In this capstone you combine the Wi-Fi adapter, the SDR and the nRF52840 dongle in one short report about an imaginary home lab.
+    A page full of decoded data is not a report. A report says what was allowed, what was observed, what it means and how somebody else can repeat it. You will plan the observation, put several clocks on one timeline, work through the layers, decide how serious each finding is with the [four questions](#wltest/severity), and read a complete sample report before you write your own.'''),
     permission(),
     no_hardware('All evidence comes from the lab files of the earlier chapters on radio and its three instruments.'),
 
@@ -27,7 +27,7 @@ blocks = [
                           ⟪d:CRC, other tool⟫
     '''),
     TABLE(['Instrument', 'Good question', 'Blind spot'], [
-        ['Wi-Fi adapter', 'Which of my access points require PMF?', 'one channel at a time; limits set by country and driver'],
+        ['Wi-Fi adapter', 'Which of my access points require PMF, protected management frames?', 'one channel at a time; limits set by country and driver'],
         ['RTL-SDR', 'Does my sensor transmit, and is its frequency steady?', 'short messages between sweeps; nothing above 1766 MHz'],
         ['nRF52840 dongle', 'How does my lock pair? Which channel does my mesh use?', 'one radio, one channel or one connection'],
     ], 'Choose the instrument by its blind spot'),
@@ -36,7 +36,7 @@ blocks = [
     H3('Plan the session before you plug anything in', 'session'),
     P('''Good evidence is mostly decided before the first packet. Write one line for each question, and choose instrument, place, channel, duration and *what would count as an answer*:'''),
     TABLE(['Question', 'Instrument and setting', 'How long', 'Answer if…'], [
-        ['Does each access point require PMF?', 'adapter, monitor mode, the AP’s own channel', '10 seconds each', 'the RSN element is read from two beacons'],
+        ['Does each access point require PMF?', 'adapter, monitor mode, the AP’s own channel', '10 seconds each', 'the RSN element, the list of a network’s ciphers and key methods, is read from two beacons'],
         ['How does the lock pair?', 'dongle with BLE sniffer firmware, 1 metre away', 'one pairing, repeated once', 'pairing request and response are both captured'],
         ['Does the sensor use a fixed ID?', 'SDR with `rtl_433`, own model only', 'one hour, then again after a battery change', 'two IDs can be compared'],
         ['Is the sensor’s carrier steady?', 'SDR with `rtl_power`, fixed gain', '40 minutes after a warm-up of 20', 'five sweeps and a reference carrier'],
@@ -379,4 +379,12 @@ CHAPTER = chapter('rf-capstone', 'RF Capstone: Scope, Evidence and a Wireless Re
                   'wltest', 105,
                   ['Choose an instrument by its blind spot', 'Filter evidence by an authorised asset list', 'Correct offset and drift, and order events only where the accuracy allows it', 'Say how strong a negative result is', 'Reject claims that are out of scope or larger than the evidence', 'Write findings with citations, confidence and limits', 'Name the kinds of law that apply to radio work'],
                   blocks, [('asset list', 'the devices and networks you are authorised to observe'), ('evidence citation', 'a pointer to the exact file and field that support a statement'), ('confidence', 'how strongly the evidence supports a claim'), ('blind spot', 'what an instrument cannot observe'), ('clock offset', 'a constant difference between two clocks'), ('clock drift', 'a difference between two clocks that grows with time'), ('data minimisation', 'collecting and keeping only what the question needs')],
-                  part='rf', file='92f-rf-capstone.gm')
+                  part='rf', file='92f-rf-capstone.gm',
+                  needs=['rfdev-wifimon', 'sdr-decode', 'wltest'],
+                  summary=[
+                      'A report says what was allowed, what was observed, what it means, and how somebody else can repeat it. A page of decoded data is not a report.',
+                      'Choose an instrument by its blind spot. Whatever is not on the asset list does not appear in the report by name, address or behaviour.',
+                      'Three instruments have three clocks. Two events that every instrument can see are enough to correct both offset and drift. Give each time its uncertainty, and do not order events that are closer than that.',
+                      '“Not seen” is a result only if a positive result was possible. Put a known device in the same place first.',
+                      'Hash a capture before you open it, and write down the instrument and the versions. Keep what you observed apart from what it means, and keep a claim no larger than the evidence.',
+                  ])
