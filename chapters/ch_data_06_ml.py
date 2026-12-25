@@ -8,7 +8,7 @@ blocks = [
         ['Unsupervised', 'An unlabelled sample from which to find structure'],
         ['Reinforcement', 'Rewards from actions taken in an environment'],
     ]),
-    H2('Models, features and splits', 'splits'),
+    H2('Splits: models, features and what counts as new', 'splits'),
     P('''Features are measured inputs and labels or targets are the outcomes. Parameters are learned values such as regression coefficients. Hyperparameters shape training, such as the neighbour count or learning rate. Use training data to fit, validation data to choose settings and a held-out test set to estimate performance.'''),
     P('The right split depends on what will be new when the model is used. For future data, such as the next shift, hold out later days. For another device or a new fleet, hold out entire machines.'),
     H3('Fit a baseline you can beat'),
@@ -24,7 +24,7 @@ blocks = [
     print("MSE", mean(e**2 for e in errors))
     ''', 'constant 4\nMAE 4\nMSE 17'),
     P('The training mean minimises squared error among constant predictors on the training rows. Mean absolute error stays in the target’s units. Squaring gives extra influence to large errors. Try predicting the last training value instead. It wins on this small test set because the series trends upward. To use this discovery to choose a method, treat these rows as validation and reserve another final test.'),
-    H2('Rebuild the world as it looked at noon', 'point-in-time'),
+    H2('Data leakage: rebuild the world as it looked at noon', 'point-in-time'),
     P('At noon a maintenance engineer must choose which machines to inspect before the evening shift: which are likely to fail by 18:00? You receive a year of maintenance logs as a spreadsheet, exported a month later. Each row contains a machine ID, vibration, temperature, repair code and a flag saying whether a failure occurred by six on the day of the row. One of the most predictive columns is the repair code. Why might a model that uses it be impossible to deploy?'),
     H3('Draw the prediction deadline'),
     P('Draw a vertical line at noon before choosing columns. A repair invoice is a wonderful clue to yesterday’s failure and a terrible input for tomorrow’s prediction.'),
@@ -53,7 +53,7 @@ blocks = [
     P('Suppose we remove the repair code and replace a noisy reading with the machine’s daily average. If that average includes the afternoon, we still have a view into the future. A failure at three may push the average up sharply. The learner appears to recognise a warning sign that no technician could ever have seen at noon.'),
     P('Reconstruct features by starting with the decision time and looking backwards through observations available then. Use a fixed trailing interval and record how many readings contributed. A mean of four from one measurement conveys a different level of evidence from a mean of four from sixty measurements.'),
     P('Finally examine the last day of the export. If recording stopped at two, a machine with no observed failure has four hours of unknown outcome. Labelling it healthy until six would invent a result. Exclude incomplete observation windows for this simple classifier and track how many were lost. A model built for partially observed lifetimes needs a different treatment.'),
-    H2('Follow a mistake back to a weight', 'gradient-intuition'),
+    H2('Gradients: follow a mistake back to a weight', 'gradient-intuition'),
     P('A tiny model predicts minutes of downtime from a vibration reading. Its rule is `prediction = weight × reading + offset`. The offset is also called the intercept. Begin with weight 2 and offset 1. A reading of 3 produces a prediction of 7. The measured downtime was 10. We need the next prediction to be larger. Which number should move, and by how much?'),
     P('Raise the offset by one tenth. The prediction rises by one tenth. Restore it and raise the weight by one tenth. The prediction rises by three tenths because the reading multiplies the weight. This is the first half of the calculation. We are measuring how sensitive the prediction is to each adjustable number.'),
     P('Now measure mistakes with a **loss**, here half the squared difference between prediction and target. Around 7, increasing the prediction a little decreases the loss at a rate of about three units of loss per unit of prediction. Multiply by the sensitivity to each parameter. The slope for the offset is −3 and the slope for the weight is −9. Together these slopes are the **gradient**. A negative slope means an increase here leads downhill.'),
@@ -68,7 +68,7 @@ blocks = [
     ''', '0.01 7.3 3.645\n0.1 10.0 0.0\n0.3 16.0 18.0'),
     P('The initial loss was 4.5. The largest step moved in the right direction and still ended much worse. The slope told us about the ground near our starting point. It did not say how far to walk. Try a reading of 30. Changing the scale of an input changes how strongly a weight update affects the prediction.'),
     P('With several machines the updates can disagree. A step that brings one prediction closer may push another away. Averaging gradients across a batch, a group of examples used for one step, follows the local slope of the average loss. A perfect fit to one example tells us very little about performance on the next machine.'),
-    H2('Fit a line and a classifier', 'fit'),
+    H2('Fitting: a line and a classifier', 'fit'),
     P('''Linear regression describes a numeric target with a weighted sum of features plus an intercept. Mean squared error averages squared residuals, this time without the half, so each slope carries a factor of 2. Gradient descent takes step after step, each opposite the gradient of the loss. A very small learning rate converges slowly; a very large one may overshoot or diverge. Logistic regression applies a sigmoid to a score and typically trains using binary cross-entropy; [Linear Models from Scratch](#ml-linear/logistic) explains both.'''),
     ANAT('One update for a line', [
         ('ŷ = wx + b', 'Use the current slope w and intercept b to predict a number.'),
@@ -100,7 +100,7 @@ blocks = [
     P('Nearest neighbours keeps past measurements and votes at prediction time. In this training strip a single fault at 30 °C lies between normal readings. Place the probe there. Compare one neighbour with three and explain the reversed decision using the distances in the table.'),
     WIDGET('mlneighbours'),
     P('At one neighbour the point votes for itself. At three, the normal readings at 33 and 26 outvote it. This is why evaluating on stored training examples can flatter a memorising method. Try 40 °C with three voters. Identify the closest normal point and both fault points.'),
-    H2('Choose useful evaluation metrics', 'evaluate'),
+    H2('Evaluation metrics: precision, recall and cost', 'evaluate'),
     TABLE(['Measure', 'Question'], [
         ['Confusion matrix', 'What are the true positives, false positives, true negatives and false negatives?'],
         ['Precision', 'Of the positive predictions, how many are correct?'],
@@ -121,7 +121,7 @@ blocks = [
         print(threshold, alarms, misses, 2 * alarms + 30 * misses)
     ''', '0.6 1 1 32\n0.49 2 0 4'),
     P('In this cost model the extra false alarm buys back 28 minutes. Change the downtime cost to one. Choose the threshold using validation data, then report the frozen rule on the test set. A score of 0.60 can be useful for ranking even when it has never been calibrated as a 60% chance of failure.'),
-    H2('When a score of 0.8 should mean eight in ten', 'calibration'),
+    H2('Calibration: when a score of 0.8 should mean eight in ten', 'calibration'),
     P('Two systems order the same machines from most to least concerning. The first assigns the front three scores of 0.9, 0.8 and 0.7. The second assigns 0.45, 0.4 and 0.35. A technician with time to inspect only three machines gets the same list. A manager estimating the cost of tomorrow’s breakdowns gets very different numbers.'),
     P('A probability forecast is **calibrated** when events occur at roughly the stated frequency among comparable forecasts over many cases. Gather predictions made before outcomes were known. Set aside the ones near 0.8. If 100 such cases produced 52 failures, the observed frequency in this group is 0.52. Look at more than one group to find out whether the difference appears throughout the range.'),
     TABLE(['Average forecast', 'Cases', 'Failures', 'Observed share'], [
@@ -133,7 +133,7 @@ blocks = [
     H3('A decision with a price attached'),
     P('Suppose an inspection costs 20 units and completely prevents a failure costing 100. Ignoring other costs, a risk of 0.2 makes the two choices equal in expected cost. If an inspection prevents only half the failures, the break-even probability rises to 0.4. Write the calculation as probability times preventable loss and compare it with the inspection cost.'),
     P('Once inspections begin, observed outcomes change. A high-risk machine that was repaired in time may appear as a successful shift in the next report. Keep track of interventions. Otherwise a well-targeted maintenance programme can make its own warning system look unreliable.'),
-    H2('Generalisation, regularisation and networks', 'generalisation'),
+    H2('Generalisation and regularisation', 'generalisation'),
     P('''Bias reflects errors caused by model assumptions that are too restrictive; variance describes how sensitive the fitted model is to the sample. Overfitting keeps training loss low while validation performance deteriorates. L1 penalises absolute weights and can make coefficients zero. L2 penalises squared weights and tends to shrink them. In k-fold cross-validation, each fold is held out once while fitting all preprocessing on the remaining folds.'''),
     P('A neural network stacks layers of weighted sums with a nonlinear step between them, so it can [draw boundaries that no straight line can](#ml-neural/hidden-layers). Backpropagation applies the chain rule to find the gradient in such a network: how the loss changes with each weight in every layer.'),
     H2('Practice', 'practice'),

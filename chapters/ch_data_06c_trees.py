@@ -2,7 +2,7 @@ from more import *
 
 blocks = [
     P('A helpdesk veteran diagnoses a dead connection with a few questions. Is the light on? Do other devices work? Did it work yesterday? The answers lead down a path to a verdict. Nobody weighs and adds anything. A **decision tree** learns such a list of questions from examples, and crowds of trees are, for tables of numbers and categories, still among the best models there are.'),
-    H2('Which question first?', 'split'),
+    H2('Decision trees: which question first?', 'split'),
     P('A good first question separates the cases well. Measure how mixed a group is, ask the question, and measure how mixed the two resulting groups are. A common measure is the **Gini impurity**: draw two cases at random and ask how likely they are to have different labels. A pure group scores 0, a half-and-half group 0.5.'),
     RUN('''
     # (light on, others work, worked yesterday) -> cause
@@ -45,11 +45,11 @@ blocks = [
          console.log(verdict);
          ''',
          {1: 'The light is on and other devices fail too.', 2: 'First question. The light is on, so this is not the cable.', 4: 'Second question. Other devices do not work either.', 7: 'What is left points to the provider.', 'end': 'Two questions were enough. A trained tree is nothing more than code like this, written by an algorithm.'}),
-    H2('A tree that knows too much', 'overfit'),
+    H2('Overfitting: a tree that knows too much', 'overfit'),
     P('Let the tree grow until every group is pure, and it will be right about every training example. It will also contain questions like “is the temperature between 21.35 and 21.41?”, invented for a single odd case. On new data it stumbles.'),
     LAB('decisiontree', 'Slide the depth up slowly. The training curve climbs to 100%. Watch where the test curve turns round, and look at the slivers that appear in the picture from then on.'),
     P('The remedies are blunt: stop at a certain depth, demand a minimum number of cases in every leaf, or grow the tree and prune back branches that do not help on held-out data. A small tree has one great advantage over everything else in this part of the book. You can print it, hang it on the wall, and discuss it.'),
-    H2('Ask a crowd', 'forest'),
+    H2('Random forests: ask a crowd', 'forest'),
     P('A single tree is unstable. Remove five cases and the first question may change, and with it everything below. That sounds like a weakness and can be turned into a strength. Train hundreds of trees, each on a slightly different sample of the data and each allowed to look at only some of the columns at every split. Then let them vote.'),
     LAB('randomforest', 'Add trees one by one. Each is still jagged and wrong in its own places. The vote becomes smooth.'),
     P('Averaging helps only if the mistakes differ. If all trees made the same mistake, a thousand of them would make it with great conviction. That is why the forest goes to such lengths to make its trees disagree.'),
@@ -64,7 +64,7 @@ blocks = [
     '''),
     P('The second column is the warning. A crowd of voters who are slightly worse than chance gets worse as it grows.'),
     CALLOUT('tip', 'A test set for free', 'Each tree is trained on a random sample drawn with replacement, which leaves out about a third of the rows. Those rows can test that tree. Averaged over the forest this is the **out-of-bag** score, an honest estimate without setting data aside.'),
-    H2('Learn from what is still wrong', 'boosting'),
+    H2('Gradient boosting: learn from what is still wrong', 'boosting'),
     P('A forest grows its trees side by side. **Gradient boosting** grows them one after the other. The first guess is simply the average. The first small tree is trained on what that guess got wrong. The second is trained on what the first two together still get wrong, and so on. Each tree is weak, and each is added with a small weight so that no single one can spoil the result.'),
     LAB('gradientboosting', 'Move the number of rounds from 0 upwards and watch the remaining errors, not the prediction. They shrink, and at some point what is left is only noise.'),
     RUN('''
@@ -93,7 +93,7 @@ blocks = [
             print(f"round {round_:2}: asked “before or after {cut:2}:00?”, mean squared error {error:.2f}")
     '''),
     P('Libraries such as XGBoost, LightGBM and CatBoost do this with care and great speed. If you have a table with a few thousand rows or a few million, start there. Neural networks win on pictures, sound and text. On ordinary tables boosted trees are still hard to beat.'),
-    H2('Which column mattered?', 'importance'),
+    H2('Permutation importance: which column mattered?', 'importance'),
     P('A forest of five hundred trees cannot be hung on a wall. You can still ask it questions. Shuffle one column of the test data, so that it no longer means anything, and measure how much worse the model gets. A column whose loss does not hurt was not used.'),
     EX('mltree-ex-importance', 'Permutation importance', 'py',
        'Write `importance(model, rows, labels, column, rng)`. `model(row)` returns a label and `rows` is a list of lists. Return the accuracy on the original rows minus the accuracy after shuffling the values of that one column among the rows. Do not change the caller’s data.',
@@ -111,7 +111,7 @@ blocks = [
        check='import random\nrows = [[i % 2, i] for i in range(400)]\nlabels = [r[0] for r in rows]\nm = lambda r: r[0]\nr = random.Random(1)\nassert 0.4 < importance(m, rows, labels, 0, r) < 0.6\nassert importance(m, rows, labels, 1, r) == 0\nassert rows[3] == [1, 3]',
        why='The model stays as it is and only loses the information of one column. If it gets no worse, it did not use that column, or another column told it the same. So two columns that say the same thing can both look unimportant.'),
     P('Two warnings. If two columns say the same thing, shuffling one of them hurts little, because the other still helps, and both look unimportant. And importance is not cause. Umbrellas are an excellent predictor of rain.'),
-    H2('Choosing between the models so far', 'choose'),
+    H2('Model choice: choosing between the models so far', 'choose'),
     TABLE(['', 'Linear model', 'One small tree', 'Forest', 'Boosting'], [
         ['Needs scaled inputs', 'yes', 'no', 'no', 'no'],
         ['Finds curves and combinations', 'only if you add them', 'yes, in steps', 'yes', 'yes'],
