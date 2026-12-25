@@ -20,15 +20,15 @@ Follow the thirteen AI chapters in the [curriculum map](Curriculum-and-Book-Map.
 
 ## Experiments to try offline
 
-1. In `#ai-foundations`, train the word predictor on three sentences. Make it produce a fourth, then compare its one-word memory with the attention matrix in `#ai-transformer`. Back in `#ai-foundations`, keep the draw fixed while varying the sampling temperature.
+1. In `#ai-foundations`, train the word predictor on the sentences in the lab. Follow `kite → flies → over` and pick `sea`, then compare that one-word memory with the attention matrix in `#ai-transformer`. Back in `#ai-foundations`, keep the draw fixed while varying the sampling temperature.
 2. In `#ai-transformer`, let BitGPT continue a sentence about networks. It is a small language model that was trained on this book and runs in the page. Click a token and read which earlier tokens it looked at.
-3. In `#ai-apis`, advance through the bytes of “café”. Interrupt the response after its last word and check when the display can claim completion.
-4. In `#ai-rag`, change the length of the pieces and watch which questions lose their answer.
-5. In `#ai-agents`, deliver the West reply twice before East replies. Track the call IDs and explain why a correct total can still hide a location error.
-6. In `#ai-security`, hide an instruction in a document, then switch the defences on one at a time.
-7. In `#ai-evals`, grade the same recorded trials under two passing rules. Then use the grader experiment to distinguish an incomplete lookup from an incorrect count.
+3. In `#ai-apis`, advance through the bytes of “café” until the event can be dispatched. Then stop a streamed reply after its finish reason and compare that marker with the last text fragment.
+4. In `#ai-rag`, change how the document is cut into pieces and watch when a cut splits an answer.
+5. In `#ai-agents`, deliver call c8 twice, then c9, and watch that the display still waits for East. A correct total can still hide a location error.
+6. In `#ai-security`, start with no defence and watch the assistant read a stranger’s mail. Then switch the defences on and see which attacks still work.
+7. In `#ai-evals`, grade the same recorded trials under two passing rules. Then use the grader experiment to distinguish a right count with a missing lookup from a wrong count.
 
-Use the local GGUF exercise to inspect metadata. To try a runtime, install Ollama, choose a model whose license and size suit your machine, and replace `MODEL` in `ollama run MODEL` with its name. Use `ollama list` to confirm the installed model. Use the chapter's local endpoint exercise before connecting a remote API. Keep credentials in the local environment and use sample inputs for evaluation.
+Use the GGUF exercise in Running Models to read a file header. To try a runtime, follow that chapter’s Ollama commands: `ollama list` shows the models already on the disk, and `ollama run` starts one. Use the chapter’s local endpoint before connecting a remote API. Keep credentials in the local environment and use sample inputs for evaluation.
 
 The project `#pr-agent` puts these chapters to work: an assistant that runs entirely on your computer, reads your notes and asks before it changes anything.
 

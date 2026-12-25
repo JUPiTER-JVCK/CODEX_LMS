@@ -9,7 +9,7 @@ CODEX_LMS is an offline computing course with a browser book, terminal reader, a
 | [Terminal App and Single-File Bundle](Terminal-App-and-Single-File-Bundle.md) | Terminal navigation, local builds, and the release HTML's command-line modes. |
 | [Apple App for macOS and iOS](Apple-App-macOS-and-iOS.md) | Native reader features, download locations, and Xcode build commands. |
 | [Architecture, Build, and Testing](Architecture-Build-and-Testing.md) | Source layout, build steps, and the checks GitHub Actions runs. |
-| [Interactive Labs](Learn-to-Code-and-Interactive-Labs.md) | Bit's programming chapters and the widget index. |
+| [Interactive Labs](Learn-to-Code-and-Interactive-Labs.md) | Bit’s chapters in Programming, and the widget index. |
 | [Protocol and System Labs](Protocol-and-System-Labs.md) | The labs rebuilt from Apex, by chapter. |
 | [Data, SQL, ML, and OpenCV](Data-SQL-ML-and-OpenCV.md) | Data chapters and local Python setup. |
 | [AI Engineering and Agents](AI-Engineering-and-Agents.md) | AI concepts, APIs, and local runtimes. |

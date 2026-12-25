@@ -1,22 +1,22 @@
 # Data, SQL, ML, and OpenCV
 
-Follow the fifteen chapters of the parts Databases and Data Analysis and Machine Learning in the [curriculum map](Curriculum-and-Book-Map.md): tables and databases first, then analysis, then models. Start by recording which columns are missing, invalid, or duplicated. Then compare a query or model against a result you can explain by hand.
+Follow the fifteen chapters of the parts Databases and Data Analysis and Machine Learning in the [curriculum map](Curriculum-and-Book-Map.md): tables and databases first, then analysis, then models. In Data Science, count missing records by group and check duplicates by keys before deleting anything. Then compare a query or model against a result you can explain by hand.
 
 ## Follow a measurement through the workbook
 
 | Chapter | Experiment | Check your result |
 | --- | --- | --- |
-| `#csv` | Step through a line break inside quotes | The field keeps the line break |
-| `#sql` | Move a two-row window from East to West | The first West total contains only West |
-| `#sql-analytics` | Solve the tasks on real tables in the page | The checker compares your rows and not your text |
-| `#db-engine` | Remove the index and run the same query | The plan changes from SEARCH to SCAN |
-| `#db-tx` | Let two people book the last seat | Without a condition in the write, both get it |
-| `#datascience` | Give two releases the same workload | The faster release regains its 10 ms advantage |
-| `#stats` | Peek at a test every day and stop at the first success | False alarms rise far above five per cent |
-| `#datamining` | Double both word counts | The vector grows and the cosine stays at one |
-| `#opencv` | Open a square mask with and without a pinhole | With the hole, every possible 3 × 3 patch misses a pixel |
+| `#csv` | Step through a quoted hall name that contains a line feed | The record keeps both lines of the name |
+| `#sql` | Slide a two-row window from the last East row into West | The last East reading does not follow you into West |
+| `#sql-analytics` | Solve the six questions from the operations desk | Any query that returns the same rows counts as correct |
+| `#db-engine` | Give `events` an index and explain the same query | SCAN becomes SEARCH |
+| `#db-tx` | Let two programs sell the last seat | Both read one free seat, both write zero, and both confirm |
+| `#datascience` | Compare two server versions on mixed file sizes | A saves 10 ms on either size, yet the observed means reverse |
+| `#stats` | Look at the data ten times and stop at the first good moment | The false alarms multiply |
+| `#datamining` | Move the new log to (4, 2) | The square lies twice as far from the origin, and the cosine stays at one |
 | `#ml` | Compare one vote with three at 30 °C | Two normal neighbours outvote one fault |
-| `#ml-neural` | Train three neurons on a ring | The boundary becomes a triangle |
+| `#opencv` | Open a square mask with and without a pinhole | With the hole, every possible 3 × 3 patch misses a pixel |
+| `#ml-neural` | Train three neurons on a ring | The three neurons draw a triangle |
 
 ## Local tools
 
