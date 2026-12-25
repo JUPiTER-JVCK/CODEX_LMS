@@ -1,0 +1,19 @@
+name: Docker Linux check
+on:
+  push:
+    branches: [cursor/docker-linux-check-3f50]
+  workflow_dispatch:
+jobs:
+  docker-linux-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run the Containers chapter Docker commands
+        run: bash tools/docker_linux_check.sh
+      - name: Save the log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-linux-check-log
+          path: /tmp/docker-linux-check.log
