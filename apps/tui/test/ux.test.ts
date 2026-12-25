@@ -517,5 +517,29 @@ test("an old address opens the place its content has now", () => {
     assert.equal(again.chapterId, "ssh", "a saved last page that is gone");
     assert.equal(store.last, "ssh");
     assert.equal(dumpChapter(book, "old", 80), dumpChapter(book, "ssh", 80), "--dump follows too");
+    assert.equal(dumpChapter(book, "old/part", 80), dumpChapter(book, "dns", 80), "--dump follows an old section address");
+    assert.equal(dumpChapter(book, "dns/moved", 80), dumpChapter(book, "ssh", 80), "--dump follows a section that left its chapter");
+    assert.equal(dumpChapter(book, "dns/practice", 80), dumpChapter(book, "dns", 80), "--dump of a live section prints its chapter");
   } finally { book.redirects = real; }
+});
+
+test("--dump follows a sample of old section addresses in the book", () => {
+  const sample = [
+    "hack-identity/fixation",
+    "thinking/git",
+    "thinking/where-bugs-live",
+    "networks/ifconfig-intro",
+    "rfdev-layers/ble-hop",
+    "sec-identity/test-the-table",
+    "ports/step-1-wake-the-arp-table",
+    "js-basics/keys-are-strings-and-their-order-has-a-rule",
+    "node/cmd-express-static",
+    "httpclient/hc-ex-robots",
+  ];
+  for (const old of sample) {
+    const dest = book.redirects[old];
+    assert.ok(dest, old + " is a redirect");
+    const chapter = dest.split("/")[0];
+    assert.equal(dumpChapter(book, old, 80), dumpChapter(book, chapter, 80), old + " dumps " + chapter);
+  }
 });
