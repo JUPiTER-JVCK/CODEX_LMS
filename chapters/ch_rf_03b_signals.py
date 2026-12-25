@@ -35,7 +35,7 @@ blocks = [
     P('''Keep the jobs apart. Beginners see a wrong result and change everything at once. If the pulses look clean but the bits make no sense, the demodulator is fine, and the mistake is in job 2 or 3.
     The sender did the same four jobs in the opposite order, and most of them happened in **firmware**. A cheap sensor contains a microcontroller, a thermometer chip and a tiny transmitter with one data pin. The program sleeps, wakes up, measures, builds a frame of a few bytes, turns every bit into a pattern of on and off, wiggles the pin with exact timing, repeats that a few times and goes back to sleep. Two AA batteries last for years because it is awake for well under one per cent of the time.'''),
 
-    H2('Job 1: what changes on the wave?', 'demod'),
+    H2('Job 1, demodulation: what changes on the wave?', 'demod'),
     P('''[Radio from the Ground Up](#rf-physics/modulation) introduced the possibilities. Here they are again as a field guide, with the way they look in the I/Q samples and where you meet them:'''),
     TABLE(['Name', 'What carries the bits', 'In the samples', 'Where'], [
         ['**OOK / ASK**', 'carrier on or off, strong or weak', 'the *length* of the pointer jumps', 'cheap sensors, remote controls, ADS-B, RFID'],
@@ -184,7 +184,7 @@ blocks = [
     print("again :", whiten(whiten(quiet)).hex(" "))
     '''),
 
-    H2('Job 4: from bits to meaning', 'frame'),
+    H2('Job 4, frame and checksum: from bits to meaning', 'frame'),
     P('''You have five bytes and no manual. The method now is the same as for [an unknown file format](#formats/parse): change one thing in the world and see which bits follow. Our sensor was recorded three times, and somebody wrote down what a second thermometer beside it showed:'''),
     RUN('''
     recordings = [("%s", %s),
@@ -264,7 +264,7 @@ blocks = [
     P('''Voting is a tiny **error-correcting code**, and an inefficient one: three times the airtime. Better codes reach the same with less. Wi-Fi’s coding rate of 5/6 adds one check bit to every five data bits. Bluetooth’s long-range mode uses [eight symbols for a bit](#ble/ble-phy). The bargain is always the same: more airtime, more reach.
     A voted frame that passes the CRC is good evidence. A voted frame without any check is a guess with a nice procedure, so say in your report which one you had.'''),
 
-    H2('Let the tools help', 'tools'),
+    H2('`rtl_433 -A` and other analysers: let the tools help', 'tools'),
     P('''You now understand what the automatic tools do, and that makes their output readable. `rtl_433` can analyse unknown pulses and suggest a decoder:'''),
     CMD('rtl_433 -A', 'net-rf', 'brew:rtl_433', 'Analyse the pulses of an unknown sensor: list the lengths, guess the line code and suggest a decoder.', 'rtl_433 -A [-f FREQ] [-r FILE] [-X SPEC]',
         ['For each burst, `-A` prints a histogram of pulse and gap lengths, a guess at the modulation and a decoder specification to try. It works live or on a recording with `-r`. Give the specification back with `-X`, and the messages are printed as hex.', '**Platform.** macOS, Linux and Windows.'],

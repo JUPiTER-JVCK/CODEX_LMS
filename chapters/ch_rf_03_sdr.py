@@ -27,7 +27,7 @@ blocks = [
     ], 'RTL-SDR Blog V3'),
     P('''The V3 works with the usual `librtlsdr` software. The maker’s own fork adds a tuner fix for use above about 1.5 GHz and switches to direct sampling by itself below 24 MHz [DS]. The later **V4** has a different tuner and an upconverter for shortwave, and needs that fork or an equivalent, so check which model a guide is written for.'''),
 
-    H2('Follow the wave through the box', 'chain'),
+    H2('The receiver chain: follow the wave through the box', 'chain'),
     P('''Each stage does one simple thing. The numbers below come from the source code of the driver library, `librtlsdr`, so you can look every one of them up [DS]:'''),
     ASCII('''
       ⟪d:stage⟫                         ⟪d:example: an FM station at 100.1 MHz⟫
@@ -75,7 +75,7 @@ blocks = [
         gotchas=['The tool itself warns: use at your own risk, above all `-w`. A wrong ID can make the driver ignore the receiver.', 'The rtl-sdr-blog driver recognises its own models by their names, so do not change the maker and product texts.'],
         notes=['Reading is read-only. Writing changes your own device permanently until you write it back.'], see=['rtl_test', 'lsusb'], tags=['sdr', 'rtl-sdr', 'usb', 'rf']),
 
-    H2('Two numbers for every moment', 'iq'),
+    H2('I/Q samples: two numbers for every moment', 'iq'),
     P('''Imagine a wheel with one spoke, seen from the front. Its **horizontal** position and its **vertical** position together tell you where the spoke points. Watch only one of them and you cannot tell whether the wheel turns left or right.
     A radio sample works the same way. **I** (in-phase) and **Q** (quadrature) are the two positions. The receiver is tuned to a centre frequency. A signal slightly above it turns the spoke one way, and a signal slightly below turns it the other way. The length of the spoke is the strength of the signal.'''),
     P('''The V3 sends each position as one unsigned byte: I, Q, I, Q and so on. Zero volts is near 127.5, so subtract that and divide:'''),
@@ -193,7 +193,7 @@ blocks = [
         gotchas=['There is no password and no encryption. Anybody who can reach the port can retune your receiver and **switch on the bias tee**. Keep it on 127.0.0.1 and use an [SSH tunnel](#ssh).', 'Wi-Fi with short interruptions gives short holes in the samples.'],
         notes=['Receive only. Offer it to your own devices, not to the internet.'], see=['rtl_test', 'rtl_sdr', 'rtl_biast'], tags=['sdr', 'rtl-sdr', 'tcp', 'rf']),
 
-    H2('Find the tone', 'fft'),
+    H2('Fourier transform and waterfall: find the tone', 'fft'),
     P('''To find how fast the wheel turns, compare the samples with test wheels that turn at known speeds. The one that stays in step gives the largest sum. That is a **discrete Fourier transform**. An FFT computes the same answer faster. With `n` samples, the test speeds are `rate / n` apart; one step is a **bin**.'''),
     RUN('''
     import cmath, random
@@ -306,7 +306,7 @@ blocks = [
     WIDGET('rffold'),
     P('''20 MHz and 8.8 MHz give the same samples. No software can separate them afterwards. A filter before the receiver can. The V3 datasheet gives the upper limit as 24 MHz in one place and about 28.8 MHz in another, so treat 24 MHz as the switching point and check anything above it.'''),
 
-    H2('The switch that puts power on the antenna', 'bias'),
+    H2('Bias tee: the switch that puts power on the antenna', 'bias'),
     P('''A **bias tee** sends direct current up the antenna cable to feed a small amplifier near the antenna. Many antennas are a short circuit for direct current, and the datasheet warns against switching the bias tee on into one. The V3 has protection, but protection is not a reason to test it.'''),
     CMD('rtl_biast', 'net-rf', 'brew:librtlsdr', 'Switch the bias tee: 4.5 V on the antenna connector of an RTL-SDR Blog V3.', 'rtl_biast -b 0|1',
         ['Use it only when a powered amplifier that accepts this voltage is connected. Switch it off before you change the antenna.', '**Platform.** macOS and Linux, with a librtlsdr build that includes this tool.'],
@@ -506,7 +506,7 @@ blocks = [
 
 CHAPTER = chapter('sdr-basics', 'SDR Fundamentals: RTL-SDR V3 and IQ Samples',
                   'Turn raw receiver bytes into complex samples, find a tone, choose a sample rate, and recognise an alias',
-                  'rfdev-wifimon', 130,
+                  'rf-physics', 130,
                   ['Follow a signal through mixer, sampler, filter and USB', 'Explain I and Q, and convert 8-bit samples', 'Relate sample rate to the visible band and the bin width', 'Find a tone and state the uncertainty', 'Recognise aliases, including the 14.4 MHz fold', 'Set the gain from the samples, and test for overload', 'Use the bias tee and rtl_tcp safely'],
                   blocks, [('SDR', 'software-defined radio: a receiver that hands samples to a program'), ('I/Q', 'two values for each moment that give a signal’s position on a circle'), ('baseband', 'a signal shifted down so that the tuned frequency sits at zero'),
                            ('alias (sampling)', 'a signal that appears at a false frequency because of sampling'), ('direct sampling', 'sampling the antenna signal without a tuner'), ('bias tee', 'a circuit that puts direct current on the antenna cable to power an amplifier'),

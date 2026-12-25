@@ -79,7 +79,7 @@ blocks = [
         gotchas=['Distortion near a strong station usually means too much gain. Lower it.'],
         notes=['Receive only. Use it for public broadcasts.'], see=['rtl_sdr', 'rtl_test'], tags=['sdr', 'rtl-sdr', 'fm', 'rf']),
 
-    H2('An aircraft frame, digit by digit', 'adsb'),
+    H2('ADS-B: an aircraft frame, digit by digit', 'adsb'),
     P('''Aircraft broadcast their identity and position on 1090 MHz for anybody to receive. This is an invented identification frame of 112 bits, or 28 hex digits:'''),
     ANAT('A DF17 identification frame', [(G[:2], 'format 17, an ADS-B message, plus the capability'), (G[2:8], 'the 24-bit aircraft address'), (G[8:22], 'the message: type 4, then eight characters of 6 bits, “LAB101”'), (G[22:], 'CRC-24 over everything before it')]),
     WIDGET('rfadsb', frames=[f['frame'] for f in FR]),
@@ -202,7 +202,7 @@ blocks = [
         gotchas=['Some versions repair one or two wrong bits. A repaired frame is weaker evidence: check the options of your version.'],
         notes=['Receive only. Rules on publishing what you receive differ by country.'], see=['rtl_test', 'rtl_sdr'], tags=['sdr', 'ads-b', 'rf']),
 
-    H2('Your sensor, the neighbour’s and a hot room', 'sensor'),
+    H2('Cleaning `rtl_433` data: your sensor, the neighbour’s and a hot room', 'sensor'),
     P('''`rtl_433` recognises hundreds of small sensors and prints one JSON object for each message. Real output needs cleaning. The lab file contains your own sensor, `Lab-Thermo` number 42, every ten minutes, and three kinds of trouble.'''),
     fixture('rtl433_lab.jsonl'),
     RUN('''
@@ -253,7 +253,7 @@ blocks = [
         gotchas=['Sensors repeat each message several times, so count distinct messages.', 'Many sensors choose a new ID when the battery is changed.'],
         notes=['Receive only. Neighbours’ sensors can reveal when somebody is at home: store your own IDs and nothing else.'], see=['rtl_power', 'jq'], tags=['sdr', '433mhz', 'sensor', 'json', 'rf']),
 
-    H2('Is it drifting, or are you?', 'drift'),
+    H2('Frequency drift: is it drifting, or are you?', 'drift'),
     P('''Your sensor’s maker says 433.920 MHz. You hold its transmitter on for a test and sweep the band every ten minutes. The peak moves. But the receiver’s own clock is not perfect either. An error of 1 ppm at 433.92 MHz is 434 Hz.'''),
     WIDGET('rfsweep', csv=text('rtl_power_433.csv')),
     P('''The peak moves 8 kHz, about 18 ppm. A constant error in the receiver shifts all five peaks by the same amount, so it cannot explain movement. A receiver that is warming up could. Measure something with a known, steady frequency at the start and the end. If the reference stays and the sensor moves, the sensor is drifting.'''),

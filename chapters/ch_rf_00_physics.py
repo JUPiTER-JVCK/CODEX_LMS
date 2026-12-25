@@ -147,7 +147,7 @@ blocks = [
         ['A person in the way', '3 to 6 dB', 'more'],
     ], 'Ballpark figures only. Published measurements vary widely with thickness and moisture, so measure your own wall before you rely on one.'),
 
-    H2('Noise decides what is weak', 'noise'),
+    H2('Noise and sensitivity: what is weak?', 'noise'),
     P('''Why can a receiver not just amplify a weak signal until it is strong? Because it amplifies the noise with it. Every warm object, the antenna and the receiver’s own first transistor included, produces radio noise. At room temperature the amount is known exactly: **−174 dBm in every hertz of bandwidth**. A receiver that listens to a wider band collects more of it:'''),
     TEXT('''
     noise floor (dBm) = −174 + 10 × log10(bandwidth in Hz) + noise figure of the receiver (dB)
@@ -182,7 +182,7 @@ blocks = [
     '''),
     P('''Four times the bandwidth collects four times the noise, so the SNR falls by 6 dB; Shannon’s capacity does not fall, but a real wide channel can still fail at the edge because its slowest rate needs a minimum SNR. That is why access points fall back to 20 MHz, and why “80 MHz” on the box is not automatically better.'''),
 
-    H2('Too strong is also a problem', 'overload'),
+    H2('Overload and dynamic range: too strong is also a problem', 'overload'),
     P('''Weak signals are half the story. A receiver also has a largest signal it can handle. Above it, the amplifiers bend the waveform, and a bent waveform contains frequencies that were never transmitted. The spectrum fills with copies and mixtures of the real signals, called **intermodulation**. Everything looks alive, and most of it is false.
     The gap between the weakest and the strongest signal that a receiver can handle *at the same time* is its **dynamic range**. For a digital receiver the number of bits sets an upper limit of about 6 dB per bit. The RTL-SDR’s 8 bits give about 50 dB before processing. If an FM station arrives 60 dB stronger than your sensor and both are inside the band, there is no gain setting that shows both properly. You need a filter in front of the receiver, or another place to stand.'''),
     ASCII('''
@@ -198,7 +198,7 @@ blocks = [
     '''),
     P('''More gain moves the whole usable window down, towards weak signals, and the overload line comes down with it. Less gain moves it up. A reliable test for overload: **lower the gain by 10 dB**. A real signal drops by about 10 dB. A false one, made by overload, drops much faster or vanishes. You will use this in [SDR Fundamentals](#sdr-basics/gain).'''),
 
-    H2('Rooms full of copies', 'multipath'),
+    H2('Multipath and fading: rooms full of copies', 'multipath'),
     P('''Indoors a wave arrives by many paths: straight, off the wall, off the filing cabinet, off the floor. Each copy has travelled a different distance, so it is at a different point in its cycle. Where copies agree, they add. Where they are half a wavelength apart, they cancel. This is **multipath**, and the cancelling spots are **fades**.
     Half a wavelength at 2.4 GHz is 6 cm. That is why moving a receiver by the width of a hand can change a reading by 20 dB, and why a single signal reading from one spot is a poor measurement.'''),
     RUN('''
@@ -217,7 +217,7 @@ blocks = [
     P('''One direct wave and one reflection from a wall, and the level swings by more than 15 dB within a few centimetres. Nothing moved except the receiver. Radio designers fight this in three ways, and you will see all three in the coming chapters: **several antennas** (one is usually out of the fade), **many narrow carriers** instead of one wide one (OFDM, used by Wi-Fi) and **frequency hopping** (Bluetooth, because a fade at one frequency is usually not a fade at another).'''),
     CALLOUT('try', 'Measure it without any special equipment', 'Most systems will show the signal level of your own Wi-Fi connection. On macOS hold Option and click the Wi-Fi icon; on Linux run `iw dev wlan0 link`. Write down ten readings while you slide the laptop slowly along one metre of table. Report the median and the spread. After that you will not trust a single number again.'),
 
-    H2('Putting bits on a wave', 'modulation'),
+    H2('Modulation: putting bits on a wave', 'modulation'),
     P('''An unchanging wave carries no information except “I am here”. To send bits you must change something: the wave’s strength (**amplitude**), its **frequency** or its position in the cycle (**phase**). Each choice has a name, and each name appears in a chapter to come:'''),
     ASCII('''
       bits            1       0       1       1       0
@@ -250,7 +250,7 @@ blocks = [
     '''),
     P('''The position on that map is a pair of numbers, across and up. SDR people call them **I and Q**, and [SDR Fundamentals](#sdr-basics/iq) starts there.'''),
 
-    H2('Sharing the air', 'sharing'),
+    H2('Channel access: sharing the air', 'sharing'),
     P('''A cable belongs to its two ends. The air belongs to everybody, so each system needs a rule for whose turn it is. There are only a few ideas, and knowing which one a system uses tells you what its captures will look like:'''),
     TABLE(['Rule', 'How it works', 'Used by', 'What you see in a capture'], [
         ['Listen before talking (CSMA/CA)', 'wait for silence, then a random extra delay', 'Wi-Fi, Zigbee, Thread', 'irregular gaps, retries, acknowledgements'],
@@ -390,7 +390,7 @@ So look for something the budget left out: the sensor’s antenna is probably fa
 
 CHAPTER = chapter('rf-physics', 'Radio from the Ground Up: Waves, Decibels and Link Budgets',
                   'Work out whether a signal should be there: wavelength, dBm, antennas, path loss, noise, interference and the ways bits ride on a wave',
-                  'ipsec', 95,
+                  'defend', 95,
                   ['Convert between frequency, wavelength, milliwatts and dBm', 'Build a link budget and find the margin', 'Explain why speed, range and bandwidth trade against each other', 'Tell weakness, interference, overload and multipath apart', 'Name the modulation and sharing rule behind each wireless system in this book'],
                   blocks, [('wavelength', 'the distance a wave travels in one cycle; about 300 divided by the frequency in MHz, in metres'), ('decibel (dB)', 'a ratio on a logarithmic scale: +10 dB is ten times the power, +3 dB twice'), ('dBm', 'power compared with one milliwatt'), ('dBi', 'antenna gain compared with an antenna that radiates equally in every direction'),
                            ('EIRP', 'effective radiated power in the antenna’s best direction: transmit power plus gain'), ('path loss', 'how much weaker a signal is after crossing a distance'), ('noise floor', 'the noise power in the receiver’s bandwidth, below which most signals cannot be decoded'), 
