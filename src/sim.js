@@ -281,11 +281,11 @@ var SIM = (function () {
       case 'sub': { var saveCwd = this.cwd, saveV = n.group ? null : JSON.stringify(this.vars); var r3 = this.withRedirs(n.redirs, io, function (io2) { return self.exec(n.body, io2); }); if (!n.group) { this.cwd = saveCwd; this.vars = JSON.parse(saveV); } return r3; }
       case 'for': {
         var items = []; (n.items || []).forEach(function (w) { items = items.concat(self.expandWord(w)); });
-        var out = '', er = '';
+        var out = '', er = '', plan = this.openRedirs(n.redirs);
         for (var k = 0; k < items.length; k++) {
           this.vars[n.v] = items[k]; var rb = this.exec(n.body, io); out += rb.out; er += rb.err; if (this.brk) { this.brk = 0; break; }
         }
-        return this.redirOut({ out: out, err: er }, n.redirs);
+        return this.redirOut({ out: out, err: er }, n.redirs, plan);
       }
       case 'while': {
         var wo = '', we = '', guard = 0;
@@ -302,26 +302,53 @@ var SIM = (function () {
     throw fail('bad node');
   };
 
-  Shell.prototype.redirOut = function (r, redirs) {
-    if (!redirs || !redirs.length) return r;
-    var self = this, out = r.out, err = r.err;
-    redirs.forEach(function (rd) {
-      if (rd.op === '2>&1') { out += err; err = ''; return; }
-      var file = self.expandWord(rd.w)[0] || '', ab = self.abs(file);
-      if (rd.op === '>' || rd.op === '>>') { self.fsWrite(ab, out, rd.op === '>>'); out = ''; }
-      else if (rd.op === '2>' || rd.op === '2>>') { self.fsWrite(ab, err, rd.op === '2>>'); err = ''; }
-      else if (rd.op === '&>' || rd.op === '&>>') { self.fsWrite(ab, out + err, rd.op === '&>>'); out = ''; err = ''; }
+  /* Open output files left to right, before the command. `>` truncates now, so
+     `sort data.txt > data.txt` reads an empty file. `2>&1` copies where fd 1 points at that moment. */
+  Shell.prototype.openRedirs = function (redirs) {
+    var self = this, plan = { out: { tty: 1 }, err: { tty: 1 }, inp: null, hasIn: 0 };
+    function copy(d) { return { tty: d.tty, path: d.path, append: d.append }; }
+    function dest(file, append) {
+      var ab = self.abs(file);
+      if (ab !== '/dev/null') {
+        if (!append) self.fsWrite(ab, '', false);
+        else if (self.fs.read(ab) === null) self.fsWrite(ab, '', false);
+      }
+      return { tty: 0, path: ab, append: append ? 1 : 0 };
+    }
+    (redirs || []).forEach(function (rd) {
+      if (rd.op === '<') {
+        var f = self.expandWord(rd.w)[0], c = self.fs.read(self.abs(f));
+        if (c === null) throw fail(f + ': no such file or directory');
+        plan.inp = c; plan.hasIn = 1; return;
+      }
+      if (rd.op === '<<<') { plan.inp = self.expandWord(rd.w, true).join(' ') + '\n'; plan.hasIn = 1; return; }
+      if (rd.op === '2>&1') { plan.err = copy(plan.out); return; }
+      var file = self.expandWord(rd.w)[0] || '';
+      var append = rd.op === '>>' || rd.op === '2>>' || rd.op === '&>>';
+      var d = dest(file, append);
+      if (rd.op === '>' || rd.op === '>>' || rd.op === '1>') plan.out = d;
+      else if (rd.op === '2>' || rd.op === '2>>') plan.err = d;
+      else if (rd.op === '&>' || rd.op === '&>>') { plan.out = d; plan.err = copy(d); }
     });
+    return plan;
+  };
+  Shell.prototype.redirOut = function (r, redirs, plan) {
+    if (!redirs || !redirs.length) return r;
+    plan = plan || this.openRedirs(redirs);
+    var out = r.out, err = r.err;
+    if (!plan.out.tty) { this.fsWrite(plan.out.path, out, plan.out.append); out = ''; }
+    if (!plan.err.tty) {
+      var append = plan.err.append || (!plan.out.tty && plan.err.path === plan.out.path);
+      this.fsWrite(plan.err.path, err, append);
+      err = '';
+    }
     return { out: out, err: err };
   };
   Shell.prototype.withRedirs = function (redirs, io, fn) {
-    var inp = io.in, self = this;
-    (redirs || []).forEach(function (rd) {
-      if (rd.op === '<') { var f = self.expandWord(rd.w)[0], c = self.fs.read(self.abs(f)); if (c === null) throw fail(f + ': no such file or directory'); inp = c; }
-      if (rd.op === '<<<') inp = self.expandWord(rd.w, true).join(' ') + '\n';
-    });
+    var plan = this.openRedirs(redirs);
+    var inp = plan.hasIn ? plan.inp : io.in;
     var r = fn({ in: inp, tty: io.tty && !(redirs || []).length });
-    return this.redirOut(r, redirs);
+    return this.redirOut(r, redirs, plan);
   };
   Shell.prototype.fsWrite = function (ab, data, append) {
     if (ab === '/dev/null') return;
