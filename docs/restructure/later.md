@@ -40,7 +40,7 @@ New ideas during the content freeze (D14), and sections that still seem misplace
 | C3 would move the PyCharm picture, two sentences and setup-ex-one-python-file-two-ways. C34 would move three exercises into py-basics and py-data. | Phase 4 wave 2, BLUEPRINT G03 and G04 |
 | py-files has no Common mistakes and no See it for real. | Phase 4 wave 2, U05b |
 | The caption of py-oop shows a generator chain and fits generators, not the chapter as a whole. | Phase 4 wave 2, Audit U05b |
-| algorithms: the opening picture still shows merge sort, which this chapter does not teach. | Phase 4 wave 2, Audit U06 |
+| algorithms: the opening picture showed merge sort, which this chapter does not teach. Replaced on 24 December 2026 with breadth-first search. | Phase 4 wave 2, Audit U06 |
 | os-internals/practice: the project says to run each step on a Linux machine. The student has not been given one yet. | Phase 4 wave 2, Audit U06 |
 | algorithms/graphs holds order, shortest paths, spanning trees and flow under one heading. | Phase 4 wave 2, Audit U06 |
 | B04 pr-search says the page needs The DOM, which is part 8. The box should say so. | Phase 4 wave 2, Audit U06 |

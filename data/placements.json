@@ -1302,7 +1302,7 @@
   "py-modules": "Python looks in one place after the other and takes the first match. That is also why your own file must not be called json.py.",
   "py-oop": "Nothing moves until the end of the chain asks for a value. That is why a file of ten gigabytes needs no more memory than one line.",
   "structures": "The same values can be kept in different shapes. The shape decides what is quick and what is slow.",
-  "algorithms": "Merge sort at work on 32 numbers. Small ordered runs become larger ones, and five rounds are enough.",
+  "algorithms": "Breadth-first search on a small graph. Every place one step away is visited before any place two steps away.",
   "py-net": "Eight questions at once instead of one after the other. Four ports answer, and each answer gets a name.",
   "csv": "A CSV file is text with commas. One comma too many inside a value, without quotes, and the whole row slips.",
   "sql": "A join draws lines between rows whose keys agree. Some rows find several partners, some find none.",

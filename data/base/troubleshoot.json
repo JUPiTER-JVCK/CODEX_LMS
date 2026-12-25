@@ -1395,7 +1395,7 @@
        "ok": false
       },
       {
-       "text": "The system proxy settings (`scutil --proxy`) and per-domain resolvers (`scutil --dns`)",
+       "text": "The system proxy settings (`scutil --proxy`), including a PAC file",
        "ok": true
       },
       {
@@ -1408,7 +1408,7 @@
       }
      ],
      "answers": [],
-     "why": "dig and curl bypass the system proxy and, for dig, the macOS resolver. Browsers use both, so a proxy, PAC file or split-DNS entry can break only them.",
+     "why": "curl takes its proxy from its own options, its config file or environment variables, not from System Settings. Safari uses System Settings. A system proxy or a PAC file can break Safari while curl still works. A split-DNS entry is not the cause here, because curl uses the same macOS resolver as Safari. dig asks a nameserver itself.",
      "line": 985
     }
    ],
