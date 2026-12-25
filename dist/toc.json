@@ -4190,7 +4190,7 @@
    "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
    "part": "code",
    "section": "Python",
-   "time": 144,
+   "time": 145,
    "level": "core",
    "sections": [
     {
@@ -4721,7 +4721,7 @@
    "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
    "part": "code",
    "section": "Python",
-   "time": 142,
+   "time": 140,
    "level": "core",
    "sections": [
     {
@@ -4862,7 +4862,7 @@
    "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
    "part": "code",
    "section": "Python",
-   "time": 169,
+   "time": 170,
    "level": "intermediate",
    "sections": [
     {

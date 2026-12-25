@@ -383,7 +383,7 @@
   },
   {
    "t": "p",
-   "text": "curl's exit status and message name the layer: `(6)` could not resolve, `(7)` could not connect, `(28)` timed out, `(35)` or `(60)` TLS handshake or certificate problem, and any HTTP status is a server answer (a 5xx is the server's problem, not yours). [HTTP and TLS](#http) names exit status `0`, `22`, `28`, `35` and `60` in several places. It has no single table of curl's exit statuses, and it does not list `6` or `7`.",
+   "text": "curl's exit status and message name the layer: `(6)` could not resolve, `(7)` could not connect, `(28)` timed out, `(35)` or `(60)` TLS handshake or certificate problem, and any HTTP status is a server answer (a 5xx is the server's problem, not yours). The `curl` card in [HTTP and TLS](#http/cmd-curl) has a small table of exit statuses `0`, `6`, `7`, `22`, `28`, `35` and `60`.",
    "line": 173
   },
   {
@@ -886,7 +886,7 @@
   },
   {
    "t": "p",
-   "text": "Check whether a proxy is silently in the path. Browsers follow the system proxy settings; `curl` ignores them and only reads environment variables such as `https_proxy`, so \"curl works, Safari does not\" often means a proxy or an auto-config (PAC) file is involved.",
+   "text": "Check whether a proxy is silently in the path. Browsers follow the system proxy settings; `curl` takes a proxy from its own options, its config file or environment variables such as `https_proxy`, so \"curl works, Safari does not\" often means a proxy or an auto-config (PAC) file is involved.",
    "line": 459
   },
   {

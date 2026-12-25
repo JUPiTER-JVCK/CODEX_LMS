@@ -4,7 +4,7 @@
  "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
  "part": "code",
  "num": "",
- "time": 142,
+ "time": 140,
  "level": "core",
  "goals": [
   "Explain what import does, where Python looks for modules, and fix ModuleNotFoundError and shadowing",

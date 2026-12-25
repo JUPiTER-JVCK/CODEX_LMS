@@ -7,13 +7,32 @@
 - **Done:** wave 3 (G07, G08, G12, G14, G15, G19, G20) and the warning boxes Gotti approved. PR 64 is merged. That ends Task 3.3.
 - **Done:** the pilot of Phase 4 (Task 4.1 and Task 4.3: `files`, `code-hello`, `code-vars`). Gotti approved it at Gate 4 on 24 December 2026, with no corrections to `STYLE.md`. PR 67 is merged. CI checks for loss at phase 4 from this pilot on.
 - **Done:** Task 4.4, wave 1 (U01 to U04). PR 69 is merged into `restructure/v2` at `963f544`.
-- **Done:** Task 4.4, wave 2 (U05a, U05b, U06, U07, U08). Gotti merged PR 70 into `restructure/v2` at `e0e9e31` on 24 December 2026. The merge is not an answer to the wave 2 questions. Those questions stay open, including the locked `py-files` box `93881d6dde7b`, which was not changed.
-- **Now:** Task 4.4, wave 3 (U09, U10a, U10b, U11, U12: 22 chapters) is in a draft pull request into `restructure/v2` and waits for Gotti. Each unit has [shape] and [edit] commits and was read a second time by another agent. The changed claims and the numbered second-reader reports are in `changes/`. `css` stays one chapter of 205 minutes. A split is proposed and was not done.
+- **Done:** Task 4.4, wave 2 (U05a, U05b, U06, U07, U08). Gotti merged PR 70 into `restructure/v2` at `e0e9e31` on 24 December 2026. The merge was not an answer to the wave 2 questions. Gotti answered those questions on 24 December 2026. The answers are in their own commit on this wave 3 branch.
+- **Now:** Task 4.4, wave 3 (U09, U10a, U10b, U11, U12: 22 chapters) is on `cursor/phase4-wave3-3f50` and waits for Gotti. No pull request for this branch was open when that was checked on GitHub. Each unit has [shape] and [edit] commits and was read a second time by another agent. The changed claims and the numbered second-reader reports are in `changes/`. `css` stays one chapter of 205 minutes. A split is proposed and was not done.
 - **Next:** wave 4, after Gotti has read wave 3. Do not start it before that.
+
+## Wave 2 answers, 24 December 2026
+
+Gotti answered the open Phase 4 wave 2 questions on 24 December 2026. These changes are in their own commit on the wave 3 branch.
+
+- Locked box `93881d6dde7b` in `py-files`: "as shown in the cards below" is now "as shown in the command reference".
+- E038: the exercise title is "One Python file, three ways". The id and the task stay.
+- E101: the 8 ms DNS step is the case where the resolver already has the answer; a miss at the resolver takes longer. 8, 30 and 20 stay.
+- E105: browsers may use the macOS proxy settings; curl takes its proxy from its own options, config file or environment variables. E130 stays open.
+- E113: closed. The old `-r` claim appears nowhere in the live book. Apple's manual: `-r` uses the RIPE database, and `-Q` does not follow referrals.
+- E127: the curl card has a small table of exit statuses 0, 6, 7, 22, 28, 35 and 60. The curl card still names exit status 28.
+- E412 and the site-check sample: re-recorded on 24 December 2026. Certificate dates will differ.
+- Choice: `422 Unprocessable Content` is in the 4xx row of the `http` status-code table.
+- Choice: rule 8 exception. Single read-only lookups to `example.com`, `api.github.com` and `cloudflare.com` are allowed as examples. No scanning or load testing of them. Practice exercises stay on `badssl.com` and `toscrape.com`. Chapters were not rewritten to add new lookups. `CLAUDE.md` and `PLAN.md` were not changed.
+- Choice: British spelling applies to card warnings too. No card warning needed a change.
+- algorithms: the merge-sort picture does not match the chapter. `data/placements.json` was not edited.
+- pr-search: the box already says the page needs The DOM. `data/placements.json` was not edited.
+- os-internals: the project still needs Linux. Before the project, the chapter says how to get a Linux machine, using only methods the book already names.
+- Study times, formula rounded to the nearest five: py-files 145, py-errors 175, py-modules 140, py-oop 170.
 
 ## Open
 
-On 24 December 2026 Gotti asked for the best option for quality on every open decision. What was decided, and done in the pull request of wave 3:
+On 24 December 2026 Gotti asked for the best option for quality on every open decision. What was decided, and done on the wave 3 branch:
 
 - `github` now says how a project gets onto GitHub (`github/own-repository`).
 - `welcome` keeps the 75 minutes of the formula. Ten would not be true: it has six exercises and a checkpoint.
@@ -38,9 +57,9 @@ Questions of Phase 4, wave 1 (details in `errata.md` and `locked-changes.md`):
 For the next waves:
 
 - The old branch `claude/phase4-wave1` is ported as far as it still applied. Nothing more is to be taken from it.
-- New errata start at E414. E413 is the `db-tx` glossary entry for a database snapshot, left open in wave 3. E412 is the example.com certificate date left open in wave 2.
+- New errata start at E414. E413 is the `db-tx` glossary entry for a database snapshot, left open in wave 3. E412 was answered on 24 December 2026.
 - Carried items still open after wave 3: rename `node` to "Node.js Fundamentals" (U14); say how to install Docker before `containers` first needs it, and add a step that builds the image `hello:1` (U15). Neither chapter is in wave 3.
-- Wave 2 questions stay open. The merge of PR 70 did not answer them.
+- Wave 2 questions were answered by Gotti on 24 December 2026. The merge of PR 70 did not answer them.
 - A Bit chapter ends with "Where this goes next", an older chapter with "Key terms and what comes next". Cards that left the text stand in a section with the ID `reference`, in groups `ref-SECTION`.
 - After the merge of the units the lead runs `tools/add_v3_updates.py` before the build: it writes the hours in `welcome`, and they need a ledger row.
 

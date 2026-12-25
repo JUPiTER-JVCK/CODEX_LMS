@@ -1221,7 +1221,7 @@
     },
     {
      "t": "p",
-     "text": "Three read forms matter. `--dns` prints **every resolver configuration** (plural: macOS supports per-domain and per-interface resolvers, which `/etc/resolv.conf` cannot express). `--nwi` prints the network-wide view: which interface is primary for IPv4 and IPv6 and whether each is reachable. `--proxy` shows proxy settings that browsers and `curl` may be silently using.",
+     "text": "Three read forms matter. `--dns` prints **every resolver configuration** (plural: macOS supports per-domain and per-interface resolvers, which `/etc/resolv.conf` cannot express). `--nwi` prints the network-wide view: which interface is primary for IPv4 and IPv6 and whether each is reachable. `--proxy` shows the macOS proxy settings. Browsers may use those settings. `curl` takes its proxy from its own options, its config file or environment variables.",
      "line": 3
     }
    ],

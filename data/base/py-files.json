@@ -4,7 +4,7 @@
  "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
  "part": "code",
  "num": "",
- "time": 144,
+ "time": 145,
  "level": "core",
  "goals": [
   "Open, read, write and close files safely with with, in text and binary mode",
@@ -324,7 +324,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "In text mode Python converts line endings: `\\r\\n` on input becomes `\\n`, and `\\n` on output becomes the platform's ending. For the `csv` module open files with `newline=\"\"` so it can manage endings itself, as shown in the cards below.",
+     "text": "In text mode Python converts line endings: `\\r\\n` on input becomes `\\n`, and `\\n` on output becomes the platform's ending. For the `csv` module open files with `newline=\"\"` so it can manage endings itself, as shown in the command reference.",
      "line": 1
     }
    ],
