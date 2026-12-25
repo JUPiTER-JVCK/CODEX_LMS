@@ -24,7 +24,7 @@ ft = lambda cap, flt: next(x for x in FILTERS if x[0] == cap and x[1] == flt)
 nums = lambda cap, flt: ', '.join(str(n) for n in ft(cap, flt)[2])
 
 blocks = [
-    P('''The chapters on [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee, Thread and Matter](#lowpower) and [LoRa](#lora) took the protocols apart. This chapter is about the **work of testing**: how to plan it, what to look for in the captures, how to get from a packet on the screen to the bytes behind it, and how to write down what you found. It also adds the **Wireshark module** for these chapters: the capture workbench in each of them, a Lua plug-in that marks replays in your own Wireshark, and the ways to move a packet between hex, bits and a capture file.
+    P('''[Firmware on the nRF52840 Dongle](#rfdev-nrf) showed how one small radio records Bluetooth and 802.15.4. The chapters on [Wi-Fi](#wifi), [Bluetooth](#ble), [Zigbee, Thread and Matter](#lowpower) and [LoRa](#lora) took the protocols apart. This chapter is about the **work of testing**: how to plan it, what to look for in the captures, how to get from a packet on the screen to the bytes behind it, and how to write down what you found. It also adds the **Wireshark module** for these chapters: the capture workbench in each of them, a Lua plug-in that marks replays in your own Wireshark, and the ways to move a packet between hex, bits and a capture file.
     **This is a defensive course.** It teaches you to inspect, verify and report on wireless systems that you own or are authorised to test. It does not give recipes for breaking into other people\'s networks, defeating their locks or jamming their signals, and it does not need any: every check below works on your own devices and on the lab captures.'''),
     CALLOUT('danger', 'Authorisation comes first',
             'Laws on intercepting radio traffic, accessing devices and transmitting vary by country, and in many places recording or interfering with someone else\'s wireless communication is a crime even if you only "looked". Test your own equipment, or equipment you have **written permission** to test, with the scope, dates and limits agreed in advance. Radio does not stop at the wall of your house: say what you will do about traffic that is not yours (the usual answer is to discard it unread). Active tests can lock out, reset or damage devices: use spares.'),
@@ -41,7 +41,7 @@ blocks = [
     ], 'Phases of a wireless assessment'),
 
     H2('The properties to check, side by side', 'matrix'),
-    P('''Every protocol in this table answers the same questions. Use this table as the checklist for a review, and the lab captures to see each answer.'''),
+    P('''Every protocol in this table answers the same questions. Use this table as the checklist for a review, and the lab captures to see each answer. **AES-CMAC** is a message authentication code built from AES, as [Symmetric Encryption](#crypto-symmetric) explains.'''),
     TABLE(['Protocol', 'What proves a new device may join', 'How session keys are made', 'Packet protection', 'Replay defence'], [
         ['**Wi-Fi WPA2-Personal**', 'the passphrase, proved by the MICs of the four-way handshake (a recording allows offline guessing)', 'PMK from the passphrase and SSID (PBKDF2), then a PTK from both nonces and addresses', 'CCMP: AES-CCM, 8-byte MIC', '48-bit packet number, increasing'],
         ['**Bluetooth LE**', 'depends on the pairing method: nothing (Just Works), a passkey, a number compared by the user, or out-of-band data', 'STK or LTK, then a session key from the LTK and fresh per-connection values', 'AES-CCM, 4-byte MIC', '39-bit counter in the nonce'],
@@ -75,14 +75,14 @@ blocks = [
     H2('What you need to capture each radio', 'hardware'),
     P('''You can learn from the lab files with nothing but a laptop. To look at real equipment you need a **receiver for the right radio**, and the receiver decides what you can see:'''),
     TABLE(['Radio', 'What captures it', 'What to remember'], [
-        ['Wi-Fi', 'a Wi-Fi adapter whose driver supports **monitor mode**; Wireshark with the Radiotap link type', 'you must be on the right channel; encrypted frames stay encrypted; to decrypt you need the passphrase **and** to have caught the handshake'],
+        ['Wi-Fi', 'a Wi-Fi adapter whose driver supports **monitor mode**, which delivers every frame the radio can decode on its channel, as [Capture, Monitor Mode and Injection](#rfdev-wifimon/modes) showed; Wireshark with the Radiotap link type', 'you must be on the right channel; encrypted frames stay encrypted; to decrypt you need the passphrase **and** to have caught the handshake'],
         ['Bluetooth LE', 'a sniffer dongle (a development board with sniffer firmware) and its Wireshark plug-in; link type 256', 'to follow a connection the sniffer has to catch the `CONNECT_IND`; once encrypted, you see nothing without the key'],
         ['Zigbee, Thread', 'an 802.15.4 sniffer dongle; link type 195; keys entered in Wireshark\'s preferences', 'set the radio channel (11 to 26); a joining device is the one moment keys may be exposed'],
         ['Matter', 'a capture on the IP network that carries it (Wi-Fi, Ethernet, or the Thread mesh through an 802.15.4 sniffer)', 'sessions are encrypted; with your own devices, developer builds can log keys'],
         ['LoRa, LoRaWAN', 'a LoRa-capable radio or gateway in packet-forwarder mode, or a software-defined radio, writing LoRaTap (link type 270)', 'regional frequency plans; you hear only the channels and spreading factors you listen on'],
     ], 'Capture hardware by radio'),
 
-    CALLOUT('tip', 'Get to know the receivers', 'This part of the book takes three receivers apart: a [software-defined radio](#sdr-basics), a [Wi-Fi adapter](#rfdev-alfa) and an [nRF52840 dongle](#rfdev-nrf). It ends with a [report](#rf-capstone) that uses all three. The exercises run without the hardware.'),
+    CALLOUT('tip', 'Get to know the receivers', 'You have already met the three receivers of this part: a [software-defined radio](#sdr-basics), a [Wi-Fi adapter](#rfdev-alfa) in [monitor mode](#rfdev-wifimon), and an [nRF52840 dongle](#rfdev-nrf). The [capstone](#rf-capstone) uses all three in one report. The exercises run without the hardware.'),
 
     H2('Reading a capture in Wireshark', 'wireshark'),
     P('''Every capture file starts with a **link type** that tells Wireshark what the first byte of each packet is. Pick the wrong one and nothing makes sense, so it is the first thing to check (*Statistics, Capture File Properties*). The six lab files use the types below; the workbench in each chapter reads the same bytes and shows the same field boundaries:'''),
@@ -128,8 +128,8 @@ blocks = [
     ''', sample=False),
     P('''Edit a byte in `packet5.txt` (say the frame counter `e8` to `e9`), run `text2pcap` again and feed the result to `mesh_check.py` from [the Zigbee chapter](#lowpower): the MIC fails, for exactly the reason you saw there.'''),
 
-    H2('A Wireshark module: marking replays', 'lua'),
-    P('''Wireshark can run **Lua** scripts. A **post-dissector** runs after every normal dissector on every packet, so it can look at the fields the other dissectors found and add its own. The script below does for any capture what the checker scripts did for the lab files: it keeps the highest counter seen from each sender, and for every packet where the counter *does not go up* it adds a **Wireless replay lab** section, an expert-info warning and a note in the Info column. It reads the counters of **Zigbee**, **Thread MLE**, **LoRaWAN** and **Matter** (and registers Matter on UDP 5540 for you).'''),
+    H2('Lua in Wireshark: marking replays', 'lua'),
+    P('''[Wireshark Packet Analysis](#wireshark/lua-dissector) already showed that Wireshark can run **Lua** scripts, short programs that Wireshark loads when it starts. A **post-dissector** runs after every normal dissector on every packet, so it can look at the fields the other dissectors found and add its own. The script below does for any capture what the checker scripts did for the lab files: it keeps the highest counter seen from each sender, and for every packet where the counter *does not go up* it adds a **Wireless replay lab** section, an expert-info warning and a note in the Info column. It reads the counters of **Zigbee**, **Thread MLE**, **LoRaWAN** and **Matter** (and registers Matter on UDP 5540 for you).'''),
     FILE('replay_lab.lua', open(os.path.join(LAB, 'replay_lab.lua')).read()),
     P('''To use it, run `tshark -X lua_script:replay_lab.lua -r file.pcap`, or copy the file into Wireshark\'s personal plug-ins folder (*Help, About Wireshark, Folders*) and it loads at start-up. (Lua is switched off if Wireshark runs as `root`, a safety measure.) The post-dissector adds the field `replaylab.replay`, so you can filter on it, and the sender, counter and highest earlier counter are fields too. Here is it on the three captures that contain a replay, and on the Matter capture, which contains none:'''),
     TERM('''
@@ -144,7 +144,7 @@ blocks = [
     P('''Three limits to keep in mind, because they are also limits of real detection. **It sees what is in the capture**: a replay heard before the original, or on a channel you did not listen to, looks fresh. **A counter that goes down is not always an attack**: devices that reboot and reset their counter produce the same signal, which is itself a finding (see the ABP exercise in [the LoRa chapter](#lora)). **It does not check the MIC**: it says "this packet repeats a counter", while the checker scripts say "this packet is authentic". You need both to say "a genuine message was replayed".
     Wi-Fi and Bluetooth LE have no entry in the script. The CCMP header is not encrypted, so the packet number can be read from the capture before any key is applied, and a version of the script could read it. BLE: the counter is not on the air. That is a good extension exercise.'''),
 
-    H2('Writing it up', 'report'),
+    H2('Writing a finding: evidence, impact, severity, fix', 'report'),
     P('''A finding is useful only if the person who fixes it can reproduce it and knows how bad it is. One finding has these parts:'''),
     TABLE(['Part', 'What goes in it', 'Example (from this part)'], [
         ['Title', 'what is wrong, in one line', 'Door lock accepts unauthenticated pairing'],
@@ -172,8 +172,9 @@ blocks = [
     UL('Repeat each lab with **your own devices**: capture a join or a pairing of a spare device and use the same checks. The analysis steps, the filters and the checker scripts carry over.',
        'Extend the Lua module: read the CCMP packet number in Wi-Fi, or add a column for the key index of Thread frames.',
        'Read the specifications these chapters drew on (Wi-Fi Alliance and IEEE 802.11i, the Bluetooth Core Specification Vol. 3 Part H, the Zigbee, Thread, Matter and LoRaWAN specifications). They are long and precise, and every lab value in these chapters can be traced to one.',
-       'Join the communities that publish careful research and coordinated disclosure on these protocols; report what you find to the maker before you publish it.'),
+       'Join the communities that publish careful research and coordinated disclosure on these protocols: tell the maker about a flaw and agree a time before publishing it.'),
 
+    H2('Practice', 'practice'),
     EX('wltest-ex-pcap', 'Write a capture file', 'py',
        '''A classic `.pcap` file is a 24-byte header followed, for each packet, by a 16-byte record header and the packet bytes. Write `make_pcap(frames, linktype)` that returns the bytes of such a file: header fields little-endian: magic `0xa1b2c3d4`, version 2.4, time zone 0, accuracy 0, snap length 65535, link type; each record: timestamp seconds (use the packet\'s index), microseconds 0, captured length, original length. Test it with the 48 bytes of Zigbee packet 5 as one frame, link type 195, and print the file length.''',
        '''
@@ -247,7 +248,7 @@ terms = [
 
 CHAPTER = chapter('wltest', 'Testing Wireless Security',
                   'A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up and judge findings',
-                  'lora', 55,
+                  'rfdev-nrf', 55,
                   ['Plan a wireless assessment: scope, inventory, capture, analysis, verification and report',
                    'Check the same four properties (join, keys, protection, replay) in any protocol',
                    'Find faults and threats one layer at a time',
@@ -255,4 +256,13 @@ CHAPTER = chapter('wltest', 'Testing Wireless Security',
                    'Move between a packet, its hex and bits, and a capture file, and use a Lua post-dissector in Wireshark',
                    'Write a finding with evidence, impact, severity, fix and retest',
                    'Judge severity from use, not from protocol names'],
-                  blocks, terms, part='net', file='19e-wltest.gm', section='Wireless')
+                  blocks, terms, part='net', file='19e-wltest.gm', section='Wireless',
+                  needs=['wireshark', 'ble', 'lowpower'],
+                  summary=[
+                      'A wireless test starts with written permission and a written scope. Then come inventory, capture, analysis, verification, a review of the design, and a report.',
+                      'Every protocol in this part answers the same four questions: who may join, how keys are made, how packets are protected, and how replay is stopped.',
+                      'Walk the layers from the radio upwards and stop at the first no. That ladder finds a fault, and the same ladder is a threat model.',
+                      'The link type of a capture file tells Wireshark what the first byte of each packet is. Display filters ask precise questions. Hex, bits and a capture file are three views of the same bytes.',
+                      'A Lua post-dissector can mark a packet whose counter did not go up. It does not check the MIC, so it cannot say that the packet is genuine.',
+                      'A finding names the evidence, the impact, a severity judged from the use, a fix and a retest. Write what you observed, not what you assume.',
+                  ])
