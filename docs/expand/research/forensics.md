@@ -1,10 +1,12 @@
-# Research brief: Digital forensics
+# Research brief: Memory and Disk Forensics
 
-This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. Every command is **UNTESTED**. No disk image was opened. No Sleuth Kit command was run. Any output shape is a sketch, not a captured run.
+This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. Disk commands marked **TESTED** were run on the research machine against a hand-built FAT16 image. That image is not the book’s image. Volatility was not run. No memory image was opened. Plugin output was not captured.
 
 Access date for sources fetched for this brief: **25 December 2026** (America/New_York).
 
-The research file is `forensics.md`. The chapter ID and the title are questions for Gotti.
+Decided by Gotti: title **Memory and Disk Forensics**; the chapter sits after `#sec-detect`; needs `#files`, `#formats` and `#crypto-hashing`; the project is 90 minutes. The chapter ID is not decided. The research file stays `forensics.md`.
+
+The reader’s machine is a Mac. Real tools are taught. The project has a full offline route. A full memory image is not shipped.
 
 ---
 
@@ -12,28 +14,39 @@ The research file is `forensics.md`. The chapter ID and the title are questions 
 
 ### Position
 
-Proposed, not decided: after `#itp-intro`, or beside the Field Projects. `#itp-intro` already defines chain of custody. This chapter must link that definition and not write a second one.
+After `#sec-detect`. That chapter ends by saying that a machine under investigation is disconnected and left running, because memory is evidence. This chapter asks what the disk and a memory capture can still show. It links `#sec-detect` for clocks and for that sentence. It does not repeat the SIEM lesson.
+
+`#itp-intro` and P01 (`#itp-magic`) already teach hashing a received file, working on a copy, and chain of custody. This chapter links those sections and keeps the hashing and working-copy part short.
+
+`#crypto-hashing` is the home of what a hash promises. One link.
+
+`#files` is paths and permissions. The source file was not found under `chapters/`. The curriculum map lists “Files, Folders & Permissions” as `#files`. Cite the map.
+
+`#formats` is the home of signatures and of carving as a way to find a file by its bytes. This chapter links carving and does not reteach it.
 
 ### After this chapter the reader can
 
-- Hash a supplied image and stop if the hash does not match the note.
-- Examine a copy and leave the original unchanged.
-- Tell a directory listing from a claim that deleted bytes are gone.
-- Treat a file signature as a candidate, not as a recovered file.
-- Refuse to order events when the clock is unknown.
-- Write a report that stays inside what the image shows.
+- Hash an image and work on a copy, by following P01 rather than by a second long lesson.
+- Read a partition table with `mmls`, including sectors that belong to no partition.
+- Read a file system with `fsstat`.
+- Say what an inode holds, and what an MFT entry holds.
+- Separate allocated space from unallocated space, at the partition layer and at the file-system layer.
+- List files, including deleted names, with `fls`, and copy a file out by inode with `icat`.
+- Read file timestamps, including the limits of FAT and NTFS times, and build a timeline with `mactime`.
+- Read Volatility output for processes on a Windows or Linux capture, from text captured from the book’s test VM.
+- Say what a deleted name does and does not prove.
 
 ### Before this chapter
 
-Proposed needs: `#files`, `#formats`, `#itp-intro`. `#files` is paths and permissions. `#formats` is the home of carving by signature, as the curriculum map’s `#itp-magic` entry also uses that word. `#itp-intro` is chain of custody. Gotti has not confirmed the list. `#crypto-hashing` is linked, not required, unless Gotti wants it as a prerequisite.
+`#files`, `#formats`, `#crypto-hashing`. Decided.
 
 ### Time and level
 
-Intermediate. Planned chapter time: 170 minutes. The project is outside that total. Use the book’s time formula.
+Intermediate. Planned chapter time: 170 minutes, by the formula in section 3. The project is 90 minutes and is outside that total.
 
 ### What this chapter is not
 
-It is not legal advice. NIST SP 800-86 says the guide is not a step-by-step investigation manual and is not legal advice. The chapter says the same. It does not image a disk the reader does not own. It does not teach hiding files, wiping traces, or altering logs. The evidence is a book image.
+It is not legal advice. NIST SP 800-86, August 2006, says the guide is not a step-by-step investigation manual and is not legal advice. https://csrc.nist.gov/pubs/sp/800/86/final, accessed 25 December 2026. The chapter says the same. It does not image a disk the reader does not own. It does not teach wiping, hiding files, or altering timestamps. `SetFileTime` can change times without changing content; the chapter names that limit and does not teach the call as a procedure. The evidence is a book image and captured tool output.
 
 ---
 
@@ -41,103 +54,170 @@ It is not legal advice. NIST SP 800-86 says the guide is not a step-by-step inve
 
 ### Already covered
 
-- `#itp-intro` defines chain of custody as the record of who had the evidence, when, and what they did with it. Source: `chapters/ch_itp_00_intro.py`.
-- `#itp-magic` investigates a USB stick and uses carving.
-- `#formats` is the home of file formats. `#sec-files` is polyglots.
-- `#itp-site` already shows the iTERMiNAL Evidence window and says SHA-256 checks byte integrity, while authenticity and chain of custody need independent evidence.
-- `#itp-phone` is a phone investigation. This chapter does not reteach it.
-- `#hack-blue` is defence and reporting. Link it for the report habit if the coding agent finds the overlap after reading that chapter. This brief did not re-read it in full.
-- `#crypto-hashing` is the home of what a hash is.
+Read for this revision:
+
+- `#itp-intro`, `chapters/ch_itp_00_intro.py`. Hash the received files. Chain of custody is the record of who had the evidence, when, and what they did with it. The checkpoint answer is to record the SHA-256 and work on a copy.
+- P01, `#itp-magic`, `chapters/ch_itp_01_magic.py`. Work on copies. Signatures. A `.DS_Store` can list a name that is no longer in the folder; the report says Finder once showed that name, not who deleted it or why. Carving is in that project’s terms.
+- `#crypto-hashing`, `chapters/ch_sec_03_hashing.py`. A hash is a fingerprint. A hash proves integrity, not origin. The `shasum -a 256` example is already there.
+- `#formats`, `chapters/ch_found_formats.py`. A carver reports signatures anywhere in a buffer. `file` reports the first match.
+- `#sec-detect`, `chapters/ch_sec_20_detect.py`. Set the clocks. If two machines disagree, cause and effect swap. Disconnect the machine and leave it running, because memory is evidence.
+- `#files`. Map entry only. Source not found.
 
 ### What is new
 
-A disk image as a whole object: hash the image, work on a copy, list the file system, separate deletion from carving, and limit the report. The earlier projects stay the home of their own investigations.
+Partitions; inodes and the MFT; allocated and unallocated space; file timestamps as forensic evidence; The Sleuth Kit tools `mmls`, `fsstat`, `fls`, `icat` and `mactime`; memory analysis with Volatility on Windows and Linux captures. Hashing and the working copy stay short, because P01 already covers them.
 
 ---
 
 ## 3. Section outline with the time budget
 
-| Section | Minutes |
-| --- | ---: |
-| Opening and the limit of the chapter | 12 |
-| Custody, linked to `#itp-intro` | 16 |
-| Hash the image, examine the copy | 28 |
-| File-system listing | 28 |
-| Deleted names and carving | 28 |
-| Time and clocks | 22 |
-| The report | 20 |
-| Practice not already counted in those sections | 16 |
-| **Total** | **170** |
+### Formula
 
-Recount after the chapter exists.
+Minutes = words / 200 + lines of code / 6 + 0.5 for each runnable example + 12 for a Python or JavaScript exercise + 5 for a terminal or thinking exercise + 1 for a checkpoint question + 5 for a lab. Command cards, pictures and the project count as 0.
+
+### Mix
+
+| Item | Count | Minutes |
+| --- | ---: | ---: |
+| Prose | 13,400 words | 13,400 / 200 = **67** |
+| Code | 30 lines | 30 / 6 = **5** |
+| Runnable examples | 2 | 2 × 0.5 = **1** |
+| Labs | 8 | 8 × 5 = **40** |
+| Python exercises | 2 | 2 × 12 = **24** |
+| Terminal or thinking | 5 | 5 × 5 = **25** |
+| Checkpoint questions | 8 | 8 × 1 = **8** |
+| **Total** | | **170** |
+
+**67 + 5 + 1 + 40 + 24 + 25 + 8 = 170 minutes.**
+
+### Section budgets (must sum to 170)
+
+| Section | Words | Code lines | Runnables | Labs | Py | Term | Q | Minutes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Opening situation and picture | 600 | 0 | 0 | 0 | 0 | 0 | 0 | 3.000 |
+| Hash and working copy, kept short | 500 | 0 | 0 | 0 | 0 | 0 | 0 | 2.500 |
+| Partitions, mmls and fsstat | 1,200 | 6 | 1 | 2 | 0 | 0 | 0 | 17.500 |
+| Inodes and the MFT | 1,500 | 0 | 0 | 1 | 0 | 0 | 0 | 12.500 |
+| Allocated and unallocated space | 1,700 | 8 | 1 | 1 | 0 | 0 | 0 | 15.333 |
+| Timestamps and mactime | 1,400 | 8 | 0 | 1 | 0 | 0 | 0 | 13.333 |
+| Memory analysis | 2,000 | 8 | 0 | 1 | 0 | 0 | 0 | 16.333 |
+| What a deleted name proves | 1,400 | 0 | 0 | 1 | 0 | 0 | 0 | 12.000 |
+| The timeline investigation | 1,200 | 0 | 0 | 1 | 0 | 0 | 0 | 11.000 |
+| Common mistakes, In short, See it for real, terms | 500 | 0 | 0 | 0 | 0 | 0 | 0 | 2.500 |
+| Practice | 1,400 | 0 | 0 | 0 | 2 | 5 | 8 | 64.000 |
+| **Sum** | **13,400** | **30** | **2** | **8** | **2** | **5** | **8** | **170** |
+
+Word check: 600+500+1200+1500+1700+1400+2000+1400+1200+500+1400 = 13,400. Line check: 6+8+8+8 = 30.
+
+Allocated versus unallocated space is taught in its own section, practised in Lab 4 and Lab 7, and tested once in Python exercise A. It is not a checkpoint question.
 
 ### Chapter shape
 
-The shape in `docs/restructure/STYLE.md`. See it for real hashes the supplied image. It does not acquire a live disk.
+The shape in `docs/restructure/STYLE.md`. See it for real runs The Sleuth Kit on the book’s disk image, or reads the captured output. The project works offline. Memory work uses captured plugin text. The full memory image stays off the reader’s download.
 
 ---
 
 ## 4. Research notes per section, with sources
 
-### Versions, licences, platforms
+### Hash and working copy
 
-| Item | What was read | Source |
-| --- | --- | --- |
-| NIST SP 800-86 | Published August 2006 on the CSRC page; the PDF text says September 2006. Four phases: collection, examination, analysis, reporting. The guide is from an IT view, not a law-enforcement view, and is not legal advice. It describes chain of custody and bit-stream imaging. | https://csrc.nist.gov/pubs/sp/800/86/final and https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf |
-| Sleuth Kit release | 4.15.0, published 15 April 2026. | https://github.com/sleuthkit/sleuthkit/releases/tag/sleuthkit-4.15.0 |
-| Sleuth Kit site | Command-line tools and a library for disk images. Autopsy 4.23.0 was announced the same day. | https://www.sleuthkit.org/ |
-| Homebrew `sleuthkit` | Stable 4.15.0. Licences IPL-1.0, CPL-1.0 and GPL-2.0-or-later. Bottles for Apple silicon and for Intel on Sonoma. Conflicts with `ffind`, because both install `ffind`. Tools include `fls`, `icat`, `fsstat`, `mmls`, `mactime`. | https://formulae.brew.sh/formula/sleuthkit |
-| Volatility 3 | Release 2.28.2, 17 September 2026. The release notes add a deprecation warning for macOS analysis support. | https://github.com/volatilityfoundation/volatility3/releases |
+Short. Link `#itp-intro`, P01 and `#crypto-hashing`. The new point is only that the object being hashed is now a disk image, and later a memory capture. One hash of the image. Work on a copy. Do not repeat the SHA-256 lesson.
 
-**LIKELY TO CHANGE:** Sleuth Kit 4.15.0, Autopsy 4.23.0, Volatility 3 2.28.2.
+### Partitions and file-system details
 
-The date disagreement on SP 800-86 stays visible. Cite the CSRC page’s “August 2006” and do not silently replace it with the PDF’s September date.
+`mmls` displays the partition layout. It shows sectors that are not allocated to a volume, so those sectors can be searched. `-o` is the offset where the volume starts. If `-b` is not given, the sector size comes from the image or 512 bytes is assumed. https://www.sleuthkit.org/sleuthkit/man/mmls.html, accessed 25 December 2026.
 
-Autopsy is a graphical tool. The reader is on a Mac. This brief did not check an Autopsy Mac build. Do not require Autopsy. The command-line path is Sleuth Kit, and it is optional: the labs and a supplied listing can carry the chapter.
+`fsstat` displays file-system details. At a minimum it gives the range of inode numbers and of blocks or clusters. `-o` is the sector where the file system starts. https://www.sleuthkit.org/sleuthkit/man/fsstat.html, accessed 25 December 2026.
 
-Volatility is not required. The release notes deprecate macOS memory analysis. Do not build a Mac memory lab on it. A memory image is out of scope unless Gotti asks for one later.
+Homebrew formula `sleuthkit`, fetched 25 December 2026: stable 4.15.0. Bottles listed for Apple silicon (golden gate, tahoe, sequoia, sonoma) and for Intel sonoma, and for Linux. Licence line: IPL-1.0 AND CPL-1.0 AND GPL-2.0-or-later. Binaries include `mmls`, `fsstat`, `fls`, `icat` and `mactime`. https://formulae.brew.sh/formula/sleuthkit. **LIKELY TO CHANGE.**
 
-No Sleuth Kit command was run. `brew install sleuthkit`, `fls` and `mactime` are **UNTESTED**.
+**TESTED** on the research machine, 25 December 2026: Homebrew installed Sleuth Kit 4.15.0 on arm64. `mmls -V` was not separately recorded; the formula version is 4.15.0. Commands below were run on a hand-built FAT16 image at `/tmp/forensic-lab-check/lab.img`. The image is not a book fixture.
 
-### Opening situation
+`mmls` output from that run:
 
-A lab image arrives with a note: who copied it, when, and the SHA-256. The reader’s question is what the image shows about one missing file. The image is a fixture. It is not a disk from a real person.
+```
+DOS Partition Table
+Offset Sector: 0
+Units are in 512-byte sectors
 
-### Custody
+      Slot      Start        End          Length       Description
+000:  Meta      0000000000   0000000000   0000000001   Primary Table (#0)
+001:  -------   0000000000   0000002047   0000002048   Unallocated
+002:  000:000   0000002048   0000034815   0000032768   Win95 FAT16 (0x0e)
+```
 
-Link `#itp-intro` for the definition. This chapter adds the image habit: the note, the hash, and the copy. SP 800-86 treats preservation of integrity and chain of custody as part of forensic work. The chapter uses that as a reading of the guide, not as a courtroom procedure.
+`fsstat -o 2048` reported FAT16, cluster size 2048, and the layout of the reserved area, the two FATs and the data area. The coding agent replaces this research image with the book’s image and captures that image’s own output. Do not paste this research output into the chapter as if it were the book image.
 
-`#itp-site` already warns that a hash is not the whole of custody. Repeat that warning once, with the link.
+`hdiutil create` failed on this machine with “Operation not permitted”. `newfs_msdos` failed on a plain file. The research image was written by a script. Its create timestamps came back as zero. The book image must be made with a real formatter, so that the timestamps are real.
 
-### Hash and copy
+### Inodes and the MFT
 
-SP 800-86 discusses message digests and says a hash identifies data. The book’s hash home is `#crypto-hashing`. This chapter uses SHA-256. If the current hash differs from the note, examination stops.
+POSIX.1-2024, `sys/stat.h`: a file’s identity is the device and the file serial number, `st_ino`. The inode also holds mode, link count, owner, size, and the access, modification and status-change times. An inode number can be reused after the last link is removed. https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_stat.h.html, accessed 25 December 2026. `#files` owns ordinary permissions. This chapter uses the inode as the place the file system keeps the file’s record.
 
-Work happens on a copy. The original stays unchanged. The lab makes editing the original the failure.
+NTFS has a master file table. There is at least one MFT entry for every file, including the MFT itself. Size, times, permissions and data are stored in the entry or in space the entry describes. When a file is deleted, its MFT entry is marked free and may be reused. https://learn.microsoft.com/en-us/windows/win32/fileio/master-file-table, accessed 25 December 2026.
 
-### Listing
+`fls` says that if no inode is given, the root inode is used: 5 on NTFS, 2 on Ext3. https://www.sleuthkit.org/sleuthkit/man/fls.html, accessed 25 December 2026.
 
-A file-system listing shows names and whether the file system still treats an entry as allocated. The lab model is simplified: a missing name and an unallocated entry mean the name was deleted and the contents may still be recoverable. The chapter must say “may”. It must not promise recovery. The Sleuth Kit tool for a listing is `fls`, **UNTESTED**.
+The research machine tested FAT16 only. NTFS and an inode-based Unix file system were not run. The chapter teaches both models. The book image should include one NTFS volume or one inode-based volume, and the captured `fls` output must come from that image.
 
-Do not teach the reader to recover files from a disk they do not own.
+### Allocated and unallocated space
 
-### Carving
+Two layers, and they are different.
 
-`#itp-magic` and `#formats` already use carving: finding bytes by a signature. This chapter adds the limit. A signature is a candidate. A candidate becomes a file only when the length and the footer, or another stated check, also match. The lab’s failure is calling a signature a recovered file.
+- `mmls` can show sectors that belong to no partition. Those sectors are unallocated at the partition layer.
+- Inside a file system, a cluster is allocated to a file or free. Deleting a file can leave the bytes in place after the directory entry is marked deleted, until the clusters are reused.
 
-### Time
+`fls` lists file and directory names, and can show recently deleted names. `-d` shows deleted entries only. `-o` is the file-system offset. Recovery of a deleted entry varies by system. https://www.sleuthkit.org/sleuthkit/man/fls.html.
 
-A timestamp is useful only with a clock note. If the note says the clock is unknown, the event cannot be ordered against another machine. The lab uses that failure. Time zones and file-system time formats stay short. `#itp-phone` already deals with phone time formats; link it if the text mentions a phone, and do not reteach that project.
+`icat` copies a file to standard output by inode. `-r` uses recovery techniques if the file is deleted. `-o` is the file-system offset. https://www.sleuthkit.org/sleuthkit/man/icat.html, accessed 25 December 2026.
 
-`mactime` builds a timeline from Sleuth Kit output. **UNTESTED.** Do not invent a timeline.
+**TESTED** on the research FAT16 image:
 
-### Report
+- `fls -o 2048` listed `BEFORE.TXT` as inode 3, and a deleted name as inode 4. The deleted name printed as `_ONE.TXT`. The script had stored `GONE.TXT` and then set the first byte of the directory entry to `0xE5`. The chapter may say that on this test image the deleted FAT name lost its first character. It must not claim every file system does that.
+- `icat -o 2048` of inode 3 printed `note from before delete`.
+- `icat -o 2048` of the deleted inode 4 printed `this file will be deleted`, both with and without `-r`. The clusters had not been reused. The chapter says recovery worked on this image because the bytes were still there. It does not say `icat` always recovers a deleted file.
 
-SP 800-86’s reporting phase includes describing what was done and what else may be needed. The book’s report says what the image shows, what it does not show, and the hashes. “The user sent the file” is not shown by the presence of the file.
+### Timestamps
+
+`fls -l` prints modified, accessed, changed and created times, then size, uid and gid. `-z` sets the time zone of the original system. `-s` applies a clock skew. https://www.sleuthkit.org/sleuthkit/man/fls.html.
+
+`fls -m` writes the body file that `mactime` reads. `mactime -b` builds the timeline. `-z` is the zone where the data was collected, and does not work with `-y`. `-y` prints ISO 8601 dates. https://www.sleuthkit.org/sleuthkit/man/mactime.html, accessed 25 December 2026.
+
+Microsoft, File Times: a file time counts 100-nanosecond intervals since 1 January 1601 UTC. NTFS stores times in UTC. FAT stores times in the local time of the computer. FAT create-time resolution is 10 milliseconds, write time 2 seconds, and access time 1 day. NTFS can delay a last-access update by up to one hour. The only guarantee is that the time is correct when the handle that made the change is closed. `SetFileTime` can change times without changing content. https://learn.microsoft.com/en-us/windows/win32/sysinfo/file-times, accessed 25 December 2026.
+
+**TESTED** on the research image, whose machine time zone was Pacific:
+
+`fls -o 2048 -l` printed, for `BEFORE.TXT`, modified `2026-12-25 12:00:00 (PST)` and accessed `2026-12-25 00:00:00 (PST)`. Create and change printed as zero, because this hand-built image did not carry those times. `mactime -b body.txt -y -z UTC` printed access at `2026-12-25T08:00:00Z` and modify at `2026-12-25T20:00:00Z`. The chapter uses a properly formatted book image. The lesson from the test is narrower: FAT access time came back as a date, and the zone changed the printed hour.
+
+`#sec-detect` already says to set the clocks. Link that sentence. A timeline without a known zone is not an order of events.
+
+### Memory analysis
+
+Restore memory analysis. The Volatility notice is about macOS. Windows and Linux images are still supported.
+
+GitHub latest release fetched 25 December 2026: Volatility 3, tag `v2.28.2`, published 17 September 2026. The changelog says: “Add deprecation warning for macOS analysis support.” https://github.com/volatilityfoundation/volatility3/releases/latest
+
+The stable macOS tutorial, titled Volatility 3 2.28.2, warns: as of the parity release, macOS analysis support is no longer actively maintained. Existing macOS plugins remain available but may not receive future updates. https://volatility3.readthedocs.io/en/stable/getting-started-mac-tutorial.html, accessed 25 December 2026.
+
+The parity announcement, 16 May 2025, says Volatility 3 aims to support Windows XP through 11 and Server equivalents, 32- and 64-bit Intel, and Linux 2.6.18 onward. It also says ARM support for Linux and Windows was in development, with no timeframe. The same post says Volatility 3 does not support macOS, and gives acquisition as the reason. https://volatilityfoundation.org/announcing-the-official-parity-release-of-volatility-3/, accessed 25 December 2026. The later tutorial is the current notice: macOS plugins remain, and maintenance has stopped. The chapter follows that later notice, and it teaches Windows and Linux captures.
+
+The Windows tutorial command shape is `python3 vol.py -f <path> windows.pslist`. `windows.pslist` lists processes. `windows.pstree` shows parent and child. https://volatility3.readthedocs.io/en/stable/getting-started-windows-tutorial.html, accessed 25 December 2026.
+
+The Linux tutorial names `linux.pslist`, `linux.pstree` and `linux.bash`. Linux symbol tables are needed, and the tutorial points to pre-generated tables. https://volatility3.readthedocs.io/en/stable/getting-started-linux-tutorial.html, accessed 25 December 2026.
+
+The Windows tutorial also demonstrates `windows.hashdump`. This chapter does not teach that plugin, and it does not print password hashes.
+
+**UNTESTED.** Volatility was not installed. `kern.hv_support` on this machine is 0, so a test VM could not be started. No plugin output was captured. Do not invent process lists. The coding agent captures `windows.pslist`, `windows.pstree`, `linux.pslist` and `linux.pstree` from the book’s own test VM, ships that text, and does not ship the full memory image. The in-page model uses the captured text.
+
+Install method for Volatility on a Mac was not checked. Mark install **UNTESTED** and the version **LIKELY TO CHANGE**.
+
+### What a deleted name proves
+
+P01 already says a `.DS_Store` name that is no longer in the folder means Finder once showed that name. The same limit applies here. A deleted directory entry means the name was present and was marked deleted. It does not, by itself, say who deleted it, or that the bytes are gone, or that the bytes are intact. The reader checks the inode or MFT entry, then tries `icat`, then says whether the bytes came back.
 
 ### What is simplified
 
-The image is small. Real disks are large, clocks disagree, and tools disagree about damaged file systems. The chapter says so.
+The research image is FAT16 and hand-built. A real disk can have several partitions, a different sector size, and a file system whose deleted entries vanish. Memory output depends on the capture and the symbols. The labs use captured output and a model. They say so.
 
 ---
 
@@ -145,199 +225,225 @@ The image is small. Real disks are large, clocks disagree, and tools disagree ab
 
 ### Main analogy
 
-A sealed bag and a photocopy. The seal is checked before anyone reads. The reading is done on the photocopy. A torn corner of a page is not yet the missing letter. Say once that the bag is the image hash, and the photocopy is the working copy.
+The partition table is the map of the disk. The inode or the MFT entry is the library card. The clusters are the shelves. A deleted card can remain after the book has been taken, and a card can remain after the shelves have been reused. Say once that the card is not the book.
 
 ### Pictures
 
-Original drawings: note, hash, copy; a directory entry marked deleted; a signature with and without a footer. Do not copy vendor screenshots.
+Original drawings: a disk with two partitions and a gap; an inode pointing at clusters; an MFT entry; a timeline; a process list beside a process tree. Do not copy Sleuth Kit or Volatility screenshots from the web. Captured tool text may be shown as text.
 
 ### Accessibility rules for every lab
 
 Offline. Keyboard. One column at about 390 px. Light and dark, state not by colour alone. Reduced motion: step buttons. Say when the lab is a simplified model.
 
-### Lab 1 — Hash the image (comparison)
+### Lab 1 — Read the partition map (investigation)
 
-- **Teaches:** a mismatched hash stops the examination.
-- **Reader controls:** recorded hash and current hash.
-- **On screen:** unchanged, or do not examine yet.
-- **Rules:** equal hashes continue. Different hashes stop.
-- **Failure to discover:** examine the image after the hash changed.
-- **Sketch:** two hash lines.
-- **Simplified:** short teaching hashes.
+- **Teaches:** `mmls` shows partitions and the sectors that belong to none.
+- **Reader controls:** step through the `mmls` rows; mark the partition that holds the file system; mark the unallocated range.
+- **On screen:** the selected row, its start sector, and whether it is a partition, metadata or unallocated.
+- **Rules:** the teaching table, taken from the research run’s shape and replaced by the book image’s captured `mmls` output, has an unallocated range before the first partition. The file system starts at the partition’s start sector. Choosing the unallocated range as the file system fails.
+- **Failure to discover:** give `fsstat` offset 0 when the file system starts later.
+- **Sketch:** partition rows and a Mark button.
+- **Simplified:** one disk, one data partition. The captured text is the real tool output.
 
-### Lab 2 — Original and copy (fault to diagnose)
+### Lab 2 — Read fsstat (investigation)
 
-- **Teaches:** examination uses the copy.
-- **Reader controls:** work on the copy, or work on the original.
-- **On screen:** allowed, or stop.
-- **Rules:** copy → allowed. Original → stop.
-- **Failure to discover:** edit the original.
-- **Sketch:** two cards.
-- **Simplified:** no real disk.
+- **Teaches:** `fsstat` names the file system, the cluster size and the inode range.
+- **Reader controls:** open the captured `fsstat` text; find the cluster size; find the root inode; check.
+- **On screen:** the lines the reader marked, and a mismatch if the wrong number is chosen.
+- **Rules:** the reader must take the cluster size from the CONTENT section and the root inode from the METADATA section. A sector size is not a cluster size.
+- **Failure to discover:** use 512, the sector size, as the cluster size.
+- **Sketch:** captured text and three answer fields.
+- **Simplified:** one file system.
 
-### Lab 3 — Deleted name (fault to diagnose)
+### Lab 3 — From name to inode to bytes (step-through)
 
-- **Teaches:** a missing name is not proof the bytes are gone.
-- **Reader controls:** name present or absent; entry allocated or not.
-- **On screen:** present; or deleted, contents may still be recoverable; or inconsistent listing.
-- **Rules:** name present and allocated → present. Name absent and unallocated → deleted, and recovery is only possible. Any other pair → inconsistent.
-- **Failure to discover:** say the file is gone because the name is gone.
-- **Sketch:** directory row and allocation bit.
-- **Simplified:** the lab does not scan free space.
+- **Teaches:** the name points at an inode or an MFT record, and that record points at the content.
+- **Reader controls:** choose a file name; step to the inode; step to the clusters; open the bytes.
+- **On screen:** the name, the inode number, the cluster list, and the bytes.
+- **Rules:** the teaching file `BEFORE.TXT` is inode 3 in the research image. The book lab uses the book image’s captured mapping. Opening the name without the inode is not enough when two names can share one inode. The lab includes one hard-link pair on the inode-based image, or says the FAT image has no hard links.
+- **Failure to discover:** treat two names with the same inode as two different files, or look up the bytes by name after the name has been deleted.
+- **Sketch:** three columns, Step.
+- **Simplified:** a handful of files.
 
-### Lab 4 — Signature and footer (comparison)
+### Lab 4 — List and recover (investigation)
 
-- **Teaches:** a signature is a candidate.
-- **Reader controls:** signature found; footer and length match.
-- **On screen:** candidate file, signature only, or no candidate.
-- **Rules:** signature and matching footer → candidate file. Signature alone → not yet a file.
-- **Failure to discover:** report a signature as a recovered file.
-- **Sketch:** byte strip and one result.
-- **Simplified:** one signature. Carving as a format skill stays linked to `#formats`.
+- **Teaches:** `fls` lists names, `fls -d` lists deleted names, and `icat` copies bytes by inode.
+- **Reader controls:** switch between the full list and the deleted list; choose an inode; run the model of `icat`; compare the bytes with the expected text.
+- **On screen:** the listing, the inode, and the recovered text or a message that the clusters were reused.
+- **Rules:** the deleted file whose clusters were not reused returns its text. The deleted file whose clusters were reused does not. `icat` needs the inode, not the name.
+- **Failure to discover:** pass the file name to `icat`, or conclude that a deleted name means the bytes are gone.
+- **Sketch:** two listings, an inode field, recovered text.
+- **Simplified:** the lab uses captured `fls` and `icat` output from the book image. Until that capture exists, the lab stays unbuilt.
 
-### Lab 5 — Unknown clock (fault to diagnose)
+### Lab 5 — Build the timeline (adjust)
 
-- **Teaches:** times need a clock note.
-- **Reader controls:** clock note known or unknown.
-- **On screen:** may be compared, or cannot be ordered against another machine.
-- **Rules:** unknown clock → cannot order against another machine.
-- **Failure to discover:** sort two machines’ times when one clock is unknown.
-- **Sketch:** two timestamps and a clock note.
-- **Simplified:** one clock note per machine.
+- **Teaches:** `mactime` orders file activity, and the zone changes the printed time.
+- **Reader controls:** choose the zone; step the timeline; mark the modify event and the access event.
+- **On screen:** the timeline in the chosen zone.
+- **Rules:** the lab uses the book image’s captured `mactime` output for at least two zones. A FAT time printed in the wrong zone is the wrong local hour. The reader must set the zone named in the case notes before ordering two events from different machines.
+- **Failure to discover:** order events by the printed local times while the two sources use different zones.
+- **Sketch:** zone choice, timeline, Step.
+- **Simplified:** a short timeline. The research run’s FAT access time came back as a date; the book image’s captured output decides what the lab shows.
 
-### Lab 6 — Stay inside the image (fault to diagnose)
+### Lab 6 — Read the memory capture (investigation)
 
-- **Teaches:** the report claims only what the image shows.
-- **Reader controls:** choose a claim.
-- **On screen:** supported, or not shown by this image.
-- **Rules:** “file notes.txt is present” is supported when the listing shows it. “The user sent the file” is not shown by that listing.
-- **Failure to discover:** write the stronger claim.
-- **Sketch:** claim list and the listing.
-- **Simplified:** two claims.
+- **Teaches:** a process list and a process tree answer different questions.
+- **Reader controls:** open the captured `pslist` text and the captured `pstree` text; find a process by PID; find its parent.
+- **On screen:** the matching row, and the parent row.
+- **Rules:** the parent is the PPID in the captured text, not the nearest name above it. A process whose parent is missing from the list is marked as having no listed parent. The lab uses only text captured from the book’s VM.
+- **Failure to discover:** take the previous row as the parent, or look for the parent by name when two processes share a name.
+- **Sketch:** two captured listings and a PID field.
+- **Simplified:** the model displays captured text. It is not Volatility. The full memory image is not shipped.
 
-Six labs.
+### Lab 7 — Deleted, or reused (adjust)
+
+- **Teaches:** a deleted entry and recoverable bytes are different facts.
+- **Reader controls:** mark each cluster as belonging to the deleted file or to a new file; ask whether `icat` can still return the old bytes.
+- **On screen:** the cluster map, and recoverable or overwritten.
+- **Rules:** if every cluster of the deleted file is still free, the old bytes are recoverable. If a new file has taken any of those clusters, the old file is not intact. The directory entry can still show the deleted name in both cases.
+- **Failure to discover:** see the deleted name and report that the file was recovered, without checking the clusters.
+- **Sketch:** cluster row, toggles, result.
+- **Simplified:** eight clusters.
+
+### Lab 8 — What happened before the deletion (investigation)
+
+- **Teaches:** the project question, practised on a short case.
+- **Reader controls:** order the timeline events; mark the last modify before the deletion; write which file that was.
+- **On screen:** the ordered events, and whether the marked event is the last modify before the deleted name’s time.
+- **Rules:** the teaching case has a modify, then a delete, then a new file that reuses clusters. The answer is the modify, not the later new file. If the zone is unset, the lab refuses to accept an order.
+- **Failure to discover:** pick the newest event on the disk, or accept an order while the zone is unset.
+- **Sketch:** event cards, a zone field, Check.
+- **Simplified:** five events.
+
+Eight labs. Kinds: investigation, step-through, adjust.
 
 ---
 
 ## 6. Exercises and checkpoint questions with answers
 
-Hints move one step. Commands **UNTESTED**. The checks were run against each starter and each solution. See section 8.
+Hints move one step. Sleuth Kit commands in this section are **TESTED** only on the research FAT16 image, not on the book image. Volatility commands are **UNTESTED**. The checks below were run against each starter and each solution. See section 8.
 
-### Python exercise A — SHA-256 of an image
+### Python exercise A — Which deleted files are still intact
 
-**Task.** `sha256_hex(data)` returns the SHA-256 hex digest of `data`.
+**Task.** `intact_deleted(entries, free_clusters)` receives a list of dicts with `name`, `deleted` and `clusters`, and a set of free cluster numbers. Return the sorted names of deleted entries whose clusters are all still free. A deleted entry with an empty cluster list is not intact. An entry that is not deleted is omitted. Raise `ValueError` if a cluster number appears in two entries.
 
-**Starter.** Return the MD5 hex digest. The length and the value both fail the check.
+**Starter.** Return every deleted name. That reports a file whose clusters were reused, so the check fails.
 
-**Hint.** The chapter’s record is SHA-256, not MD5.
+**Hint.** A deleted name is not enough. Every cluster of that file must still be free.
 
-**Solution sketch.** `hashlib.sha256(data).hexdigest()`.
+**Solution sketch.** First reject a repeated cluster. Then keep a deleted entry only if it has at least one cluster and every one of those clusters is in `free_clusters`. Sort the names.
 
-**Why.** The note and the later check have to use the same function. MD5 is not that function. `#crypto-hashing` already says MD5 is broken for security use; this exercise only needs the mismatch.
+**Why.** The directory can still show the name after another file has taken the clusters.
 
-### Python exercise B — Order a timeline
+### Python exercise B — Order events in one zone
 
-**Task.** `timeline_order(events)` receives dicts with `id`, `utc` and `clock`. If any `clock` is `"unknown"`, raise `ValueError`. Otherwise return the ids sorted by `utc`.
+**Task.** `before_deadline(events, zone_hours, local_deadline)` receives events with `name` and `utc_minutes`, an integer hour offset, and a local deadline in minutes from local midnight. If `zone_hours` is `None`, raise `ValueError`. Local minutes are UTC minutes plus `zone_hours * 60`. If that value is negative, add 24 * 60. If it is 24 * 60 or more, subtract 24 * 60. Return the sorted names whose local minutes are strictly before the deadline. The offset may be negative.
 
-**Starter.** Return the ids in the order given. The unsorted fixture fails. The starter also fails to reject an unknown clock.
+**Starter.** Compare `utc_minutes` with the deadline and ignore the zone. An event at 23:00 UTC is before a 01:00 local deadline when the zone is UTC+3, and the starter misses it, so the check fails.
 
-**Hint.** Check every clock before sorting.
+**Hint.** Convert every event to the local clock before you compare it with a local deadline.
 
-**Why.** An unknown clock makes the order a guess. The report must not present a guess as a sequence.
+**Solution sketch.** If the zone is missing, raise. Convert each event to local minutes and wrap into one day. Keep the name if those minutes are less than the deadline. Sort the names.
+
+**Why.** A timeline is an order of events only after the clocks are in one zone. `#sec-detect` already makes that point for logs.
 
 ### Thinking 1
 
-**Task.** The image hash matches the note. Does that prove who created the image?
+**Task.** `mmls` shows unallocated sectors before the first partition. `fsstat` describes free clusters inside the file system. Are these the same free space?
 
-**Answer.** No. The hash checks the bytes. `#itp-site` already says authenticity and custody need independent evidence. The note is part of that record.
+**Answer.** No. One is outside every partition. The other is inside the file system and not currently given to a file.
 
-**Why.** Integrity and custody are different claims.
+**Why.** The two tools describe different layers.
 
 ### Thinking 2
 
-**Task.** Why examine a copy?
+**Task.** `fls` shows a deleted name. `icat` of that inode returns unrelated bytes. What happened?
 
-**Answer.** So the original bytes stay as they were when they were hashed.
+**Answer.** The name is still marked deleted, and the clusters have been reused. The bytes are not the old file.
 
-**Why.** A later hash can then still match the note.
+**Why.** Deletion marks the entry. It does not freeze the clusters.
 
 ### Thinking 3
 
-**Task.** The directory no longer shows `notes.txt`. Are the bytes gone?
+**Task.** A FAT access time prints as midnight, and the modify time prints as noon. What does the Microsoft page say about FAT access time?
 
-**Answer.** Not necessarily. The lab’s deleted state says the contents may still be recoverable. The chapter does not promise that they are.
+**Answer.** Its resolution is one day, so it is really an access date.
 
-**Why.** A name and the contents are different records.
+**Why.** A midnight access time is not evidence that the file was opened at midnight.
 
 ### Thinking 4
 
-**Task.** A carver finds a JPEG signature. Has a photograph been recovered?
+**Task.** The Volatility macOS tutorial shows a deprecation warning. Does that warning say Windows captures are unsupported?
 
-**Answer.** Not yet. The signature is a candidate until the length and the end of the file also fit.
+**Answer.** No. The warning is about macOS analysis. The parity announcement says Volatility 3 supports Windows and Linux.
 
-**Why.** Signatures occur in ordinary data too. `#formats` is the home of that idea; this chapter uses the limit.
+**Why.** The notice is narrower than “Volatility no longer works”.
 
 ### Thinking 5
 
-**Task.** The listing shows `notes.txt`. May the report say the user sent that file to someone?
+**Task.** P01 already says to hash the files and work on a copy. What does this chapter add?
 
-**Answer.** No. The listing shows that the name is present. Sending is a different claim, and this image does not show it.
+**Answer.** The object is a disk image, and the reader then reads partitions, inodes or MFT entries, deleted names, timestamps and a memory capture. The hash and the copy stay the first two steps, in short.
 
-**Why.** The report stays inside the evidence.
+**Why.** P01 owns the working-copy rule. This chapter owns the disk and the memory capture.
 
 ### Checkpoint
 
-1. **What should happen if the image hash does not match the note?** Stop and record the mismatch.
-2. **Which object is examined?** The copy.
-3. **Where is chain of custody defined in this book?** `#itp-intro`.
-4. **Does a missing file name prove the bytes are gone?** No.
-5. **Is a file signature enough to call a file recovered?** No.
-6. **What if a clock is unknown?** Those times cannot be ordered against another machine.
-7. **Is this chapter legal advice?** No.
-8. **Does the chapter ask the reader to image a disk they do not own?** No.
+1. **Which tool lists partitions?** `mmls`.
+2. **Which tool describes the file system?** `fsstat`.
+3. **What does `icat` need in order to copy a file out?** The inode number.
+4. **Where does NTFS keep an entry for every file?** In the MFT.
+5. **Does NTFS store file times in UTC?** Yes.
+6. **Does FAT store file times in UTC?** No. It stores local time.
+7. **Which Volatility plugin lists Windows processes?** `windows.pslist`.
+8. **Is a full memory image shipped to the reader?** No. The captured plugin text is shipped.
 
-SHA-256 itself is not a checkpoint. Exercise A tests the function, and `#crypto-hashing` teaches the hash.
+The reused-cluster rule is not a checkpoint. Lab 7 and exercise A already test it.
 
 ---
 
 ## 7. The project
 
-**Question.** What does this lab image show about `notes.txt`, and what does it not show?
+**Question.** What happened on this disk before the files were deleted?
 
 **Level.** Intermediate.  
-**Time.** Proposed 75 minutes. Not decided.  
-**Needs.** This chapter. The supplied image. No live disk.
+**Time.** 90 minutes. Decided. Not part of the chapter total.  
+**Needs.** This chapter. The Sleuth Kit is the real tool. The offline route uses captured `mmls`, `fsstat`, `fls`, `icat` and `mactime` output, and the captured memory-plugin text. A small disk image may be shipped if the coding agent builds one. A full memory image is not shipped.
 
 ### Files to ship
 
-- A small disk image, labelled as a fixture.
-- A note with the SHA-256, the copier, and the time.
-- A listing export, so the project works without Sleuth Kit.
-- A clock note.
+- A disk image made with a real formatter, or the captured tool output if the image is too large. Prefer a small image the reader can run the tools on.
+- The case note: the time zone, and the hash of the image.
+- Captured Volatility output from the book’s test VM, for the process list and the process tree.
+- A statement that the memory image itself is not included.
 
 ### Loop
 
 1. **Question.** Write the question above.
-2. **Collect.** Hash the image and compare it with the note. **UNTESTED.** Work on a copy.
-3. **Inspect.** Read the listing. Say whether `notes.txt` is present, deleted, or only a signature candidate. Keep the clock note beside any time.
-4. **Explain.** Separate what the image shows from what it does not.
-5. **Report.** Hashes, findings, limits. No claim about a real person.
+2. **Collect.** Hash the image with `shasum -a 256`. Work on a copy. **UNTESTED** on the book image.
+3. **Inspect.** `mmls`, then `fsstat` at the partition offset, then `fls` and `fls -d`, then `icat` for the deleted inodes, then `fls -m` and `mactime`. Read the captured process list for anything that was running and is relevant to the case note.
+4. **Explain.** Say what was modified before the deletion, which deleted files are still intact, and what the evidence does not show.
+5. **Report.** The question, the hash, the timeline, the recovered text or the reason it was not recovered, and the limits.
+
+### Expected evidence
+
+The image hash, the partition offset, the deleted names, the `icat` result for each, and a timeline in the case zone.
 
 ### Rubric
 
-The original hash still matches. The report does not turn a signature into a recovered file. The report does not turn a present file into a sent message.
+The report does not say a deleted name proves the file was recovered. It names the zone. It does not claim the memory image was examined if only the captured text was read.
 
 ### Stretch
 
-If Sleuth Kit is installed, run `fls` on the copy and compare that listing with the supplied export. Store the real output. **UNTESTED.**
+Say whether any unallocated sectors outside the partition contain a file signature. Link `#formats` for carving. Do not make carving the main method.
 
 ### Offline route
 
-The whole project works offline from the image note and the listing export. Sleuth Kit is optional. No account.
+Captured tool output, and the in-page model. The report says the tools were not run if that route was used. The commands are still taught.
 
 ### iTERMiNAL
 
-`#HEX` Evidence can record a hash of a file. `#itp-site` already teaches that window, including its limit. Ordinary command: `shasum -a 256`. Do not claim the panel lists a file system unless the fact sheet says so.
+`#HEX` may show image bytes. Do not claim a panel runs The Sleuth Kit or Volatility unless the fact sheet says so.
 
 ---
 
@@ -347,71 +453,81 @@ The whole project works offline from the image note and the listing export. Sleu
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| Lab rules and Python exercises | `python3 docs/expand/research/forensics-checks.py` printed `all checks passed`. Each lab’s success case and failure case passed. Both solutions passed. Both starters failed. | The script tests the brief’s rules. It does not test a finished lab. |
+| Lab rules, Python exercises and the time table | `python3 docs/expand/research/forensics-checks.py` printed `all checks passed`. Each of the eight labs passed its success case and its failure case. Both solutions passed. Both starters failed. The section table summed to 170. | The script tests the brief’s rules and the planned minutes. It does not replace a run on the book image. |
+| Sleuth Kit | Homebrew installed 4.15.0 on arm64. `mmls`, `fsstat -o 2048`, `fls`, `fls -d`, `fls -l`, `fls -m`, `icat` and `mactime` ran on the hand-built FAT16 image. Key output is quoted in section 4. | Those commands are TESTED on that image only. The book image still needs its own capture. |
+| Image creation | `hdiutil create` failed with “Operation not permitted”. `newfs_msdos` failed on a plain file. | The book image must be built on a machine that can format a volume. Do not reuse the hand-built image as the book fixture. |
+| Virtualization | `kern.hv_support` is 0. | No test VM, so no Volatility capture. |
 
 ### Could not verify
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| Sleuth Kit commands | Not installed and not run. | `fls`, `icat` and `mactime` stay UNTESTED. |
-| Autopsy on a Mac | Not checked. | Do not require Autopsy. |
-| Image bytes | Not built. | Do not invent file names beyond the teaching name `notes.txt`, and do not invent hashes. |
-| SP 800-86 date | CSRC page says August 2006. The PDF text says September 2006. | Print both, or recheck, rather than one silent date. |
-| `#hack-blue` overlap | Not re-read in full. | Coding agent checks the reporting section before writing a second report lesson. |
-| Volatility for this chapter | Release notes deprecate macOS analysis support. | Keep memory images out of this chapter. |
+| Volatility | Not installed. No image opened. | Plugin commands stay UNTESTED. Do not invent plugin output. The coding agent captures it from the book’s VM. |
+| NTFS and inode-based file systems | Not run. | MFT and inode teaching rests on the Microsoft and POSIX pages. Captured `fls` output for those file systems is still required. |
+| Volatility install on macOS | Not checked. | Do not print an install command until the method is checked. |
+| ARM support in current Volatility | The May 2025 post said ARM support was in development. Not rechecked beyond that post and the 2.28.2 release note. | Do not claim ARM Windows or ARM Linux images work. |
+| `#files` source | Not found under `chapters/`. | Cite the map. |
+| Book image bytes | Not built. | Do not invent the book image’s hashes or listings. |
 
 ### Risks
 
-- Forensics text can become a guide to hiding evidence. This brief has no such steps.
-- A reader may image a disk they do not own. The chapter forbids that.
-- Deleted-file language can over-promise recovery. The verb is “may”.
-- SP 800-86 is from 2006. Use it for the process and the custody idea, and do not treat its tool names as current.
-- `#itp-magic`, `#itp-phone` and `#itp-site` already investigate. This chapter has to stay on the image, the copy and the limit of the report.
+- The hashing section can grow back into a second P01. The handoff keeps it short.
+- A deleted-file lesson can promise recovery. The chapter says recovery depends on the clusters.
+- The macOS Volatility notice can be misread as the end of Windows and Linux support. The brief quotes the narrower notice.
+- Shipping a memory image would be large and may contain secrets from the test VM. Ship captured plugin text only, and review that text before shipping.
+- `windows.hashdump` appears in the official tutorial. The chapter does not teach it.
 
 ### Easy to oversimplify
 
-- “The hash proves who did it.” False.
-- “The name is gone, so the file is gone.” False.
-- “A signature is the file.” False.
-- “Two timestamps can always be sorted.” False when a clock is unknown.
-- “The file is on the disk, so the user sent it.” False.
+- “Unallocated means one thing.” Partition gaps and free clusters are different.
+- “A deleted name means the file is gone.” False.
+- “A deleted name means the file can be recovered.” False if the clusters were reused.
+- “FAT times are UTC.” False.
+- “The Volatility warning ends Windows support.” False.
+- “The previous process in the list is the parent.” False.
 
 ---
 
 ## 9. Handoff to the coding agent
 
-Do not choose file names, lab IDs or widget structure until Gotti has answered the questions below. Do not add acquisition of a live disk, and do not add anti-forensic steps.
+Do not choose file names, lab IDs or widget structure. The chapter ID is still open. Title, position, prerequisites and project time are decided.
 
-### Questions only Gotti can answer
+### Decisions already made
 
-1. Where does the chapter sit? Proposed: after `#itp-intro`.
-2. What are the chapter ID and title? The research file is `forensics.md`.
-3. Are the prerequisites `#files`, `#formats` and `#itp-intro`?
-4. Is the project 75 minutes?
-5. Is Sleuth Kit optional, with the supplied listing enough?
+1. Title: Memory and Disk Forensics.
+2. Position: after `#sec-detect`.
+3. Needs: `#files`, `#formats`, `#crypto-hashing`.
+4. Project: 90 minutes. Question: “What happened on this disk before the files were deleted?”
+5. Memory analysis stays. Windows and Linux captures are in scope. Do not ship a full memory image.
+6. Hashing and the working copy stay short, because P01 already covers them.
+7. Real tools are taught. The project has a full offline route.
 
-### Deliverables, after those answers
+### Still open
 
-1. **Chapter shell** and the opening note.
-2. **Custody section.** Link `#itp-intro` and `#itp-site`. Do not write a second definition.
-3. **Hash and copy, Lab 1, Lab 2, Python A.**
-4. **Listing section and Lab 3.** Finish: a missing name is not proof the bytes are gone.
-5. **Carving limit and Lab 4.** Link `#formats` and `#itp-magic`.
-6. **Time section, Lab 5, Python B.** Finish: an unknown clock blocks the order.
-7. **Report section and Lab 6.** Finish: the stronger claim fails.
-8. **Thinking exercises and checkpoint** as section 6.
-9. **Project** with a fixture image, a listing export and an offline route.
-10. **Time recount** to 160–180.
-11. **Links** to `#itp-intro`, `#files`, `#formats`, `#crypto-hashing`, `#itp-magic`, `#itp-site`.
+The chapter ID.
+
+### Deliverables
+
+1. **Chapter shell** in the book’s shape.
+2. **Short hash and copy section.** Link P01, `#itp-intro` and `#crypto-hashing`.
+3. **Partition section, Labs 1 and 2.** Finish: captured `mmls` and `fsstat` from the book image.
+4. **Inode and MFT section and Lab 3.**
+5. **Allocated and unallocated section and Lab 4.** Finish: `fls`, `fls -d` and `icat`.
+6. **Timestamp section and Lab 5.** Finish: FAT local time, NTFS UTC, and `mactime`.
+7. **Memory section and Lab 6.** Finish: captured Windows and Linux plugin text. No full memory image. No `hashdump`.
+8. **Deleted-name section, Labs 7 and 8.**
+9. **Python A and B, five thinking exercises, eight checkpoint questions.**
+10. **Project**, 90 minutes, offline route.
+11. **Time recount** to 160–180. The plan is 170.
+12. **Links** to `#sec-detect`, `#itp-intro`, `#itp-magic`, `#crypto-hashing`, `#files`, `#formats`.
 
 ### Dependencies
 
-- Gotti’s answers before the chapter ID is written into the book.
-- 3 before the project hash step.
-- 4 and 5 before the project inspection.
-- 7 before the report.
-- 10 last.
+- Build the book disk image with a real formatter before 3, 4, 5 and 6.
+- Capture Volatility output from the test VM before 7. If the VM cannot run, stop and report that. Do not invent the output.
+- 10 after 6, 7 and 8.
+- 11 last.
 
 ---
 
-*End of brief. Digital forensics only.*
+*End of brief. Memory and Disk Forensics only.*
