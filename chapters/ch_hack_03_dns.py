@@ -17,7 +17,7 @@ mx1.lab.test.        300  IN A     192.0.2.20
 '''
 
 blocks = [
-    P('''[DNS](#dns) showed how a name becomes an address. This chapter asks what else a name server tells a stranger, how its answers can be forged or abused, and how a defender uses the same protocol to catch an intruder. DNS deserves a chapter of its own
+    P('''[OSINT and Passive Reconnaissance](#hack-osint) collected names from public sources. [DNS](#dns) showed how a name becomes an address. This chapter asks what else a name server tells a stranger, how its answers can be forged or abused, and how a defender uses the same protocol to catch an intruder. DNS deserves a chapter of its own
     because nearly every attack touches it: reconnaissance reads it, phishing impersonates through it, malware calls home over it and a stolen name is a stolen identity.'''),
     WIDGET('hkhero', ch='dns'),
     CALLOUT('deep', 'Protocol lens: the one service every network allows out',
@@ -31,7 +31,7 @@ blocks = [
         ['`MX`', 'say where mail goes', 'the mail provider (Google, Microsoft, a filtering gateway); a self-hosted server to attack'],
         ['`TXT`', 'hold arbitrary text', '`v=spf1 include:...` lists every service allowed to send mail; `google-site-verification=`, `atlassian-domain-verification=` and `MS=` strings reveal which SaaS the company uses'],
         ['`CNAME`', 'alias one name to another', 'what a host really is (a cloud app, a CDN, a ticket system); a target that no longer exists is a **takeover** opportunity'],
-        ['`SRV`', 'locate a service by name', '`_ldap._tcp.dc._msdcs`, `_kerberos._tcp` and `_sip._tcp` reveal directory servers, domain controllers and phone systems'],
+        ['`SRV`', 'locate a service by name', '`_ldap._tcp.dc._msdcs`, `_kerberos._tcp` and `_sip._tcp` reveal directory servers, domain controllers (see [Authentication](#sec-identity/kerberos)) and phone systems'],
         ['`PTR`', 'map an address back to a name', 'names such as `fw-edge-01.lab.test` or `prod-db-3`, which describe a whole address range'],
         ['`SOA`', 'describe the zone and its serial number', 'the admin contact, and whether the zone changes often (the serial is usually a date)'],
         ['`CAA`', 'say which authorities may issue certificates', 'the certificate authority in use; absence means any may issue'],
@@ -109,7 +109,7 @@ for name, rtype, data in parse(ZONE):
         examples=[('ex', 'Guess subdomains of a lab domain and show addresses', 'gobuster dns --domain lab.test -w words.txt --resolver 127.0.0.1:5353 -t 10')],
         gotchas=['Older instructions write `-d` for the domain. Since version 3.7 `-d` is the pause between requests.', 'A wildcard answer is not a finding. Compare what you get with the answer for a random name.'],
         see=['dig', 'nmap -sL'], tags=['recon', 'dns']),
-    P('''Try the logic yourself. `resolve(name)` below stands in for a real resolver for a zone that has three real hosts and a wildcard that answers for everything else.'''),
+    P('''Try the logic yourself in the wildcard exercise in Practice. `resolve(name)` there stands in for a real resolver for a zone that has three real hosts and a wildcard that answers for everything else.'''),
     P('''**Reverse lookups** are the same idea in the other direction. An address block is a smaller search space than a name list, and `PTR` records often describe each machine. `nmap -sL` (a *list scan*) asks the resolver for the names of every address in a range and sends **nothing to the targets**. The query still goes to the resolver, so the lookup is not purely passive:'''),
     CMD('nmap -sL', 'sec-scan', 'brew:nmap', 'List the hosts in a range and their reverse DNS names without sending any probe to them.',
         'nmap -sL [-R] [--dns-servers IP] target',
@@ -177,7 +177,7 @@ for name, rtype, data in parse(ZONE):
         '''),
     WIDGET('hkpoison'),
     P('''Randomisation made forgery by a *remote* attacker impractical; it does nothing against an attacker **on the path** who sees the question and can answer it first. That case (and the spoofing of ARP and DHCP that puts an attacker on the path in the first place) is the topic of
-    [Spoofing and Man-in-the-Middle](#hack-spoof). Two newer protections address different halves of the problem, and they are often confused:'''),
+    [Spoofing and Man-in-the-Middle](#hack-spoof). A related trick is **DNS rebinding**: a name can answer one lookup with a public address and a later lookup with a local one, so a check that trusted the first answer can be aimed at a machine the checker can reach. [Web and API Attacks](#hack-web) is the home of that trick. Two newer protections address different halves of the problem, and they are often confused:'''),
     TABLE(['Protection', 'Protects', 'Does not protect'], [
         ['**DNSSEC** (`RRSIG`, `DNSKEY`, `DS`)', 'the **data**: the zone owner signs records, a validating resolver checks the chain from the root, so a forged answer fails even from an on-path attacker', 'the path between you and your resolver (unless you trust it), privacy of the query, and the many zones that are not signed'],
         ['**DoT / DoH** (encrypted DNS)', 'the **transport** between client and resolver: nobody on the Wi-Fi can read or alter the question and answer', 'whether the answer is true, and it moves visibility from your network to the resolver operator (and hides DNS from your own monitoring)'],
@@ -187,7 +187,7 @@ for name, rtype, data in parse(ZONE):
         ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
         lab.test.    300 IN RRSIG A 13 2 300 20261101000000 20261011000000 2371 lab.test. dK2q...
         '''),
-    P('''The `ad` flag means *authenticated data*: the resolver validated the signature chain. Seeing it in the answer from a resolver you trust is the evidence. (Output is illustrative; `lab.test` is not signed in reality.)'''),
+    P('''The `ad` flag means *authenticated data*: the resolver validated the signature chain. Seeing it in the answer from a resolver you trust is the evidence. (Output is illustrative; `lab.test` is not signed in reality.) [DNS](#dns/macos) already sketched encrypted DNS and DNSSEC; the table above is what each of them does not protect.'''),
 
     H2('SPF, DKIM and DMARC: who may speak for a domain?', 'mail'),
     P('''Email was designed with no check that the `From` address is genuine. Three DNS records were added later to repair that, and each has a mode in which it does nothing:'''),
@@ -212,7 +212,7 @@ for name, rtype, data in parse(ZONE):
         print(spoofable("v=spf1 mx -all", "v=DMARC1; p=reject; rua=mailto:dmarc@lab.test"))
         print(spoofable("v=spf1 mx -all", "v=DMARC1; p=none"))
         '''),
-    P('''The chapter on spoofing returns to this with the message headers an attacker forges and the ones a receiver uses to catch them.'''),
+    P('''[P05: What Does This Phishing Kit Hide?](#itp-decode) reads the message headers an attacker forges and the ones a receiver uses to catch them. The project box at the end of this chapter is the place to start that work.'''),
     H2('Practice', 'practice'),
     EX('hack-dns-ex-wildcard', 'Brute-force subdomains without being fooled', 'py',
        '''Write `enumerate_hosts(domain, words, resolve)` that returns a dictionary of `{name: address}` for the names that **really** exist. First ask `resolve` for a name that cannot exist (for example `zz-no-such-host.DOMAIN`). If it answers, that address is the wildcard
@@ -380,11 +380,11 @@ for f in audit(ZONE):
        assert out.strip() == "192.168.1.50 lab-c2.test 7", repr(out)
        '''),
     EX('hack-dns-ex-terminal', 'Who is asking for TXT records?', 'terminal',
-       '''Use the resolver log `~/lab/sec/dns.txt` (practice terminal, directory `~/lab`). Print how many `TXT` queries each client made, and then the single longest query name.''',
+       '''Use the resolver log `~/lab/sec/dns.txt` (practice terminal, folder `~/lab`). Print how many `TXT` queries each client made, and then the single longest query name.''',
        '''awk '$3=="TXT" {print $2}' sec/dns.txt | sort | uniq -c
 awk '{print length($4), $4}' sec/dns.txt | sort -rn | head -1''',
        hints=['Field 3 is the record type and field 2 the client.', '`length($4)` is the number of characters in the name.'],
-       why='''Two pipelines turn a log into a lead: *who* (one client sent every TXT query) and *what* (the longest name is machine-made). The next step is not to delete anything but to find out what that machine is, which is the subject of [the defence chapter](#hack-blue).''',
+       why='''Two pipelines turn a log into a lead: *who* (one client sent every TXT query) and *what* (the longest name is machine-made). The next step is not to delete anything but to find out what that machine is, which is the subject of [Detection: Notice in Time](#sec-detect).''',
        verify='''awk '$3=="TXT" {print $2}' sec/dns.txt | sort | uniq -c | grep -q "14 192.168.1.50" && echo OK'''),
     CHECK('hack-dns-checkpoint', 'DNS checkpoint',
           Q('A name server answers an AXFR request from a stranger with the whole zone. What is the correct description?',
@@ -447,10 +447,18 @@ terms = [
 
 CHAPTER = chapter('hack-dns', 'DNS Through an Attacker\'s Eyes',
                   'What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email',
-                  'hack-osint', 110,
+                  'hack-osint', 125,
                   ['Read what each DNS record type reveals and use it for reconnaissance',
                    'Test for open zone transfers, enumerate subdomains without being fooled by wildcards and spot a dangling record',
                    'Explain how DNS carries data out of a network and write a detector for it',
                    'Explain why cache poisoning became hard, what DNSSEC and encrypted DNS each protect, and what they do not',
                    'Judge from SPF and DMARC whether a domain can be impersonated in mail'],
-                  blocks, terms, level='intermediate', part='hack', file='43h-03-dns.gm')
+                  blocks, terms, level='intermediate', part='hack', file='43h-03-dns.gm',
+                  needs=['dns', 'hack-osint', 'hack-rules'],
+                  summary=[
+                      'A DNS query goes to a resolver, so it is not purely passive. Each record type was invented for a harmless reason and doubles as intelligence.',
+                      'A name server that answers a zone transfer to anyone hands over every host in the zone. When transfers are refused, testers guess names, and a wildcard makes every guess answer unless a name that cannot exist is tried first.',
+                      'A CNAME that outlives the service it named is a subdomain takeover if someone else can register that resource. Remove the record before you cancel the service.',
+                      'DNS can carry data out as long, unique names under one parent. Cache poisoning became hard when the source port was randomised. DNSSEC protects the data; encrypted DNS protects the path to the resolver.',
+                      'SPF, DKIM and DMARC say who may send mail for a domain, and each has a mode in which it does nothing.',
+                  ])

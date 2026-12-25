@@ -13,7 +13,7 @@ BANNERS = [
 '''
 
 blocks = [
-    P('''Passive reconnaissance told you what exists. **Active reconnaissance** connects to it, and **enumeration** is the patient part that follows: for each service that answers, extract everything it will volunteer (its version, its users, its shares, its paths, its configuration)
+    P('''[DNS Through an Attacker\'s Eyes](#hack-dns) left you with names, records and a zone. Passive reconnaissance told you what exists. **Active reconnaissance** connects to it, and **enumeration** is the patient part that follows: for each service that answers, extract everything it will volunteer (its version, its users, its shares, its paths, its configuration)
     until you understand what it is and how it could go wrong. The [Scanning with Nmap](#nmap) chapter found the open ports; this chapter is about what to do next with each one. It is where most real tests are won, and almost never with anything clever.'''),
     WIDGET('hkhero', ch='enum'),
     CALLOUT('danger', 'This part touches the target',
@@ -22,6 +22,7 @@ blocks = [
     H2('From an open port to a plan', 'plan'),
     P('''A port number is a rumour (it is why `nmap -sV` in [Scanning with Nmap](#nmap/versions) reads banners at all): a service on 8080 may be a web proxy, an admin console or a build server. Enumeration replaces rumours with facts, in a loop: **identify** the protocol, **ask** it politely for what it exposes, **record** the answer, and **decide** what to try next. The table is the starting
     checklist for the services you will meet most. Notice how few of the "attacks" are attacks at all: most are a normal question asked by someone who should not be allowed to.'''),
+    P('''**SMB** is the Windows file-sharing protocol. A **null session** is an anonymous connection with no user name or password. **SMB signing** is a check that each message really came from the other party. **LDAP** (Lightweight Directory Access Protocol) is the directory of users, groups and machines. An **anonymous bind** asks that directory questions with no login, and `namingContexts` is the list of directory roots it will name. **Network-level authentication** on RDP asks for credentials before a full desktop session starts.'''),
     WIDGET('hkloop'),
     TABLE(['Port', 'Service', 'First questions to ask', 'Often found', 'Fix'], [
         ['21', 'FTP', 'banner; anonymous login; writable directories', 'anonymous access; plain-text passwords', 'SFTP instead; disable anonymous'],
@@ -117,7 +118,7 @@ blocks = [
         ['**Bonjour / mDNS**', '`dns-sd -B _ssh._tcp local`', 'devices announce their names and services to the whole LAN without being asked'],
     ], 'More one-line questions'),
     CALLOUT('deep', 'Protocol lens: services that announce themselves',
-            'Not all enumeration is asking. Bonjour (mDNS), UPnP/SSDP and NetBIOS were built so that a printer or laptop could be found without any setup, so they **broadcast**: names, models, services, sometimes the user\'s full name in the hostname ("Maria\'s MacBook Pro"). '
+            'Not all enumeration is asking. Bonjour (mDNS), UPnP/SSDP and NetBIOS were built so that a printer or laptop could be found without any setup, so they **broadcast**: names, models, services, sometimes the user\'s full name in the host name ("Maria\'s MacBook Pro"). '
             'A tester who only listens on the network learns the inventory without sending a probe. Try `dns-sd -B _services._dns-sd._udp local` on your own network and read how much is announced, then decide which of those services should leave the building at all.'),
 
     H2('Which door, and which chapter', 'doors'),
@@ -301,10 +302,18 @@ terms = [
 
 CHAPTER = chapter('hack-enum', 'Active Reconnaissance',
                   'Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender\'s logs',
-                  'hack-dns', 100,
+                  'hack-dns', 65,
                   ['Turn scan results into a repeatable enumeration plan for each service',
                    'Read banners as hypotheses, and say why distribution patching and hardening both make versions misleading',
                    'Enumerate web services in layers, from the quiet reading of headers to rate-limited fuzzing',
                    'Ask SMB, SNMP, SMTP, NFS, LDAP and Bonjour their one-line questions on your own devices and say what each answer means',
                    'Recognise enumeration in a server log and reduce what an outsider can learn'],
-                  blocks, terms, level='intermediate', part='hack', file='43h-04-enum.gm')
+                  blocks, terms, level='intermediate', part='hack', file='43h-04-enum.gm',
+                  needs=['nmap', 'http', 'hack-rules'],
+                  summary=[
+                      'A port number is a rumour. Enumeration replaces it with facts: identify the protocol, ask what it exposes, record the answer, and decide what to try next.',
+                      'A banner is a claim. It can be hidden or faked, and a distribution may patch an old version without changing the number.',
+                      'Web enumeration goes from headers and page source to a rate-limited guess of paths. The defender sees every one of those requests in the log.',
+                      'Older office protocols were built for trusted networks, so many answer anyone: a null session, a default SNMP community string, an anonymous LDAP bind.',
+                      'A port open on a router is still reached by finding the service and then its weakness. Compromising it can expose every host behind it.',
+                  ])

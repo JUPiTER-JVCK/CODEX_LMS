@@ -4,7 +4,7 @@ from lib import *
 # Lab files used later in the course live in ~/lab/sec (tools/add_hack_lab.py).
 
 blocks = [
-    P('''This is the first of ten chapters on **ethical hacking**: finding weaknesses in systems the way an attacker would, with the owner\'s permission, so that they can be fixed before someone else finds them.
+    P('''[RF Capstone: Scope, Evidence and a Wireless Report](#rf-capstone) ended where scope and permission become the work: you practised staying inside an asset list and writing what the evidence supports. This is the first of ten chapters on **ethical hacking**: finding weaknesses in systems the way an attacker would, with the owner\'s permission, so that they can be fixed before someone else finds them.
     The Networking, Cryptography and Defensive Security parts ([Packet Capture with tcpdump](#capture), [Ports and Sockets](#ports), [Scanning with Nmap](#nmap), TLS, firewalls) showed you how a network is meant to behave and how it is protected, from the defender\'s chair. This course turns the chair around for a while, and then turns it back,
     because the only reason to learn an attack is to understand what stops it and what reveals it. You have already met the defender\'s side of the same tools: [Wireshark](#wireshark) and [Nmap](#nmap) in Networking, [Defending Your Mac and Servers](#defend) at the end of Defensive Security. Keep those three within reach; every chapter here comes back to them.'''),
     WIDGET('hkhero', ch='rules'),
@@ -61,7 +61,7 @@ blocks = [
             print(f"{ip:16} {verdict(ip)}")
         '''),
     P('''Look at `198.51.100.70` and `198.51.100.200`. The scope says `/26`, which is 64 addresses, `.64` to `.127`. Writing `198.51.100.64/24` by mistake would put 256 addresses in scope, including 192 that nobody agreed to.
-    Exclusions must win over inclusions, and a name is checked differently from an address. A hostname is in scope when it *is* the listed domain or ends with `.` plus that domain. Plain string matching gets this wrong in an instructive way:'''),
+    Exclusions must win over inclusions, and a name is checked differently from an address. A host name is in scope when it *is* the listed domain or ends with `.` plus that domain. Plain string matching gets this wrong in an instructive way:'''),
     RUN('''
         SCOPE = "lab.test"
 
@@ -76,11 +76,11 @@ blocks = [
             print(f"{n:24} naive={naive(n)!s:5} correct={correct(n)}")
         '''),
     P('''`notlab.test` and `lab.test.evil.example` are somebody else\'s names that a careless check would accept. The same suffix mistake appears on the defender\'s side as the bug behind "log in only from `example.com`" checks that an attacker satisfies by registering
-    `example.com.attacker.net`. You will see it again in the [web chapter](#hack-web).'''),
+    `example.com.attacker.net`. You have already met careless checks of this kind: an [open redirect](#sec-web/redirect), and a [redirect URI](#sec-access/redirect-uri) that is matched only by its start.'''),
 
     WIDGET('hkscope'),
     H2('Kill chain, ATT&CK and PTES: the maps testers share', 'maps'),
-    P('''Attackers do not "hack" in one move. They work through stages, and each stage leaves different traces. Three public models describe the same story at different levels of detail, and you will meet all three in job descriptions, reports and detection rules.'''),
+    P('''Attackers do not "hack" in one move. They work through stages, and each stage leaves different traces. Three public models describe the same story at different levels of detail, and you will meet all three in job descriptions, reports and detection rules. [Defending Your Mac and Servers](#defend/threats) already used MITRE ATT&CK as a table of stages; here the same catalogue sits beside two other maps.'''),
     WIDGET('hkchain'),
     TABLE(['Model', 'Shape', 'Use it for'], [
         ['**Cyber Kill Chain** (Lockheed Martin)', 'seven stages: reconnaissance, weaponisation, delivery, exploitation, installation, command and control, actions on objectives', 'a simple story; "break the chain at any link"'],
@@ -108,7 +108,7 @@ blocks = [
     P('''Practise only on systems built to be attacked, on your own network, isolated from everything you care about. The rules are simple: **vulnerable machines never touch your real network**, they hold no real data, and you can throw them away and rebuild them in minutes.
     On a Mac this takes three kinds of software.'''),
     TABLE(['You need', 'Options on a Mac (Intel or Apple silicon)', 'Notes'], [
-        ['An attacker machine', 'your Mac itself with Homebrew tools, or a **Kali Linux** virtual machine (Kali publishes ready-made ARM64 images for UTM and VMware Fusion)', 'macOS is fine for most of this course; a Linux VM is simpler for tools that want raw sockets and root'],
+        ['An attacker machine', 'your Mac itself with Homebrew tools, or a **Kali Linux** virtual machine (Kali publishes ready-made ARM64 images for UTM and VMware Fusion)', 'macOS is fine for most of this course; a Linux VM is simpler for tools that want raw sockets (a way to send packets the operating system would otherwise wrap for you) and root'],
         ['A hypervisor', '**UTM** (free, built on QEMU and Apple\'s virtualisation framework), VMware Fusion (free), Parallels', 'take a **snapshot** before every experiment; roll back instead of cleaning up'],
         ['A container runtime', 'Docker Desktop, OrbStack, or Colima (`brew install colima docker`)', 'the quickest way to run web targets; publish ports on `127.0.0.1` only'],
         ['Targets', 'OWASP Juice Shop, DVWA, WebGoat (web); VulnHub machines (OS-level); OverTheWire Bandit (SSH); PortSwigger Web Security Academy, TryHackMe, Hack The Box and picoCTF (hosted, free tiers)', 'hosted ranges are legal because the host invited you; still read their rules'],
@@ -315,7 +315,7 @@ ls -R ~/lab/engagement''',
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [OSINT and Passive Reconnaissance](#hack-osint) starts at the very beginning of a test, learning everything you can about a target without sending it a single packet, and shows how much of that is already public. For the defender\'s version of the same story,
+    P('''Next: [OSINT and Passive Reconnaissance](#hack-osint) starts at the very beginning of a test, learning what public sources already show, and says which later steps still send the target a request. For the defender\'s version of the same story,
     every chapter here ends with what the defender can see and do, and [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) hold the rest of it.'''),]
 
 terms = [
@@ -337,10 +337,18 @@ terms = [
 
 CHAPTER = chapter('hack-rules', 'Rules, Law and Your Lab',
                   'Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac',
-                  'rf-capstone', 90,
+                  'rf-capstone', 80,
                   ['Explain what makes testing ethical and lawful: authorisation, scope and proportion',
                    'Read and write the documents of an engagement, and check a target against a scope in code',
                    'Place attacker techniques on the kill chain, MITRE ATT&CK and PTES, and say which chapter of the course covers each',
                    'Build an isolated lab on a Mac and verify that a vulnerable target is reachable only from where you intend',
                    'Keep records that make a test reproducible and a report credible'],
-                  blocks, terms, level='core', part='hack', file='43h-01-rules.gm')
+                  blocks, terms, level='core', part='hack', file='43h-01-rules.gm',
+                  needs=['nmap', 'containers', 'py-modules'],
+                  summary=[
+                      'A penetration test and a break-in use the same tools. Written authorisation, a named scope and proportion are what make the work lawful.',
+                      'Scope is a data problem. Exclusions win over inclusions, and a host name is in scope only when it is the listed domain or ends with a dot plus that domain.',
+                      'The kill chain, MITRE ATT&CK and PTES describe the same intrusion at different levels of detail.',
+                      'A home lab keeps vulnerable machines off the real network. A web target published on 127.0.0.1 is reachable only from that Mac.',
+                      'A test you cannot reproduce is an anecdote. Save the command, the time and the raw output, and keep evidence apart from notes about the person you are helping.',
+                  ])
