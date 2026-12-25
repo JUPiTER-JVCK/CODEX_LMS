@@ -131,7 +131,7 @@ blocks = [
                   └────────────────────────┴──────────────────────────────┘
     '''),
 
-    H2('mac80211 and cfg80211: who does what in the kernel', 'frameworks'),
+    H2('Step 5: mac80211 and cfg80211, who does what in the kernel', 'frameworks'),
     P('''A Wi-Fi driver would be enormous if each one had to implement the whole standard. Linux divides the work among layers with clear borders:'''),
     TABLE(['Layer', 'Knows about', 'Does not know about'], [
         ['**nl80211**', 'the message format between programs and the kernel', 'radios'],
