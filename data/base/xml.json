@@ -4,7 +4,7 @@
  "sub": "Read, query, build, validate and transform XML in the browser and in Terminal, and know when XML is the right format",
  "part": "web",
  "num": "",
- "time": 110,
+ "time": 190,
  "level": "intermediate",
  "goals": [
   "Write well-formed XML with declarations, attributes, escaping, CDATA, comments and namespaces",
@@ -14,11 +14,23 @@
   "Draw a live status chart with SVG elements created by createElementNS",
   "Inspect, convert and query macOS property lists, and explain XXE and entity-expansion attacks"
  ],
+ "needs": [
+  "dom",
+  "js-deeper",
+  "devtools"
+ ],
+ "summary": [
+  "XML is a strict tree of named elements. A parser stops at the first well-formedness error; HTML repairs the same broken markup and continues.",
+  "Namespaces keep mixed vocabularies apart. Well-formed means the grammar is right; valid means the document also follows a schema.",
+  "Parse with `DOMParser`, query with XPath, and build with DOM methods so a value cannot inject markup.",
+  "SVG is XML you script with `createElementNS`. A property list is the same tree stored as XML or as binary, and `plutil` converts it.",
+  "Do not parse XML you did not write with external entities enabled: XXE and entity expansion both start from the DTD."
+ ],
  "file": "36-xml.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "XML is the format that quietly runs a large part of your Mac and the web: every `launchd` job, app preference and `Info.plist`, every RSS and Atom feed, every SVG icon, every `.docx` and `.xlsx` file, every sitemap, every Maven `pom.xml` and Android layout. In this chapter you will use the DOM skills from [The DOM](#dom) on XML documents: parse the practice server's `/data/devices.xml` and `/data/feed.rss`, query them with XPath, build new XML without opening an injection hole, transform it with XSLT, draw a device-status chart in SVG, and then move to Terminal to validate files with `xmllint` and read and convert property lists with `plutil`. You will also break a document on purpose with one unescaped `&`, which is how most people meet XML's strictness for the first time.",
+   "text": "[Cookies, Tracking and Privacy](#cookies) followed a name tag from one request to the next. XML is a different kind of document: a tree of named elements. It quietly runs a large part of your Mac and the web: every `launchd` job, app preference and `Info.plist`, every RSS and Atom feed, every SVG icon, every `.docx` and `.xlsx` file, every sitemap, every Maven `pom.xml` and Android layout. In this chapter you will use the DOM skills from [The DOM](#dom) on XML documents: parse the practice server's `/data/devices.xml` and `/data/feed.rss`, query them with XPath, build new XML without opening an injection hole, transform it with XSLT, draw a device-status chart in SVG, and then move to Terminal to validate files with `xmllint` and read and convert property lists with `plutil`. You will also break a document on purpose with one unescaped `&`, which is how most people meet XML's strictness for the first time.",
    "line": 14
   },
   {
@@ -128,7 +140,7 @@
   },
   {
    "t": "p",
-   "text": "XML predefines exactly five **entity references**. Anything else, including HTML favourites like `&nbsp;` and `&copy;`, is an error unless a DTD declares it. For any other character, use a numeric **character reference** with the Unicode code point in decimal or hex.",
+   "text": "XML predefines exactly five **entity references**. Anything else, including HTML favourites like `&nbsp;` and `&copy;`, is an error unless a **DTD** (Document Type Definition: a schema that can also declare extra entities) declares it. [Well-formed versus valid](#xml/valid) explains DTDs. For any other character, use a numeric **character reference** with the Unicode code point in decimal or hex.",
    "line": 72
   },
   {
@@ -596,7 +608,7 @@
      "children": []
     },
     {
-     "text": "**Established standards**: RSS and Atom feeds, SVG graphics, `sitemap.xml` for search engines, GPX tracks and KML maps, SAML single sign-on, XMPP chat, SOAP and WSDL services, MusicXML.",
+     "text": "**Established standards**: RSS and Atom feeds, SVG graphics, `sitemap.xml` for search engines, GPX tracks and KML maps, SAML (Security Assertion Markup Language) single sign-on, XMPP chat, SOAP (Simple Object Access Protocol) and WSDL (Web Services Description Language) services, MusicXML.",
      "children": []
     },
     {
@@ -685,165 +697,13 @@
    "line": 433
   },
   {
-   "t": "cmd",
-   "name": "DOMParser.parseFromString()",
-   "cat": "web-xml",
-   "os": "browser",
-   "sum": "Parse a string of XML, SVG or HTML into a new Document object.",
-   "syntax": "new DOMParser().parseFromString(string, 'application/xml' | 'text/xml' | 'image/svg+xml' | 'application/xhtml+xml' | 'text/html') -> Document",
-   "how": [
-    {
-     "t": "p",
-     "text": "The MIME type picks the parser. The XML types run a namespace-aware XML parser and return an `XMLDocument`; `text/html` runs the HTML parser (scripts inside are marked not to run). The new document is not attached to the page and has no rendering, so parsing is safe for display purposes, and you query it with the usual DOM methods.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The XML parser never throws. On a well-formedness error it returns a document containing a `<parsererror>` element with an engine-specific message, and in Chrome a partial tree up to the error. Always test for it before trusting the result.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "parse",
-    "xml",
-    "html"
-   ],
-   "see": [
-    "XMLSerializer.serializeToString()",
-    "document.evaluate()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Parse and check",
-     "code": "const doc = new DOMParser().parseFromString(text, 'application/xml'); if (doc.querySelector('parsererror')) throw new Error('not well-formed');",
-     "out": "",
-     "anat": null,
-     "line": 447
-    },
-    {
-     "kind": "pipe",
-     "desc": "Fetch, parse, query, map",
-     "code": "fetch('/data/feed.rss').then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'application/xml')).then((doc) => [...doc.querySelectorAll('item > title')].map((el) => el.textContent)).then(console.log)",
-     "out": "",
-     "anat": null,
-     "line": 449
-    }
-   ],
-   "gotchas": [
-    "`parseFromString(text, 'text/xml')` of an HTML page with `<br>` or `&nbsp;` fails; HTML is not XML. Use `text/html` for web pages."
-   ],
-   "notes": [],
-   "line": 437
-  },
-  {
-   "t": "cmd",
-   "name": "XMLSerializer.serializeToString()",
-   "cat": "web-xml",
-   "os": "browser",
-   "sum": "Turn a DOM node or document back into XML text, with correct escaping.",
-   "syntax": "new XMLSerializer().serializeToString(node) -> string",
-   "how": [
-    {
-     "t": "p",
-     "text": "Walks the subtree and writes XML: `&`, `<` and `>` in text become entity references, quotes in attribute values become `&quot;`, empty elements are written self-closed (`<backup/>`), and namespace declarations are added where needed so the output parses back to the same tree. It does not emit an XML declaration and does not pretty-print; whitespace text nodes are written exactly as they are.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Serializing an HTML element gives XHTML-style output with the XHTML namespace on the top element, which is how you produce XML from an HTML page (for example an inline `<svg>` saved as a file).",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "serialize",
-    "xml"
-   ],
-   "see": [
-    "DOMParser.parseFromString()",
-    "document.implementation.createDocument()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Save the SVG chart on the page as a file's worth of text",
-     "code": "const svgText = new XMLSerializer().serializeToString(document.querySelector('svg'));",
-     "out": "",
-     "anat": null,
-     "line": 465
-    },
-    {
-     "kind": "pipe",
-     "desc": "Build, serialize, send",
-     "code": "fetch('/api/echo', { method: 'POST', headers: { 'Content-Type': 'application/xml' }, body: new XMLSerializer().serializeToString(doc) }).then((r) => r.json()).then((j) => console.log(j.body))",
-     "out": "",
-     "anat": null,
-     "line": 467
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 455
-  },
-  {
-   "t": "cmd",
-   "name": "element.getElementsByTagName()",
-   "cat": "web-xml",
-   "os": "browser",
-   "sum": "Return a live collection of descendants with a given qualified name; getElementsByTagNameNS() matches namespace and local name.",
-   "syntax": "el.getElementsByTagName(qualifiedName | '*')    el.getElementsByTagNameNS(namespaceURI | '*', localName | '*')",
-   "how": [
-    {
-     "t": "p",
-     "text": "The oldest DOM lookup, and still useful on XML because it matches the **qualified name** as written, prefix included: `getElementsByTagName('lab:severity')`. The NS variant ignores prefixes and compares the namespace URI and local name, which is the robust choice when documents may use different prefixes (or a default namespace) for the same vocabulary. `'*'` is a wildcard for either part.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Both return a **live** `HTMLCollection`. In HTML documents tag names match case-insensitively; in XML documents, exactly.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "select",
-    "namespaces",
-    "live collection"
-   ],
-   "see": [
-    "DOMParser.parseFromString()",
-    "document.evaluate()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Every Atom entry, whatever prefix the feed used",
-     "code": "doc.getElementsByTagNameNS('http://www.w3.org/2005/Atom', 'entry')",
-     "out": "",
-     "anat": null,
-     "line": 482
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count elements per name in any XML document",
-     "code": "Object.entries(Object.groupBy([...doc.getElementsByTagName('*')], (el) => el.nodeName)).map(([k, v]) => `${k} ${v.length}`).join('\\n')",
-     "out": "",
-     "anat": null,
-     "line": 484
-    }
-   ],
-   "gotchas": [
-    "In an XML document, `getElementsByTagName('Device')` and `('device')` are different queries."
-   ],
-   "notes": [],
-   "line": 472
+   "t": "p",
+   "text": "`DOMParser.parseFromString()` turns a string into a document and never throws: look for a `parsererror` element. `XMLSerializer.serializeToString()` turns a node back into XML text with the escaping done for you. It does not emit an XML declaration and does not pretty-print; whitespace text nodes are written exactly as they are. `element.getElementsByTagName()` returns a live collection of descendants with a given name; the namespaced form matches URI and local name. The cards stand in the [Command reference](#xml/ref-parse)."
   },
   {
    "t": "h",
    "level": 2,
-   "text": "XPath in depth",
+   "text": "XPath: query the tree in every direction",
    "id": "xpath",
    "line": 490
   },
@@ -1366,7 +1226,7 @@
   },
   {
    "t": "p",
-   "text": "**RSS 2.0** is a small vocabulary from the early 2000s: an `<rss>` root, one `<channel>` with a `title`, `link` and `description`, and one `<item>` per entry with `title`, `link`, `description`, `pubDate`, `guid` and `category`. Dates use the old e-mail format of RFC 822 (`Mon, 05 Oct 2026 09:12:00 GMT`), which JavaScript's `Date` parses. **Atom** (RFC 4287) is the stricter successor: namespaced, with `<feed>`, `<entry>` and RFC 3339 dates (`2026-10-05T09:12:00Z`). Feed readers handle both; your router, CI server and home-automation box often publish one.",
+   "text": "**RSS 2.0** is a small vocabulary from the early 2000s: an `<rss>` root, one `<channel>` with a `title`, `link` and `description`, and one `<item>` per entry with `title`, `link`, `description`, `pubDate`, `guid` and `category`. Dates use the old email format of RFC 822 (`Mon, 05 Oct 2026 09:12:00 GMT`), which JavaScript's `Date` parses. **Atom** (RFC 4287) is the stricter successor: namespaced, with `<feed>`, `<entry>` and RFC 3339 dates (`2026-10-05T09:12:00Z`). Feed readers handle both; your router, CI server and home-automation box often publish one.",
    "line": 716
   },
   {
@@ -1412,7 +1272,7 @@
   },
   {
    "t": "p",
-   "text": "The second document parsed without complaint and now contains an `<admin>true</admin>` element the program never meant to write. If a server trusts that file, a device name just granted admin rights. The fix is the same as for HTML: let a library do the escaping. Build the tree with DOM methods and serialize it; text and attribute values are escaped automatically, so no input can change the structure:",
+   "text": "The second document parsed without complaint and now contains an `<admin>true</admin>` element the program never meant to write. If a server trusts that file, a device name just granted admin rights. The fix is the same as for HTML: let a library do the escaping. Build the tree with DOM methods and serialise it; text and attribute values are escaped automatically, so no input can change the structure:",
    "line": 779
   },
   {
@@ -1440,7 +1300,7 @@
   },
   {
    "t": "p",
-   "text": "In Python, `xml.etree.ElementTree` does the same job ([Python's version](#xml/mac) is below), and in Node the [web capstone](#web-capstone) builds its XML export with exactly this escaping function.",
+   "text": "In Python, `xml.etree.ElementTree` does the same job ([Python's version](#xml/mac) is below), and in Node the [Capstone: a LAN Dashboard](#web-capstone) will build its XML export with exactly this escaping function.",
    "line": 827
   },
   {
@@ -1448,12 +1308,12 @@
    "name": "document.implementation.createDocument()",
    "cat": "web-xml",
    "os": "browser",
-   "sum": "Create a new, empty XML document with a root element, to build with DOM methods and serialize.",
+   "sum": "Create a new, empty XML document with a root element, to build with DOM methods and serialise.",
    "syntax": "document.implementation.createDocument(namespaceURI | null, rootQualifiedName, doctype | null) -> XMLDocument",
    "how": [
     {
      "t": "p",
-     "text": "Returns a standalone `XMLDocument` whose root element has the given name (in the given namespace, or none with `null`). Its `createElement` creates elements in no namespace, exactly what a plain data vocabulary wants; use `createElementNS` for namespaced ones. Text you assign with `textContent` and values you pass to `setAttribute` are stored as data, so the serializer escapes them and no value can inject markup.",
+     "text": "Returns a standalone `XMLDocument` whose root element has the given name (in the given namespace, or none with `null`). Its `createElement` creates elements in no namespace, exactly what a plain data vocabulary wants; use `createElementNS` for namespaced ones. Text you assign with `textContent` and values you pass to `setAttribute` are stored as data, so the serialiser escapes them and no value can inject markup.",
      "line": 1
     },
     {
@@ -1490,7 +1350,7 @@
     }
    ],
    "gotchas": [
-    "`document.createElement` on the **page** creates HTML elements; call `createElement` on the XML document you made, or names get HTML treatment when serialized."
+    "`document.createElement` on the **page** creates HTML elements; call `createElement` on the XML document you made, or names get HTML treatment when serialised."
    ],
    "notes": [],
    "line": 829
@@ -1498,7 +1358,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "XSLT in one example",
+   "text": "XSLT: transform XML with templates",
    "id": "xslt",
    "line": 847
   },
@@ -1788,7 +1648,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "XML on your Mac",
+   "text": "Property lists and plutil: XML on your Mac",
    "id": "mac",
    "line": 1079
   },
@@ -1799,7 +1659,7 @@
   },
   {
    "t": "p",
-   "text": "Create a `launchd` agent definition (the kind you would write to run `netcheck.zsh` every five minutes) in `~/lab/xml`:",
+   "text": "Create a `launchd` agent definition (the kind you wrote in [Scheduling scripts](#scripting/schedule) to run `netcheck.zsh` every five minutes) in `~/lab/xml`:",
    "line": 1083
   },
   {
@@ -1986,12 +1846,12 @@
    "name": "xml.etree.ElementTree.fromstring()",
    "cat": "py-mod",
    "os": "py",
-   "sum": "Parse XML text into an Element tree you can iterate, search with a small XPath subset, modify and serialize.",
+   "sum": "Parse XML text into an Element tree you can iterate, search with a small XPath subset, modify and serialise.",
    "syntax": "ET.fromstring(text) -> Element    ET.parse(path).getroot()    el.find(path) / findall(path) / findtext(path)    el.get(attr)    ET.tostring(el, encoding='unicode')",
    "how": [
     {
      "t": "p",
-     "text": "`fromstring` parses a string, `parse` a file. An `Element` has `tag`, `attrib` (a dict), `text` and its children, and it is iterable. `iter('name')` walks all descendants with that tag; `find`, `findall` and `findtext` accept a subset of XPath (`.//device[@online='true']/name`, positions, attribute tests, but no functions like `count()`). `SubElement` builds new nodes and `tostring` serializes with escaping, just like the DOM in the browser.",
+     "text": "`fromstring` parses a string, `parse` a file. An `Element` has `tag`, `attrib` (a dict), `text` and its children, and it is iterable. `iter('name')` walks all descendants with that tag; `find`, `findall` and `findtext` accept a subset of XPath (`.//device[@online='true']/name`, positions, attribute tests, but no functions like `count()`). `SubElement` builds new nodes and `tostring` serialises with escaping, just like the DOM in the browser.",
      "line": 1
     },
     {
@@ -2282,7 +2142,7 @@
    "why": [
     {
      "t": "p",
-     "text": "`&` starts an entity reference, so a parser that meets `&D lab\"` looks for a name followed by `;` and stops when it does not find one. Escaping is a property of the *serialized* text only: after parsing, `getAttribute` and `textContent` return the plain characters. The same file fails `xmllint --noout` with `EntityRef: expecting ';'` and a caret under the column.",
+     "text": "`&` starts an entity reference, so a parser that meets `&D lab\"` looks for a name followed by `;` and stops when it does not find one. Escaping is a property of the *serialised* text only: after parsing, `getAttribute` and `textContent` return the plain characters. The same file fails `xmllint --noout` with `EntityRef: expecting ';'` and a caret under the column.",
      "line": 1
     }
    ],
@@ -2529,8 +2389,186 @@
    "line": 1534
   },
   {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
    "t": "p",
-   "text": "**Next:** [Node.js](#node) takes JavaScript out of the browser: files, streams and npm. [Building Servers with Node](#node-servers) then builds an HTTP server, so the pages you built in these chapters can talk to an API you wrote yourself.",
+   "text": "The cards of parsing XML. They are for looking a call up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Parsing XML",
+   "id": "ref-parse"
+  },
+  {
+   "t": "cmd",
+   "name": "DOMParser.parseFromString()",
+   "cat": "web-xml",
+   "os": "browser",
+   "sum": "Parse a string of XML, SVG or HTML into a new Document object.",
+   "syntax": "new DOMParser().parseFromString(string, 'application/xml' | 'text/xml' | 'image/svg+xml' | 'application/xhtml+xml' | 'text/html') -> Document",
+   "how": [
+    {
+     "t": "p",
+     "text": "The MIME type picks the parser. The XML types run a namespace-aware XML parser and return an `XMLDocument`; `text/html` runs the HTML parser (scripts inside are marked not to run). The new document is not attached to the page and has no rendering, so parsing is safe for display purposes, and you query it with the usual DOM methods.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The XML parser never throws. On a well-formedness error it returns a document containing a `<parsererror>` element with an engine-specific message, and in Chrome a partial tree up to the error. Always test for it before trusting the result.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "parse",
+    "xml",
+    "html"
+   ],
+   "see": [
+    "XMLSerializer.serializeToString()",
+    "document.evaluate()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Parse and check",
+     "code": "const doc = new DOMParser().parseFromString(text, 'application/xml'); if (doc.querySelector('parsererror')) throw new Error('not well-formed');",
+     "out": "",
+     "anat": null,
+     "line": 447
+    },
+    {
+     "kind": "pipe",
+     "desc": "Fetch, parse, query, map",
+     "code": "fetch('/data/feed.rss').then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'application/xml')).then((doc) => [...doc.querySelectorAll('item > title')].map((el) => el.textContent)).then(console.log)",
+     "out": "",
+     "anat": null,
+     "line": 449
+    }
+   ],
+   "gotchas": [
+    "`parseFromString(text, 'text/xml')` of an HTML page with `<br>` or `&nbsp;` fails; HTML is not XML. Use `text/html` for web pages."
+   ],
+   "notes": [],
+   "line": 437
+  },
+  {
+   "t": "cmd",
+   "name": "XMLSerializer.serializeToString()",
+   "cat": "web-xml",
+   "os": "browser",
+   "sum": "Turn a DOM node or document back into XML text, with correct escaping.",
+   "syntax": "new XMLSerializer().serializeToString(node) -> string",
+   "how": [
+    {
+     "t": "p",
+     "text": "Walks the subtree and writes XML: `&`, `<` and `>` in text become entity references, quotes in attribute values become `&quot;`, empty elements are written self-closed (`<backup/>`), and namespace declarations are added where needed so the output parses back to the same tree. It does not emit an XML declaration and does not pretty-print; whitespace text nodes are written exactly as they are.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Serializing an HTML element gives XHTML-style output with the XHTML namespace on the top element, which is how you produce XML from an HTML page (for example an inline `<svg>` saved as a file).",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "serialize",
+    "xml"
+   ],
+   "see": [
+    "DOMParser.parseFromString()",
+    "document.implementation.createDocument()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Save the SVG chart on the page as a file's worth of text",
+     "code": "const svgText = new XMLSerializer().serializeToString(document.querySelector('svg'));",
+     "out": "",
+     "anat": null,
+     "line": 465
+    },
+    {
+     "kind": "pipe",
+     "desc": "Build, serialise, send",
+     "code": "fetch('/api/echo', { method: 'POST', headers: { 'Content-Type': 'application/xml' }, body: new XMLSerializer().serializeToString(doc) }).then((r) => r.json()).then((j) => console.log(j.body))",
+     "out": "",
+     "anat": null,
+     "line": 467
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 455
+  },
+  {
+   "t": "cmd",
+   "name": "element.getElementsByTagName()",
+   "cat": "web-xml",
+   "os": "browser",
+   "sum": "Return a live collection of descendants with a given qualified name; getElementsByTagNameNS() matches namespace and local name.",
+   "syntax": "el.getElementsByTagName(qualifiedName | '*')    el.getElementsByTagNameNS(namespaceURI | '*', localName | '*')",
+   "how": [
+    {
+     "t": "p",
+     "text": "The oldest DOM lookup, and still useful on XML because it matches the **qualified name** as written, prefix included: `getElementsByTagName('lab:severity')`. The NS variant ignores prefixes and compares the namespace URI and local name, which is the robust choice when documents may use different prefixes (or a default namespace) for the same vocabulary. `'*'` is a wildcard for either part.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Both return a **live** `HTMLCollection`. In HTML documents tag names match case-insensitively; in XML documents, exactly.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "select",
+    "namespaces",
+    "live collection"
+   ],
+   "see": [
+    "DOMParser.parseFromString()",
+    "document.evaluate()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Every Atom entry, whatever prefix the feed used",
+     "code": "doc.getElementsByTagNameNS('http://www.w3.org/2005/Atom', 'entry')",
+     "out": "",
+     "anat": null,
+     "line": 482
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count elements per name in any XML document",
+     "code": "Object.entries(Object.groupBy([...doc.getElementsByTagName('*')], (el) => el.nodeName)).map(([k, v]) => `${k} ${v.length}`).join('\\n')",
+     "out": "",
+     "anat": null,
+     "line": 484
+    }
+   ],
+   "gotchas": [
+    "In an XML document, `getElementsByTagName('Device')` and `('device')` are different queries."
+   ],
+   "notes": [],
+   "line": 472
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
+  },
+  {
+   "t": "p",
+   "text": "**Next:** [Node.js Fundamentals](#node) takes JavaScript out of the browser: files, streams and npm. [Building Servers with Node](#node-servers) then builds an HTTP server, so the pages you built in these chapters can talk to an API you wrote yourself.",
    "line": 1588
   }
  ],

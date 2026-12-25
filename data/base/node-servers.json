@@ -11,11 +11,23 @@
   "Configure a server with npm scripts and .env, answer CORS preflights, debug with --inspect and test with node --test",
   "Send server-sent events and clean up when a visitor leaves"
  ],
+ "needs": [
+  "node",
+  "http",
+  "js-async"
+ ],
+ "summary": [
+  "`node:http` calls your handler with a request and a response. Every path must end the response, and `Content-Length` counts bytes.",
+  "Express is a chain of middleware. Each function ends the response or calls `next()`. An error handler has four parameters.",
+  "CORS headers tell a browser which page origin may read the answer. They are not authentication: `curl` can still call the API.",
+  "Keep secrets in `.env`, debug with the inspector on localhost, and test a server with `node --test` and `fetch`.",
+  "Server-sent events keep a response open. Clean up timers when the visitor leaves, and slow a producer when the reader falls behind."
+ ],
  "file": "37a-node-servers.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "[Node.js](#node) used Node as a scripting tool. Here it answers requests. You build a JSON API twice, first on the bare `node:http` module and then with Express, and add `.env` files, CORS, the inspector and the built-in test runner. The chapter ends with TypeScript, SQLite and server-sent events. Every server below was started for real, and every transcript is what `curl` printed."
+   "text": "[Node.js Fundamentals](#node) used Node as a scripting tool: a program that reads its input and ends. Here the same runtime keeps running and answers requests. You build a JSON API twice, first on the bare `node:http` module and then with Express, and add `.env` files, CORS, the inspector and the built-in test runner. The chapter ends with TypeScript, SQLite and server-sent events. Every server below was started for real, and every transcript is what `curl` printed."
   },
   {
    "t": "callout",
@@ -201,142 +213,8 @@
    "line": 1244
   },
   {
-   "t": "cmd",
-   "name": "http.createServer()",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Create an HTTP server that calls your handler with a request and a response object for every request.",
-   "syntax": "const server = http.createServer((req, res) => { ... })      // from 'node:http'",
-   "how": [
-    {
-     "t": "p",
-     "text": "Returns an `http.Server` (a `net.Server` with the llhttp parser on top). Each TCP connection can carry many requests (keep-alive), and each parsed request fires `'request'`, which calls your handler. `req` is a Readable stream of the body plus `method`, `url` and lower-cased `headers`; `res` is a Writable with `statusCode`, `setHeader`, `writeHead`, `write` and `end`. The server starts accepting only after `listen`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "http",
-    "server"
-   ],
-   "see": [
-    "server.listen()",
-    "response.writeHead()",
-    "express()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "The smallest JSON endpoint",
-     "code": "import http from 'node:http';\nhttp.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'application/json' });\n  res.end(JSON.stringify({ ok: true, path: req.url }));\n}).listen(3000, '127.0.0.1');",
-     "out": "",
-     "anat": null,
-     "line": 1255
-    },
-    {
-     "kind": "pipe",
-     "desc": "Hit it and pick a field",
-     "code": "curl -s http://localhost:3000/hello | node -p 'JSON.parse(require(\"node:fs\").readFileSync(0, \"utf8\")).path'",
-     "out": "",
-     "anat": null,
-     "line": 1261
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1247
-  },
-  {
-   "t": "cmd",
-   "name": "response.writeHead()",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Send the status line and headers of an HTTP response in one call.",
-   "syntax": "res.writeHead(status, { 'Content-Type': ..., 'Content-Length': ... })    res.end([body])",
-   "how": [
-    {
-     "t": "p",
-     "text": "Headers must go out before the body, so `writeHead` (or the first `write`) commits them; setting a header afterwards throws `ERR_HTTP_HEADERS_SENT`. `res.end(body)` writes the last chunk and finishes the response. Without `Content-Length`, Node uses chunked transfer encoding, which works but prevents the client from showing progress. For `HEAD` requests Node sends the headers and drops the body for you.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "http",
-    "headers",
-    "status"
-   ],
-   "see": [
-    "http.createServer()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A redirect",
-     "code": "res.writeHead(301, { Location: '/index.html' });\nres.end();",
-     "out": "",
-     "anat": null,
-     "line": 1274
-    },
-    {
-     "kind": "pipe",
-     "desc": "Watch the headers Node actually sends",
-     "code": "curl -sI http://localhost:3000/ | grep -i -E '^(content-type|content-length|connection)'",
-     "out": "",
-     "anat": null,
-     "line": 1277
-    }
-   ],
-   "gotchas": [
-    "Calling `res.end()` twice, or `writeHead` after `end`, throws. Return right after sending, as the handlers above do with `return sendJson(...)`."
-   ],
-   "notes": [],
-   "line": 1266
-  },
-  {
-   "t": "cmd",
-   "name": "server.listen()",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Bind a server to a port and address and start accepting connections.",
-   "syntax": "server.listen(port, host, callback)    server.address().port    server.close(callback)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Creates the listening socket with `bind(2)` and `listen(2)`. The host decides who can connect: `127.0.0.1` only this Mac, `0.0.0.0` every IPv4 interface, so other devices on your LAN. Port `0` asks the kernel for any free port, which tests use to avoid collisions; read it back from `server.address().port` once `'listening'` fires. Failures (`EADDRINUSE`, `EACCES`) arrive as an `'error'` event. `close()` stops accepting new connections and calls back when existing ones finish.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "http",
-    "sockets",
-    "bind"
-   ],
-   "see": [
-    "http.createServer()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A free port for a test",
-     "code": "import http from 'node:http';\nimport { once } from 'node:events';\nconst server = http.createServer((req, res) => res.end('ok')).listen(0, '127.0.0.1');\nawait once(server, 'listening');\nconsole.log(server.address());\nserver.close();",
-     "out": "",
-     "anat": null,
-     "line": 1291
-    },
-    {
-     "kind": "pipe",
-     "desc": "Confirm what is listening and on which address",
-     "code": "lsof -nP -iTCP:3000 -sTCP:LISTEN | awk 'NR > 1 {print $1, $2, $9}'",
-     "out": "",
-     "anat": null,
-     "line": 1298
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1283
+   "t": "p",
+   "text": "`http.createServer()` calls your handler with a request and a response for every request. `response.writeHead()` sends the status and headers. `server.listen()` binds a port and starts accepting connections. The cards stand in the [Command reference](#node-servers/ref-http-server)."
   },
   {
    "t": "h",
@@ -621,280 +499,8 @@
    "line": 1812
   },
   {
-   "t": "cmd",
-   "name": "express()",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Create an Express application: a request handler function with a middleware stack and routing methods.",
-   "syntax": "import express from 'express'; const app = express(); app.listen(port, host, (err) => {...})",
-   "how": [
-    {
-     "t": "p",
-     "text": "The returned `app` is itself a function `(req, res)` you could pass to `http.createServer(app)`, which is what `app.listen` does internally (and what the capstone does, so tests can control the server). `req` and `res` are the Node objects with extra methods: `req.params`, `req.query`, `req.body`, `req.get()`, `req.is()`, `res.status()`, `res.json()`, `res.send()`, `res.set()`, `res.type()`, `res.location()`, `res.sendStatus()`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "express",
-    "framework"
-   ],
-   "see": [
-    "app.use()",
-    "app.get()",
-    "express.json()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Create, hide the framework banner, listen",
-     "code": "import express from 'express';\nconst app = express();\napp.disable('x-powered-by'); // do not advertise the framework in every response\napp.get('/api/ping', (req, res) => res.json({ pong: true }));\napp.listen(3000, '127.0.0.1', (err) => console.log(err ? err.message : 'ready'));",
-     "out": "",
-     "anat": null,
-     "line": 1823
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check the header is really gone",
-     "code": "curl -sI http://localhost:3000/api/ping | grep -ci powered",
-     "out": "",
-     "anat": null,
-     "line": 1829
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1815
-  },
-  {
-   "t": "cmd",
-   "name": "app.use()",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Add middleware that runs for every request, or for every request under a path prefix.",
-   "syntax": "app.use([path,] (req, res, next) => {...})      app.use((err, req, res, next) => {...})",
-   "how": [
-    {
-     "t": "p",
-     "text": "Middleware runs in the order you register it. Each call either ends the response or calls `next()`. With a path (`app.use('/api', fn)`), it runs for that prefix and everything below it. A function with four parameters is an error handler: skipped normally, called when an earlier layer threw, called `next(err)`, or (Express 5) returned a rejected promise.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "express",
-    "middleware"
-   ],
-   "see": [
-    "express()",
-    "Express error handler"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "A timing logger",
-     "code": "app.use((req, res, next) => {\n  const t0 = performance.now();\n  res.on('finish', () => console.log(req.method, req.originalUrl, res.statusCode, `${Math.round(performance.now() - t0)}ms`));\n  next();\n});",
-     "out": "",
-     "anat": null,
-     "line": 1842
-    },
-    {
-     "kind": "pipe",
-     "desc": "Generate traffic and watch the log line per request",
-     "code": "echo /api/status /api/nope / | tr ' ' '\\n' | xargs -I{} curl -s -o /dev/null http://localhost:3000{}",
-     "out": "",
-     "anat": null,
-     "line": 1848
-    }
-   ],
-   "gotchas": [
-    "Order is behaviour. A 404 handler registered before your routes answers every request with 404."
-   ],
-   "notes": [],
-   "line": 1834
-  },
-  {
-   "t": "cmd",
-   "name": "app.get()",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Register a route handler for one HTTP method and path pattern (also post, put, patch, delete, all).",
-   "syntax": "app.METHOD('/path/:param', ...handlers)      express.Router()",
-   "how": [
-    {
-     "t": "p",
-     "text": "The path is matched against `req.path`; `:name` captures one segment into `req.params.name` as a string, so convert numbers yourself. Several handlers can be chained (validation, then the action). `express.Router()` groups routes under a prefix, as the capstone does with `app.use('/api', api)`. Express 5 changed wildcard syntax: `*` alone is gone, write `/*splat`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "express",
-    "routing"
-   ],
-   "see": [
-    "app.use()",
-    "express.json()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Read one device by id",
-     "code": "app.get('/api/devices/:id', (req, res) => {\n  const device = devices.find((d) => d.id === Number(req.params.id));\n  if (!device) return res.status(404).json({ error: `device ${req.params.id} not found` });\n  res.json(device);\n});",
-     "out": "",
-     "anat": null,
-     "line": 1862
-    },
-    {
-     "kind": "pipe",
-     "desc": "Request several ids and print only the status codes",
-     "code": "echo 1 2 99 | tr ' ' '\\n' | xargs -I{} curl -s -o /dev/null -w '{} %{http_code}\\n' http://localhost:3000/api/devices/{}",
-     "out": "",
-     "anat": null,
-     "line": 1868
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1854
-  },
-  {
-   "t": "cmd",
-   "name": "express.json()",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Middleware that parses JSON request bodies into req.body.",
-   "syntax": "app.use(express.json({ limit: '100kb', strict: true }))",
-   "how": [
-    {
-     "t": "p",
-     "text": "For requests whose `Content-Type` is `application/json`, it reads the body stream (refusing more than `limit`, 100 kB by default, with a 413), parses it and stores the result in `req.body`. Other content types are left alone, and in Express 5 `req.body` then stays `undefined`. Malformed JSON becomes an error with `status 400` and `type: 'entity.parse.failed'`, delivered to your error handler.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "express",
-    "body",
-    "json"
-   ],
-   "see": [
-    "app.use()",
-    "Express error handler"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Accept JSON up to 10 kB",
-     "code": "app.use(express.json({ limit: '10kb' }));\napp.post('/api/devices', (req, res) => res.status(201).json(req.body));",
-     "out": "",
-     "anat": null,
-     "line": 1881
-    },
-    {
-     "kind": "pipe",
-     "desc": "Send a 2 MB body to express-server.js (limit 1 MB) and see the status: 413",
-     "code": "cat /dev/zero | head -c 2000000 | tr '\\0' 'a' | sed 's/.*/{\"name\":\"&\"}/' | curl -s -o /dev/null -w '%{http_code}\\n' -H 'Content-Type: application/json' --data-binary @- http://localhost:3000/api/echo",
-     "out": "",
-     "anat": null,
-     "line": 1884
-    }
-   ],
-   "gotchas": [
-    "Forget this line and every `req.body` is `undefined`; destructuring it throws a TypeError, which surfaces as a 500."
-   ],
-   "notes": [],
-   "line": 1873
-  },
-  {
-   "t": "cmd",
-   "name": "express.static()",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Middleware that serves files from a folder, with content types, caching headers and traversal protection.",
-   "syntax": "app.use(express.static(folder, { index: 'index.html', maxAge: 0, dotfiles: 'ignore' }))",
-   "how": [
-    {
-     "t": "p",
-     "text": "For GET and HEAD requests it maps the URL path onto the folder, refuses paths that escape it, sets `Content-Type` from the extension plus `ETag`, `Last-Modified` and `Accept-Ranges`, and streams the file. If no file matches it calls `next()`, so your routes still run. Dotfiles such as `.env` are ignored by default. Give it an absolute path (from `import.meta.dirname`), or it depends on the folder you started from.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "express",
-    "static files"
-   ],
-   "see": [
-    "app.use()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Serve public/ next to the code",
-     "code": "app.use(express.static(path.join(import.meta.dirname, 'public')));",
-     "out": "",
-     "anat": null,
-     "line": 1898
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check content types of everything you serve",
-     "code": "echo / /style.css /index.html | tr ' ' '\\n' | xargs -I{} curl -s -o /dev/null -w '{} %{content_type}\\n' http://localhost:3000{}",
-     "out": "",
-     "anat": null,
-     "line": 1900
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1890
-  },
-  {
-   "t": "cmd",
-   "name": "Express error handler",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Middleware with four parameters that receives errors from any earlier layer and sends one consistent response.",
-   "syntax": "app.use((err, req, res, next) => { res.status(500).json({ error: '...' }); })",
-   "how": [
-    {
-     "t": "p",
-     "text": "Express recognises error handlers by `fn.length === 4`, so keep all four parameters even if `next` is unused. Register it last. Map known error types to client errors (`entity.parse.failed` to 400, `entity.too.large` to 413) and everything else to 500, logging the stack on the server and sending no internal details to the client. With `NODE_ENV=production`, Express's built-in fallback also hides stack traces.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "express",
-    "errors"
-   ],
-   "see": [
-    "app.use()",
-    "express.json()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Known errors to 4xx, the rest to 500",
-     "code": "app.use((err, req, res, next) => {\n  if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'body must be JSON' });\n  console.error(err);\n  res.status(500).json({ error: 'internal server error' });\n});",
-     "out": "",
-     "anat": null,
-     "line": 1914
-    },
-    {
-     "kind": "pipe",
-     "desc": "Provoke a parse error and see the clean JSON answer",
-     "code": "curl -s -X POST -H 'Content-Type: application/json' -d '{oops' http://localhost:3000/api/echo",
-     "out": "",
-     "anat": null,
-     "line": 1920
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1905,
-   "id": "express-error-handler"
+   "t": "p",
+   "text": "`express()` creates an application with a middleware stack. `app.use()` adds middleware. `app.get()` registers a route for one method and path: `:name` captures one segment into `req.params.name` as a string, and `req.query` holds the query. `express.json()` parses JSON bodies into `req.body`. `express.static()` serves files from a folder. `express.Router()` groups routes under a prefix. Express 5 writes a wildcard as `/*splat`, not `*`. An Express error handler has four parameters and sends one consistent response. The cards stand in the [Command reference](#node-servers/ref-express)."
   },
   {
    "t": "h",
@@ -905,7 +511,7 @@
   },
   {
    "t": "p",
-   "text": "Configuration that differs between machines (port, bind address, data folder, API tokens) belongs in environment variables, read through `process.env`. Typing them before every command gets old, so projects keep them in a `.env` file, and Node reads it natively: `--env-file` since Node 20.6 and `process.loadEnvFile()` since 20.12, so the old `dotenv` package is no longer needed.",
+   "text": "Configuration that differs between machines (port, bind address, data folder, API tokens: secrets a client sends to prove it may call the API) belongs in environment variables, read through `process.env`. Typing them before every command gets old, so projects keep them in a `.env` file, and Node reads it natively: `--env-file` since Node 20.6 and `process.loadEnvFile()` since 20.12, so the old `dotenv` package is no longer needed.",
    "line": 1927
   },
   {
@@ -919,7 +525,7 @@
   },
   {
    "t": "p",
-   "text": "Variables already set in the real environment win over the file, so `PORT=9000 node --env-file=.env ...` uses 9000. `--env-file-if-exists=.env` (Node 22.9+) tolerates a missing file; in code, wrap `process.loadEnvFile()` in `try` and ignore `ENOENT`, as the capstone's `server.js` does.",
+   "text": "Variables already set in the real environment win over the file, so `PORT=9000 node --env-file=.env ...` uses 9000. `--env-file-if-exists=.env` (Node 22.9+) tolerates a missing file; in code, wrap `process.loadEnvFile()` in `try` and ignore `ENOENT`, as `server.js` in the [Capstone: a LAN Dashboard](#web-capstone) will.",
    "line": 1942
   },
   {
@@ -1015,7 +621,7 @@
   },
   {
    "t": "p",
-   "text": "CORS is **not authentication**: anyone with `curl` can still call your API. `Access-Control-Allow-Origin: *` suits public read-only data; for an API that changes things, list the origins you serve. A page and API from the same server, as in the capstone, need no CORS headers at all.",
+   "text": "CORS is **not authentication**: anyone with `curl` can still call your API. `Access-Control-Allow-Origin: *` suits public read-only data; for an API that changes things, list the origins you serve. A page and API from the same server, as in the [Capstone: a LAN Dashboard](#web-capstone), need no CORS headers at all.",
    "line": 2002
   },
   {
@@ -1068,7 +674,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Debugging Node",
+   "text": "Debugging Node with the inspector",
    "id": "debug",
    "line": 2046
   },
@@ -1235,171 +841,23 @@
   },
   {
    "t": "p",
-   "text": "The report names the test, file, line, actual (404) and expected (200) values. When output is piped, Node 22 prints TAP (`ok 1 - ...`) instead (Node 23 and later keep this spec format); `--test-reporter=spec` forces the readable form.",
+   "text": "The report names the test, file, line, actual (404) and expected (200) values. When output is piped, Node 22 prints TAP (Test Anything Protocol: one `ok` or `not ok` line per test) (`ok 1 - ...`) instead (Node 23 and later keep this spec format); `--test-reporter=spec` forces the readable form.",
    "line": 2210
   },
   {
-   "t": "cmd",
-   "name": "node --test",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Run test files with Node's built-in test runner.",
-   "syntax": "node --test [files or globs] [--watch] [--test-name-pattern=RE] [--test-reporter=spec|tap|dot]",
-   "how": [
-    {
-     "t": "p",
-     "text": "Without arguments, it searches the project (skipping `node_modules`) for `**/*.test.{js,mjs,cjs}`, `**/*-test.*`, `**/*_test.*`, `**/test-*.*` and everything under `test/` folders, runs each file in a child process (several at once), and exits 1 if any test failed, so `npm test && deploy` is safe. Inside files, `test()` or `describe()`/`it()` define tests; `before`, `after`, `beforeEach`, `afterEach` are hooks; an async test passes when its promise resolves. Tests in one file run in order.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "testing"
-   ],
-   "see": [
-    "node:assert",
-    "npm run"
-   ],
-   "flags": [
-    {
-     "f": "--watch",
-     "d": "rerun affected tests when files change"
-    },
-    {
-     "f": "--test-name-pattern=RE",
-     "d": "run only tests whose name matches"
-    },
-    {
-     "f": "--test-only",
-     "d": "run only tests marked with { only: true }"
-    },
-    {
-     "f": "--experimental-test-coverage",
-     "d": "print a line and branch coverage table"
-    }
-   ],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Run all, or only the POST tests",
-     "code": "node --test\nnode --test --test-name-pattern=POST",
-     "out": "",
-     "anat": null,
-     "line": 2224
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count passing tests from the TAP output",
-     "code": "node --test --test-reporter=tap 2>/dev/null | grep -c '^ok '",
-     "out": "",
-     "anat": null,
-     "line": 2227
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 2212
-  },
-  {
-   "t": "cmd",
-   "name": "node:assert",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "Assertion functions that throw an AssertionError with a readable diff when a check fails.",
-   "syntax": "import assert from 'node:assert/strict';  assert.equal(a, b)  assert.deepEqual(a, b)  assert.match(str, re)  await assert.rejects(promise)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Import the `strict` variant, where `equal` means `===` and `deepEqual` compares structure strictly (types, prototypes) instead of with `==`. `assert.throws(fn, /msg/)` and `await assert.rejects(promise)` check failures; `assert.ok(value, message)` checks truthiness. Every function takes an optional last argument, a message for the failure report.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "testing",
-    "assertions"
-   ],
-   "see": [
-    "node --test"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "The checks you will use most",
-     "code": "import assert from 'node:assert/strict';\nassert.equal(201, 201);\nassert.deepEqual({ ip: '192.168.1.50', ports: [22] }, { ip: '192.168.1.50', ports: [22] });\nassert.match('application/json; charset=utf-8', /^application\\/json/);\nassert.throws(() => JSON.parse('{bad'), SyntaxError);",
-     "out": "",
-     "anat": null,
-     "line": 2241
-    },
-    {
-     "kind": "pipe",
-     "desc": "Assertions also work as cheap checks in one-liners: exit status 1 on failure",
-     "code": "node -e \"require('node:assert').equal(require('node:os').platform(), 'darwin')\" && echo \"on macOS\"",
-     "out": "",
-     "anat": null,
-     "line": 2247
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 2232,
-   "id": "node-assert"
-  },
-  {
-   "t": "cmd",
-   "name": "fetch() (Node)",
-   "cat": "web-node",
-   "os": "node",
-   "sum": "The browser's fetch API, built into Node: send HTTP requests and read responses with promises.",
-   "syntax": "const res = await fetch(url, { method, headers, body, signal })    res.ok  res.status  res.headers.get()  await res.json()",
-   "how": [
-    {
-     "t": "p",
-     "text": "Node's `fetch` is implemented by the undici HTTP client. It resolves as soon as the status and headers arrive, and the body is read with `res.json()`, `res.text()` or as a stream (`res.body`). HTTP errors (404, 500) do **not** reject; only network failures and aborts do, so check `res.ok`. Pass `AbortSignal.timeout(ms)` as `signal` for a deadline. Connections are kept alive and reused between calls to the same host.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "http",
-    "client"
-   ],
-   "see": [
-    "node --test",
-    "http.createServer()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Status, a header and the JSON body",
-     "code": "const res = await fetch('http://lab.local/api/devices/4');\nconst nas = await res.json();\nconsole.log(res.ok, res.status, nas.name, nas.online);",
-     "out": "true 200 nas false",
-     "anat": null,
-     "line": 2261
-    },
-    {
-     "kind": "pipe",
-     "desc": "A health check you can schedule: exit status 1 when the API is not OK",
-     "code": "node -e \"fetch('http://localhost:3000/api/status').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))\" && echo up || echo DOWN",
-     "out": "",
-     "anat": null,
-     "line": 2267
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 2252,
-   "id": "node-fetch"
+   "t": "p",
+   "text": "`node --test` runs the built-in test runner. `node:assert` throws when a check fails. `fetch()` in Node is the same WHATWG API as in the browser, without CORS or a cookie jar. The cards stand in the [Command reference](#node-servers/ref-testing)."
   },
   {
    "t": "h",
    "level": 2,
    "id": "node-modern-runtime",
-   "text": "TypeScript, databases and event streams",
+   "text": "TypeScript, SQLite and server-sent events",
    "line": 1
   },
   {
    "t": "p",
-   "text": "Three things that used to need a package are part of Node today. The first is TypeScript. Since version 22.18, `node counts.mts` simply runs: Node deletes the type annotations and starts what is left. It does not check them, which remains the job of `tsc --noEmit`. For the few parts of TypeScript that cannot just be deleted, such as `enum`, use the package `tsx`. [TypeScript](#typescript) explains the difference.",
+   "text": "Three things that used to need a package are part of Node today. The first is TypeScript. Since version 22.18, `node counts.mts` simply runs: Node deletes the type annotations (a `: string` after a name, which writes down the type of a value) and starts what is left. It does not check them, which remains the job of `tsc --noEmit`. For the few parts of TypeScript that cannot just be deleted, such as `enum`, use the package `tsx`. [TypeScript](#typescript) explains the difference.",
    "line": 2
   },
   {
@@ -1682,7 +1140,7 @@
    "why": [
     {
      "t": "p",
-     "text": "The verify commands print `{\"id\":4,\"name\":\"printer\",\"ip\":\"192.168.1.70\",\"type\":\"unknown\"} 201` and `{\"error\":\"device 9 not found\"} 404`. 400 means the body cannot be parsed; 422 means it parsed but breaks the rules, the convention the capstone and the practice server share.",
+     "text": "The verify commands print `{\"id\":4,\"name\":\"printer\",\"ip\":\"192.168.1.70\",\"type\":\"unknown\"} 201` and `{\"error\":\"device 9 not found\"} 404`. 400 means the body cannot be parsed; 422 means it parsed but breaks the rules, the convention the [Capstone: a LAN Dashboard](#web-capstone) and the practice server share.",
      "line": 1
     }
    ],
@@ -1777,7 +1235,7 @@
    "why": [
     {
      "t": "p",
-     "text": "Six tests in two suites pass in about 300 ms. Exporting the app instead of starting it lets the test own the server's lifetime and port, so it never collides with a server you left running on 3000. The capstone does the same with a factory function.",
+     "text": "Six tests in two suites pass in about 300 ms. Exporting the app instead of starting it lets the test own the server's lifetime and port, so it never collides with a server you left running on 3000. The [Capstone: a LAN Dashboard](#web-capstone) will do the same with a factory function.",
      "line": 1
     }
    ],
@@ -1853,6 +1311,600 @@
     }
    ],
    "line": 2617
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The cards of this chapter. They are for looking a call or a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "node:http",
+   "id": "ref-http-server"
+  },
+  {
+   "t": "cmd",
+   "name": "http.createServer()",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Create an HTTP server that calls your handler with a request and a response object for every request.",
+   "syntax": "const server = http.createServer((req, res) => { ... })      // from 'node:http'",
+   "how": [
+    {
+     "t": "p",
+     "text": "Returns an `http.Server` (a `net.Server` with the llhttp parser on top). Each TCP connection can carry many requests (keep-alive), and each parsed request fires `'request'`, which calls your handler. `req` is a Readable stream of the body plus `method`, `url` and lower-cased `headers`; `res` is a Writable with `statusCode`, `setHeader`, `writeHead`, `write` and `end`. The server starts accepting only after `listen`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "http",
+    "server"
+   ],
+   "see": [
+    "server.listen()",
+    "response.writeHead()",
+    "express()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "The smallest JSON endpoint",
+     "code": "import http from 'node:http';\nhttp.createServer((req, res) => {\n  res.writeHead(200, { 'Content-Type': 'application/json' });\n  res.end(JSON.stringify({ ok: true, path: req.url }));\n}).listen(3000, '127.0.0.1');",
+     "out": "",
+     "anat": null,
+     "line": 1255
+    },
+    {
+     "kind": "pipe",
+     "desc": "Hit it and pick a field",
+     "code": "curl -s http://localhost:3000/hello | node -p 'JSON.parse(require(\"node:fs\").readFileSync(0, \"utf8\")).path'",
+     "out": "",
+     "anat": null,
+     "line": 1261
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1247
+  },
+  {
+   "t": "cmd",
+   "name": "response.writeHead()",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Send the status line and headers of an HTTP response in one call.",
+   "syntax": "res.writeHead(status, { 'Content-Type': ..., 'Content-Length': ... })    res.end([body])",
+   "how": [
+    {
+     "t": "p",
+     "text": "Headers must go out before the body, so `writeHead` (or the first `write`) commits them; setting a header afterwards throws `ERR_HTTP_HEADERS_SENT`. `res.end(body)` writes the last chunk and finishes the response. Without `Content-Length`, Node uses chunked transfer encoding, which works but prevents the client from showing progress. For `HEAD` requests Node sends the headers and drops the body for you.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "http",
+    "headers",
+    "status"
+   ],
+   "see": [
+    "http.createServer()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A redirect",
+     "code": "res.writeHead(301, { Location: '/index.html' });\nres.end();",
+     "out": "",
+     "anat": null,
+     "line": 1274
+    },
+    {
+     "kind": "pipe",
+     "desc": "Watch the headers Node actually sends",
+     "code": "curl -sI http://localhost:3000/ | grep -i -E '^(content-type|content-length|connection)'",
+     "out": "",
+     "anat": null,
+     "line": 1277
+    }
+   ],
+   "gotchas": [
+    "Calling `res.end()` twice, or `writeHead` after `end`, throws. Return right after sending, as the handlers above do with `return sendJson(...)`."
+   ],
+   "notes": [],
+   "line": 1266
+  },
+  {
+   "t": "cmd",
+   "name": "server.listen()",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Bind a server to a port and address and start accepting connections.",
+   "syntax": "server.listen(port, host, callback)    server.address().port    server.close(callback)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Creates the listening socket with `bind(2)` and `listen(2)`. The host decides who can connect: `127.0.0.1` only this Mac, `0.0.0.0` every IPv4 interface, so other devices on your LAN. Port `0` asks the kernel for any free port, which tests use to avoid collisions; read it back from `server.address().port` once `'listening'` fires. Failures (`EADDRINUSE`, `EACCES`) arrive as an `'error'` event. `close()` stops accepting new connections and calls back when existing ones finish.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "http",
+    "sockets",
+    "bind"
+   ],
+   "see": [
+    "http.createServer()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A free port for a test",
+     "code": "import http from 'node:http';\nimport { once } from 'node:events';\nconst server = http.createServer((req, res) => res.end('ok')).listen(0, '127.0.0.1');\nawait once(server, 'listening');\nconsole.log(server.address());\nserver.close();",
+     "out": "",
+     "anat": null,
+     "line": 1291
+    },
+    {
+     "kind": "pipe",
+     "desc": "Confirm what is listening and on which address",
+     "code": "lsof -nP -iTCP:3000 -sTCP:LISTEN | awk 'NR > 1 {print $1, $2, $9}'",
+     "out": "",
+     "anat": null,
+     "line": 1298
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1283
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Express",
+   "id": "ref-express"
+  },
+  {
+   "t": "cmd",
+   "name": "express()",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Create an Express application: a request handler function with a middleware stack and routing methods.",
+   "syntax": "import express from 'express'; const app = express(); app.listen(port, host, (err) => {...})",
+   "how": [
+    {
+     "t": "p",
+     "text": "The returned `app` is itself a function `(req, res)` you could pass to `http.createServer(app)`, which is what `app.listen` does internally (and what the [Capstone: a LAN Dashboard](#web-capstone) will do, so tests can control the server). `req` and `res` are the Node objects with extra methods: `req.params`, `req.query`, `req.body`, `req.get()`, `req.is()`, `res.status()`, `res.json()`, `res.send()`, `res.set()`, `res.type()`, `res.location()`, `res.sendStatus()`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "express",
+    "framework"
+   ],
+   "see": [
+    "app.use()",
+    "app.get()",
+    "express.json()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Create, hide the framework banner, listen",
+     "code": "import express from 'express';\nconst app = express();\napp.disable('x-powered-by'); // do not advertise the framework in every response\napp.get('/api/ping', (req, res) => res.json({ pong: true }));\napp.listen(3000, '127.0.0.1', (err) => console.log(err ? err.message : 'ready'));",
+     "out": "",
+     "anat": null,
+     "line": 1823
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check the header is really gone",
+     "code": "curl -sI http://localhost:3000/api/ping | grep -ci powered",
+     "out": "",
+     "anat": null,
+     "line": 1829
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1815
+  },
+  {
+   "t": "cmd",
+   "name": "app.use()",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Add middleware that runs for every request, or for every request under a path prefix.",
+   "syntax": "app.use([path,] (req, res, next) => {...})      app.use((err, req, res, next) => {...})",
+   "how": [
+    {
+     "t": "p",
+     "text": "Middleware runs in the order you register it. Each call either ends the response or calls `next()`. With a path (`app.use('/api', fn)`), it runs for that prefix and everything below it. A function with four parameters is an error handler: skipped normally, called when an earlier layer threw, called `next(err)`, or (Express 5) returned a rejected promise.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "express",
+    "middleware"
+   ],
+   "see": [
+    "express()",
+    "Express error handler"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "A timing logger",
+     "code": "app.use((req, res, next) => {\n  const t0 = performance.now();\n  res.on('finish', () => console.log(req.method, req.originalUrl, res.statusCode, `${Math.round(performance.now() - t0)}ms`));\n  next();\n});",
+     "out": "",
+     "anat": null,
+     "line": 1842
+    },
+    {
+     "kind": "pipe",
+     "desc": "Generate traffic and watch the log line per request",
+     "code": "echo /api/status /api/nope / | tr ' ' '\\n' | xargs -I{} curl -s -o /dev/null http://localhost:3000{}",
+     "out": "",
+     "anat": null,
+     "line": 1848
+    }
+   ],
+   "gotchas": [
+    "Order is behaviour. A 404 handler registered before your routes answers every request with 404."
+   ],
+   "notes": [],
+   "line": 1834
+  },
+  {
+   "t": "cmd",
+   "name": "app.get()",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Register a route handler for one HTTP method and path pattern (also post, put, patch, delete, all).",
+   "syntax": "app.METHOD('/path/:param', ...handlers)      express.Router()",
+   "how": [
+    {
+     "t": "p",
+     "text": "The path is matched against `req.path`; `:name` captures one segment into `req.params.name` as a string, so convert numbers yourself. Several handlers can be chained (validation, then the action). `express.Router()` groups routes under a prefix, as the [Capstone: a LAN Dashboard](#web-capstone) will with `app.use('/api', api)`. Express 5 changed wildcard syntax: `*` alone is gone, write `/*splat`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "express",
+    "routing"
+   ],
+   "see": [
+    "app.use()",
+    "express.json()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Read one device by id",
+     "code": "app.get('/api/devices/:id', (req, res) => {\n  const device = devices.find((d) => d.id === Number(req.params.id));\n  if (!device) return res.status(404).json({ error: `device ${req.params.id} not found` });\n  res.json(device);\n});",
+     "out": "",
+     "anat": null,
+     "line": 1862
+    },
+    {
+     "kind": "pipe",
+     "desc": "Request several ids and print only the status codes",
+     "code": "echo 1 2 99 | tr ' ' '\\n' | xargs -I{} curl -s -o /dev/null -w '{} %{http_code}\\n' http://localhost:3000/api/devices/{}",
+     "out": "",
+     "anat": null,
+     "line": 1868
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1854
+  },
+  {
+   "t": "cmd",
+   "name": "express.json()",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Middleware that parses JSON request bodies into req.body.",
+   "syntax": "app.use(express.json({ limit: '100kb', strict: true }))",
+   "how": [
+    {
+     "t": "p",
+     "text": "For requests whose `Content-Type` is `application/json`, it reads the body stream (refusing more than `limit`, 100 kB by default, with a 413), parses it and stores the result in `req.body`. Other content types are left alone, and in Express 5 `req.body` then stays `undefined`. Malformed JSON becomes an error with `status 400` and `type: 'entity.parse.failed'`, delivered to your error handler.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "express",
+    "body",
+    "json"
+   ],
+   "see": [
+    "app.use()",
+    "Express error handler"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Accept JSON up to 10 kB",
+     "code": "app.use(express.json({ limit: '10kb' }));\napp.post('/api/devices', (req, res) => res.status(201).json(req.body));",
+     "out": "",
+     "anat": null,
+     "line": 1881
+    },
+    {
+     "kind": "pipe",
+     "desc": "Send a 2 MB body to express-server.js (limit 1 MB) and see the status: 413",
+     "code": "cat /dev/zero | head -c 2000000 | tr '\\0' 'a' | sed 's/.*/{\"name\":\"&\"}/' | curl -s -o /dev/null -w '%{http_code}\\n' -H 'Content-Type: application/json' --data-binary @- http://localhost:3000/api/echo",
+     "out": "",
+     "anat": null,
+     "line": 1884
+    }
+   ],
+   "gotchas": [
+    "Forget this line and every `req.body` is `undefined`; destructuring it throws a TypeError, which surfaces as a 500."
+   ],
+   "notes": [],
+   "line": 1873
+  },
+  {
+   "t": "cmd",
+   "name": "express.static()",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Middleware that serves files from a folder, with content types, caching headers and traversal protection.",
+   "syntax": "app.use(express.static(folder, { index: 'index.html', maxAge: 0, dotfiles: 'ignore' }))",
+   "how": [
+    {
+     "t": "p",
+     "text": "For GET and HEAD requests it maps the URL path onto the folder, refuses paths that escape it, sets `Content-Type` from the extension plus `ETag`, `Last-Modified` and `Accept-Ranges`, and streams the file. If no file matches it calls `next()`, so your routes still run. Dotfiles such as `.env` are ignored by default. Give it an absolute path (from `import.meta.dirname`), or it depends on the folder you started from.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "express",
+    "static files"
+   ],
+   "see": [
+    "app.use()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Serve public/ next to the code",
+     "code": "app.use(express.static(path.join(import.meta.dirname, 'public')));",
+     "out": "",
+     "anat": null,
+     "line": 1898
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check content types of everything you serve",
+     "code": "echo / /style.css /index.html | tr ' ' '\\n' | xargs -I{} curl -s -o /dev/null -w '{} %{content_type}\\n' http://localhost:3000{}",
+     "out": "",
+     "anat": null,
+     "line": 1900
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1890
+  },
+  {
+   "t": "cmd",
+   "name": "Express error handler",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Middleware with four parameters that receives errors from any earlier layer and sends one consistent response.",
+   "syntax": "app.use((err, req, res, next) => { res.status(500).json({ error: '...' }); })",
+   "how": [
+    {
+     "t": "p",
+     "text": "Express recognises error handlers by `fn.length === 4`, so keep all four parameters even if `next` is unused. Register it last. Map known error types to client errors (`entity.parse.failed` to 400, `entity.too.large` to 413) and everything else to 500, logging the stack on the server and sending no internal details to the client. With `NODE_ENV=production`, Express's built-in fallback also hides stack traces.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "express",
+    "errors"
+   ],
+   "see": [
+    "app.use()",
+    "express.json()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Known errors to 4xx, the rest to 500",
+     "code": "app.use((err, req, res, next) => {\n  if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'body must be JSON' });\n  console.error(err);\n  res.status(500).json({ error: 'internal server error' });\n});",
+     "out": "",
+     "anat": null,
+     "line": 1914
+    },
+    {
+     "kind": "pipe",
+     "desc": "Provoke a parse error and see the clean JSON answer",
+     "code": "curl -s -X POST -H 'Content-Type: application/json' -d '{oops' http://localhost:3000/api/echo",
+     "out": "",
+     "anat": null,
+     "line": 1920
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1905,
+   "id": "express-error-handler"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Tests and fetch",
+   "id": "ref-testing"
+  },
+  {
+   "t": "cmd",
+   "name": "node --test",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Run test files with Node's built-in test runner.",
+   "syntax": "node --test [files or globs] [--watch] [--test-name-pattern=RE] [--test-reporter=spec|tap|dot]",
+   "how": [
+    {
+     "t": "p",
+     "text": "Without arguments, it searches the project (skipping `node_modules`) for `**/*.test.{js,mjs,cjs}`, `**/*-test.*`, `**/*_test.*`, `**/test-*.*` and everything under `test/` folders, runs each file in a child process (several at once), and exits 1 if any test failed, so `npm test && deploy` is safe. Inside files, `test()` or `describe()`/`it()` define tests; `before`, `after`, `beforeEach`, `afterEach` are hooks; an async test passes when its promise resolves. Tests in one file run in order.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "testing"
+   ],
+   "see": [
+    "node:assert",
+    "npm run"
+   ],
+   "flags": [
+    {
+     "f": "--watch",
+     "d": "rerun affected tests when files change"
+    },
+    {
+     "f": "--test-name-pattern=RE",
+     "d": "run only tests whose name matches"
+    },
+    {
+     "f": "--test-only",
+     "d": "run only tests marked with { only: true }"
+    },
+    {
+     "f": "--experimental-test-coverage",
+     "d": "print a line and branch coverage table"
+    }
+   ],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Run all, or only the POST tests",
+     "code": "node --test\nnode --test --test-name-pattern=POST",
+     "out": "",
+     "anat": null,
+     "line": 2224
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count passing tests from the TAP output",
+     "code": "node --test --test-reporter=tap 2>/dev/null | grep -c '^ok '",
+     "out": "",
+     "anat": null,
+     "line": 2227
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 2212
+  },
+  {
+   "t": "cmd",
+   "name": "node:assert",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "Assertion functions that throw an AssertionError with a readable diff when a check fails.",
+   "syntax": "import assert from 'node:assert/strict';  assert.equal(a, b)  assert.deepEqual(a, b)  assert.match(str, re)  await assert.rejects(promise)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Import the `strict` variant, where `equal` means `===` and `deepEqual` compares structure strictly (types, prototypes) instead of with `==`. `assert.throws(fn, /msg/)` and `await assert.rejects(promise)` check failures; `assert.ok(value, message)` checks truthiness. Every function takes an optional last argument, a message for the failure report.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "testing",
+    "assertions"
+   ],
+   "see": [
+    "node --test"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "The checks you will use most",
+     "code": "import assert from 'node:assert/strict';\nassert.equal(201, 201);\nassert.deepEqual({ ip: '192.168.1.50', ports: [22] }, { ip: '192.168.1.50', ports: [22] });\nassert.match('application/json; charset=utf-8', /^application\\/json/);\nassert.throws(() => JSON.parse('{bad'), SyntaxError);",
+     "out": "",
+     "anat": null,
+     "line": 2241
+    },
+    {
+     "kind": "pipe",
+     "desc": "Assertions also work as cheap checks in one-liners: exit status 1 on failure",
+     "code": "node -e \"require('node:assert').equal(require('node:os').platform(), 'darwin')\" && echo \"on macOS\"",
+     "out": "",
+     "anat": null,
+     "line": 2247
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 2232,
+   "id": "node-assert"
+  },
+  {
+   "t": "cmd",
+   "name": "fetch() (Node)",
+   "cat": "web-node",
+   "os": "node",
+   "sum": "The browser's fetch API, built into Node: send HTTP requests and read responses with promises.",
+   "syntax": "const res = await fetch(url, { method, headers, body, signal })    res.ok  res.status  res.headers.get()  await res.json()",
+   "how": [
+    {
+     "t": "p",
+     "text": "Node's `fetch` is implemented by the undici HTTP client. It resolves as soon as the status and headers arrive, and the body is read with `res.json()`, `res.text()` or as a stream (`res.body`). HTTP errors (404, 500) do **not** reject; only network failures and aborts do, so check `res.ok`. Pass `AbortSignal.timeout(ms)` as `signal` for a deadline. Connections are kept alive and reused between calls to the same host.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "http",
+    "client"
+   ],
+   "see": [
+    "node --test",
+    "http.createServer()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Status, a header and the JSON body",
+     "code": "const res = await fetch('http://lab.local/api/devices/4');\nconst nas = await res.json();\nconsole.log(res.ok, res.status, nas.name, nas.online);",
+     "out": "true 200 nas false",
+     "anat": null,
+     "line": 2261
+    },
+    {
+     "kind": "pipe",
+     "desc": "A health check you can schedule: exit status 1 when the API is not OK",
+     "code": "node -e \"fetch('http://localhost:3000/api/status').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))\" && echo up || echo DOWN",
+     "out": "",
+     "anat": null,
+     "line": 2267
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 2252,
+   "id": "node-fetch"
   },
   {
    "t": "h",
