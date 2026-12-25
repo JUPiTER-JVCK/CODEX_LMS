@@ -169,6 +169,7 @@ for name in sorted(hosts):
     P('''Humans are the largest attack surface, and they publish themselves. A job advert asking for "experience with Okta, Palo Alto firewalls and Kubernetes on AWS" is a software inventory. A conference talk shows diagrams. A staff page, with a couple of known addresses
     such as `anna.berg@lab.test` and `omar.li@lab.test`, reveals the **address convention** (`first.last@`), so any name becomes a guessable address. This is how phishing lists are built, and it is why an authorised **phishing-awareness test** begins with the same step.
     As a defender, treat the staff list, the technology you advertise and the convention as things you cannot hide, and design controls (multi-factor authentication, mail filtering, rate limits, no guessable `admin@` accounts) on the assumption that an attacker knows them.'''),
+    H2('Practice', 'practice'),
     EX('hack-osint-ex-ct', 'Read a certificate log', 'py',
        '''`CT` is a list of certificates in the shape crt.sh returns. Write `hostnames(entries)`, returning a sorted list of the unique host names in the certificates: split `names` on newlines, drop wildcards (`*.`) and the bare domain `lab.test`. Write `first_seen(entries, name)`, the
        earliest `not_before` of any certificate covering `name`. Print each host that contains `dev`, `stag`, `vpn`, `jenkins`, `portal`, `grafana` or `old` in its first label as `NAME first seen DATE`.''',
@@ -376,8 +377,7 @@ exiftool -gps:all /tmp/share.jpg; echo "exit: $?"''',
 
     H2('Key terms and what comes next', 'next'),
     P('''Next: [DNS Through an Attacker\'s Eyes](#hack-dns) takes the names you have just collected and asks the name servers about them. A DNS query goes to a resolver, so it is not purely passive. For the foundations of the protocol see [DNS](#dns); for what certificates are
-    and who signs them see [Digital Certificates and PKI](#crypto-pki/transparency).'''),
-]
+    and who signs them see [Digital Certificates and PKI](#crypto-pki/transparency).'''),]
 
 terms = [
     ('OSINT', 'open-source intelligence: information gathered from public sources'),

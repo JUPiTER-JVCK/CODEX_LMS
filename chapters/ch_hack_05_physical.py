@@ -52,6 +52,22 @@ blocks = [
     P('''The signature a defender looks for is **timing**, not the device type: a real keyboard is attached once, for the length of a session, by a person who is still there. An injection device typically enumerates, types for a second or two, and is gone. A connection log, read the way
     [Rules, Law and Your Lab](#hack-rules) and [the DNS chapter](#hack-dns) read theirs, makes that pattern visible.'''),
     WIDGET('hkusb'),
+
+    H2('Boot and firmware: the layer before the login prompt', 'boot'),
+    P('''An operating system login is enforced by the operating system. Change what boots, and there may be no login at all: a machine can be started from a USB installer, a recovery partition, or a second drive, and from there its **storage** is just a disk to read, with none of its own protections
+    intact. This is how a lost password is legitimately reset by a repair shop, and it is exactly as available to anyone else who can briefly control what the machine boots.'''),
+    TABLE(['Protection', 'What it stops', 'What it does not stop'], [
+        ['Firmware password (Macs with an Intel processor), a UEFI/BIOS supervisor password', 'changing the boot device or boot order without the password', 'a boot change when the password is blank, default, or resettable by a jumper or an NVRAM clear; taking an unencrypted drive out and reading it elsewhere'],
+        ['Secure Boot', 'booting an unsigned or tampered operating system image', 'booting a **different, legitimately signed** OS or recovery tool, which is often all that is needed'],
+        ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, as [Defending Your Mac and Servers](#defend/macos) also says of FileVault'],
+    ], 'What stops an alternate boot, and what only encryption stops'),
+    P('''That table has one conclusion worth stating plainly: **of the three, only full-disk encryption protects the data once someone controls the boot process.** A firmware password and Secure Boot raise the difficulty of getting there; encryption is what makes getting there not matter.'''),
+    P('''And your own Mac? One with Apple silicon has no firmware password. It checks every system before it starts it, and for the rest Apple refers you to FileVault, which [gives the equivalent protection there](https://support.apple.com/en-us/102384). On a current Mac, then, the first row is empty and the third carries the weight.'''),
+    WIDGET('hkboot'),
+    CALLOUT('danger', 'The social-engineering half of physical access',
+            'None of this needs a technical bypass if an attacker can simply be let in: a tailgated door, a convincing "I\'m here for IT support" and an unattended logged-in desk achieve the same result as every technique above, for free. [OSINT](#hack-osint) covered building a convincing pretext from public '
+            'information; the physical defence is procedural, not technical: a visitor and badge policy that is actually enforced, a culture where challenging an unbadged stranger is normal rather than awkward, and the same "lock your screen" habit this chapter opened with.'),
+    H2('Practice', 'practice'),
     EX('hack-physical-ex-usb-log', 'Spot the device that typed and vanished', 'py',
        '''`EVENTS` is a list of `(time_seconds, device_class, action)` triples from a USB connection log, one machine, one afternoon. Write `suspicious(events)`, returning the sorted list of distinct devices (identify a device by its `device_class` string) whose **entire** attached period, from `attach`
        to the matching `detach`, was **under 5 seconds**, for class `"keyboard"` only. Assume attaches and detaches for the same class are not nested. Print each one.''',
@@ -100,18 +116,6 @@ blocks = [
        assert suspicious([(0, "keyboard", "attach"), (3, "keyboard", "detach")]) == ["keyboard"], "a single short-lived keyboard class is still flagged"
        assert out.strip() == "keyboard-2", repr(out)
        '''),
-
-    H2('Boot and firmware: the layer before the login prompt', 'boot'),
-    P('''An operating system login is enforced by the operating system. Change what boots, and there may be no login at all: a machine can be started from a USB installer, a recovery partition, or a second drive, and from there its **storage** is just a disk to read, with none of its own protections
-    intact. This is how a lost password is legitimately reset by a repair shop, and it is exactly as available to anyone else who can briefly control what the machine boots.'''),
-    TABLE(['Protection', 'What it stops', 'What it does not stop'], [
-        ['Firmware password (Macs with an Intel processor), a UEFI/BIOS supervisor password', 'changing the boot device or boot order without the password', 'a boot change when the password is blank, default, or resettable by a jumper or an NVRAM clear; taking an unencrypted drive out and reading it elsewhere'],
-        ['Secure Boot', 'booting an unsigned or tampered operating system image', 'booting a **different, legitimately signed** OS or recovery tool, which is often all that is needed'],
-        ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, as [Defending Your Mac and Servers](#defend/macos) also says of FileVault'],
-    ], 'What stops an alternate boot, and what only encryption stops'),
-    P('''That table has one conclusion worth stating plainly: **of the three, only full-disk encryption protects the data once someone controls the boot process.** A firmware password and Secure Boot raise the difficulty of getting there; encryption is what makes getting there not matter.'''),
-    P('''And your own Mac? One with Apple silicon has no firmware password. It checks every system before it starts it, and for the rest Apple refers you to FileVault, which [gives the equivalent protection there](https://support.apple.com/en-us/102384). On a current Mac, then, the first row is empty and the third carries the weight.'''),
-    WIDGET('hkboot'),
     EX('hack-physical-ex-posture', 'Classify what is actually exposed on a given device', 'py',
        '''`DEVICES` lists dicts with `name`, `locked` (bool, screen state right now), `fde` (bool, full-disk encryption on), `firmware_password` (bool) and `usb_policy` (one of `"open"`, `"allowlist"`, `"disabled"`). Write `exposure(d)`, returning a sorted list of the vectors that are **actually** viable
        against one device, from: `"unlocked session"` (if not `locked`), `"usb injection"` (if `usb_policy == "open"`), `"alternate boot reads disk"` (if not `fde`, regardless of the firmware password, since that only slows reaching the boot menu, not what an alternate boot can then read). Print each
@@ -158,9 +162,6 @@ blocks = [
        assert exposure(DEVICES[2]) == ["alternate boot reads disk"], exposure(DEVICES[2])
        assert out.strip().split("\\n") == ["alice-laptop []", "lab-kiosk ['alternate boot reads disk', 'unlocked session', 'usb injection']", "dev-vm ['alternate boot reads disk']"], repr(out)
        '''),
-    CALLOUT('danger', 'The social-engineering half of physical access',
-            'None of this needs a technical bypass if an attacker can simply be let in: a tailgated door, a convincing "I\'m here for IT support" and an unattended logged-in desk achieve the same result as every technique above, for free. [OSINT](#hack-osint) covered building a convincing pretext from public '
-            'information; the physical defence is procedural, not technical: a visitor and badge policy that is actually enforced, a culture where challenging an unbadged stranger is normal rather than awkward, and the same "lock your screen" habit this chapter opened with.'),
     EX('hack-physical-ex-audit', 'Audit your own machine\'s physical posture', 'terminal',
        '''On your Mac, check three things from this chapter and save the output: whether FileVault is on, how quickly the screen sleeps, and how strictly the Mac checks a system before starting it.''',
        '''fdesetup status | tee ~/lab/engagement/recon/filevault.txt
@@ -205,8 +206,7 @@ sudo bputil -d | grep 'Security Mode' | tee ~/lab/engagement/recon/startup-secur
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [SSH, Attack, Pivot, Defend](#hack-ssh) goes from the machine you can touch back to the one you reach over the network. What makes an account resistant to being taken over, regardless of how it is reached, you know from [Authentication](#sec-identity).'''),
-]
+    P('''Next: [SSH, Attack, Pivot, Defend](#hack-ssh) goes from the machine you can touch back to the one you reach over the network. What makes an account resistant to being taken over, regardless of how it is reached, you know from [Authentication](#sec-identity).'''),]
 
 terms = [
     ('physical access', 'the ability to touch, operate or connect something to a device directly, as opposed to reaching it over a network'),

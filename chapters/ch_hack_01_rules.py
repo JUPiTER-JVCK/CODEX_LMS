@@ -40,7 +40,7 @@ blocks = [
     tell the vendor privately, give them reasonable time to fix it (90 days is a common norm) and publish details only afterwards. Some governments, for example the US Department of Justice\'s 2022 charging policy, say good-faith security research should not be prosecuted,
     but a policy is not a licence, it does not bind other countries or private lawsuits, and it never covers damage or data theft.'''),
 
-    H2('A few lines of code that can save your career', 'scope'),
+    H2('Checking scope in code: a few lines that can save your career', 'scope'),
     P('''Scope is an ordinary data problem: a list of what is allowed, a list of what is excluded, and a question. Tools such as nmap take a scope file (`-iL`) and an exclusion file (`--excludefile`) for exactly this reason. Work it out in Python with the
     `ipaddress` module before you ever send a packet. Try the run block and change the addresses.'''),
     RUN('''
@@ -79,7 +79,7 @@ blocks = [
     `example.com.attacker.net`. You will see it again in the [web chapter](#hack-web).'''),
 
     WIDGET('hkscope'),
-    H2('How an attack unfolds: the maps testers share', 'maps'),
+    H2('Kill chain, ATT&CK and PTES: the maps testers share', 'maps'),
     P('''Attackers do not "hack" in one move. They work through stages, and each stage leaves different traces. Three public models describe the same story at different levels of detail, and you will meet all three in job descriptions, reports and detection rules.'''),
     WIDGET('hkchain'),
     TABLE(['Model', 'Shape', 'Use it for'], [
@@ -184,7 +184,7 @@ blocks = [
         cat ~/lab/sec/README.txt
         '''),
 
-    H2('What "try harder" really means', 'mindset'),
+    H2('The tester\'s method: what "try harder" really means', 'mindset'),
     P('''Beginners picture hacking as a flash of genius. Working testers describe something duller and more reliable: **enumerate, hypothesise, test, record, repeat.** When a step fails, the usual cause is not that you need a cleverer exploit but that you
     skipped a piece of information that was available. The habits that make you good are the same ones that make a good defender or a good debugger:'''),
     UL('**Read the output.** A banner, an error message, a header and a timestamp all say something. Most "dead ends" contain a clue you scrolled past.',
@@ -192,6 +192,7 @@ blocks = [
        '**Think about the trust.** For every connection ask: who is speaking, how does the other side know, and what happens if it is wrong?',
        '**Prefer the boring path.** Default passwords, forgotten services and unpatched software cause far more breaches than clever zero-days. Test for them first.',
        '**Know when to stop.** Having proof of access is the finding. Do not read the mailbox, copy the database or leave tools behind.'),
+    H2('Practice', 'practice'),
     EX('hack-rules-ex-scope', 'Write the scope checker', 'py',
        '''Write `verdict(ip)` and `domain_ok(name)` for the scope below. `verdict` returns `"in scope"`, `"excluded"` or `"not listed"`; **exclusions win** over inclusions. `domain_ok` is true when the name is one of `SUFFIXES` or ends with a dot plus one of them,
        ignoring upper case and a trailing dot, so `notlab.test` and `lab.test.evil.example` are rejected. Then print the verdict for each target in `TARGETS`, one `address verdict` per line.''',
@@ -315,8 +316,7 @@ ls -R ~/lab/engagement''',
 
     H2('Key terms and what comes next', 'next'),
     P('''Next: [OSINT and Passive Reconnaissance](#hack-osint) starts at the very beginning of a test, learning everything you can about a target without sending it a single packet, and shows how much of that is already public. For the defender\'s version of the same story,
-    every chapter here ends with what the defender can see and do, and [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) hold the rest of it.'''),
-]
+    every chapter here ends with what the defender can see and do, and [Wireshark](#wireshark), [Nmap](#nmap) and [Defending Your Mac and Servers](#defend) hold the rest of it.'''),]
 
 terms = [
     ('ethical hacking', 'testing systems for weaknesses the way an attacker would, with the owner\'s written permission, in order to fix them'),
@@ -337,10 +337,10 @@ terms = [
 
 CHAPTER = chapter('hack-rules', 'Rules, Law and Your Lab',
                   'Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac',
-                  'defend', 90,
+                  'rf-capstone', 90,
                   ['Explain what makes testing ethical and lawful: authorisation, scope and proportion',
                    'Read and write the documents of an engagement, and check a target against a scope in code',
                    'Place attacker techniques on the kill chain, MITRE ATT&CK and PTES, and say which chapter of the course covers each',
                    'Build an isolated lab on a Mac and verify that a vulnerable target is reachable only from where you intend',
                    'Keep records that make a test reproducible and a report credible'],
-                  blocks, terms, level='basics', part='hack', file='43h-01-rules.gm')
+                  blocks, terms, level='core', part='hack', file='43h-01-rules.gm')
