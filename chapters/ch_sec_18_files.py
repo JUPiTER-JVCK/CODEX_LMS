@@ -7,8 +7,7 @@ _LAB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'p
 FILES = {name.split('.')[0]: base64.b64encode(open(os.path.join(_LAB, name), 'rb').read()).decode() for name in sorted(os.listdir(_LAB))}
 
 blocks = [
-    P('A picture arrives at your server. The name ends in `.png`, the first bytes say PNG, and it opens as a picture. It is also a ZIP archive with a program inside, and a web page. None of the three is broken. Each reader finds what it is looking for and ignores the rest. This chapter shows how such files come about, why they defeat so many checks, and what a check looks like that they do not defeat.'),
-    P('The methods come from Ange Albertini, who has taken apart file formats for many years and published tools, posters and thousands of samples under the name Corkami. If you have not read [File Formats](#formats), start there.'),
+    P('[The Software Supply Chain](#sec-supply) ended with one download that can be two things at once. A picture arrives at your server. The name ends in `.png`, the first bytes say PNG, and it opens as a picture. It is also a ZIP archive with a program inside, and a web page. None of the three is broken. Each reader finds what it is looking for and ignores the rest. This chapter shows how such files come about, why they defeat so many checks, and what a check looks like that they do not defeat. The methods come from Ange Albertini, who has taken apart file formats for many years and published tools, posters and thousands of samples under the name Corkami. [File Formats](#formats) already showed that a name and the first bytes are only claims.'),
     H2('A file has no type', 'type'),
     P('No place in a file says what it is: the name and the first bytes are only claims, as [File Formats](#formats/magic) showed. `file`, your browser, the mail scanner and the program that finally opens it may all disagree, and an attacker needs only two that do.'),
     TABLE(['A reader looks', 'Examples', 'So a foreign file can'], [
@@ -44,7 +43,7 @@ blocks = [
     P('Corkami’s program [mitra](https://github.com/corkami/mitra) knows about forty formats and finds 288 combinations of them that work. The fourth layout is the surprising one. Neither format has to accept being second.'),
     POSTER('dicom', 'The clearest cavity of all. A medical image starts with 128 bytes that mean nothing. The standard left them free on purpose, so that the file could be a TIFF at the same time. In 2019 a researcher put a Windows program there: a picture of a patient that is also malware.'),
     H2('Files that only pretend', 'mocks'),
-    P('A polyglot really is two things, while a **mock** has only the signature of a format, in the right place and nothing else ([File Formats](#formats/polyglots) calls one with many signatures a **polymock**). That is enough for a type checker, and useful against a scanner that decides by signature which checks to run: “This is a picture, no need to look for macros.”'),
+    P('A polyglot really is two things, while a **mock** has only the signature of a format, in the right place and nothing else ([File Formats](#formats/polyglots) calls one with many signatures a **polymock**). That is enough for a type checker, and useful against a scanner that decides by signature which checks to run: “This is a picture, no need to look for macros” (small programs stored inside a document, which Word can run).'),
     RUN('''
     SIGNATURES = {"PNG": (0, b"\\x89PNG\\r\\n\\x1a\\n"), "PDF": (0, b"%PDF-"), "ZIP": (0, b"PK\\3\\4"), "TAR": (257, b"ustar"), "DICOM": (128, b"DICM"), "GIF": (0, b"GIF89a")}
 
@@ -58,7 +57,7 @@ blocks = [
     print(looks_like(bytes(mock)), "and it contains", len(mock), "bytes of nothing")
     '''),
     H2('Parser differentials: two readers, one archive', 'differential'),
-    P('You do not even need two formats. Two programs that read the **same** format differently are enough. A ZIP archive lists its contents twice, once in front of every file and once in a directory at the end. What happens if the two disagree?'),
+    P('You do not even need two formats. Two programs that read the **same** format differently are enough. A ZIP archive lists its contents twice, once in front of every file and once in a central directory at the end. What happens if the two disagree?'),
     RUN('''
     import io, struct, warnings, zipfile
     warnings.simplefilter("ignore")                     # Python would warn about the double name
@@ -82,7 +81,7 @@ blocks = [
         ['2017', 'Two different PDFs with the same SHA-1', 'Not a polyglot, but built with the same knowledge. See [Hash Collisions](#crypto-collisions).'],
         ['2019', 'A DICOM image that is a Windows program', 'The free 128 bytes at the start'],
         ['2022', 'One encrypted file that gives two different documents under two keys', 'AES-GCM does not tie a ciphertext to one key. See [Symmetric Encryption](#crypto-symmetric/aead).'],
-        ['2023', '**MalDoc in PDF**: a PDF with a Word document behind it', 'Scanners saw a PDF without scripts. Word opened the macro. Described by [JPCERT](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html).'],
+        ['2023', '**MalDoc in PDF**: a PDF with a Word document behind it', 'Scanners saw a PDF without scripts. Word opened the macro, a small program stored in the document. Described by [JPCERT](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html).'],
     ]),
     H2('Decompression bombs: files that explode', 'bombs'),
     P('Strange files do not always hide something. Some are simply very large once you open them.'),
@@ -159,7 +158,7 @@ blocks = [
     PROJECT('secfile-project', 'Judge an upload form', 'advanced', 90, ['file formats', 'testing', 'defence'],
             H3('Collect witnesses'), P('Download six files from the lab: a real PNG, a PNG with ZIP, a PNG with HTML, a JPEG with PDF, a GIF with ZIP behind it, and a text file renamed to `.png`.'),
             H3('Ask several readers'), P('For each file note the answers of `file`, `unzip -l`, `pdfinfo`, Preview and your browser. Mark every row in which two of them disagree.'),
-            H3('Build a gate'), P('Write a Python function with Pillow that accepts only pictures up to a given size, re-encodes them and returns new bytes. Run all six through it, and ask the readers again.')),
+            H3('Build a gate'), P('Write a Python function with Pillow, a library that opens and saves pictures (`python3 -m pip install pillow`), that accepts only pictures up to a given size, re-encodes them and returns new bytes. Run all six through it, and ask the readers again.')),
     H2('See it for real: mitra', 'real'),
     SH('''
     git clone https://github.com/corkami/mitra && cd mitra
@@ -173,7 +172,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-files', 'Strange Files: Polyglots, Mocks and Bombs',
-                  'Build a file that is two files, let real parsers open it, and design a check it cannot pass.', 'sec-supply', 38,
+                  'Build a file that is two files, let real parsers open it, and design a check it cannot pass.', 'sec-supply', 40,
                   ['Explain why a file has no built-in type', 'Build and recognise a polyglot', 'Find places where two readers disagree', 'Design an upload check that holds'],
                   blocks, [
                            ('parasite', 'a foreign file inside a comment or private chunk of a host'),
@@ -182,4 +181,12 @@ CHAPTER = chapter('sec-files', 'Strange Files: Polyglots, Mocks and Bombs',
                            ('parser differential', 'two programs understanding the same bytes differently'),
                            ('decompression bomb', 'a small file that becomes enormous when opened'),
                            ('Zip Slip', 'archive entries whose names lead outside the target folder')],
-                  part='sec', file='42.10-files.gm')
+                  part='sec', file='42.10-files.gm',
+                  needs=['formats', 'sec-web', 'sec-sandbox'],
+                  summary=[
+                      'A file has no built-in type. The name and the first bytes are claims, and two readers can disagree.',
+                      'A polyglot really is two files. A mock carries only a signature. A parser differential is two programs understanding the same format differently.',
+                      'A decompression bomb is small on disk and enormous in memory. Zip Slip is a name that walks out of the target folder.',
+                      'A check that holds decides what it accepts, refuses if that parser fails, writes the file again, stores it where nothing runs, and serves it so that nobody guesses.',
+                      'Every check can miss something. One day it will, and somebody has to notice.',
+                  ])

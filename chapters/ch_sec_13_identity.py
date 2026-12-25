@@ -9,7 +9,7 @@ TOKENS = {
 '''
 
 blocks = [
-    P('Who are you? May you do this? Two questions, asked thousands of times a day by every system, and most break-ins are a wrong answer to one of them. The first is **authentication**, the second **authorisation**. This chapter is about the first. It goes from the code in your authenticator app to passkeys and compares what each factor stops. Then it looks at the ways around a good login, a weak recovery and a well-made phishing mail, and at the tickets that let one login open many doors. The second question has the next chapter to itself: [Authorisation and Sessions](#sec-access). Nothing in this chapter guesses a real credential. It asks where the design around a login is weak.'),
+    P('[Network Security Fundamentals](#netsec) ended with zero trust: a firewall decides which machine may connect, and it does not know which person is sitting there. Who are you? May you do this? Two questions, asked thousands of times a day by every system, and most break-ins are a wrong answer to one of them. The first is **authentication**, the second **authorisation**. This chapter is about the first. It goes from the code in your authenticator app to passkeys and compares what each factor stops. Then it looks at the ways around a good login, a weak recovery and a well-made phishing mail, and at the tickets that let one login open many doors. The second question has the next chapter to itself: [Authorisation and Sessions](#sec-access). Nothing in this chapter guesses a real credential. It asks where the design around a login is weak.'),
     H2('Authentication factors: know, have, are', 'factors'),
     TABLE(['Factor', 'Example', 'How it is stolen'], [
         ['Something you know', 'password, PIN', 'guessed, reused from a leak, typed into a false page'],
@@ -37,9 +37,9 @@ blocks = [
     '''),
     P('The eight-digit numbers are the test values printed in RFC 6238. Two weaknesses follow from the construction. The server has to store the secret, so whoever steals its database can make codes. And the code works for whoever types it first. A false login page simply asks for it and passes it on within the thirty seconds.'),
     H2('Passkeys: nothing to hand over', 'passkeys'),
-    P('A **passkey** is a pair of keys made for one website. The private key is created on your device and is not sent to the website; a synced passkey is copied, encrypted, to your other devices, while one on a hardware key stays on that key. To log in, the site sends a random number, and your device signs it, together with **the address of the page it is really on**. The site checks the signature with the public key.'),
+    P('The six digits of the last section still travel through a person, and a false page can ask for them. A **passkey** is a pair of keys made for one website. The private key is created on your device and is not sent to the website; a synced passkey is copied, encrypted, to your other devices, while one on a hardware key stays on that key. To log in, the site sends a random number, and your device signs it, together with **the address of the page it is really on**. The site checks the signature with the public key.'),
     LAB('webauthn', 'Register, log in, then try the same on the copied site. The person is fooled. The browser is not, because the address is part of what is signed.'),
-    P('There is nothing you could type into the wrong page, and nothing worth stealing from the server’s database. This is why passkeys are called phishing-resistant. The weak spot moves to recovery: a site that lets you in with an e-mail after “I lost my device” is as strong as that mailbox. The site [webauthn.guide](https://webauthn.guide/) explains passkeys with a live demonstration.'),
+    P('There is nothing you could type into the wrong page, and nothing worth stealing from the server’s database. This is why passkeys are called phishing-resistant. The weak spot moves to recovery: a site that lets you in with an email after “I lost my device” is as strong as that mailbox. The site [webauthn.guide](https://webauthn.guide/) explains passkeys with a live demonstration.'),
 
     H2('Multi-factor authentication: which factor resists which attack', 'mfa'),
     P('''Which factor stops which attack? **Multi-factor authentication** (MFA) asks for a second proof of a different kind. The kind a factor belongs to matters less in practice than **which specific attack it resists**, because the
@@ -48,7 +48,7 @@ blocks = [
         ['SMS one-time code', 'yes', 'no: the code goes to whoever controls the number', 'no: a victim can be tricked into relaying it', 'n/a'],
         ['App-based TOTP code', 'yes', 'yes: not tied to a phone number', 'no: a proxying phishing site relays the code within its short validity window', 'n/a'],
         ['Push notification ("approve this login?")', 'yes', 'yes', 'partly: a basic "tap to approve" can be approved by habit', 'no, unless it requires matching a number shown on the login screen'],
-        ['FIDO2 / WebAuthn hardware key or passkey', 'yes', 'yes', 'yes: a passkey is bound to an RP ID, which may be the site\'s registrable domain rather than only the exact origin host', 'yes'],
+        ['FIDO2 / WebAuthn hardware key or passkey', 'yes', 'yes', 'yes: a passkey is bound to an RP ID (the site name the credential belongs to), which may be the site\'s registrable domain rather than only the exact origin host', 'yes'],
     ], 'What each common factor actually resists'),
     WIDGET('hkmfa'),
     P('''The last row is the passkey from the section above. WebAuthn and FIDO2 are the names of the standards behind it, and a hardware key works the same way. The credential is bound to the real site, so a convincing look-alike domain simply cannot produce a valid signature, no matter how good the phishing
@@ -249,9 +249,9 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
     H2('One login for a whole network: Kerberos', 'kerberos'),
     P('In a company with a hundred servers nobody wants to log in a hundred times, and no server should see your password. **Kerberos** uses a trusted third party that issues tickets, like a cinema: you show your identity once at the box office and get a day pass, and with the day pass you fetch a ticket for each film.'),
     LAB('kerberos', 'Follow the tickets. The client carries them without being able to read them. Ask at each step who could open this message.'),
-    P('Active Directory works this way, and its best-known attacks are attacks on tickets. A **service account** belongs to an application, not to a person, and should never be usable for an interactive login, because a credential nobody is watching is a credential nobody notices leaking. If such an account has a weak password, anybody in the company can ask for a ticket to that service and guess the password at home (*Kerberoasting*). If somebody steals the key of the box office itself, they can print day passes for anyone (*golden ticket*). The answers are long random passwords for services, and guarding the domain controller like the safe it is.'),
+    P('**Active Directory** is Microsoft’s directory of users, computers and services for a Windows network, and it works this way; its best-known attacks are attacks on tickets. A **service account** belongs to an application, not to a person, and should never be usable for an interactive login, because a credential nobody is watching is a credential nobody notices leaking. If such an account has a weak password, anybody in the company can ask for a ticket to that service and guess the password at home (*Kerberoasting*). If somebody steals the key of the box office itself, they can print day passes for anyone (*golden ticket*). The answers are long random passwords for services, and guarding the **domain controller** (the server that holds those tickets) like the safe it is.'),
     H2('Remote access: SSH', 'ssh'),
-    P('SSH asks “who are you?” twice in one connection. First the server proves who it is, with its host key. Then you prove who you are, with your key. Most people practise the second part and click the first away.'),
+    P('SSH asks “who are you?” twice in one connection. First the server proves who it is, with its host key. Then you prove who you are, with your key. Most people practise the second part and click the first away. [Remote Access with SSH](#ssh/known-hosts) already showed the first visit and the `known_hosts` file that remembers it.'),
     LAB('ssh', 'Go as far as NEWKEYS, where everything becomes encrypted. Then let somebody stand in the middle and look at the warning you would get, and at the first visit, where you get none.'),
     H2('Practice', 'practice'),
     CHECK('hack-identity-checkpoint', 'User and identity checkpoint',
@@ -275,7 +275,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
             H3('2. Read one recovery flow carefully'),
             P('''Start (but do not complete) a password reset on one account you own. Note whether the response differs for an email you know is registered versus one you are confident is not (test with an email you also own, never someone else\'s), and how long and random the reset link\'s token looks.'''),
             H3('3. Check session rotation on a site you run or administer'),
-            P('''If you run or test a web application in your own lab, log in and compare the session cookie before and after authentication. The two must differ, or an ID that somebody planted before your login becomes valid with it ([Session fixation](#sec-access/fixation), next chapter). If you do not run one, use the practice shop Juice Shop instead: `docker run --rm -d --name juice -p 127.0.0.1:3000:3000 bkimminich/juice-shop` starts it so that only your Mac can reach it.'''),
+            P('''If you run or test a web application in your own lab, log in and compare the session cookie before and after authentication. The two must differ, or an ID that somebody planted before your login becomes valid with it ([Session fixation](#sec-access/fixation), next chapter). If you do not run one, use the practice shop Juice Shop, which [Rules, Law and Your Lab](#hack-rules) introduces later: `docker run --rm -d --name juice -p 127.0.0.1:3000:3000 bkimminich/juice-shop` starts it so that only your Mac can reach it.'''),
             H3('4. Audit one real message'),
             P('''Find a genuine marketing or notification email in your own inbox (not a test, a real one) and run it through this chapter\'s checklist: sender address versus display name, link text versus real destination. Write down what you found either way, including "no mismatch, and here is why I checked".''')),
     H2("See it for real: who and what is on this Mac", "real-accounts"),
@@ -303,10 +303,18 @@ CHAPTER = chapter('sec-identity', 'Authentication: Passwords, Passkeys and Ticke
                            ('TOTP', 'one-time codes computed from a shared secret and the time'),
                            ('passkey', 'a key pair for one website; the private key is created on your device and is not sent to the website, a synced passkey is copied encrypted to your other devices, and one on a hardware key stays on that key'),
                            ('multi-factor authentication (MFA)', 'requiring more than one kind of proof of identity to authenticate'),
-                           ('phishing-resistant MFA', 'a factor, such as FIDO2/WebAuthn, whose proof is bound to an RP ID, which may be the site\'s registrable domain rather than only the exact origin host'),
+                           ('phishing-resistant MFA', 'a factor, such as FIDO2/WebAuthn, whose proof is bound to an RP ID (the site name the credential belongs to), which may be the site\'s registrable domain rather than only the exact origin host'),
                            ('SIM swap', 'transferring a victim\'s phone number to an attacker-controlled SIM, defeating SMS-based codes'),
                            ('MFA fatigue / prompt bombing', 'sending repeated push-approval prompts until one is approved out of habit or irritation'),
                            ('number matching', 'requiring a code shown on the real login screen to be entered in the approval prompt, defeating prompt bombing'),
                            ('account enumeration', 'learning which accounts exist from differences in a login or recovery flow\'s responses'),
                            ('service account', 'an account used by an application or automation rather than a person, which should never support interactive login')],
-                  part='sec', file='42.05-identity.gm')
+                  part='sec', file='42.05-identity.gm',
+                  needs=['apis', 'crypto-hashing', 'cookies'],
+                  summary=[
+                      'Authentication asks who you are. A password is something you know; a phone or a security key is something you have; a fingerprint is something you are.',
+                      'A one-time code is a keyed hash of the current half-minute. It works for whoever types it first, so a false login page can pass it on.',
+                      'A passkey signs a random number together with the address of the page. A look-alike site cannot produce that signature.',
+                      'Recovery is a second door into every account. A reset token that is short, predictable or sequential is as weak as a guessed password.',
+                      'Kerberos lets one login open many doors with tickets. SSH asks who you are twice: first the server, then you.',
+                  ])

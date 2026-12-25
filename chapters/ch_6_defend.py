@@ -31,11 +31,11 @@ softwareupdate --list 2>&1 | grep -E '^\s*\*|No new software' || true
 '''
 
 blocks = [
-    P('''Packet analysis tells you what happened on the wire. This chapter is about the machines at either end: making your Mac and
-    your Linux servers hard to attack, knowing what "normal" looks like on them, and noticing quickly when something changes. You will
-    learn to read an attack stage by stage, check every built-in macOS protection from Terminal, write an audit script you can run
-    any time, harden and watch a Linux server, triage log lines like an analyst, and follow a calm incident-response routine when
-    something does go wrong.'''),
+    P('''[Detection: Notice in Time](#sec-detect) ended by putting all of this to work on your own machines. This chapter is about those
+    machines: making your Mac and your Linux servers hard to attack, knowing what "normal" looks like on them, and noticing quickly
+    when something changes. You will learn to read an attack stage by stage, check every built-in macOS protection from Terminal,
+    write an audit script you can run any time, harden and watch a Linux server, triage log lines like an analyst, and follow a calm
+    incident-response routine when something does go wrong.'''),
 
     H2('The stages of an attack: MITRE ATT&CK', 'threats'),
     P('Which control is worth the effort depends on what you protect and from whom, as [Threat Modelling](#sec-threat/questions) explains. Full-disk encryption beats the laptop thief; it does nothing against a phished password.'),
@@ -78,7 +78,7 @@ blocks = [
     $ spctl --status
     assessments enabled
     '''),
-    P('`socketfilterfw` inspects the application firewall, `fdesetup` the FileVault state, `spctl` whether Gatekeeper is on, and `codesign` who signed an app. The cards are in [the Command reference](#defend/ref-macos).'),
+    P('`socketfilterfw` inspects the application firewall, including stealth mode, which makes the Mac ignore probes instead of answering. `fdesetup` reports the FileVault state, `spctl` whether Gatekeeper is on, and `codesign` who signed an app. Apps downloaded through a browser carry a quarantine attribute that triggers the first-launch check; [Files](#files) showed extended attributes. The cards are in [the Command reference](#defend/ref-macos).'),
 
     H2('Audit your Mac in one command', 'audit'),
     P('''Collect the checks into a script you can run whenever you like. It only reads; it changes nothing. Save it as `~/lab/audit_mac.zsh`,
@@ -96,7 +96,7 @@ blocks = [
     add for a server that faces the internet, and how to watch it afterwards.'''),
     OL('**Ban repeat offenders** with fail2ban: it reads the SSH log and firewalls addresses that fail too often. `sudo apt install fail2ban`, then enable the `sshd` jail.',
        '**Remove what you do not use.** `sudo ss -ltnp` lists every listening service; uninstall or disable each one you cannot justify.',
-       '**Look for files that run as root.** `sudo find / -xdev -perm -4000 -type f 2>/dev/null` lists setuid programs. Compare with a fresh install; an unfamiliar one in `/tmp` or a home directory is a red flag.',
+       '**Look for files that run as root.** `sudo find / -xdev -perm -4000 -type f 2>/dev/null` lists setuid programs. Compare with a fresh install; an unfamiliar one in `/tmp` or a home folder is a red flag.',
        '**Audit the configuration** with Lynis (`sudo apt install lynis`, then `sudo lynis audit system`). It checks hundreds of settings and prints a hardening index with suggestions.',
        '**Keep logs, and look at them**: `journalctl` for services, `/var/log/auth.log` (or `journalctl -u ssh`) for logins, `last` for sessions.'),
     FILE('/etc/fail2ban/jail.local', '''
@@ -215,7 +215,7 @@ blocks = [
 
     EX('defend-ex-ssh-attackers-report', 'An SSH attackers report', 'py',
        '''Write `report(log)` that returns a list of `(ip, attempts, usernames)` tuples for every address with **3 or more** failed logins in
-       the `AUTH` text, where `usernames` is a sorted list of the distinct usernames that address tried. Sort the list by attempts, highest
+       the `AUTH` text, where `usernames` is a sorted list of the distinct user names that address tried. Sort the list by attempts, highest
        first, then by IP. Print each tuple.''',
        r'''
        import re
@@ -244,7 +244,7 @@ blocks = [
        ''',
        hints=['The optional group `(?:invalid user )?` matches both "for root" and "for invalid user admin".', 'Sort with `key=lambda r: (-r[1], r[0])`.'],
        why='''This is the core of what fail2ban does, and of the first report any analyst runs on a server. Grouping the usernames shows the
-       attacker\'s method: a list like `admin`, `ubuntu`, `oracle` is a dictionary attack against default accounts, while one real username
+       attacker\'s method: a list like `admin`, `ubuntu`, `oracle` is a dictionary attack against default accounts, while one real user name
        tried many times means someone knows who you are.''',
        starter=r'''
        import re
@@ -318,7 +318,7 @@ blocks = [
             and keep the diff in `~/lab/baseline/alerts/`. Review it; if the change was yours (you installed something), copy today\'s snapshot over
             `known-good.txt` to accept it.'''),
             H3('4. Schedule'),
-            P('Run it once a day with a LaunchAgent that uses `StartCalendarInterval` (hour 9, minute 0), the plist format from Server Basics.'),
+            P('Run it once a day with a LaunchAgent that uses `StartCalendarInterval` (hour 9, minute 0): a dictionary with `Hour` and `Minute` in the plist format from [Server Basics](#servers).'),
             H3('5. Stretch goals'),
             UL('Add the SHA-256 of `/etc/hosts`, `~/.zshrc` and `~/.ssh/authorized_keys` to the snapshot.', 'Run the same idea on your Raspberry Pi with a systemd timer, adding `ss -ltnp` and the list of users with a login shell.', 'Send the diff to your phone with the signed webhook from [the APIs chapter](#apis).')),
 
@@ -411,7 +411,7 @@ blocks += [
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now describe an attack in ATT&CK stages and name a control for each; check FileVault, SIP, Gatekeeper, the firewall and code signatures from Terminal; audit a Mac for persistence, listening services and administrators and detect changes against a baseline; harden and watch an internet-facing Linux server; and triage log lines and follow an incident-response routine without destroying evidence."),
     P('''The [Field Projects](#itp-intro), a part of their own later in the book, put this chapter to work: thirteen short investigations, each answering one real question from start to report, such as [what is listening on my machines](#itp-inventory) and [something is wrong on this machine](#itp-triage).'''),
-    P("So far you have guarded what goes in and out through a socket. Radio goes through the wall. Next: [Radio from the Ground Up](#rf-physics) opens Wireless and Radio: the waves themselves, Wi-Fi and the low-power networks, receivers with their firmware and drivers, and what their evidence can prove. If radio is not your subject, go on to [Rules, Law and Your Lab](#hack-rules). For the attacker's view of what you just hardened, the Ethical Hacking course attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),
+    P("So far you have guarded what goes in and out through a socket. Radio goes through the wall. Next: [Radio from the Ground Up](#rf-physics) opens Wireless and Radio: the waves themselves, Wi-Fi and the low-power networks, receivers with their firmware and drivers, and what their evidence can prove. If radio is not your subject, go on to [Rules, Law and Your Lab](#hack-rules). For the attacker's view of what you just hardened, the Ethical Hacking part attacks the same controls from the other side, and its last chapter, [Defence and Reporting](#hack-blue), turns detection into a report."),
 ]
 
 terms = [
@@ -432,4 +432,12 @@ CHAPTER = chapter('defend', 'Defending Your Mac and Servers',
                    'Audit a Mac for persistence, listening services and administrators, and detect changes against a baseline',
                    'Harden and watch an internet-facing Linux server with fail2ban, Lynis and its logs',
                    'Triage log lines quickly, and follow an incident-response routine without destroying evidence'],
-                  blocks, terms, part='proj', file='43p-3-defend.gm', section='Tools and hardening')
+                  blocks, terms, part='proj', file='43p-3-defend.gm', section='Tools and hardening',
+                  needs=['system', 'servers', 'sec-detect'],
+                  summary=[
+                      'An attack can be read stage by stage with MITRE ATT&CK, and each stage has a control that helps.',
+                      'A current Mac ships with FileVault, System Integrity Protection, Gatekeeper, the application firewall and software updates. Check them from Terminal rather than trusting a settings screen.',
+                      'An audit script turns “is anything wrong?” into “what changed?”. Persistence on a Mac usually hides in LaunchAgents and LaunchDaemons.',
+                      'An internet-facing Linux server needs fail2ban, unused services removed, and its logs read. last lists recent logins; Lynis audits the configuration.',
+                      'Incident response follows a routine: prepare, detect, contain, eradicate, recover, learn. Do not power the machine off first, because memory is evidence.',
+                  ])

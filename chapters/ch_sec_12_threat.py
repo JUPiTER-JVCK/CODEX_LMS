@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('Most security work happens after something has broken. **Threat modelling** happens before anything is built. You draw what you are planning, walk round it with a fixed list of nasty questions, and write down what you would hate to happen. It takes an afternoon, a pencil, and no special knowledge. It finds the mistakes that no scanner can find, because a scanner does not know what your system is for.'),
+    P('[Blockchain](#blockchain) ended where the cryptography mostly held and the keys, the code and the people did not. Most security work happens after something has broken. **Threat modelling** happens before anything is built. You draw what you are planning, walk round it with a fixed list of nasty questions, and write down what you would hate to happen. It takes an afternoon, a pencil, and no special knowledge. It finds the mistakes that no scanner can find, because a scanner does not know what your system is for.'),
     H2('Four questions', 'questions'),
     P('Adam Shostack, who has taught this for twenty years, puts it like this.'),
     TABLE(['Question', 'What you produce'], [
@@ -32,6 +32,7 @@ blocks = [
     ]),
     P('Not every question suits every symbol. A person cannot be “disclosed”, and an arrow cannot gain privileges. The lab knows which ones make sense. Walk round the shop, read the threats, and only then look at the list of controls.'),
     WIDGET('threatlab'),
+    P('One of the controls in the lab is passkeys for customers and staff: a login that uses a key pair instead of a password, which [Identity](#sec-identity/passkeys) explains.'),
     TABLE(['Try', 'And think about'], [
         ['Switch on only TLS, which many people call “making it secure”', 'How many threats are left?'],
         ['Find the three controls that reduce the total risk most', 'Is it the three you would have built first?'],
@@ -39,7 +40,7 @@ blocks = [
         ['Compare the shop and the support tool', 'Which one would you attack, and which one gets more attention in most companies?'],
     ]),
     H2('Ranking risks: how bad is it?', 'risk'),
-    P('Thirty-nine threats are too many for one week. Sort them. Risk combines how **likely** something is with how much it would **hurt**. Three steps for each are enough: low, middle, high. More precise numbers only pretend to know what nobody knows.'),
+    P('Thirty-nine threats are too many for one week. Sort them. Risk combines how **likely** something is with how much it would **hurt**. Three steps for each are enough: low, middle, high. More precise numbers only pretend to know what nobody knows. One of the names in the exercise below is passkeys: a login that uses a key pair instead of a password, which [Identity](#sec-identity/passkeys) explains.'),
     EX('secth-ex-rank', 'Sort the list', 'py',
        'Each threat is a dictionary with `name`, `likely` and `impact` (1 to 3), and `cost`, the days needed to fix it. Write `plan(threats, days)`: go through the threats from the highest risk (likely × impact) to the lowest, the cheaper one first if two are equal, and pick each one that still fits into the remaining days. Return the names in that order.',
        '''
@@ -66,7 +67,7 @@ blocks = [
         ['Least privilege', 'The support tool may read orders and not change prices. The backup job may write and not delete.'],
         ['Refuse by default', 'Everything that is not allowed is forbidden, including the page somebody adds next year.'],
         ['Check in one place', 'One function decides who may see an order, and every page calls it.'],
-        ['More than one layer', 'If the password is stolen, the second factor holds. If that fails, the audit log tells you.'],
+        ['More than one layer', 'If the password is stolen, the second factor holds: a second kind of proof, such as a code from a phone. If that fails, the audit log tells you.'],
         ['Fail closed', 'If the permission service does not answer, the answer is no.'],
         ['Keep it small', 'Every feature, open port and dependency is something to defend.'],
         ['Assume you will be broken into', 'So: separate networks, short-lived keys, logs somewhere else, a backup that was tested.'],
@@ -131,7 +132,7 @@ blocks = [
     '''),
     P('The [Threat Modeling Manifesto](https://www.threatmodelingmanifesto.org/) fits on one page. The [OWASP cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) has a compact procedure.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Your drawing shows where data crosses from one place to another. Next: [Network Security Fundamentals](#netsec) puts the first controls on those lines. After it, [Identity](#sec-identity) is the answer to the first letter.'),
+    P('Your drawing shows where data crosses from one place to another. Next: [Network Security Fundamentals](#netsec) puts the first controls on those lines.'),
 ]
 
 CHAPTER = chapter('sec-threat', 'Threat Modelling: Think Before You Build',
@@ -143,4 +144,12 @@ CHAPTER = chapter('sec-threat', 'Threat Modelling: Think Before You Build',
                            ('STRIDE', 'six kinds of threat: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege'),
                            ('fail closed', 'refusing when a check cannot be carried out'),
                            ('abuse story', 'a requirement written from the attacker’s point of view')],
-                  level='core', part='sec', file='42.04-threat.gm')
+                  level='core', part='sec', file='42.04-threat.gm',
+                  needs=['py-data', 'sql', 'http'],
+                  summary=[
+                      'Threat modelling draws a system, walks round it with a fixed list of questions, and writes down what you would hate to happen, before anything is built.',
+                      'A data-flow diagram uses boxes, circles, stores and arrows, and a dashed trust boundary wherever data come from somebody you do not control.',
+                      'STRIDE asks six questions: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.',
+                      'Risk combines how likely something is with how much it would hurt. The four honest answers are fix, avoid, hand over, or accept in writing.',
+                      'Design so that mistakes hurt less: least privilege, refuse by default, fail closed, and more than one layer.',
+                  ])

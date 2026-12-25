@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('You wrote 400 lines of code. Your program contains 400,000, written by people you have never met and delivered by a robot this morning. In 2020 attackers broke into the build system of a company called SolarWinds and shipped their code, correctly signed, to 18,000 customers. In 2024 a patient stranger spent two years becoming co-maintainer of `xz`, a compression tool on nearly every Linux system, and hid a back door in it. In 2025 a worm called Shai-Hulud stole the publishing keys of npm developers and used them to infect hundreds of packages. None of these attacks touched a single line written by the victims.'),
+    P('[Sandboxes](#sec-sandbox) asked what if the program was malicious before you installed it. You wrote 400 lines of code. Your program contains 400,000, written by people you have never met and delivered by a robot this morning. In 2020 attackers broke into the build system of a company called SolarWinds and shipped their code, correctly signed, to 18,000 customers. In 2024 a patient stranger spent two years becoming co-maintainer of `xz`, a compression tool on nearly every Linux system, and hid a back door in it. In 2025 a worm called Shai-Hulud stole the publishing keys of npm developers and used them to infect hundreds of packages. None of these attacks touched a single line written by the victims.'),
     H2('Supply chain attacks: where can it go wrong?', 'chain'),
     ASCII('''
      you ──▶ source code ──▶ build machine ──▶ package ──▶ registry ──▶ your customer
@@ -16,7 +16,7 @@ blocks = [
     H2('Choosing packages: take in less, and slowly', 'less'),
     TABLE(['Attack', 'How it works', 'What helps'], [
         ['Typosquatting', '`reqeusts` instead of `requests`', 'copy names from the project’s page, look twice; install from a reviewed list, so that the lock file catches a name nobody reviewed'],
-        ['Dependency confusion', 'A public package with the name of your internal one and a higher version number', 'reserve the names, tell the tool which registry each scope comes from, and never let it look up an internal name in the public registry'],
+        ['Dependency confusion', 'A public package with the name of your internal one and a higher version number', 'reserve the names, tell the tool which registry each scope (a named group of packages, such as `@acme`) comes from, and never let it look up an internal name in the public registry'],
         ['Invented names', 'A language model suggests a package that does not exist, and somebody registers it', 'check that the package is old, used and linked from its source'],
         ['Hijacked maintainer', 'A real package, a new and evil version, because the publishing key or the build pipeline was taken over', 'lock files, a waiting period of some days for new versions, a look at every update and not only at new packages'],
         ['Install scripts', 'Code runs during installation, before you ever import anything', 'switch them off, allow them by name'],
@@ -37,7 +37,7 @@ blocks = [
         near = [p for p in popular if 0 < distance(wanted, p) <= 1]
         print(f"{wanted:13}", "looks like " + near[0] if near else "ok" if wanted in popular else "unknown: look it up before installing")
     '''),
-    P('`dateutil` is a real trap: the package that provides `import dateutil` is called `python-dateutil`. The name you import and the name you install are not always the same, and attackers know the list of differences.'),
+    P('The program above measures edit distance: how many single-letter changes, including a swap of two neighbours, turn one name into another. A distance of 1 is a typing mistake. `dateutil` is a real trap: the package that provides `import dateutil` is called `python-dateutil`. The name you import and the name you install are not always the same, and attackers know the list of differences.'),
     P('The version range in a `package.json` ([Node.js Fundamentals](#node/semantic-versions-and-ranges) explains `^`, `~` and the rest) is a question of security too. Every range is a promise that **whoever publishes the next matching version is trusted as much as the one you reviewed**. A wide range such as `^1.0.0` takes in the update of a hijacked maintainer automatically and silently. For anything that matters to security, name the exact version or digest.'),
     P('The lab shows five attacks on one pipeline and lets you switch on the controls that close them. The table above and the next sections explain the controls.'),
     WIDGET('hksupply'),
@@ -174,4 +174,12 @@ CHAPTER = chapter('sec-supply', 'The Software Supply Chain',
                            ('provenance', 'a signed statement of how, where and from what a file was built'),
                            ('reproducible build', 'a build that gives identical bytes from the same source'),
                            ('attestation', 'a signed statement by hardware or a service about what is running')],
-                  part='sec', file='42.09-supply.gm')
+                  part='sec', file='42.09-supply.gm',
+                  needs=['node', 'github', 'crypto-signatures'],
+                  summary=[
+                      'Most of a program was written by strangers. Software can be tampered with on the way from source to your customer, without touching a line you wrote.',
+                      'Take in less, and slowly. A version range trusts whoever publishes the next matching version. A look-alike name or a public package with an internal name is enough.',
+                      'A lock file records every package with its version and the hash of its file. The hash fixes the contents; the version alone does not.',
+                      'An SBOM answers “do we use it, and where?”. Provenance says from which source and by which build a file was made. A reproducible build lets you check that yourself.',
+                      'A pipeline holds more power than a colleague. Short-lived, federated credentials reduce the risk of a long-lived stored key.',
+                  ])

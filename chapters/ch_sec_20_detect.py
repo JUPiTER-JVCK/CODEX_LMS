@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('Every wall is climbed one day. What matters then is how long it takes until somebody notices. An intruder who is discovered after an hour has copied a few files. One who is discovered after six months knows the company better than its directors do. **Detection** is the craft of noticing in time, without calling the fire brigade for every candle. Nine out of ten beginners’ rules fail at the second half of that sentence.'),
+    P('[Strange Files](#sec-files) ended with a check that can miss something, and one day will. Every wall is climbed one day. What matters then is how long it takes until somebody notices. An intruder who is discovered after an hour has copied a few files. One who is discovered after six months knows the company better than its directors do. **Detection** is the craft of noticing in time, without calling the fire brigade for every candle. Nine out of ten beginners’ rules fail at the second half of that sentence.'),
     H2('Log sources: notice what?', 'sources'),
     P('You can only find what was written down. Before any rule comes the question which events are recorded, where they go, and whether an intruder could delete them. Send logs to another machine at once. The first thing many attackers do is clean up.'),
     TABLE(['Source', 'Tells you', 'Typical finding'], [
@@ -20,7 +20,7 @@ blocks = [
     ASCII('''
       hard to change     ▲   how they work: steps and habits
       for the attacker   │   their tools
-                         │   traces of a tool: a named pipe, a header
+                         │   traces of a tool: a named pipe (a named channel two programs use to talk), a header
                          │   domain names
                          │   IP addresses
       changed in a       │   file hashes
@@ -43,7 +43,7 @@ blocks = [
     P('There is a setting that catches all three without a false alarm. Find it before you read on. It counts failures from one source over two hours, starts at eight, ignores the monitoring host, and in addition reports the first login from a new outside address. That last part is a second rule with a different idea. Good detection is a set of simple rules, not one clever one.'),
     P('The box under the lab shows the rule in **Sigma**, a format that can be translated for many different systems. Rules in text files can be reviewed, tested and shared like code.'),
     H2('False alarms: what an alarm costs', 'cost'),
-    P('A rule with 99% accuracy sounds excellent. You have seen in [Statistics](#stats/bayes) what happens when the thing you look for is rare.'),
+    P('A rule with 99% accuracy sounds excellent. Precision is the share of alerts that were real; recall is the share of attacks that were found. [Machine Learning Fundamentals](#ml) uses the same two numbers. You have seen in [Statistics](#stats/bayes) what happens when the thing you look for is rare.'),
     RUN('''
     def shift(events, attacks, catches, false_rate, minutes=10, people=3):
         real = attacks * catches
@@ -74,6 +74,7 @@ blocks = [
     LAB('honeypot', 'Compare the two detectors on the same traffic. Then make the trap less convincing and see the attacker walk past it.'),
     P('Small traps are free. The site canarytokens.org makes documents, web addresses and cloud keys that send you a mail when somebody uses them. Put one into every place where a thief would look first.'),
     H2('Port knocking: doors that do not look like doors', 'knocking'),
+    P('**Port knocking** keeps a port closed until a client sends a secret sequence of packets to other ports.'),
     LAB('portknock', 'Knock in the right order and the door opens. Then listen on the wire and ask how secret the sequence is.'),
     P('Port knocking keeps the noise out of your logs, and it is not a lock. A service that is reachable only through a [VPN](#vpn) is a better solution with the same effect.'),
     H2('From an alarm to an answer', 'triage'),
@@ -110,4 +111,12 @@ CHAPTER = chapter('sec-detect', 'Detection: Notice in Time',
                            ('password spraying', 'trying one or a few common passwords on many accounts, to stay under lockout limits'),
                            ('honeypot', 'a decoy that nobody has a legitimate reason to touch'),
                            ('pyramid of pain', 'a ranking of traces by how much it costs an attacker to change them')],
-                  part='sec', file='42.12-detect.gm')
+                  part='sec', file='42.12-detect.gm',
+                  needs=['netsec', 'stats', 'ml'],
+                  summary=[
+                      'Detection is the craft of noticing in time. You can only find what was written down, and logs belong on another machine.',
+                      'A signature describes something known. Anomaly detection learns what is normal. Behaviour asks what the attacker has to do.',
+                      'A SIEM collects events from many machines. One failed login is a person; two hundred in a minute are a machine.',
+                      'Precision and recall together say whether a rule is worth reading. A honeypot has almost no false alarms, because nobody has a legitimate reason to touch it.',
+                      'An alarm is not yet an answer. If a laptop is infected, disconnect it and leave it running, because memory is evidence.',
+                  ])

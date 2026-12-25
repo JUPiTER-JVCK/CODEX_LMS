@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('In 1988 a program written by a student spread through the internet by sending too many letters to a service that expected few. Thirty-eight years later, most of the serious holes in browsers and operating systems are still relatives of that trick. This chapter follows one of the longest arms races in computing: an attack, a defence, the attack that gets round it, the next defence. You will play every round in a simulation.'),
+    P('[The Browser’s Defences](#sec-web) ended one floor below the browser, with each site in a process of its own. In 1988 a program written by a student spread through the internet by sending too many letters to a service that expected few. Thirty-eight years later, most of the serious holes in browsers and operating systems are still relatives of that trick. This chapter follows one of the longest arms races in computing: an attack, a defence, the attack that gets round it, the next defence. You will play every round in a simulation.'),
     CALLOUT('warn', 'Nothing here touches your computer', 'All labs simulate memory inside the page. The chapter explains how the defences work and why each was needed. It does not contain an exploit for a real program, and trying such things on systems that are not yours is a crime.'),
     H2('Stack and heap: a program is one long row of bytes', 'layout'),
     P('A running program sees its memory as a single row of numbered bytes. Its code and constants sit at one end. The **heap**, for data requested while running, grows in one direction. The **stack** grows towards it from the other: every function call puts a **frame** there with its local variables and a note saying where to continue afterwards.'),
@@ -35,7 +35,7 @@ blocks = [
     LAB('nxbit', 'Run the same overflow with the rule off and on. With the rule on, the jump still happens, and the first instruction fails.'),
     H2('Round three, return-oriented programming: use the code that is already there', 'rop'),
     P('If you may not bring your own code, borrow some. A program contains thousands of short pieces that end with “return”. Fill the stack with a list of their addresses, and each return starts the next piece. The attacker writes a program out of somebody else’s words, like a ransom note cut from newspapers. This is **return-oriented programming**.'),
-    LAB('rop', 'Step through the chain. Each piece does almost nothing. Together they open a shell.'),
+    LAB('rop', 'Step through the chain. Each piece does almost nothing. Together they open a shell: a program that reads commands and runs them.'),
     H2('Round four, ASLR: move the furniture', 'aslr'),
     P('Such a list needs exact addresses. So the system loads everything at a random place each time. The attacker’s list points into empty space and the program crashes, which is much better than being taken over.'),
     LAB('aslr', 'Run the blind chain a few times. Then let the program reveal a single address. Everything in the same library has moved by the same distance, so one address gives away all of them.'),
@@ -112,7 +112,7 @@ blocks = [
           Q('Which measure prevents overflows instead of making them harder to use?', [('A language that checks or proves bounds', True), ('Canaries', False), ('Random addresses', False)], 'The others deal with the consequences.'),
           Q('How does Spectre get data out?', [('Through the time it takes to read from the cache', True), ('Through an overflow', False)], 'Discarded work leaves traces in the cache.')),
     H2('See it for real: let the compiler catch you', 'real'),
-    P('Your Mac’s command line tools include `clang` with the address sanitizer. This program has the error from round one.'),
+    P('Your Mac’s command line tools include `clang` with the address sanitizer. This program is written in C, a language in which you handle addresses yourself. It has the error from round one: `strcpy` copies until it finds a zero byte, and does not ask whether the name fits.'),
     FILE('name.c', '''
     #include <stdio.h>
     #include <string.h>
@@ -130,11 +130,11 @@ blocks = [
     '''),
     P('Repair it with `snprintf(name, sizeof name, "%s", argv[1])` and run it again. Then see which protections a finished program has: `otool -hv /bin/ls` lists the flag `PIE`, which means that its addresses are random. On Linux the script [checksec](https://github.com/slimm609/checksec) prints a table. The classic text from 1996, *Smashing the Stack for Fun and Profit*, is still worth reading once you know the later rounds.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Next: [Sandboxes](#sec-sandbox).'),
+    P('Assume that something will break, and make sure it does not take everything else with it. Next: [Sandboxes](#sec-sandbox) take away everything a program does not need.'),
 ]
 
 CHAPTER = chapter('sec-memory', 'Memory Safety: Thirty-Eight Years of One Bug',
-                  'Play every round of the arms race between overflows and defences, down to the processor.', 'sec-web', 95,
+                  'Play every round of the arms race between overflows and defences, down to the processor.', 'sec-web', 80,
                   ['Explain how an overflow takes over a program', 'Say what NX, ASLR, canaries and CFI each stop', 'Explain how Spectre leaks through timing', 'Choose tools and languages that remove the cause'],
                   blocks, [('stack frame', 'the part of the stack that belongs to one function call'),
                            ('buffer overflow', 'writing past the end of a reserved area into its neighbours'),
@@ -144,4 +144,12 @@ CHAPTER = chapter('sec-memory', 'Memory Safety: Thirty-Eight Years of One Bug',
                            ('canary (stack)', 'a random value in front of the return address that reveals an overflow'),
                            ('shadow stack', 'a protected second copy of return addresses'),
                            ('address sanitizer', 'a compiler option that stops a program at the first bad memory access')],
-                  part='sec', file='42.07-memory.gm')
+                  part='sec', file='42.07-memory.gm',
+                  needs=['machine', 'os-internals', 'formats'],
+                  summary=[
+                      'A running program sees memory as one row of bytes. The stack holds a frame for every call, with local variables and a return address.',
+                      'A buffer overflow writes past the end of that space. One extra byte can change a decision; enough bytes can change where the program continues.',
+                      'NX stops injected code from running. Return-oriented programming borrows pieces that already end with return. ASLR moves the addresses; a canary reveals a straight overflow; a shadow stack keeps a second copy of return addresses.',
+                      'Safe languages check or prove bounds, so the overflow cannot happen. Spectre, Meltdown and Rowhammer leak from below a correct program.',
+                      'Every defence made attacks more expensive, and none removed the cause. Updates matter because the next round is already known.',
+                  ])

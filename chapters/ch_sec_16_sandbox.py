@@ -1,14 +1,14 @@
 from more import *
 
 blocks = [
-    P('Your web server has just been taken over. The attacker can now do everything the server could do. How bad that is was decided long ago, by whoever installed it. If the server ran as the administrator, the whole machine is lost. If it ran in a box with three small holes, the attacker sits in that box, looks at three small holes, and is probably disappointed. This chapter is about building such boxes on Linux and macOS.'),
+    P('[Memory Safety](#sec-memory) ended with the lesson of threat modelling: assume that something will break, and make sure it does not take everything else with it. Your web server has just been taken over. The attacker can now do everything the server could do. How bad that is was decided long ago, by whoever installed it. If the server ran as the administrator, the whole machine is lost. If it ran in a box with three small holes, the attacker sits in that box, looks at three small holes, and is probably disappointed. This chapter is about building such boxes on Linux and macOS.'),
     H2('What does this program really need?', 'need'),
     P('Every sandbox starts with that question. Write the answer down for a small web server: read the files in one folder, write one log, accept connections on port 443, use some memory. That is all. It never needs to start another program, read your SSH keys, load a kernel module or change the clock. An attacker needs all of these.'),
     TABLE(['Layer', 'Limits', 'A tool on Linux', 'On macOS'], [
         ['User and file rights', 'which files', 'a user of its own, `chmod`', 'the same'],
         ['Pieces of root', 'which privileges', 'capabilities', 'entitlements'],
         ['System calls', 'which requests to the kernel', 'seccomp', 'sandbox profile'],
-        ['What it can see', 'files, processes, network', 'namespaces, that is, containers', 'App Sandbox container'],
+        ['What it can see', 'files, processes, network', 'namespaces (the walls a container is made of), that is, containers', 'App Sandbox container'],
         ['How much it can use', 'CPU, memory, processes', 'cgroups', 'launchd limits'],
         ['Where it can connect', 'network destinations', 'firewall, network namespace', 'network entitlements'],
     ]),
@@ -45,7 +45,7 @@ blocks = [
         ['`--cap-drop ALL --cap-add NET_BIND_SERVICE`', 'one privilege instead of fourteen'],
         ['`--read-only --tmpfs /tmp`', 'the attacker cannot leave anything behind'],
         ['`--security-opt no-new-privileges`', 'programs with the setuid bit give nothing extra'],
-        ['`--memory 256m --pids-limit 100`', 'no memory bombs, no fork bombs'],
+        ['`--memory 256m --pids-limit 100`', 'no memory bombs, no fork bombs (a program that starts copies of itself until the machine stops)'],
         ['`--network none`', 'nothing in, nothing out, for jobs that only compute'],
         ['never `--privileged`, never mount `/var/run/docker.sock`', 'both hand over the host'],
     ]),
@@ -71,7 +71,7 @@ blocks = [
     systemctl daemon-reload && systemctl restart notes
     systemd-analyze security notes          # a score from 10 (open) to 0 (tight), with one line per setting
     '''),
-    P('Read the list from top to bottom as a sentence: this service has a user of its own, one folder to write to, sees no home directories and no devices, can never gain rights, speaks only network and local sockets, uses ordinary system calls, and may not eat the machine.'),
+    P('Read the list from top to bottom as a sentence: this service has a user of its own, one folder to write to, sees no home folders and no devices, can never gain rights, speaks only network and local sockets, uses ordinary system calls, and may not eat the machine. systemd can also open the listening socket itself and hand it to the service, so the service never needs the capability to bind a privileged port.'),
     H2('Privilege separation: give up your rights yourself', 'self'),
     P('The best moment to close a door is known only to the program: after it has opened its files, and before it reads the first byte from a stranger. Browsers work like this. A careful main process holds the rights. The process that decodes pictures and runs scripts, where nearly all holes are found, has almost none and must ask. Attackers then need two holes instead of one.'),
     RUN('''
@@ -125,7 +125,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-sandbox', 'Sandboxes: Make a Break-In Boring',
-                  'Take away everything a program does not need, so that taking it over is worth little.', 'sec-memory', 85,
+                  'Take away everything a program does not need, so that taking it over is worth little.', 'sec-memory', 45,
                   ['List what a program really needs', 'Drop capabilities and filter system calls', 'Harden a service with systemd or a container', 'Read the entitlements of a Mac application'],
                   blocks, [('sandbox', 'an environment in which a program can do only what was granted'),
                            ('capability (Linux)', "one of about forty separate pieces of root's power on Linux (such as changing UID), which a program can be given without all of root"),
@@ -133,4 +133,12 @@ CHAPTER = chapter('sec-sandbox', 'Sandboxes: Make a Break-In Boring',
                            ('eBPF', 'small checked programs that run inside the Linux kernel'),
                            ('entitlement', 'a permission built into the signature of an application on Apple systems'),
                            ('privilege separation', 'splitting a program so that the exposed part has few rights')],
-                  part='sec', file='42.08-sandbox.gm')
+                  part='sec', file='42.08-sandbox.gm',
+                  needs=['os-internals', 'containers', 'servers'],
+                  summary=[
+                      'A sandbox starts by listing what a program really needs, then taking everything else away.',
+                      'Linux capabilities cut root into about forty pieces. Give a server the one privilege it needs, not all of root.',
+                      'Seccomp lets a process give up system calls it will not use. eBPF puts a checked program into the kernel, the other way round.',
+                      'Containers share one kernel, so a hole in the kernel is a hole in every wall. systemd can put a service in a box without a container.',
+                      'Privilege separation gives up rights after the program has opened what it needs and before it reads a stranger’s first byte.',
+                  ])
