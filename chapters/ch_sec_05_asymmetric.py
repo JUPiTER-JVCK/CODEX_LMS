@@ -4,7 +4,7 @@ from lib import *
 # The Diffie-Hellman explanation, its lab and its code moved here from the old single crypto chapter.
 
 blocks = [
-    P('''Symmetric encryption has one big problem: both sides need the same secret key, and you cannot send it over the network you are trying to protect. **Asymmetric** (or *public-key*) cryptography solves it with key **pairs**: a **private key** you never share and a **public key** you give to everyone. What one key does, only the other can undo. This chapter builds the three
+    P('''[Symmetric Encryption](#crypto-symmetric) left both sides needing the same secret key, and you cannot send it over the network you are trying to protect. **Asymmetric** (or *public-key*) cryptography solves it with key **pairs**: a **private key** you never share and a **public key** you give to everyone. What one key does, only the other can undo. This chapter builds the three
     big constructions from first principles, with code you can run: **RSA**, **Diffie-Hellman key exchange**, and **elliptic-curve** cryptography. It then shows how they combine with symmetric encryption (**hybrid** encryption, which is what every real protocol does). The next chapter covers the other thing key pairs do, digital signatures.'''),
 
     H2('Public and private keys: two keys, one trapdoor', 'idea'),
@@ -282,7 +282,7 @@ blocks = [
     P('''Shor's algorithm on a large quantum computer would solve factoring and discrete logarithms, the two problems this chapter rests on, at any key size, and traffic recorded today could then be read. The **post-quantum** replacements rest on other problems, believed hard even for quantum computers, for example on finding points in a **lattice**, a regular grid in hundreds of dimensions: ML-KEM for agreeing on a key, which browsers already combine with X25519 in a **hybrid** key exchange, `X25519MLKEM768`, and ML-DSA for signatures. [Modern Cryptography](#crypto-modern) explains them.'''),
 
     H2('Generating and inspecting keys on your Mac', 'tools'),
-    P('''`openssl genpkey` makes keys of any type and `openssl pkey` prints them. Compare the sizes the chapter has been talking about. (The transcript uses OpenSSL 3 from Homebrew; macOS's own `openssl` is LibreSSL and has slightly different output.)'''),
+    P('''`openssl genpkey` makes keys of any type and `openssl pkey` prints them. Compare the sizes the chapter has been talking about. The transcript writes `ossl` for Homebrew's OpenSSL 3. Until [Digital Certificates and PKI](#crypto-pki) sets that alias, type `$(brew --prefix openssl@3)/bin/openssl` in its place. macOS's own `openssl` is LibreSSL and has slightly different output.'''),
     TERM('''
     $ ossl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out rsa.pem
     $ ossl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out ec.pem
@@ -500,10 +500,18 @@ terms = [
 
 CHAPTER = chapter('crypto-asymmetric', 'Asymmetric Cryptography',
                   'Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves and hybrid encryption',
-                  'crypto-symmetric', 135,
+                  'crypto-symmetric', 120,
                   ['Explain public and private keys, and the three things they are used for: encrypting, signing and agreeing on a key',
                    'Generate and use an RSA key by hand, and say why textbook RSA needs padding and why random primes matter',
                    'Run a Diffie-Hellman exchange, show how a man in the middle defeats it, and explain forward secrecy',
                    'Do scalar multiplication on an elliptic curve, and compare P-256, X25519, Ed25519 and secp256k1',
                    'Describe hybrid encryption, and say why quantum computers make replacements for RSA and elliptic curves necessary'],
-                  blocks, terms, part='sec', file='41.05-asymmetric.gm')
+                  blocks, terms, part='sec', file='41.05-asymmetric.gm',
+                  needs=['crypto-symmetric', 'crypto', 'crypto-hashing'],
+                  summary=[
+                      'A key pair has a private key you never share and a public key you give to everyone. What one key does, only the other can undo.',
+                      'RSA rests on factoring. Textbook RSA needs padding, and primes that are not random let anyone factor two keys with one GCD.',
+                      'Diffie-Hellman lets two parties agree a secret in public. A man in the middle defeats it unless the keys are authenticated. An ephemeral pair gives forward secrecy.',
+                      'Elliptic curves give the same strength with shorter keys. Hybrid encryption uses the asymmetric step only to protect a symmetric key.',
+                      'A large quantum computer would break RSA, Diffie-Hellman and elliptic curves. Modern Cryptography explains the post-quantum replacements.',
+                  ])

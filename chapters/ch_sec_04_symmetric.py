@@ -5,7 +5,7 @@ import corkami
 # The AES-GCM section (nonce-reuse demo, the `age` tip) and the encryption checkpoint (same id) moved here from the old single crypto chapter.
 
 blocks = [
-    P('''**Symmetric** encryption uses one secret key to lock and the same key to unlock. It is the workhorse of cryptography: it protects your disk, your Wi-Fi, every HTTPS download and almost every byte a VPN carries, because symmetric encryption is fast when the processor has AES instructions. AES-GCM also adds a nonce and a tag, so the ciphertext is longer than the plaintext. Its one real difficulty is getting the same key to both ends without anyone else seeing it, which is what the next chapter, on asymmetric cryptography, solves. This chapter covers the algorithms (DES to AES to ChaCha20), the difference between
+    P('''[Hash Collisions](#crypto-collisions) showed that a digest can be forged when two inputs share it. A hash does not hide the message. **Symmetric** encryption uses one secret key to lock and the same key to unlock. It is the workhorse of cryptography: it protects your disk, your Wi-Fi, every HTTPS download and almost every byte a VPN carries, because symmetric encryption is fast when the processor has AES instructions. AES-GCM also adds a nonce and a tag, so the ciphertext is longer than the plaintext. Its one real difficulty is getting the same key to both ends without anyone else seeing it, which is what the next chapter, on asymmetric cryptography, solves. This chapter covers the algorithms (DES to AES to ChaCha20), the difference between
     block and stream ciphers, how AES works inside, why the **mode of operation** matters as much as the cipher, authenticated encryption, where keys come from, and what encryption costs.'''),
 
     H2('The symmetric algorithms', 'algorithms'),
@@ -21,6 +21,7 @@ blocks = [
         ['**ChaCha20** (2008) + Poly1305', 'stream', '256 bits', 'n/a', '**the modern alternative**', 'fast in software without AES hardware; the AEAD in TLS 1.3, WireGuard and SSH'],
         ['**Ascon** (NIST SP 800-232)', 'stream-like AEAD', '128 bits', 'n/a', 'standardised in 2025', 'built for tiny sensors, tags and implants'],
     ], 'Symmetric algorithms at a glance'),
+    P('''**WEP** was the original Wi-Fi encryption; **WPA-TKIP** was the hurried replacement. Both used RC4, and both are broken. [Wi-Fi](#wifi) tells that story. The modern Wi-Fi mode is **CCMP**, which uses AES.'''),
     CALLOUT('tip', 'Rule of thumb', '''Use **AES-256-GCM** or **ChaCha20-Poly1305** through a library or protocol that handles nonces for you. AES-128-GCM is also fine (128 bits is far beyond brute force); the case for 256 is long-lived data and a margin against quantum search. Everything else in the table is of historical interest, or something you must disable.'''),
 
     H2('Block ciphers and stream ciphers', 'block-stream'),
@@ -69,7 +70,7 @@ blocks = [
 
     H2('AES, round by round', 'aes-inside'),
     P('''AES (Rijndael, chosen by NIST in 2001 from a public competition and published as FIPS 197) is a **substitution-permutation network**, not a Feistel one. It treats the 16-byte block as a 4×4 grid of bytes, the **state**, and runs it through 10 rounds for a 128-bit key (12 for 192 bits, 14 for 256). Each round has four steps,
-    and the first two of them are Shannon's two ideas from [the classical-ciphers chapter](#crypto-classical), built into the structure:'''),
+    and the first two of them are Shannon's two ideas from [the classical-ciphers chapter](#crypto-classical), built into the structure. **GF(2⁸)** is a way to add and multiply bytes so that the result is again a byte:'''),
     ASCII('''
       ⟪w:state: 16 bytes in a 4×4 grid⟫
             │
@@ -160,7 +161,8 @@ blocks = [
         ['**CCM**', 'CTR plus CBC-MAC', 'a unique nonce', 'no', '**yes** (AEAD)', 'Wi-Fi (WPA2 CCMP), Bluetooth LE, IoT'],
         ['**XTS**', 'a tweakable mode where the block position is the tweak', 'the sector number', 'no', 'no (length-preserving)', 'disk encryption: FileVault, BitLocker, LUKS'],
     ]),
-    P('''The difference between the modes is easiest to see as a question: *if one block changes, what else changes?* Try each mode, then switch to the decrypt side and damage a ciphertext block.'''),
+    P('''**CBC-MAC** is a MAC built from CBC: encrypt the blocks in a chain and keep the last ciphertext block as the tag. **CMAC** (AES-CMAC) is the modern form of that idea, with a fix so the last block may be short. CCM, and later Wi-Fi, Bluetooth and LoRaWAN, use one of the two.'''),
+    P('''The difference between the modes is easiest to see as a question: *if one block changes, what else changes?* The first lab lets you try each mode, then switch to the decrypt side and damage a ciphertext block.'''),
     WIDGET('modeviz'),
     P('''The two chaining modes as data-flow pictures. In CBC each block depends on the one before it; in CTR the blocks are independent and the cipher only makes a keystream:'''),
     ASCII('''
@@ -184,9 +186,9 @@ blocks = [
            │                     │                     │
       P1 ─(⊕)──▶ C1         P2 ─(⊕)──▶ C2         P3 ─(⊕)──▶ C3
     '''),
-    P('''ECB is worth seeing once. Identical blocks of plaintext produce identical blocks of ciphertext, so the *structure* of the data survives: encrypt a picture and its outline is still plainly visible. The lab below encrypts a small picture with real AES in your browser, three ways. Look at ECB, then at CBC and CTR:'''),
+    P('''ECB is worth seeing once. Identical blocks of plaintext produce identical blocks of ciphertext, so the *structure* of the data survives: encrypt a picture and its outline is still plainly visible. The second lab encrypts a small picture with real AES in your browser, three ways. Look at ECB, then at CBC and CTR:'''),
     WIDGET('ecblab'),
-    P('''The same thing in numbers. This runs real AES through the browser's Web Crypto API (which has no ECB, so each 16-byte block is encrypted separately with a zero IV, which is exactly ECB). The first three blocks of the message are identical:'''),
+    P('''The third lab shows the same thing in numbers. This runs real AES through the browser's Web Crypto API (which has no ECB, so each 16-byte block is encrypted separately with a zero IV, which is exactly ECB). The first three blocks of the message are identical:'''),
     JSRUN('''
     const hex = (u8) => [...u8].map((b) => b.toString(16).padStart(2, '0')).join('');
     const raw = new Uint8Array(16).map((_, i) => i * 17);                 // a demo key. Never do this for real.
@@ -251,7 +253,7 @@ blocks = [
       console.log('tampered: ', e.name);
     }
     ''', browser=True),
-    P('''Why "never reuse a nonce"? GCM encrypts by XORing the message with a keystream that depends only on the key and the nonce.
+    P('''Why "never reuse a nonce"? [Classical Ciphers](#crypto-classical) already showed the two-time pad: reuse a keystream and XOR cancels the key. GCM encrypts by XORing the message with a keystream that depends only on the key and the nonce.
     Encrypt two messages with the same pair and the keystream cancels out: XORing the two ciphertexts gives the XOR of the two
     plaintexts, and if the attacker knows or guesses one message, they read the other. Reuse also lets them forge tags. Watch it happen:'''),
     JSRUN('''
@@ -334,7 +336,7 @@ blocks = [
     s2c = hkdf(b"shared secret", b"", b"server to client", 32)[1]
     print("one secret, two different keys:", c2s != s2c)
     '''),
-    P('''Use one key for one purpose. Reusing the same key for encryption and for a MAC, for two directions, or for two different systems opens attacks that no single use would. And encrypt with a **key hierarchy**: a master or "key-encryption" key (kept in hardware or a KMS) wraps many "data" keys, so you can rotate or revoke by re-wrapping a small key and not by re-encrypting terabytes. This is
+    P('''Use one key for one purpose. Reusing the same key for encryption and for a MAC, for two directions, or for two different systems opens attacks that no single use would. And encrypt with a **key hierarchy**: a master or "key-encryption" key (kept in an **HSM**, a hardware security module, or a **KMS**, a cloud key management service) wraps many "data" keys, so you can rotate or revoke by re-wrapping a small key and not by re-encrypting terabytes. This is
     **envelope encryption**, and every cloud storage service works this way.'''),
     ASCII('''
       ⟪y:master key (KEK)⟫  in an HSM, a cloud KMS or the Secure Enclave: it only wraps and unwraps
@@ -506,7 +508,7 @@ terms = [
     ('S-box', 'a substitution table that gives a cipher its non-linearity; in AES, SubBytes applies one to every byte'),
     ('mode of operation', 'how a block cipher is applied to many blocks: ECB, CBC, CTR, GCM, XTS and others'),
     ('ECB', 'electronic codebook: each block encrypted independently; equal blocks give equal ciphertext. Never use it'),
-    ('IV', 'initialization vector: a random or unpredictable starting value for CBC and similar modes'),
+    ('IV', 'initialisation vector: a random or unpredictable starting value for CBC and similar modes'),
     ('padding oracle', 'an attack that decrypts CBC data by observing whether padding was valid'),
     ('AEAD', 'authenticated encryption with associated data, such as AES-GCM: encrypts and detects tampering'),
     ('nonce', 'a number used once; must never repeat with the same key in AES-GCM'),
@@ -518,10 +520,18 @@ terms = [
 
 CHAPTER = chapter('crypto-symmetric', 'Symmetric Encryption',
                   'DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs',
-                  'crypto-hashing', 150,
+                  'crypto-collisions', 115,
                   ['Compare DES, 3DES, AES and ChaCha20 by key size, block size and status, and say which to use',
                    'Describe an AES round (SubBytes, ShiftRows, MixColumns, AddRoundKey) and run a verified AES-128 in Python',
                    'Choose a mode of operation, recognise ECB and a padding oracle, and say why an AEAD is the default',
                    'Derive keys with HKDF, explain envelope encryption, and weigh the per-message overhead of each mode',
                    'Encrypt data on a Mac at the right level (disk, volume, file) with a tool that gets the details right'],
-                  blocks, terms, part='sec', file='41.04-symmetric.gm')
+                  blocks, terms, part='sec', file='41.04-symmetric.gm',
+                  needs=['crypto', 'crypto-classical', 'crypto-hashing'],
+                  summary=[
+                      'AES is the standard block cipher; ChaCha20 is the modern stream cipher when AES hardware is missing. DES, 3DES and RC4 are retired.',
+                      'An AES round substitutes, shifts, mixes and adds a round key. GF(2⁸) is the byte arithmetic those steps use.',
+                      'The mode matters as much as the cipher. ECB leaks structure, CBC needs a MAC, and an AEAD such as AES-GCM is the default because it encrypts and detects tampering.',
+                      'Never reuse a nonce with the same key. Reuse cancels the keystream, the same two-time pad as in classical ciphers, and lets an attacker forge tags.',
+                      'Make keys with a CSPRNG or a KDF, wrap data keys with a master key, and encrypt files with a tool whose defaults already authenticate.',
+                  ])

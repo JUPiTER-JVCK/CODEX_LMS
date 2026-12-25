@@ -6,7 +6,7 @@ from lib import *
 TEXT = '''The security of a cipher must not depend on keeping the method secret. It must depend only on the key, and the key must be long and random enough that an enemy cannot guess it. Frequency analysis broke every simple substitution cipher centuries ago, because a letter that is common in the language stays common after it is replaced by another letter. The Vigenere cipher tried to hide those counts by using several shifts in turn, but a patient analyst finds the length of the key and then solves each column on its own.'''
 
 blocks = [
-    P('''Nobody protects anything real with the ciphers in this chapter, and that is exactly why they are worth an afternoon. Every idea that matters in modern cryptography shows up here in a form you can break
+    P('''[Cryptography Foundations](#crypto) named the goals, the key space and the cost of a reused nonce. Nobody protects anything real with the ciphers in this chapter, and that is exactly why they are worth an afternoon. Every idea that matters in modern cryptography shows up here in a form you can break
     with a pencil or a ten-line program: the **key space** and why a big one is not enough, how **patterns in the plaintext leak into the ciphertext**, what **known plaintext** does to a cipher, why **reusing a key** is
     fatal, and what the **XOR** operation that sits inside nearly every modern cipher really does. You will meet substitution and transposition, the two moves all ciphers are built from, break a Caesar cipher, a general substitution cipher and a
     Vigenère cipher, and then spend the second half on XOR: the XOR cipher, the one-time pad that is provably unbreakable, and the key-reuse mistake that has broken real systems.'''),
@@ -14,7 +14,7 @@ blocks = [
     H2('Two moves: substitute and rearrange', 'moves'),
     P('''Every cipher, ancient or modern, is some combination of two operations. **Substitution** replaces symbols with other symbols. **Transposition** keeps the symbols and changes their order. Claude Shannon named what each one contributes in 1949:
     **confusion** makes the relationship between the key and the ciphertext complicated (substitution), and **diffusion** spreads the influence of each plaintext symbol over many ciphertext symbols (transposition and mixing). A good modern cipher such as AES applies
-    both, many times over: its S-box is a substitution, and its row shifts and column mixing are a diffusion.'''),
+    both, many times over: its **S-box** (substitution box) is a fixed table that replaces each byte with another, and its row shifts and column mixing are a diffusion.'''),
     TABLE(['Move', 'What changes', 'What stays', 'Examples in this chapter', 'Weakness'], [
         ['**Substitution**', 'which symbol stands for which', 'the order of symbols', 'Caesar, affine, general substitution, Vigenère, XOR', 'letter and byte *frequencies* (and patterns) show through'],
         ['**Transposition**', 'the order of symbols', 'the symbols themselves', 'rail fence, columnar', 'the symbol counts are untouched, so the text still "looks like" its language'],
@@ -69,7 +69,7 @@ blocks = [
     print(f"letters already right: {right} of {len(plain)} ({right / len(plain):.0%}), key space was 26! = 4.0e26")
     '''.replace('@TEXT@', TEXT)),
     P('''Frequency rank alone gets about a third of the letters right on a 420-letter message, and the first words (`THE…`) are already readable. From there a human fixes the rest in minutes, and a program that scores candidate keys by how English-like the result looks (letter-pair frequencies, then climbing from key to key)
-    solves a long substitution cipher in a fraction of a second. The lesson is the first rule of this part: **a huge key space is necessary, not sufficient.** What matters is whether the *structure* of the plaintext still shows in the ciphertext.'''),
+    solves a long substitution cipher in a fraction of a second. The lesson is: **a huge key space is necessary, not sufficient.** What matters is whether the *structure* of the plaintext still shows in the ciphertext.'''),
     CALLOUT('deep', 'A famous failure', '''Mary, Queen of Scots, plotted from prison in 1586 using a substitution cipher with extra symbols for common words, and her messages were read by Elizabeth I's codebreaker, Thomas Phelippes, with frequency analysis.
     The evidence he deciphered cost her her life. Four centuries later the same attack still opens a puzzle in the newspaper: every cryptogram you have solved is a monoalphabetic substitution.'''),
 
@@ -163,7 +163,7 @@ blocks = [
     P('''**XOR** (exclusive or, written `^` in Python and JavaScript and ⊕ in textbooks) compares two bits and answers 1 when they *differ*. It is the one operation that you will find inside AES-GCM, ChaCha20, IPsec's ESP, TLS, hash functions and a good share of malware. Four properties explain why:'''),
     TABLE(['A', 'B', 'A ⊕ B'], [['0', '0', '0'], ['0', '1', '1'], ['1', '0', '1'], ['1', '1', '0']], 'XOR truth table'),
     UL('**It undoes itself:** `(A ⊕ K) ⊕ K = A`. The same operation encrypts and decrypts.',
-       '**Zero does nothing and a bit of 1 flips:** `A ⊕ 0 = A` and `A ⊕ 1 = ¬A`. XOR with a mask flips exactly the bits where the mask has a 1 (the Bit mask lab in *Python Basics* shows this on a byte).',
+       '**Zero does nothing and a bit of 1 flips:** `A ⊕ 0 = A` and `A ⊕ 1 = ¬A`. XOR with a mask flips exactly the bits where the mask has a 1 (the Bit mask lab in [Python Basics](#py-basics/bitwise-operators-and-network-masks) shows this on a byte).',
        '**It is its own difference:** `A ⊕ A = 0`. XOR two copies of the same key and it cancels, which is both the strength of the one-time pad and the root of the key-reuse attacks below.',
        '**A uniformly random bit XOR anything is uniformly random.** If the key bits are random, the ciphertext bits are random whatever the plaintext is. This is *perfect secrecy*, and it is only true if the key really is random, used once, and as long as the message.'),
     WIDGET('xorlab', tab='bits'),
@@ -274,11 +274,11 @@ blocks = [
     print("c1 XOR c2 equals p1 XOR p2:", both == xor(p1, p2))
     print("a guess for p1 gives away p2:", xor(both, b"pay alice 100 dollars"))
     '''),
-    P('''No key was needed. The attacker only XORed two intercepted ciphertexts and then used the structure of the language (or a guessed phrase, called a **crib**) to peel the two messages apart. The same mistake appears in disguise wherever a stream cipher or counter mode reuses a nonce:
+    P('''No key was needed. The attacker only XORed two intercepted ciphertexts and then used the structure of the language (or a guessed phrase, called a **crib**) to peel the two messages apart. The same mistake appears in disguise wherever a stream cipher or counter mode reuses a **nonce**, a number used once that must never repeat with the same key:
     Wi-Fi's original **WEP** reused its 24-bit IV so often that a busy network repeated one within minutes, and AES-GCM with a repeated nonce, which you will break in [the symmetric-encryption chapter](#crypto-symmetric), is the same attack.'''),
     H3('From the pad to the stream cipher', 'stream'),
     P('''A one-time pad is impractical because the key is as long as the message. A **stream cipher** keeps the XOR and replaces the pad with a **keystream**: a long pseudo-random sequence produced from a short key (and a nonce) by an algorithm. If the keystream is indistinguishable from random to anyone without the key, you get almost the same
-    secrecy with a 32-byte key. ChaCha20 is built this way, and AES in counter mode (CTR, and the encryption half of GCM) turns a block cipher into a stream cipher by encrypting 1, 2, 3, … and XORing the output with the message. The toy below makes a keystream by hashing `key ‖ counter`, which is the same shape as CTR mode:'''),
+    secrecy with a 32-byte key. ChaCha20 is built this way, and AES in counter mode (CTR, and the encryption half of GCM) turns a **block cipher**, a cipher that encrypts one fixed-size block at a time, into a stream cipher by encrypting 1, 2, 3, … and XORing the output with the message. The toy below makes a keystream by hashing `key ‖ counter`, which is the same shape as CTR mode:'''),
     RUN('''
     import hashlib
 
@@ -441,7 +441,7 @@ blocks += [
        print(forge(CT, 11, "1", "9").hex())
        ''',
        hints=['A stream cipher computes `ct = pt XOR keystream`. If you XOR `ord(old) ^ ord(new)` into the ciphertext byte, the plaintext byte changes by exactly that.'],
-       why='''You never touched the key or the keystream. XOR is linear: changing a ciphertext bit changes the matching plaintext bit and nothing else. That is why encryption without authentication is dangerous, and why GCM, Poly1305 and every other AEAD attach a tag over the whole ciphertext.''',
+       why='''You never touched the key or the keystream. XOR is linear: changing a ciphertext bit changes the matching plaintext bit and nothing else. That is why encryption without authentication is dangerous, and why GCM, Poly1305 and every other **AEAD** (authenticated encryption with associated data) attach a tag over the whole ciphertext.''',
        starter='''
        CT = bytes.fromhex("b6d5b2b25903f95e845842328be9")
 
@@ -488,7 +488,7 @@ blocks += [
             H3('3. Report'),
             P('''Print the best three candidates with their scores and the method that produced them, and exit non-zero if nothing scores above a threshold you choose and can defend.'''),
             H3('4. Test it'),
-            P('''Write a test file that builds ciphertexts with a Caesar shift, a Vigenère key, a one-byte XOR and a three-byte XOR, and checks that `breaker.py` recovers each. Then feed it a file encrypted with `age` or `openssl enc` and confirm it reports "looks random" instead of inventing an answer. That last check is the point: a modern cipher gives an attacker no statistical foothold.''')),
+            P('''Write a test file that builds ciphertexts with a Caesar shift, a Vigenère key, a one-byte XOR and a three-byte XOR, and checks that `breaker.py` recovers each. Then feed it a file encrypted with `age` (`brew install age`, then `age -p -o FILE.age FILE`) or `openssl enc` and confirm it reports "looks random" instead of inventing an answer. [Symmetric Encryption](#crypto-symmetric) explains `age`. That last check is the point: a modern cipher gives an attacker no statistical foothold.''')),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain substitution and transposition, confusion and diffusion; break Caesar, general substitution and Vigenère ciphers with frequency analysis and the index of coincidence; use XOR correctly and break single-byte and repeating-key XOR; explain why reusing a one-time pad is fatal; and say why encryption without authentication can be tampered with."),
     P("Next: [Hashing and MACs](#crypto-hashing) answers a different question: not how to hide a message but how to prove it has not changed. It covers what a hash promises and how it fails, why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder. The malleability you saw here is the reason authenticated encryption exists, and it returns in [Symmetric Encryption](#crypto-symmetric)."),
@@ -514,10 +514,18 @@ terms = [
 
 CHAPTER = chapter('crypto-classical', 'Classical Ciphers',
                   'Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication',
-                  'crypto', 90,
+                  'crypto', 110,
                   ['Explain substitution and transposition, and say what confusion and diffusion mean',
                    'Break a Caesar, a general substitution and a Vigenère cipher with frequency analysis and the index of coincidence',
                    'Use XOR correctly: its properties, the XOR cipher, and how to break a single-byte or repeating-key XOR',
                    'Explain the one-time pad, why reusing it (the two-time pad) is fatal, and where the same bug appears in modern ciphers',
                    'Recognise why encryption without authentication is malleable, and what that means for tampering'],
-                  blocks, terms, part='sec', file='41.02-classical.gm')
+                  blocks, terms, part='sec', file='41.02-classical.gm',
+                  needs=['crypto', 'computers', 'py-data'],
+                  summary=[
+                      'Every cipher substitutes symbols, rearranges them, or both. Confusion hides the key; diffusion spreads each plaintext symbol across the ciphertext.',
+                      'A huge key space is necessary and not sufficient. Frequency analysis still opens a general substitution cipher, because the letter counts survive.',
+                      'XOR undoes itself. A one-time pad is perfectly secret only when the key is random, as long as the message, used once and kept secret.',
+                      'Reuse a pad or a keystream and XOR of the two ciphertexts cancels the key. That two-time pad is the same bug as a reused nonce.',
+                      'A stream cipher without a tag is malleable: flip a ciphertext bit and the same plaintext bit flips, with no error.',
+                  ])

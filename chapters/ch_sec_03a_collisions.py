@@ -137,10 +137,10 @@ blocks += [
     H2('Where collisions have been used', 'history'),
     TABLE(['Year', 'What happened', 'Collision'], [
         ['2004', 'Wang, Feng, Lai and Yu publish the first MD5 collision', 'identical prefix'],
-        ['2008', 'A rogue certificate authority: researchers (Stevens, Sotirov, Appelbaum, Lenstra and others) used 200 PlayStation 3s to forge an intermediate CA certificate that a real CA had, in effect, signed with MD5', 'chosen prefix (MD5)'],
+        ['2008', 'A rogue certificate authority: researchers (Stevens, Sotirov, Appelbaum, Lenstra and others) used 200 PlayStation 3s to forge an intermediate CA certificate (a certificate that a root authority has authorised to issue further certificates) that a real CA had, in effect, signed with MD5', 'chosen prefix (MD5)'],
         ['2012', '**Flame**, state-sponsored malware, spread by posing as Windows Update, signed with a code-signing certificate forged from a Microsoft licensing certificate that still used MD5, by a previously unknown chosen-prefix variant', 'chosen prefix (MD5)'],
         ['2017', '**SHAttered**: two PDFs with one SHA-1; the WebKit project\'s Subversion repository broke when someone committed them as a test', 'identical prefix (SHA-1)'],
-        ['2020', '**SHA-1 is a Shambles**: two PGP keys with different user IDs whose certifications share a SHA-1, enough to impersonate someone in the web of trust; GnuPG then stopped trusting SHA-1 identity signatures made after early 2019', 'chosen prefix (SHA-1)'],
+        ['2020', '**SHA-1 is a Shambles**: two PGP keys with different user IDs whose certifications share a SHA-1, enough to impersonate someone in the web of trust (GnuPG\'s model, in which users sign each other\'s keys instead of relying on a certificate authority); GnuPG then stopped trusting SHA-1 identity signatures made after early 2019', 'chosen prefix (SHA-1)'],
     ], 'Collisions in the real world'),
     P('''Several of these collisions were turned into forged **signatures**; Wang’s first collision and the SHAttered PDFs were demonstrations, and the repository case was a hash clash in version control. A signature signs a hash ([Digital Signatures](#crypto-signatures)), so if two documents share a hash, a signature on one is a valid signature on the other. The innocent document is shown to the signer; the malicious one is used afterwards. That is why collision resistance matters for certificates ([Digital Certificates and PKI](#crypto-pki)), code signing and version control, and much less for, say, a checksum on a download page whose *publisher* you trust.'''),
     TABLE(['Use of the hash', 'Does an MD5 or SHA-1 collision hurt?', 'Why'], [
@@ -263,7 +263,8 @@ blocks += [
             'Counter-cryptanalysis spots the near-collision blocks the attacks need, so a forged object is rejected without needing its twin.')),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('''You can now verify a collision, explain why a collision survives any common suffix, tell identical-prefix from chosen-prefix attacks and their costs, explain how one differing byte makes two files show different content, build colliding PNGs from a reusable prefix, and say where collisions are dangerous and how to detect them.'''),
-    P('''Next: [Symmetric Encryption](#crypto-symmetric), which ends with a cousin of this chapter: an AES-GCM ciphertext that decrypts, and authenticates, under two different keys. For far more on collisions, read [corkami/collisions](https://github.com/corkami/collisions) and its workshop, and Marc Stevens' [HashClash](https://github.com/cr-marcstevens/hashclash) to compute your own.'''),
+    P('''For far more on collisions, read [corkami/collisions](https://github.com/corkami/collisions) and its workshop, and Marc Stevens' [HashClash](https://github.com/cr-marcstevens/hashclash) to compute your own.'''),
+    P('''Next: [Symmetric Encryption](#crypto-symmetric), which ends with a cousin of this chapter: an AES-GCM ciphertext that decrypts, and authenticates, under two different keys.'''),
 ]
 
 terms = [
@@ -284,9 +285,16 @@ terms = [
 
 CHAPTER = chapter('crypto-collisions', 'Hash Collisions',
                   'What "MD5 and SHA-1 are broken" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5',
-                  'crypto-hashing', 75,
+                  'crypto-hashing', 50,
                   ['Verify an MD5 collision and explain, with the chaining value, why it survives any common suffix',
                    'Tell identical-prefix from chosen-prefix collisions, and know what each attack costs and lets you control',
                    'Explain how a one-byte difference in a length field makes two files show different content, and build such a pair from a reusable prefix',
                    'Say where collisions are dangerous (signatures, certificates, version control) and how they are detected and avoided'],
-                  blocks, terms, level='advanced', part='sec', file='41.03a-collisions.gm')
+                  blocks, terms, level='advanced', part='sec', file='41.03a-collisions.gm',
+                  needs=['crypto-hashing', 'formats', 'py-files'],
+                  summary=[
+                      'An MD5 collision is two different inputs with one digest. Once the internal states meet, any common suffix keeps the collision.',
+                      'Identical-prefix attacks need matching starts. Chosen-prefix attacks start from different content and pull the states back together, at a higher cost.',
+                      'A one-byte change in a length field can make two files show different pictures or pages with the same MD5. The colliding blocks can be reused.',
+                      'Collisions hurt signatures, certificates and version control. Detect the attack footprint, and use SHA-256 or SHA-3 where an attacker can choose the input.',
+                  ])

@@ -6,7 +6,7 @@ from lib import *
 # and the id of every exercise and checkpoint that existed are unchanged, so saved progress and links keep working.
 
 blocks = [
-    P('''Cryptography is what lets you type a password on café Wi-Fi, download software you can trust, push code with a key instead of a
+    P('''[Attacking and Defending AI Systems](#ai-security) left you deciding what an assistant may do. Limits and permissions still do not tell you whether a message was changed on the way, or who really sent it. You have already used the tools that can, without this vocabulary: TLS in [HTTP and TLS](#http), keys in [Remote Access with SSH](#ssh), signed webhooks in [Web APIs](#apis). Cryptography is what lets you type a password on café Wi-Fi, download software you can trust, push code with a key instead of a
     password, and call an API that nobody can tamper with in transit. This part of the book builds it up from the vocabulary to the working
     protocols. This first chapter is the foundation under all of it: what the words *plaintext*, *ciphertext* and *clear text* really mean, what
     an attacker is trying to do, what a **key length** buys you and why it is not the whole story, where **entropy** comes from and what
@@ -16,6 +16,7 @@ blocks = [
     password stored with a fast hash, a key made from the clock. Use high-level, maintained tools and libraries (TLS, SSH, age, libsodium, your platform's
     crypto API) and treat home-made schemes as a learning exercise only, never as protection for anything real. Several chapters here have you
     build a weak cipher on purpose. That is so you can see how it breaks, not so you can use it.'''),
+    P('''A **nonce** is a number used once: a value that must never repeat with the same key. [Symmetric Encryption](#crypto-symmetric) shows what a repeated nonce does to AES-GCM.'''),
 
     H2('What cryptography is for', 'goals'),
     P('''Encryption gets all the attention, but it is one tool serving one of several goals. Name the goal first and the tool follows:'''),
@@ -26,6 +27,7 @@ blocks = [
         ['**Non-repudiation**', 'Can the sender later deny having made it?', 'digital signature (with a trusted clock and a protected key)', 'a signed contract; a signed Git commit'],
         ['**Availability**', 'Will the service still answer?', 'not cryptography: capacity, redundancy', 'but lost keys, expired certificates and expensive handshakes all reduce it'],
     ], 'Security goals and the tools that serve them'),
+    P('''An **AEAD tag** is the authentication tag of authenticated encryption with associated data: a check value that detects a changed ciphertext. AES-GCM is the usual example, and [Symmetric Encryption](#crypto-symmetric) builds it.'''),
     P('''Confidentiality, integrity and availability together are the **CIA triad**. Authentication and non-repudiation are what turn "this data is intact"
     into "and it came from them". Most real incidents are not a broken cipher but a goal that nobody protected: encrypted data with no integrity check, or
     a perfectly good certificate on a server that holds a stolen key.'''),
@@ -133,7 +135,7 @@ blocks = [
         print(f"{name:19} {block_bits:3}-bit block: repeats expected after 2^{block_bits // 2} blocks = {blocks * block_bits // 8 / 1e9:,.3g} GB")
     '''),
     P('''**Security strength** is the honest version of key length: the number of bits of work the *best known attack* needs. For a symmetric cipher with no shortcut, strength equals key length. For
-    everything else it is lower. A 2048-bit RSA key has about 112 bits of strength, because an attacker factors the modulus with a sub-exponential algorithm instead of guessing keys.
+    everything else it is lower. A 2048-bit RSA key has about 112 bits of strength, because an attacker factors the **modulus**, the public number n = p·q of an RSA key, with a sub-exponential algorithm instead of guessing keys.
     That is why public-key keys look so long next to symmetric ones. NIST's equivalences (SP 800-57):'''),
     TABLE(['Strength', 'Symmetric', 'RSA / Diffie-Hellman modulus', 'Elliptic curve', 'Hash (collisions)', 'Status'], [
         ['112 bits', '3-key 3DES (retired since 2024)', 'RSA-2048', 'about 224 bits', 'SHA-224', 'acceptable today; being phased out by about 2030'],
@@ -141,7 +143,7 @@ blocks = [
         ['192 bits', 'AES-192', 'RSA-7680', 'P-384', 'SHA-384', 'high-assurance and government use'],
         ['256 bits', 'AES-256', 'RSA-15360', 'P-521', 'SHA-512', 'long-lived secrets; margin against quantum search'],
     ], 'Key sizes that give the same strength'),
-    P('''The same table as a picture. Elliptic-curve keys grow slowly as the strength rises; RSA keys grow so fast that the 256-bit row would need a 15,360-bit modulus.'''),
+    P('''The same table as a picture. An **elliptic curve** here is a curve whose points can be added; a key is a point on that curve, not a modulus. Elliptic-curve keys grow slowly as the strength rises; RSA keys grow so fast that the 256-bit row would need a 15,360-bit modulus.'''),
     ASCII('''
       112-bit strength   ECC-224   ▉ 224 bits
                          RSA-2048  ████████ 2048 bits
@@ -179,6 +181,7 @@ blocks = [
 
     H2('Entropy: where unpredictability comes from', 'entropy'),
     P('''Every key, nonce, salt and session token is only as good as the unpredictability of the process that made it. That unpredictability is **entropy**, and the word has two meanings that are worth keeping apart:'''),
+    P('''[Codes: Shorter, Safer, Repairable](#codes/entropy) already measured Shannon entropy of a source. What is new here is the entropy of a secret: a property of *how the secret was generated*, not of how the string looks.'''),
     UL('**Shannon entropy** measures a *distribution*: the average information, in bits per symbol, of a source, H = −Σ p·log₂ p. A coin that always lands heads has 0 bits; a fair coin has 1 bit; a fair byte has 8. You can *measure* it from a sample.',
        '**Security entropy** (for passwords and keys) is **log₂ of the number of equally likely possibilities, from the attacker\'s point of view**. A key chosen uniformly from 2¹²⁸ values has 128 bits. Crucially it is a property of *how the secret was generated*, not of how the string looks, and you cannot measure it by looking at one value.'),
     RUN('''
@@ -396,7 +399,7 @@ blocks += [
        '''),
     EX('crypto-ex-predict-the-lcg', 'Predict the next "random" number', 'py',
        '''A server makes tokens with a linear congruential generator, `x = (a * x + c) % m`, and you know `m = 2**31` but not `a` or `c`. You have seen three consecutive tokens. Write `crack_lcg(x0, x1, x2, m)` that returns `(a, c)`, then use them to predict
-       the next token and print it. (Hint: subtract the equations to eliminate `c`, then use `pow(d, -1, m)` for the modular inverse.)''',
+       the next token and print it. A **modular inverse** of `d` modulo `m` is a number `x` such that `d * x` leaves remainder 1 when divided by `m`. (Hint: subtract the equations to eliminate `c`, then use `pow(d, -1, m)` for the modular inverse.)''',
        '''
        m = 2 ** 31
        TOKENS = [1744812643, 2118039136, 1250236185]
@@ -437,7 +440,7 @@ blocks += [
        a thousand times a day; (c) an archive of medical records must stay confidential for 30 years.''',
        '''(a) a pre-shared key per device and an AEAD built for small devices: ChaCha20-Poly1305 or Ascon-AEAD128, with a counter as the nonce (not 12 random bytes) so it adds only a few bytes. 20 bytes + a 16-byte tag still fits in 51. No public-key operation per message
 (b) TLS 1.3 with ECDHE (X25519): one round trip, forward secrecy, and session resumption so most requests skip the full handshake; keep connections open (HTTP/2 or HTTP/3)
-(c) AES-256, so Grover's algorithm still leaves a wide margin; keys in an HSM or cloud KMS with envelope encryption, plans to rotate and re-encrypt, and any public-key wrapping done with a post-quantum hybrid, because the data can be harvested now and decrypted later''',
+(c) AES-256, so Grover's algorithm still leaves a wide margin; keys in an HSM (hardware security module) or cloud KMS (key management service) with envelope encryption (a master key wraps the data keys), plans to rotate and re-encrypt, and any public-key wrapping done with a post-quantum hybrid, because the data can be harvested now and decrypted later. [Symmetric Encryption](#crypto-symmetric/keys) builds the wrapping; [Digital Certificates and PKI](#crypto-pki) stores the master key.''',
        hints=['Ask what is scarce (bytes, battery, time) and what must last (the secret, the key). Then pick the *cheapest* primitive that meets the goal.'],
        why='''Cryptography choices are engineering trade-offs: a 28-byte AES-GCM overhead is nothing on a laptop and everything on a 51-byte radio frame; a 2 ms handshake is nothing once per session and everything once per request. Start from the constraint, not the algorithm.'''),
     CHECK('crypto-ch-foundations-checkpoint', 'Foundations checkpoint',
@@ -455,7 +458,7 @@ blocks += [
             'AES-128 is secure today. Grover would reduce it to about 64 bits against a large quantum computer; AES-256 keeps about 128. Shor\'s algorithm, by contrast, breaks RSA and elliptic curves entirely.')),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say which security goal a tool serves and tell encoding, hashing, MACs, encryption, signatures and key derivation apart; use plaintext, ciphertext and clear text precisely; compare key length, key space and security strength across symmetric, RSA and elliptic-curve keys; measure entropy and tell a TRNG, a PRNG and a CSPRNG apart; and weigh the overhead of cryptography and the level (disk, file, field, transit) at which to apply it."),
-    P("Next: [Classical Ciphers](#crypto-classical) puts these ideas to work on the oldest ciphers: you break Caesar, substitution and Vigenère ciphers by counting letters, then meet XOR, the operation under every modern cipher. The tools that follow are [Hashing and MACs](#crypto-hashing), then modern [Symmetric Encryption](#crypto-symmetric)."),
+    P("Next: [Classical Ciphers](#crypto-classical) puts these ideas to work on the oldest ciphers: you break Caesar, substitution and Vigenère ciphers by counting letters, then meet XOR, the operation under every modern cipher."),
 ]
 
 terms = [
@@ -478,10 +481,18 @@ terms = [
 
 CHAPTER = chapter('crypto', 'Cryptography Foundations',
                   'What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable "random" numbers break everything, and what cryptography costs',
-                  'cloud', 110,
+                  'ai-security', 100,
                   ['Say which security goal a tool serves, and tell encoding, hashing, MACs, encryption, signatures and key derivation apart',
                    'Use plaintext, ciphertext and clear text correctly, and classify what you see in a capture or a log',
                    'Explain key length, key space, block size, digest size and security strength, and compare symmetric, RSA and elliptic-curve keys',
                    'Measure entropy, tell a TRNG from a PRNG and a CSPRNG, and show how a predictable generator is broken',
                    'Weigh the computational overhead, size and latency of cryptography, and choose the level (disk, file, field, transit) at which to apply it'],
-                  blocks, terms, part='sec', file='41.01-foundations.gm')
+                  blocks, terms, level='core', part='sec', file='41.01-foundations.gm',
+                  needs=['codes', 'computers', 'py-modules'],
+                  summary=[
+                      'Name the security goal first. Confidentiality, integrity, authentication, non-repudiation and availability each need a different tool, and encoding is not one of them.',
+                      'Plaintext is the readable input to a cipher, ciphertext is the unreadable output, and clear text is data with no protection at all.',
+                      'Key length is an upper bound. Security strength is the work of the best known attack, so a 2048-bit RSA modulus is about as strong as a 112-bit symmetric key.',
+                      'Entropy is a property of how a secret was generated. A CSPRNG seeded from real entropy is the only generator fit for keys, nonces and tokens.',
+                      'Cryptography costs time, bytes and battery. Apply it at the level that matches the attacker: disk, file, field or transit.',
+                  ])
