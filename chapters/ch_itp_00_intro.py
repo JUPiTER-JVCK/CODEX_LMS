@@ -1,7 +1,7 @@
 from lib import *
 from itp import *
 
-# Projects part, section "Field Projects (iTERMiNAL)": the introduction. Chapter file 43p-4-itp-00-intro.gm, after "Defending Your Mac and Servers".
+# Field Projects (iTERMiNAL) part: the introduction. Chapter file 43p-4-itp-00-intro.gm, after "Defence and Reporting".
 # Facts about iTERMiNAL are checked against its source (docs/itp-facts.md). Lab: itpmap (src/ws-9-itp-a.js).
 
 REPORT = '''# <Project>: <the question, in one line>

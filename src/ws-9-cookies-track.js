@@ -1,4 +1,4 @@
-/* Web part, "Cookies, Tracking and Privacy" chapter, second group: who uses cookies, and what tracking can and cannot see.
+/* Web Development part, Cookies, Tracking and Privacy, second group: who uses cookies, and what tracking can and cannot see.
    cktrack    one tracker embedded in three sites: what it sees under each browser policy
    ckprofile  browse a made-up web, watch an anonymous ID turn into interests, then into a named profile
    ckpersist  which tracking methods survive which things you can do

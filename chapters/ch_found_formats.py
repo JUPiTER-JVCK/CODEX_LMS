@@ -2,7 +2,7 @@ from lib import *
 import corkami
 import samples
 
-# Foundations, after How Computers Work. What is inside a file: numbers, character sets, signatures, chunks, and why one file
+# Data Representation and Algorithms, after Algorithms. What is inside a file: numbers, character sets, signatures, chunks, and why one file
 # can be several kinds at once. Built on Ange Albertini's corkami work (formats, pocs, pics): the sample files are his
 # smallest valid files (data/corkami/mini), and the diagrams redraw ideas from his posters for this book.
 
@@ -513,7 +513,7 @@ terms = [
 
 CHAPTER = chapter('formats', 'File Formats',
                   'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
-                  'computers', 146,
+                  'computers', 145,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
                    'Walk a chunked (type-length-value) format such as PNG by hand and in Python, and say why ZIP and PDF are read from the end',

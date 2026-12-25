@@ -4,7 +4,7 @@
  "sub": "Read, send and time web requests by hand with curl, and inspect the certificates behind https",
  "part": "net",
  "num": "",
- "time": 111,
+ "time": 120,
  "level": "core",
  "goals": [
   "Read an HTTP request and response line by line and name the job of each header you meet",

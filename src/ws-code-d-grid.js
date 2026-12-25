@@ -1,4 +1,4 @@
-/* Learn to Code part: Bit's grid world.
+/* Programming part: Bit's grid world.
    bitgrid  a small robot on a grid. The learner writes Python or JavaScript that moves it, presses Run, and watches Bit act it out.
    args = {id, title, goal, grid, more, energy, win, py, js, sol_py, sol_js, hint, tools}
      more    other maps the same program has to work on (a good program works in every situation, not just one)
@@ -460,6 +460,13 @@
     C.lang.bind(root, paintLang);
     ta.value = code[lang]; root.querySelector('.cxg-lg').textContent = C.langName(lang);
     reset(false); paintRef(); paintSol(); drawWorld();
+    if (K.S.done['bg:' + def.id] !== undefined && K.S.done['bg:' + def.id] !== false) {
+      root.classList.add('cxg-won');
+      resEl.className = 'cxg-res show';
+      resEl.innerHTML = worlds.length > 1
+        ? '<p class="cxg-msg ok"><b>Solved on every map!</b> Your program does not depend on one lucky layout.</p>'
+        : '<p class="cxg-msg ok"><b>Solved!</b> Bit did exactly what you asked.</p>';
+    }
     /* for tests: run `text` in language l on every map and say which maps pass */
     root.__run = function (l, text, map) {
       var i = map || 0, gi = parse({ grid: worlds[i] });

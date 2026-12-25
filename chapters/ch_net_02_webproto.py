@@ -168,7 +168,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('webproto', 'HTTP/2, QUIC and HTTP/3',
-                  'Why the web left TCP, step by step, with WebSocket and gRPC along the way.', 'http', 76,
+                  'Why the web left TCP, step by step, with WebSocket and gRPC along the way.', 'http', 75,
                   ['Explain head-of-line blocking on both levels', 'Read HTTP/2 frames', 'Say what QUIC changes and what early data risks', 'Choose between HTTP, events, WebSocket and gRPC'],
                   blocks, [('head-of-line blocking', 'waiting because something in front of you is not finished'),
                            ('stream (web protocols)', 'one of several independent conversations on a connection'),

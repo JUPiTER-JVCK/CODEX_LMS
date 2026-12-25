@@ -30,7 +30,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "[Ship It](#pr-ship) published pages that other people can open. Here the same care goes into a command that other people can install. You will build `netkit`, one command with five subcommands: `subnet` (from [Addressing](#addressing)), `ping` (from [Reachability](#net-reach)), `dns` (from [DNS](#dns)), `scan` (from [Python for networking](#py-net); [Ports and Sockets](#ports) is where a port was first open or closed, and [Nmap](#nmap) is where scanning is taught) and `logs` (from [Python files](#py-files) and the loganalyzer). Each one started as a shell pipeline or a script. Here they become a single package with a shared output layer, tests and an installable entry point, so that `netkit scan 127.0.0.1 -p 8000-9000 -f json | jq` just works.",
+   "text": "[Ship It](#pr-ship) published pages that other people can open. Here the same care goes into a command that other people can install. You will build `netkit`, one command with five subcommands: `subnet` (from [Addressing](#addressing)), `ping` (from [Reachability](#net-reach)), `dns` (from [DNS](#dns)), `scan` (from [Python for networking](#py-net); [Ports and Sockets](#ports) is where a port was first open or closed, and [Nmap](#nmap) is where scanning is taught) and `logs` (from [Files and Regular Expressions](#py-files) and the loganalyzer). Each one started as a shell pipeline or a script. Here they become a single package with a shared output layer, tests and an installable entry point, so that `netkit scan 127.0.0.1 -p 8000-9000 -f json | jq` just works.",
    "line": 14
   },
   {
@@ -760,7 +760,7 @@
     },
     {
      "t": "p",
-     "text": "`logs.py` is the combined-format parser from [Python files](#py-files), trimmed to what the CLI needs: it returns plain data, and it takes any iterable of lines, so a file, stdin and a test list all work. It runs in the page, so try it here first.",
+     "text": "`logs.py` is the combined-format parser from [Files and Regular Expressions](#py-files), trimmed to what the CLI needs: it returns plain data, and it takes any iterable of lines, so a file, stdin and a test list all work. It runs in the page, so try it here first.",
      "line": 626
     },
     {

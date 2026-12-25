@@ -30,6 +30,7 @@ export class Store {
         this.raw = j;
         this.vals = j.vals && typeof j.vals === "object" ? j.vals : {};
         this.done = j.done && typeof j.done === "object" ? j.done : {};
+        if (this.done["rfdev-layers-ex-ad"] && (this.done["ble-ex-ad"] === undefined || this.done["ble-ex-ad"] === false)) this.done["ble-ex-ad"] = this.done["rfdev-layers-ex-ad"];
         this.theme = typeof j.theme === "string" ? j.theme : "";
         this.last = typeof j.last === "string" ? j.last : "";
       }

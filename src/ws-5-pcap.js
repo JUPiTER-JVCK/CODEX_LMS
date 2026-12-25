@@ -1,4 +1,4 @@
-/* Security part: packet engine (encoder, fields, display filters) shared by the in-page analyser and tools/pcapgen.js.
+/* Networking part: packet engine (encoder, fields, display filters) shared by the in-page analyser and tools/pcapgen.js.
    Everything here is pure and DOM-free so Node can load it to write real .pcap files. */
 (function (root) {
   'use strict';

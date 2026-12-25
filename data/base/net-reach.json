@@ -4,7 +4,7 @@
  "sub": "Measure whether a host answers, how long it takes, where the packets travel and how big they can be",
  "part": "net",
  "num": "",
- "time": 112,
+ "time": 110,
  "level": "core",
  "goals": [
   "Read ping output and statistics and explain every number in them",

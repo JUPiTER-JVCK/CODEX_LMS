@@ -104,7 +104,7 @@ blocks = [
     LAB('meltdown', 'The same idea across the border between program and operating system. Then see what it costs to keep the two memories completely separate.'),
     P('Operating systems, compilers and browsers were changed within months, and computers became a few percent slower. This is also why browsers put every site into its own process, and why page scripts get only a coarse clock.'),
     LAB('rowhammer', 'The last floor: the memory chip. Read one row of cells often enough and a bit next door falls over. Count how many reads it takes, and look at what refreshing twice as often does.'),
-    P('Errors can come from anywhere, then: from the program, the processor, the chip. What remains is the lesson of [threat modelling](#sec-threat): assume that something will break, and make sure it does not take everything else with it. The next chapter is about that.'),
+    P('Errors can come from anywhere, then: from the program, the processor, the chip. What remains is the lesson of [threat modelling](#sec-threat): assume that something will break, and make sure it does not take everything else with it. The next chapter, [Sandboxes: Make a Break-In Boring](#sec-sandbox), is about that.'),
     H2('Practice', 'practice'),
     CHECK('secmem-check', 'Check your understanding',
           Q('Memory cannot be both writable and executable. Which attack does this stop?', [('Running code that came with the input', True), ('Changing the variable next to the buffer', False), ('Chaining borrowed code', False)], 'The other two bring no code of their own.'),

@@ -1,6 +1,6 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 6 of 10: modulation, line codes and an unknown sensor. Fixture: sensor_pulses.json. Lab: rflinecode (src/ws-9-rf-b.js).
+# Wireless and Radio part: modulation, line codes and an unknown sensor. Fixture: sensor_pulses.json. Lab: rflinecode (src/ws-9-rf-b.js).
 REC = data('sensor_pulses.json')['recordings']
 SHOW = ', '.join(map(str, REC[0]['us'][:16]))
 

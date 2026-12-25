@@ -1,4 +1,4 @@
-/* Web part, "Cookies, Tracking and Privacy" chapter, first group: how cookies work and how they are attacked.
+/* Web Development part, Cookies, Tracking and Privacy, first group: how cookies work and how they are attacked.
    ckdance    step through one visit: first visit, logging in, a third-party image
    ckbuilder  build a Set-Cookie header, see if the browser keeps it and which requests carry it back
    ckshop     delete, edit and steal a cookie: server-side session, plain cookie, signed cookie

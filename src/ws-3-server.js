@@ -1,4 +1,4 @@
-/* Servers & Cloud widgets, Server Basics: one request through a server stack (with breakable hops) and nginx location matching. */
+/* Servers and Cloud widgets, Server Basics: one request through a server stack (with breakable hops) and nginx location matching. */
 (function () {
   'use strict';
   var K = window.__core, $ = K.$, $$ = K.$$, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};

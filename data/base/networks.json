@@ -4,7 +4,7 @@
  "sub": "Layers, encapsulation, Ethernet, IP, TCP, DHCP, ARP, DNS, NAT, HTTP and TLS, and how they work together in one web request",
  "part": "found",
  "num": "",
- "time": 146,
+ "time": 145,
  "level": "basics",
  "goals": [
   "Name the layers of the TCP/IP and OSI models and the unit of data at each one",

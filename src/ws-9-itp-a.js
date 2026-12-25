@@ -1,4 +1,4 @@
-/* Projects part, "Field Projects (iTERMiNAL)" section, labs part 1: the shared lab kit, the intro, P01 and P02.
+/* Field Projects (iTERMiNAL), labs part 1: the shared lab kit, the intro, P01 and P02.
    itpkit      the project's files: list, fingerprints, save one or all as a .zip (the files are stored deflated in the page)
    itpmap      which iTERMiNAL feature each of the thirteen projects uses, and the analyst loop every project follows
    itpmagic    P01  what a file's first bytes say it is, against what its name claims

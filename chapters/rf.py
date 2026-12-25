@@ -1,4 +1,4 @@
-"""Shared helpers for the RF and wireless instrument chapters, chapters/ch_rf_*.py.
+"""Shared helpers for the Wireless and Radio chapters, chapters/ch_rf_*.py.
 
 Fixtures come from labs/rf (written by tools/rf_fixtures.py) and are read at build time, so a number in the text and the
 number in a lab are the same number. Hardware facts carry an evidence label; keep the label when you edit the sentence."""

@@ -1,4 +1,4 @@
-/* Opening pictures, part 5: Foundations and the shell. The kit is in ws-9-art-a.js. */
+/* Opening pictures: Start here, Computers and the Command Line, Hardware, Data Representation, Networking and Programming. The kit is in ws-9-art-a.js. */
 (function () {
   'use strict';
   var A = window.__art; if (!A) return;

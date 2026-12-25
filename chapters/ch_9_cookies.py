@@ -1,6 +1,6 @@
 from lib import *
 
-# Web development part, after "The DOM".
+# Web Development part, after "The DOM".
 # Widgets (src/ws-9-cookies.js, src/ws-9-cookies-track.js): ckdance, ckbuilder, ckshop, ckattack, cktrack, ckprofile, ckpersist, ckfinger, cksort.
 # The rules the labs apply live in src/ws-9-cookies-engine.js and are checked against a real Chromium by test/cookie_rules.py.
 

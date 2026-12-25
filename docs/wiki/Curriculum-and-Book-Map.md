@@ -6,13 +6,13 @@ To open a chapter, choose it from **Contents** or add its route to the browser a
 
 ## Suggested reading paths
 
-- **First time at the terminal** · Start with Setting Up Your Lab (`#setup`), then the part Computers and the Command Line, from `#computers`.
-- **First time writing code** · Start with Meet Bit: Your First Program (`#code-hello`) and follow the part Programming. It goes on to Python (`#py-start`). For JavaScript, move to JavaScript Fundamentals (`#js-basics`) after Bit's last chapter.
-- **Working with data** · Start with Working with CSV and Tabular Data (`#csv`), then follow the parts Databases and Data Analysis and Machine Learning (`#ml`).
-- **Building with AI** · Follow the part AI Engineering from `#ai-foundations`. To use models, go on with `#ai-apis`, `#ai-context`, `#ai-rag` and `#ai-agents`. To understand them, take `#ai-transformer`, `#ai-inference` and `#ai-train` first.
-- **Learning by building** · Start with the project map (`#pr-map`). Every project names the chapters it uses.
-- **Practising networking and security** · Work through Networking, then Defensive Security from Threat Modelling (`#sec-threat`), and test yourself on the Field Projects (`#itp-intro`).
-- **Working with radio hardware** · Follow the part Wireless and Radio from `#rf-physics`. To see the protocols first, start with Wi-Fi (`#wifi`). The exercises use supplied files, so no adapter or receiver is needed.
+- **First time at the terminal** · Start with Welcome (`#welcome`), then Setting Up Your Lab (`#setup`), then Computers and the Command Line from How Computers Work (`#computers`).
+- **First time writing code** · After the shell part, start with Meet Bit: Your First Program (`#code-hello`) and follow Programming through Classes and Idiomatic Python (`#py-oop`). JavaScript comes later, in Web Development, from JavaScript Fundamentals (`#js-basics`).
+- **Working with data** · Start with Working with CSV and Tabular Data (`#csv`) and follow Databases and Data Analysis, then Machine Learning from Machine Learning Fundamentals (`#ml`).
+- **Building with AI** · Follow AI Engineering from AI Foundations (`#ai-foundations`). To understand a model, take Inside a Transformer (`#ai-transformer`), Training and Fine-Tuning (`#ai-train`) and Running Models (`#ai-inference`). To use models, continue with `#ai-apis`, `#ai-context`, `#ai-rag` and `#ai-agents`.
+- **Learning by building** · Field Projects (`#itp-intro`) ask you to investigate. Build projects start at Projects: Find Yours (`#pr-map`). Each build project names the chapters it needs.
+- **Practising networking and security** · Work through Networking, then Cryptography from Cryptography Foundations (`#crypto`), then Defensive Security from Threat Modelling (`#sec-threat`). Wireless chapters that need cryptography are also listed under Networking after that part. Ethical Hacking starts at Rules, Law and Your Lab (`#hack-rules`). Field Projects (`#itp-intro`) are the investigations.
+- **Working with radio hardware** · Follow Wireless and Radio from Radio from the Ground Up (`#rf-physics`). Wi-Fi (`#wifi`) comes after the radio and SDR chapters. The exercises use supplied files, so no adapter or receiver is needed.
 
 ## Start here
 

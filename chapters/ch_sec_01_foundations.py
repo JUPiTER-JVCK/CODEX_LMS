@@ -1,6 +1,6 @@
 from lib import *
 
-# Security part, section "Cryptography", chapter 1 of 4. The vocabulary and the limits every later chapter leans on.
+# Cryptography part, section "Foundations". The vocabulary and the limits every later chapter leans on.
 # Earlier versions of this chapter were the single "Encryption: Hashes, Keys, Signatures and TLS" chapter. Its content now
 # lives in the chapters that follow (classical ciphers, hashing, symmetric, asymmetric, signatures, PKI, TLS); the id `crypto`
 # and the id of every exercise and checkpoint that existed are unchanged, so saved progress and links keep working.

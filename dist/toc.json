@@ -658,7 +658,7 @@
    "title": "Files, Folders & Permissions",
    "sub": "Navigate the macOS filesystem, move and find things, archive and verify them, and control who can touch what",
    "part": "zsh",
-   "time": 75,
+   "time": 80,
    "level": "core",
    "sections": [
     {
@@ -5150,7 +5150,7 @@
    "sub": "Build a dictionary, a heap and a tree, and see why two characters can save three hours.",
    "part": "algo",
    "section": "Data structures and algorithms",
-   "time": 87,
+   "time": 85,
    "level": "intermediate",
    "sections": [
     {
@@ -5287,7 +5287,7 @@
    "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once",
    "part": "algo",
    "section": "Representing data",
-   "time": 146,
+   "time": 145,
    "level": "intermediate",
    "sections": [
     {
@@ -5399,7 +5399,7 @@
    "sub": "Compression, checksums and error correction, from Huffman’s tree to the QR code under your thumb.",
    "part": "algo",
    "section": "Representing data",
-   "time": 119,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
@@ -5470,7 +5470,7 @@
    "title": "Inside the Machine: From One Switch to a Program",
    "sub": "Build a computer from a single kind of switch, program it, and learn why memory decides how fast it is.",
    "part": "found",
-   "time": 132,
+   "time": 130,
    "level": "intermediate",
    "sections": [
     {
@@ -5568,7 +5568,7 @@
    "title": "Inside the Operating System",
    "sub": "How one machine pretends to be hundreds, and how to read the signs when the illusion cracks.",
    "part": "found",
-   "time": 112,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -5639,7 +5639,7 @@
    "sub": "Layers, encapsulation, Ethernet, IP, TCP, DHCP, ARP, DNS, NAT, HTTP and TLS, and how they work together in one web request",
    "part": "net",
    "section": "How networks work",
-   "time": 146,
+   "time": 145,
    "level": "basics",
    "sections": [
     {
@@ -5728,7 +5728,7 @@
    "sub": "Read any IP address, mask or routing-table line and do the subnet maths in your head and in Python",
    "part": "net",
    "section": "How networks work",
-   "time": 143,
+   "time": 145,
    "level": "core",
    "sections": [
     {
@@ -5872,7 +5872,7 @@
    "sub": "Read every field macOS tells you about interfaces, addresses, routes, neighbours and DNS, and pipe it into variables",
    "part": "net",
    "section": "How networks work",
-   "time": 101,
+   "time": 100,
    "level": "core",
    "sections": [
     {
@@ -6033,7 +6033,7 @@
    "sub": "Measure whether a host answers, how long it takes, where the packets travel and how big they can be",
    "part": "net",
    "section": "How networks work",
-   "time": 112,
+   "time": 110,
    "level": "core",
    "sections": [
     {
@@ -6150,7 +6150,7 @@
    "sub": "See which programs listen on your Mac, read TCP states, and test and use ports with nc",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 69,
+   "time": 70,
    "level": "core",
    "sections": [
     {
@@ -6349,7 +6349,7 @@
    "sub": "Resolve names with dig, nslookup, host and the macOS resolver, read every record type, and spot DNS problems fast",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 102,
+   "time": 100,
    "level": "core",
    "sections": [
     {
@@ -6494,7 +6494,7 @@
    "sub": "Read, send and time web requests by hand with curl, and inspect the certificates behind https",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 111,
+   "time": 120,
    "level": "core",
    "sections": [
     {
@@ -6654,7 +6654,7 @@
    "sub": "Why the web left TCP, step by step, with WebSocket and gRPC along the way.",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 76,
+   "time": 75,
    "level": "intermediate",
    "sections": [
     {

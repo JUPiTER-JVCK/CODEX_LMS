@@ -1,4 +1,4 @@
-/* Learn to Code part: the code stepper.
+/* Programming part: the code stepper.
    codestep  step through a short program one line at a time. The highlighted line is the one about to run;
              beside it the learner sees every variable as a picture, what has been printed, and a sentence of narration.
              The Python and the JavaScript version are shown side by side (or one at a time) and run in lockstep.

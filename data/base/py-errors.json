@@ -718,7 +718,7 @@
   },
   {
    "t": "p",
-   "text": "You met `with` in [Python files](#py-files): it calls `__enter__` on entry and `__exit__` on the way out *whatever happens*. That is `try/finally` packaged into an object. Any resource with an open/close shape is a candidate: files, sockets, locks, temporary folders, database connections.",
+   "text": "You met `with` in [Files and Regular Expressions](#py-files): it calls `__enter__` on entry and `__exit__` on the way out *whatever happens*. That is `try/finally` packaged into an object. Any resource with an open/close shape is a candidate: files, sockets, locks, temporary folders, database connections.",
    "line": 646
   },
   {
@@ -1046,7 +1046,7 @@
   },
   {
    "t": "p",
-   "text": "`logging.basicConfig()` is covered in [Python files](#py-files). The extra pieces to know here are *named loggers* and *exception logging*:",
+   "text": "`logging.basicConfig()` is covered in [Files and Regular Expressions](#py-files). The extra pieces to know here are *named loggers* and *exception logging*:",
    "line": 843
   },
   {

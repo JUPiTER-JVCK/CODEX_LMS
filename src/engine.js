@@ -26,7 +26,7 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flushSave();
   });
-  function loaded(x) { if (x && typeof x === 'object') { S.vals = x.vals || {}; S.done = x.done || {}; S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null; } }
+  function loaded(x) { if (x && typeof x === 'object') { S.vals = x.vals || {}; S.done = x.done || {}; S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null; if (S.done['rfdev-layers-ex-ad'] && (S.done['ble-ex-ad'] === undefined || S.done['ble-ex-ad'] === false)) S.done['ble-ex-ad'] = S.done['rfdev-layers-ex-ad']; } }
   window.__applyState = function (x) { loaded(x); applyTheme(); refreshChips(); updateProgress(); showParts(); };
   if (window.__app) window.__setReaderTheme = function (theme) { S.theme = theme; applyTheme(); };
   loaded(Store.load && Store.load());
@@ -588,7 +588,7 @@
     if (c.id === 'glossary') {
       var terms = []; CH.forEach(function (x) { (x.terms || []).forEach(function (t) { terms.push({ t: t.term, d: t.def, ch: x }); }); });
       terms.sort(function (a, b) { return a.t.toLowerCase() < b.t.toLowerCase() ? -1 : 1; });
-      var seen = {}; terms = terms.filter(function (t) { var k = t.t.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+      var seen = Object.create(null); terms = terms.filter(function (t) { var k = t.t.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
       return head + '<p>' + terms.length + ' terms. Each links to the chapter that introduces it.</p><div class="tw"><table><tbody>' + terms.map(function (t) { return '<tr><td><strong>' + inl(t.t) + '</strong></td><td>' + inl(t.d) + '</td><td><a href="#' + t.ch.id + '">' + esc(t.ch.title) + '</a></td></tr>'; }).join('') + '</tbody></table></div>';
     }
     if (c.id === 'atlas') return head + '<div class="wmount" data-w="atlas" data-args="{}"></div>';
@@ -1331,7 +1331,7 @@
   };
 })();
 
-/* Web part: in-page JavaScript runner, HTML/CSS/JS playground with a DevTools drawer, and web widgets. */
+/* Web Development part: in-page JavaScript runner, HTML/CSS/JS playground with a DevTools drawer, and web widgets. */
 (function () {
   'use strict';
   var K = window.__core, $ = K.$, $$ = K.$$, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};

@@ -185,7 +185,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('os-internals', 'Inside the Operating System',
-                  'How one machine pretends to be hundreds, and how to read the signs when the illusion cracks.', 'servers', 112,
+                  'How one machine pretends to be hundreds, and how to read the signs when the illusion cracks.', 'servers', 110,
                   ['Explain how a scheduler shares the processor', 'Avoid deadlocks', 'Translate a virtual address and explain a page fault', 'Read load, memory and I/O figures correctly'],
                   blocks, [('scheduler', 'the part of the kernel that decides which process runs next'),
                            ('deadlock', 'two or more parties waiting for each other for ever'),

@@ -4,7 +4,7 @@
  "sub": "Read any IP address, mask or routing-table line and do the subnet maths in your head and in Python",
  "part": "found",
  "num": "",
- "time": 143,
+ "time": 145,
  "level": "core",
  "goals": [
   "Convert between dotted decimal, binary, hex and prefix-length forms of an address and a mask",

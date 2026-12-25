@@ -1,6 +1,6 @@
 from rf import *
 
-# Part "RF & Wireless Instruments", chapter 7 of 10. Fixtures: adsb_frames.json, adsb_position.json, rtl433_lab.jsonl, rtl_power_433.csv. Labs: rfadsb, rfsweep.
+# Wireless and Radio part. Fixtures: adsb_frames.json, adsb_position.json, rtl433_lab.jsonl, rtl_power_433.csv. Labs: rfadsb, rfsweep.
 FR = data('adsb_frames.json')['frames']
 ROWS = lines('rtl433_lab.jsonl')
 G, B = FR[0]['frame'], FR[3]['frame']

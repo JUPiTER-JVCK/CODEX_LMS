@@ -1,4 +1,4 @@
-/* Security part, "Nmap" chapter. Five widgets:
+/* Networking part, Scanning with Nmap. Five widgets:
    nmexplain  type or pick an nmap command: which phases run, what each flag does, who must be root, how many probes
    nmscan     step through one probe and the reply for every scan type and port condition
    nmdisc     how nmap decides a host is up: ARP, ICMP, TCP, depending on who you are and where the target is

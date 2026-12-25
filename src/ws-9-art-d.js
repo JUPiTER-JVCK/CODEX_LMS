@@ -1,4 +1,4 @@
-/* Opening pictures, part 4: the projects. The numbers are those of the projects themselves: the twelve frames of P03, the 159 failed
+/* Opening pictures: Field Projects and Build Projects. The numbers are those of the projects themselves: the twelve frames of P03, the 159 failed
    logins of P10, the 1,244 connections of B11. The kit is in ws-9-art-a.js. */
 (function () {
   'use strict';
