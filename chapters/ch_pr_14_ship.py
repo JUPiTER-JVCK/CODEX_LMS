@@ -80,7 +80,7 @@ blocks = [
     P('Text cannot show whether a page **works**. So the second station opens the front page and the pages it links to, in a real browser without a window, and listens: does a program report an error, is a file missing, does the page stick out at the side? Engineers call this a **smoke test**. You switch the device on and look whether smoke comes out.'),
     SRC('ship', 'smoke.py', 'def main(home)', '    return failed'),
     P('With an address as argument it tests the published page. Run it once after publishing. Then you know that not only the copy on your disk is all right.'),
-    H2('Every time, by itself', 'workflow'),
+    H2('GitHub Actions: every time, by itself', 'workflow'),
     SRC('ship', '.github/workflows/site.yml'),
     TABLE(['Line', 'Meaning'], [
         ['`permissions: contents: read`', 'All jobs may only read. What a robot is not allowed to do cannot be abused.'],
@@ -92,7 +92,7 @@ blocks = [
     P('Before the first run: in the repository choose Settings, Pages, and as source “GitHub Actions”.'),
     CALLOUT('tip', 'Pin the building blocks', 'Entries such as `actions/checkout@v7` point to a mark that its owner can move. Whoever wants to be certain replaces it by the full hash of the commit, and lets Dependabot propose updates. The reason is told in [The Software Supply Chain](#sec-supply).'),
     H2('Build it', 'build'),
-    PROJECT('prship-project', 'Your page in the world', 'basics', 120, ['git', 'GitHub Actions', 'testing', 'web'],
+    PROJECT('prship-project', 'Your page in the world', 'intermediate', 120, ['git', 'GitHub Actions', 'testing', 'web'],
             H3('A folder with everything'), P('Create a public repository named `projects`; GitHub Free publishes Pages only from a public repository. Put in the assembly line and at least one project. Enter your address in `projects.json`.'),
             H3('By hand'), P('Run `build.py`, `check.py` and `smoke.py`. Repair what they find. They will find something.'),
             H3('Break it'), P('Mistype a link. Remove an `alt`. Throw an error in a script. Does each station find what it should?'),
@@ -120,4 +120,4 @@ CHAPTER = chapter('pr-ship', 'B14: Ship It',
                   blocks, [('build', 'producing the files that are published from the files you work on'),
                            ('artifact', 'a packed result that is passed from one job to the next'),
                            ('continuous deployment', 'publishing every checked change automatically')],
-                  level='basics', part='proj', file='43p-1-14-ship.gm', section=SECTION)
+                  level='intermediate', part='proj', file='43p-1-14-ship.gm', section=SECTION)
