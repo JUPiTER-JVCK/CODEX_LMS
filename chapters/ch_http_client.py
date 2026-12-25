@@ -39,7 +39,7 @@ def _pane():
 
 
 blocks = [
-    P('''A web service is a conversation, and most of your work with one is asking it questions. What do you return for *this* request? Who are you, really?
+    P('''[Field Projects: How They Work](#itp-intro) gave every project one loop and one report. Most of the network questions in those projects are answered by asking a service. A web service is a conversation, and most of your work with one is asking it questions. What do you return for *this* request? Who are you, really?
     Which certificate do you present? In [HTTP and TLS](#http) you asked with `curl`. This chapter is the next step:
     a **workbench** where the request, the response and the connection behind it are in front of you at once, and where the useful requests can be saved, shared and repeated.'''),
     CALLOUT('note', 'About the tool in this chapter',
@@ -50,7 +50,7 @@ blocks = [
             'Requests, Extract and Host Lookup talk to other people’s computers. Send requests only to systems you own or are allowed to test. **Site Explorer → Crawl** and **Download** send many requests, and Host Lookup asks your resolver, and sometimes a third party, about an address. '
             'The rules in [Rules, Law and Your Lab](#hack-rules) apply here exactly as they do to nmap. Every example in this chapter uses a made-up site, `localhost`, or a site name that exists to be used as an example.'),
 
-    H2('What a client is for', 'why'),
+    H2('An HTTP workbench: what a client is for', 'why'),
     P('''`curl` is the best tool there is for a request you will repeat in a script. A workbench is better for the other kind of work, which is **finding out**: you do not yet know what the request should be, so you change one thing, send it, read the answer, and change another.
     What helps then is the state in front of you (headers as a table you can switch on and off, a body that checks itself, a history), the answer laid out for reading (formatted, searchable, with the timing and the certificate one tab away), and a way to keep what you learned so a colleague can repeat it.
     What a client should *not* do is surprise you, and a good deal of this chapter is about the rules that keep it from doing so.'''),
@@ -77,13 +77,13 @@ blocks = [
             'The questions follow each other. A request fails, so you look up the name; the name looks right, so you check the certificate; the certificate is fine, so you map what the site publishes to see whether you are on the right path at all. '
             'Doing that in four tools means retyping the address four times and losing the thread. In one pane, the **Map** button next to the address sends the address to Site Explorer, and the Site Explorer console’s `req` command sends a path back to Requests. The Map button runs `open`, and `open` fetches the site’s robots.txt, sitemaps, and entry files.'),
 
-    H2('The rules the client keeps', 'rules'),
+    H2('Safety rules: what the client keeps', 'rules'),
     P('''Every network tool has a personality, and this one’s is **cautious by default**. The rules are few, and each one answers a way real people get hurt by a tool that was too eager. State them first, and the rest of the chapter makes sense.'''),
     H3('1. Nothing happens by itself', 'nothing'),
     P('''A request is sent only when you press **Send** or [[⌘Return]], press [[Return]] in the address field, press **Map**, press [[Return]] on a Site Explorer Console command, choose **Fetch** on an Extract row, or open a Browser Visit. **Map** runs `open`, which fetches the site’s robots.txt, sitemaps and entry files. Opening a Browser Visit sends a GET. Not as you type a URL, and not when you load something.
     Loading a request from history, a collection, a pasted `curl` command, an Extract row (**Load as Request**) or a Console `req` fills in the builder and **sends nothing**. Extract reads only the response already in hand; everything that reaches out (**Fetch**, **Download**, **Image Previews**, **Site Explorer → Crawl**, **AI Extraction…**) is something you ask for by name, and each shows what it will do first.'''),
     CALLOUT('why', 'Why it matters in the real world',
-            'A tool that sends as you type will, sooner or later, send a half-typed `DELETE` to a production URL, or send the first four letters of a hostname to a stranger. Address bars that look up or prefetch as you type are a well-known source of both accidents and leaks. '
+            'A tool that sends as you type will, sooner or later, send a half-typed `DELETE` to a production URL, or send the first four letters of a host name to a stranger. Address bars that look up or prefetch as you type are a well-known source of both accidents and leaks. '
             'A client you use against real systems should make a request a deliberate act, the same way a shell makes a command a deliberate act by waiting for [[Return]].'),
     H3('2. Only encrypted requests leave this Mac', 'policy'),
     UL('Only `http` and `https` are sent. `ftp`, `file`, `ws` and custom schemes are refused.',
@@ -167,8 +167,8 @@ blocks = [
         ['**Follow redirects**', 'on or off', 'on', 'off shows you the `301` or `302` itself, and its `Location`, instead of where it ends. On, a redirect to plain `http://` off this Mac is still not followed, and one that leaves the site is sent without `Authorization`, `Proxy-Authorization` and `Cookie`'],
         ['**Max response size**', '1, 10 or 50 MB', '10 MB', 'a huge response. The transfer is **cancelled the moment the running total passes the limit**, so it is never fully downloaded'],
     ]),
-    CALLOUT('why', 'Why the timeout counts the whole transfer',
-            'Most libraries’ timeouts mean “no data for N seconds”: a *gap* timeout. A server (or an attacker) that sends a byte every N-1 seconds holds your request open for as long as it likes, which is how a slow response ties up a worker, a thread or a connection pool. '
+    CALLOUT('why', 'Why the time-out counts the whole transfer',
+            'Most libraries’ time-outs mean “no data for N seconds”: a *gap* time-out. A server (or an attacker) that sends a byte every N-1 seconds holds your request open for as long as it likes, which is how a slow response ties up a worker, a thread or a connection pool. '
             '`curl --max-time` is a whole-transfer limit, like this client’s; `--connect-timeout` limits only the connection step. When you write your own client, decide which one you mean. '
             'The size cap works the same way for the same reason: it is enforced as the bytes arrive, because a `Content-Length` header can be absent (a chunked response) or wrong.'),
     P('''The pane’s settings page, keyboard shortcuts and limits are collected in [Reference: settings, keys and limits](#httpclient-explore/reference).'''),
@@ -550,4 +550,12 @@ CHAPTER = chapter('httpclient', 'Web Studio: Requests',
                    'Build, send, cancel and read a request, copy it as cURL safely, and use the Connection tab to find which phase is slow',
                    'Keep requests in .http collections with environments, chained values and secrets that can only go to their own hosts',
                    'Read a certificate and a set of security headers as notes, not a grade, and name the five common certificate failures'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-2a-httpclient.gm', section='Tools and hardening')
+                  blocks, terms, level='intermediate', part='proj', file='43p-2a-httpclient.gm', section='Tools and hardening',
+                  needs=['http', 'crypto-pki', 'hack-osint'],
+                  summary=[
+                      'A workbench is for finding out: change one thing, send it, read the answer. `curl` remains the tool for a request you will repeat in a script.',
+                      'Nothing is sent by itself. Plain `http://` leaves this Mac only for a host written exactly `localhost`, `127.0.0.1` or `::1`. There is no switch that ignores a certificate error.',
+                      'Copy as cURL quotes every value and uses `--data-raw`, so a body that starts with `@` is text, not a file to read.',
+                      'A collection is a folder of `.http` files. A secret lives in the Keychain and is sent only to the hosts listed for it.',
+                      'The Connection tab shows the six phases, the certificate chain and notes on the security headers. A phase that did not happen is `—`, never `0`. Next comes Extract, Site Explorer and Host Lookup.',
+                  ])
