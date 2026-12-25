@@ -14,11 +14,23 @@
   "Debug a script with line, conditional and DOM breakpoints, stepping, Scope and the call stack",
   "Inspect and edit localStorage, sessionStorage and cookies, and say which of them the server sees"
  ],
+ "needs": [
+  "js-deeper",
+  "css",
+  "http"
+ ],
+ "summary": [
+  "DevTools belongs to one tab. Pick the panel that answers the question: Elements for the live tree, Console for expressions, Network for requests, Sources for breakpoints, Application or Storage for what the site keeps.",
+  "The Console is a REPL inside the page. Format specifiers, `console.table()` and the other Console API methods shape what you log; `$0`, `$$()`, `$x()` and `copy()` exist only in the Console.",
+  "Network records only while it is open. Read status, headers, payload and the timing phases, then replay a request with Copy as cURL or `fetch`. A default Chrome HAR leaves out `Cookie`, `Set-Cookie` and `Authorization`.",
+  "A breakpoint pauses the script and shows Scope and the call stack. A source map lets you debug the original files of a minified bundle.",
+  "Cookies are the only store the server sees. `localStorage` is readable by any script on the origin, so secrets do not belong there."
+ ],
  "file": "34-devtools.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every browser ships a full development environment, hidden one shortcut away. In this chapter you will learn what each panel is for and use it the way professionals do: query and scrape a router's status page from the Console, find out which CSS rule paints a button, watch a retry against a flaky API in the Network pane, copy a request as a `curl` command for Terminal, pause a buggy script on the exact line that fails, and edit what a site stores about you. The skill underneath all of it is the same as in [Errors and debugging](#py-errors): stop guessing, observe the program while it runs, and change one thing at a time.",
+   "text": "Asynchronous JavaScript left you with `fetch`, promises and the event loop: a page can talk to a server without freezing. Browser DevTools is how you watch that page while it runs. Every browser ships a full development environment, hidden one shortcut away. In this chapter you will learn what each panel is for and use it the way professionals do: query and scrape a router's status page from the Console, find out which CSS rule paints a button, watch a retry against a flaky API in the Network pane, copy a request as a `curl` command for Terminal, pause a buggy script on the exact line that fails, and edit what a site stores about you. The skill underneath all of it is the same as in [Errors and debugging](#py-errors): stop guessing, observe the program while it runs, and change one thing at a time.",
    "line": 14
   },
   {
@@ -501,7 +513,7 @@
      "children": []
     },
     {
-     "text": "XPath works too: `$x('//tr[td[4]=\"wired\"]/td[1]').map((td) => td.textContent)` returns the wired clients.",
+     "text": "XPath is a second way to address elements, and [XML and Friends](#xml) explains it. XPath works too: `$x('//tr[td[4]=\"wired\"]/td[1]').map((td) => td.textContent)` returns the wired clients.",
      "children": []
     },
     {
@@ -1433,7 +1445,7 @@
   },
   {
    "t": "p",
-   "text": "Most front-end bugs fall to the same loop. Do the steps in order and resist jumping to a fix before step 4.",
+   "text": "This is the debugging loop from [Errors and debugging](#py-errors/loop), applied to a page: the front-end error message and the Network panel are the new steps. Most front-end bugs fall to the same loop. Do the steps in order and resist jumping to a fix before step 4.",
    "line": 902
   },
   {

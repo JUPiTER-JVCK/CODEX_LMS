@@ -4,7 +4,7 @@
  "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
  "part": "web",
  "num": "",
- "time": 200,
+ "time": 205,
  "level": "intermediate",
  "goals": [
   "Walk the node tree and pick elements with getElementById, querySelector(All), closest and matches",
@@ -14,11 +14,23 @@
   "Render lists from fetched data with loading, empty and error states, polling and debounced search",
   "Persist small UI state in localStorage and react to changes with MutationObserver and IntersectionObserver"
  ],
+ "needs": [
+  "html",
+  "js-deeper",
+  "devtools"
+ ],
+ "summary": [
+  "The browser builds a live tree from HTML. Query it with `getElementById`, `querySelector` and `querySelectorAll`; `closest` and `matches` walk from a node you already have.",
+  "Put untrusted data on the page with `textContent`. `innerHTML` parses markup, so an injected `onerror` handler can run as cross-site scripting.",
+  "One listener on a container handles rows that do not exist yet, because clicks bubble. A classic script in the head runs before the body exists; `defer` or `type=\"module\"` waits until parsing has finished.",
+  "Render lists from fetched data with loading, empty and error states. Debounce search, and poll with a `setTimeout` chain that stops when the tab is hidden.",
+  "`localStorage` keeps strings per origin. A service worker can answer requests from a cache when the network is off. Alternate layout reads and writes and you force layout thrashing."
+ ],
  "file": "35-dom.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "In this chapter you will stop treating HTML as text and start treating it as a data structure. The browser turns every page into a tree of objects, the DOM, and JavaScript can find any node in that tree, change it, create new ones and react when the user clicks or types. You will build the pieces of a live device dashboard against the practice server at `lab.local`: a filterable list rendered from `/api/devices`, a form that POSTs a new device and shows the API's validation errors, a status line that polls `/api/status`, and a search box that does not flood the server. Along the way you will break a page with an injected `<img onerror>` and fix it, which is the single most important security lesson of front-end work.",
+   "text": "Browser DevTools let you inspect a live page from the Console, the Network pane and the debugger. In this chapter you will stop treating HTML as text and start treating it as a data structure. The browser turns every page into a tree of objects, the DOM, and JavaScript can find any node in that tree, change it, create new ones and react when the user clicks or types. You will build the pieces of a live device dashboard against the practice server at `lab.local`: a filterable list rendered from `/api/devices`, a form that POSTs a new device and shows the API's validation errors, a status line that polls `/api/status`, and a search box that does not flood the server. Along the way you will break a page with an injected `<img onerror>` and fix it, which is the single most important security lesson of front-end work.",
    "line": 14
   },
   {
@@ -28,7 +40,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Every `webplay` below has a DevTools drawer: watch the tree change in **Elements**, poke at the page in **Console**. On any real page: Chrome ⌥⌘J (Console) or ⌥⌘C (inspect an element); Safari ⌥⌘C once developer features are switched on (see [Your web toolkit on the Mac](#web-intro/tools)).",
+     "text": "Every playground below has a DevTools drawer: watch the tree change in **Elements**, poke at the page in **Console**. On any real page: Chrome ⌥⌘J (Console) or ⌥⌘C (inspect an element); Safari ⌥⌘C once developer features are switched on (see [Your web toolkit on the Mac](#web-intro/tools)).",
      "line": 1
     }
    ],
@@ -446,7 +458,7 @@
     ],
     [
      "`innerHTML`",
-     "the children serialized as HTML",
+     "the children serialised as HTML",
      "**parses the string as HTML** and replaces the children",
      "destroys old children and their listeners, **XSS risk** with untrusted data"
     ],
@@ -471,7 +483,7 @@
   },
   {
    "t": "p",
-   "text": "The last line is the important one. Assigning to `textContent` created a single text node, so the angle brackets are characters on screen and the serializer escapes them as `&lt;` and `&gt;`. Nothing was parsed, and `children.length` is 0.",
+   "text": "The last line is the important one. Assigning to `textContent` created a single text node, so the angle brackets are characters on screen and the serialiser escapes them as `&lt;` and `&gt;`. Nothing was parsed, and `children.length` is 0.",
    "line": 355
   },
   {
@@ -1659,6 +1671,14 @@
    ],
    "notes": [],
    "line": 1516
+  },
+  {
+   "t": "p",
+   "text": "A **service worker** is a script the browser runs beside the page, even after the tab has closed. It can answer requests from a cache, which is how a site can still show a page when the network is off."
+  },
+  {
+   "t": "p",
+   "text": "The lab below lets you choose a caching strategy, switch the network off, and see whether you get a page, an old page or an error."
   },
   {
    "t": "h",
