@@ -136,14 +136,14 @@ blocks = [
     '''),
     P('''**Security strength** is the honest version of key length: the number of bits of work the *best known attack* needs. For a symmetric cipher with no shortcut, strength equals key length. For
     everything else it is lower. A 2048-bit RSA key has about 112 bits of strength, because an attacker factors the **modulus**, the public number n = p·q of an RSA key, with a sub-exponential algorithm instead of guessing keys.
-    That is why public-key keys look so long next to symmetric ones. NIST's equivalences (SP 800-57):'''),
+    That is why public-key keys look so long next to symmetric ones. An **elliptic curve** here is a curve whose points can be added; a key is a point on that curve, not a modulus. NIST's equivalences (SP 800-57):'''),
     TABLE(['Strength', 'Symmetric', 'RSA / Diffie-Hellman modulus', 'Elliptic curve', 'Hash (collisions)', 'Status'], [
         ['112 bits', '3-key 3DES (retired since 2024)', 'RSA-2048', 'about 224 bits', 'SHA-224', 'acceptable today; being phased out by about 2030'],
         ['128 bits', 'AES-128', 'RSA-3072', 'P-256, X25519, Ed25519', 'SHA-256', 'the everyday target for new systems'],
         ['192 bits', 'AES-192', 'RSA-7680', 'P-384', 'SHA-384', 'high-assurance and government use'],
         ['256 bits', 'AES-256', 'RSA-15360', 'P-521', 'SHA-512', 'long-lived secrets; margin against quantum search'],
     ], 'Key sizes that give the same strength'),
-    P('''The same table as a picture. An **elliptic curve** here is a curve whose points can be added; a key is a point on that curve, not a modulus. Elliptic-curve keys grow slowly as the strength rises; RSA keys grow so fast that the 256-bit row would need a 15,360-bit modulus.'''),
+    P('''The same table as a picture. Elliptic-curve keys grow slowly as the strength rises; RSA keys grow so fast that the 256-bit row would need a 15,360-bit modulus.'''),
     ASCII('''
       112-bit strength   ECC-224   ▉ 224 bits
                          RSA-2048  ████████ 2048 bits
