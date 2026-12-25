@@ -335,7 +335,7 @@ CHAPTER = chapter('hack-ssh', 'SSH, Attack, Pivot, Defend',
                   summary=[
                       'SSH asks two trust questions: is this the server, and is this the user? Almost every weakness in this chapter is one of those questions skipped or answered by a check that trusts the network.',
                       'The algorithm list and the version banner are a hypothesis. A changed host key has an honest explanation and a dishonest one; only an out-of-band check tells them apart.',
-                      'Brute force and password spraying look different in a log. The signal that never fails is a successful login after failures from the same source.',
+                      'Brute force and password spraying look different in a log. The signal that never fails is a successful login after failures from the same source, on an account that was never the one being hammered.',
                       'Agent forwarding lets a hop ask your local agent while the session is open. An SSH certificate expires; a long-lived key does not.',
                       'A local, remote or dynamic forward decides what becomes reachable from where. `sshd_config` can refuse tunnels a host should not open.',
                   ])

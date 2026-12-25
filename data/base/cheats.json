@@ -23,7 +23,7 @@
   "This chapter is for lookup, not for reading front to back. Lookup sections are tables and short code blocks, ordered by the job you reach for.",
   "Nothing here is explained from scratch. When a row in a lookup section is unfamiliar, the Taught-in line at the top of that section goes to the chapter that teaches it.",
   "The Command Atlas has the full card of a command.",
-  "The first recipes can be run on the lab files as they are. The recipes under More that need your own machine use macOS network commands.",
+  "The first recipes can be run on the lab files as they are. The recipes under More that need your own machine include macOS network commands, du and ls.",
   "If a command misbehaves, go to Common Mac Errors and Fixes."
  ],
  "file": "90-cheats.gm",

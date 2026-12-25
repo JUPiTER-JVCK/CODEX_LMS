@@ -534,6 +534,6 @@ CHAPTER = chapter('ble', 'Bluetooth and Bluetooth Low Energy',
                       'Advertising data is always unencrypted. A resolvable private address changes; only a device that holds the identity resolving key can tell who it belongs to.',
                       'CONNECT_IND carries the parameters needed to follow a connection. Frequency hopping protects against interference, not against listeners.',
                       'The pairing method follows from the I/O capabilities of both sides. Just Works does not authenticate the other end, so it cannot detect a man in the middle.',
-                      'A flipped bit fails the MIC. A replayed packet fails because the packet counter in the nonce has moved on.',
+                      'A flipped bit in an encrypted packet fails the MIC. A replayed packet fails because the packet counter in the nonce has moved on.',
                       'LE Secure Connections uses elliptic-curve Diffie-Hellman, so a recording of the pairing no longer gives the key. Just Works in that mode still has no authentication of the other end.',
                   ])

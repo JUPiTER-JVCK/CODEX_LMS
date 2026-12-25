@@ -1314,3 +1314,8 @@ netsec-ex-match-controls,exercise,netsec/matrix,netsec/practice,changed,Device p
 canonicalization,term,crypto-signatures,crypto-signatures,merged,"British spelling: the glossary entry is now canonicalisation, with the same definition"
 62c3e11cf499,table,crypto-pki/trust,crypto-pki/trust,merged,"Same table; the blockchain row says an older Bitcoin address is a hash of the key, and a Taproot address contains the public key"
 64b9e6cecdd6,table,blockchain/what,blockchain/what,merged,"Same table; addresses name the Taproot exception, and consensus follows the valid chain with the most accumulated work, or a finalised chain"
+1401c8c41f06,table,hack-ssh/keys,hack-ssh/keys,merged,"Same table; timeout is now time-out, and the agent-forwarding row says see the paragraph below, because the explanation is the next paragraph."
+e61b17ac0efa,table,hack-spoof/arp,hack-spoof/arp,merged,"Same table; the second exercise is now the second Practice exercise, and TLS is the TLS section below."
+04734285b1e4,table,hack-spoof/tls,hack-spoof/tls,merged,"Same table; SNI and Encrypted Client Hello are glossed, with a link to tls/identity."
+66d8653b75e5,table,hack-priv/enum,hack-priv/enum,merged,Same table; the PATH exercise now stands under Practice.
+d9d29a9f9fd4,table,rfdev-alfa/channels,rfdev-alfa/channels,merged,"Same table; the 2.4 GHz cell no longer says only three channels do not overlap. At 20 MHz, 1, 6 and 11 do not overlap, and where 1 to 13 are allowed, 1, 5, 9 and 13 also do not (wifi/air)"
