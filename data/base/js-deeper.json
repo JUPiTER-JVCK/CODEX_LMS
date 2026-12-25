@@ -12,11 +12,23 @@
   "Split code into ES modules and explain why the browser loads them only over HTTP",
   "Parse and rewrite text with JavaScript regular expressions and named groups"
  ],
+ "needs": [
+  "js-data",
+  "py-oop",
+  "web-intro"
+ ],
+ "summary": [
+  "A closure is a function together with the scope it was written in. `let` in a `for` header gives each later callback its own binding; `var` shares one.",
+  "`this` is decided by how a function is called, not by where it was written. An arrow function takes `this` from the surrounding code.",
+  "Objects inherit through the prototype chain. A class is that constructor-and-prototype pattern, with private fields, accessors, static members and `extends`.",
+  "A Map keeps keys of any type in insertion order. A module is a file with its own scope; the browser loads module scripts only over HTTP, because `file://` has origin `null`.",
+  "A regular expression is written `/pattern/flags`. A regex with `g` remembers `lastIndex`, so `test` on the same pattern can alternate between true and false."
+ ],
  "file": "33-js-deeper.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "The last two chapters covered values and the collections that hold them. This one covers the parts of JavaScript that make it a different language from Python rather than Python with braces: functions that remember where they were created, a `this` decided at call time, objects that inherit from other objects, and modules loaded over the network. You will build a `Device` class with private fields, an iterable `Subnet` and a log parser with named regex groups. Every output below is exact; run the boxes, then change them.",
+   "text": "The last two chapters, [JavaScript Fundamentals](#js-basics) and [JavaScript Data](#js-data), left you with values and the collections that hold them. This chapter covers the parts of JavaScript that make it a different language from Python rather than Python with braces: functions that remember where they were created, a `this` decided at call time, objects that inherit from other objects, and modules loaded over the network. You will build a `Device` class with private fields, an iterable `Subnet` and a log parser with named regex groups. Every output below is exact; run the boxes, then change them.",
    "line": 14
   },
   {
@@ -67,13 +79,13 @@
   {
    "t": "h",
    "level": 3,
-   "text": "The loop and closure trap",
+   "text": "The loop and closure trap: var shares one binding",
    "id": "the-loop-and-closure-trap",
    "line": 81
   },
   {
    "t": "p",
-   "text": "`var` creates one variable for the whole function, while `let` in a `for` header creates a new binding for every iteration. Callbacks that run later see the variable as it is *then*:",
+   "text": "`var` creates one variable for the whole function, while `let` in a `for` header creates a new binding for every iteration. `setTimeout` asks the host to run a function later, as a task, after at least the given delay ([Asynchronous JavaScript](#js-async/event-loop) explains the queues). Callbacks that run later see the variable as it is *then*:",
    "line": 83
   },
   {
@@ -305,7 +317,7 @@
   {
    "t": "h",
    "level": 3,
-   "text": "prototype versus __proto__",
+   "text": "prototype versus __proto__: two similar names",
    "id": "prototype-versus-proto",
    "line": 260
   },
@@ -435,6 +447,22 @@
     }
    ],
    "line": 392
+  },
+  {
+   "t": "p",
+   "text": "A class is not hoisted the way a function declaration is: using one above its declaration throws a `ReferenceError`. Calling a class without `new` throws a `TypeError`. Class bodies are always strict. Fields are initialised on each instance just before the constructor body runs, and in a subclass right after `super()` returns."
+  },
+  {
+   "t": "p",
+   "text": "`extends` sets two prototype links: instance methods through the prototypes, and static methods through the classes. A subclass without a constructor gets one that passes all arguments through. Prefer composition when the relationship is \"has a\" rather than \"is a\"."
+  },
+  {
+   "t": "p",
+   "text": "A private name must be declared in the class body. Outside it, `obj.#secret` is a syntax error, and the field does not appear in `Object.keys`, `JSON.stringify` or `console.log`. `#name in obj` is a brand check. Private fields hide data from other code, not from the user: anything in browser JavaScript can be read in DevTools."
+  },
+  {
+   "t": "p",
+   "text": "A getter without a setter makes the property read-only; assignment throws a `TypeError` in strict code. Inside a static method, `this` is the class, so `new this(...)` in a parent's factory builds the right subclass. `instanceof` walks the prototype chain. Primitives are never instances. Objects from another realm can fail `instanceof Array`; `Array.isArray` works across realms. The class cards stand in the [Command reference](#js-deeper/ref-classes)."
   },
   {
    "t": "table",
@@ -569,6 +597,10 @@
    "line": 0
   },
   {
+   "t": "p",
+   "text": "Map keys are compared with SameValueZero, like `===` except that `NaN` equals `NaN`. `m[key] = value` does not use the Map; it creates an ordinary property. Always use `set` and `get`. `new Set(array)` removes duplicates. `Object.groupBy` returns an object with no prototype and string keys; `Map.groupBy` keeps non-string keys. The Map, Set and `groupBy` cards stand in the [Command reference](#js-deeper/ref-map-set)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Iterators and generators",
@@ -577,7 +609,7 @@
   },
   {
    "t": "p",
-   "text": "`for...of`, spread, array destructuring, `Array.from`, `new Map(...)`, `new Set(...)` and `Promise.all` all accept any **iterable**: an object with a method under the key `Symbol.iterator` that returns an **iterator**. An iterator is an object with a `next()` method that returns `{ value, done }` each time it is called. Arrays, strings, Maps, Sets and NodeLists are iterable; plain objects are not.",
+   "text": "`for...of`, spread, array destructuring, `Array.from`, `new Map(...)`, `new Set(...)` and `Promise.all` all accept any **iterable**: an object with a method under the key `Symbol.iterator` that returns an **iterator**. An iterator is an object with a `next()` method that returns `{ value, done }` each time it is called. `Promise.all` waits for several promises together ([Asynchronous JavaScript](#js-async/promises)). Arrays, strings, Maps, Sets and NodeLists (lists of elements from the page) are iterable; plain objects are not.",
    "line": 665
   },
   {
@@ -1039,7 +1071,7 @@
   },
   {
    "t": "p",
-   "text": "Three browser rules differ from Node and Python. Specifiers must be URLs: `'./net.js'` with the `./` and the extension, never `'net'`. A **bare specifier** such as `'lodash'` works only with an import map or a bundler (Vite, esbuild), which resolve npm packages. And every module is a separate HTTP request, which bundlers combine for production.",
+   "text": "Three browser rules differ from Node and Python. Specifiers must be URLs: `'./net.js'` with the `./` and the extension, never `'net'`. A **bare specifier** such as `'lodash'` works only with an import map or a bundler (Vite, esbuild), which resolve npm packages. npm is the Node package manager ([Node.js](#node/npm)). A bundler is a tool that combines modules into fewer files. And every module is a separate HTTP request, which bundlers combine for production.",
    "line": 1040
   },
   {
@@ -1058,6 +1090,10 @@
    "t": "p",
    "text": "Data can be imported as well: `import config from './config.json' with { type: 'json' };` reads a JSON file like a module. The part after `with` is compulsory. It states what you expect, so a server that suddenly delivers a script under this name cannot make you run it. Browsers have had this since April 2025, and Node 22 and later have it too.",
    "line": 0
+  },
+  {
+   "t": "p",
+   "text": "Named exports are imported by their exact names. One default export is imported under any name the importer picks. Exports are static: they must appear at the top level, never inside `if` or functions. Static imports are hoisted: the whole module graph is linked before any of its code runs. Dynamic `import()` is an expression, may use a computed specifier, and returns the same cached namespace on later calls. The export, import and `import()` cards stand in the [Command reference](#js-deeper/ref-modules)."
   },
   {
    "t": "h",
@@ -1232,6 +1268,10 @@
    "t": "p",
    "text": "Line three is the classic trap: a regex with the `g` (or `y`) flag remembers where its last match ended in `lastIndex`, so calling `test` repeatedly on the same string walks through the matches and eventually returns `false`. Use a regex without `g` for `test`, or reset `lastIndex = 0`. The replacement function received each match and returned its replacement, here masking the last octet for a log you want to share.",
    "line": 1935
+  },
+  {
+   "t": "p",
+   "text": "`new RegExp(string)` needs doubled backslashes, and user text must be escaped first (`RegExp.escape`). Without `g`, `match` returns the first match with its groups; with `g` it returns every matched string and the groups are lost. No match gives `null`. `matchAll` needs `g` and yields full match objects. `replace` with a regex replaces the first match unless `g` is set; `replaceAll` with a regex requires `g`. The regex cards stand in the [Command reference](#js-deeper/ref-regex)."
   },
   {
    "t": "callout",
@@ -1622,6 +1662,10 @@
    "level": 2,
    "text": "Command reference",
    "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The class, Map, module and regex cards of this chapter. They are for looking a command up, not for reading in one go."
   },
   {
    "t": "h",

@@ -4,7 +4,7 @@
  "sub": "Values, types, operators, strings, numbers, control flow and functions, with the traps that catch Python programmers",
  "part": "web",
  "num": "",
- "time": 100,
+ "time": 105,
  "level": "core",
  "goals": [
   "Run JavaScript in a jsrun box, the browser console and Node.js in Terminal",
@@ -12,12 +12,28 @@
   "Declare variables with let and const and explain block scope, hoisting and the temporal dead zone",
   "Take strings apart with their methods and convert text to numbers"
  ],
+ "needs": [
+  "py-basics",
+  "code-lists",
+  "web-intro"
+ ],
+ "summary": [
+  "JavaScript runs in a jsrun box, the browser console and Node. ECMAScript is the language; the host supplies `console`, timers, `fetch` and, in a browser, the DOM.",
+  "Values have types. `typeof null` is `'object'`. Every `number` is a 64-bit float, exact only up to `Number.MAX_SAFE_INTEGER`; BigInt holds larger integers.",
+  "Use `===` and `!==`. `??` falls back only for `null` and `undefined`, so a configured 0 is kept. Empty arrays and objects are truthy.",
+  "`let` and `const` are block-scoped and stay in the temporal dead zone until their line. `const` freezes the binding, not the object.",
+  "Strings are UTF-16 code units. `replace` with a string changes only the first match. `Number` converts a whole value; `parseInt` reads a leading integer and needs a radix."
+ ],
  "file": "32-js-basics.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "JavaScript is the one language every browser runs, and with Node.js it runs on servers and in your Terminal too. In this chapter you will learn its core: how values and types work (including the ones that surprise Python programmers), how to declare variables safely, how operators convert between types, how to take strings apart and turn text into numbers, and how to write functions. Arrays, objects and JSON follow in [the next chapter](#js-data). You already program in Python, so the chapter moves quickly over familiar ideas and slows down wherever JavaScript behaves differently. The data is the book's home LAN: the router at 192.168.1.1, the Raspberry Pi at .50, the NAS at .60 that is always offline.",
+   "text": "[CSS](#css) left you with pages that look like a home lab. JavaScript is the language that changes them. It is the one language every browser runs, and with Node.js it runs on servers and in your Terminal too.",
    "line": 13
+  },
+  {
+   "t": "p",
+   "text": "In this chapter you will learn its core: how values and types work (including the ones that surprise Python programmers), how to declare variables safely, how operators convert between types, how to take strings apart and turn text into numbers, and how to write functions. Arrays, objects and JSON follow in [the next chapter](#js-data). You already program in Python, so the chapter moves quickly over familiar ideas and slows down wherever JavaScript behaves differently. The data is the book's home LAN: the router at 192.168.1.1, the Raspberry Pi at .50, the NAS at .60 that is always offline."
   },
   {
    "t": "callout",
@@ -54,7 +70,7 @@
   },
   {
    "t": "p",
-   "text": "The language is defined by **ECMAScript** (the standard ECMA-262), maintained by a committee called TC39 that publishes a new edition every June. ES2015 (also called ES6) was the big modernization: `let` and `const`, arrow functions, classes, modules, promises, template literals. Every edition since has added a handful of features, such as `?.` and `??` (ES2020) and `toSorted()` (ES2023).",
+   "text": "The language is defined by **ECMAScript** (the standard ECMA-262), maintained by a committee called TC39 that publishes a new edition every June. ES2015 (also called ES6) was the big modernisation: `let` and `const`, arrow functions, classes, modules, promises, template literals. Every edition since has added a handful of features, such as `?.` and `??` (ES2020) and `toSorted()` (ES2023).",
    "line": 20
   },
   {
@@ -559,7 +575,7 @@
   },
   {
    "t": "p",
-   "text": "A **BigInt** is an arbitrary-size integer written with an `n` suffix. You need it for values such as 64-bit interface byte counters from SNMP, database IDs, or nanosecond timestamps, all of which exceed the safe range.",
+   "text": "A **BigInt** is an arbitrary-size integer written with an `n` suffix. You need it for values such as 64-bit interface byte counters from SNMP (Simple Network Management Protocol, which reads those counters from network devices), database IDs, or nanosecond timestamps, all of which exceed the safe range.",
    "line": 300
   },
   {
@@ -734,7 +750,7 @@
   },
   {
    "t": "p",
-   "text": "Both attempts throw a `TypeError`: writing to a frozen property (\"Cannot assign to read only property 'port'\") and reassigning a `const` (\"Assignment to constant variable\"). In sloppy mode the first one would fail silently.",
+   "text": "Both attempts throw a `TypeError`: writing to a frozen property (\"Cannot assign to read only property 'port'\") and reassigning a `const` (\"Assignment to constant variable\"). In sloppy mode the first one would fail silently. The cards for `const`, `let` and `var` stand in the [Command reference](#js-basics/ref-variables): `const` declares a block-scoped name that cannot be reassigned, `let` a block-scoped name that can, and `var` a function-scoped name that you will meet in old code and should never write in new code.",
    "line": 449
   },
   {
@@ -1499,6 +1515,30 @@
    "line": 911
   },
   {
+   "t": "p",
+   "text": "`trim` returns a copy without whitespace at both ends; `trimStart` and `trimEnd` do one side. Inner whitespace stays. Text from files, forms and other programs usually ends in `\\n`, so trim before you compare or convert."
+  },
+  {
+   "t": "p",
+   "text": "`padStart` and `padEnd` pad a string to a target length and never truncate a string that is already long enough. Convert a number first with `String(n)` or a template literal. They replace Python's `:>8` and `:<8`; `padStart(n, '0')` zero-pads."
+  },
+  {
+   "t": "p",
+   "text": "`replace` with a string changes only the first match. `replaceAll` changes every occurrence. Both return a new string. Both also accept a regular expression. In the replacement, `$&` is the matched text, so write `$$` for a literal dollar sign."
+  },
+  {
+   "t": "p",
+   "text": "`slice(start, end)` is Python's `s[start:end]`, including negative positions, with no step. Out-of-range positions are clamped instead of throwing. Prefer `slice` to the older `substring`, which treats negatives as 0 and swaps its arguments when start is larger."
+  },
+  {
+   "t": "p",
+   "text": "`includes`, `startsWith` and `endsWith` return booleans and are case-sensitive. They are clearer than `indexOf(s) !== -1`. For a case-insensitive test, lower-case both sides first."
+  },
+  {
+   "t": "p",
+   "text": "`split` cuts at every separator, so two separators in a row produce an empty string. `split('')` splits into UTF-16 code units; use `[...str]` for characters. The optional `limit` caps the number of items and discards the rest, unlike Python's `maxsplit`. The cards for these methods stand in the [Command reference](#js-basics/ref-string-methods)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Numbers, conversion and Math",
@@ -1566,6 +1606,10 @@
    "line": 1075
   },
   {
+   "t": "p",
+   "text": "The cards for `Number()`, `parseInt()`, `Number.isNaN()`, `toFixed` and `Math.round` stand in the [Command reference](#js-basics/ref-numbers). `Number('')` is 0, so check for an empty form field before converting. Never call `Number` with `new`. Without a radix, `parseInt` treats a `0x` prefix as base 16, so always pass 10 or the base you mean. `toFixed` returns a string, so do the arithmetic first and format last. `Math.random()` is not suitable for security tokens; use `crypto.getRandomValues()` or `crypto.randomUUID()`."
+  },
+  {
    "t": "code",
    "lang": "jsrun",
    "attrs": {},
@@ -1598,7 +1642,7 @@
      "children": []
     },
     {
-     "text": "`for (const x of iterable)` walks the **values** of anything iterable: arrays, strings (by code point), Maps, Sets, NodeLists. This is Python's `for x in xs`. Use `arr.entries()` to get `[index, value]` pairs, like `enumerate`.",
+     "text": "`for (const x of iterable)` walks the **values** of anything iterable: arrays, strings (by code point), Maps, Sets, NodeLists (the lists of elements a browser query returns). This is Python's `for x in xs`. Use `arr.entries()` to get `[index, value]` pairs, like `enumerate`.",
      "children": []
     },
     {
@@ -1636,6 +1680,10 @@
    "t": "p",
    "text": "`for...in` on the array produced the string keys `'0'`, `'1'` and the stray `'note'`; `for...of` produced the numbers. On a plain object `for...in` is fine, though [`Object.entries`](#js-data/objects) is usually clearer.",
    "line": 1261
+  },
+  {
+   "t": "p",
+   "text": "The cards for `for...of`, `for...in` and `switch` stand in the [Command reference](#js-basics/ref-control). `for...of` can `break`; `forEach` cannot. Plain objects are not iterable. `for...in` on an array yields index strings, so `i + 1` becomes `'01'`. `switch` compares with `===` and falls through until `break`."
   },
   {
    "t": "h",
@@ -2065,7 +2113,7 @@
       }
      ],
      "answers": [],
-     "why": "`let` and `const` are hoisted but stay uninitialized until their line runs. Only `var` reads as `undefined` early.",
+     "why": "`let` and `const` are hoisted but stay uninitialised until their line runs. Only `var` reads as `undefined` early.",
      "line": 2549
     }
    ],
@@ -2076,6 +2124,10 @@
    "level": 2,
    "text": "Command reference",
    "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The variable, string, number and control-flow cards of this chapter. They are for looking a command up, not for reading in one go."
   },
   {
    "t": "h",

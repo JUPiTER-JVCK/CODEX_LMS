@@ -11,11 +11,23 @@
   "Convert data to and from JSON and say what does not survive the trip",
   "Read and write dates without the traps of months and time zones"
  ],
+ "needs": [
+  "js-basics",
+  "code-lists",
+  "web-intro"
+ ],
+ "summary": [
+  "An array is an ordered list. `push`, `sort` and `splice` change it in place; `map`, `filter`, `slice` and `toSorted` return something new.",
+  "`sort` without a comparator orders elements as text, so `[10, 9, 1]` becomes `[1, 10, 9]`. Pass `(a, b) => a - b` for numbers, and use `toSorted` when the original order must stay.",
+  "An object stores properties under string or symbol keys. `Object.entries` turns those properties into pairs, so every array method becomes available. Destructuring unpacks by position or by name.",
+  "JSON is stricter than JavaScript literals. `undefined` properties disappear, dates become strings, and `NaN` becomes `null`.",
+  "A `Date` stores milliseconds since the Unix epoch. Months count from 0, and a date-time string without `Z` or an offset is read as local time."
+ ],
  "file": "32a-js-data.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "[JavaScript Fundamentals](#js-basics) worked with single values. This chapter is about collections of them: arrays and the methods that turn one list into another, objects, JSON (the text format of web APIs) and dates. The data is again the home LAN, the six devices of the book's practice server. At the end, a table sets Python and JavaScript side by side."
+   "text": "[JavaScript Fundamentals](#js-basics) ended with functions as values and with callbacks. This chapter is about collections of those values: arrays and the methods that turn one list into another, objects, JSON (the text format of web APIs) and dates. The data is again the home LAN, the six devices of the book's practice server. At the end, a table sets Python and JavaScript side by side."
   },
   {
    "t": "h",
@@ -202,6 +214,42 @@
    "line": 1613
   },
   {
+   "t": "p",
+   "text": "`push` appends and returns the new length, not the array, so it cannot be chained. `pop` returns the last element, or `undefined` for an empty array. `unshift` and `shift` do the same at index 0 and are slower on large arrays because every element moves. `const list = arr.push(x)` stores a number; for a new array use `[...arr, x]`."
+  },
+  {
+   "t": "p",
+   "text": "`splice` removes, replaces or inserts in place and returns the removed items. `slice` copies a range and leaves the array alone. `slice()` with no arguments copies the whole array. The copy is shallow."
+  },
+  {
+   "t": "p",
+   "text": "`includes` and `indexOf` search for a value with strict equality, except that `includes` also finds `NaN`. They cannot find an object by its contents; use `find` or `some` for that."
+  },
+  {
+   "t": "p",
+   "text": "`find` returns the first element whose callback is truthy, or `undefined`. `findIndex` returns its index or -1. `findLast` and `findLastIndex` (ES2023) search from the end. Guard a miss before reading properties."
+  },
+  {
+   "t": "p",
+   "text": "`filter` copies the elements whose callback is truthy. `map` returns a new array of the callback's results. Use `map` when you want the new array; for side effects use `for...of` or `forEach`. `['1', '2', '3'].map(parseInt)` gives `[1, NaN, NaN]` because the index becomes the radix."
+  },
+  {
+   "t": "p",
+   "text": "`reduce` feeds an accumulator through a callback. Always pass `initialValue`: without it an empty array throws `TypeError: Reduce of empty array with no initial value`. The accumulator can be a number, an object, a Map or an array."
+  },
+  {
+   "t": "p",
+   "text": "`sort` mutates and, without a comparator, orders as text. The sort is stable since ES2019. `sorted = arr.sort()` also reorders `arr`. `toSorted` returns a sorted copy and leaves the original unchanged. Its siblings `toReversed`, `toSpliced` and `with` are the copying versions of `reverse`, `splice` and index assignment. `toSorted` is in Node 20+, Chrome 110+, Safari 16+ and Firefox 115+; for older runtimes write `[...arr].sort(...)`."
+  },
+  {
+   "t": "p",
+   "text": "`join` makes one string; `null` and `undefined` become empty strings. `flat` concatenates sub-arrays up to `depth` levels and drops holes. `flatMap` maps and flattens one level. `some` is true if any callback is truthy; `every` if all are. On an empty array `some` is false and `every` is true."
+  },
+  {
+   "t": "p",
+   "text": "`Array.from` builds an array from an iterable or array-like, and can map as it copies. `Array.from({ length: n }, (_, i) => ...)` is the usual stand-in for Python's `range`. `Array.of(...items)` builds an array from its arguments. The array cards stand in the [Command reference](#js-data/ref-arrays)."
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Objects",
@@ -275,6 +323,10 @@
    "t": "p",
    "text": "The `[, ms]` pattern skips the first element of each pair. The final line is the shallow-copy trap: `merged` got its own `ip`, but `merged.net` and `device.net` are one object, so changing the VLAN through one name changed it for both. `structuredClone(device)` makes a true deep copy.",
    "line": 1987
+  },
+  {
+   "t": "p",
+   "text": "Object destructuring can rename (`key: alias`), supply a default used only for `undefined`, and nest. Destructuring a property of `undefined` or `null` throws a `TypeError`, so give nested patterns a default object. `Object.keys` and `Object.values` return only own enumerable string keys, in the standard order. `Object.entries` is Python's `dict.items()`. `Object.fromEntries` builds an object from pairs; later duplicate keys overwrite earlier ones. The object cards stand in the [Command reference](#js-data/ref-objects)."
   },
   {
    "t": "anatomy",
@@ -964,6 +1016,10 @@
    "level": 2,
    "text": "Command reference",
    "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The array and object cards of this chapter. They are for looking a method up, not for reading in one go."
   },
   {
    "t": "h",

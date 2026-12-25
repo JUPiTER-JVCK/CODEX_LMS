@@ -1,20 +1,32 @@
 {
  "id": "js-async",
  "title": "Asynchronous JavaScript: Promises and fetch",
- "sub": "The event loop, promises, async and await, and fetch with status checks, timeouts and retries",
+ "sub": "The event loop, promises, async and await, and fetch with status checks, time-outs and retries",
  "part": "web",
  "num": "",
  "time": 105,
  "level": "intermediate",
  "goals": [
   "Predict the output order of synchronous code, microtasks and timers",
-  "Fetch JSON with status checks, timeouts and retries using promises and async/await"
+  "Fetch JSON with status checks, time-outs and retries using promises and async/await"
+ ],
+ "needs": [
+  "js-deeper",
+  "js-data",
+  "web-intro"
+ ],
+ "summary": [
+  "JavaScript runs your code on one thread. After the script, and after every task, the event loop runs all queued microtasks before it takes the next task.",
+  "A promise starts pending and settles once, fulfilled or rejected. `then` returns a new promise. `Promise.all` waits for every input; `allSettled` reports each outcome and never rejects.",
+  "An `async` function always returns a promise. `await` pauses that function, not the program. Start independent requests together; `await` inside `forEach` does not wait.",
+  "`fetch` rejects when no response arrived, and also when a CORS check hides a response that did arrive. A 404 is a successful fetch of an error page, so check `res.ok`.",
+  "`fetch` has no time-out option. An `AbortController` cancels the request. Retry 503 and 429 with a pause; do not retry 400 or 404."
  ],
  "file": "33a-js-async.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "JavaScript's one thread never stops to wait, which is why almost every web API returns a promise. This chapter shows how that works: the event loop that takes turns, promises for results that are not there yet, `async` and `await`, and `fetch` with status checks, timeouts and retries against the practice server. Every output below is exact; run the boxes, then change them."
+   "text": "[JavaScript in Depth](#js-deeper) left you with closures, `this`, modules and errors. JavaScript's one thread never stops to wait, which is why almost every web API returns a promise. This chapter shows how that works: the event loop that takes turns, promises for results that are not there yet, `async` and `await`, and `fetch` with status checks, time-outs and retries against the practice server. Every output below is exact; run the boxes, then change them."
   },
   {
    "t": "h",
@@ -80,6 +92,10 @@
    "line": 1189
   },
   {
+   "t": "p",
+   "text": "`setTimeout` runs a function once, as a task, after at least the given delay; `clearTimeout` cancels it. The delay is a minimum. `setTimeout(obj.method, 100)` loses `this`. `setInterval` repeats until `clearInterval`; keep the id. For polling, a chain of `setTimeout` calls is safer than `setInterval`, which keeps firing while a slow request is still pending. `queueMicrotask` queues a function as a microtask, after the current code and before any timer. A microtask that keeps queueing microtasks starves the task queue. The timer and microtask cards stand in the [Command reference](#js-async/ref-event-loop)."
+  },
+  {
    "t": "code",
    "lang": "jsrun",
    "attrs": {},
@@ -122,7 +138,7 @@
   {
    "t": "h",
    "level": 3,
-   "text": "Chaining",
+   "text": "Promise chaining: then returns a new promise",
    "id": "chaining",
    "line": 1312
   },
@@ -176,7 +192,7 @@
      "`Promise.race(ps)`",
      "the first settles, either way",
      "that value or reason",
-     "timeouts"
+     "time-outs"
     ],
     [
      "`Promise.any(ps)`",
@@ -198,8 +214,12 @@
   },
   {
    "t": "p",
-   "text": "`Promise.all` rejects as soon as one input rejects, but it cannot cancel the others: they keep running and their results are thrown away. The race shows the same thing: the slow request still completed 1.2 seconds after the timeout won, which is why real timeouts use `AbortController` (in the fetch section) to actually stop the request.",
+   "text": "`Promise.all` rejects as soon as one input rejects, but it cannot cancel the others: they keep running and their results are thrown away. The race shows the same thing: the slow request still completed 1.2 seconds after the time-out won, which is why real time-outs use `AbortController` (in the fetch section) to actually stop the request.",
    "line": 1389
+  },
+  {
+   "t": "p",
+   "text": "Creating a promise does not run code in the background: the executor runs immediately, on the one thread. `then` callbacks always run as microtasks. `Promise.all` waits; the requests are already running, and the result array matches input order. `allSettled` never rejects. `race` settles like the first input, fulfilled or rejected, and does not cancel the losers. `any` fulfils with the first success, or rejects with an `AggregateError` if all reject. The promise cards stand in the [Command reference](#js-async/ref-promises)."
   },
   {
    "t": "h",
@@ -372,7 +392,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "fetch in depth",
+   "text": "fetch: requests, status and the body",
    "id": "fetch",
    "line": 1624
   },
@@ -393,6 +413,10 @@
    "t": "p",
    "text": "A body is a stream and can be read once (`res.clone()` before reading if you need it twice). Header names are case-insensitive. Network failures reject with a `TypeError` whose message depends on the browser (\"Failed to fetch\" in Chrome, \"Load failed\" in Safari), so test the type, not the text.",
    "line": 1656
+  },
+  {
+   "t": "p",
+   "text": "The promise fulfils with `res.status`, `res.ok`, `res.statusText`, `res.headers` and `res.url`. Read the body with `json()`, `text()`, `blob()` or `arrayBuffer()`, once. `res.json()` ignores `Content-Type`, so check it when an error page might come back as HTML. A `204 No Content` response has no body to parse. `if (res.status === 200)` misses 201 and 204; use `res.ok` for any success. `fetch` is global in browsers and in Node 18+. The `fetch`, `json` and `AbortController` cards stand in the [Command reference](#js-async/ref-fetch)."
   },
   {
    "t": "h",
@@ -462,13 +486,13 @@
   {
    "t": "h",
    "level": 3,
-   "text": "Timeouts and cancellation",
+   "text": "Time-outs and cancellation: AbortController",
    "id": "timeouts-and-cancellation",
    "line": 1715
   },
   {
    "t": "p",
-   "text": "`fetch` has no timeout option. An **AbortController** provides a signal you pass to `fetch`; calling `abort()` cancels the request, closes the connection and rejects the promise with an `AbortError`:",
+   "text": "`fetch` has no time-out option. An **AbortController** provides a signal you pass to `fetch`; calling `abort()` cancels the request, closes the connection and rejects the promise with an `AbortError`:",
    "line": 1717
   },
   {
@@ -481,13 +505,13 @@
   },
   {
    "t": "p",
-   "text": "The `finally` clears the timer on both paths. Modern runtimes also offer `AbortSignal.timeout(ms)`, a ready-made signal that aborts after `ms` and rejects the fetch with a `TimeoutError` instead of an `AbortError`, and `AbortSignal.any([a, b])` to combine a user's cancel button with a timeout.",
+   "text": "The `finally` clears the timer on both paths. Modern runtimes also offer `AbortSignal.timeout(ms)`, a ready-made signal that aborts after `ms` and rejects the fetch with a `TimeoutError` instead of an `AbortError`, and `AbortSignal.any([a, b])` to combine a user's cancel button with a time-out.",
    "line": 1743
   },
   {
    "t": "h",
    "level": 3,
-   "text": "Retrying",
+   "text": "Retrying: pause after a transient failure",
    "id": "retrying",
    "line": 1745
   },
@@ -752,6 +776,10 @@
    "level": 2,
    "text": "Command reference",
    "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The timer, promise and fetch cards of this chapter. They are for looking a command up, not for reading in one go."
   },
   {
    "t": "h",
