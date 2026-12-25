@@ -1,0 +1,5 @@
+item,kind,from,to,action,reason
+1401c8c41f06,table,hack-ssh/keys,hack-ssh/keys,merged,"Same table; timeout is now time-out, and the agent-forwarding row says see the paragraph below, because the explanation is the next paragraph."
+e61b17ac0efa,table,hack-spoof/arp,hack-spoof/arp,merged,"Same table; the second exercise is now the second Practice exercise, and TLS is the TLS section below."
+04734285b1e4,table,hack-spoof/tls,hack-spoof/tls,merged,"Same table; SNI and Encrypted Client Hello are glossed, with a link to tls/identity."
+66d8653b75e5,table,hack-priv/enum,hack-priv/enum,merged,"Same table; the PATH exercise now stands under Practice."

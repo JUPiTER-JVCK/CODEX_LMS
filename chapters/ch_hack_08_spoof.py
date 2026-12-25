@@ -32,9 +32,9 @@ blocks = [
     accept a reply that **nobody asked for** (a "gratuitous ARP") and update their cache on the strength of it alone. ARP spoofing exploits exactly that: send a victim an unsolicited reply claiming to be the router, and its outbound traffic now goes to you first. Do the same to the router, claiming to be
     the victim, and you can relay traffic in both directions, reading and optionally altering it before passing it on. That is the mechanism behind the term **man-in-the-middle**: not a single clever trick, but one cheap forgery that moves you onto a path you were never on.'''),
     WIDGET('hkarp'),
-    P('''The practice terminal\'s `sec/arp.txt` (one of the lab files listed in [Rules, Law and Your Lab](#hack-rules)) is a Mac\'s ARP cache during exactly this. Read it the way [the DNS chapter](#hack-dns) read a resolver log: look for the one fact that should never be true.'''),
+    P('''The practice terminal\'s `sec/arp.txt` (one of the lab files listed in [Rules, Law and Your Lab](#hack-rules)) is a Mac\'s ARP cache during exactly this. Read it the way [the DNS chapter](#hack-dns) read a resolver log: look for a MAC that answers for a name that is not its own.'''),
     WIDGET('sim', cwd='~/lab', chapter='hack-spoof'),
-    P('''One MAC address answers for two different names and addresses: the router and the Pi. The Pi is claiming the router’s address; `pi.lan` is still the Pi’s own name and MAC. A device cannot be in two places on the network at once, so either an inventory label is wrong, or the Pi is poisoning the other side’s cache
+    P('''One MAC address answers for two different names and addresses: the router and the Pi. The Pi is claiming the router’s address; `pi.lan` is still the Pi’s own name and MAC. One MAC on two names is a lead, not a verdict: a router using proxy ARP, or one interface with several addresses, can legitimately answer for both. Here the Pi is poisoning the other side’s cache
     to sit on the path. Build the same check as structured data, which is what a monitoring agent would actually run:'''),
     RUN(ARP_TABLE.strip() + '''
 

@@ -9,25 +9,25 @@
  ],
  "base": "a943c128cd3899ca6efe0d5cf4902d090a769c3a",
  "times": {
-  "hack-ssh": {"formula": 89, "rounded": 90, "stated": 90},
-  "hack-spoof": {"formula": 74, "rounded": 75, "stated": 75},
-  "hack-web": {"formula": 121, "rounded": 120, "stated": 120},
-  "hack-priv": {"formula": 107, "rounded": 105, "stated": 105},
-  "hack-blue": {"formula": 61, "rounded": 60, "stated": 60}
+  "hack-ssh": {"formula": 88.58, "rounded": 90, "stated": 90},
+  "hack-spoof": {"formula": 74.02, "rounded": 75, "stated": 75},
+  "hack-web": {"formula": 120.80, "rounded": 120, "stated": 120},
+  "hack-priv": {"formula": 106.64, "rounded": 105, "stated": 105},
+  "hack-blue": {"formula": 60.92, "rounded": 60, "stated": 60}
  },
  "errata": {
-  "E006": "already fixed. The SSRF exercise still asks for loopback, private and link-local, and the solution still says is_private is true for 169.254.169.254 and for 127.0.0.1.",
+  "E006": "already fixed, and the mapped-address clause is corrected. The SSRF exercise still asks for loopback, private and link-local, and the solution still says is_private is true for 169.254.169.254 and for 127.0.0.1. On Python 3.12.16, is_private is also true for ::ffff:10.0.0.1, ::ffff:127.0.0.1 and ::ffff:169.254.169.254. The unit-start sentence that grouped IPv4-mapped addresses with ranges the flag misses is corrected. 100.64.0.0/10 and multicast, including mapped forms, still need their own checks.",
   "E011": "already fixed. hack-ssh/pivot still says a remote forward is reachable by default only from the server itself.",
   "E022": "already fixed. The hash tip still checks evidence/SHA256SUMS from the parent folder.",
   "E094": "already fixed. The upload tip still agrees with sec-files/defence.",
   "E268": "already closed as wrong. The defend program still counts failures on other accounts.",
   "E269": "already fixed. hack-ssh/real and hack-blue/real still use process BEGINSWITH \"sshd\".",
   "E270": "already fixed. The ARP paragraph still says the Pi is claiming the router's address, and pi.lan is still the Pi's own name.",
-  "E271": "already fixed. The ARP checkpoint still says one MAC on two names is a lead.",
+  "E271": "already fixed. The ARP checkpoint still says one MAC on two names is a lead. The ARP paragraph now says the same, because the leftover sentences contradicted that checkpoint.",
   "E272": "already fixed. The SQL injection paragraph still says AND binds before OR.",
-  "E273": "already fixed. The API transcript still uses /api/Products/1.",
+  "E273": "already fixed. The API transcript still uses /api/Products/1. The following sentence no longer names /rest/user/<id>; Juice Shop has /api/Users/:id and named /rest/user routes, and no /rest/user/:id.",
   "E274": "already fixed. The protocol box still says the session cookie does not show that the user meant to send the request.",
-  "E275": "already fixed. The PATH exercise why still leads to zsh-basics/resolve. This unit also sent the PATH paragraph to zsh-basics/resolve and dropped the py-modules link, as C2 asked.",
+  "E275": "already fixed. The PATH exercise why still leads to zsh-basics/resolve. This unit also sent the PATH paragraph to zsh-basics/resolve and dropped the py-modules link, as C2 asked. py-modules does not teach the shell search of PATH.",
   "E276": "already fixed. The checkpoint still says a root editor can read and write files the invoking user could not reach.",
   "E277": "gone with hack-modern/oauth. Not in this unit's remaining chapters.",
   "E278": "already fixed. The containers section no longer has the 127.0.0.1 sentence.",
@@ -37,7 +37,10 @@
   "E282": "already fixed. The severity section still says likelihood here means how hard the tunnel is to exploit.",
   "E353": "already fixed. The pivot paragraph still names the foothold, the server and the attacker's machine."
  },
- "errata_new": [],
+ "errata_new": [
+  "hack-web/api: /rest/user/<id> was already at unit start and is not a Juice Shop route. Corrected in this unit after the second reader, because the same section's transcript already uses the real API paths.",
+  "hack-spoof lab hkarp in src/ws-9-hack-f-spoof.js still says a device cannot be in two places at once. This unit edits chapters only. Lead file."
+ ],
  "locked": [],
  "later": [
   [
@@ -77,6 +80,10 @@
    "STYLE.md"
   ],
   [
+   "hack-spoof lab hkarp still says a device cannot be in two places at once. The chapter and the checkpoint now treat one MAC on two names as a lead. The lab file is not this unit's.",
+   "Second reader, hack-spoof/arp"
+  ],
+  [
    "hack-priv title is now Privilege Escalation: Machines, Containers and Cloud. Other chapters that still print the short title were not edited.",
    "Audit U23b, C16; this unit edits only its five chapters"
   ]
@@ -91,14 +98,15 @@
   "host key, known_hosts, ssh-agent and jump host stay out of the hack-ssh glossary; their homes are in ssh.",
   "No glossary term was moved or dropped in this unit."
  ],
+ "ledger": "docs/restructure/notes/U23b.csv, 4 rows. check --phase 4 still reports the four changed tables until the lead copies them into ledger.csv.",
  "follow": [
-  "after fields: hack-ssh hack-physical, hack-spoof hack-ssh, hack-web hack-spoof, hack-priv hack-web, hack-blue hack-priv. hack-blue closes to itp-intro. The build succeeded.",
-  "Study times, nearest five: hack-ssh 90, hack-spoof 75, hack-web 120, hack-priv 105, hack-blue 60. Formula values were 89, 74, 121, 107, 61. The capstone project of hack-blue states 180 minutes of its own and is not in the chapter formula.",
+  "after fields: hack-ssh hack-physical, hack-spoof hack-ssh, hack-web hack-spoof, hack-priv hack-web, hack-blue hack-priv. hack-blue closes to itp-intro.",
+  "Study times, nearest five: hack-ssh 90, hack-spoof 75, hack-web 120, hack-priv 105, hack-blue 60. Formula values were 88.58, 74.02, 120.80, 106.64, 60.92. The capstone project of hack-blue states 180 minutes of its own and is not in the chapter formula.",
   "Practice headings added in all five chapters. Item IDs stay.",
-  "Four tables changed, so check --phase 4 reports them gone until the lead adds ledger lines: hack-ssh/keys (time-out; see the paragraph below), hack-spoof/arp (second Practice exercise; TLS section below), hack-spoof/tls (SNI, Encrypted Client Hello, link to tls/identity), hack-priv/enum (PATH exercise under Practice).",
+  "Four tables changed. Ledger lines are in notes/U23b.csv for the lead: hack-ssh/keys, hack-spoof/arp, hack-spoof/tls, hack-priv/enum.",
   "hack-priv remaining locked box Your own systems only is unchanged. The duplicate was already deleted with Gotti's yes.",
   "README and contents tables are generated by the lead.",
-  "The second reader of Task 4.4 was not run. This unit did steps 1 and 2 only."
+  "Second reader answers are in changes/U23b.md. This unit does not approve its own text."
  ],
  "facts": {
   "hack-ssh": [
@@ -112,7 +120,7 @@
    "practice is new"
   ],
   "hack-spoof": [
-   "arp: new link #wireshark/case-arp; exercises moved to practice; E270 already in the unit start",
+   "arp: new link #wireshark/case-arp; exercises moved to practice; E270 already in the unit start; leftover never-true and two-places sentences now match the checkpoint",
    "tls: missing #http and #crypto; new #crypto-pki, #tls, #tls/identity, #sec-web/hsts",
    "ipspoof: checkpoint and project moved to practice; E271 already in the unit start",
    "practice is new"
@@ -120,9 +128,9 @@
   "hack-web": [
    "opening: new link #hack-spoof",
    "sqli, xss-csrf, api: E272, E274 and E273 already in the unit start",
-   "bola: new link #sec-access/authorisation; exercise moved to practice",
-   "ssrf: E006 already in the unit start; exercise moved to practice",
-   "api: new Content-Length, Transfer-Encoding and two, the request-smuggling sentences",
+   "bola: heading keeps the most common finding; new link #sec-access/authorisation; exercise moved to practice",
+   "ssrf: E006 already in the unit start; mapped addresses are covered by is_private; exercise moved to practice",
+   "api: /api/Users/<id> replaces /rest/user/<id>; new Content-Length, Transfer-Encoding and two, the request-smuggling sentences",
    "uploads: exercises, checkpoint and project moved to practice",
    "practice is new"
   ],
@@ -138,7 +146,7 @@
   "hack-blue": [
    "opening: missing six; new links #hack-priv, #wltest/report, #rf-capstone/sample",
    "severity: new links #wltest/severity and #hack-blue/practice; E282 already in the unit start",
-   "report: the four-questions paragraph shrank to two sentences and #wltest/report; the complete report table stays; E022 and E281 already in the unit start; exercise moved to practice",
+   "report: the four questions are stated again; #wltest/report lists the parts of a finding; the complete report table stays; E022 and E281 already in the unit start; exercise moved to practice",
    "capstone: project moved to practice; the section keeps the map",
    "real: sshd-session is E269, already fixed",
    "next: physical and local access added to the course list after C15",
@@ -147,11 +155,13 @@
  },
  "questions": [
   "Should hack-web/real use toscrape.com or the local Juice Shop instead of github.com?",
-  "Should the lead add the four table ledger lines before the wave merge?"
+  "Should the lead add the four table ledger lines before the wave merge?",
+  "Should the lead correct the hkarp lab sentence that still says a device cannot be in two places at once?"
  ],
  "not_run": [
-  "The second reader of Task 4.4 was not run. This unit does not approve its own text.",
+  "This editor does not approve its own text. The second-reader answers are in changes/U23b.md.",
   "test/blocks.py was not run: Playwright is not installed in this environment, and dist/ was not rebuilt. No RUN block of these five chapters was edited, so no expected output changed.",
+  "Juice Shop was not started. The /api/Users/:id and /rest/user routes were read in the project's server.ts, the same source E273 used.",
   "The browser reader was not opened.",
   "github.com in hack-web/real was not replaced. The suspected rule-8 issue is in notes, not proved as a broken command.",
   "IMDSv2, request-smuggling as a full section, and the extra spray exercise were not written. They stand in Later."

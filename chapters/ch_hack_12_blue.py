@@ -65,7 +65,7 @@ blocks = [
         ['Findings', 'the engineers who will fix them', 'one entry per finding: title, severity, affected target, evidence, business impact, and a specific, actionable fix'],
         ['Appendix', 'anyone who needs to reproduce or verify a finding later', 'full raw output, request/response pairs, scan results'],
     ], 'The shape of a report'),
-    P('''[Wireless Security Testing](#wltest/report) listed the parts of a single finding, and the table above is the home of the complete report those findings sit in. A fix
+    P('''A finding earns its place by answering four questions: what did you find, how do you know, why it matters to this organisation, and what should change. [Wireless Security Testing](#wltest/report) listed the parts of a single finding, and the table above is the home of the complete report those findings sit in. A fix
     that says "harden the server" is not a fix; "set `PasswordAuthentication no` in `/etc/ssh/sshd_config` on web01 and restart sshd" is.'''),
     CALLOUT('tip', 'Hash your evidence when you collect it',
             '''Record a **SHA-256** of every file you keep as evidence (captures, logs, screenshots, disk images) at the moment you collect it, in your notes and in the report's appendix: `shasum -a 256 evidence/* > evidence/SHA256SUMS`. From the parent folder, anyone can later run `shasum -a 256 -c evidence/SHA256SUMS` to show nothing changed. Do not rely on MD5 or SHA-1 alone, even though older forensic tools still print them:

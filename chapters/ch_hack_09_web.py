@@ -46,7 +46,7 @@ blocks = [
             'how long it lives, and who else can read it. The `jwt` lab in the [APIs chapter](#apis) is worth revisiting now: notice that editing the payload breaks the signature, and ask yourself what would happen if the server never checked the `alg` field in the header at all, or accepted a signature made '
             'with a key an attacker could also obtain, which is exactly the handful of real-world JWT library bugs that this family of attack has exploited.'),
 
-    H2('Broken access control: IDOR and BOLA', 'bola'),
+    H2('Broken access control: IDOR, BOLA and the most common finding in real tests', 'bola'),
     P('''Authentication answers "who are you?"; **authorisation** answers "are you allowed to do this, to this specific thing?" A huge share of real findings are a server that checks the first question and quietly skips the second. The classic shape is an **insecure direct object reference
     (IDOR)**: a URL or API call names a resource by an ID (`/invoices/1042`, `?user_id=88`), and changing that ID returns somebody else\'s data because nothing on the server checked that the logged-in user owns `1042`. The OWASP API Security project calls the same bug **BOLA**, broken object-level
     authorisation, which is worth knowing because API documentation and automated scanners increasingly use that name. [Authorisation and Sessions](#sec-access/authorisation) showed the same invoice from the defender’s side.'''),
@@ -88,7 +88,7 @@ blocks = [
         $ for id in 1 2 3 4 5; do curl -s -o /dev/null -w "%{http_code} " http://127.0.0.1:3000/api/Products/$id; done; echo
         200 200 200 200 200
         '''),
-    P('''That loop is a one-line, read-only version of the IDOR check: sequential IDs that all answer `200` on a **product** catalogue are expected (it is meant to be public); the same loop against `/rest/user/<id>` or an order endpoint, returning other people\'s data without you having logged in
+    P('''That loop is a one-line, read-only version of the IDOR check: sequential IDs that all answer `200` on a **product** catalogue are expected (it is meant to be public); the same loop against `/api/Users/<id>` or an order endpoint, returning other people\'s data without you having logged in
     as them, is the finding.'''),
     P('''**HTTP request smuggling** is a different API-shaped fault: two servers on the same path read the same bytes and disagree about where one request ends. The lab below steps through the two classic disagreements, CL.TE (one server trusts `Content-Length`, the next trusts `Transfer-Encoding`) and TE.CL (the other way round), and shows the leftover bytes that land on the next visitor.'''),
     H2('File uploads: when one file is two things', 'uploads'),
@@ -219,7 +219,7 @@ blocks = [
            print(f"{is_safe_target(host, resolve)!s:5} {host}")
        ''',
        hints=['`ipaddress` gives you `is_loopback`, `is_private` and `is_link_local` directly; you do not need to list the ranges by hand.', 'A name that will not resolve at all is not safe either: treat `None` as a rejection, not as "nothing to check".'],
-       why='''In Python, `is_private` is true for 169.254.169.254 and for 127.0.0.1; a validator that must also refuse 100.64.0.0/10, multicast, and IPv4-mapped IPv6 addresses needs those checks as well. This exercise still asks for loopback, private and link-local explicitly rather than trusting one flag to mean "every bad range".''',
+       why='''In Python, `is_private` is true for 169.254.169.254 and for 127.0.0.1, and for the IPv4-mapped forms of those addresses and of a private address such as `::ffff:10.0.0.1`. A validator that must also refuse 100.64.0.0/10 and multicast, including when those addresses arrive IPv4-mapped, needs those checks as well. This exercise still asks for loopback, private and link-local explicitly rather than trusting one flag to mean "every bad range".''',
        starter='''
        import ipaddress
 
@@ -375,8 +375,8 @@ grep -iE 'content-security-policy|x-frame-options|strict-transport-security' /tm
             [('SSRF; a missing network control', False), ('IDOR/BOLA; a missing server-side object-level authorisation check', True), ('CSRF; a missing token', False), ('Mass assignment; a missing allow-list', False)],
             'The server checked that the user was logged in, but not that the logged-in user owns the specific resource being requested. That per-object check is what IDOR/BOLA testing looks for.'),
           Q('In Python, what does `is_private` cover when you validate an SSRF target?',
-            [('They mean the same thing in every library', False), ('It is true for 169.254.169.254 and for 127.0.0.1; 100.64.0.0/10, multicast and IPv4-mapped IPv6 addresses still need their own checks', True), ('It is true only for RFC 1918 ranges, so link-local must be checked separately', False), ('is_private is false for 127.0.0.1', False)],
-            'In Python, `is_private` is true for 169.254.169.254 and for 127.0.0.1; a validator that must also refuse 100.64.0.0/10, multicast, and IPv4-mapped IPv6 addresses needs those checks as well.'),
+            [('They mean the same thing in every library', False), ('It is true for 169.254.169.254, for 127.0.0.1 and for IPv4-mapped private, loopback and link-local addresses; 100.64.0.0/10 and multicast still need their own checks', True), ('It is true only for RFC 1918 ranges, so link-local must be checked separately', False), ('is_private is false for 127.0.0.1', False)],
+            'In Python, `is_private` is true for 169.254.169.254 and for 127.0.0.1, and for the IPv4-mapped forms of those addresses and of a private address. A validator that must also refuse 100.64.0.0/10 and multicast, including when those addresses arrive IPv4-mapped, needs those checks as well.'),
           Q('An endpoint accepts a JSON body and applies every field it contains to a user record. What is the risk, and the fix?',
             [('None, as long as the user is authenticated', False), ('Mass assignment; restrict updates to an explicit allow-list of fields, enforced on the server', True), ('SQL injection; escape the JSON', False), ('CSRF; add a token', False),],
             'Blindly applying a request body lets a client set fields it was never meant to touch, such as a role or admin flag. The server must decide which fields are updatable, not infer it from what the client happened to send.')),
