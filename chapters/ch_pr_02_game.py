@@ -11,7 +11,7 @@ blocks = [
         ['You practise', 'vectors, the game loop, separating rules from drawing, testing'],
     ]),
     KIT('game', 'Six files. Save them if you want to compare with your own, but type the important parts yourself: that is where the learning is.', 'Drift'),
-    H2('The most important decision: two files', 'split'),
+    H2('Rules and drawing: the most important decision', 'split'),
     P('`world.js` contains the **rules**: where everything is, how it moves, what happens when two things touch. It knows nothing of screens and keys. `game.js` contains the rest: it draws, listens and makes noise.'),
     P('Why the trouble? Because you can test rules on their own. You can run ten thousand steps in a tenth of a second and check that nothing ever leaves the world. And because you can exchange one half: a different look, a second player, a computer that plays by itself.'),
     ASCII('''
@@ -44,7 +44,7 @@ blocks = [
     P('Rocks look jagged, but for the calculation they are circles. Two circles touch if the distance between their centres is smaller than the sum of their radii. Players do not notice the inaccuracy, and it is thousands of times quicker than comparing outlines.'),
     SRC('game', 'world.js', 'for (const shot of world.shots) {', 'world.rocks = world.rocks.filter', 'world.js (part): shots and rocks'),
     P('Two details. A hit rock is first marked with `gone` and removed after the loop, because taking things out of a list while you walk through it makes you skip others. And the rules do not make a sound themselves. They write down what happened in `events`. The other file decides what that sounds like.'),
-    H2('The clock', 'clock'),
+    H2('The game loop: a clock with a fixed step', 'clock'),
     P('Browsers ask for a new picture 60, 120 or 144 times a second, and sometimes far less often, if the machine is busy. The rules must not depend on that. So real time is collected and spent in portions of exactly one sixtieth of a second.'),
     SRC('game', 'game.js', 'const DT = 1 / 60;', 'shake *= 0.9;', 'game.js (part): the clock'),
     P('The `Math.min(0.1, …)` is for the case that somebody switches to another tab for an hour. Without it, the game would try to make up for 216,000 steps on return.'),

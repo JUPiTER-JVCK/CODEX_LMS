@@ -40,7 +40,7 @@ blocks = [
         ['`ExtendedKeyUsage`', 'What for: as a server, as a client, not for signing mail.'],
         ['`not_valid_after`', 'In an hour.'],
     ]),
-    H2('The first time', 'first'),
+    H2('Enrolment: the first certificate', 'first'),
     P('With a certificate a service gets the next certificate. But how does it get the **first**? This is the hardest question in the whole matter, and every system has to answer it. Ours is an **invitation**: a random word, valid for one service, once, for ten minutes. In a cloud the platform vouches for it (“this really is the virtual machine that I started”), in Kubernetes the cluster.'),
     SRC('ca', 'authority.py', '    def redeem', '        return cert.public_bytes', 'authority.py (part): redeem and sign'),
     CALLOUT('warn', 'Never sign wishes', 'A request for a certificate can contain anything, including “I am the authority”. That is why `sign` takes exactly one thing from it, the public key. The name comes from the invitation. One of the tests plays this out: a service that calls itself `shop` and was invited as `visitor` gets a certificate for `visitor`.'),

@@ -70,7 +70,7 @@ blocks = [
        assert recover(b"") == ({}, 0)
        ''',
        why='Everything after the first bad line is thrown away, even if it looks good. If the power went during a write, nobody knows what stands behind it. The returned length is needed to cut the file there, so that the next entry does not follow the rubbish.'),
-    H2('When is it really on the disk?', 'sync'),
+    H2('fsync: when is it really on the disk?', 'sync'),
     P('`write` returns, and the data are … somewhere. First in the memory of your program. After `flush` in that of the operating system. After `fsync` with the disk, which often has a memory of its own. Only at the end of this chain are they safe.'),
     SRC('kv', 'kv.py', 'def sync(file)', '    os.close(fd)'),
     CALLOUT('mac', 'On a Mac fsync is not enough', 'Apple says so openly in the manual page: `fsync` hands the data to the drive, and the drive may keep them for a while. If you want to be certain, you need the special call `F_FULLFSYNC`. SQLite has a setting for it (`PRAGMA fullfsync`), which is off by default.'),
@@ -79,7 +79,7 @@ blocks = [
     P('When the memory is full, everything is written in sorted order into a new file. First under a provisional name. Only when it is complete and safely on the disk is it renamed. Renaming happens entirely or not at all, so there is never half a table.'),
     SRC('kv', 'kv.py', '        os.replace(path', '        return cls(path)', 'kv.py (part): all or nothing'),
     P('Because the table is sorted, a small register with every sixteenth key is enough. You search in the register and then read a single block. And before reading, one more question is asked: a **Bloom filter** of ten bits per key says “certainly not here” or “perhaps”. In ninety-nine of a hundred cases this saves going to the disk in vain. The principle is in [Streams and Sketches](#data-stream).'),
-    H2('Delete without deleting', 'delete'),
+    H2('Tombstones: delete without deleting', 'delete'),
     P('If tables never change, how do you delete something? You write down that it is gone: a mark called a **tombstone**. When reading, it is found first and hides the older value in the tables below. Only when all tables are merged may value and mark disappear together.'),
     SRC('kv', 'kv.py', '    def merge(self)', '            sync_folder(self.folder)', 'kv.py (part): merging'),
     P('Look at the comment at the end: *the oldest first*. Suppose the mark is in table 6 and the old value in table 4. If the power failed after table 6 had been removed but not yet table 4, the deleted value would be back from the dead. This is no invention for teaching purposes. Mistakes of exactly this kind have been found in well-known databases.'),

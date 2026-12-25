@@ -29,7 +29,7 @@ blocks = [
     243 of 10,000 wrong, for example number 115, 151, 158, 241, 247
     '''),
     P('Look at some of the wrong ones. With several you would hesitate too.'),
-    H2('Pack it', 'pack'),
+    H2('Quantisation: one byte per number', 'pack'),
     P('50,890 numbers with four bytes each are 200 KB. That is not much, but a page should load quickly. Do you need all the digits after the point? Divide by the largest value, multiply by 127, round. One byte per number remains, and a single scale to get back. This is the simplest form of **quantisation**, the same trick with which [large language models](#ai-inference) fit into a laptop.'),
     RUN('''
     import random
@@ -69,7 +69,7 @@ blocks = [
        starter='function layer(weights, bias, values) {\n  return weights.map((row) => row.reduce((sum, w, i) => sum + w * values[i], 0));\n}\n\nfunction softmax(values) {\n  const powers = values.map((v) => Math.exp(v));\n  const total = powers.reduce((a, b) => a + b);\n  return powers.map((p) => p / total);\n}',
        check='const r = layer([[1, 2], [-1, 0], [0.5, 0.5]], [1, 0, -1], [3, 4]);\nassert(JSON.stringify(r) === "[12,0,2.5]", JSON.stringify(r));\nconst s = softmax([1, 1, 1, 1]);\nassert(s.every((p) => Math.abs(p - 0.25) < 1e-12));\nconst big = softmax([1000, 999]);\nassert(Math.abs(big[0] - 0.7310585786) < 1e-6, "large numbers must not overflow: " + big);',
        why='That is the whole network: one of these layers, then a last layer with no zeroing, then softmax. Everything it knows is in the numbers. With 64 neurons that is about 50,000 multiplications, and your browser needs less than a millisecond for them.'),
-    H2('The most important forty lines', 'normalise'),
+    H2('Preparing the input: the most important forty lines', 'normalise'),
     P('Now everything is right, and still the page reads miserably at first. The reason is not in the network. The pictures in MNIST were **prepared**: every digit was scaled to 20 pixels and placed so that its centre of gravity is in the middle. Your finger does not do that. If you do not treat the drawing in the same way, you show the network something it has never seen.'),
     SRC('digits', 'reader.js', 'export function normalise', '    out[r * SIZE + c]', 'reader.js (part)'),
     P('This is true far beyond digits: **the input in use must go through exactly the same preparation as the input in training**. When a model is excellent in the test and disappoints in practice, look here first. That is why the finished page shows a small picture labelled “what the network sees”. It is worth more than any debugger.'),

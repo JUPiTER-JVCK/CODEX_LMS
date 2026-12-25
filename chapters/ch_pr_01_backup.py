@@ -27,7 +27,7 @@ blocks = [
         ['You forgot the password', 'a sheet of paper in a safe place', 'hope'],
     ]),
     P('From this comes the old rule **3-2-1**: three copies, on two different kinds of storage, one of them somewhere else. A modern addition is a zero at the end: zero errors in the last restore test.'),
-    H2('How can a year of states fit on one disk?', 'dedup'),
+    H2('Deduplication: how can a year of states fit on one disk?', 'dedup'),
     P('`restic` cuts files into pieces, gives each piece its fingerprint as a name, and stores every piece only once. If you save the same 50 GB every day and change 20 MB, the copy grows by 20 MB. The clever part is **where** it cuts. If it cut after every million bytes, one letter inserted at the beginning would move all borders, and every piece would be new. So it cuts where the **content** says so.'),
     RUN('''
     import hashlib, random

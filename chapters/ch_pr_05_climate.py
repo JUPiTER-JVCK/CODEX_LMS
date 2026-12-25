@@ -39,7 +39,7 @@ blocks = [
     SW000010537  since 1900   139 km  FALUN
     '''),
     P('The distance on a globe is not computed with Pythagoras. The program uses the haversine formula. It measures the arc and not the straight line through the earth.'),
-    H2('Distrust it', 'clean'),
+    H2('Cleaning: distrust the numbers', 'clean'),
     P('Now comes the part that takes most of the time in reality and is mentioned least. The file contains lines like these:'),
     TEXT('''
     ID,DATE,ELEMENT,DATA_VALUE,M_FLAG,Q_FLAG,S_FLAG,OBS_TIME

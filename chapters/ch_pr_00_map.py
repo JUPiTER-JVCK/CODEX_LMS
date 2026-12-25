@@ -3,7 +3,7 @@ from buildkit import *
 blocks = [
     P('Reading about swimming does not teach you to swim. Every chapter of this book ends with something to do, and in this part the tasks become projects: things that you will still be using in a year. This page helps you to find the right one, and to carry it to the end, which is harder than starting.'),
     WIDGET('projfinder'),
-    H2('The large ones', 'large'),
+    H2('The build projects, B01 to B14', 'large'),
     P('Each **build project** (B01 to B14) leads to a finished program. The complete code is included, tested, and explained piece by piece. That is not cheating. Read how somebody else solved it, close the page, and write it yourself. Where you get stuck, look again.'),
     TABLE(['', 'Project', 'You get', 'Uses above all', 'Comes after'], [
         ['B01', '[A Backup You Have Tested](#pr-backup)', 'your files in two places, every day, and proof that they come back', 'the shell', '[System, Processes & macOS Tools](#system)'],
@@ -67,7 +67,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('pr-map', 'Projects: Find Yours',
-                  'Every project in the book in one place, fourteen large ones, and how to bring one to the end.', 'hack-blue', 25,
+                  'Every project in the book in one place, fourteen large ones, and how to bring one to the end.', 'itp-slow', 25,
                   ['Choose a project that suits you', 'Cut it into steps that each work', 'Describe it so that others can use it'],
                   blocks, [('minimum version', 'the smallest thing that does the job from beginning to end'),
                            ('scope (project)', 'what belongs to the project, and above all what does not'),
