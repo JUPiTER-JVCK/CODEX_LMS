@@ -103,7 +103,7 @@ blocks = [
     H2('Make it yours', 'yours'),
     UL('**Your own name**: a domain costs about ten euros a year. Enter it under Settings, Pages. For www, set a CNAME; for the bare domain, set an ALIAS, ANAME, or A record, as in [DNS](#dns).',
        '**New every month**: `on: schedule` runs the line at fixed times. Then the page from [B05](#pr-climate) draws itself anew.',
-       '**A strict policy**: add a `<meta http-equiv="Content-Security-Policy" …>` to your pages, and let `check.py` demand it. [The Browser’s Defences](#sec-web) explains Content-Security-Policy later in the book.',
+       '**A strict policy**: add a `<meta http-equiv="Content-Security-Policy" …>` to your pages, and let `check.py` demand it. [The Browser’s Defences](#sec-web) explains Content-Security-Policy. If you came from the project box in [Server Basics](#servers), that chapter is still ahead.',
        '**See the difference**: let `smoke.py` take a picture of every page and compare it with the last one.'),
     H2('Practice', 'practice'),
     CHECK('prship-check', 'Check your understanding',

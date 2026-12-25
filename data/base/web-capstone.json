@@ -1505,7 +1505,7 @@
   },
   {
    "t": "p",
-   "text": "Next: [Where to Go From Here](#next) maps what to learn after this book. If you came from the project box in [Web APIs](#apis), the way back is [TypeScript](#typescript), whose types track 6 of that chapter applies to this dashboard.",
+   "text": "Next: [Where to Go From Here](#next) maps what to learn after this book. If you came from the project box in [Web APIs](#apis), the way back is [TypeScript](#typescript). Track 6 of Where to Go From Here applies those types to this dashboard.",
    "line": 2148
   }
  ],

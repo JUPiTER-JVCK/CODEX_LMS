@@ -383,7 +383,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Testing a system without the owner's permission is illegal in most countries, whatever your intention, and \"I was only looking\" is not a defence. Practise on your own equipment, on virtual machines you built, and on platforms made for it (listed below). A written scope that names hosts, dates and allowed actions is what separates a penetration test from an intrusion.",
+     "text": "Testing a system without the owner's permission is illegal in most countries, whatever your intention, and \"I was only looking\" is not a defence. Practice on your own equipment, on virtual machines you built, and on platforms made for it (listed below). A written scope that names hosts, dates and allowed actions is what separates a penetration test from an intrusion.",
      "line": 1
     }
    ],
