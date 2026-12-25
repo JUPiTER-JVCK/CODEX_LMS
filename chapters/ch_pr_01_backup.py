@@ -150,7 +150,7 @@ CHAPTER = chapter('pr-backup', 'B01: A Backup You Have Tested',
                   level='basics', part='proj', file='43p-1-01-backup.gm', section=SECTION,
                   needs=['files', 'scripting', 'system'],
                   summary=[
-                      'A good backup is planned from the accident backwards. The rule 3-2-1 asks for three copies, on two kinds of storage, one of them somewhere else, and for zero errors in the last restore test.',
+                      'A good backup is planned from the accident backwards. The rule 3-2-1 asks for three copies, on two kinds of storage, one of them somewhere else. A modern addition is zero errors in the last restore test.',
                       'restic stores equal pieces of data only once, so a year of states can fit on one disk.',
                       'A script that never runs reports no errors. The time of the last success is the question that counts.',
                       'After every run the script restores a canary and a sample of files and compares them with the originals.',

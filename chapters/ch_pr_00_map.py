@@ -1,7 +1,7 @@
 from buildkit import *
 
 blocks = [
-    P('Reading about swimming does not teach you to swim. The Field Projects that come before this part asked you to investigate. Here you build. Every chapter of this book ends with something to do, and in this part the tasks become projects: things that you will still be using in a year. This page helps you to find the right one, and to carry it to the end, which is harder than starting.'),
+    P('Reading about swimming does not teach you to swim. The Field Projects that come before this part asked you to investigate. Here you build. Almost every chapter of this book ends with something to do, and in this part the tasks become projects: things that you will still be using in a year. This page helps you to find the right one, and to carry it to the end, which is harder than starting.'),
     WIDGET('projfinder'),
     H2('The build projects, B01 to B14', 'large'),
     P('Each **build project** (B01 to B14) leads to a finished program. The complete code is included, tested, and explained piece by piece. That is not cheating. Read how somebody else solved it, close the page, and write it yourself. Where you get stuck, look again.'),

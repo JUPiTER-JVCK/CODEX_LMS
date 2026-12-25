@@ -126,7 +126,7 @@ CHAPTER = chapter('pr-agent', 'B08: An Assistant on a Leash',
                   summary=[
                       'A language model can only write text. An agent is the program around it that reads certain texts as wishes, fulfils them, and asks again, with a limit of eight steps and a log.',
                       'A tool is made from the function, so its description cannot contradict the code.',
-                      'Reading is free inside the notes folder. Changing something asks first. Sending something out asks, and after reading text from outside only to known addresses.',
+                      'Reading is free inside the notes folder. Changing something asks first. Sending something out asks, and after reading text from outside only to known addresses, even if you say yes.',
                       'Tests replace the model by prepared answers, so the worst case can be played quickly and always the same way.',
                       'Twelve tasks with a real model measure whether the assistant is useful. A line of ordinary Python stopped a trap that the rules in the prompt did not.',
                   ])

@@ -1,7 +1,7 @@
 from buildkit import *
 
 blocks = [
-    P('A small ship, drifting rocks, and no brakes. At the end of this project you will have written a complete game: three hundred lines of JavaScript, no library, no pictures, no sound files. It runs in every browser, on a phone as well. Play it first. Then we take it apart.'),
+    P('A small ship, drifting rocks, and no brakes. At the end of this project you will have written a complete game: world.js and game.js, no library, no pictures, no sound files. It runs in every browser, on a phone as well. Play it first. Then we take it apart.'),
     PLAY('game', ['world.js', 'game.js'], 'Drift: the finished game, and its code', 560),
     P('The editors above contain the real files. Change something and press **Run**. Set `THRUST` to 900, or let a large rock break into five. If you spoil it, press **Reset**.'),
     TABLE(['You need', 'Details'], [
@@ -100,7 +100,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('pr-game', 'B02: A Game in the Browser',
-                  'Three hundred lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.', 'pr-backup', 180,
+                  'Two files, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.', 'pr-backup', 180,
                   ['Separate the rules of a program from its surface', 'Move things with vectors at a fixed rate', 'Test a game without a browser', 'Make it playable on a phone and for sensitive eyes'],
                   blocks, [('game loop', 'the repeated cycle of reading input, moving everything on, and drawing'),
                            ('fixed time step', 'advancing the rules in equal portions of time, independent of the screen'),

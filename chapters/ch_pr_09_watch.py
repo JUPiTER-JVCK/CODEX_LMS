@@ -37,7 +37,7 @@ blocks = [
     '''),
     P('Name, labels in curly brackets, number. That is the entire format, and that is why there are hundreds of ready-made sources, from the washing machine to the database.'),
     H2('Your own figures', 'exporter'),
-    P('The processor load is measured by everybody. The interesting question is what matters to **you**. Did the backup from [B01](#pr-backup) run? It writes the time of its last success into a file. We turn that into a figure. If that file is missing, because B01 has not been built, the exporter reports 0 and the alarm BackupTooOld fires.'),
+    P('The processor load is measured by everybody. The interesting question is what matters to **you**. Did the backup from [B01](#pr-backup) run? It writes the time of its last success into a file. We turn that into a figure. If that file is missing, because B01 has not been built, the exporter reports 0. After ten minutes the alarm BackupTooOld fires, with severity ticket.'),
     SRC('watch', 'exporter.py', 'def metric', '        return 0', 'exporter.py (part)'),
     CALLOUT('tip', 'Report the time, not the age', '“The last success was at 1797921188” is better than “the backup is 5 hours old”. If your program hangs, the age stays at five hours for ever and looks healthy. The time does not change either, but the rule compares it with the clock, and the age grows by itself.'),
     EX('prwatch-ex-metric', 'Write the format', 'py',
