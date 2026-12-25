@@ -8,7 +8,7 @@
  },
  {
   "t": "p",
-  "text": "Capture something small and readable. `neverssl.com` exists to be served over plain HTTP, so a request to it is visible in full. In one tab start the capture (use your interface name in place of `en0`; the book's earlier `route` command prints it), in another run the `curl`, then stop the capture with [[Ctrl]]+[[C]]:",
+  "text": "Capture something small and readable. `http://toscrape.com/` is served over plain HTTP, so a request to it is visible in full. `http://badssl.com/` redirects to HTTPS, so it does not show a plain request. If `toscrape.com` cannot be reached, serve a local page: run `python3 -m http.server 8000 --bind 127.0.0.1`, capture on `lo0`, and request `http://127.0.0.1:8000/`. In one tab start the capture (use your interface name in place of `en0`; the book's earlier `route` command prints it), in another run the `curl`, then stop the capture with [[Ctrl]]+[[C]]:",
   "line": 791
  },
  {
@@ -22,7 +22,7 @@
   "t": "code",
   "lang": "sh",
   "attrs": {},
-  "code": "curl -s http://neverssl.com -o /dev/null",
+  "code": "curl -s http://toscrape.com/ -o /dev/null",
   "line": 791
  },
  {
@@ -74,7 +74,7 @@
  },
  {
   "t": "p",
-  "text": "Try the same with `https://` instead and you will see only the handshake and encrypted records: [the case on encrypted traffic](#wireshark/tls) and [TLS: Encryption in Transit](#tls) explain why. Delete the files when you are done: `rm -r ~/http-real.pcap ~/http-objects`.",
+  "text": "Try the same with `https://toscrape.com/` instead and you will see only the handshake and encrypted records: [the case on encrypted traffic](#wireshark/tls) and [TLS: Encryption in Transit](#tls) explain why. Delete the files when you are done: `rm -r ~/http-real.pcap ~/http-objects`.",
   "line": 791
  }
 ]

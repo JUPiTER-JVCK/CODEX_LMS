@@ -25,7 +25,7 @@ blocks = [
             'a target for impersonation and a tunnel for stolen data. As you read, keep asking: *what does this record trust the reader, or the writer, to be?*'),
 
     H2('What the records give away', 'records'),
-    P('''Each record type was invented for a harmless reason and doubles as intelligence. A tester asks for all of them, on every name found in [OSINT](#hack-osint), using ordinary queries that any resolver answers.'''),
+    P('''Each record type was invented for a harmless reason and doubles as intelligence. A tester asks for all of them, on every name found in [OSINT](#hack-osint), using ordinary queries that any resolver answers. A DNS query goes to a resolver, so it is not purely passive.'''),
     TABLE(['Record', 'Designed to', 'What an attacker reads from it'], [
         ['`NS`', 'say which servers answer for the zone', 'the DNS provider; a name server that is down or points at a cancelled provider is a takeover target'],
         ['`MX`', 'say where mail goes', 'the mail provider (Google, Microsoft, a filtering gateway); a self-hosted server to attack'],
@@ -154,7 +154,7 @@ for name, rtype, data in parse(ZONE):
        assert enumerate_hosts("x.test", ["www", "ftp"], plain) == {"www.x.test": "192.0.2.1"}, "with no wildcard, every answer counts"
        assert out.strip().split("\\n") == ["dev.lab.test 192.0.2.41", "vpn.lab.test 192.0.2.30", "www.lab.test 192.0.2.10"], repr(out)
        '''),
-    P('''**Reverse lookups** are the same idea in the other direction. An address block is a smaller search space than a name list, and `PTR` records often describe each machine. `nmap -sL` (a *list scan*) asks the resolver for the names of every address in a range and sends **nothing to the targets**:'''),
+    P('''**Reverse lookups** are the same idea in the other direction. An address block is a smaller search space than a name list, and `PTR` records often describe each machine. `nmap -sL` (a *list scan*) asks the resolver for the names of every address in a range and sends **nothing to the targets**. The query still goes to the resolver, so the lookup is not purely passive:'''),
     CMD('nmap -sL', 'sec-scan', 'brew:nmap', 'List the hosts in a range and their reverse DNS names without sending any probe to them.',
         'nmap -sL [-R] [--dns-servers IP] target',
         ['A list scan does reverse DNS only. It is the quietest way to turn an address range into names, and the names (`vpn-gw`, `prod-db-3`, `printer-2nd-floor`) are often more useful than the addresses. It prints a line for every address, including those with no name.',
@@ -162,7 +162,7 @@ for name, rtype, data in parse(ZONE):
         flags=[('-R', 'always resolve, even for hosts nmap thinks are down'), ('--dns-servers IP', 'use this resolver'), ('-n', 'no DNS: just expand the target list')],
         examples=[('ex', 'Check a scope file before scanning', 'nmap -sL -n -iL ~/lab/engagement/scope/scope.txt'),
                   ('ex', 'Names for a /28 you own', 'nmap -sL 192.168.1.0/28')],
-        see=['nmap', 'dig -x'], tags=['recon', 'dns', 'passive']),
+        see=['nmap', 'dig -x'], tags=['recon', 'dns']),
 
     H2('Dangling records and subdomain takeover', 'takeover'),
     P('''Look again at the two aliases in the zone: `old-shop` points at `shops.saasco.test` and `portal` at `lab-portal.cloudapp.test`. Each is a promise: "this name is run by that provider". Suppose the company cancels the shop service but forgets the DNS record.
@@ -294,8 +294,17 @@ for f in audit(ZONE):
        starter='''
        LOG = """
        09:14:01 192.168.1.23 A www.example.com
+       09:14:05 192.168.1.23 A github.com
+       09:14:54 192.168.1.23 A e2c4a0d4-1b3f-4a9e-9d33-7f2c6b9a1e55.telemetry.vendor.test
+       09:15:01 192.168.1.23 A e2c4a0d4-1b3f-4a9e-9d33-7f2c6b9a1e55.telemetry.vendor.test
        09:15:10 192.168.1.50 TXT dq34imfel2ngqpefdt6j52g3zc7melst.wh62mmg.t.lab-c2.test
        09:15:12 192.168.1.50 TXT bmtct5bfbqbuwuvdhg4z3k2d4pnr5mtc.zq2p4xl.t.lab-c2.test
+       09:15:14 192.168.1.50 TXT m5kvx3nnqxwcbqqhh2rb5p6dbkdr6gto.p4xlvdn.t.lab-c2.test
+       09:15:16 192.168.1.50 TXT qu3vh2z5pjy4gk5wnr7yfl2cozs4xk3a.nenbq2.t.lab-c2.test
+       09:15:18 192.168.1.50 TXT 6zjwplc3dnk2h7qosr4fx5gyw2v3tbmc.xvdn.t.lab-c2.test
+       09:15:20 192.168.1.50 TXT hk7s3pqy2wt5vzb4gr6dxjf2lqm3cn5a.jd9.t.lab-c2.test
+       09:15:22 192.168.1.50 TXT c2gk5vtw3npx7hqfz4rjy6sbm2dl3qka.p4.t.lab-c2.test
+       09:15:24 192.168.1.60 A pool.ntp.org
        """
 
        def parent(name):
@@ -415,7 +424,7 @@ awk '{print length($4), $4}' sec/dns.txt | sort -rn | head -1''',
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [Active Reconnaissance](#hack-enum) stops being passive: it connects to the services you have discovered and asks each one what it is. For how spoofed DNS answers are really delivered, jump ahead to [Spoofing and Man-in-the-Middle](#hack-spoof).'''),
+    P('''Next: [Active Reconnaissance](#hack-enum) connects to the services you have discovered and asks each one what it is. For how spoofed DNS answers are really delivered, jump ahead to [Spoofing and Man-in-the-Middle](#hack-spoof).'''),
 ]
 
 terms = [

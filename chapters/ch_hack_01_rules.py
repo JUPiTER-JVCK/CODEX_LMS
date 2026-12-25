@@ -89,7 +89,7 @@ blocks = [
     ], 'Three ways to describe an attack'),
     P('''This course follows the order of a real test, and each chapter ends with what the defender saw:'''),
     TABLE(['Phase', 'Question it answers', 'Chapters'], [
-        ['Intelligence gathering', 'what can I learn without touching the target?', '[OSINT](#hack-osint), [DNS](#hack-dns)'],
+        ['Intelligence gathering', 'what can I learn? OSINT can stay off the target. A DNS query goes to a resolver, so it is not purely passive.', '[OSINT](#hack-osint), [DNS](#hack-dns)'],
         ['Scanning and enumeration', 'what is running, and what does each service tell me?', '[Active recon](#hack-enum)'],
         ['Gaining access', 'which door opens: a weak credential, a flaw, a trusted channel?', '[Physical access](#hack-physical), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web); from Defensive Security, [Authentication](#sec-identity) and [the supply chain](#sec-supply)'],
         ['Post-exploitation', 'what can I reach from here, on the machine, from a container and in the cloud, and could I stay?', '[Privilege escalation](#hack-priv)'],

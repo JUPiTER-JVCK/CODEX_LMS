@@ -1733,7 +1733,7 @@
     "Count the round trips before the first byte: DNS, TCP, TLS, the request itself.",
     "Which of the two numbers, the round trip or the thinking time of the server, occurs once, and which again and again?"
    ],
-   "solution": "A (slow network): every round trip costs 250 ms, so DNS + TCP + TLS 1.3 + the request take about 4 x 250 = 1 s before the first byte, and each later round trip for CSS, scripts and images adds more. Loss forces retransmissions, which add whole extra round trips. The Timing view shows long \"DNS lookup\", \"Initial connection\" and \"SSL\" segments and long download times; the waterfall is a staircase of round trips. The server's 10 ms is invisible.\nB (slow server): the four round trips cost about 32 ms, then the HTML request waits about 1.5 s. TTFB of about 1.53 s shows as one long \"Waiting for server response\" segment on the document row only; the static files that follow load quickly.",
+   "solution": "A (slow network): every round trip costs 250 ms, so DNS + TCP + TLS 1.3 + the request take about 4 x 250 = 1 s before the first byte, and each later round trip for CSS, scripts and images adds more. Loss forces retransmissions, which add whole extra round trips. The Timing view shows long \"DNS lookup\", \"Initial connection\" and \"SSL\" segments and long download times; the waterfall is a staircase of round trips. The server's 10 ms is invisible.\nB (slow server): the four round trips cost about 32 ms, then the HTML request waits about 1.5 s. TTFB is about 1.53 s, from the start of the request until the first byte. The Timing view shows the server wait as one long \"Waiting for server response\" segment on the document row only; that segment is not the whole TTFB. The static files that follow load quickly.",
    "why": [
     {
      "t": "p",
@@ -1885,7 +1885,7 @@
        "ok": false
       },
       {
-       "text": "Waiting for the first byte (TTFB) of that request",
+       "text": "Waiting for the first byte of that request",
        "ok": true
       },
       {
@@ -1894,7 +1894,7 @@
       }
      ],
      "answers": [],
-     "why": "Server work happens between the end of the request and the first byte of the response. Network phases are unaffected.",
+     "why": "Server work happens between the end of the request and the first byte of the response. That wait is part of TTFB, which runs from the start of the request until the first byte. Network phases are unaffected.",
      "line": 937
     }
    ],

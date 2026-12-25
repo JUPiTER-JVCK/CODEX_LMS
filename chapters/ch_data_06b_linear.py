@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('A machine that sorts coffee beans has two sensors, colour and weight, and one decision: good or burnt. In 1958 a psychologist built a device that learned such decisions from examples. Its rule was a sum: multiply each measurement by a weight, add everything up, and compare with a limit. This chapter follows that one idea through seventy years. It is still the last layer of every image classifier and every language model.'),
+    P('A machine that sorts coffee beans has two sensors, colour and weight, and one decision: good or burnt. In 1958 Rosenblatt published the perceptron, which learned such decisions from examples. Its rule was a sum: multiply each measurement by a weight, add everything up, and compare with a limit. This chapter follows that one idea through seventy years. It is still the last layer of every image classifier and every language model.'),
     P('You will train three learners from nothing, in plain Python, and see where a straight line ends.'),
     H2('A neuron is a sum and a threshold', 'perceptron'),
     P('Write the measurements as a list x, the weights as a list w, and the limit as a number b. The score is `w[0]*x[0] + w[1]*x[1] + b`. Positive means yes. Seen on paper, the points with score zero form a straight line, and the learner’s job is to find a line with the good beans on one side.'),

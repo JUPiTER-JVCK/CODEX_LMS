@@ -715,7 +715,7 @@ blocks = [
             H3('5. Write it up'),
             P('''Build one table per site: every cookie and domain, its purpose, whether it is necessary, and your confidence. Then answer in a paragraph: which site collects the most, which is the least surprising, and which cookie would you most like to delete first?'''),
             H3('6. Stretch goals'),
-            UL('Export a **HAR** file, redact the cookie values, and write a Python script that counts requests per domain and lists every `Set-Cookie`.',
+            UL('In Chrome, open Settings, then Preferences, then Network, and turn on **Allow to generate HAR with sensitive data**. Export a **HAR** with sensitive data, so the file includes `Cookie`, `Set-Cookie` and `Authorization`. A default export leaves those headers out. Redact the cookie values, write a Python script that counts requests per domain and lists every `Set-Cookie`, and delete the HAR file afterwards.',
                'Repeat with a content blocker on, and measure how many requests and cookies disappear.',
                'Open the cookie store of **your own** Firefox profile with `sqlite3` (see the forensics section) and list the 20 hosts that have set the most cookies.')),
 

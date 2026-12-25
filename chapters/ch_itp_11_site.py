@@ -22,7 +22,7 @@ blocks = [
     danger('**The changed files are inert.** The script in `live/js/cart.js` returns at once unless a lab sets a variable that nothing sets, and the address in it ends in `.example`, which does not exist. The two PHP fragments stop immediately. Open the files as text or bytes all the same, and not in a browser. That is the habit you want.',
            '**Never look for this on somebody else’s shop.** Comparing files on your own server is maintenance. Trying a file such as `.cache.php` on a foreign one is a break-in.'),
     weak('The shop allowed uploads by FTP, with a password shared with an agency. FTP sends it in the clear, nobody can say who used it, and it never expires.',
-         'Real fixes: deliver only from the build machine, with a key per person or none at all; make the web folder read-only for the web server; compare the fingerprints every night by yourself.'),
+         'Real fixes: deliver only from the build machine, with a key per person or none at all; make the web folder read-only for the web server; have a script compare the fingerprints every night.'),
 
     kit(PJ, 'Release 41 as it was delivered, the files as they were on the server this morning, the fingerprints written by the build machine, and three logs.'),
     toolbox([

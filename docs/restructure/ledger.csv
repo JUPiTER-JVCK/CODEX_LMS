@@ -1266,3 +1266,13 @@ sweet32,term,crypto-symmetric,crypto-symmetric,changed,"The glossary now says ab
 passkey,term,sec-identity,sec-identity,changed,The glossary now says a synced passkey is copied encrypted to other devices.
 phishing-resistant mfa,term,sec-identity,sec-identity,changed,The glossary now says the proof is bound to an RP ID.
 5454fe9a0d8a,code,hack-blue/real,hack-blue/real,merged,"The log command now uses process BEGINSWITH sshd, which also matches sshd-session."
+1d1cc3668eed,code,capture/real,wireshark/real,merged,"E351: the plain-HTTP request is now curl to http://toscrape.com/, because rule 8 allows that site and a local fallback"
+web-intro-ex-slow-wi-fi-or-slow-server,exercise,web-intro/practice,web-intro/practice,changed,"E143: the solution no longer calls the waiting segment TTFB. TTFB runs from the start of the request until the first byte."
+a837b8f0825b,code,devtools/network,devtools/network,merged,"E143: the waiting phase is no longer labelled TTFB"
+d3cb37bcc8fa,table,netsec/matrix,netsec/matrix,merged,"E217: rows added for DNS amplification and hash length extension"
+025ef8ce9aa1,table,hack-osint/questions,hack-osint/questions,merged,"E258: the tools cell now says curl -I is a request to the target"
+hack-dns-ex-tunnel,exercise,hack-dns/tunnel,hack-dns/tunnel,changed,"E016: the starter now has the full log, including the seven tunnel queries and the repeated telemetry name"
+hack-identity-ex-mfa,exercise,hack-identity/mfa,sec-identity/mfa,changed,"E265: push does not fully resist real-time phishing, so that pair is False"
+64628838f21e,table,hack-rules/maps,hack-rules/maps,merged,"E255: the intelligence-gathering row now says a DNS query goes to a resolver, so it is not purely passive"
+28f47355fa68,table,next/practice-sites,next/practice-sites,merged,"E014: the table is split, and the locked box stands only above the sites whose rules allow attacks"
+ai-agents-ex-rpc,exercise,ai-agents/practice,ai-mcp/practice,changed,"E187: an unknown method stays -32601, and tools/call for a missing tool is -32602"

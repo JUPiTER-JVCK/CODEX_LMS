@@ -16,7 +16,7 @@ blocks = [
     P('Two routers can share one exit address. **VRRP**, the Virtual Router Redundancy Protocol, lets the second take that address when the first fails.'),
     LAB('vrrp', 'Switch the first router off. The devices notice nothing, because the address of the exit has moved.'),
     H2('Forwarding: the decision in a router', 'forwarding'),
-    P('A router looks at the destination and searches its table for **all** entries that fit. The most precise one wins, that is, the one with the longest prefix. You have done it by hand in [Addressing](#addressing). A large router does it a few billion times a second.'),
+    P('A router looks at the destination and searches its table for **all** entries that fit. The most precise one wins, that is, the one with the longest prefix. You have done it by hand in [Addressing](#addressing). A large router does it many times a second.'),
     LAB('lpm', 'Enter an address that several entries match. Watch the walk through the tree and predict the exit.'),
     EX('rout-ex-lpm', 'Look up a route', 'py',
        'Write a class `Table` with `add(prefix, via)` and `lookup(address)`. Store the prefixes in a binary tree: every node is a dictionary with the keys `0`, `1` and `"via"`. Walk along the bits of the address from the top and remember the last `via` you passed. Return `None` if nothing fits. Use `ipaddress` to read the text.',
@@ -55,7 +55,7 @@ blocks = [
        for a, v in want.items():
            assert t.lookup(a) == v, (a, t.lookup(a))
        ''',
-       why='The deepest entry on the path is the most specific one, so the longest match comes by itself. Real routers do the same in special memory, a hundred million times a second and more.'),
+       why='The deepest entry on the path is the most specific one, so the longest match comes by itself. Real routers do the same in special memory, many times a second.'),
     P('When several routes are equally good, **ECMP**, equal-cost multi-path, uses them all and keeps each conversation on one path.'),
     LAB('ecmp', 'If several ways are equally good, use them all, but keep each conversation on one. Count how evenly the hash distributes. Then see what happens when two routers in a row use the same hash.'),
     H2('OSPF and distance vector: how routers learn the way', 'learning'),

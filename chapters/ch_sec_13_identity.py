@@ -58,13 +58,13 @@ blocks = [
     P('''"**MFA fatigue**" (or prompt bombing) is the attack that the fourth column names directly: an attacker who already has a valid password sends repeated push prompts, often at an inconvenient hour, until the account holder approves one out of habit or irritation rather than genuine consent.
     **Number matching** (the login page shows a number; the prompt is only approved by entering that same number on the phone) closes this, because approving requires reading something from the real session, not just tapping "yes".'''),
     EX('hack-identity-ex-mfa', 'Which factor would stop this login?', 'py',
-       '''`ATTEMPTS` lists `(method, attack)` pairs. Using the resistance facts from the table above, write `would_stop(method, attack)` returning `True` when that factor resists that attack. Methods: `"sms"`, `"totp"`, `"push"`, `"webauthn"`. Attacks: `"password_guess"`, `"sim_swap"`, `"realtime_phish"`,
+       '''`ATTEMPTS` lists `(method, attack)` pairs. Using the resistance facts from the table above, write `would_stop(method, attack)` returning `True` when that factor resists that attack. The table says push resists real-time phishing only partly, so that pair is `False`: push does not fully resist it. Methods: `"sms"`, `"totp"`, `"push"`, `"webauthn"`. Attacks: `"password_guess"`, `"sim_swap"`, `"realtime_phish"`,
        `"prompt_spam"` (prompt_spam only applies to `"push"`; treat it as not applicable, i.e. `True`, for every other method, since the attack does not target them). Print `METHOD vs ATTACK -> RESULT` for each.''',
        '''
        RESISTS = {
            ("sms", "password_guess"): True,  ("sms", "sim_swap"): False, ("sms", "realtime_phish"): False, ("sms", "prompt_spam"): True,
            ("totp", "password_guess"): True, ("totp", "sim_swap"): True,  ("totp", "realtime_phish"): False, ("totp", "prompt_spam"): True,
-           ("push", "password_guess"): True, ("push", "sim_swap"): True,  ("push", "realtime_phish"): True,  ("push", "prompt_spam"): False,
+           ("push", "password_guess"): True, ("push", "sim_swap"): True,  ("push", "realtime_phish"): False, ("push", "prompt_spam"): False,
            ("webauthn", "password_guess"): True, ("webauthn", "sim_swap"): True, ("webauthn", "realtime_phish"): True, ("webauthn", "prompt_spam"): True,
        }
 
@@ -76,14 +76,14 @@ blocks = [
        for method, attack in ATTEMPTS:
            print(f"{method} vs {attack} -> {would_stop(method, attack)}")
        ''',
-       hints=['A dictionary keyed by `(method, attack)` is the direct translation of the table into code.', 'Push without number matching is exactly the one gap in the table: it resists everything except the attack built specifically to exploit a plain approve-button.'],
+       hints=['A dictionary keyed by `(method, attack)` is the direct translation of the table into code.', 'Push does not fully resist real-time phishing: a basic tap to approve can be approved by habit. It also fails prompt spam unless the prompt requires a number shown on the login screen.'],
        why='''`webauthn` is the only method that comes back `True` for every attack in `ATTEMPTS`, which is the entire point of calling it phishing-resistant rather than just "another factor": its defence does not depend on a human correctly judging a page, a phone number staying in the right hands,
        or noticing a flood of prompts. Every other method has at least one gap a sufficiently motivated attacker can aim at directly.''',
        starter='''
        RESISTS = {
            ("sms", "password_guess"): True,  ("sms", "sim_swap"): False, ("sms", "realtime_phish"): False, ("sms", "prompt_spam"): True,
            ("totp", "password_guess"): True, ("totp", "sim_swap"): True,  ("totp", "realtime_phish"): False, ("totp", "prompt_spam"): True,
-           ("push", "password_guess"): True, ("push", "sim_swap"): True,  ("push", "realtime_phish"): True,  ("push", "prompt_spam"): False,
+           ("push", "password_guess"): True, ("push", "sim_swap"): True,  ("push", "realtime_phish"): False, ("push", "prompt_spam"): False,
            ("webauthn", "password_guess"): True, ("webauthn", "sim_swap"): True, ("webauthn", "realtime_phish"): True, ("webauthn", "prompt_spam"): True,
        }
 
@@ -98,6 +98,7 @@ blocks = [
        check='''
        assert would_stop("sms", "sim_swap") is False
        assert would_stop("webauthn", "realtime_phish") is True
+       assert would_stop("push", "realtime_phish") is False
        out_lines = out.strip().split("\\n")
        assert out_lines == ["sms vs sim_swap -> False", "totp vs realtime_phish -> False", "push vs prompt_spam -> False", "webauthn vs realtime_phish -> True"], out_lines
        '''),

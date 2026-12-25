@@ -206,7 +206,7 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
     P('For servers reached over HTTP the protocol uses OAuth: the client gets a token that is valid for this one server, and the server must refuse tokens made for another. Do not write that part yourself.'),
     H2('Practice', 'practice'),
     EX('ai-agents-ex-rpc', 'Dispatch a read-only JSON-RPC request', 'py',
-       'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC errors -32601 for an unknown method or operation and -32602 for invalid arguments. The fixture leaves out the `_meta` field of a real request, with its protocol version and the client’s abilities.',
+       'For tools/list, show the enabled fixture operations. For tools/call, accept only count with an items list. Return JSON-RPC error -32601 for an unknown method, -32602 when tools/call names a tool the server does not have, and -32602 for invalid arguments. The fixture leaves out the `_meta` field of a real request, with its protocol version and the client’s abilities.',
        '''
        def dispatch(request):
            result = {"jsonrpc":"2.0", "id":request.get("id")}
@@ -214,8 +214,10 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
            if method == "tools/list":
                return {**result, "result":{"tools":["count"]}}
            params = request.get("params", {})
-           if method != "tools/call" or params.get("name") != "count":
-               return {**result, "error":{"code":-32601, "message":"Unknown operation"}}
+           if method != "tools/call":
+               return {**result, "error":{"code":-32601, "message":"Method not found"}}
+           if params.get("name") != "count":
+               return {**result, "error":{"code":-32602, "message":"Unknown tool"}}
            items = params.get("arguments", {}).get("items")
            if not isinstance(items, list):
                return {**result, "error":{"code":-32602, "message":"Expected an items list"}}
@@ -231,9 +233,10 @@ for method, params in [("server/discover", {}), ("tools/list", {}),
        req["params"]["arguments"]["items"] = "wrong"
        assert dispatch(req)["error"]["code"] == -32602
        assert dispatch({"id":3,"method":"other"})["error"]["code"] == -32601
+       assert dispatch({"id":4,"method":"tools/call","params":{"name":"nope","arguments":{"items":[]}}})["error"]["code"] == -32602
        ''',
        hints=['Prepare the frame with `jsonrpc` and the `id` first. Every answer needs both.', 'Check in this order: the method, the name of the tool, the type of its argument.'],
-       why='The `id` goes back unchanged, in errors too, or the other side waits for ever. The two codes tell it whether asking differently could help: −32601 means there is no such thing, −32602 means your arguments are wrong.'),
+       why='The `id` goes back unchanged, in errors too, or the other side waits for ever. The two codes tell it whether asking differently could help: −32601 means there is no such method, and −32602 means the tool is unknown or the arguments are wrong.'),
     CHECK('aimcp-check', 'Check your understanding',
           Q('Who decides whether a proposed tool call is carried out?', [('The application', True), ('The model', False), ('The MCP server', False)], 'The model only proposes. The application checks, may ask the person, and sends the request. The server can still refuse.'),
           Q('A tool cannot find the record the model asked for. What should the server return?', [('A result marked as an error, with a hint what to try', True), ('A protocol error', False), ('An empty string', False)], 'The model reads results. A helpful sentence lets it correct itself.'),

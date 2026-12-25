@@ -266,6 +266,8 @@ blocks = [
         ['**Man in the middle on a café network**', 'an on-path attacker sees and alters traffic', 'TLS with validation; a VPN; WPA3', '[TLS](#tls); [VPNs](#vpn)'],
         ['**Lateral movement**', 'a flat network trusts everything inside', 'segmentation, microsegmentation, zero trust, least privilege', '[Privilege escalation](#hack-priv)'],
         ['**SYN flood**', 'half-open connections exhaust a server', 'SYN cookies, rate limits, a CDN', 'this chapter'],
+        ['**DNS amplification**', 'an open service answers a small spoofed query with a much larger reply', 'source-address validation (BCP 38), and close or limit the amplifying service', 'this chapter'],
+        ['**Hash length extension**', 'SHA-256(secret ‖ message) can be continued without the secret', 'HMAC, not a hash of the secret and the message', '[Hash functions](#crypto-hashing)'],
     ], 'Attacks, weaknesses and controls'),
     EX('netsec-ex-match-controls', 'Choose the control', 'think',
        '''For each incident, name the **layer** where it happens and the **first control** you would add: (a) a visitor plugs a laptop into a meeting-room socket and reaches the finance servers; (b) the database server was reachable from the internet because of a rule left open; (c) a stolen laptop is used from home to read internal documents; (d) a camera on the IoT network starts scanning the rest of the network; (e) users on café Wi-Fi are redirected to a fake login page.''',

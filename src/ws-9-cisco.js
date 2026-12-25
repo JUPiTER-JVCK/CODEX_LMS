@@ -54,11 +54,11 @@
       'Switch# configure terminal\nSwitch(config)# interface vlan 10\nSwitch(config-if)# ip address 10.0.0.2 255.255.255.0\nSwitch(config-if)# ip helper-address 10.0.0.10\nSwitch(config-if)# no shutdown\nSwitch(config-if)# end',
       note: ['The interface is 10.0.0.2/24 and the server is 10.0.0.10, so they share a subnet and nothing has to be relayed. ip helper-address is for a server in another subnet, as on the card for VLAN 30.'] },
     { n: 3, c: 'k-o', icon: 'globe', title: 'DNS for clients (handed out by DHCP)', code:
-      'Router(config)# ip dhcp excluded-address 10.0.0.1 10.0.0.20\nRouter(config)# ip dhcp pool VLAN10\nRouter(dhcp-config)# network 10.0.0.0 255.255.255.0\nRouter(dhcp-config)# default-router 10.0.0.1\nRouter(dhcp-config)# dns-server 10.0.0.20\nRouter(dhcp-config)# domain-name networkdna.local\nRouter(dhcp-config)# lease 7\n!\nRouter(config)# ip name-server 10.0.0.20\nRouter(config)# ip domain lookup',
-      note: ['Clients learn the DNS server from option 6 of the DHCP offer. ip name-server is for the device itself (so ping www.example.com works from the CLI).'] },
+      '! The DHCP server stays at 10.0.0.10, on the trusted port Gi0/1.\n! On that server, hand clients DNS 10.0.0.20 with the lease.\nRouter(config)# ip name-server 10.0.0.20\nRouter(config)# ip domain lookup',
+      note: ['Clients learn the DNS server from option 6 of the DHCP offer that 10.0.0.10 sends. ip name-server is for the router itself (so ping www.example.com works from the CLI). The router is not a second DHCP server: its offers would arrive on untrusted Gi0/24 and snooping would drop them.'] },
     { n: 4, c: 'k-p', icon: 'search', title: 'Verification commands', code:
-      'Switch# show ip dhcp snooping\nSwitch# show ip dhcp snooping binding\nSwitch# show ip dhcp snooping statistics\nSwitch# show ip interface vlan 10\nRouter# show ip dhcp binding\nRouter# show ip dhcp pool\nSwitch# ping 10.0.0.10\nSwitch# ping 10.0.0.20\nSwitch# ping www.example.com',
-      note: ['Ping .10 tests the DHCP server, .20 the DNS server, and a name tests resolution end to end.'] }
+      'Switch# show ip dhcp snooping\nSwitch# show ip dhcp snooping binding\nSwitch# show ip dhcp snooping statistics\nSwitch# show ip interface vlan 10\nSwitch# ping 10.0.0.10\nSwitch# ping 10.0.0.20\nSwitch# ping www.example.com',
+      note: ['The binding table is on the switch, because the leases come from 10.0.0.10. Ping .10 tests the DHCP server, .20 the DNS server, and a name tests resolution end to end.'] }
   ];
 
   W.iosinfo = function () {

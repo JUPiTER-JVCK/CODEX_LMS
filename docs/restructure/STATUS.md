@@ -10,7 +10,7 @@
 - **Done:** Task 4.4, wave 2 (U05a, U05b, U06, U07, U08). Gotti merged PR 70 into `restructure/v2` at `e0e9e31` on 24 December 2026. The merge was not an answer to the wave 2 questions. Gotti answered those questions on 24 December 2026. The answers are in their own commit on the wave 3 branch.
 - **Done:** Task 4.4, wave 3 (U09, U10a, U10b, U11, U12: 22 chapters). Gotti merged PR 72 into `restructure/v2` at `c0ab3a4` on 24 December 2026. `css` stays one chapter of 205 minutes. A split is proposed and was not done.
 - **Done:** the three follow-ups from the wave 2 answers. Gotti merged PR 73 into `restructure/v2` at `8181d72`.
-- **Now:** the clean-up before wave 4, for one pull request into `restructure/v2`. Wave 4 has not started.
+- **Now:** the clean-up before wave 4, for one pull request into `restructure/v2`. Gotti answered the open items on that pull request on 24 December 2026. Wave 4 has not started.
 - **Next:** wave 4, after Gotti merges the clean-up pull request. Do not start it before that.
 
 ## Wave 2 answers, 24 December 2026
@@ -43,10 +43,12 @@ Gotti answered the three open items on 24 December 2026. These changes are in th
 ## Clean-up before wave 4, 24 December 2026
 
 - PR 72 projects: the last attempt of the projects job passed, from 21:08 to 21:10 ET. The first attempt hung in `sudo apt-get update` and was cancelled. classic-site and projects now stop that update after 180 seconds and try it once more.
-- Every blank or open row in `errata.md` has an answer. Rows that need a choice or a locked warning box wait for Gotti. Each of those rows names a recommendation in `errata.md`.
+- Every blank or open row in `errata.md` has an answer. On 24 December 2026 Gotti answered the rows that were waiting. Those answers are applied in the clean-up pull request.
 - Mac checks on macOS 26.6.2 (25G83). E048: `/usr/bin/zcat log.gz` looked for `log.gz.Z` and failed; `gzcat log.gz` printed the file. The gzip card now says `gzcat`. E002: INT printed `backup: interrupted`, status 130; TERM printed `backup: terminated`, status 143. E003: INT and TERM both printed `removed`, status 130. E408: `pgrep -x Finder` printed a PID; `pgrep -x sshd` printed nothing. E409: `pgrep -lf` printed `none`; `pgrep -a -lf` printed the script.
 - The practice terminal applies redirections left to right. `node test/sim_redir.js` checks that. The `pipes` paragraph says so, and says the terminal does not know MULTIOS.
-- K7 is not done. The stretch goal of the cookies project says to open the Firefox store with sqlite3 and to see the forensics section.
+- K7 is closed. Gotti said to keep the sqlite3 card in cookies/forensics. The stretch goal still opens the Firefox store with sqlite3 and points at the forensics section.
+- Answers applied on 24 December 2026: E007 issues a new root after a stolen daily key, and every service needs the new root. E014 keeps the locked words, splits the practice-site table, and moves the box above the sites whose rules allow attacks. E016 puts the full log in the starter. E022 checks `evidence/SHA256SUMS` from the parent folder. E025 keeps DHCP at 10.0.0.10 and has that server hand out DNS. E126 drops both exact rates. E143 uses one meaning of TTFB, from the start of the request to the first byte. E155 leaves the locked box, says a default Chrome HAR leaves out Cookie, Set-Cookie and Authorization, and tells the stretch goal how to export a HAR with sensitive data and to delete it afterwards. E177 says 1958 and gives no hardware date. E187 keeps -32601 for an unknown method and uses -32602 for a missing tool. E217 adds table rows for amplification and hash length extension. E237 says a USB device can present as a keyboard. E242 and E303 change the locked boxes with Gotti's yes. E255 says a DNS query goes to a resolver, so it is not purely passive. E258 says fetching robots.txt and curl -I are requests to the target. E265 makes the exercise agree that push does not fully resist real-time phishing. E282 says likelihood here means how hard the tunnel is to exploit. E351 uses toscrape.com and a local fallback. `http://badssl.com/` redirects to HTTPS, so it cannot show the plain-HTTP capture.
+- Open checks for Phase 6, not tested: E129, E185, E295, and the Safari check of the cookie presets.
 
 ## Open
 
@@ -86,7 +88,8 @@ Still open:
 - `tools/restructure.py check` does not notice a checkpoint question lost from a chapter that is split, so compare the questions by their text.
 - `docs/restructure/websites-before.txt` is written from a separate worktree of `backup/pre-restructure` at `2cefb87`. Nothing was committed to that branch. Stanford and picoctf did not open on this machine and are not recorded as dead.
 - `check --terms` sees only entries with the very same name. The second reader of Task 3.5 found the same thing under two spellings; those have one entry now, with the other spelling in its name. More may turn up in the edit of Phase 4.
-- K7, the sceptic's move of the `sqlite3` card from `cookies/forensics` to `sql/model`, is in no task of the plan and is not done. The cookies stretch goal depends on the forensics section, so the card stays until Gotti decides.
+- K7 is closed. The `sqlite3` card stays in `cookies/forensics`.
+- Open checks for Phase 6: E129, E185, E295, and the Safari check of the cookie presets.
 
 ## Where Phase 2 differs from the text of the plan
 

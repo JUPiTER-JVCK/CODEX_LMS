@@ -21,7 +21,7 @@ CT = [
 blocks = [
     P('''A test begins long before the first scan. **Open-source intelligence (OSINT)** is everything you can learn from public sources: registries, search engines, certificate logs, code hosting, job adverts, documents and photographs. When it is done without sending
     the target a single packet it is called **passive reconnaissance**, and it matters for two opposite reasons. For an attacker it is cheap, quiet and legal-looking. For a defender it is the closest thing to an honest mirror: *this is what a stranger already knows about you
-    before they have tried anything.*'''),
+    before they have tried anything.* Fetching a page, `robots.txt` or response headers is a request to the target, so those steps are not passive.'''),
     WIDGET('hkhero', ch='osint'),
     CALLOUT('danger', 'Organisations, not individuals',
             'OSINT techniques work equally well on people, and that is where harm happens: stalking, harassment and "doxxing" all start as "just public information". In this course, practise on **your own** domains, accounts and photographs, on organisations that have '
@@ -32,7 +32,7 @@ blocks = [
     P('''Good reconnaissance is driven by questions, not by tools. Each question below has a public source, and each answer shapes the next step of an attack. Read down the "What it enables" column: it is the attacker\'s reasoning.'''),
     TABLE(['Question', 'Public sources', 'Tools', 'What it enables'], [
         ['Which names and addresses belong to the target?', 'registry data (WHOIS, RDAP), routing data (ASN), DNS, certificate logs', '`whois`, RDAP, `dig`, crt.sh, `subfinder`, `amass`', 'the list of things to scan; forgotten hosts'],
-        ['What software do they run?', 'HTTP headers, job adverts, page source, internet scanners', '`curl -I`, Wappalyzer, Shodan, Censys', 'which known flaws to try; which defaults to check'],
+        ['What software do they run?', 'HTTP headers, job adverts, page source, internet scanners', '`curl -I` (a request to the target), Wappalyzer, Shodan, Censys', 'which known flaws to try; which defaults to check'],
         ['Who works there, and how are addresses formed?', 'company site, LinkedIn, conference talks, public email lists', 'theHarvester, Hunter, search engines', 'phishing targets, user names for password attacks'],
         ['What did they leave behind by accident?', 'code hosts, paste sites, search-engine caches, document metadata, backups', 'GitHub search, `gitleaks`, `trufflehog`, `exiftool`, Wayback Machine', 'passwords, API keys, internal names, usernames'],
         ['Whose credentials are already out?', 'breach corpora', 'Have I Been Pwned (domain search for owners)', 'credential stuffing against login forms and SSH (see [SSH](#hack-ssh))'],
@@ -104,7 +104,7 @@ for name in sorted(hosts):
     already record?" A query for your own network (`net:198.51.100.0/24` in Shodan, or `ssl.cert.subject.cn:"lab.test"`) lists every open port, product and version that a stranger could use to choose an attack, without having sent you a packet. The **Wayback Machine** adds time:
     pages and files you later deleted may still be retrievable, and old JavaScript files list API endpoints.'''),
     P('''Two small standards are overlooked in both directions. `robots.txt` was designed to ask well-behaved crawlers to stay away from paths; it is also a **list of the paths the owner would rather not be found**. `security.txt` (RFC 9116, at `/.well-known/security.txt`)
-    is the opposite: a place to publish a contact for people who find a flaw. Read the first one on any target, and publish the second on yours.'''),
+    is the opposite: a place to publish a contact for people who find a flaw. Fetching `robots.txt` is a request to the target. Read it only on a target you are allowed to request, and publish `security.txt` on yours.'''),
     RUN('''
         ROBOTS = """
         User-agent: *
@@ -351,7 +351,7 @@ exiftool -gps:all /tmp/share.jpg; echo "exit: $?"''',
     PROJECT('hack-osint-pr-footprint', 'Footprint a domain you own', 'intermediate', 75,
             ['whois', 'RDAP', 'certificate transparency', 'search operators', 'secret scanning', 'reporting'],
             P('''Build the one-page "what a stranger knows about me" report for a domain you own (or one whose owner has given you written permission). If you do not own a domain, use a hosted practice range, or the scope of a public bug-bounty programme, and follow its rules.
-            Do everything **passively**: no scans, no logins, no requests to the target beyond ordinary page views.'''),
+            Do everything **passively** where you can: no scans and no logins. An ordinary page view, `curl -I` and a fetch of `robots.txt` are requests to the target, so make them only where the scope allows.'''),
             H3('1. Registration and routing'),
             P('''Record the registrar, dates, name servers and the ASN and prefix that hold the site\'s address. Note anything that shows a personal name.'''),
             H3('2. Names'),
@@ -375,7 +375,7 @@ exiftool -gps:all /tmp/share.jpg; echo "exit: $?"''',
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [DNS Through an Attacker\'s Eyes](#hack-dns) takes the names you have just collected and asks the name servers about them, which is the point where reconnaissance stops being passive. For the foundations of the protocol see [DNS](#dns); for what certificates are
+    P('''Next: [DNS Through an Attacker\'s Eyes](#hack-dns) takes the names you have just collected and asks the name servers about them. A DNS query goes to a resolver, so it is not purely passive. For the foundations of the protocol see [DNS](#dns); for what certificates are
     and who signs them see [Digital Certificates and PKI](#crypto-pki/transparency).'''),
 ]
 

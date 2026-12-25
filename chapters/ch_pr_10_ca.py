@@ -32,7 +32,7 @@ blocks = [
     ], ('ok', 'Who is it? May they?', 'TLS answers the first question. The second remains yours.')),
     SRC('ca', 'stock.py', '    def handle_one', '        self.answer(200', 'stock.py (part): who, and may they?'),
     H2('An authority of your own', 'authority'),
-    P('Who issues these papers? You do. A certificate authority consists of a key and the discipline of using it correctly. We take two keys. The **root** signs only once a year and is on a USB stick in a drawer the rest of the time. The key for **daily work** signs the services. If it is stolen, you get the root out of the drawer and issue a new one. The services notice nothing, because they trust the root.'),
+    P('Who issues these papers? You do. A certificate authority consists of a key and the discipline of using it correctly. We take two keys. The **root** signs only once a year and is on a USB stick in a drawer the rest of the time. The key for **daily work** signs the services. If the daily key is stolen, issue a new root. Every service needs the new root: a certificate signed with the stolen daily key still chains to the old root, so a service that still trusts the old root would go on accepting it.'),
     SRC('ca', 'authority.py', 'def certificate(', '    return builder.sign'),
     TABLE(['Field', 'Says'], [
         ['`BasicConstraints ca, path_length`', 'May this one sign others? How many levels deep? Without this field every service could play authority.'],
