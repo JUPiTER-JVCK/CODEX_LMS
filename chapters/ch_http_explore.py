@@ -144,7 +144,7 @@ blocks = [
         ['**Finding the API docs the site links to**', '`L` entries for `/docs` or `/swagger` that nobody mentioned. Not guessed: linked'],
     ]),
     CALLOUT('deep', '`robots.txt` is a request, not a lock',
-            '`robots.txt` is read by crawlers that choose to; it enforces nothing, and nothing stops a person or a hostile program from fetching a `Disallow`ed path. Worse, the file is public, so a `Disallow` line is a published list of paths. '
+            '`robots.txt` is read by crawlers that choose to; it enforces nothing, and nothing stops a person or a hostile program from fetching a `Disallow`ed path. Worse, the file is public, so a line such as `Disallow: /internal-reports/` is a sign pointing at exactly what you wanted hidden. '
             'The lab’s `get /admin/` shows the right shape: the path is listed as disallowed, and the thing that actually stops you is the `401` and the login behind it. Use `robots.txt` to steer well-behaved crawlers away from pages that are useless in search results, never to hide things. '
             'The attacker’s version of this reading is in [Active Reconnaissance](#hack-enum) and [OSINT and Passive Reconnaissance](#hack-osint).'),
 
