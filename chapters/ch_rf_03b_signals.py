@@ -19,7 +19,7 @@ def rec(n):
 
 
 blocks = [
-    P('''In a drawer you find an old wireless thermometer. No name, no manual, a small antenna. Its display unit is broken, but the outdoor part still sends. There is a decoder for hundreds of sensors, and this one is not in the list.
+    P('''[SDR Fundamentals](#sdr-basics) turned bytes into samples and samples into a spectrum. The next question is what those samples say. In a drawer you find an old wireless thermometer. No name, no manual, a small antenna. Its display unit is broken, but the outdoor part still sends. There is a decoder for hundreds of sensors, and this one is not in the list.
     Could you find out by yourself what it says? Yes, and you need only arithmetic, patience and the thermometer itself. This chapter goes from [samples](#sdr-basics) to **bits**, and from bits to meaning. On the way you will see what the firmware in such a sensor does, how a sender writes ones and zeros on a wave, and why the same few ideas return in Ethernet, infrared remote controls, RFID cards and Bluetooth.'''),
     permission('Analyse devices that you own. **Car keys, garage doors, alarm systems and meters that are not yours are off limits**, even for a “quick look”, and nothing in this chapter transmits.'),
     no_hardware('The recordings of the unknown sensor are synthetic pulse lengths.'),
@@ -38,7 +38,7 @@ blocks = [
     H2('Job 1, demodulation: what changes on the wave?', 'demod'),
     P('''[Radio from the Ground Up](#rf-physics/modulation) introduced the possibilities. Here they are again as a field guide, with the way they look in the I/Q samples and where you meet them:'''),
     TABLE(['Name', 'What carries the bits', 'In the samples', 'Where'], [
-        ['**OOK / ASK**', 'carrier on or off, strong or weak', 'the *length* of the pointer jumps', 'cheap sensors, remote controls, ADS-B, RFID'],
+        ['**OOK / ASK**', 'carrier on or off, strong or weak (ASK is amplitude-shift keying)', 'the *length* of the pointer jumps', 'cheap sensors, remote controls, ADS-B, RFID'],
         ['**FSK**', 'two frequencies', 'the pointer turns one way, then the other; the length stays the same', 'better sensors, tyre pressure sensors, pagers'],
         ['**GFSK / MSK**', 'the same, with softened transitions', 'as FSK, without sharp corners', 'Bluetooth, Z-Wave, many 868 MHz devices'],
         ['**PSK, DPSK**', 'the angle jumps', 'constant speed, sudden turns', 'satellites, Bluetooth Classic at higher rates, RDS'],
@@ -203,7 +203,7 @@ blocks = [
        '**Byte 4** changes whenever anything changes, and follows no value. That is how a checksum behaves.'),
     ANAT('The frame of the unknown sensor', [('2a', 'ID, 42'), ('9', 'battery good, channel 1 (still a guess)'), ('0 d6', '12-bit signed temperature: 214 tenths'), ('30', 'humidity: 48 %'), ('%02x' % F[0][4], 'check value')]),
     H3('Find the checksum', 'checksum'),
-    P('''A check value is worth finding, because it turns “the numbers look right” into a test that could have failed. There are only a few usual suspects. Try them all on all recordings, and accept only a rule that fits **every** one:'''),
+    P('''A check value is worth finding, because it turns “the numbers look right” into a test that could have failed. [Codes](#codes/checks) is the home of the cyclic redundancy check. This section only uses one. There are only a few usual suspects. Try them all on all recordings, and accept only a rule that fits **every** one:'''),
     RUN('''
     frames = [bytes.fromhex(h) for h in (%s)]
 
@@ -261,7 +261,7 @@ blocks = [
         voted = sum(vote([damage(truth, chance) for _ in range(3)]) == truth for _ in range(trials)) / trials
         print(f"{chance:4.0%} of the bits wrong: one copy intact {single:4.0%}, after voting {voted:4.0%}")
     '''),
-    P('''Voting is a tiny **error-correcting code**, and an inefficient one: three times the airtime. Better codes reach the same with less. Wi-Fi’s coding rate of 5/6 adds one check bit to every five data bits. Bluetooth’s long-range mode uses [eight symbols for a bit](#ble/ble-phy). The bargain is always the same: more airtime, more reach.
+    P('''Voting is a tiny **error-correcting code**, and an inefficient one: three times the airtime. [Codes](#codes/repair) is the home of error correction. Better codes reach the same with less. Wi-Fi’s coding rate of 5/6 adds one check bit to every five data bits. Bluetooth’s long-range mode uses [eight symbols for a bit](#ble/ble-phy). The bargain is always the same: more airtime, more reach.
     A voted frame that passes the CRC is good evidence. A voted frame without any check is a guess with a nice procedure, so say in your report which one you had.'''),
 
     H2('`rtl_433 -A` and other analysers: let the tools help', 'tools'),
@@ -399,14 +399,22 @@ Not tested: whether the door accepts a repeated message. No transmission was mad
           Q('Two recordings of your remote differ in 32 bits and share a 28-bit ID. What does that suggest?', [('A rolling code: a counter mixed with a key', True), ('A fixed code', False), ('Interference', False)], 'Something changes at every press while the identity stays.')),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You decoded a device without documentation, and you know how much to trust the result. [RF Decoding and Spectrum Measurements](#sdr-decode) applies the same four jobs to signals that *do* have a published standard: FM radio, aircraft and known sensors.'''),
+    P('''You decoded a device without documentation, and you know how much to trust the result. Next: [RF Decoding and Spectrum Measurements](#sdr-decode) applies the same four jobs to signals that *do* have a published standard: FM radio, aircraft and known sensors.'''),
 ]
 
 CHAPTER = chapter('sdr-signals', 'Signals and Line Codes: From Samples to Bits',
                   'Demodulate OOK and FSK, find the timing, undo PWM, PPM and Manchester, and work out the frame format and checksum of an unknown sensor',
-                  'sdr-basics', 100,
+                  'sdr-basics', 95,
                   ['Recognise OOK, FSK, PSK, chirp and OFDM signals', 'Turn samples into pulse lengths, and pulse lengths into symbols', 'Explain why line codes exist and undo four of them', 'Find fields and a check rule by comparing recordings', 'Tell fixed codes, rolling codes and authenticated messages apart from recordings'],
                   blocks, [('symbol', 'the smallest unit a sender puts on the air; it may carry one bit or several'), ('threshold', 'the level that separates “on” from “off”'), ('hysteresis', 'using two thresholds so that noise cannot switch the result back and forth'), ('line code', 'a rule that turns bits into patterns with regular changes'),
                            ('PWM', 'pulse-width modulation as a line code: the length of the pulse is the bit'), ('Manchester code', 'a line code with a change in the middle of every bit'), ('NRZ', 'non-return to zero: the level is the bit'), ('sync word', 'a fixed pattern that marks the start of the data'),
                            ('whitening', 'XOR with a public pseudo-random sequence to avoid long runs'), ('CRC-8', 'an 8-bit remainder used as a check value'), ('replay', 'sending a recorded message again'), ('rolling code', 'a remote-control design in which every message is different, made from a counter and a key'), ('FCC ID', 'the number that identifies a radio product in the public database of the US regulator')],
-                  part='rf', file='92c5-sdr-signals.gm')
+                  part='rf', file='92c5-sdr-signals.gm',
+                  needs=['sdr-basics', 'codes', 'crypto-hashing'],
+                  summary=[
+                      'Four jobs sit between a wave and a number: demodulate, find the timing, undo the line code, and read the frame.',
+                      'OOK carries the bits in the strength of the wave. FSK carries them in two frequencies. A preamble lets the receiver find the rhythm, and a sync word says where the data begin.',
+                      'A line code makes sure that something changes often enough to keep the clocks together. NRZ, PWM, PPM and Manchester are the four families most devices use.',
+                      'Fields and a check rule are found by changing one thing and seeing which bits follow. A rule that fits one recording may have fitted by luck. More recordings beat more cleverness.',
+                      'Two recordings of the same button show whether a remote uses a fixed code, a rolling code, or authenticated messages. Replay against a device that is not yours is an attack, not an experiment.',
+                  ])

@@ -7,7 +7,7 @@ G, B = FR[0]['frame'], FR[3]['frame']
 POS = data('adsb_position.json')
 
 blocks = [
-    P('''A decoder prints “LAB101”. Did an aircraft send that, or did noise happen to look like a letter? A decoder will usually print *something*. Your job is to decide what deserves belief.
+    P('''[Signals and Line Codes](#sdr-signals) decoded a device with no published format, and said how much to trust the result. A decoder prints “LAB101”. Did an aircraft send that, or did noise happen to look like a letter? A decoder will usually print *something*. Your job is to decide what deserves belief.
     You will follow FM radio from the wave to the loudspeaker, take an aircraft frame apart until it gives a position on the map, clean the output of a sensor receiver, and measure whether a transmitter is drifting. [Signals and Line Codes](#sdr-signals) showed how to get from samples to bits; here the formats are published, so every step can be checked against a standard. The method is the same each time: a decoded value becomes evidence only after a check that it could have failed.'''),
     permission('**In this chapter:** aircraft position broadcasts, FM radio and sensors you own. **Not in this chapter:** mobile phones, cordless phones, pagers, police or other private radio, and anybody else’s devices.'),
     no_hardware('Aircraft addresses, callsigns and sensor readings are all invented.'),
@@ -41,7 +41,7 @@ blocks = [
           0       15       19      23         38        53       57
           ⟪b:left + right⟫  ⟪y:pilot⟫        ⟪g:left − right⟫           ⟪m:RDS⟫
     '''),
-    P('''An old mono radio plays only the first block and needs to know nothing about the rest. A stereo radio looks for the **pilot tone** at 19 kHz, doubles it to 38 kHz, uses that to bring the difference signal down, and adds and subtracts. Whoever designed this in the 1950s solved a problem that every protocol designer has: **extend the system without breaking the old receivers**. You will meet the same idea in a WPA3 transition network, and in the unknown elements of a beacon that old clients skip.
+    P('''An old mono radio plays only the first block and needs to know nothing about the rest. A stereo radio looks for the **pilot tone** at 19 kHz, doubles it to 38 kHz, uses that to bring the difference signal down, and adds and subtracts. Whoever designed this in the 1950s solved a problem that every protocol designer has: **extend the system without breaking the old receivers**. You will meet the same idea in the next chapter, [Wi-Fi](#wifi): a WPA3 transition network, and the unknown elements of a beacon that old clients skip.
     At 57 kHz, three times the pilot, sits **RDS**, a small data channel of 1187.5 bits per second with the station name, the traffic flag and the text on the display. It has blocks of 16 data bits and 10 check bits. You will meet that structure, data plus check, in every protocol of this part.'''),
     RUN('''
     import math
@@ -80,7 +80,7 @@ blocks = [
         notes=['Receive only. Use it for public broadcasts.'], see=['rtl_sdr', 'rtl_test'], tags=['sdr', 'rtl-sdr', 'fm', 'rf']),
 
     H2('ADS-B: an aircraft frame, digit by digit', 'adsb'),
-    P('''Aircraft broadcast their identity and position on 1090 MHz for anybody to receive. This is an invented identification frame of 112 bits, or 28 hex digits:'''),
+    P('''Aircraft broadcast their identity and position on 1090 MHz for anybody to receive. The system is **ADS-B**, Automatic Dependent Surveillance–Broadcast, carried in **Mode S** frames from the aircraft transponder. This is an invented identification frame of 112 bits, or 28 hex digits:'''),
     ANAT('A DF17 identification frame', [(G[:2], 'format 17, an ADS-B message, plus the capability'), (G[2:8], 'the 24-bit aircraft address'), (G[8:22], 'the message: type 4, then eight characters of 6 bits, “LAB101”'), (G[22:], 'CRC-24 over everything before it')]),
     WIDGET('rfadsb', frames=[f['frame'] for f in FR]),
     P('''Flip bit 45 of frame 1. The callsign changes to another name that looks fine. Without the CRC you would report an aircraft that does not exist. Now flip a bit in the CRC itself, 100 for example. All the fields are correct and the frame is still rejected, because you cannot know *which* bit is wrong.'''),
@@ -288,7 +288,7 @@ blocks = [
     TABLE(['Number', 'Unit', 'Can you compare it with other receivers?'], [
         ['Level in `rtl_power`', 'dB relative to the converter’s full scale', 'no'],
         ['`rssi` and `snr` in `rtl_433 -M level`', 'dB, relative', 'SNR roughly, RSSI no'],
-        ['Antenna signal in Radiotap', 'dBm by the chip’s own estimate', 'roughly, within several dB'],
+        ['Antenna signal in Radiotap, the capture header a Wi-Fi radio adds', 'dBm by the chip’s own estimate', 'roughly, within several dB'],
         ['A calibrated spectrum analyser', 'dBm', 'yes, with its certificate'],
     ], 'Four numbers that look alike'),
 
@@ -434,13 +434,21 @@ blocks = [
           Q('Five peaks move by 8 kHz. Why does a constant receiver error not explain it?', [('It would move all five equally', True), ('Receivers have no error', False), ('8 kHz is too small to see', False)], 'A constant offset cancels when you subtract.')),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You have turned samples into fields and fields into cautious claims. From here on a chip does the receiving and hands you finished frames. Next: [Wi-Fi: 802.11 and Its Security](#wifi) begins with the network you use every day, and asks who may join it and what protects the data in the air.'''),
+    P('''You have turned samples into fields and fields into cautious claims. Until now you worked out every bit from the signal. From here on a chip does the receiving and hands you finished frames, and the question is what they reveal. Next: [Wi-Fi: 802.11 and Its Security](#wifi) begins with the network you use every day, and asks who may join it and what protects the data in the air.'''),
 ]
 
 CHAPTER = chapter('sdr-decode', 'RF Decoding and Spectrum Measurements',
                   'Follow FM stereo, decode and check aircraft positions, clean sensor data, measure drift against receiver error, and report what the evidence supports',
-                  'sdr-signals', 120,
+                  'sdr-signals', 130,
                   ['Explain how FM stereo carries sound, a pilot and data', 'Follow a signal from samples to a checked field', 'Decode altitude and position of an ADS-B aircraft, and test whether they are possible', 'Verify a Mode S frame with CRC-24, and say what a CRC cannot prove', 'Separate your own sensor from repeats, foreign devices and implausible values', 'Tell transmitter drift from receiver error'],
                   blocks, [('demodulate', 'recover the information from a radio signal'), ('PPM (modulation)', 'pulse-position modulation: a bit is shown by when a pulse occurs; not the same as ppm, parts per million'), ('OOK', 'on-off keying: bits are shown by switching the carrier on and off'), ('FSK', 'frequency-shift keying: bits are shown by switching between frequencies'),
                            ('ADS-B', 'the system in which aircraft broadcast identity and position'), ('DF17', 'downlink format 17: the ADS-B message type of Mode S'), ('ICAO address', 'the 24-bit address of an aircraft transponder'), ('CRC-24', 'a 24-bit remainder used to detect accidental errors'), ('de-emphasis', 'turning down the treble that an FM transmitter boosted'), ('pilot tone', 'the 19 kHz tone that marks a stereo FM signal'), ('RDS', 'a small data channel inside an FM broadcast'), ('type code', 'the five bits that say what an ADS-B message contains'), ('CPR', 'compact position reporting: a position inside a zone, sent in two ways'), ('drift (radio)', 'a slow change in the frequency of a transmitter or receiver')],
-                  part='rf', file='92d-sdr-decode.gm')
+                  part='rf', file='92d-sdr-decode.gm',
+                  needs=['sdr-signals', 'sdr-basics', 'codes'],
+                  summary=[
+                      'A decoder will usually print something. A decoded value becomes evidence only after a check that it could have failed.',
+                      'FM radio carries the sound in the frequency of the carrier. Stereo hides a difference signal above what you can hear, and an old mono radio still plays the sum.',
+                      'An ADS-B frame carries identity and position, and a 24-bit CRC. A good CRC means the frame arrived as sent, not that the named aircraft sent it. Compact position reporting needs an even message and an odd one, close in time and from the same aircraft.',
+                      'rtl_433 prints one JSON object for each message. Keep your own sensor, count repeats once, and treat a gap in the ten-minute rhythm as a finding. A peak that moves may be the transmitter or the receiver: a frequency without a reference is a comparison with an unknown clock.',
+                      'Levels are for comparison, not for turning into metres. Ask of every decoded value whether the check could have failed, whether another sender could have made it, and whether the value is possible.',
+                  ])
