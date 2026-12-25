@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P("A model predicts a value from examples. It can fit past measurements very closely and still fail on a new day. Decide first what counts as a new example and keep an independent test set before training or choosing settings."),
+    P("[Reliability](#reliability) left you choosing every limit and every alarm yourself. A service still produces measurements all day, and now somebody wants a forecast from them. A model predicts a value from examples. It can fit past measurements very closely and still fail on a new day. Decide first what counts as a new example and keep an independent test set before training or choosing settings."),
     CALLOUT('warn', 'Split before fitting transformations', 'Learning medians, scales or encoding rules from the whole dataset leaks information from the test set. Fit those transformations on training data and apply them unchanged elsewhere.'),
     TABLE(['Learning setup', 'Feedback'], [
         ['Supervised', 'A label or numeric target for each training example'],
@@ -9,7 +9,8 @@ blocks = [
         ['Reinforcement', 'Rewards from actions taken in an environment'],
     ]),
     H2('Splits: models, features and what counts as new', 'splits'),
-    P('''Features are measured inputs and labels or targets are the outcomes. Parameters are learned values such as regression coefficients. Hyperparameters shape training, such as the neighbour count or learning rate. Use training data to fit, validation data to choose settings and a held-out test set to estimate performance.'''),
+    P('Features are measured inputs. Labels or targets are the outcomes the model should predict. Parameters are learned values such as regression coefficients. Hyperparameters shape training, such as the neighbour count or the learning rate.'),
+    P('Use training data to fit the model, validation data to choose settings, and a held-out test set to estimate performance. The test set stays unused until that last estimate.'),
     P('The right split depends on what will be new when the model is used. For future data, such as the next shift, hold out later days. For another device or a new fleet, hold out entire machines.'),
     H3('Fit a baseline you can beat'),
     RUN('''
@@ -69,7 +70,8 @@ blocks = [
     P('The initial loss was 4.5. The largest step moved in the right direction and still ended much worse. The slope told us about the ground near our starting point. It did not say how far to walk. Try a reading of 30. Changing the scale of an input changes how strongly a weight update affects the prediction.'),
     P('With several machines the updates can disagree. A step that brings one prediction closer may push another away. Averaging gradients across a batch, a group of examples used for one step, follows the local slope of the average loss. A perfect fit to one example tells us very little about performance on the next machine.'),
     H2('Fitting: a line and a classifier', 'fit'),
-    P('''Linear regression describes a numeric target with a weighted sum of features plus an intercept. Mean squared error averages squared residuals, this time without the half, so each slope carries a factor of 2. Gradient descent takes step after step, each opposite the gradient of the loss. A very small learning rate converges slowly; a very large one may overshoot or diverge. Logistic regression applies a sigmoid to a score and typically trains using binary cross-entropy; [Linear Models from Scratch](#ml-linear/logistic) explains both.'''),
+    P('The previous section followed one mistake back to a weight. Linear regression describes a numeric target with a weighted sum of features plus an intercept. A **residual** is the difference between a prediction and the value that was measured. Mean squared error averages squared residuals, this time without the half used above, so each slope carries a factor of 2.'),
+    P('Gradient descent takes step after step, each opposite the gradient of the loss. A very small learning rate converges slowly; a very large one may overshoot or diverge. Logistic regression applies a **sigmoid**, a curve that bends any score into a value between 0 and 1, and typically trains using **binary cross-entropy**, a loss that charges the logarithm of the probability given to the class that happened. [Linear Models from Scratch](#ml-linear/logistic) explains both in full.'),
     ANAT('One update for a line', [
         ('ŷ = wx + b', 'Use the current slope w and intercept b to predict a number.'),
         ('e = ŷ − y', 'A negative error here means the prediction was too small.'),
@@ -86,6 +88,7 @@ blocks = [
     ''', '0.01 0.16 13.54\n0.1 1.6 0.64\n0.5 8.0 144.0'),
     P('The last update steps past the minimum and has nine times the original loss. The lab uses several training points and also adjusts the intercept. Watch both loss readouts as the line moves.'),
     WIDGET('mlgrad'),
+    P('The lab also offers a Flexible curve. On these points it can match the training squares as closely as the line. The held-out rings sit between those squares, and there the same bend misses them by more. That gap is overfitting: a closer fit to the examples the model saw, and a worse fit to new ones.'),
     RUN('''
     points = [(0, 1), (1, 3), (2, 5), (3, 7)]
     slope, intercept = 0.0, 0.0
@@ -134,7 +137,8 @@ blocks = [
     P('Suppose an inspection costs 20 units and completely prevents a failure costing 100. Ignoring other costs, a risk of 0.2 makes the two choices equal in expected cost. If an inspection prevents only half the failures, the break-even probability rises to 0.4. Write the calculation as probability times preventable loss and compare it with the inspection cost.'),
     P('Once inspections begin, observed outcomes change. A high-risk machine that was repaired in time may appear as a successful shift in the next report. Keep track of interventions. Otherwise a well-targeted maintenance programme can make its own warning system look unreliable.'),
     H2('Generalisation and regularisation', 'generalisation'),
-    P('''Bias reflects errors caused by model assumptions that are too restrictive; variance describes how sensitive the fitted model is to the sample. Overfitting keeps training loss low while validation performance deteriorates. L1 penalises absolute weights and can make coefficients zero. L2 penalises squared weights and tends to shrink them. In k-fold cross-validation, each fold is held out once while fitting all preprocessing on the remaining folds.'''),
+    P('Bias reflects errors caused by model assumptions that are too restrictive. Variance describes how sensitive the fitted model is to the sample. Overfitting keeps training loss low while validation performance deteriorates.'),
+    P('L1 penalises absolute weights and can make coefficients zero. L2 penalises squared weights and tends to shrink them. [Linear Models from Scratch](#ml-linear/regularisation) returns to both prices. In k-fold cross-validation, each fold is held out once while fitting all preprocessing on the remaining folds.'),
     P('A neural network stacks layers of weighted sums with a nonlinear step between them, so it can [draw boundaries that no straight line can](#ml-neural/hidden-layers). Backpropagation applies the chain rule to find the gradient in such a network: how the loss changes with each weight in every layer.'),
     H2('Practice', 'practice'),
     EX('ml-ex-cost', 'Compare thresholds in minutes', 'py',
@@ -209,14 +213,14 @@ blocks = [
     pipeline.fit(train, labels)
     print(confusion_matrix([0, 1], pipeline.predict(validation)))
     '''),
-    P('A pipeline keeps preprocessing with the estimator so each cross-validation fold fits only its own training portion. This example uses a local scikit-learn installation. The browser labs and exercises use only bundled code.'),
+    P('A pipeline keeps preprocessing with the estimator so each cross-validation fold fits only its own training portion. Install the library with `python3 -m pip install scikit-learn`. This example uses that local installation. The browser labs and exercises use only bundled code.'),
     P('Read the feature selection example in [scikit-learn’s common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html). Find the first line that sees held-out examples. Then read [Tuning a decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) and distinguish the data that fit the model from the data that set the operating point.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Next: the models themselves, beginning with [Linear Models from Scratch](#ml-linear). Use [Data Mining](#datamining) for unlabeled patterns and [AI Foundations](#ai-foundations) for models trained on sequences and language models, and [Running Models](#ai-inference) for their sizes.'),
+    P('Next: the models themselves, beginning with [Linear Models from Scratch](#ml-linear). Five chapters follow in this part. The first four build models. [Computer Vision with OpenCV](#opencv) works on pictures without learning a model.'),
 ]
 
 CHAPTER = chapter('ml', 'Machine Learning Fundamentals',
-                  'Train a small model and evaluate it on data it did not see.', 'opencv', 80,
+                  'Train a small model and evaluate it on data it did not see.', 'reliability', 80,
                   ['Prevent split and preprocessing leakage', 'Compare models and learning rates', 'Explain classification metrics and generalisation'],
                   blocks, [('baseline (model)', 'a simple reference prediction used to judge whether a model adds value'),
                            ('decision threshold', 'the score boundary at which a prediction changes class'),
@@ -224,4 +228,12 @@ CHAPTER = chapter('ml', 'Machine Learning Fundamentals',
                            ('learning rate', 'the size of each optimisation step'),
                            ('regularisation', 'a constraint or penalty that discourages an overly flexible fit'),
                            ('overfitting', 'learning the training examples themselves instead of the rule behind them')],
-                  part='data', file='28.06-ml.gm')
+                  part='data', file='28.06-ml.gm',
+                  needs=['py-data', 'stats', 'datascience'],
+                  summary=[
+                      'Decide what counts as a new example, then keep a held-out test set. Fit scales and encodings on training data only.',
+                      'A feature may be used at noon only if its value was already available then. Rebuild each average from a trailing window that ends at the decision.',
+                      'A residual is the difference between a prediction and the measured value. The gradient says how the loss changes with each weight.',
+                      'When positives are rare, read precision and recall, and price a false alarm against a miss. A score of 0.8 is calibrated only when about eight in ten such cases happen.',
+                      'Overfitting keeps training loss low while new examples get worse. L1 and L2 discourage an overly flexible fit; k-fold cross-validation holds each fold out once.',
+                  ])

@@ -1,11 +1,11 @@
 from more import *
 
 blocks = [
-    P('Nobody has labelled your customers, your log files or your holiday photos. There is no right answer to learn from. There is still structure: some things are alike, some directions matter more than others, some points belong to nothing. This chapter finds such structure in four different ways, and spends as much time on how each of them can fool you.'),
+    P('[Trees and Forests](#ml-trees) ended by asking what to do when there are no labels at all. Nobody has labelled your customers, your log files or your holiday photos. There is no right answer to learn from. There is still structure: some things are alike, some directions matter more than others, some points belong to nothing. This chapter finds such structure in four different ways, and spends as much time on how each of them can fool you.'),
     H2('k-means: three centres looking for their points', 'kmeans'),
-    P('[Data Mining](#datamining/initial-centres) showed **k-means** with two centres. With three it runs the same way: choose three points as centres, give every data point to the nearest one, move each centre to the middle of its points, and repeat until nothing moves. It is the first thing everybody tries, because it is fast and usually good enough.'),
+    P('[Data Mining](#datamining/groups) and [its starting points](#datamining/initial-centres) already ran **k-means** with two centres: give each point to the nearest centre, move each centre to the mean of its points, and measure **inertia**, the sum of squared distances to those centres. With three centres those steps look for three groups, which is still the first thing everybody tries, because it is fast and usually good enough.'),
     LAB('kmeans', 'Run it on round groups and count the rounds. Then switch to the rings. The method stops, satisfied, with a result that is plainly wrong.'),
-    P('It has three habits to know about. It finds round groups of similar size, whether or not there are any. It needs to be told how many. And its result depends on where the centres start, so libraries run it several times and keep the best. For the number of groups, look at how fast the total squared distance falls as you add centres, and stop where adding another barely helps.'),
+    P('It has three habits to know about. It finds round groups of similar size, whether or not there are any. It needs to be told how many. And its result depends on where the centres start, so libraries run it several times and keep the best. For the number of groups, look at how fast the total squared distance, the inertia, falls as you add centres, and stop where adding another barely helps.'),
     RUN('''
     import random
     random.seed(2)
@@ -64,7 +64,7 @@ blocks = [
         print(f"component {k + 1}: {size / 3:5.1%} of the spread, direction", [round(a, 2) for a in v])
         cov = [[cov[i][j] - size * v[i] * v[j] for j in range(3)] for i in range(3)]
     '''),
-    P('Two numbers now carry 99% of three. The first component mixes height and shoe size in equal parts: “how large is this person?”, a quantity nobody measured. Scale the columns first, as the code does. Otherwise the column with the largest unit wins, for no reason except its unit.'),
+    P('The program stores `cov`, the **covariance matrix**: each entry says how two scaled columns move together, and each diagonal entry is the spread of one column with itself. Two numbers now carry 99% of three. The first component mixes height and shoe size in equal parts: “how large is this person?”, a quantity nobody measured. Scale the columns first, as the code does. Otherwise the column with the largest unit wins, for no reason except its unit.'),
     H3('A picture as a sum of simple pictures'),
     P('An image is a table of brightness values. The **singular value decomposition** writes any table as a sum of very simple ones, sorted by importance. Keep the first twenty and you may already recognise the face.'),
     LAB('svd', 'Start with one layer and add more. Compare the number of stored values with the number of pixels at the moment you would call it good enough.'),
@@ -163,4 +163,12 @@ CHAPTER = chapter('ml-unsup', 'Clusters, Components and Links',
                            ('singular value decomposition', 'writing a table as a sum of simple tables in order of importance'),
                            ('PageRank', 'importance as the share of time a random visitor spends on a page'),
                            ('Rand index', 'the share of pairs on which two clusterings agree')],
-                  part='data', file='28.063-unsup.gm')
+                  part='data', file='28.063-unsup.gm',
+                  needs=['datamining', 'ml', 'algorithms'],
+                  summary=[
+                      'k-means repeats two steps: give each point to the nearest centre, then move each centre to the mean of its points. Inertia is the total squared distance, and it always falls as you add centres.',
+                      'DBSCAN grows crowded places and can call leftover points noise. A Gaussian mixture gives each point a share in each hill.',
+                      'PCA turns the axes until the first points along the greatest spread. The covariance matrix records how the scaled columns move together. SVD writes a table as a sum of simple tables.',
+                      'PageRank treats importance as the share of time a random visitor spends on a page.',
+                      'A clustering method always returns clusters. Rerun it, drop a fifth of the data, and shuffle each column before you name the groups.',
+                  ])

@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P("A picture is a grid of numbers. Thresholding asks which pixels satisfy a rule; convolution asks how a pixel relates to its neighbours. OpenCV gives these operations names and efficient implementations. A tiny pixel grid makes the same operations visible without a camera."),
+    P("[Clusters, Components and Links](#ml-unsup) treated a picture as a table of numbers and grouped digits by their 64 pixels. This chapter looks at what stands in such a table. A picture is a grid of numbers. Thresholding asks which pixels satisfy a rule; convolution asks how a pixel relates to its neighbours. Here you choose the numbers in the filter. In the next chapter a network learns them. OpenCV gives these operations names and efficient implementations. A tiny pixel grid makes the same operations visible without a camera."),
     CALLOUT('gotcha', 'Name the colour order at each boundary', 'OpenCV commonly reads images as BGR. Other displays expect RGB. An unlabelled channel swap makes a correct result look wrong.'),
     TABLE(['Representation', 'Shape or fields', 'Use'], [
         ['Greyscale', 'height × width', 'Intensity thresholding and gradients'],
@@ -42,7 +42,7 @@ blocks = [
     ''', '(0, 0, 255) 76\n(0, 130, 0) 76\n(255, 0, 0) 29'),
     P('The red and green samples land on the same rounded value. A red stamp on that particular green background can disappear even in a perfectly focused photograph. Once we keep only the grey image we cannot tell which of the two colours produced 76. If colour identifies the stamp, inspect the individual channels before discarding them. If brightness identifies the paper, first see whether a lamp in a fixed position improves separation.'),
     H2('Thresholds and masks: which pixels satisfy a rule', 'threshold'),
-    P('''A histogram counts pixels in intensity buckets. A global threshold compares every pixel with one cutoff. Otsu’s rule selects a threshold by separating two assumed intensity classes. Adaptive thresholding uses local neighbourhoods when illumination differs across the image. Masks can be combined with bitwise AND, OR and NOT and applied to the colour image.'''),
+    P('A histogram counts pixels in intensity buckets. A global threshold compares every pixel with one cutoff. **Otsu’s rule** selects a threshold by separating two assumed intensity classes: it looks for a cutoff that leaves one class dark and the other bright. On the grid of the first section, the dark mat sits near 20 and the label sits between 160 and 200, so a cutoff in the empty gap between those two heaps separates them. Adaptive thresholding uses local neighbourhoods when illumination differs across the image. Masks can be combined with bitwise AND, OR and NOT and applied to the colour image.'),
     H3('Put the cutoff on an actual pixel'),
     RUN('''
     rows = [[20,180,200,180,20], [20,170,160,170,20]]
@@ -95,7 +95,8 @@ blocks = [
     ]),
     P('A bounding box can hide missing material. A component count can change if diagonal contact counts as a connection. Choose four neighbours for edge contact or eight for edge and corner contact, and include the choice with the measurement.'),
     H2('Geometry: resize, warp and match', 'geometry'),
-    P('''Resize with an interpolation appropriate to the data. Nearest-neighbour preserves classes in a label mask; bilinear interpolation blends image values. An affine transform preserves parallel lines. A perspective warp can map a photographed quadrilateral to a flat rectangle. Template matching searches for a patch at a fixed scale and orientation; ORB uses keypoints and binary descriptors for more flexible matching.'''),
+    P('Resize with an interpolation appropriate to the data. Nearest-neighbour copies the nearest source pixel and so preserves classes in a label mask; bilinear interpolation blends neighbouring image values. An affine transform preserves parallel lines: a square can become a parallelogram, but not a general four-sided figure. A perspective warp can map a photographed quadrilateral to a flat rectangle. Template matching searches for a patch at a fixed scale and orientation.'),
+    P('**ORB** is a matcher for harder cases. A **keypoint** is a distinctive spot such as a corner. A **binary descriptor** is a short string of bits that describes the neighbourhood of that spot, so two pictures can be matched even after a turn or a change of scale.'),
     H3('Resize a mask without inventing a class'),
     P('Say 0 means background, 1 means label and 2 means tape. You have two adjacent pixels with classes 0 and 2. Linear interpolation at the midpoint would create a label out of thin air. Edit the factor below to enlarge each source pixel three times instead of twice.'),
     TRY('Stretch a scan line by repeating the nearest sample',
@@ -185,7 +186,7 @@ blocks = [
             H3('Tune in the lab'), P('Compare a smoothing kernel and Sobel. Try high and low thresholds and notice which pixels change class.'),
             H3('Measure with OpenCV'), P('Threshold your image, remove specks with opening and measure connected components. Report the results for both a clean image and one with uneven lighting.')),
     H2('See it for real: file and camera processing', 'real'),
-    P('With NumPy and OpenCV installed locally, reproduce the clean square. The mask uses values 0 and 255. Label zero belongs to the background, so the single remaining foreground component is at index one. Expect `1 [3, 3, 5, 5, 25]`.'),
+    P('Install the libraries with `python3 -m pip install numpy opencv-python`. With NumPy and OpenCV installed locally, reproduce the clean square. The mask uses values 0 and 255. Label zero belongs to the background, so the single remaining foreground component is at index one. Expect `1 [3, 3, 5, 5, 25]`.'),
     FILE('square.py', '''
     import cv2 as cv
     import numpy as np
@@ -231,7 +232,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('opencv', 'Computer Vision with OpenCV',
-                  'Follow an image from pixel values through masks and features.', 'datamining', 80,
+                  'Follow an image from pixel values through masks and features.', 'ml-unsup', 80,
                   ['Identify channel and coordinate conventions', 'Explain kernels and thresholds', 'Measure connected regions'],
                   blocks, [('structuring element', 'the footprint of neighbours examined by a morphological operation'),
                            ('opening', 'erosion followed by dilation with the chosen structuring element'),
@@ -239,4 +240,12 @@ CHAPTER = chapter('opencv', 'Computer Vision with OpenCV',
                            ('kernel (image filter)', 'a matrix of weights applied to a neighbourhood'),
                            ('morphology', 'shape changes produced by operations such as erosion and dilation'),
                            ('contour', 'a series of points on a region boundary')],
-                  part='data', file='28.05-opencv.gm')
+                  part='data', file='28.05-opencv.gm',
+                  needs=['formats', 'py-data', 'ml-unsup'],
+                  summary=[
+                      'A picture is a grid of numbers. Coordinates are usually `(x, y)`, while an array lookup is `image[y, x]`. OpenCV commonly reads colour as BGR.',
+                      'A threshold turns a rule into a mask. Otsu’s rule looks for a cutoff between two assumed intensity classes.',
+                      'A kernel slides a small filter over each neighbourhood. State the border rule, because a value outside the photograph was never measured.',
+                      'Nearest-neighbour sampling keeps class numbers; blending invents a class between two labels. A known length in the same plane turns pixels into millimetres.',
+                      'In this chapter you choose the numbers in the filter. The next chapter lets a network learn them.',
+                  ])

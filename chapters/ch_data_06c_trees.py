@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('A helpdesk veteran diagnoses a dead connection with a few questions. Is the light on? Do other devices work? Did it work yesterday? The answers lead down a path to a verdict. Nobody weighs and adds anything. A **decision tree** learns such a list of questions from examples, and crowds of trees are, for tables of numbers and categories, still among the best models there are.'),
+    P('[Linear Models from Scratch](#ml-linear) weighed measurements and added them. A helpdesk veteran diagnoses a dead connection with a few questions. Is the light on? Do other devices work? Did it work yesterday? The answers lead down a path to a verdict. Nobody weighs and adds anything. A **decision tree** learns such a list of questions from examples, and crowds of trees are, for tables of numbers and categories, still among the best models there are.'),
     H2('Decision trees: which question first?', 'split'),
     P('A good first question separates the cases well. Measure how mixed a group is, ask the question, and measure how mixed the two resulting groups are. A common measure is the **Gini impurity**: draw two cases at random and ask how likely they are to have different labels. A pure group scores 0, a half-and-half group 0.5.'),
     RUN('''
@@ -110,7 +110,7 @@ blocks = [
        starter='def importance(model, rows, labels, column, rng):\n    return 0.0',
        check='import random\nrows = [[i % 2, i] for i in range(400)]\nlabels = [r[0] for r in rows]\nm = lambda r: r[0]\nr = random.Random(1)\nassert 0.4 < importance(m, rows, labels, 0, r) < 0.6\nassert importance(m, rows, labels, 1, r) == 0\nassert rows[3] == [1, 3]',
        why='The model stays as it is and only loses the information of one column. If it gets no worse, it did not use that column, or another column told it the same. So two columns that say the same thing can both look unimportant.'),
-    P('Two warnings. If two columns say the same thing, shuffling one of them hurts little, because the other still helps, and both look unimportant. And importance is not cause. Umbrellas are an excellent predictor of rain.'),
+    P('Two cautions remain. The exercise solution already showed the first: two columns that say the same thing can both look unimportant. The second is that importance is not cause. Umbrellas are an excellent predictor of rain.'),
     H2('Model choice: choosing between the models so far', 'choose'),
     TABLE(['', 'Linear model', 'One small tree', 'Forest', 'Boosting'], [
         ['Needs scaled inputs', 'yes', 'no', 'no', 'no'],
@@ -183,7 +183,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ml-trees', 'Trees, Forests and Boosting',
-                  'Learn a list of questions from examples, then let hundreds of such lists vote.', 'ml-linear', 90,
+                  'Learn a list of questions from examples, then let hundreds of such lists vote.', 'ml-linear', 65,
                   ['Choose a split by impurity', 'Recognise and stop overfitting', 'Explain why averaging different trees helps', 'Compare models fairly on one table'],
                   blocks, [('decision tree', 'a model that reaches its answer through a sequence of questions'),
                            ('Gini impurity', 'the chance that two cases drawn from a group have different labels'),
@@ -192,4 +192,12 @@ CHAPTER = chapter('ml-trees', 'Trees, Forests and Boosting',
                            ('gradient boosting', 'adding small trees one after another, each fitted to the remaining error'),
                            ('out-of-bag score', 'a test of each tree on the rows its sample left out'),
                            ('permutation importance', 'the loss in accuracy after shuffling one column')],
-                  part='data', file='28.062-trees.gm')
+                  part='data', file='28.062-trees.gm',
+                  needs=['ml', 'ml-linear', 'py-flow'],
+                  summary=[
+                      'A decision tree asks the question that most reduces impurity, then repeats the search in each half.',
+                      'A tree grown until every leaf is pure memorises noise. Limit the depth, demand enough cases in a leaf, or prune on held-out data.',
+                      'A random forest averages trees trained on different samples and different columns, so their mistakes can cancel.',
+                      'Gradient boosting adds small trees one after another, each fitted to what the model so far still gets wrong.',
+                      'Permutation importance shuffles one column and measures the drop. Compare models on the same table, and include a simple baseline. A tree never predicts beyond the range of its training values.',
+                  ])
