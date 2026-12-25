@@ -1,12 +1,12 @@
 # Research brief: Embedded hardware
 
-This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. Every command is **UNTESTED**. No command was executed. No capture was recorded for this brief. Any output shape is a sketch, not a captured run.
+This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. Most commands are **UNTESTED**. The research machine ran `sigrok-cli --version` and decoded one temporary synthetic UART capture; section 8 records that run. The project captures do not exist yet. Any other output shape is a sketch, not a captured run.
 
 Access date for every source fetched for this brief: **25 December 2026** (America/New_York).
 
 The chapter must work without the reader owning a board, a probe, or a logic analyser. The taught path uses captures and in-page labs. Hardware is optional and never required.
 
-The topic tag is `[hw-embedded]`. The chapter ID and title are questions for Gotti, in section 9.
+Chapter identity, decided by Gotti: ID `hw-embedded`, title **Embedded Hardware: What the Pins Say**. It sits after `#hardware`. `#hardware` is not a prerequisite.
 
 ---
 
@@ -17,22 +17,22 @@ The topic tag is `[hw-embedded]`. The chapter ID and title are questions for Got
 This would be a **new chapter**. The current map has no embedded-bus chapter.
 
 - `#machine` (chapter 033) teaches transistors, gates and logic levels as switches. It does not teach pins, buses or probes. Its closing line sends the reader to `#hardware`.
-- `#hardware` (chapter 034) is a placeholder. The source says “This chapter is being written.” and “Do not fill it, merge it or remove it.” Do not treat it as a prerequisite until it has content. **Question for Gotti.**
+- `#hardware` (chapter 034) is a placeholder. The source says “This chapter is being written.” and “Do not fill it, merge it or remove it.” This chapter is placed after it. `#hardware` is not a `needs` slot. Do not edit the placeholder.
 - `#rfdev-nrf` already explains GPIO on the nRF52840. It says a debug probe talks to the chip through debug pins when the bootloader itself is overwritten. It also says a serial port is a stream without packets, and it teaches **SLIP** as a way to mark the end of a message on that stream. It does not name UART, I²C, SPI, JTAG or SWD, and it does not teach voltage limits.
 - `#formats` teaches what is inside a file. `#codes` teaches shorter, safer, repairable codes. A capture is a new kind of file only in the sense of samples over time.
 - `#hack-physical` is about physical access to a machine: an unlocked session, a USB device, booting from other media. It does not teach buses or debug pins.
 - The IPsec chapters use **SPI** for security parameters index. That is a different word.
 
-**Proposed place, for Gotti to accept or move:** in Hardware and Operating Systems, after `#hardware` if that chapter is written first. If the placeholder stays empty, after `#machine`, because high and low are already voltages there. Do not insert this chapter into Wireless. The nRF chapter is later, and this chapter must not depend on owning that dongle. Do not place it inside Ethical Hacking: the aim is to read a pin, not to enter a device.
+**Place, decided:** after `#hardware`, in Hardware and Operating Systems. Do not insert this chapter into Wireless. The nRF chapter is later, and this chapter must not depend on owning that dongle. Do not place it inside Ethical Hacking: the aim is to read a pin, not to enter a device.
 
 ### After this chapter the reader can
 
 - Say why a pin has a voltage limit, a current limit, and a common ground, and why 5 V on a 3.3 V pin can destroy the chip.
 - Read a UART frame: idle high, start bit, data bits, optional parity, stop bit, and a baud rate both ends must already share.
 - Read an I²C transaction from a capture: START, 7-bit address, read or write, ACK or NACK, data, STOP. Say why the lines need pull-ups.
-- Read an SPI transfer: clock, chip select, and the two data lines, and say that the chip’s datasheet fixes the clock mode.
+- Read an SPI transfer: clock, chip select, and the data lines that are actually wired. Say that SPI is not always full duplex, and that the chip’s datasheet fixes the clock mode and whether the link is one-way or three-wire.
 - Name the JTAG pins and the two SWD wires, and say what a debug port can do. Do not teach an attack on a device the reader does not own.
-- Open a supplied capture, choose the decoder settings, and say which wrong setting turns the same edges into different bytes.
+- Open a supplied capture with `sigrok-cli`, choose the decoder settings, and say which wrong setting turns the same edges into different bytes. PulseView is optional.
 - Use the Bytes panel or `#HEX` to look at the raw capture file, with the ordinary hex command beside it.
 
 ### Before this chapter
@@ -41,7 +41,7 @@ Proposed `needs`, at most three:
 
 1. `#machine` — high and low, a switch, a clock as a repeated edge.
 2. `#files` — a file, a path, a folder. The published book lists this chapter. The source file was not in `chapters/` under that name when this brief was written; the curriculum map and the built contents still use the ID.
-3. `#formats` — bytes and what is inside a file. **Question for Gotti:** `#formats` or `#codes`.
+3. `#formats` — bytes and what is inside a file. Decided.
 
 `#rfdev-nrf` is a link for GPIO, the debug probe and SLIP, not a `needs` slot.
 
@@ -81,7 +81,7 @@ A search of `chapters/` for UART, I²C, I2C, JTAG, SWD, PulseView and sigrok fou
 
 ### What is new
 
-Voltage and current safety; common ground; 3.3 V versus 5 V; UART; I²C; SPI; JTAG; SWD; logic analysers; sample captures; decoder settings; the macOS install problems of PulseView.
+Voltage and current safety; common ground; 3.3 V versus 5 V, including a high that is safe but not read; UART; I²C, including a floating line; SPI, including one-way and three-wire use; JTAG; SWD; logic analysers; sample captures; decoder settings with `sigrok-cli`; PulseView as an optional viewer.
 
 ---
 
@@ -167,6 +167,7 @@ The usual shape from `docs/restructure/STYLE.md`. See it for real uses the suppl
 | UART, I²C and SPI decoders | Each decoder page says licence GPLv2+ | https://sigrok.org/wiki/Protocol_decoder:Uart , https://sigrok.org/wiki/Protocol_decoder:I2c , https://sigrok.org/wiki/Protocol_decoder:Spi |
 | sigrok-dumps | Public domain unless a file says otherwise | https://sigrok.org/wiki/Example_dumps |
 | Homebrew `pulseview` | `https://formulae.brew.sh/formula/pulseview` returned 404 | fetch, 25 December 2026 |
+| Homebrew `sigrok-cli` | Stable **0.7.2**. Bottles for Apple silicon and Intel. Licence GPL-3.0-or-later. | https://formulae.brew.sh/formula/sigrok-cli |
 | FreeBSD port | `science/pulseview` 0.4.2_10, deprecated since 25 November 2026, scheduled for removal on 1 January 2027, reason “Depends on unsupported Qt5.” This is a packager decision, not a sigrok release note. **LIKELY TO CHANGE.** | https://portstatus.org/science/pulseview/ |
 | I²C specification | UM10204, revision 7.0, 1 October 2021 | https://www.nxp.com/docs/en/user-guide/UM10204.pdf |
 | JTAG standard status | IEEE 1149.1-2013, published 13 May 2013, status Inactive-Reserved, inactivated 21 March 2024. P1149.1 is the active revision project. The page lists no active 1149.1 standard. | https://standards.ieee.org/ieee/1149.1/4484/ |
@@ -261,7 +262,9 @@ No single standard document was found. The sigrok SPI decoder page, accessed 25 
 
 Do not treat Wikipedia as the source of truth. The chip datasheet defines clock polarity and phase, the sampling edge, bit order, chip-select polarity, and voltage.
 
-Four common wires: clock, controller-out, controller-in, chip select. The decoder page uses MISO and MOSI. **Question for Gotti:** which names the chapter uses. Until then, the brief uses clock, controller-out, controller-in and chip select, and mentions MOSI and MISO once.
+Four common wires: clock, MOSI, MISO, chip select. Gotti decided those names, because boards and tools print them. Say once that some newer texts write COPI for MOSI and CIPO for MISO.
+
+SPI is not always full duplex. The sigrok decoder page lists MISO and MOSI as optional probes, so a capture can have only one data line. A device may only receive, or only send. Three-wire SPI uses clock, chip select and one data line that changes direction. The chapter must say this. The earlier sentence in this brief, that SPI is always full duplex, followed the UART decoder page and is too strong. The datasheet says which wires exist and which way the shared line is driven.
 
 ### JTAG and SWD
 
@@ -294,7 +297,13 @@ PulseView is the viewer. sigrok-cli is the command-line tool. Both are GPL-3.0-o
 - The Homebrew formula URL for `pulseview` returned 404.
 - FreeBSD deprecated its PulseView port on 25 November 2026 because the port depends on Qt5. That does not by itself prove the Mac DMG uses Qt5. Recheck before writing “PulseView requires Qt5” as a Mac fact.
 
-**Taught path:** the reader does not need PulseView to finish the chapter. The in-page labs use the supplied sample tables. If PulseView opens, See it for real says how to open the capture. If it does not open, the chapter says so and points at the lab. Do not tell the reader to patch the app. Those commands were not tested, and they are not a beginner step.
+**Taught path, decided:** `brew install sigrok-cli` is the real tool for decoding the project captures. Homebrew’s formula page, accessed 25 December 2026, lists stable **0.7.2**, licence GPL-3.0-or-later, with bottles for Apple silicon and Intel. https://formulae.brew.sh/formula/sigrok-cli The in-page labs still work with no install. PulseView stays optional, because the official Mac viewer is an x86 DMG and issue 77 was still open. Do not tell the reader to patch PulseView.
+
+The project decode command is of the form `sigrok-cli -i CAPTURE -P uart:baudrate=BAUD`. The shipped captures do not exist yet, so the chapter must not invent their decoder output. After the captures exist, the author runs the command and stores the real output.
+
+A temporary synthetic CSV was decoded on the research machine, to check the tool and the wrong-baud claim. The file was one logic column named `rx`, sample rate 1 000 000 Hz, one `0x4B` frame sent as if the wire baud were 115200, then a long idle-high tail. It was labelled synthetic and is not a project file. `sigrok-cli` 0.7.2 printed `4B` at baud 115200 and `FF` at baud 9600. The short capture used in the first attempt was too short for a 9600 frame and printed no complete byte; the long idle tail is part of the check. Command and output are recorded in section 8.
+
+See it for real uses `sigrok-cli` when it is installed. If it is not installed, the reader uses the text export and the labs.
 
 Optional hardware later: a USB serial adapter may need a vendor driver. WCH’s macOS driver page, accessed 25 December 2026, lists file version 2.1, updated 31 August 2026, for CH340 and related chips. https://www.wch.cn/downloads/CH341SER_MAC_ZIP.html The Homebrew cask `wch-ch34x-usb-serial-driver`, version 2.1, says the cask needs a kernel extension and approval in System Settings, and that it is built for Intel and needs Rosetta 2 on Apple silicon. The cask page points at `CH34XSER_MAC_ZIP.html`, a different path from the page that was fetched. **LIKELY TO CHANGE.** The chapter does not require this driver. Recheck both URLs before printing either.
 
@@ -305,6 +314,18 @@ Saleae’s application is proprietary. The chapter does not require it.
 ### Fault finding
 
 Order: common ground, voltage, which pin is which, sample rate, decoder settings, then the bytes. A clean-looking decode with the wrong baud rate is a trap. The project includes that trap. The chapter text explains it once, in the UART section.
+
+### Optional box: with real hardware
+
+This box is optional. The chapter and the project do not require it. It is for a reader who owns a board and chooses to look.
+
+- Find UART pins from the board’s own pin labels or schematic: usually TX, RX and GND. Do not guess from a photograph in this brief.
+- With the board unpowered, a multimeter on continuity can show which pin is ground. With the board powered, and only on that reader’s own board, the meter can show whether a pin sits near 0 V or near the board’s logic voltage. The meter does not decode UART.
+- Use a USB serial adapter that can run at 3.3 V. A 5 V adapter TX into a 3.3 V RX is the Lab 1 fault.
+- On macOS the adapter appears as a `/dev/cu.*` device. `ls /dev/cu.*` lists candidates. `screen /dev/cu.NAME 115200` opens one. Leave `screen` with Control-A, then K. **UNTESTED.** The baud rate must match the board.
+- The optional CH340 driver note in section 4 applies only if the adapter uses that chip.
+
+No step in this box attaches to a device the reader does not own.
 
 ### What is simplified
 
@@ -346,11 +367,11 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 
 ### Lab 1 — Voltage and ground (fault to diagnose)
 
-- **Teaches:** 5 V on a 3.3 V input can destroy the pin; without common ground, high and low are undefined.
+- **Teaches:** 5 V on a 3.3 V input can destroy the pin; 3.3 V into a 5 V input may be safe and still not be read as high; without common ground, high and low are undefined.
 - **Reader controls:** source voltage 3.3 or 5; target rated 3.3 or 5; ground connected or not.
-- **On screen:** “safe to connect”, “will damage the 3.3 V pin”, or “levels are undefined: no common ground”.
-- **Rules:** if ground is off, the result is undefined, even when the voltages match. If the source is 5 and the target rating is 3.3, the result is damage. Otherwise the model says safe. The model does not include current.
-- **Failure to discover:** 5 V source, 3.3 V target, ground connected.
+- **On screen:** one of: “safe, and the high is inside the target’s range”; “will damage the 3.3 V pin”; “the pin is not damaged, and 3.3 V may not be read as high by this 5 V input”; “levels are undefined: no common ground”.
+- **Rules:** if ground is off, the result is undefined, even when the voltages match. If the source is 5 and the target rating is 3.3, the result is damage. If the source is 3.3 and the target is rated 5 V with a 5 V high threshold, the result is “may not be read as high”. A 5 V CMOS input often wants about 0.7 of its supply before it calls a level high; 3.3 is below 3.5. The lab states that threshold as its own rule, not as a measurement of a named chip. Same voltage and rating, with ground, is safe and readable. The model does not include current.
+- **Failure to discover:** 3.3 V source into a 5 V input, ground connected. The reader who only checks for damage misses the unread high.
 - **Sketch:** three selectors and one result sentence.
 - **Offline:** yes. **Simplified:** no current, no real chip.
 
@@ -358,9 +379,9 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 
 - **Teaches:** start bit, eight data bits least-significant bit first, stop bit, baud rate.
 - **Reader controls:** Next / Back; wire baud 9600 or 115200; decoder baud 9600 or 115200.
-- **On screen:** the frame; the byte in hex; if the two baud rates differ, a wrong byte and a warning.
-- **Rules:** idle high. Start low. Eight data bits, least-significant bit first. No parity. One stop bit high. The teaching byte is `0x4B`. The lab computes the bits. It does not load a recorded capture.
-- **Failure to discover:** wire at 115200, decoder at 9600.
+- **On screen:** the frame; the sample points of the chosen decoder baud; the byte those samples produce.
+- **Rules:** idle high. Start low. Eight data bits, least-significant bit first. No parity. One stop bit high. The teaching byte is `0x4B`, so the frame bits are `0, 1, 1, 0, 1, 0, 0, 1, 0, 1`. The wire baud is 115200. The decoder samples the middle of each bit at its own baud. When the decoder baud is also 115200, the eight data samples are `1, 1, 0, 1, 0, 0, 1, 0` and the byte is `0x4B`. When the decoder baud is 9600, each decoder bit lasts 12 wire bits. The sample at the middle of decoder bit n falls at `(n + 0.5) × 12` wire-bit times after the start edge. Those samples, for the eight data bits, are all 1, because by then the fast frame has ended and the line is idle high. The byte is `0xFF`. The lab draws those sample points. It does not load a recorded capture.
+- **Failure to discover:** leave the decoder at 9600 and read `0xFF` as if it were the message.
 - **Sketch:** bit ruler, Back, Next, decoded byte.
 - **Simplified:** perfect edges, exact baud.
 
@@ -368,19 +389,19 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 
 - **Teaches:** START, address most-significant bit first, write bit, ACK, one data byte, STOP, pull-ups.
 - **Reader controls:** step; “target present”; “pull-ups fitted”.
-- **On screen:** SDA and SCL; decoded address; ACK or NACK.
-- **Rules:** the lab address is `0x50`, a teaching address, not a claim about a real part. The address byte for a write is `0xA0`. Target present: ACK, SDA low on the ninth clock. Target absent: NACK, SDA high. Pull-ups missing: both lines stay low after the controller releases them, and the step says the capture cannot be read as I²C.
-- **Failure to discover:** no pull-ups.
+- **On screen:** SDA and SCL; decoded address; ACK or NACK; when pull-ups are missing, a line that does not make a clean high.
+- **Rules:** the lab address is `0x50`, a teaching address, not a claim about a real part. The address byte for a write is `0xA0`. Target present: ACK, SDA low on the ninth clock. Target absent: NACK, SDA high. Pull-ups fitted: a released line rises and stays high. Pull-ups missing: a released line floats. The lab does not draw a floating line as a steady low. It draws an unsettled level, and the decode says the capture cannot be read as I²C. A device holding the line low is a different picture: the line stays low on every sample for as long as that device drives it. The reader can switch between “pull-ups missing” and “target holds SDA low” and see the difference.
+- **Failure to discover:** call a floating line a device holding the bus low.
 - **Sketch:** two traces and a decode line.
 - **Simplified:** ideal edges.
 
 ### Lab 4 — SPI mode (comparison)
 
-- **Teaches:** the same edges decode differently under two clock modes.
-- **Reader controls:** mode 0 or mode 3; bit order most-significant bit first or least-significant bit first.
-- **On screen:** clock, controller-out, controller-in; the decoded byte for the chosen mode.
-- **Rules:** a fixed teaching waveform, invented for the lab. The datasheet card says mode 3 and most-significant bit first. The lab states which edge it samples in each mode. Do not claim a real chip uses this waveform.
-- **Failure to discover:** leave mode 0 selected.
+- **Teaches:** the same edges decode differently under two clock modes; a capture may have only one data line.
+- **Reader controls:** mode 0 or mode 3; bit order; wiring “four-wire”, “one-way” (clock, chip select, MOSI only), or “three-wire” (clock, chip select, one shared data line).
+- **On screen:** the wired lines; the decoded byte, or “this wiring has no MISO, so there is no returned byte”.
+- **Rules:** a fixed teaching waveform, invented for the lab. The datasheet card says mode 3, most-significant bit first, and four-wire. MOSI and MISO are the names on the card, because boards and tools print them. One sentence says some newer texts write COPI and CIPO for the same two lines. One-way wiring still carries the MOSI byte. Three-wire wiring uses the shared line in one direction at a time; the lab shows the controller’s byte and says the return trip is a later turnaround, not a second wire. Do not claim a real chip uses this waveform.
+- **Failure to discover:** leave mode 0 selected, or expect a MISO byte on the one-way wiring.
 - **Sketch:** datasheet card, mode selector, two decoded bytes.
 - **Simplified:** the datasheet card is part of the lab.
 
@@ -396,11 +417,11 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 
 ### Lab 6 — Sample rate (slider)
 
-- **Teaches:** a sample rate that is too low can miss a short pulse.
-- **Reader controls:** slider for samples per UART bit, from 1 to 8.
+- **Teaches:** a sample rate that is too low can miss a pulse narrower than one bit.
+- **Reader controls:** slider for samples per bit, from 1 to 8.
 - **On screen:** the true pulse and the sampled trace.
-- **Rules:** the pulse width equals one bit. Samples fall on a fixed grid. If no sample lands inside the low pulse, the lab reports the pulse as missed. That threshold is the lab’s rule. It is not a quoted standard.
-- **Failure to discover:** one sample per bit, pulse missed.
+- **Rules:** the low pulse lasts half a bit. It starts a quarter of a bit after the bit boundary and ends three quarters of the way through the bit. Samples fall at the start of each sample interval. At 1 sample per bit the only sample in that bit is at the boundary, outside the pulse, and the lab reports the pulse as missed. At 2 samples per bit a sample lands in the middle of the pulse, and the lab reports it as seen. A one-bit pulse is the wrong teaching shape here: at 1 sample per bit or more, a pulse that lasts a whole bit is hit by at least one sample on this grid. The half-bit pulse is the lab’s rule, not a quoted standard.
+- **Failure to discover:** one sample per bit, half-bit pulse missed.
 - **Sketch:** slider, two traces, “seen” or “missed”.
 - **Simplified:** ideal pulse, fixed grid.
 
@@ -430,7 +451,7 @@ Eight labs. Kinds: fault, step-through, comparison, slider, assignment.
 
 ## 6. Exercises and checkpoint questions with answers
 
-Hints move one step. Commands **UNTESTED**.
+Hints move one step. Commands **UNTESTED**, except the `sigrok-cli` run recorded in section 8. The Python checks in this section were run against each starter and each solution.
 
 ### Python exercise A — UART frame
 
@@ -466,11 +487,11 @@ This exercise is harder than “return the changed samples”. It has to find ST
 
 ### Thinking 2
 
-**Task.** An I²C capture shows SDA staying low after the controller releases it. Name the most likely missing part.
+**Task.** After the controller releases SDA, one capture shows SDA low on every sample. Another shows SDA neither steadily low nor cleanly high. Which capture is a missing pull-up, and which is a device still holding the line?
 
-**Answer.** The pull-up resistor. Open-drain outputs can only pull the line down. UM10204 revision 7.0.
+**Answer.** The steady low is a device holding the line. The unsettled line is the missing pull-up. A released open-drain line with no pull-up floats. It is not reliably low. UM10204 revision 7.0 says the lines are pulled up, and that a device pulls a line down.
 
-**Why.** A line that cannot rise is not a mystery byte.
+**Why.** A floating input can be read as either level. Treating it as a driven low hides the missing resistor.
 
 ### Thinking 3
 
@@ -492,7 +513,7 @@ This exercise is harder than “return the changed samples”. It has to find ST
 
 **Task.** The official PulseView download for a Mac is an x86 DMG, and issue 77 says the nightly may fail to open. What can the reader still do?
 
-**Answer.** Use the in-page labs and the supplied capture. The chapter does not require the app.
+**Answer.** Use the in-page labs and the supplied capture. If `sigrok-cli` is installed, decode with that. The chapter does not require PulseView.
 
 **Why.** The Mac build is an x86 nightly with an open launch report, last confirmed by a comment on 22 November 2026.
 
@@ -516,22 +537,23 @@ UART start-bit shape is not a checkpoint. Lab 2 and exercise A already test it. 
 **Question.** What is this board saying on its pins?
 
 **Level.** Intermediate.  
-**Time.** 75 minutes, unless Gotti sets another time. Not part of the chapter total.  
-**Needs.** This chapter. No board. No analyser. PulseView is optional.
+**Time.** 75 minutes. Decided. Not part of the chapter total.  
+**Needs.** This chapter. No board. No analyser. `sigrok-cli` is the decode tool. PulseView is optional.
 
 ### Files to ship
 
-- One UART capture made for the book, with a note of sample rate, channels and voltage. If no board is available, ship a synthetic capture and label it **synthetic, not recorded from a board**.
+- One UART capture made for the book, with a note of sample rate, channels and voltage. Synthetic captures are allowed if each is labelled **synthetic, not recorded from a board**.
 - One shorter I²C capture, real or synthetic, labelled the same way.
 - A pin note: which channel was meant to be which signal. The reader may disagree with the note and must say why.
-- A text export of the samples, so the project works when PulseView does not open.
+- A text export of the samples, so the project still works when `sigrok-cli` is not installed.
+- After the captures exist, the author decodes each one with `sigrok-cli` and keeps that real output. A synthetic capture that `sigrok-cli` cannot decode is not finished.
 - No firmware image, no key, and no dump from a device the author does not own.
 - Do not invent the bytes of these files in the chapter. The files have to be made, then described from the files.
 
 ### Loop
 
 1. **Question.** What did the pins say, and which settings does that reading depend on?
-2. **Collect.** Hash the shipped files with `shasum -a 256`. Open the text export. If PulseView or sigrok-cli runs, open the session file as well. **UNTESTED.**
+2. **Collect.** Hash the shipped files with `shasum -a 256`. Decode the UART capture with `sigrok-cli`, then decode it again at the wrong baud rate. **UNTESTED** until the capture exists and the command has been run. The text export is the offline fallback.
 3. **Inspect.** Identify the bus from the edges before decoding. For UART, set the baud rate from the capture note or from the bit width. Look at the raw file in `#HEX` or the Bytes Hexdump, beside `hexdump -C`.
 4. **Explain.** The message, the settings used, and one wrong baud rate, with the wrong reading kept in the notes.
 5. **Report.** What the board said, the evidence, and what was not checked. If the capture is synthetic, the report says so.
@@ -557,7 +579,7 @@ Decode the I²C capture as well, and say what a NACK looks like if the address i
 
 ### Offline route
 
-The whole project works offline. The text export is enough. PulseView is optional. No account.
+The whole project works offline once `sigrok-cli` is installed, or from the text export if it is not. PulseView is optional. No account. The optional hardware box is not part of the project.
 
 ### iTERMiNAL
 
@@ -567,6 +589,14 @@ Bytes panel Hexdump, and `#HEX` to open the file. Ordinary commands: `hexdump -C
 
 ## 8. Risks, disputed points and anything you could not verify
 
+### Checked on the research machine
+
+| Item | What happened | Consequence |
+| --- | --- | --- |
+| Homebrew `sigrok-cli` | Formula page listed 0.7.2. `brew install sigrok-cli` succeeded on the research machine. `sigrok-cli --version` printed `sigrok-cli 0.7.2`, with libsigrok 0.5.2 and libsigrokdecode 0.5.3. | The taught install can name this formula. Recheck the version on the day of writing. |
+| Synthetic UART decode | A labelled temporary CSV of `0x4B`, not a project capture, decoded as `4B` at 115200 and `FF` at 9600 under `sigrok-cli` 0.7.2. The commands were `sigrok-cli -i /tmp/uart-4b.csv -I csv:samplerate=1000000:header=true -P uart:rx=rx:baudrate=115200:format=hex -A uart=rx-data`, which printed `uart-1: 4B`, and the same command with `baudrate=9600`, which printed `uart-1: FF`. | The lab rule matches this tool run. The project captures still have to be made and decoded. |
+| Lab rules and Python exercises | `python3 docs/expand/research/hw-embedded-checks.py` printed `all checks passed`. Each lab’s success case and failure case passed, including the unread high, the `0xFF` baud mismatch, the floating line, one-way SPI, and the half-bit pulse missed at 1 sample per bit. Both Python solutions passed. Both starters failed. | The script tests the brief’s rules. It does not test a finished lab widget. |
+
 ### Could not verify
 
 | Item | What happened | Consequence |
@@ -575,7 +605,7 @@ Bytes panel Hexdump, and `#HEX` to open the file. Ordinary commands: `hexdump -C
 | AMD UG570 TAP page | The page is a JavaScript shell. The fetch did not return the pin table. | Do not cite UG570 until the text is read. |
 | “Four samples per bit” | Not found on a sigrok standard page. | Do not print it as a requirement. |
 | PulseView on a Mac | Not launched for this brief. | Do not claim the DMG opens or fails on a specific Mac beyond issue 77. |
-| Homebrew sigrok packages | Formula URL returned 404. | No `brew install pulseview` line. |
+| Homebrew `pulseview` | Formula URL returned 404. | No `brew install pulseview` line. |
 | Minimum macOS for the DMG | Three sigrok pages disagree, and one says “OS X 12 Mojave”. | Do not print one number yet. |
 | Whether the Mac DMG uses Qt5 | FreeBSD deprecated its port for Qt5. The DMG was not inspected. | Do not transfer the FreeBSD reason to the Mac download without a check. |
 | Saleae prices and current model list | Only the voltage page was read. | Do not state prices. |
@@ -599,7 +629,7 @@ Bytes panel Hexdump, and `#HEX` to open the file. Ordinary commands: `hexdump -C
 ### Disputed or easy to oversimplify
 
 - Master/slave versus controller/target. UM10204 revision 7 uses controller and target. The sigrok decoder page still uses the older pair. Use controller and target, and mention the older pair once.
-- MOSI/MISO versus controller-out/controller-in. Ask Gotti.
+- MOSI/MISO are the chapter names. COPI/CIPO are mentioned once.
 - The sigrok UART page says “a.k.a. RS232”. The voltages differ. Do not merge them.
 - IEEE 1149.1-2013 is inactive-reserved, and the IEEE page lists no active replacement yet. Do not call 1149.1-2013 the current active edition.
 - Saleae models disagree about RS-232 and about over-voltage limits. Name the model.
@@ -614,7 +644,7 @@ Checked on 25 December 2026, before the draft pull request.
 
 **Current versions.** Release tarballs on 25 December 2026: PulseView 0.4.2, sigrok-cli 0.7.2, libsigrok 0.5.2, libsigrokdecode 0.5.3. Nightly builds are what the downloads page recommends. The brief does not tell the reader to install them as the required path.
 
-**macOS conflicts.** Official DMGs are x86 only. Issue 77 was still open, with a comment dated 22 November 2026. The three sigrok pages disagree about the minimum macOS version. The Homebrew formula was not found. An optional CH340 driver cask needs a kernel-extension approval and, according to Homebrew, Rosetta on Apple silicon. AirPlay and port 5000 do not arise: this chapter opens local files.
+**macOS conflicts.** Official PulseView DMGs are x86 only. Issue 77 was still open, with a comment dated 22 November 2026. The three sigrok pages disagree about the minimum macOS version. The Homebrew `pulseview` formula was not found. The Homebrew `sigrok-cli` formula was found, installed, and reported 0.7.2. An optional CH340 driver cask needs a kernel-extension approval and, according to Homebrew, Rosetta on Apple silicon. AirPlay and port 5000 do not arise: this chapter opens local files.
 
 **Known security incidents in the tools it teaches.** No PulseView or sigrok CVE was found on the pages searched on 25 December 2026. The Fedora escape-sequence bug is recorded as a packaging fix, not as a vulnerability. Capture files remain untrusted input. Debug ports are not an exercise in reading another person’s device.
 
@@ -628,16 +658,17 @@ Do not choose file names, lab IDs or widget structure. Do not edit `#hardware`.
 
 1. **Chapter shell** in the book’s shape. Finish: opening, sections, mistakes, practice, See it for real, terms, link onward.
 2. **Opening situation and picture.** Finish: a capture is on the desk; no board is required.
-3. **Voltage section and Lab 1.** Finish: 5 V into a 3.3 V pin is shown as damage; missing ground is undefined. Pi figures are labelled as one board.
+3. **Voltage section and Lab 1.** Finish: 5 V into a 3.3 V pin is damage; 3.3 V into a 5 V input may be safe and unread as high; missing ground is undefined. Pi figures are labelled as one board.
 4. **Capture section.** Finish: sample rate, channels, and a hex view with `#HEX` or Bytes beside `hexdump -C`. Link the serial-stream sentence in `#rfdev-nrf`. Do not reteach SLIP.
-5. **UART section, Lab 2, runnable model, Python A.** Finish: least-significant bit first; wrong baud gives a wrong byte. No checkpoint repeats the frame layout or the baud-rate trap.
-6. **I²C section, Lab 3, Python B.** Finish: START, ACK, NACK, pull-ups, most-significant bit first, controller and target. Cite UM10204 revision 7.0.
-7. **SPI section and Lab 4.** Finish: the datasheet decides the mode; MOSI and MISO mentioned once.
+5. **UART section, Lab 2, runnable model, Python A.** Finish: least-significant bit first; 0x4B at 115200 read at 9600 is shown as 0xFF by sampling the waveform. No checkpoint repeats the frame layout or the baud-rate trap.
+6. **I²C section, Lab 3, Python B.** Finish: START, ACK, NACK, pull-ups, most-significant bit first, controller and target. A missing pull-up floats. A held line stays low. Cite UM10204 revision 7.0.
+7. **SPI section and Lab 4.** Finish: MOSI and MISO are the names; COPI and CIPO appear once; one-way and three-wire use are covered; the datasheet decides the mode.
 8. **JTAG and SWD section and Lab 5.** Finish: pin names cited; no attack procedure; IEEE inactive-reserved status stated; no invented TAP states; ADIv6 cited for SWDIO and SWCLK.
-9. **Analyser section, Lab 6 and Lab 7.** Finish: missed pulse; swapped channels. macOS install limits stated. No untested brew line. No printed minimum macOS version until the pages agree.
+9. **Analyser section, Lab 6 and Lab 7.** Finish: the half-bit pulse is missed at 1 sample per bit; swapped channels fail. `brew install sigrok-cli` is the taught install. PulseView stays optional. No printed minimum macOS version for PulseView until the pages agree.
+9a. **Optional hardware box.** Finish: finding UART pins, multimeter for ground and voltage, a 3.3 V USB serial adapter, `/dev/cu.*` and `screen`. Marked optional. Commands stay UNTESTED until run.
 10. **Lab 8 and fault-finding section.** Finish: bus identified from edges. Lab 8 does not ask for a baud rate.
 11. **Five thinking exercises and eight checkpoint questions** as section 6.
-12. **Project** with real or clearly synthetic captures, hashes, offline route, and the Bytes or `#HEX` step. The wrong-baud step stays in the project.
+12. **Project**, 75 minutes, with captures checked by `sigrok-cli`. Synthetic captures are labelled. Hashes, offline route, and the Bytes or `#HEX` step. The wrong-baud step stays in the project.
 13. **Time recount.** Finish: measured time inside 160–180. The plan is 170. Do not pad with a repeated exercise.
 14. **Links** to `#machine`, `#rfdev-nrf`, `#formats`, and `#sdr-basics` only for the one-sentence contrast. Link `#hack-physical` only if the text mentions physical access.
 
@@ -652,15 +683,17 @@ Do not choose file names, lab IDs or widget structure. Do not edit `#hardware`.
 - 12 after 10.
 - 13 last.
 
-### Questions only Gotti can answer
+### Decisions already made
 
-1. Where does the chapter sit, given that `#hardware` is still a placeholder and must not be edited?
-2. What chapter ID and title? The research file uses the topic tag `hw-embedded`.
-3. Is the third prerequisite `#formats` or `#codes`?
-4. SPI signal names: MOSI and MISO, or controller-out and controller-in?
-5. May the project ship synthetic captures if no board is available to record from?
-6. Should PulseView be mentioned as optional only, given the Mac DMG problems?
-7. Is 75 minutes right for the project?
+1. Place the chapter after `#hardware`. Do not list `#hardware` as a prerequisite. Do not edit the placeholder.
+2. ID `hw-embedded`, title “Embedded Hardware: What the Pins Say”.
+3. Third prerequisite: `#formats`.
+4. SPI names: MOSI and MISO. Explain COPI and CIPO once.
+5. Synthetic captures are fine if labelled. Check them with `sigrok-cli`.
+6. PulseView is optional only. The decode tool is `sigrok-cli`.
+7. Project time: 75 minutes.
+
+No remaining question from that list. The coding agent still rechecks versions on the day of writing.
 
 ---
 
