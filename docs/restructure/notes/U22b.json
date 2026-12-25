@@ -9,7 +9,7 @@
  "times": {
   "rfdev-nrf": {"formula": 125.03, "rounded": 125, "stated": 125},
   "wltest": {"formula": 55.11, "rounded": 55, "stated": 55},
-  "rf-capstone": {"formula": 104.06, "rounded": 105, "stated": 105, "project": 120, "note": "Capstone. The chapter keeps its own shape. The project states 120 minutes. The formula is recorded beside the stated chapter time. restructure.py time prints 104 because that command prints whole minutes."}
+  "rf-capstone": {"formula": 104.08, "rounded": 105, "stated": 105, "project": 120, "note": "Capstone. The chapter keeps its own shape. The project states 120 minutes. The formula is recorded beside the stated chapter time. restructure.py time prints 104 because that command prints whole minutes."}
  },
  "errata": {
   "E245": "already fixed. The checkpoint still asks how to make the application wait for an update, and still says the bootloader runs first on every boot.",
@@ -86,7 +86,7 @@
    "board: new two is the sentence that the drawing names two things, DFU and extcap. DFU, extcap and Zephyr are explained at first use.",
    "soc: new link #sdr-decode. The CRC is the remainder check taught there.",
    "dfu and roles: the four cards moved to reference. The new sentences name west build, nrfutil pkg generate, nrfutil dfu usb-serial and nrfutil ble-sniffer, and link #rfdev-nrf/ref-dfu and #rfdev-nrf/ref-sniffer.",
-   "ble: new links #ble/connect, #ble/ble-phy and #ble/encrypt. New four is the four radio modes of ble/ble-phy. The tshark reading stays.",
+   "ble: new links #ble/connect, #ble/ble-phy and #ble/encrypt. New four is the four PHYs of ble/ble-phy. The tshark reading stays.",
    "practice: new SW1 against phase3 is E245, already fixed before this unit. Not new against the unit start.",
    "reference is new. The new not is the sentence that the cards are for looking a command up, not for reading in one go."
   ],
@@ -101,7 +101,7 @@
   "rf-capstone": [
    "opening: new links #wltest and #wltest/severity, and new four, are the chapter that comes before and the four questions.",
    "plan: PMF and the RSN element are explained in the tables.",
-   "timeline, absence, evidence, sample: missing and new commands and numbers against phase3 are E252, E253, E250 and E251, already fixed before this unit. Not edited again. Not reported against the unit start.",
+   "timeline, absence, evidence, sample: missing and new commands and numbers against phase3 are E252, E253, E250 and E251, already fixed before this unit. The sample count sentences were false at unit start and were corrected after the second reader: four examined became five, both Wi-Fi networks became LabNet and LabNet-5, and four of six became five of six. F1 to F4 and assets.json were already in the chapter.",
    "sources: the closing paragraph moved to glossary-and-next-steps. The sources paragraph stays. The heading is Sources.",
    "glossary-and-next-steps is new. The close still leads to hack-rules."
   ]
@@ -111,7 +111,7 @@
   "Should wltest keep the glossary entries monitor mode and coordinated disclosure until wifi, rfdev-wifimon or hack-rules define them?"
  ],
  "not_run": [
-  "The second reader of Task 4.4 was not run.",
+  "The second reader of Task 4.4 compared Phase 3 aa26b59 with f0b8810 and reported FAIL. This editor answered every listed point. A later reading by an agent that did not write the text was not run.",
   "test/blocks.py was not run: Playwright is not installed in this environment, and no example output changed.",
   "test/wireless.py was not run: tshark is not installed.",
   "The browser reader was not opened. test/links.py --static reported that 2534 internal links resolve."

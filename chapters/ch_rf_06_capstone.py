@@ -12,7 +12,7 @@ ITEMS = [
 ]
 
 blocks = [
-    P('''[Testing Wireless Security](#wltest) ended with one finding: what is wrong, how bad it is, and how somebody can repeat it. “What radio devices do I own, and what do they give away?” It is a small question with a surprisingly good answer: a list you can defend. In this capstone you combine the Wi-Fi adapter, the SDR and the nRF52840 dongle in one short report about an imaginary home lab.
+    P('''[Testing Wireless Security](#wltest) ended by showing how to write one finding: what is wrong, how bad it is, and how somebody can repeat it. “What radio devices do I own, and what do they give away?” It is a small question with a surprisingly good answer: a list you can defend. In this capstone you combine the Wi-Fi adapter, the SDR and the nRF52840 dongle in one short report about an imaginary home lab.
     A page full of decoded data is not a report. A report says what was allowed, what was observed, what it means and how somebody else can repeat it. You will plan the observation, put several clocks on one timeline, work through the layers, decide how serious each finding is with the [four questions](#wltest/severity), and read a complete sample report before you write your own.'''),
     permission(),
     no_hardware('All evidence comes from the lab files of the earlier chapters on radio and its three instruments.'),
@@ -192,7 +192,7 @@ c2:5e:10:00:00:01,pairs without MITM protection,ble-pairing.pcap:btsmp.mitm_flag
     WIRELESS OBSERVATION REPORT                                 LAB-2026-12
 
     1  SUMMARY
-       Six devices were authorised and four were examined. Both Wi-Fi networks still accept the
+       Six devices were authorised and five were examined. LabNet and LabNet-5 still accept the
        older WPA2. The door lock can be paired without protection against an active attacker.
        We recommend re-pairing it in a controlled place and asking the maker about passkey support.
        Nothing was transmitted during this work.
@@ -253,7 +253,7 @@ c2:5e:10:00:00:01,pairs without MITM protection,ble-pairing.pcap:btsmp.mitm_flag
     TABLE(['Tempting sentence', 'What is wrong', 'Better'], [
         ['“The lock is insecure.”', 'a verdict without a measure', '“The lock pairs with Just Works (F2).”'],
         ['“An attacker could easily open the door.”', 'not tested; “easily” is a feeling', '“Somebody who records the pairing can calculate the keys.”'],
-        ['“All networks were checked.”', 'which, how, when?', '“Four of six authorised assets were examined.”'],
+        ['“All networks were checked.”', 'which, how, when?', '“Five of six authorised assets were examined.”'],
         ['“The tool reported no problems.”', 'hides who judged', '“No beacon in the file lacks an RSN element.”'],
         ['“Signal strength shows that the sensor is 12 m away.”', 'false precision', '“The level fell by 15 dB when the door was closed.”'],
     ], 'Five sentences to rewrite'),
