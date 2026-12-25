@@ -88,7 +88,7 @@
   ],
   "rfdev-alfa": [
    "opening: looks back to wifi. SDR sentence now says the reader has already met it.",
-   "channels: table cell now names channels 1, 5, 6, 9, 11 and 13, matching wifi/air. Old words: only three channels that do not overlap. New paragraph still links #wifi/air and repeats 2.4 GHz, 5 MHz and 20 MHz.",
+   "channels: missing three and only are the old cell only three channels that do not overlap, which contradicted wifi/air. New 1, 5, 6, 9, 11 and 13 and the extra not are the corrected cell. New paragraph still links #wifi/air and repeats 2.4 GHz, 5 MHz and 20 MHz.",
    "stack: new link #rfdev-wifimon/regression for channel context",
    "enumeration: new link #rfdev-wifimon/timing. C21 did not move the section.",
    "port: new code If 3, the interface number in the lsusb tree"
