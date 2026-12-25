@@ -14,11 +14,23 @@
   "Debug a script with line, conditional and DOM breakpoints, stepping, Scope and the call stack",
   "Inspect and edit localStorage, sessionStorage and cookies, and say which of them the server sees"
  ],
+ "needs": [
+  "js-deeper",
+  "css",
+  "http"
+ ],
+ "summary": [
+  "DevTools belongs to one tab. Pick the panel that answers the question: Elements for the live tree, Console for expressions, Network for requests, Sources for breakpoints, Application or Storage for what the site keeps.",
+  "The Console is a REPL inside the page. Format specifiers, `console.table()` and the other Console API methods shape what you log; `$0`, `$$()`, `$x()` and `copy()` exist only in the Console.",
+  "Network records only while it is open. Read status, headers, payload and the timing phases, then replay a request with Copy as cURL or `fetch`. A default Chrome HAR leaves out `Cookie`, `Set-Cookie` and `Authorization`.",
+  "A breakpoint pauses the script and shows Scope and the call stack. A source map lets you debug the original files of a minified bundle.",
+  "Cookies are the only store the server sees. `localStorage` is readable by any script on the origin, so secrets do not belong there."
+ ],
  "file": "34-devtools.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "Every browser ships a full development environment, hidden one shortcut away. In this chapter you will learn what each panel is for and use it the way professionals do: query and scrape a router's status page from the Console, find out which CSS rule paints a button, watch a retry against a flaky API in the Network pane, copy a request as a `curl` command for Terminal, pause a buggy script on the exact line that fails, and edit what a site stores about you. The skill underneath all of it is the same as in [Errors and debugging](#py-errors): stop guessing, observe the program while it runs, and change one thing at a time.",
+   "text": "Asynchronous JavaScript left you with `fetch`, promises and the event loop: a page can talk to a server without freezing. Browser DevTools is how you watch that page while it runs. Every browser ships a full development environment, hidden one shortcut away. In this chapter you will learn what each panel is for and use it the way professionals do: query and scrape a router's status page from the Console, find out which CSS rule paints a button, watch a retry against a flaky API in the Network pane, copy a request as a `curl` command for Terminal, pause a buggy script on the exact line that fails, and edit what a site stores about you. The skill underneath all of it is the same as in [Errors and debugging](#py-errors): stop guessing, observe the program while it runs, and change one thing at a time.",
    "line": 14
   },
   {
@@ -346,341 +358,8 @@
    "line": 198
   },
   {
-   "t": "cmd",
-   "name": "console.table()",
-   "cat": "web-tool",
-   "os": "web",
-   "sum": "Show an array of objects (or an object of objects) as a table with one row per item and one column per property.",
-   "syntax": "console.table(data [, ['col1', 'col2']])",
-   "how": [
-    {
-     "t": "p",
-     "text": "Rows are the array indexes or object keys; columns are the union of the properties found in the rows. Primitive items get a single `Values` column. The second argument limits and orders the columns. Browsers render a sortable grid (click a header); Node draws a box table with Unicode lines.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "It is the fastest way to eyeball API data: one call turns a JSON array into something you can scan for the odd value out.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "console",
-    "arrays",
-    "objects"
-   ],
-   "see": [
-    "console.log()",
-    "copy()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Two columns of the device inventory",
-     "code": "const devices = await (await fetch('/api/devices')).json();\nconsole.table(devices.slice(0, 3), ['name', 'online']);",
-     "out": "┌─────────┬───────────┬────────┐\n│ (index) │ name      │ online │\n├─────────┼───────────┼────────┤\n│ 0       │ 'router'  │ true   │\n│ 1       │ 'macbook' │ true   │\n│ 2       │ 'pi'      │ true   │\n└─────────┴───────────┴────────┘",
-     "anat": null,
-     "line": 231
-    },
-    {
-     "kind": "pipe",
-     "desc": "Fetch, filter and tabulate in one chain",
-     "code": "fetch('/api/devices').then((r) => r.json()).then((list) => console.table(list.filter((d) => d.type === 'server'), ['name', 'ip']));",
-     "out": "",
-     "anat": null,
-     "line": 242
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 220,
-   "id": "console-table"
-  },
-  {
-   "t": "cmd",
-   "name": "console.dir()",
-   "cat": "web-tool",
-   "os": "web",
-   "sum": "Print a value as an inspectable object; in browsers, show DOM elements as objects instead of HTML.",
-   "syntax": "console.dir(value [, { depth: N | null }])",
-   "how": [
-    {
-     "t": "p",
-     "text": "`console.log(el)` shows an element as its HTML; `console.dir(el)` shows it as a JavaScript object, so you can browse properties such as `dataset`, `classList`, `offsetWidth` or `onclick`. In Node the options object sets `depth` (default 2, `null` for unlimited), `colors` and `showHidden`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console",
-    "objects",
-    "DOM"
-   ],
-   "see": [
-    "console.log()",
-    "inspect()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Control how deep a nested object is printed",
-     "code": "console.dir({ lan: { dhcp: { range: [100, 199] } } }, { depth: 1 });",
-     "out": "{ lan: { dhcp: [Object] } }",
-     "anat": null,
-     "line": 256
-    },
-    {
-     "kind": "pipe",
-     "desc": "Inspect the first table row on a page as an object, then list its cells",
-     "code": "console.dir(document.querySelector('tbody tr')); [...document.querySelector('tbody tr').cells].map((td) => td.textContent);",
-     "out": "",
-     "anat": null,
-     "line": 260
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 247,
-   "id": "console-dir"
-  },
-  {
-   "t": "cmd",
-   "name": "console.group()",
-   "cat": "web-tool",
-   "os": "web",
-   "sum": "Indent the messages that follow under a label until console.groupEnd(); groups nest.",
-   "syntax": "console.group([label, ...]) ... console.groupEnd()      console.groupCollapsed([label])",
-   "how": [
-    {
-     "t": "p",
-     "text": "Each `group` call prints its label and increases the indentation level for later output; `groupEnd` decreases it. Browsers show groups as collapsible sections, and `groupCollapsed` starts them closed, which keeps verbose per-item logs out of the way until you want them.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console",
-    "structure"
-   ],
-   "see": [
-    "console.count()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "One group per device",
-     "code": "for (const d of [{ name: 'pi', ports: [22, 8080] }, { name: 'nas', ports: [445] }]) {\n  console.group(d.name);\n  d.ports.forEach((p) => console.log('port', p));\n  console.groupEnd();\n}",
-     "out": "pi\n  port 22\n  port 8080\nnas\n  port 445",
-     "anat": null,
-     "line": 274
-    },
-    {
-     "kind": "pipe",
-     "desc": "Group the log lines of each request in a sequence of fetches",
-     "code": "for (const url of ['/api/status', '/api/devices/9']) { const r = await fetch(url); console.group(url); console.log(r.status, r.statusText); console.groupEnd(); }",
-     "out": "",
-     "anat": null,
-     "line": 286
-    }
-   ],
-   "gotchas": [
-    "Forgetting a `groupEnd()` (for example on an early `return`) indents every later message. Close groups in a `finally` block when the code can throw."
-   ],
-   "notes": [],
-   "line": 265,
-   "id": "console-group"
-  },
-  {
-   "t": "cmd",
-   "name": "console.count()",
-   "cat": "web-tool",
-   "os": "web",
-   "sum": "Print how many times this label has been counted so far.",
-   "syntax": "console.count([label = 'default'])    console.countReset([label])",
-   "how": [
-    {
-     "t": "p",
-     "text": "The console keeps a counter per label string and prints `label: N` on each call. Put it inside a function, an event listener or a loop to learn how often it runs and with which values, without adding variables to the code.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console",
-    "counting",
-    "debugging"
-   ],
-   "see": [
-    "console.group()",
-    "monitorEvents()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Count devices by type",
-     "code": "for (const t of ['server', 'laptop', 'server', 'storage', 'server']) console.count(t);",
-     "out": "server: 1\nlaptop: 1\nserver: 2\nstorage: 1\nserver: 3",
-     "anat": null,
-     "line": 301
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count every click on the page by element tag (paste into the Console, then click around)",
-     "code": "document.addEventListener('click', (e) => console.count(e.target.tagName.toLowerCase()));",
-     "out": "",
-     "anat": null,
-     "line": 309
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 292,
-   "id": "console-count"
-  },
-  {
-   "t": "cmd",
-   "name": "console.time()",
-   "cat": "web-tool",
-   "os": "web",
-   "sum": "Start a named timer; console.timeLog() prints the elapsed time, console.timeEnd() prints it and stops the timer.",
-   "syntax": "console.time(label) ... console.timeLog(label) ... console.timeEnd(label)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The timer uses a high-resolution monotonic clock (like `performance.now()`), so it is not affected by changes to the system time. Output looks like `fetch: 41.27ms`. Times include everything that happened in between, other tasks too, so measure several runs and look at the spread, not one number.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console",
-    "timing",
-    "performance"
-   ],
-   "see": [
-    "console.count()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Time a request from the Console",
-     "code": "console.time('devices'); await fetch('/api/devices'); console.timeEnd('devices');",
-     "out": "",
-     "anat": null,
-     "line": 323
-    },
-    {
-     "kind": "pipe",
-     "desc": "Time several requests in parallel and log each as it lands",
-     "code": "console.time('all'); await Promise.all(['/api/status', '/api/devices'].map((u) => fetch(u).then(() => console.timeLog('all', u)))); console.timeEnd('all');",
-     "out": "",
-     "anat": null,
-     "line": 325
-    }
-   ],
-   "gotchas": [
-    "Calling `timeEnd` with a label that was never started prints a warning, not a time. Labels are matched exactly, including case."
-   ],
-   "notes": [],
-   "line": 314,
-   "id": "console-time"
-  },
-  {
-   "t": "cmd",
-   "name": "console.assert()",
-   "cat": "web-tool",
-   "os": "web",
-   "sum": "Print an error-level message only when a condition is false.",
-   "syntax": "console.assert(condition, message, ...args)",
-   "how": [
-    {
-     "t": "p",
-     "text": "When `condition` is truthy nothing happens. When it is falsy the console prints `Assertion failed:` followed by the formatted message, at error level in browsers (with a stack trace you can expand). Unlike Python's `assert` statement it never throws, so execution continues.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console",
-    "debugging",
-    "invariants"
-   ],
-   "see": [
-    "console.count()",
-    "debugger"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "A tripwire for bad data",
-     "code": "const ports = [22, 80, 70000];\nconsole.assert(ports.every((p) => p > 0 && p < 65536), 'invalid port in %o', ports);",
-     "out": "Assertion failed: invalid port in [ 22, 80, 70000, [length]: 3 ]",
-     "anat": null,
-     "line": 340
-    },
-    {
-     "kind": "pipe",
-     "desc": "Check every device record from the API has an IPv4 address",
-     "code": "fetch('/api/devices').then((r) => r.json()).then((list) => list.forEach((d) => console.assert(/^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(d.ip), 'bad ip on %s', d.name)));",
-     "out": "",
-     "anat": null,
-     "line": 345
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 331,
-   "id": "console-assert"
-  },
-  {
-   "t": "cmd",
-   "name": "console.trace()",
-   "cat": "web-tool",
-   "os": "web",
-   "sum": "Print a message together with the current call stack: which functions called this line.",
-   "syntax": "console.trace([message, ...args])",
-   "how": [
-    {
-     "t": "p",
-     "text": "The output starts with `Trace:` (or `console.trace` in Chrome) and lists each active function with its file and line, innermost first. It answers \"who called this?\" when a function runs from more places than you expected, without pausing the page.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console",
-    "call stack",
-    "debugging"
-   ],
-   "see": [
-    "debugger",
-    "console.log()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Find out which code path re-renders the list",
-     "code": "function render() { console.trace('render called'); }",
-     "out": "",
-     "anat": null,
-     "line": 359
-    },
-    {
-     "kind": "pipe",
-     "desc": "Trace every write to a property you suspect is being clobbered",
-     "code": "(() => { let v = window.theme; Object.defineProperty(window, 'theme', { get: () => v, set: (x) => { console.trace('theme =', x); v = x; } }); })();",
-     "out": "",
-     "anat": null,
-     "line": 361
-    }
-   ],
-   "gotchas": [
-    "Stack traces differ between browsers and builds, and minified code shows minified names unless source maps are loaded."
-   ],
-   "notes": [],
-   "line": 350,
-   "id": "console-trace"
+   "t": "p",
+   "text": "The cards of `console.table()`, `console.dir()`, `console.group()`, `console.count()`, `console.time()`, `console.assert()` and `console.trace()` stand in the [Command reference](#devtools/ref-console-api). `console.table()` shows an array of objects as a table. `console.dir()` prints a value as an object and, in a browser, shows a DOM element as an object rather than as HTML. `console.group()` indents later messages until `console.groupEnd()`. `console.count()` prints how often a label has been counted. `console.time()` starts a named timer; `console.timeLog()` prints the elapsed time and `console.timeEnd()` prints it and stops the timer. `console.assert()` prints only when its condition is false, and unlike Python's `assert` it never throws. `console.trace()` prints the current call stack."
   },
   {
    "t": "h",
@@ -834,7 +513,7 @@
      "children": []
     },
     {
-     "text": "XPath works too: `$x('//tr[td[4]=\"wired\"]/td[1]').map((td) => td.textContent)` returns the wired clients.",
+     "text": "XPath is a second way to address elements, and [XML and Friends](#xml) explains it. XPath works too: `$x('//tr[td[4]=\"wired\"]/td[1]').map((td) => td.textContent)` returns the wired clients.",
      "children": []
     },
     {
@@ -849,286 +528,8 @@
    "line": 412
   },
   {
-   "t": "cmd",
-   "name": "$0",
-   "cat": "web-tool",
-   "os": "browser",
-   "sum": "The element currently selected in the Elements panel, available in the Console.",
-   "syntax": "$0      ($1 ... $4 in Chrome: earlier selections)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Selecting a node in Elements, or with the element picker (⇧⌘C), assigns it to `$0`. This bridges the two panels: find an element visually, then script it. In Chrome `$1` to `$4` hold the four previous selections; in Safari `$1` and up are earlier Console results instead.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console utility",
-    "elements"
-   ],
-   "see": [
-    "$() and $$()",
-    "inspect()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Ask the selected element about itself",
-     "code": "[$0.tagName, $0.id, [...$0.classList], getComputedStyle($0).display];",
-     "out": "",
-     "anat": null,
-     "line": 429
-    },
-    {
-     "kind": "pipe",
-     "desc": "Collect the text of every child of the selected list",
-     "code": "[...$0.children].map((li) => li.textContent.trim());",
-     "out": "",
-     "anat": null,
-     "line": 431
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 420,
-   "id": "console-dollar-zero"
-  },
-  {
-   "t": "cmd",
-   "name": "$() and $$()",
-   "cat": "web-tool",
-   "os": "browser",
-   "sum": "Console shorthands for querySelector() and for querySelectorAll() returned as an array.",
-   "syntax": "$(selector [, startNode])    $$(selector [, startNode])",
-   "how": [
-    {
-     "t": "p",
-     "text": "`$` returns the first match or `null`; `$$` returns an `Array` (not a NodeList), so `map`, `filter` and `reduce` chain straight onto it. The optional second argument limits the search to a subtree. If the page defines its own global `$` (jQuery, for example), the page's function shadows the Console's.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console utility",
-    "selectors"
-   ],
-   "see": [
-    "$0",
-    "$x()",
-    "copy()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Every link on the page that leaves your LAN",
-     "code": "$$('a[href^=\"http\"]').filter((a) => !a.hostname.endsWith('.local')).map((a) => a.href);",
-     "out": "",
-     "anat": null,
-     "line": 445
-    },
-    {
-     "kind": "pipe",
-     "desc": "Scrape a table into records and copy them as JSON",
-     "code": "copy($$('#clients tbody tr').map((tr) => Object.fromEntries([...tr.cells].map((c, i) => [['name', 'ip', 'mac', 'link'][i], c.textContent]))));",
-     "out": "",
-     "anat": null,
-     "line": 447
-    }
-   ],
-   "gotchas": [
-    "These helpers exist only in the Console. Code in your page must use `document.querySelector` and `document.querySelectorAll`."
-   ],
-   "notes": [],
-   "line": 436,
-   "id": "console-dollar"
-  },
-  {
-   "t": "cmd",
-   "name": "$x()",
-   "cat": "web-tool",
-   "os": "browser",
-   "sum": "Evaluate an XPath expression against the page and return the matching nodes as an array.",
-   "syntax": "$x(xpath [, contextNode])",
-   "how": [
-    {
-     "t": "p",
-     "text": "It wraps `document.evaluate` with an ordered snapshot result. XPath can do what CSS selectors cannot: match on text content (`//td[.=\"wired\"]`), walk up to ancestors (`ancestor::tr`) and select earlier siblings. [XML and friends](#xml) covers XPath in depth.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console utility",
-    "XPath"
-   ],
-   "see": [
-    "$() and $$()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Rows whose link column says wired",
-     "code": "$x('//tr[td[4]=\"wired\"]');",
-     "out": "",
-     "anat": null,
-     "line": 462
-    },
-    {
-     "kind": "pipe",
-     "desc": "The name of every client on 5 GHz, via its sibling cell",
-     "code": "$x('//td[.=\"5 GHz\"]/preceding-sibling::td[3]').map((td) => td.textContent);",
-     "out": "",
-     "anat": null,
-     "line": 464
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 453,
-   "id": "console-xpath"
-  },
-  {
-   "t": "cmd",
-   "name": "copy()",
-   "cat": "web-tool",
-   "os": "browser",
-   "sum": "Copy a value to the system clipboard: strings as they are, objects and arrays as pretty JSON.",
-   "syntax": "copy(value)",
-   "how": [
-    {
-     "t": "p",
-     "text": "Objects are serialised with `JSON.stringify` and indentation, DOM elements as their HTML. Combined with `$$` scraping it is the shortest path from a web page to a file or a shell pipeline on your Mac: copy in the browser, `pbpaste` in Terminal.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console utility",
-    "clipboard",
-    "JSON"
-   ],
-   "see": [
-    "$() and $$()",
-    "console.table()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Copy the page's outgoing links",
-     "code": "copy($$('a').map((a) => a.href).join('\\n'));",
-     "out": "",
-     "anat": null,
-     "line": 478
-    },
-    {
-     "kind": "pipe",
-     "desc": "Copy fetched API data, then validate and save it from Terminal",
-     "code": "copy(await (await fetch('/api/devices')).json());",
-     "out": "",
-     "anat": null,
-     "line": 480
-    }
-   ],
-   "gotchas": [
-    "Some sites redefine `copy`; Chrome's helper then loses. `navigator.clipboard.writeText(text)` is the scriptable equivalent and works in page code too (it needs a user gesture or focus)."
-   ],
-   "notes": [],
-   "line": 469,
-   "id": "console-copy"
-  },
-  {
-   "t": "cmd",
-   "name": "inspect()",
-   "cat": "web-tool",
-   "os": "browser",
-   "sum": "Reveal an element in the Elements panel (or a function in Sources) and select it as $0.",
-   "syntax": "inspect(elementOrFunction)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The reverse of `$0`: you find something with code, and `inspect` switches to the panel that shows it. Passing a function in Chrome or Safari opens its source.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console utility",
-    "elements"
-   ],
-   "see": [
-    "$0"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Jump to the first offline row in Elements",
-     "code": "inspect($('tr.offline'));",
-     "out": "",
-     "anat": null,
-     "line": 495
-    },
-    {
-     "kind": "pipe",
-     "desc": "Find the element with the most children and reveal it",
-     "code": "inspect($$('body *').reduce((a, b) => (b.children.length > a.children.length ? b : a)));",
-     "out": "",
-     "anat": null,
-     "line": 497
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 486,
-   "id": "console-inspect"
-  },
-  {
-   "t": "cmd",
-   "name": "monitorEvents()",
-   "cat": "web-tool",
-   "os": "browser",
-   "sum": "Log every event of the given types that fires on an element; unmonitorEvents() stops it.",
-   "syntax": "monitorEvents(target [, 'click' | ['click', 'input'] | 'mouse' | 'key'])    unmonitorEvents(target)",
-   "how": [
-    {
-     "t": "p",
-     "text": "DevTools attaches listeners for you and logs each event object as it fires. In Chrome you can pass event types or whole categories (`mouse`, `key`, `touch`, `control`). It is the quickest way to learn which events a widget really fires, and in which order, before you write a listener.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "console utility",
-    "events"
-   ],
-   "see": [
-    "console.count()",
-    "$0"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Watch what typing in a search box fires",
-     "code": "monitorEvents($('input[type=search]'), ['keydown', 'input', 'change']);",
-     "out": "",
-     "anat": null,
-     "line": 511
-    },
-    {
-     "kind": "pipe",
-     "desc": "Monitor the selected element, then list the listeners it already had (Chrome and Safari)",
-     "code": "monitorEvents($0, 'click'); getEventListeners($0);",
-     "out": "",
-     "anat": null,
-     "line": 513
-    }
-   ],
-   "gotchas": [
-    "Monitoring `window` for `mouse` events floods the Console. Pick specific types and call `unmonitorEvents` when done."
-   ],
-   "notes": [],
-   "line": 502,
-   "id": "console-monitor-events"
+   "t": "p",
+   "text": "The cards of `$0`, `$()` and `$$()`, `$x()`, `copy()`, `inspect()` and `monitorEvents()` stand in the [Command reference](#devtools/ref-utilities). `$0` is the element selected in Elements. `$()` returns the first match of a selector, or `null`; `$$()` returns every match as an array. `$x()` evaluates an XPath expression and returns the matching nodes. `copy()` puts a string, or an object as JSON, on the clipboard. `inspect()` reveals an element in Elements and selects it as `$0`. `monitorEvents()` logs events on an element until `unmonitorEvents()`."
   },
   {
    "t": "h",
@@ -2044,7 +1445,7 @@
   },
   {
    "t": "p",
-   "text": "Most front-end bugs fall to the same loop. Do the steps in order and resist jumping to a fix before step 4.",
+   "text": "This is the debugging loop from [Errors and debugging](#py-errors/loop), applied to a page: the front-end error message and the Network panel are the new steps. Most front-end bugs fall to the same loop. Do the steps in order and resist jumping to a fix before step 4.",
    "line": 902
   },
   {
@@ -2102,23 +1503,6 @@
     "open": "console"
    },
    "code": "<p id=\"summary\">loading...</p>\n<ul id=\"devices\"></ul>\n--- css\nli.offline { color: #b00020; }\n--- js\nasync function main() {\n  const res = await fetch('/api/device');\n  const devices = res.json();\n  const list = document.querySelector('#device-list');\n  let online = 0;\n  for (const d of devices) {\n    const li = document.createElement('li');\n    li.textContent = `${d.name} ${d.ip}`;\n    if (d.Online = false) li.classList.add('offline');\n    else online++;\n    list.append(li);\n  }\n  document.querySelector('#summary').textContent = `${online} of ${devices.length} online`;\n}\nmain();",
-   "line": 927
-  },
-  {
-   "t": "h",
-   "level": 2,
-   "text": "See it for real: use it on a live site",
-   "id": "real",
-   "line": 927
-  },
-  {
-   "t": "p",
-   "text": "DevTools is a real-world tool, not a lab. Open it on a site you use and try these.",
-   "line": 927
-  },
-  {
-   "t": "p",
-   "text": "Network: reload, then right-click a request and choose **Copy as cURL** to replay it in Terminal, or right-click the list and **Save all as HAR** to keep a recording you can open again later. Application: **Cookies** and **Local Storage** list what the site stored. Console: type `document.cookie` to see the cookies scripts can read. Elements: right-click any text, **Inspect**, and edit it; the change lasts until you reload.",
    "line": 927
   },
   {
@@ -2475,6 +1859,664 @@
     }
    ],
    "line": 1132
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The Console API cards and the Console utility cards. They are for looking a helper up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Console API",
+   "id": "ref-console-api"
+  },
+  {
+   "t": "cmd",
+   "name": "console.table()",
+   "cat": "web-tool",
+   "os": "web",
+   "sum": "Show an array of objects (or an object of objects) as a table with one row per item and one column per property.",
+   "syntax": "console.table(data [, ['col1', 'col2']])",
+   "how": [
+    {
+     "t": "p",
+     "text": "Rows are the array indexes or object keys; columns are the union of the properties found in the rows. Primitive items get a single `Values` column. The second argument limits and orders the columns. Browsers render a sortable grid (click a header); Node draws a box table with Unicode lines.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "It is the fastest way to eyeball API data: one call turns a JSON array into something you can scan for the odd value out.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "console",
+    "arrays",
+    "objects"
+   ],
+   "see": [
+    "console.log()",
+    "copy()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Two columns of the device inventory",
+     "code": "const devices = await (await fetch('/api/devices')).json();\nconsole.table(devices.slice(0, 3), ['name', 'online']);",
+     "out": "┌─────────┬───────────┬────────┐\n│ (index) │ name      │ online │\n├─────────┼───────────┼────────┤\n│ 0       │ 'router'  │ true   │\n│ 1       │ 'macbook' │ true   │\n│ 2       │ 'pi'      │ true   │\n└─────────┴───────────┴────────┘",
+     "anat": null,
+     "line": 231
+    },
+    {
+     "kind": "pipe",
+     "desc": "Fetch, filter and tabulate in one chain",
+     "code": "fetch('/api/devices').then((r) => r.json()).then((list) => console.table(list.filter((d) => d.type === 'server'), ['name', 'ip']));",
+     "out": "",
+     "anat": null,
+     "line": 242
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 220,
+   "id": "console-table"
+  },
+  {
+   "t": "cmd",
+   "name": "console.dir()",
+   "cat": "web-tool",
+   "os": "web",
+   "sum": "Print a value as an inspectable object; in browsers, show DOM elements as objects instead of HTML.",
+   "syntax": "console.dir(value [, { depth: N | null }])",
+   "how": [
+    {
+     "t": "p",
+     "text": "`console.log(el)` shows an element as its HTML; `console.dir(el)` shows it as a JavaScript object, so you can browse properties such as `dataset`, `classList`, `offsetWidth` or `onclick`. In Node the options object sets `depth` (default 2, `null` for unlimited), `colors` and `showHidden`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console",
+    "objects",
+    "DOM"
+   ],
+   "see": [
+    "console.log()",
+    "inspect()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Control how deep a nested object is printed",
+     "code": "console.dir({ lan: { dhcp: { range: [100, 199] } } }, { depth: 1 });",
+     "out": "{ lan: { dhcp: [Object] } }",
+     "anat": null,
+     "line": 256
+    },
+    {
+     "kind": "pipe",
+     "desc": "Inspect the first table row on a page as an object, then list its cells",
+     "code": "console.dir(document.querySelector('tbody tr')); [...document.querySelector('tbody tr').cells].map((td) => td.textContent);",
+     "out": "",
+     "anat": null,
+     "line": 260
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 247,
+   "id": "console-dir"
+  },
+  {
+   "t": "cmd",
+   "name": "console.group()",
+   "cat": "web-tool",
+   "os": "web",
+   "sum": "Indent the messages that follow under a label until console.groupEnd(); groups nest.",
+   "syntax": "console.group([label, ...]) ... console.groupEnd()      console.groupCollapsed([label])",
+   "how": [
+    {
+     "t": "p",
+     "text": "Each `group` call prints its label and increases the indentation level for later output; `groupEnd` decreases it. Browsers show groups as collapsible sections, and `groupCollapsed` starts them closed, which keeps verbose per-item logs out of the way until you want them.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console",
+    "structure"
+   ],
+   "see": [
+    "console.count()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "One group per device",
+     "code": "for (const d of [{ name: 'pi', ports: [22, 8080] }, { name: 'nas', ports: [445] }]) {\n  console.group(d.name);\n  d.ports.forEach((p) => console.log('port', p));\n  console.groupEnd();\n}",
+     "out": "pi\n  port 22\n  port 8080\nnas\n  port 445",
+     "anat": null,
+     "line": 274
+    },
+    {
+     "kind": "pipe",
+     "desc": "Group the log lines of each request in a sequence of fetches",
+     "code": "for (const url of ['/api/status', '/api/devices/9']) { const r = await fetch(url); console.group(url); console.log(r.status, r.statusText); console.groupEnd(); }",
+     "out": "",
+     "anat": null,
+     "line": 286
+    }
+   ],
+   "gotchas": [
+    "Forgetting a `groupEnd()` (for example on an early `return`) indents every later message. Close groups in a `finally` block when the code can throw."
+   ],
+   "notes": [],
+   "line": 265,
+   "id": "console-group"
+  },
+  {
+   "t": "cmd",
+   "name": "console.count()",
+   "cat": "web-tool",
+   "os": "web",
+   "sum": "Print how many times this label has been counted so far.",
+   "syntax": "console.count([label = 'default'])    console.countReset([label])",
+   "how": [
+    {
+     "t": "p",
+     "text": "The console keeps a counter per label string and prints `label: N` on each call. Put it inside a function, an event listener or a loop to learn how often it runs and with which values, without adding variables to the code.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console",
+    "counting",
+    "debugging"
+   ],
+   "see": [
+    "console.group()",
+    "monitorEvents()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Count devices by type",
+     "code": "for (const t of ['server', 'laptop', 'server', 'storage', 'server']) console.count(t);",
+     "out": "server: 1\nlaptop: 1\nserver: 2\nstorage: 1\nserver: 3",
+     "anat": null,
+     "line": 301
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count every click on the page by element tag (paste into the Console, then click around)",
+     "code": "document.addEventListener('click', (e) => console.count(e.target.tagName.toLowerCase()));",
+     "out": "",
+     "anat": null,
+     "line": 309
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 292,
+   "id": "console-count"
+  },
+  {
+   "t": "cmd",
+   "name": "console.time()",
+   "cat": "web-tool",
+   "os": "web",
+   "sum": "Start a named timer; console.timeLog() prints the elapsed time, console.timeEnd() prints it and stops the timer.",
+   "syntax": "console.time(label) ... console.timeLog(label) ... console.timeEnd(label)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The timer uses a high-resolution monotonic clock (like `performance.now()`), so it is not affected by changes to the system time. Output looks like `fetch: 41.27ms`. Times include everything that happened in between, other tasks too, so measure several runs and look at the spread, not one number.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console",
+    "timing",
+    "performance"
+   ],
+   "see": [
+    "console.count()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Time a request from the Console",
+     "code": "console.time('devices'); await fetch('/api/devices'); console.timeEnd('devices');",
+     "out": "",
+     "anat": null,
+     "line": 323
+    },
+    {
+     "kind": "pipe",
+     "desc": "Time several requests in parallel and log each as it lands",
+     "code": "console.time('all'); await Promise.all(['/api/status', '/api/devices'].map((u) => fetch(u).then(() => console.timeLog('all', u)))); console.timeEnd('all');",
+     "out": "",
+     "anat": null,
+     "line": 325
+    }
+   ],
+   "gotchas": [
+    "Calling `timeEnd` with a label that was never started prints a warning, not a time. Labels are matched exactly, including case."
+   ],
+   "notes": [],
+   "line": 314,
+   "id": "console-time"
+  },
+  {
+   "t": "cmd",
+   "name": "console.assert()",
+   "cat": "web-tool",
+   "os": "web",
+   "sum": "Print an error-level message only when a condition is false.",
+   "syntax": "console.assert(condition, message, ...args)",
+   "how": [
+    {
+     "t": "p",
+     "text": "When `condition` is truthy nothing happens. When it is falsy the console prints `Assertion failed:` followed by the formatted message, at error level in browsers (with a stack trace you can expand). Unlike Python's `assert` statement it never throws, so execution continues.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console",
+    "debugging",
+    "invariants"
+   ],
+   "see": [
+    "console.count()",
+    "debugger"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "A tripwire for bad data",
+     "code": "const ports = [22, 80, 70000];\nconsole.assert(ports.every((p) => p > 0 && p < 65536), 'invalid port in %o', ports);",
+     "out": "Assertion failed: invalid port in [ 22, 80, 70000, [length]: 3 ]",
+     "anat": null,
+     "line": 340
+    },
+    {
+     "kind": "pipe",
+     "desc": "Check every device record from the API has an IPv4 address",
+     "code": "fetch('/api/devices').then((r) => r.json()).then((list) => list.forEach((d) => console.assert(/^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(d.ip), 'bad ip on %s', d.name)));",
+     "out": "",
+     "anat": null,
+     "line": 345
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 331,
+   "id": "console-assert"
+  },
+  {
+   "t": "cmd",
+   "name": "console.trace()",
+   "cat": "web-tool",
+   "os": "web",
+   "sum": "Print a message together with the current call stack: which functions called this line.",
+   "syntax": "console.trace([message, ...args])",
+   "how": [
+    {
+     "t": "p",
+     "text": "The output starts with `Trace:` (or `console.trace` in Chrome) and lists each active function with its file and line, innermost first. It answers \"who called this?\" when a function runs from more places than you expected, without pausing the page.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console",
+    "call stack",
+    "debugging"
+   ],
+   "see": [
+    "debugger",
+    "console.log()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Find out which code path re-renders the list",
+     "code": "function render() { console.trace('render called'); }",
+     "out": "",
+     "anat": null,
+     "line": 359
+    },
+    {
+     "kind": "pipe",
+     "desc": "Trace every write to a property you suspect is being clobbered",
+     "code": "(() => { let v = window.theme; Object.defineProperty(window, 'theme', { get: () => v, set: (x) => { console.trace('theme =', x); v = x; } }); })();",
+     "out": "",
+     "anat": null,
+     "line": 361
+    }
+   ],
+   "gotchas": [
+    "Stack traces differ between browsers and builds, and minified code shows minified names unless source maps are loaded."
+   ],
+   "notes": [],
+   "line": 350,
+   "id": "console-trace"
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Console utilities",
+   "id": "ref-utilities"
+  },
+  {
+   "t": "cmd",
+   "name": "$0",
+   "cat": "web-tool",
+   "os": "browser",
+   "sum": "The element currently selected in the Elements panel, available in the Console.",
+   "syntax": "$0      ($1 ... $4 in Chrome: earlier selections)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Selecting a node in Elements, or with the element picker (⇧⌘C), assigns it to `$0`. This bridges the two panels: find an element visually, then script it. In Chrome `$1` to `$4` hold the four previous selections; in Safari `$1` and up are earlier Console results instead.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console utility",
+    "elements"
+   ],
+   "see": [
+    "$() and $$()",
+    "inspect()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Ask the selected element about itself",
+     "code": "[$0.tagName, $0.id, [...$0.classList], getComputedStyle($0).display];",
+     "out": "",
+     "anat": null,
+     "line": 429
+    },
+    {
+     "kind": "pipe",
+     "desc": "Collect the text of every child of the selected list",
+     "code": "[...$0.children].map((li) => li.textContent.trim());",
+     "out": "",
+     "anat": null,
+     "line": 431
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 420,
+   "id": "console-dollar-zero"
+  },
+  {
+   "t": "cmd",
+   "name": "$() and $$()",
+   "cat": "web-tool",
+   "os": "browser",
+   "sum": "Console shorthands for querySelector() and for querySelectorAll() returned as an array.",
+   "syntax": "$(selector [, startNode])    $$(selector [, startNode])",
+   "how": [
+    {
+     "t": "p",
+     "text": "`$` returns the first match or `null`; `$$` returns an `Array` (not a NodeList), so `map`, `filter` and `reduce` chain straight onto it. The optional second argument limits the search to a subtree. If the page defines its own global `$` (jQuery, for example), the page's function shadows the Console's.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console utility",
+    "selectors"
+   ],
+   "see": [
+    "$0",
+    "$x()",
+    "copy()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Every link on the page that leaves your LAN",
+     "code": "$$('a[href^=\"http\"]').filter((a) => !a.hostname.endsWith('.local')).map((a) => a.href);",
+     "out": "",
+     "anat": null,
+     "line": 445
+    },
+    {
+     "kind": "pipe",
+     "desc": "Scrape a table into records and copy them as JSON",
+     "code": "copy($$('#clients tbody tr').map((tr) => Object.fromEntries([...tr.cells].map((c, i) => [['name', 'ip', 'mac', 'link'][i], c.textContent]))));",
+     "out": "",
+     "anat": null,
+     "line": 447
+    }
+   ],
+   "gotchas": [
+    "These helpers exist only in the Console. Code in your page must use `document.querySelector` and `document.querySelectorAll`."
+   ],
+   "notes": [],
+   "line": 436,
+   "id": "console-dollar"
+  },
+  {
+   "t": "cmd",
+   "name": "$x()",
+   "cat": "web-tool",
+   "os": "browser",
+   "sum": "Evaluate an XPath expression against the page and return the matching nodes as an array.",
+   "syntax": "$x(xpath [, contextNode])",
+   "how": [
+    {
+     "t": "p",
+     "text": "It wraps `document.evaluate` with an ordered snapshot result. XPath can do what CSS selectors cannot: match on text content (`//td[.=\"wired\"]`), walk up to ancestors (`ancestor::tr`) and select earlier siblings. [XML and friends](#xml) covers XPath in depth.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console utility",
+    "XPath"
+   ],
+   "see": [
+    "$() and $$()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Rows whose link column says wired",
+     "code": "$x('//tr[td[4]=\"wired\"]');",
+     "out": "",
+     "anat": null,
+     "line": 462
+    },
+    {
+     "kind": "pipe",
+     "desc": "The name of every client on 5 GHz, via its sibling cell",
+     "code": "$x('//td[.=\"5 GHz\"]/preceding-sibling::td[3]').map((td) => td.textContent);",
+     "out": "",
+     "anat": null,
+     "line": 464
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 453,
+   "id": "console-xpath"
+  },
+  {
+   "t": "cmd",
+   "name": "copy()",
+   "cat": "web-tool",
+   "os": "browser",
+   "sum": "Copy a value to the system clipboard: strings as they are, objects and arrays as pretty JSON.",
+   "syntax": "copy(value)",
+   "how": [
+    {
+     "t": "p",
+     "text": "Objects are serialised with `JSON.stringify` and indentation, DOM elements as their HTML. Combined with `$$` scraping it is the shortest path from a web page to a file or a shell pipeline on your Mac: copy in the browser, `pbpaste` in Terminal.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console utility",
+    "clipboard",
+    "JSON"
+   ],
+   "see": [
+    "$() and $$()",
+    "console.table()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Copy the page's outgoing links",
+     "code": "copy($$('a').map((a) => a.href).join('\\n'));",
+     "out": "",
+     "anat": null,
+     "line": 478
+    },
+    {
+     "kind": "pipe",
+     "desc": "Copy fetched API data, then validate and save it from Terminal",
+     "code": "copy(await (await fetch('/api/devices')).json());",
+     "out": "",
+     "anat": null,
+     "line": 480
+    }
+   ],
+   "gotchas": [
+    "Some sites redefine `copy`; Chrome's helper then loses. `navigator.clipboard.writeText(text)` is the scriptable equivalent and works in page code too (it needs a user gesture or focus)."
+   ],
+   "notes": [],
+   "line": 469,
+   "id": "console-copy"
+  },
+  {
+   "t": "cmd",
+   "name": "inspect()",
+   "cat": "web-tool",
+   "os": "browser",
+   "sum": "Reveal an element in the Elements panel (or a function in Sources) and select it as $0.",
+   "syntax": "inspect(elementOrFunction)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The reverse of `$0`: you find something with code, and `inspect` switches to the panel that shows it. Passing a function in Chrome or Safari opens its source.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console utility",
+    "elements"
+   ],
+   "see": [
+    "$0"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Jump to the first offline row in Elements",
+     "code": "inspect($('tr.offline'));",
+     "out": "",
+     "anat": null,
+     "line": 495
+    },
+    {
+     "kind": "pipe",
+     "desc": "Find the element with the most children and reveal it",
+     "code": "inspect($$('body *').reduce((a, b) => (b.children.length > a.children.length ? b : a)));",
+     "out": "",
+     "anat": null,
+     "line": 497
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 486,
+   "id": "console-inspect"
+  },
+  {
+   "t": "cmd",
+   "name": "monitorEvents()",
+   "cat": "web-tool",
+   "os": "browser",
+   "sum": "Log every event of the given types that fires on an element; unmonitorEvents() stops it.",
+   "syntax": "monitorEvents(target [, 'click' | ['click', 'input'] | 'mouse' | 'key'])    unmonitorEvents(target)",
+   "how": [
+    {
+     "t": "p",
+     "text": "DevTools attaches listeners for you and logs each event object as it fires. In Chrome you can pass event types or whole categories (`mouse`, `key`, `touch`, `control`). It is the quickest way to learn which events a widget really fires, and in which order, before you write a listener.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "console utility",
+    "events"
+   ],
+   "see": [
+    "console.count()",
+    "$0"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Watch what typing in a search box fires",
+     "code": "monitorEvents($('input[type=search]'), ['keydown', 'input', 'change']);",
+     "out": "",
+     "anat": null,
+     "line": 511
+    },
+    {
+     "kind": "pipe",
+     "desc": "Monitor the selected element, then list the listeners it already had (Chrome and Safari)",
+     "code": "monitorEvents($0, 'click'); getEventListeners($0);",
+     "out": "",
+     "anat": null,
+     "line": 513
+    }
+   ],
+   "gotchas": [
+    "Monitoring `window` for `mouse` events floods the Console. Pick specific types and call `unmonitorEvents` when done."
+   ],
+   "notes": [],
+   "line": 502,
+   "id": "console-monitor-events"
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "See it for real: use it on a live site",
+   "id": "real",
+   "line": 927
+  },
+  {
+   "t": "p",
+   "text": "DevTools is a real-world tool, not a lab. Open it on a site you use and try these.",
+   "line": 927
+  },
+  {
+   "t": "p",
+   "text": "Network: reload, then right-click a request and choose **Copy as cURL** to replay it in Terminal, or right-click the list and **Save all as HAR** to keep a recording you can open again later. Application: **Cookies** and **Local Storage** list what the site stored. Console: type `document.cookie` to see the cookies scripts can read. Elements: right-click any text, **Inspect**, and edit it; the change lasts until you reload.",
+   "line": 927
   },
   {
    "t": "h",

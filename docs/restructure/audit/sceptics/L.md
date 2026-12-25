@@ -7,7 +7,7 @@ Report of the agent that tried to refute these proposals (Tasks 1.2 and 1.3). Wh
 **Tested:**
 
 - L1 S4 with `python` to `js-data`. L2 S1 with `debug` and `npm/scripts-and-watch-mode` to `node-servers`. L3 S6: `js-deeper` split into `js-deeper` and `js-async`. L4 CORS: home `web-intro/origins`. L5 Tasks and microtasks: home `js-deeper/event-loop`. L6 `fetch` and HTTP errors: home `js-deeper/fetch`, `apis/fetch` shrinks.
-- L7 `css` (205 minutes), `dom` (200) and `xml` (190) are over 180 minutes: is there a natural cut in any of them, or is it better to leave them whole? Answer for each.
+- L7 `css` (205 minutes), `dom` (205) and `xml` (190) are over 180 minutes: is there a natural cut in any of them, or is it better to leave them whole? Answer for each.
 
 **Result:**
 
@@ -49,7 +49,7 @@ A cut before `display` looks natural (about 95 and 110 minutes), but it is not c
 Of the 205 minutes, 77 are the seven exercises. If Gotti wants the cut, it is before `display`.
 
 **L7 `dom`** Leave whole, as a recorded exception.
-The only place for a cut is before `forms` (about 110 and 90 minutes). All six checkpoint questions belong to the first half (`querySelectorAll`, `textContent`, `currentTarget`, attribute against property, `tbody`, `focusin`), so the second would have none without new text. The opening promises one product across both: "the pieces of a live device dashboard", with list, form, polling and search. Of the 200 minutes, 65 are exercises. The trim in `dom/events` saves a minute or two, not enough.
+The only place for a cut is before `forms` (about 110 and 90 minutes). All six checkpoint questions belong to the first half (`querySelectorAll`, `textContent`, `currentTarget`, attribute against property, `tbody`, `focusin`), so the second would have none without new text. The opening promises one product across both: "the pieces of a live device dashboard", with list, form, polling and search. Of the 205 minutes, 65 are exercises. The trim in `dom/events` saves a minute or two, not enough.
 
 **L7 `xml`** Leave whole, as a recorded exception.
 It is only 10 minutes over. `svg` and `mac` could leave together, but they make about 45 minutes with their two exercises, have two unrelated subjects, and would take two of the six questions. `mac` also depends on `xpath`: "The XPath pattern `//key[.='X']/following-sibling::*[1]` is the standard way to read a plist". A cut before `xpath` separates the parser from its main use.

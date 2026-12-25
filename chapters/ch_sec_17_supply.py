@@ -38,7 +38,7 @@ blocks = [
         print(f"{wanted:13}", "looks like " + near[0] if near else "ok" if wanted in popular else "unknown: look it up before installing")
     '''),
     P('`dateutil` is a real trap: the package that provides `import dateutil` is called `python-dateutil`. The name you import and the name you install are not always the same, and attackers know the list of differences.'),
-    P('The version range in a `package.json` ([Node.js](#node/semantic-versions-and-ranges) explains `^`, `~` and the rest) is a question of security too. Every range is a promise that **whoever publishes the next matching version is trusted as much as the one you reviewed**. A wide range such as `^1.0.0` takes in the update of a hijacked maintainer automatically and silently. For anything that matters to security, name the exact version or digest.'),
+    P('The version range in a `package.json` ([Node.js Fundamentals](#node/semantic-versions-and-ranges) explains `^`, `~` and the rest) is a question of security too. Every range is a promise that **whoever publishes the next matching version is trusted as much as the one you reviewed**. A wide range such as `^1.0.0` takes in the update of a hijacked maintainer automatically and silently. For anything that matters to security, name the exact version or digest.'),
     P('The lab shows five attacks on one pipeline and lets you switch on the controls that close them. The table above and the next sections explain the controls.'),
     WIDGET('hksupply'),
     H2('Write down exactly what you use', 'lock'),

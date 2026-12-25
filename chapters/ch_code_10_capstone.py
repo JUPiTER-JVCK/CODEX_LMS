@@ -170,7 +170,7 @@ blocks = [
     PROJECT('code-10-pr-delivery-log', 'The delivery log', 'basics', 60,
             ['classes', 'lists', 'dictionaries', 'loops', 'functions', 'testing'],
             P('''Build your **own** version of the delivery log. Do not copy the reference: use it only to check your understanding. Work in a file on your Mac or in the practice areas above, which run both languages.
-            On the Mac, run a Python file with `python3`, which you installed in [Setting Up Your Lab](#setup). A JavaScript file runs with `node`, which that chapter does not install: the steps are in [Node.js](#node/install). Each step is small and ends with something you can run.'''),
+            On the Mac, run a Python file with `python3`, which you installed in [Setting Up Your Lab](#setup). A JavaScript file runs with `node`, which that chapter does not install: the steps are in [Node.js Fundamentals](#node/install). Each step is small and ends with something you can run.'''),
             H3('1. Model a delivery'),
             P('''A delivery has a **label** (a string, such as `"A"`) and a **status** (`"ok"` or `"late"`). Write it as a dictionary and put four of them in a list. Print the list. This is the data your report will work on.'''),
             H3('2. Count by status'),

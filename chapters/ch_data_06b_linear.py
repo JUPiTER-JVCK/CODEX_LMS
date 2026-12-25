@@ -1,9 +1,9 @@
 from more import *
 
 blocks = [
-    P('A machine that sorts coffee beans has two sensors, colour and weight, and one decision: good or burnt. In 1958 Rosenblatt published the perceptron, which learned such decisions from examples. Its rule was a sum: multiply each measurement by a weight, add everything up, and compare with a limit. This chapter follows that one idea through seventy years. It is still the last layer of every image classifier and every language model.'),
+    P('[Machine Learning Fundamentals](#ml) asked what counts as a new example and how to price a mistake. A machine that sorts coffee beans has two sensors, colour and weight, and one decision: good or burnt. In 1958 Rosenblatt published the perceptron, which learned such decisions from examples. Its rule was a sum: multiply each measurement by a weight, add everything up, and compare with a limit. This chapter follows that one idea through seventy years. It is still the last layer of every image classifier and every language model.'),
     P('You will train three learners from nothing, in plain Python, and see where a straight line ends.'),
-    H2('A neuron is a sum and a threshold', 'perceptron'),
+    H2('The perceptron: a sum and a threshold', 'perceptron'),
     P('Write the measurements as a list x, the weights as a list w, and the limit as a number b. The score is `w[0]*x[0] + w[1]*x[1] + b`. Positive means yes. Seen on paper, the points with score zero form a straight line, and the learner’s job is to find a line with the good beans on one side.'),
     P('The learning rule fits in one sentence: whenever you are wrong about a point, move the weights a little towards the right answer for that point.'),
     LAB('perceptron', 'Step through the updates on two separate groups. It stops as soon as no point is wrong. Then switch to the checkerboard, where it never stops.'),
@@ -24,7 +24,7 @@ blocks = [
             break
     '''),
     P('Frank Rosenblatt proved that this always succeeds in a finite number of steps **if** some straight line separates the two groups. If none does, the weights wander for ever. Real data are rarely that tidy: a few burnt beans look fine. We need a rule that can live with doubt.'),
-    H2('From yes or no to how likely', 'logistic'),
+    H2('Logistic regression: from yes or no to how likely', 'logistic'),
     P('Instead of cutting at zero, bend the score into a probability. The **sigmoid** function maps any number to a value between 0 and 1: large scores go to nearly 1, very negative ones to nearly 0, and zero becomes one half. The model can now say 0.93 for a clear case and 0.55 for a difficult one.'),
     RUN('''
     from math import exp
@@ -58,8 +58,8 @@ blocks = [
             print(f"step {step:4}  loss {loss:.3f}  right {right:.0%}  weights {w[0]:6.2f} {w[1]:6.2f}")
     '''),
     P('Read the weights. The first is negative, so more colour value speaks against a good bean. The second is positive. This is the charm of linear models: you can look at them and argue with them. A bank that must explain a refusal, or a doctor who must trust a score, often prefers one for that reason even if something larger is slightly better.'),
-    H3('More than two answers'),
-    P('For ten digits, use ten scores, one per digit. **Softmax** turns them into ten probabilities that add up to one: raise e to each score and divide by the sum. A language model does exactly this over a vocabulary of a hundred thousand tokens, once for every token it writes.'),
+    H3('Softmax: more than two answers', 'more-than-two-answers'),
+    P('For ten digits, use ten scores, one per digit. **Softmax** turns them into ten probabilities that add up to one: raise e to each score and divide by the sum. A **token** is a piece of text the model treats as one unit. A language model does exactly this over a vocabulary of a hundred thousand tokens, once for every token it writes. [AI Foundations](#ai-foundations) returns to that vocabulary.'),
     EX('mllin-ex-softmax', 'Softmax without an overflow', 'py',
        'Write `softmax(scores)`. The obvious version fails for a score of 1000, because e to the 1000 is too large for a float. Subtract the largest score from all of them first. The result is the same, because the common factor cancels.',
        '''
@@ -75,9 +75,9 @@ blocks = [
        starter='from math import exp\n\ndef softmax(scores):\n    return [exp(s) for s in scores]',
        check='p = softmax([1.0, 2.0, 3.0])\nassert abs(sum(p) - 1) < 1e-9 and p[0] < p[1] < p[2]\nassert abs(p[2] - 0.66524) < 1e-4\nassert softmax([1000, 1000]) == [0.5, 0.5]\nassert softmax([0, -2000])[0] == 1.0',
        why='Subtracting the same number from all scores divides every power by the same factor, and that cancels when you divide by the sum. Every serious library calculates it like this. The largest exponent is then 0 and nothing can overflow.'),
-    H2('Walking downhill', 'descent'),
-    P('**Gradient descent** is how almost everything in machine learning is trained: compute which direction is uphill for the loss, take a small step the other way, repeat. The size of the step is the learning rate. Too small and you wait for ever, too large and you jump across the valley and up the other side. Machine Learning Fundamentals [follows one such step on a model with two numbers](#ml/gradient-intuition).'),
-    P('When you also know how the slope changes, you can do better. Newton’s method follows the tangent to where it crosses zero and roughly doubles the number of correct digits at every step. It is wonderful for a few variables. With a billion weights the table of second derivatives would have a billion squared entries, so large models stay with small steps.'),
+    H2('Gradient descent: walking downhill', 'descent'),
+    P('[Machine Learning Fundamentals](#ml/fit) already took steps of **gradient descent**: compute which direction is uphill for the loss, take a small step the other way, repeat. The size of the step is the learning rate. Too small and you wait for ever, too large and you jump across the valley and up the other side. That chapter [follows one such step on a model with two numbers](#ml/gradient-intuition).'),
+    P('When you also know how the slope itself changes, you can do better. That rate of change of the slope is the **second derivative**. Newton’s method follows the tangent of a function to where it crosses zero and roughly doubles the number of correct digits at every step. To train a model, the function whose zero you want is the slope of the loss: the place where the loss stops falling. The lab below finds a root of a curve, which is the same step. It is wonderful for a few variables. With a billion weights the table of second derivatives would have a billion squared entries, so large models stay with small steps.'),
     LAB('newton', 'Start near a root and count the steps to machine precision. Then start on a flat part of the curve and see where the tangent throws you.'),
     H3('Put the inputs on the same scale'),
     P('If one input is a temperature around 300 and another a fraction below 1, the valley is a long, narrow gorge. Steps that are safe across it are far too short along it. Subtract the mean and divide by the standard deviation, computed on the training data only, and the valley becomes round.'),
@@ -94,11 +94,11 @@ blocks = [
     for scale in [1, 10, 100]:
         print(f"one input {scale:3} times larger than the other: {steps_needed(scale):,} steps")
     '''),
-    H2('Which line, if there are many?', 'svm'),
+    H2('Support vector machines: which line, if there are many?', 'svm'),
     P('Two well separated groups can be divided by countless lines. Logistic regression picks one that suits all points. A **support vector machine** picks the one with the widest empty street on either side. Only the points at the kerb matter. Move any other point and nothing changes.'),
     LAB('svm', 'Drag a point deep inside its group: the line stays. Drag one of the ringed points and the whole street turns.'),
     P('With a so-called kernel the same method draws curves, by measuring similarity in a space with more dimensions, without ever going there. Before 2012 this was the method to beat for many problems. It is still a good choice for small data sets with clear features.'),
-    H2('Keep the weights small', 'regularisation'),
+    H2('Regularisation: keep the weights small', 'regularisation'),
     P('Give a linear model as many inputs as it has examples, and it will explain every accident in the training data. **Regularisation** adds a price for large weights to the loss. An L2 price shrinks all of them. An L1 price pushes many to exactly zero, which also tells you which inputs you can stop measuring.'),
     RUN('''
     import random
@@ -120,7 +120,7 @@ blocks = [
         w = fit(l1)
         print(f"price {l1}: kept {sum(v != 0 for v in w):2} of 12   ", " ".join(f"{v:5.2f}" for v in w[:5]), "…")
     '''),
-    H2('Where the straight line ends', 'limits'),
+    H2('Limits: where the straight line ends', 'limits'),
     P('Put all this to the test on shapes. The lab below is a real network, for now with no hidden layer, which makes it a logistic regression on two inputs. Train it on **Two groups**, then on **Ring**.'),
     WIDGET('nnplay', title='A model with no hidden layer', data='blobs', layers=0, neurons=1, rate=0.3),
     P('On the ring it gives up: whatever line it draws, half of the outer points are on the wrong side. You have two ways out. Invent a better input, such as the distance from the centre, and one weight is enough. Or let the model invent it. That is what hidden layers do, and the chapter on [Neural Networks](#ml-neural) starts there. The next chapter tries something else entirely: asking questions.'),
@@ -158,7 +158,7 @@ blocks = [
     '''),
     P('Negative weights speak for a malignant tumour here, because the data set codes benign as 1. Always check which way round the labels are. And be careful with the second line: many of the thirty measurements overlap, so their weights share the work and partly cancel. One weight on its own means little when its neighbours say nearly the same thing. The scikit-learn guide to [linear models](https://scikit-learn.org/stable/modules/linear_model.html) covers the many variants.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Next: [Trees and Forests](#ml-trees).'),
+    P('Next: [Trees and Forests](#ml-trees), which asks questions instead of weighing and adding.'),
 ]
 
 CHAPTER = chapter('ml-linear', 'Linear Models from Scratch',
@@ -171,4 +171,12 @@ CHAPTER = chapter('ml-linear', 'Linear Models from Scratch',
                            ('gradient descent', 'repeatedly stepping against the slope of the loss'),
                            ('support vector', 'a training point on the edge of the margin that fixes the border'),
                            ('L1 / L2 penalty', 'a price on the size of the weights that limits overfitting')],
-                  part='data', file='28.061-linear.gm')
+                  part='data', file='28.061-linear.gm',
+                  needs=['ml', 'py-flow', 'stats'],
+                  summary=[
+                      'A perceptron multiplies each measurement by a weight, adds the results and compares with a limit. It finds a separating line only when one exists.',
+                      'Logistic regression bends the score with a sigmoid into a probability and trains with cross-entropy. Softmax turns several scores into probabilities that add up to one.',
+                      'Gradient descent steps against the slope of the loss. Put inputs on the same scale, or a safe step across the narrow valley is far too short along it.',
+                      'A support vector machine picks the line with the widest empty street. Regularisation adds a price for large weights; L1 can push a weight to zero.',
+                      'A weighted sum can only draw a straight line. Invent a better input, or let a later model invent it.',
+                  ])

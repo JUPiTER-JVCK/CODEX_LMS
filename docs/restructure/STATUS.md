@@ -10,8 +10,9 @@
 - **Done:** Task 4.4, wave 2 (U05a, U05b, U06, U07, U08). Gotti merged PR 70 into `restructure/v2` at `e0e9e31` on 24 December 2026. The merge was not an answer to the wave 2 questions. Gotti answered those questions on 24 December 2026. The answers are in their own commit on the wave 3 branch.
 - **Done:** Task 4.4, wave 3 (U09, U10a, U10b, U11, U12: 22 chapters). Gotti merged PR 72 into `restructure/v2` at `c0ab3a4` on 24 December 2026. `css` stays one chapter of 205 minutes. A split is proposed and was not done.
 - **Done:** the three follow-ups from the wave 2 answers. Gotti merged PR 73 into `restructure/v2` at `8181d72`.
-- **Now:** the clean-up before wave 4, for one pull request into `restructure/v2`. Gotti answered the open items on that pull request on 24 December 2026. Wave 4 has not started.
-- **Next:** wave 4, after Gotti merges the clean-up pull request. Do not start it before that.
+- **Done:** the clean-up before wave 4. Gotti merged PR 74 into `restructure/v2` at `ec8d8f4` on 24 December 2026.
+- **Now:** Task 4.4, wave 4 (U13a, U13b, U14a, U14b, U15, U16: 25 chapters), for one draft pull request into `restructure/v2`. `node` is titled Node.js Fundamentals. `containers` says how to install Docker and builds `hello:1`. A Linux runner built `hello:1`. Mac Docker setup is still untested. `xml` stays one chapter of 190 minutes. `dom` stays one chapter, and its stated time is 205 minutes, matching the formula.
+- **Next:** wave 5, after Gotti merges the wave 4 pull request. Do not start it before that.
 
 ## Wave 2 answers, 24 December 2026
 
@@ -25,7 +26,7 @@ Gotti answered the open Phase 4 wave 2 questions on 24 December 2026. These chan
 - E127: the curl card has a small table of exit statuses 0, 6, 7, 22, 28, 35 and 60. The curl card still names exit status 28.
 - E412 and the site-check sample: re-recorded on 24 December 2026. Certificate dates will differ.
 - Choice: `422 Unprocessable Content` is in the 4xx row of the `http` status-code table.
-- Choice: rule 8 exception. Single read-only lookups to `example.com`, `api.github.com` and `cloudflare.com` are allowed as examples. No scanning or load testing of them. Practice exercises stay on `badssl.com` and `toscrape.com`. Chapters were not rewritten to add new lookups. `CLAUDE.md` and `PLAN.md` were not changed.
+- Choice: rule 8 exception. Single read-only lookups to `example.com`, `api.github.com`, `cloudflare.com` and `github.com` are allowed as examples. No scanning or load testing of them. Practice exercises stay on `badssl.com` and `toscrape.com`. Chapters were not rewritten to add new lookups. `CLAUDE.md` and `PLAN.md` were not changed.
 - Choice: British spelling applies to card warnings too. No card warning needed a change.
 - algorithms: the merge-sort picture did not match the chapter. Gotti later said to replace it. See the follow-ups below.
 - pr-search: the box already says the page needs The DOM. `data/placements.json` was not edited.
@@ -78,8 +79,8 @@ For the next waves:
 
 - The old branch `claude/phase4-wave1` is ported as far as it still applied. Nothing more is to be taken from it.
 - New errata start at E414. E413 is the `db-tx` glossary entry for a database snapshot, left open in wave 3. E412 was answered on 24 December 2026.
-- Carried items still open after wave 3: rename `node` to "Node.js Fundamentals" (U14); say how to install Docker before `containers` first needs it, and add a step that builds the image `hello:1` (U15). Neither chapter is in wave 3.
-- Wave 2 questions were answered by Gotti on 24 December 2026. The merge of PR 70 did not answer them. The three follow-ups are recorded above. PR 72 and PR 73 are merged. Wave 4 has not started.
+- Carried items of wave 4 are in the draft pull request: `node` is titled Node.js Fundamentals, and `containers` says how to install Docker and builds `hello:1`. A Linux runner built `hello:1`. Mac Docker setup is still untested.
+- Wave 2 questions were answered by Gotti on 24 December 2026. The merge of PR 70 did not answer them. The three follow-ups are recorded above. PR 72, PR 73 and PR 74 are merged.
 - A Bit chapter ends with "Where this goes next", an older chapter with "Key terms and what comes next". Cards that left the text stand in a section with the ID `reference`, in groups `ref-SECTION`.
 - After the merge of the units the lead runs `tools/add_v3_updates.py` before the build: it writes the hours in `welcome`, and they need a ledger row.
 

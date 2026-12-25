@@ -9077,7 +9077,7 @@
    "sub": "Values, types, operators, strings, numbers, control flow and functions, with the traps that catch Python programmers",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 100,
+   "time": 105,
    "level": "core",
    "sections": [
     {
@@ -9139,6 +9139,16 @@
      "id": "practice",
      "text": "Practice",
      "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
+     "level": 2
     }
    ],
    "cards": [
@@ -9152,24 +9162,6 @@
      "id": "cmd-typeof",
      "name": "typeof",
      "sum": "Return a string naming the type of a value.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-const",
-     "name": "const",
-     "sum": "Declare a block-scoped name that cannot be reassigned.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-let",
-     "name": "let",
-     "sum": "Declare a block-scoped variable that can be reassigned.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-var",
-     "name": "var",
-     "sum": "Declare a function-scoped variable (pre-2015 style); avoid in new code.",
      "cat": "web-js"
     },
     {
@@ -9200,6 +9192,36 @@
      "id": "cmd-js-template-literal",
      "name": "Template literal",
      "sum": "A backtick string that can span lines and interpolate expressions with ${...}.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-function",
+     "name": "function",
+     "sum": "Declare a named, hoisted function.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-js-arrow-function",
+     "name": "=> (arrow function)",
+     "sum": "A compact function expression; with an expression body, its value is returned implicitly.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-const",
+     "name": "const",
+     "sum": "Declare a block-scoped name that cannot be reassigned.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-let",
+     "name": "let",
+     "sum": "Declare a block-scoped variable that can be reassigned.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-var",
+     "name": "var",
+     "sum": "Declare a function-scoped variable (pre-2015 style); avoid in new code.",
      "cat": "web-js"
     },
     {
@@ -9285,18 +9307,6 @@
      "name": "switch",
      "sum": "Jump to the case whose value is strictly equal (===) to an expression and run until break.",
      "cat": "web-js"
-    },
-    {
-     "id": "cmd-function",
-     "name": "function",
-     "sum": "Declare a named, hoisted function.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-js-arrow-function",
-     "name": "=> (arrow function)",
-     "sum": "A compact function expression; with an expression body, its value is returned implicitly.",
-     "cat": "web-js"
     }
    ],
    "items": [
@@ -9349,9 +9359,37 @@
      "id": "practice",
      "text": "Practice",
      "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
+     "level": 2
     }
    ],
    "cards": [
+    {
+     "id": "cmd-json-stringify",
+     "name": "JSON.stringify()",
+     "sum": "Convert a value to a JSON string, optionally filtering keys and pretty-printing.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-json-parse",
+     "name": "JSON.parse()",
+     "sum": "Parse JSON text into JavaScript values, optionally transforming them with a reviver.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-new-date",
+     "name": "new Date()",
+     "sum": "Create a date-time object from now, a timestamp, an ISO string or date parts.",
+     "cat": "web-js"
+    },
     {
      "id": "cmd-array-prototype-push",
      "name": "Array.prototype.push()",
@@ -9459,24 +9497,6 @@
      "name": "Object.fromEntries()",
      "sum": "Build an object from an iterable of [key, value] pairs (the inverse of Object.entries).",
      "cat": "web-js"
-    },
-    {
-     "id": "cmd-json-stringify",
-     "name": "JSON.stringify()",
-     "sum": "Convert a value to a JSON string, optionally filtering keys and pretty-printing.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-json-parse",
-     "name": "JSON.parse()",
-     "sum": "Parse JSON text into JavaScript values, optionally transforming them with a reviver.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-new-date",
-     "name": "new Date()",
-     "sum": "Create a date-time object from now, a timestamp, an ISO string or date parts.",
-     "cat": "web-js"
     }
    ],
    "items": [
@@ -9556,6 +9576,16 @@
      "id": "practice",
      "text": "Practice",
      "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
+     "level": 2
     }
    ],
    "cards": [
@@ -9576,6 +9606,36 @@
      "name": "Object.create()",
      "sum": "Create a new object with a chosen prototype (or none).",
      "cat": "web-js"
+    },
+    {
+     "id": "cmd-js-generator",
+     "name": "function*",
+     "sum": "Declare a generator: a function that produces a sequence of values lazily with yield.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-symbol-iterator",
+     "name": "Symbol.iterator",
+     "sum": "The well-known symbol under which an object provides its iterator, making it usable with for...of and spread.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-js-try-catch",
+     "name": "try...catch...finally",
+     "sum": "Run code, handle any exception it throws, and always run cleanup code.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-throw",
+     "name": "throw",
+     "sum": "Raise an exception; throw new Error objects or subclasses with a message and optional cause.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-structuredclone",
+     "name": "structuredClone()",
+     "sum": "Make a deep copy of a value, preserving dates, Maps, Sets and circular references.",
+     "cat": "web-api"
     },
     {
      "id": "cmd-class",
@@ -9632,30 +9692,6 @@
      "cat": "web-js"
     },
     {
-     "id": "cmd-js-generator",
-     "name": "function*",
-     "sum": "Declare a generator: a function that produces a sequence of values lazily with yield.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-symbol-iterator",
-     "name": "Symbol.iterator",
-     "sum": "The well-known symbol under which an object provides its iterator, making it usable with for...of and spread.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-js-try-catch",
-     "name": "try...catch...finally",
-     "sum": "Run code, handle any exception it throws, and always run cleanup code.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-throw",
-     "name": "throw",
-     "sum": "Raise an exception; throw new Error objects or subclasses with a message and optional cause.",
-     "cat": "web-js"
-    },
-    {
      "id": "cmd-export",
      "name": "export",
      "sum": "Make a module's declarations available to importers, by name or as the default.",
@@ -9702,12 +9738,6 @@
      "name": "String.prototype.replace() with a RegExp",
      "sum": "Replace regex matches using a template with $1 and $<name>, or a function that computes each replacement.",
      "cat": "web-js"
-    },
-    {
-     "id": "cmd-structuredclone",
-     "name": "structuredClone()",
-     "sum": "Make a deep copy of a value, preserving dates, Maps, Sets and circular references.",
-     "cat": "web-api"
     }
    ],
    "items": [
@@ -9721,7 +9751,7 @@
    "id": "js-async",
    "num": 68,
    "title": "Asynchronous JavaScript: Promises and fetch",
-   "sub": "The event loop, promises, async and await, and fetch with status checks, timeouts and retries",
+   "sub": "The event loop, promises, async and await, and fetch with status checks, time-outs and retries",
    "part": "web",
    "section": "JavaScript and the browser",
    "time": 105,
@@ -9744,7 +9774,7 @@
     },
     {
      "id": "fetch",
-     "text": "fetch in depth",
+     "text": "fetch: requests, status and the body",
      "level": 2
     },
     {
@@ -9756,9 +9786,31 @@
      "id": "practice",
      "text": "Practice",
      "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
+     "level": 2
     }
    ],
    "cards": [
+    {
+     "id": "cmd-js-async-function",
+     "name": "async function",
+     "sum": "Declare a function that always returns a promise and may use await inside.",
+     "cat": "web-js"
+    },
+    {
+     "id": "cmd-await",
+     "name": "await",
+     "sum": "Pause an async function (or module) until a promise settles, then continue with its value or throw its error.",
+     "cat": "web-js"
+    },
     {
      "id": "cmd-settimeout",
      "name": "setTimeout()",
@@ -9811,18 +9863,6 @@
      "id": "cmd-promise-any",
      "name": "Promise.any()",
      "sum": "Fulfil with the first input that fulfils; reject with an AggregateError only if all reject.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-js-async-function",
-     "name": "async function",
-     "sum": "Declare a function that always returns a promise and may use await inside.",
-     "cat": "web-js"
-    },
-    {
-     "id": "cmd-await",
-     "name": "await",
-     "sum": "Pause an async function (or module) until a promise settles, then continue with its value or throw its error.",
      "cat": "web-js"
     },
     {
@@ -9922,11 +9962,6 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: use it on a live site",
-     "level": 2
-    },
-    {
      "id": "mistakes",
      "text": "Common mistakes",
      "level": 2
@@ -9937,12 +9972,40 @@
      "level": 2
     },
     {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: use it on a live site",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
     }
    ],
    "cards": [
+    {
+     "id": "cmd-devtools-copy-as-curl",
+     "name": "Copy as cURL",
+     "sum": "Turn any request in the Network panel into a curl command that reproduces it from Terminal.",
+     "cat": "web-tool"
+    },
+    {
+     "id": "cmd-js-debugger-statement",
+     "name": "debugger",
+     "sum": "A statement that pauses execution at that point when a debugger is attached; otherwise it does nothing.",
+     "cat": "web-tool"
+    },
+    {
+     "id": "cmd-document-cookie",
+     "name": "document.cookie",
+     "sum": "Read all script-visible cookies for the page as one string, or set a single cookie with its attributes.",
+     "cat": "web-api"
+    },
     {
      "id": "cmd-console-table",
      "name": "console.table()",
@@ -10020,24 +10083,6 @@
      "name": "monitorEvents()",
      "sum": "Log every event of the given types that fires on an element; unmonitorEvents() stops it.",
      "cat": "web-tool"
-    },
-    {
-     "id": "cmd-devtools-copy-as-curl",
-     "name": "Copy as cURL",
-     "sum": "Turn any request in the Network panel into a curl command that reproduces it from Terminal.",
-     "cat": "web-tool"
-    },
-    {
-     "id": "cmd-js-debugger-statement",
-     "name": "debugger",
-     "sum": "A statement that pauses execution at that point when a debugger is attached; otherwise it does nothing.",
-     "cat": "web-tool"
-    },
-    {
-     "id": "cmd-document-cookie",
-     "name": "document.cookie",
-     "sum": "Read all script-visible cookies for the page as one string, or set a single cookie with its attributes.",
-     "cat": "web-api"
     }
    ],
    "items": [
@@ -10056,7 +10101,7 @@
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 200,
+   "time": 205,
    "level": "intermediate",
    "sections": [
     {
@@ -10118,6 +10163,11 @@
      "id": "practice",
      "text": "Practice",
      "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
     }
    ],
    "cards": [
@@ -10126,6 +10176,36 @@
      "name": "element.children",
      "sum": "The element children of a node as a live HTMLCollection; childNodes includes text and comment nodes too.",
      "cat": "web-dom"
+    },
+    {
+     "id": "cmd-node-textcontent",
+     "name": "node.textContent",
+     "sum": "Get all the text inside a node, or replace its children with one text node.",
+     "cat": "web-dom"
+    },
+    {
+     "id": "cmd-element-innerhtml",
+     "name": "element.innerHTML",
+     "sum": "Serialize an element's children to an HTML string, or parse a string and replace the children with the result.",
+     "cat": "web-dom"
+    },
+    {
+     "id": "cmd-new-formdata",
+     "name": "new FormData()",
+     "sum": "Collect a form's named, enabled, successful controls as key/value pairs ready to send or inspect.",
+     "cat": "web-api"
+    },
+    {
+     "id": "cmd-input-setcustomvalidity",
+     "name": "input.setCustomValidity()",
+     "sum": "Mark a form control invalid with your own message (empty string clears it); checkValidity() and reportValidity() test the rules.",
+     "cat": "web-dom"
+    },
+    {
+     "id": "cmd-localstorage-setitem",
+     "name": "localStorage.setItem()",
+     "sum": "Store a string under a key for this origin, persisting across reloads; getItem, removeItem and clear read and delete.",
+     "cat": "web-api"
     },
     {
      "id": "cmd-document-getelementbyid",
@@ -10155,18 +10235,6 @@
      "id": "cmd-element-matches",
      "name": "element.matches()",
      "sum": "Test whether an element would be selected by a CSS selector.",
-     "cat": "web-dom"
-    },
-    {
-     "id": "cmd-node-textcontent",
-     "name": "node.textContent",
-     "sum": "Get all the text inside a node, or replace its children with one text node.",
-     "cat": "web-dom"
-    },
-    {
-     "id": "cmd-element-innerhtml",
-     "name": "element.innerHTML",
-     "sum": "Serialize an element's children to an HTML string, or parse a string and replace the children with the result.",
      "cat": "web-dom"
     },
     {
@@ -10272,24 +10340,6 @@
      "cat": "web-dom"
     },
     {
-     "id": "cmd-new-formdata",
-     "name": "new FormData()",
-     "sum": "Collect a form's named, enabled, successful controls as key/value pairs ready to send or inspect.",
-     "cat": "web-api"
-    },
-    {
-     "id": "cmd-input-setcustomvalidity",
-     "name": "input.setCustomValidity()",
-     "sum": "Mark a form control invalid with your own message (empty string clears it); checkValidity() and reportValidity() test the rules.",
-     "cat": "web-dom"
-    },
-    {
-     "id": "cmd-localstorage-setitem",
-     "name": "localStorage.setItem()",
-     "sum": "Store a string under a key for this origin, persisting across reloads; getItem, removeItem and clear read and delete.",
-     "cat": "web-api"
-    },
-    {
      "id": "cmd-new-mutationobserver",
      "name": "new MutationObserver()",
      "sum": "Get batched, asynchronous callbacks when nodes, attributes or text change inside an observed subtree.",
@@ -10375,7 +10425,7 @@
     },
     {
      "id": "defend",
-     "text": "Reducing what is collected",
+     "text": "Tracking protection: reducing what is collected",
      "level": 2
     },
     {
@@ -10438,7 +10488,7 @@
    "sub": "Read, query, build, validate and transform XML in the browser and in Terminal, and know when XML is the right format",
    "part": "web",
    "section": "Data and services",
-   "time": 110,
+   "time": 190,
    "level": "intermediate",
    "sections": [
     {
@@ -10473,7 +10523,7 @@
     },
     {
      "id": "xpath",
-     "text": "XPath in depth",
+     "text": "XPath: query the tree in every direction",
      "level": 2
     },
     {
@@ -10488,7 +10538,7 @@
     },
     {
      "id": "xslt",
-     "text": "XSLT in one example",
+     "text": "XSLT: transform XML with templates",
      "level": 2
     },
     {
@@ -10498,7 +10548,7 @@
     },
     {
      "id": "mac",
-     "text": "XML on your Mac",
+     "text": "Property lists and plutil: XML on your Mac",
      "level": 2
     },
     {
@@ -10515,6 +10565,16 @@
      "id": "practice",
      "text": "Practice",
      "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
+     "level": 2
     }
    ],
    "cards": [
@@ -10522,24 +10582,6 @@
      "id": "cmd-xmllint",
      "name": "xmllint",
      "sum": "Check, pretty-print, validate and query XML (and parse HTML) from the command line.",
-     "cat": "web-xml"
-    },
-    {
-     "id": "cmd-domparser-parsefromstring",
-     "name": "DOMParser.parseFromString()",
-     "sum": "Parse a string of XML, SVG or HTML into a new Document object.",
-     "cat": "web-xml"
-    },
-    {
-     "id": "cmd-xmlserializer-serializetostring",
-     "name": "XMLSerializer.serializeToString()",
-     "sum": "Turn a DOM node or document back into XML text, with correct escaping.",
-     "cat": "web-xml"
-    },
-    {
-     "id": "cmd-element-getelementsbytagname",
-     "name": "element.getElementsByTagName()",
-     "sum": "Return a live collection of descendants with a given qualified name; getElementsByTagNameNS() matches namespace and local name.",
      "cat": "web-xml"
     },
     {
@@ -10557,7 +10599,7 @@
     {
      "id": "cmd-document-implementation-createdocument",
      "name": "document.implementation.createDocument()",
-     "sum": "Create a new, empty XML document with a root element, to build with DOM methods and serialize.",
+     "sum": "Create a new, empty XML document with a root element, to build with DOM methods and serialise.",
      "cat": "web-xml"
     },
     {
@@ -10587,8 +10629,26 @@
     {
      "id": "cmd-xml-etree-elementtree-fromstring",
      "name": "xml.etree.ElementTree.fromstring()",
-     "sum": "Parse XML text into an Element tree you can iterate, search with a small XPath subset, modify and serialize.",
+     "sum": "Parse XML text into an Element tree you can iterate, search with a small XPath subset, modify and serialise.",
      "cat": "py-mod"
+    },
+    {
+     "id": "cmd-domparser-parsefromstring",
+     "name": "DOMParser.parseFromString()",
+     "sum": "Parse a string of XML, SVG or HTML into a new Document object.",
+     "cat": "web-xml"
+    },
+    {
+     "id": "cmd-xmlserializer-serializetostring",
+     "name": "XMLSerializer.serializeToString()",
+     "sum": "Turn a DOM node or document back into XML text, with correct escaping.",
+     "cat": "web-xml"
+    },
+    {
+     "id": "cmd-element-getelementsbytagname",
+     "name": "element.getElementsByTagName()",
+     "sum": "Return a live collection of descendants with a given qualified name; getElementsByTagNameNS() matches namespace and local name.",
+     "cat": "web-xml"
     }
    ],
    "items": [
@@ -10604,7 +10664,7 @@
   {
    "id": "node",
    "num": 73,
-   "title": "Node.js",
+   "title": "Node.js Fundamentals",
    "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files, processes and npm packages",
    "part": "web",
    "section": "Data and services",
@@ -10613,7 +10673,7 @@
    "sections": [
     {
      "id": "what",
-     "text": "What Node is",
+     "text": "What Node.js is",
      "level": 2
     },
     {
@@ -10662,6 +10722,11 @@
      "level": 2
     },
     {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
@@ -10672,6 +10737,12 @@
      "id": "cmd-node",
      "name": "node",
      "sum": "Run JavaScript files, one-liners or an interactive REPL outside the browser.",
+     "cat": "web-node"
+    },
+    {
+     "id": "cmd-eventemitter",
+     "name": "EventEmitter",
+     "sum": "Base class for objects that emit named events to registered listener functions.",
      "cat": "web-node"
     },
     {
@@ -10756,12 +10827,6 @@
      "id": "cmd-node-os",
      "name": "node:os",
      "sum": "Facts about the machine: hostname, user, home folder, CPUs, memory, network interfaces.",
-     "cat": "web-node"
-    },
-    {
-     "id": "cmd-eventemitter",
-     "name": "EventEmitter",
-     "sum": "Base class for objects that emit named events to registered listener functions.",
      "cat": "web-node"
     },
     {
@@ -10881,7 +10946,7 @@
     },
     {
      "id": "debug",
-     "text": "Debugging Node",
+     "text": "Debugging Node with the inspector",
      "level": 2
     },
     {
@@ -10891,7 +10956,7 @@
     },
     {
      "id": "node-modern-runtime",
-     "text": "TypeScript, databases and event streams",
+     "text": "TypeScript, SQLite and server-sent events",
      "level": 2
     },
     {
@@ -10905,12 +10970,47 @@
      "level": 2
     },
     {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
     }
    ],
    "cards": [
+    {
+     "id": "cmd-npm-run",
+     "name": "npm run",
+     "sum": "Run a named script from package.json with node_modules/.bin on PATH.",
+     "cat": "web-npm"
+    },
+    {
+     "id": "cmd-node-watch",
+     "name": "node --watch",
+     "sum": "Run a script and restart it whenever it or a module it imports changes.",
+     "cat": "web-node"
+    },
+    {
+     "id": "cmd-node-env-file",
+     "name": "node --env-file",
+     "sum": "Load KEY=value lines from a file into process.env before the script starts (process.loadEnvFile() does it from code).",
+     "cat": "web-node"
+    },
+    {
+     "id": "cmd-access-control-allow-origin",
+     "name": "Access-Control-Allow-Origin",
+     "sum": "Response header that tells a browser which page origin may read the response.",
+     "cat": "web-http"
+    },
+    {
+     "id": "cmd-node-inspect",
+     "name": "node --inspect",
+     "sum": "Start Node with the V8 inspector open so Chrome DevTools, VS Code or PyCharm can attach a debugger.",
+     "cat": "web-node"
+    },
     {
      "id": "cmd-http-createserver",
      "name": "http.createServer()",
@@ -10927,18 +11027,6 @@
      "id": "cmd-server-listen",
      "name": "server.listen()",
      "sum": "Bind a server to a port and address and start accepting connections.",
-     "cat": "web-node"
-    },
-    {
-     "id": "cmd-npm-run",
-     "name": "npm run",
-     "sum": "Run a named script from package.json with node_modules/.bin on PATH.",
-     "cat": "web-npm"
-    },
-    {
-     "id": "cmd-node-watch",
-     "name": "node --watch",
-     "sum": "Run a script and restart it whenever it or a module it imports changes.",
      "cat": "web-node"
     },
     {
@@ -10978,24 +11066,6 @@
      "cat": "web-node"
     },
     {
-     "id": "cmd-node-env-file",
-     "name": "node --env-file",
-     "sum": "Load KEY=value lines from a file into process.env before the script starts (process.loadEnvFile() does it from code).",
-     "cat": "web-node"
-    },
-    {
-     "id": "cmd-access-control-allow-origin",
-     "name": "Access-Control-Allow-Origin",
-     "sum": "Response header that tells a browser which page origin may read the response.",
-     "cat": "web-http"
-    },
-    {
-     "id": "cmd-node-inspect",
-     "name": "node --inspect",
-     "sum": "Start Node with the V8 inspector open so Chrome DevTools, VS Code or PyCharm can attach a debugger.",
-     "cat": "web-node"
-    },
-    {
      "id": "cmd-node-test",
      "name": "node --test",
      "sum": "Run test files with Node's built-in test runner.",
@@ -11029,7 +11099,7 @@
    "sub": "Call REST APIs from curl, JavaScript and Python, read every status and header, authenticate safely, page, retry and rate-limit, and verify webhooks",
    "part": "web",
    "section": "Data and services",
-   "time": 110,
+   "time": 115,
    "level": "intermediate",
    "sections": [
     {
@@ -11049,12 +11119,12 @@
     },
     {
      "id": "auth",
-     "text": "Authentication and authorization",
+     "text": "Authentication and authorisation",
      "level": 2
     },
     {
      "id": "paging",
-     "text": "Pagination, filtering and idempotency",
+     "text": "Pagination and idempotency keys",
      "level": 2
     },
     {
@@ -11070,6 +11140,11 @@
     {
      "id": "webhooks",
      "text": "Webhooks: APIs that call you",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
      "level": 2
     },
     {
@@ -11108,12 +11183,12 @@
    "sections": [
     {
      "id": "contracts",
-     "text": "Describe a contract",
+     "text": "Interfaces and type aliases: describe a contract",
      "level": 2
     },
     {
      "id": "assignability",
-     "text": "What exactly has the compiler promised?",
+     "text": "Structural typing: what exactly has the compiler promised?",
      "level": 2
     },
     {
@@ -11123,7 +11198,7 @@
     },
     {
      "id": "state-union",
-     "text": "Making impossible screens difficult to describe",
+     "text": "State as a union: making impossible screens difficult to describe",
      "level": 2
     },
     {
@@ -11133,7 +11208,7 @@
     },
     {
      "id": "generic-inference",
-     "text": "Trace a type through a function call",
+     "text": "keyof and indexed types: trace a type through a function call",
      "level": 2
     },
     {
@@ -11143,7 +11218,7 @@
     },
     {
      "id": "missing-values",
-     "text": "When a lookup has no answer",
+     "text": "Missing values: when a lookup has no answer",
      "level": 2
     },
     {
@@ -11200,22 +11275,22 @@
     },
     {
      "id": "state-owner",
-     "text": "Which component should remember the selection?",
+     "text": "Lifting state up: which component should remember the selection?",
      "level": 2
     },
     {
      "id": "render-closures",
-     "text": "Why a timer remembers yesterday’s screen",
+     "text": "Closures and renders: why a timer remembers yesterday’s screen",
      "level": 2
     },
     {
      "id": "identity",
-     "text": "Which row owns the draft?",
+     "text": "Keys: which row owns the draft?",
      "level": 2
     },
     {
      "id": "shared-references",
-     "text": "Why a copied list can still change the old screen",
+     "text": "Immutable updates: why a copied list can still change the old screen",
      "level": 2
     },
     {
@@ -11225,7 +11300,7 @@
     },
     {
      "id": "effect-race",
-     "text": "When the slower search wins the race",
+     "text": "Race conditions in effects: when the slower search wins",
      "level": 2
     },
     {
@@ -11262,7 +11337,7 @@
    "sub": "Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx",
    "part": "srv",
    "section": "Running services",
-   "time": 100,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -11306,6 +11381,16 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "real",
      "text": "See it for real: a server you can read",
      "level": 2
@@ -11317,6 +11402,18 @@
     }
    ],
    "cards": [
+    {
+     "id": "cmd-ufw",
+     "name": "ufw",
+     "sum": "Uncomplicated Firewall: a friendly front end to the Linux packet filter for Debian and Ubuntu.",
+     "cat": "srv-admin"
+    },
+    {
+     "id": "cmd-nginx-t",
+     "name": "nginx -t",
+     "sum": "Test the nginx configuration for errors before you reload it, and print the merged config.",
+     "cat": "srv-web"
+    },
     {
      "id": "cmd-systemctl",
      "name": "systemctl",
@@ -11340,18 +11437,6 @@
      "name": "ss",
      "sum": "List sockets on Linux: who is listening on which port, and every open connection.",
      "cat": "srv-admin"
-    },
-    {
-     "id": "cmd-ufw",
-     "name": "ufw",
-     "sum": "Uncomplicated Firewall: a friendly front end to the Linux packet filter for Debian and Ubuntu.",
-     "cat": "srv-admin"
-    },
-    {
-     "id": "cmd-nginx-t",
-     "name": "nginx -t",
-     "sum": "Test the nginx configuration for errors before you reload it, and print the merged config.",
-     "cat": "srv-web"
     }
    ],
    "items": [
@@ -11378,7 +11463,7 @@
    "sections": [
     {
      "id": "byhand",
-     "text": "A container by hand",
+     "text": "Namespaces: a container by hand",
      "level": 2
     },
     {
@@ -11393,12 +11478,12 @@
     },
     {
      "id": "limits",
-     "text": "Limits",
+     "text": "cgroups: limits on processor and memory",
      "level": 2
     },
     {
      "id": "network",
-     "text": "How it gets to the network",
+     "text": "Container networks: how it gets to the network",
      "level": 2
     },
     {
@@ -11413,12 +11498,12 @@
     },
     {
      "id": "rollout",
-     "text": "Exchange a wheel while driving",
+     "text": "Rolling updates: exchange a wheel while driving",
      "level": 2
     },
     {
      "id": "need",
-     "text": "Do I need this?",
+     "text": "One server, Compose or Kubernetes: do I need this?",
      "level": 2
     },
     {
@@ -11509,8 +11594,13 @@
      "level": 2
     },
     {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
      "id": "real",
-     "text": "See it for real: the cloud from your terminal",
+     "text": "See it for real: your cloud account",
      "level": 2
     },
     {
@@ -11550,7 +11640,7 @@
    "sections": [
     {
      "id": "hcl",
-     "text": "Describe the objects",
+     "text": "HCL: describe the objects",
      "level": 2
     },
     {
@@ -11570,7 +11660,7 @@
     },
     {
      "id": "drift-decisions",
-     "text": "Read a disagreement between three records",
+     "text": "Drift: read a disagreement between three records",
      "level": 2
     },
     {
@@ -11635,51 +11725,51 @@
    "part": "srv",
    "section": "Systems at scale",
    "time": 130,
-   "level": "intermediate",
+   "level": "advanced",
    "sections": [
     {
      "id": "doubt",
-     "text": "Did it work?",
+     "text": "Idempotency: did it work?",
      "level": 2
     },
     {
      "id": "order",
-     "text": "What came first?",
+     "text": "Logical clocks: what came first?",
      "level": 2
     },
     {
      "id": "copies",
-     "text": "Copies",
+     "text": "Replication, quorums and CAP: copies",
      "level": 2
     },
     {
      "id": "consensus",
-     "text": "Agreeing",
+     "text": "Consensus and Raft: agreeing on a leader",
      "level": 2
     },
     {
      "id": "sharding",
-     "text": "Who has what?",
+     "text": "Sharding: who has what?",
      "level": 2
     },
     {
      "id": "gossip",
-     "text": "News and deaths",
+     "text": "Gossip and failure detection: news and deaths",
      "level": 2
     },
     {
      "id": "crdt",
-     "text": "Without agreement",
+     "text": "CRDTs: merging without agreement",
      "level": 2
     },
     {
      "id": "saga",
-     "text": "One step back",
+     "text": "Sagas: undo a long transaction step by step",
      "level": 2
     },
     {
      "id": "fallacies",
-     "text": "Eight mistakes in thinking",
+     "text": "The fallacies of distributed computing: eight mistakes in thinking",
      "level": 2
     },
     {
@@ -11721,47 +11811,47 @@
    "sections": [
     {
      "id": "slo",
-     "text": "How reliable, exactly?",
+     "text": "SLOs and error budgets: how reliable, exactly?",
      "level": 2
     },
     {
      "id": "tail",
-     "text": "The average lies",
+     "text": "Percentiles: the average lies",
      "level": 2
     },
     {
      "id": "overload",
-     "text": "Traffic jams",
+     "text": "Overload and rate limits: traffic jams",
      "level": 2
     },
     {
      "id": "bulkheads",
-     "text": "Watertight compartments",
+     "text": "Bulkheads and circuit breakers: watertight compartments",
      "level": 2
     },
     {
      "id": "cache",
-     "text": "Keep the work away",
+     "text": "Caches and CDNs: keep the work away",
      "level": 2
     },
     {
      "id": "tracing",
-     "text": "Where does the time go?",
+     "text": "Metrics and tracing: where does the time go?",
      "level": 2
     },
     {
      "id": "flags",
-     "text": "Put it out without switching it on",
+     "text": "Feature flags: put it out without switching it on",
      "level": 2
     },
     {
      "id": "chaos",
-     "text": "Break it yourself",
+     "text": "Chaos engineering: break it yourself",
      "level": 2
     },
     {
      "id": "after",
-     "text": "After the fire",
+     "text": "Post-mortems: after the fire",
      "level": 2
     },
     {
@@ -11802,37 +11892,37 @@
    "sections": [
     {
      "id": "splits",
-     "text": "Models, features and splits",
+     "text": "Splits: models, features and what counts as new",
      "level": 2
     },
     {
      "id": "point-in-time",
-     "text": "Rebuild the world as it looked at noon",
+     "text": "Data leakage: rebuild the world as it looked at noon",
      "level": 2
     },
     {
      "id": "gradient-intuition",
-     "text": "Follow a mistake back to a weight",
+     "text": "Gradients: follow a mistake back to a weight",
      "level": 2
     },
     {
      "id": "fit",
-     "text": "Fit a line and a classifier",
+     "text": "Fitting: a line and a classifier",
      "level": 2
     },
     {
      "id": "evaluate",
-     "text": "Choose useful evaluation metrics",
+     "text": "Evaluation metrics: precision, recall and cost",
      "level": 2
     },
     {
      "id": "calibration",
-     "text": "When a score of 0.8 should mean eight in ten",
+     "text": "Calibration: when a score of 0.8 should mean eight in ten",
      "level": 2
     },
     {
      "id": "generalisation",
-     "text": "Generalisation, regularisation and networks",
+     "text": "Generalisation and regularisation",
      "level": 2
     },
     {
@@ -11873,32 +11963,32 @@
    "sections": [
     {
      "id": "perceptron",
-     "text": "A neuron is a sum and a threshold",
+     "text": "The perceptron: a sum and a threshold",
      "level": 2
     },
     {
      "id": "logistic",
-     "text": "From yes or no to how likely",
+     "text": "Logistic regression: from yes or no to how likely",
      "level": 2
     },
     {
      "id": "descent",
-     "text": "Walking downhill",
+     "text": "Gradient descent: walking downhill",
      "level": 2
     },
     {
      "id": "svm",
-     "text": "Which line, if there are many?",
+     "text": "Support vector machines: which line, if there are many?",
      "level": 2
     },
     {
      "id": "regularisation",
-     "text": "Keep the weights small",
+     "text": "Regularisation: keep the weights small",
      "level": 2
     },
     {
      "id": "limits",
-     "text": "Where the straight line ends",
+     "text": "Limits: where the straight line ends",
      "level": 2
     },
     {
@@ -11929,37 +12019,37 @@
    "title": "Trees, Forests and Boosting",
    "sub": "Learn a list of questions from examples, then let hundreds of such lists vote.",
    "part": "mlearn",
-   "time": 90,
+   "time": 65,
    "level": "intermediate",
    "sections": [
     {
      "id": "split",
-     "text": "Which question first?",
+     "text": "Decision trees: which question first?",
      "level": 2
     },
     {
      "id": "overfit",
-     "text": "A tree that knows too much",
+     "text": "Overfitting: a tree that knows too much",
      "level": 2
     },
     {
      "id": "forest",
-     "text": "Ask a crowd",
+     "text": "Random forests: ask a crowd",
      "level": 2
     },
     {
      "id": "boosting",
-     "text": "Learn from what is still wrong",
+     "text": "Gradient boosting: learn from what is still wrong",
      "level": 2
     },
     {
      "id": "importance",
-     "text": "Which column mattered?",
+     "text": "Permutation importance: which column mattered?",
      "level": 2
     },
     {
      "id": "choose",
-     "text": "Choosing between the models so far",
+     "text": "Model choice: choosing between the models so far",
      "level": 2
     },
     {
@@ -11996,32 +12086,32 @@
    "sections": [
     {
      "id": "kmeans",
-     "text": "Three centres looking for their points",
+     "text": "k-means: three centres looking for their points",
      "level": 2
     },
     {
      "id": "dbscan",
-     "text": "Crowded places and lonely points",
+     "text": "DBSCAN: crowded places and lonely points",
      "level": 2
     },
     {
      "id": "gmm",
-     "text": "Belonging a little to both",
+     "text": "Gaussian mixtures: belonging a little to both",
      "level": 2
     },
     {
      "id": "pca",
-     "text": "Fewer numbers, nearly the same picture",
+     "text": "PCA and SVD: fewer numbers, nearly the same picture",
      "level": 2
     },
     {
      "id": "pagerank",
-     "text": "Who is important?",
+     "text": "PageRank: who is important?",
      "level": 2
     },
     {
      "id": "doubt",
-     "text": "How to doubt a cluster",
+     "text": "Doubt: how to test whether a cluster is real",
      "level": 2
     },
     {
@@ -12058,47 +12148,47 @@
    "sections": [
     {
      "id": "pixels",
-     "text": "Find a pixel without looking at a picture",
+     "text": "Pixels and coordinates: find a pixel without looking at a picture",
      "level": 2
     },
     {
      "id": "light-and-colour",
-     "text": "Why the same label changes colour",
+     "text": "Light, colour and greyscale: why the same label changes colour",
      "level": 2
     },
     {
      "id": "threshold",
-     "text": "Threshold and mask",
+     "text": "Thresholds and masks: which pixels satisfy a rule",
      "level": 2
     },
     {
      "id": "kernel",
-     "text": "Slide a small kernel",
+     "text": "Kernels and edges: slide a small filter",
      "level": 2
     },
     {
      "id": "border-rule",
-     "text": "What a filter does at the edge of a photograph",
+     "text": "Border rules: what a filter does at the edge of a photograph",
      "level": 2
     },
     {
      "id": "shapes",
-     "text": "Clean regions and measure shapes",
+     "text": "Shapes: clean regions and measure them",
      "level": 2
     },
     {
      "id": "geometry",
-     "text": "Change the geometry",
+     "text": "Geometry: resize, warp and match",
      "level": 2
     },
     {
      "id": "image-resampling",
-     "text": "Where does a rotated pixel land?",
+     "text": "Resampling: where does a rotated pixel land?",
      "level": 2
     },
     {
      "id": "calibration",
-     "text": "Turning pixels into measurements",
+     "text": "Calibration: turning pixels into measurements",
      "level": 2
     },
     {
@@ -12134,37 +12224,37 @@
    "title": "Neural Networks from Scratch",
    "sub": "Train a network live, write backpropagation yourself, and draw digits for one that runs in this page.",
    "part": "mlearn",
-   "time": 70,
+   "time": 75,
    "level": "intermediate",
    "sections": [
     {
      "id": "watch",
-     "text": "Watch one learn",
+     "text": "Hidden layers: watch a network learn",
      "level": 2
     },
     {
      "id": "hidden-layers",
-     "text": "What a hidden layer adds to a straight line",
+     "text": "Hidden layers: what a hidden layer adds to a straight line",
      "level": 2
     },
     {
      "id": "backprop",
-     "text": "How it learns: who is to blame?",
+     "text": "Backpropagation: who is to blame?",
      "level": 2
     },
     {
      "id": "scratch",
-     "text": "A network from nothing",
+     "text": "Training from scratch: a network from nothing",
      "level": 2
     },
     {
      "id": "conv",
-     "text": "Pictures: look at small patches",
+     "text": "Convolution: look at small patches",
      "level": 2
     },
     {
      "id": "practice-tricks",
-     "text": "Making training work",
+     "text": "Training tricks: making training work",
      "level": 2
     },
     {

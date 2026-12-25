@@ -1,12 +1,13 @@
 from lib import *
 
 blocks = [
-    P('''"The cloud" is other people's computers, rented by the minute through an API. That sentence is glib but useful: everything so far
-    still applies. Cloud servers are Linux machines running services behind reverse proxies, managed through
-    REST APIs, protected with TLS and signed requests. What changes is that the network, the disks, the firewalls and even the
-    permissions are now software you configure, mostly with JSON, and mistakes are one API call away from the whole internet. This chapter
-    uses AWS names because they are the most common, and gives the Azure and Google Cloud equivalents. You do not need an account to do
-    the labs: the VPC and IAM simulators, the Python and the container work all run on your Mac or in this page.'''),
+    P('''[Containers and Kubernetes](#containers) packed a service into an image and ran it on your Mac. "The cloud" is other people's
+    computers, rented by the minute through an API. That sentence is glib but useful: everything so far still applies. Cloud servers
+    are Linux machines running services behind reverse proxies, managed through REST APIs, protected with TLS and signed requests.
+    What changes is that the network, the disks, the firewalls and even the permissions are now software you configure, mostly with
+    JSON, and mistakes are one API call away from the whole internet. This chapter uses AWS names because they are the most common,
+    and gives the Azure and Google Cloud equivalents. You do not need an account to do the labs: the VPC and IAM simulators and the
+    Python work all run on your Mac or in this page.'''),
 
     H2('What you are actually renting', 'models'),
     P('''NIST's definition (SP 800-145) names five characteristics: on-demand self-service, broad network access, resource pooling,
@@ -28,9 +29,9 @@ blocks = [
       ─────────────────────────────────────────────────────────────────────────────────────────────────────────
       ⟪c:PROVIDER⟫  physical security  ·  hardware  ·  hypervisor  ·  the network between data centres  ·  the API itself
     '''),
-    P('''Most cloud breaches happen on the *you* side of that line: a storage bucket left public, a key committed to GitHub, a security
-    group open to the world, an unpatched VM. The provider's side rarely fails. That is why this chapter spends as long on networks and
-    permissions as on servers.'''),
+    P('''The **hypervisor** is the program that runs virtual machines on shared hardware. Most cloud breaches happen on the *you* side of
+    that line: a storage bucket left public, a key committed to GitHub, a security group open to the world, an unpatched VM. The
+    provider's side rarely fails. That is why this chapter spends as long on networks and permissions as on servers.'''),
 
     H2('Regions, zones and latency', 'regions'),
     P('''A **region** is a geographic area such as `us-east-1` (northern Virginia) or `eu-west-2` (London). Each region has several
@@ -45,8 +46,8 @@ blocks = [
         print(f"{route:<24} {km:>6} km   round trip at least {best_rtt:5.1f} ms")
     print("A page that needs 10 sequential requests to Sydney waits at least", round(10 * 2 * 17000 / 200), "ms")
     '''),
-    P('''No amount of money removes that floor. It is why CDNs cache content near users, why chatty APIs feel slow across oceans, and why
-    the database should sit in the same region (ideally the same AZ) as the code that queries it.'''),
+    P('''No amount of money removes that floor. It is why CDNs (content delivery networks) cache content near users, why chatty APIs
+    feel slow across oceans, and why the database should sit in the same region (ideally the same AZ) as the code that queries it.'''),
 
     H2('Compute: VMs, containers and functions', 'compute'),
     P('''A **virtual machine** (EC2 instance, Azure VM, Compute Engine instance) is the closest thing to your own server: you pick an image
@@ -153,7 +154,7 @@ blocks = [
     WIDGET('vpclab'),
     CALLOUT('try', 'Questions the lab answers', '''Why does giving `db` a public IP not make it reachable? Why does removing the public route break `db`'s updates even though `db` is in
     the *private* subnet? Which single rule in `db-sg` is better than "Postgres from the whole VPC", and why? Why does a blocked connection look
-    like a timeout to the client, not a refusal?'''),
+    like a time-out to the client, not a refusal?'''),
 
     H2('IAM: who may do what', 'iam'),
     P('''Every cloud API call is checked against **IAM** (identity and access management). A **principal** (a user, a role assumed by a
@@ -186,7 +187,7 @@ blocks = [
     WIDGET('iamsim'),
     UL('**Least privilege**: grant the specific actions on the specific resources a job needs, and nothing else. Start narrow and add; it is much harder to take permissions away later.',
        '**Roles, not keys**: give a VM, container or function a *role*, and the platform hands it short-lived credentials that rotate automatically. Nothing to leak in code.',
-       '**Humans through single sign-on with MFA**, never through long-lived access keys in `~/.aws/credentials`.',
+       '**Humans through single sign-on (SSO) with MFA (multi-factor authentication)**, never through long-lived access keys in `~/.aws/credentials`.',
        '**Guardrails at the top**: organisations can attach policies (AWS SCPs, Azure Policy) that no one below can override, for example "never disable logging" or "only these regions".'),
     EX('cloud-ex-a-tiny-policy-evaluator', 'A tiny policy evaluator', 'py',
        '''Write `decide(policy, action, resource)` that returns `"allow"`, `"explicit-deny"` or `"implicit-deny"` for a policy shaped like the
@@ -322,13 +323,14 @@ blocks = [
     print(f"the NAT gateway alone is {100 * (RATES['NAT gateway'][0] * 730 + 0.045 * 50) / total:.0f}% of the bill")
     '''),
     P('''The surprise in that estimate is typical: the NAT gateway costs more than the server it serves. In a learning account, a private
-    subnet that needs only occasional updates can use VPC endpoints for the provider's own services, or simply be short-lived.'''),
+    subnet that needs only occasional updates can use VPC endpoints (private connections from your VPC to the provider's own services)
+    for those services, or simply be short-lived.'''),
 
     H2('Cloud, homelab or both?', 'homelab'),
     TABLE(['Question', 'Homelab', 'Cloud'], [
         ['Upfront cost', 'hardware you buy once', 'nothing'],
         ['Running cost', 'electricity; predictable', 'per hour and per GB; can surprise you'],
-        ['Reachable from the internet', 'needs port forwarding, dynamic DNS or a tunnel', 'public IPs and load balancers on demand'],
+        ['Reachable from the internet', 'needs port forwarding, dynamic DNS or a tunnel', 'public IPs and load balancers (a load balancer sends each request to one of several copies) on demand'],
         ['Scaling', 'buy more hardware', 'an API call'],
         ['Resilience', 'one house, one power supply, one connection', 'multiple AZs and regions'],
         ['What you learn', 'hardware, networks, Linux end to end', 'managed services, IAM, IaC, the skills employers ask for'],
@@ -336,6 +338,8 @@ blocks = [
     P('''You do not have to choose. A common path is to learn Linux, services and networking on a Raspberry Pi or a homelab VM, where
     mistakes cost nothing, then reproduce the same service in the cloud with Terraform. Tools such as Tailscale or Cloudflare Tunnel connect
     the two without opening ports on your router.'''),
+
+    H2('Practice', 'practice'),
     EX('cloud-ex-design-a-small-deployment', 'Design a small deployment', 'think',
        '''You are deploying the lab API with a PostgreSQL database for a small team. Describe: which subnets the API, the database and a load
        balancer go in; the inbound rules of each security group; how the API gets the database password; how you would deploy a new version;
@@ -388,7 +392,7 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
 ]
 
 blocks += [
-    H2("See it for real: the cloud from your terminal", "real"),
+    H2("See it for real: your cloud account", "real"),
     H3("Your cloud account"),
     SH("aws sts get-caller-identity"),
     SH("gcloud config list"),
@@ -396,7 +400,7 @@ blocks += [
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
-    P("You described one small setup as code, and read what a plan would change. Next: [Terraform and OpenTofu: Infrastructure as Code](#terraform) takes that idea apart: state, graph and plan. For what a container is made of, go back to [Containers and Kubernetes](#containers). Later, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, [Privilege Escalation](#hack-priv/iam) audits IAM and containers the way a tester would."),
+    P("Everything in this chapter was clicked or typed once, and nobody could repeat it from memory. Next: [Terraform and OpenTofu: Infrastructure as Code](#terraform) takes the files you just read apart: state, graph and plan. For what a container is made of, go back to [Containers and Kubernetes](#containers). Later, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, [Privilege Escalation](#hack-priv/iam) audits IAM and containers the way a tester would."),
 ]
 
 terms = [
@@ -421,4 +425,10 @@ CHAPTER = chapter('cloud', 'Cloud Computing',
                    'Plan VPC address space and predict reachability from routes, public IPs and security groups',
                    'Read and write IAM policies, and explain how explicit deny, allow and default deny combine',
                    'Describe infrastructure as code with Terraform or OpenTofu, and keep a learning account safe and cheap'],
-                  blocks, terms, file='40-cloud.gm')
+                  blocks, terms, file='40-cloud.gm',
+                  needs=['servers', 'containers', 'addressing'],
+                  summary=['The cloud is other people’s computers, rented by the minute through an API. In IaaS you still patch the operating system; higher up the stack the provider runs more of it.',
+                           'A region holds several availability zones. Distance still sets a floor on latency, which is why content is cached near users.',
+                           'A VPC is a private network divided into subnets. A subnet is public when its route table sends `0.0.0.0/0` to an internet gateway. A security group is a stateful, allow-only firewall.',
+                           'IAM starts denied. A matching Allow allows; a matching Deny overrides any number of allows. Least privilege grants only the actions a job needs.',
+                           'Infrastructure as code describes resources in files. `plan` shows every create, change and destroy before anything happens. A learning account needs a budget alarm, MFA, tags, and a habit of destroying what is idle.'])

@@ -4,7 +4,7 @@
  "sub": "Values, types, operators, strings, numbers, control flow and functions, with the traps that catch Python programmers",
  "part": "web",
  "num": "",
- "time": 100,
+ "time": 105,
  "level": "core",
  "goals": [
   "Run JavaScript in a jsrun box, the browser console and Node.js in Terminal",
@@ -12,12 +12,28 @@
   "Declare variables with let and const and explain block scope, hoisting and the temporal dead zone",
   "Take strings apart with their methods and convert text to numbers"
  ],
+ "needs": [
+  "py-basics",
+  "code-lists",
+  "web-intro"
+ ],
+ "summary": [
+  "JavaScript runs in a jsrun box, the browser console and Node. ECMAScript is the language; the host supplies `console`, timers, `fetch` and, in a browser, the DOM.",
+  "Values have types. `typeof null` is `'object'`. Every `number` is a 64-bit float, exact only up to `Number.MAX_SAFE_INTEGER`; BigInt holds larger integers.",
+  "Use `===` and `!==`. `??` falls back only for `null` and `undefined`, so a configured 0 is kept. Empty arrays and objects are truthy.",
+  "`let` and `const` are block-scoped and stay in the temporal dead zone until their line. `const` freezes the binding, not the object.",
+  "Strings are UTF-16 code units. `replace` with a string changes only the first match. `Number` converts a whole value; `parseInt` reads a leading integer and needs a radix."
+ ],
  "file": "32-js-basics.gm",
  "blocks": [
   {
    "t": "p",
-   "text": "JavaScript is the one language every browser runs, and with Node.js it runs on servers and in your Terminal too. In this chapter you will learn its core: how values and types work (including the ones that surprise Python programmers), how to declare variables safely, how operators convert between types, how to take strings apart and turn text into numbers, and how to write functions. Arrays, objects and JSON follow in [the next chapter](#js-data). You already program in Python, so the chapter moves quickly over familiar ideas and slows down wherever JavaScript behaves differently. The data is the book's home LAN: the router at 192.168.1.1, the Raspberry Pi at .50, the NAS at .60 that is always offline.",
+   "text": "[CSS](#css) left you with pages that look like a home lab. JavaScript is the language that changes them. It is the one language every browser runs, and with Node.js it runs on servers and in your Terminal too.",
    "line": 13
+  },
+  {
+   "t": "p",
+   "text": "In this chapter you will learn its core: how values and types work (including the ones that surprise Python programmers), how to declare variables safely, how operators convert between types, how to take strings apart and turn text into numbers, and how to write functions. Arrays, objects and JSON follow in [the next chapter](#js-data). You already program in Python, so the chapter moves quickly over familiar ideas and slows down wherever JavaScript behaves differently. The data is the book's home LAN: the router at 192.168.1.1, the Raspberry Pi at .50, the NAS at .60 that is always offline."
   },
   {
    "t": "callout",
@@ -54,7 +70,7 @@
   },
   {
    "t": "p",
-   "text": "The language is defined by **ECMAScript** (the standard ECMA-262), maintained by a committee called TC39 that publishes a new edition every June. ES2015 (also called ES6) was the big modernization: `let` and `const`, arrow functions, classes, modules, promises, template literals. Every edition since has added a handful of features, such as `?.` and `??` (ES2020) and `toSorted()` (ES2023).",
+   "text": "The language is defined by **ECMAScript** (the standard ECMA-262), maintained by a committee called TC39 that publishes a new edition every June. ES2015 (also called ES6) was the big modernisation: `let` and `const`, arrow functions, classes, modules, promises, template literals. Every edition since has added a handful of features, such as `?.` and `??` (ES2020) and `toSorted()` (ES2023).",
    "line": 20
   },
   {
@@ -152,7 +168,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Install Node.js with Homebrew (`brew install node`) or a version manager such as `nvm` or `fnm`; the [Node.js chapter](#node) compares them. Pick the current LTS line (Node 26 \"Lithium\" became the active LTS at the end of October 2026; nodejs.org always shows the current one). In Safari, [[⌥⌘C]] opens the console once developer features are on ([Your web toolkit on the Mac](#web-intro/tools)).",
+     "text": "Install Node.js with Homebrew (`brew install node`) or a version manager such as `nvm` or `fnm`; [Node.js Fundamentals](#node) compares them. Pick the current LTS line (Node 26 \"Lithium\" became the active LTS at the end of October 2026; nodejs.org always shows the current one). In Safari, [[⌥⌘C]] opens the console once developer features are on ([Your web toolkit on the Mac](#web-intro/tools)).",
      "line": 1
     }
    ],
@@ -559,7 +575,7 @@
   },
   {
    "t": "p",
-   "text": "A **BigInt** is an arbitrary-size integer written with an `n` suffix. You need it for values such as 64-bit interface byte counters from SNMP, database IDs, or nanosecond timestamps, all of which exceed the safe range.",
+   "text": "A **BigInt** is an arbitrary-size integer written with an `n` suffix. You need it for values such as 64-bit interface byte counters from SNMP (Simple Network Management Protocol, which reads those counters from network devices), database IDs, or nanosecond timestamps, all of which exceed the safe range.",
    "line": 300
   },
   {
@@ -734,155 +750,8 @@
   },
   {
    "t": "p",
-   "text": "Both attempts throw a `TypeError`: writing to a frozen property (\"Cannot assign to read only property 'port'\") and reassigning a `const` (\"Assignment to constant variable\"). In sloppy mode the first one would fail silently.",
+   "text": "Both attempts throw a `TypeError`: writing to a frozen property (\"Cannot assign to read only property 'port'\") and reassigning a `const` (\"Assignment to constant variable\"). In sloppy mode the first one would fail silently. The cards for `const`, `let` and `var` stand in the [Command reference](#js-basics/ref-variables): `const` declares a block-scoped name that cannot be reassigned, `let` a block-scoped name that can, and `var` a function-scoped name that you will meet in old code and should never write in new code.",
    "line": 449
-  },
-  {
-   "t": "cmd",
-   "name": "const",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Declare a block-scoped name that cannot be reassigned.",
-   "syntax": "const name = value;    const { a, b } = object;    const [x, y] = array;",
-   "how": [
-    {
-     "t": "p",
-     "text": "`const` creates a binding in the nearest enclosing block and requires an initial value. Assigning to the name again throws `TypeError: Assignment to constant variable.` The value itself is not protected: elements can be pushed to a `const` array and properties changed on a `const` object.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Reach for `const` first, so that `let` signals \"this changes later\".",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "variables",
-    "scope"
-   ],
-   "see": [
-    "let",
-    "var",
-    "Object.freeze()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "The binding is fixed, the contents are not",
-     "code": "const hosts = ['router'];\nhosts.push('pi');\nconsole.log(hosts);\ntry {\n  hosts = [];\n} catch (e) {\n  console.log(e.name);\n}",
-     "out": "[ 'router', 'pi' ]\nTypeError",
-     "anat": null,
-     "line": 461
-    },
-    {
-     "kind": "pipe",
-     "desc": "A const holding the result of a method chain",
-     "code": "const onlineNames = devices.filter((d) => d.online).map((d) => d.name);",
-     "out": "",
-     "anat": null,
-     "line": 473
-    }
-   ],
-   "gotchas": [
-    "`const` does not make an object immutable. Use `Object.freeze()` for one level, or treat the data as read-only by convention."
-   ],
-   "notes": [],
-   "line": 451
-  },
-  {
-   "t": "cmd",
-   "name": "let",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Declare a block-scoped variable that can be reassigned.",
-   "syntax": "let name;    let name = value;    let a = 1, b = 2;",
-   "how": [
-    {
-     "t": "p",
-     "text": "`let` creates a binding scoped to the nearest block. Without an initializer it starts as `undefined`. Declaring the same name twice in one scope is a `SyntaxError`, and reading it before its declaration line throws a `ReferenceError` (the temporal dead zone).",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "In a `for (let i = 0; ...)` loop every iteration gets its own copy of `i` ([JavaScript in Depth](#js-deeper/closures) shows why that matters).",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "variables",
-    "scope"
-   ],
-   "see": [
-    "const",
-    "var"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Block scope and reassignment",
-     "code": "let total = 0;\nfor (const ms of [12, 30, 8]) {\n  let doubled = ms * 2;\n  total += doubled;\n}\nconsole.log(total, typeof doubled);",
-     "out": "100 undefined",
-     "anat": null,
-     "line": 489
-    },
-    {
-     "kind": "pipe",
-     "desc": "Accumulate with let, or skip the variable with reduce",
-     "code": "let sum = 0;\nfor (const n of [1, 2, 3]) sum += n;\nconst same = [1, 2, 3].reduce((acc, n) => acc + n, 0);",
-     "out": "",
-     "anat": null,
-     "line": 498
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 479
-  },
-  {
-   "t": "cmd",
-   "name": "var",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Declare a function-scoped variable (pre-2015 style); avoid in new code.",
-   "syntax": "var name = value;",
-   "how": [
-    {
-     "t": "p",
-     "text": "`var` is hoisted to the top of the enclosing function and initialized to `undefined`, ignores block boundaries, and may be declared again without error. At the top level of a classic script it becomes a property of the global object (`window.name` in a browser). In an ES module, top-level `var` stays inside the module.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Recognise it in older code; never write it.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "variables",
-    "legacy"
-   ],
-   "see": [
-    "let",
-    "const"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "var leaks out of blocks",
-     "code": "if (true) {\n  var mode = 'leaked';\n}\nconsole.log(mode);",
-     "out": "leaked",
-     "anat": null,
-     "line": 515
-    }
-   ],
-   "gotchas": [
-    "`for (var i = 0; i < 3; i++) setTimeout(() => console.log(i))` prints 3 three times, because all callbacks share one `i`. Use `let`."
-   ],
-   "notes": [],
-   "line": 505
   },
   {
    "t": "h",
@@ -1646,293 +1515,28 @@
    "line": 911
   },
   {
-   "t": "cmd",
-   "name": "String.prototype.split()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Cut a string into an array of substrings at every occurrence of a separator.",
-   "syntax": "str.split(separator, limit?) -> string[]",
-   "how": [
-    {
-     "t": "p",
-     "text": "The separator can be a string or a regular expression. Every occurrence splits, so two separators in a row produce an empty string, and a separator at the start or end produces an empty first or last item. `split('')` splits into UTF-16 code units (use `[...str]` for characters). The optional `limit` caps the number of items returned; the rest of the string is discarded, unlike Python's `maxsplit`, which keeps it.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "strings",
-    "parsing"
-   ],
-   "see": [
-    "Array.prototype.join()",
-    "String.prototype.trim()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Fields, empty fields and a limit",
-     "code": "console.log('router,192.168.1.1,,router'.split(','));\nconsole.log('a b  c'.split(' '), 'a b  c'.split(/\\s+/), 'k=v=w'.split('=', 2));",
-     "out": "[ 'router', '192.168.1.1', '', 'router' ]\n[ 'a', 'b', '', 'c' ] [ 'a', 'b', 'c' ] [ 'k', 'v' ]",
-     "anat": null,
-     "line": 921
-    },
-    {
-     "kind": "pipe",
-     "desc": "Turn a comma-separated port list into sorted numbers",
-     "code": "const ports = '443, 22,8080 ,80'.split(',').map((s) => Number(s.trim())).toSorted((a, b) => a - b);",
-     "out": "",
-     "anat": null,
-     "line": 927
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count the lines of users.csv that belong to admins, in Terminal",
-     "code": "node -e 'const rows = require(\"fs\").readFileSync(\"users.csv\", \"utf8\").trim().split(\"\\n\"); console.log(rows.filter((r) => r.split(\",\")[1] === \"admin\").length)'",
-     "out": "",
-     "anat": null,
-     "line": 929
-    }
-   ],
-   "gotchas": [
-    "`'k=v=w'.split('=', 2)` gives `['k', 'v']` and drops `=w`. To split only at the first separator, use `indexOf` and `slice`."
-   ],
-   "notes": [],
-   "line": 913
+   "t": "p",
+   "text": "`trim` returns a copy without whitespace at both ends; `trimStart` and `trimEnd` do one side. Inner whitespace stays. Text from files, forms and other programs usually ends in `\\n`, so trim before you compare or convert."
   },
   {
-   "t": "cmd",
-   "name": "String.prototype.trim()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Return a copy without whitespace (spaces, tabs, newlines, other Unicode spaces) at both ends.",
-   "syntax": "str.trim()    str.trimStart()    str.trimEnd()",
-   "how": [
-    {
-     "t": "p",
-     "text": "Removes whitespace and line terminators from the start and end only; inner whitespace stays. `trimStart` and `trimEnd` do one side. Text read from files, forms and other programs' output usually ends in `\\n`, so trimming before comparing or converting is a reflex worth building.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "strings",
-    "cleanup"
-   ],
-   "see": [
-    "String.prototype.split()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Trim before you compare",
-     "code": "const raw = '  pi\\n';\nconsole.log(raw === 'pi', raw.trim() === 'pi', JSON.stringify(raw.trimEnd()));",
-     "out": "false true \"  pi\"",
-     "anat": null,
-     "line": 943
-    },
-    {
-     "kind": "pipe",
-     "desc": "Clean every field of a CSV line",
-     "code": "const fields = ' pi , 192.168.1.50 ,server '.split(',').map((f) => f.trim());",
-     "out": "",
-     "anat": null,
-     "line": 948
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 935
+   "t": "p",
+   "text": "`padStart` and `padEnd` pad a string to a target length and never truncate a string that is already long enough. Convert a number first with `String(n)` or a template literal. They replace Python's `:>8` and `:<8`; `padStart(n, '0')` zero-pads."
   },
   {
-   "t": "cmd",
-   "name": "String.prototype.padStart()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Pad the start (or with padEnd, the end) of a string to a target length.",
-   "syntax": "str.padStart(targetLength, padString = ' ')    str.padEnd(targetLength, padString = ' ')",
-   "how": [
-    {
-     "t": "p",
-     "text": "If the string is shorter than `targetLength`, the pad string is repeated (and cut) on the left until the length matches; `padEnd` pads on the right. A string already at or over the target length is returned unchanged, never truncated. Numbers must be converted first (`String(n)` or a template literal).",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "They replace Python's format specs `:>8` and `:<8`; `padStart(n, '0')` zero-pads.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "strings",
-    "formatting"
-   ],
-   "see": [
-    "Template literal",
-    "String.prototype.repeat()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Align columns and zero-pad binary",
-     "code": "console.log('22'.padStart(5) + '|' + 'ssh'.padEnd(6) + '|');\nconsole.log((10).toString(2).padStart(8, '0'), '7'.padStart(3, '0'), 'toolong'.padStart(3));",
-     "out": "   22|ssh   |\n00001010 007 toolong",
-     "anat": null,
-     "line": 963
-    },
-    {
-     "kind": "pipe",
-     "desc": "Print an aligned port table from data",
-     "code": "for (const [port, svc] of [[22, 'ssh'], [443, 'https'], [8080, 'http-alt']]) console.log(String(port).padStart(5), svc);",
-     "out": "",
-     "anat": null,
-     "line": 969
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 953
+   "t": "p",
+   "text": "`replace` with a string changes only the first match. `replaceAll` changes every occurrence. Both return a new string. Both also accept a regular expression. In the replacement, `$&` is the matched text, so write `$$` for a literal dollar sign."
   },
   {
-   "t": "cmd",
-   "name": "String.prototype.replaceAll()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Return a copy with every occurrence of a substring replaced (replace changes only the first).",
-   "syntax": "str.replaceAll(search, replacement)    str.replace(search, replacement)",
-   "how": [
-    {
-     "t": "p",
-     "text": "With a string `search`, `replace` changes only the **first** occurrence, a classic surprise for Python programmers, whose `str.replace` changes all. `replaceAll` changes every occurrence. Both return new strings.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Both also accept a regular expression ([JavaScript in Depth](#js-deeper/regex)). In the replacement string `$&` means \"the matched text\", so write `$$` for a literal dollar sign.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "strings",
-    "editing"
-   ],
-   "see": [
-    "String.prototype.split()",
-    "String.prototype.replace() with a RegExp"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "First versus all",
-     "code": "const mac = 'aa-bb-cc-dd-ee-ff';\nconsole.log(mac.replace('-', ':'), mac.replaceAll('-', ':'));",
-     "out": "aa:bb-cc-dd-ee-ff aa:bb:cc:dd:ee:ff",
-     "anat": null,
-     "line": 984
-    },
-    {
-     "kind": "pipe",
-     "desc": "Normalise a pasted MAC address",
-     "code": "const clean = ' AA-BB-CC-DD-EE-FF '.trim().toLowerCase().replaceAll('-', ':');",
-     "out": "",
-     "anat": null,
-     "line": 989
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 974
+   "t": "p",
+   "text": "`slice(start, end)` is Python's `s[start:end]`, including negative positions, with no step. Out-of-range positions are clamped instead of throwing. Prefer `slice` to the older `substring`, which treats negatives as 0 and swaps its arguments when start is larger."
   },
   {
-   "t": "cmd",
-   "name": "String.prototype.slice()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Extract the part of a string from start up to (not including) end; negative positions count from the end.",
-   "syntax": "str.slice(start, end?)",
-   "how": [
-    {
-     "t": "p",
-     "text": "The JavaScript spelling of Python's `s[start:end]`: `s.slice(1, 4)` is `s[1:4]` and `s.slice(-2)` is `s[-2:]`. There is no step argument. Out-of-range positions are clamped instead of throwing. The older `substring` treats negative numbers as 0 and swaps its arguments when start is larger; prefer `slice`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "strings",
-    "substrings"
-   ],
-   "see": [
-    "Array.prototype.slice()",
-    "String.prototype.split()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Python-style slices",
-     "code": "const s = 'ROUTER';\nconsole.log(s.slice(1, 4), s.slice(-2), s.slice(0, -2), s.slice(10));",
-     "out": "OUT ER ROUT",
-     "anat": null,
-     "line": 1002
-    },
-    {
-     "kind": "pipe",
-     "desc": "Take the network part of an IP by cutting at the last dot",
-     "code": "const ip = '192.168.1.50';\nconst net = ip.slice(0, ip.lastIndexOf('.')) + '.0/24';",
-     "out": "",
-     "anat": null,
-     "line": 1007
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 994
+   "t": "p",
+   "text": "`includes`, `startsWith` and `endsWith` return booleans and are case-sensitive. They are clearer than `indexOf(s) !== -1`. For a case-insensitive test, lower-case both sides first."
   },
   {
-   "t": "cmd",
-   "name": "String.prototype.includes()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Test whether a string contains a substring (startsWith and endsWith test the ends).",
-   "syntax": "str.includes(search, position?)    str.startsWith(search)    str.endsWith(search)",
-   "how": [
-    {
-     "t": "p",
-     "text": "All three return booleans and are case-sensitive. They are clearer than `indexOf(s) !== -1`, which is what code written before 2015 uses. For case-insensitive tests, lower-case both sides first; for patterns, use a regular expression's `test`.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "strings",
-    "search"
-   ],
-   "see": [
-    "Array.prototype.includes()",
-    "RegExp.prototype.test()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Substring tests",
-     "code": "const ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)';\nconsole.log(ua.includes('Mac'), ua.startsWith('Mozilla'), 'backup.tar.gz'.endsWith('.gz'));",
-     "out": "true true true",
-     "anat": null,
-     "line": 1021
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep only private 192.168 addresses from a list",
-     "code": "const lan = ['10.0.0.5', '192.168.1.50', '8.8.8.8'].filter((ip) => ip.startsWith('192.168.'));",
-     "out": "",
-     "anat": null,
-     "line": 1026
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1013
+   "t": "p",
+   "text": "`split` cuts at every separator, so two separators in a row produce an empty string. `split('')` splits into UTF-16 code units; use `[...str]` for characters. The optional `limit` caps the number of items and discards the rest, unlike Python's `maxsplit`. The cards for these methods stand in the [Command reference](#js-basics/ref-string-methods)."
   },
   {
    "t": "h",
@@ -2002,260 +1606,16 @@
    "line": 1075
   },
   {
+   "t": "p",
+   "text": "The cards for `Number()`, `parseInt()`, `Number.isNaN()`, `toFixed` and `Math.round` stand in the [Command reference](#js-basics/ref-numbers). `Number('')` is 0, so check for an empty form field before converting. Never call `Number` with `new`. Without a radix, `parseInt` treats a `0x` prefix as base 16, so always pass 10 or the base you mean. `toFixed` returns a string, so do the arithmetic first and format last. `Math.random()` is not suitable for security tokens; use `crypto.getRandomValues()` or `crypto.randomUUID()`."
+  },
+  {
    "t": "code",
    "lang": "jsrun",
    "attrs": {},
    "code": "const bytes = 1536000;\nconsole.log(bytes.toLocaleString('en-US'));\nconst mb = new Intl.NumberFormat('en-US', { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 });\nconsole.log(mb.format(bytes / 1e6));\nconsole.log(new Intl.NumberFormat('en-US', { style: 'percent' }).format(5 / 6));\nconsole.log((0.256).toFixed(3), (42).toString(2).padStart(8, '0'));",
    "line": 1077,
    "out": "1,536,000\n1.5 MB\n83%\n0.256 00101010"
-  },
-  {
-   "t": "cmd",
-   "name": "Number()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Convert any value to a number, strictly: the whole string must be numeric or the result is NaN.",
-   "syntax": "Number(value) -> number",
-   "how": [
-    {
-     "t": "p",
-     "text": "Strings are trimmed, then parsed as decimal, `0x`/`0o`/`0b` integers, exponent notation or `Infinity`; anything else gives `NaN`. Booleans give 1 or 0, `null` gives 0, `undefined` gives `NaN`, and objects are first converted to a primitive (`[5]` becomes `'5'`, then 5).",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Unary `+x` performs the same conversion. Never call it with `new`, which creates a wrapper object.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "conversion",
-    "numbers"
-   ],
-   "see": [
-    "parseInt()",
-    "Number.isNaN()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Strict conversion and its traps",
-     "code": "console.log(Number('8080'), Number('8080/tcp'), Number(''), Number(true), Number([5]), Number('1_000'));",
-     "out": "8080 NaN 0 1 5 NaN",
-     "anat": null,
-     "line": 1102
-    },
-    {
-     "kind": "pipe",
-     "desc": "Convert every field before doing arithmetic",
-     "code": "const avg = '12.5 3.1 48'.split(' ').map(Number).reduce((a, b) => a + b, 0) / 3;",
-     "out": "",
-     "anat": null,
-     "line": 1106
-    },
-    {
-     "kind": "pipe",
-     "desc": "Sum the port column of users.csv in Terminal",
-     "code": "cat users.csv | cut -d, -f4 | tail -n +2 | node -e 'const nums = require(\"fs\").readFileSync(0, \"utf8\").trim().split(\"\\n\").map(Number); console.log(nums.reduce((a, b) => a + b, 0))'",
-     "out": "",
-     "anat": null,
-     "line": 1108
-    }
-   ],
-   "gotchas": [
-    "`Number('')` is 0, so an empty form field silently becomes zero. Check for the empty string before converting."
-   ],
-   "notes": [],
-   "line": 1092
-  },
-  {
-   "t": "cmd",
-   "name": "parseInt()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Parse the leading integer of a string in a given base, ignoring anything after it.",
-   "syntax": "parseInt(string, radix) -> number",
-   "how": [
-    {
-     "t": "p",
-     "text": "Leading whitespace and an optional sign are skipped, then digits valid in `radix` (2 to 36) are read until the first invalid character. If no digit was read the result is `NaN`. Without a radix, a `0x` prefix switches to base 16; always pass 10 (or the base you mean) to avoid guessing. `parseFloat(string)` is the decimal equivalent and has no radix.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "conversion",
-    "numbers"
-   ],
-   "see": [
-    "Number()",
-    "Number.prototype.toString()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Bases and trailing junk",
-     "code": "console.log(parseInt('ff', 16), parseInt('11000000', 2), parseInt('0x1F'), parseInt('22/tcp', 10), parseInt('px10', 10));",
-     "out": "255 192 31 22 NaN",
-     "anat": null,
-     "line": 1122
-    },
-    {
-     "kind": "pipe",
-     "desc": "Extract numeric ports from nmap-style text",
-     "code": "const ports = ['22/tcp', '80/tcp', '53/udp'].map((p) => parseInt(p, 10));",
-     "out": "",
-     "anat": null,
-     "line": 1126
-    }
-   ],
-   "gotchas": [
-    "`arr.map(parseInt)` passes the index as the radix and returns `[22, NaN, NaN, ...]`. Write `arr.map((s) => parseInt(s, 10))` or `arr.map(Number)`."
-   ],
-   "notes": [],
-   "line": 1114
-  },
-  {
-   "t": "cmd",
-   "name": "Number.isNaN()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Return true only if the value is the number NaN, without converting it first.",
-   "syntax": "Number.isNaN(value) -> boolean",
-   "how": [
-    {
-     "t": "p",
-     "text": "`NaN !== NaN`, so equality cannot detect it. `Number.isNaN` checks for the actual NaN value. The global `isNaN` converts its argument to a number first, so it reports true for any string that is not numeric, which makes it a vague \"is this not a number?\" test. Related checks: `Number.isInteger`, `Number.isSafeInteger` and `Number.isFinite`, none of which convert.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "numbers",
-    "validation"
-   ],
-   "see": [
-    "Number()",
-    "Number.isInteger()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Detect a failed conversion",
-     "code": "const port = Number('ssh');\nconsole.log(port === NaN, Number.isNaN(port), isNaN('ssh'), Number.isNaN('ssh'));",
-     "out": "false true true false",
-     "anat": null,
-     "line": 1140
-    },
-    {
-     "kind": "pipe",
-     "desc": "Keep only the fields that converted cleanly",
-     "code": "const nums = ['22', 'x', '443'].map(Number).filter((n) => !Number.isNaN(n));",
-     "out": "",
-     "anat": null,
-     "line": 1145
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1132
-  },
-  {
-   "t": "cmd",
-   "name": "Number.prototype.toFixed()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Format a number with a fixed count of decimals, returning a string.",
-   "syntax": "num.toFixed(digits = 0) -> string",
-   "how": [
-    {
-     "t": "p",
-     "text": "Rounds the stored binary value to `digits` places (0 to 100) and returns text, so the result cannot be used for further arithmetic without converting back. Because the binary value is used, halfway cases can round down (`(1.005).toFixed(2)` is `'1.00'`). Related: `toPrecision(n)` for significant digits, `toString(radix)` for other bases, `Intl.NumberFormat` for separators and units.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "numbers",
-    "formatting"
-   ],
-   "see": [
-    "Math.round()",
-    "Intl.NumberFormat"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Decimals as text",
-     "code": "const rtt = 11.8421;\nconsole.log(rtt.toFixed(2), rtt.toFixed(0), (0.5).toFixed(0), typeof rtt.toFixed(1));",
-     "out": "11.84 12 1 string",
-     "anat": null,
-     "line": 1158
-    },
-    {
-     "kind": "pipe",
-     "desc": "Average RTTs and print with one decimal",
-     "code": "const avg = [11.8, 12.3, 48.0].reduce((a, b) => a + b, 0) / 3;\nconsole.log(`${avg.toFixed(1)} ms`);",
-     "out": "",
-     "anat": null,
-     "line": 1163
-    }
-   ],
-   "gotchas": [
-    "`(2.5).toFixed(0) + 1` is `'31'`, because `toFixed` returned a string. Do the arithmetic first, format last."
-   ],
-   "notes": [],
-   "line": 1150
-  },
-  {
-   "t": "cmd",
-   "name": "Math.round()",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Round to the nearest integer, halves toward positive infinity; Math.floor, ceil and trunc round in fixed directions.",
-   "syntax": "Math.round(x)    Math.floor(x)    Math.ceil(x)    Math.trunc(x)",
-   "how": [
-    {
-     "t": "p",
-     "text": "`Math` is a plain object holding constants (`Math.PI`) and functions; it is not a constructor. `round` sends .5 upward, so 2.5 becomes 3 and -2.5 becomes -2. `floor` goes down, `ceil` goes up, `trunc` drops the fraction (toward zero). To round to two places, scale: `Math.round(x * 100) / 100`, or format with `toFixed`.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "`Math.random()` is not suitable for security tokens; use `crypto.getRandomValues()` or `crypto.randomUUID()`.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "numbers",
-    "math"
-   ],
-   "see": [
-    "Number.prototype.toFixed()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Four ways to drop the fraction",
-     "code": "for (const x of [2.5, -2.5, 2.4]) console.log(x, Math.round(x), Math.floor(x), Math.ceil(x), Math.trunc(x));",
-     "out": "2.5 3 2 3 2\n-2.5 -2 -3 -2 -2\n2.4 2 2 3 2",
-     "anat": null,
-     "line": 1180
-    },
-    {
-     "kind": "pipe",
-     "desc": "Bucket latencies into 10 ms bins",
-     "code": "const bins = [3.2, 11.8, 14.5, 48.1].map((ms) => Math.floor(ms / 10) * 10);",
-     "out": "",
-     "anat": null,
-     "line": 1186
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1170
   },
   {
    "t": "h",
@@ -2282,7 +1642,7 @@
      "children": []
     },
     {
-     "text": "`for (const x of iterable)` walks the **values** of anything iterable: arrays, strings (by code point), Maps, Sets, NodeLists. This is Python's `for x in xs`. Use `arr.entries()` to get `[index, value]` pairs, like `enumerate`.",
+     "text": "`for (const x of iterable)` walks the **values** of anything iterable: arrays, strings (by code point), Maps, Sets, NodeLists (the lists of elements a browser query returns). This is Python's `for x in xs`. Use `arr.entries()` to get `[index, value]` pairs, like `enumerate`.",
      "children": []
     },
     {
@@ -2322,153 +1682,8 @@
    "line": 1261
   },
   {
-   "t": "cmd",
-   "name": "for...of",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Loop over the values of any iterable: arrays, strings, Maps, Sets, NodeLists, generators.",
-   "syntax": "for (const value of iterable) { ... }",
-   "how": [
-    {
-     "t": "p",
-     "text": "`for...of` asks the object for an iterator (its `Symbol.iterator` method) and calls `next()` until it reports done. Each iteration gets a fresh binding, so `const` works. `break`, `continue` and `return` behave normally, which is the main advantage over `forEach`, where `break` is impossible.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Destructure pairs in the header: `arr.entries()`, `Object.entries(obj)` or a Map. Plain objects are not iterable; looping over one throws `TypeError: obj is not iterable`.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "loops",
-    "iteration"
-   ],
-   "see": [
-    "for...in",
-    "Object.entries()",
-    "Array.prototype.forEach()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Values, characters and pairs",
-     "code": "for (const port of [22, 443]) console.log('port', port);\nfor (const ch of 'p𝄞') console.log(ch);\nfor (const [i, host] of ['router', 'pi'].entries()) console.log(i, host);",
-     "out": "port 22\nport 443\np\n𝄞\n0 router\n1 pi",
-     "anat": null,
-     "line": 1273
-    },
-    {
-     "kind": "pipe",
-     "desc": "Stop at the first offline device, which forEach cannot do",
-     "code": "for (const d of devices) { if (!d.online) { console.log('first offline:', d.name); break; } }",
-     "out": "",
-     "anat": null,
-     "line": 1284
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 1263
-  },
-  {
-   "t": "cmd",
-   "name": "for...in",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Loop over the enumerable string keys of an object, including inherited ones.",
-   "syntax": "for (const key in object) { ... }",
-   "how": [
-    {
-     "t": "p",
-     "text": "Keys come in the standard order (integer-like keys ascending, then other strings in insertion order), and enumerable inherited keys are included. Read values with `object[key]`. Use it, if at all, on plain data objects, never on arrays.",
-     "line": 1
-    }
-   ],
-   "tags": [
-    "loops",
-    "objects"
-   ],
-   "see": [
-    "for...of",
-    "Object.keys()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Keys of an object",
-     "code": "const counts = { 200: 57, 404: 11, ok: true };\nfor (const k in counts) console.log(k, counts[k]);",
-     "out": "200 57\n404 11\nok true",
-     "anat": null,
-     "line": 1297
-    },
-    {
-     "kind": "pipe",
-     "desc": "The modern equivalent with entries and filter",
-     "code": "const busy = Object.entries({ 200: 57, 404: 11 }).filter(([, n]) => n > 20).map(([code]) => code);",
-     "out": "",
-     "anat": null,
-     "line": 1304
-    }
-   ],
-   "gotchas": [
-    "`for (const i in [10, 20])` gives `'0'` and `'1'` as strings, so `i + 1` is `'01'`."
-   ],
-   "notes": [],
-   "line": 1289
-  },
-  {
-   "t": "cmd",
-   "name": "switch",
-   "cat": "web-js",
-   "os": "web",
-   "sum": "Jump to the case whose value is strictly equal (===) to an expression and run until break.",
-   "syntax": "switch (expr) { case value: ...; break; default: ... }",
-   "how": [
-    {
-     "t": "p",
-     "text": "The expression is evaluated once and compared with each `case` value using `===`, top to bottom. Execution starts at the first match and **falls through** into the following cases until a `break`, `return` or `throw`. `default` runs when nothing matches. Stacking `case a: case b:` with no code between them shares one body. Each `case` does not get its own block scope unless you add braces.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "For mapping a value to a result, an object lookup (`const kind = { router: 'network', server: 'host' }[type] ?? 'other'`) is often shorter.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "control flow"
-   ],
-   "see": [
-    "if...else",
-    "?? (nullish coalescing)"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "run",
-     "desc": "Fall-through used on purpose",
-     "code": "function kindOf(status) {\n  switch (Math.floor(status / 100)) {\n    case 2: return 'success';\n    case 3: return 'redirect';\n    case 4:\n    case 5: return 'error';\n    default: return 'unknown';\n  }\n}\nconsole.log([200, 301, 404, 503, 99].map(kindOf));",
-     "out": "[ 'success', 'redirect', 'error', 'error', 'unknown' ]",
-     "anat": null,
-     "line": 1320
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count requests per status class with the same function",
-     "code": "const classes = [200, 404, 200, 503].map(kindOf).reduce((acc, k) => ({ ...acc, [k]: (acc[k] ?? 0) + 1 }), {});",
-     "out": "",
-     "anat": null,
-     "line": 1333
-    }
-   ],
-   "gotchas": [
-    "`switch ('1') { case 1: ... }` never matches, because the comparison is `===` and a string is not a number."
-   ],
-   "notes": [],
-   "line": 1310
+   "t": "p",
+   "text": "The cards for `for...of`, `for...in` and `switch` stand in the [Command reference](#js-basics/ref-control). `for...of` can `break`; `forEach` cannot. Plain objects are not iterable. `for...in` on an array yields index strings, so `i + 1` becomes `'01'`. `switch` compares with `===` and falls through until `break`."
   },
   {
    "t": "h",
@@ -2898,11 +2113,884 @@
       }
      ],
      "answers": [],
-     "why": "`let` and `const` are hoisted but stay uninitialized until their line runs. Only `var` reads as `undefined` early.",
+     "why": "`let` and `const` are hoisted but stay uninitialised until their line runs. Only `var` reads as `undefined` early.",
      "line": 2549
     }
    ],
    "line": 2518
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The variable, string, number and control-flow cards of this chapter. They are for looking a command up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Variables",
+   "id": "ref-variables"
+  },
+  {
+   "t": "cmd",
+   "name": "const",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Declare a block-scoped name that cannot be reassigned.",
+   "syntax": "const name = value;    const { a, b } = object;    const [x, y] = array;",
+   "how": [
+    {
+     "t": "p",
+     "text": "`const` creates a binding in the nearest enclosing block and requires an initial value. Assigning to the name again throws `TypeError: Assignment to constant variable.` The value itself is not protected: elements can be pushed to a `const` array and properties changed on a `const` object.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Reach for `const` first, so that `let` signals \"this changes later\".",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "variables",
+    "scope"
+   ],
+   "see": [
+    "let",
+    "var",
+    "Object.freeze()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "The binding is fixed, the contents are not",
+     "code": "const hosts = ['router'];\nhosts.push('pi');\nconsole.log(hosts);\ntry {\n  hosts = [];\n} catch (e) {\n  console.log(e.name);\n}",
+     "out": "[ 'router', 'pi' ]\nTypeError",
+     "anat": null,
+     "line": 461
+    },
+    {
+     "kind": "pipe",
+     "desc": "A const holding the result of a method chain",
+     "code": "const onlineNames = devices.filter((d) => d.online).map((d) => d.name);",
+     "out": "",
+     "anat": null,
+     "line": 473
+    }
+   ],
+   "gotchas": [
+    "`const` does not make an object immutable. Use `Object.freeze()` for one level, or treat the data as read-only by convention."
+   ],
+   "notes": [],
+   "line": 451
+  },
+  {
+   "t": "cmd",
+   "name": "let",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Declare a block-scoped variable that can be reassigned.",
+   "syntax": "let name;    let name = value;    let a = 1, b = 2;",
+   "how": [
+    {
+     "t": "p",
+     "text": "`let` creates a binding scoped to the nearest block. Without an initializer it starts as `undefined`. Declaring the same name twice in one scope is a `SyntaxError`, and reading it before its declaration line throws a `ReferenceError` (the temporal dead zone).",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "In a `for (let i = 0; ...)` loop every iteration gets its own copy of `i` ([JavaScript in Depth](#js-deeper/closures) shows why that matters).",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "variables",
+    "scope"
+   ],
+   "see": [
+    "const",
+    "var"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Block scope and reassignment",
+     "code": "let total = 0;\nfor (const ms of [12, 30, 8]) {\n  let doubled = ms * 2;\n  total += doubled;\n}\nconsole.log(total, typeof doubled);",
+     "out": "100 undefined",
+     "anat": null,
+     "line": 489
+    },
+    {
+     "kind": "pipe",
+     "desc": "Accumulate with let, or skip the variable with reduce",
+     "code": "let sum = 0;\nfor (const n of [1, 2, 3]) sum += n;\nconst same = [1, 2, 3].reduce((acc, n) => acc + n, 0);",
+     "out": "",
+     "anat": null,
+     "line": 498
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 479
+  },
+  {
+   "t": "cmd",
+   "name": "var",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Declare a function-scoped variable (pre-2015 style); avoid in new code.",
+   "syntax": "var name = value;",
+   "how": [
+    {
+     "t": "p",
+     "text": "`var` is hoisted to the top of the enclosing function and initialized to `undefined`, ignores block boundaries, and may be declared again without error. At the top level of a classic script it becomes a property of the global object (`window.name` in a browser). In an ES module, top-level `var` stays inside the module.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Recognise it in older code; never write it.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "variables",
+    "legacy"
+   ],
+   "see": [
+    "let",
+    "const"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "var leaks out of blocks",
+     "code": "if (true) {\n  var mode = 'leaked';\n}\nconsole.log(mode);",
+     "out": "leaked",
+     "anat": null,
+     "line": 515
+    }
+   ],
+   "gotchas": [
+    "`for (var i = 0; i < 3; i++) setTimeout(() => console.log(i))` prints 3 three times, because all callbacks share one `i`. Use `let`."
+   ],
+   "notes": [],
+   "line": 505
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "String methods",
+   "id": "ref-string-methods"
+  },
+  {
+   "t": "cmd",
+   "name": "String.prototype.split()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Cut a string into an array of substrings at every occurrence of a separator.",
+   "syntax": "str.split(separator, limit?) -> string[]",
+   "how": [
+    {
+     "t": "p",
+     "text": "The separator can be a string or a regular expression. Every occurrence splits, so two separators in a row produce an empty string, and a separator at the start or end produces an empty first or last item. `split('')` splits into UTF-16 code units (use `[...str]` for characters). The optional `limit` caps the number of items returned; the rest of the string is discarded, unlike Python's `maxsplit`, which keeps it.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "strings",
+    "parsing"
+   ],
+   "see": [
+    "Array.prototype.join()",
+    "String.prototype.trim()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Fields, empty fields and a limit",
+     "code": "console.log('router,192.168.1.1,,router'.split(','));\nconsole.log('a b  c'.split(' '), 'a b  c'.split(/\\s+/), 'k=v=w'.split('=', 2));",
+     "out": "[ 'router', '192.168.1.1', '', 'router' ]\n[ 'a', 'b', '', 'c' ] [ 'a', 'b', 'c' ] [ 'k', 'v' ]",
+     "anat": null,
+     "line": 921
+    },
+    {
+     "kind": "pipe",
+     "desc": "Turn a comma-separated port list into sorted numbers",
+     "code": "const ports = '443, 22,8080 ,80'.split(',').map((s) => Number(s.trim())).toSorted((a, b) => a - b);",
+     "out": "",
+     "anat": null,
+     "line": 927
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count the lines of users.csv that belong to admins, in Terminal",
+     "code": "node -e 'const rows = require(\"fs\").readFileSync(\"users.csv\", \"utf8\").trim().split(\"\\n\"); console.log(rows.filter((r) => r.split(\",\")[1] === \"admin\").length)'",
+     "out": "",
+     "anat": null,
+     "line": 929
+    }
+   ],
+   "gotchas": [
+    "`'k=v=w'.split('=', 2)` gives `['k', 'v']` and drops `=w`. To split only at the first separator, use `indexOf` and `slice`."
+   ],
+   "notes": [],
+   "line": 913
+  },
+  {
+   "t": "cmd",
+   "name": "String.prototype.trim()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Return a copy without whitespace (spaces, tabs, newlines, other Unicode spaces) at both ends.",
+   "syntax": "str.trim()    str.trimStart()    str.trimEnd()",
+   "how": [
+    {
+     "t": "p",
+     "text": "Removes whitespace and line terminators from the start and end only; inner whitespace stays. `trimStart` and `trimEnd` do one side. Text read from files, forms and other programs' output usually ends in `\\n`, so trimming before comparing or converting is a reflex worth building.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "strings",
+    "cleanup"
+   ],
+   "see": [
+    "String.prototype.split()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Trim before you compare",
+     "code": "const raw = '  pi\\n';\nconsole.log(raw === 'pi', raw.trim() === 'pi', JSON.stringify(raw.trimEnd()));",
+     "out": "false true \"  pi\"",
+     "anat": null,
+     "line": 943
+    },
+    {
+     "kind": "pipe",
+     "desc": "Clean every field of a CSV line",
+     "code": "const fields = ' pi , 192.168.1.50 ,server '.split(',').map((f) => f.trim());",
+     "out": "",
+     "anat": null,
+     "line": 948
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 935
+  },
+  {
+   "t": "cmd",
+   "name": "String.prototype.padStart()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Pad the start (or with padEnd, the end) of a string to a target length.",
+   "syntax": "str.padStart(targetLength, padString = ' ')    str.padEnd(targetLength, padString = ' ')",
+   "how": [
+    {
+     "t": "p",
+     "text": "If the string is shorter than `targetLength`, the pad string is repeated (and cut) on the left until the length matches; `padEnd` pads on the right. A string already at or over the target length is returned unchanged, never truncated. Numbers must be converted first (`String(n)` or a template literal).",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "They replace Python's format specs `:>8` and `:<8`; `padStart(n, '0')` zero-pads.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "strings",
+    "formatting"
+   ],
+   "see": [
+    "Template literal",
+    "String.prototype.repeat()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Align columns and zero-pad binary",
+     "code": "console.log('22'.padStart(5) + '|' + 'ssh'.padEnd(6) + '|');\nconsole.log((10).toString(2).padStart(8, '0'), '7'.padStart(3, '0'), 'toolong'.padStart(3));",
+     "out": "   22|ssh   |\n00001010 007 toolong",
+     "anat": null,
+     "line": 963
+    },
+    {
+     "kind": "pipe",
+     "desc": "Print an aligned port table from data",
+     "code": "for (const [port, svc] of [[22, 'ssh'], [443, 'https'], [8080, 'http-alt']]) console.log(String(port).padStart(5), svc);",
+     "out": "",
+     "anat": null,
+     "line": 969
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 953
+  },
+  {
+   "t": "cmd",
+   "name": "String.prototype.replaceAll()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Return a copy with every occurrence of a substring replaced (replace changes only the first).",
+   "syntax": "str.replaceAll(search, replacement)    str.replace(search, replacement)",
+   "how": [
+    {
+     "t": "p",
+     "text": "With a string `search`, `replace` changes only the **first** occurrence, a classic surprise for Python programmers, whose `str.replace` changes all. `replaceAll` changes every occurrence. Both return new strings.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Both also accept a regular expression ([JavaScript in Depth](#js-deeper/regex)). In the replacement string `$&` means \"the matched text\", so write `$$` for a literal dollar sign.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "strings",
+    "editing"
+   ],
+   "see": [
+    "String.prototype.split()",
+    "String.prototype.replace() with a RegExp"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "First versus all",
+     "code": "const mac = 'aa-bb-cc-dd-ee-ff';\nconsole.log(mac.replace('-', ':'), mac.replaceAll('-', ':'));",
+     "out": "aa:bb-cc-dd-ee-ff aa:bb:cc:dd:ee:ff",
+     "anat": null,
+     "line": 984
+    },
+    {
+     "kind": "pipe",
+     "desc": "Normalise a pasted MAC address",
+     "code": "const clean = ' AA-BB-CC-DD-EE-FF '.trim().toLowerCase().replaceAll('-', ':');",
+     "out": "",
+     "anat": null,
+     "line": 989
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 974
+  },
+  {
+   "t": "cmd",
+   "name": "String.prototype.slice()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Extract the part of a string from start up to (not including) end; negative positions count from the end.",
+   "syntax": "str.slice(start, end?)",
+   "how": [
+    {
+     "t": "p",
+     "text": "The JavaScript spelling of Python's `s[start:end]`: `s.slice(1, 4)` is `s[1:4]` and `s.slice(-2)` is `s[-2:]`. There is no step argument. Out-of-range positions are clamped instead of throwing. The older `substring` treats negative numbers as 0 and swaps its arguments when start is larger; prefer `slice`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "strings",
+    "substrings"
+   ],
+   "see": [
+    "Array.prototype.slice()",
+    "String.prototype.split()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Python-style slices",
+     "code": "const s = 'ROUTER';\nconsole.log(s.slice(1, 4), s.slice(-2), s.slice(0, -2), s.slice(10));",
+     "out": "OUT ER ROUT",
+     "anat": null,
+     "line": 1002
+    },
+    {
+     "kind": "pipe",
+     "desc": "Take the network part of an IP by cutting at the last dot",
+     "code": "const ip = '192.168.1.50';\nconst net = ip.slice(0, ip.lastIndexOf('.')) + '.0/24';",
+     "out": "",
+     "anat": null,
+     "line": 1007
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 994
+  },
+  {
+   "t": "cmd",
+   "name": "String.prototype.includes()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Test whether a string contains a substring (startsWith and endsWith test the ends).",
+   "syntax": "str.includes(search, position?)    str.startsWith(search)    str.endsWith(search)",
+   "how": [
+    {
+     "t": "p",
+     "text": "All three return booleans and are case-sensitive. They are clearer than `indexOf(s) !== -1`, which is what code written before 2015 uses. For case-insensitive tests, lower-case both sides first; for patterns, use a regular expression's `test`.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "strings",
+    "search"
+   ],
+   "see": [
+    "Array.prototype.includes()",
+    "RegExp.prototype.test()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Substring tests",
+     "code": "const ua = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)';\nconsole.log(ua.includes('Mac'), ua.startsWith('Mozilla'), 'backup.tar.gz'.endsWith('.gz'));",
+     "out": "true true true",
+     "anat": null,
+     "line": 1021
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep only private 192.168 addresses from a list",
+     "code": "const lan = ['10.0.0.5', '192.168.1.50', '8.8.8.8'].filter((ip) => ip.startsWith('192.168.'));",
+     "out": "",
+     "anat": null,
+     "line": 1026
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1013
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Numbers, conversion and Math",
+   "id": "ref-numbers"
+  },
+  {
+   "t": "cmd",
+   "name": "Number()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Convert any value to a number, strictly: the whole string must be numeric or the result is NaN.",
+   "syntax": "Number(value) -> number",
+   "how": [
+    {
+     "t": "p",
+     "text": "Strings are trimmed, then parsed as decimal, `0x`/`0o`/`0b` integers, exponent notation or `Infinity`; anything else gives `NaN`. Booleans give 1 or 0, `null` gives 0, `undefined` gives `NaN`, and objects are first converted to a primitive (`[5]` becomes `'5'`, then 5).",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Unary `+x` performs the same conversion. Never call it with `new`, which creates a wrapper object.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "conversion",
+    "numbers"
+   ],
+   "see": [
+    "parseInt()",
+    "Number.isNaN()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Strict conversion and its traps",
+     "code": "console.log(Number('8080'), Number('8080/tcp'), Number(''), Number(true), Number([5]), Number('1_000'));",
+     "out": "8080 NaN 0 1 5 NaN",
+     "anat": null,
+     "line": 1102
+    },
+    {
+     "kind": "pipe",
+     "desc": "Convert every field before doing arithmetic",
+     "code": "const avg = '12.5 3.1 48'.split(' ').map(Number).reduce((a, b) => a + b, 0) / 3;",
+     "out": "",
+     "anat": null,
+     "line": 1106
+    },
+    {
+     "kind": "pipe",
+     "desc": "Sum the port column of users.csv in Terminal",
+     "code": "cat users.csv | cut -d, -f4 | tail -n +2 | node -e 'const nums = require(\"fs\").readFileSync(0, \"utf8\").trim().split(\"\\n\").map(Number); console.log(nums.reduce((a, b) => a + b, 0))'",
+     "out": "",
+     "anat": null,
+     "line": 1108
+    }
+   ],
+   "gotchas": [
+    "`Number('')` is 0, so an empty form field silently becomes zero. Check for the empty string before converting."
+   ],
+   "notes": [],
+   "line": 1092
+  },
+  {
+   "t": "cmd",
+   "name": "parseInt()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Parse the leading integer of a string in a given base, ignoring anything after it.",
+   "syntax": "parseInt(string, radix) -> number",
+   "how": [
+    {
+     "t": "p",
+     "text": "Leading whitespace and an optional sign are skipped, then digits valid in `radix` (2 to 36) are read until the first invalid character. If no digit was read the result is `NaN`. Without a radix, a `0x` prefix switches to base 16; always pass 10 (or the base you mean) to avoid guessing. `parseFloat(string)` is the decimal equivalent and has no radix.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "conversion",
+    "numbers"
+   ],
+   "see": [
+    "Number()",
+    "Number.prototype.toString()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Bases and trailing junk",
+     "code": "console.log(parseInt('ff', 16), parseInt('11000000', 2), parseInt('0x1F'), parseInt('22/tcp', 10), parseInt('px10', 10));",
+     "out": "255 192 31 22 NaN",
+     "anat": null,
+     "line": 1122
+    },
+    {
+     "kind": "pipe",
+     "desc": "Extract numeric ports from nmap-style text",
+     "code": "const ports = ['22/tcp', '80/tcp', '53/udp'].map((p) => parseInt(p, 10));",
+     "out": "",
+     "anat": null,
+     "line": 1126
+    }
+   ],
+   "gotchas": [
+    "`arr.map(parseInt)` passes the index as the radix and returns `[22, NaN, NaN, ...]`. Write `arr.map((s) => parseInt(s, 10))` or `arr.map(Number)`."
+   ],
+   "notes": [],
+   "line": 1114
+  },
+  {
+   "t": "cmd",
+   "name": "Number.isNaN()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Return true only if the value is the number NaN, without converting it first.",
+   "syntax": "Number.isNaN(value) -> boolean",
+   "how": [
+    {
+     "t": "p",
+     "text": "`NaN !== NaN`, so equality cannot detect it. `Number.isNaN` checks for the actual NaN value. The global `isNaN` converts its argument to a number first, so it reports true for any string that is not numeric, which makes it a vague \"is this not a number?\" test. Related checks: `Number.isInteger`, `Number.isSafeInteger` and `Number.isFinite`, none of which convert.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "numbers",
+    "validation"
+   ],
+   "see": [
+    "Number()",
+    "Number.isInteger()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Detect a failed conversion",
+     "code": "const port = Number('ssh');\nconsole.log(port === NaN, Number.isNaN(port), isNaN('ssh'), Number.isNaN('ssh'));",
+     "out": "false true true false",
+     "anat": null,
+     "line": 1140
+    },
+    {
+     "kind": "pipe",
+     "desc": "Keep only the fields that converted cleanly",
+     "code": "const nums = ['22', 'x', '443'].map(Number).filter((n) => !Number.isNaN(n));",
+     "out": "",
+     "anat": null,
+     "line": 1145
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1132
+  },
+  {
+   "t": "cmd",
+   "name": "Number.prototype.toFixed()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Format a number with a fixed count of decimals, returning a string.",
+   "syntax": "num.toFixed(digits = 0) -> string",
+   "how": [
+    {
+     "t": "p",
+     "text": "Rounds the stored binary value to `digits` places (0 to 100) and returns text, so the result cannot be used for further arithmetic without converting back. Because the binary value is used, halfway cases can round down (`(1.005).toFixed(2)` is `'1.00'`). Related: `toPrecision(n)` for significant digits, `toString(radix)` for other bases, `Intl.NumberFormat` for separators and units.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "numbers",
+    "formatting"
+   ],
+   "see": [
+    "Math.round()",
+    "Intl.NumberFormat"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Decimals as text",
+     "code": "const rtt = 11.8421;\nconsole.log(rtt.toFixed(2), rtt.toFixed(0), (0.5).toFixed(0), typeof rtt.toFixed(1));",
+     "out": "11.84 12 1 string",
+     "anat": null,
+     "line": 1158
+    },
+    {
+     "kind": "pipe",
+     "desc": "Average RTTs and print with one decimal",
+     "code": "const avg = [11.8, 12.3, 48.0].reduce((a, b) => a + b, 0) / 3;\nconsole.log(`${avg.toFixed(1)} ms`);",
+     "out": "",
+     "anat": null,
+     "line": 1163
+    }
+   ],
+   "gotchas": [
+    "`(2.5).toFixed(0) + 1` is `'31'`, because `toFixed` returned a string. Do the arithmetic first, format last."
+   ],
+   "notes": [],
+   "line": 1150
+  },
+  {
+   "t": "cmd",
+   "name": "Math.round()",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Round to the nearest integer, halves toward positive infinity; Math.floor, ceil and trunc round in fixed directions.",
+   "syntax": "Math.round(x)    Math.floor(x)    Math.ceil(x)    Math.trunc(x)",
+   "how": [
+    {
+     "t": "p",
+     "text": "`Math` is a plain object holding constants (`Math.PI`) and functions; it is not a constructor. `round` sends .5 upward, so 2.5 becomes 3 and -2.5 becomes -2. `floor` goes down, `ceil` goes up, `trunc` drops the fraction (toward zero). To round to two places, scale: `Math.round(x * 100) / 100`, or format with `toFixed`.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "`Math.random()` is not suitable for security tokens; use `crypto.getRandomValues()` or `crypto.randomUUID()`.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "numbers",
+    "math"
+   ],
+   "see": [
+    "Number.prototype.toFixed()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Four ways to drop the fraction",
+     "code": "for (const x of [2.5, -2.5, 2.4]) console.log(x, Math.round(x), Math.floor(x), Math.ceil(x), Math.trunc(x));",
+     "out": "2.5 3 2 3 2\n-2.5 -2 -3 -2 -2\n2.4 2 2 3 2",
+     "anat": null,
+     "line": 1180
+    },
+    {
+     "kind": "pipe",
+     "desc": "Bucket latencies into 10 ms bins",
+     "code": "const bins = [3.2, 11.8, 14.5, 48.1].map((ms) => Math.floor(ms / 10) * 10);",
+     "out": "",
+     "anat": null,
+     "line": 1186
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1170
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Control flow",
+   "id": "ref-control"
+  },
+  {
+   "t": "cmd",
+   "name": "for...of",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Loop over the values of any iterable: arrays, strings, Maps, Sets, NodeLists, generators.",
+   "syntax": "for (const value of iterable) { ... }",
+   "how": [
+    {
+     "t": "p",
+     "text": "`for...of` asks the object for an iterator (its `Symbol.iterator` method) and calls `next()` until it reports done. Each iteration gets a fresh binding, so `const` works. `break`, `continue` and `return` behave normally, which is the main advantage over `forEach`, where `break` is impossible.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Destructure pairs in the header: `arr.entries()`, `Object.entries(obj)` or a Map. Plain objects are not iterable; looping over one throws `TypeError: obj is not iterable`.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "loops",
+    "iteration"
+   ],
+   "see": [
+    "for...in",
+    "Object.entries()",
+    "Array.prototype.forEach()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Values, characters and pairs",
+     "code": "for (const port of [22, 443]) console.log('port', port);\nfor (const ch of 'p𝄞') console.log(ch);\nfor (const [i, host] of ['router', 'pi'].entries()) console.log(i, host);",
+     "out": "port 22\nport 443\np\n𝄞\n0 router\n1 pi",
+     "anat": null,
+     "line": 1273
+    },
+    {
+     "kind": "pipe",
+     "desc": "Stop at the first offline device, which forEach cannot do",
+     "code": "for (const d of devices) { if (!d.online) { console.log('first offline:', d.name); break; } }",
+     "out": "",
+     "anat": null,
+     "line": 1284
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 1263
+  },
+  {
+   "t": "cmd",
+   "name": "for...in",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Loop over the enumerable string keys of an object, including inherited ones.",
+   "syntax": "for (const key in object) { ... }",
+   "how": [
+    {
+     "t": "p",
+     "text": "Keys come in the standard order (integer-like keys ascending, then other strings in insertion order), and enumerable inherited keys are included. Read values with `object[key]`. Use it, if at all, on plain data objects, never on arrays.",
+     "line": 1
+    }
+   ],
+   "tags": [
+    "loops",
+    "objects"
+   ],
+   "see": [
+    "for...of",
+    "Object.keys()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Keys of an object",
+     "code": "const counts = { 200: 57, 404: 11, ok: true };\nfor (const k in counts) console.log(k, counts[k]);",
+     "out": "200 57\n404 11\nok true",
+     "anat": null,
+     "line": 1297
+    },
+    {
+     "kind": "pipe",
+     "desc": "The modern equivalent with entries and filter",
+     "code": "const busy = Object.entries({ 200: 57, 404: 11 }).filter(([, n]) => n > 20).map(([code]) => code);",
+     "out": "",
+     "anat": null,
+     "line": 1304
+    }
+   ],
+   "gotchas": [
+    "`for (const i in [10, 20])` gives `'0'` and `'1'` as strings, so `i + 1` is `'01'`."
+   ],
+   "notes": [],
+   "line": 1289
+  },
+  {
+   "t": "cmd",
+   "name": "switch",
+   "cat": "web-js",
+   "os": "web",
+   "sum": "Jump to the case whose value is strictly equal (===) to an expression and run until break.",
+   "syntax": "switch (expr) { case value: ...; break; default: ... }",
+   "how": [
+    {
+     "t": "p",
+     "text": "The expression is evaluated once and compared with each `case` value using `===`, top to bottom. Execution starts at the first match and **falls through** into the following cases until a `break`, `return` or `throw`. `default` runs when nothing matches. Stacking `case a: case b:` with no code between them shares one body. Each `case` does not get its own block scope unless you add braces.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "For mapping a value to a result, an object lookup (`const kind = { router: 'network', server: 'host' }[type] ?? 'other'`) is often shorter.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "control flow"
+   ],
+   "see": [
+    "if...else",
+    "?? (nullish coalescing)"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "run",
+     "desc": "Fall-through used on purpose",
+     "code": "function kindOf(status) {\n  switch (Math.floor(status / 100)) {\n    case 2: return 'success';\n    case 3: return 'redirect';\n    case 4:\n    case 5: return 'error';\n    default: return 'unknown';\n  }\n}\nconsole.log([200, 301, 404, 503, 99].map(kindOf));",
+     "out": "[ 'success', 'redirect', 'error', 'error', 'unknown' ]",
+     "anat": null,
+     "line": 1320
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count requests per status class with the same function",
+     "code": "const classes = [200, 404, 200, 503].map(kindOf).reduce((acc, k) => ({ ...acc, [k]: (acc[k] ?? 0) + 1 }), {});",
+     "out": "",
+     "anat": null,
+     "line": 1333
+    }
+   ],
+   "gotchas": [
+    "`switch ('1') { case 1: ... }` never matches, because the comparison is `===` and a string is not a number."
+   ],
+   "notes": [],
+   "line": 1310
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
   },
   {
    "t": "p",
