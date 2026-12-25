@@ -676,6 +676,7 @@ blocks = [
     ,
 
     H2('VLANs and switching', 'switching'),
+    P('VLANs, trunks and spanning tree are taught in [Switching and Routing](#routing/lan).'),
     CMD('vlan', 'ios-sw', 'ios-sw', 'Create a VLAN and give it a name.',
         'vlan ID[,ID-ID] | name NAME',
         ['VLAN 1 exists and cannot be deleted; normal VLANs are 2 to 1001, extended 1006 to 4094 (VTP transparent or v3). The VLAN is '
@@ -870,6 +871,7 @@ blocks = [
     ,
 
     H2('Routing', 'routing'),
+    P('How routers learn the way is taught in [Switching and Routing](#routing/learning). BGP is taught in [Switching and Routing](#routing/bgp).'),
     TABLE(['Code', 'Source', 'Default administrative distance'], [
         ['`C` / `L`', 'connected network / local address (/32)', '0'],
         ['`S`', 'static route', '1'], ['`S*`', 'static default route', '1'],
@@ -1094,6 +1096,7 @@ blocks = [
     ,
 
     H2('Access control lists', 'acl'),
+    P('ACLs as a firewall are taught in [Network Security Fundamentals](#netsec/firewalls).'),
     P('''An ACL is an ordered list of `permit` and `deny` lines. A packet is checked against each line in turn and the **first match
     wins**; if nothing matches, an invisible `deny any` at the end drops it. Place **standard** ACLs (source only) close to the
     destination and **extended** ACLs (source, destination, protocol, port) close to the source.'''),
@@ -1209,6 +1212,7 @@ blocks = [
     ,
 
     H2('DHCP and DNS services', 'dhcp'),
+    P('DHCP snooping is taught in [Network Security Fundamentals](#netsec).'),
     CMD('ip dhcp pool', 'ios-svc', 'ios', 'Run a DHCP server on the router or switch.',
         'ip dhcp excluded-address FIRST [LAST] | ip dhcp pool NAME | network PREFIX MASK | default-router IP | dns-server IP | domain-name NAME | lease DAYS [HOURS] [MIN]',
         ['Exclude the static addresses (gateway, servers, printers) **before** clients ask, or the router may hand them out. The pool\'s '
@@ -1597,10 +1601,18 @@ terms = [
 
 CHAPTER = chapter('cisco', 'Cisco IOS Cheat Sheet',
                   'Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples',
-                  'cheats', 30,
+                  'cheats', 50,
                   ['Tell from the prompt which IOS mode you are in and move between modes',
                    'Find, filter and save configuration with show, copy and output modifiers',
                    'Configure secure access, interfaces, VLANs, trunks and spanning tree on a switch',
                    'Configure static and dynamic routing, ACLs, NAT, DHCP and DNS on a router',
                    'Pick the right show command for a question and troubleshoot by interface status'],
-                  blocks, terms, level='basics', part='ref', file='90-cisco.gm')
+                  blocks, terms, level='intermediate', part='ref', file='90-cisco.gm',
+                  needs=['routing', 'addressing', 'netsec'],
+                  summary=[
+                      'This is a lookup page for the Cisco IOS command line. IOS is modal: the prompt tells you which commands that mode accepts.',
+                      'Each card gives the syntax, the options you will actually use, and a worked example with the output you should expect.',
+                      'The groups run from getting around the CLI, through saving, securing the box, interfaces, VLANs, routing, ACLs, NAT, DHCP and DNS, to watching and troubleshooting.',
+                      'Changes live in the running config until you copy them to the startup config.',
+                      'The checkpoint asks you to diagnose from the prompt, a trunk list, DHCP snooping and `show ip interface brief`.',
+                  ])
