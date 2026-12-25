@@ -215,6 +215,7 @@ blocks = [
         {'q': 'What I/O capability do both devices declare in their pairing messages (a name or a number)?', 'ok': ['3', 'NoInputNoOutput', 'no input no output', 'noinputnooutput'], 'hint': 'Packets 5 and 6, "IO capability".'},
         {'q': 'The phone writes a command in packet 16. How many bytes of encrypted payload does it carry, not counting the 4-byte MIC?', 'ok': ['14'], 'hint': 'Packet 16, the Encrypted payload field; the length is in the field label list.'},
     ]),
+    P('''The tshark output printed in this chapter was produced with tshark 4.2. A current install is Wireshark 5.0. On 5.0 the same list adds a second time, prints `Central` and `Peripheral` where this list prints `Master` and `Slave`, and prints packet 14 as `LL_CS_CAPABILITIES_REQ[Malformed Packet]`. Packet 15 stays `Unknown`. The packet numbers are the same. The paragraph after the list reads the printed 4.2 names.'''),
     TERM('''
     $ tshark -r ble-pairing.pcap
         1   0.000000 c2:5e:10:00:00:01 → Broadcast    LE LL 41 ADV_IND

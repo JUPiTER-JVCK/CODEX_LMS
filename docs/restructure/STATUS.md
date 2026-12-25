@@ -15,7 +15,7 @@
 - **Done:** Task 4.4, wave 5 (U17, U18, U19, U20: 37 chapters). Gotti merged PR 76 into `restructure/v2` at `a943c12` on 25 December 2026. Gotti decided that `sec-privacy` keeps the title Private Messages and Hidden Paths. Welcome says about 255 hours of reading and practice, and another 70 for the projects.
 - **Done:** Task 4.4, waves 6 and 7 (U21 to U26). Gotti merged that pull request into `restructure/v2`.
 - **Done:** Phase 5. Gotti merged pull request 80 into `restructure/v2` at `20d561f` on 25 December 2026.
-- **Now:** Phase 6, draft pull request 81 into `restructure/v2`. CI on `cb97aae` passed. Stop at Gate 5. Do not merge into `main`. Task 6.3 waits for that merge.
+- **Now:** Phase 6, draft pull request 81 into `restructure/v2`. The wireless chapters note tshark 4.2 against a current 5.0 install. The Thread filter and `replay_lab.lua` accept both counter field names. Stop at Gate 5. Do not merge into `main`. Task 6.3 waits for that merge.
 - **Next:** Gate 5. Gotti approves the merge into `main`. That merge publishes the wiki and a prerelease.
 
 ## Wave 2 answers, 24 December 2026
@@ -53,7 +53,7 @@ Gotti answered the three open items on 24 December 2026. These changes are in th
 - The practice terminal applies redirections left to right. `node test/sim_redir.js` checks that. The `pipes` paragraph says so, and says the terminal does not know MULTIOS.
 - K7 is closed. Gotti said to keep the sqlite3 card in cookies/forensics. The stretch goal still opens the Firefox store with sqlite3 and points at the forensics section.
 - Answers applied on 24 December 2026: E007 issues a new root after a stolen daily key, and every service needs the new root. E014 keeps the locked words, splits the practice-site table, and moves the box above the sites whose rules allow attacks. E016 puts the full log in the starter. E022 checks `evidence/SHA256SUMS` from the parent folder. E025 keeps DHCP at 10.0.0.10 and has that server hand out DNS. E126 drops both exact rates. E143 uses one meaning of TTFB, from the start of the request to the first byte. E155 leaves the locked box, says a default Chrome HAR leaves out Cookie, Set-Cookie and Authorization, and tells the stretch goal how to export a HAR with sensitive data and to delete it afterwards. E177 says 1958 and gives no hardware date. E187 keeps -32601 for an unknown method and uses -32602 for a missing tool. E217 adds table rows for amplification and hash length extension. E237 says a USB device can present as a keyboard. E242 and E303 change the locked boxes with Gotti's yes. E255 says a DNS query goes to a resolver, so it is not purely passive. E258 says fetching robots.txt and curl -I are requests to the target. E265 makes the exercise agree that push does not fully resist real-time phishing. E282 says likelihood here means how hard the tunnel is to exploit. E351 uses toscrape.com and a local fallback. `http://badssl.com/` redirects to HTTPS, so it cannot show the plain-HTTP capture.
-- Phase 6, 25 December 2026: E129, E185 and E295 were not reproduced, and the sentences were not changed. The Safari check of the cookie presets was not run. E415 still waits for Gotti.
+- Phase 6, 25 December 2026: E129, E185 and E295 were not reproduced, and the sentences were not changed. The Safari check of the cookie presets was not run. E415 still waits for Gotti. The wireless chapters now note the tshark version. The printed transcripts stay.
 
 ## Open
 
@@ -95,7 +95,7 @@ Still open:
 - `docs/restructure/websites-before.txt` is written from a separate worktree of `backup/pre-restructure` at `2cefb87`. Nothing was committed to that branch. Stanford and picoctf did not open on this machine and are not recorded as dead.
 - `check --terms` sees only entries with the very same name. The second reader of Task 3.5 found the same thing under two spellings; those have one entry now, with the other spelling in its name. More may turn up in the edit of Phase 4.
 - K7 is closed. The `sqlite3` card stays in `cookies/forensics`.
-- Phase 6 left E129, E185 and E295 unreproduced. The Safari cookie check was not run. E415 waits for Gotti. tshark 5.0.1 does not match the wireless and Lua transcripts. The chapters were not changed.
+- Phase 6 left E129, E185 and E295 unreproduced. The Safari cookie check was not run. E415 waits for Gotti. The printed tshark transcripts stay on the 4.2 output. The wireless chapters say what tshark 5.0 prints differently.
 
 ## Where Phase 2 differs from the text of the plan
 

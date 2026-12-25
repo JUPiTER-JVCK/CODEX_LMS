@@ -59,4 +59,8 @@ Three fresh readers read 30 chapters: the first chapter of each part except empt
 
 ## Still open
 
-E129, E185 and E295 were not reproduced. The Safari check of the cookie presets was not run. E415, the BadUSB glossary sentence, stays until Gotti answers. On tshark 5.0.1, `test/wireless.py` failed 11 checks and `test/luadissector.py` failed 9 of 14. The recommendation is in the pull request. The chapters were not changed.
+E129, E185 and E295 were not reproduced. The Safari check of the cookie presets was not run. E415, the BadUSB glossary sentence, stays until Gotti answers.
+
+The wireless chapters and the Wireshark chapter now say that the printed tshark output was produced with 4.2, and what a current 5.0 install prints differently. The printed transcripts are unchanged. The Thread display-filter table names `wpan.aux_sec.frame_counter` for tshark 4.2 and `mle.aux_sec.frame_counter` for tshark 5.0. `replay_lab.lua` reads whichever of those two names the installed tshark has. `wltest` is 60 minutes, the formula rounded to the nearest five.
+
+On this Mac, tshark 4.2.2 matched every wireless chapter command except `tshark -r wifi-wpa2.pcap -Y udp | wc -l`, where macOS `wc -l` prints `       0` and the chapter prints `0`. The Thread filter and `replay_lab.lua` flagged the expected packets on tshark 4.2.2 and on tshark 5.0.1. On tshark 5.0.1, `test/wireless.py` still fails the printed transcripts, the BLE field map for packet 14, and the malformed-packet check for packet 14. `test/luadissector.py` on 5.0.1 failed 9 of 14. Those transcripts stay until CI moves off 4.2.

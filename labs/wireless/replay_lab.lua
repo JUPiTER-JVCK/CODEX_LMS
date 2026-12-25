@@ -13,7 +13,18 @@ lab.experts = { e_replay }
 
 -- one source of (sender, counter) per protocol: the Wireshark field that holds each
 local zb_ctr, zb_src   = Field.new("zbee.sec.counter"), Field.new("zbee_nwk.src")
-local mle_ctr, mle_src = Field.new("wpan.aux_sec.frame_counter"), Field.new("wpan.src64")
+-- tshark 4.2 names the Thread MLE counter wpan.aux_sec.frame_counter. tshark 5.0 names it mle.aux_sec.frame_counter.
+-- Field.new fails when that tshark has no field of that name, so each name is tried on its own.
+local function field(name)
+    local ok, f = pcall(Field.new, name)
+    if ok then return f end
+    return nil
+end
+local function field_value(f)
+    if not f then return nil end
+    return f()
+end
+local mle_ctr_wpan, mle_ctr_mle, mle_src = field("wpan.aux_sec.frame_counter"), field("mle.aux_sec.frame_counter"), field("wpan.src64")
 local lw_ctr, lw_addr, lw_type = Field.new("lorawan.fhdr.fcnt"), Field.new("lorawan.fhdr.devaddr"), Field.new("lorawan.mhdr.ftype")
 local mt_ctr, mt_sess, mt_src = Field.new("matter.message.counter"), Field.new("matter.message.session_id"), Field.new("ipv6.src")
 
@@ -29,7 +40,9 @@ local function find(pinfo)
         local down = lw_type().value == 3 or lw_type().value == 5
         return "lorawan " .. tostring(lw_addr()) .. (down and " downlink" or " uplink"), lw_ctr().value
     end
-    if mle_ctr() and mle_src() then return "thread " .. tostring(mle_src()), mle_ctr().value end
+    local mle_ctr = field_value(mle_ctr_wpan) or field_value(mle_ctr_mle)
+    local mle_sender = field_value(mle_src)
+    if mle_ctr and mle_sender then return "thread " .. tostring(mle_sender), mle_ctr.value end
     if mt_ctr() then return "matter session " .. tostring(mt_sess()) .. " from " .. tostring(mt_src()), mt_ctr().value end
 end
 

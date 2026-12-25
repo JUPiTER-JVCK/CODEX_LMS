@@ -109,6 +109,7 @@ blocks = [
     packet 1: Join Request, DevNonce 0x4a21, MIC FAILED
     ''', sample=False),
     P('''Now see the stream-cipher point for yourself. **Wireshark** can decrypt this capture with the keys (see below), and it decrypts packet 8 *even though its MIC is bad*: the first letter of the reading changes from `t` to `u`, exactly the flipped bit, because the payload was XORed with a keystream. Only the MIC status column tells you not to trust it:'''),
+    P('''The tshark output printed below was produced with tshark 4.2. The same command on tshark 5.0.1 printed the same packet numbers, MIC status, frame counters and decrypted payload.'''),
     TERM('''
     $ tshark -r lorawan-join.pcap -o 'uat:root_keys_lorawan:"02005efffeaa0002","30d8187803f722952d3a993dac6b3e67"' \\
         -o 'uat:session_keys_lorawan:"260b1234","8a6d477376076d92815ef976f3801878","5d77bf31c247d2645e4d2bee6b9c44a8"' \\

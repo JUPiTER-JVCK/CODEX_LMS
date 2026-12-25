@@ -1356,3 +1356,5 @@ a9ee9e4a4e47,table,wireshark-ref/capture-syntax,wireshark-ref/capture-syntax,mer
 aefe30934da7,table,next/certs,next/certs,merged,"Same table; the Python row names the Python section, from Getting Started with Python."
 2aeeaa7da037,table,httpclient/explore,httpclient-explore/explore,merged,"The get row now says a missing path fetches the current directory, and links are added only when Add links from pages I fetch to the map is on."
 fc1a216d9dd8,table,csv,csv,merged,"The BOM row now names the byte order mark, and says utf-8-sig drops that mark when it is present."
+e69b9cb125e3,table,wltest/wireshark,wltest/wireshark,merged,"The Thread row names both counter fields: wpan.aux_sec.frame_counter on tshark 4.2, and mle.aux_sec.frame_counter on tshark 5.0."
+527740f5862c,code,wltest/lua,wltest/lua,merged,"replay_lab.lua reads the Thread counter from whichever of wpan.aux_sec.frame_counter and mle.aux_sec.frame_counter the installed tshark has."

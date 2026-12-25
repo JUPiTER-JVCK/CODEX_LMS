@@ -79,6 +79,7 @@ blocks = [
         {'q': 'The frame control of packet 13 is c0 00. What is the subtype (name it in one word)?', 'ok': ['deauthentication', 'deauth'], 'hint': 'c0 is 1100 0000: the subtype is the top four bits, 12.'},
         {'q': 'Which packet number is the deauthentication that does not belong to the access point\'s own sequence counter?', 'ok': ['13'], 'hint': 'Compare the "Sequence control" fields of the access point\'s frames (the transmitter 02:00:5e:10:00:01). One of them jumps.'},
     ]),
+    P('''The tshark output printed in this chapter was produced with tshark 4.2. A current install is Wireshark 5.0. On 5.0 the packet list adds a second time, the gap from the packet before, starting with packet 2. The packet numbers and the frames are the same.'''),
     TERM('''
     $ tshark -r wifi-wpa2.pcap
         1   0.000000 02:00:5e:10:00:01 → Broadcast    802.11 87 Beacon frame, SN=100, FN=0, Flags=........, BI=100, SSID="LabNet"
