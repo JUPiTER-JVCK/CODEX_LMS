@@ -230,6 +230,7 @@ eb606c421a42,code,crypto-pki/hardware,crypto-modern/sharing,merged,"C44 (H5): sp
 e192691f8243,paragraph,crypto-modern/lattice,crypto-modern/lattice,merged,Same paragraph with the word hybrid and the state of the browsers from crypto-asymmetric/pqc (C14)
 shamir's secret sharing,term,crypto-pki,crypto-modern,merged,C44 (H5): the term secret sharing in crypto-modern names it
 secret sharing,term,crypto-modern,crypto-modern,changed,"C44 (H5): the definition says n and k, and names Shamir"
+badusb,term,hack-physical,hack-physical,changed,"E415: the glossary says the device types into an unlocked session, and that an Apple silicon Mac laptop must first allow the accessory"
 bce6398d1891,callout,crypto/keylength,crypto/keylength,merged,Same box; the link to the post-quantum standards leads to crypto-modern (C14)
 8b35b07e2efc,paragraph,crypto-pki/hardware,crypto-pki/lifecycle-keys,merged,"C44: same CA ceremony; it opens with its own subject because the program before it moved to crypto-modern"
 40ca0fe0aa0a,paragraph,computers,computers,merged,"Same opening; its last sentence promised the choice of python3, which is explained in zsh-basics/resolve now"
@@ -1358,3 +1359,6 @@ aefe30934da7,table,next/certs,next/certs,merged,"Same table; the Python row name
 fc1a216d9dd8,table,csv,csv,merged,"The BOM row now names the byte order mark, and says utf-8-sig drops that mark when it is present."
 e69b9cb125e3,table,wltest/wireshark,wltest/wireshark,merged,"The Thread row names both counter fields: wpan.aux_sec.frame_counter on tshark 4.2, and mle.aux_sec.frame_counter on tshark 5.0."
 527740f5862c,code,wltest/lua,wltest/lua,merged,"replay_lab.lua reads the Thread counter from whichever of wpan.aux_sec.frame_counter and mle.aux_sec.frame_counter the installed tshark has."
+aab39746e576,code,ai-rag/real,ai-rag/real,merged,"E185: search.py counts ranks from 1, with enumerate(ranking, 1)."
+4b0858fe98a9,code,ai-rag/real,ai-rag/real,merged,"E185: the printed scores are the old ranks shifted by one: 0.0309, 0.0164 and 0.0161."
+21cbc2606b95,table,itp-inventory/bind,itp-inventory/bind,merged,"E295: the loopback row says binding there does not guarantee that containers cannot reach the service."

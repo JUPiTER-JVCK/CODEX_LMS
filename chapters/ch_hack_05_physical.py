@@ -211,7 +211,7 @@ sudo bputil -d | grep 'Security Mode' | tee ~/lab/engagement/recon/startup-secur
 terms = [
     ('physical access', 'the ability to touch, operate or connect something to a device directly, as opposed to reaching it over a network'),
     ('HID (Human Interface Device)', 'the USB device class used by keyboards and mice, trusted implicitly with no way to verify a device\'s claim to be one'),
-    ('BadUSB', 'the general technique of a USB device identifying itself as a keyboard to type commands the instant it is connected'),
+    ('BadUSB', 'the general technique of a USB device identifying itself as a keyboard and typing commands at machine speed into an unlocked session; Apple silicon Mac laptops must first allow the accessory'),
     ('device control', 'a policy that only allows pre-approved hardware to enumerate over USB or similar buses'),
     ('firmware password', 'a password, set below the operating system, required to change what a machine boots from'),
     ('Secure Boot', 'a firmware feature that only boots operating system images signed by a trusted authority'),

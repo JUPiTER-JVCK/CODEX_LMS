@@ -28,12 +28,12 @@ blocks = [
     H2('Bind addresses: bound to what?', 'bind'),
     P('''A program that listens does so on an **address** and a port. The address decides who can connect, before any firewall or password is involved. [Ports and Sockets](#ports/sockets) has the same three cases under [Where a server listens](#ports/where-a-server-listens). That chapter shows a listener on `::` as `*:8000` on a `tcp6` line, and the glossary of this project says the same. The table below lists the three cases this project reads:'''),
     TABLE(['Bound to', 'lsof shows', 'Who can connect'], [
-        ['the loopback address', '`127.0.0.1:5432`, `[::1]:5432`', 'only programs on this machine'],
+        ['the loopback address', '`127.0.0.1:5432`, `[::1]:5432`', 'programs on this machine. Binding here does not guarantee that containers cannot reach the service: Docker Desktop may forward `host.docker.internal` to it'],
         ['all addresses', '`*:8000`, `0.0.0.0:8000`, `[::]:8000`', 'anything that can reach any of the machine’s addresses: every network it is on'],
         ['one address', '`10.78.0.23:22`', 'anything that can reach that address (usually one network)'],
     ]),
     WIDGET('itpexposure'),
-    P('''Two cases deserve a second look. A **container** reaches the host through Docker’s bridge, so a service bound to `127.0.0.1` on the host is invisible to containers (inside a container, `127.0.0.1` is the container). And the **internet** reaches a home machine only if the router forwards the port to it, or if IPv6 gives it a public address, or if something asked the router to open a port (UPnP). Never assume the router is a wall.'''),
+    P('''Two cases deserve a second look. Inside a container, `127.0.0.1` is the container itself, so a program there does not reach a host service by connecting to `127.0.0.1`. Binding the host service to `127.0.0.1` does not guarantee that containers cannot reach it: Docker Desktop may forward `host.docker.internal` to a service on the Mac’s loopback. And the **internet** reaches a home machine only if the router forwards the port to it, or if IPv6 gives it a public address, or if something asked the router to open a port (UPnP). Never assume the router is a wall.'''),
     CALLOUT('gotcha', 'Docker publishes on all interfaces',
             '`docker run -p 5432:5432` and `ports: ["5432:5432"]` in Compose mean **all host addresses**, and on Linux Docker writes its own firewall rules that bypass `ufw`. Write the address every time you mean less: `-p 127.0.0.1:5432:5432`. The lab’s `compose.yaml` does it right once (`admin`) and wrong twice (`db`, `web`).'),
 
