@@ -294,6 +294,7 @@ blocks = [
     ], 'Wi-Fi weaknesses and what answers them'),
     P('''All of these can be **checked without attacking anyone**: read your own access point\'s beacon, check whether its RSN element advertises PMF as *required* and the AKM as SAE or 802.1X, and look at your own captures. [Testing Wireless Security](#wltest) turns that into a repeatable assessment. [Bluetooth and Bluetooth Low Energy](#ble) moves from the 100 metres of Wi-Fi to the 10 metres of Bluetooth, where the problem is the same but the answers are different: a different pairing model, a link layer with its own key hierarchy, and devices with no screen at all.'''),
 
+    H2('Practice', 'practice'),
     EX('rfdev-wifimon-ex-type', 'Name a frame from its first byte', 'py',
        '''Write `frame_type(first)` for the first byte of an 802.11 header. Return a pair: the type as `"management"`, `"control"`, `"data"` or `"extension"`, and the subtype as a number. Bits 2 and 3 are the type and bits 4 to 7 the subtype.''',
        '''
