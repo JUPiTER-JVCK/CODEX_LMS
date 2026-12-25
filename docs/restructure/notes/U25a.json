@@ -178,7 +178,8 @@
    "summary: sending out keeps even if you say yes, as the table says"
   ],
   "pr-watch": [
-   "exporter: new B01, 0, not, ten minutes and after. exporter.py returns 0 when the stamp file is missing. rules.yml fires BackupTooOld when time() - home_backup_last_success_timestamp_seconds > 3 * 86400, after for: 10m, with severity ticket"
+   "exporter: new B01, 0, not, ten minutes and after. exporter.py returns 0 when the stamp file is missing. rules.yml fires BackupTooOld when time() - home_backup_last_success_timestamp_seconds > 3 * 86400, after for: 10m, with severity ticket",
+   "summary: an alarm is for a person who has to do something, now or tomorrow. The chapter asks Now, or tomorrow? Only PageDown has severity page"
   ],
   "pr-ca": [
    "opening: new link #py-net. The table already named Authorisation, not Identity, at the unit start",
@@ -207,6 +208,7 @@
   "test/blocks.py was run for all fourteen chapters after the first edit, and again for every chapter changed after the second readings. No example output changed, so --update was not used.",
   "Items already fixed in errata.md were not looked up again.",
   "projfinder, project boxes and placements.json were not edited: they are lead work.",
-  "No third second reader was run after the last sentence fixes."
+  "No third second reader was run after the last sentence fixes.",
+  "An independent second reader compared aa26b59 with c581b32. The watch summary was corrected after that reading. facts was run for pr-watch after the correction."
  ]
 }

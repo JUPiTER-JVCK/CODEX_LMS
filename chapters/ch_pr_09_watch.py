@@ -128,6 +128,6 @@ CHAPTER = chapter('pr-watch', 'B09: Watch Your Own Systems',
                       'Prometheus fetches figures from every source. If a source does not answer, that is noticed as well.',
                       'An exporter of your own turns a fact that matters to you, such as the time of the last backup, into a figure.',
                       'PromQL asks questions of whole series of figures. rate turns a counter that only grows into a speed.',
-                      'An alarm is for a person who has to do something now. for: 2m removes most false alarms, and do says what to do.',
+                      'An alarm is for a person who has to do something, now or tomorrow. for: 2m removes most false alarms, and do says what to do.',
                       'Alarms are tested like a program: promtool plays a course of events through without waiting for a failure.',
                   ])
