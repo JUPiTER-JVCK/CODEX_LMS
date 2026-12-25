@@ -1,0 +1,214 @@
+{
+ "unit": "U25a",
+ "chapters": [
+  "pr-map",
+  "pr-backup",
+  "pr-game",
+  "pr-dns",
+  "pr-search",
+  "pr-climate",
+  "pr-kv",
+  "pr-digits",
+  "pr-agent",
+  "pr-watch",
+  "pr-ca",
+  "pr-siem",
+  "pr-poster",
+  "pr-chat"
+ ],
+ "base": "a943c128cd3899ca6efe0d5cf4902d090a769c3a",
+ "times": {
+  "pr-map": {"formula": 13.92, "rounded": 15, "stated": 25},
+  "pr-backup": {"formula": 41.94, "rounded": 40, "stated": 120},
+  "pr-game": {"formula": 81.90, "rounded": 80, "stated": 180},
+  "pr-dns": {"formula": 39.71, "rounded": 40, "stated": 150},
+  "pr-search": {"formula": 34.66, "rounded": 35, "stated": 150},
+  "pr-climate": {"formula": 39.37, "rounded": 40, "stated": 150},
+  "pr-kv": {"formula": 37.90, "rounded": 40, "stated": 240},
+  "pr-digits": {"formula": 40.58, "rounded": 40, "stated": 180},
+  "pr-agent": {"formula": 35.71, "rounded": 35, "stated": 210},
+  "pr-watch": {"formula": 38.95, "rounded": 40, "stated": 150},
+  "pr-ca": {"formula": 43.44, "rounded": 45, "stated": 180},
+  "pr-siem": {"formula": 38.92, "rounded": 40, "stated": 180},
+  "pr-poster": {"formula": 37.57, "rounded": 40, "stated": 150},
+  "pr-chat": {"formula": 37.24, "rounded": 35, "stated": 210}
+ },
+ "errata": {
+  "E007": "already fixed. pr-ca/authority still says that a stolen daily key needs a new root, because a certificate signed with the stolen key still chains to the old root.",
+  "E008": "already fixed. pr-ca/renew and the checkpoint still say an hour is the life of one certificate, and a thief who still has the key and a valid certificate can ask for the next one until someone notices and runs block.",
+  "E009": "already fixed. pr-backup/offsite still says the listed backup.zsh runs forget --prune on every repository, so do not point that script at an append-only repository.",
+  "E307": "already fixed. The playground comment still says DRAG = 0.7 means the ship keeps about half its speed after one second.",
+  "E308": "already fixed. The encrypt step still asks for an upstream URL with an IP address, because a name in the URL is looked up in the open.",
+  "E309": "already fixed before this unit: the cache paragraph already pointed to reliability/bulkheads. This unit then changed “You know this trick from” so that the sentence is true at the box as well. Reliability does not use the words request coalescing; the lab is singleflight.",
+  "E310": "already fixed before this unit: the tunnel note already pointed to hack-dns/tunnel. This unit then changed “You know the method from” so that the sentence is true at the box as well.",
+  "E311": "already fixed. The pointer paragraph still says a pointer is two bytes whose first byte is c0 to ff.",
+  "E312": "already fixed. The climate trend paragraph already said You know this from Data Science. This unit only narrowed the link to datascience/resampling.",
+  "E313": "already fixed. The climate output still says the middle 95% of the resampled slopes lie between +0.15 and +0.33.",
+  "E314": "already fixed. The digits why still says one of these layers, then a last layer with no zeroing, then softmax.",
+  "E315": "already fixed. The SIEM tools row still says python3 -m pip install duckdb.",
+  "E334": "already fixed. The identity.py race is in the lab, outside this unit's chapter sources."
+ },
+ "errata_new": [],
+ "locked": [],
+ "later": [
+  [
+   "The order B01 to B14 stays. For a student who comes from a project box, the last line “Next project” can name a project that needs a later chapter. Either the reader shows the way back to the chapter with the box, or the last line names pr-map too. Project boxes and the reader are lead work.",
+   "Audit U25a"
+  ],
+  [
+   "B01 belongs at the end of system, not in scripting. The box should say that the Python program and the exercise wait for py-data.",
+   "Audit U25a, Project boxes"
+  ],
+  [
+   "B02 is ready in dom, except for the tests. The box needs one sentence with node --test.",
+   "Audit U25a, Project boxes"
+  ],
+  [
+   "B04 is ready up to the page. The page waits for the box in dom. The comparison in limits needs sql.",
+   "Audit U25a, Project boxes"
+  ],
+  [
+   "B05 is not ready in stats: the bootstrap is in datascience. The box belongs there, unless datascience is put before stats.",
+   "Audit U25a, Project boxes"
+  ],
+  [
+   "B08 box should mention the download of 3.3 GB. B09 box should say that the backup of B01 is one example and can be left out. B10 box should name P02 first. B13 box should say that B02 is first.",
+   "Audit U25a, Project boxes"
+  ],
+  [
+   "The lab projfinder tests p.part === 'proj'. As soon as the Field Projects are a part of their own, it no longer finds them. src/ws-9-projects.js is lead work.",
+   "Audit U25a"
+  ],
+  [
+   "pr-ca: a test that plays through the stolen daily key, next to the seven that exist.",
+   "Audit U25a, Later"
+  ],
+  [
+   "pr-backup: a second kind of repository in settings, for which the script leaves out forget.",
+   "Audit U25a, Later"
+  ],
+  [
+   "pr-siem is the only project here without an exercise that the book can check, apart from the tasks in its labs.",
+   "Audit U25a, Later"
+  ],
+  [
+   "No chapter in this unit had a Common mistakes section, and none was invented. Project chapters keep their own shape.",
+   "STYLE.md"
+  ],
+  [
+   "No See it for real section was invented.",
+   "STYLE.md"
+  ],
+  [
+   "No Command reference was added. None of these chapters has a run of three command cards.",
+   "STYLE.md"
+  ],
+  [
+   "Tables whose Chapters row gained a link changed hash. check --phase 4 reports them as gone and not in the ledger. The ledger is lead work.",
+   "check --phase 4"
+  ]
+ ],
+ "placements": [
+  "Project boxes stay with the lead. This unit did not edit data/placements.json."
+ ],
+ "redirects": [],
+ "terms": [
+  "No glossary term was added, moved or dropped in this unit."
+ ],
+ "follow": [
+  "after fields: pr-map itp-slow. The others already matched the book order: pr-backup pr-map, pr-game pr-backup, pr-dns pr-game, pr-search pr-dns, pr-climate pr-search, pr-kv pr-climate, pr-digits pr-kv, pr-agent pr-digits, pr-watch pr-agent, pr-ca pr-watch, pr-siem pr-ca, pr-poster pr-siem, pr-chat pr-poster. python3.12 tools/chapters.py && python3.12 tools/build.py succeeded. No cycle.",
+  "pr-map follows itp-slow, not hack-blue.",
+  "Levels stay. The pr-ship level change is U25b and was not applied.",
+  "Stated times stay: pr-map 25, pr-backup 120, pr-game 180, pr-dns 150, pr-search 150, pr-climate 150, pr-kv 240, pr-digits 180, pr-agent 210, pr-watch 150, pr-ca 180, pr-siem 180, pr-poster 150, pr-chat 210. Formula values were 13.92, 41.94, 81.90, 39.71, 34.66, 39.37, 37.90, 40.58, 35.71, 38.95, 43.44, 38.92, 37.57, 37.24. Orientation and project chapters are exempt from rule 6. The formula was not written into the chapter time.",
+  "pr-map has no needs, as the audit says.",
+  "Heading IDs stay. Level-3 headings inside each project block were not added, removed or reordered.",
+  "Locked boxes are unchanged.",
+  "README and contents tables are generated by the lead."
+ ],
+ "facts": {
+  "pr-map": [
+   "opening: new before, the Field Projects that come before this part. Every became Almost every, because hardware is a placeholder with no task",
+   "large: heading now names B01 and B14; new code netkit; new link #web-capstone; new before, the part before this one. The old sentence “fewer instructions” was false: U25b. The link #capstone is Capstone: netkit, so the LAN dashboard is named with #web-capstone. Some netkit modules stand in runnable blocks, and .gitignore is made with printf, so the sentence says the source stands in the chapter and does not say every file is printed in full"
+  ],
+  "pr-backup": [
+   "opening: new links #system and #py-data",
+   "dedup: new sentence that the program is Python and the backup works without it",
+   "build: “the last section” became “the section The test”",
+   "offsite: backup.zsh, forget and prune are E009, already fixed",
+   "summary: 3-2-1 stays three copies, two kinds of storage, one elsewhere. Zero errors is a modern addition, as the body says"
+  ],
+  "pr-game": [
+   "opening: DRAG comment is E307, already fixed; new link #js-deeper; missing three hundred lines, because world.js is 97 lines and game.js is 147; new 244 lines, six files, world.js and game.js. KIT lists six files",
+   "title: Three hundred lines became 244 lines, the count of those two files",
+   "split: two stays in the heading",
+   "everybody: new link #css/motion",
+   "tests: new link #node-servers/testing and node --test",
+   "build: new link #js-deeper/modules"
+  ],
+  "pr-dns": [
+   "message: c became c0 to ff, E311, already fixed",
+   "cache: reliability/overload became reliability/bulkheads, E309, already fixed; “You know this trick from” became “The trick has a name: request coalescing”",
+   "build: IP address in the upstream URL is E308, already fixed",
+   "yours: sec-detect became hack-dns/tunnel, E310, already fixed; “You know the method from” became “The method is in”"
+  ],
+  "pr-search": [
+   "opening: new link #algorithms; Eight is the chapter title",
+   "ranking: BM25 in the retitled heading",
+   "build: edit distance link was already in the unit start",
+   "needs stay py-data, py-files, structures, as the audit lists. algorithms is in the table, not in needs"
+  ],
+  "pr-climate": [
+   "opening: new link #datascience",
+   "trend: stats became datascience, E312, already fixed; the link is now datascience/resampling; the 95% output is E313, already fixed",
+   "stripes: new link #xml/svg. The sentence now says XML and Friends shows SVG as XML you can script, which is the title of xml/svg"
+  ],
+  "pr-kv": [
+   "opening: new link #data-stream/membership",
+   "sync: new link #db-tx/wal",
+   "summary: after fsync the data are with the disk, which often has a memory of its own, as the body says"
+  ],
+  "pr-digits": [
+   "opening: new link #ml-linear",
+   "pack: one byte in the retitled heading",
+   "forward: missing two is E314, already fixed",
+   "summary: 97.4% and 72.0% stay, as the table says"
+  ],
+  "pr-agent": [
+   "permissions: new link #ai-security/trifecta",
+   "summary: sending out keeps even if you say yes, as the table says"
+  ],
+  "pr-watch": [
+   "exporter: new B01, 0, not, ten minutes and after. exporter.py returns 0 when the stamp file is missing. rules.yml fires BackupTooOld when time() - home_backup_last_success_timestamp_seconds > 3 * 86400, after for: 10m, with severity ticket",
+   "summary: an alarm is for a person who has to do something, now or tomorrow. The chapter asks Now, or tomorrow? Only PageDown has severity page"
+  ],
+  "pr-ca": [
+   "opening: new link #py-net. The table already named Authorisation, not Identity, at the unit start",
+   "mtls: new link #crypto-pki/types",
+   "authority, renew, practice: E007 and E008, already fixed"
+  ],
+  "pr-siem": [
+   "opening: pip install became python3 -m pip install, E315, already fixed. The capture link title was already Packet Capture with tcpdump at the unit start",
+   "tunnel: new link #hack-dns/tunnel"
+  ],
+  "pr-poster": [
+   "opening: new link #formats. The old sentence “in this book” stayed true because of the posters in formats; the link names that chapter",
+   "draw: new link #xml/svg",
+   "summary: changes random bytes stays true. The body still has three random bytes a thousand times"
+  ],
+  "pr-chat": [
+   "no facts leftovers against phase3"
+  ]
+ },
+ "questions": [
+  "Should the last line of a project that is met at a box name pr-map as well as the next project?",
+  "Should B05 stay in stats if datascience stays after stats?"
+ ],
+ "not_run": [
+  "The browser reader was not opened.",
+  "test/blocks.py was run for all fourteen chapters after the first edit, and again for every chapter changed after the second readings. No example output changed, so --update was not used.",
+  "Items already fixed in errata.md were not looked up again.",
+  "projfinder, project boxes and placements.json were not edited: they are lead work.",
+  "No third second reader was run after the last sentence fixes.",
+  "An independent second reader compared aa26b59 with c581b32. The watch summary was corrected after that reading. facts was run for pr-watch after the correction."
+ ]
+}

@@ -15,13 +15,13 @@ blocks = [
     '''),
     TABLE(['You need', 'Details'], [
         ['Time', 'two evenings'],
-        ['Chapters', '[Digital Certificates and PKI](#crypto-pki), [TLS](#tls); helpful: [Authorisation](#sec-access/authorisation)'],
+        ['Chapters', '[Digital Certificates and PKI](#crypto-pki), [TLS](#tls), [Python for Networking](#py-net); helpful: [Authorisation](#sec-access/authorisation)'],
         ['Tools', '`python3 -m pip install cryptography`'],
         ['You practise', 'issuing certificates, TLS in both directions, renewal without interruption, testing refusals'],
     ]),
     KIT('ca', 'An authority, two services and seven tests. Everything runs on your own computer.', 'Trust nobody'),
     H2('Both show their papers', 'mtls'),
-    P('When you visit a website, only the server shows a certificate. You check it, and the server learns nothing about you. If both sides show one, it is called **mutual TLS**. The code hardly changes. The server says that it insists on a certificate, and the client brings one along.'),
+    P('When you visit a website, only the server shows a certificate. You check it, and the server learns nothing about you. If both sides show one, it is called **mutual TLS**. [Digital Certificates and PKI](#crypto-pki/types) names the kinds of certificates. The code hardly changes. The server says that it insists on a certificate, and the client brings one along.'),
     SEQ('A call with papers on both sides', [('Shop', 'asks'), ('Stock', 'answers')], [
         (0, 1, 'req', 'ClientHello', 'As always: here are my abilities and half of a fresh key.'),
         (1, 0, 'data', 'certificate “stock”, signature', 'The shop checks that our authority signed it and that the name is right. The signature proves that the other side has the key.'),
@@ -40,7 +40,7 @@ blocks = [
         ['`ExtendedKeyUsage`', 'What for: as a server, as a client, not for signing mail.'],
         ['`not_valid_after`', 'In an hour.'],
     ]),
-    H2('The first time', 'first'),
+    H2('Enrolment: the first certificate', 'first'),
     P('With a certificate a service gets the next certificate. But how does it get the **first**? This is the hardest question in the whole matter, and every system has to answer it. Ours is an **invitation**: a random word, valid for one service, once, for ten minutes. In a cloud the platform vouches for it (“this really is the virtual machine that I started”), in Kubernetes the cluster.'),
     SRC('ca', 'authority.py', '    def redeem', '        return cert.public_bytes', 'authority.py (part): redeem and sign'),
     CALLOUT('warn', 'Never sign wishes', 'A request for a certificate can contain anything, including “I am the authority”. That is why `sign` takes exactly one thing from it, the public key. The name comes from the invitation. One of the tests plays this out: a service that calls itself `shop` and was invited as `visitor` gets a certificate for `visitor`.'),
@@ -130,4 +130,12 @@ CHAPTER = chapter('pr-ca', 'B10: Two Services That Trust Nobody',
                            ('enrolment', 'the first time a service receives an identity'),
                            ('SPIFFE ID', 'a name for a service in the form of a URI'),
                            ],
-                  level='advanced', part='proj', file='43p-1-10-ca.gm', section=SECTION)
+                  level='advanced', part='proj', file='43p-1-10-ca.gm', section=SECTION,
+                  needs=['crypto-pki', 'tls', 'py-net'],
+                  summary=[
+                      'Mutual TLS means both sides show a certificate. The program then knows who is asking, and still has to decide whether that one may do this.',
+                      'The root signs rarely and stays in a drawer. The daily key signs the services. If the daily key is stolen, issue a new root, because a certificate signed with the stolen key still chains to the old root.',
+                      'An invitation is a random word, valid for one service, once, for ten minutes. The name on the certificate comes from the invitation, not from the request.',
+                      'An hour is the life of one certificate. A thief who still has the key and a valid certificate can ask for the next one until someone notices and runs block.',
+                      'The tests matter for everything that must not work: a foreign certificate, a reused invitation, a missing certificate, a name the service was not invited as.',
+                  ])

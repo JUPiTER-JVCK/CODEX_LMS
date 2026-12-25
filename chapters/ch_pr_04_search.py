@@ -13,12 +13,12 @@ blocks = [
     '''),
     TABLE(['You need', 'Details'], [
         ['Time', 'two evenings'],
-        ['Chapters', '[Python Data Structures](#py-data), [Files and Regular Expressions](#py-files), [Data Structures](#structures); for the page [The DOM](#dom)'],
+        ['Chapters', '[Python Data Structures](#py-data), [Files and Regular Expressions](#py-files), [Data Structures](#structures), [Algorithms: Eight Ideas That Keep Coming Back](#algorithms); for the page [The DOM](#dom)'],
         ['Tools', 'Python; nothing to install'],
         ['You practise', 'an inverted index, ranking, measuring quality, a small web server'],
     ]),
     KIT('search', 'The program, its tests, eighteen example notes, and twenty questions with their right answers.', 'Search engine'),
-    H2('Turn the book round', 'index'),
+    H2('The inverted index: turn the book round', 'index'),
     P('To search 10,000 texts for a word you could read them all each time. A search engine reads them **once** and then keeps a register like the one at the end of a textbook: for each word the list of places where it occurs. This is an **inverted index**, and in Python it is a dictionary of dictionaries.'),
     RUN('''
     from collections import defaultdict
@@ -34,11 +34,11 @@ blocks = [
         print(f"{word:6} -> {index[word]}")
     print("both flour and starter:", index["flour"].keys() & index["starter"].keys())
     '''),
-    H2('What is a word?', 'words'),
+    H2('Stemming: what is a word?', 'words'),
     P('“Café”, “cafe” and “CAFÉ” should be the same, and “baking” and “baked” as well. So each word goes through three stations: lower case, no accents, no ending. Cutting off endings is called **stemming**. The function here is crude. It makes `leav` out of “leaves” and does not know that “leaf” belongs to it. That does no harm as long as the same thing happens to the question as to the text.'),
     SRC('search', 'notes.py', 'def stem(word)', "    return word[:-1]", 'notes.py (part)'),
     P('Words such as “the” and “and” occur everywhere and say nothing. They are left out.'),
-    H2('Which one is first?', 'ranking'),
+    H2('BM25: which one is first?', 'ranking'),
     P('Finding is easy. **Sorting** is the art. Three observations are enough for a formula that has been hard to beat since 1994.'),
     OL('A rare word says more than a common one. In the search “water granite”, “granite” decides.',
        'Five occurrences are better than one, but not five times as good. After a few, nothing more is gained.',
@@ -134,4 +134,12 @@ CHAPTER = chapter('pr-search', 'B04: A Search Engine for Your Notes',
                            ('stemming', 'cutting off endings so that forms of a word match'),
                            ('mean reciprocal rank', 'the average of 1 divided by the place of the right answer'),
                            ('snippet', 'the passage shown with a hit')],
-                  part='proj', file='43p-1-04-search.gm', section=SECTION)
+                  part='proj', file='43p-1-04-search.gm', section=SECTION,
+                  needs=['py-data', 'py-files', 'structures'],
+                  summary=[
+                      'An inverted index lists, for every word, the texts in which it occurs. The search engine reads the notes once and then looks in that register.',
+                      'Stemming cuts off endings so that baking and baked match. The question goes through the same stemming as the text.',
+                      'BM25 ranks the hits: a rare word counts more, repeats count less and less, and a long text gets no bonus for its length.',
+                      'Twenty questions with their right notes measure the search. A change that repairs one question can break two others.',
+                      'A small web page asks after every letter. Late answers are thrown away, and notes are written as text.',
+                  ])

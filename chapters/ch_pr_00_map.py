@@ -1,9 +1,9 @@
 from buildkit import *
 
 blocks = [
-    P('Reading about swimming does not teach you to swim. Every chapter of this book ends with something to do, and in this part the tasks become projects: things that you will still be using in a year. This page helps you to find the right one, and to carry it to the end, which is harder than starting.'),
+    P('Reading about swimming does not teach you to swim. The Field Projects that come before this part asked you to investigate. Here you build. Almost every chapter of this book ends with something to do, and in this part the tasks become projects: things that you will still be using in a year. This page helps you to find the right one, and to carry it to the end, which is harder than starting.'),
     WIDGET('projfinder'),
-    H2('The large ones', 'large'),
+    H2('The build projects, B01 to B14', 'large'),
     P('Each **build project** (B01 to B14) leads to a finished program. The complete code is included, tested, and explained piece by piece. That is not cheating. Read how somebody else solved it, close the page, and write it yourself. Where you get stuck, look again.'),
     TABLE(['', 'Project', 'You get', 'Uses above all', 'Comes after'], [
         ['B01', '[A Backup You Have Tested](#pr-backup)', 'your files in two places, every day, and proof that they come back', 'the shell', '[System, Processes & macOS Tools](#system)'],
@@ -21,7 +21,7 @@ blocks = [
         ['B13', '[Chat from Scratch](#pr-chat)', 'a chat for your home, down to the last bit', 'WebSocket, asyncio', '[The DOM](#dom)'],
         ['B14', '[Ship It](#pr-ship)', 'any of these on the internet, checked with every change', 'git, CI', '[Server Basics](#servers)'],
     ]),
-    P('The [Field Projects](#itp-intro) are of a different kind. There you do not build, you **investigate**: a strange USB stick, a failing connection, a hacked machine. And the [capstones](#capstone) are larger tasks with fewer instructions.'),
+    P('The [Field Projects](#itp-intro), the part before this one, are of a different kind. There you do not build, you **investigate**: a strange USB stick, a failing connection, a hacked machine. And the capstones are larger tasks with more instructions than the build projects: the source of `netkit` stands in [Capstone: netkit](#capstone), and the source of the LAN dashboard stands in [Capstone: a LAN Dashboard](#web-capstone).'),
     H2('Which one first?', 'first'),
     TABLE(['You are', 'Begin with', 'Then'], [
         ['new to all of this', 'B01', 'B02, B04, B14'],
@@ -67,9 +67,16 @@ blocks = [
 ]
 
 CHAPTER = chapter('pr-map', 'Projects: Find Yours',
-                  'Every project in the book in one place, fourteen large ones, and how to bring one to the end.', 'hack-blue', 25,
+                  'Every project in the book in one place, fourteen large ones, and how to bring one to the end.', 'itp-slow', 25,
                   ['Choose a project that suits you', 'Cut it into steps that each work', 'Describe it so that others can use it'],
                   blocks, [('minimum version', 'the smallest thing that does the job from beginning to end'),
                            ('scope (project)', 'what belongs to the project, and above all what does not'),
                            ('README', 'the page that says what a project does, how to try it, and what it cannot do')],
-                  level='basics', part='proj', file='43p-1-00-map.gm', section=SECTION)
+                  level='basics', part='proj', file='43p-1-00-map.gm', section=SECTION,
+                  summary=[
+                      'This page lists the fourteen build projects and helps you choose one by interest and by the chapter it comes after.',
+                      'A build project is a finished program. The complete code is included, tested, and explained piece by piece. Read it, close the page, and write it yourself.',
+                      'Write one sentence about what the project does when it is finished. Build a poor version first, from one end to the other, and stop when that sentence is true.',
+                      'Commit after every step that works, and write a test for every mistake before you repair it.',
+                      'One page of README is enough. The last section, what the project cannot do, is the one readers trust most.',
+                  ])
