@@ -3,7 +3,7 @@
 | Path | Role |
 | --- | --- |
 | `chapters/` | Python chapter sources and authoring helpers. |
-| `data/` | The older chapters (`base/`), part metadata, `placements.json`, expected output cache, practice databases, posters, and sample data. |
+| `data/` | The older chapters (`base/`), `parts.json`, `placements.json`, `redirects.json`, `part_openers.json`, expected output cache, practice databases, posters, and sample data. |
 | `labs/` | Files the reader downloads: build projects, Field Projects, containers, radio, and wireless captures. |
 | `src/` | Reader, styles, browser runtime bridges, widget integrations, and the packs the page unpacks on demand. |
 | `packages/widgets/`, `packages/labs/` | Shared widget logic and browser views. |
@@ -26,9 +26,9 @@ python3 tools/build.py
 npm test
 ```
 
-`tools/chapters.py` writes generated chapters to `data/new/`. `tools/build.py` merges those chapters with the older ones in `data/base/`, one file for each chapter, and with the values, lab files and missions in `data/book.json`. It orders them using `data/parts.json`, applies `data/placements.json`, then writes `dist/index.html`, `dist/toc.json`, and the artifact-host fragment `pub.html`. Review changes to the committed HTML and table of contents whenever the sources change.
+`tools/chapters.py` writes generated chapters to `data/new/`. `tools/build.py` merges those chapters with the older ones in `data/base/`, one file for each chapter, and with the values, lab files and missions in `data/book.json`. It orders them using `data/parts.json`, applies `data/placements.json`, reads `data/redirects.json` and `data/part_openers.json`, then writes `dist/index.html`, `dist/toc.json`, and the artifact-host fragment `pub.html`. Review changes to the committed HTML and table of contents whenever the sources change.
 
-`data/placements.json` holds what does not belong in a chapter source. `move` puts a chapter into another part or changes its place in the order, `sections` groups neighbouring chapters under a heading in the sidebar, `art` holds the caption of a chapter's opening picture (`src/ws-9-art-*.js` draws it), and `add` appends labs, posters, or paragraphs to the end of a section. The build stops if a section names chapters that are not next to each other.
+`data/placements.json` holds what does not belong in a chapter source. `move` puts a chapter into another part or changes its place in the order, `sections` groups neighbouring chapters under a heading in the sidebar, `also` lists a chapter under a second part without moving it, `art` holds the caption of a chapter's opening picture (`src/ws-9-art-*.js` draws it), and `add` appends labs, posters, or paragraphs to the end of a section. The build stops if a section names chapters that are not next to each other. `data/redirects.json` maps an old chapter or section address to the place that holds that content now. `data/part_openers.json` holds the opening text of each part, shown on Contents and above the first chapter of the part.
 
 The browser styles set the main reading column to a maximum of 856 CSS px and use a 15 px body font. Inter and JetBrains Mono are bundled. The tests check that terminal output and ASCII diagrams keep their alignment.
 
@@ -56,7 +56,7 @@ python3 tools/consistency.py
 python3 test/sources.py
 ```
 
-`tools/sync_docs.py` writes the counts and tables of the README, the [curriculum map](Curriculum-and-Book-Map.md), the [lab index](Learn-to-Code-and-Interactive-Labs.md), [Protocol and System Labs](Protocol-and-System-Labs.md), [Projects](Projects.md), and [Field Projects](Field-Projects-and-iTERMiNAL.md). Run it without `--check` after a build. `tools/consistency.py` runs that check and many more: links and their texts, chapter addresses in the wiki, tests and labs, old addresses, saved progress, the chapter lists of all readers, study times, and retired chapter IDs. It needs `npm ci`, because it asks the terminal reader for its list. With `--fix` it repairs link texts after a retitle, counts, and tables. `tools/audit_phase9.py` checks the README counts, Welcome map, chapter and lab indexes, AI terms, documentation links, and iTERMiNAL version references.
+`tools/sync_docs.py` writes the counts and tables of the README, the [curriculum map](Curriculum-and-Book-Map.md), the [lab index](Learn-to-Code-and-Interactive-Labs.md), [Protocol and System Labs](Protocol-and-System-Labs.md), [Projects](Projects.md), and [Field Projects](Field-Projects-and-iTERMiNAL.md). Run it without `--check` after a build. `tools/add_v3_updates.py` writes the map and the study hours in Welcome. `tools/consistency.py` runs that check and many more: links and their texts, chapter addresses in the wiki, tests and labs, old addresses, saved progress, the chapter lists of all readers, study times, and retired chapter IDs. It needs `npm ci`, because it asks the terminal reader for its list. With `--fix` it repairs link texts after a retitle, counts, and tables. `tools/restructure.py` snapshots the book, checks that nothing listed in the baseline vanished without a ledger row, and compares two versions of a chapter. `tools/audit_phase9.py` checks the README counts, Welcome map, chapter and lab indexes, AI terms, documentation links, and iTERMiNAL version references.
 
 ## GitHub Actions
 

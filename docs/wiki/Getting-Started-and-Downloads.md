@@ -20,4 +20,4 @@ python3 -m http.server --directory dist 8765
 
 Open [localhost:8765](http://localhost:8765/). This serves the page and its separate Python runtime files from `dist/`. To open the complete book directly from disk with Python, use the release HTML.
 
-New learners can start with **Setting Up Your Lab**. The [curriculum map](Curriculum-and-Book-Map.md) lists the chapter route and other starting points.
+New learners can start with **Welcome**, then **Setting Up Your Lab**. The [curriculum map](Curriculum-and-Book-Map.md) lists the chapter route and other starting points.

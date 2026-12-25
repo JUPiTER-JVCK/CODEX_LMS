@@ -12,7 +12,7 @@ CODEX_LMS is an offline, hands-on course in computing, from the shell and your f
 | --- | --- |
 | ![Working with CSV and Tabular Data in light mode](docs/screenshots/chapter-light.png) | ![Working with CSV and Tabular Data in dark mode](docs/screenshots/chapter-dark.png) |
 
-The book includes editable Python and JavaScript examples, a real SQLite engine, a simulated zsh terminal, more than 300 protocol and system labs you can step through, a small language model that was trained on the book itself, and practice with automatic checks. Every chapter opens with something to look at, drawn from the thing it teaches. Fonts and runtimes ship with the book. Everything works offline.
+The book includes editable Python and JavaScript examples, a real SQLite engine, a simulated zsh terminal, more than 300 protocol and system labs you can step through, a small language model that was trained on the book itself, and practice with automatic checks. Most chapters open with a picture drawn from the thing they teach. Fonts and runtimes ship with the book. Everything works offline.
 
 ## Ways to run it
 
@@ -30,34 +30,34 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 
 | Part | Chapters | Count | Focus |
 | --- | --- | ---: | --- |
-| Start here | 000–001 | 2 | Course orientation and lab setup |
-| Computers and the Command Line | 002–008 | 7 | How a computer works, then navigation, permissions, pipes, text tools, scripts, and macOS tools |
-| Programming | 009–028 | 20 | Program Bit the robot in Python and JavaScript, solve problems, use Git and GitHub, then Python from the basics to classes |
-| Data Representation and Algorithms | 029–032 | 4 | Data structures, algorithms, file formats, and codes that shorten or repair data |
-| Hardware and Operating Systems | 033–035 | 3 | From one switch to a processor, and the operating system on top of it |
-| Networking | 036–052 | 17 | Addresses, ports, TCP, DNS, HTTP, QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python for networking |
-| Databases and Data Analysis | 053–061 | 9 | CSV, SQL on a real engine in the page, the inside of a database, statistics, data mining, and streams |
-| Web Development | 062–077 | 16 | HTML, CSS, JavaScript, browser tools, cookies, XML, Node.js, web APIs, TypeScript, and React |
-| Servers and Cloud | 078–083 | 6 | Servers, containers and Kubernetes, cloud, Terraform, distributed systems, and reliability |
-| Machine Learning | 084–089 | 6 | Models from scratch: linear models, trees, clusters, OpenCV, and neural networks |
-| AI Engineering | 090–102 | 13 | Transformers, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, attack and defence |
-| Cryptography | 103–115 | 13 | Ciphers, hashes, signatures, certificates, TLS, IPsec, private messages, post-quantum cryptography, and blockchain |
-| Defensive Security | 116–126 | 11 | Threat modelling, network protection, identity, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
-| Wireless and Radio | 127–140 | 14 | Radio physics, software-defined radio, Wi-Fi and its adapters, Bluetooth, Zigbee, Thread, LoRa, testing, and evidence-based reports |
-| Ethical Hacking | 141–150 | 10 | Authorized lab work, detection, mitigation, and reporting |
-| Field Projects (iTERMiNAL) | 151–166 | 16 | Web Studio and thirteen projects for the terminal, with practice files |
-| Build Projects and Capstones | 167–184 | 18 | Fourteen build projects with tested code, and two capstones |
-| Reference | 185–189 | 5 | Cheat sheets from the shell to SQL, servers, certificates, and AI; references for Cisco IOS and Wireshark; a gallery of file-format posters; and troubleshooting |
+| Start here | 000–001 | 2 | The practice loop, the map of the book, and a Mac set up as a lab |
+| Computers and the Command Line | 002–008 | 7 | How a computer stores and runs a command, then files, pipes, text tools, zsh scripts, and macOS processes |
+| Programming | 009–028 | 20 | Bit the robot in Python and JavaScript, problem solving, Git and GitHub, then Python from values to classes |
+| Data Representation and Algorithms | 029–032 | 4 | Data structures, eight recurring algorithms, file formats, and codes that shorten or repair data |
+| Hardware and Operating Systems | 033–035 | 3 | A processor built from one kind of switch, a Hardware chapter still being written, and the operating system that shares the machine |
+| Networking | 036–052 | 17 | Addresses, ports, TCP, DNS, HTTP and TLS, HTTP/2 and QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python sockets |
+| Databases and Data Analysis | 053–061 | 9 | CSV, SQL on SQLite in the page, pages and indexes, transactions, exploratory analysis, statistics, data mining, and streams |
+| Web Development | 062–077 | 16 | HTML, CSS, JavaScript including data and promises, browser tools, the DOM, cookies, XML, Node.js servers, web APIs, TypeScript, and React |
+| Servers and Cloud | 078–083 | 6 | A service on your Mac, containers and Kubernetes, cloud, Terraform and OpenTofu, distributed systems, and reliability |
+| Machine Learning | 084–089 | 6 | Honest scores, then linear models, trees, clustering, OpenCV, and a neural network written from scratch |
+| AI Engineering | 090–102 | 13 | A tiny predictor, a transformer, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, and attack and defence |
+| Cryptography | 103–115 | 13 | Classical ciphers, hashes, encryption, signatures, certificates, TLS, IPsec, private messages, post-quantum methods, and blockchain |
+| Defensive Security | 116–126 | 11 | Threat modelling, network protection, authentication, authorisation, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
+| Wireless and Radio | 127–140 | 14 | Radio physics, software-defined radio, Wi-Fi adapters and captures, Bluetooth, Zigbee, Thread, Matter, LoRa, the nRF dongle, testing, and a wireless report |
+| Ethical Hacking | 141–150 | 10 | Rules and a lab of your own, then OSINT, DNS, reconnaissance, physical access, SSH, spoofing, web attacks, privilege, and the report |
+| Field Projects (iTERMiNAL) | 151–166 | 16 | How the projects work, Web Studio in two chapters, and thirteen investigations that end in a one-page report |
+| Build Projects and Capstones | 167–184 | 18 | A project map, fourteen build projects with tested code, two capstones, and Where to Go From Here |
+| Reference | 185–189 | 5 | Cheat sheets, Cisco IOS, Wireshark filters, 126 file-format posters, and common Mac errors with their fixes |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 
 ### What to try first
 
-- **New to programming** · Follow Bit through variables, decisions, loops, and functions. Run the same examples in Python and JavaScript, then write your own delivery route.
-- **Learning to work with data** · Write SQL against real tables in the page (`#sql-analytics`), watch chance at work (`#stats`), and train a network that draws its own boundary (`#ml-neural`).
-- **Curious about AI** · Open a transformer and read its attention (`#ai-transformer`), then try to talk an assistant into a mistake and stop it (`#ai-security`).
-- **Learning by building** · Open the project map (`#pr-map`), say how much time you have, and take a tested starting point home.
-- **Learning networking by doing** · Open a packet capture in the book and inspect its fields, or export it to Wireshark. The Field Projects ship with practice files and use [iTERMiNAL v7.3.3](https://github.com/JUPiTER-JVCK/iTERMiNAL/tree/v7.3.3) (`108f351`).
+- **New to programming** · After the shell chapters, open Meet Bit: Your First Program (`#code-hello`). Follow Bit through variables, decisions, loops, and functions, run the same examples in Python and JavaScript, then finish Bit’s delivery run (`#code-capstone`).
+- **Learning to work with data** · Write SQL against real tables in the page (`#sql-analytics`), look at a test ten times and watch the false alarms multiply (`#stats`), then train three neurons on a ring until they draw a triangle (`#ml-neural`).
+- **Curious about AI** · Open a transformer and read its attention (`#ai-transformer`), then watch a stranger’s mail fool an assistant and switch the defences on (`#ai-security`).
+- **Learning by building** · Open Projects: Find Yours (`#pr-map`), set how much time you have, and take a build project whose code and tests are already in the book.
+- **Learning networking by doing** · Open a capture in Packet Capture with tcpdump (`#capture`) and read one line field by field, or continue in Wireshark Packet Analysis (`#wireshark`). The Field Projects ship with practice files and use [iTERMiNAL v7.3.3](https://github.com/JUPiTER-JVCK/iTERMiNAL/tree/v7.3.3) (`108f351`).
 
 ## Build and test
 

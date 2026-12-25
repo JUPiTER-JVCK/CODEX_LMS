@@ -9,7 +9,7 @@ Use Node 20.19 or later. Download `CODEX_LMS.html` from [GitHub Releases](https:
 | `/` | Search |
 | `q` | Quit |
 
-The sidebar docks on wide terminals and opens as a drawer on narrower ones. The TUI includes terminal versions of selected labs. For browser playgrounds, open the same chapter in the browser or Apple reader.
+The sidebar docks on wide terminals and opens as a drawer on narrower ones. A part in that list can be collapsed. The TUI includes terminal versions of selected labs. For browser playgrounds, open the same chapter in the browser or Apple reader.
 
 ## Build the terminal reader from source
 

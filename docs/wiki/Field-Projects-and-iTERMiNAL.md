@@ -1,6 +1,6 @@
 # Field Projects and iTERMiNAL
 
-Start with `#itp-intro` in the [curriculum map](Curriculum-and-Book-Map.md). There are thirteen of them. The chapters use [iTERMiNAL v7.3.3](https://github.com/JUPiTER-JVCK/iTERMiNAL/tree/v7.3.3), source commit `108f351`. Use the downloadable kits and compare the observations in the app with the chapter's conventional tools.
+The part Field Projects (iTERMiNAL) starts with Field Projects: How They Work (`#itp-intro`) in the [curriculum map](Curriculum-and-Book-Map.md). There are thirteen numbered projects, P01 to P13. The chapters use [iTERMiNAL v7.3.3](https://github.com/JUPiTER-JVCK/iTERMiNAL/tree/v7.3.3), source commit `108f351`. Use the downloadable kits and compare the observations in the app with the chapter's conventional tools.
 
 | Project | Route | Work product |
 | --- | --- | --- |

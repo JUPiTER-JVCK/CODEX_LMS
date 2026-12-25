@@ -1,8 +1,8 @@
 # Learn to Code and Interactive Labs
 
-Start with Meet Bit: Your First Program (`#code-hello`). Follow the stepped examples, edit the Python and JavaScript versions, then use the robot grid to test your own solution.
+The Programming part starts with Meet Bit: Your First Program (`#code-hello`), after Computers and the Command Line. Follow the stepped examples, edit the Python and JavaScript versions, then use the robot grid to test your own solution.
 
-The index below lists embedded widgets in reading order. Chapter routes are listed in the [curriculum map](Curriculum-and-Book-Map.md). Widget names are the IDs used in the source. `art` and `hkhero` are the pictures at the start of a chapter; everything else can be operated.
+The index below lists embedded widgets in reading order. Chapter routes are listed in the [curriculum map](Curriculum-and-Book-Map.md). Widget names are the IDs used in the source. `art`, `hkhero` and `wsart` are the pictures at the start of a chapter; everything else can be operated.
 
 | Part | Chapter route | Widgets |
 | --- | --- | --- |
