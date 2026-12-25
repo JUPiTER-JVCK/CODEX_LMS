@@ -90,9 +90,7 @@
    "channels: table cell unchanged. New paragraph links #wifi/air and repeats 2.4 GHz, 5 MHz, 20 MHz, three, only and not, the overlap reason from wifi/air",
    "stack: new link #rfdev-wifimon/regression for channel context",
    "enumeration: new link #rfdev-wifimon/timing. C21 did not move the section.",
-   "port: new code If 3, the interface number in the lsusb tree",
-   "port: If 3 is the interface number already named in the tree",
-   "facts leftovers against phase3 are these new links, numbers and limiting words, plus If 3"
+   "port: new code If 3, the interface number in the lsusb tree"
   ],
   "rfdev-stack": [
    "opening and goals: missing ten and new eight are E236, already fixed. New two is the two closed boxes from rfdev-alfa.",
