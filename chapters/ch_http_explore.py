@@ -32,7 +32,7 @@ blocks = [
         ['**Images**', '`<img>` (including `srcset` and lazy-load attributes), `<picture>`, video posters, icons, `og:image`, `twitter:image`, with size and source', 'page-weight review; finding the 4 MB hero image'],
         ['**Video & audio**', '`<video>`, `<audio>`, `<source>`, caption tracks, `og:video`, embedded players (YouTube, Vimeo, Dailymotion, Spotify, SoundCloud, Twitch, named with the watch page). A player is a page, not a file: listed, not downloadable. `.m3u8` is saved as the playlist, not stitched', 'a media inventory'],
         ['**Files**', 'links to documents, archives and spreadsheets, by their ending', 'collecting every PDF on a page'],
-        ['**Headings**, **Tables**, **Meta**, **Structured data**, **Scripts & styles**, **Forms**', 'the outline; each `<table>` as a table; `<meta>` and `<link>` tags; JSON-LD and microdata; every script and stylesheet loaded; each form’s method, action and fields', 'an accessibility outline; **third parties loaded** (the scripts list is a privacy audit); where a form posts to'],
+        ['**Headings**, **Tables**, **Meta**, **Structured data**, **Scripts & styles**, **Forms**', 'the outline; each `<table>` as a table; `<meta>` and `<link>` tags; JSON-LD (structured data in a script tag, usually schema.org types meant for machines) and microdata (the same kind of facts written as attributes in the HTML); every script and stylesheet loaded; each form’s method, action and fields', 'an accessibility outline; **third parties loaded** (the scripts list is a privacy audit); where a form posts to'],
     ], 'Extract’s lists for a web page'),
     P('''For **data**, a JSON array of objects, a CSV or TSV file, an RSS or Atom feed or a sitemap becomes a table (**Records**); any other response lists the addresses found in it. Every list can be filtered, and copied or saved as CSV, TSV, JSON, a Markdown table or a plain list of addresses. Each row has a menu: **Copy Address**, **Open in Browser Panel**, **Load as Request**, **Fetch (GET)** and **Download…**. *Load* and *Fetch* are how you hop from one page to the next, one deliberate click at a time.'''),
     CALLOUT('gotcha', 'What it cannot see: pages that draw themselves',
@@ -181,7 +181,7 @@ blocks = [
         ['**NS**', 'the name servers for the zone', 'who hosts DNS. A change of provider shows up here first'],
         ['**SOA**', 'the zone’s primary server, a serial number and its timers', 'has the zone changed? the serial moves when someone edits it. The last timer is how long a “no such name” is cached'],
         ['**MX**', 'the mail servers, with priorities', 'where would mail for this domain go? (it is not where the website is)'],
-        ['**TXT**', 'free text', 'SPF (`v=spf1…`), domain-verification tokens, and, at the name `_dmarc.<domain>`, a DMARC policy. Look up that name to see it'],
+        ['**TXT**', 'free text', 'SPF (`v=spf1…`), domain-verification tokens, and, at the name `_dmarc.<domain>`, a DMARC policy. Look up that name to see it. What those records say is in [Mail and DNS](#hack-dns/mail)'],
         ['**SRV**', 'the host and port of a named service', 'finding a chat, calling or directory server, at names such as `_sip._tcp.<domain>`'],
         ['**CAA**', 'which certificate authorities may issue for the name', 'a defence against a mis-issued certificate. See [Digital Certificates and PKI](#crypto-pki)'],
         ['**HTTPS**, **SVCB**', 'how to connect to a web service: **ALPN** protocols, port, address hints, and **whether Encrypted Client Hello is offered**', 'seeing whether a site advertises HTTP/3 (`h3`) and ECH, which hides the site name from the network. See [TLS](#tls)'],
@@ -192,7 +192,7 @@ blocks = [
     P('''Knowing an address is public tells you little. People often want two more things: **which network** it belongs to (an ASN, an *autonomous system number*, and the organisation behind it) and **which country**. That is called IP intelligence, and every way of getting it has a privacy cost. Host Lookup makes you choose, once, in Settings → Web Studio → IP lookup, and the default is **Disabled**. Two rules hold for every choice: **only a public address is ever looked up**, and **only the address is sent, never the name you typed**.'''),
     TABLE(['Provider', 'You get', 'Where the address goes', 'You need'], [
         ['**Disabled** (default)', 'only what your resolver says', 'nowhere', 'nothing'],
-        ['**IPinfo Lite**', 'ASN, AS name, country, continent', 'sent to `api.ipinfo.io` over HTTPS, with your token in an `Authorization: Bearer` header; 10-second timeout, no cookies', 'a free IPinfo token, kept in the Keychain and sent only to ipinfo.io'],
+        ['**IPinfo Lite**', 'ASN, AS name, country, continent', 'sent to `api.ipinfo.io` over HTTPS, with your token in an `Authorization: Bearer` header; 10-second time-out, no cookies', 'a free IPinfo token, kept in the Keychain and sent only to ipinfo.io'],
         ['**Local MMDB**', 'city, region and an approximate place (a City file); the network’s owner (an ASN file)', '**nowhere**: it reads `.mmdb` files on this Mac (IPinfo Lite, MaxMind GeoLite2, DB-IP)', 'up to two files: *City* first, *ASN* second; the first file’s answer comes first and the second fills gaps'],
         ['**RIR files (local)**', 'the country the block’s holder registered in, which registry delegated it, and when', '**nowhere**: it searches the five registries’ delegation files (ARIN, RIPE NCC, APNIC, LACNIC, AFRINIC), which you **Download** once in Settings (about 45 MB; the download carries no address)', 'a one-time download; **Update** and **Remove** are in Settings'],
         ['**DNS (Team Cymru)**', 'ASN, network block (CIDR), country code', 'in a **DNS TXT question through your Mac’s resolver** to Team Cymru’s IP-to-ASN service', 'nothing'],
@@ -206,7 +206,7 @@ blocks = [
             'No IP database knows where a machine *is*. It knows what the registries say, what network operators publish and what measurement companies infer. Country-level answers are good; city-level ones are far less reliable in every database, and the coordinates are a guess drawn as a point. The RIR file is the clearest case: it says where the block’s **holder registered**, which is usually, not always, where the block is used. A company in one country can run a datacentre in another with the same block. Never use a city from an IP lookup as evidence of where a person is.'),
     H3('Check Certificate: a handshake and nothing else', 'checkcert'),
     P('''Once there is text in the query box, a **Port** field (443 by default) and a **Check Certificate** button appear. Its tooltip is the whole contract: *a TLS handshake only: no request is sent, and a certificate this Mac refuses is looked at, never accepted.*'''),
-    UL('It makes a **TLS handshake** with the host you typed (the name you typed is sent as the SNI name, and ALPN offers `h2` and `http/1.1`), with a **10-second** timeout, then **closes the connection before any application data** is sent. No HTTP request goes out.',
+    UL('It makes a **TLS handshake** with the host you typed (the name you typed is sent as the SNI name, and ALPN offers `h2` and `http/1.1`), with a **10-second** time-out, then **closes the connection before any application data** is sent. No HTTP request goes out.',
        'It shows `TLS version · negotiated protocol` (such as `TLS 1.3 · h2`) and the **same certificate view** as the [Connection tab](#httpclient/certs): verdict, covers or does not cover, fields, fingerprints, PEM and DER.',
        '**A certificate the system refuses is displayed and the handshake ends there.** So expired, self-signed and wrong-host certificates can be inspected here even though Requests mode could never send to them. A trusted handshake is allowed to finish, to read the version and ALPN, and is then closed.',
        'Not offered: revocation fetching (the OCSP and CRL addresses are shown, never fetched), Certificate Transparency log lookups, pinning or trusting from here, and TLS that starts in plain text (SMTP STARTTLS and the like). Failures show a red message: a bad port, no answer in ten seconds, a connection error.'),
@@ -222,7 +222,7 @@ blocks = [
         ['**A cut-over to a new host**', '**A / AAAA** and **NS** before and after, remembering that your cache may be stale and that *this* resolver is only one of the world’s'],
         ['**Certificate expiry and coverage**', '**Check Certificate** on each name and port you serve (`443`, but also the mail and API ports): days left, and whether the name is covered'],
         ['**A link you do not trust**', 'does the name resolve, to what kind of address, whose network, and who issued its certificate and when? (workflow 3, below)'],
-        ['**An asset inventory**', 'for each hostname you own: which are private, which are public, which networks they sit in, which still point at services you shut down'],
+        ['**An asset inventory**', 'for each host name you own: which are private, which are public, which networks they sit in, which still point at services you shut down'],
     ]),
 
     H2('Three jobs, start to finish', 'workflows'),
@@ -617,7 +617,7 @@ blocks = [
     CALLOUT("try", "Be a polite client", "Send a handful of requests, not a loop. Follow a site's `robots.txt` and rate limits, and use public examples (`example.com`, `iana.org`) or services you run."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''You can now question a site and an address as well as a service, and check who answers. A file cannot be asked. Next: [P01: What Is Really on This USB Stick?](#itp-magic) gives you a pile of them, and some have the wrong name. [Defending Your Mac and Servers](#defend) turns what you have been looking at from the outside into a checklist for the inside: audit your Mac, harden a server and read the logs that these requests leave behind. To look something up again: [DNS](#dns) and [OSINT and Passive Reconnaissance](#hack-osint) for Host Lookup.'''),
+    P('''You can now question a site and an address as well as a service, and check who answers. A file cannot be asked. Next: [P01: What Is Really on This USB Stick?](#itp-magic) gives you a pile of them, and some have the wrong name. [Defending Your Mac and Servers](#defend) already turned looking from the outside into a checklist for the inside: audit your Mac, harden a server and read the logs that these requests leave behind. To look something up again: [DNS](#dns) and [OSINT and Passive Reconnaissance](#hack-osint) for Host Lookup.'''),
 
 ]
 
@@ -638,4 +638,12 @@ CHAPTER = chapter('httpclient-explore', 'Web Studio: Extract, Site Explorer and 
                    'Map a site from robots.txt and sitemaps without guessing, apply RFC 9309 matching, and explain why robots.txt is not access control',
                    'Look up a name or address, read its address kind and DNS records, and say which lookup service learns what',
                    'Work through a slow API and a site review from start to finish, and check a suspicious link with the least visible step first'],
-                  blocks, terms, level='intermediate', part='proj', file='43p-2b-httpclient-explore.gm', section='Tools and hardening')
+                  blocks, terms, level='intermediate', part='proj', file='43p-2b-httpclient-explore.gm', section='Tools and hardening',
+                  needs=['httpclient', 'dns', 'hack-osint'],
+                  summary=[
+                      'Extract turns the response already in hand into lists and tables. Opening the tab requests nothing. A cell a spreadsheet would run as a formula gets a leading apostrophe.',
+                      'Download, image previews and Crawl follow the address rules of the previous chapter. A host written as a number in anything but four plain decimal parts is refused outright.',
+                      'Site Explorer maps only what the site publishes or you fetched. `robots.txt` is a request to well-behaved crawlers, not a lock. RFC 9309 lets the longest matching rule win.',
+                      'Host Lookup says what kind of address a name or an address is, and which DNS records it has. Only a public address is ever sent to a lookup service, and only the address, never the name you typed.',
+                      'Check Certificate makes a TLS handshake and stops. A certificate the system refuses is looked at, never accepted. Next, P01 asks what a file is, not what a server says.',
+                  ])

@@ -1,0 +1,127 @@
+{
+ "unit": "U24a",
+ "chapters": [
+  "itp-intro",
+  "httpclient",
+  "httpclient-explore",
+  "itp-magic"
+ ],
+ "base": "a943c128cd3899ca6efe0d5cf4902d090a769c3a",
+ "times": {
+  "itp-intro": {"formula": 24.71, "rounded": 25, "stated": 30},
+  "httpclient": {"formula": 107.04, "rounded": 105, "stated": 105},
+  "httpclient-explore": {"formula": 108.83, "rounded": 110, "stated": 110},
+  "itp-magic": {"formula": 50.79, "rounded": 50, "stated": 90}
+ },
+ "errata": {
+  "E018": "already fixed. The solution of itp-magic-ex2 still uses grep -obUa, without -P.",
+  "E033": "already fixed. The robots explanation in httpclient-explore still says Python 3.12 uses the first matching rule.",
+  "E283": "already fixed. The intro lab still says eleven files and five names.",
+  "E284": "the Phase 3 cells were wrong, and the first fix followed the lab itpmap. The second reader checked the project chapters. Bytes Used in is now P01, P02, P03, P04, P05 and P12. Local API, Automations Used in is now P08. Containers, Remote ports Used in is now P06. The lab itpmap still maps Bytes JWT to project 8, Automations to 8 and 10, and the Containers panel to 7. src/ is a lead file.",
+  "E285": "already fixed. The intro table still gives P07 90 minutes.",
+  "E286": "already fixed. The rules paragraph still says opening a Browser Visit sends a GET.",
+  "E287": "already fixed. The modes box and the rules paragraph still say Map runs open, and open fetches robots.txt.",
+  "E288": "already fixed. The address exercise still defines reserved and names the ranges.",
+  "E289": "already fixed. magic still says five names disagree with the bytes.",
+  "E290": "already closed. Step 3 still says three files have no extension.",
+  "E330": "already fixed. The old app names are gone.",
+  "E331": "already fixed. The stray apostrophes in the fill and JSONPath explanations are gone."
+ },
+ "errata_new": [],
+ "locked": [],
+ "later": [
+  [
+   "Audit U24a asked to move extract, explore, lookup, workflows and reference to httpclient-explore, and to split practice, real and next. Phase 3 had already done S2. Nothing moved between chapters in this unit.",
+   "Audit U24a, consolidation map; user rule for Phase 4"
+  ],
+  [
+   "The danger box Use it on what is yours stands in both Web Studio openings, with the same words. The first half still names Crawl, Download and Host Lookup, which the second half teaches. Changing those words waits for Gotti. The box was not edited.",
+   "Audit U24a, locked box; D13"
+  ],
+  [
+   "A heading of its own for the project in itp-magic. The project, both exercises and the checkpoint now stand under Practice. The audit had asked for a heading such as The project: examine the stick. Practice is the common shape.",
+   "Audit U24a, Later; STYLE.md"
+  ],
+  [
+   "httpclient-explore has no opening picture and no caption in data/placements.json. The audit proposed the sources of the map, or the four services that learn an address. placements.json is a lead file.",
+   "Audit U24a, Later"
+  ],
+  [
+   "The note About the tool stands almost word for word in every Field Project. One home in itp-intro would be a later merge. Nothing moved.",
+   "Audit U24a, Later"
+  ],
+  [
+   "The numbers of the app can only be checked in the app. They were not checked here.",
+   "Audit U24a, Later"
+  ],
+  [
+   "The project boxes of the other Field Projects belong to the lead. The P01 box in data/placements.json already sends the reader to itp-intro/setup and itp-intro/report.",
+   "Audit U24a, Project boxes"
+  ],
+  [
+   "No chapter in this unit had a run of three or more command cards. None was moved. No Common mistakes section was invented. itp-magic and the two Web Studio chapters already had See it for real. itp-intro has none, and none was invented.",
+   "STYLE.md"
+  ],
+  [
+   "The polite-client try boxes still name example.com and iana.org. Those lookups were already in the unit start. No new lookup was added. Practice sites stay badssl.com and toscrape.com, with their local fallbacks.",
+   "Rule 8; user rule 11"
+  ]
+ ],
+ "placements": [
+  "httpclient-explore has no caption and no opening picture. Lead file, not edited. The audit proposed a picture of the map sources or of the four services that learn an address."
+ ],
+ "redirects": [],
+ "terms": [
+  "chain of custody and triage are now used in the text of itp-intro, as the audit asked. The glossary entries stay.",
+  "JSON-LD and microdata are explained where the extract table names them.",
+  "No glossary term was moved or dropped in this unit."
+ ],
+ "follow": [
+  "after fields: itp-intro hack-blue, httpclient itp-intro, httpclient-explore httpclient, itp-magic httpclient-explore. The build succeeded. No cycle.",
+  "itp-magic level is intermediate, as the blueprint says. The project box level matches. The intro table row for P01 says intermediate. The other three chapters keep their levels.",
+  "Study times: itp-intro formula 24.71, nearest five 25, stated 30. The chapter is the orientation of the Field Projects part, and rule 6 exempts an orientation chapter, so the stated 30 stays. httpclient 107.04 / 105 / 105. httpclient-explore 108.83 / 110 / 110. itp-magic formula 50.79, nearest five 50; the project states 90, and a Field Project keeps that time.",
+  "Practice headings added in itp-intro and itp-magic. httpclient and httpclient-explore already had Practice. Item IDs stay.",
+  "README and contents tables are generated by the lead.",
+  "The second reader of Task 4.4 compared aa26b59 with 16cdc2a and reported FAIL. The answers are in changes/U24a.md. This editor does not approve the text."
+ ],
+ "facts": {
+  "itp-intro": [
+   "opening: new link #hack-blue and new number Two, the two Web Studio chapters that now stand first",
+   "map: missing 120 and new 90 are E285, already in the unit start. New before is the triage sentence",
+   "report: new link #wltest/report",
+   "tool: checkpoint moved to practice. New links #httpclient and #httpclient-explore. New P01, P03 and P04 are the Bytes projects whose chapters name that panel. Missing P07 is the Containers cell: ch_itp_07_tunnels.py never names the Containers panel or Remote ports. P08, P10 and P11 were removed from cells those chapters do not support",
+   "practice is new"
+  ],
+  "httpclient": [
+   "opening: new link #itp-intro",
+   "why and rules: new open and robots.txt are E287, already in the unit start",
+   "practice: the stray apostrophe is E331, already in the unit start",
+   "host name and time-out are spelling. The facts script did not list them"
+  ],
+  "httpclient-explore": [
+   "lookup: new link #hack-dns/mail",
+   "explore: new robots.txt and one request against phase3 are from the Phase 3 split, already in the unit start",
+   "practice: missing not, and the new ranges, NAT64, 6to4 and Python versions, are E033 and E288, already in the unit start",
+   "Disallow: /internal-reports/ stays in explore and in the robots exercise"
+  ],
+  "itp-magic": [
+   "opening: new links #httpclient-explore and #itp-intro/setup. New not, the sentence that a file cannot be asked",
+   "magic: missing Three, IMG_0412, README and not against phase3 are E289, already in the unit start. New link #formats/magic and new eleven",
+   "polyglot, map, crc: new links to the home sections",
+   "dsstore: the project, both exercises and the checkpoint moved to practice. The section lost more than 10% of its words because of that move. It was read again. The teaching claims stay",
+   "practice is new. New links #itp-intro/setup and #itp-intro/report. New .DS_Store is the heading of the moved checkpoint"
+  ]
+ },
+ "questions": [
+  "Should itp-intro state 25 minutes, the formula nearest five, or keep 30 as the orientation chapter of the Field Projects part?",
+  "The danger box Use it on what is yours in httpclient still names Crawl, Download and Host Lookup. Should those words change, or should the same box stay in both openings?",
+  "Should httpclient-explore get an opening picture and a caption?"
+ ],
+ "not_run": [
+  "A further second reading of the corrected cells has not run.",
+  "test/links.py, npm test and the browser reader were not run.",
+  "The iTERMiNAL app was not opened. The app numbers in the chapters were not checked again.",
+  "iana.org and the lookup services named in Host Lookup were not contacted.",
+  "grep -obUa on holiday.png was not run again. E018 already records the fix."
+ ]
+}
