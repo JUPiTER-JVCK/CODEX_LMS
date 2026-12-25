@@ -2,8 +2,8 @@ from rf import *
 
 # Part "RF & Wireless Instruments", chapter 5 of 10. Labs: rfiq, rffold (src/ws-9-rf.js). tools/rf_fixtures.py --iq writes a full-size tone.
 blocks = [
-    P('''[Radio from the Ground Up](#rf-physics) estimated whether a signal should arrive, and what is left of it. It could not show the wave itself. A receiver that hands you finished frames hides the signal: if something is wrong with the wave, you get nothing. A Wi-Fi adapter, later in this part, works that way. A **software-defined radio** (SDR) hands over the raw measurements and leaves the rest to software, so the same small receiver can show an FM station, a weather sensor or an aircraft.
-    This chapter explains those measurements with the **RTL-SDR Blog V3**, a receiver only: it has no transmit chain [DS]. You will follow a wave through tuner, sampler, filter and USB, turn bytes into a signal, find a tone in it, set the gain sensibly, and see how a signal can turn up at a frequency where nobody is transmitting. The background on decibels, noise and overload is in [Radio from the Ground Up](#rf-physics).'''),
+    P('''[Radio from the Ground Up](#rf-physics) estimated whether a signal should arrive, and what is left of it. The wave itself was still hidden. A Wi-Fi adapter, later in this part, gives you finished frames. If something is wrong with the signal itself, it gives you nothing. A **software-defined radio** (SDR) hands over the raw measurements and leaves the rest to software, so the same small receiver can show an FM station, a weather sensor or an aircraft.
+    This chapter explains those measurements with the **RTL-SDR Blog V3**, a receiver only: it has no transmit chain [DS]. You will follow a wave through tuner, sampler, filter and USB, turn bytes into a signal, find a tone in it, set the gain sensibly, and see how a signal can turn up at a frequency where nobody is transmitting. [Radio from the Ground Up](#rf-physics) has the background on decibels, noise and overload.'''),
     permission(),
     no_hardware('You will generate the samples yourself in Python.'),
 
@@ -356,7 +356,7 @@ blocks = [
     H2('When it does not work', 'trouble'),
     TABLE(['Symptom', 'Layer', 'First check'], [
         ['`No supported devices found`', 'USB', '`lsusb` lists USB devices, as the Wi-Fi adapter chapter will show: is `0bda:2838` listed? Try another port'],
-        ['`usb_claim_interface error -6`', 'kernel driver', 'the TV driver has the device: blacklist `dvb_usb_rtl28xxu` (tell the kernel not to load it), then replug [CR]'],
+        ['`usb_claim_interface error -6`', 'kernel driver', 'the TV driver has the device: blacklist `dvb_usb_rtl28xxu` (tell the kernel to leave that driver unloaded), then replug [CR]'],
         ['`usb_open error -3`', 'permissions', 'install the udev rules of the package (the Linux files that say who may open the device), then replug'],
         ['Found, but only noise', 'antenna', 'the connector: is there a centre pin? A strong FM station is a good test'],
         ['Everything is slightly off frequency', 'clock', 'measure the ppm error'],

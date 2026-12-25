@@ -203,7 +203,7 @@ blocks = [
        '**Byte 4** changes whenever anything changes, and follows no value. That is how a checksum behaves.'),
     ANAT('The frame of the unknown sensor', [('2a', 'ID, 42'), ('9', 'battery good, channel 1 (still a guess)'), ('0 d6', '12-bit signed temperature: 214 tenths'), ('30', 'humidity: 48 %'), ('%02x' % F[0][4], 'check value')]),
     H3('Find the checksum', 'checksum'),
-    P('''A check value is worth finding, because it turns “the numbers look right” into a test that could have failed. [Codes](#codes/checks) is the home of the cyclic redundancy check. This section only uses one. There are only a few usual suspects. Try them all on all recordings, and accept only a rule that fits **every** one:'''),
+    P('''A check value is worth finding, because it turns “the numbers look right” into a test that could have failed. [Codes](#codes/checks) is the home of the cyclic redundancy check. This section uses one, and the full explanation stays there. There are only a few usual suspects. Try them all on all recordings, and accept only a rule that fits **every** one:'''),
     RUN('''
     frames = [bytes.fromhex(h) for h in (%s)]
 
