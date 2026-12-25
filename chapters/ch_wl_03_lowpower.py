@@ -12,14 +12,14 @@ th = lambda n, a, b: hexs(frame(T, n)[a:b])
 mh = lambda n, a, b: hexs(frame(M, n)[a:b])
 
 blocks = [
-    P('''Smart-home gadgets (bulbs, sensors, plugs, locks, thermostats) mostly do not use Wi-Fi: it is power-hungry and a home with eighty devices would swamp a router. They use a **low-power mesh radio**, where each mains-powered device relays the messages of its neighbours, so the network reaches every room without a strong signal and without a battery-draining connection. This chapter covers the three protocols you will meet most: **Zigbee**, **Thread**, and **Matter**, the application layer that runs on top of Thread and Wi-Fi to make devices from different makers work together.
-    All three have a security story with the same four parts as Wi-Fi and Bluetooth: **joining** (how a new device gets the network key), **keys** (what they protect and how they change), **message protection** (encryption and integrity of every packet) and **replay defence** (a recorded message must not work twice). The captures here let you watch each one.'''),
+    P('''[Bluetooth and Bluetooth Low Energy](#ble) followed one phone and one lock, from the first advertisement to an encrypted command. Smart-home gadgets (bulbs, sensors, plugs, locks, thermostats) mostly do not use Wi-Fi: it is power-hungry and a home with eighty devices would swamp a router. They use a **low-power mesh radio**, where each mains-powered device relays the messages of its neighbours, so the network reaches every room without a strong signal and without a battery-draining connection. This chapter covers the three protocols you will meet most: **Zigbee**, **Thread**, and **Matter**, the application layer that runs on top of Thread and Wi-Fi to make devices from different makers work together.
+    All three have a security story with the same four parts as every wireless protocol in this book: **joining** (how a new device gets the network key), **keys** (what they protect and how they change), **message protection** (encryption and integrity of every packet) and **replay defence** (a recorded message must not work twice). The captures here let you watch each one.'''),
     CALLOUT('warn', 'Only test what is yours',
             'The captures in this chapter are made up. On real devices, only sniff and test your own network, in your own home or lab. A device that has joined a Zigbee, Thread or Matter network can be locked out or factory-reset by a wrong move, and you may not be able to put it back without the manufacturer\'s app. Test on spare devices.'),
 
     permission('The captures here are synthetic. With live equipment, follow only your own peripherals and your own mesh.'),
 
-    H2('Where they sit', 'stack'),
+    H2('The protocol stacks: where Zigbee, Thread and Matter sit', 'stack'),
     TABLE(['Layer', 'Zigbee', 'Thread', 'Matter'], [
         ['Application', 'Zigbee Cluster Library (ZCL): "OnOff", "Level", ...', 'none: Thread is only a network', '**Matter**: data model of clusters, with commissioning and security'],
         ['Transport', 'APS (Application Support)', 'UDP (and TCP)', 'UDP, port 5540, with its own reliability layer'],
@@ -28,7 +28,7 @@ blocks = [
         ['Radio', '2.4 GHz, 16 channels (11 to 26), 250 kbit/s', 'the same', 'the same, or Wi-Fi, or wire'],
     ], 'The stacks side by side'),
     P('''**IEEE 802.15.4** is the shared base for Zigbee and Thread. Its frames are tiny (at most 127 bytes), addresses are either 16-bit **short** addresses assigned when a device joins or 64-bit **extended** addresses burned in at manufacture, and it can encrypt and authenticate each frame with `AES-CCM*` (a CCM variant that also allows "encrypt only" and "authenticate only"), with a **security level** from 0 (none) to 7 (encrypt and a 128-bit MIC). The level we meet most is **5**: encrypt, with a 4-byte MIC. Zigbee and Thread each build their own key management on top; the link layer only provides the cipher and a **frame counter** that goes into the nonce.
-    The **Zigbee** and **Thread** protocols are *not* interoperable, because the layers above 802.15.4 differ; they share a radio chip. **Matter** is not a radio protocol at all. It sits on IP, so a Matter device is a Thread device, a Wi-Fi device or an Ethernet device with Matter on top, and a **border router** connects Thread to the home\'s IP network.'''),
+    **APS**, the Application Support layer, carries messages between applications and names endpoints and clusters. **ZCL**, the Zigbee Cluster Library, is the common set of commands and attributes, such as On/Off. The **Zigbee** and **Thread** protocols are *not* interoperable, because the layers above 802.15.4 differ; they share a radio chip. **Matter** is not a radio protocol at all. It sits on IP, so a Matter device is a Thread device, a Wi-Fi device or an Ethernet device with Matter on top, and a **border router** connects Thread to the home\'s IP network. **6LoWPAN** compresses and fragments IPv6 so that it fits in those 127-byte frames; Thread explains it in the next sections.'''),
 
     P('''Zigbee and Thread are identical in the two lowest rows of the table. That is why one sniffer firmware serves both, and why a Zigbee frame and a Thread frame can sit next to each other on the same channel. They separate only at the network layer. [Bluetooth LE](#ble/stack) shares nothing with them except the frequency band. The lab compares Bluetooth LE, Zigbee and Thread:'''),
     WIDGET('rflayers'),
@@ -99,7 +99,7 @@ blocks = [
     ''' % tuple(frame(Z, n).hex() for n in (1, 2, 3, 5))),
     P('''Read them in order, and you see a device join a Zigbee network. It asks everybody “which networks are here?”. The device that runs the network answers with a beacon. The newcomer introduces itself with its long factory address. From then on it uses a short one, because every byte costs 32 µs of battery. Note the pair *long and short address*: it is sent openly in the association response, packet 4. The section on [Zigbee](#lowpower/zigbee) goes through the same capture for its keys.'''),
     CALLOUT('gotcha', '“Secured: False” does not mean unencrypted', 'The last frame is a normal Zigbee data frame, and its MAC layer says that it is not secured. That is true for *this* layer. Zigbee encrypts one floor higher, in the network layer. Thread does it the other way round: it secures the MAC on every hop. Matter secures its own messages and can also run over networks that do not secure the link. Always say **which layer** you mean when you write “encrypted”.'),
-    H3('Who may speak?', 'csma'),
+    H3('CSMA/CA: who may speak?', 'csma'),
     P('''There is no conductor. Before sending, a device waits for a short random time and then listens for 128 µs. If the channel is busy, it waits again, for longer on average. This is **CSMA/CA**, the same politeness that [Wi-Fi uses](#rf-physics/sharing), with other numbers. The acknowledgement follows 192 µs after the frame and has no address at all, only the sequence number:'''),
     RUN('''
     BYTE = 32                                                    # microseconds
@@ -120,7 +120,7 @@ blocks = [
     H2('Zigbee', 'zigbee'),
     P('''A Zigbee network has one **coordinator** (it forms the network and is usually the **trust center**, which hands out keys), **routers** (mains-powered devices that relay) and **end devices** (battery sensors that sleep and talk to a parent router). It is identified by a 16-bit **PAN ID** and a 64-bit **extended PAN ID**, and each device gets a 16-bit network address when it joins.'''),
     H3('Joining, in the capture'),
-    P('''Open the Zigbee capture below. The first four packets are the join you decoded [above](#lowpower/wpan-mac): the new device sends a **Beacon Request** (an 802.15.4 command: "who is here?"), a router or coordinator answers with a **Beacon** that says whether joining is allowed (the *association permit* bit), and the device sends an **Association Request** and receives an **Association Response** with its new short address. These first packets are **not encrypted**: nothing yet identifies the network or the device. That is normal; the secret arrives next.'''),
+    P('''Open the Zigbee capture below. The first four packets are the join you decoded [above](#lowpower/wpan-mac): the new device sends a **Beacon Request** (an 802.15.4 command: "who is here?"), a router or coordinator answers with a **Beacon** that says whether joining is allowed (the *association permit* bit), and the device sends an **Association Request** and receives an **Association Response** with its new short address. These first packets are **not encrypted**. Packet 2 already names the network, PAN ID `0x1a2b`, and packet 3 already carries the joiner’s 64-bit address. That is normal. This capture has no transport-key packet: packet 5 is already a secured data frame, the On/Off toggle. On a real network the network key would arrive in a transport-key command after the join.'''),
     WCAP(Z, [
         {'q': 'What short (16-bit) address does the coordinator assign to the joining device? (hex)', 'ok': ['3c4d', '0x3c4d'], 'hint': 'Packet 4, the Association Response: "Assigned short address".'},
         {'q': 'What is the PAN ID of the network?', 'ok': ['1a2b', '0x1a2b'], 'hint': 'Any of packets 2 to 5.'},
@@ -176,7 +176,7 @@ blocks = [
     P('''So counters must **never go backwards**, and they must survive a loss of power. Three things can go wrong. A **sender** whose firmware starts again from zero after a battery change is ignored by its neighbours until the count passes the old value, or worse, the neighbours\' firmware has been made tolerant to avoid the complaint. Either is worth testing in your own lab, and visible in a capture without any key. A **receiver** that loses its counters at a power cycle, or gets old ones back with a firmware reset, can be [replayed](#sdr-signals/security) against for a long time. And a device that does not check the counter at all accepts any recording.'''),
 
     H2('Thread', 'thread'),
-    P('''**Thread** is a mesh network that is simply IPv6: every device has an IP address, and standard tools and protocols (UDP, DTLS, DNS-SD) apply. The 802.15.4 frames carry IPv6 through **6LoWPAN**, described next. Roles are **leader** (one per network, it manages router IDs and the network data), **routers**, **router-eligible end devices (REEDs)**, **end devices**, and **border routers** that connect to Wi-Fi or Ethernet. Routers elect themselves and form a mesh; if the leader leaves, another takes over, so the mesh itself has no single point of failure.'''),
+    P('''**Thread** is a mesh network that is simply IPv6: every device has an IP address, and standard tools and protocols apply: UDP, **DTLS** (Datagram TLS: TLS carried over UDP, named in [TLS: Encryption in Transit](#tls)) and DNS-SD (DNS-based service discovery). The 802.15.4 frames carry IPv6 through **6LoWPAN**, described next. Roles are **leader** (one per network, it manages router IDs and the network data), **routers**, **router-eligible end devices (REEDs)**, **end devices**, and **border routers** that connect to Wi-Fi or Ethernet. Routers elect themselves and form a mesh; if the leader leaves, another takes over, so the mesh itself has no single point of failure.'''),
     H3('6LoWPAN: the internet in 127 bytes', 'thread-up'),
     P('''Thread carries real IPv6 packets. The IPv6 header has 40 bytes and UDP adds 8. Of the 127 bytes, 21 or more belong to the MAC with its security, so 48 bytes of header would leave little for the message. 6LoWPAN solves this by leaving out whatever the receiver can work out for itself:'''),
     TABLE(['Field of the IPv6 header', 'Normal size', 'Compressed', 'Why it can go'], [
@@ -247,12 +247,6 @@ blocks = [
     H3('Joining a network: commissioning'),
     P('''A new device does not just receive the master key. Thread uses a **commissioning** step in which a **commissioner** (a phone app, or a border router) and the new **joiner** run **J-PAKE**, a *password-authenticated key exchange*, over **DTLS**, using a short **joining passphrase (PSKd)** printed on the device. J-PAKE gives a property that Matter relies on too (next section): an eavesdropper who records the whole exchange cannot try passphrases offline, because the exchange does not reveal anything to test a guess against; each guess needs a live run with the real device. If the exchange succeeds, the commissioner hands over the network credentials (master key, PAN ID, channel, network name) inside the DTLS session. The lab does not include this exchange (it would need a full DTLS implementation), so there is no capture of it; the protocol is described in the Thread specification.'''),
 
-    CHECK('rfdev-layers-checkpoint', 'Layer by layer',
-          Q('Why does a Zigbee frame contain two pairs of addresses?', [('One for this hop, one for the whole journey', True), ('One is a backup', False), ('One is encrypted', False)], 'As with Ethernet and IP.'),
-          Q('How can 802.15.4 decode a symbol with several wrong chips?', [('It picks the most similar of 16 patterns', True), ('It asks for a repeat of each chip', False), ('It uses AES', False)], 'The patterns differ in many places.'),
-          Q('A lamp’s hub got an 802.15.4 acknowledgement. What is certain?', [('The lamp is on', False), ('The next hop received the frame intact', True), ('The command was decrypted', False)], 'Only the application can say more.'),
-          Q('Thread’s first byte after the MAC is `0x7e`. What is it?', [('A compressed IPv6 header', True), ('An uncompressed IPv6 header', False), ('A Zigbee network header', False)], '0x60 to 0x7f is the compressed form.')),
-
     H2('Matter', 'matter'),
     P('''**Matter** (from the Connectivity Standards Alliance, the group behind Zigbee) is an application layer that lets a bulb from one maker be controlled by a hub from another. A device is modelled as **endpoints** with **clusters**; a cluster is a set of **attributes** (state), **commands** and **events**. Cluster `0x0006` is *On/Off*, and its command number 2 is *Toggle*. Messages are carried in **UDP, port 5540**, over IPv6. A Matter message has two headers and a payload:'''),
     DUMP(M, 1, 62, 61, '''
@@ -272,7 +266,7 @@ blocks = [
        '**PASE** (Passcode-Authenticated Session Establishment). Phone and device run **SPAKE2+**, a password-authenticated key exchange, with the passcode. Messages 1 and 2 (`PBKDFParamRequest` and `Response`) negotiate the parameters, including the **salt** and the number of **PBKDF2 iterations** that stretch the passcode, then messages 3 to 5 (`Pake1`, `Pake2`, `Pake3`) are the exchange itself, and message 6 (`StatusReport`) reports success. Like J-PAKE, SPAKE2+ lets an eavesdropper who records the exchange learn nothing to test passcode guesses against offline.',
        '**Attestation.** Over the new encrypted session the device proves it is a genuine, certified product: it signs a challenge with its **device attestation certificate (DAC)**, which chains through a **product attestation intermediate (PAI)** to a **product attestation authority (PAA)** that the controller trusts. A counterfeit or unlicensed device cannot do this.',
        '**Operational credentials.** The controller installs a **root certificate** and gives the device a **node operational certificate (NOC)** that names the **fabric** (the set of controllers and devices that trust one another: a "home") and the device\'s **node ID**. A device can belong to several fabrics at once (for example Apple Home and a Google hub) and keeps keys and access rules separate for each.',
-       '**CASE** (Certificate-Authenticated Session Establishment). From now on controller and device establish sessions with **Sigma**-style exchanges using their NOCs and ephemeral elliptic-curve Diffie-Hellman keys, giving fresh session keys each time, and each side knows which fabric and node it is talking to. **Access control lists** on the device then decide what each controller may do.'),
+       '**CASE** (Certificate-Authenticated Session Establishment). From now on controller and device establish sessions with **Sigma**-style exchanges, a handshake in which each side proves a certificate and contributes a fresh elliptic-curve value, using their NOCs and ephemeral elliptic-curve Diffie-Hellman keys, giving fresh session keys each time, and each side knows which fabric and node it is talking to. **Access control lists** on the device then decide what each controller may do.'),
     P('''The capture covers step 2 and what follows. The first six messages are PASE and are **unsecured**: the session ID is 0 and every field is readable. Messages 7 and 8 are an encrypted `InvokeRequest` (Toggle) and its response, inside the new session, with a non-zero **session ID** in the header. Open it:'''),
     CALLOUT('danger', 'The lab Matter capture is not a real key exchange',
             'The values in messages 3 to 5 (`pA`, `pB`, `cB`, `cA`) are **random placeholders**, not the output of SPAKE2+, and the two session keys for messages 7 and 8 are **made up** and printed below. A real PASE session has no keys you can read off a page. The capture shows the *shape* of the protocol (headers, opcodes, counters, the encrypted format) and lets you check AES-CCM and tampering, nothing more. The TLV bodies are plausible but written by hand for this lab and not checked against a real device.'),
@@ -326,7 +320,7 @@ blocks = [
     P('''These three lines are the heart of replay defence. An attacker who wants a recorded message to look new would have to **raise the frame counter** (otherwise the receiver rejects it), but the counter is in the nonce and in the authenticated header, so changing it makes the MIC fail. The counter cannot be altered without the key; and without the counter check a recording works forever. Matter does the same with its message counter, which it also keeps in the always-readable header, authenticated as AAD. (In the last run only packet 7 fails: the untouched response, packet 8, still verifies under the other key.)'''),
     P('''To view the same captures in **Wireshark**: open the pcap (Download it from the widget). For **Zigbee**, add the key under *Edit, Preferences, Protocols, ZigBee, Pre-configured Keys*; the NWK payload then decrypts and the Info column reads *ZCL OnOff: Toggle*. For **Thread**, add the master key under *Edit, Preferences, Protocols, IEEE 802.15.4, Decryption Keys* with the key type "Thread hash"; the MLE messages then read *Link Request* and *Link Accept*. For **Matter**, use *Analyze, Decode As*, UDP port 5540, *Matter*; the headers are decoded, but Wireshark 4.2 cannot decrypt Matter, so use the script for that part. In every case, select a field and watch the matching bytes light up in the hex pane, then bring up *View, Show Packet Bytes* for the bit view.'''),
 
-    H2('What has gone wrong, by class', 'weak'),
+    H2('Known weaknesses: what has gone wrong, by class', 'weak'),
     TABLE(['Class of problem', 'Where it shows up (public research)', 'Lesson'], [
         ['A well-known key during join', 'the default Zigbee trust-center link key; sniffing a join of an older device reveals the network key', 'use install codes; treat the join as a security event'],
         ['Commissioning that trusts proximity', 'Zigbee Touchlink: devices that accept commands during a factory-reset or "steal" procedure from anyone near', 'commissioning needs authentication of the commissioner'],
@@ -345,6 +339,12 @@ blocks = [
        '**Hubs and bridges:** how are the border router or hub, the phone app and the cloud account protected?',
        '**Updates:** are over-the-air updates signed, and how long are devices supported?'),
 
+    H2('Practice', 'practice'),
+    CHECK('rfdev-layers-checkpoint', 'Layer by layer',
+          Q('Why does a Zigbee frame contain two pairs of addresses?', [('One for this hop, one for the whole journey', True), ('One is a backup', False), ('One is encrypted', False)], 'As with Ethernet and IP.'),
+          Q('How can 802.15.4 decode a symbol with several wrong chips?', [('It picks the most similar of 16 patterns', True), ('It asks for a repeat of each chip', False), ('It uses AES', False)], 'The patterns differ in many places.'),
+          Q('A lamp’s hub got an 802.15.4 acknowledgement. What is certain?', [('The lamp is on', False), ('The next hop received the frame intact', True), ('The command was decrypted', False)], 'Only the application can say more.'),
+          Q('Thread’s first byte after the MAC is `0x7e`. What is it?', [('A compressed IPv6 header', True), ('An uncompressed IPv6 header', False), ('A Zigbee network header', False)], '0x60 to 0x7f is the compressed form.')),
     EX('rfdev-layers-ex-fcf', 'How long is the MAC header?', 'py',
        '''Write `header_length(raw)` for the classic 802.15.4 frame format. The frame control field is the first two bytes, little-endian. Bits 10 and 11 give the destination address mode and bits 14 and 15 the source mode: 0 is none, 2 is short (2 bytes) and 3 is long (8 bytes). Each present address is preceded by a 2-byte PAN number, but the source PAN is left out when bit 6 is set. Do not forget the 2 bytes of frame control and the sequence number.''',
        '''
@@ -449,7 +449,7 @@ terms = [
     ('frame counter', 'a number that goes up with every protected frame; part of the nonce and the receiver\'s replay check'),
     ('trust center', 'the Zigbee device (usually the coordinator) that distributes and updates keys'),
     ('install code', 'a per-device secret on a label, used to derive a Zigbee link key for a protected join'),
-    ('6LoWPAN', 'the layer that compresses and fragments IPv6 for 802.15.4'),
+    ('6LoWPAN', 'the layer that compresses IPv6 for 802.15.4 and cuts large packets into fragments'),
     ('MLE', 'Mesh Link Establishment: Thread\'s neighbour-linking protocol, UDP port 19788'),
     ('J-PAKE / SPAKE2+', 'password-authenticated key exchanges: a short secret gives a strong key, and a recording gives nothing to guess against offline'),
     ('PASE / CASE', 'Matter\'s first session (from a passcode) and its operational session (from certificates)'),
@@ -465,7 +465,7 @@ terms = [
 
 CHAPTER = chapter('lowpower', 'Zigbee, Thread and Matter',
                   'The 802.15.4 radio and its mesh protocols, and Matter: frames, joining, keys, AES-CCM message protection and replay defence, with three captures to open in Wireshark and a script that decrypts, tampers and detects replay',
-                  'ble', 130,
+                  'ble', 135,
                   ['Describe how Zigbee, Thread and Matter stack on 802.15.4 and IP',
                    'Explain how 802.15.4 spends bandwidth on robustness, and calculate its airtime',
                    'Follow a Zigbee join, read a secured frame field by field, and decode MAC headers and ZCL reports',
@@ -473,4 +473,12 @@ CHAPTER = chapter('lowpower', 'Zigbee, Thread and Matter',
                    'Derive Thread keys from the master key and explain MLE security',
                    'Explain Matter commissioning (PASE, attestation, CASE) and its message format',
                    'Show with a script that tampering and counter changes break the MIC, and why replay needs a counter check'],
-                  blocks, terms, part='net', file='19c-lowpower.gm', section='Wireless')
+                  blocks, terms, part='net', file='19c-lowpower.gm', section='Wireless',
+                  needs=['ble', 'crypto-symmetric', 'crypto-hashing'],
+                  summary=[
+                      'Zigbee and Thread share the 802.15.4 radio and MAC. Matter is an application layer on IP, over Thread, Wi-Fi or Ethernet.',
+                      '802.15.4 spends bandwidth on robustness and limits frames to 127 bytes. CSMA/CA lets devices share a channel without a conductor.',
+                      'A Zigbee join is only as safe as the link key that protects the network key. A well-known default key lets a recording of the join reveal the network key.',
+                      'Thread derives MLE and MAC keys from one master key. Matter commissions with a passcode, then with certificates.',
+                      'A replayed frame can have a valid MIC. Only the frame counter, and the receiver’s memory of it, stops a recording from working twice.',
+                  ])

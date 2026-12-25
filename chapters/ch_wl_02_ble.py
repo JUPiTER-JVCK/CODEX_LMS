@@ -9,12 +9,13 @@ C = 'ble-pairing'
 HDRS = ', '.join('(%d, 0x%02x, %d)' % (n, frame(C, n)[14], frame(C, n)[15]) for n in range(5, 13))
 
 blocks = [
-    P('''**Bluetooth** is the wireless link between a phone and its watch, headphones, car, lock, thermostat and a hundred smaller things. Two quite different radios share the name. **Bluetooth Classic (BR/EDR)** streams audio and files over a continuous connection. **Bluetooth Low Energy (BLE)**, added in 2010 as part of Bluetooth 4.0, is built for devices that send a few bytes now and then and must run for years on a coin cell. Most new devices, and nearly everything in the smart-home and wearable world, speak BLE, so this chapter follows BLE from the first advertisement to an encrypted command, using a capture of a made-up smart lock.
-    The security questions are the ones from [the Wi-Fi chapter](#wifi), in a harder setting: how does a device with **no screen and no keyboard** agree a secret with a phone, how do keys survive between visits, and how does the link detect tampering and replay?'''),
+    P('''[Capture, Monitor Mode and Injection](#rfdev-wifimon) ended with a hopping Wi-Fi adapter that could miss a single frame. Next come radios that a phone uses for watches, locks and sensors.
+    **Bluetooth** is the wireless link between a phone and its watch, headphones, car, lock, thermostat and a hundred smaller things. Two quite different radios share the name. **Bluetooth Classic (BR/EDR)**, Basic Rate and Enhanced Data Rate, streams audio and files over a continuous connection. **Bluetooth Low Energy (BLE)**, added in 2010 as part of Bluetooth 4.0, is built for devices that send a few bytes now and then and must run for years on a coin cell. Most new devices, and nearly everything in the smart-home and wearable world, speak BLE, so this chapter follows BLE from the first advertisement to an encrypted command, using a capture of a made-up smart lock.
+    The security questions are the ones from [Wi-Fi](#wifi), in a harder setting: how does a device with **no screen and no keyboard** agree a secret with a phone, how do keys survive between visits, and how does the link detect tampering and replay?'''),
     CALLOUT('warn', 'Only test what is yours',
             'The capture in this chapter is made up. If you later look at real Bluetooth devices, use your own, in your own space. Interfering with, tracking or connecting to other people\'s devices is illegal in most places. Real BLE sniffing needs special hardware (a Bluetooth LE sniffer dongle) and, for connections, catching the connection request on air, which is why captures of other people\'s sessions are rare and are not what this chapter is about.'),
 
-    H2('Two radios, one name', 'family'),
+    H2('Bluetooth Classic and Low Energy: two radios, one name', 'family'),
     TABLE(['', 'Bluetooth Classic (BR/EDR)', 'Bluetooth Low Energy'], [
         ['Radio', '79 channels, 1 MHz wide, hopping about 1600 times a second', '40 channels, 2 MHz wide: 3 for advertising, 37 for data'],
         ['Use', 'continuous streams: audio, file transfer', 'short, occasional messages; sensors, locks, trackers'],
@@ -37,7 +38,8 @@ blocks = [
       ⟪g:LL⟫     Link Layer                  advertising, connections, channel hopping, CRC, encryption
       ⟪d:PHY⟫    Physical layer              2.4 GHz radio: LE 1M, 2M or Coded
     '''),
-    P('''The capture below is taken **at the link layer** (Wireshark link type 256, "Bluetooth LE Link Layer with a pseudo-header"), the way a sniffer dongle records what is on the air. The **pseudo-header** (10 bytes before the link-layer packet) is capture metadata, like Radiotap in [the Wi-Fi chapter](#wifi): the radio channel, signal strength, the access address the sniffer followed, and flags saying the packet was dewhitened and its CRC checked.'''),
+    P('''**LE Coded** is a slower way to send, with error correction and longer range. The next section compares the four PHYs.'''),
+    P('''The capture below is taken **at the link layer** (Wireshark link type 256, "Bluetooth LE Link Layer with a pseudo-header"), the way a sniffer dongle records what is on the air. The **pseudo-header** (10 bytes before the link-layer packet) is capture metadata, like Radiotap in [the Wi-Fi chapter](#wifi): the radio channel, signal strength, the access address the sniffer followed, and flags saying the packet was **dewhitened** (unscrambled: whitening mixes the bits so the radio does not see long runs of 0 or 1) and its CRC checked.'''),
 
     H2('The radio: four ways to send', 'ble-phy'),
     P('''BLE sends its bits as [GFSK](#sdr-signals/demod): a little above the centre of the channel for a 1, a little below for a 0. There are four ways to do it, called **PHYs**. They use the same 40 channels and differ in speed and reach:'''),
@@ -47,7 +49,7 @@ blocks = [
         ['LE Coded, S=2', '1 million', '500 kb/s', 'two symbols for each bit'],
         ['LE Coded, S=8', '1 million', '125 kb/s', 'eight symbols for each bit; about four times the range outdoors at best'],
     ], 'One radio, four speeds'),
-    P('''An uncoded packet has a simple shape. Everything before the **PDU** (protocol data unit: here the header and the payload) exists only for the radio:'''),
+    P('''An uncoded packet has a simple shape. Everything before the **PDU** (protocol data unit: here the header and the payload) exists only for the radio. The payload of an encrypted packet ends with a 4-byte **MIC**, a message integrity check that later sections use to catch tampering:'''),
     ASCII('''
       ┌──────────┬────────────────┬────────┬───────────────────────────┬────────┐
       │ ⟪d:preamble⟫ │ ⟪y:access address⟫ │ ⟪b:header⟫ │ ⟪g:payload⟫, 0 to 255 bytes   │ ⟪m:CRC-24⟫ │
@@ -116,9 +118,9 @@ blocks = [
     ff ff ff ff 1f                channel map: all 37 data channels usable
     05                             hop increment 5, sleep clock accuracy 0
     '''),
-    P('''Everything after this packet is a **connection event**: once per interval the two devices meet on a channel and exchange one or more packets. The access address makes this connection\'s packets unmistakable and is, with the CRC initial value, the **only protection against someone injecting packets into the link before encryption starts**: both are random per connection and visible to anyone who heard the `CONNECT_IND`.'''),
+    P('''Everything after this packet is a **connection event**: once per interval the two devices meet on a channel and exchange one or more packets. The **channel map** lists which of the 37 data channels the connection may use. The **supervision timeout** is how long silence is tolerated before the link counts as lost. The access address makes this connection\'s packets unmistakable and is, with the CRC initial value, the **only protection against someone injecting packets into the link before encryption starts**: both are random per connection and visible to anyone who heard the `CONNECT_IND`.'''),
 
-    H3('When does the link give up?', 'ble-timing'),
+    H3('Supervision timeout: when does the link give up?', 'ble-timing'),
     P('''Three numbers from `CONNECT_IND` shape the life of a connection. The **interval** is the time between events. The **latency** says how many events the peripheral may sleep through. The **supervision timeout** says how long silence is tolerated:'''),
     RUN('''
     raw = bytes.fromhex("%s")                       # interval, latency, timeout from packet 4
@@ -150,7 +152,7 @@ blocks = [
         ['`LL_ENC_REQ`, `LL_START_ENC_REQ`', 'switch encryption on', 'from here on you see lengths and times only'],
         ['`LL_TERMINATE_IND`', 'goodbye, with a reason', 'the difference between “ended” and “lost”'],
     ], 'Link-layer control messages to look for'),
-    H3('Where next? Two hopping rules', 'ble-hop'),
+    H3('Channel hopping: two rules', 'ble-hop'),
     P('''Both devices calculate the next channel, and nobody announces it. There are two rules. Rule 1, **channel selection algorithm #1**, adds a fixed step: `next = (last + hop) mod 37`. If the result is a channel that is switched off in the **channel map**, it is replaced by an allowed one, chosen by index. The hop increment here is 5, so the unmapped channel goes 5, 10, 15, 20, 25, 30, 35, then 40 mod 37 = 3, 8, 13, and so on. The capture starts at the third connection event (the first two, on data channels 5 and 10, are not in the file), so its first packet, 5, is on data channel 15.'''),
     P('''The pseudo-header records the **RF channel index** (the frequency, `(MHz - 2402) / 2`), which is the data channel number plus one for channels 0 to 10 and plus two above that, because the advertising channel 38 sits at RF index 12 between them. So packets 5 to 9 are on RF channels 17, 22, 27, 32 and 37, and packet 10 wraps to RF channel 4 (data channel 3). You can read this straight from the first byte of each frame in the hex view.'''),
     P('''Rule 2, introduced with Bluetooth 5, mixes the event number with a value from the access address and gives a sequence without a visible pattern. It respects the channel map too. This program calculates both:'''),
@@ -345,7 +347,7 @@ blocks = [
             'In Just Works the temporary key is a public constant, zero. Everything else in legacy pairing is derived from values that cross the air in clear (the two random numbers and the pairing messages), so **anyone who records the whole pairing can derive the same keys the devices do**, then read or inject on the encrypted link. And an **active** attacker who stands between the devices can pair with each separately, because nothing authenticates either end. That is what the *Protects against a man in the middle?* column in the table above means. Passkey Entry in the legacy mode is better against an active attacker but still weak against a recorder, because a 6-digit passkey has only a million possibilities; this was shown in public research in 2013. **LE Secure Connections** (below) was designed to close the recording problem. Whether a given design needs more than Just Works is a risk decision: a lock that anyone can open by recording one pairing needs authentication, a temperature sensor may not.'),
 
     H2('LE Secure Connections', 'sc'),
-    P('''**LE Secure Connections (LESC)**, introduced in Bluetooth 4.2, replaces the legacy key generation with **elliptic-curve Diffie-Hellman on the P-256 curve** (the same curve as in the [Asymmetric Cryptography](#crypto-asymmetric) chapter) and derives the **long-term key** directly from the shared secret. Both devices send a 64-byte **public key**, they compute the same DH key, and the confirmation is done with AES-CMAC based functions (named `f4`, `f5`, `f6` and `g2` in the specification). The effect on the recording attacker is that the key depends on a private value that never crosses the air, so the recording is useless without it. The effect on the active attacker depends on the method: **Numeric Comparison** and **Passkey Entry** bind the exchange to values a human checks, while **Just Works in Secure Connections** still has no authentication of the other end, so it protects only against passive recording.'''),
+    P('''**LE Secure Connections (LESC)**, introduced in Bluetooth 4.2, replaces the legacy key generation with **elliptic-curve Diffie-Hellman on the P-256 curve** (the same curve as in the [Asymmetric Cryptography](#crypto-asymmetric) chapter) and derives the **long-term key** directly from the shared secret. Both devices send a 64-byte **public key**, they compute the same DH key, and the confirmation is done with functions based on **AES-CMAC**, a message authentication code built from AES ([Symmetric Encryption](#crypto-symmetric/modes); named `f4`, `f5`, `f6` and `g2` in the specification). The effect on the recording attacker is that the key depends on a private value that never crosses the air, so the recording is useless without it. The effect on the active attacker depends on the method: **Numeric Comparison** and **Passkey Entry** bind the exchange to values a human checks, while **Just Works in Secure Connections** still has no authentication of the other end, so it protects only against passive recording.'''),
     P('''LESC also removes the legacy key-distribution step for the LTK, and a device can require it (*Security Mode 1 Level 4*, "authenticated LE Secure Connections with a 128-bit key"). For a device with no screen, the way to get authenticated pairing is **out-of-band**: a QR code on the box or an NFC tag carries a secret that the phone reads, so the key agreement is bound to something the attacker did not see on the air.'''),
     TABLE(['LE security mode and level', 'Meaning', 'Typical use'], [
         ['Mode 1 Level 1', 'no security', 'a beacon; a read-only public sensor'],
@@ -375,8 +377,9 @@ blocks = [
        '**Bonding and reconnection:** can a bonded phone be removed? Does reconnecting re-authenticate? Is there a factory-reset path that exposes the device?',
        '**Firmware:** are updates signed and checked, over a link that needs authentication?',
        '**Behaviour on error:** does a failed pairing or an oversize packet crash the device?'),
-    P('''[The testing chapter](#wltest) turns these into a checklist and a method. Next: the low-power mesh protocols that sit in smart homes, [Zigbee, Thread and Matter](#lowpower), which solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
+    P('''[Testing Wireless Security](#wltest) turns these into a checklist and a method. Next: the low-power mesh protocols that sit in smart homes, [Zigbee, Thread and Matter](#lowpower), which solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
 
+    H2('Practice', 'practice'),
     EX('ble-ex-ad', 'Parse the advertising data', 'py',
        '''Advertising data is a list of AD structures, each `length, type, value` where `length` counts the type byte plus the value. A length of 0 ends the list. Write `parse_ad(data)` that returns a list of `(type, value_bytes)` and raises `ValueError` if a structure runs past the end. Use it on the lock\'s advertising data, `02 01 06 08 09 4c 61 62 4c 6f 63 6b 03 03 0f 18`. Print the device name (type `0x09`) decoded as text.''',
        '''
@@ -516,12 +519,21 @@ terms = [
 
 CHAPTER = chapter('ble', 'Bluetooth and Bluetooth Low Energy',
                   'The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer',
-                  'wifi', 125,
+                  'rfdev-wifimon', 125,
                   ['Calculate the airtime of the four BLE PHYs',
                    'Read a BLE advertisement and a CONNECT_IND, check a CRC, and compute both hopping rules',
                    'Decode ATT messages, and say what stays visible after encryption',
                    'Explain pairing phases and methods, and why Just Works gives no protection against a man in the middle',
                    'Verify pairing confirm values and decrypt and authenticate link-layer packets with a given key',
-                   'Explain how replay, tampering and downgrade are detected, and what LE Secure Connections changes',
+                   'Explain how replay and tampering are detected, why rewriting the pairing exchange can still force Just Works, and what LE Secure Connections changes',
                    'Name the classes of Bluetooth weaknesses and write a checklist for a BLE device'],
-                  blocks, terms, part='net', file='19b-ble.gm', section='Wireless')
+                  blocks, terms, part='net', file='19b-ble.gm', section='Wireless',
+                  needs=['wifi', 'crypto-symmetric', 'crypto-asymmetric'],
+                  summary=[
+                      'Two radios share the Bluetooth name. BLE advertises on three fixed channels, connects, and encrypts the link with AES-CCM.',
+                      'Advertising data is always unencrypted. A resolvable private address changes; only a device that holds the identity resolving key can tell who it belongs to.',
+                      'CONNECT_IND carries the parameters needed to follow a connection. Frequency hopping protects against interference, not against listeners.',
+                      'The pairing method follows from the I/O capabilities of both sides. Just Works does not authenticate the other end, so it cannot detect a man in the middle.',
+                      'A flipped bit fails the MIC. A replayed packet fails because the packet counter in the nonce has moved on.',
+                      'LE Secure Connections uses elliptic-curve Diffie-Hellman, so a recording of the pairing no longer gives the key. Just Works in that mode still has no authentication of the other end.',
+                  ])
