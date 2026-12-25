@@ -57,12 +57,14 @@ if __name__ == "__main__":
 '''
 
 blocks = [
-    P('''Every service you have used in this book so far, from `example.com` to the router admin page to the practice server
-    inside these pages, is a **server**: an ordinary program that waits on a port and answers whoever connects. Nothing about the
-    hardware makes something a server. In this chapter you will run servers on your Mac, look inside the request loop that every
-    web framework hides, learn how Linux and macOS keep a server running after you log out, read server logs like a sysadmin, and
-    route requests with nginx, the reverse proxy in front of a large share of the web. Other chapters belong to it:
-    [Web APIs](#apis), in the part before, covers what servers offer; [Inside the Operating System](#os-internals) has shown you the kernel they stand on; [Cloud Computing](#cloud) is where most of them now run; and Defensive Security explains how they protect what they serve.'''),
+    P('''[React and JSX](#react) left you with components that talk to a machine. That machine is a **server**: an ordinary program
+    that waits on a port and answers whoever connects. Every service you have used in this book so far, from `example.com` to the
+    router admin page to the practice server inside these pages, is one. Nothing about the hardware makes something a server.
+    In this chapter you will run servers on your Mac, look inside the request loop that every web framework hides, learn how Linux
+    and macOS keep a server running after you log out, read server logs like a sysadmin, and route requests with nginx, the reverse
+    proxy in front of a large share of the web. [Web APIs](#apis), in the part before, covers what servers offer; [Inside the Operating System](#os-internals)
+    has shown you the kernel they stand on; [Cloud Computing](#cloud) is where most of them now run; and Defensive Security explains
+    how they protect what they serve.'''),
 
     H2('What a server really is', 'model'),
     P('''A server is a process that asks the kernel for a listening socket on an address and port, then loops: accept a connection,
@@ -85,7 +87,8 @@ blocks = [
     '''),
     P('''Three numbers identify the server's side: the **address** it binds to, the **port** and the **protocol** (TCP or UDP). The
     address decides who can reach it, and getting it wrong is the most common way a "private" test server ends up visible to a whole
-    café Wi-Fi.'''),
+    café Wi-Fi. You met the bind address in [Ports and Sockets](#ports/sockets); the table there has the same three rows, and the last
+    column here is new.'''),
     TABLE(['Bind address', 'Who can connect', 'Use it for'], [
         ['`127.0.0.1` (or `::1`)', 'only programs on the same machine', 'development, admin consoles, a database used by one app'],
         ['`192.168.1.23` (one interface)', 'machines that can reach that interface', 'serving one network but not another'],
@@ -148,7 +151,7 @@ blocks = [
 
     H2('Inside the request loop: WSGI', 'wsgi'),
     P('''`api_server.py` mixes two jobs: speaking HTTP on a socket, and deciding what to answer. Real Python deployments split them. A
-    **server** (gunicorn, uWSGI, or uvicorn for async code) handles sockets, workers and timeouts. Your **application** is a plain
+    **server** (gunicorn, uWSGI, or uvicorn for async code) handles sockets, workers and time-outs. Your **application** is a plain
     function with a fixed signature, defined in PEP 3333 and called **WSGI**: it receives a dictionary describing the request and a
     function for starting the response, and returns the body as a list of bytes. Flask and Django are WSGI applications underneath.
     Because the application is just a function, you can call it without any network at all, which is exactly what the box below does in
@@ -188,7 +191,7 @@ blocks = [
     the same `app` for real in two lines: `from wsgiref.simple_server import make_server` and `make_server("127.0.0.1", 8081, app).serve_forever()`.'''),
     TABLE(['Layer', 'Python', 'Node.js', 'What it does'], [
         ['Reverse proxy', 'nginx, Caddy', 'nginx, Caddy', 'TLS, static files, routing, limits, buffering slow clients'],
-        ['App server', 'gunicorn (WSGI), uvicorn (ASGI)', 'node itself, or PM2 to supervise it', 'sockets, worker processes, timeouts'],
+        ['App server', 'gunicorn (WSGI), uvicorn (ASGI)', 'node itself, or PM2 to supervise it', 'sockets, worker processes, time-outs'],
         ['Framework', 'Flask, Django, FastAPI', 'Express, Fastify', 'routing, parsing, validation, sessions'],
         ['Your code', 'view functions', 'route handlers', 'the decisions'],
     ], 'The usual stack, top to bottom'),
@@ -348,52 +351,10 @@ blocks = [
         ['Restart on crash', '`KeepAlive`', '`Restart=on-failure`'],
         ['Reload after editing', 'bootout, then bootstrap', '`sudo systemctl daemon-reload`, then restart'],
     ], 'The same tasks on both systems'),
-    CMD('systemctl', 'srv-svc', 'linux', 'Start, stop, enable, inspect and restart systemd services on a Linux machine.',
-        'systemctl [--user] COMMAND [UNIT…]',
-        ['`systemctl` talks to systemd, process 1 on almost every current Linux distribution. A **unit** is anything systemd manages: a service, a timer, a mount, a socket. `start` and `stop` act now; `enable` and `disable` decide what happens at the next boot by creating or removing links from a target such as `multi-user.target`. `enable --now` does both.',
-         'Changing a unit file does nothing until `daemon-reload`, which makes systemd re-read every unit. `restart` stops and starts the service; `reload` asks it to re-read its own configuration without dropping connections, if the service supports that (nginx does).'],
-        flags=[('status UNIT', 'state, PID, memory, the command line and the last ten log lines'), ('enable --now UNIT', 'start it and start it at every boot'),
-               ('restart / reload UNIT', 'full restart, or re-read the configuration in place'), ('daemon-reload', 're-read unit files after you edit them'),
-               ('--failed', 'list units that failed'), ('cat UNIT', 'print the unit file and any drop-in overrides'), ('edit UNIT', 'create an override file instead of editing the vendor unit')],
-        examples=[('ex', 'Check a service and its recent log lines', 'systemctl status nginx'),
-                  ('ex', 'Start a service now and at every boot', 'sudo systemctl enable --now labapi'),
-                  ('pipe', 'List the names of every failed unit', "systemctl --failed --no-legend | awk '{print $2}'")],
-        gotchas=['`systemctl status` uses a pager. Add `--no-pager` in scripts, or the script waits for you to press q.',
-                 'Editing `/lib/systemd/system/*.service` directly is lost on the next package update. Use `systemctl edit NAME` to create an override.'],
-        see=['journalctl', 'launchctl', 'ss'], tags=['linux', 'services']),
-    CMD('journalctl', 'srv-svc', 'linux', 'Read and follow the systemd journal: the log of the kernel, every service and the boot.',
-        'journalctl [-u UNIT] [-f] [--since TIME] [-p PRIORITY] [-n N] [-o FORMAT]',
-        ['systemd captures everything a service writes to stdout and stderr, adds metadata (unit, PID, priority, boot ID, timestamp) and stores it in a binary journal. `journalctl` queries it. Filters combine, so `-u nginx -p err --since today` means errors from nginx today.',
-         'On many distributions the journal is kept only in memory until `/var/log/journal` exists. Create that directory (or set `Storage=persistent`) if you want logs to survive a reboot.'],
-        flags=[('-u UNIT', 'one service (repeatable)'), ('-f', 'follow new lines, like `tail -f`'), ('--since "1 hour ago"', 'time filter; also `--until`, `today`, `yesterday`, full timestamps'),
-               ('-p err', 'priority `err` and worse (emerg, alert, crit, err, warning, notice, info, debug)'), ('-b', 'this boot only; `-b -1` for the previous boot'),
-               ('-n 50', 'last 50 lines'), ('-o json', 'one JSON object per line, for scripts')],
-        examples=[('ex', 'Follow one service live', 'journalctl -u labapi -f'),
-                  ('ex', 'Errors from this boot', 'journalctl -b -p err'),
-                  ('pipe', 'Count log lines per service in the last hour', "journalctl --since '1 hour ago' -o json | jq -r '._SYSTEMD_UNIT // \"kernel\"' | sort | uniq -c | sort -rn | head")],
-        gotchas=['Without `sudo` (or membership of the `systemd-journal` or `adm` group) you may see only your own user\'s messages and a hint about missing permissions.'],
-        see=['systemctl', 'log'], tags=['linux', 'logs']),
-    CMD('launchctl bootstrap', 'srv-svc', 'mac', 'Load, unload, restart and inspect a launchd service with the modern domain-target subcommands.',
-        'launchctl bootstrap|bootout|print|kickstart DOMAIN[/LABEL] [PLIST]',
-        ['launchd is process 1 on macOS. Every job lives in a **domain**: `gui/501` for agents of the logged-in user with UID 501, `system` for daemons. The modern subcommands take a domain target: `bootstrap gui/$(id -u) FILE` loads a plist, `bootout gui/$(id -u)/LABEL` unloads it, `print` dumps its state, and `kickstart -k` restarts it.',
-         'The older `load` and `unload` subcommands still work, but Apple documents them as legacy and their error messages are less useful.'],
-        flags=[('bootstrap gui/$(id -u) FILE', 'load a LaunchAgent for the current user'), ('bootout gui/$(id -u)/LABEL', 'stop and unload it'),
-               ('print gui/$(id -u)/LABEL', 'state, PID, last exit code, program, environment'), ('kickstart -k gui/$(id -u)/LABEL', 'kill and restart the running job'),
-               ('list', 'every job in your domain with PID and last exit status')],
-        examples=[('ex', 'Load your lab API as a LaunchAgent', 'launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/lab.api.plist'),
-                  ('ex', 'Restart it after changing the script', 'launchctl kickstart -k gui/$(id -u)/lab.api'),
-                  ('pipe', 'Show only jobs that exited with an error', "launchctl list | awk 'NR > 1 && $2 != 0 && $2 != \"-\"'")],
-        gotchas=['Paths in a plist must be absolute, and the job does not inherit your shell\'s `PATH`. Call programs by full path such as `/opt/homebrew/bin/python3`.',
-                 'Editing a loaded plist changes nothing until you `bootout` and `bootstrap` it again.'],
-        see=['plutil', 'systemctl'], tags=['services']),
-    CMD('ss', 'srv-admin', 'linux', 'List sockets on Linux: who is listening on which port, and every open connection.',
-        'ss [-t] [-u] [-l] [-n] [-p]',
-        ['`ss` reads socket state straight from the kernel through netlink, which makes it fast even on busy servers. It replaced `netstat` on Linux. The macOS equivalent for "who listens on this port" is `lsof -nP -iTCP -sTCP:LISTEN`.',
-         'The `Local Address:Port` column tells you the bind address. `0.0.0.0:80` or `*:80` is open on every interface; `127.0.0.1:5432` is loopback only. That one column answers "can the network reach this?" before you even touch the firewall.'],
-        flags=[('-t / -u', 'TCP / UDP sockets'), ('-l', 'listening sockets only'), ('-n', 'numbers, no name lookups'), ('-p', 'the owning process (needs `sudo` for other users\' processes)'), ('state established', 'filter by state')],
-        examples=[('ex', 'Every listening TCP port and the program behind it', 'sudo ss -ltnp'),
-                  ('pipe', 'Count established connections per remote address', "ss -tn state established | awk 'NR > 1 {split($4, a, \":\"); print a[1]}' | sort | uniq -c | sort -rn | head")],
-        see=['lsof', 'systemctl'], tags=['linux', 'ports']),
+    P('''`systemctl` starts, stops, enables and inspects a systemd unit. `journalctl` reads and follows the systemd journal.
+    `launchctl bootstrap` loads a LaunchAgent, and `launchctl bootout`, `print` and `kickstart` unload, inspect and restart it.
+    `ss` lists listening sockets on Linux, including the bind address. Their cards are in
+    [Keeping a server running](#servers/ref-services).'''),
 
     H2('Reading server logs', 'logs'),
     P('''Logs are a server's memory. When something breaks, the first question is always "what does the log say?", and the second is
@@ -483,7 +444,7 @@ blocks = [
        '''),
 
     H2('A Linux server in its first fifteen minutes', 'linux'),
-    P('''Sooner or later your server runs on Linux: a Raspberry Pi on your shelf, a VM in your homelab or a small cloud instance.
+    P('''Sooner or later your server runs on Linux: a Raspberry Pi on your shelf, a VM (virtual machine) in your homelab or a small cloud instance.
     You will reach it with `ssh` ([the SSH chapter](#ssh) covers keys and config). These are the first things to do on a fresh Debian or Ubuntu
     machine, in order. Each one closes a door that automated attacks try within hours.'''),
     OL('**Update everything**: `sudo apt update && sudo apt full-upgrade -y`, then reboot if the kernel changed.',
@@ -515,9 +476,9 @@ blocks = [
     WIDGET('reqjourney'),
     TABLE(['Client sees', 'Layer', 'Meaning', 'First thing to run'], [
         ['`Could not resolve host`', 'DNS', 'the name has no answer', '`dig +short NAME`'],
-        ['timeout after a long wait', 'network or firewall', 'packets are dropped somewhere', '`nc -vz -w 3 HOST 443`, then the firewall or security group'],
+        ['time-out after a long wait', 'network or firewall', 'packets are dropped somewhere', '`nc -vz -w 3 HOST 443`, then the firewall or security group (a firewall that the cloud provider runs; [Cloud Computing](#cloud/vpc) explains it)'],
         ['`Connection refused`, instantly', 'the server machine', 'it is reachable, but nothing listens on the port', '`sudo ss -ltnp` on the server'],
-        ['certificate error', 'TLS', 'expired, wrong name, or an untrusted chain', '`openssl s_client -connect HOST:443 -servername HOST`'],
+        ['certificate error', 'TLS', 'expired, wrong name, or an untrusted chain', '`openssl s_client -connect HOST:443 -servername HOST`. [TLS in one page](#networks/tls-in-one-page) is the primer on keys and certificates'],
         ['`502 Bad Gateway`', 'between proxy and app', 'nginx is up, the app is not reachable', '`systemctl status APP`, the nginx error log'],
         ['`504 Gateway Timeout`', 'the app', 'the app accepted the request but is too slow', 'app logs, slow queries, outgoing calls'],
         ['`500 Internal Server Error`', 'the app or what it depends on', 'your code (or its database) failed', 'the app\'s log and traceback'],
@@ -526,11 +487,11 @@ blocks = [
        '''For each report, name the layer that is most likely broken and the first command you would run: (a) "The site loaded yesterday;
        today the browser says the connection is not private and the certificate expired." (b) "curl hangs for over a minute and then fails."
        (c) "We get a page from nginx that says 502 Bad Gateway." (d) "curl prints Connection refused immediately."''',
-       '''(a) TLS: the certificate on the proxy expired. Run openssl s_client -connect HOST:443 -servername HOST and read notAfter; renew (certbot renew) and reload nginx.
+       '''(a) TLS: the certificate on the proxy expired. Run openssl s_client -connect HOST:443 -servername HOST and read notAfter; renew (certbot renew) and reload nginx. The files under /etc/letsencrypt come from Let's Encrypt, a public certificate authority.
 (b) Network or firewall: packets are being dropped. Run nc -vz -w 3 HOST 443 and check the firewall or cloud security group, and whether the machine is running at all.
 (c) The application behind nginx: nginx is fine but cannot reach its upstream. On the server: systemctl status APP, then the nginx error log (connect() failed ... while connecting to upstream).
 (d) The server machine is reachable but nothing listens on that port: the proxy or service is stopped. On the server: sudo ss -ltnp and systemctl status nginx.''',
-       hints=['A timeout means nobody answered. A refusal means the machine answered "no one here".', 'A 5xx status means an HTTP server answered, so DNS, the network and TLS all worked.'],
+       hints=['A time-out means nobody answered. A refusal means the machine answered "no one here".', 'A 5xx status means an HTTP server answered, so DNS, the network and TLS all worked.'],
        why='''The kind of failure carries information. Errors that arrive instantly come from a machine that received your packet; errors
        after a long wait come from silence. An HTTP status code proves every layer below HTTP is healthy. Reading symptoms this way lets
        you skip whole layers when you troubleshoot.'''),
@@ -547,7 +508,10 @@ blocks = [
       phone   ──https──▶       limits └── /           ──http──▶ 127.0.0.1:3000  ⟪y:Node front end⟫
                                         only :443 is open; the apps listen on loopback
     '''),
-    P('A small but complete site configuration looks like this. It lives in `/etc/nginx/sites-available/` on Debian and Ubuntu (linked into `sites-enabled/`), or in `/etc/nginx/conf.d/*.conf` elsewhere:'),
+    P('''A small but complete site configuration looks like this. It lives in `/etc/nginx/sites-available/` on Debian and Ubuntu
+    (linked into `sites-enabled/`), or in `/etc/nginx/conf.d/*.conf` elsewhere. The certificate files under
+    `/etc/letsencrypt/live/` come from Let's Encrypt, a public certificate authority; [TLS in one page](#networks/tls-in-one-page)
+    is the primer on keys and certificates.'''),
     FILE('app.lab.example.conf', '''
     server {
         listen 80;
@@ -606,7 +570,11 @@ blocks = [
                   ('pipe', 'List every server_name nginx knows about', "sudo nginx -T 2>/dev/null | grep -E '^\\s*server_name' | sort -u")],
         gotchas=['`systemctl restart nginx` with a broken config stops the old server and fails to start the new one: an outage. `reload` with a broken config keeps the old one running.'],
         see=['systemctl', 'curl'], tags=['web server']),
+    P('''A **load balancer** sits in front of several copies of a service and sends each request to one of them. The lab below
+    sends the same traffic through six balancing rules and compares plain random with “look at two servers and pick the
+    quieter one”.'''),
 
+    H2('Practice', 'practice'),
     CHECK('servers-ch-server-basics-checkpoint', 'Server basics checkpoint',
           Q('A test server bound to `0.0.0.0:8000` on your laptop. Who can connect?', [('Only programs on the laptop', False), ('Anything that can reach any of the laptop\'s interfaces, unless a firewall blocks it', True), ('Nobody until you open the port in the router', False), ('Only clients that use TLS', False)],
             '`0.0.0.0` means every interface: loopback, Wi-Fi, Ethernet, VPN. Your router\'s NAT usually keeps the internet out, but everyone on the same network can connect. Bind to `127.0.0.1` for private work.'),
@@ -659,6 +627,55 @@ blocks = [
 ]
 
 blocks += [
+    H2('Command reference', 'reference'),
+    P('The service cards of this chapter, in the order of its sections. They are for looking a command up, not for reading in one go.'),
+    H3('Keeping a server running', 'ref-services'),
+    CMD('systemctl', 'srv-svc', 'linux', 'Start, stop, enable, inspect and restart systemd services on a Linux machine.',
+        'systemctl [--user] COMMAND [UNIT…]',
+        ['`systemctl` talks to systemd, process 1 on almost every current Linux distribution. A **unit** is anything systemd manages: a service, a timer, a mount, a socket. `start` and `stop` act now; `enable` and `disable` decide what happens at the next boot by creating or removing links from a target such as `multi-user.target`. `enable --now` does both.',
+         'Changing a unit file does nothing until `daemon-reload`, which makes systemd re-read every unit. `restart` stops and starts the service; `reload` asks it to re-read its own configuration without dropping connections, if the service supports that (nginx does).'],
+        flags=[('status UNIT', 'state, PID, memory, the command line and the last ten log lines'), ('enable --now UNIT', 'start it and start it at every boot'),
+               ('restart / reload UNIT', 'full restart, or re-read the configuration in place'), ('daemon-reload', 're-read unit files after you edit them'),
+               ('--failed', 'list units that failed'), ('cat UNIT', 'print the unit file and any drop-in overrides'), ('edit UNIT', 'create an override file instead of editing the vendor unit')],
+        examples=[('ex', 'Check a service and its recent log lines', 'systemctl status nginx'),
+                  ('ex', 'Start a service now and at every boot', 'sudo systemctl enable --now labapi'),
+                  ('pipe', 'List the names of every failed unit', "systemctl --failed --no-legend | awk '{print $2}'")],
+        gotchas=['`systemctl status` uses a pager. Add `--no-pager` in scripts, or the script waits for you to press q.',
+                 'Editing `/lib/systemd/system/*.service` directly is lost on the next package update. Use `systemctl edit NAME` to create an override.'],
+        see=['journalctl', 'launchctl', 'ss'], tags=['linux', 'services']),
+    CMD('journalctl', 'srv-svc', 'linux', 'Read and follow the systemd journal: the log of the kernel, every service and the boot.',
+        'journalctl [-u UNIT] [-f] [--since TIME] [-p PRIORITY] [-n N] [-o FORMAT]',
+        ['systemd captures everything a service writes to stdout and stderr, adds metadata (unit, PID, priority, boot ID, timestamp) and stores it in a binary journal. `journalctl` queries it. Filters combine, so `-u nginx -p err --since today` means errors from nginx today.',
+         'On many distributions the journal is kept only in memory until `/var/log/journal` exists. Create that directory (or set `Storage=persistent`) if you want logs to survive a reboot.'],
+        flags=[('-u UNIT', 'one service (repeatable)'), ('-f', 'follow new lines, like `tail -f`'), ('--since "1 hour ago"', 'time filter; also `--until`, `today`, `yesterday`, full timestamps'),
+               ('-p err', 'priority `err` and worse (emerg, alert, crit, err, warning, notice, info, debug)'), ('-b', 'this boot only; `-b -1` for the previous boot'),
+               ('-n 50', 'last 50 lines'), ('-o json', 'one JSON object per line, for scripts')],
+        examples=[('ex', 'Follow one service live', 'journalctl -u labapi -f'),
+                  ('ex', 'Errors from this boot', 'journalctl -b -p err'),
+                  ('pipe', 'Count log lines per service in the last hour', "journalctl --since '1 hour ago' -o json | jq -r '._SYSTEMD_UNIT // \"kernel\"' | sort | uniq -c | sort -rn | head")],
+        gotchas=['Without `sudo` (or membership of the `systemd-journal` or `adm` group) you may see only your own user\'s messages and a hint about missing permissions.'],
+        see=['systemctl', 'log'], tags=['linux', 'logs']),
+    CMD('launchctl bootstrap', 'srv-svc', 'mac', 'Load, unload, restart and inspect a launchd service with the modern domain-target subcommands.',
+        'launchctl bootstrap|bootout|print|kickstart DOMAIN[/LABEL] [PLIST]',
+        ['launchd is process 1 on macOS. Every job lives in a **domain**: `gui/501` for agents of the logged-in user with UID 501, `system` for daemons. The modern subcommands take a domain target: `bootstrap gui/$(id -u) FILE` loads a plist, `bootout gui/$(id -u)/LABEL` unloads it, `print` dumps its state, and `kickstart -k` restarts it.',
+         'The older `load` and `unload` subcommands still work, but Apple documents them as legacy and their error messages are less useful.'],
+        flags=[('bootstrap gui/$(id -u) FILE', 'load a LaunchAgent for the current user'), ('bootout gui/$(id -u)/LABEL', 'stop and unload it'),
+               ('print gui/$(id -u)/LABEL', 'state, PID, last exit code, program, environment'), ('kickstart -k gui/$(id -u)/LABEL', 'kill and restart the running job'),
+               ('list', 'every job in your domain with PID and last exit status')],
+        examples=[('ex', 'Load your lab API as a LaunchAgent', 'launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/lab.api.plist'),
+                  ('ex', 'Restart it after changing the script', 'launchctl kickstart -k gui/$(id -u)/lab.api'),
+                  ('pipe', 'Show only jobs that exited with an error', "launchctl list | awk 'NR > 1 && $2 != 0 && $2 != \"-\"'")],
+        gotchas=['Paths in a plist must be absolute, and the job does not inherit your shell\'s `PATH`. Call programs by full path such as `/opt/homebrew/bin/python3`.',
+                 'Editing a loaded plist changes nothing until you `bootout` and `bootstrap` it again.'],
+        see=['plutil', 'systemctl'], tags=['services']),
+    CMD('ss', 'srv-admin', 'linux', 'List sockets on Linux: who is listening on which port, and every open connection.',
+        'ss [-t] [-u] [-l] [-n] [-p]',
+        ['`ss` reads socket state straight from the kernel through netlink, which makes it fast even on busy servers. It replaced `netstat` on Linux. The macOS equivalent for "who listens on this port" is `lsof -nP -iTCP -sTCP:LISTEN`.',
+         'The `Local Address:Port` column tells you the bind address. `0.0.0.0:80` or `*:80` is open on every interface; `127.0.0.1:5432` is loopback only. That one column answers "can the network reach this?" before you even touch the firewall.'],
+        flags=[('-t / -u', 'TCP / UDP sockets'), ('-l', 'listening sockets only'), ('-n', 'numbers, no name lookups'), ('-p', 'the owning process (needs `sudo` for other users\' processes)'), ('state established', 'filter by state')],
+        examples=[('ex', 'Every listening TCP port and the program behind it', 'sudo ss -ltnp'),
+                  ('pipe', 'Count established connections per remote address', "ss -tn state established | awk 'NR > 1 {split($4, a, \":\"); print a[1]}' | sort | uniq -c | sort -rn | head")],
+        see=['lsof', 'systemctl'], tags=['linux', 'ports']),
     H2("See it for real: a server you can read", "real"),
     P("Run a tiny real server and look at it from every side the chapter describes."),
     P("In one tab:"),
@@ -671,7 +688,7 @@ blocks += [
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now say what makes a process a server and choose the right bind address; write and test a JSON API with the standard library; keep a service running with a LaunchAgent on macOS or a systemd unit on Linux and read its logs; secure a fresh Linux server in its first fifteen minutes; and name the failing layer from the symptom a client sees and predict which nginx location answers a request."),
-    P("One server runs one service well. A second one may need other versions of the same libraries, and a second machine needs all of it again. Next: [Containers and Kubernetes from the Inside](#containers) packs a service together with everything it needs. Then [Cloud Computing](#cloud) rents the same kind of machine by the hour, then adds what a single server never had: a virtual network to place machines in, IAM to say who may touch them, and infrastructure as code to describe it all. To see what the traffic to a server looks like on the wire, capture it with [Wireshark](#wireshark), and [Defending Your Mac and Servers](#defend) goes deeper on hardening and reading logs."),
+    P("One server runs one service well. A second one may need other versions of the same libraries, and a second machine needs all of it again. Next: [Containers and Kubernetes from the Inside](#containers) packs a service together with everything it needs. Then [Cloud Computing](#cloud) rents the same kind of machine by the hour, then adds what a single server never had: a virtual network to place machines in, IAM to say who may touch them, and infrastructure as code to describe it all. [Wireshark](#wireshark) already showed what the traffic to a server looks like on the wire, and [Defending Your Mac and Servers](#defend) goes deeper on hardening and reading logs."),
 ]
 
 terms = [
@@ -688,10 +705,16 @@ terms = [
 
 CHAPTER = chapter('servers', 'Server Basics',
                   'Run servers on your Mac, look inside the request loop, keep services alive with launchd and systemd, read logs, and route requests with nginx',
-                  'node', 100,
+                  'node', 105,
                   ['Explain what makes a process a server and choose the right bind address for it',
                    'Write and test a JSON API with the standard library, and test application code without a network',
                    'Keep a server running with a LaunchAgent on macOS or a systemd unit on Linux, and read its logs',
                    'Secure a fresh Linux server in the first fifteen minutes without locking yourself out',
                    'Name the failing layer from the symptom a client sees, and predict which nginx location answers a request'],
-                  blocks, terms, file='39-servers.gm')
+                  blocks, terms, file='39-servers.gm',
+                  needs=['http', 'py-modules', 'scripting'],
+                  summary=['A server is a process that listens on an address and port. The bind address decides who can connect: `127.0.0.1` is this machine only, `0.0.0.0` is every interface.',
+                           'A JSON API can be written with the standard library. WSGI splits the socket work from a function you can call without a network.',
+                           'launchd on a Mac and systemd on Linux keep a service running after you log out, restart it when it crashes, and collect its log.',
+                           'A fresh Linux server is updated, given its own user and SSH key, closed to password logins, and firewalled before anything else.',
+                           'The symptom a client sees names the broken layer. nginx chooses a `location` by exact match, then longest prefix, then regular expression, unless the prefix is marked `^~`.'])

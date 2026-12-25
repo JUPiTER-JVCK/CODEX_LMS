@@ -1,10 +1,10 @@
 from more import *
 
 blocks = [
-    P('Leslie Lamport once defined it like this: “A distributed system is one in which the failure of a computer you didn’t even know existed can render your own computer unusable.” As soon as a program runs on more than one machine, three things you have always relied on are gone. There is no common clock. A call can fail without telling you whether it was carried out. And half of the system can be dead while the other half continues happily. This chapter shows the ideas with which one nevertheless builds something dependable from undependable parts.'),
-    H2('Did it work?', 'doubt'),
+    P('[Terraform and OpenTofu](#terraform) described the machines. Leslie Lamport once defined what happens when there is more than one of them: “A distributed system is one in which the failure of a computer you didn’t even know existed can render your own computer unusable.” As soon as a program runs on more than one machine, three things you have always relied on are gone. There is no common clock. A call can fail without telling you whether it was carried out. And half of the system can be dead while the other half continues happily. This chapter shows the ideas with which one nevertheless builds something dependable from undependable parts.'),
+    H2('Idempotency: did it work?', 'doubt'),
     P('You send “transfer 100” to another machine. No answer comes. Was the message lost, or the machine, or only the answer? You cannot find out by waiting. If you do nothing, the transfer may be missing. If you send it again, it may happen twice.'),
-    P('Nobody can solve this doubt, only make it harmless: the receiver must recognise a repetition. The sender gives each job a number of its own, and the receiver remembers the numbers it has dealt with. Then you may repeat as often as you like. This property is called **idempotency**, and you have [practised it on APIs](#http/methods).'),
+    P('Nobody can solve this doubt, only make it harmless: the receiver must recognise a repetition. The sender gives each job a number of its own, and the receiver remembers the numbers it has dealt with. Then you may repeat as often as you like. This property is called **idempotency**. [HTTP and TLS](#http/methods) defines the word, and you have [practised the idempotency key on APIs](#apis/paging).'),
     RUN('''
     import random
     random.seed(4)
@@ -37,7 +37,7 @@ blocks = [
                     pass
         print("with job numbers:   " if numbered else "without job numbers:", bank.balance, "instead of 100")
     '''),
-    H2('What came first?', 'order'),
+    H2('Logical clocks: what came first?', 'order'),
     P('Two machines each write a time into their log. The clocks differ by a few milliseconds, and in that time a great deal happens. So the times do not tell you which was first. But do you need to know the time? Usually you want to know: **could** the one have influenced the other?'),
     P('For that a counter is enough. Every machine counts its events. It sends its count along with each message, and whoever receives a larger number jumps ahead.'),
     LAB('lamport', 'Send messages to and fro and watch the counters jump. Then find two events of which the smaller number did **not** come before the larger in any meaningful sense.'),
@@ -63,7 +63,7 @@ blocks = [
     H3('Numbers for everybody'),
     LAB('snowflake', 'A thousand machines hand out numbers without asking each other. Never twice the same, and roughly sorted by time. Look at the four parts.'),
     P('Random UUIDs do not need machine numbers. Version 7 of the UUID standard puts the time in front, and that helps [database indexes](#db-engine), which like new entries to arrive at the end.'),
-    H2('Copies', 'copies'),
+    H2('Replication, quorums and CAP: copies', 'copies'),
     P('One machine will die. So you keep copies. One is the **leader**: it accepts all changes, writes them into a log and sends the log to the others. When may it tell the customer “done”? If it waits for all, one slow copy stops everything. If it waits for none, a sudden death takes the last changes with it.'),
     LAB('replication', 'Let the leader crash immediately after a write, once with waiting and once without. Count what is missing afterwards.'),
     P('The middle way is a majority. Write to W of N copies and ask R of them when reading. If R + W is larger than N, the two groups overlap, and at least one of those you ask has the newest value.'),
@@ -84,11 +84,11 @@ blocks = [
     for w, r in [(1, 1), (2, 1), (2, 2), (3, 1), (1, 3)]:
         print(f"N=3 W={w} R={r}: R+W={r + w}  stale in {stale(3, w, r):5.1%}")
     '''),
-    H3('When the cable breaks'),
+    H3('CAP theorem: when the cable breaks', 'when-the-cable-breaks'),
     P('Now the connection between the two halves of your system breaks. Both halves are alive. A customer writes to the left one. What does the right one say if somebody asks?'),
     LAB('cap', 'Cut the network. Then choose: may both go on answering, although they contradict each other, or does one side refuse?'),
     P('This is the **CAP theorem**, and it is less dramatic than its reputation. It says nothing about normal operation. It says: during a break you have to decide between a possibly wrong answer and none. For the number of likes you take the first, for the last seat on the plane the second.'),
-    H3('How right is right?'),
+    H3('Consistency models: how right is right?', 'how-right-is-right'),
     P('Between “always exact” and “some time or other” there are well-defined intermediate stages. The strictest, **linearisable**, feels like a single computer: whoever asks after a write sees it.'),
     LAB('consistency', 'Pick a history and decide before the lab does: is there an order of events that explains all answers?'),
     TABLE(['Promise', 'Means', 'You feel its absence when'], [
@@ -97,7 +97,7 @@ blocks = [
         ['Causal', 'nobody sees an answer before the question', 'a reply appears without the message it refers to'],
         ['Eventual', 'some time or other all agree', 'the number of likes jumps back and forth'],
     ]),
-    H2('Agreeing', 'consensus'),
+    H2('Consensus and Raft: agreeing on a leader', 'consensus'),
     P('Who is the leader if the old one is silent? Is it dead, or only slow? If two consider themselves the leader, both write, and the data split. That is called **split brain**, and it has ruined many databases. The solution is an election with one simple rule: only whoever has a **majority** may lead. There cannot be two majorities.'),
     LAB('raft', 'Let one node run out of patience and stand for election. Then let three stand at the same time and see that nobody wins, and that this does no harm.'),
     P('The method is called **Raft**. Time is divided into terms, and each has at most one leader. Everybody votes once per term. The waiting times are random, so that they rarely stand at the same time.'),
@@ -117,7 +117,7 @@ blocks = [
        check='assert committed([5, 5, 3, 2, 1], [1, 1, 2, 2, 2], 2) == 3\nassert committed([4, 4, 4], [1, 1, 1, 1], 1) == 4\nassert committed([4, 4, 1], [1, 1, 2, 2], 3) == 0, "an entry from an older term is not final by itself"\nassert committed([3, 1, 1], [1, 1, 1], 1) == 1\nassert committed([3, 0, 0], [1, 1, 1], 1) == 0\nassert committed([2, 3], [1, 1, 1], 1) == 2, "two nodes: both are needed"',
        why='The second condition looks superfluous, and it was found through a counterexample: an old entry on a majority can still be overwritten by a later leader. Only when an entry of the current term follows it, can nobody win an election without having both.'),
     P('Three nodes survive one failure, five survive two. Four are no better than three: a majority of four is three, so again only one may be missing. That is why such clusters always have an odd number. `etcd`, the memory of [Kubernetes](#containers), Consul and many databases are built on Raft.'),
-    H2('Who has what?', 'sharding'),
+    H2('Sharding: who has what?', 'sharding'),
     P('If the data do not fit on one machine, they are distributed. The obvious rule is `hash(key) % machines`. It works perfectly until a machine is added. Then the remainder changes for nearly every key, and nearly everything has to move.'),
     LAB('chash', 'Add a machine and look at how few keys move. Then remove one: only its neighbours get more to do.'),
     EX('dist-ex-ring', 'Build the ring', 'py',
@@ -141,12 +141,12 @@ blocks = [
        starter='import bisect, hashlib\n\ndef h(text):\n    return int.from_bytes(hashlib.sha256(text.encode()).digest()[:8], "big")\n\nclass Ring:\n    def __init__(self, nodes, points=100):\n        self.nodes = list(nodes)\n\n    def owner(self, key):\n        return self.nodes[h(key) % len(self.nodes)]',
        check='from collections import Counter\nkeys = [f"user{i}" for i in range(4000)]\na, b = Ring(["n1", "n2", "n3", "n4"]), Ring(["n1", "n2", "n3", "n4", "n5"])\nmoved = [k for k in keys if a.owner(k) != b.owner(k)]\nassert all(b.owner(k) == "n5" for k in moved), "keys may only move to the new node"\nassert 0.1 < len(moved) / len(keys) < 0.3, len(moved)\nassert min(Counter(map(a.owner, keys)).values()) > 600, "too uneven: use many places per node"',
        why='If a node is added, it takes only the pieces directly in front of its own places. With `hash(key) % n` almost every key would move. The hundred places per node make sure that the shares become roughly equal.'),
-    H2('News and deaths', 'gossip'),
+    H2('Gossip and failure detection: news and deaths', 'gossip'),
     P('In a group of a thousand machines nobody can keep an eye on everybody. So they do what people do. Each tells a few others what it has just heard.'),
     LAB('gossip', 'Follow a piece of news from one node to all. Then double the number of nodes: it takes just one or two rounds longer.'),
     P('And how does one notice that somebody is missing, without declaring dead a machine whose cable merely wobbles? Ask others to look as well.'),
     LAB('swim', 'Cut only the direct connection. The node remains alive, because a neighbour vouches for it. Then cut all of them.'),
-    H2('Without agreement', 'crdt'),
+    H2('CRDTs: merging without agreement', 'crdt'),
     P('Agreeing takes time and needs a connection. Two people editing the same list on a plane have neither. There are data types built in such a way that the copies can always be merged, in any order and as often as you like, with the same result. They are called **CRDTs**.'),
     LAB('crdt', 'Count on both sides while they are separated, then merge. Compare with “the last one wins”.'),
     RUN('''
@@ -160,14 +160,14 @@ blocks = [
     print("merged twice:     ", sum(merge(merge(phone, laptop), laptop).values()))
     '''),
     P('Shared documents and notes that synchronise without a central server work like this, for example with the library Automerge.'),
-    H2('One step back', 'saga'),
+    H2('Sagas: undo a long transaction step by step', 'saga'),
     P('Booking a trip: flight at one company, hotel at another, payment at a third. No common database, no common transaction. So each step is a local transaction of its own, and for every step you write down its undoing in advance. If the hotel says no, the flight has to be cancelled. Had the money been taken first, it would have to be refunded. Such a chain of steps and their undoings is a **saga**.'),
     LAB('saga', 'Let the third step fail and watch the way back.'),
     P('In contrast to a [database transaction](#db-tx), others can see the intermediate states. For a while there is a flight without a hotel. That has to be acceptable, and the design has to say what a customer sees in that moment. For some steps there is no undo at all. An e-mail remains sent. So such steps come last.'),
-    H2('Eight mistakes in thinking', 'fallacies'),
+    H2('The fallacies of distributed computing: eight mistakes in thinking', 'fallacies'),
     P('Engineers at Sun Microsystems collected them in the 1990s. Every beginner believes them, and every system that relies on one fails sooner or later.'),
     TABLE(['You think', 'In truth'], [
-        ['The network is reliable', 'Every call needs a timeout and an answer to “and if not?”'],
+        ['The network is reliable', 'Every call needs a time-out and an answer to “and if not?”'],
         ['A call costs no time', 'A hundred calls one after the other of 2 ms each are 0.2 s'],
         ['There is plenty of bandwidth', 'Until somebody fetches all columns of all rows'],
         ['The network is secure', 'Encrypt inside as well'],
@@ -179,7 +179,7 @@ blocks = [
     P('And the most important advice of this chapter: **do not distribute as long as you do not have to.** One large server with a good backup beats three small ones with a consensus protocol in nearly every respect, for longer than most people believe.'),
     H2('Practice', 'practice'),
     CHECK('dist-check', 'Check your understanding',
-          Q('A call ended with a timeout. What do you know?', [('Nothing about whether it was carried out', True), ('It was not carried out', False), ('It was carried out', False)], 'The request or the answer may have been lost.'),
+          Q('A call ended with a time-out. What do you know?', [('Nothing about whether it was carried out', True), ('It was not carried out', False), ('It was carried out', False)], 'The request or the answer may have been lost.'),
           Q('How many nodes may fail in a Raft cluster of five?', [('2', True), ('1', False), ('3', False)], 'Three of five are a majority.'),
           Q('N = 3, W = 2, R = 1. Can a reader see an old value?', [('Yes, 1 + 2 is not larger than 3', True), ('No', False)], 'The one that is asked could be the one that has not heard yet.'),
           Q('Two edits have vector clocks {a: 2, b: 1} and {a: 1, b: 3}. What does that mean?', [('They were made independently of each other', True), ('The second is newer', False)], 'Each is ahead in one component.')),
@@ -220,4 +220,10 @@ CHAPTER = chapter('distributed', 'Distributed Systems: Agreeing Without a Clock'
                            ('consistent hashing', 'distributing keys so that few of them move when a machine is added'),
                            ('CRDT', 'a data type whose copies can be merged without conflicts'),
     ('saga', 'a chain of local transactions, each with an action that undoes it'),],
-                  part='srv', file='40a5-distributed.gm')
+                  part='srv', file='40a5-distributed.gm', level='advanced',
+                  needs=['db-tx', 'containers', 'structures'],
+                  summary=['A call that times out tells you nothing about whether it was carried out. Idempotency makes a repetition harmless: the receiver remembers the job number.',
+                           'Wall clocks do not order events on different machines. A Lamport clock respects cause; a vector clock also shows when two events were independent.',
+                           'Copies survive the death of one machine. A quorum with R + W larger than N overlaps, so a reader can find the newest value. During a split you choose between a possibly wrong answer and none.',
+                           'Raft elects a leader by majority and commits an entry when a majority has it and it was written in the current term.',
+                           'Do not distribute as long as you do not have to. One large server with a good backup beats three small ones with a consensus protocol for longer than most people believe.'])
