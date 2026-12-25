@@ -448,7 +448,7 @@ CHAPTER = chapter('sdr-decode', 'RF Decoding and Spectrum Measurements',
                   summary=[
                       'A decoder will usually print something. A decoded value becomes evidence only after a check that it could have failed.',
                       'FM radio carries the sound in the frequency of the carrier. Stereo hides a difference signal above what you can hear, and an old mono radio still plays the sum.',
-                      'An ADS-B frame carries identity and position, and a 24-bit CRC. A good CRC means the frame arrived as sent, not that the named aircraft sent it. Compact position reporting needs an even message and an odd one, close in time and from the same aircraft.',
+                      'An ADS-B frame carries a 24-bit CRC. Type codes 1 to 4 are identification and give the callsign and a rough size class. Later type codes carry position. A good CRC means the frame arrived as sent, not that the named aircraft sent it. Compact position reporting needs an even message and an odd one, close in time and from the same aircraft.',
                       'rtl_433 prints one JSON object for each message. Keep your own sensor, count repeats once, and treat a gap in the ten-minute rhythm as a finding. A peak that moves may be the transmitter or the receiver: a frequency without a reference is a comparison with an unknown clock.',
                       'Levels are for comparison, not for turning into metres. Ask of every decoded value whether the check could have failed, whether another sender could have made it, and whether the value is possible.',
                   ])
