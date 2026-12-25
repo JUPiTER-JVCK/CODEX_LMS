@@ -1,0 +1,131 @@
+{
+ "unit": "U26",
+ "chapters": [
+  "cheats",
+  "cisco",
+  "wireshark-ref",
+  "posters",
+  "fixes"
+ ],
+ "base": "a943c128cd3899ca6efe0d5cf4902d090a769c3a",
+ "times": {
+  "cheats": {"formula": 98.67, "rounded": 100, "stated": 100},
+  "cisco": {"formula": 51.96, "rounded": 50, "stated": 50},
+  "wireshark-ref": {"formula": 64.52, "rounded": 65, "stated": 65},
+  "posters": {"formula": 5.79, "rounded": 5, "stated": 30},
+  "fixes": {"formula": 55.84, "rounded": 55, "stated": 55}
+ },
+ "errata": {
+  "E025": "already fixed. The iosinfo lab still keeps the DHCP server at 10.0.0.10 on the trusted port. Panel 3 does not make the router a DHCP server. Panel 4 does not ask the router for DHCP bindings.",
+  "E322": "already fixed. The cheats footnote still says tldr comes from the Homebrew formula tlrc.",
+  "E323": "already fixed. The cheats history table still says the second argument of the previous command.",
+  "E324": "already fixed. The ports reference still says the ports widget searches its own shorter list.",
+  "E325": "already fixed. The ports ranges still say that on macOS since 10.14 a normal user can bind 0-1023 on all interfaces, and that binding the same port on 127.0.0.1 still needs root.",
+  "E326": "already fixed. Panel 2 of the iosinfo lab is still titled DHCP server on the same subnet.",
+  "E327": "already fixed. The routing card still prints S 192.168.50.0/24 [1/0] via 10.0.12.2 with no classful subnet line.",
+  "E328": "already gone. wireshark-ref no longer defines SNI.",
+  "E329": "already fixed. The fixes opening still says the sections end with a checkpoint.",
+  "E117": "already gone. capture no longer claims a colour for resets. wireshark-ref/window still gives resets Dark red, yellow text. Left for U09."
+ },
+ "errata_new": [],
+ "locked": [
+  "cheats/sql-cheat, danger Before every UPDATE and DELETE: only the link target changed, from #hack-web to #hack-web/sqli. The words stay. Rule 10 allows that.",
+  "The other locked boxes named in the audit stay word for word: cheats git danger Commands that destroy work; cisco warn Password recovery (you need the console cable); wireshark-ref danger Your traffic, your network, your permission; wireshark-ref warn Quote it in the shell; wireshark-ref warn The two rules behind most surprises; fixes gotcha A new tool, same terminal; fixes danger Do not fix permission errors with chmod 777; fixes gotcha Smart quotes; fixes warn Only that path."
+ ],
+ "later": [
+  [
+   "fixes: one link per entry to the chapter that explains the cause. Audit U26, Later. Not done in this unit.",
+   "Audit U26, Later"
+  ],
+  [
+   "fixes: 47 copyable blocks carry a comment, and the entry zsh: command not found: # says that fails in a fresh shell. Move that entry to the top, or move the comments out of the blocks.",
+   "Audit U26, Later"
+  ],
+  [
+   "cisco: a line Taught in for each group, and links to this page from routing and netsec. This unit added only the four links the audit table named: routing/lan, routing/learning, routing/bgp, netsec/firewalls, and netsec for DHCP snooping.",
+   "Audit U26, Later"
+  ],
+  [
+   "cisco and wireshark-ref: a closing sentence. Both still end with a checkpoint. None was invented.",
+   "Audit U26, Later"
+  ],
+  [
+   "D11: the title of fixes stays Common Mac Errors and Fixes. Link titles in computers, setup/brew, troubleshoot/signatures and py-net are outside this unit.",
+   "Audit U26, consolidation map"
+  ],
+  [
+   "Task 3.5: cheats already has an empty term list. wireshark-ref keeps tcp.stream. posters keeps header (file) and footer. fixes keeps quarantine attribute and CRLF. cisco keeps its twelve terms. No glossary term was dropped here.",
+   "Audit U26, consolidation map"
+  ],
+  [
+   "No chapter in this unit had a Common mistakes section, and none was invented. No See it for real section was invented. No transition was invented: the audit says Transition is not needed, and nobody reads this part from front to back.",
+   "STYLE.md; Audit U26"
+  ],
+  [
+   "posters close still says Back to the Contents, or on to the Cheat Sheets. The audit says that can stay, because nobody reads this part in order.",
+   "Audit U26, posters Transition"
+  ]
+ ],
+ "placements": [],
+ "redirects": [],
+ "terms": [
+  "cheats terms stay [].",
+  "cisco terms stay as they were.",
+  "wireshark-ref keeps tcp.stream.",
+  "posters keeps header (file) and footer.",
+  "fixes keeps quarantine attribute and CRLF.",
+  "No glossary term was moved or dropped in this unit."
+ ],
+ "follow": [
+  "after fields: cisco stays cheats. wireshark-ref is now cisco, not cheats. posters stays wireshark-ref. The build succeeded. No cycle. Dist order of the part is next, cheats, cisco, wireshark-ref, posters, fixes.",
+  "data/base/cheats.json and data/base/fixes.json have no after field. Older JSON has no after. No new ordering mechanism was invented. data/placements.json already places the part as 1840 cheats, 1850 cisco, 1860 wireshark-ref, 1870 posters, 1880 fixes. That file is lead-owned and was not edited.",
+  "Levels: cheats core, cisco intermediate, wireshark-ref intermediate, posters basics, fixes core.",
+  "Study times, nearest five: cheats 100, cisco 50, wireshark-ref 65, posters 30, fixes 55. Formula values were 98.67, 51.96, 64.52, 5.79, 55.84. Reference chapters are exempt from the 45 to 180 minute rule. posters stays 30 because the audit time is the looking time: hardly any text, and GALLERY counts as one poster widget.",
+  "Headings already named the topic. IDs stay. needs and summary were added last, in the JSON place files.json uses.",
+  "C1 moved the editors section to zsh-basics/editors, not to files as the U26 audit said. cheats/zsh now links there.",
+  "C18 in its decided form: posters/read now links to formats/polyglots. The Strange Files sentence stays.",
+  "posters/where now names the chapters that show a poster: xml, formats/executables, formats/metadata, formats/mac-formats, rfdev-nrf and hack-physical. The live bplist poster stands in formats/mac-formats, not in system. Sound and video, Fonts and History stand only in this gallery. itp-binary and machine show no poster and were dropped from the table.",
+  "fixes/pycharm, fixes/venv and fixes/pep668 stay as they are, as C3 said.",
+  "README and contents tables are generated by the lead.",
+  "The second reader of Task 4.4 ran. It reported PASS."
+ ],
+ "facts": {
+  "cheats": [
+   "opening: missing command htop and tldr come from Homebrew; new command htop comes from Homebrew. tldr comes from the Homebrew formula tlrc. E322, already fixed before this unit.",
+   "zsh: new link #zsh-basics/editors, twice. The less and nano keys and vim survival had no teaching link. After C1 the home is zsh-basics/editors.",
+   "net: new links #ssh and #tls. The table already had ssh -L, rsync and openssl s_client. Link titles Scanning with Nmap, Packet Capture with tcpdump and Wireshark Packet Analysis were already in the unit start.",
+   "ports-ref: new address 127.0.0.1 and new number 10.14. E325, already fixed before this unit.",
+   "sql-cheat: missing link #hack-web; new link #hack-web/sqli. Same chapter, the section that teaches SQL injection. Locked box: only the link target changed.",
+   "keys-cheat: new links #crypto-symmetric and #crypto-asymmetric. Titles TLS: Encryption in Transit and Remote Access with SSH.",
+   "ai-cheat: new links #ai-foundations, #ai-context and #ai-security/trifecta."
+  ],
+  "cisco": [
+   "switching: new link #routing/lan",
+   "routing: missing address 192.168.50.0 and missing number 1. E327, already fixed before this unit. New links #routing/learning and #routing/bgp.",
+   "acl: new link #netsec/firewalls",
+   "dhcp: new link #netsec"
+  ],
+  "wireshark-ref": [
+   "opening: capture explains capture filters; wireshark holds the tour, display filters, the packet lab and the case files. The two chapter links stay.",
+   "capture-syntax: new links #capture/bpf and #rfdev-wifimon"
+  ],
+  "posters": [
+   "read: new link #formats/polyglots",
+   "where: missing links #itp-binary and #machine, missing number P04, because those chapters show no poster. New links #xml, #formats/executables, #formats/metadata, #formats/mac-formats, #rfdev-nrf and #hack-physical. New number nRF52840."
+  ],
+  "fixes": [
+   "no facts lines. Opening already said the sections end with a checkpoint. E329, already fixed before this unit."
+  ]
+ },
+ "questions": [
+  "C1 in the U26 audit said the editors section would stand in files. The live book teaches nano and vim in zsh-basics/editors. The cheats links go there. Confirm that home.",
+  "Task 3.5: cisco still lists twelve glossary terms, including trunk and others that other chapters also define. Should check --terms drop the repeats in Reference?",
+  "D11: should the lead retitle the Fixes links in computers, setup, troubleshoot and py-net to Common Mac Errors and Fixes, and point computers to fixes/rosetta and py-net to fixes/pyssl?"
+ ],
+ "not_run": [
+  "The second reader of Task 4.4 ran. It compared phase3 with HEAD f9cd636 and reported PASS. No current sentence in this unit was found false. No Phase 3 technical claim is gone from the book.",
+  "test/blocks.py ran for cheats, cisco, wireshark-ref, posters and fixes. Coverage: cheats 3 runnable blocks; the other four chapters have no run or jsrun block and no py or js exercise. Problems: 0.",
+  "test/links.py, npm test, consistency.py, check --phase 4 and the browser reader were not run.",
+  "Items already marked Fixed 24 December 2026 in errata.md were not looked up again: tldr formula, !:2, ports widget, 10.14 bind, iosinfo lab, ip route output, fixes opening."
+ ]
+}
