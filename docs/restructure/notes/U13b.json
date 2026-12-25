@@ -1,0 +1,128 @@
+{
+ "unit": "U13b",
+ "chapters": [
+  "devtools",
+  "dom",
+  "cookies"
+ ],
+ "base": "ec8d8f4da17360d268ddc87660a16a77e8520cba",
+ "times": {
+  "devtools": {
+   "formula": 116,
+   "rounded": 115,
+   "stated": 115
+  },
+  "dom": {
+   "formula": 204,
+   "rounded": 205,
+   "stated": 205
+  },
+  "cookies": {
+   "formula": 172,
+   "rounded": 170,
+   "stated": 170
+  }
+ },
+ "dom_split": {
+  "decision": "Leave dom whole. Do not split in this unit.",
+  "formula": 204,
+  "proposal": "If Gotti later wants a cut, cut before render. The first chapter keeps tree, select, content, attrs, create, events, forms and the practice that belongs to them. The new chapter gets render, storage, perf and the remaining practice. The cut is not clean: the checkpoint mixes both halves; the XSS home stays in the first half; the service worker lab sits in storage.",
+  "keeps_if_cut": "tree, select, content, attrs, create, events, forms, and the practice that belongs to them",
+  "new_if_cut": "render, storage, perf, and the remaining practice"
+ },
+ "errata": {
+  "E155": "already fixed before this unit. A default Chrome HAR leaves out Cookie, Set-Cookie and Authorization. The locked cookies/guard box still says a cookie is copied into every HAR file. Not undone.",
+  "E143": "already fixed before this unit. Not undone.",
+  "E156": "already fixed before this unit. Not undone.",
+  "E157": "already fixed before this unit. Not undone.",
+  "E158": "already fixed before this unit. Not undone.",
+  "E159": "already fixed before this unit. Not undone.",
+  "E160": "already fixed before this unit. Not undone.",
+  "E161": "already fixed before this unit. The anatomy sentence was rewritten for the reader and still says Safari stored a SameSite=None cookie that had no Secure flag.",
+  "E162": "already fixed before this unit. Not undone."
+ },
+ "errata_new": [],
+ "locked": [],
+ "later": [
+  [
+   "cookies holds two subjects, the cookie and tracking. If it ever grows, the cut is before learn.",
+   "Audit U13b"
+  ],
+  [
+   "cookies/next: five pointers in one paragraph. One bridge to xml would do. The pointer back to dom is gone.",
+   "Audit U13b"
+  ],
+  [
+   "devtools: a webplay for source maps, so that the reader can see one without a build tool.",
+   "Audit U13b"
+  ],
+  [
+   "A short section on service workers and offline pages. The lab in dom/storage is the only place in the book that shows them. Two sentences now stand before that lab.",
+   "Audit U13b"
+  ],
+  [
+   "C17 in the form of U13b: dom/xss stays the home of how text becomes code in a page. sec-web keeps encoding, CSP, Trusted Types and CSRF. Nothing moved between chapters.",
+   "Audit U13b, consolidation map"
+  ],
+  [
+   "C22: the sqlite3 card stays in cookies/forensics. The unit brief said not to move it. sql still uses the program first.",
+   "Unit brief; Audit U13b C22"
+  ],
+  [
+   "devtools/open, js-basics/where and cookies/inspect keep a link to web-intro/tools for opening the inspector.",
+   "Audit U13b, row Opening DevTools"
+  ],
+  [
+   "Project boxes B02 pr-game and B13 pr-chat already stand after dom in placements. This unit did not edit placements.",
+   "Audit U13b, project boxes"
+  ]
+ ],
+ "placements": [],
+ "redirects": [],
+ "terms": [
+  "No glossary term was added, moved or dropped. HttpOnly and SameSite stay defined in cookies. layout thrashing stays defined in dom."
+ ],
+ "follow": [
+  "Study times: devtools formula 116 stated 115; dom formula 204 stated 205; cookies formula 172 stated 170. cookies keeps its project of 90 minutes. dom is over 180 and was not split.",
+  "needs: devtools js-deeper, css, http; dom html, js-deeper, devtools; cookies http, devtools, dom.",
+  "Cards moved to Command reference: devtools console-api and utilities; dom select, attrs, create, events, perf. Card IDs are unchanged. Isolated cards stayed: Copy as cURL, debugger, document.cookie, element.children, textContent, innerHTML, FormData, setCustomValidity, localStorage.setItem, curl -c, sqlite3.",
+  "http is still titled HTTP and TLS, so the cookies links keep that title. C7 waits for the lead.",
+  "The second reader has not compared this text. This editor does not approve it."
+ ],
+ "facts": {
+  "devtools": [
+   "opening: new code fetch is the bridge from js-async",
+   "console-api and utilities: the cards moved to reference; the new sentences name those helpers and link #devtools/ref-console-api and #devtools/ref-utilities",
+   "utilities: new link #xml is the audit half sentence on XPath",
+   "recipe: new link #py-errors/loop",
+   "reference: the section is new; the new not is the sentence that the cards are for looking a helper up, not for reading in one go",
+   "network, mistakes, practice: missing TTFB, five requests and the old checkpoint answer, and the new HAR codes, were already true at ec8d8f4 (E143, E155, E156)"
+  ],
+  "dom": [
+   "opening: missing webplay is the audit rename to playground",
+   "select, attrs, create, events, perf: the cards moved to reference; the new sentences name those methods and link the ref- groups",
+   "storage: new after is the service worker sentence, even after the tab has closed",
+   "reference: the section is new; the new not is the sentence that the cards are for looking a method up, not for reading in one go",
+   "tree and events: the let/const/class sentence and the capture-then-other registration order were already true at ec8d8f4 (E158, E157)"
+  ],
+  "cookies": [
+   "anatomy: missing test/cookie_rules.py is the audit note that the reader does not have that file; the new not is that the lab does not say all three browsers reject the SameSite=None mistake",
+   "guard: new link #http/headers; the new only is that HSTS tells a browser to use only HTTPS; the new not is that a forged request cannot read the anti-CSRF token",
+   "forensics: new link #sql; sqlite3 stays in the card",
+   "real: new echo.py and curl -sI http://127.0.0.1:8001/login are the local fallback",
+   "next: missing link #dom is the audit instruction to remove the pointer back to the chapter just read",
+   "inspect, practice, next, term site: Safari 27, HAR codes, POST /api/login and the scheme-plus-domain addresses were already true at ec8d8f4 (E155, E159, E160, E162)"
+  ]
+ },
+ "questions": [
+  "C22: the sqlite3 card stayed in cookies/forensics, as the unit brief asked. Should it still move to sql later?",
+  "cookies/real still looks at github.com, with echo.py as the local fallback. Rule 8 names badssl.com and toscrape.com. Keep the live look?",
+  "dom is 205 minutes. The split proposal is in dom_split. Do you want that cut later?",
+  "C7: http is still titled HTTP and TLS. Retitle the cookies links when the lead retitles http."
+ ],
+ "not_run": [
+  "The second reader has not compared the three chapters with ec8d8f4.",
+  "github.com Set-Cookie headers were not fetched.",
+  "test/blocks.py was not run: no example output changed."
+ ]
+}
