@@ -2,7 +2,7 @@ from more import *
 
 blocks = [
     P('Every wall is climbed one day. What matters then is how long it takes until somebody notices. An intruder who is discovered after an hour has copied a few files. One who is discovered after six months knows the company better than its directors do. **Detection** is the craft of noticing in time, without calling the fire brigade for every candle. Nine out of ten beginners’ rules fail at the second half of that sentence.'),
-    H2('Notice what?', 'sources'),
+    H2('Log sources: notice what?', 'sources'),
     P('You can only find what was written down. Before any rule comes the question which events are recorded, where they go, and whether an intruder could delete them. Send logs to another machine at once. The first thing many attackers do is clean up.'),
     TABLE(['Source', 'Tells you', 'Typical finding'], [
         ['Logins', 'who, from where, success or not', 'an account in two countries within an hour'],
@@ -13,7 +13,7 @@ blocks = [
         ['Cloud audit log', 'every call to the provider', 'logging was switched off'],
     ]),
     P('And set the clocks. If two machines disagree by three minutes, you will put cause after effect.'),
-    H2('Known evil and strange behaviour', 'ids'),
+    H2('Signatures, anomalies and behaviour', 'ids'),
     P('You know signatures and anomalies from [Network Security Fundamentals](#netsec/ids). A **signature** describes something known, such as a byte sequence or a file hash, and is precise and blind to anything new; **anomaly detection** learns what is normal and reports the rest: the new, and also the colleague who works late for the first time.'),
     LAB('ids', 'Let both look at the same traffic. Count what each misses and how often each cries wolf.'),
     P('Between the two lies the most useful kind, and it asks about **behaviour**. Not “is this the program Mimikatz?”, which an attacker renames in a second, but “did a process read the memory in which Windows keeps passwords?”. The more a rule describes what the attacker **has to** do, the harder it is to avoid.'),
@@ -27,10 +27,10 @@ blocks = [
       second             ┴
     '''),
     P('David Bianco called this the **pyramid of pain** in 2013: the higher up your rules sit, the more it hurts the attacker.'),
-    H2('One event means nothing, twenty mean something', 'correlation'),
+    H2('SIEM and correlation: one event means nothing, twenty mean something', 'correlation'),
     P('A failed login is somebody with cold fingers. Two hundred in a minute are a machine. A **SIEM** collects events from all systems and looks for such combinations.'),
     LAB('siem', 'Find the threshold and the time window that catch the burst and leave the typing mistakes alone.'),
-    H2('Write a rule for a whole day', 'tune'),
+    H2('Tuning a detection rule: a whole day', 'tune'),
     P('Now a more realistic exercise. This day contains three different attacks. The loud one is easy. The other two are hidden exactly where a simple rule does not look.'),
     WIDGET('detectlab'),
     TABLE(['Step', 'What to look at'], [
@@ -42,7 +42,7 @@ blocks = [
     ]),
     P('There is a setting that catches all three without a false alarm. Find it before you read on. It counts failures from one source over two hours, starts at eight, ignores the monitoring host, and in addition reports the first login from a new outside address. That last part is a second rule with a different idea. Good detection is a set of simple rules, not one clever one.'),
     P('The box under the lab shows the rule in **Sigma**, a format that can be translated for many different systems. Rules in text files can be reviewed, tested and shared like code.'),
-    H2('What an alarm costs', 'cost'),
+    H2('False alarms: what an alarm costs', 'cost'),
     P('A rule with 99% accuracy sounds excellent. You have seen in [Statistics](#stats/bayes) what happens when the thing you look for is rare.'),
     RUN('''
     def shift(events, attacks, catches, false_rate, minutes=10, people=3):
@@ -69,11 +69,11 @@ blocks = [
        starter='def score(alerts, attacks):\n    return 1.0, 1.0',
        check='assert score(["spray", None, "spray", None], {"spray", "stolen"}) == (0.5, 0.5)\nassert score([], {"x"}) == (1.0, 0.0)\nassert score(["a", "b"], {"a", "b"}) == (1.0, 1.0)\nassert score([None], set()) == (0.0, 1.0)',
        why='A rule that always rings finds everything and has a precision near zero. One that never rings is never wrong. Only both numbers together say something, and which matters more depends on how many alarms your people can examine per day.'),
-    H2('A door nobody should open', 'honeypot'),
+    H2('Honeypots: a door nobody should open', 'honeypot'),
     P('Imagine a rule without false alarms. It exists. Put something into your network that nobody has any reason to touch: a server that is on no list, a file called `passwords-2026.xlsx`, a key that opens nothing. Whoever touches it is lost, curious or an intruder.'),
     LAB('honeypot', 'Compare the two detectors on the same traffic. Then make the trap less convincing and see the attacker walk past it.'),
     P('Small traps are free. The site canarytokens.org makes documents, web addresses and cloud keys that send you a mail when somebody uses them. Put one into every place where a thief would look first.'),
-    H2('Doors that do not look like doors', 'knocking'),
+    H2('Port knocking: doors that do not look like doors', 'knocking'),
     LAB('portknock', 'Knock in the right order and the door opens. Then listen on the wire and ask how secret the sequence is.'),
     P('Port knocking keeps the noise out of your logs, and it is not a lock. A service that is reachable only through a [VPN](#vpn) is a better solution with the same effect.'),
     H2('From an alarm to an answer', 'triage'),
@@ -102,7 +102,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-detect', 'Detection: Notice in Time',
-                  'Write rules that find three hidden attackers in an ordinary day without crying wolf.', 'sec-privacy', 50,
+                  'Write rules that find three hidden attackers in an ordinary day without crying wolf.', 'sec-files', 50,
                   ['Choose the right log for a question', 'Tune a rule for precision and recall', 'Explain why behaviour beats signatures', 'Set a trap that has no false alarms'],
                   blocks, [('detection rule', 'a description of events that should raise an alarm'),
                            ('SIEM', 'a system that collects events from many machines and searches for combinations'),

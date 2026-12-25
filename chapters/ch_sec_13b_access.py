@@ -137,7 +137,7 @@ blocks = [
     P('''The newest holder of such tokens is not a person. An **AI agent** reads your mail or changes your calendar with whatever rights you gave it, and a text it reads on the way can talk it into something else. [AI Agents](#ai-agents/environment) shows how to limit its tools,
     and [AI Security](#ai-security/trifecta) which combination of rights is the dangerous one.'''),
 
-    H2('And is it yours?', 'authorisation'),
+    H2('Authorisation: and is it yours?', 'authorisation'),
     P('Dana is logged in, really is Dana, and asks for invoice 1043. The program checks the login and returns the invoice, which belongs to somebody else. This is **broken access control**, number one on the OWASP list since 2021. No library prevents it, because only you know whose invoice it is.'),
     TABLE(['Model', 'A rule looks like', 'Good for'], [
         ['Roles (RBAC)', '“support may read orders”', 'most companies, a dozen roles'],
@@ -205,7 +205,7 @@ blocks = [
        assert out.strip().split("\\n") == ["app-a True", "app-b False"], repr(out)
        '''),
 
-    H2('Staying logged in', 'sessions'),
+    H2('Sessions: staying logged in', 'sessions'),
     UL('Give the session a new ID at login and at every other change of rights, as the section above explains.',
        'Put it into a cookie with `HttpOnly`, `Secure` and `SameSite=Lax`, so that scripts and foreign sites cannot use it. See [Cookies](#cookies).',
        'Short-lived tokens limit the damage of theft. Pair them with a refresh token that can be revoked and is replaced at each use.',

@@ -12,11 +12,11 @@ blocks = [
         ['How much it can use', 'CPU, memory, processes', 'cgroups', 'launchd limits'],
         ['Where it can connect', 'network destinations', 'firewall, network namespace', 'network entitlements'],
     ]),
-    H2('Root in forty pieces', 'capabilities'),
+    H2('Linux capabilities: root in forty pieces', 'capabilities'),
     P('In the old Unix world there were two kinds of processes: root, who may do everything, and all others. A server that wants port 80 needs one privilege of root and used to get all of them. Linux has cut root into about forty **capabilities**. Give the server `CAP_NET_BIND_SERVICE` and nothing else.'),
     LAB('capabilities', 'The server has been broken into. Take capabilities away one at a time until the attacker’s wish list fails and the page is still delivered.'),
     P('One of them, `CAP_SYS_ADMIN`, contains so many powers that it is nearly root again. If a manual asks you to grant it “to make it work”, look for another way.'),
-    H2('Which questions may it ask the kernel?', 'seccomp'),
+    H2('Seccomp: which questions may it ask the kernel?', 'seccomp'),
     P('Whatever a program does to the outside world goes through a system call. There are several hundred. A typical server uses about fifty. **Seccomp** lets a process give up the rest, for good, before it touches the first byte from a stranger.'),
     LAB('seccomp', 'Write the shortest list with which the program still works. Then let the exploit run into the wall. Leave out one call too many and see how the program itself dies.'),
     EX('secbox-ex-profile', 'Learn a profile', 'py',
@@ -34,7 +34,7 @@ blocks = [
        check='a, r = profile([["read","write"],["read","openat","ptrace"]], {"ptrace","mount"})\nassert a == ["openat","read","write"] and r == ["ptrace"]\nassert verdict("read", a) == "allow" and verdict("execve", a) == "kill"\nassert profile([], {"x"}) == ([], [])',
        why='A list of what is needed is short and stops things nobody thought of. The dangerous calls that a program really uses are not allowed automatically. They are shown to a person, because they are the ones that decide whether the sandbox is worth anything.'),
     P('The weakness of learned profiles is obvious: what the tests did not do is forbidden, including the error handling that runs once a year. Run a new profile in logging mode for a while before you let it kill.'),
-    H2('Programs that run inside the kernel', 'ebpf'),
+    H2('eBPF: programs that run inside the kernel', 'ebpf'),
     P('Sometimes you want the opposite: to put a small program **into** the kernel, in order to count packets, watch system calls or drop an attack before it costs anything. Loading arbitrary code there would be madness. **eBPF** allows it because a checker first proves that the program ends, stays within its memory and calls only permitted functions.'),
     LAB('ebpf', 'Load the filter that drops the flood. Then remove the bounds check and read why the kernel refuses it.'),
     P('Many modern security tools are built on this: they see every program start and every connection, from a place the attacker’s program cannot reach. An attacker with enough privileges can load eBPF programs too, so the right to do so belongs on the list of dangerous capabilities.'),
@@ -72,7 +72,7 @@ blocks = [
     systemd-analyze security notes          # a score from 10 (open) to 0 (tight), with one line per setting
     '''),
     P('Read the list from top to bottom as a sentence: this service has a user of its own, one folder to write to, sees no home directories and no devices, can never gain rights, speaks only network and local sockets, uses ordinary system calls, and may not eat the machine.'),
-    H2('Give up your rights yourself', 'self'),
+    H2('Privilege separation: give up your rights yourself', 'self'),
     P('The best moment to close a door is known only to the program: after it has opened its files, and before it reads the first byte from a stranger. Browsers work like this. A careful main process holds the rights. The process that decodes pictures and runs scripts, where nearly all holes are found, has almost none and must ask. Attackers then need two holes instead of one.'),
     RUN('''
     # a guard that hands out only what was agreed, and can be tightened but never loosened
@@ -98,7 +98,7 @@ blocks = [
             print("refused:", refused)
     '''),
     P('Linux offers this as **Landlock**, OpenBSD as `pledge` and `unveil`. The pattern is the same everywhere: rights can only shrink.'),
-    H2('On your Mac', 'macos'),
+    H2('The App Sandbox: on your Mac', 'macos'),
     P('Applications from the App Store must run in the App Sandbox: a private folder, and everything else only by permission in the form of **entitlements**. Outside the store the sandbox is voluntary. You can look at what any application asks for.'),
     SH('''
     codesign -d --entitlements - --xml /System/Applications/Calculator.app 2>/dev/null | plutil -p -

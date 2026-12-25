@@ -122,57 +122,6 @@ blocks = [
             iif "lo" accept
     '''),
     CALLOUT('tip', 'Test the firewall you built', '''A rule set is a claim. Check it from outside with [the Nmap chapter](#nmap)'s techniques: `nmap -Pn -p- your-host` lists what is reachable, and `nmap -sA` helps tell stateless from stateful filtering. For your own router or a lab, that is the audit; for networks you do not own, you need written permission first.'''),
-    EX('netsec-ex-firewall-rules', 'Write the rule evaluator', 'py',
-       '''Write `decide(rules, pkt)` for a list of rules `(action, proto, src, dst, port)` where `proto` is `"tcp"`, `"udp"` or `"any"`, `src` and `dst` are CIDR strings or `"any"`, and `port` is a destination port or `None` for any. Rules are checked **in order, first match wins**; if nothing matches the result is `"deny"`. Return a tuple `(action, rule_number)` with 1-based rule numbers, and `0` for the default. Use the `ipaddress` module.''',
-       '''
-       import ipaddress
-
-       RULES = [
-           ("allow", "tcp", "any", "10.0.0.5/32", 443),
-           ("allow", "tcp", "10.0.1.0/24", "10.0.0.5/32", 22),
-           ("deny", "any", "any", "10.0.0.0/24", None),
-           ("allow", "any", "10.0.0.0/24", "any", None),
-       ]
-
-       def in_net(addr, net):
-           return net == "any" or ipaddress.ip_address(addr) in ipaddress.ip_network(net)
-
-       def decide(rules, pkt):
-           for number, (action, proto, src, dst, port) in enumerate(rules, 1):
-               if (proto in ("any", pkt["proto"]) and in_net(pkt["src"], src)
-                       and in_net(pkt["dst"], dst) and (port is None or port == pkt["dport"])):
-                   return action, number
-           return "deny", 0
-
-       print(decide(RULES, {"src": "10.0.1.7", "dst": "10.0.0.5", "proto": "tcp", "dport": 22}))
-       ''',
-       hints=['Loop with `enumerate(rules, 1)` and return as soon as every field of a rule matches.', '`ipaddress.ip_address(a) in ipaddress.ip_network(cidr)` tests CIDR membership; treat `"any"` and `None` as wildcards.'],
-       why='''Order is the whole game. Swap rules 2 and 3 and the admin subnet can no longer reach SSH, because the broad deny matches first. Real firewalls add more fields (interface, flags, state), but the algorithm is exactly this loop, and the same shape sits behind ACLs and `iptables` chains. A security group has only allow rules, and their order does not matter.''',
-       starter='''
-       import ipaddress
-
-       RULES = [
-           ("allow", "tcp", "any", "10.0.0.5/32", 443),
-           ("allow", "tcp", "10.0.1.0/24", "10.0.0.5/32", 22),
-           ("deny", "any", "any", "10.0.0.0/24", None),
-           ("allow", "any", "10.0.0.0/24", "any", None),
-       ]
-
-       def decide(rules, pkt):
-           return "deny", 0
-       ''',
-       check='''
-       P = lambda s, d, pr, dp: {"src": s, "dst": d, "proto": pr, "dport": dp}
-       assert decide(RULES, P("203.0.113.9", "10.0.0.5", "tcp", 443)) == ("allow", 1), "Rule 1 allows the web server"
-       assert decide(RULES, P("203.0.113.9", "10.0.0.5", "tcp", 22)) == ("deny", 3), "ssh from outside hits the broad deny (rule 3)"
-       assert decide(RULES, P("10.0.1.7", "10.0.0.5", "tcp", 22)) == ("allow", 2), "ssh from the admin subnet is allowed by rule 2"
-       assert decide(RULES, P("10.0.0.9", "198.51.100.4", "tcp", 443)) == ("allow", 4), "the server network may talk out"
-       assert decide(RULES, P("192.0.2.1", "192.0.2.2", "udp", 53)) == ("deny", 0), "no match: default deny, rule number 0"
-       assert decide([("allow", "any", "any", "any", None)], P("1.1.1.1", "2.2.2.2", "udp", 1)) == ("allow", 1), "'any' matches every protocol"
-       assert decide([("deny", "any", "any", "any", None), ("allow", "any", "any", "any", None)], P("1.1.1.1", "2.2.2.2", "tcp", 1)) == ("deny", 1), "First match wins"
-       assert "allow" in out, "Print the decision"
-       '''),
-
     H2('Segmentation: limiting the blast radius', 'segmentation'),
     P('''Firewalls are strongest between zones that have different trust. **Network segmentation** splits one flat network into separate subnets or VLANs, with a firewall between them, so a compromised device can reach only its own segment. It does not stop the first break-in; it stops the second step. A flat network turns one infected printer into access to everything.'''),
     ASCII('''
@@ -269,6 +218,59 @@ blocks = [
         ['**DNS amplification**', 'an open service answers a small spoofed query with a much larger reply', 'source-address validation (BCP 38), and close or limit the amplifying service', 'this chapter'],
         ['**Hash length extension**', 'SHA-256(secret ‖ message) can be continued without the secret', 'HMAC, not a hash of the secret and the message', '[Hash functions](#crypto-hashing)'],
     ], 'Attacks, weaknesses and controls'),
+
+    H2('Practice', 'practice'),
+    EX('netsec-ex-firewall-rules', 'Write the rule evaluator', 'py',
+       '''Write `decide(rules, pkt)` for a list of rules `(action, proto, src, dst, port)` where `proto` is `"tcp"`, `"udp"` or `"any"`, `src` and `dst` are CIDR strings or `"any"`, and `port` is a destination port or `None` for any. Rules are checked **in order, first match wins**; if nothing matches the result is `"deny"`. Return a tuple `(action, rule_number)` with 1-based rule numbers, and `0` for the default. Use the `ipaddress` module.''',
+       '''
+       import ipaddress
+
+       RULES = [
+           ("allow", "tcp", "any", "10.0.0.5/32", 443),
+           ("allow", "tcp", "10.0.1.0/24", "10.0.0.5/32", 22),
+           ("deny", "any", "any", "10.0.0.0/24", None),
+           ("allow", "any", "10.0.0.0/24", "any", None),
+       ]
+
+       def in_net(addr, net):
+           return net == "any" or ipaddress.ip_address(addr) in ipaddress.ip_network(net)
+
+       def decide(rules, pkt):
+           for number, (action, proto, src, dst, port) in enumerate(rules, 1):
+               if (proto in ("any", pkt["proto"]) and in_net(pkt["src"], src)
+                       and in_net(pkt["dst"], dst) and (port is None or port == pkt["dport"])):
+                   return action, number
+           return "deny", 0
+
+       print(decide(RULES, {"src": "10.0.1.7", "dst": "10.0.0.5", "proto": "tcp", "dport": 22}))
+       ''',
+       hints=['Loop with `enumerate(rules, 1)` and return as soon as every field of a rule matches.', '`ipaddress.ip_address(a) in ipaddress.ip_network(cidr)` tests CIDR membership; treat `"any"` and `None` as wildcards.'],
+       why='''Order is the whole game. Swap rules 2 and 3 and the admin subnet can no longer reach SSH, because the broad deny matches first. Real firewalls add more fields (interface, flags, state), but the algorithm is exactly this loop, and the same shape sits behind ACLs and `iptables` chains. A security group has only allow rules, and their order does not matter.''',
+       starter='''
+       import ipaddress
+
+       RULES = [
+           ("allow", "tcp", "any", "10.0.0.5/32", 443),
+           ("allow", "tcp", "10.0.1.0/24", "10.0.0.5/32", 22),
+           ("deny", "any", "any", "10.0.0.0/24", None),
+           ("allow", "any", "10.0.0.0/24", "any", None),
+       ]
+
+       def decide(rules, pkt):
+           return "deny", 0
+       ''',
+       check='''
+       P = lambda s, d, pr, dp: {"src": s, "dst": d, "proto": pr, "dport": dp}
+       assert decide(RULES, P("203.0.113.9", "10.0.0.5", "tcp", 443)) == ("allow", 1), "Rule 1 allows the web server"
+       assert decide(RULES, P("203.0.113.9", "10.0.0.5", "tcp", 22)) == ("deny", 3), "ssh from outside hits the broad deny (rule 3)"
+       assert decide(RULES, P("10.0.1.7", "10.0.0.5", "tcp", 22)) == ("allow", 2), "ssh from the admin subnet is allowed by rule 2"
+       assert decide(RULES, P("10.0.0.9", "198.51.100.4", "tcp", 443)) == ("allow", 4), "the server network may talk out"
+       assert decide(RULES, P("192.0.2.1", "192.0.2.2", "udp", 53)) == ("deny", 0), "no match: default deny, rule number 0"
+       assert decide([("allow", "any", "any", "any", None)], P("1.1.1.1", "2.2.2.2", "udp", 1)) == ("allow", 1), "'any' matches every protocol"
+       assert decide([("deny", "any", "any", "any", None), ("allow", "any", "any", "any", None)], P("1.1.1.1", "2.2.2.2", "tcp", 1)) == ("deny", 1), "First match wins"
+       assert "allow" in out, "Print the decision"
+       '''),
+
     EX('netsec-ex-match-controls', 'Choose the control', 'think',
        '''For each incident, name the **layer** where it happens and the **first control** you would add: (a) a visitor plugs a laptop into a meeting-room socket and reaches the finance servers; (b) the database server was reachable from the internet because of a rule left open; (c) a stolen laptop is used from home to read internal documents; (d) a camera on the IoT network starts scanning the rest of the network; (e) users on café Wi-Fi are redirected to a fake login page.''',
        '''(a) layer 1-2, the access network: 802.1X on the wired ports, or disabled sockets; plus segmentation so a guest port lands in an isolated VLAN
@@ -334,7 +336,7 @@ terms = [
 
 CHAPTER = chapter('netsec', 'Network Security Fundamentals',
                   'Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes',
-                  'blockchain', 75,
+                  'sec-threat', 75,
                   ['Map threats to the layer where they happen and the control that stops them, and explain defence in depth',
                    'Compare packet filters, stateful firewalls, NGFWs and WAFs, and write and order firewall rules with default deny',
                    'Design a segmented network with a DMZ and explain how segmentation limits the blast radius',

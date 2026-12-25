@@ -11,7 +11,7 @@ blocks = [
         ['Did we do a good job?', 'a check, now and again after every larger change'],
     ]),
     P('Security is not a list of settings. Before you ask what can go wrong, answer three smaller questions. **What am I protecting?** Your files, accounts, keys, the NAS backups: these are the **assets**. **From whom?** An opportunistic scanner, a thief who steals the laptop, someone on the same Wi-Fi, a phishing email. **How would they get in?** Through the **attack surface**: open ports, installed software, reused passwords, people. The answers decide what is worth doing, because a control that stops one of these attackers may do nothing against the next.'),
-    H2('Draw how the data flow', 'dfd'),
+    H2('Data-flow diagrams: draw where the data go', 'dfd'),
     P('A **data-flow diagram** needs four symbols. People and foreign systems are boxes. Programs are circles. Stored data are two parallel lines. Data on the move are arrows. Then add the fifth and most important line, a dashed one, wherever data pass from one zone of trust to another: from the internet to your server, from one customer to another, from an ordinary account to an administrator.'),
     P('Nearly everything interesting happens where an arrow crosses a dashed line. There, data arrive from somebody you do not control.'),
     ASCII('''
@@ -20,7 +20,7 @@ blocks = [
     └──────────┘        ╎        ╰─────────╯        ╎     ═══════════
       outside us     boundary       ours         boundary
     '''),
-    H2('Six nasty questions', 'stride'),
+    H2('STRIDE: six nasty questions', 'stride'),
     P('STRIDE is a list from Microsoft, made in 1999 and still the best start. Each letter is the opposite of something you want.'),
     TABLE(['', 'Threat', 'You wanted', 'Ask'], [
         ['**S**', 'Spoofing', 'authenticity', 'Could somebody pretend to be this?'],
@@ -38,7 +38,7 @@ blocks = [
         ['Look for a threat that no control answers', 'What would you do about it, and who decides?'],
         ['Compare the shop and the support tool', 'Which one would you attack, and which one gets more attention in most companies?'],
     ]),
-    H2('How bad is it?', 'risk'),
+    H2('Ranking risks: how bad is it?', 'risk'),
     P('Thirty-nine threats are too many for one week. Sort them. Risk combines how **likely** something is with how much it would **hurt**. Three steps for each are enough: low, middle, high. More precise numbers only pretend to know what nobody knows.'),
     EX('secth-ex-rank', 'Sort the list', 'py',
        'Each threat is a dictionary with `name`, `likely` and `impact` (1 to 3), and `cost`, the days needed to fix it. Write `plan(threats, days)`: go through the threats from the highest risk (likely × impact) to the lowest, the cheaper one first if two are equal, and pick each one that still fits into the remaining days. Return the names in that order.',
@@ -61,7 +61,7 @@ blocks = [
        ''',
        why='The list is a decision and not a truth: likelihood and impact are estimates. Its value is that everybody can see why something comes later. Write down what was left out, too, because leaving it out is a decision as well.'),
     P('For every threat there are four honest answers. **Fix** it. **Avoid** it by dropping the feature: data you never collect cannot be stolen. **Hand it over**, for example to a payment provider or an insurance. Or **accept** it, in writing, with the name of the person who accepts it. “We did not think of it” is not on the list, and after this chapter you cannot say it any more.'),
-    H2('Build it so that mistakes hurt less', 'principles'),
+    H2('Design principles: build it so that mistakes hurt less', 'principles'),
     TABLE(['Principle', 'In practice'], [
         ['Least privilege', 'The support tool may read orders and not change prices. The backup job may write and not delete.'],
         ['Refuse by default', 'Everything that is not allowed is forbidden, including the page somebody adds next year.'],
@@ -135,7 +135,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-threat', 'Threat Modelling: Think Before You Build',
-                  'Draw a system, walk round it with six nasty questions, and decide what to fix first.', 'ipsec', 35,
+                  'Draw a system, walk round it with six nasty questions, and decide what to fix first.', 'blockchain', 35,
                   ['Say what you protect, from whom, and how they could get in', 'Draw a data-flow diagram with trust boundaries', 'Find threats with STRIDE', 'Rank risks and choose an answer for each', 'Design programs that fail closed'],
                   blocks, [('threat model', 'a drawing of a system with a list of what can go wrong and what is done about it'),
                            ('attack surface', 'everything an attacker can try to interact with: open ports, software, accounts, people'),
@@ -143,4 +143,4 @@ CHAPTER = chapter('sec-threat', 'Threat Modelling: Think Before You Build',
                            ('STRIDE', 'six kinds of threat: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege'),
                            ('fail closed', 'refusing when a check cannot be carried out'),
                            ('abuse story', 'a requirement written from the attacker’s point of view')],
-                  part='sec', file='42.04-threat.gm')
+                  level='core', part='sec', file='42.04-threat.gm')

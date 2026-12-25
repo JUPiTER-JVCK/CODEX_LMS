@@ -19,7 +19,7 @@ blocks = [
         ['at anything that makes sense', 'HTML', 'be almost everywhere'],
     ]),
     P('With uploads, a filter accepts `avatar.png` because it is a valid PNG, and the server later serves it as HTML or runs it as a script. The same trap waits in forensics: a tool reports one type and misses the archive hidden inside the file or after it.'),
-    H2('Build one', 'build'),
+    H2('Polyglots: build one', 'build'),
     P('Every format has places that readers must skip: comments, private chunks, padding. That is where the guest goes. The lab does the byte work and then gives the finished file to real parsers. Download one and try your own programs on it.'),
     WIDGET('polybuild', files=FILES),
     TABLE(['Try', 'And explain'], [
@@ -57,7 +57,7 @@ blocks = [
     print(looks_like(note))
     print(looks_like(bytes(mock)), "and it contains", len(mock), "bytes of nothing")
     '''),
-    H2('Two readers, one archive', 'differential'),
+    H2('Parser differentials: two readers, one archive', 'differential'),
     P('You do not even need two formats. Two programs that read the **same** format differently are enough. A ZIP archive lists its contents twice, once in front of every file and once in a directory at the end. What happens if the two disagree?'),
     RUN('''
     import io, struct, warnings, zipfile
@@ -84,7 +84,7 @@ blocks = [
         ['2022', 'One encrypted file that gives two different documents under two keys', 'AES-GCM does not tie a ciphertext to one key. See [Symmetric Encryption](#crypto-symmetric/aead).'],
         ['2023', '**MalDoc in PDF**: a PDF with a Word document behind it', 'Scanners saw a PDF without scripts. Word opened the macro. Described by [JPCERT](https://blogs.jpcert.or.jp/en/2023/08/maldocinpdf.html).'],
     ]),
-    H2('Files that explode', 'bombs'),
+    H2('Decompression bombs: files that explode', 'bombs'),
     P('Strange files do not always hide something. Some are simply very large once you open them.'),
     RUN('''
     import zlib
@@ -104,7 +104,7 @@ blocks = [
         print("refused:", refused)
     '''),
     P('The size written in the header is a claim by the sender. Count what really comes out, and stop. The same goes for pictures: a PNG of a few hundred bytes can declare 50,000 by 50,000 pixels, which is ten gigabytes in memory.'),
-    H2('Names that walk away', 'zipslip'),
+    H2('Zip Slip: names that walk away', 'zipslip'),
     P('An archive also contains names, and a name may be `../../.ssh/authorized_keys`. A careless unpacker writes it there. This is called **Zip Slip**. Python’s own `zipfile` cleans such names, many home-made loops do not.'),
     EX('secfile-ex-unzip', 'Decide before you unpack', 'py',
        'Write `check(entries, max_files, max_total)`. `entries` is a list of `(name, size, is_link)`. Raise `ValueError` for: too many files, too many bytes in total, a link, an absolute name, a backslash or a drive letter with a colon, a part that is `..`, and two names that are equal when upper and lower case are ignored (a Mac would store them as one file). Otherwise return the list of names.',
@@ -140,7 +140,7 @@ blocks = [
            raise AssertionError("accepted: " + reason)
        ''',
        why='Everything is checked before the first byte is written, so a bad archive leaves nothing half unpacked. The sizes in the archive are claims by the sender. Count while unpacking too, and stop at the limit.'),
-    H2('A check that holds', 'defence'),
+    H2('Safe uploads: a check that holds', 'defence'),
     OL('**Decide what you accept.** “PNG and JPEG up to 10 MB and 6,000 pixels” is a rule. “No dangerous files” is a wish.',
        '**Do not guess the type.** The upload form says what it wants. If that parser fails, refuse. Never fall back to “then it might be …”.',
        '**Parse completely and write again.** Decode the picture and save the pixels as a new file. Convert the document. What you did not understand does not survive. Strip or reject what you do not need, such as trailing data after `IEND` or a ZIP end record inside an image.',

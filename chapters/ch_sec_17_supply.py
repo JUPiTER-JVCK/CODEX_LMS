@@ -2,7 +2,7 @@ from more import *
 
 blocks = [
     P('You wrote 400 lines of code. Your program contains 400,000, written by people you have never met and delivered by a robot this morning. In 2020 attackers broke into the build system of a company called SolarWinds and shipped their code, correctly signed, to 18,000 customers. In 2024 a patient stranger spent two years becoming co-maintainer of `xz`, a compression tool on nearly every Linux system, and hid a back door in it. In 2025 a worm called Shai-Hulud stole the publishing keys of npm developers and used them to infect hundreds of packages. None of these attacks touched a single line written by the victims.'),
-    H2('Where can it go wrong?', 'chain'),
+    H2('Supply chain attacks: where can it go wrong?', 'chain'),
     ASCII('''
      you ──▶ source code ──▶ build machine ──▶ package ──▶ registry ──▶ your customer
                  ▲                ▲               ▲            ▲
@@ -13,7 +13,7 @@ blocks = [
                  └────── the same picture again, for each of your 900 dependencies
     '''),
     P('The OWASP Top 10 of 2025 gave software supply chain failures third place; the same risk has been its own category since 2013 and was sixth in 2021 as Vulnerable and Outdated Components. The defences fall into three groups: take in less, check what you take in, and prove what you ship.'),
-    H2('Take in less, and slowly', 'less'),
+    H2('Choosing packages: take in less, and slowly', 'less'),
     TABLE(['Attack', 'How it works', 'What helps'], [
         ['Typosquatting', '`reqeusts` instead of `requests`', 'copy names from the project’s page, look twice; install from a reviewed list, so that the lock file catches a name nobody reviewed'],
         ['Dependency confusion', 'A public package with the name of your internal one and a higher version number', 'reserve the names, tell the tool which registry each scope comes from, and never let it look up an internal name in the public registry'],
@@ -41,7 +41,7 @@ blocks = [
     P('The version range in a `package.json` ([Node.js Fundamentals](#node/semantic-versions-and-ranges) explains `^`, `~` and the rest) is a question of security too. Every range is a promise that **whoever publishes the next matching version is trusted as much as the one you reviewed**. A wide range such as `^1.0.0` takes in the update of a hijacked maintainer automatically and silently. For anything that matters to security, name the exact version or digest.'),
     P('The lab shows five attacks on one pipeline and lets you switch on the controls that close them. The table above and the next sections explain the controls.'),
     WIDGET('hksupply'),
-    H2('Write down exactly what you use', 'lock'),
+    H2('Lock files: write down exactly what you use', 'lock'),
     P('A **lock file** records every package, direct and indirect, with its version and the hash of its file. Installing from it gives the same bytes on every machine, or fails. The second danger is that a package may run a program of its own while it is being installed. npm 12 blocks these install scripts until you approve a package by name, and writes your approval into `package.json` under `allowScripts`. npm 11, which comes with Node 26, still runs them, so switch them off yourself:'),
     SH('''
     npm ci --ignore-scripts                               # exactly package-lock.json, no install scripts
@@ -96,7 +96,7 @@ blocks = [
     '''),
     P('Compare versions as numbers, never as text. As text, 2.9 is newer than 2.17.'),
     P('Finding a vulnerable library is not the same as being vulnerable. Is the bad function ever called? Can an attacker reach it? Sort by that, otherwise you will drown in warnings and miss the one that counts.'),
-    H2('Who built this? Signatures without keys', 'sigstore'),
+    H2('Sigstore and provenance: who built this?', 'sigstore'),
     P('A signature with a private key proves that somebody had the key. Keys get stolen, as we saw. **Sigstore** replaces the long-lived key by an identity: the build service proves who it is, receives a certificate that is valid for ten minutes, signs, throws the key away, and writes everything into a public log, as certificate transparency does for TLS. You check not “signed with key X” but “built by this workflow in this repository”.'),
     LAB('sigstore', 'Verify a genuine package. Then change the identity, and then remove the log entry. Ask why an expired certificate is no problem here.'),
     P('npm, PyPI and container registries support this today. The signed statement is called **provenance**: which source, which commit, which build. SLSA describes in levels how far you may trust such a statement.'),
@@ -104,7 +104,7 @@ blocks = [
     npm audit signatures                                  # checks signatures and provenance of installed packages
     gh attestation verify app.tar.gz --repo OWNER/REPO    # was this file built by that repository?
     '''),
-    H2('Same source, same bytes', 'reproducible'),
+    H2('Reproducible builds: same source, same bytes', 'reproducible'),
     P('Provenance says where a file was built. A **reproducible build** lets you check it: build the same source yourself and compare the result, bit for bit. Mostly this fails at first, because of details such as the date in an archive.'),
     RUN('''
     import hashlib, io, zipfile
@@ -123,10 +123,10 @@ blocks = [
     print("fixed date ", build(sorted(files), fixed), build(sorted(reversed(files)), fixed))
     '''),
     P('Fix the date, sort the files, pin the compiler. Debian builds most of its packages this way, and independent people check them.'),
-    H2('Is the machine itself genuine?', 'attest'),
+    H2('Remote attestation: is the machine itself genuine?', 'attest'),
     P('The last link is the computer on which all this runs. **Remote attestation** lets a processor sign a statement about which software was started on it. With that a phone proves that it has not been tampered with, and a cloud provider proves that it cannot look into your virtual machine.'),
     LAB('attest', 'Let three liars try their luck: a fake processor, changed software, and an old answer played back.'),
-    H2('Your own pipeline', 'pipeline'),
+    H2('CI/CD: your own pipeline', 'pipeline'),
     P('The robot that builds and publishes your software holds more power than any of your colleagues. Treat it accordingly.'),
     UL('Give the workflow only the rights it needs: `permissions: contents: read` at the top, more only in the one job that publishes.',
        'Refer to foreign actions by their full commit hash, not by a tag. Tags can be moved.',

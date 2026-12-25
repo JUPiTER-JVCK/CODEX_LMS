@@ -10,14 +10,14 @@ TOKENS = {
 
 blocks = [
     P('Who are you? May you do this? Two questions, asked thousands of times a day by every system, and most break-ins are a wrong answer to one of them. The first is **authentication**, the second **authorisation**. This chapter is about the first. It goes from the code in your authenticator app to passkeys and compares what each factor stops. Then it looks at the ways around a good login, a weak recovery and a well-made phishing mail, and at the tickets that let one login open many doors. The second question has the next chapter to itself: [Authorisation and Sessions](#sec-access). Nothing in this chapter guesses a real credential. It asks where the design around a login is weak.'),
-    H2('Prove it: know, have, are', 'factors'),
+    H2('Authentication factors: know, have, are', 'factors'),
     TABLE(['Factor', 'Example', 'How it is stolen'], [
         ['Something you know', 'password, PIN', 'guessed, reused from a leak, typed into a false page'],
         ['Something you have', 'phone, security key', 'taken, or its code is talked out of you'],
         ['Something you are', 'fingerprint, face', 'rarely, but you cannot change it afterwards'],
     ]),
     P('Two factors of **different** kinds are much stronger than two of the same kind. A password and a security question are both things you know, and both are written in the same stolen list. How passwords are stored, and why slowness helps, is in [Hashing and MACs](#crypto-hashing/passwords).'),
-    H2('The six digits', 'totp'),
+    H2('One-time codes (TOTP): the six digits', 'totp'),
     P('Your authenticator app shows a new code every thirty seconds, without any connection. The server shows the same one. They share a secret, the one hidden in the QR code you scanned, and both have a clock. The code is a keyed hash of the current half-minute, cut down to six digits.'),
     LAB('totp', 'Move the time and watch the code change at the half-minute. Then change one character of the secret.'),
     RUN('''
@@ -293,7 +293,7 @@ print("SEQUENCE sequential:", likely_sequential(SEQUENCE))
 ]
 
 CHAPTER = chapter('sec-identity', 'Authentication: Passwords, Passkeys and Tickets',
-                  'Prove who you are without handing over a secret, and keep the way back in as strong as the front door.', 'sec-threat', 95,
+                  'Prove who you are without handing over a secret, and keep the way back in as strong as the front door.', 'netsec', 95,
                   ['Compute a one-time code and say how it is phished',
                    'Explain why passkeys resist phishing, and match every other factor to the attacks it does and does not resist',
                    'Audit a password-reset or token scheme for low entropy or sequential predictability without ever guessing a real credential',
