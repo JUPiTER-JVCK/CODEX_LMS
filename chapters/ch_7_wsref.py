@@ -423,7 +423,7 @@ terms = [
 
 CHAPTER = chapter('wireshark-ref', 'Wireshark Cheat Sheet',
                   'The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes',
-                  'cheats', 25,
+                  'cisco', 25,
                   ['Name the three panes and the default columns of the Wireshark window',
                    'Choose between a capture filter and a display filter, and write both',
                    'Build display filters from fields, operators, sets and functions',
