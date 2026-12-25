@@ -151,7 +151,7 @@
  ],
  "not_run": [
   "The second reader of Task 4.4 was not run. This unit does not approve its own text.",
-  "test/blocks.py was not needed for a changed expected output: no RUN block of these five chapters was edited.",
+  "test/blocks.py was not run: Playwright is not installed in this environment, and dist/ was not rebuilt. No RUN block of these five chapters was edited, so no expected output changed.",
   "The browser reader was not opened.",
   "github.com in hack-web/real was not replaced. The suspected rule-8 issue is in notes, not proved as a broken command.",
   "IMDSv2, request-smuggling as a full section, and the extra spray exercise were not written. They stand in Later."
