@@ -2,12 +2,12 @@ from more import *
 
 blocks = [
     P('Version B of a page converted 5.2% of visitors yesterday and version A 4.9%. Is B better? You asked a hundred customers and 63 were satisfied. How many of all your customers are? A sensor says 21.4 degrees and the one next to it 20.9. Which is right? Three different questions with one answer in common: it depends on how much the number would have changed if you had done it all again.'),
-    P('This chapter gives you a feeling for that wobble, first by simulation and then with a handful of formulas. No earlier statistics are needed.'),
-    H2('One sample is one roll of the dice', 'sampling'),
+    P('This chapter gives you a feeling for that wobble, first by simulation and then with a handful of formulas. [Data Science](#datascience) already used the mean, the median, quartiles and the standard deviation; here those numbers become a statement of how far a sample can be trusted. No earlier course in statistics is needed.'),
+    H2('Samples and the standard error: one roll of the dice', 'sampling'),
     P('You want the average waiting time of all customers. You measure ten of them. Another ten would have given another average. The lab takes sample after sample from a population you can see, which is a luxury you never have in real life.'),
     WIDGET('statsim', mode='clt', pop='skew', n=10),
     P('Three things to notice. The averages gather round the true value. They spread much less than single customers do. And their histogram is a bell, although the population is nothing like a bell. The last fact is the **central limit theorem**, and it is the reason so much of statistics works with one curve.'),
-    P('The spread of the averages has a name, the **standard error**, and a formula: the standard deviation of the population divided by the square root of the sample size. The square root is bad news. To halve the uncertainty you need four times the data.'),
+    P('The spread of the averages has a name, the **standard error**, and a formula: the standard deviation of the population, the typical distance of a value from the mean, divided by the square root of the sample size. [Data Science](#datascience/distribution) computed that spread. The square root is bad news. To halve the uncertainty you need four times the data.'),
     RUN('''
     import random, statistics as st
     random.seed(4)
@@ -18,7 +18,7 @@ blocks = [
         print(f"samples of {n:3}: averages spread by {st.stdev(means):5.2f}   formula {20 / n ** 0.5:5.2f}")
     '''),
     LAB('montecarlo', 'The same square root at work somewhere else: throw darts to measure a circle. Multiply the number of darts by four and see how much closer the answers get.'),
-    H2('Say how sure you are', 'intervals'),
+    H2('Confidence intervals: say how sure you are', 'intervals'),
     P('An estimate without a range is half an answer. A 95% **confidence interval** is a recipe that, used again and again on new samples, catches the true value 95 times out of 100. For an average the recipe is: the average, plus and minus 1.96 standard errors.'),
     WIDGET('statsim', mode='ci', pop='bell', n=30),
     P('Run fifty studies. Two or three intervals miss, and nothing about them looks suspicious. Then switch to **One in twenty** with a sample size of 10. Far more than 5% miss now. The recipe assumes that averages follow a bell, and ten draws from a rare event do not.'),
@@ -38,11 +38,11 @@ blocks = [
         print(f"{passed:3} of {n:4}: {passed/n:6.1%}   somewhere between {low:.1%} and {high:.1%}")
     '''),
     P('Twenty out of twenty means “at least 84%, probably”. Keep that sentence in mind when somebody shows you a perfect score on a small test.'),
-    H2('Is the difference real?', 'tests'),
+    H2('Significance and power: is the difference real?', 'tests'),
     P('Back to version A and version B. Suppose they are in truth equally good. How often would chance alone produce a difference at least as large as the one you saw? That probability is the **p-value**. If it is small, chance is a poor explanation. By habit “small” means below 0.05.'),
     WIDGET('statsim', mode='ab', base=0.7, lift=0, n=100),
     P('With no real difference, one comparison in twenty is called significant. That is not a flaw. It is what the 0.05 means. Now tick the box that looks at the data ten times and stops at the first good moment. The false alarms multiply, although every single look used the same honest formula.'),
-    P('Then give B a real advantage of 5 points and keep 100 trials. Most experiments miss it. The share that finds it is the **power** of the test. Raise the number of trials until power reaches 80%, and remember the number: small differences need thousands of trials, not hundreds.'),
+    P('Then give B a real advantage of 5 points and keep 100 trials. Most experiments miss it. The share that finds it is the **power** of the test. Raise the number of trials as far as the slider goes. At 1,000 trials each, with A at 70%, the power is still about 71%. 80% needs about 1,250 trials, which this lab cannot set. Remember the lesson: small differences need thousands of trials, not hundreds.'),
     H3('A test you can understand completely'),
     P('You do not need a formula for this. If A and B are the same, the labels mean nothing, so shuffle them. Count how often a random labelling gives a difference as large as the real one.'),
     RUN('''
@@ -66,7 +66,7 @@ blocks = [
         ['the change caused it', 'Only random assignment supports that. Comparing this week with last week does not.'],
         ['the other nineteen ideas failed honestly', 'Test twenty useless ideas and one will look good. Report how many you tried.'],
     ]),
-    H2('How new evidence should move you', 'bayes'),
+    H2('Bayes’ rule: how new evidence should move you', 'bayes'),
     P('A scanner flags malware. It catches 99% of bad files and wrongly flags 1% of good ones. It has just flagged a file. How worried should you be? Most people say 99%. Work it out with counts instead of percentages.'),
     RUN('''
     files, bad_share = 100_000, 0.001                  # one file in a thousand is bad
@@ -95,16 +95,16 @@ blocks = [
        starter='def posterior(prior, hit, false_alarm):\n    return hit\n\ndef after(prior, alarms):\n    return prior',
        check='assert abs(posterior(0.001, 0.99, 0.01) - 0.0902) < 0.0005\nassert abs(posterior(0.5, 0.9, 0.1) - 0.9) < 1e-9\nassert after(0.2, []) == 0.2\nassert abs(after(0.001, [(0.99, 0.01), (0.99, 0.01)]) - 0.9075) < 0.001',
        why='The result of the first alarm is the starting point for the second. That is allowed only if the scanners are independent. Two that use the same list of signatures make the same mistake, and the second alarm then says almost nothing new.'),
-    H2('When the data contain rubbish', 'robust'),
-    P('A least-squares line tries to please every point. One sensor with a loose cable can drag it anywhere. Two strategies help: use numbers that ignore extremes, such as the median, or search for the largest group of points that agree with each other.'),
+    H2('Outliers: when the data contain rubbish', 'robust'),
+    P('A least-squares line is the straight line that makes the sum of the squared vertical gaps to the points as small as possible. It tries to please every point. One sensor with a loose cable can drag it anywhere. The median is the middle value of the ordered sample; quartiles cut the ordered sample into four. Two strategies help: use numbers that ignore extremes, such as the median, or search for the largest group of points that agree with each other.'),
     LAB('ransac', 'Raise the share of outliers and compare the two lines. Then plant the decoy and see what “the largest group that agrees” can be fooled by.'),
     TABLE(['Fragile', 'Sturdy', 'Costs you'], [
         ['mean', 'median, trimmed mean', 'a little precision when the data are clean'],
         ['standard deviation', 'median distance from the median, quartiles', 'less familiar to readers'],
         ['least-squares line', 'RANSAC, least absolute error', 'more computing, a threshold to choose'],
     ]),
-    H2('Two unsure sources are better than one', 'fusion'),
-    P('Your position is known in two ways. You can calculate it from the last one and your speed, or you can measure it with a noisy receiver. Average them, and give more weight to the one with less uncertainty. Repeat this every tenth of a second and you have a **Kalman filter**, which flies aircraft, steadies the dot on your map and tracks the drift of a clock.'),
+    H2('The Kalman filter: two unsure sources are better than one', 'fusion'),
+    P('Your position is known in two ways. Two unsure sources are better than one. You can calculate it from the last one and your speed, or you can measure it with a noisy receiver. Average them, and give more weight to the one with less uncertainty. Repeat this every tenth of a second and you have a **Kalman filter**, which flies aircraft, steadies the dot on your map and tracks the drift of a clock.'),
     LAB('kalman', 'Tell the filter that the sensor is terrible, then that it is perfect. Between the two lies a setting that follows the truth more closely than either source alone.'),
     RUN('''
     def combine(a, var_a, b, var_b):
@@ -157,7 +157,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('stats', 'Probability and Statistics You Can Watch',
-                  'How sure can you be? Samples, intervals, tests and evidence, by simulation.', 'datascience', 105,
+                  'How sure can you be? Samples, intervals, tests and evidence, by simulation.', 'datascience', 75,
                   ['Explain why averages of samples form a bell', 'Give a success rate with an honest interval', 'Compare two versions without fooling yourself', 'Update a belief with Bayes’ rule'],
                   blocks, [('standard error', 'the typical distance between an estimate and the truth across repeated samples'),
                            ('confidence interval', 'a range from a recipe that catches the true value in a stated share of repetitions'),
@@ -166,4 +166,12 @@ CHAPTER = chapter('stats', 'Probability and Statistics You Can Watch',
                            ('permutation test', 'a test that shuffles labels to see what chance alone produces'),
                            ('prior', 'the probability assigned before seeing the new evidence'),
                            ('outlier', 'a value that does not follow the pattern of the rest')],
-                  part='data', file='28.031-stats.gm')
+                  part='data', file='28.031-stats.gm',
+                  needs=['datascience', 'py-flow', 'py-modules'],
+                  summary=[
+                      'One sample is one roll of the dice. Averages of samples gather round the true value and form a bell, even when the population does not.',
+                      'The standard error shrinks with the square root of the sample size. A 95% interval is a recipe that catches the truth in 95 studies out of 100.',
+                      'A p-value is the chance of data at least this extreme if there is no effect. Power is the chance that a real effect of a given size is noticed.',
+                      'A small p-value does not say the difference is large, true, or caused by the change. Looking at the data again and again multiplies false alarms.',
+                      'Bayes’ rule starts from how rare the event is. A detector that is 99% accurate can still raise mostly false alarms.',
+                  ])

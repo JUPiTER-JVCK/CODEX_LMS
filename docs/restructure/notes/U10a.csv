@@ -1,0 +1,7 @@
+item,kind,from,to,action,reason
+cmd-ssh-keygen ssh-keygen,card,ssh/keys,ssh/reference,changed,"Run of four cards moved to Command reference, group ref-agent. Card ID unchanged."
+cmd-ssh-agent ssh-agent,card,ssh/keys,ssh/reference,changed,"Run of four cards moved to Command reference, group ref-agent. Card ID unchanged."
+cmd-ssh-add ssh-add,card,ssh/keys,ssh/reference,changed,"Run of four cards moved to Command reference, group ref-agent. Card ID unchanged."
+cmd-ssh-copy-id ssh-copy-id,card,ssh/keys,ssh/reference,changed,"Run of four cards moved to Command reference, group ref-agent. Card ID unchanged."
+ssh-ch-ssh-checkpoint,checkpoint,ssh/practice,ssh/practice,changed,"E125: a remote command can also end with 255, so the explanation no longer says statuses 0 to 254 come from the remote command."
+cmd-ssh ssh,card,ssh/ssh,ssh/ssh,changed,"R20: the card now says 255 usually means an ssh failure, and a remote command can also return 255. The card is not a locked box."

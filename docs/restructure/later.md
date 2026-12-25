@@ -48,3 +48,16 @@ New ideas during the content freeze (D14), and sections that still seem misplace
 | net-local/hardware still has no transcript of sudo wdutil info. | Phase 4 wave 2, Audit U07 |
 | webproto: a second exercise. The programs that read HTTP/2 frames and Protocol Buffers are only run, never written. | Phase 4 wave 2, Audit U08 |
 | 422 Unprocessable Content is still missing from the http/methods table. | Phase 4 wave 2, Blueprint C8 |
+| capture: snaplen and promiscuous mode still stand only in the glossary. | Phase 4 wave 3, Audit U09 |
+| wireshark/tls: a small HTTPS server the student can start without crypto-pki. The Python run is now labelled as a recording. | Phase 4 wave 3, Audit U09 |
+| capture/conversation and the trace-url project still fetch example.com. Whether a site fetched once counts under rule 8 is open. | Phase 4 wave 3, Audit U09 |
+| vpn and routing have no Common mistakes section. None was invented. | Phase 4 wave 3, U10a |
+| routing and vpn projects need a Linux machine. The vpn project now says so. One shared pointer to where the student gets Linux is still later work. | Phase 4 wave 3, Audit U10 |
+| ssh/how: the lab SSH transport from sec-identity/ssh would help here. Not moved. | Phase 4 wave 3, Audit U10 |
+| troubleshoot has no section Common mistakes. None was invented. | Phase 4 wave 3, U10b |
+| troubleshoot/netdoctor: a link to py-net, where the student could write the same walk in Python. | Phase 4 wave 3, Audit U10 |
+| No chapter in U11 had a Common mistakes section, and none was invented. | Phase 4 wave 3, U11 |
+| datascience, opening picture: how far each point is from the line. The chapter never explains a fitted line. | Phase 4 wave 3, Audit U11 |
+| stats: one lab for power with a slider up to 5,000 trials. | Phase 4 wave 3, Audit U11 |
+| html/validate: the HTML and XML table still stands here. Phase 4 moves nothing between chapters. | Phase 4 wave 3, Audit U12 |
+| css stays one chapter of 205 minutes. A later cut before display is proposed and was not done. | Phase 4 wave 3, U12 |

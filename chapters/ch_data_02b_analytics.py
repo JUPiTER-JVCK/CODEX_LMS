@@ -19,7 +19,7 @@ blocks = [
     LEFT JOIN sites s ON s.id = d.site_id
     ORDER BY site, device;
     ''', title='The practice network', about='Twelve devices. Two are spares on a shelf, so they have no site. The Harbour site has no devices yet. Both facts will bite somebody later.'),
-    H2('Say what one row means', 'grain'),
+    H2('Grain: say what one row means', 'grain'),
     P('Before writing a query, finish this sentence: “one row of my result is one …”. One device? One device on one day? One site? Analysts call it the **grain** of a table. Most wrong numbers come from two tables whose grain differs, joined as if it did not.'),
     TABLE(['Question', 'One row is', 'So the query must'], [
         ['Which devices do we own?', 'one device', 'keep all rows of `devices`, spares included'],
@@ -67,8 +67,8 @@ blocks = [
     ORDER BY down.minutes DESC;
     ''', title='The same report, right', about='`WITH` names a result so the next step can read it. One row more than before appears. Which device was missing from the wrong report, and why?'),
     CALLOUT('tip', 'A ten-second check', 'After every join, compare `count(*)` with the count of the table you started from. If you started with 12 devices and have 19 rows, you must be able to say why.'),
-    H2('Look sideways with windows', 'windows'),
-    P('`GROUP BY` folds rows together. A **window function** leaves every row in place and lets it look at others: the one before it, all of its group, the last seven. You met `OVER`, `PARTITION BY`, `ORDER BY` and the optional frame in [SQL and Relational Databases](#sql/windows); here the frame also appears in its short form, where `ROWS 6 PRECEDING` means `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`.'),
+    H2('Window functions: look sideways', 'windows'),
+    P('`GROUP BY` folds rows together. A **window function** leaves every row in place and lets it look at others: the one before it, all of its group, the last seven. You met `OVER`, `PARTITION BY`, `ORDER BY` and the optional frame in [SQL and Relational Databases](#sql/windows). Here the frame also appears in its short form, where `ROWS 6 PRECEDING` means `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`.'),
     SQL('''
     WITH daily AS (
       SELECT date(taken_at) AS day, avg(latency_ms) AS ms
@@ -100,7 +100,7 @@ blocks = [
     WHERE n = 1
     ORDER BY opened DESC;
     ''', title='One newest ticket per device'),
-    H2('Find what is not there', 'gaps'),
+    H2('Missing data: find what is not there', 'gaps'),
     P('Averages never mention missing data. West’s access point lost power for twelve hours and sent nothing. In a table, nothing looks like nothing: there are simply fewer rows. To see a hole you need a list of what **should** exist, and then a left join from that list.'),
     P('A recursive query can write the list. It starts with one hour and keeps adding the next until it is told to stop.'),
     SQL(FILL, title='A calendar to hold the data against', about='Rows with NULL are hours that should have a reading. Widen the range to see the whole outage.'),
@@ -118,7 +118,7 @@ blocks = [
     ''', title='Every hole in two weeks of readings'),
     CALLOUT('warn', 'NULL is not zero, and neither is a missing row', '`avg(latency_ms)` skips NULLs, `count(*)` does not, and neither knows about rows that never arrived. Before you publish an average, publish how many readings it is made of.'),
     H2('Time, buckets and time zones', 'time'),
-    P('Most reports group by hour, day or week. Three traps wait there.'),
+    P('Most reports group by hour, day or week. Three traps wait there. The query below uses `CASE WHEN … THEN … ELSE … END`, which returns one value or another according to a condition; [Pivot](#sql-analytics/pivot) uses the same form to turn a row value into a column.'),
     UL('**Text that sorts.** `2026-03-09 07:30` sorts correctly as text. `9/3/2026` does not. Store ISO 8601.',
        '**Whose day?** A server in UTC and a reader in Oslo disagree about when Monday starts. Store UTC, convert once, at the edge, and write the zone in the column heading.',
        '**Half a bucket.** The last day of an export is usually incomplete. Comparing it with full days shows a dramatic fall that never happened.'),
@@ -130,7 +130,7 @@ blocks = [
     GROUP BY kind, from_hour
     ORDER BY kind, from_hour;
     ''', title='When is the network busy?', about='Four buckets of six hours. Change 6 to 3 for a finer picture. Why is device 8 left out?'),
-    H2('Follow a hierarchy', 'recursion'),
+    H2('Recursive queries: follow a hierarchy', 'recursion'),
     P('The staff table stores each person’s manager. One join finds the manager, two joins the manager’s manager. Nobody knows in advance how many levels there are, so the query has to walk. A recursive CTE has a starting row, a step that uses the rows found so far, and it ends when a step finds nothing new.'),
     SQL('''
     WITH RECURSIVE tree(id, name, level, path) AS (
@@ -141,7 +141,7 @@ blocks = [
     )
     SELECT level, path FROM tree ORDER BY path;
     ''', title='Who reports to whom', about='Folders, comment threads, parts lists and network routes have the same shape. If the data could contain a loop, add `WHERE level < 20`.'),
-    H2('Turn rows into columns', 'pivot'),
+    H2('Pivot: turn rows into columns', 'pivot'),
     P('People read tables across. Databases store them down. `CASE` inside an aggregate, or the shorter `FILTER` clause, moves one value of a column into a column of its own.'),
     SQL('''
     SELECT s.name AS site,
@@ -153,7 +153,7 @@ blocks = [
     GROUP BY s.id ORDER BY s.name;
     ''', title='A crosstab'),
     H2('Medians and percentiles', 'percentiles'),
-    P('One outage of twelve hours moves an average a long way and a median hardly at all. Monitoring people prefer the 95th percentile, written p95: the value that 95% of readings stay under. SQL can find it by sorting and counting.'),
+    P('One outage of twelve hours moves an average a long way and a median hardly at all. Monitoring people prefer the 95th percentile, written p95: the value that 95% of readings stay under. SQL can find it by sorting and counting. The query below takes the largest reading whose rank `n` satisfies `n <= total * 0.95`, so it rounds that rank down. [Data Science](#datascience/groups) uses nearest rank and rounds up; say which rule a report uses.'),
     SQL('''
     WITH ordered AS (
       SELECT device_id, latency_ms,
@@ -267,4 +267,12 @@ CHAPTER = chapter('sql-analytics', 'SQL for Analysis: Joins, Windows and Time',
                            ('recursive CTE', 'a CTE that reads its own rows until a step adds nothing'),
                            ('as-of join', 'a join to the latest row at or before a given time'),
                            ('Parquet', 'a compressed file format that stores tables column by column')],
-                  part='data', file='28.021-analytics.gm')
+                  part='data', file='28.021-analytics.gm',
+                  needs=['sql', 'net-reach', 'structures'],
+                  summary=[
+                      'Name the grain before you write the query: one row of the result is one device, one site, or one device on one day.',
+                      'Joining two “many” tables through the same “one” multiplies rows. Summarise each table to the right grain before the join.',
+                      'A window function keeps every row. Number the rows of a group, keep the first, and you have the latest of each.',
+                      'A missing row is invisible until you generate the hours or days that should exist and left-join the readings.',
+                      'Store times as ISO 8601 in UTC. A percentile needs a named rule, because rounding the rank up or down can pick different readings.',
+                  ])

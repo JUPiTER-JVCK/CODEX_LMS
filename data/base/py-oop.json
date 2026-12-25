@@ -4,7 +4,7 @@
  "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
  "part": "code",
  "num": "",
- "time": 169,
+ "time": 170,
  "level": "intermediate",
  "goals": [
   "Write classes with attributes, methods, properties, class methods and static methods",

@@ -114,6 +114,9 @@ blocks = [
     [key pair](#networks/tls-in-one-page). Each device lists its **peers**, identified by their public keys, and for every peer says which addresses it may send and receive. There is no
     certificate authority, no negotiation of ciphers (there is exactly one suite), no user database and no connection state to keep for strangers: if a
     packet does not come from a known key, the UDP port simply does not answer.'''),
+    P('''The names in the table below are the fixed suite. A **Noise "IK" handshake** is a short exchange in which the initiator already knows the responder's
+    public key. **Curve25519** is the elliptic-curve key exchange. **BLAKE2s** is the hash, and **HKDF** is the step that turns shared secrets into session keys.
+    A **pre-shared key** is an extra secret both ends already know, mixed into that handshake.'''),
     TABLE(['Part', 'What WireGuard uses'], [
         ['Transport', 'UDP only, on one port you choose (51820 is the convention)'],
         ['Key exchange', 'Curve25519 elliptic-curve Diffie-Hellman in a Noise "IK" handshake with an optional pre-shared key'],
@@ -170,6 +173,9 @@ blocks = [
         PublicKey = <the Mac's public key>
         AllowedIPs = 10.8.0.2/32
     '''),
+    P('''The two `PostUp` commands are Linux tools. `sysctl -w net.ipv4.ip_forward=1` lets the Pi forward packets that are not for itself.
+    `iptables ... MASQUERADE` is network address translation: it rewrites the source of those packets to the Pi's own address, so the home LAN can answer.
+    NAT itself you already met in [How Networks Work](#networks).'''),
     FILE('mac: wg0.conf', '''
         [Interface]
         PrivateKey = <the Mac's private key>
@@ -268,14 +274,14 @@ blocks = [
                  'The `DNS` line replaces your DNS settings, and `down` puts them back. If the Mac loses its network name resolution after a crash, `networksetup -setdnsservers Wi-Fi Empty` resets it.'],
         see=['wg', 'wg genkey', 'route'], tags=['sudo']),
 
-    H2('Setting up a tunnel, step by step', 'handshakes'),
+    H2('Handshakes: how both ends agree on keys', 'handshakes'),
     P('''A tunnel is not usable until both ends have agreed on keys. Pick each protocol below and step through the messages. WireGuard does it in one round trip with nothing
     to negotiate. IKEv2 (the protocol IPsec uses) takes two, negotiates algorithms and has to bring up a control channel and a data channel. OpenVPN runs a whole TLS
     handshake inside its own packets. The differences explain most of their strengths and their weaknesses.'''),
     WIDGET('vpnshake'),
     CALLOUT('info', 'Why WireGuard is quiet',
             'A WireGuard server answers only packets that authenticate with a key it already knows. A port scan of its UDP port finds nothing: no banner, no error, no reply. That makes '
-            'it hard to discover from outside, which is one reason an exposed WireGuard server is a smaller target than an exposed SSL VPN appliance.'),
+            'it hard to discover from outside, which is one reason an exposed WireGuard server is a smaller target than an exposed SSL VPN appliance, a commercial gateway that speaks TLS.'),
 
     H2('IPsec and IKEv2', 'ipsec'),
     P('''**IPsec** is the oldest and most widely supported VPN family. Routers and firewalls speak it, so it is the common language for linking two sites with devices from different makers. It is not one
@@ -410,7 +416,7 @@ blocks = [
        '**Treat configuration files as secrets and as code.** They contain private keys, and with `PostUp` or `up` scripts they can run commands as root.',
        '**Patch the edge.** VPN gateways sit on the Internet by design, and vulnerabilities in commercial VPN appliances are a favourite way into networks. Keep them patched, put them behind multi-factor sign-in and monitor them.',
        '**Do not expose a service just to use it from outside.** A VPN is usually a better answer than forwarding a port for a NAS, a camera or Home Assistant.',
-       '**Mind the trust you add.** A commercial VPN sees your traffic; a mesh service sees your device list; your employer sees everything on a work VPN. Pick the operator deliberately.'),
+       '**Mind the trust you add.** A commercial VPN sees your traffic; a mesh service, which joins your devices through a provider, sees your device list; your employer sees everything on a work VPN. Pick the operator deliberately.'),
     CALLOUT('try', 'Try the tools together',
             'On a lab machine you control, bring a tunnel up and take it down while a capture runs. Compare `wg show` counters with the bytes `tcpdump` sees on `en0`, and watch the keepalive appear every 25 seconds. '
             'Then break something on purpose (the wrong port, a mismatched key, an `AllowedIPs` missing the server\'s address) and read what changes in `wg show` each time.'),
@@ -656,7 +662,7 @@ blocks = [
             from [the SSH chapter](#ssh) (`{{remote}}`). You need to forward one UDP port on your router to it, and a way to reach your home address from outside (a public IPv4 address and a dynamic DNS name).'''),
             H3('1. Server'),
             P('''On the Pi, install WireGuard (`sudo apt install wireguard`), generate a key pair with `umask 077`, and write `/etc/wireguard/wg0.conf` with `Address = 10.8.0.1/24`, a `ListenPort`, and
-            `PostUp`/`PostDown` lines for IP forwarding and NAT. Start it with `sudo systemctl enable --now wg-quick@wg0`. Forward UDP 51820 on the router to the Pi.'''),
+            `PostUp`/`PostDown` lines for IP forwarding and NAT. Start it with `sudo systemctl enable --now wg-quick@wg0`. `systemctl` is the Linux service manager; this project needs a Linux machine, `apt` and that command. Forward UDP 51820 on the router to the Pi.'''),
             H3('2. Client'),
             P('''On the Mac, install `wireguard-tools`, generate a key pair, write `wg0.conf` as in this chapter, add the Mac\'s public key to the Pi with a `[Peer]` section, and bring the tunnel up with `sudo wg-quick up ./wg0.conf`.
             Do not use your home network to test: use a phone hotspot, which is a different network.'''),
@@ -701,8 +707,7 @@ blocks = [
     P("Start a transfer through a WireGuard tunnel on its default port and the capture shows only UDP packets of the same sizes: the content is opaque to anyone on the network."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [Switching and Routing](#routing) shows how packets find their way through the networks your tunnel crosses. Then [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults, and the [Wireshark chapter](#wireshark) lets you see tunnels from the outside. To go further into scanning
-    what your tunnel exposes, see the [Nmap chapter](#nmap).'''),
+    P('''Next: [Switching and Routing](#routing) shows how packets find their way through the networks your tunnel crosses. Then [Troubleshooting a Network](#troubleshoot) gives you a method for finding which layer is broken, including MTU and DNS faults. You already met [Wireshark](#wireshark), which lets you see a tunnel from the outside, and [Nmap](#nmap), which can scan what the tunnel exposes. You can now say what a VPN hides, build a WireGuard tunnel and check it for leaks.'''),
 ]
 
 terms = [
@@ -733,4 +738,12 @@ CHAPTER = chapter('vpn', 'VPNs and Tunnels',
                    'Write a WireGuard configuration, and read `wg show` to tell whether the tunnel works',
                    'Compare WireGuard, IPsec/IKEv2, OpenVPN and TLS VPNs and choose between them',
                    'Find DNS, IPv6 and routing leaks, and recognise VPN traffic in a packet capture'],
-                  blocks, terms, level='intermediate', part='net', file='18a-vpn.gm')
+                  blocks, terms, level='intermediate', part='net', file='18a-vpn.gm',
+                  needs=['ssh', 'net-reach', 'addressing'],
+                  summary=[
+                      'A VPN encrypts the path from your Mac to the VPN server. Whoever runs that server can see what the café and your ISP could have seen.',
+                      'A tunnel wraps an inner packet inside an outer one. The extra headers force a smaller MTU, and a PMTU black hole is small packets working while large ones hang.',
+                      'WireGuard names peers by public key. `AllowedIPs` is both the route and the access list, and `wg show` proves a handshake and rising transfer counts.',
+                      'IPsec is the common language of routers from different makers. OpenVPN can look like HTTPS on TCP 443. PPTP is broken.',
+                      'A green icon is not proof. Check DNS, IPv6 and the route of a real destination, and use a kill switch if a dropped tunnel must not fall back.',
+                  ])

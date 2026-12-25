@@ -166,6 +166,7 @@ blocks = [
           Q('You delete a log file of 50 GB and the disk stays full. Why?', [('A program still has the file open', True), ('The bin has to be emptied', False)], 'Only the name is gone. `lsof +L1` finds the program. Restart it or let it reopen its log.'),
           Q('Two threads each take two locks, in different order. What do you do?', [('Decide on one order for everybody', True), ('Test for longer', False)], 'Then a circle cannot arise.'),
           Q('Why is `fork` quick even for a process with 20 GB?', [('Only the table is copied, and pages only when somebody writes to them', True), ('20 GB are quick to copy', False)], 'That is copy-on-write.')),
+    P('The project needs a Linux machine. On a Mac, Docker Desktop, OrbStack, Colima and Apple’s `container` start a small Linux virtual machine. You can also use a Linux machine or a virtual machine.'),
     PROJECT('osin-project', 'Catch the slow one', 'intermediate', 75, ['Linux', 'performance', 'diagnosis'],
             H3('Build three patients'), P('Write three small programs: one that computes endlessly, one that keeps allocating memory, and one that reads a large file with `O_DIRECT` (a flag that asks the kernel to skip its cache) or after dropping the cache, over and over.'),
             H3('Examine them'), P('Run each on a Linux machine and note what `uptime`, `vmstat 1`, `free -h`, `iostat -x 1` and `top` show. Which column betrays which patient?'),

@@ -4190,7 +4190,7 @@
    "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
    "part": "code",
    "section": "Python",
-   "time": 144,
+   "time": 145,
    "level": "core",
    "sections": [
     {
@@ -4721,7 +4721,7 @@
    "sub": "Split code into modules and packages, isolate dependencies with venv and pip, and ship real tools with argparse",
    "part": "code",
    "section": "Python",
-   "time": 142,
+   "time": 140,
    "level": "core",
    "sections": [
     {
@@ -4862,7 +4862,7 @@
    "sub": "Model hosts, ports and networks as types, then use dunder methods, dataclasses, generators, decorators and context managers",
    "part": "code",
    "section": "Python",
-   "time": 169,
+   "time": 170,
    "level": "intermediate",
    "sections": [
     {
@@ -6751,7 +6751,7 @@
     },
     {
      "id": "files",
-     "text": "Saving captures and analyzing them later",
+     "text": "Saving captures and analysing them later",
      "level": 2
     },
     {
@@ -6898,7 +6898,7 @@
     {
      "id": "cmd-tshark",
      "name": "tshark",
-     "sum": "Wireshark's command-line packet analyzer: capture, decode, filter and print chosen fields, ready for pipes.",
+     "sum": "Wireshark's command-line packet analyser: capture, decode, filter and print chosen fields, ready for pipes.",
      "cat": "net-capture"
     },
     {
@@ -7015,7 +7015,7 @@
     },
     {
      "id": "defender",
-     "text": "Seeing a scan from the other side",
+     "text": "Detecting a scan: the view from the other side",
      "level": 2
     },
     {
@@ -7024,18 +7024,23 @@
      "level": 2
     },
     {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: scan your own network",
+     "id": "sim",
+     "text": "Try it in the practice terminal",
      "level": 2
     },
     {
-     "id": "sim",
-     "text": "Try it in the practice terminal",
+     "id": "real",
+     "text": "See it for real: scan your own network",
      "level": 2
     },
     {
@@ -7125,7 +7130,7 @@
    "sub": "Log in, copy files and tunnel traffic to another machine over an encrypted channel, with keys instead of passwords",
    "part": "net",
    "section": "Connecting networks",
-   "time": 90,
+   "time": 95,
    "level": "core",
    "sections": [
     {
@@ -7180,12 +7185,17 @@
     },
     {
      "id": "mistakes",
-     "text": "Common mistakes and how to read the error",
+     "text": "Common mistakes",
      "level": 2
     },
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
      "level": 2
     },
     {
@@ -7200,30 +7210,6 @@
     }
    ],
    "cards": [
-    {
-     "id": "cmd-ssh-keygen",
-     "name": "ssh-keygen",
-     "sum": "Create, inspect, convert and maintain SSH keys, and manage entries in known_hosts.",
-     "cat": "net-remote"
-    },
-    {
-     "id": "cmd-ssh-agent",
-     "name": "ssh-agent",
-     "sum": "Run a background process that holds decrypted private keys and signs login challenges for ssh.",
-     "cat": "net-remote"
-    },
-    {
-     "id": "cmd-ssh-add",
-     "name": "ssh-add",
-     "sum": "Load private keys into the running agent, list them, or remove them.",
-     "cat": "net-remote"
-    },
-    {
-     "id": "cmd-ssh-copy-id",
-     "name": "ssh-copy-id",
-     "sum": "Install your public key in a remote account's authorized_keys with correct permissions.",
-     "cat": "net-remote"
-    },
     {
      "id": "cmd-ssh",
      "name": "ssh",
@@ -7270,6 +7256,30 @@
      "id": "cmd-screen",
      "name": "screen",
      "sum": "The older terminal multiplexer, preinstalled on macOS and many servers.",
+     "cat": "net-remote"
+    },
+    {
+     "id": "cmd-ssh-keygen",
+     "name": "ssh-keygen",
+     "sum": "Create, inspect, convert and maintain SSH keys, and manage entries in known_hosts.",
+     "cat": "net-remote"
+    },
+    {
+     "id": "cmd-ssh-agent",
+     "name": "ssh-agent",
+     "sum": "Run a background process that holds decrypted private keys and signs login challenges for ssh.",
+     "cat": "net-remote"
+    },
+    {
+     "id": "cmd-ssh-add",
+     "name": "ssh-add",
+     "sum": "Load private keys into the running agent, list them, or remove them.",
+     "cat": "net-remote"
+    },
+    {
+     "id": "cmd-ssh-copy-id",
+     "name": "ssh-copy-id",
+     "sum": "Install your public key in a remote account's authorized_keys with correct permissions.",
      "cat": "net-remote"
     }
    ],
@@ -7319,7 +7329,7 @@
     },
     {
      "id": "handshakes",
-     "text": "Setting up a tunnel, step by step",
+     "text": "Handshakes: how both ends agree on keys",
      "level": 2
     },
     {
@@ -7432,17 +7442,17 @@
    "sections": [
     {
      "id": "lan",
-     "text": "One building: no loops, please",
+     "text": "Spanning tree, VLANs and multicast: one building, no loops",
      "level": 2
     },
     {
      "id": "forwarding",
-     "text": "The decision in a router",
+     "text": "Forwarding: the decision in a router",
      "level": 2
     },
     {
      "id": "learning",
-     "text": "How do routers learn the way?",
+     "text": "OSPF and distance vector: how routers learn the way",
      "level": 2
     },
     {
@@ -7452,17 +7462,17 @@
     },
     {
      "id": "anycast",
-     "text": "One address in a hundred places",
+     "text": "Anycast: one address in a hundred places",
      "level": 2
     },
     {
      "id": "overlays",
-     "text": "Networks on top of networks",
+     "text": "MPLS and VXLAN: networks on top of networks",
      "level": 2
     },
     {
      "id": "time",
-     "text": "What time is it?",
+     "text": "NTP: what time is it?",
      "level": 2
     },
     {
@@ -7498,12 +7508,12 @@
    "sub": "Find the broken layer in five minutes, fix it, and build netdoctor.zsh to do the walking for you",
    "part": "net",
    "section": "Putting it to work",
-   "time": 90,
+   "time": 95,
    "level": "core",
    "sections": [
     {
      "id": "method",
-     "text": "The layered method",
+     "text": "Layered method: test from the bottom up",
      "level": 2
     },
     {
@@ -7523,17 +7533,12 @@
     },
     {
      "id": "timing",
-     "text": "Slow, not broken: localizing delay with curl",
+     "text": "Slow requests: localising delay with curl",
      "level": 2
     },
     {
      "id": "fixes",
-     "text": "Fixes, from gentle to drastic",
-     "level": 2
-    },
-    {
-     "id": "netdoctor",
-     "text": "Project: netdoctor.zsh",
+     "text": "Fixes: from gentle to drastic",
      "level": 2
     },
     {
@@ -7547,13 +7552,18 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: the ladder, run on your own connection",
+     "id": "netdoctor",
+     "text": "Project: netdoctor.zsh",
      "level": 2
     },
     {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: the ladder, run on your own connection",
      "level": 2
     },
     {
@@ -7589,16 +7599,16 @@
     }
    ],
    "items": [
-    "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer#0",
-    "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer#1",
-    "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer#2",
-    "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer#3",
     "troubleshoot-ex-name-the-layer",
     "troubleshoot-ex-read-the-lease",
     "troubleshoot-ex-split-a-slow-request",
     "troubleshoot-ex-break-dns-then-fix-it",
     "troubleshoot-ex-catch-the-portal",
-    "troubleshoot-ch-troubleshooting-checkpoint"
+    "troubleshoot-ch-troubleshooting-checkpoint",
+    "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer#0",
+    "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer#1",
+    "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer#2",
+    "troubleshoot-pr-netdoctor-zsh-a-diagnosis-that-stops-at-the-broken-layer#3"
    ]
   },
   {
@@ -7608,12 +7618,12 @@
    "sub": "Sockets, struct, threads and subprocess: write your own client, server, scanner and monitor",
    "part": "net",
    "section": "Putting it to work",
-   "time": 138,
+   "time": 140,
    "level": "intermediate",
    "sections": [
     {
      "id": "socket",
-     "text": "What a socket is",
+     "text": "Sockets: the kernel endpoint a program reads and writes",
      "level": 2
     },
     {
@@ -7623,7 +7633,7 @@
     },
     {
      "id": "framing",
-     "text": "TCP is a stream, not a list of messages",
+     "text": "Framing: TCP is a stream, not a list of messages",
      "level": 2
     },
     {
@@ -7687,6 +7697,11 @@
      "level": 2
     },
     {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "real",
      "text": "See it for real: your socket code on the wire",
      "level": 2
@@ -7698,6 +7713,30 @@
     }
    ],
    "cards": [
+    {
+     "id": "cmd-py-threading-thread",
+     "name": "threading.Thread",
+     "sum": "Run a function in a separate thread of control.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-py-threadpool",
+     "name": "concurrent.futures.ThreadPoolExecutor",
+     "sum": "Run many calls on a pool of worker threads and collect their results.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-py-ssl-context",
+     "name": "ssl.create_default_context()",
+     "sum": "Create a TLS context that verifies certificates and host names by default.",
+     "cat": "py-mod"
+    },
+    {
+     "id": "cmd-py-asyncio-open-connection",
+     "name": "asyncio.open_connection()",
+     "sum": "Open a TCP connection inside an async program and get a reader and a writer.",
+     "cat": "py-mod"
+    },
     {
      "id": "cmd-py-socket-socket",
      "name": "socket.socket()",
@@ -7783,18 +7822,6 @@
      "cat": "py-mod"
     },
     {
-     "id": "cmd-py-threading-thread",
-     "name": "threading.Thread",
-     "sum": "Run a function in a separate thread of control.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-py-threadpool",
-     "name": "concurrent.futures.ThreadPoolExecutor",
-     "sum": "Run many calls on a pool of worker threads and collect their results.",
-     "cat": "py-mod"
-    },
-    {
      "id": "cmd-py-urlsplit",
      "name": "urllib.parse.urlsplit()",
      "sum": "Split a URL into scheme, host, port, path, query and fragment.",
@@ -7810,18 +7837,6 @@
      "id": "cmd-py-http-client",
      "name": "http.client.HTTPConnection",
      "sum": "Send HTTP requests over a connection you control, one step at a time.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-py-ssl-context",
-     "name": "ssl.create_default_context()",
-     "sum": "Create a TLS context that verifies certificates and host names by default.",
-     "cat": "py-mod"
-    },
-    {
-     "id": "cmd-py-asyncio-open-connection",
-     "name": "asyncio.open_connection()",
-     "sum": "Open a TCP connection inside an async program and get a reader and a writer.",
      "cat": "py-mod"
     }
    ],
@@ -7851,12 +7866,12 @@
    "sections": [
     {
      "id": "text-decoding",
-     "text": "Before the first comma there are bytes",
+     "text": "Text encoding: before the first comma there are bytes",
      "level": 2
     },
     {
      "id": "grammar",
-     "text": "Read rows with a grammar",
+     "text": "Quotes and delimiters: read rows with a grammar",
      "level": 2
     },
     {
@@ -7866,7 +7881,7 @@
     },
     {
      "id": "column-contract",
-     "text": "How to give a column a meaning",
+     "text": "Schema: how to give a column a meaning",
      "level": 2
     },
     {
@@ -7876,7 +7891,7 @@
     },
     {
      "id": "streaming-records",
-     "text": "Why a row can cross a read boundary",
+     "text": "Large files: why a row can cross a read boundary",
      "level": 2
     },
     {
@@ -7886,7 +7901,7 @@
     },
     {
      "id": "import-ledger",
-     "text": "Can you account for every incoming record?",
+     "text": "Reconciling an import: can you account for every record?",
      "level": 2
     },
     {
@@ -7924,7 +7939,7 @@
    "part": "data",
    "section": "Tables and databases",
    "time": 100,
-   "level": "intermediate",
+   "level": "core",
    "sections": [
     {
      "id": "model",
@@ -7933,7 +7948,7 @@
     },
     {
      "id": "functional-dependencies",
-     "text": "How a table grows out of a question",
+     "text": "Normal forms: how a table grows out of a question",
      "level": 2
     },
     {
@@ -7943,12 +7958,12 @@
     },
     {
      "id": "outer-filter",
-     "text": "Follow a missing site through a query",
+     "text": "Outer joins and filters: follow a missing site through a query",
      "level": 2
     },
     {
      "id": "windows",
-     "text": "Keep the rows and add a running total",
+     "text": "Window functions: keep the rows and add a running total",
      "level": 2
     },
     {
@@ -7958,7 +7973,7 @@
     },
     {
      "id": "transactions",
-     "text": "Write changes safely",
+     "text": "Transactions and parameters: write changes safely",
      "level": 2
     },
     {
@@ -8000,7 +8015,7 @@
    "sections": [
     {
      "id": "grain",
-     "text": "Say what one row means",
+     "text": "Grain: say what one row means",
      "level": 2
     },
     {
@@ -8010,12 +8025,12 @@
     },
     {
      "id": "windows",
-     "text": "Look sideways with windows",
+     "text": "Window functions: look sideways",
      "level": 2
     },
     {
      "id": "gaps",
-     "text": "Find what is not there",
+     "text": "Missing data: find what is not there",
      "level": 2
     },
     {
@@ -8025,12 +8040,12 @@
     },
     {
      "id": "recursion",
-     "text": "Follow a hierarchy",
+     "text": "Recursive queries: follow a hierarchy",
      "level": 2
     },
     {
      "id": "pivot",
-     "text": "Turn rows into columns",
+     "text": "Pivot: turn rows into columns",
      "level": 2
     },
     {
@@ -8077,12 +8092,12 @@
     },
     {
      "id": "btree",
-     "text": "An index is a second, sorted copy",
+     "text": "B-trees: an index is a second, sorted copy",
      "level": 2
     },
     {
      "id": "plans",
-     "text": "Ask the database what it will do",
+     "text": "Query plans: ask the database what it will do",
      "level": 2
     },
     {
@@ -8092,7 +8107,7 @@
     },
     {
      "id": "cache",
-     "text": "Memory decides the speed",
+     "text": "The buffer pool: memory decides the speed",
      "level": 2
     },
     {
@@ -8145,7 +8160,7 @@
    "sections": [
     {
      "id": "lost-update",
-     "text": "The update that disappeared",
+     "text": "Lost updates: the update that disappeared",
      "level": 2
     },
     {
@@ -8155,12 +8170,12 @@
     },
     {
      "id": "wal",
-     "text": "Surviving a crash: write it down first",
+     "text": "The write-ahead log: surviving a crash",
      "level": 2
     },
     {
      "id": "mvcc",
-     "text": "Readers and writers side by side",
+     "text": "Snapshots and MVCC: readers and writers side by side",
      "level": 2
     },
     {
@@ -8170,17 +8185,17 @@
     },
     {
      "id": "serializable",
-     "text": "When is a mixed-up order still right?",
+     "text": "Isolation levels: when is a mixed-up order still right?",
      "level": 2
     },
     {
      "id": "patterns",
-     "text": "Three ways to sell the last seat once",
+     "text": "Conditional update, version number, lock: three ways to sell the last seat once",
      "level": 2
     },
     {
      "id": "distributed",
-     "text": "One transaction, two databases",
+     "text": "Two-phase commit: one transaction, two databases",
      "level": 2
     },
     {
@@ -8215,7 +8230,7 @@
    "sub": "Measure distributions, detect bias and communicate the limits of a sample.",
    "part": "data",
    "section": "Analysis",
-   "time": 95,
+   "time": 75,
    "level": "intermediate",
    "sections": [
     {
@@ -8225,7 +8240,7 @@
     },
     {
      "id": "selection",
-     "text": "Who never made it into the sample?",
+     "text": "Selection bias: who never made it into the sample?",
      "level": 2
     },
     {
@@ -8235,7 +8250,7 @@
     },
     {
      "id": "measurement-error",
-     "text": "How a measurement changes the story",
+     "text": "Measurement error: how a measurement changes the story",
      "level": 2
     },
     {
@@ -8245,12 +8260,12 @@
     },
     {
      "id": "mix",
-     "text": "When every group improves and the average worsens",
+     "text": "Simpson’s paradox: every group improves and the average worsens",
      "level": 2
     },
     {
      "id": "resampling",
-     "text": "How uncertain is the centre?",
+     "text": "The bootstrap: how uncertain is the centre?",
      "level": 2
     },
     {
@@ -8260,7 +8275,7 @@
     },
     {
      "id": "causal-comparison",
-     "text": "Did the new route actually help?",
+     "text": "Cause and effect: did the new route actually help?",
      "level": 2
     },
     {
@@ -8297,37 +8312,37 @@
    "sub": "How sure can you be? Samples, intervals, tests and evidence, by simulation.",
    "part": "data",
    "section": "Analysis",
-   "time": 105,
+   "time": 75,
    "level": "intermediate",
    "sections": [
     {
      "id": "sampling",
-     "text": "One sample is one roll of the dice",
+     "text": "Samples and the standard error: one roll of the dice",
      "level": 2
     },
     {
      "id": "intervals",
-     "text": "Say how sure you are",
+     "text": "Confidence intervals: say how sure you are",
      "level": 2
     },
     {
      "id": "tests",
-     "text": "Is the difference real?",
+     "text": "Significance and power: is the difference real?",
      "level": 2
     },
     {
      "id": "bayes",
-     "text": "How new evidence should move you",
+     "text": "Bayes’ rule: how new evidence should move you",
      "level": 2
     },
     {
      "id": "robust",
-     "text": "When the data contain rubbish",
+     "text": "Outliers: when the data contain rubbish",
      "level": 2
     },
     {
      "id": "fusion",
-     "text": "Two unsure sources are better than one",
+     "text": "The Kalman filter: two unsure sources are better than one",
      "level": 2
     },
     {
@@ -8375,12 +8390,12 @@
     },
     {
      "id": "groups",
-     "text": "Find unusual points and groups",
+     "text": "Outliers and clusters: find unusual points and groups",
      "level": 2
     },
     {
      "id": "initial-centres",
-     "text": "Why a cluster can move when no point changes",
+     "text": "K-means and its starting points: a cluster can move when no point changes",
      "level": 2
     },
     {
@@ -8390,12 +8405,12 @@
     },
     {
      "id": "text",
-     "text": "Compare text",
+     "text": "Compare text: TF-IDF and cosine similarity",
      "level": 2
     },
     {
      "id": "multiple-comparisons",
-     "text": "A discovery that vanishes next month",
+     "text": "Multiple comparisons: a discovery that vanishes next month",
      "level": 2
     },
     {
@@ -8437,7 +8452,7 @@
    "sub": "Answer questions about endless data in one pass, with a few kilobytes and a known error.",
    "part": "data",
    "section": "Analysis",
-   "time": 100,
+   "time": 95,
    "level": "intermediate",
    "sections": [
     {
@@ -8447,42 +8462,42 @@
     },
     {
      "id": "time",
-     "text": "The event happened then and arrived now",
+     "text": "Event time and watermarks: it happened then and arrived now",
      "level": 2
     },
     {
      "id": "membership",
-     "text": "Have I seen this before?",
+     "text": "Bloom filters: have I seen this before?",
      "level": 2
     },
     {
      "id": "distinct",
-     "text": "How many different ones?",
+     "text": "HyperLogLog: how many different ones?",
      "level": 2
     },
     {
      "id": "frequent",
-     "text": "Which ones are most frequent?",
+     "text": "Count-Min sketch: which ones are most frequent?",
      "level": 2
     },
     {
      "id": "quantiles",
-     "text": "The slowest one percent",
+     "text": "Percentile sketches: the slowest one percent",
      "level": 2
     },
     {
      "id": "similar",
-     "text": "Similar, and a fair sample",
+     "text": "MinHash and reservoir sampling: similar, and a fair sample",
      "level": 2
     },
     {
      "id": "timeseries",
-     "text": "Storing what must be kept",
+     "text": "Time-series compression: storing what must be kept",
      "level": 2
     },
     {
      "id": "privacy",
-     "text": "Publish numbers without publishing people",
+     "text": "Differential privacy: publish numbers without publishing people",
      "level": 2
     },
     {
@@ -8516,11 +8531,11 @@
    "part": "web",
    "section": "The page",
    "time": 115,
-   "level": "basics",
+   "level": "core",
    "sections": [
     {
      "id": "roles",
-     "text": "Two programs and a conversation",
+     "text": "Browsers and web servers: two programs and a conversation",
      "level": 2
     },
     {
@@ -8569,11 +8584,6 @@
      "level": 2
     },
     {
-     "id": "real",
-     "text": "See it for real: a page, request by request",
-     "level": 2
-    },
-    {
      "id": "mistakes",
      "text": "Common mistakes",
      "level": 2
@@ -8581,6 +8591,16 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real: a page, request by request",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
      "level": 2
     }
    ],
@@ -8714,6 +8734,16 @@
      "id": "practice",
      "text": "Practice",
      "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "next",
+     "text": "Key terms and what comes next",
+     "level": 2
     }
    ],
    "cards": [
@@ -8742,24 +8772,6 @@
      "cat": "web-html"
     },
     {
-     "id": "cmd-html-form",
-     "name": "<form>",
-     "sum": "Group named controls and define where, how and in which encoding their values are sent when the user submits.",
-     "cat": "web-html"
-    },
-    {
-     "id": "cmd-html-input",
-     "name": "<input>",
-     "sum": "A single form control whose behaviour, keyboard, validation and value format are chosen by its type attribute.",
-     "cat": "web-html"
-    },
-    {
-     "id": "cmd-html-label",
-     "name": "<label>",
-     "sum": "Give a form control its visible caption and its accessible name, and make the caption a click target.",
-     "cat": "web-html"
-    },
-    {
      "id": "cmd-html-dialog",
      "name": "<dialog>",
      "sum": "A window inside the page that can block everything behind it until the user has answered.",
@@ -8775,6 +8787,24 @@
      "id": "cmd-html-script",
      "name": "<script>",
      "sum": "Load or embed JavaScript, with attributes that decide when it downloads and runs.",
+     "cat": "web-html"
+    },
+    {
+     "id": "cmd-html-form",
+     "name": "<form>",
+     "sum": "Group named controls and define where, how and in which encoding their values are sent when the user submits.",
+     "cat": "web-html"
+    },
+    {
+     "id": "cmd-html-input",
+     "name": "<input>",
+     "sum": "A single form control whose behaviour, keyboard, validation and value format are chosen by its type attribute.",
+     "cat": "web-html"
+    },
+    {
+     "id": "cmd-html-label",
+     "name": "<label>",
+     "sum": "Give a form control its visible caption and its accessible name, and make the caption a click target.",
      "cat": "web-html"
     }
    ],
@@ -8861,7 +8891,7 @@
     },
     {
      "id": "newer",
-     "text": "Newer CSS that replaces old tricks",
+     "text": "Nesting, subgrid, view transitions and anchors: newer CSS that replaces old tricks",
      "level": 2
     },
     {
@@ -8885,6 +8915,11 @@
      "level": 2
     },
     {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
      "id": "glossary-and-next-steps",
      "text": "Key terms and what comes next",
      "level": 2
@@ -8895,36 +8930,6 @@
      "id": "cmd-link-stylesheet",
      "name": "<link rel=\"stylesheet\">",
      "sum": "Load an external stylesheet into the page; the normal way to attach CSS.",
-     "cat": "web-css"
-    },
-    {
-     "id": "cmd-css-attribute-selectors",
-     "name": "[attr] selectors",
-     "sum": "Select elements by the presence or value of an attribute, including data-* attributes.",
-     "cat": "web-css"
-    },
-    {
-     "id": "cmd-css-nth-child",
-     "name": ":nth-child()",
-     "sum": "Select children by their 1-based position among their siblings, optionally counting only siblings that match a selector.",
-     "cat": "web-css"
-    },
-    {
-     "id": "cmd-css-is-where-not",
-     "name": ":is() :where() :not()",
-     "sum": "Match an element against a list of selectors: any of them (:is, :where) or none of them (:not).",
-     "cat": "web-css"
-    },
-    {
-     "id": "cmd-css-has",
-     "name": ":has()",
-     "sum": "Select an element by what it contains or what follows it: the long-awaited parent selector.",
-     "cat": "web-css"
-    },
-    {
-     "id": "cmd-css-before-after",
-     "name": "::before ::after",
-     "sum": "Generate a first or last child box inside an element, styled entirely from CSS.",
      "cat": "web-css"
     },
     {
@@ -9021,6 +9026,36 @@
      "id": "cmd-get-computed-style",
      "name": "getComputedStyle()",
      "sum": "Return the final resolved value of every CSS property for an element (or one of its pseudo-elements).",
+     "cat": "web-css"
+    },
+    {
+     "id": "cmd-css-attribute-selectors",
+     "name": "[attr] selectors",
+     "sum": "Select elements by the presence or value of an attribute, including data-* attributes.",
+     "cat": "web-css"
+    },
+    {
+     "id": "cmd-css-nth-child",
+     "name": ":nth-child()",
+     "sum": "Select children by their 1-based position among their siblings, optionally counting only siblings that match a selector.",
+     "cat": "web-css"
+    },
+    {
+     "id": "cmd-css-is-where-not",
+     "name": ":is() :where() :not()",
+     "sum": "Match an element against a list of selectors: any of them (:is, :where) or none of them (:not).",
+     "cat": "web-css"
+    },
+    {
+     "id": "cmd-css-has",
+     "name": ":has()",
+     "sum": "Select an element by what it contains or what follows it: the long-awaited parent selector.",
+     "cat": "web-css"
+    },
+    {
+     "id": "cmd-css-before-after",
+     "name": "::before ::after",
+     "sum": "Generate a first or last child box inside an element, styled entirely from CSS.",
      "cat": "web-css"
     }
    ],

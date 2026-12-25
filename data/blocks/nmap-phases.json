@@ -160,7 +160,24 @@
     "desc": "Find live hosts on your LAN, without port scanning",
     "code": "sudo nmap -sn {{subnet}}",
     "out": "Nmap scan report for router.lan (192.168.1.1)\nHost is up (0.0021s latency).\nMAC Address: A4:2B:B0:5C:11:09 (Unknown)\nNmap done: 256 IP addresses (5 hosts up) scanned in 2.87 seconds",
-    "anat": null,
+    "anat": [
+     {
+      "tok": "sudo",
+      "exp": "needed for SYN scans and ARP discovery"
+     },
+     {
+      "tok": "nmap",
+      "exp": "the scanner"
+     },
+     {
+      "tok": "-sn",
+      "exp": "discovery only, no port scan"
+     },
+     {
+      "tok": "{{subnet}}",
+      "exp": "the network to sweep, in CIDR notation"
+     }
+    ],
     "line": 450
    },
    {
@@ -184,24 +201,7 @@
     "desc": "Light test against the project's own target",
     "code": "nmap -F scanme.nmap.org",
     "out": "",
-    "anat": [
-     {
-      "tok": "sudo",
-      "exp": "needed for SYN scans and ARP discovery"
-     },
-     {
-      "tok": "nmap",
-      "exp": "the scanner"
-     },
-     {
-      "tok": "-sn",
-      "exp": "discovery only, no port scan"
-     },
-     {
-      "tok": "{{subnet}}",
-      "exp": "the network to sweep, in CIDR notation"
-     }
-    ],
+    "anat": null,
     "line": 461
    },
    {

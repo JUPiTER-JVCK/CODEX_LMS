@@ -1070,7 +1070,7 @@
   {
    "t": "exercise",
    "id": "setup-ex-one-python-file-two-ways",
-   "title": "One Python file, two ways",
+   "title": "One Python file, three ways",
    "type": "terminal",
    "lang": "sh",
    "task": [
