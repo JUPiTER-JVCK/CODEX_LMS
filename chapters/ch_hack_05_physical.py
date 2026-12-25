@@ -24,7 +24,7 @@ blocks = [
         ['A **USB device** (storage, or a device posing as a keyboard)', 'a few seconds at an exposed, working port', 'login prompts that assume "whatever types on this keyboard is the user"', 'this chapter'],
         ['**Booting from other media** (a USB installer, a recovery partition)', 'the ability to change what the firmware boots, briefly, once', 'the operating system\'s own login entirely, unless the disk is encrypted', 'this chapter'],
     ], 'The same question, remote or physical'),
-    P('''Read the last column of the "what it bypasses" field as the point of the whole table: a remote shell over SSH is *stopped cold* by a correct password or a disabled account, because SSH enforces authentication on every connection. Booting a machine from a USB installer is stopped by
+    P('''Read the third column, "What it bypasses", as the point of the whole table: a remote shell over SSH is *stopped cold* by a correct password or a disabled account, because SSH enforces authentication on every connection. Booting a machine from a USB installer is stopped by
     **nothing the operating system does**, because the operating system has not started yet; only encryption of the disk itself, checked before boot, closes that gap. That is the one idea this chapter keeps coming back to.'''),
 
     H2('An unlocked session: the fastest door there is', 'unlocked'),
@@ -36,22 +36,38 @@ blocks = [
     H2('USB: a port that trusts whatever it is told', 'usb'),
     P('''USB was designed so that plugging something in should "just work", and the cost of that convenience is the trust it extends. A USB **mass-storage** device gets read access the moment it is mounted, which is enough for the oldest physical attack there is: plug in a drive, copy files off (or
     malware on), unplug, leave. A more targeted device exploits a different assumption: the **Human Interface Device (HID)** class, used by keyboards and mice, is trusted implicitly, because the operating system has no way to ask "are you really a keyboard, or a program pretending to be one?" A device that
-    enumerates as a keyboard can simply **type**, at machine speed, once it is plugged into an unlocked session and, on a Mac laptop with Apple silicon, once the accessory is allowed to connect. It can then open a terminal and run whatever its author wrote into it. This is the idea behind "BadUSB" and commercial red-team tools built on it; this course does not give you a payload to
+    enumerates as a keyboard can simply **type**, at machine speed, once it is plugged into an unlocked session and, on a Mac laptop with Apple silicon, once the accessory is allowed to connect. It can then open a terminal and run whatever its author wrote into it. [Know Your Wi-Fi Adapter: Alfa AWUS036AXML](#rfdev-alfa) already showed the USB device descriptor, and that any device can claim any ID. This is the idea behind "BadUSB" and commercial red-team tools built on it; this course does not give you a payload to
     build one, because the interesting, teachable half is the trust gap itself and the defence, not the firmware.'''),
     CALLOUT('why', 'Why "is this a keyboard?" is the wrong question to be able to ask',
             'The honest answer is that the operating system has no reliable way to tell a real keyboard from a tiny computer pretending to be one; both send the identical HID protocol. That is exactly the shape of every earlier chapter\'s protocol lens, moved onto a cable: ARP believes any reply, a resolver '
             'believes any plausible DNS answer, and a USB port believes any device that claims the keyboard class. The fix each time is the same, too: stop trusting the claim by default, and require something extra (a static ARP entry, DNSSEC, or here, a device-control policy that only honours hardware '
             'IDs you have already approved) before the claim is acted on.'),
     TABLE(['Control', 'What it does'], [
-        ['Device control / allow-listing (Jamf, Intune, a Group Policy on Windows)', 'only pre-approved USB hardware IDs are allowed to enumerate at all; an unknown keyboard or drive is refused before it can send anything'],
+        ['Device control / allow-listing (Jamf or Intune, both device-management services, or a Group Policy on Windows)', 'only pre-approved USB hardware IDs are allowed to enumerate at all; an unknown keyboard or drive is refused before it can send anything'],
         ['Accessory approval on a Mac laptop with Apple silicon', 'the default asks before a new USB accessory can connect; refusing leaves the keyboard or drive unrecognised'],
         ['Disabling unused ports, or physical port blockers', 'removes the vector entirely on machines that have no legitimate need for removable USB'],
         ['Full-disk encryption', 'makes a stolen or briefly unattended **storage device** itself unreadable, independent of USB policy'],
-        ['Logging USB attach/detach events and reviewing them', 'a HID device that appears for a few seconds and then is removed is an unusual pattern worth an alert; see the exercise below'],
+        ['Logging USB attach/detach events and reviewing them', 'a HID device that appears for a few seconds and then is removed is an unusual pattern worth an alert; see the USB exercise in Practice'],
     ], 'Defending the USB port'),
     P('''The signature a defender looks for is **timing**, not the device type: a real keyboard is attached once, for the length of a session, by a person who is still there. An injection device typically enumerates, types for a second or two, and is gone. A connection log, read the way
-    [Rules, Law and Your Lab](#hack-rules) and [the DNS chapter](#hack-dns) read theirs, makes that pattern visible.'''),
+    [DNS Through an Attacker\'s Eyes](#hack-dns) and [Active Reconnaissance](#hack-enum) read theirs, makes that pattern visible. [Rules, Law and Your Lab](#hack-rules) lists the evidence files; it does not read a USB log.'''),
     WIDGET('hkusb'),
+
+    H2('Boot and firmware: the layer before the login prompt', 'boot'),
+    P('''An operating system login is enforced by the operating system. Change what boots, and there may be no login at all: a machine can be started from a USB installer, a recovery partition, or a second drive, and from there its **storage** is just a disk to read, with none of its own protections
+    intact. This is how a lost password is legitimately reset by a repair shop, and it is exactly as available to anyone else who can briefly control what the machine boots.'''),
+    TABLE(['Protection', 'What it stops', 'What it does not stop'], [
+        ['Firmware password (Macs with an Intel processor), a UEFI/BIOS supervisor password', 'changing the boot device or boot order without the password', 'a boot change when the password is blank, default, or resettable by a jumper (a small connector on the board that clears the setting) or an NVRAM clear (wiping the firmware\'s stored settings); taking an unencrypted drive out and reading it elsewhere'],
+        ['Secure Boot', 'booting an unsigned or tampered operating system image', 'booting a **different, legitimately signed** OS or recovery tool, which is often all that is needed'],
+        ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, as [Defending Your Mac and Servers](#defend/macos) also says of FileVault'],
+    ], 'What stops an alternate boot, and what only encryption stops'),
+    P('''That table has one conclusion worth stating plainly: **of the three, only full-disk encryption protects the data once someone controls the boot process.** A firmware password and Secure Boot raise the difficulty of getting there; encryption is what makes getting there not matter.'''),
+    P('''And your own Mac? One with Apple silicon has no firmware password. It checks every system before it starts it, and for the rest Apple refers you to FileVault, which [gives the equivalent protection there](https://support.apple.com/en-us/102384). On a current Mac, then, the first row is empty and the third carries the weight.'''),
+    WIDGET('hkboot'),
+    CALLOUT('danger', 'The social-engineering half of physical access',
+            'None of this needs a technical bypass if an attacker can simply be let in: a tailgated door, a convincing "I\'m here for IT support" and an unattended logged-in desk achieve the same result as every technique above, for free. [OSINT](#hack-osint) covered building a convincing pretext from public '
+            'information; the physical defence is procedural, not technical: a visitor and badge policy that is actually enforced, a culture where challenging an unbadged stranger is normal rather than awkward, and the same "lock your screen" habit this chapter opened with.'),
+    H2('Practice', 'practice'),
     EX('hack-physical-ex-usb-log', 'Spot the device that typed and vanished', 'py',
        '''`EVENTS` is a list of `(time_seconds, device_class, action)` triples from a USB connection log, one machine, one afternoon. Write `suspicious(events)`, returning the sorted list of distinct devices (identify a device by its `device_class` string) whose **entire** attached period, from `attach`
        to the matching `detach`, was **under 5 seconds**, for class `"keyboard"` only. Assume attaches and detaches for the same class are not nested. Print each one.''',
@@ -100,18 +116,6 @@ blocks = [
        assert suspicious([(0, "keyboard", "attach"), (3, "keyboard", "detach")]) == ["keyboard"], "a single short-lived keyboard class is still flagged"
        assert out.strip() == "keyboard-2", repr(out)
        '''),
-
-    H2('Boot and firmware: the layer before the login prompt', 'boot'),
-    P('''An operating system login is enforced by the operating system. Change what boots, and there may be no login at all: a machine can be started from a USB installer, a recovery partition, or a second drive, and from there its **storage** is just a disk to read, with none of its own protections
-    intact. This is how a lost password is legitimately reset by a repair shop, and it is exactly as available to anyone else who can briefly control what the machine boots.'''),
-    TABLE(['Protection', 'What it stops', 'What it does not stop'], [
-        ['Firmware password (Macs with an Intel processor), a UEFI/BIOS supervisor password', 'changing the boot device or boot order without the password', 'a boot change when the password is blank, default, or resettable by a jumper or an NVRAM clear; taking an unencrypted drive out and reading it elsewhere'],
-        ['Secure Boot', 'booting an unsigned or tampered operating system image', 'booting a **different, legitimately signed** OS or recovery tool, which is often all that is needed'],
-        ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, as [Defending Your Mac and Servers](#defend/macos) also says of FileVault'],
-    ], 'What stops an alternate boot, and what only encryption stops'),
-    P('''That table has one conclusion worth stating plainly: **of the three, only full-disk encryption protects the data once someone controls the boot process.** A firmware password and Secure Boot raise the difficulty of getting there; encryption is what makes getting there not matter.'''),
-    P('''And your own Mac? One with Apple silicon has no firmware password. It checks every system before it starts it, and for the rest Apple refers you to FileVault, which [gives the equivalent protection there](https://support.apple.com/en-us/102384). On a current Mac, then, the first row is empty and the third carries the weight.'''),
-    WIDGET('hkboot'),
     EX('hack-physical-ex-posture', 'Classify what is actually exposed on a given device', 'py',
        '''`DEVICES` lists dicts with `name`, `locked` (bool, screen state right now), `fde` (bool, full-disk encryption on), `firmware_password` (bool) and `usb_policy` (one of `"open"`, `"allowlist"`, `"disabled"`). Write `exposure(d)`, returning a sorted list of the vectors that are **actually** viable
        against one device, from: `"unlocked session"` (if not `locked`), `"usb injection"` (if `usb_policy == "open"`), `"alternate boot reads disk"` (if not `fde`, regardless of the firmware password, since that only slows reaching the boot menu, not what an alternate boot can then read). Print each
@@ -158,9 +162,6 @@ blocks = [
        assert exposure(DEVICES[2]) == ["alternate boot reads disk"], exposure(DEVICES[2])
        assert out.strip().split("\\n") == ["alice-laptop []", "lab-kiosk ['alternate boot reads disk', 'unlocked session', 'usb injection']", "dev-vm ['alternate boot reads disk']"], repr(out)
        '''),
-    CALLOUT('danger', 'The social-engineering half of physical access',
-            'None of this needs a technical bypass if an attacker can simply be let in: a tailgated door, a convincing "I\'m here for IT support" and an unattended logged-in desk achieve the same result as every technique above, for free. [OSINT](#hack-osint) covered building a convincing pretext from public '
-            'information; the physical defence is procedural, not technical: a visitor and badge policy that is actually enforced, a culture where challenging an unbadged stranger is normal rather than awkward, and the same "lock your screen" habit this chapter opened with.'),
     EX('hack-physical-ex-audit', 'Audit your own machine\'s physical posture', 'terminal',
        '''On your Mac, check three things from this chapter and save the output: whether FileVault is on, how quickly the screen sleeps, and how strictly the Mac checks a system before starting it.''',
        '''fdesetup status | tee ~/lab/engagement/recon/filevault.txt
@@ -180,7 +181,7 @@ sudo bputil -d | grep 'Security Mode' | tee ~/lab/engagement/recon/startup-secur
             'Timing, not the class name, is the signal: an injection device typically enumerates, types in a second or two, and disconnects, which a normal keyboard never does mid-session.'),
           Q('What is the single most effective, free defence against an unlocked, unattended session?',
             [('A firmware password', False), ('A short screen-sleep time paired with "require password immediately"', True), ('Full-disk encryption', False), ('Disabling USB ports', False)],
-            'Encryption protects data at rest, not an already-unlocked session; a short lock timeout that actually re-demands a password closes the specific gap an unattended, logged-in screen leaves open.'),
+            'Encryption protects data at rest, not an already-unlocked session; a short lock time-out that actually re-demands a password closes the specific gap an unattended, logged-in screen leaves open.'),
           Q('Why is a visitor/badge policy considered a physical-security control rather than an IT control?',
             [('It is not a real control', False), ('Every technical protection in this chapter assumes the attacker cannot simply walk up to the device; a social or procedural bypass defeats all of them for free', True), ('Badges encrypt the disk', False), ('It only matters for network security', False)],
             'Tailgating and pretexting reach the same outcome as a technical bypass, without needing one, which is why physical access control and a challenge culture matter as much as any setting covered in this chapter.')),
@@ -194,7 +195,7 @@ sudo bputil -d | grep 'Security Mode' | tee ~/lab/engagement/recon/startup-secur
             H3('3. Fix and re-check'),
             P('''Turn on full-disk encryption on that VM, and repeat step 2: show that the same recovery boot can no longer read the disk\'s contents without the unlock key.'''),
             H3('4. Write the table'),
-            P('''For your own real Mac: one row per protection (FileVault, lock timeout, start-up security, USB policy), its current state, and, for anything not fully set, the specific setting you would change.''')),
+            P('''For your own real Mac: one row per protection (FileVault, lock time-out, start-up security, USB policy), its current state, and, for anything not fully set, the specific setting you would change.''')),
     H2("See it for real: how protected is this Mac if someone picks it up?", "real"),
     P("Read your device's protections."),
     SH("fdesetup status"),
@@ -205,8 +206,7 @@ sudo bputil -d | grep 'Security Mode' | tee ~/lab/engagement/recon/startup-secur
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [SSH, Attack, Pivot, Defend](#hack-ssh) goes from the machine you can touch back to the one you reach over the network. What makes an account resistant to being taken over, regardless of how it is reached, you know from [Authentication](#sec-identity).'''),
-]
+    P('''Next: [SSH, Attack, Pivot, Defend](#hack-ssh) goes from the machine you can touch back to the one you reach over the network. What makes an account resistant to being taken over, regardless of how it is reached, you know from [Authentication](#sec-identity).'''),]
 
 terms = [
     ('physical access', 'the ability to touch, operate or connect something to a device directly, as opposed to reaching it over a network'),
@@ -223,10 +223,18 @@ terms = [
 
 CHAPTER = chapter('hack-physical', 'Physical and Local Access',
                   'Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process',
-                  'hack-enum', 80,
+                  'hack-enum', 60,
                   ['Say of a given way in whether it is remote or physical, whether it aims at a host or at the infrastructure, and which chapter covers it',
                    'Explain why a USB keyboard-class device is trusted with no equivalent of a network service\'s authentication check',
                    'Detect a HID-injection-shaped device from connection timing in a given log',
                    'State precisely what a firmware password, Secure Boot and full-disk encryption each stop, and which one alone protects data once an alternate boot is reached',
                    'Audit a real device\'s physical-access posture and show, on a VM you own, what a missing protection actually costs'],
-                  blocks, terms, level='basics', part='hack', file='43h-05-physical.gm')
+                  blocks, terms, level='basics', part='hack', file='43h-05-physical.gm',
+                  needs=['hack-enum', 'defend', 'hack-rules'],
+                  summary=[
+                      'Physical access skips the network checklist. A machine you can touch is a different door from a port that answers over the network.',
+                      'An unlocked, unattended session is the fastest door. A short lock that asks for the password again closes it.',
+                      'A USB port trusts the class a device claims. A keyboard-class device can type on an unlocked session, and on a Mac laptop with Apple silicon once the accessory is allowed to connect. A defender looks at how long it stayed attached.',
+                      'A firmware password and Secure Boot raise the cost of starting another system. Only full-disk encryption protects the data once someone controls the boot.',
+                      'A tailgated door or a convincing pretext reaches the same result without a technical bypass. The defence is a visitor policy that is actually enforced.',
+                  ])
