@@ -45,6 +45,8 @@ jobs:
           cache: npm
       # the terminal reader is asked for its list of chapters
       - run: npm ci
+      - name: The practice terminal follows redirection order
+        run: node test/sim_redir.js
       - name: Ethical Hacking lab files and missions are up to date
         run: python tools/add_hack_lab.py --check
       - name: The Welcome map matches the book
@@ -83,7 +85,9 @@ jobs:
         run: python tools/lint_ascii.py --quiet
       - name: Display filters match tshark
         run: |
-          sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tshark nmap
+          # A stuck Ubuntu mirror once left apt-get update waiting until the job was cancelled.
+          sudo timeout 180 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update || sudo timeout 180 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tshark nmap
           python test/pcapfilters.py
           python test/wsref_filters.py
           python test/netfilters.py
@@ -174,7 +178,9 @@ jobs:
         with:
           node-version: 22
       - run: |
-          sudo apt-get update && sudo apt-get install -y restic zsh jq
+          # A stuck Ubuntu mirror once left apt-get update waiting until the job was cancelled.
+          sudo timeout 180 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update || sudo timeout 180 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
+          sudo apt-get install -y restic zsh jq
           python -m pip install duckdb cryptography playwright==1.63.0 && python -m playwright install --with-deps chromium
       - run: python test/projects.py --strict
 
