@@ -4,8 +4,8 @@ from lib import *
 # next to WireGuard and OpenVPN; this chapter is the detailed reference: packet formats, SAs, IKEv2, replay protection, algorithm choice, and the configurations of strongSwan and Cisco.
 
 blocks = [
-    P('''**IPsec** protects traffic at the IP layer itself, so every application above it is covered without knowing it. A web server, a database client and a backup job all send ordinary packets; IPsec wraps them. That is why it became the common language of site-to-site links between routers and firewalls from every vendor, and of the built-in VPN clients in macOS, iOS, Windows and Android.
-    It is also a *suite* of cooperating pieces rather than one protocol, which is why it has a reputation for being hard. This chapter takes the pieces one at a time: where IPsec sits, **transport and tunnel mode**, the **ESP** packet and its overhead, **security associations** and the databases behind them, the **IKEv2** exchange that sets up keys, anti-replay, authentication choices, NAT traversal and MTU, a working **strongSwan** configuration, an older one from a Cisco router, troubleshooting, and the algorithm choices that matter. [The VPNs and Tunnels chapter](#vpn) introduced IPsec next to WireGuard and OpenVPN, and compares them.'''),
+    P('''[TLS](#tls) protected one connection at a time. **IPsec** protects traffic at the IP layer itself, so every application above it is covered without knowing it. A web server, a database client and a backup job all send ordinary packets; IPsec wraps them. That is why it became the common language of site-to-site links between routers and firewalls from every vendor, and of the built-in VPN clients in macOS, iOS, Windows and Android.
+    It is also a *suite* of cooperating pieces rather than one protocol, which is why it has a reputation for being hard. This chapter takes the pieces one at a time: where IPsec sits, **transport and tunnel mode**, the **ESP** packet and its overhead, **security associations** and the databases behind them, the **IKEv2** exchange that sets up keys, anti-replay, authentication choices, NAT traversal and MTU, a working **strongSwan** configuration, an older one from a Cisco router, troubleshooting, and the algorithm choices that matter. [The VPNs and Tunnels chapter](#vpn) already compared IPsec with WireGuard and OpenVPN; this chapter is the long version of the packets, the databases and the key exchange.'''),
 
     H2('Where IPsec sits and what it is made of', 'where'),
     P('''IPsec provides, for each IP packet: **confidentiality** (encryption), **integrity** and **data-origin authentication** (a MAC or AEAD tag), and **anti-replay** protection (sequence numbers). It does this with two protocols for the *data* and one for the *keys*:'''),
@@ -137,7 +137,7 @@ blocks = [
     P('''The same exchange step by step, with what each message carries and what an observer learns:'''),
     WIDGET('cryptoseq', name='ikev2'),
     UL('**Proposals** are lists of algorithms the initiator will accept, each with an encryption cipher, an integrity algorithm (none for AEAD), a pseudo-random function (PRF) and a Diffie-Hellman group, in order of preference. The responder picks one it also supports, or answers **`NO_PROPOSAL_CHOSEN`**. The lab shows this negotiation.',
-       '**Diffie-Hellman groups** are numbered: group 14 (2048-bit MODP), 19 (P-256), 20 (P-384), 21 (P-521), **31 (Curve25519)**. Groups 1, 2 and 5 (768, 1024 and 1536 bits) are broken or marginal (Logjam) and must be off. Prefer 19, 20 or 31, or 14 at the least.',
+       '**Diffie-Hellman groups** are numbered: group 14 (2048-bit MODP: a classic group modulo a prime), 19 (P-256), 20 (P-384), 21 (P-521), **31 (Curve25519)**. Groups 1, 2 and 5 (768, 1024 and 1536 bits) are broken or marginal (Logjam) and must be off. Prefer 19, 20 or 31, or 14 at the least.',
        '**Post-quantum keys** come as an *additional* key exchange (RFC 9370). A first one with a classic group is followed by a second with ML-KEM (transform numbers 35 to 37), and the keys depend on both, so the tunnel falls only if both are broken. In strongSwan 6 that is one more word in the proposal: `aes256gcm16-prfsha384-x25519-ke1_mlkem768`. For traffic that must stay secret for decades, this is worth doing now: a recorded tunnel can wait for a quantum computer.',
        '**PFS** (perfect forward secrecy) for Child SAs means running a *new* DH exchange when the data keys are renewed, so compromising one key does not expose the others.',
        '**Authentication** is by pre-shared key (PSK), digital signature (certificates: RSA, ECDSA), or EAP (a user logs in with a password or certificate, common for remote-access VPNs).',
@@ -182,7 +182,7 @@ blocks = [
     TABLE(['Method', 'How it works', 'Strengths', 'Traps'], [
         ['**Pre-shared key (PSK)**', 'both sides know one secret, used inside AUTH', 'simple', 'only as strong as the passphrase; one key per site pair; and in **IKEv1 aggressive mode** the hash of the PSK is sent for anyone to capture and crack offline (tools such as `ike-scan` and `psk-crack` do exactly that). Use a long random key from a CSPRNG, or avoid PSKs'],
         ['**Certificates**', 'each gateway signs AUTH with its private key; the peer validates the certificate chain (PKI chapter)', 'scales to many sites; a stolen key can be revoked; no shared secret', 'needs a CA, validity and revocation handling, and correct identities (SAN) in the certificate'],
-        ['**EAP**', 'a remote user authenticates with a password, a token or a client certificate (EAP-TLS) to a RADIUS server, after the server proves itself with a certificate', 'per-user control; works for mobile users', 'the client must validate the server certificate (a client that does not is open to a rogue gateway)'],
+        ['**EAP**', 'a remote user authenticates with a password, a token or a client certificate (EAP-TLS) to a RADIUS server (a service that checks a user\'s login), after the server proves itself with a certificate', 'per-user control; works for mobile users', 'the client must validate the server certificate (a client that does not is open to a rogue gateway)'],
     ], 'IKE authentication'),
     P('''Mutual authentication matters for the same reason it did for Diffie-Hellman: an unauthenticated key exchange can be man-in-the-middled. IKE's AUTH payload signs the whole exchange with the peer's credential, which binds the keys to the identity.'''),
 
@@ -471,4 +471,12 @@ CHAPTER = chapter('ipsec', 'IPsec in Depth',
                    'Walk through the four-message IKEv2 exchange, derive keys from a shared secret, and negotiate a proposal',
                    'Explain the anti-replay window, NAT traversal, DPD, and why a tunnel can be up and still carry nothing',
                    'Configure and read a strongSwan site-to-site tunnel, read an older one on a Cisco router, diagnose the usual failures, and choose safe algorithms and authentication'],
-                  blocks, terms, part='sec', file='42.03-ipsec.gm')
+                  blocks, terms, level='advanced', part='sec', file='42.03-ipsec.gm',
+                  needs=['vpn', 'crypto-symmetric', 'crypto-asymmetric'],
+                  summary=[
+                      'IPsec protects every packet at the IP layer, so the applications above it need not know it is there.',
+                      'Transport mode protects the payload of a packet. Tunnel mode wraps the whole original packet, which is what a site-to-site link needs.',
+                      'ESP carries the encrypted packet. Two security associations, one each way, hold the keys, and the policy database decides what is protected.',
+                      'IKEv2 sets up those keys in four messages. A Diffie-Hellman group numbered 14 is a classic group modulo a prime. NAT traversal moves ESP onto UDP 4500.',
+                      'A tunnel can be up and still carry nothing if routes, traffic selectors or the inner MTU are wrong.',
+                  ])

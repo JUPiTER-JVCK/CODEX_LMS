@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('A message can be protected in two ways. You can hide **what** it says, and you can hide **that** it was sent, by whom, to whom and when. The first is solved so well that billions of people use it every day without noticing. The second is much harder. This chapter follows both, from the clever key machinery inside your messenger to networks that try to hide who is talking at all, and says honestly where each of them ends.'),
+    P('[TLS](#tls) and [IPsec](#ipsec) hide what is said. An observer on the path still sees who talks to whom, and when. A message can be protected in two ways. You can hide **what** it says, and you can hide **that** it was sent, by whom, to whom and when. The first is solved so well that billions of people use it every day without noticing. The second is much harder. This chapter follows both, from the clever key machinery inside your messenger to networks that try to hide who is talking at all, and says honestly where each of them ends.'),
     H2('X3DH: writing to somebody who is asleep', 'x3dh'),
     P('In [TLS](#tls) both sides are awake and agree on a key by sending messages back and forth. A messenger has a harder task. You want to write now, and your friend’s phone is switched off. So everybody leaves a few public keys at the server in advance, like a row of open padlocks. You take one, lock your message with it, and mention which one you used.'),
     LAB('x3dh', 'Watch four small key agreements melt into one secret. Then ask for each of the four what would be missing without it.'),
@@ -53,6 +53,7 @@ blocks = [
     H3('What it cannot do'),
     P('Tor passes everything on at once, because browsing has to feel alive. Somebody who watches both the entrance and the exit can compare the rhythm.'),
     LAB('trafficcorr', 'You recorded somebody’s pattern at the entrance. Find it among the streams at the exit. Then switch on constant dummy traffic and try again.'),
+    P('A **mix network** is the answer for people who can wait: it collects messages, shuffles them and sends them on, so a watcher who compares timing has more streams to confuse.'),
     LAB('mixnet', 'The answer for people who can wait: collect messages, shuffle, send. Choose how long to wait and see how many people you hide among.'),
     TABLE(['System', 'Delay', 'Holds against', 'Does not hold against'], [
         ['VPN', 'none', 'the café, your provider', 'The VPN company sees what your internet provider saw before: who you connect to, not the contents of a TLS session.'],
@@ -103,11 +104,21 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-privacy', 'Private Messages and Hidden Paths',
-                  'From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.', 'sec-files', 80,
+                  'From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.', 'ipsec', 70,
                   ['Explain how a messenger changes keys for every message', 'Say what remains visible despite encryption', 'Compare VPN, Tor and mix networks', 'Reduce what a data set reveals about a person'],
                   blocks, [('double ratchet', 'a method that gives every message its own key and recovers after a theft'),
                            ('safety number', 'a fingerprint of both keys that two people compare to exclude a man in the middle'),
                            ('metadata (messages)', 'data about a message: who, to whom, when, how long'),
                            ('onion routing', 'sending data through several relays, each of which removes one layer'),
+                           ('mix network', 'a set of relays that collect messages, shuffle them and send them on, so timing is harder to match'),
+                           ('post-compromise security', 'the property that a conversation heals after a theft, because a later reply mixes in a fresh secret'),
                            ('k-anonymity (data release)', 'the property that every combination of values is shared by at least k people')],
-                  part='sec', file='42.11-privacy.gm')
+                  part='sec', file='42.11-privacy.gm',
+                  needs=['tls', 'crypto-asymmetric', 'crypto-hashing'],
+                  summary=[
+                      'A messenger can write to somebody whose phone is off, by using public keys left at the server in advance.',
+                      'The double ratchet gives every message its own key. A later reply mixes in a fresh secret, so a thief who copied the phone is shut out again.',
+                      'Encryption hides what is said. Metadata still shows who talks to whom, and when.',
+                      'Tor hides the path through three relays. A mix network collects messages, shuffles them and sends them on, so timing is harder to match.',
+                      'Collecting less data is the protection that encryption cannot give. k-anonymity means every combination of values is shared by at least k people.',
+                  ])

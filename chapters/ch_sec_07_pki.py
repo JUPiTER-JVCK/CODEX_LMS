@@ -5,7 +5,7 @@ from lib import *
 # and the vault project (same ids) moved here from the old single crypto chapter.
 
 blocks = [
-    P('''Everything so far assumed you *have* the right public key. Public-key cryptography proves that a message came from the holder of a private key, but a bare public key is just a number: nothing in it says it belongs to your bank. A **digital certificate** closes that gap by binding a public key to a name, with a signature from someone you trust. The system of authorities,
+    P('''[Digital Signatures](#crypto-signatures) ended with the question this chapter answers: trusting the key. Everything so far assumed you *have* the right public key. Public-key cryptography proves that a message came from the holder of a private key, but a bare public key is just a number: nothing in it says it belongs to your bank. A **digital certificate** closes that gap by binding a public key to a name, with a signature from someone you trust. The system of authorities,
     rules, software and procedures that makes this work at the scale of the internet is the **public-key infrastructure (PKI)**. This chapter takes a certificate apart field by field, follows the chain of trust from your browser's root store to a web server, builds a certificate authority of your own, covers how certificates are issued, renewed and *revoked*, looks at how the system has failed and how it is being guarded, and ends with how the **keys** themselves are stored and managed:
     hardware modules, escrow, rotation and secrets in daily work.'''),
 
@@ -36,7 +36,7 @@ blocks = [
         ('Signed Certificate Timestamps', 'proof that the certificate was logged in public Certificate Transparency logs'),
         ('Signature Algorithm and Value', 'the issuer\'s signature over everything above, made with the issuer\'s **private** key'),
     ]),
-    P('''Print one with OpenSSL. (`ossl` is the alias for Homebrew's OpenSSL 3 that the certificate-authority lab below sets up; any recent `openssl` shows the same fields.) This is the certificate that lab produces:'''),
+    P('''Print one with OpenSSL. Until the certificate-authority lab below sets up `ossl`, the alias for Homebrew's OpenSSL 3, type `openssl`; any recent `openssl` shows the same fields. This is the certificate that lab produces, so the transcript uses `ossl`:'''),
     TERM('''
     $ ossl x509 -in server.crt -noout -text
     Certificate:
@@ -252,7 +252,7 @@ blocks = [
     Negotiated TLS1.3 group: X25519MLKEM768
     '''),
     UL('**`Negotiated TLS1.3 group: X25519MLKEM768`** is the key exchange, made for this connection only: steal the server key next year and you still cannot decrypt today\'s recording. That property is **forward secrecy**, and TLS 1.3 always has it. The group is the hybrid from [Asymmetric Cryptography](#crypto-asymmetric/pqc), an elliptic curve and a post-quantum lattice together. OpenSSL has chosen it by itself since version 3.5; older versions print `Server Temp Key: X25519`.',
-       '**`Signature type: ecdsa_secp256r1_sha256`** is the server proving it holds the private key of the certificate. That signature is the CertificateVerify step of the handshake; the chain widget on this page checks the certificate, and the handshake itself is in the TLS chapter.',
+       '**`Signature type: ecdsa_secp256r1_sha256`** is the server proving it holds the private key of the certificate. That signature is the CertificateVerify step of the handshake, which the next chapter shows; the chain widget on this page checks the certificate.',
        '**Exit code 60** is curl\'s "certificate problem" code. Scripts should treat it as fatal, never retry with `-k`.',
        'A last line `unexpected eof while reading` is harmless here. Python\'s small server hangs up without the closing message that TLS asks for.'),
     CALLOUT('danger', 'Keep the CA key off everything that matters', '''Anyone with `ca.key` can mint a certificate for any name. If you add `ca.crt` to your Mac's System keychain as trusted (Keychain
@@ -298,7 +298,7 @@ blocks = [
         ['2024', '**Entrust**', 'a pattern of compliance failures and slow incident response', 'distrusted by Chrome for new certificates'],
     ], 'When a CA fails'),
     P('''The ecosystem answered with controls that make a mis-issued certificate **visible** and, where possible, **impossible**:'''),
-    UL('**Certificate Transparency (CT).** Every publicly trusted certificate must be written to public, append-only **logs** (Merkle trees: the same structure you will build in [the blockchain chapter](#blockchain)) before browsers accept it; the log returns a signed **SCT** that the certificate carries. Domain owners watch the logs (`crt.sh`, or a monitor) and see any certificate issued for their names within minutes. This is also a goldmine for reconnaissance, which [the OSINT chapter](#hack-osint) exploits.',
+    UL('**Certificate Transparency (CT).** Every publicly trusted certificate must be written to public, append-only **logs** before browsers accept it. Those logs are **Merkle trees**: hash the entries in pairs, then hash those hashes, until one root remains, so a log can prove that one certificate was recorded. It is the same structure you will build in [the blockchain chapter](#blockchain). The log returns a signed **SCT** that the certificate carries. Domain owners watch the logs (`crt.sh`, or a monitor) and see any certificate issued for their names within minutes. This is also a goldmine for reconnaissance, which [the OSINT chapter](#hack-osint) exploits.',
        '**CAA records.** A DNS record such as `example.com. CAA 0 issue "letsencrypt.org"` tells CAs which of them may issue for the domain; CAs must check it and refuse otherwise.',
        '**Short lifetimes and automation**, so a mistake or a stolen key ages out quickly.',
        '**Name constraints** on private or constrained CAs: an enterprise intermediate that can only issue for `*.corp.example` cannot be abused for anything else.',
@@ -308,10 +308,10 @@ blocks = [
     H2('Protecting the keys: TPM, HSM, Secure Enclave and smart cards', 'hardware'),
     P('''A certificate is only as trustworthy as the secrecy of its private key, so the strongest protection is to make the key **impossible to copy**: keep it inside a device that performs signatures but never reveals it. The key never appears in memory the operating system or an attacker can read; if the computer is stolen or breached, the attacker can *use* the key while they have access but cannot take it away.'''),
     TABLE(['Device', 'What it is', 'What it protects', 'Where you meet it'], [
-        ['**TPM** (trusted platform module)', 'a small secure chip (or firmware) on a PC motherboard', 'disk-encryption keys, boot measurements, device certificates', 'BitLocker, Windows Hello, measured boot, attestation'],
-        ['**Secure Enclave**', 'a separate secure processor on Apple SoCs, with its own memory and a hardware random generator', 'Touch ID and Face ID data, FileVault keys, keys you create with `kSecAttrTokenIDSecureEnclave`', 'iPhone, Mac with Apple silicon, passkeys'],
+        ['**TPM** (trusted platform module)', 'a small secure chip (or firmware) on a PC motherboard', 'disk-encryption keys, boot measurements, device certificates', 'BitLocker, Windows Hello, measured boot (a record of what started), attestation (a signed report of those measurements)'],
+        ['**Secure Enclave**', 'a separate secure processor on Apple SoCs, with its own memory and a hardware random generator', 'Touch ID and Face ID data, FileVault keys, keys you create with `kSecAttrTokenIDSecureEnclave`', 'iPhone, Mac with Apple silicon, passkeys (a login key that stays on the device)'],
         ['**HSM** (hardware security module)', 'a tamper-resistant appliance or cloud service (FIPS 140-3 certified) that holds and uses keys', 'a CA\'s root and issuing keys, payment keys, code-signing keys', 'CAs, banks, AWS CloudHSM, a cloud **KMS** backed by HSMs'],
-        ['**Smart card / security key**', 'a card or USB token (YubiKey) with a small secure element', 'a person\'s login, SSH or signing key; FIDO2 and passkeys', 'PIV smart cards, `ssh-keygen -t ed25519-sk`'],
+        ['**Smart card / security key**', 'a card or USB token (YubiKey) with a small secure element', 'a person\'s login, SSH or signing key; FIDO2 (the standard behind passkeys and security keys) and passkeys', 'PIV smart cards, `ssh-keygen -t ed25519-sk`'],
     ], 'Hardware that guards keys'),
     P('''A **key management system (KMS)** wraps this in a service: applications ask it to encrypt, decrypt or sign, and it never hands out the master key (the envelope-encryption pattern from [the symmetric chapter](#crypto-symmetric)). The master keys live in HSMs; you control *who may use them* with policies, and every use is logged.'''),
     H3('The key lifecycle, and escrow', 'lifecycle-keys'),
@@ -324,7 +324,7 @@ blocks = [
         ['**Revoke / retire**', 'revoke the certificate; stop trusting the key; remove it from every store', 'revoking the certificate but leaving the old key valid for decryption'],
         ['**Destroy**', 'securely erase it. Destroying the only key to an encrypted store is **crypto-shredding**: the data is gone for good', 'keeping copies "just in case"'],
     ]),
-    P('''**Key escrow** is the deliberate storing of a copy of a key with a trusted party so data can be recovered if the owner loses it: your FileVault recovery key escrowed to your organisation's MDM, or an enterprise holding copies of S/MIME decryption keys. The trade-off is plain: escrow protects against loss and against a departed employee, and creates a second place where the key can be stolen or compelled. Good escrow
+    P('''**Key escrow** is the deliberate storing of a copy of a key with a trusted party so data can be recovered if the owner loses it: your FileVault recovery key escrowed to your organisation's MDM (mobile device management: the service that configures and recovers an organisation's devices), or an enterprise holding copies of S/MIME decryption keys. The trade-off is plain: escrow protects against loss and against a departed employee, and creates a second place where the key can be stolen or compelled. Good escrow
     splits the key so that **no single person** can use it. The classic way is **Shamir's secret sharing**: split a secret into *n* shares so that any *k* of them recover it, and any *k − 1* reveal nothing at all. [Modern Cryptography](#crypto-modern/sharing) shows how it works.'''),
     P('''A CA ceremony protects a root key in this way: the HSM's activation secret is split among several officers, and no one of them can sign anything alone. The same *dual control and split knowledge* idea protects cryptocurrency keys (multisignature wallets) and the recovery of cloud KMS root keys.'''),
     CMD('security', 'sec-crypto', 'mac', 'Read and change the macOS keychain: certificates, trust settings and stored secrets.',
@@ -459,7 +459,7 @@ blocks += [
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now read an X.509 certificate field by field; follow and validate a chain from a leaf to a trusted root; build a certificate authority and serve HTTPS with a certificate it issued; compare CRL, OCSP, stapling and short-lived certificates and explain Certificate Transparency and CAA; and protect keys with hardware, escrow and a managed lifecycle."),
     P('''To debug real chains, see [P02: Why Does This HTTPS Connection Fail?](#itp-cert). It builds six servers from one lab CA, each failing in a different way, and you diagnose each one from what the client reports.'''),
-    P("A certificate tells you whose key you hold. It does not encrypt anything yet. Next: [TLS: Encryption in Transit](#tls) is where certificates do their daily work, whenever your browser meets a server for the first time. Later, [Blockchain](#blockchain) gives a different answer to the trust question: instead of an authority vouching for a key, many parties agree on a shared history that none of them can quietly rewrite."),
+    P("A certificate tells you whose key you hold. It does not encrypt anything yet. Next: [TLS: Encryption in Transit](#tls) follows the conversation in which that certificate is shown, whenever your browser meets a server for the first time."),
 ]
 
 terms = [
@@ -496,4 +496,12 @@ CHAPTER = chapter('crypto-pki', 'Digital Certificates and PKI',
                    'Build your own certificate authority, issue a certificate with the right names and serve HTTPS with it',
                    'Compare CRL, OCSP, stapling and short-lived certificates, and explain Certificate Transparency and CAA',
                    'Protect keys with hardware and escrow, manage their lifecycle, and choose the right tool for each cryptographic job'],
-                  blocks, terms, part='sec', file='41.07-pki.gm')
+                  blocks, terms, part='sec', file='41.07-pki.gm',
+                  needs=['crypto-signatures', 'crypto-asymmetric', 'http'],
+                  summary=[
+                      'A digital certificate binds a public key to a name, with a signature from someone you already trust.',
+                      'A client follows a chain from a leaf to a root in its trust store, and checks names, dates, signatures and revocation.',
+                      'You can build a small certificate authority, issue a certificate with the right names, and serve HTTPS with it.',
+                      'Certificate Transparency logs are Merkle trees: hashes of pairs, then of those hashes, until one root remains, so a wrongly issued certificate can be seen.',
+                      'Hardware keeps a private key from being copied. Escrow stores a copy so the key can be recovered, and good escrow splits it so that no single person can use it.',
+                  ])

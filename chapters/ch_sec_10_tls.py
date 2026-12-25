@@ -4,7 +4,7 @@ from lib import *
 # and the SNI definition moved here from the old single crypto chapter; the lab server it uses is the one built in the PKI chapter.
 
 blocks = [
-    P('''**TLS** (Transport Layer Security) is the protocol behind the padlock: it puts an encrypted, authenticated channel between two programs on top of TCP, and it is what almost every other protocol now rides on, from HTTPS and email to databases, APIs and
+    P('''[Digital Certificates and PKI](#crypto-pki) left you with a certificate and a lab server that shows it. **TLS** (Transport Layer Security) is the protocol behind the padlock: it puts an encrypted, authenticated channel between two programs on top of TCP, and it is what almost every other protocol now rides on, from HTTPS and email to databases, APIs and
     QUIC (HTTP/3). It is also the place where every earlier chapter of this part meets: a key exchange (asymmetric), a certificate chain (PKI), signatures, an AEAD cipher (symmetric), HKDF (key derivation), and a hash-based transcript. This chapter walks through a TLS 1.3 handshake message by message, shows how to read a **cipher suite**, explains forward secrecy,
     resumption and 0-RTT, surveys the attacks that taught the protocol its current shape, and then has you inspect and configure real TLS from your Mac.'''),
 
@@ -18,7 +18,7 @@ blocks = [
         ['**TLS 1.2**', '2008', 'still widely used; fine when configured well', 'AEAD and ECDHE are possible but not mandatory; long list of weak legacy suites'],
         ['**TLS 1.3**', '2018', '**the current version** (RFC 9846, 2026, which replaced RFC 8446)', 'one round trip; only AEAD ciphers; forward secrecy mandatory; most of the handshake encrypted; the old mistakes removed'],
     ], 'TLS versions'),
-    P('''The pattern across the table is that every deprecation comes from a *cryptographic flaw in an option that was left in for compatibility*. TLS 1.3 is mostly a deletion exercise: it **removed** RSA key transport, static Diffie-Hellman, CBC and RC4 and 3DES, SHA-1, compression, renegotiation and custom DH groups, leaving few ways to choose badly.'''),
+    P('''The pattern across the table is that every deprecation comes from a *cryptographic flaw in an option that was left in for compatibility*. TLS 1.3 is mostly a deletion exercise: it **removed** RSA key transport, static Diffie-Hellman, CBC and RC4 and 3DES, SHA-1, compression, **renegotiation** (a second handshake on a connection that is already open, and a source of attacks) and custom DH groups, leaving few ways to choose badly.'''),
 
     H2('The TLS 1.3 handshake, message by message', 'handshake'),
     P('''After TCP connects, the client and server exchange a handful of messages. Everything after `ServerHello` is encrypted. Step through it and watch what an eavesdropper can see at each point:'''),
@@ -60,21 +60,21 @@ blocks = [
     P('''In TLS 1.3, `TLS_AES_256_GCM_SHA384` says only "AES-256-GCM, with SHA-384 as the HKDF hash". Paste any suite into the decoder, or pick one from the list, and see what each part means, whether it gives forward secrecy and authenticated encryption, and whether it is something to keep or to switch off:'''),
     WIDGET('tlssuite'),
     TABLE(['Look for', 'Avoid'], [
-        ['AEAD ciphers: **GCM**, **ChaCha20-Poly1305**, CCM', '**CBC** modes (padding oracles), RC4, 3DES (64-bit blocks, Sweet32), DES, **NULL**, export-grade suites'],
+        ['AEAD ciphers: **GCM**, **ChaCha20-Poly1305**, CCM', '**CBC** modes (padding oracles), RC4, 3DES (64-bit blocks, Sweet32), DES, **NULL**, export-grade suites (suites with deliberately small keys, left in for old export rules)'],
         ['ephemeral key exchange: **ECDHE** (best), DHE with a large group', 'static **RSA** key transport (no forward secrecy: a stolen key decrypts recorded traffic), **anonymous** DH'],
         ['**ECDSA** or **RSA** signatures with SHA-256 or better', 'MD5 and SHA-1 signatures; `TLS_*_SHA` CBC suites'],
         ['protocol **TLS 1.3** and **TLS 1.2**', 'SSL 3.0, TLS 1.0 and 1.1'],
     ], 'A short rule for reading a server\'s offer'),
 
     H2('Forward secrecy, resumption and 0-RTT', 'fs'),
-    P('''**Forward secrecy** means that stealing a server's long-term key next year does not decrypt traffic someone recorded today. In TLS 1.3 it is automatic, because the session keys come from an *ephemeral* key exchange, and the long-term key is used only to **sign**, never to decrypt. In TLS 1.2 with static RSA key transport, by contrast, the client encrypted the session secret to the server's certificate key, so one stolen key (Heartbleed made that a live fear in 2014) unlocked every recorded session. That is why `TLS_RSA_WITH_*` suites are on the "avoid" list. A stolen long-term key does not open recorded TLS 1.3 sessions; a future quantum computer still can, unless the key exchange is a hybrid group.'''),
+    P('''**Forward secrecy** means that stealing a server's long-term key next year does not decrypt traffic someone recorded today. [Asymmetric Cryptography](#crypto-asymmetric/dh) is the home of that idea: a fresh Diffie-Hellman pair for every session. In TLS 1.3 it is automatic, because the session keys come from an *ephemeral* key exchange, and the long-term key is used only to **sign**, never to decrypt. In TLS 1.2 with static RSA key transport, by contrast, the client encrypted the session secret to the server's certificate key, so one stolen key (Heartbleed made that a live fear in 2014) unlocked every recorded session. That is why `TLS_RSA_WITH_*` suites are on the "avoid" list. A stolen long-term key does not open recorded TLS 1.3 sessions; a future quantum computer still can, unless the key exchange is a hybrid group.'''),
     P('''**Session resumption** avoids repeating the full handshake: after the first connection the server gives the client a **session ticket**, an encrypted blob holding the resumption secret, which the client can present next time. It saves latency and CPU. In TLS 1.3 a resumed session normally runs a new key exchange, so a stolen **ticket key** does not open that session; only 0-RTT data is protected by the ticket alone. **0-RTT** (early data) lets a returning client send its first request in the very first flight, saving a round trip, but that data can be **replayed** by an attacker, so a server must accept it only for requests that are safe to repeat (a `GET`, never a payment).'''),
 
     H2('SNI, ECH, HSTS and mutual TLS: identity, names and policy', 'identity'),
-    UL('**Certificate validation** is [the PKI chapter](#crypto-pki) in action: the client builds the chain, checks signatures, dates, name and revocation, then confirms the server holds the key through `CertificateVerify`. A client that skips any step (`curl -k`, `verify=False`, a disabled hostname check in an app) has thrown away authentication, and with it the whole point of TLS.',
-       '**SNI** (Server Name Indication) is the host name the client asks for, sent in the ClientHello so one IP address can serve many sites. It is sent in clear, so a network observer sees *which site* you visit even though the contents are encrypted. **ECH** (Encrypted Client Hello, RFC 9849 since 2026) encrypts it; the large browsers and some CDNs support it.',
-       '**ALPN** negotiates the application protocol inside TLS (`h2`, `http/1.1`, `h3`), so HTTP/2 needs no extra round trip.',
-       '**Mutual TLS** adds a client certificate; services in a zero-trust network use it to authenticate every caller.',
+    UL('**Certificate validation** is [the PKI chapter](#crypto-pki) in action: the client builds the chain, checks signatures, dates, name and revocation, then confirms the server holds the key through `CertificateVerify`. A client that skips any step (`curl -k`, `verify=False`, a disabled host name check in an app) has thrown away authentication, and with it the whole point of TLS.',
+       '**SNI** (Server Name Indication) is the host name the client asks for, sent in the ClientHello so one IP address can serve many sites. [HTTP](#http/tls) already showed it in the first message. It is sent in clear, so a network observer sees *which site* you visit even though the contents are encrypted. **ECH** (Encrypted Client Hello, RFC 9849 since 2026) encrypts it; the large browsers and some CDNs support it.',
+       '**ALPN** negotiates the application protocol inside TLS (`h2`, `http/1.1`, `h3`), so HTTP/2 needs no extra round trip. The same HTTP section names it.',
+       '**Mutual TLS** adds a client certificate; services in a zero-trust network (one that authenticates every caller, even inside the organisation) use it to authenticate every caller.',
        '**HSTS** (`Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`) tells the browser to use only HTTPS for the site, which stops a downgrade to plain HTTP on the first request after the first visit (the preload list covers the very first visit).',
        '**Pinning**, of a key or CA for your own app\'s backend, defeats a rogue CA, at the price of lock-out if you rotate carelessly; browsers abandoned public pinning for that reason.'),
 
@@ -162,7 +162,7 @@ blocks = [
         ['**SSH**', 'application', 'host keys (TOFU) and user keys or passwords', 'remote shells, `scp`, tunnelling'],
         ['**IPsec**', 'network (IP)', 'certificates, pre-shared keys or EAP, via IKE', 'site-to-site and remote-access VPNs: the next chapter'],
         ['**WireGuard**', 'network (a UDP tunnel)', 'Curve25519 public keys', 'modern VPNs'],
-        ['**WPA2 / WPA3**', 'link (Wi-Fi)', 'a passphrase, SAE, or 802.1X', 'protects only the wireless hop'],
+        ['**WPA2 / WPA3**', 'link (Wi-Fi)', 'a passphrase, SAE (the WPA3 handshake that replaces a shared password proof), or 802.1X (a login at the network port)', 'protects only the wireless hop'],
         ['**MACsec (802.1AE)**', 'link (Ethernet)', 'pre-shared keys or 802.1X', 'encrypting switch-to-switch and server links'],
         ['**S/MIME, PGP**', 'message', 'certificates, or the web of trust', 'encrypted and signed email: protects the message after delivery, which TLS does not'],
     ], 'The protocols that protect data in transit'),
@@ -271,10 +271,18 @@ terms = [
 
 CHAPTER = chapter('tls', 'TLS: Encryption in Transit',
                   'The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac',
-                  'netsec', 110,
+                  'crypto-pki', 65,
                   ['Describe what TLS provides and what it does not, and trace the versions from SSL 2.0 to TLS 1.3',
                    'Follow a TLS 1.3 handshake step by step, and say what an observer can see at each step',
                    'Decode a cipher suite, and tell a good one (ECDHE, AEAD) from a weak one',
                    'Explain forward secrecy, session tickets and 0-RTT, and how SNI, ECH, HSTS and mutual TLS fit in',
                    'Inspect a server with openssl and Nmap, configure a sound baseline, and diagnose the common handshake errors'],
-                  blocks, terms, part='sec', file='42.02-tls.gm')
+                  blocks, terms, part='sec', file='42.02-tls.gm',
+                  needs=['crypto-pki', 'crypto-symmetric', 'crypto-asymmetric'],
+                  summary=[
+                      'TLS gives a connection confidentiality, integrity and authentication of the certificate. It does not hide who you are talking to unless ECH is used.',
+                      'TLS 1.3 takes one round trip, encrypts most of the handshake, and uses only AEAD ciphers. Renegotiation, a second handshake on an open connection, is gone.',
+                      'Forward secrecy comes from a fresh Diffie-Hellman pair for every session. A stolen long-term key does not open recorded TLS 1.3 sessions.',
+                      'A TLS 1.3 cipher suite names the cipher and the hash. ECDHE and AEAD are the ones to keep; export-grade suites had deliberately small keys.',
+                      'SNI, ECH, HSTS and mutual TLS decide which name is asked for, whether that name is hidden, and whether the client also shows a certificate.',
+                  ])
