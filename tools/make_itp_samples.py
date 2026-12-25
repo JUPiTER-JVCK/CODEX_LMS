@@ -1284,7 +1284,7 @@ def pod(b, href):
 
 def p09():
     P = 'p09-shop'
-    put(P, 'robots.txt', 'User-agent: *\nDisallow: /basket/\nDisallow: /admin/\nCrawl-delay: 1\n\nSitemap: http://localhost:8000/sitemap.xml\n',
+    put(P, 'robots.txt', 'User-agent: *\nDisallow: /basket/\nDisallow: /admin/\nCrawl-delay: 1\n\nSitemap: http://127.0.0.1:8000/sitemap.xml\n',
         'asks crawlers to keep out of /basket/ and /admin/, wait a second, and names the sitemap')
     urls = ['/', '/catalogue/page-1.html', '/catalogue/page-2.html']
     per = 6
@@ -1312,7 +1312,7 @@ def p09():
     put(P, 'admin/index.html', shop_page('Admin', '<h1>Admin</h1><p>Not for crawlers: robots.txt asks them to stay out.</p>'), 'a page robots.txt asks crawlers to avoid')
     put(P, 'static/site.css', 'body{font:16px system-ui;margin:2em}.product_pod{display:inline-block;width:12em;vertical-align:top;margin:.5em}\n', 'a stylesheet')
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-        '  <url><loc>http://localhost:8000%s</loc><lastmod>2026-03-14</lastmod></url>\n' % u for u in urls) + '</urlset>\n'
+        '  <url><loc>http://127.0.0.1:8000%s</loc><lastmod>2026-03-14</lastmod></url>\n' % u for u in urls) + '</urlset>\n'
     put(P, 'sitemap.xml', sm, 'lists every public page (%d addresses)' % len(urls), urls=len(urls))
 
 

@@ -153,8 +153,9 @@ blocks = [
     H2('See it for real: a load test', 'real'),
     SH('''
     brew install hey
-    python3 -m http.server 8000 --directory /tmp &
+    python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp &
     hey -z 10s -c 50 http://127.0.0.1:8000/                  # 10 seconds with 50 clients at a time
+    kill %1                                                  # stop the server; without --bind it listens on every interface
     '''),
     P('Look at the histogram and at the line for 99%, not at the average. Only test systems that belong to you: a load test against somebody else’s server is an attack. Google’s [Site Reliability Engineering](https://sre.google/books/) books are free to read. The chapters on overload and on alerting are the best that has been written about them. AWS explains [timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) from experience.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),

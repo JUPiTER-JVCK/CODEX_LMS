@@ -195,7 +195,7 @@
     r.appendChild(h('h5', { class: 'hc-h5', text: '2. The explorer' }));
     r.appendChild(term); r.appendChild(form); r.appendChild(quick);
     var linksBox = h('label', { class: 'hc-chk' });
-    linksBox.innerHTML = '<input type="checkbox" data-links checked><span>Settings → HTTP Client → <b>Add links from pages I fetch to the map</b> (on by default). Off leaves only what the site declares; it applies from the next <code>open</code>.</span>';
+    linksBox.innerHTML = '<input type="checkbox" data-links checked><span>Settings → Web Studio → <b>Add links from pages I fetch to the map</b> (on by default). Off leaves only what the site declares; it applies from the next <code>open</code>.</span>';
     r.appendChild(linksBox);
     r.appendChild(h('h5', { class: 'hc-h5', text: '3. May this crawler fetch it?' }));
     r.appendChild(test);

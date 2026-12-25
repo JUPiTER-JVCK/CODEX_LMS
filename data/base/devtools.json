@@ -1346,12 +1346,12 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": " Queueing / Stalled           waiting for a free connection (browsers allow about 6 per host on HTTP/1.1)\n DNS Lookup                   name → address                         curl: time_namelookup\n Initial connection           TCP handshake (and TLS, shown as SSL)  curl: time_connect, time_appconnect\n Request sent                 the request bytes leave\n ⟪y:Waiting for server response⟫  the server thinks: ⟪y:TTFB⟫                curl: time_starttransfer − time_appconnect\n Content Download             the body arrives                       curl: time_total − time_starttransfer",
+   "code": " Queueing / Stalled           waiting for a free connection (browsers allow about 6 per host on HTTP/1.1)\n DNS Lookup                   name → address                         curl: time_namelookup\n Initial connection           TCP handshake (and TLS, shown as SSL)  curl: time_connect, time_appconnect\n Request sent                 the request bytes leave\n ⟪y:Waiting for server response⟫  the server thinks, plus one round trip     curl: time_starttransfer − time_appconnect\n Content Download             the body arrives                       curl: time_total − time_starttransfer",
    "line": 587
   },
   {
    "t": "p",
-   "text": "Older Chrome versions label the waiting phase \"Waiting (TTFB)\". A connection that is reused shows no DNS or connection phase at all. As a rule of thumb: long DNS or connection phases point at the network or a far-away server, a long wait points at the server's code or database, and a long download points at a large response or a slow link. Throttle to Slow 4G and reload to feel what a phone on a weak signal gets.",
+   "text": "TTFB is the time from the start of the request until the first byte, so it includes DNS, the connection and this wait. Older Chrome versions labelled only the waiting phase \"Waiting (TTFB)\". A connection that is reused shows no DNS or connection phase at all. As a rule of thumb: long DNS or connection phases point at the network or a far-away server, a long wait points at the server's code or database, and a long download points at a large response or a slow link. Throttle to Slow 4G and reload to feel what a phone on a weak signal gets.",
    "line": 596
   },
   {
@@ -1377,7 +1377,7 @@
      "children": []
     },
     {
-     "text": "**Save all as HAR** exports every request with headers and bodies for a bug report. A HAR file contains your cookies and tokens; treat it like a password and redact it before sharing.",
+     "text": "**Save all as HAR** exports every request with headers and bodies for a bug report. A default Chrome export leaves out `Cookie`, `Set-Cookie` and `Authorization`. Addresses and bodies can still hold tokens, so treat the file like a password, redact it before sharing, and delete it afterwards.",
      "children": []
     }
    ],
@@ -1405,7 +1405,7 @@
   },
   {
    "t": "p",
-   "text": "This page makes five requests when it loads. Open **Network** (it opens first), let it finish, then click each row and read its status, headers and response before you read on.",
+   "text": "This page makes five kinds of request when it loads, and `/api/flaky` appears twice because the first attempt is retried. Open **Network** (it opens first), let it finish, then click each row and read its status, headers and response before you read on.",
    "line": 627
   },
   {
@@ -1884,7 +1884,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "The cookie columns you see here (Domain, Path, Expires, HttpOnly, Secure, SameSite) are explained in [Cookies, Tracking and Privacy](#cookies), which starts with a lab that follows one login cookie through your own browser. [HTTP and TLS](#http/cookies) has a short form for `HttpOnly`, `Secure`, `SameSite` and the expiry.",
+     "text": "The cookie columns you see here (Domain, Path, Expires, HttpOnly, Secure, SameSite) are explained in [Cookies, Tracking and Privacy](#cookies), which later has a lab that follows one login cookie through your own browser. [HTTP and TLS](#http/cookies) has a short form for `HttpOnly`, `Secure`, `SameSite` and the expiry.",
      "line": 1
     }
    ],
@@ -2160,7 +2160,7 @@
      "children": []
     },
     {
-     "text": "**Sharing a HAR file or a copied cURL command unredacted.** Both contain cookies and tokens.",
+     "text": "**Sharing a HAR file or a copied cURL command unredacted.** A default Chrome HAR leaves out `Cookie`, `Set-Cookie` and `Authorization`, and a HAR exported with sensitive data contains them. A copied cURL command contains those headers. Addresses and bodies can hold tokens either way.",
      "children": []
     },
     {
@@ -2379,7 +2379,7 @@
        "ok": false
       },
       {
-       "text": "Waiting for server response (TTFB)",
+       "text": "Waiting for server response",
        "ok": true
       },
       {
@@ -2522,7 +2522,7 @@
   },
   {
    "term": "HAR",
-   "def": "HTTP Archive: a JSON export of every request and response in a Network recording, including cookies",
+   "def": "HTTP Archive: a JSON export of every request and response in a Network recording. A default Chrome export leaves out Cookie, Set-Cookie and Authorization",
    "line": 1182
   },
   {

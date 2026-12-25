@@ -30,7 +30,7 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  ls  cd  pwd    cat  less      grep  sed      chmod 755 f    ps aux         df -h\n  cp  mv  rm     head -n 20     awk  cut       chown u:g f    top  htop*     du -sh dir\n  mkdir  touch   tail -f        sort  uniq     ls -l@  xattr  pgrep  pkill   sw_vers\n  ln -s  open .  wc -l  file    tr  jq  diff   id  sudo  su   kill  lsof     system_profiler\n  find  mdfind   xxd  pbcopy    column         umask          launchctl      sysctl  uname -a\n  ⟪c:files⟫          ⟪c:viewing⟫        ⟪c:text⟫           ⟪c:permissions⟫    ⟪c:processes⟫      ⟪c:system⟫\n  ▲              ▲              ▲              ▲              ▲              ▲\n  └──────────────┴──────────────┴──────┬───────┴──────────────┴──────────────┘\n                              ┌────────┴────────┐\n                              │  ⟪g:zsh on a Mac⟫   │\n                              └────────┬────────┘\n  ┌──────────────┬──────────────┬──────┴───────┬──────────────┬──────────────┐\n  ▼              ▼              ▼              ▼              ▼              ▼\n  ⟪c:network⟫        ⟪c:remote⟫         ⟪c:archives⟫       ⟪c:packages⟫       ⟪c:services⟫       ⟪c:help⟫\n  ifconfig       ssh user@h     tar -czf a.tgz brew install   brew services  man cmd\n  ipconfig       scp f h:path   tar -xzf a.tgz brew upgrade   launchctl list tldr cmd*\n  ping  dig      rsync -av      zip -r a.zip   brew list      log stream     which  type\n  traceroute     ssh-keygen     unzip a.zip    pip install    pmset -g       whence -va\n  curl -I  nc    ssh-copy-id    shasum -a 256  npm install    softwareupdate history\n\n  * htop and tldr come from Homebrew. On Linux the package tool is apt, dnf or zypper,\n    services are systemctl, logs are journalctl, and ifconfig gives way to ip a and ss -tulpn.",
+   "code": "  ls  cd  pwd    cat  less      grep  sed      chmod 755 f    ps aux         df -h\n  cp  mv  rm     head -n 20     awk  cut       chown u:g f    top  htop*     du -sh dir\n  mkdir  touch   tail -f        sort  uniq     ls -l@  xattr  pgrep  pkill   sw_vers\n  ln -s  open .  wc -l  file    tr  jq  diff   id  sudo  su   kill  lsof     system_profiler\n  find  mdfind   xxd  pbcopy    column         umask          launchctl      sysctl  uname -a\n  ⟪c:files⟫          ⟪c:viewing⟫        ⟪c:text⟫           ⟪c:permissions⟫    ⟪c:processes⟫      ⟪c:system⟫\n  ▲              ▲              ▲              ▲              ▲              ▲\n  └──────────────┴──────────────┴──────┬───────┴──────────────┴──────────────┘\n                              ┌────────┴────────┐\n                              │  ⟪g:zsh on a Mac⟫   │\n                              └────────┬────────┘\n  ┌──────────────┬──────────────┬──────┴───────┬──────────────┬──────────────┐\n  ▼              ▼              ▼              ▼              ▼              ▼\n  ⟪c:network⟫        ⟪c:remote⟫         ⟪c:archives⟫       ⟪c:packages⟫       ⟪c:services⟫       ⟪c:help⟫\n  ifconfig       ssh user@h     tar -czf a.tgz brew install   brew services  man cmd\n  ipconfig       scp f h:path   tar -xzf a.tgz brew upgrade   launchctl list tldr cmd*\n  ping  dig      rsync -av      zip -r a.zip   brew list      log stream     which  type\n  traceroute     ssh-keygen     unzip a.zip    pip install    pmset -g       whence -va\n  curl -I  nc    ssh-copy-id    shasum -a 256  npm install    softwareupdate history\n\n  * htop comes from Homebrew. tldr comes from the Homebrew formula tlrc. On Linux the package tool is apt, dnf or zypper,\n    services are systemctl, logs are journalctl, and ifconfig gives way to ip a and ss -tulpn.",
    "line": 13
   },
   {
@@ -776,7 +776,7 @@
     ],
     [
      "`!:2`",
-     "second word of the previous command",
+     "the second argument of the previous command",
      ""
     ],
     [
@@ -1222,7 +1222,7 @@
   },
   {
    "t": "p",
-   "text": "Taught in [Ports and sockets](#ports). The `ports` widget searches the same data.",
+   "text": "Taught in [Ports and sockets](#ports). The `ports` widget searches its own shorter list.",
    "line": 348
   },
   {
@@ -1474,7 +1474,7 @@
   },
   {
    "t": "p",
-   "text": "Ranges: 0-1023 well-known (binding needs root on most systems), 1024-49151 registered, 49152-65535 dynamic or ephemeral (the source port your client gets).",
+   "text": "Ranges: 0-1023 well-known (on macOS since 10.14 a normal user can bind them on all interfaces; binding the same port on 127.0.0.1 still needs root), 1024-49151 registered, 49152-65535 dynamic or ephemeral (the source port your client gets).",
    "line": 393
   },
   {

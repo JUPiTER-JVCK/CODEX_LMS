@@ -46,8 +46,8 @@ blocks = [
     P('''A fingerprint is how two people agree they are looking at the same certificate without comparing a kilobyte of Base64. It is a hash of the **DER** bytes, and only the DER bytes. Proxmox, for example, lets you pin a server’s leaf by its SHA-256 instead of trusting a CA, and iTERMiNAL’s Proxmox settings do exactly that with Fetch Certificate and Trust This Certificate. Compare the whole value, read aloud or pasted, never the last four characters.'''),
 
     H2('Serve each case', 'serve'),
-    P('''`serve.py` serves one case at a time on `https://localhost:8443/`, bound to `127.0.0.1`. Each case sends what a real server would: the leaf, then the issuing CA, except where the case is about the chain.'''),
-    TABLE(['Case', 'Start it with', '`openssl s_client … -CAfile ca.pem -verify_hostname localhost` says'], [
+    P('''`serve.py` serves one case at a time on `https://localhost:8443/`, bound to `127.0.0.1`. Each case sends what a real server would: the leaf, then the issuing CA, except where the case is about the chain. Run these commands with Homebrew OpenSSL, for example `/opt/homebrew/opt/openssl@3/bin/openssl`, because the openssl that comes with macOS does not accept `-verify_hostname` or `x509 -ext`.'''),
+    TABLE(['Case', 'Start it with', '`/opt/homebrew/opt/openssl@3/bin/openssl s_client … -CAfile ca.pem -verify_hostname localhost` says'], [
         ['healthy', '`python3 serve.py`', '`0 (ok)`'],
         ['incomplete chain', '`python3 serve.py leaf-only`', '`21 (unable to verify the first certificate)`'],
         ['expired', '`python3 serve.py expired`', '`10 (certificate has expired)`'],
@@ -56,7 +56,7 @@ blocks = [
         ['untrusted, self-signed', '`python3 serve.py selfsigned`', '`18 (self-signed certificate)`'],
     ], title='The six cases'),
     SH('cd ~/lab/itp/p02-pki && python3 serve.py expired'),
-    SH('echo | openssl s_client -connect 127.0.0.1:8443 -servername localhost -CAfile ca.pem -verify_hostname localhost 2>/dev/null | grep -E "s:|i:|Verify return"'),
+    SH('echo | /opt/homebrew/opt/openssl@3/bin/openssl s_client -connect 127.0.0.1:8443 -servername localhost -CAfile ca.pem -verify_hostname localhost 2>/dev/null | grep -E "s:|i:|Verify return"'),
     SH('curl --cacert ca.pem https://localhost:8443/'),
     P('''In iTERMiNAL, use **Network → Host Lookup**: type `localhost`, set the port to 8443 and press **Check Certificate**. It shows the chain the server sent and, because your Mac does not trust the lab CA, the system’s refusal and its reason. That is what you want: a tool that looks at a broken certificate and still refuses it. A request in Requests mode to the same address fails, and there is no button to make it succeed.'''),
     CALLOUT('mac', 'Trusting the lab CA for one command only',
@@ -72,13 +72,13 @@ blocks = [
             H3('4. Serve and observe'),
             P('''For each case: start `serve.py`, run the `s_client` line and `curl --cacert ca.pem`, and look at it with Web Studio → Network → Host Lookup → Check Certificate. Record each tool’s exact wording. Stop the server (Ctrl-C) before the next case.'''),
             H3('5. Fingerprint what you saw'),
-            P('''For the healthy case, copy the leaf’s SHA-256 from the Connection tab or with `openssl x509 -noout -fingerprint -sha256 -in leaf-localhost.pem`, and confirm it matches the DER file’s `shasum -a 256`.'''),
+            P('''For the untrusted lab certificate, use Check Certificate; the Connection tab appears only after a request that the Mac accepts. Copy the leaf’s SHA-256 from Check Certificate or with `openssl x509 -noout -fingerprint -sha256 -in leaf-localhost.pem`, and confirm it matches the DER file’s `shasum -a 256`.'''),
             H3('6. Report'),
             P('''A table with one row per case: what fails, every tool’s wording, the root cause, and the fix on the server. End with one sentence on why “turn verification off” is never the fix.''')),
 
     EX('itp-cert-ex1', 'Which certificate vouches for which?', 'terminal',
        'Print the subject, issuer, subject key identifier and authority key identifier of the leaf and the issuing CA, so the links are visible side by side.',
-       'for f in leaf-localhost.pem issuing-ca.pem ca.pem; do echo "== $f"; openssl x509 -in "$f" -noout -subject -issuer -ext subjectKeyIdentifier,authorityKeyIdentifier; done',
+       'for f in leaf-localhost.pem issuing-ca.pem ca.pem; do echo "== $f"; /opt/homebrew/opt/openssl@3/bin/openssl x509 -in "$f" -noout -subject -issuer -ext subjectKeyIdentifier,authorityKeyIdentifier; done',
        hints=['`-ext` takes a comma-separated list of extension names.'],
        why='A leaf’s Authority Key Identifier equals its issuer’s Subject Key Identifier. That, plus a matching name and a valid signature, is a link in the chain.'),
     EX('itp-cert-ex2', 'Fingerprint two ways', 'terminal',
@@ -108,7 +108,7 @@ blocks = [
     P('''`badssl.com` is a site run so people can see broken certificates on purpose. Look, compare the wording with your lab, and do not override anything.'''),
     SH('curl -sI https://expired.badssl.com/ ; echo "exit $?"'),
     SH('echo | openssl s_client -connect incomplete-chain.badssl.com:443 -servername incomplete-chain.badssl.com 2>/dev/null | grep "Verify return"'),
-    SH('echo | openssl s_client -connect wrong.host.badssl.com:443 -servername wrong.host.badssl.com -verify_hostname wrong.host.badssl.com 2>/dev/null | grep "Verify return"'),
+    SH('echo | /opt/homebrew/opt/openssl@3/bin/openssl s_client -connect wrong.host.badssl.com:443 -servername wrong.host.badssl.com -verify_hostname wrong.host.badssl.com 2>/dev/null | grep "Verify return"'),
     P('''If you have no network, the six lab cases are the same failures. If the public site changes (they do renew their certificates), trust your lab results.'''),
 
     H2('Key terms and what comes next', 'next'),

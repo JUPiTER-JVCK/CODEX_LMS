@@ -144,14 +144,14 @@ blocks = [
     P('''Why does waiting for confirmations help? Because the attacker has to *outrun* the honest chain from behind. The chart is the probability that an attacker with a given share of the hash power ever catches up, for each number of confirmations. Slide the share toward 50% and watch the lines stop falling.'''),
     WIDGET('forklab'),
     TABLE(['Consensus', 'How a block is agreed', 'Strengths', 'Weaknesses'], [
-        ['**Proof of work** (Bitcoin)', 'the first to find a valid hash wins; the longest valid chain is the truth', 'simple, open to anyone, proven under attack', 'enormous energy use; slow; large miners dominate'],
+        ['**Proof of work** (Bitcoin)', 'the first to find a valid hash wins; the valid chain with the most accumulated work is the one nodes follow', 'simple, open to anyone, proven under attack', 'enormous energy use; slow; large miners dominate'],
         ['**Proof of stake** (Ethereum since 2022)', 'validators who locked up (staked) coins are chosen to propose and vote; cheating loses the stake (**slashing**)', 'about 99% less energy; faster finality', 'wealth concentrates; more complex; "nothing at stake" had to be solved'],
         ['**Byzantine fault tolerance** (PBFT, Tendermint, Raft for crash faults)', 'a known set of validators vote in rounds; a supermajority decides', 'fast, final in seconds, no mining', 'needs a known, limited set of participants: permissioned or semi-open'],
         ['**Proof of authority**', 'a few approved identities sign blocks', 'simple, cheap, fast', 'trusts the authorities; not decentralised'],
     ], 'Ways to agree on the next block'),
 
     H2('Keys, addresses and wallets', 'keys'),
-    P('''On a public blockchain there is no account to open and no name to register. An identity **is** a key pair: a random 256-bit number is the **private key**; multiplying it by the curve's base point (**secp256k1**, the curve from [the asymmetric chapter](#crypto-asymmetric)) gives the **public key**; and the **address** that people send money to is a *hash* of the public key (Bitcoin: RIPEMD-160 of SHA-256, then Base58Check or Bech32; Ethereum: the last 20 bytes of the Keccak-256 hash). Hashing the key shortens the address and adds a layer of protection: the public key is revealed only when the coins are spent. A **wallet** is just software that stores the private keys and signs transactions. The coins are never "in" the wallet; they are records on the chain that only your key can spend.'''),
+    P('''On a public blockchain there is no account to open and no name to register. An identity **is** a key pair: a random 256-bit number is the **private key**; multiplying it by the curve's base point (**secp256k1**, the curve from [the asymmetric chapter](#crypto-asymmetric)) gives the **public key**; and the **address** that people send money to is, for older Bitcoin addresses, a *hash* of the public key (Bitcoin: RIPEMD-160 of SHA-256, then Base58Check or Bech32; Ethereum: the last 20 bytes of the Keccak-256 hash). Hashing the key shortens the address and adds a layer of protection: the public key is revealed only when the coins are spent. A Taproot address contains the public key itself. A **wallet** is just software that stores the private keys and signs transactions. The coins are never "in" the wallet; they are records on the chain that only your key can spend.'''),
     RUN('''
     import hashlib
 
@@ -466,8 +466,8 @@ blocks = [
             'Finding a valid nonce takes about 16^d tries for d zero hex digits, but checking it takes one hash. An attacker must redo that work for every block they want to change.'),
           Q('Why is a Merkle proof short?', [('It only includes the root', False), ('It needs only the sibling hashes along one path to the root: about log2(n) hashes for n transactions', True), ('It compresses transactions', False), ('It uses a smaller hash', False)],
             'Each level of the tree needs one sibling hash to recompute the parent, so the proof grows with the depth of the tree, not the number of transactions.'),
-          Q('Which statement about a blockchain address is correct?', [('It is the private key, base64-encoded', False), ('It is derived from a hash of the public key, and the private key must stay secret because it alone can spend the funds', True), ('It encrypts the transactions', False), ('It is assigned by the network', False)],
-            'Identity is a key pair; the address is a hash of the public key. Whoever holds the private key controls the coins, with no recovery.'),
+          Q('Which statement about a blockchain address is correct?', [('It is the private key, base64-encoded', False), ('An older Bitcoin address is derived from a hash of the public key, and the private key must stay secret because it alone can spend the funds', True), ('It encrypts the transactions', False), ('It is assigned by the network', False)],
+            'Identity is a key pair. An older Bitcoin address is a hash of the public key. A Taproot address contains the public key itself. Whoever holds the private key controls the coins, with no recovery.'),
           Q('A signed transaction is replayed to the network. What stops it from being accepted twice?', [('The signature expires', False), ('A nonce or sequence number (or spending an output once), because a signature alone does not prove freshness', True), ('The hash chain', False), ('Nothing', False)],
             'A valid signature is valid every time. Chains add a per-account nonce (Ethereum) or the single-spend rule (Bitcoin outputs).'),
           Q('Which statement best describes when a blockchain is the right tool?', [('Whenever you need a database', False), ('When several mutually distrusting parties must share one history and no trusted operator is acceptable', True), ('Whenever you want data to be private', False), ('Whenever you need speed', False)],
@@ -483,7 +483,7 @@ blocks = [
             H3('3. Mempool, mining and balances'),
             P('''`minichain.py send alice bob 5` appends a signed transaction to a pending list; `minichain.py mine` takes the pending, valid transactions, includes a Merkle root of them in the block header, and mines. Compute balances by replaying the whole chain, and refuse a block that spends more than a sender has.'''),
             H3('4. Attack it'),
-            P('''Write tests that (a) edit an old amount, (b) replay a transaction, (c) double-spend the same balance in two transactions, (d) forge a sender, and (e) re-mine an old block and show that the *next* block rejects it. Then add a second node that keeps its own chain file and accept the longer valid one: you have just built the fork-choice rule.''')),
+            P('''Write tests that (a) edit an old amount, (b) replay a transaction, (c) double-spend the same balance in two transactions, (d) forge a sender, and (e) re-mine an old block and show that the *next* block rejects it. Then add a second node that keeps its own chain file and accept the valid chain with the most accumulated work: you have just built the fork-choice rule.''')),
 ]
 
 blocks += [

@@ -1709,11 +1709,26 @@
 
   /* ---------- specificity calculator ---------- */
   function specificity(sel) {
-    var s = sel.replace(/::?(not|is|has)\(([^)]*)\)/g, ' $2 ').replace(/:where\([^)]*\)/g, '');
-    var a = (s.match(/#[\w-]+/g) || []).length;
-    var b = (s.match(/\.[\w-]+/g) || []).length + (s.match(/\[[^\]]+\]/g) || []).length + (s.match(/:(?!:)[\w-]+(\([^)]*\))?/g) || []).filter(function (x) { return !/^:(before|after|first-line|first-letter)$/.test(x); }).length;
-    var c = (s.replace(/#[\w-]+|\.[\w-]+|\[[^\]]+\]|:[\w-]+(\([^)]*\))?/g, ' ').match(/(^|[\s>+~])[a-zA-Z][\w-]*/g) || []).length + (s.match(/::[\w-]+|:(before|after|first-line|first-letter)\b/g) || []).length;
-    return [a, b, c];
+    function plain(s) {
+      var a = (s.match(/#[\w-]+/g) || []).length;
+      var b = (s.match(/\.[\w-]+/g) || []).length + (s.match(/\[[^\]]+\]/g) || []).length + (s.match(/:(?!:)[\w-]+(\([^)]*\))?/g) || []).filter(function (x) { return !/^:(before|after|first-line|first-letter)$/.test(x); }).length;
+      var c = (s.replace(/#[\w-]+|\.[\w-]+|\[[^\]]+\]|:[\w-]+(\([^)]*\))?/g, ' ').match(/(^|[\s>+~])[a-zA-Z][\w-]*/g) || []).length + (s.match(/::[\w-]+|:(before|after|first-line|first-letter)\b/g) || []).length;
+      return [a, b, c];
+    }
+    function more(x, y) {
+      for (var i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i] ? x : y;
+      return x;
+    }
+    var s = sel.replace(/:where\([^)]*\)/g, '');
+    var extra = [0, 0, 0];
+    s = s.replace(/::?(?:not|is|has)\(([^)]*)\)/g, function (_, args) {
+      var best = [0, 0, 0];
+      args.split(',').forEach(function (arg) { best = more(best, specificity(arg.trim())); });
+      extra[0] += best[0]; extra[1] += best[1]; extra[2] += best[2];
+      return ' ';
+    });
+    var base = plain(s);
+    return [base[0] + extra[0], base[1] + extra[1], base[2] + extra[2]];
   }
   K.specificity = specificity;
   W.specificity = function () {

@@ -54,7 +54,7 @@ blocks = [
     LAB('word2vec', 'Choose an analogy and follow the arrows. The answer is the nearest word to where you land, and it is rarely an exact hit.'),
     P('Such regularities come from the texts, with everything the texts contain. An embedding trained on old newspapers learns that nurses are women and engineers are men, because that is how the newspapers wrote.'),
     H2('Looking at the others', 'attention'),
-    P('What does “it” refer to? What kind of bank is this? A token cannot know from its own row. **Attention** lets it collect information from earlier tokens. Each token sends out a question (query). Each token also offers a label (key) and some content (value). The better a label fits the question, the more of that content flows in.'),
+    P('What does “it” refer to? What kind of bank is this? A token cannot know from its own row. **Attention** lets it collect information from other tokens. In this lab a token can collect information from every token; a causal decoder later uses only earlier tokens. Each token sends out a question (query). Each token also offers a label (key) and some content (value). The better a label fits the question, the more of that content flows in.'),
     P('In one attention head, learned projections of each row produce all three. The fit between a query and a key is the sum of their pairwise products, divided by the square root of the key width, which is the number of values in a key. This is **scaled dot-product attention**.'),
     ANAT('Read one row of attention', [
         ('QKᵀ', 'Compare the query with every key using a dot product.'),
@@ -129,7 +129,7 @@ blocks = [
         ['MLP', 'ReLU', 'a gated variant such as SwiGLU', 'a little better for the same size'],
         ['Attention heads', 'each has its own keys and values', 'several share them (grouped-query)', 'less memory while generating'],
         ['Layers', 'every weight used for every token', 'experts, of which a few are used', 'more knowledge at the same speed'],
-        ['Context', '512 tokens', '100,000 to over a million', 'whole books and code bases'],
+        ['Context', 'a model width of 512; a 512-token context limit came with later models such as BERT', '100,000 to over a million', 'whole books and code bases'],
     ]),
     LAB('moe', 'Choose a token and see which experts wake up. Then look at the skewed router: one expert has a queue and the others are idle.'),
     P('The outline has stayed the same for almost a decade. What grew are the data, the computing power, and the training that comes afterwards, which is the subject of [Training and Fine-Tuning](#ai-train).'),
@@ -208,7 +208,7 @@ blocks = [
     2.7% ' client'
     '''),
     P('To build one from an empty file, follow Andrej Karpathy’s [nanoGPT](https://github.com/karpathy/nanoGPT) or the script that trained the model in this page, [train_bitgpt.py](https://github.com/JUPiTER-JVCK/CODEX_LMS/blob/main/tools/models/train_bitgpt.py), which is about 200 lines including the tokenizer.'),
-    P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the four boxes of scaled dot-product attention to the calculation under [Looking at the others](#ai-transformer/attention). The original translation model also has an encoder. The program and the invented head under [Looking at the others](#ai-transformer/attention) follow a masked decoder head. The lab with “bank” uses no mask. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
+    P('Read section 3.2 of Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Match the five steps of scaled dot-product attention to the calculation under [Looking at the others](#ai-transformer/attention). The original translation model also has an encoder. The program and the invented head under [Looking at the others](#ai-transformer/attention) follow a masked decoder head. The lab with “bank” uses no mask. [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) puts implementation beside the equations.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The model you opened continues a text, and that is all it does. Next: [Training and Fine-Tuning](#ai-train) shows how such a model becomes an assistant that answers. After it, [Running Models](#ai-inference): what does it take to make this fast and cheap?'),
 ]

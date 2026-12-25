@@ -1185,7 +1185,7 @@
   },
   {
    "t": "p",
-   "text": "Then do the cold-read test: open `cli.py` and explain aloud what `netkit logs -` does, step by step, without running it. Wherever you hesitate, the code is unclear. Add a comment or rename something. Then use a linter once: `pip install ruff && ruff check src tests` (see [Python modules](#py-modules)) and look at what it finds.",
+   "text": "Then do the cold-read test: open `cli.py` and explain aloud what `netkit logs -` does, step by step, without running it. Wherever you hesitate, the code is unclear. Add a comment or rename something. Then use a linter once: `python3 -m pip install ruff && ruff check src tests` (see [Getting Started with Python](#py-start)) and look at what it finds.",
    "line": 1261
   },
   {

@@ -789,7 +789,7 @@
   },
   {
    "t": "p",
-   "text": "`fetch(url, options)` sends an HTTP request and returns a promise for a **Response**. The promise fulfils as soon as the status line and headers arrive; the body is read separately with `json()`, `text()`, `blob()` or `arrayBuffer()`, each returning another promise. The key rule: **fetch rejects only when no HTTP response arrived** (DNS failure, refused connection, CORS block, abort). A 404 or 500 is a successful fetch of an error page, so you must check `res.ok` (true for 200 to 299) or `res.status` yourself.",
+   "text": "`fetch(url, options)` sends an HTTP request and returns a promise for a **Response**. The promise fulfils as soon as the status line and headers arrive; the body is read separately with `json()`, `text()`, `blob()` or `arrayBuffer()`, each returning another promise. The key rule: **`fetch` rejects when no response arrived, and also when a CORS check hides a response that did arrive** (DNS failure, refused connection, abort). A 404 or 500 is a successful fetch of an error page, so you must check `res.ok` (true for 200 to 299) or `res.status` yourself.",
    "line": 1626
   },
   {
@@ -942,7 +942,7 @@
    "name": "fetch()",
    "cat": "web-api",
    "os": "web",
-   "sum": "Send an HTTP request and get a promise for the Response; rejects only on network failure.",
+   "sum": "Send an HTTP request and get a promise for the Response; rejects when no response arrived, and also when a CORS check hides a response that did arrive.",
    "syntax": "fetch(url, { method, headers, body, signal, credentials, cache, redirect }) -> Promise<Response>",
    "how": [
     {
@@ -1274,7 +1274,7 @@
       }
      ],
      "answers": [],
-     "why": "fetch rejects only when no HTTP response arrives. HTTP error statuses must be checked with `res.ok` or `res.status`.",
+     "why": "fetch rejects when no HTTP response arrives, and also when a CORS check hides a response that did arrive. HTTP error statuses must be checked with `res.ok` or `res.status`.",
      "line": 2464
     },
     {

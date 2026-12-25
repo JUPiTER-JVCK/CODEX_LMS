@@ -256,7 +256,7 @@ blocks = [
     commit a41c9e2…
     Good "git" signature for learner@mac with ED25519 key SHA256:D3GZuVzJm2EQTXV4Jl0NxcA6rISiWMZInk9GkZZ5EEA
     '''),
-    P('''Look at the `Authority` lines: Safari's signature is checked against a **chain** (a signing certificate, an intermediate, and Apple's root), which is the subject of the next chapter. And notice the **timestamp** that code-signing adds: a signature made while the certificate was valid stays valid after the certificate expires, because a trusted timestamping service (RFC 3161) vouches for *when* it was made. Without one, every signature would die with its key's certificate.'''),
+    P('''Look at the `Authority` lines: Safari's signature is checked against a **chain** (a signing certificate, an intermediate, and Apple's root), which is the subject of the next chapter. On this Mac, Safari’s signature prints `TeamIdentifier=not set` and no timestamp; a Developer ID app from another publisher is the example that shows the timestamp line. A signature made while the certificate was valid stays valid after the certificate expires when a trusted timestamping service (RFC 3161) vouches for *when* it was made. Without one, every signature would die with its key's certificate.'''),
 
     H2('Pitfalls: signing the wrong thing, or trusting the wrong key', 'pitfalls'),
     UL('**Sign exactly what you verify.** Signing a parsed or re-encoded form (JSON re-serialised, XML canonicalised in a different way) invites attacks where the verifier and the application see different content. XML signature wrapping and JSON key-order tricks have exploited this; sign the raw bytes, or a precisely specified canonical form.',

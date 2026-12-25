@@ -32,7 +32,7 @@ blocks = [
     ], ('ok', 'Who is it? May they?', 'TLS answers the first question. The second remains yours.')),
     SRC('ca', 'stock.py', '    def handle_one', '        self.answer(200', 'stock.py (part): who, and may they?'),
     H2('An authority of your own', 'authority'),
-    P('Who issues these papers? You do. A certificate authority consists of a key and the discipline of using it correctly. We take two keys. The **root** signs only once a year and is on a USB stick in a drawer the rest of the time. The key for **daily work** signs the services. If it is stolen, you get the root out of the drawer and issue a new one. The services notice nothing, because they trust the root.'),
+    P('Who issues these papers? You do. A certificate authority consists of a key and the discipline of using it correctly. We take two keys. The **root** signs only once a year and is on a USB stick in a drawer the rest of the time. The key for **daily work** signs the services. If the daily key is stolen, issue a new root. Every service needs the new root: a certificate signed with the stolen daily key still chains to the old root, so a service that still trusts the old root would go on accepting it.'),
     SRC('ca', 'authority.py', 'def certificate(', '    return builder.sign'),
     TABLE(['Field', 'Says'], [
         ['`BasicConstraints ca, path_length`', 'May this one sign others? How many levels deep? Without this field every service could play authority.'],
@@ -45,7 +45,7 @@ blocks = [
     SRC('ca', 'authority.py', '    def redeem', '        return cert.public_bytes', 'authority.py (part): redeem and sign'),
     CALLOUT('warn', 'Never sign wishes', 'A request for a certificate can contain anything, including “I am the authority”. That is why `sign` takes exactly one thing from it, the public key. The name comes from the invitation. One of the tests plays this out: a service that calls itself `shop` and was invited as `visitor` gets a certificate for `visitor`.'),
     H2('Renew without being noticed', 'renew'),
-    P('A certificate that lives for an hour has a great advantage. If a key is stolen, the thief can use it for an hour at most. Lists of revoked certificates, which nobody reads anyway, are unnecessary: `block` simply means that there is no next one. The price is that renewal **must** work by itself. So the service begins when two thirds of the time are over, and has the last third for further attempts.'),
+    P('A certificate that lives for an hour has a great advantage. An hour is the life of one certificate; a thief who still has the key and a valid certificate can ask for the next one until someone notices and runs `block`. Lists of revoked certificates, which nobody reads anyway, are unnecessary: after `block` there is no next one. The price is that renewal **must** work by itself. So the service begins when two thirds of the time are over, and has the last third for further attempts.'),
     SRC('ca', 'identity.py', '    def look_after', '                    return', 'identity.py (part)'),
     RUN('''
     # how long may the authority be out of order before a service falls silent?
@@ -116,7 +116,7 @@ blocks = [
     P('Do not run this in a company. Use it to understand what the ready-made ones do. **step-ca** is an authority for small installations and speaks the same protocol as Let’s Encrypt. **SPIRE** gives names to services in large clusters, in exactly the format used here. Istio and Linkerd put mutual TLS around programs without changing them.'),
     H2('Practice', 'practice'),
     CHECK('prca-check', 'Check your understanding',
-          Q('The key of a service is copied. How long can the thief use it?', [('Until the certificate ends, an hour at most', True), ('For ever', False), ('Until the list of revoked certificates is updated', False)], 'And without a valid certificate there is no renewal. If the thief renews in time, `block` helps.'),
+          Q('The key of a service is copied. How long can the thief use it?', [('An hour is the life of one certificate; a thief who still has the key and a valid certificate can ask for the next one until someone notices and runs `block`', True), ('For ever', False), ('Until the list of revoked certificates is updated', False)], 'And without a valid certificate there is no renewal. If the thief renews in time, `block` helps.'),
           Q('Why does the authority ignore the name in the request?', [('Anybody can write any name into it', True), ('Names are not needed', False)], 'The name comes from the invitation or from the certificate that is still valid.'),
           Q('Both sides have shown valid certificates. What is still missing?', [('The decision whether this one may do this', True), ('A password', False)], 'Valid papers get you into the building and not into every room.')),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),

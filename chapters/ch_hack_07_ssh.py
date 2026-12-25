@@ -173,7 +173,7 @@ blocks = [
     listens on a server\'s loopback, demoing a local web server to a colleague) and it is also exactly how an intruder, once established on one machine, reaches machines that were never exposed to begin with. The mechanism does not know the difference; only the authorisation does.'''),
     P('''[SSH tunnels](#ssh/tunnels) shows how to build the `-L`, `-R` and `-D` forwards, and [jump hosts](#ssh/jump-hosts-reaching-a-machine-behind-another) covers `-J`. From across the table the difference is the direction: a local forward (`-L`)
     makes something *beyond* the server reachable from you, a remote forward (`-R`) makes something *on you* reachable on the server (by default only from the server itself), and a dynamic forward (`-D`) lets you reach whatever the server can. A remote forward is the shape of a classic "phone home" tunnel:
-    a foothold on one machine opens a port on a second machine that leads straight back to the attacker\'s own box, through a connection the attacker made outbound (so it crosses NAT and most firewalls without any inbound rule at all).'''),
+    a remote forward makes the foothold open a port on the server, and a connection to that port leads back to a service on the attacker\'s machine, through a connection the attacker made outbound (so it crosses NAT and most firewalls without any inbound rule at all).'''),
     WIDGET('hkpivot'),
     EX('hack-ssh-ex-forward', 'Which forward reaches what?', 'py',
        '''Write `reachable(forwards)`, where each forward is a dict with `kind` (`"L"` or `"R"`), `listen_port`, `dest_host` and `dest_port`. For an `"L"` forward, return a pair meaning *"a connection to `localhost:listen_port` on the client reaches `dest_host:dest_port` as the server sees it"*,
@@ -303,8 +303,8 @@ blocks = [
     SH("sudo sshd -T | grep -E \"passwordauthentication|permitrootlogin|pubkeyauthentication|port\""),
     P("The settings your Mac's SSH server really uses, after every config file. Password logins off and key logins on is the normal safe answer."),
     H3("The log"),
-    SH("log show --last 1h --predicate 'process == \"sshd\"' --style compact | tail -20"),
-    P("Each login attempt, with the user and the address it came from."),
+    SH("log show --last 1h --predicate 'process BEGINSWITH \"sshd\"' --style compact | tail -20"),
+    P("Each login attempt, with the user and the address it came from. `BEGINSWITH` catches both `sshd` and `sshd-session`."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),

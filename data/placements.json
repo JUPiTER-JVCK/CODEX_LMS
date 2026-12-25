@@ -2116,7 +2116,7 @@
      "blocks": [
       {
        "t": "p",
-       "text": "[P07: How Do I Reach the Machine I Cannot Reach?](#itp-tunnels) uses every kind of forwarding from this chapter to reach machines behind a bastion, in about 90 minutes. The lab runs in Docker, which [Containers](#containers) explains. If Docker is new to you, come back after that chapter. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes."
+       "text": "[P07: How Do I Reach the Machine I Cannot Reach?](#itp-tunnels) uses ProxyJump and a local forward to reach machines behind a bastion, in about 90 minutes. The lab runs in Docker, which [Containers](#containers) explains. If Docker is new to you, come back after that chapter. Set up the lab folder first, as [Field Projects: How They Work](#itp-intro/setup) describes."
       }
      ]
     }

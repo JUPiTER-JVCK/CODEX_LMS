@@ -93,6 +93,7 @@ blocks = [
             print(f"{severity(impact, likelihood):8} {title}")
         '''),
     WIDGET('hkrisk'),
+    P('''In this run, likelihood means how hard the finding is to exploit. "DNS tunnelling detected" is what this lab observed. The low likelihood is about how hard that tunnel is to exploit, and says nothing about whether the detection happened.'''),
     P('''Apply this, honestly, to findings from your own course projects rather than to invent new ones: the next exercise formats exactly that kind of finding for a report.'''),
 
     H2('Writing it up: the report is the deliverable', 'report'),
@@ -107,24 +108,24 @@ blocks = [
     P('''Every finding entry earns its place by answering four questions a reader actually has: **what did you find**, **how do you know** (evidence, not assertion), **why does it matter to this specific organisation** (not a generic severity label alone), and **what exactly should change**. A fix
     that says "harden the server" is not a fix; "set `PasswordAuthentication no` in `/etc/ssh/sshd_config` on web01 and restart sshd" is.'''),
     CALLOUT('tip', 'Hash your evidence when you collect it',
-            '''Record a **SHA-256** of every file you keep as evidence (captures, logs, screenshots, disk images) at the moment you collect it, in your notes and in the report's appendix: `shasum -a 256 evidence/* > evidence/SHA256SUMS`. Anyone can later run `shasum -a 256 -c SHA256SUMS` to show nothing changed. Do not rely on MD5 or SHA-1 alone, even though older forensic tools still print them:
+            '''Record a **SHA-256** of every file you keep as evidence (captures, logs, screenshots, disk images) at the moment you collect it, in your notes and in the report's appendix: `shasum -a 256 evidence/* > evidence/SHA256SUMS`. From the parent folder, anyone can later run `shasum -a 256 -c evidence/SHA256SUMS` to show nothing changed. Do not rely on MD5 or SHA-1 alone, even though older forensic tools still print them:
             two different files can share an MD5 or SHA-1 ([Hash Collisions](#crypto-collisions)), and one file can be several formats at once ([File Formats](#formats)), so a digest proves sameness only when the hash is still collision-resistant.'''),
     WIDGET('hkfinding'),
     EX('hack-blue-ex-report', 'Format and order a findings table', 'py',
-       '''`FINDINGS` is a list of dicts with `title`, `severity` (one of `"Critical"`, `"High"`, `"Medium"`, `"Low"`), `evidence` and `fix`. Write `format_finding(f)`, returning a single string in the exact form
-       `f"### {title} [{severity}]\\nEvidence: {evidence}\\nFix: {fix}"`. Write `report(findings)`, returning the formatted findings **joined with a blank line between them**, ordered most severe first (`Critical` > `High` > `Medium` > `Low`); findings of equal severity keep their original relative order.
+       '''`FINDINGS` is a list of dicts with `title`, `severity` (one of `"Critical"`, `"High"`, `"Medium"`, `"Low"`), `evidence`, `impact` and `fix`. Write `format_finding(f)`, returning a single string in the exact form
+       `f"### {title} [{severity}]\\nEvidence: {evidence}\\nImpact: {impact}\\nFix: {fix}"`. The impact is why the finding matters to this specific organisation. Write `report(findings)`, returning the formatted findings **joined with a blank line between them**, ordered most severe first (`Critical` > `High` > `Medium` > `Low`); findings of equal severity keep their original relative order.
        Print the result.''',
        '''
        RANK = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
 
        FINDINGS = [
-           {"title": "Weak sudo rule on web01", "severity": "High", "evidence": "sudo -l shows NOPASSWD: /usr/bin/vim as root", "fix": "Remove the rule; use a narrowly scoped script instead"},
-           {"title": "Public S3 bucket app-uploads-dev", "severity": "Critical", "evidence": "aws s3 ls s3://app-uploads-dev --no-sign-request succeeded", "fix": "Set the bucket to private; enable Block Public Access account-wide"},
-           {"title": "Missing Content-Security-Policy", "severity": "Low", "evidence": "curl -sI shows no CSP header on any response", "fix": "Add a Content-Security-Policy header starting with script-src 'self'"},
+           {"title": "Weak sudo rule on web01", "severity": "High", "evidence": "sudo -l shows NOPASSWD: /usr/bin/vim as root", "impact": "Anyone who can log in as this user can become root on web01", "fix": "Remove the rule; use a narrowly scoped script instead"},
+           {"title": "Public S3 bucket app-uploads-dev", "severity": "Critical", "evidence": "aws s3 ls s3://app-uploads-dev --no-sign-request succeeded", "impact": "Anyone on the internet can list and read the uploads this organisation stores there", "fix": "Set the bucket to private; enable Block Public Access account-wide"},
+           {"title": "Missing Content-Security-Policy", "severity": "Low", "evidence": "curl -sI shows no CSP header on any response", "impact": "A script injected into this organisation's pages would run in every visitor's browser", "fix": "Add a Content-Security-Policy header starting with script-src 'self'"},
        ]
 
        def format_finding(f):
-           return f"### {f['title']} [{f['severity']}]\\nEvidence: {f['evidence']}\\nFix: {f['fix']}"
+           return f"### {f['title']} [{f['severity']}]\\nEvidence: {f['evidence']}\\nImpact: {f['impact']}\\nFix: {f['fix']}"
 
        def report(findings):
            ordered = sorted(findings, key=lambda f: RANK[f["severity"]])
@@ -139,9 +140,9 @@ blocks = [
        RANK = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
 
        FINDINGS = [
-           {"title": "Weak sudo rule on web01", "severity": "High", "evidence": "sudo -l shows NOPASSWD: /usr/bin/vim as root", "fix": "Remove the rule; use a narrowly scoped script instead"},
-           {"title": "Public S3 bucket app-uploads-dev", "severity": "Critical", "evidence": "aws s3 ls s3://app-uploads-dev --no-sign-request succeeded", "fix": "Set the bucket to private; enable Block Public Access account-wide"},
-           {"title": "Missing Content-Security-Policy", "severity": "Low", "evidence": "curl -sI shows no CSP header on any response", "fix": "Add a Content-Security-Policy header starting with script-src 'self'"},
+           {"title": "Weak sudo rule on web01", "severity": "High", "evidence": "sudo -l shows NOPASSWD: /usr/bin/vim as root", "impact": "Anyone who can log in as this user can become root on web01", "fix": "Remove the rule; use a narrowly scoped script instead"},
+           {"title": "Public S3 bucket app-uploads-dev", "severity": "Critical", "evidence": "aws s3 ls s3://app-uploads-dev --no-sign-request succeeded", "impact": "Anyone on the internet can list and read the uploads this organisation stores there", "fix": "Set the bucket to private; enable Block Public Access account-wide"},
+           {"title": "Missing Content-Security-Policy", "severity": "Low", "evidence": "curl -sI shows no CSP header on any response", "impact": "A script injected into this organisation's pages would run in every visitor's browser", "fix": "Add a Content-Security-Policy header starting with script-src 'self'"},
        ]
 
        def format_finding(f):
@@ -153,7 +154,7 @@ blocks = [
        print(report(FINDINGS))
        ''',
        check='''
-       assert format_finding(FINDINGS[0]) == "### Weak sudo rule on web01 [High]\\nEvidence: sudo -l shows NOPASSWD: /usr/bin/vim as root\\nFix: Remove the rule; use a narrowly scoped script instead"
+       assert format_finding(FINDINGS[0]) == "### Weak sudo rule on web01 [High]\\nEvidence: sudo -l shows NOPASSWD: /usr/bin/vim as root\\nImpact: Anyone who can log in as this user can become root on web01\\nFix: Remove the rule; use a narrowly scoped script instead"
        out_lines = report(FINDINGS)
        assert out_lines.startswith("### Public S3 bucket"), "Critical must be first"
        assert out_lines.index("Critical") < out_lines.index("High") < out_lines.index("Low")
@@ -189,8 +190,8 @@ blocks = [
     P("Defence starts with reading logs. These ask macOS what it recorded."),
     SH("last | head"),
     SH("log show --last 1h --predicate 'process == \"sudo\"' --style compact | tail -20"),
-    SH("log show --last 1h --predicate 'process == \"sshd\"' --style compact | tail -20"),
-    P("Recent logins, every use of `sudo` and every SSH event in the last hour. Decide which lines are normal for you: that baseline is what makes the abnormal visible."),
+    SH("log show --last 1h --predicate 'process BEGINSWITH \"sshd\"' --style compact | tail -20"),
+    P("Recent logins, every use of `sudo` and every SSH event in the last hour. `BEGINSWITH` catches both `sshd` and `sshd-session`. Decide which lines are normal for you: that baseline is what makes the abnormal visible."),
     CALLOUT("warn", "Your own systems only", "Everything here only reads. Run it on your own Mac, your own network or a lab target you built, never on a system you do not have written permission to test."),
 
     H2('Key terms and what comes next', 'next'),

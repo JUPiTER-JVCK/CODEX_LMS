@@ -50,16 +50,16 @@ blocks = [
         ('Domain=shop.example', 'optional. Without it the cookie belongs to the exact host that set it. **With** it, the cookie also goes to every subdomain, which is wider, not safer'),
         ('Path=/account', 'the cookie is sent only for URLs under this path. It is a convenience, not a security boundary'),
         ('Max-Age=1800', 'live for 1800 seconds. With no `Max-Age` or `Expires` it is a **session cookie** that goes when the browser session ends'),
-        ('Secure', 'only send it over HTTPS (localhost is treated as secure for development). A browser also refuses to let a plain-http response set one'),
+        ('Secure', 'only send it over HTTPS. Safari before version 27 does not treat localhost as secure for Secure cookies; Chrome, Firefox, and curl do. A browser also refuses to let a plain-http response set one'),
         ('HttpOnly', 'hide it from JavaScript: `document.cookie` will not list it or overwrite it, though it is still sent with requests'),
         ('SameSite=Lax', 'controls whether it travels in requests that start on a different site: `Strict`, `Lax` or `None`'),
     ]),
     P('''The workbench applies the browser’s real rules. Start from a preset, change one attribute at a time, and watch two things: whether the browser keeps the cookie at all, and which of seven requests
-    carry it back. The three “Mistake” presets are rejected by real browsers, with the reasons you see. (The rules in this lab were compared with Chrome’s behaviour case by case; `test/cookie_rules.py` repeats that check.)'''),
+    carry it back. Chrome and Firefox reject the three “Mistake” presets. This Safari stored a SameSite=None cookie that had no Secure flag, so the lab should not say all three browsers reject it. (The rules in this lab were compared with Chrome’s behaviour case by case; `test/cookie_rules.py` repeats that check.)'''),
     WIDGET('ckbuilder'),
     H3('First party, third party, same site', 'sites'),
     P('''A cookie is **first-party** when it belongs to the site shown in the address bar, and **third-party** when it belongs to something embedded in that page (an image, a script, an ad frame)
-    from another site. “Another site” has a precise meaning for cookies: the **registrable domain**, one label to the left of the public suffix. `www.shop.example` and `pay.shop.example` are the same **site** (`shop.example`);
+    from another site. “Another site” has a precise meaning for cookies: a site is the scheme plus the **registrable domain**, one label to the left of the public suffix, so `http://shop.example` and `https://shop.example` are different sites. `www.shop.example` and `pay.shop.example` are the same **site** (`shop.example`);
     `news.example` is a different one; `shop.co.uk` and `bank.co.uk` are different because `co.uk` is a public suffix. The related word **origin** is stricter: scheme, host and port must all match.
     Cookies follow sites; JavaScript’s same-origin policy follows origins.'''),
     TABLE(['SameSite', 'Sent on a request that starts on another site?', 'Use it for'], [
@@ -138,7 +138,7 @@ blocks = [
                     "Cookie": "session=not-a-real-session"''')],
         gotchas=['`-c` and `-b` with different files means you read one jar and write another; use the same file for both when you want a session.',
                  'A jar is a credential. Do not paste it into a ticket or commit it: anyone with a copy can use the session until it expires.',
-                 'curl, like browsers, accepts and sends `Secure` cookies over plain http to `localhost` and `127.0.0.1`. A localhost test therefore cannot show that your `Secure` flag works: check against a real HTTPS URL.'],
+                 'Chrome, Firefox and curl accept and send `Secure` cookies over plain http to `localhost` and `127.0.0.1`. Safari before version 27 does not. A localhost test in Chrome or curl therefore cannot show that your `Secure` flag works: check against a real HTTPS URL.'],
         see=['curl', 'curl -I'], tags=['cookies', 'session']),
 
     H2('A session cookie is a temporary password', 'guard'),
@@ -159,7 +159,7 @@ blocks = [
         ['**Snooping** on open Wi-Fi', 'a clear-text request exposes the cookie', '`Secure`; HTTPS everywhere; HSTS (see [HTTP and TLS](#http))', 'malware on your own computer, which can read the browser’s cookie file'],
         ['**Fixation and guessing**', 'the attacker sets or predicts a session ID', 'a fresh random ID at login; 128 bits from a secure generator; short lifetimes', 'a user who is tricked into giving away their password'],
     ], 'The four threats to a session cookie'),
-    P('''A good default for a login cookie is the following, and you will meet it again in the web capstone. Each part answers one row of the table:'''),
+    P('''A good default for a login cookie is the following. The web capstone can add a login as a stretch goal: `POST /api/login` sets an HttpOnly, SameSite=Strict session cookie. Each part answers one row of the table:'''),
     TEXT('''
         Set-Cookie: __Host-session=<128 random bits>; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=1800
     '''),
@@ -715,7 +715,7 @@ blocks = [
             H3('5. Write it up'),
             P('''Build one table per site: every cookie and domain, its purpose, whether it is necessary, and your confidence. Then answer in a paragraph: which site collects the most, which is the least surprising, and which cookie would you most like to delete first?'''),
             H3('6. Stretch goals'),
-            UL('Export a **HAR** file, redact the cookie values, and write a Python script that counts requests per domain and lists every `Set-Cookie`.',
+            UL('In Chrome, open Settings, then Preferences, then Network, and turn on **Allow to generate HAR with sensitive data**. Export a **HAR** with sensitive data, so the file includes `Cookie`, `Set-Cookie` and `Authorization`. A default export leaves those headers out. Redact the cookie values, write a Python script that counts requests per domain and lists every `Set-Cookie`, and delete the HAR file afterwards.',
                'Repeat with a content blocker on, and measure how many requests and cookies disappear.',
                'Open the cookie store of **your own** Firefox profile with `sqlite3` (see the forensics section) and list the 20 hosts that have set the most cookies.')),
 
@@ -724,14 +724,14 @@ blocks = [
     H3("On the wire"),
     SH("curl -sI https://github.com | grep -i set-cookie"),
     SH("curl -s -c - -o /dev/null https://github.com"),
-    P("The first prints the raw `Set-Cookie` headers with their attributes (`Secure`, `HttpOnly`, `SameSite`, `Expires`). The second saves what a client would keep, in the jar format curl uses: the columns are domain, path, secure, expiry, name and value."),
+    P("The first prints the raw `Set-Cookie` headers with their attributes (`Secure`, `HttpOnly`, `SameSite`, `Expires`). The second saves what a client would keep, in the jar format curl uses. The jar columns are domain, include-subdomains, path, secure, expiry, name and value."),
     H3("In the browser"),
     P("Open Developer Tools ([[Cmd]]+[[Option]]+[[I]]), then **Application** (Chrome and Edge) or **Storage** (Firefox, Safari) and **Cookies**. Each column is an attribute the chapter explains. Tick **Show URL-decoded**, delete one cookie and reload to watch the site set it again. In the **Network** tab, click a request and open **Cookies** to see which were sent and which were blocked, and why."),
     H3("Who else is in the page?"),
     P("On a news site, open the **Network** tab, filter by **Third-party requests** and count the other domains that set or read cookies."),
 
     H2('Key terms and what comes next', 'next'),
-    P('''Next: [XML and Friends](#xml) takes the tree-and-selector skills from the DOM to feeds, device inventories, SVG and property lists. Further ahead, the [Capstone: a LAN Dashboard](#web-capstone) uses an `HttpOnly`, `SameSite=Strict` session cookie, which you can now design and audit, and [Defending Your Mac and Servers](#defend) shows how to find sessions and logins in server logs.
+    P('''Next: [XML and Friends](#xml) takes the tree-and-selector skills from the DOM to feeds, device inventories, SVG and property lists. Further ahead, the [Capstone: a LAN Dashboard](#web-capstone) can add a login as a stretch goal: `POST /api/login` sets an HttpOnly, SameSite=Strict session cookie, which you can now design and audit, and [Defending Your Mac and Servers](#defend) shows how to find sessions and logins in server logs.
     To see cookies cross a network, capture your own browser’s traffic with the [Wireshark chapter](#wireshark): on plain HTTP you will see `Cookie` headers in the clear, which is the best argument for `Secure` you will find.
     To go deeper into how browsers and the web fit together, read the [DOM](#dom) chapter for cross-site scripting and the [APIs](#apis) chapter for tokens as an alternative to cookies.'''),
 ]
@@ -745,7 +745,7 @@ terms = [
     ('persistent cookie', 'a cookie with a Max-Age or Expires, kept until that time (Chrome caps it at 400 days)'),
     ('first-party cookie', 'a cookie from the site shown in the address bar'),
     ('third-party cookie', 'a cookie from another site embedded in the page, such as an ad or a widget'),
-    ('site', 'for cookies, the registrable domain: one label plus the public suffix, such as shop.example or shop.co.uk'),
+    ('site', 'for cookies, the scheme plus the registrable domain, such as https://shop.example or https://shop.co.uk'),
     ('registrable domain', 'the part of a host a person or company can register, below a public suffix such as com or co.uk'),
     ('public suffix', 'a domain under which many unrelated parties register names, such as com, co.uk or github.io; cookies cannot be set for one'),
     ('Domain attribute', 'makes a cookie available to a host and all its subdomains; without it, only the exact host'),

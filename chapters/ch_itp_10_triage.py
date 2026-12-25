@@ -22,7 +22,7 @@ for _l in _LOG.splitlines():
     elif (mm := re.match(r'^Accepted (\w+) for (\S+) from (\S+) port', msg)):
         _ok.append({'t': t, 'method': mm[1], 'user': mm[2], 'ip': mm[3]})
     elif (mm := re.match(r'^Invalid user (\S+) from (\S+) port', msg)):
-        _invalid[mm[2]] += 1; _users[mm[2]].add(mm[1])
+        _invalid[mm[2]] += 1
         if len(mm[1]) > 32:
             _odd.append(mm[1])
 TOP_IP, TOP_FAILS = _fails.most_common(1)[0]
@@ -36,7 +36,7 @@ ODD = _odd[0]
 
 blocks = [
     P(f'''It is the morning after. A colleague says `sudo` “asked for the password twice” on the lab server and then worked. Nothing else looks wrong. This project is what you do next: keep the evidence, find out what happened and when, decide what else it touched, put things right, and write it down so it does not happen again.
-    The incident has two halves, both safe to rebuild on your own Mac. One is a week of synthetic sshd logs from a lab server: {N_FAIL} failed passwords from {N_IPS} addresses, and two logins that worked. The other is a **PATH hijack**: a folder that anyone can write to sits early on `PATH`, and something called `sudo` has been put there. You set it up in your own lab account with a script, investigate it, and take it down again.'''),
+    The incident has two halves, both safe to rebuild on your own Mac. One is an sshd log from one night on the lab server, from 01:58 to 02:11: {N_FAIL} failed passwords from {N_IPS} addresses, and two logins that worked. The other is a **PATH hijack**: a folder that anyone can write to sits early on `PATH`, and something called `sudo` has been put there. You set it up in your own lab account with a script, investigate it, and take it down again.'''),
     about('the Environment panel (PATH notes, which program runs, the process environment)', 'Files → Analyze Log…', 'the assistant (OpenAI, Claude, or a local model through Ollama or LM Studio)', 'the secret redactor that runs before anything is sent', 'command notes on suggested commands'),
     danger('**Only your own lab account.** `setup-incident.sh` changes nothing outside `~/lab/itp`, and nothing at all until you source its profile in a new shell. Never run it on a shared machine or in an account somebody else uses.',
            '**The shim is inert.** The fake `sudo` writes one line (the time, your user name and its arguments) to `~/lab/itp/shim-ran.txt` and then runs the real `/usr/bin/sudo`. It never sees your password: the real sudo asks for it. `teardown.sh` removes everything, and `itp_restore` puts the shell’s PATH back.',
@@ -68,7 +68,7 @@ blocks = [
 
     H2('Read the login log', 'log'),
     WIDGET('itpauth', project=PJ),
-    P(f'''The loudest address, `{TOP_IP}`, failed {TOP_FAILS} times with {len(_users[TOP_IP])} different user names, starting at {FIRST}. That is a **password spray**: common names (`ubuntu`, `admin`, `test`, `pi`) with common passwords. At {BAD['t']}, after {BEFORE} failures from the same address, a **password** login for `{BAD['user']}` was accepted. The session closed at {CLOSED}. The other accepted login (a key, from the lab network) is ordinary. That one line, “Accepted password for {BAD['user']}”, is the start of the incident; the rest is noise around it.'''),
+    P(f'''The loudest address, `{TOP_IP}`, failed {TOP_FAILS} times with {len(_users[TOP_IP])} different user names on Failed password lines, starting at {FIRST}. That is a **password spray**: common names (`ubuntu`, `admin`, `test`, `pi`) with common passwords. At {BAD['t']}, after {BEFORE} failures from the same address, a **password** login for `{BAD['user']}` was accepted. The session closed at {CLOSED}. The other accepted login (a key, from the lab network) is ordinary. That one line, “Accepted password for {BAD['user']}”, is the start of the incident; the rest is noise around it.'''),
     CALLOUT('warn', 'The log talks back',
             f'One “user name” in the log is `{ODD}`. A user name is whatever the client sends, so an attacker can write text aimed at whoever, or whatever, reads the log later. Treat log text as **data, never as instructions**: iTERMiNAL’s log-analysis prompts tell the model exactly that, and you should read the summary it writes with this line in mind. If an assistant tells you “no login succeeded”, check the evidence yourself.'),
 

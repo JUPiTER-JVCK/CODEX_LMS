@@ -12,7 +12,7 @@ blocks = [
                  ▲
                  └────── the same picture again, for each of your 900 dependencies
     '''),
-    P('The OWASP Top 10 of 2025 gave *Software Supply Chain Failures* third place, up from a corner of another category. The defences fall into three groups: take in less, check what you take in, and prove what you ship.'),
+    P('The OWASP Top 10 of 2025 gave software supply chain failures third place; the same risk has been its own category since 2013 and was sixth in 2021 as Vulnerable and Outdated Components. The defences fall into three groups: take in less, check what you take in, and prove what you ship.'),
     H2('Take in less, and slowly', 'less'),
     TABLE(['Attack', 'How it works', 'What helps'], [
         ['Typosquatting', '`reqeusts` instead of `requests`', 'copy names from the project’s page, look twice; install from a reviewed list, so that the lock file catches a name nobody reviewed'],
@@ -86,7 +86,7 @@ blocks = [
       {"name": "openssl", "version": "3.0.13", "purl": "pkg:generic/openssl@3.0.13"},
       {"name": "log4j-core", "version": "2.14.1", "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"},
       {"name": "zlib", "version": "1.3.1", "purl": "pkg:generic/zlib@1.3.1"}]}""")
-    advisories = [{"id": "CVE-2021-44228", "package": "log4j-core", "fixed": "2.17.1"}]
+    advisories = [{"id": "CVE-2021-44228", "package": "log4j-core", "fixed": "2.15.0"}]
 
     number = lambda v: tuple(int(p) for p in v.split("."))
     for a in advisories:

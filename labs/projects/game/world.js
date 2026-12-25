@@ -1,6 +1,6 @@
 // The rules of the game. No canvas, no keyboard, no clock: everything in this file can be tested without a browser.
 export const W = 800, H = 500;
-const TURN = 4.2, THRUST = 330, DRAG = 0.7;                       // radians per second, pixels per second squared, share of speed lost per second
+const TURN = 4.2, THRUST = 330, DRAG = 0.7;                       // radians per second, pixels per second squared; DRAG = 0.7 means the ship keeps about half its speed after one second
 const SHOT_SPEED = 520, SHOT_LIFE = 0.9, RELOAD = 0.18, SHIELD = 2;
 const RADIUS = { 3: 46, 2: 27, 1: 14 }, POINTS = { 3: 20, 2: 50, 1: 100 };
 

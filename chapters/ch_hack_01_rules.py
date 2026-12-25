@@ -89,7 +89,7 @@ blocks = [
     ], 'Three ways to describe an attack'),
     P('''This course follows the order of a real test, and each chapter ends with what the defender saw:'''),
     TABLE(['Phase', 'Question it answers', 'Chapters'], [
-        ['Intelligence gathering', 'what can I learn without touching the target?', '[OSINT](#hack-osint), [DNS](#hack-dns)'],
+        ['Intelligence gathering', 'what can I learn? OSINT can stay off the target. A DNS query goes to a resolver, so it is not purely passive.', '[OSINT](#hack-osint), [DNS](#hack-dns)'],
         ['Scanning and enumeration', 'what is running, and what does each service tell me?', '[Active recon](#hack-enum)'],
         ['Gaining access', 'which door opens: a weak credential, a flaw, a trusted channel?', '[Physical access](#hack-physical), [SSH](#hack-ssh), [Spoofing](#hack-spoof), [Web](#hack-web); from Defensive Security, [Authentication](#sec-identity) and [the supply chain](#sec-supply)'],
         ['Post-exploitation', 'what can I reach from here, on the machine, from a container and in the cloud, and could I stay?', '[Privilege escalation](#hack-priv)'],
@@ -166,7 +166,6 @@ blocks = [
         $ script -q ~/lab/engagement/evidence/session-$(date +%F).txt
         $ nmap -sV -p 3000 127.0.0.1 | tee ~/lab/engagement/recon/nmap-juice.txt
         $ exit
-        Script done, output file is /Users/you/lab/engagement/evidence/session-2026-10-07.txt
         '''),
     P('''When you share anything, remove secrets, real addresses and real names first. A report is itself sensitive: it is a map of the weaknesses in somebody\'s systems.'''),
 

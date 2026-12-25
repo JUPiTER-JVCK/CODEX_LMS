@@ -1439,7 +1439,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`printf` fills conversion specifications in its format string with its arguments. For numbers, `%d` prints decimal, `%x` and `%X` print hex (lower and upper case), `%o` prints octal, and a width such as `%08d` pads with zeros. Arguments that start with `0x` are read as hex, so `printf '%d\\n' 0xff` prints 255. A leading `0` means octal in bash and in `/usr/bin/printf`, but zsh's builtin `printf` reads `010` as decimal 10 unless the `OCTAL_ZEROES` option is set. Unlike `echo`, it adds no newline and interprets backslash escapes in the format the same way everywhere, including `\\x41` for a byte.",
+     "text": "`printf` fills conversion specifications in its format string with its arguments. For numbers, `%d` prints decimal, `%x` and `%X` print hex (lower and upper case), `%o` prints octal, and a width such as `%08d` pads with zeros. Arguments that start with `0x` are read as hex, so `printf '%d\\n' 0xff` prints 255. A leading `0` means octal in bash and in `/usr/bin/printf`, but zsh's builtin `printf` reads `010` as decimal 10 unless the `OCTAL_ZEROES` option is set. Unlike `echo`, it adds no newline. zsh, bash, and macOS `/bin/sh` turn `\\x41` into A. dash prints the four characters `\\x41`. `/usr/bin/printf` prints `x41`.",
      "line": 1
     },
     {

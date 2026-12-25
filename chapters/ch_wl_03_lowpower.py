@@ -98,7 +98,7 @@ blocks = [
         print(size, fields)
     ''' % tuple(frame(Z, n).hex() for n in (1, 2, 3, 5))),
     P('''Read them in order, and you see a device join a Zigbee network. It asks everybody “which networks are here?”. The device that runs the network answers with a beacon. The newcomer introduces itself with its long factory address. From then on it uses a short one, because every byte costs 32 µs of battery. Note the pair *long and short address*: it is sent openly in the association response, packet 4. The section on [Zigbee](#lowpower/zigbee) goes through the same capture for its keys.'''),
-    CALLOUT('gotcha', '“Secured: False” does not mean unencrypted', 'The last frame is a normal Zigbee data frame, and its MAC layer says that it is not secured. That is true for *this* layer. Zigbee encrypts one floor higher, in the network layer. Thread and Matter do it the other way round: the MAC is secured. Always say **which layer** you mean when you write “encrypted”.'),
+    CALLOUT('gotcha', '“Secured: False” does not mean unencrypted', 'The last frame is a normal Zigbee data frame, and its MAC layer says that it is not secured. That is true for *this* layer. Zigbee encrypts one floor higher, in the network layer. Thread does it the other way round: it secures the MAC on every hop. Matter secures its own messages and can also run over networks that do not secure the link. Always say **which layer** you mean when you write “encrypted”.'),
     H3('Who may speak?', 'csma'),
     P('''There is no conductor. Before sending, a device waits for a short random time and then listens for 128 µs. If the channel is busy, it waits again, for longer on average. This is **CSMA/CA**, the same politeness that [Wi-Fi uses](#rf-physics/sharing), with other numbers. The acknowledgement follows 192 µs after the frame and has no address at all, only the sequence number:'''),
     RUN('''
@@ -172,7 +172,7 @@ blocks = [
     ], 'How a joiner gets the network key'),
     P('''After joining, the trust center can issue a **unique, per-device link key** (a "trust-center link key") and can change the network key by sending the new key, a **key sequence number**, and a switch command. Devices that miss the update drop off the network until they rejoin, which is why many networks never rotate it in practice.'''),
     H3('Replay, counters and the receiver'),
-    P('''The receiver keeps, for every neighbour, the **highest frame counter** it has accepted. A frame with a lower or equal counter is dropped: that is the entire defence against replay. Packet 7 of the capture repeats packet 5 byte for byte 20 seconds later. Nothing in the cipher can notice: the MIC is valid, because it *is* the original. Only the counter says "I have seen this". The script at the end of the chapter prints this.'''),
+    P('''The receiver keeps, for every neighbour, the **highest frame counter** it has accepted. A frame with a lower or equal counter is dropped: that is the entire defence against replay. Packet 7 of the capture repeats packet 5 byte for byte. The replay arrives 22 seconds after the original frame. Nothing in the cipher can notice: the MIC is valid, because it *is* the original. Only the counter says "I have seen this". The script at the end of the chapter prints this.'''),
     P('''So counters must **never go backwards**, and they must survive a loss of power. Three things can go wrong. A **sender** whose firmware starts again from zero after a battery change is ignored by its neighbours until the count passes the old value, or worse, the neighbours\' firmware has been made tolerant to avoid the complaint. Either is worth testing in your own lab, and visible in a capture without any key. A **receiver** that loses its counters at a power cycle, or gets old ones back with a firmware reset, can be [replayed](#sdr-signals/security) against for a long time. And a device that does not check the counter at all accepts any recording.'''),
 
     H2('Thread', 'thread'),
@@ -186,7 +186,7 @@ blocks = [
         ['Hop limit', '1', '0', 'two bits are enough for 1, 64 and 255'],
         ['Source address', '16', '0', 'link-local addresses are built from the MAC address'],
         ['Destination address', '16', '0 or 1', 'the same; common multicast addresses fit into one byte'],
-        ['UDP header', '8', '7', 'the length goes; the checksum stays'],
+        ['UDP header', '8', '7, or 4', 'the length goes; the checksum stays. When both ports are 61616 through 61631 and the checksum stays, the compressed UDP header is 4 bytes'],
     ], 'What 6LoWPAN leaves out in the best case'),
     RUN('''
     def compress(hop_limit, src_from_mac, dst_from_mac, dst_multicast_byte, sport, dport, checksum):

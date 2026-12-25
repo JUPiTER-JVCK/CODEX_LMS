@@ -82,9 +82,10 @@ blocks = [
     TABLE(['Round', 'Attack', 'Defence', 'What gets round it'], [
         ['1', 'overwrite the return address', '–', '–'],
         ['2', 'run injected code', 'writable or executable, not both', 'borrowed code'],
-        ['3', 'chain borrowed code', 'random addresses', 'one leaked address'],
-        ['4', 'overflow in a straight line', 'canary', 'leaking it, or jumping over it'],
-        ['5', 'any changed return address', 'shadow stack, signed pointers', 'changing data instead of addresses'],
+        ['3', 'chain borrowed code', '–', 'random addresses, in the next round'],
+        ['4', 'a chain that needs exact addresses', 'random addresses', 'one leaked address'],
+        ['5', 'overflow in a straight line', 'canary', 'leaking it, or jumping over it'],
+        ['6', 'any changed return address', 'shadow stack, signed pointers', 'changing data instead of addresses'],
     ]),
     P('Look at the last cell. Changing `admin` from 0 to 1 is not stopped by any of them. Every defence made attacks more expensive, and none removed the cause.'),
     H2('Remove the cause: safe languages', 'safe'),

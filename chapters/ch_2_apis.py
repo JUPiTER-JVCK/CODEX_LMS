@@ -158,7 +158,9 @@ blocks = [
                 return res.status, json.loads(raw) if raw else None
         except HTTPError as err:                # 4xx and 5xx land here
             return err.code, json.loads(err.read() or b"null")
-        except URLError as err:                 # DNS failure, refused, timeout
+        except TimeoutError as err:             # accepted the connection, then never answered
+            raise SystemExit(f"cannot reach {BASE}: {err}")
+        except URLError as err:                 # DNS failure, refused
             raise SystemExit(f"cannot reach {BASE}: {err.reason}")
 
 
@@ -236,7 +238,7 @@ blocks = [
         ['OAuth 2.0', 'a token obtained after the user approves access on the provider\'s site', '"Sign in with…", letting an app act for a user', 'use the authorization-code flow with PKCE, never the old implicit flow'],
         ['mTLS', 'a client certificate during the TLS handshake', 'machine-to-machine inside companies', 'certificate management'],
     ]),
-    CALLOUT('tip', 'The cryptography behind these', '''Signed tokens and webhook signatures are HMACs, built by hand in [Hashing and MACs](#crypto-hashing/hmac-inside). The JWT bug where a token chooses its own algorithm is in [Digital Signatures](#crypto-signatures/pitfalls), and mutual TLS and client certificates are in [Digital Certificates and PKI](#crypto-pki/types).'''),
+    CALLOUT('tip', 'The cryptography behind these', '''Webhook signatures and HS256 tokens are HMACs, built by hand in [Hashing and MACs](#crypto-hashing/hmac-inside); many signed tokens, including JWTs with RS256, ES256 or EdDSA, use a key pair. The JWT bug where a token chooses its own algorithm is in [Digital Signatures](#crypto-signatures/pitfalls), and mutual TLS and client certificates are in [Digital Certificates and PKI](#crypto-pki/types).'''),
     P('''A **JWT** (JSON Web Token, RFC 7519) is three base64url pieces joined by dots: a header, a JSON payload of **claims** and a
     signature. The payload is only *encoded*, not encrypted: anyone can read it. The signature is what stops anyone from *changing* it,
     and only a server that verifies it may trust the claims.'''),
@@ -477,8 +479,10 @@ blocks = [
        def verify_webhook(secret, body, header):
            if not header or not header.startswith("sha256="):
                return False
+           if not header.isascii():
+               return False
            expected = "sha256=" + hmac.new(secret, body, hashlib.sha256).hexdigest()
-           return hmac.compare_digest(expected, header)
+           return hmac.compare_digest(expected.encode(), header.encode())
        ''',
        hints=['`hmac.new(key, msg, hashlib.sha256).hexdigest()`', 'Check the prefix first so a `None` header cannot crash the comparison.'],
        why='''`hmac.compare_digest` takes the same time whether the first or the last character differs, so an attacker cannot recover the
@@ -527,7 +531,7 @@ blocks = [
             P('''`list` prints an aligned table; `list --json` prints raw JSON so the tool can be piped into `jq`. Errors go to stderr and the exit
             code is 0 for success, 1 for API errors (4xx and 5xx) and 2 for usage errors (argparse does this for you).'''),
             H3('3. Retries'),
-            P('Retry connection errors and 502, 503 and 504 up to three times with the `backoff()` function from this chapter. Print each retry to stderr.'),
+            P('Retry connection errors and 502, 503 and 504 only for requests that may be repeated, such as GET, PUT and DELETE, up to three times with the `backoff()` function from this chapter. Print each retry to stderr.'),
             H3('4. A token from the Keychain'),
             P('''Add an `Authorization: Bearer` header when a token exists. Read it with `subprocess.run(["security", "find-generic-password", "-a",
             os.environ["USER"], "-s", "lab-api", "-w"], capture_output=True, text=True)` and fall back to no token if the command fails. Add a

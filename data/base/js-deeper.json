@@ -115,14 +115,14 @@
      "`new Device('pi')`"
     ],
     [
+     "`fn.bind(x)` then call",
+     "always `x`, even when it is later called with call or apply",
+     "`setTimeout(dev.describe.bind(dev), 100)`"
+    ],
+    [
      "`fn.call(x, a)` / `fn.apply(x, [a])`",
      "`x`",
      "`describe.call(nas)`"
-    ],
-    [
-     "`fn.bind(x)` then call",
-     "always `x`",
-     "`setTimeout(dev.describe.bind(dev), 100)`"
     ],
     [
      "`obj.method()`",

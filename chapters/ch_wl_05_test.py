@@ -49,7 +49,7 @@ blocks = [
         ['**Thread**', 'a joining passphrase through J-PAKE over DTLS', 'one master key; MLE and MAC keys derived with HMAC-SHA-256 per key sequence number', 'AES-CCM, 4-byte MIC (MLE and MAC)', 'per-sender frame counters'],
         ['**Matter**', 'a setup passcode through SPAKE2+, then device attestation and certificates', 'fresh keys per session from SPAKE2+ (first) or a certificate-based Diffie-Hellman exchange (CASE)', 'AES-CCM, 16-byte MIC', '32-bit message counter with a window'],
         ['**LoRaWAN 1.0.x**', 'the AppKey, proved by the MIC of the Join Request', 'two session keys from the AppKey and fresh nonces, per join', 'AES-CTR-style payload encryption plus AES-CMAC, 4-byte MIC', '32-bit counter per direction'],
-    ], 'The same five questions for each protocol'),
+    ], 'The same four questions for each protocol'),
 
     H2('Which layer is it?', 'diagnose'),
     P('''The table above compares the protocols. The second view goes layer by layer, with Bluetooth LE and 802.15.4 as the examples, and it finds faults as well as weaknesses. Begin at the bottom and stop at the first “no”:'''),
@@ -142,7 +142,7 @@ blocks = [
     $ tshark -X lua_script:replay_lab.lua -r matter-pase.pcap -Y "replaylab.replay == 1"
     ''', sample=False),
     P('''Three limits to keep in mind, because they are also limits of real detection. **It sees what is in the capture**: a replay heard before the original, or on a channel you did not listen to, looks fresh. **A counter that goes down is not always an attack**: devices that reboot and reset their counter produce the same signal, which is itself a finding (see the ABP exercise in [the LoRa chapter](#lora)). **It does not check the MIC**: it says "this packet repeats a counter", while the checker scripts say "this packet is authentic". You need both to say "a genuine message was replayed".
-    Wi-Fi and Bluetooth LE have no entry in the script because Wireshark cannot show their packet numbers before decryption (Wi-Fi: the CCMP header holds the PN, and a version of the script could read it; BLE: the counter is not on the air). That is a good extension exercise.'''),
+    Wi-Fi and Bluetooth LE have no entry in the script. The CCMP header is not encrypted, so the packet number can be read from the capture before any key is applied, and a version of the script could read it. BLE: the counter is not on the air. That is a good extension exercise.'''),
 
     H2('Writing it up', 'report'),
     P('''A finding is useful only if the person who fixes it can reproduce it and knows how bad it is. One finding has these parts:'''),
@@ -160,7 +160,7 @@ blocks = [
     H3('How serious is it?', 'severity'),
     P('''A finding without a judgement leaves the reader alone, and a judgement without reasons is only a colour. Ask four questions and write the answers down:'''),
     TABLE(['Question', 'Lock pairs with Just Works', 'Thermometer sends in the clear'], [
-        ['What can go wrong?', 'an active attacker present at pairing could sit in the middle', 'a neighbour can read, or imitate, a temperature'],
+        ['What can go wrong?', 'someone who records the whole pairing can calculate the keys', 'a neighbour can read, or imitate, a temperature'],
         ['Who could do it?', 'somebody in radio range, at one particular moment, with some skill', 'anybody with a cheap receiver; imitation needs a transmitter'],
         ['What would it cost you?', 'the key to a door', 'almost nothing, unless the heating obeys the sensor'],
         ['What limits it?', 'it happens once; you can pair at home and watch', 'nothing technical'],

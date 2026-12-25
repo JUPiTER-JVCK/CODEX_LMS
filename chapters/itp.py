@@ -49,7 +49,7 @@ def about(*features):
     return CALLOUT('note', 'About the tool',
                    'This project uses **iTERMiNAL ' + VERSION + '**, a macOS terminal app ([source](' + REPO + '), described here as of commit `' + COMMIT + '`). '
                    'The features it uses: ' + '; '.join(features) + '. '
-                   'Every feature is set beside the ordinary command that does the same job, so the project works without the app too, and the labs on this page are models that run here and send nothing. '
+                   'Every feature is set beside the ordinary command that does the same job, and the labs on this page are models that run here and send nothing. '
                    'Where the program and this chapter ever disagree, the program is right and the chapter is out of date.')
 
 

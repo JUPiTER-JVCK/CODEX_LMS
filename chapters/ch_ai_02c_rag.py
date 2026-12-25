@@ -41,7 +41,7 @@ blocks = [
     WIDGET('ragbench'),
     TABLE(['Try', 'And find out'], [
         ['“E1024” with k = 1', 'Which method confuses two error codes that differ in the order of two digits?'],
-        ['“How do I get my phone online?”', 'Which method has nothing to hold on to?'],
+        ['“How do I get my phone online?”', 'Word matching does find a passage, the wrong one, because only that passage contains the word “phone.”'],
         ['“How much parental leave do I get?”', 'Raise the threshold until “Meaning” falls silent. Which good answers did you lose?'],
         ['The table at the bottom for k = 1, 3 and 6', 'What does a larger k buy, and what does it cost?'],
     ]),

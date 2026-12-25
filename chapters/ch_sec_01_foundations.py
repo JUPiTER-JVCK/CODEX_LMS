@@ -181,7 +181,7 @@ blocks = [
     P('''"Size" in cryptography means several different things, and each one has its own limit and its own cost:'''),
     TABLE(['What', 'Typical sizes', 'Why the size matters'], [
         ['**Key**', '128 or 256 bits (symmetric); 2048-bit RSA, 256-bit ECC (asymmetric)', 'sets the brute-force cost (above)'],
-        ['**Block** (block ciphers)', '64 bits (DES, 3DES, Blowfish); 128 bits (AES)', 'repeated blocks leak information after about 2^(n/2) blocks: 32 GB with a 64-bit block (the **Sweet32** attack on TLS and OpenVPN), unreachable with a 128-bit one'],
+        ['**Block** (block ciphers)', '64 bits (DES, 3DES, Blowfish); 128 bits (AES)', 'repeated blocks leak information after about 2^(n/2) blocks: repeats start after about 2^32 blocks, which is 32 GiB, about 34.4 GB, with a 64-bit block (the **Sweet32** attack on TLS and OpenVPN), unreachable with a 128-bit one'],
         ['**Digest** (hash output)', '256 or 512 bits (SHA-2); 128 (MD5) and 160 (SHA-1) are broken', 'collisions cost 2^(n/2): a 128-bit digest gives only 64 bits of collision resistance'],
         ['**Nonce / IV**', '96 bits (AES-GCM); 24 bytes (XChaCha20)', 'stop after 2^32 messages with random 96-bit nonces under one key: up to there, the chance that two were equal stays below one in four billion'],
         ['**Tag** (MAC / AEAD)', '128 bits; sometimes truncated to 96 (IPsec) or 64', 'a short tag is cheaper but easier to forge by guessing'],
@@ -231,7 +231,7 @@ blocks = [
     WIDGET('entropylab'),
     H3('Sources of randomness: TRNG, PRNG and CSPRNG', 'rng'),
     TABLE(['Kind', 'How it works', 'Predictable?', 'Use for'], [
-        ['**TRNG** (true random number generator)', 'measures a physical process: thermal noise, ring-oscillator jitter, timing of interrupts and keystrokes (Intel `RDRAND`, the Apple Secure Enclave TRNG)', 'no, but the raw bits are biased and slow', 'seeding the next kind'],
+        ['**TRNG** (true random number generator)', 'measures a physical process: thermal noise, ring-oscillator jitter, timing of interrupts and keystrokes (the Apple Secure Enclave TRNG). Intel `RDSEED` returns seed bits from the hardware source; `RDRAND` returns output of a generator that those bits seed', 'no', 'seeding the next kind'],
         ['**PRNG** (pseudo-random)', 'expands a small seed with a fixed formula: Mersenne Twister (Python `random`, PHP `mt_rand`), linear congruential generators (`rand()`), xorshift (`Math.random()`)', '**yes**: a few outputs reveal the whole state', 'simulations, games, shuffling for fun. Never secrets'],
         ['**CSPRNG** (cryptographically secure)', 'a PRNG built from a cipher or hash (ChaCha20, AES-CTR, HMAC-DRBG, Fortuna), re-seeded from TRNG entropy by the operating system', 'no: even with all past outputs, the next one is infeasible to guess', 'keys, nonces, salts, tokens, IDs'],
     ], 'Three kinds of random'),

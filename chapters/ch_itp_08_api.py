@@ -10,6 +10,7 @@ blocks = [
     P('''Some jobs are the same six clicks every morning: open three tabs in the right folders, start the tests, check that the local site still logs in, look at the result. Each step is easy. Doing them by hand, every day, without missing one, is not. iTERMiNAL can be driven by a script through a **local API**: newline-delimited JSON over a Unix socket on your own Mac. This project writes a small client for it from scratch, records what the app reports, and turns a manual browser check into a smoke test.
     The same API is also the most powerful door into your terminal. A program that can send it commands can type into your shells. So half of this project is about the locks: what they are, what each one stops, and which ones you leave closed.'''),
     about('the local API (Settings → Security → Enable local API, off by default)', 'iterminalctl', 'the event stream (subscribe)', 'host.exec with “Allow scripted commands” (off for every host)', 'the browser pane (browser.open, fill, click, wait, text, screenshot)'),
+    P('This project needs the app. The local API socket, the event stream and the browser commands exist only in iTERMiNAL.'),
     danger('**Keep credentials out of repositories and logs.** Use a short-lived Client grant with only the commands this exercise needs. Revoke a grant immediately if its credential leaks.',
            '**Keep `host.exec` off,** except for the one lab host this project uses (`itp-web` from P07). It runs commands on a real machine with no terminal and nobody watching.',
            'Leave **Allow sending input to terminals** off unless the step you are on needs it: with it on, the API can type anything you could, including `sudo`.'),
@@ -106,13 +107,13 @@ blocks = [
             H3('1. Question and scope'),
             P('''“Can a script set up my working tabs, run my checks and tell me the result, without weakening my Mac?” Scope: your own Mac, the lab page, and `itp-web` from P07 as the only host allowed scripted commands.'''),
             H3('2. Turn on the least you need'),
-            P('''Enable the local API. Turn **off** Allow sending input to terminals and Allow controlling the browser pane for now. Check the socket and token modes with `ls -la ~/Library/Application\\ Support/iTERMiNAL/`. Add `api.token` to your global gitignore before you write any code.'''),
+            P('''Enable the local API. Turn **off** Allow sending input to terminals and Allow controlling the browser pane for now. Create a scoped grant, pass it with `--token-stdin` or `ITERMINAL_TOKEN`, and treat `api.token` as the optional legacy mirror. Check the socket modes with `ls -la ~/Library/Application\\ Support/iTERMiNAL/`. If you enable the mirror, add `api.token` to your global gitignore before you write any code.'''),
             H3('3. Talk to it'),
-            P('''`python3 itpctl.py ping`, then `tab.list`. Try `terminal.send` and record the refusal. Then turn terminal input on, send `echo hello from the API` with a newline, and turn it off again.'''),
+            P('''Create a scoped grant, pass it with `--token-stdin` or `ITERMINAL_TOKEN`, then `python3 itpctl.py ping` and `tab.list`. Try `terminal.send` and record the refusal. Then turn terminal input on, send `echo hello from the API` with a newline, and turn it off again.'''),
             H3('4. Record a session'),
-            P('''Run `python3 itpctl.py --events mine.jsonl` in one tab, then work normally in another for five minutes: open a tab, run a failing command, close a pane. Stop the recorder and compare your events with the kit’s `events.jsonl`. Which events did you expect that never came?'''),
+            P('''Pass the grant with `--token-stdin` or `ITERMINAL_TOKEN`, run `python3 itpctl.py --events mine.jsonl` in one tab, then work normally in another for five minutes: open a tab, run a failing command, close a pane. Stop the recorder and compare your events with the kit’s `events.jsonl`. Which events did you expect that never came?'''),
             H3('5. A smoke test'),
-            P('''Serve the lab page (`python3 -m http.server --bind 127.0.0.1 8000` in the kit folder), allow only the required browser operations in the lab grant, turn browser control on for the test, and run `python3 smoke.py`. Break the page on purpose (rename `#results`) and show that the test fails with a clear message.'''),
+            P('''Serve the lab page (`python3 -m http.server --bind 127.0.0.1 8000` in the kit folder), allow only the required browser operations in the grant from step 2, pass that grant with `--token-stdin` or `ITERMINAL_TOKEN`, turn browser control on for the test, and run `python3 smoke.py`. Break the page on purpose (rename `#results`) and show that the test fails with a clear message.'''),
             H3('6. One host, scripted'),
             P('''Tick Allow scripted commands for `itp-web` only. Run `iterminalctl exec itp-web uptime` and a command that takes longer than its timeout (`sleep 20` with `--timeout 5`). Record the exit statuses (0, 124) and Settings → Security → API activity. Untick it and record the refusal (125).'''),
             H3('7. Report'),
@@ -127,7 +128,7 @@ blocks = [
     CHECK('itp-api-check', 'Check your understanding',
           Q('Who can connect to `api.sock`?',
             [('Anything on your network', False), ('Programs running as your user on this Mac', True), ('Every user on the Mac', False), ('Only iterminalctl', False)],
-            'A Unix socket has no port, and the file and its folder are readable only by you. The token is the next lock.'),
+            'A Unix socket has no port, and the file and its folder are readable only by you. A scoped grant is the next lock; `api.token` is the optional legacy mirror.'),
           Q('One `recv()` returned `{"id":"1","ok":tr`. What should the client do?',
             [('Report malformed JSON', False), ('Keep it and wait for the rest of the line', True), ('Close the connection', False), ('Add a closing brace', False)],
             'A stream has no message boundaries; only the newline ends a message.'),
@@ -139,7 +140,7 @@ blocks = [
             '124 is a timeout, 125 means the command could not run at all; otherwise you get the command’s own exit status.')),
 
     H2('See it for real', 'real'),
-    SH('ls -la ~/Library/Application\\ Support/iTERMiNAL/ | grep -E "api\\.(sock|token)"'),
+    SH('ls -la ~/Library/Application\\ Support/iTERMiNAL/ | grep -E "api\\.sock"'),
     SH('iterminalctl ping && iterminalctl app.info'),
 
 

@@ -1133,3 +1133,146 @@ cmd-openssl-x509 openssl x509,card,http/tls,http/tls,changed,"The format sentenc
 http-pr-site-check-a-one-command-website-audit,project,http/practice,http/practice,changed,"The sample was re-recorded on 24 December 2026; certificate dates will differ (E412)"
 troubleshoot-ch-troubleshooting-checkpoint,checkpoint,troubleshoot/practice,troubleshoot/practice,changed,"E130: curl and Safari share the macOS resolver; a system proxy or PAC file can break Safari while curl still works. The right option no longer names per-domain resolvers"
 f9d6236ca8da,lab,algorithms,algorithms,merged,"The opening picture now shows breadth-first search, which the chapter teaches. The old caption showed merge sort"
+5ac4271051bd,code,setup/tour,setup/tour,merged,The README listing now includes the folder sec/.
+2b7593f40bd9,code,wireshark/tls,wireshark/tls,merged,fetch.py now opens https://localhost:8443/.
+ad390e1e7da8,code,wireshark/tls,wireshark/tls,merged,"The TLS transcript was recorded again on 24 December 2026 on this Mac; tshark prints two time columns, and frame 13 becomes GET /."
+24b4b2d9f335,table,wifi/wpa3,wifi/wpa3,merged,The WPA3 table now says SAE produces the PMK, and that the step it replaces is PBKDF2.
+88a00f6ca9ad,table,wltest/matrix,wltest/matrix,merged,The caption now says the same four questions for each protocol.
+4face7e62a57,code,ml-linear/descent,ml-linear/descent,merged,The comment now says to use a step safely below the stability limit.
+00f8f9cf5d70,table,js-deeper/this,js-deeper/this,merged,The this table now says a bound function keeps this even when later called with call or apply.
+2f3cab381c9e,code,dom/events,dom/events,merged,The event drawing now says capture listeners run first on the target.
+a7876e5fb0c6,code,apis/fetch,apis/fetch,merged,The client now catches TimeoutError separately from other URL errors.
+0e2c8657c927,table,httpclient/why,httpclient/why,merged,The Requests row now says a request is also sent when Map is pressed.
+6714d7600a9c,table,httpclient-explore/reference,httpclient-explore/reference,merged,The limits table now names AI Extraction.
+5c1d4251e5f9,code,containers/real,containers/real,merged,The nginx example now publishes with -p 127.0.0.1:8080:80.
+64a297fe49a6,code,reliability/real,reliability/real,merged,The load-test server now uses --bind 127.0.0.1 and is stopped afterwards.
+cedf46026cf8,table,ai-transformer/today,ai-transformer/today,merged,"The 2017 column now says a model width of 512, and that a 512-token context limit came later."
+fa43aa9b4657,table,ai-rag/search,ai-rag/search,merged,The phone-online row now says word matching finds the wrong passage.
+d0af18d50031,code,ai-mcp/by-hand,ai-mcp/by-hand,merged,tools/call for an unknown tool now returns JSON-RPC error -32602.
+66c6ee168933,table,crypto/keylength,crypto/keylength,merged,"The block row now says repeats start after about 2^32 blocks, which is 32 GiB."
+ba96b24b891c,table,crypto/entropy,crypto/entropy,merged,The TRNG row now distinguishes RDSEED from RDRAND.
+a52cec21f2b1,code,crypto-classical/vigenere,crypto-classical/vigenere,merged,The caption now says the key letter is beneath the plaintext.
+8e72de4f3d4a,code,crypto-asymmetric/ecc,crypto-asymmetric/ecc,merged,The curve run now prints 18 points plus infinity.
+58ba28a015ee,table,blockchain/pow,blockchain/pow,merged,The proof-of-work row now says nodes follow the valid chain with the most accumulated work.
+8d4bde5b753e,code,netsec/ids,netsec/ids,merged,"The Suricata rule now matches SYN packets with flags:S,12."
+1faec1040f77,table,tls/attacks,tls/attacks,merged,The attacks table now separates CRIME from BREACH and says DROWN did not reveal the private key.
+ecbc8d0be6ce,code,ipsec/sa,ipsec/sa,merged,The two example SPIs are swapped so each direction matches the text.
+5b8cb3f254e3,lab,sec-web/csrf,sec-web/csrf,merged,The lab caption now says that with Lax this forged POST carries no cookie, and that a top-level link from another site would still carry it.
+84371bca4ace,table,sec-memory/cfi,sec-memory/cfi,merged,The memory table now follows the six rounds.
+b96208d714c6,code,sec-supply/sbom,sec-supply/sbom,merged,The SBOM example now records fixed 2.15.0 for CVE-2021-44228.
+99a8369883b4,table,sec-privacy/tor,sec-privacy/tor,merged,The VPN row now says the VPN company sees who you connect to, not the contents of a TLS session.
+1ddabfc1e452,code,sec-detect/real,sec-detect/real,merged,The capture file is now named trace.pcap.
+42a393108b66,code,defend/linux,defend/linux,merged,The fail2ban comment now says Ubuntu Server normally writes auth.log and backend = systemd reads the journal.
+1454e022b223,code,rfdev-stack/path,rfdev-stack/path,merged,"The staircase now has eight steps, and the firmware failure is step 3."
+54d2dbac97c6,code,sdr-signals/linecodes,sdr-signals/linecodes,merged,The Manchester row now lines up with the bits and changes in the middle of every bit.
+3c83e73009f1,table,lowpower/thread,lowpower/thread,merged,"The 6LoWPAN table now says the compressed UDP header is 7 bytes, or 4 when both ports are 61616 through 61631 and the checksum stays."
+001cb36b9eb0,code,rf-capstone/timeline,rf-capstone/timeline,merged,The timeline now says the SDR computer runs slow by 15 ppm.
+225d28997b9b,code,rf-capstone/absence,rf-capstone/absence,merged,The probabilities are now printed with two decimals.
+dd669a6f5510,table,wltest/report,wltest/report,merged,The findings table now says someone who records the whole pairing can calculate the keys.
+c5982f5977f0,code,rf-capstone/sample,rf-capstone/sample,merged,The sample report now records the LabNet-6 beacon from wifi-beacons.pcap.
+e48b0a9e92e1,code,hack-rules/lab,hack-rules/lab,merged,"The script transcript no longer shows the Script done line, matching script -q."
+cb8c4126fd21,code,hack-osint/leaks,hack-osint/leaks,merged,The scan command is now gitleaks git --verbose.
+fe76411ae2a5,code,hack-dns/axfr,hack-dns/axfr,merged,mail.lab.test. is now an A record for 192.0.2.20.
+53f47c1f0a18,table,hack-physical/usb,hack-physical/usb,merged,The USB table now includes accessory approval on a Mac laptop with Apple silicon.
+dbcf4a51b105,table,hack-physical/boot,hack-physical/boot,merged,The boot table now says a firmware password does not stop someone reading an unencrypted drive elsewhere.
+0fd120a8a0e7,table,sec-identity/mfa,sec-identity/mfa,merged,The passkey row now says a passkey is bound to an RP ID.
+6e2767602da4,code,sec-identity/recovery,sec-identity/recovery,merged,The token run now says the printed bits come from the characters in the string.
+5454fe9a0d8a,code,hack-ssh/real,hack-ssh/real,merged,"The log command now uses process BEGINSWITH sshd, which also matches sshd-session. The same command stands in hack-blue/real."
+05576aab0054,code,hack-web/api,hack-web/api,merged,The product requests now use /api/Products/.
+f45326ec6e9a,code,pr-game,pr-game,merged,The drag comment now matches the per-second drag factor.
+9055624a16b4,lab,pr-game,pr-game,merged,The game kit changed with the drag comment.
+309d91fc2b19,lab,pr-dns,pr-dns,merged,The DNS kit now uses the DoH upstream https://1.1.1.1/dns-query.
+81da8799bcda,lab,pr-climate,pr-climate,merged,The climate kit now describes the resampled interval the same way as the chapter.
+cab382c7e791,code,pr-climate/trend,pr-climate/trend,merged,The report now says the middle 95% of the resampled slopes.
+529b843bf644,table,pr-siem,pr-siem,merged,The tools row now says python3 -m pip install duckdb.
+88fbe46e1949,table,itp-intro/tool,itp-intro/tool,merged,The panel table now lists the projects that use Bytes and the local API.
+bc0f0a8cf18d,table,itp-intro/map,itp-intro/map,merged,"The project table now uses the chapter titles, and P07 is 90 minutes."
+26b68db61797,table,itp-cert/serve,itp-cert/serve,merged,The certificate table now names Homebrew OpenSSL.
+96f39c84ee72,code,itp-cert/serve,itp-cert/serve,merged,The local certificate command now uses Homebrew OpenSSL.
+c632e5221a8b,code,itp-cert/real,itp-cert/real,merged,The badssl command now uses Homebrew OpenSSL.
+611c3cf41440,code,itp-api/real,itp-api/real,merged,The socket check now looks for api.sock.
+33cffef8b24b,lab,itp-extract,itp-extract,merged,The shop kit now names http://127.0.0.1:8000 in robots.txt and the sitemap.
+46180cd97c22,code,itp-extract/ask,itp-extract/ask,merged,The embedded robots.txt now names http://127.0.0.1:8000.
+59bb497a3454,code,itp-phone/careful,itp-phone/careful,merged,The transcript now shows messages.db-wal still there after the copy was opened.
+301cdaeb68d3,table,itp-slow/phases,itp-slow/phases,merged,The Waiting row now includes the round trip to the server.
+5d585ebc1887,table,next/docs,next/docs,merged,The ARP row now says ten pages in the text at rfc-editor.org.
+cf0a660610e5,code,cheats,cheats,merged,The footnote now says tldr comes from the Homebrew formula tlrc.
+93dac8158ae0,table,cheats/zsh,cheats/zsh,merged,The history table now says !:2 is the second argument of the previous command.
+cmd-gzip gzip,card,files/reference,files/reference,changed,"On a Mac, zcat file.gz looks for file.gz.Z. The card now says gzcat file.gz."
+cmd-printf-numbers printf (numbers),card,computers/reference,computers/reference,changed,"The card now says zsh, bash and macOS /bin/sh turn \x41 into A, dash prints \x41, and /usr/bin/printf prints x41."
+cmd-nano nano,card,zsh-basics/editors,zsh-basics/editors,changed,The example now lists matching files with grep -l and says nano cannot take that list from a pipe.
+cmd-command command,card,zsh-basics/reference,zsh-basics/reference,changed,"The card now says command skips a builtin, and command cd does not change the folder."
+cmd-fetch fetch(),card,js-async/fetch,js-async/fetch,changed,The card now says fetch also rejects when a CORS check hides a response.
+cmd-element-addeventlistener element.addEventListener(),card,dom/events,dom/events,changed,The card now says capture listeners run first on the target.
+cmd-curl-c curl -c,card,cookies/inspect,cookies/inspect,changed,"The card now says Chrome, Firefox and curl accept Secure cookies on localhost, and Safari before version 27 does not."
+cmd-exiftool exiftool,card,hack-osint/leaks,hack-osint/leaks,changed,"The card now says -all= removes metadata from a photo, and that PDF, DOCX and XLSX need a different treatment."
+cmd-ip-route ip route,card,cisco/routing,cisco/routing,changed,The sample route line now shows 192.168.50.0/24.
+capture-ex-from-pcap-to-a-ranked-list-with-tshark,exercise,wireshark/practice,wireshark/practice,changed,The solution now captures with tshark -i en0 and no sudo.
+js-async-ch-asynchronous-javascript-checkpoint,checkpoint,js-async/practice,js-async/practice,changed,The 404 explanation now says fetch also rejects when a CORS check hides a response.
+apis-ex-verify-a-webhook,exercise,apis/webhooks,apis/webhooks,changed,The check now compares encoded bytes and refuses a header that is not ASCII.
+apis-pr-devices-a-command-line-client,project,apis/webhooks,apis/webhooks,changed,The retry step now limits retries to requests that may be repeated.
+typescript-project,project,typescript/practice,typescript/practice,changed,The project now asks for a local URL, for example http://127.0.0.1:3000/api/devices.
+react-project,project,react/practice,react/practice,changed,The project now points at devices-http.js and requires online and CORS.
+cont-ex-sched,exercise,containers/kubernetes,containers/kubernetes,changed,The scheduler exercise signature now matches the chapter.
+mlunsup-check,checkpoint,ml-unsup/practice,ml-unsup/practice,changed,The checkpoint now asks about total squared distance.
+aiinf-check,checkpoint,ai-inference/practice,ai-inference/practice,changed,The speed question now says without speculative decoding.
+coll-ex-own-pngs,exercise,crypto-collisions/build,crypto-collisions/build,changed,The explanation now says the cOLL CRC is wrong because of zero padding before the image.
+crypto-ch-encryption-checkpoint,checkpoint,crypto-symmetric/mac,crypto-symmetric/mac,changed,The Sweet32 option now says repeats start after about 2^32 blocks.
+tls-ex-read-the-error,exercise,tls/beyond,tls/beyond,changed,The hostname mismatch now uses curl exit status 60.
+blockchain-ch-blockchain-checkpoint,checkpoint,blockchain/fit,blockchain/fit,changed,The address answer now says an older Bitcoin address is a hash of the public key.
+blockchain-pr-minichain,project,blockchain/fit,blockchain/fit,changed,The fork-choice step now says to accept the valid chain with the most accumulated work.
+netsec-ex-firewall-rules,exercise,netsec/firewalls,netsec/firewalls,changed,"The explanation now says a security group has only allow rules, and their order does not matter."
+hack-identity-ex-tokens,exercise,sec-identity/recovery,sec-identity/recovery,changed,The explanation now says the printed bits describe the characters in the string.
+hack-identity-checkpoint,checkpoint,sec-identity/practice,sec-identity/practice,changed,The phishing answer now says a passkey is bound to an RP ID.
+secid-check,checkpoint,sec-access/practice,sec-access/practice,changed,The redirect-uri explanation now matches the startswith example.
+wifi-checkpoint,checkpoint,wifi/threats,wifi/threats,changed,The checkpoint now matches the WPA3 wording.
+ble-checkpoint,checkpoint,ble/check,ble/check,changed,The checkpoint now matches the pairing wording.
+rfdev-nrf-checkpoint,checkpoint,rfdev-nrf/practice,rfdev-nrf/practice,changed,The question now asks how to make the application wait for an update.
+hack-osint-pr-footprint,project,hack-osint/people,hack-osint/people,changed,The metadata step now says to export PDFs afresh.
+hack-dns-ex-zone-audit,exercise,hack-dns/takeover,hack-dns/takeover,changed,The zone audit now matches mail.lab.test. as an A record.
+hack-enum-ex-plan,exercise,hack-enum/plan,hack-enum/plan,changed,The hint now shows the regular expression with a single backslash.
+hack-enum-ex-banners,exercise,hack-enum/banners,hack-enum/banners,changed,The hint now shows the OpenSSH expression with a single backslash.
+hack-enum-pr-lab,project,hack-enum/doors,hack-enum/doors,changed,The log step now says to read the access log under logs/.
+hack-spoof-ex-identities,exercise,hack-spoof/arp,hack-spoof/arp,changed,"The task now asks for impersonated names, and the check expects router.lan."
+hack-spoof-checkpoint,checkpoint,hack-spoof/ipspoof,hack-spoof/ipspoof,changed,The right option now says the Pi is claiming the router address and pi.lan is still the Pi.
+hack-web-ex-ssrf,exercise,hack-web/ssrf,hack-web/ssrf,changed,The explanation now says is_private is true for 169.254.169.254 and 127.0.0.1.
+hack-web-checkpoint,checkpoint,hack-web/uploads,hack-web/uploads,changed,The SSRF question now asks what is_private covers in Python.
+hack-priv-ex-path,exercise,hack-priv/path,hack-priv/path,changed,The link now points at the PATH section and zsh Fundamentals.
+hack-modern-ex-container,exercise,hack-priv/containers,hack-priv/containers,changed,The explanation now says the check lists four findings.
+hack-priv-checkpoint,checkpoint,hack-priv/post,hack-priv/post,changed,The editor option now says a root editor can read and write files the invoking user could not reach.
+hack-blue-ex-report,exercise,hack-blue/report,hack-blue/report,changed,The report now requires an Impact line.
+hc-ex-fill,exercise,httpclient/practice,httpclient/practice,changed,The explanation no longer ends with a stray space before the closing quotes.
+hc-ex-jsonpath,exercise,httpclient/practice,httpclient/practice,changed,The explanation no longer ends with a stray space before the closing quotes.
+hc-ex-address,exercise,httpclient-explore/practice,httpclient-explore/practice,changed,The task now asks for NAT64 and 6to4 unwrapping and the reserved ranges.
+hc-ex-robots,exercise,httpclient-explore/practice,httpclient-explore/practice,changed,The explanation now says Python 3.12 uses the first match and 3.14.8 uses the longest match.
+itp-magic-ex2,exercise,itp-magic/dsstore,itp-magic/dsstore,changed,"The solution now uses grep -obUa, which this Mac accepts."
+itp-cert-pr,project,itp-cert/serve,itp-cert/serve,changed,The fingerprint step now says to use Check Certificate for the untrusted lab certificate.
+itp-cert-ex1,exercise,itp-cert/serve,itp-cert/serve,changed,The command now uses Homebrew OpenSSL.
+itp-inventory-pr,project,itp-inventory/proxmox,itp-inventory/proxmox,changed,The project now says to start the compose project only on a network you control.
+itp-api-pr,project,itp-api/exec,itp-api/exec,changed,The project now uses a scoped grant and says it needs the app.
+itp-api-check,checkpoint,itp-api/exec,itp-api/exec,changed,The lock explanation now says a scoped grant is the next lock.
+itp-extract-pr,project,itp-extract/crawl,itp-extract/crawl,changed,The crawl step now says to use the lab that adds /admin/ and /basket/.
+itp-site-ex1,exercise,itp-site/zone,itp-site/zone,changed,The expected web times now match the log.
+itp-phone-ex2,exercise,itp-phone/deleted,itp-phone/deleted,changed,The explanation now says four values.
+prdns-project,project,pr-dns/build,pr-dns/build,changed,The DNS over HTTPS step now asks for an upstream URL with an IP address.
+prdigits-ex-forward,exercise,pr-digits/forward,pr-digits/forward,changed,The explanation now says one of these layers, then a last layer with no zeroing, then softmax.
+prca-check,checkpoint,pr-ca/practice,pr-ca/practice,changed,The stolen-key answer now says a thief with the key and a valid certificate can renew until block.
+prship-project,project,pr-ship/build,pr-ship/build,changed,The project now asks for a public repository and names the DNS records for a bare domain.
+web-capstone-pr-lan-dashboard-a-full-stack-lan-monitor,project,web-capstone/project,web-capstone/project,changed,The stretch goal now describes the login cookie the chapter can add.
+next-ex-build-a-review-file,exercise,next/practice,next/practice,changed,"The review task now asks the function to print the comment, then the whole line."
+snapshot,term,db-tx,db-tx,changed,"The glossary now says snapshot isolation sees the state when the transaction began, and PostgreSQL Read committed takes a new snapshot for each statement."
+site,term,cookies,cookies,changed,The glossary now says a site is the scheme plus the registrable domain.
+sweet32,term,crypto-symmetric,crypto-symmetric,changed,"The glossary now says about 2^32 blocks, which is 32 GiB."
+passkey,term,sec-identity,sec-identity,changed,The glossary now says a synced passkey is copied encrypted to other devices.
+phishing-resistant mfa,term,sec-identity,sec-identity,changed,The glossary now says the proof is bound to an RP ID.
+5454fe9a0d8a,code,hack-blue/real,hack-blue/real,merged,"The log command now uses process BEGINSWITH sshd, which also matches sshd-session."
+1d1cc3668eed,code,capture/real,wireshark/real,merged,"E351: the plain-HTTP request is now curl to http://toscrape.com/, because rule 8 allows that site and a local fallback"
+web-intro-ex-slow-wi-fi-or-slow-server,exercise,web-intro/practice,web-intro/practice,changed,"E143: the solution no longer calls the waiting segment TTFB. TTFB runs from the start of the request until the first byte."
+a837b8f0825b,code,devtools/network,devtools/network,merged,"E143: the waiting phase is no longer labelled TTFB"
+d3cb37bcc8fa,table,netsec/matrix,netsec/matrix,merged,"E217: rows added for DNS amplification and hash length extension"
+025ef8ce9aa1,table,hack-osint/questions,hack-osint/questions,merged,"E258: the tools cell now says curl -I is a request to the target"
+hack-dns-ex-tunnel,exercise,hack-dns/tunnel,hack-dns/tunnel,changed,"E016: the starter now has the full log, including the seven tunnel queries and the repeated telemetry name"
+hack-identity-ex-mfa,exercise,hack-identity/mfa,sec-identity/mfa,changed,"E265: push does not fully resist real-time phishing, so that pair is False"
+64628838f21e,table,hack-rules/maps,hack-rules/maps,merged,"E255: the intelligence-gathering row now says a DNS query goes to a resolver, so it is not purely passive"
+28f47355fa68,table,next/practice-sites,next/practice-sites,merged,"E014: the table is split, and the locked box stands only above the sites whose rules allow attacks"
+ai-agents-ex-rpc,exercise,ai-agents/practice,ai-mcp/practice,changed,"E187: an unknown method stays -32601, and tools/call for a missing tool is -32602"

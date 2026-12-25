@@ -1404,7 +1404,7 @@
   },
   {
    "t": "p",
-   "text": "The second is a database. Node brings its own SQLite in the module `node:sqlite` (since Node 22; declared a release candidate in 2026, so small changes are still possible). For a server database such as PostgreSQL you still install a driver. [SQL](#sql) compares SQLite and PostgreSQL and starts with prepared statements.",
+   "text": "The second is a database. Node brings its own SQLite in the module `node:sqlite` (since Node 22; declared a release candidate in 2026, so small changes are still possible). For a server database such as PostgreSQL you still install a driver. [SQL](#sql) explains bound parameters, and compares SQLite with PostgreSQL near the end.",
    "line": 3
   },
   {
@@ -1462,7 +1462,7 @@
   },
   {
    "t": "p",
-   "text": "This example needs Node 24 or later. Save it as `counts.mts`. The extension `.mts` means TypeScript with ES module syntax. The database exists only in memory and disappears with the process. What will change when you look up `West` instead?",
+   "text": "This example needs Node 22.13 or later, and since 22.18 `node counts.mts` runs the TypeScript file directly. Save it as `counts.mts`. The extension `.mts` means TypeScript with ES module syntax. The database exists only in memory and disappears with the process. What will change when you look up `West` instead?",
    "line": 12
   },
   {

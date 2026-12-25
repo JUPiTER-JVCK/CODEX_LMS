@@ -893,7 +893,7 @@
     },
     {
      "t": "p",
-     "text": "Restart is not needed for `public/` changes; reload `http://localhost:3000/`. Then work through the features: add a device with an empty name and an IP of `8.8.8.8` (three red messages, each under its field, plus `validation failed`), add a valid one, edit it, press **Check now**, type `pi` in the search box (one request after you stop typing; watch the Network panel), switch the theme, delete a device. Finally stop the server with [[Ctrl+C]]: within 10 seconds the red banner says `Server unreachable: cannot reach the server. Showing the last data, retrying every 10 s.`, and it disappears on its own after `npm start`.",
+     "text": "Restart is not needed for `public/` changes; reload `http://localhost:3000/`. Then work through the features: add a device with an empty name and an IP of `8.8.8.8` (two red messages, one under name and one under IP, plus `validation failed`), add a valid one, edit it, press **Check now**, type `pi` in the search box (one request after you stop typing; watch the Network panel), switch the theme, delete a device. Finally stop the server with [[Ctrl+C]]: within 10 seconds the red banner says `Server unreachable: cannot reach the server. Showing the last data, retrying every 10 s.`, and it disappears on its own after `npm start`.",
      "line": 1740
     },
     {

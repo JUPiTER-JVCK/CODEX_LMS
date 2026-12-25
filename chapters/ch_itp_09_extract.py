@@ -72,7 +72,7 @@ blocks = [
             H3('3. Choose the selectors'),
             P('''On `catalogue/page-1.html`, write and test a selector for each field: title (from the attribute), price, availability, detail link. Write each one in XPath too. Check them on page 2 before you trust them.'''),
             H3('4. Crawl'),
-            P('''Run Crawl… with your bounds, or `wget --wait=1 -r -l 2 --no-parent -e robots=on http://127.0.0.1:8000/catalogue/page-1.html`. Check in the server’s log that `/admin/` was never requested and that the requests are a second apart.'''),
+            P('''Run Crawl… with your bounds, or `wget --wait=1 -r -l 2 --no-parent -e robots=on http://127.0.0.1:8000/catalogue/page-1.html`. Check the log for the pages the shop links to, and use the lab, which adds `/admin/` and `/basket/`, to see that robots.txt was obeyed. Check that the requests are a second apart.'''),
             H3('5. Extract and clean'),
             P('''Produce one row per book: title, price as a number, in stock (true or false), count available, category, UPC. Take the price from JSON-LD where you can and compare it with the visible price; any difference is a finding. Save as JSON, open it in the Data panel, and convert it to CSV or YAML for whoever asked.'''),
             H3('6. Check'),
@@ -180,7 +180,7 @@ blocks = [
     P('''When the lab works, repeat the project on **books.toscrape.com**, a public site built for scraping practice, with the same bounds and the same report. Its pages use the same class names as the lab shop (`product_pod`, `price_color`), so your selectors carry over, and its answer is yours to check.'''),
 
     H2('Key terms and what comes next', 'next'),
-    P('''For HTTP itself, see [Web APIs](#apis); for the Web Studio’s other views, [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore). Next: [P10: Something is wrong on this machine](#itp-triage) is an incident to work through from start to finish.'''),
+    P('''For HTTP itself, see [HTTP and TLS](#http); for the Web Studio’s other views, [Web Studio: Extract, Site Explorer and Host Lookup](#httpclient-explore). Next: [P10: Something is wrong on this machine](#itp-triage) is an incident to work through from start to finish.'''),
 ]
 
 terms = [

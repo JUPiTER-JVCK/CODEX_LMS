@@ -3373,7 +3373,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`gzip file` compresses the file to `file.gz` and **removes the original** unless `-k` (keep) is given. `gunzip file.gz` (or `gzip -d`) restores it. `-c` writes to stdout and leaves the file alone, which is how to compress in a pipeline. gzip handles one file; for many files use `tar -z`. `zcat file.gz` prints a compressed file without unpacking it, so `zcat log.gz | grep ERROR` works.",
+     "text": "`gzip file` compresses the file to `file.gz` and **removes the original** unless `-k` (keep) is given. `gunzip file.gz` (or `gzip -d`) restores it. `-c` writes to stdout and leaves the file alone, which is how to compress in a pipeline. gzip handles one file; for many files use `tar -z`. `gzcat file.gz` prints a compressed file without unpacking it, so `gzcat log.gz | grep ERROR` works. On a Mac, `zcat file.gz` looks for `file.gz.Z` and fails.",
      "line": 1
     }
    ],
@@ -3422,7 +3422,7 @@
     {
      "kind": "pipe",
      "desc": "Search a compressed log without unpacking",
-     "code": "zcat access.log.gz | grep -c ' 404 '",
+     "code": "gzcat access.log.gz | grep -c ' 404 '",
      "out": "",
      "anat": null,
      "line": 823

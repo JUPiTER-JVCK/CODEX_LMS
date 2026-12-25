@@ -63,7 +63,7 @@ blocks = [
                cmd = PLAYBOOK.get(port, "(research this service)")
                print(f"{host}:{port}  {cmd.format(host=host)}")
        ''',
-       hints=['`re.findall(r"(\\\\d+)/(\\\\w+)/tcp", line)` returns `(port, state)` pairs.', 'The address is the second word on the line.', '`dict.get(key, default)` handles the ports with no entry.'],
+       hints=['`re.findall(r"(\\d+)/(\\w+)/tcp", line)` returns `(port, state)` pairs.', 'The address is the second word on the line.', '`dict.get(key, default)` handles the ports with no entry.'],
        why='''A playbook turns experience into a checklist: the next time you see a port, you do not decide whether to look at it. That is also how the commercial scanners work, and why a tester’s skill shows in what is on the list and in how carefully each entry is run. Note that the filtered port 8080 and the closed 9100 are ignored: you only enumerate what answered.''',
        starter='''
        import re
@@ -137,7 +137,7 @@ def assess(banner):
 for b in BANNERS:
     print(b, "->", assess(b))
 ''',
-       hints=['Compare versions as tuples of integers: `(9, 6) < (9, 8)` is true, whereas as text `"9.10" < "9.8"`.', 'Test the specific cases first (vsFTPd), then the general ones.', '`re.search(r"OpenSSH_(\\\\d+)\\\\.(\\\\d+)", text)` gives the major and minor numbers.'],
+       hints=['Compare versions as tuples of integers: `(9, 6) < (9, 8)` is true, whereas as text `"9.10" < "9.8"`.', 'Test the specific cases first (vsFTPd), then the general ones.', '`re.search(r"OpenSSH_(\\d+)\\.(\\d+)", text)` gives the major and minor numbers.'],
        why='''Two lessons are packed into five lines. Version comparison must be numeric (`9.10` is newer than `9.8`, which text comparison gets backwards), and the "distro build" note records the reason a version string alone cannot settle the question. The vsFTPd line is real history: in 2011 the download site for 2.3.4 was briefly replaced with a copy containing a backdoor, so that exact version number became evidence.''',
        starter=BANNERS.strip() + '''
 
@@ -268,7 +268,7 @@ grep "^$top " access.log | awk '{print $7}' | sort | uniq -c | sort -rn''',
             H3('2. Enumerate the web service'),
             P('''Collect headers, cookies, `robots.txt`, JavaScript routes and the certificate names. Then run `ffuf` with a small wordlist and `-rate 20`. Note every `200`, `301`, `401` and `403`, and one false positive you had to filter.'''),
             H3('3. Look from the defender\'s side'),
-            P('''Read the application\'s access log (`docker logs juice`). Find your scan with the awk pipeline from the log exercise. How many requests did it make, how fast, and how long would your first alert rule have taken to notice?'''),
+            P('''The access log is a file under `logs/`, so read that file rather than expecting it in `docker logs`. Find your scan with the awk pipeline from the log exercise. How many requests did it make, how fast, and how long would your first alert rule have taken to notice?'''),
             H3('4. Write the table'),
             P('''For each service, one row: port, product and version (with how you know), the finding, how serious it is, and the fix. Mark anything that depends on a banner you have not verified.''')),
     H2("See it for real: enumerate your own Mac", "real"),

@@ -1,6 +1,6 @@
 """dnsd.py: a DNS server for your home that says no.
 
-    python3 dnsd.py --block blocklist.txt --hosts hosts.txt --upstream https://cloudflare-dns.com/dns-query
+    python3 dnsd.py --block blocklist.txt --hosts hosts.txt --upstream https://1.1.1.1/dns-query
     dig @127.0.0.1 -p 5300 example.com
 
 It refuses names on the list, knows the names of your own devices, remembers answers, and asks an upstream server for the rest,
@@ -137,7 +137,7 @@ async def main():
     p.add_argument("--port", type=int, default=5300, help="53 is the real one")
     p.add_argument("--block")
     p.add_argument("--hosts")
-    p.add_argument("--upstream", default="https://cloudflare-dns.com/dns-query", help="an https address, or the IP address of a DNS server")
+    p.add_argument("--upstream", default="https://1.1.1.1/dns-query", help="an https address, or the IP address of a DNS server")
     p.add_argument("--stats", type=int, default=8053)
     a = p.parse_args()
     server = Server(a.upstream, read_list(a.block) if a.block else (), read_hosts(a.hosts) if a.hosts else {})

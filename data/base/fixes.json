@@ -15,7 +15,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Every entry has the same shape: the symptom exactly as the terminal prints it, the cause (what is really going on), and the fix as commands you can copy. Search the page for a fragment of your message. The sections run from shell basics to Python, networking and SSH, ending with a short list of general recovery moves. Breaking things is how this book teaches, so treat each entry as a drill: when the error happens, read the message first, because the message usually names the file, the command or the option at fault.",
+   "text": "Every entry has the same shape: the symptom exactly as the terminal prints it, the cause (what is really going on), and the fix as commands you can copy. Search the page for a fragment of your message. The sections run from shell basics to Python, networking and SSH, and end with a checkpoint. Breaking things is how this book teaches, so treat each entry as a drill: when the error happens, read the message first, because the message usually names the file, the command or the option at fault.",
    "line": 11
   },
   {

@@ -489,8 +489,8 @@ blocks = [
     OL('**Update everything**: `sudo apt update && sudo apt full-upgrade -y`, then reboot if the kernel changed.',
        '**Create your own user** and stop using `root` or a default account: `sudo adduser learner` then `sudo usermod -aG sudo learner`.',
        '**Install your SSH key** for that user from your Mac: `ssh-copy-id learner@{{ip}}`, then log in once with the key to prove it works.',
-       '**Turn off password logins**: in `/etc/ssh/sshd_config` (or a file in `/etc/ssh/sshd_config.d/`) set `PasswordAuthentication no` and `PermitRootLogin no`, check with `sudo sshd -t`, then `sudo systemctl reload ssh`. Keep your current session open until a new login works.',
-       '**Turn on a firewall** that allows only what you serve: `sudo ufw allow OpenSSH`, `sudo ufw allow 443/tcp`, `sudo ufw enable`.',
+       '**Turn off password logins**: put `PasswordAuthentication no` and `PermitRootLogin no` in a `.conf` file under `/etc/ssh/sshd_config.d/` whose name sorts before `50-cloud-init.conf`, because the first value sshd reads wins. Check with `sudo sshd -t`, confirm the live values with `sudo sshd -T`, then `sudo systemctl reload ssh`. Keep your current session open until a new login works.',
+       '**Turn on a firewall** that allows SSH, HTTP and HTTPS: `sudo ufw allow OpenSSH`, `sudo ufw allow 80/tcp`, `sudo ufw allow 443/tcp`, `sudo ufw enable`. Port 80 has to stay open so the redirect to HTTPS can be reached.',
        '**Install security updates automatically**: `sudo apt install unattended-upgrades` and confirm `/etc/apt/apt.conf.d/20auto-upgrades` enables them.',
        '**Set the time zone and check the clock**: `timedatectl`. [TLS certificates](#networks/tls-in-one-page), logs and two-factor codes all depend on a correct clock.'),
     CALLOUT('danger', 'Do not lock yourself out', '''Changing SSH or firewall settings over SSH is the classic way to lose a server. Always allow SSH in the
@@ -586,7 +586,7 @@ blocks = [
     }
     '''),
     UL('**`proxy_set_header`** lines pass on what the proxy knows and the app does not: the original host name, the client\'s address and whether the request came over HTTPS. Without them every request looks as if it came from `127.0.0.1` over plain HTTP.',
-       '**`proxy_read_timeout`** is how long nginx waits for the app to start answering. When it runs out, the client gets the `504` you met above. The default is 60 seconds.',
+       '**`proxy_read_timeout`** is the longest pause nginx allows between two pieces of the app’s response, including the wait for the first byte. When it runs out, the client gets the `504` you met above. The default is 60 seconds.',
        '**`client_max_body_size`** caps uploads (default 1 MB). A bigger upload gets a `413` error page from nginx before your app sees it.'),
     P('''The question people get wrong most often is which `location` handles a request. nginx does **not** take the first match in the
     file. Exact matches (`=`) win outright, then the longest matching prefix is remembered, then regular expressions are tried in order,

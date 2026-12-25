@@ -113,7 +113,7 @@ blocks = [
     01 00  00 0f ac 02             one key-management method (AKM): type 2 = PSK, a passphrase
     80 00                          RSN capabilities 0x0080: bit 7 = management frame protection capable
     ''', sample=False),
-    P('''Authentication in Wi-Fi is the part that confuses everyone, because the **Authentication frames are not a password check**. With WPA2 and WPA3 they carry the *Open System* algorithm (0), a two-frame formality inherited from the original 802.11 and kept so that old and new devices share one join procedure. The real authentication happens afterwards. The order is:'''),
+    P('''Authentication in Wi-Fi is the part that confuses everyone, because on a WPA2 network the **Authentication frames are not a password check**. WPA2-Personal still uses Open System authentication; WPA3-Personal uses SAE, authentication algorithm 3. Open System is a two-frame formality inherited from the original 802.11 and kept so that old and new devices share one join procedure. On WPA2 the real authentication happens afterwards. The order is:'''),
     ASCII('''
       client                                          access point
         │  ⟪d:Probe Request (optional): "any networks here?"⟫ ─────▶│
@@ -244,7 +244,7 @@ blocks = [
     H2('WPA3: SAE, management frame protection and OWE', 'wpa3'),
     P('''**WPA3** (2018) changes the parts of WPA2 that aged badly, without changing the data encryption (WPA3-Personal still uses CCMP, and Wi-Fi 7 devices add the faster GCMP-256; WPA3-Enterprise has a stronger mode, below). Its main pieces:'''),
     TABLE(['Piece', 'Replaces', 'What it fixes'], [
-        ['**SAE** (Simultaneous Authentication of Equals), a password-authenticated key exchange from the "Dragonfly" family', 'the PSK four-way handshake as the *source of the PMK*', 'there is no recorded value that lets you test a password offline: every guess needs a live exchange with the real network. It also gives **forward secrecy**: recording traffic and learning the password later does not decrypt it'],
+        ['**SAE** (Simultaneous Authentication of Equals), a password-authenticated key exchange from the "Dragonfly" family', 'PBKDF2 as the *source of the PMK*', 'SAE produces the PMK; the four-way handshake then derives the session keys from that PMK. There is no recorded value that lets you test a password offline: every guess needs a live exchange with the real network. It also gives **forward secrecy**: recording traffic and learning the password later does not decrypt it'],
         ['**Protected Management Frames (PMF)**, 802.11w, now mandatory', 'unprotected deauthentication and disassociation', 'forged "go away" frames are rejected (below)'],
         ['**OWE** (Opportunistic Wireless Encryption), "Wi-Fi Enhanced Open"', 'open networks with no encryption at all', 'an unauthenticated Diffie-Hellman exchange gives every client its own keys: passive listening stops working, though it does *not* prove who the access point is'],
         ['**WPA3-Enterprise 192-bit mode**', 'the 128-bit enterprise suite', 'a fixed set of stronger algorithms (GCMP-256 and SHA-384 based key derivation) for high-assurance networks'],
@@ -258,7 +258,7 @@ blocks = [
     H2('Management frame protection and the deauthentication problem', 'pmf'),
     P('''Look again at packet 13. A **Deauthentication** frame says "you are no longer connected" and the receiver obeys it. In the original design this frame is **unauthenticated**: its source address is just a field, and any radio can write any value in it. Forging deauthentication frames is the oldest wireless nuisance, and it is also what attackers use to force a client to reconnect so that a handshake can be recorded.
     **PMF** fixes it by treating deauthentication, disassociation and certain action frames as **robust management frames**: after the handshake they are encrypted and authenticated with the same CCMP machinery as data, and a receiver ignores an unprotected one. That is why the beacon\'s RSN capabilities in this capture say *management frame protection capable* (the `80 00` at the end of the RSN element): the access point supports it, but because it is only *capable*, not *required* (`0x0040` would also be set), a client that does not use PMF can still be kicked off by a forged frame, as packet 13 does.'''),
-    P('''Even without PMF a defender can spot a forgery. Real access points number every frame they send with a **sequence number** that counts up by one. A forger does not know the real counter, so its frames jump:'''),
+    P('''Even without PMF a defender can spot a forgery. Management frames and each QoS traffic identifier keep their own sequence counters, so a gap is meaningful only inside one of those counters. A forger does not know the real counter, so its frames jump:'''),
     TERM('''
     $ tshark -r wifi-wpa2.pcap -Y 'wlan.sa == 02:00:5e:10:00:01' -T fields -e frame.number -e wlan.seq -e wlan.fc.type_subtype
     1	100	0x0008
@@ -270,7 +270,7 @@ blocks = [
     12	106	0x0008
     13	2305	0x000c
     ''', sample=False),
-    P('''Frames 1 to 12 form an unbroken 100 to 106 (the missing numbers are the client\'s frames, which have their own counter); frame 13 says 2305. Both come from the same transmitter address, but they cannot both be the access point. This is a real detection technique used by wireless intrusion detection systems, and the question in the workbench asks you to apply it. The subtype `0x000c` is 12, Deauthentication.'''),
+    P('''In this capture, frames 1 to 12 form an unbroken 100 to 106, including the QoS data frame in packet 11. A real access point would normally keep that QoS frame on its own counter. The missing numbers are the client\'s frames, which have their own counter. Frame 13 says 2305. Both come from the same transmitter address, but they cannot both be the access point. This is a real detection technique used by wireless intrusion detection systems, and the question in the workbench asks you to apply it. The subtype `0x000c` is 12, Deauthentication.'''),
 
     H2('Enterprise Wi-Fi: 802.1X and EAP', 'enterprise'),
     P('''A shared passphrase has a structural problem: everyone who knows it can derive the same PMK, so anyone who leaves keeps the ability to decrypt, and one person\'s leak is everyone\'s. **WPA2/WPA3-Enterprise** replaces the passphrase with a per-user (or per-device) login using **802.1X**, introduced in the [Network Security Fundamentals](#netsec) chapter. The access point becomes a relay (the *authenticator*) between the client (the *supplicant*) and a **RADIUS** server (the *authentication server*), and they run an **EAP** method inside:'''),
@@ -379,8 +379,8 @@ tshark -r wifi-wpa2.pcap -Y 'wlan.fc.type_subtype == 0x000c' -T fields -e frame.
        why='''One deauthentication, frame 13, sequence number 2305 against a run of 100 to 106. In a real investigation you would also compare the signal strength from the Radiotap header (a forger is usually at a different distance than the real access point) and check whether the network requires PMF, which would have made the frame harmless.'''),
 
     CHECK('wifi-checkpoint', 'Wi-Fi checkpoint',
-          Q('In a WPA2 or WPA3 join, what do the Open System Authentication frames prove?', [('That the client knows the passphrase', False), ('Nothing about identity: the real authentication is the handshake that follows', True), ('That the access point is genuine', False), ('That the channel is free', False)],
-            'Authentication frames with algorithm 0 are a formality. The passphrase is proved only by the MICs in the four-way handshake (or by SAE or 802.1X).'),
+          Q('In a WPA2-Personal join, what do the Open System Authentication frames prove?', [('That the client knows the passphrase', False), ('Nothing about identity: the real authentication is the handshake that follows', True), ('That the access point is genuine', False), ('That the channel is free', False)],
+            'WPA2-Personal still uses Open System authentication, algorithm 0, which is a formality. The passphrase is proved only by the MICs in the four-way handshake. WPA3-Personal uses SAE, authentication algorithm 3, and those Authentication frames are the password check.'),
           Q('Why can an attacker who recorded a WPA2-Personal handshake test passphrase guesses without touching the network again?', [('Because the passphrase is sent in clear', False), ('Because the handshake contains the nonces and a MIC computed from the passphrase-derived key, so each guess can be checked locally', True), ('Because the SSID is secret', False), ('Because CCMP is weak', False)],
             'PMK = PBKDF2(passphrase, SSID). With both nonces and the MACs the PTK follows, and the MIC then confirms or rejects the guess. SAE removes the offline check.'),
           Q('Which feature makes a forged deauthentication frame harmless?', [('A longer SSID', False), ('Protected Management Frames, required on the network', True), ('Hiding the SSID', False), ('Changing channel', False)],

@@ -221,7 +221,7 @@ blocks = [
             'Fixation plants a known identifier before authentication; failing to issue a fresh one at login lets that planted identifier become valid once the victim signs in.'),
           Q('Why is checking a redirect URI with `uri.startswith(registered_value)` a security bug rather than a convenience?',
             [('It is slower than an exact match', False), ('A registered URI that is a prefix of a longer, attacker-chosen URI passes the check even though the host or path differs entirely', True), ('startswith does not work on URLs', False), ('It only affects HTTP, never HTTPS', False)],
-            'A string that merely begins with the registered value can belong to a completely different host once properly parsed. A phishing link is judged by its host. A redirect URI must match as a whole, because a different path on the right host is already wrong.')),
+            'A string that merely begins with the registered value can keep the same host and still be a different path, as `https://app.lab.test/auth/callback.evil.test` does. A redirect URI must match as a whole.')),
     PROJECT('secid-project', 'Every user, every door', 'intermediate', 60, ['access control', 'testing'],
             H3('Take an application'), P('Use an application of your own with at least two roles. If you have none, look ahead: [Web and API Attacks](#hack-web) has a practice shop.'),
             H3('Make a table'), P('Rows are requests such as “read invoice”, “change role”. Columns are nobody, user A, user B, support, admin. Fill in what should happen.'),

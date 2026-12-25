@@ -110,7 +110,7 @@ blocks = [
        ''',
        hints=['Walk the list in order; the first writable directory you meet before reaching `real_dir` is the answer.', 'If `real_dir` comes first, or no directory before it is writable, there is nothing to report: return `None`.'],
        why='''The vulnerability is entirely in the **order**: `/opt/tools/bin` being writable is harmless on its own, and being searched *before* the system directories is harmless on its own; together, for any command a privileged process calls by bare name, they are a root shell waiting for that process to
-       run again. This is exactly why [the shell chapters](#py-modules) warned about shadowing a command with a same-named file of your own, told from the other, privileged side.''',
+       run again. This is exactly why [the PATH section](#hack-priv/path) and [zsh Fundamentals](#zsh-basics/resolve) warned about shadowing a command with a same-named file of your own, told from the other, privileged side.''',
        starter='''
        ENTRIES = [
            ("/usr/local/sbin", False),
@@ -192,8 +192,8 @@ blocks = [
                print(f"{spec['name']}: {', '.join(f)}")
        ''',
        hints=['Check each rule independently and append to a list; a spec can have several findings.', 'An image with no colon at all (`"metrics-agent"`) has no tag either, which should count the same as `:latest`.'],
-       why='''`ci-agent` collects three separate findings from one spec, and that is realistic: a build agent is exactly the kind of container that accumulates "just this once" permissions, because something in a build pipeline always seems to need one more capability. Each finding on its own might be
-       defensible with a reason; three together on one container, holding the Docker socket, is a single compromised build step away from full control of the host it runs on.''',
+       why='''The check lists four findings. `ci-agent` collects those four from one spec, and that is realistic: a build agent is exactly the kind of container that accumulates "just this once" permissions, because something in a build pipeline always seems to need one more capability. Each finding on its own might be
+       defensible with a reason; four together on one container, holding the Docker socket, is a single compromised build step away from full control of the host it runs on.''',
        starter='''
        SPECS = [
            {"name": "web",      "privileged": False, "capabilities": [],               "host_network": False, "volumes": ["/app/data"],              "image": "nginx:1.27"},
@@ -220,8 +220,8 @@ blocks = [
        ], repr(out)
        '''),
     P('''At the orchestration layer (Kubernetes), the same questions grow a cluster-sized vocabulary: a **pod security standard** restricts the settings above at the cluster level rather than trusting every manifest\'s author to get them right; **RBAC** governs which users and service accounts may
-    read secrets, create pods or exec into a running container; and an exposed, unauthenticated **API server** or **etcd** store is a single misrouted firewall rule away from the keys to everything the cluster runs. Tools such as `kube-bench` and `kube-hunter` automate exactly the kind of checklist this
-    chapter has been building by hand, against your own cluster.'''),
+    read secrets, create pods or exec into a running container; and an exposed, unauthenticated **API server** or **etcd** store is a single misrouted firewall rule away from the keys to everything the cluster runs. Tools such as `kube-bench` automate exactly the kind of checklist this
+    chapter has been building by hand, against your own cluster. kube-hunter is no longer under active development; the README recommends Trivy.'''),
 
     H2('Cloud IAM: the SUID binary of the cloud', 'iam'),
     P('''The first half of this chapter was about file permissions that quietly grant more than intended. Cloud **identity and access management (IAM)** is the same idea at the scale of an entire account. [Cloud Computing](#cloud/iam) explains its parts: who (a user, a service, another cloud account) may do
@@ -334,7 +334,7 @@ crontab -l 2>&1 | tee ~/lab/engagement/recon/crontab.txt''',
        why='''Reading your own machine's honest answer to each question is the only way to know what "normal" looks like before you need to recognise "not normal" on someone else's, and it is the same engagement-folder habit from [Rules, Law and Your Lab](#hack-rules): evidence saved as you go, not reconstructed from memory afterwards.'''),
     CHECK('hack-priv-checkpoint', 'Privilege escalation checkpoint',
           Q('What makes a sudo rule allowing `NOPASSWD: /usr/bin/vim` a serious finding, even though it names only one program?',
-            [('Vim is always insecure', False), ('A general-purpose editor run as root can read or write any file the invoking shell can reach, which is effectively full root access', True), ('NOPASSWD affects every command, not just vim', False), ('It only matters if the user also has SSH access', False)],
+            [('Vim is always insecure', False), ('A root editor can read and write files the invoking user could not reach', True), ('NOPASSWD affects every command, not just vim', False), ('It only matters if the user also has SSH access', False)],
             'GTFOBins catalogues exactly this: a program that is powerful enough (an editor, an interpreter, an archiver) grants root in substance even when the sudo rule looks narrow on paper.'),
           Q('Why does comparing today\'s SUID list against a saved baseline work better than reading today\'s list alone?',
             [('It is faster to run', False), ('A system has a large, constantly changing set of SUID binaries', False), ('It turns "is this dangerous?" into "what specifically is new?", which is far easier to investigate', True), ('Baselines are required by law', False)],

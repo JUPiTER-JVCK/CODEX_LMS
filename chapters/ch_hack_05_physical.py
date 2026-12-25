@@ -11,7 +11,7 @@ blocks = [
     WIDGET('hkhero', ch='physical'),
     CALLOUT('deep', 'A different kind of lens: the hardware is the trust boundary',
             'Every network chapter in this course asked what a protocol trusts. Here the question moves down a layer: what does the **machine itself** trust, before an operating system password even applies? Firmware trusts whatever boot device it is pointed at; a USB port trusts whatever class of device '
-            'identifies itself, with no verification that the claim is true; a powered-on, unlocked session trusts whoever is sitting at the keyboard. Full-disk encryption, a firmware password and device-control policy exist specifically to move that trust boundary back up to something a password can protect.'),
+            'identifies itself, with no verification that the claim is true; a powered-on, unlocked session trusts whoever is sitting at the keyboard. On a Mac laptop with Apple silicon, a new USB accessory may need approval before it can connect. Full-disk encryption, a firmware password and device-control policy exist specifically to move that trust boundary back up to something a password can protect.'),
 
     H2('Remote or physical: what each of them needs', 'vectors'),
     P('''[Active Reconnaissance](#hack-enum) built a checklist from an open port to a plan. Physical access skips every step of that checklist, because it does not go through the network stack at all. Both are real, both are "gaining access", and a tester or an attacker picks whichever one the engagement\'s scope and the
@@ -36,7 +36,7 @@ blocks = [
     H2('USB: a port that trusts whatever it is told', 'usb'),
     P('''USB was designed so that plugging something in should "just work", and the cost of that convenience is the trust it extends. A USB **mass-storage** device gets read access the moment it is mounted, which is enough for the oldest physical attack there is: plug in a drive, copy files off (or
     malware on), unplug, leave. A more targeted device exploits a different assumption: the **Human Interface Device (HID)** class, used by keyboards and mice, is trusted implicitly, because the operating system has no way to ask "are you really a keyboard, or a program pretending to be one?" A device that
-    enumerates as a keyboard can simply **type**, at machine speed, the instant it is plugged into an unlocked session, opening a terminal and running whatever its author wrote into it. This is the idea behind "BadUSB" and commercial red-team tools built on it; this course does not give you a payload to
+    enumerates as a keyboard can simply **type**, at machine speed, once it is plugged into an unlocked session and, on a Mac laptop with Apple silicon, once the accessory is allowed to connect. It can then open a terminal and run whatever its author wrote into it. This is the idea behind "BadUSB" and commercial red-team tools built on it; this course does not give you a payload to
     build one, because the interesting, teachable half is the trust gap itself and the defence, not the firmware.'''),
     CALLOUT('why', 'Why "is this a keyboard?" is the wrong question to be able to ask',
             'The honest answer is that the operating system has no reliable way to tell a real keyboard from a tiny computer pretending to be one; both send the identical HID protocol. That is exactly the shape of every earlier chapter\'s protocol lens, moved onto a cable: ARP believes any reply, a resolver '
@@ -44,6 +44,7 @@ blocks = [
             'IDs you have already approved) before the claim is acted on.'),
     TABLE(['Control', 'What it does'], [
         ['Device control / allow-listing (Jamf, Intune, a Group Policy on Windows)', 'only pre-approved USB hardware IDs are allowed to enumerate at all; an unknown keyboard or drive is refused before it can send anything'],
+        ['Accessory approval on a Mac laptop with Apple silicon', 'the default asks before a new USB accessory can connect; refusing leaves the keyboard or drive unrecognised'],
         ['Disabling unused ports, or physical port blockers', 'removes the vector entirely on machines that have no legitimate need for removable USB'],
         ['Full-disk encryption', 'makes a stolen or briefly unattended **storage device** itself unreadable, independent of USB policy'],
         ['Logging USB attach/detach events and reviewing them', 'a HID device that appears for a few seconds and then is removed is an unusual pattern worth an alert; see the exercise below'],
@@ -104,7 +105,7 @@ blocks = [
     P('''An operating system login is enforced by the operating system. Change what boots, and there may be no login at all: a machine can be started from a USB installer, a recovery partition, or a second drive, and from there its **storage** is just a disk to read, with none of its own protections
     intact. This is how a lost password is legitimately reset by a repair shop, and it is exactly as available to anyone else who can briefly control what the machine boots.'''),
     TABLE(['Protection', 'What it stops', 'What it does not stop'], [
-        ['Firmware password (Macs with an Intel processor), a UEFI/BIOS supervisor password', 'changing the boot device or boot order without the password', 'nothing, if the password is blank, default, or resettable by a jumper/NVRAM clear with physical access'],
+        ['Firmware password (Macs with an Intel processor), a UEFI/BIOS supervisor password', 'changing the boot device or boot order without the password', 'a boot change when the password is blank, default, or resettable by a jumper or an NVRAM clear; taking an unencrypted drive out and reading it elsewhere'],
         ['Secure Boot', 'booting an unsigned or tampered operating system image', 'booting a **different, legitimately signed** OS or recovery tool, which is often all that is needed'],
         ['Full-disk encryption (FileVault, BitLocker)', 'reading the disk\'s contents at all without the unlock key, however it is booted', 'a session that is already unlocked when the machine is taken; it protects data at rest only, as [Defending Your Mac and Servers](#defend/macos) also says of FileVault'],
     ], 'What stops an alternate boot, and what only encryption stops'),

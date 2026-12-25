@@ -285,7 +285,7 @@
   },
   {
    "t": "p",
-   "text": "Two more builtins skip part of the search. `command ls` ignores any alias or function called `ls`, and `builtin cd` runs the shell's own `cd` even when a function of that name hides it. The cards of all five are in [Finding out what a name means](#zsh-basics/ref-resolve).",
+   "text": "Two more builtins skip part of the search. `command ls` ignores any alias, function, or builtin called `ls`, so `command cd` does not change the shell’s folder, and `builtin cd` runs the shell's own `cd` even when a function of that name hides it. The cards of all five are in [Finding out what a name means](#zsh-basics/ref-resolve).",
    "line": 93
   },
   {
@@ -1506,8 +1506,8 @@
     },
     {
      "kind": "pipe",
-     "desc": "Edit every file that mentions a host name (nano opens them one after another)",
-     "code": "grep -l 'example.com' *.zsh | xargs nano",
+     "desc": "List every file that mentions a host name. nano reads the keyboard, so it cannot take this list from a pipe",
+     "code": "grep -l 'example.com' *.zsh",
      "out": "",
      "anat": null,
      "line": 874
@@ -2847,7 +2847,7 @@
    "how": [
     {
      "t": "p",
-     "text": "`command name args` runs `name` while skipping any alias or function of that name. That is how a function named `ls` can still call the real one without recursing. `command -v name` prints how the name resolves and **succeeds or fails by exit status**, which makes it the portable way to test whether something exists in scripts that must work in bash and zsh. `-p` searches a default `PATH` that is guaranteed to find the system utilities.",
+     "text": "`command name args` runs `name` while skipping any alias, function, or builtin of that name. In zsh, `command cd` does not change the shell’s folder. That is how a function named `ls` can still call the real one without recursing. `command -v name` prints how the name resolves and **succeeds or fails by exit status**, which makes it the portable way to test whether something exists in scripts that must work in bash and zsh. `-p` searches a default `PATH` that is guaranteed to find the system utilities.",
      "line": 1
     }
    ],

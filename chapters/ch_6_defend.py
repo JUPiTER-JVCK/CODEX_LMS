@@ -198,7 +198,7 @@ blocks = [
 
     [sshd]
     enabled = true
-    # Debian 12+ and Ubuntu log sshd to the journal, not a file
+    # Debian 12 and later may keep sshd logs only in the journal; Ubuntu Server normally writes /var/log/auth.log as well, and backend = systemd reads the journal on both
     backend = systemd
     '''),
     CMD('fail2ban-client', 'sec-linux', 'linux', 'Control fail2ban: see which jails run, who is banned, and unban addresses.',

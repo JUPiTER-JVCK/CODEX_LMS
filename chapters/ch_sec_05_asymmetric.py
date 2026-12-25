@@ -120,8 +120,7 @@ blocks = [
     forged = (c * pow(2, e, n)) % n
     print("receiver decrypts the tampered ciphertext to:", pow(forged, d, n), "(twice", m, ")")
     '''),
-    P('''Real systems **pad** the message with randomness and structure before the exponentiation, so equal messages encrypt differently and a tampered ciphertext no longer decrypts to something valid. The standard schemes are **OAEP** (for encryption) and **PSS** (for signatures), both of which hash and mask the message with a random seed. The older **PKCS#1 v1.5** padding is deterministic enough
-    to be attacked by a *padding oracle* (Bleichenbacher, 1998, and again as ROBOT in 2017). OAEP also limits the message: a 2048-bit key with SHA-256 can encrypt at most `256 − 2·32 − 2 = 190` bytes. That is the reason RSA never encrypts bulk data: it encrypts a short symmetric key, the hybrid pattern below.'''),
+    P('''Real systems **pad** the message with randomness and structure before the exponentiation, so equal messages encrypt differently and a tampered ciphertext no longer decrypts to something valid. The standard schemes are **OAEP** (for encryption) and **PSS** (for signatures), both of which hash and mask the message with a random seed. PKCS#1 v1.5 encryption padding is random, but its format is rigid, so a server that reveals whether padding was valid can be used as a *padding oracle* (Bleichenbacher, 1998, and again as ROBOT in 2017). OAEP also limits the message: a 2048-bit key with SHA-256 can encrypt at most `256 − 2·32 − 2 = 190` bytes. That is the reason RSA never encrypts bulk data: it encrypts a short symmetric key, the hybrid pattern below.'''),
     CALLOUT('danger', 'Randomness is part of the key', '''RSA fails badly when the primes are not random. If two devices ever generate keys with a common prime, anyone can compute `gcd(n₁, n₂)`, which is a prime factor of both, and both keys are broken without a single factoring operation. Researchers found exactly this on the internet in 2012, in routers and embedded devices that generated keys at first boot before they had collected entropy. You can do it yourself in the exercise below.'''),
     EX('crypto-ex-toy-rsa', 'Build RSA', 'py',
        '''Write `make_keys(p, q, e)` that returns `(n, d)`, and `rsa(m, key, n)` that computes `m` raised to `key` modulo `n` (the same operation encrypts, with `e`, and decrypts, with `d`). Check it with `p=61, q=53, e=17`, then with larger primes. Print the ciphertext of 65 and the decrypted result.''',
@@ -272,7 +271,7 @@ blocks = [
         return result
 
     print("k*G for k = 1..19:", [mul(k, G) for k in range(1, 20)])
-    print("order of G:", next(k for k in range(1, 40) if mul(k, G) is None), " (19 points plus infinity)")
+    print("order of G:", next(k for k in range(1, 40) if mul(k, G) is None), " (18 points plus infinity)")
 
     alice, bob = 3, 7                                    # private keys
     A, B = mul(alice, G), mul(bob, G)                    # public keys, sent in the open
@@ -332,7 +331,7 @@ blocks = [
                                                                   recipient: ⟪g:PRIVATE key⟫ unwraps K, K decrypts the message
     '''),
     WIDGET('cryptoseq', name='hybrid'),
-    P('''The browser can do the key-agreement variant in a few lines: two parties each generate an ECDH key pair (P-256), exchange *only the public halves*, and each derives the same AES key. Alice encrypts a message for Bob; Bob decrypts it. Nothing secret was sent:'''),
+    P('''The browser can do the key-agreement variant in a few lines: two parties each generate an ECDH key pair (P-256), exchange *only the public halves*, and each derives the same AES key. This browser example asks `deriveKey` to turn the ECDH secret straight into an AES key; a real protocol runs that secret through HKDF first. Alice encrypts a message for Bob; Bob decrypts it. Nothing secret was sent:'''),
     JSRUN('''
     const enc = new TextEncoder(), dec = new TextDecoder();
     const ecdh = { name: 'ECDH', namedCurve: 'P-256' };

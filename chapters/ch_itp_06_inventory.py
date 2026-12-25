@@ -53,7 +53,7 @@ blocks = [
             H3('2. Collect from this Mac'),
             P('''Run `lsof -nP -iTCP -sTCP:LISTEN` and save the output with the date: `lsof -nP -iTCP -sTCP:LISTEN > listen-$(date +%F).txt`. Compare it with Remote ports. Add UDP: `lsof -nP -iUDP`.'''),
             H3('3. Containers'),
-            P('''In the lab folder, start the compose project (`docker compose -f compose.yaml up -d`) and look at it in the Containers panel and in `docker ps --format '{{.Names}}\\t{{.Ports}}'`. Which published ports are on `0.0.0.0`? Then stop it: `docker compose -f compose.yaml down`.'''),
+            P('''Start the compose project only on a network you control. In the lab folder, start it (`docker compose -f compose.yaml up -d`) and look at it in the Containers panel and in `docker ps --format '{{.Names}}\\t{{.Ports}}'`. Note which published ports are on `0.0.0.0`, then stop it with `docker compose -f compose.yaml down`.'''),
             H3('4. Other lab hosts'),
             P('''For each lab host you own, list its sockets over SSH (`ssh host 'ss -tlnp'`) or with Remote ports. Use Bonjour to find anything that announces itself that you had forgotten.'''),
             H3('5. Write the inventory'),

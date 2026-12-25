@@ -71,7 +71,7 @@
 
   SC['js-async'] = function () {
     var o = '';
-    ['network', 'clock', 'mouse'].forEach(function (s, i) { var y = 22 + i * 54; o += box(28, y, 96, 36, 'mu', 8) + text(76, y + 23, s, 'tb mid') + path('M128 ' + (y + 18) + 'C170 ' + (y + 18) + ' 170 ' + (i ? 138 : 52) + ' 206 ' + (i ? 138 : 52), 'smu w2 flow'); });
+    ['network', 'clock', 'mouse'].forEach(function (s, i) { var y = 22 + i * 54; o += box(28, y, 96, 36, 'mu', 8) + text(76, y + 23, s, 'tb mid') + path('M128 ' + (y + 18) + 'C170 ' + (y + 18) + ' 170 138 206 138', 'smu w2 flow'); });
     [['promises', 'a', 52, 'first'], ['tasks', 'b', 138, 'then']].forEach(function (q) { o += box(212, q[2] - 24, 196, 48, 'panel', 9) + box(212, q[2] - 24, 196, 48, 's' + q[1] + ' w2', 9) + map(3, function (i) { return box(336 - i * 58, q[2] - 13, 52, 26, q[1], 5, 'opacity="' + n(1 - i * 0.25) + '"'); }) + text(222, q[2] - 32, q[0], 'tb') + path('M412 ' + q[2] + 'C450 ' + q[2] + ' 450 95 476 95', 's' + q[1] + ' w3 flow') + text(458, q[2] > 95 ? 158 : 42, q[3], 'tx mid'); });
     o += dot(534, 95, 52, 'smu w2') + '<circle cx="534" cy="95" r="44" class="sa w3 spin" stroke-dasharray="58 11"/>' + text(534, 92, 'one', 'tb mid') + text(534, 109, 'thread', 'tb mid') + arrow(590, 95, 616, 95, 'sink w2');
     ['onData()', 'draw()', 'fetch()'].forEach(function (s, i) { o += box(624, 44 + i * 34, 106, 28, i ? 'mu' : 'ink', 5) + (i ? text(677, 62.5 + i * 34, s, 'tx mid') : code(677, 62.5, s, 'panel', ';text-anchor:middle')); });

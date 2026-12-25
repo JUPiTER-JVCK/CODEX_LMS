@@ -93,7 +93,7 @@ blocks = [
     SH('''
     brew install zeek suricata
     mkdir -p ~/lab/zeek && cd ~/lab/zeek
-    zeek -C -r ~/lab/capture.pcap                         # writes conn.log, dns.log, http.log, ssl.log …
+    zeek -C -r ~/lab/trace.pcap                         # after the capture chapter has written trace.pcap; writes conn.log, dns.log, http.log, ssl.log …
     cat dns.log | zeek-cut query | sort | uniq -c | sort -rn | head
     '''),
     P('On a Mac, `log show --last 1h --predicate \'process == "sshd-session" OR process == "loginwindow"\'` shows logins. The rules of the [Sigma project](https://github.com/SigmaHQ/sigma) are worth reading even if you never run them. Each is a short lesson on what an attack looks like from the inside. [MITRE ATT&CK](https://attack.mitre.org/) lists for every technique how it can be noticed.'),

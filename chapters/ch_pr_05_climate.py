@@ -89,14 +89,14 @@ blocks = [
     P('Even perfectly clean numbers can lie. In Adelaide the early readings come from a different kind of stand, which showed higher values on sunny days, and the station was moved away and decades later back again. In New York the city grew round the park. In Uppsala nobody was at fault: the readings between 1866 and 1960 are simply not in **this** collection, although they exist elsewhere.'),
     P('Weather services correct such breaks by comparing neighbouring stations. Those versions are called *homogenised*. For your question that means: write next to the result which data you used and what you know about the station. And look at a second one nearby. If both say the same, that is worth more than any formula.'),
     H2('One number, and how certain it is', 'trend'),
-    P('The slope of the line is quickly computed. The important part is the question behind it. If the weather had rolled its dice differently, how different could the slope have been? We take the deviations from the line, shuffle them anew two thousand times, compute the slope each time, and look at where the middle 95% lie. You know this from [Statistics](#stats).'),
+    P('The slope of the line is quickly computed. The important part is the question behind it. If the weather had rolled its dice differently, how different could the slope have been? We take the deviations from the line, shuffle them anew two thousand times, compute the slope each time, and look at where the middle 95% lie. You know this from [Data Science](#datascience).'),
     P('With one refinement. A warm year is often followed by another. If we shuffled the years one by one, we would destroy that connection and pretend to be more certain than we are. So we shuffle **blocks** of five years.'),
     SRC('climate', 'climate.py', 'def trend(points', 'return s * 10'),
     TERM('''
     $ python3 climate.py report USW00094728
     Ny City Cntrl Park: 156 complete years between 1870 and 2025.
     Normal (1961 to 1990) is 12.6 °C. The last ten complete years were +1.1 °C from that.
-    Over the last 50 years: +0.24 °C per decade, with 95% certainty between +0.15 and +0.33.
+    Over the last 50 years: +0.24 °C per decade; the middle 95% of the resampled slopes lie between +0.15 and +0.33.
     Of the ten warmest years, 6 were after 1999. The warmest was 2024 with 14.4 °C.
     Fastest change: winter +0.40, autumn +0.28, summer +0.13, spring +0.13 °C per decade.
     '''),

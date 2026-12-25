@@ -456,7 +456,7 @@ blocks = [
 
     CHECK('rfdev-nrf-checkpoint', 'One small radio',
           Q('Nordic firmware runs on the Raytac dongle, and most lights stay dark. Best first check?', [('Flash it again', False), ('Read the device’s USB name', True), ('Replace the dongle', False)], 'The firmware may drive pins where no light is fitted.'),
-          Q('How do you start the factory bootloader?', [('Hold SW1 while plugging in', True), ('Press SW1 twice in Wireshark', False), ('It starts on every boot', False)], 'Without the button, the dongle runs your program.'),
+          Q('How do you make the application wait for an update?', [('Hold SW1 while plugging in', True), ('Press SW1 twice in Wireshark', False), ('It starts on every boot', False)], 'The bootloader still runs first on every boot, for a moment. Holding SW1 while plugging in is what makes it wait for an update. Without the button, the dongle then runs your program.'),
           Q('A program that you flashed crashes at once. How do you recover?', [('Hold SW1 while plugging in and send a good one: the bootloader is untouched', True), ('The dongle is lost', False), ('Wait until the battery is empty', False)], 'Only overwriting the bootloader or the MBR needs a debug probe.'),
           Q('The update package holds a SHA-256 and no signature. What is it protected against?', [('Transmission errors only', True), ('A malicious publisher', False), ('Reading by others', False)], 'Anybody can compute a hash of their own image.'),
           Q('Why can one nRF52840 not listen to all three advertising channels at once?', [('Its single radio is tuned to one frequency and needs time to change', True), ('USB is too slow', False), ('The licence forbids it', False)], 'One radio is one ear.'),

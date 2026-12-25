@@ -80,7 +80,7 @@ blocks = [
                        ⟪y:event A⟫                     ⟪y:event B⟫
       Wi-Fi          ──────●───────────────────────────●──────────▶   ⟪d:correct⟫
       BLE dongle     ───●───────────────────────────●─────────────▶   ⟪d:always 2.4 s early:⟫ ⟪b:offset⟫
-      SDR computer   ──────●─────────────────────────────●────────▶   ⟪d:runs too fast:⟫ ⟪r:drift⟫
+      SDR computer   ──────●─────────────────────────────●────────▶   ⟪d:runs slow by 15 ppm:⟫ ⟪r:drift⟫
     '''),
     P('''Two different errors are at work. An **offset** is the same all the time and disappears after one correction. **Drift** grows. To measure both, you need two events that *every* instrument can see, one at the beginning and one at the end. In radio work you can make such an event yourself: switch your own access point off and on, press a button on your own sensor, or start your own beacon. Then a straight line does the rest:'''),
     RUN('''
@@ -113,14 +113,14 @@ blocks = [
     # one message every ten minutes, a receiver that hears 70% of them
     for minutes in (10, 30, 60):
         chance = 1 - 0.3 ** (minutes // 10)
-        print(f"listening for {minutes} minutes finds the sensor with probability {chance:.0%}")
+        print(f"listening for {minutes} minutes finds the sensor with probability {chance:.2%}")
     '''),
     P('''The second part shows how to plan. If you want to say with some confidence that a certain kind of sensor is not there, you must first know how often it sends and how well you hear it. Prove that with a *known* device at the same place: **a negative result is only worth something if a positive one was possible.** So put your own sensor in the same corner first. If you cannot hear that one, silence means nothing.'''),
 
     H2('What may be reported?', 'evidence'),
     P('''A colleague has drafted seven lines. Some are true, some are unsupported, and at least one is true but none of your business. For each line ask three questions: is the asset in scope, was the evidence checked, and is the claim larger than the evidence?'''),
     WIDGET('rfreport', items=[{'text': t, 'keep': k, 'why': w} for t, k, w in ITEMS]),
-    P('''The most dangerous line is the one about the 6 GHz access point. It joins two correct facts, a silent receiver and a missing access point, with a “because” that nobody tested.'''),
+    P('''The most dangerous line is the one about the 6 GHz access point. It treats a missing access point as a correct fact, with a “because” that nobody tested. The lab never tested the access point, and the capture contains its beacons.'''),
 
     H2('Work through the layers', 'layers'),
     P('''How do you know that you have not forgotten something? Walk up the stack for each asset. The table is the [layer-by-layer threat model](#wltest/diagnose) turned into a checklist, with the evidence that a *passive* observer can get:'''),
@@ -232,10 +232,18 @@ c2:5e:10:00:00:01,pairs without MITM protection,ble-pairing.pcap:btsmp.mitm_flag
            Advice      Repeat with a reference carrier before the sensor is blamed.
            Limits      No reference was recorded.
 
+       F4  LabNet-6 requires protected management frames
+           Severity    low (confidence: high)
+           Observed    02:1a:11:00:00:03 requires PMF.
+           Evidence    wifi-beacons.pcap, packets 3 and 6, wlan.rsn.capabilities.mfpr
+           Meaning     A forged unprotected management frame would be ignored on this network.
+           Advice      Keep PMF required.
+           Limits      Beacons only. The observing computer did not survey 6 GHz itself.
+
     4  NOT EXAMINED
        lab-zigbee: a capture exists, and the network key was not used. Joining was not tested.
-       6 GHz: the adapter's country setting disabled the band on the observing computer. The beacon in
-       the file came from another source and is not part of the findings.
+       6 GHz: the adapter's country setting disabled the band on the observing computer, so a live
+       survey of that band was not done. The LabNet-6 beacon is in wifi-beacons.pcap from this capture.
 
     5  METHOD, TOOLS AND FILES
        Session log with versions and deviations: appendix A. SHA-256 of every file: appendix B.
