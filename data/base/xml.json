@@ -685,165 +685,9 @@
    "line": 433
   },
   {
-   "t": "cmd",
-   "name": "DOMParser.parseFromString()",
-   "cat": "web-xml",
-   "os": "browser",
-   "sum": "Parse a string of XML, SVG or HTML into a new Document object.",
-   "syntax": "new DOMParser().parseFromString(string, 'application/xml' | 'text/xml' | 'image/svg+xml' | 'application/xhtml+xml' | 'text/html') -> Document",
-   "how": [
-    {
-     "t": "p",
-     "text": "The MIME type picks the parser. The XML types run a namespace-aware XML parser and return an `XMLDocument`; `text/html` runs the HTML parser (scripts inside are marked not to run). The new document is not attached to the page and has no rendering, so parsing is safe for display purposes, and you query it with the usual DOM methods.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "The XML parser never throws. On a well-formedness error it returns a document containing a `<parsererror>` element with an engine-specific message, and in Chrome a partial tree up to the error. Always test for it before trusting the result.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "parse",
-    "xml",
-    "html"
-   ],
-   "see": [
-    "XMLSerializer.serializeToString()",
-    "document.evaluate()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Parse and check",
-     "code": "const doc = new DOMParser().parseFromString(text, 'application/xml'); if (doc.querySelector('parsererror')) throw new Error('not well-formed');",
-     "out": "",
-     "anat": null,
-     "line": 447
-    },
-    {
-     "kind": "pipe",
-     "desc": "Fetch, parse, query, map",
-     "code": "fetch('/data/feed.rss').then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'application/xml')).then((doc) => [...doc.querySelectorAll('item > title')].map((el) => el.textContent)).then(console.log)",
-     "out": "",
-     "anat": null,
-     "line": 449
-    }
-   ],
-   "gotchas": [
-    "`parseFromString(text, 'text/xml')` of an HTML page with `<br>` or `&nbsp;` fails; HTML is not XML. Use `text/html` for web pages."
-   ],
-   "notes": [],
-   "line": 437
-  },
-  {
-   "t": "cmd",
-   "name": "XMLSerializer.serializeToString()",
-   "cat": "web-xml",
-   "os": "browser",
-   "sum": "Turn a DOM node or document back into XML text, with correct escaping.",
-   "syntax": "new XMLSerializer().serializeToString(node) -> string",
-   "how": [
-    {
-     "t": "p",
-     "text": "Walks the subtree and writes XML: `&`, `<` and `>` in text become entity references, quotes in attribute values become `&quot;`, empty elements are written self-closed (`<backup/>`), and namespace declarations are added where needed so the output parses back to the same tree. It does not emit an XML declaration and does not pretty-print; whitespace text nodes are written exactly as they are.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Serializing an HTML element gives XHTML-style output with the XHTML namespace on the top element, which is how you produce XML from an HTML page (for example an inline `<svg>` saved as a file).",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "serialize",
-    "xml"
-   ],
-   "see": [
-    "DOMParser.parseFromString()",
-    "document.implementation.createDocument()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Save the SVG chart on the page as a file's worth of text",
-     "code": "const svgText = new XMLSerializer().serializeToString(document.querySelector('svg'));",
-     "out": "",
-     "anat": null,
-     "line": 465
-    },
-    {
-     "kind": "pipe",
-     "desc": "Build, serialize, send",
-     "code": "fetch('/api/echo', { method: 'POST', headers: { 'Content-Type': 'application/xml' }, body: new XMLSerializer().serializeToString(doc) }).then((r) => r.json()).then((j) => console.log(j.body))",
-     "out": "",
-     "anat": null,
-     "line": 467
-    }
-   ],
-   "gotchas": [],
-   "notes": [],
-   "line": 455
-  },
-  {
-   "t": "cmd",
-   "name": "element.getElementsByTagName()",
-   "cat": "web-xml",
-   "os": "browser",
-   "sum": "Return a live collection of descendants with a given qualified name; getElementsByTagNameNS() matches namespace and local name.",
-   "syntax": "el.getElementsByTagName(qualifiedName | '*')    el.getElementsByTagNameNS(namespaceURI | '*', localName | '*')",
-   "how": [
-    {
-     "t": "p",
-     "text": "The oldest DOM lookup, and still useful on XML because it matches the **qualified name** as written, prefix included: `getElementsByTagName('lab:severity')`. The NS variant ignores prefixes and compares the namespace URI and local name, which is the robust choice when documents may use different prefixes (or a default namespace) for the same vocabulary. `'*'` is a wildcard for either part.",
-     "line": 1
-    },
-    {
-     "t": "p",
-     "text": "Both return a **live** `HTMLCollection`. In HTML documents tag names match case-insensitively; in XML documents, exactly.",
-     "line": 3
-    }
-   ],
-   "tags": [
-    "select",
-    "namespaces",
-    "live collection"
-   ],
-   "see": [
-    "DOMParser.parseFromString()",
-    "document.evaluate()"
-   ],
-   "flags": [],
-   "examples": [
-    {
-     "kind": "ex",
-     "desc": "Every Atom entry, whatever prefix the feed used",
-     "code": "doc.getElementsByTagNameNS('http://www.w3.org/2005/Atom', 'entry')",
-     "out": "",
-     "anat": null,
-     "line": 482
-    },
-    {
-     "kind": "pipe",
-     "desc": "Count elements per name in any XML document",
-     "code": "Object.entries(Object.groupBy([...doc.getElementsByTagName('*')], (el) => el.nodeName)).map(([k, v]) => `${k} ${v.length}`).join('\\n')",
-     "out": "",
-     "anat": null,
-     "line": 484
-    }
-   ],
-   "gotchas": [
-    "In an XML document, `getElementsByTagName('Device')` and `('device')` are different queries."
-   ],
-   "notes": [],
-   "line": 472
-  },
-  {
    "t": "h",
    "level": 2,
-   "text": "XPath in depth",
+   "text": "XPath: query the tree in every direction",
    "id": "xpath",
    "line": 490
   },
@@ -1498,7 +1342,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "XSLT in one example",
+   "text": "XSLT: transform XML with templates",
    "id": "xslt",
    "line": 847
   },
@@ -1788,7 +1632,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "XML on your Mac",
+   "text": "Property lists and plutil: XML on your Mac",
    "id": "mac",
    "line": 1079
   },
@@ -2527,6 +2371,184 @@
     }
    ],
    "line": 1534
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Command reference",
+   "id": "reference"
+  },
+  {
+   "t": "p",
+   "text": "The cards of parsing XML. They are for looking a call up, not for reading in one go."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Parsing XML",
+   "id": "ref-parse"
+  },
+  {
+   "t": "cmd",
+   "name": "DOMParser.parseFromString()",
+   "cat": "web-xml",
+   "os": "browser",
+   "sum": "Parse a string of XML, SVG or HTML into a new Document object.",
+   "syntax": "new DOMParser().parseFromString(string, 'application/xml' | 'text/xml' | 'image/svg+xml' | 'application/xhtml+xml' | 'text/html') -> Document",
+   "how": [
+    {
+     "t": "p",
+     "text": "The MIME type picks the parser. The XML types run a namespace-aware XML parser and return an `XMLDocument`; `text/html` runs the HTML parser (scripts inside are marked not to run). The new document is not attached to the page and has no rendering, so parsing is safe for display purposes, and you query it with the usual DOM methods.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The XML parser never throws. On a well-formedness error it returns a document containing a `<parsererror>` element with an engine-specific message, and in Chrome a partial tree up to the error. Always test for it before trusting the result.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "parse",
+    "xml",
+    "html"
+   ],
+   "see": [
+    "XMLSerializer.serializeToString()",
+    "document.evaluate()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Parse and check",
+     "code": "const doc = new DOMParser().parseFromString(text, 'application/xml'); if (doc.querySelector('parsererror')) throw new Error('not well-formed');",
+     "out": "",
+     "anat": null,
+     "line": 447
+    },
+    {
+     "kind": "pipe",
+     "desc": "Fetch, parse, query, map",
+     "code": "fetch('/data/feed.rss').then((r) => r.text()).then((t) => new DOMParser().parseFromString(t, 'application/xml')).then((doc) => [...doc.querySelectorAll('item > title')].map((el) => el.textContent)).then(console.log)",
+     "out": "",
+     "anat": null,
+     "line": 449
+    }
+   ],
+   "gotchas": [
+    "`parseFromString(text, 'text/xml')` of an HTML page with `<br>` or `&nbsp;` fails; HTML is not XML. Use `text/html` for web pages."
+   ],
+   "notes": [],
+   "line": 437
+  },
+  {
+   "t": "cmd",
+   "name": "XMLSerializer.serializeToString()",
+   "cat": "web-xml",
+   "os": "browser",
+   "sum": "Turn a DOM node or document back into XML text, with correct escaping.",
+   "syntax": "new XMLSerializer().serializeToString(node) -> string",
+   "how": [
+    {
+     "t": "p",
+     "text": "Walks the subtree and writes XML: `&`, `<` and `>` in text become entity references, quotes in attribute values become `&quot;`, empty elements are written self-closed (`<backup/>`), and namespace declarations are added where needed so the output parses back to the same tree. It does not emit an XML declaration and does not pretty-print; whitespace text nodes are written exactly as they are.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Serializing an HTML element gives XHTML-style output with the XHTML namespace on the top element, which is how you produce XML from an HTML page (for example an inline `<svg>` saved as a file).",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "serialize",
+    "xml"
+   ],
+   "see": [
+    "DOMParser.parseFromString()",
+    "document.implementation.createDocument()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Save the SVG chart on the page as a file's worth of text",
+     "code": "const svgText = new XMLSerializer().serializeToString(document.querySelector('svg'));",
+     "out": "",
+     "anat": null,
+     "line": 465
+    },
+    {
+     "kind": "pipe",
+     "desc": "Build, serialize, send",
+     "code": "fetch('/api/echo', { method: 'POST', headers: { 'Content-Type': 'application/xml' }, body: new XMLSerializer().serializeToString(doc) }).then((r) => r.json()).then((j) => console.log(j.body))",
+     "out": "",
+     "anat": null,
+     "line": 467
+    }
+   ],
+   "gotchas": [],
+   "notes": [],
+   "line": 455
+  },
+  {
+   "t": "cmd",
+   "name": "element.getElementsByTagName()",
+   "cat": "web-xml",
+   "os": "browser",
+   "sum": "Return a live collection of descendants with a given qualified name; getElementsByTagNameNS() matches namespace and local name.",
+   "syntax": "el.getElementsByTagName(qualifiedName | '*')    el.getElementsByTagNameNS(namespaceURI | '*', localName | '*')",
+   "how": [
+    {
+     "t": "p",
+     "text": "The oldest DOM lookup, and still useful on XML because it matches the **qualified name** as written, prefix included: `getElementsByTagName('lab:severity')`. The NS variant ignores prefixes and compares the namespace URI and local name, which is the robust choice when documents may use different prefixes (or a default namespace) for the same vocabulary. `'*'` is a wildcard for either part.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Both return a **live** `HTMLCollection`. In HTML documents tag names match case-insensitively; in XML documents, exactly.",
+     "line": 3
+    }
+   ],
+   "tags": [
+    "select",
+    "namespaces",
+    "live collection"
+   ],
+   "see": [
+    "DOMParser.parseFromString()",
+    "document.evaluate()"
+   ],
+   "flags": [],
+   "examples": [
+    {
+     "kind": "ex",
+     "desc": "Every Atom entry, whatever prefix the feed used",
+     "code": "doc.getElementsByTagNameNS('http://www.w3.org/2005/Atom', 'entry')",
+     "out": "",
+     "anat": null,
+     "line": 482
+    },
+    {
+     "kind": "pipe",
+     "desc": "Count elements per name in any XML document",
+     "code": "Object.entries(Object.groupBy([...doc.getElementsByTagName('*')], (el) => el.nodeName)).map(([k, v]) => `${k} ${v.length}`).join('\\n')",
+     "out": "",
+     "anat": null,
+     "line": 484
+    }
+   ],
+   "gotchas": [
+    "In an XML document, `getElementsByTagName('Device')` and `('device')` are different queries."
+   ],
+   "notes": [],
+   "line": 472
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Key terms and what comes next",
+   "id": "next"
   },
   {
    "t": "p",
