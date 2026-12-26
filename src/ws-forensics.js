@@ -271,11 +271,16 @@
     const first = field(root, 'Earlier event name', '');
     const second = field(root, 'Later event name', '');
     let step = 0;
-    const line = h('p', { class: 'foren-step', text: 'Timeline hidden until you check.' });
+    const line = h('p', { class: 'foren-step', text: 'Timeline hidden until a zone is set.' });
+    function capturedRows() {
+      return capture.textContent.split('\n').filter(row => row && !row.startsWith('Date,'));
+    }
     V.button(root, 'Step', () => {
       if (capture.hidden) return;
-      step = (step + 1) % 3;
-      line.textContent = ['first user-file stamp', 'modify of the deleted note', 'later new file'][step];
+      const rows = capturedRows();
+      if (!rows.length) return;
+      step = (step + 1) % rows.length;
+      line.textContent = rows[step];
     });
     V.button(root, 'Check', () => {
       if (!zone) {
@@ -296,7 +301,7 @@
       setResult(out, 'Order the modify of the deleted note before the later new file, in the case zone.', 'bad');
     }, true);
     root.append(modelNote('Simplified model: the book image mactime rows for UTC and for America/New_York.'), line, capture, out);
-    if (reduceMotion()) line.textContent = 'Timeline hidden until you check. Use Step after the check if you want the rows one at a time.';
+    if (reduceMotion()) line.textContent = 'Set the zone, then use Step to read the captured rows one at a time.';
     return root;
   };
 
@@ -438,15 +443,14 @@ OFFSET (V)	PID	TID	PPID	COMM
 
   W.forenmemory = function (args) {
     const a = args || {};
-    const root = V.card(a.title || 'Read the process list', a.about || 'Find each parent by PPID. The captured process rows stay hidden until you check.');
-    const out = resultBox();
+    const root = V.card(a.title || 'Read the process list', a.about || 'Find each parent by PPID. The captured process rows are the evidence. The parent result stays closed until you check.');
+    const out = h('p', { class: 'foren-result', role: 'status', text: 'Answer first. The parent result stays closed until you check.' });
     const capture = captureBox(PSLIST + '\nTree:\n' + PSTREE);
+    capture.hidden = false;
     const pidA = field(root, 'Parent PID of PID 82, or none', '');
     const pidB = field(root, 'Parent PID of PID 1, or none', '');
-    const dl = h('div', { class: 'foren-dl', hidden: true });
+    const dl = h('div', { class: 'foren-dl' });
     V.button(root, 'Check', () => {
-      reveal(capture);
-      dl.hidden = false;
       const a82 = pidA.value.trim().toLowerCase();
       const a1 = pidB.value.trim().toLowerCase();
       const idx82 = PSLIST_ROWS.findIndex(r => r.pid === '82');
