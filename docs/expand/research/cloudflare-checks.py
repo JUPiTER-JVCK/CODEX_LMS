@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the exact examples written in cloudflare.md."""
 
+import re
 from pathlib import Path
 
 BRIEF = Path(__file__).with_name("cloudflare.md").read_text(encoding="utf-8")
@@ -11,23 +12,13 @@ def require(phrase):
         raise AssertionError(f"brief is missing: {phrase}")
 
 
-def header(headers, name):
-    for key, value in headers.items():
-        if key.lower() == name:
-            return value
-    return None
+def from_cache(headers):
+    lowered = {str(key).lower(): str(value) for key, value in headers.items()}
+    return lowered.get("cf-cache-status", "").lower() == "hit" and "age" in lowered
 
 
-def source_of(headers):
-    value = header(headers, "x-answer")
-    if value in {"cache", "edge", "origin"}:
-        return value
-    return "unknown"
-
-
-def is_hit(headers):
-    value = header(headers, "cf-cache-status")
-    return value is not None and value.upper() == "HIT"
+def origin_was_asked(log_lines, path):
+    return f"origin saw {path}" in log_lines
 
 
 def check_time():
@@ -68,38 +59,48 @@ def check_time():
 
 def main():
     require("# Research brief: Cloudflare")
-    require("Where did this request get its answer: cache, edge or origin?")
-    require("Ready on http://127.0.0.1:8787")
+    require("Where did this request get its answer: the Worker, the cache, or the origin?")
+    require("hera.ns.cloudflare.com.")
+    require("elliott.ns.cloudflare.com.")
+    require("192.0.2.2")
+    require("CF-Cache-Status")
+    require("25.5 ms")
+    require("origin saw /item")
+    require("page body")
+    require("origin body")
     require("4.177.0")
-    require("X-Answer: edge")
-    require("x-answer: cache")
-    require("CF-Cache-Status: HIT")
-    require("X-Answer: origin")
-    require("lab plain")
-    require("X-Lab: fresh")
-    require("Network connection lost")
-    require("They do not pause or limit usage")
+    require("outbound-only")
+    require("start with Workers")
     require("NOT RUN")
-    require("budget alert")
+    require("no header that states the answer")
+    if "X-Answer" in BRIEF:
+        raise AssertionError("the brief still names the header that stated the answer")
     for number in range(1, 9):
         require(f"### Lab {number} —")
+    before_labs = BRIEF.split("### Lab 1", 1)[0]
+    if "page body" in before_labs or "origin body" in before_labs or "25.5 ms" in before_labs:
+        raise AssertionError("a project result is stated before the labs")
     lab_block = BRIEF.split("### Lab 1", 1)[1].split("## 6.", 1)[0]
-    if "/edge" in lab_block or "/from-origin" in lab_block or "edge answer" in lab_block:
-        raise AssertionError("a lab uses a project path or the project body")
+    if "/page" in lab_block or "/item" in lab_block or "page body" in lab_block or "origin body" in lab_block:
+        raise AssertionError("a lab uses a project path or a project body")
+    if re.search(r"match(ing)? quiz|naming quiz", BRIEF, re.I):
+        raise AssertionError("a quiz lab is still described")
+    if "reader records their own" in BRIEF.lower():
+        raise AssertionError("a lab still asks the reader to record their own result")
 
-    assert source_of({"X-Answer": "edge"}) == "edge"
-    assert source_of({"x-answer": "cache"}) == "cache"
-    assert source_of({"X-Answer": "origin"}) == "origin"
-    assert source_of({}) == "unknown"
-    require('`{ "X-Answer": "edge" }` returns `edge`')
-    require("`{}` returns `unknown`")
-
-    assert is_hit({"CF-Cache-Status": "HIT"}) is True
-    assert is_hit({"cf-cache-status": "hit"}) is True
-    assert is_hit({"CF-Cache-Status": "MISS"}) is False
-    assert is_hit({}) is False
-    require('`{ "CF-Cache-Status": "HIT" }` is true')
+    assert from_cache({"CF-Cache-Status": "HIT", "Age": "0"}) is True
+    assert from_cache({"cf-cache-status": "hit", "age": "0"}) is True
+    assert from_cache({"Cache-Control": "max-age=60"}) is False
+    assert from_cache({}) is False
+    assert from_cache({"CF-Cache-Status": "HIT"}) is False
+    require('`{ "CF-Cache-Status": "HIT", "Age": "0" }` is true')
     require("`{}` is false")
+
+    assert origin_was_asked(["origin saw /lab-item"], "/lab-item") is True
+    assert origin_was_asked(["origin saw /lab-item"], "/lab-note") is False
+    assert origin_was_asked([], "/lab-item") is False
+    require("path `/lab-item` is true")
+    require("path `/lab-note` is false")
 
     check_time()
     print("all checks passed")
