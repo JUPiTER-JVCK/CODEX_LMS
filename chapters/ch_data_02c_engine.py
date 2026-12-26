@@ -189,7 +189,7 @@ blocks = [
                cache.insert(0, page)
            return n
        ''',
-       hints=['On a hit, move the page to the front of the list.', 'On a miss with a full cache, drop the page at the end before inserting at the front.'],
+       hints=['A request for a page already in the cache still counts as a use.', 'On a miss, load the page; if the cache is full, evict one page to make room.'],
        starter='def misses(accesses, frames):\n    return len(accesses)',
        check='assert misses([1,2,3,4,1,2,5,1,2,3,4,5], 3) == 10\nassert misses([], 4) == 0\nassert misses([7,7,7], 1) == 1',
        why='This is LRU: the page at the end of the list was touched longest ago. A single long scan can still evict everything useful, which is why databases use smarter variants.'),

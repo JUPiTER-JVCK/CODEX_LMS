@@ -165,7 +165,7 @@ blocks = [
            weight = var_b / (var_a + var_b)
            return weight * a + (1 - weight) * b, var_a * var_b / (var_a + var_b)
        ''',
-       hints=['Trust the less uncertain reading more: its weight is the other variance divided by the sum.', 'The combined variance is the product over the sum.'],
+       hints=['The sharper reading, the one with smaller variance, should pull the average more.', 'After fusion, the uncertainty should be smaller than either variance on its own.'],
        starter='def combine(a, var_a, b, var_b):\n    return (a + b) / 2, var_a + var_b',
        check='from math import isclose\nest, var = combine(20.9, 0.16, 21.4, 0.04)\nassert isclose(est, 21.3, abs_tol=0.05)\nassert var < 0.04 and var > 0\nassert isclose(combine(5, 1, 5, 3)[0], 5)',
        why='More weight goes to the sharper instrument. The result is better than either source alone.'),

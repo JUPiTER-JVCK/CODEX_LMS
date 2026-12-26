@@ -141,7 +141,7 @@ blocks = [
        def bloom_contains(bits, places, item):
            return all(bits[p // 8] >> p % 8 & 1 for p in places(item))
        ''',
-       hints=['Set bit `p` with `bits[p // 8] |= 1 << p % 8`.', 'Test with `>> p % 8 & 1`.'],
+       hints=['Each bit position lies in one byte of the array; set every position that `places` returns.', '`bloom_contains` should succeed only when every one of those bits is on.'],
        starter='def bloom_add(bits, places, item):\n    pass\n\ndef bloom_contains(bits, places, item):\n    return False',
        check='bits = bytearray(2)\ndef places(s):\n    return [0, 7] if s == "a" else [7, 15]\nbloom_add(bits, places, "a")\nassert bloom_contains(bits, places, "a")\nassert not bloom_contains(bits, places, "b")\nbloom_add(bits, places, "b")\nassert bloom_contains(bits, places, "b")',
        why='The filter never says “no” to a member because every bit was set at insert time. A “probably” means every bit is on, which may be a coincidence.'),
