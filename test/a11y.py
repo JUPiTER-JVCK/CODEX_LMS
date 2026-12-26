@@ -29,10 +29,19 @@ def check(cond, msg):
 
 def contrast_script():
     return '''() => {
-      function lum(c) {
-        const m = c.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
-        if (!m) return null;
-        const f = [m[1], m[2], m[3]].map(v => {
+      function paint(c) {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, 1, 1);
+        ctx.fillStyle = c;
+        ctx.fillRect(0, 0, 1, 1);
+        const d = ctx.getImageData(0, 0, 1, 1).data;
+        return [d[0], d[1], d[2], d[3]];
+      }
+      function lum(rgb) {
+        const f = rgb.slice(0, 3).map(v => {
           v = v / 255;
           return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
         });
@@ -40,20 +49,53 @@ def contrast_script():
       }
       function bg(el) {
         let n = el;
-        while (n && n !== document.documentElement) {
-          const c = getComputedStyle(n).backgroundColor;
-          if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c;
+        while (n) {
+          const painted = paint(getComputedStyle(n).backgroundColor);
+          if (painted[3] > 10) return painted;
           n = n.parentElement;
         }
-        return getComputedStyle(document.body).backgroundColor;
+        return paint(getComputedStyle(document.body).backgroundColor);
       }
-      const sample = document.querySelector('#page p, #page h1, #page li');
-      if (!sample) return { ok: false, why: 'no text' };
-      const fg = lum(getComputedStyle(sample).color);
-      const back = lum(bg(sample));
-      if (fg == null || back == null) return { ok: false, why: 'colour' };
-      const ratio = (Math.max(fg, back) + 0.05) / (Math.min(fg, back) + 0.05);
-      return { ok: ratio >= 4.5, ratio: Math.round(ratio * 100) / 100 };
+      function visible(el) {
+        const style = getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+        const box = el.getBoundingClientRect();
+        if (box.width < 1 || box.height < 1) return false;
+        for (let n = el; n; n = n.parentElement) {
+          const s = getComputedStyle(n);
+          if (s.display === 'none' || s.visibility === 'hidden') return false;
+        }
+        return true;
+      }
+      const bad = [];
+      let worst = 99;
+      const root = document.querySelector('#page') || document.body;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const text = (node.textContent || '').replace(/\\s+/g, ' ').trim();
+        if (!text) continue;
+        const el = node.parentElement;
+        if (!el || !visible(el)) continue;
+        const fg = paint(getComputedStyle(el).color);
+        const back = bg(el);
+        const ratio = (Math.max(lum(fg), lum(back)) + 0.05) / (Math.min(lum(fg), lum(back)) + 0.05);
+        if (ratio < worst) worst = ratio;
+        if (ratio < 4.5) bad.push(text.slice(0, 40) + ' ' + (Math.round(ratio * 100) / 100));
+        if (bad.length > 8) break;
+      }
+      for (const el of document.querySelectorAll('.cb .bar, .cb .bar span, .cb .cp, .wg, .wg *')) {
+        if (!visible(el)) continue;
+        const text = (el.textContent || '').replace(/\\s+/g, ' ').trim();
+        if (!text) continue;
+        const fg = paint(getComputedStyle(el).color);
+        const back = bg(el);
+        const ratio = (Math.max(lum(fg), lum(back)) + 0.05) / (Math.min(lum(fg), lum(back)) + 0.05);
+        if (ratio < worst) worst = ratio;
+        if (ratio < 4.5) bad.push((el.className || el.tagName) + ' ' + text.slice(0, 30) + ' ' + (Math.round(ratio * 100) / 100));
+        if (bad.length > 8) break;
+      }
+      return { ok: bad.length === 0, ratio: Math.round(worst * 100) / 100, bad: bad };
     }'''
 
 
@@ -93,8 +135,14 @@ def run_browser(browser_type, engine):
             check(overflow <= 2, '%s %s %s does not scroll sideways (%s px)' % (engine, label, route, overflow))
             names = unnamed_controls(page)
             check(not names, '%s %s %s names its controls' % (engine, label, route) + ('' if not names else ': ' + ', '.join(names)))
-            ratio = page.evaluate(contrast_script())
-            check(ratio.get('ok'), '%s %s %s text contrast is at least 4.5 (%s)' % (engine, label, route, ratio.get('ratio') or ratio.get('why')))
+            for theme in ('light', 'dark'):
+                page.evaluate('(theme) => document.documentElement.setAttribute("data-theme", theme)', theme)
+                page.wait_for_timeout(100)
+                ratio = page.evaluate(contrast_script())
+                detail = ratio.get('ratio')
+                if ratio.get('bad'):
+                    detail = str(detail) + ' ' + '; '.join(ratio.get('bad'))
+                check(ratio.get('ok'), '%s %s %s %s text contrast is at least 4.5 (%s)' % (engine, label, route, theme, detail))
             motion = page.evaluate('''() => {
               const moved = [];
               for (const el of document.querySelectorAll('#page *')) {
