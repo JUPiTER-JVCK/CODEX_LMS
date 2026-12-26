@@ -231,7 +231,7 @@ blocks = [
        for v, bit in [(200, 1), (50, 0)]:
            print(decrypt(u, v, secret, Q), bit)
        ''',
-       hints=['Only the remainder modulo `Q` matters after you remove the secret contribution.', 'The chapter treats the bit as 1 when the leftover lies strictly between `Q//4` and `3*Q//4`.'],
+       hints=['Only the remainder modulo `Q` matters after you remove the secret contribution.', 'Use the same `if` test as the `decrypt` function in the lattice **RUN** block above.'],
        why='''Decryption is ordinary algebra once you hold the secret; the hardness assumption is that without it, the noisy equations look random.''',
        starter='''
        def decrypt(u, v, secret, Q):
@@ -251,17 +251,17 @@ blocks = [
        assert [decrypt(*encrypt(b), secret, Q) for b in message] == message
        '''),
     EX('crymod-ex-pq-survives', 'What survives a quantum computer?', 'py',
-       '''NIST's transition table in this chapter lists what a large quantum computer breaks and what it does not. Write `survives_quantum(name)` returning `True` when the table says you need no replacement (perhaps with a note about key length), and `False` when it says **broken** or **replace**. Accept these names: `rsa`, `ecdh`, `aes128`, `aes256`, `sha256`, `hmac`. Print each name with the result, in that order, one per line.''',
+       '''The table **What you use / Against a quantum computer / Do** in this chapter lists what a large quantum computer breaks and what it does not. Write `survives_quantum(name)` returning `True` when the **Against a quantum computer** column does **not** say **broken** or **replace** (a note such as weakened in theory or prefer a longer key still counts as `True` here). Return `False` only when that column says **broken** or **replace**. Accept these names: `rsa`, `ecdh`, `aes128`, `aes256`, `sha256`, `hmac`. Print each name with the result, in that order, one per line.''',
        '''
        NAMES = ("rsa", "ecdh", "aes128", "aes256", "sha256", "hmac")
 
        def survives_quantum(name):
-           return name in ("aes256", "sha256", "hmac")
+           return name not in ("rsa", "ecdh")
 
        for name in NAMES:
            print(name, survives_quantum(name))
        ''',
-       hints=['RSA and elliptic-curve key agreement are in the **broken / replace** row.', 'AES-256, SHA-256 and HMAC stay in the **fine / nothing** row; AES-128 is only weakened in theory.'],
+       hints=['Read the three-column table in **Harvest now, decrypt later** and match each exercise name to a row.', 'Only the words **broken** and **replace** in the middle column force `False`; every other wording is `True` for this exercise.'],
        why='''Harvest-now-decrypt-later makes the split urgent for key agreement, but symmetric tools with long keys remain the backbone while post-quantum standards replace the public-key pieces.''',
        starter='''
        NAMES = ("rsa", "ecdh", "aes128", "aes256", "sha256", "hmac")
@@ -270,9 +270,9 @@ blocks = [
            return False
        ''',
        check='''
-       assert not survives_quantum("rsa") and not survives_quantum("ecdh") and not survives_quantum("aes128")
-       assert survives_quantum("aes256") and survives_quantum("sha256") and survives_quantum("hmac")
-       assert out.splitlines() == ["rsa False", "ecdh False", "aes128 False", "aes256 True", "sha256 True", "hmac True"], repr(out)
+       assert not survives_quantum("rsa") and not survives_quantum("ecdh")
+       assert survives_quantum("aes128") and survives_quantum("aes256") and survives_quantum("sha256") and survives_quantum("hmac")
+       assert out.splitlines() == ["rsa False", "ecdh False", "aes128 True", "aes256 True", "sha256 True", "hmac True"], repr(out)
        '''),
     EX('crymod-ex-harvest-late', 'Are you already late?', 'py',
        '''**Harvest now, decrypt later** matters when encrypted data must stay confidential longer than your organisation needs to migrate off broken key agreement. Write `already_late(years_data_must_stay_secret, years_to_change_systems)` returning whether you should treat the risk as urgent today. Print `already_late(30, 10)` and `already_late(5, 15)`.''',

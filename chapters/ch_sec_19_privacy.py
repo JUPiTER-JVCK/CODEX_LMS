@@ -148,7 +148,7 @@ blocks = [
 
        print(len(metadata_still_visible()), metadata_still_visible()[0])
        ''',
-       hints=['The metadata section names who talks to whom, timing, frequency, location and lengths.', 'TLS hides page contents; DNS and SNI are called out as leaks unless encrypted.'],
+       hints=['Read the **Metadata** section and the browsing paragraphs that follow it.', 'Keep only kinds of information the chapter says stay visible despite encryption.'],
        why='''Security reviews must list what is left in the clear, because that is often enough to tell a story without reading a single word.''',
        starter='''
        def metadata_still_visible():
@@ -175,7 +175,7 @@ blocks = [
            print(relay, "client", knows_client(relay))
            print(relay, "dest", knows_destination(relay))
        ''',
-       hints=['Each hop peels one layer; only the first guard sees you, only the exit sees the site.', 'The middle relay forwards between two onion addresses it cannot decode.'],
+       hints=['Re-read **Three strangers in a row: Tor** and which volunteer learns what.', 'Each hop removes one layer; neither endpoint is visible to every relay.'],
        why='''Tor's security goal is that no single volunteer should be enough to link client and destination; you still must worry about an adversary who sees both ends.''',
        starter='''
        def knows_client(relay):
@@ -204,7 +204,7 @@ blocks = [
        for key in ("forward_secrecy", "post_compromise_security", "deniability"):
            print(key, thanks_to(key))
        ''',
-       hints=['Use the table just above: each property has a **Thanks to** cell with one of three phrases.', 'One row is about keys before a theft; another about healing once the other side answers again.'],
+       hints=['The table under **The double ratchet** has Property, Means and **Thanks to** columns.', 'One row is about keys before a theft; another about healing once the other side answers again.'],
        why='''Knowing which mechanism delivers which property is how you read messenger specs and spot what a theft of today’s state can still recover.''',
        starter='''
        def thanks_to(property):

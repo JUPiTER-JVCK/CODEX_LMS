@@ -266,7 +266,7 @@ blocks += [
        vis = observer_sees()
        print(len(vis), vis[0])
        ''',
-       hints=['The opening section and the handshake widget stress that IP addresses and SNI stay in the clear.', 'Encrypted records still have lengths and timing on the wire; private keys and HTTP bodies do not leak to a passive observer.'],
+       hints=['Start from **What TLS provides** and the handshake walkthrough: what can an eavesdropper see at each step?', 'Drop any candidate that would need breaking the cryptography or reading application plaintext.'],
        why='''Threat modelling for TLS must separate confidentiality of content from anonymity of destination and traffic shape.''',
        starter='''
        def observer_sees():
