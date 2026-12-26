@@ -12,7 +12,7 @@ from served import BASE, DIST, ORIGIN
 with open(os.path.join(DIST, 'toc.json'), encoding='utf-8') as f:
     TOC = json.load(f)
 CHAPTERS = TOC['chapters']
-ITEMS = 1346
+ITEMS = 1389
 problems = []
 
 
@@ -119,7 +119,7 @@ def states(browser):
     expect(opened(p) == ['net'], 'an old state without the open parts loads')
     p.wait_for_timeout(400)
     now = p.evaluate("JSON.parse(localStorage.getItem('ppp-v1'))")
-    expect(now == dict(old, last='vpn', open=['net']), 'it keeps every other field: %s' % now)
+    expect(now == dict(old, last='vpn', open=['net'], completed={}), 'it keeps every other field: %s' % now)
     p = fresh(browser, 'vpn', dict(old, open='nonsense'))
     expect(opened(p) == ['net'], 'an unreadable value counts as no value')
     p = fresh(browser, 'vpn', dict(old, open=['gone', 'cry']))
@@ -138,7 +138,7 @@ def native(browser):
     page.goto(BASE + 'vpn')
     page.wait_for_timeout(900)
     now = page.evaluate('window.saved')
-    expect(now == {'vals': {}, 'done': {'a': 1}, 'theme': 'dark', 'last': 'vpn', 'open': ['net']}, "the app's store gets the same state: %s" % now)
+    expect(now == {'vals': {}, 'done': {'a': 1}, 'completed': {}, 'theme': 'dark', 'last': 'vpn', 'open': ['net']}, "the app's store gets the same state: %s" % now)
     expect(page.locator('#page h1').is_visible() and not page.locator('#side').is_visible(), 'and the page works without the sidebar')
 
 

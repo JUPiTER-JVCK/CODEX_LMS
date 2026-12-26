@@ -200,6 +200,7 @@ PLANTS = [
     ('M12', 'a mission of a chapter that does not exist', lambda r: r.data('data/book.json', lambda b: b['missions'][0].update(ch='filez')), ['files-count-lines', 'filez'], False),
     ('M13', 'an unknown level', lambda r: r.data(FILES, lambda c: c.update(level='hard')), ['files', 'hard'], False),
     ('M13', 'a chapter without a study time', lambda r: r.data(FILES, lambda c: c.update(time=0)), ['files', 'time'], False),
+    ('M13', 'a study time that does not match the formula', lambda r: r.data(FILES, lambda c: c.update(time=(c.get('time') or 0) + 5)), ['files', 'study time'], False),
     ('M13', 'a chapter that needs a later one', lambda r: r.data(FILES, lambda c: c.update(needs=['next'])), ['files', 'next'], False),
     ('M15', 'a wrong range in the README', lambda r: r.write('README.md', re.sub(r'\| Networking \| \d{3}', '| Networking | 099', r.read('README.md'))), ['README.md'], False),
     ('M15', 'a wrong number of projects in the README', end_of('README.md', '\nTwelve build projects.\n'), ['README.md', 'Twelve build projects', 'Fourteen build projects'], False),

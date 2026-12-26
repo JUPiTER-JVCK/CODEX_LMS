@@ -11,9 +11,15 @@ export function statePath(env: NodeJS.ProcessEnv = process.env): string {
   return path.join(env.XDG_DATA_HOME || path.join(home, ".local", "share"), "CODEX_LMS", "state.json");
 }
 
+function todayISO(d = new Date()): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export class Store {
   vals: Record<string, any> = {};
   done: Record<string, any> = {};
+  /** Practice id → date first marked done (YYYY-MM-DD). Unmarking leaves the date. */
+  completed: Record<string, string> = {};
   theme = "";
   last = "";
   private raw: Record<string, any> = {};
@@ -30,6 +36,8 @@ export class Store {
         this.raw = j;
         this.vals = j.vals && typeof j.vals === "object" ? j.vals : {};
         this.done = j.done && typeof j.done === "object" ? j.done : {};
+        this.completed =
+          j.completed && typeof j.completed === "object" && !Array.isArray(j.completed) ? { ...j.completed } : {};
         if (this.done["rfdev-layers-ex-ad"] && (this.done["ble-ex-ad"] === undefined || this.done["ble-ex-ad"] === false)) this.done["ble-ex-ad"] = this.done["rfdev-layers-ex-ad"];
         this.theme = typeof j.theme === "string" ? j.theme : "";
         this.last = typeof j.last === "string" ? j.last : "";
@@ -40,7 +48,10 @@ export class Store {
   isDone(id: string) { return this.done[id] !== undefined && this.done[id] !== false; }
 
   mark(id: string, on: boolean) {
-    if (on) this.done[id] = 1; else delete this.done[id];
+    if (on) {
+      this.done[id] = 1;
+      if (!this.completed[id]) this.completed[id] = todayISO();
+    } else delete this.done[id];
     this.save();
   }
 
@@ -60,7 +71,7 @@ export class Store {
   flush() {
     if (!this.file) return;
     if (this.timer) { clearTimeout(this.timer); this.timer = null; }
-    const data = { ...this.raw, vals: this.vals, done: this.done, theme: this.theme, last: this.last };
+    const data = { ...this.raw, vals: this.vals, done: this.done, completed: this.completed, theme: this.theme, last: this.last };
     try {
       fs.mkdirSync(path.dirname(this.file), { recursive: true });
       const tmp = this.file + "." + process.pid + ".tmp";

@@ -256,7 +256,7 @@
    "title": "How Computers Work",
    "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
    "part": "zsh",
-   "time": 80,
+   "time": 115,
    "level": "basics",
    "sections": [
     {
@@ -366,6 +366,9 @@
    ],
    "items": [
     "computers-ex-decode-a-hex-dump-of-hello",
+    "computers-ex-signed-eight-bit",
+    "computers-ex-port-on-wire",
+    "computers-ex-char-vs-bytes",
     "computers-ch-computers-checkpoint"
    ]
   },
@@ -6654,7 +6657,7 @@
    "sub": "Why the web left TCP, step by step, with WebSocket and gRPC along the way.",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 75,
+   "time": 125,
    "level": "intermediate",
    "sections": [
     {
@@ -6711,6 +6714,10 @@
    "cards": [],
    "items": [
     "webp-ex-accept",
+    "webp-ex-varint",
+    "webp-ex-frame-header",
+    "webp-ex-sse-parse",
+    "webp-ex-h2-tcp-hol",
     "webp-check"
    ]
   },
@@ -8010,7 +8017,7 @@
    "sub": "Answer a real complaint with SQL that runs in this page, then with DuckDB on your own files.",
    "part": "data",
    "section": "Tables and databases",
-   "time": 90,
+   "time": 125,
    "level": "intermediate",
    "sections": [
     {
@@ -8072,6 +8079,9 @@
    "cards": [],
    "items": [
     "sqlan-ex-window",
+    "sqlan-ex-fanout",
+    "sqlan-ex-latest",
+    "sqlan-ex-pivot",
     "sqlan-check"
    ]
   },
@@ -8082,7 +8092,7 @@
    "sub": "Open the engine and see why one query takes a millisecond and another nine seconds.",
    "part": "data",
    "section": "Tables and databases",
-   "time": 130,
+   "time": 155,
    "level": "intermediate",
    "sections": [
     {
@@ -8145,6 +8155,8 @@
    "items": [
     "dbeng-ex-btree",
     "dbeng-ex-lsm",
+    "dbeng-ex-lru",
+    "dbeng-ex-depth",
     "dbeng-check"
    ]
   },
@@ -8312,7 +8324,7 @@
    "sub": "How sure can you be? Samples, intervals, tests and evidence, by simulation.",
    "part": "data",
    "section": "Analysis",
-   "time": 75,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -8365,6 +8377,9 @@
    "items": [
     "stats-ex-bayes",
     "stats-ex-permutation",
+    "stats-ex-wilson",
+    "stats-ex-sem",
+    "stats-ex-combine",
     "stats-check"
    ]
   },
@@ -8452,7 +8467,7 @@
    "sub": "Answer questions about endless data in one pass, with a few kilobytes and a known error.",
    "part": "data",
    "section": "Analysis",
-   "time": 95,
+   "time": 135,
    "level": "intermediate",
    "sections": [
     {
@@ -8520,6 +8535,9 @@
    "items": [
     "stream-ex-reservoir",
     "stream-ex-merge",
+    "stream-ex-bloom",
+    "stream-ex-watermark",
+    "stream-ex-idempotent",
     "stream-check"
    ]
   },
@@ -11958,7 +11976,7 @@
    "title": "Linear Models from Scratch",
    "sub": "One idea, a weighted sum, from the first artificial neuron to the last layer of a language model.",
    "part": "mlearn",
-   "time": 65,
+   "time": 110,
    "level": "intermediate",
    "sections": [
     {
@@ -12010,6 +12028,10 @@
    "cards": [],
    "items": [
     "mllin-ex-softmax",
+    "mllin-ex-sigmoid",
+    "mllin-ex-step",
+    "mllin-ex-loss",
+    "mllin-ex-predict",
     "mllin-check"
    ]
   },
@@ -12580,7 +12602,7 @@
    "sub": "Watch a diffusion model work in a world of two-pixel pictures, then scale the idea up.",
    "part": "ai",
    "section": "Large models",
-   "time": 35,
+   "time": 80,
    "level": "intermediate",
    "sections": [
     {
@@ -12632,6 +12654,10 @@
    "cards": [],
    "items": [
     "aiimg-ex-guidance",
+    "aiimg-ex-best-guess",
+    "aiimg-ex-patch-count",
+    "aiimg-ex-denoise-step",
+    "aiimg-ex-guided-scale",
     "aiimg-check"
    ]
   },
@@ -13435,7 +13461,7 @@
    "sub": "What \"MD5 and SHA-1 are broken\" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5",
    "part": "cry",
    "section": "Algorithms",
-   "time": 50,
+   "time": 90,
    "level": "advanced",
    "sections": [
     {
@@ -13487,6 +13513,9 @@
    "cards": [],
    "items": [
     "coll-ex-own-pngs",
+    "coll-ex-suffix",
+    "coll-ex-matters",
+    "coll-ex-kind",
     "coll-checkpoint"
    ]
   },
@@ -13819,7 +13848,7 @@
    "sub": "The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac",
    "part": "cry",
    "section": "Protocols",
-   "time": 65,
+   "time": 90,
    "level": "intermediate",
    "sections": [
     {
@@ -13881,6 +13910,8 @@
    "cards": [],
    "items": [
     "tls-ex-parse-suite",
+    "tls-ex-grade-suites",
+    "tls-ex-observer",
     "tls-ex-read-the-error",
     "tls-ch-tls-checkpoint"
    ]
@@ -13982,7 +14013,7 @@
    "sub": "From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.",
    "part": "cry",
    "section": "Protocols",
-   "time": 70,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
@@ -14039,6 +14070,10 @@
    "cards": [],
    "items": [
     "secpriv-ex-kanon",
+    "secpriv-ex-turn",
+    "secpriv-ex-metadata-list",
+    "secpriv-ex-tor-knows",
+    "secpriv-ex-ratchet-property",
     "secpriv-check"
    ]
   },
@@ -14049,7 +14084,7 @@
    "sub": "Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.",
    "part": "cry",
    "section": "Further topics",
-   "time": 105,
+   "time": 155,
    "level": "intermediate",
    "sections": [
     {
@@ -14116,6 +14151,10 @@
    "cards": [],
    "items": [
     "crymod-ex-shamir",
+    "crymod-ex-split",
+    "crymod-ex-lwe-decrypt",
+    "crymod-ex-pq-survives",
+    "crymod-ex-harvest-late",
     "crymod-check"
    ]
   },
@@ -14576,7 +14615,7 @@
    "sub": "Play every round of the arms race between overflows and defences, down to the processor.",
    "part": "sec",
    "section": "Systems and applications",
-   "time": 80,
+   "time": 130,
    "level": "intermediate",
    "sections": [
     {
@@ -14643,6 +14682,10 @@
    "cards": [],
    "items": [
     "secmem-ex-canary",
+    "secmem-ex-admin-byte",
+    "secmem-ex-nx-page",
+    "secmem-ex-library-slide",
+    "secmem-ex-shadow-match",
     "secmem-check"
    ]
   },

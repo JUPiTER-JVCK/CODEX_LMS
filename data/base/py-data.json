@@ -3169,7 +3169,7 @@
      "kind": "pipe",
      "desc": "Which of these addresses appear in ips.txt",
      "code": "python3 -c 'a = set(open(\"ips.txt\").read().split()); b = {\"192.168.1.1\", \"10.0.0.5\", \"8.8.8.8\"}; print(sorted(a & b))'",
-     "out": "",
+     "out": "['10.0.0.5', '192.168.1.1']",
      "anat": null,
      "line": 901
     }
@@ -3212,7 +3212,7 @@
      "kind": "pipe",
      "desc": "Show log clients that are not on a known-hosts list",
      "code": "awk '{print $1}' access.log | python3 -c 'import sys; known = {\"10.0.0.1\", \"10.0.0.5\"}; print(sorted(set(sys.stdin.read().split()) - known))'",
-     "out": "",
+     "out": "['10.0.0.15', '172.16.5.9', '185.220.101.4', '192.0.2.200', '192.0.2.44', '198.51.100.23', '198.51.100.8', '203.0.113.250', '203.0.113.7', '203.0.113.99', '45.33.32.156', '66.249.66.1']",
      "anat": null,
      "line": 920
     }

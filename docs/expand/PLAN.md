@@ -101,4 +101,20 @@ The readers store one JSON object. Existing fields stay:
 
 Step 1 adds one optional field, `completed`: an object from practice ID to the date the item was first marked done, as `YYYY-MM-DD`. Old saves without `completed` still open. Marking an item done does not depend on `completed`. Unmarking an item leaves any earlier date in place, so a later review can still see that the item was finished once.
 
-Export writes that object. Import validates it, shows a preview, and writes nothing until the reader confirms. A bad file changes nothing.
+Items already done in an old save have no completion date. Readers leave that date empty. They do not invent one.
+
+Every reader keeps fields it does not know. Load, save, export and import must write those fields back.
+
+Export writes a format version, `format`, as a whole number. The current format is `1`. A file with no `format` is accepted. A file whose `format` is newer than the reader is refused with a clear message, and nothing is written.
+
+Import validates the file, shows a preview, and writes nothing until the reader chooses one of two actions:
+
+- **Merge** adds finished items from the file. It never unmarks an item that is already finished. It keeps values the reader has already set, and fills in only values that are still empty.
+- **Replace** writes the file over the current progress.
+
+The preview shows what merge would change and what replace would change. A bad file changes nothing.
+
+These optional fields are reserved. Step 1 does not build them:
+
+- `reviews`: an object from practice ID to `{ "last": "YYYY-MM-DD", "due": "YYYY-MM-DD", "count": number }`
+- `notes` and `bookmarks`, reserved for task 2F

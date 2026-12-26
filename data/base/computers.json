@@ -4,7 +4,7 @@
  "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
  "part": "found",
  "num": "",
- "time": 80,
+ "time": 115,
  "level": "basics",
  "goals": [
   "Convert numbers between binary, decimal and hexadecimal by hand",
@@ -1079,6 +1079,102 @@
    "stdin": "",
    "page": "",
    "line": 904
+  },
+  {
+   "t": "exercise",
+   "id": "computers-ex-signed-eight-bit",
+   "title": "Read a signed byte",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `signed_byte(n)` that keeps only the lowest eight bits of an integer and interprets the result as a signed two's-complement value from -128 to 127. For example `signed_byte(251)` is `-5`, and `signed_byte(255)` is `-1`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Work on a single eight-bit pattern: the Negative numbers section shows how signed and unsigned readings differ.",
+    "If the top bit is 1, treat the pattern as a number in the signed byte range from that section."
+   ],
+   "solution": "def signed_byte(n):\n    n &= 0xFF\n    return n if n < 128 else n - 256",
+   "why": [
+    {
+     "t": "p",
+     "text": "The same eight bits mean 251 unsigned or -5 signed. Two's complement lets one adder circuit handle both, which is why every modern CPU uses it.",
+     "line": 1
+    }
+   ],
+   "starter": "def signed_byte(n):\n    ...",
+   "check": "assert signed_byte(5) == 5, \"5 stays 5\"\nassert signed_byte(251) == -5, \"251 unsigned is -5 signed\"\nassert signed_byte(255) == -1, \"all ones is -1\"\nassert signed_byte(128) == -128, \"10000000 is -128\"\nassert signed_byte(-5) == -5, \"already negative values normalise\"",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 905
+  },
+  {
+   "t": "exercise",
+   "id": "computers-ex-port-on-wire",
+   "title": "Port in network byte order",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `port_on_wire(port)` that takes a TCP or UDP port number from 0 to 65535 and returns the two bytes in **network byte order** (most significant byte first) as a tuple of integers. For example port 80 is `0x0050`, which travels as `0` then `80`.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "Re-read network byte order for a 16-bit port: the wire sends the more significant octet before the less significant one.",
+    "Think of the port as one unsigned 16-bit value split into two bytes for the header, not as decimal digits."
+   ],
+   "solution": "def port_on_wire(port):\n    return ((port >> 8) & 0xFF, port & 0xFF)",
+   "why": [
+    {
+     "t": "p",
+     "text": "Headers on the wire use big-endian order. Reading `90 1f` as little-endian is a classic mistake when parsing packets by hand.",
+     "line": 1
+    }
+   ],
+   "starter": "def port_on_wire(port):\n    ...",
+   "check": "assert port_on_wire(8080) == (31, 144), \"8080 is 0x1f90 on the wire\"\nassert port_on_wire(443) == (1, 187), \"443 is 0x01bb\"\nassert port_on_wire(0) == (0, 0)\nassert port_on_wire(65535) == (255, 255)",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 906
+  },
+  {
+   "t": "exercise",
+   "id": "computers-ex-char-vs-bytes",
+   "title": "Characters versus bytes",
+   "type": "py",
+   "lang": "python",
+   "task": [
+    {
+     "t": "p",
+     "text": "Write `char_len(text)` returning how many Unicode characters are in `text`, and `byte_len(text)` returning how many bytes the text occupies when encoded as UTF-8.",
+     "line": 1
+    }
+   ],
+   "hints": [
+    "A Python `str` length counts characters, not bytes.",
+    "The Unicode and UTF-8 section shows the same text measured as characters and as encoded bytes."
+   ],
+   "solution": "def char_len(text):\n    return len(text)\n\ndef byte_len(text):\n    return len(text.encode(\"utf-8\"))",
+   "why": [
+    {
+     "t": "p",
+     "text": "`café` is four characters but five bytes because `é` needs two bytes in UTF-8. Mixing the two counts breaks on non-English text.",
+     "line": 1
+    }
+   ],
+   "starter": "def char_len(text):\n    return len(text)\n\ndef byte_len(text):\n    return len(text)",
+   "check": "assert char_len(\"café\") == 4, \"four characters in café\"\nassert byte_len(\"café\") == 5, \"é uses two bytes\"\nassert byte_len(\"€\") == 3\nassert char_len(\"Hello\") == byte_len(\"Hello\") == 5",
+   "verify": "",
+   "stdin": "",
+   "page": "",
+   "line": 907
   },
   {
    "t": "checkpoint",

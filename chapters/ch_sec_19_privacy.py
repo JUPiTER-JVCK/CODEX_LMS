@@ -88,6 +88,132 @@ blocks = [
        why='The smallest group is the person who is easiest to find. Coarser values make the groups larger and the table less useful, and you have to choose. If everybody in a group shares the same diagnosis, the group size does not protect them at all.'),
     P('A group of two is not much of a hiding place. And if everybody in a group has the same illness, the group protects nobody. For published statistics use [differential privacy](#data-stream/privacy), which does not depend on guessing what others already know.'),
     H2('Practice', 'practice'),
+    EX('secpriv-ex-turn', 'Step the ratchet', 'py',
+       '''Write `turn(chain)` that performs one step of the **first wheel** from the double ratchet **RUN** block (the message key for this step and the updated chain, each a 32-byte digest). Starting from `chain = hashlib.sha256(b"start").digest()`, print the hex of the key for the first three messages.''',
+       '''
+       import hashlib, hmac
+
+       def turn(chain):
+           key = hmac.new(chain, b"message", hashlib.sha256).digest()
+           new = hmac.new(chain, b"chain", hashlib.sha256).digest()
+           return key, new
+
+       chain = hashlib.sha256(b"start").digest()
+       for n in range(3):
+           key, chain = turn(chain)
+           print(n + 1, key.hex())
+       ''',
+       hints=['The double ratchet **RUN** block defines a small function for one chain step.', 'You return two digests; the chain argument is not the same as the chain you return.'],
+       why='''Forward secrecy comes from throwing away old chain values: knowing today's `chain` lets you compute future message keys, but not earlier ones.''',
+       starter='''
+       import hashlib, hmac
+
+       def turn(chain):
+           return chain, chain
+       ''',
+       check='''
+       import hashlib, hmac
+       def ref(chain):
+           return hmac.new(chain, b"message", hashlib.sha256).digest(), hmac.new(chain, b"chain", hashlib.sha256).digest()
+       c = hashlib.sha256(b"x").digest()
+       for _ in range(3):
+           assert turn(c) == ref(c)
+           _, c = turn(c)
+       start = hashlib.sha256(b"lab").digest()
+       def message_keys(chain, n):
+           keys = []
+           for _ in range(n):
+               k, chain = turn(chain)
+               keys.append(k)
+           return keys, chain
+       all_keys, _ = message_keys(start, 8)
+       stolen_chain = start
+       for _ in range(3):
+           _, stolen_chain = turn(stolen_chain)
+       guess = stolen_chain
+       thief_keys = []
+       for _ in range(4):
+           k, guess = turn(guess)
+           thief_keys.append(k)
+       assert thief_keys == all_keys[3:7], "After three turns, the thief matches keys for messages 4–7"
+       wrong, _ = turn(start)
+       assert wrong not in thief_keys, "The first message key is not reachable from the stolen chain"
+       assert "1 " in out and "3 " in out
+       '''),
+    EX('secpriv-ex-metadata-list', 'What stays visible?', 'py',
+       '''A provider hands over an export for one account. The messenger row has `sender`, `recipient`, `sent_at`, `byte_count` and an empty `body`. A browser row from the same week has `site`, `looked_up` and an empty `page`. Write `still_in_the_export(row)` that returns the **sorted** tuple of fields whose values the export still holds. Leave out a field that is empty, including the hidden text. Print the messenger row and the browser row.''',
+       '''
+       def still_in_the_export(row):
+           hidden = {"body", "page"}
+           return tuple(sorted(key for key, value in row.items() if value not in (None, "") and key not in hidden))
+
+       message = {"sender": "ana", "recipient": "bo", "sent_at": "2026-12-01T09:14:00Z", "byte_count": 480, "body": None}
+       visit = {"site": "shop.example", "looked_up": "shop.example", "page": None}
+       print(still_in_the_export(message))
+       print(still_in_the_export(visit))
+       ''',
+       hints=['Keep a field only when the export actually contains its value.', 'The metadata section says what encryption hides and what the provider still stores.'],
+       why='''Security reviews must list what is left in the clear, because that is often enough to tell a story without reading a single word.''',
+       starter='''
+       def still_in_the_export(row):
+           return ("body",)
+       ''',
+       check='''
+       message = {"sender": "ana", "recipient": "bo", "sent_at": "2026-12-01T09:14:00Z", "byte_count": 480, "body": None}
+       visit = {"site": "shop.example", "looked_up": "shop.example", "page": None}
+       assert still_in_the_export(message) == ("byte_count", "recipient", "sender", "sent_at")
+       assert still_in_the_export(visit) == ("looked_up", "site")
+       assert "body" not in still_in_the_export(message)
+       '''),
+    EX('secpriv-ex-tor-knows', 'What each Tor relay knows', 'py',
+       '''Three relay logs come from one circuit to `news.example`. The laptop address is `203.0.113.9`. Any other address is another relay. Log A saw `203.0.113.9` and `198.51.100.20`. Log B saw `198.51.100.20` and `198.51.100.30`. Log C saw `198.51.100.30` and `news.example`. Write `named_by(seen)`. Return `"client"`, `"destination"` or `"neither"` for what that relay can name. Print the result for log A, then B, then C.''',
+       '''
+       def named_by(seen):
+           if "203.0.113.9" in seen:
+               return "client"
+           if "news.example" in seen:
+               return "destination"
+           return "neither"
+
+       print(named_by(["203.0.113.9", "198.51.100.20"]))
+       print(named_by(["198.51.100.20", "198.51.100.30"]))
+       print(named_by(["198.51.100.30", "news.example"]))
+       ''',
+       hints=['Read each log for the laptop address and for the site name.', 'The Tor section says what a volunteer next to the reader can see, and what a volunteer next to the site can see.'],
+       why='''Tor's security goal is that no single volunteer should be enough to link client and destination. An adversary who sees both ends is a different problem.''',
+       starter='''
+       def named_by(seen):
+           return "client"
+       ''',
+       check='''
+       assert named_by(["203.0.113.9", "198.51.100.20"]) == "client"
+       assert named_by(["198.51.100.20", "198.51.100.30"]) == "neither"
+       assert named_by(["198.51.100.30", "news.example"]) == "destination"
+       assert named_by(["203.0.113.9", "news.example"]) == "client"
+       assert out.splitlines() == ["client", "neither", "destination"], repr(out)
+       '''),
+    EX('secpriv-ex-ratchet-property', 'Name the wheel', 'py',
+       '''A phone is stolen after message 3. The thief copies only the chain state that message 3 left behind. Later messages use keys derived from that state. Earlier keys were destroyed. Write `still_hidden(stolen_after, message_number)` that returns `True` when the thief cannot open that message from the stolen state. Print the result for messages 1, 3 and 4.''',
+       '''
+       def still_hidden(stolen_after, message_number):
+           return message_number < stolen_after
+
+       for number in (1, 3, 4):
+           print(number, still_hidden(3, number))
+       ''',
+       hints=['The stolen state is the state after message 3. Ask which earlier keys that state can still produce.', 'The ratchet section says what a theft of today\'s state can and cannot recover.'],
+       why='''Knowing what a theft of today's state can still recover is how you read a messenger's promise about earlier messages.''',
+       starter='''
+       def still_hidden(stolen_after, message_number):
+           return False
+       ''',
+       check='''
+       assert still_hidden(3, 1) is True
+       assert still_hidden(3, 2) is True
+       assert still_hidden(3, 3) is False
+       assert still_hidden(3, 4) is False
+       assert out.splitlines() == ["1 True", "3 False", "4 False"], repr(out)
+       '''),
     CHECK('secpriv-check', 'Check your understanding',
           Q('Your phone is copied. Why can the thief not read last month’s messages from the network?', [('Each message key was destroyed, and old ones cannot be computed from new ones', True), ('They are encrypted with your PIN', False)], 'That is forward secrecy. Messages still stored on the phone are another matter.'),
           Q('What does end-to-end encryption not hide?', [('Who talks to whom and when', True), ('The text', False), ('The pictures', False)], 'The envelope stays readable for whoever delivers it.'),
@@ -104,7 +230,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-privacy', 'Private Messages and Hidden Paths',
-                  'From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.', 'ipsec', 70,
+                  'From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.', 'ipsec', 120,
                   ['Explain how a messenger changes keys for every message', 'Say what remains visible despite encryption', 'Compare VPN, Tor and mix networks', 'Reduce what a data set reveals about a person'],
                   blocks, [('double ratchet', 'a method that gives every message its own key and recovers after a theft'),
                            ('safety number', 'a fingerprint of both keys that two people compare to exclude a man in the middle'),
