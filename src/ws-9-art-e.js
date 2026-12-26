@@ -39,6 +39,19 @@
     return o.replace(arrow(150, 95, 214, 95, 'smu w2'), arrow(150, 95, 214, 95, 'smu w2'));
   };
 
+  SC.hdmi = function () {
+    // the narrowest limit on the path decides the mode; a refresh range is not a list of modes
+    var o = '', L = [['panel', 78, 'a'], ['colour', 248, 'b'], ['timing', 418, 'c'], ['cable', 588, 'warn']];
+    L.forEach(function (s, i) {
+      var x = s[1];
+      o += box(x - 62, 28, 124, 54, 'panel', 8) + box(x - 62, 28, 124, 54, 's' + s[2] + ' w2', 8) + text(x, 60, s[0], 'tb mid');
+      if (i < 3) o += arrow(x + 66, 55, L[i + 1][1] - 66, 55, 'smu w2');
+    });
+    o += box(16, 100, 728, 18, 'mu', 4) + box(16, 100, 410, 18, 'a', 4) + text(28, 113, '4K60 fits', 'tp', 'style="font-size:12px"') + text(640, 113, '4K120 does not', 'tb end', 'style="font-size:12px"');
+    o += box(16, 132, 728, 18, 'mu', 4) + box(16, 132, 250, 18, 'warn', 4) + text(276, 145, 'High Speed cable', 'tb', 'style="font-size:12px"') + text(640, 145, 'the cable is the limit', 'tx end', 'style="font-size:12px"');
+    return o + text(380, 178, '24 to 120 Hz is a range, not the modes the set will show', 'tx mid', 'style="font-size:12px"');
+  };
+
   SC.formats = function () {
     // the first 33 bytes of every PNG picture and the picture they announce (20 by 12 pixels)
     var B = '89 50 4E 47 0D 0A 1A 0A 00 00 00 0D 49 48 44 52 00 00 00 14 00 00 00 0C 08 02 00 00 00 ED 6E 0A AC'.split(' '), Z = [[0, 8, 'a', 'signature'], [8, 12, 'mu3', 'length'], [12, 16, 'b', 'IHDR'], [16, 24, 'c', 'width, height'], [24, 29, 'mu3', 'colours'], [29, 33, 'ok', 'checksum']], o = '';

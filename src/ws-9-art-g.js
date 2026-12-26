@@ -202,4 +202,18 @@
     range(20).forEach(function (i) { var x = 590 + (i % 5) * 29, y = 28 + Math.floor(i / 5) * 29, dead = i === 12; o += dead ? box(x, y, 24, 24, 'sbad w2 dash', 5) : box(x, y, 24, 24, ['a', 'b', 'c'][(i * 5) % 3], 5, 'opacity=".85"'); });
     return o + box(590 + 58, 146, 24, 24, 'ok pop', 5, delay(1.2)) + path('M664 122C684 132 676 140 672 146', 'sok w2') + text(684, 164, 'replaced', 'tok', 'style="font-size:12px"');
   };
+  SC.docker = function () {
+    // a tag can move; the digest names the bytes; process 1 still has to handle the stop
+    var o = '';
+    o += box(18, 18, 168, 52, 'panel', 8) + box(18, 18, 168, 52, 'sa w2', 8) + text(102, 40, 'python:3.13-slim', 'tb mid', 'style="font-size:12px"') + text(102, 58, 'a tag', 'tx mid', 'style="font-size:12px"');
+    o += arrow(196, 44, 248, 44, 'sa w2 flow') + box(258, 18, 168, 52, 'a', 8) + text(342, 40, 'these bytes now', 'tp mid', 'style="font-size:12px"') + text(342, 58, 'can move', 'tp mid', 'style="font-size:12px"');
+    o += box(18, 86, 168, 52, 'panel', 8) + box(18, 86, 168, 52, 'sok w2', 8) + text(102, 108, 'sha256:8ecf…', 'tb mid', 'style="font-size:12px"') + text(102, 126, 'a digest', 'tx mid', 'style="font-size:12px"');
+    o += arrow(196, 112, 248, 112, 'sok w2') + box(258, 86, 168, 52, 'panel', 8) + box(258, 86, 168, 52, 'sok w2', 8) + text(342, 108, 'these bytes', 'tb mid', 'style="font-size:12px"') + text(342, 126, 'stay named', 'tx mid', 'style="font-size:12px"');
+    o += box(460, 18, 282, 148, 'panel', 10) + box(460, 18, 282, 148, 'sink w2', 10);
+    o += text(601, 42, 'docker stop', 'tb mid') + text(601, 62, 'SIGTERM to process 1', 'tx mid', 'style="font-size:12px"');
+    o += box(478, 76, 118, 52, 'bad', 7) + text(537, 98, 'no handler', 'tp mid', 'style="font-size:12px"') + text(537, 116, 'waits 10 s', 'tp mid', 'style="font-size:12px"');
+    o += box(608, 76, 116, 52, 'ok', 7) + text(666, 98, 'handler', 'tp mid', 'style="font-size:12px"') + text(666, 116, 'stops', 'tp mid', 'style="font-size:12px"');
+    o += text(601, 152, 'exec form is not enough', 'tx mid', 'style="font-size:12px"');
+    return o + text(222, 168, 'the name is not the bytes', 'tx mid', 'style="font-size:12px"');
+  };
 })();
