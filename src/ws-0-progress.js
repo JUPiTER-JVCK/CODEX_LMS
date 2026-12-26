@@ -160,11 +160,15 @@
       if (act === 'confirm' && pending) {
         window.__applyState(pending);
         K.save();
-        clearPending();
-        setMsg('Progress imported.', false);
-        K.toast('Progress imported');
         K.updateProgress();
         K.refreshChips();
+        var live = document.querySelector('[data-pg="msg"]');
+        if (live) {
+          live.hidden = false;
+          live.textContent = 'Progress imported.';
+          live.className = 'pg-msg sub pg-ok';
+        }
+        K.toast('Progress imported');
         return;
       }
     });
@@ -179,13 +183,16 @@
         var parsed;
         try { parsed = JSON.parse(String(reader.result || '')); } catch (err) {
           setMsg('This file is not valid JSON.', true);
+          fileIn.value = '';
           return;
         }
         var v = validateProgress(parsed);
-        if (!v.ok) { setMsg(v.error, true); return; }
+        if (!v.ok) { setMsg(v.error, true); fileIn.value = ''; return; }
         pending = v.data;
         slot.innerHTML = previewHtml(v.data, K.S);
+        fileIn.value = '';
       };
+      reader.onerror = function () { setMsg('This file could not be read.', true); fileIn.value = ''; };
       reader.readAsText(f);
     });
 

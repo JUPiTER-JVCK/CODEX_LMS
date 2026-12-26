@@ -1,7 +1,6 @@
 """Export and import of saved progress: validation, preview-before-write, old saves, and the completed field.
 
-The progress widget is mounted on #values after the lead applies docs/expand/notes/1a-engine.md.
-These tests load the widget directly so they run before that change lands.
+The progress widget is mounted on #values.
 
 usage: python3 test/progress.py        (needs dist/ served, see test/served.py)
 """
@@ -57,8 +56,9 @@ def main():
     }
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = fresh(browser, 'welcome', old_save)
+        page = fresh(browser, 'values', old_save)
         check(page.evaluate('() => !!window.__progress'), '__progress helpers are defined')
+        check(page.locator('[data-pg="export"]').count() == 1, 'My Values mounts the export control')
 
         v = page.evaluate('x => window.__progress.validateProgress(x)', old_save)
         check(v['ok'] and v['data']['done']['a'] == 1 and v['data'].get('completed') == {}, 'old saves without completed validate')
@@ -78,7 +78,6 @@ def main():
         before = page.evaluate('() => window.__progress.snapshotState(window.__core.S)')
         check(before['vals'].get('host') == '10.0.0.1', 'snapshot reads current progress')
 
-        mount_progress(page)
         page.wait_for_timeout(400)
         ls_before = page.evaluate("() => localStorage.getItem('ppp-v1')")
 
@@ -92,6 +91,11 @@ def main():
         page.click('[data-pg="cancel"]')
         page.wait_for_timeout(100)
         check(page.evaluate("() => localStorage.getItem('ppp-v1')") == ls_before, 'cancel leaves the old progress in place')
+        page.set_input_files('[data-pg="file"]', preview_path)
+        page.wait_for_timeout(150)
+        check('Replace my progress' in page.inner_text('[data-pg="slot"]'), 'the same file can be chosen again after cancel')
+        page.click('[data-pg="cancel"]')
+        page.wait_for_timeout(100)
         old_parsed = json.loads(ls_before)
         check(page.evaluate('() => window.__core.S.vals.host') == old_parsed.get('vals', {}).get('host'), 'cancel leaves live state unchanged')
         os.unlink(preview_path)
@@ -104,6 +108,9 @@ def main():
         page.click('[data-pg="confirm"]')
         page.wait_for_timeout(500)
         check(page.evaluate('() => window.__core.S.vals.host') == '192.168.1.1', 'confirm applies imported vals through the widget')
+        check('Progress imported' in (page.text_content('[data-pg="msg"]') or ''), 'confirm leaves the imported message on My Values')
+        shown = page.eval_on_selector_all('#page input', 'els => els.map(e => e.value)')
+        check('192.168.1.1' in shown, 'My Values inputs show the imported placeholder')
         os.unlink(imp_path)
 
         page.evaluate("""() => {
@@ -126,10 +133,26 @@ def main():
         page.wait_for_timeout(400)
         check('Progress exported' in (page.locator('#toast').text_content() or ''), 'successful save picker toasts exported')
 
+        page.goto(BASE + 'tls')
+        page.wait_for_timeout(500)
+        box = page.locator('[data-done="tls-ex-parse-suite"]')
+        check(box.count() == 1, 'a practice checkbox is on the chapter')
+        if box.count():
+            box.check()
+            page.wait_for_timeout(500)
+            marked = page.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
+            day = (marked.get('completed') or {}).get('tls-ex-parse-suite')
+            check(marked.get('done', {}).get('tls-ex-parse-suite') not in (None, False), 'checking the box marks the item done')
+            check(isinstance(day, str) and len(day) == 10, 'checking the box records a completion date')
+            box.uncheck()
+            page.wait_for_timeout(500)
+            unmarked = page.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
+            check(unmarked.get('done', {}).get('tls-ex-parse-suite') in (None, False), 'unchecking clears done')
+            check((unmarked.get('completed') or {}).get('tls-ex-parse-suite') == day, 'unchecking keeps the completion date')
+
         page.close()
 
-        page2 = fresh(browser, 'welcome', old_save)
-        mount_progress(page2)
+        page2 = fresh(browser, 'values', old_save)
         page2.set_input_files('[data-pg="file"]', {
             'name': 'bad.json',
             'mimeType': 'application/json',

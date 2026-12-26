@@ -366,6 +366,9 @@
    ],
    "items": [
     "computers-ex-decode-a-hex-dump-of-hello",
+    "computers-ex-signed-eight-bit",
+    "computers-ex-port-on-wire",
+    "computers-ex-char-vs-bytes",
     "computers-ch-computers-checkpoint"
    ]
   },
@@ -6711,6 +6714,10 @@
    "cards": [],
    "items": [
     "webp-ex-accept",
+    "webp-ex-varint",
+    "webp-ex-frame-header",
+    "webp-ex-sse-parse",
+    "webp-ex-h2-tcp-hol",
     "webp-check"
    ]
   },
@@ -8072,6 +8079,9 @@
    "cards": [],
    "items": [
     "sqlan-ex-window",
+    "sqlan-ex-fanout",
+    "sqlan-ex-latest",
+    "sqlan-ex-pivot",
     "sqlan-check"
    ]
   },
@@ -8145,6 +8155,8 @@
    "items": [
     "dbeng-ex-btree",
     "dbeng-ex-lsm",
+    "dbeng-ex-lru",
+    "dbeng-ex-depth",
     "dbeng-check"
    ]
   },
@@ -8365,6 +8377,9 @@
    "items": [
     "stats-ex-bayes",
     "stats-ex-permutation",
+    "stats-ex-wilson",
+    "stats-ex-sem",
+    "stats-ex-combine",
     "stats-check"
    ]
   },
@@ -8520,6 +8535,9 @@
    "items": [
     "stream-ex-reservoir",
     "stream-ex-merge",
+    "stream-ex-bloom",
+    "stream-ex-watermark",
+    "stream-ex-idempotent",
     "stream-check"
    ]
   },
@@ -12010,6 +12028,10 @@
    "cards": [],
    "items": [
     "mllin-ex-softmax",
+    "mllin-ex-sigmoid",
+    "mllin-ex-step",
+    "mllin-ex-loss",
+    "mllin-ex-predict",
     "mllin-check"
    ]
   },
@@ -12632,6 +12654,10 @@
    "cards": [],
    "items": [
     "aiimg-ex-guidance",
+    "aiimg-ex-best-guess",
+    "aiimg-ex-patch-count",
+    "aiimg-ex-denoise-step",
+    "aiimg-ex-guided-scale",
     "aiimg-check"
    ]
   },
@@ -13487,6 +13513,9 @@
    "cards": [],
    "items": [
     "coll-ex-own-pngs",
+    "coll-ex-suffix",
+    "coll-ex-matters",
+    "coll-ex-kind",
     "coll-checkpoint"
    ]
   },
@@ -13881,6 +13910,8 @@
    "cards": [],
    "items": [
     "tls-ex-parse-suite",
+    "tls-ex-grade-suites",
+    "tls-ex-observer",
     "tls-ex-read-the-error",
     "tls-ch-tls-checkpoint"
    ]
@@ -14039,6 +14070,10 @@
    "cards": [],
    "items": [
     "secpriv-ex-kanon",
+    "secpriv-ex-turn",
+    "secpriv-ex-metadata-list",
+    "secpriv-ex-tor-knows",
+    "secpriv-ex-ratchet-property",
     "secpriv-check"
    ]
   },
@@ -14116,6 +14151,10 @@
    "cards": [],
    "items": [
     "crymod-ex-shamir",
+    "crymod-ex-split",
+    "crymod-ex-lwe-decrypt",
+    "crymod-ex-pq-survives",
+    "crymod-ex-harvest-late",
     "crymod-check"
    ]
   },
@@ -14643,6 +14682,10 @@
    "cards": [],
    "items": [
     "secmem-ex-canary",
+    "secmem-ex-admin-byte",
+    "secmem-ex-nx-page",
+    "secmem-ex-library-slide",
+    "secmem-ex-shadow-match",
     "secmem-check"
    ]
   },

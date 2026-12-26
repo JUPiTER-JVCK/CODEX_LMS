@@ -11,7 +11,7 @@
   function h(tag, attrs, kids) { var e = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { if (k === 'class') e.className = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }); (kids || []).forEach(function (c) { e.appendChild(c); }); return e; }
 
   /* ---------- state + persistence (adapter so a capability store can replace localStorage) ---------- */
-  var S = { vals: {}, done: {}, theme: '', last: '', open: null };   // open: the parts that are open in the sidebar, null until a chapter was opened
+  var S = { vals: {}, done: {}, completed: {}, theme: '', last: '', open: null };   // open: the parts that are open in the sidebar, null until a chapter was opened
   var Store = window.__store || {
     load: function () { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } },
     save: function (s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
@@ -26,8 +26,18 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flushSave();
   });
-  function loaded(x) { if (x && typeof x === 'object') { S.vals = x.vals || {}; S.done = x.done || {}; S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null; if (S.done['rfdev-layers-ex-ad'] && (S.done['ble-ex-ad'] === undefined || S.done['ble-ex-ad'] === false)) S.done['ble-ex-ad'] = S.done['rfdev-layers-ex-ad']; } }
-  window.__applyState = function (x) { loaded(x); applyTheme(); refreshChips(); updateProgress(); showParts(); };
+  function loaded(x) {
+    if (x && typeof x === 'object') {
+      S.vals = x.vals || {}; S.done = x.done || {};
+      S.completed = x.completed && typeof x.completed === 'object' && !Array.isArray(x.completed) ? x.completed : {};
+      S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null;
+      if (S.done['rfdev-layers-ex-ad'] && (S.done['ble-ex-ad'] === undefined || S.done['ble-ex-ad'] === false)) S.done['ble-ex-ad'] = S.done['rfdev-layers-ex-ad'];
+    }
+  }
+  window.__applyState = function (x) {
+    loaded(x); applyTheme(); refreshChips(); updateProgress(); showParts();
+    if (cur) { var c = findChapterFor(cur); if (c) showPage(c); }
+  };
   if (window.__app) window.__setReaderTheme = function (theme) { S.theme = theme; applyTheme(); };
   loaded(Store.load && Store.load());
   var chapterVars = {};
@@ -406,6 +416,14 @@
     return ids;
   }
   function isDone(id) { return S.done[id] !== undefined && S.done[id] !== false; }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function noteCompleted(id) {
+    if (!isDone(id)) return;
+    if (!S.completed[id]) S.completed[id] = todayISO();
+  }
   function practiceStatus(block) {
     if (block.t !== 'project') return isDone(block.id) ? '✓' : '';
     var ids = projectStepIds(block), count = ids.filter(isDone).length;
@@ -592,7 +610,7 @@
       return head + '<p>' + terms.length + ' terms. Each links to the chapter that introduces it.</p><div class="tw"><table><tbody>' + terms.map(function (t) { return '<tr><td><strong>' + inl(t.t) + '</strong></td><td>' + inl(t.d) + '</td><td><a href="#' + t.ch.id + '">' + esc(t.ch.title) + '</a></td></tr>'; }).join('') + '</tbody></table></div>';
     }
     if (c.id === 'atlas') return head + '<div class="wmount" data-w="atlas" data-args="{}"></div>';
-    if (c.id === 'values') return head + '<div class="wmount" data-w="myvalues" data-args="{}"></div>';
+    if (c.id === 'values') return head + '<div class="wmount" data-w="progress" data-args="{}"></div><div class="wmount" data-w="myvalues" data-args="{}"></div>';
     if (c.id === 'practice') {
       var o = head + '<div class="wmount" data-w="sim" data-args="{}"></div><h2 class="s" id="all">All practice items</h2>';
       CH.forEach(function (x) {
@@ -659,7 +677,7 @@
     var pop = $('#pop'); if (pop && !t.closest('#pop')) pop.remove();
     var opt = t.closest && t.closest('.opt'); if (opt && !opt.disabled) { answer(opt); return; }
     var act = t.closest && t.closest('[data-act]'); if (act) { doAct(act); return; }
-    var dn = t.closest && t.closest('[data-done]'); if (dn && dn.tagName === 'INPUT') { S.done[dn.getAttribute('data-done')] = dn.checked ? 1 : false; if (!dn.checked) delete S.done[dn.getAttribute('data-done')]; save(); updateProgress(); var st = dn.closest('.step'); if (st) st.classList.toggle('done', dn.checked); }
+    var dn = t.closest && t.closest('[data-done]'); if (dn && dn.tagName === 'INPUT') { var did = dn.getAttribute('data-done'); if (dn.checked) { S.done[did] = 1; noteCompleted(did); } else delete S.done[did]; save(); updateProgress(); var st = dn.closest('.step'); if (st) st.classList.toggle('done', dn.checked); }
     if (!t.closest('#results') && t.id !== 'q') closeSearch();
   });
   document.addEventListener('keydown', function (e) {
@@ -704,7 +722,7 @@
     var qs = $$('.q', cq), done = qs.filter(function (q) { return q.getAttribute('data-done'); });
     if (done.length < qs.length) return;
     var ok = qs.filter(function (q) { return q.getAttribute('data-done') === 'ok'; }).length, id = cq.getAttribute('data-cq');
-    if (S.done[id] === undefined || S.done[id] === false || ok > S.done[id]) { S.done[id] = ok; save(); updateProgress(); }
+    if (S.done[id] === undefined || S.done[id] === false || ok > S.done[id]) { S.done[id] = ok; noteCompleted(id); save(); updateProgress(); }
     var r = $('[data-final]', cq); r.className = 'res show ' + (ok === qs.length ? 'pass' : 'fail'); r.innerHTML = '<span class="okk">Score: ' + ok + ' / ' + qs.length + '</span> ' + (ok === qs.length ? 'Every answer correct.' : 'Read the explanations above, then click Try again.') + ' <button class="btn sec" data-act="cqreset">Try again</button>';
     $('[data-score]', cq).textContent = 'best: ' + Math.min(S.done[id], qs.length) + '/' + qs.length;
   }
@@ -825,7 +843,7 @@
     $('#skip').addEventListener('click', function () { var h = $('#page h1') || $('#page'); if (h !== $('#page')) h.setAttribute('tabindex', '-1'); h.focus(); });
     window.addEventListener('hashchange', route); route();
   }
-  window.__core = { redirect: redirect, $: $, $$: $$, h: h, esc: esc, inl: inl, hlSh: hlSh, hlIos: hlIos, hlPy: hlPy, autoSize: autoSize, hlJs: hlJs, hlMarkup: hlMarkup, hlCss: hlCss, subst: subst, val: val, setVal: setVal, varDef: varDef, VARS: VARS, GROUPS: GROUPS, copyText: copyText, toast: toast, S: S, save: save, chip: chip, refreshChips: refreshChips, allCmds: allCmds, cardHTML: cardHTML, cmdId: cmdId, CH: CH, BYID: BYID, hydrate: hydrate, renderBlocks: renderBlocks, updateProgress: updateProgress, copyBtn: copyBtn, phHTML: phHTML, slug: slug, CATN: CATN, cardDomain: cardDomain, osLabel: osLabel };
+  window.__core = { redirect: redirect, $: $, $$: $$, h: h, esc: esc, inl: inl, hlSh: hlSh, hlIos: hlIos, hlPy: hlPy, autoSize: autoSize, hlJs: hlJs, hlMarkup: hlMarkup, hlCss: hlCss, subst: subst, val: val, setVal: setVal, varDef: varDef, VARS: VARS, GROUPS: GROUPS, copyText: copyText, toast: toast, S: S, save: save, chip: chip, refreshChips: refreshChips, allCmds: allCmds, cardHTML: cardHTML, cmdId: cmdId, CH: CH, BYID: BYID, hydrate: hydrate, renderBlocks: renderBlocks, updateProgress: updateProgress, copyBtn: copyBtn, phHTML: phHTML, slug: slug, CATN: CATN, cardDomain: cardDomain, osLabel: osLabel, noteCompleted: noteCompleted };
   window.__boot = boot;
 })();
 
@@ -877,7 +895,7 @@
     var old = btn.textContent; btn.disabled = true; btn.textContent = state === 'ready' ? 'Running…' : 'Loading Python…';
     run(ta.value, sIn ? sIn.value : '', check).then(function (r) {
       btn.disabled = false; btn.textContent = old; show(box, r, act === 'pycheck');
-      if (act === 'pycheck' && r.status === 'ok') { K.S.done[exId] = 1; K.save(); var cb = document.querySelector('[data-done="' + exId + '"]'); if (cb) cb.checked = true; K.updateProgress(); }
+      if (act === 'pycheck' && r.status === 'ok') { K.S.done[exId] = 1; if (K.noteCompleted) K.noteCompleted(exId); K.save(); var cb = document.querySelector('[data-done="' + exId + '"]'); if (cb) cb.checked = true; K.updateProgress(); }
     });
   };
   function findCheck(id) { var f = ''; K.CH.forEach(function (c) { c.blocks.forEach(function (b) { if (b.t === 'exercise' && b.id === id) f = b.check || ''; }); }); return f; }
@@ -937,7 +955,7 @@
       missions.forEach(function (m) {
         if (K.S.done['m:' + m.id]) return; var e = exp[m.id] || (exp[m.id] = expectation(m)); var ok = false;
         if (e.changed) ok = sameFs(snap, e.snap); else ok = seen[e.out] && e.out !== '';
-        if (ok) { K.S.done['m:' + m.id] = 1; K.save(); K.updateProgress(); drawMissions(); K.toast('Mission complete: ' + m.title); }
+        if (ok) { K.S.done['m:' + m.id] = 1; if (K.noteCompleted) K.noteCompleted('m:' + m.id); K.save(); K.updateProgress(); drawMissions(); K.toast('Mission complete: ' + m.title); }
       });
     }
     function exec(line) {
@@ -1457,7 +1475,7 @@
     var old = btn.textContent; btn.disabled = true; btn.textContent = 'Running…';
     runJS(ta.value, { module: exId ? false : box.getAttribute('data-module') !== '0', page: page, check: check || null, visible: !!(holder && page), holder: holder || undefined, keep: !!(holder && page) }).then(function (r) {
       btn.disabled = false; btn.textContent = old; showRes(box, r, act);
-      if (act === 'check' && r.status === 'pass') { K.S.done[exId] = 1; K.save(); var cb = document.querySelector('[data-done="' + exId + '"]'); if (cb) cb.checked = true; K.updateProgress(); }
+      if (act === 'check' && r.status === 'pass') { K.S.done[exId] = 1; if (K.noteCompleted) K.noteCompleted(exId); K.save(); var cb = document.querySelector('[data-done="' + exId + '"]'); if (cb) cb.checked = true; K.updateProgress(); }
     });
   });
   function findEx(id) { var f = null; K.CH.forEach(function (c) { (function w(bl) { (bl || []).forEach(function (b) { if (b.t === 'exercise' && b.id === id) f = b; if (b.blocks) w(b.blocks); }); })(c.blocks); }); return f; }
