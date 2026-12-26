@@ -1,20 +1,23 @@
 Case note for book.raw
 
 Image: book.raw
-SHA-256: 07408fbbd554af036c55a9ad9138868a6c9417c5ec940e5def013e372b67150f
-Size: 67109376 bytes
+SHA-256: c33d526c165156d745a7ee87e76822c4fa26c8869e6909ceb8ee64681b58a9b0
+Size: 67108864 bytes
+The page ships book.raw.gz, SHA-256 43d5647f79476203f42a3a71a8946fe7034029f3cb8cea2dd7a90492a1b5a271. Unpacking that file gives the same book.raw and the same SHA-256.
 Zone: UTC
-NTFS stores file times in UTC. The captured mactime listing in mactime.txt was printed in UTC.
+NTFS stores file times in UTC. The captured mactime listing in mactime.txt was printed in UTC. mactime-america-new-york.txt is the same body file printed in America/New_York.
 
 Question: What happened on this disk before the files were deleted?
 
 Deletion times come from the NTFS change journal, not from MFT times.
 The journal still holds these delete records:
-- gone.txt FILE_DELETE CLOSE at 2026-12-26 05:49:09 UTC (MFT entry 40, sequence 1)
-- note.txt FILE_DELETE CLOSE at 2026-12-26 05:49:09 UTC (MFT entry 41, sequence 1)
+- partial.txt FILE_DELETE CLOSE at 2026-12-26 07:53:52 UTC (MFT entry 50, sequence 1). fls -d does not list partial.txt. Entry 50 now names replacement.txt.
+- recover.txt FILE_DELETE CLOSE at 2026-12-26 07:55:12 UTC (MFT entry 49, sequence 1). fls -d still lists recover.txt, and icat 49 returns 26640 bytes.
 
 The MFT times are file times. They are not a deletion clock.
 Do not treat Created, File Modified, MFT Modified or Accessed as the time of deletion.
+
+The workflow body file from fls -m listed only the root. body.txt in this set was written from this same book.raw with fls -o 128 -r -m /. mactime.txt and mactime-america-new-york.txt were printed from that body file.
 
 The memory image is not included.
 The Linux process list is the captured linux.pslist and linux.pstree text.

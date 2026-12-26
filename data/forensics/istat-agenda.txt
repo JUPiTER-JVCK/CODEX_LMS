@@ -1,0 +1,30 @@
+MFT Entry Header Values:
+Entry: 43        Sequence: 1
+$LogFile Sequence Number: 1075989
+Allocated File
+Links: 1
+
+$STANDARD_INFORMATION Attribute Values:
+Flags: Archive
+Owner ID: 0
+Security ID: 264  ()
+Last User Journal Update Sequence Number: 752
+Created:	2026-12-25 23:50:52.273845000 (PST)
+File Modified:	2026-12-25 23:50:52.273845000 (PST)
+MFT Modified:	2026-12-25 23:50:52.273845000 (PST)
+Accessed:	2026-12-25 23:50:52.273845000 (PST)
+
+$FILE_NAME Attribute Values:
+Flags: Archive
+Name: agenda.txt
+Parent MFT Entry: 40 	Sequence: 1
+Allocated Size: 0   	Actual Size: 0
+Created:	2026-12-25 23:50:52.273845000 (PST)
+File Modified:	2026-12-25 23:50:52.273845000 (PST)
+MFT Modified:	2026-12-25 23:50:52.273845000 (PST)
+Accessed:	2026-12-25 23:50:52.273845000 (PST)
+
+Attributes: 
+Type: $STANDARD_INFORMATION (16-0)   Name: N/A   Resident   size: 72
+Type: $FILE_NAME (48-2)   Name: N/A   Resident   size: 86
+Type: $DATA (128-1)   Name: N/A   Resident   size: 296

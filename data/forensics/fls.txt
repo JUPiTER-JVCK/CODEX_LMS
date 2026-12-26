@@ -30,9 +30,23 @@ r/r 9-144-5:	$Secure:$SII
 r/r 10-128-1:	$UpCase
 r/r 10-128-4:	$UpCase:$Info
 r/r 3-128-3:	$Volume
-r/r 39-128-1:	keep.txt
-r/r 40-128-1:	reuse.txt
+d/d 39-144-5:	case
++ d/d 42-144-1:	archive
+++ r/r 53-128-1:	index.txt
+++ r/r 48-128-3:	old-shift.txt
++ d/d 40-144-1:	docs
+++ r/r 43-128-1:	agenda.txt
+++ r/r 51-128-3:	brief.txt
+++ r/r 45-128-3:	minutes.txt
+++ r/r 50-128-3:	replacement.txt
+++ r/r 44-128-3:	staff-roster.txt
++ r/r 55-128-3:	filler.bin
++ d/d 41-144-1:	notes
+++ r/r 47-128-3:	handover.txt
+++ r/r 46-128-1:	shift.txt
+++ r/r 52-128-1:	todo.txt
++ r/r 54-128-1:	readme.txt
++ -/r * 49-128-3:	recover.txt
 d/d 36-144-1:	System Volume Information
 + r/r 37-128-1:	WPSettings.dat
--/r * 41-128-1:	note.txt
 V/V 256:	$OrphanFiles

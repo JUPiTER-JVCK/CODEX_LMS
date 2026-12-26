@@ -1,0 +1,5 @@
+partial.txt is absent from fls and from fls -d.
+MFT entry 50 now names replacement.txt.
+replacement.txt uses clusters 1511 to 1516.
+Bytes that still read "partial deleted file AAA" remain in clusters 1516, 1517 and 1518.
+Cluster 1516 also holds the end of replacement.txt.

@@ -1,0 +1,31 @@
+MFT Entry Header Values:
+Entry: 44        Sequence: 1
+$LogFile Sequence Number: 1085071
+Allocated File
+Links: 1
+
+$STANDARD_INFORMATION Attribute Values:
+Flags: Archive
+Owner ID: 0
+Security ID: 264  ()
+Last User Journal Update Sequence Number: 4096
+Created:	2026-12-26 07:50:52.275606000 (UTC)
+File Modified:	2026-12-26 07:50:52.275606000 (UTC)
+MFT Modified:	2026-12-26 07:52:22.289311200 (UTC)
+Accessed:	2026-12-26 07:50:52.275606000 (UTC)
+
+$FILE_NAME Attribute Values:
+Flags: Archive
+Name: staff-roster.txt
+Parent MFT Entry: 40 	Sequence: 1
+Allocated Size: 24576   	Actual Size: 23680
+Created:	2026-12-26 07:50:52.275606000 (UTC)
+File Modified:	2026-12-26 07:50:52.275606000 (UTC)
+MFT Modified:	2026-12-26 07:50:52.275606000 (UTC)
+Accessed:	2026-12-26 07:50:52.275606000 (UTC)
+
+Attributes: 
+Type: $STANDARD_INFORMATION (16-0)   Name: N/A   Resident   size: 72
+Type: $FILE_NAME (48-4)   Name: N/A   Resident   size: 98
+Type: $DATA (128-3)   Name: N/A   Non-Resident   size: 23680  init_size: 23680
+1480 1481 1482 1483 1484 1485 
