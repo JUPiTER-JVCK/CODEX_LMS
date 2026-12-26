@@ -454,7 +454,7 @@
     const storeOpts = [
       { v: 'volume', text: 'A named volume', ok: true },
       { v: 'layer', text: 'The writable layer of the container', ok: false, msg: 'That box is the store. Look at the mount after Remove. The writable layer went with the container.' },
-      { v: 'bind', text: 'A bind mount into a host folder', ok: false, msg: 'That box is the store. A bind keeps the row in the host folder. The question asks what survives with the volume.' },
+      { v: 'tmpfs', text: 'A tmpfs mount', ok: false, msg: 'A tmpfs mount lives in memory. Remove the container and read whether the row is still there.' },
     ];
     const storeIn = field(form, id, 'store-that-survives', 'Store that survives Remove', 'choice', storeOpts);
     const dbIn = field(form, id, 'database-on-a-mac', 'Database files on a Mac', 'choice', dbOpts);
