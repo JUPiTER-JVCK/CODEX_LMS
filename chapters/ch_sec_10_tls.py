@@ -219,7 +219,12 @@ blocks += [
        '''),
 
     EX('tls-ex-grade-suites', 'Pick the strongest suite', 'py',
-       '''You are tightening a TLS 1.2 server's list. Write `best_suite(names)` that returns one cipher suite string from `names`, chosen the way the **Look for / Avoid** table in this chapter would: keep the strong combinations, drop the weak ones, and on a tie return the lexicographically first name. Test on the four suites below and print the winner.''',
+       '''You are tightening a TLS 1.2 server's list. Write `best_suite(names)` that returns one cipher suite string from `names`, chosen the way the **Look for / Avoid** table in this chapter would: keep the strong combinations, drop the weak ones, and on a tie return the lexicographically first name. Test on these four suites and print the winner:
+
+- `TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384`
+- `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`
+- `TLS_RSA_WITH_AES_256_CBC_SHA`
+- `TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA`''',
        '''
        def rank(name):
            fs = "ECDHE" in name or "DHE_RSA" in name or "DHE_ECDSA" in name
@@ -231,10 +236,10 @@ blocks += [
            return min(names, key=rank)
 
        options = (
-           "TLS_RSA_WITH_AES_256_CBC_SHA",
-           "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
-           "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA",
            "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+           "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+           "TLS_RSA_WITH_AES_256_CBC_SHA",
+           "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA",
        )
        print(best_suite(options))
        ''',
@@ -246,14 +251,20 @@ blocks += [
        ''',
        check='''
        options = (
-           "TLS_RSA_WITH_AES_256_CBC_SHA",
-           "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
-           "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA",
            "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+           "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+           "TLS_RSA_WITH_AES_256_CBC_SHA",
+           "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA",
        )
        assert best_suite(options) == "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
        assert best_suite(("TLS_RSA_WITH_AES_256_CBC_SHA", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA")) == "TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
        assert best_suite(("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256", "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384")) == "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+       assert best_suite(("TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256")) == "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+       assert best_suite((
+           "TLS_RSA_WITH_AES_256_CBC_SHA",
+           "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+           "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+       )) == "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
        assert out.strip() == "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384", repr(out)
        '''),
 
