@@ -13,6 +13,7 @@ After this chapter the reader can:
 - Compile and run a small C program on a Mac with `clang`, and read a crash or sanitizer report well enough to find the faulty line.
 - Explain what a pointer is, how it differs from the integer that prints the same way, and why dereferencing a bad pointer is undefined behaviour.
 - Draw how locals live on the stack, how a call creates a frame, and how `malloc` and `free` use the heap; link to virtual memory in `#os-internals` without re-teaching page tables.
+- Name a register as a small store inside the CPU, follow a call and its return, and recognise a branch and a loop in a short C function. `#re-malware` later names the registers on x86-64 and arm64 and steps those shapes in a listing.
 - Spot common mistakes (buffer overrun, use-after-free, double-free, leak, uninitialised read) in short examples and fix them with bounds-aware APIs and pairing rules.
 - Run a program under AddressSanitizer and UndefinedBehaviourSanitizer, interpret the first report, and say what each sanitizer is good at.
 - Read a disassembly listing and a struct layout well enough to follow `#machine`’s `objdump` example and later static analysis of binaries (for example `#itp-binary` and any dedicated reverse-engineering chapter the expand plan adds).
@@ -28,7 +29,7 @@ The chapter prepares readers for `#sec-memory`: they arrive already comfortable 
 | Part | 5, Hardware and Operating Systems (`found`) |
 | Proposed order | After `#os-internals`, before `#networks` |
 | Reading-order note | Matches the reserved place for deeper memory teaching in `docs/restructure/PLAN.md` (after `os-internals`). The lead adds the chapter to `data/placements.json`; this outline agent does not edit that file. |
-| Neighbours | Before: `#os-internals` (virtual memory, processes, GC mentioned). After: `#networks`. Later consumers: `#sec-memory`, `#formats/executables`, `#itp-binary`, Field Projects that read Mach-O/ELF without running untrusted code. |
+| Neighbours | Before: `#os-internals` (virtual memory, processes, GC mentioned). After: `#networks`. Later consumers: `#sec-memory`, `#formats/executables`, `#itp-binary`, `#re-malware`, Field Projects that read Mach-O/ELF without running untrusted code. |
 | Level | **intermediate** |
 | Planned chapter time | **165 minutes** (project states its own time and is outside this total). Target band 160–180 per `docs/expand/PLAN.md`. |
 
@@ -72,7 +73,7 @@ Proposed `needs` (at most three):
 
 - Not an exploit or penetration-testing lesson. No stack-smashing walkthrough, no shellcode, no ROP. `#sec-memory` owns that story in simulation.
 - Not operating-system memory management (page replacement, TLB policy). That stays in `#os-internals`.
-- Not a full C language course. Cover only what memory needs: types, functions, arrays, pointers, `malloc`/`free`, and safe interfaces.
+- Not a full C language course. Cover what memory needs, and what later reading of compiled code needs: types, functions, arrays, pointers, `malloc`/`free`, safe interfaces, registers at first sight, calls and stack frames, branches and loops. Do not teach the x86-64 or arm64 calling conventions; `#re-malware` owns those names.
 - Not Rust or C++. Mention them in one paragraph when comparing manual memory.
 
 ---
@@ -108,16 +109,25 @@ Section IDs are proposals for `H2(..., 'id')`; the coding agent checks for clash
 ### 5. The stack: calls and frames (`stack`)
 
 - Local variables, parameters, return address in conceptual diagram only (no exploit geometry).
+- A call creates a frame. The frame holds the locals and the place the call returns to. A nested call creates a second frame. Returning removes that frame.
 - Recursion depth and stack overflow mentioned; link `#sec-memory/layout` for the security view later.
 - **Lab `lab-cmem-stack`:** nested calls printing addresses of locals; see addresses move “down” the stack. Optional: compare with `#sec-memory`’s simulated layout after readers reach that chapter.
 
-### 6. The heap: `malloc` and `free` (`heap`)
+### 6. Registers, branches and loops (`control`)
+
+- A register is a small store inside the CPU. A value the program is using now may sit in a register. A local whose address is taken lives in the frame.
+- A call puts the arguments and the result somewhere the next instruction can find. This chapter shows that idea with one short function. It does not name `rdi` or `X0`; `#re-malware` does that on both machines.
+- `if` chooses a branch. A loop repeats a body while a test stays true. Show one short C function of each shape, and say that the compiled form jumps.
+- **Lab `lab-cmem-branch`:** compile a function that returns the larger of two numbers, and a counted loop. Read the source beside the idea of a jump. Leave the machine-specific listing to `#re-malware`.
+- Link `#machine` for fetch and execute. Do not reteach the pipeline.
+
+### 7. The heap: `malloc` and `free` (`heap`)
 
 - Request lifetime longer than the call; `malloc`, `free`, `calloc`, `realloc`; always check for `NULL`.
 - Ownership rule: every `malloc` has exactly one `free` on every path.
 - **Lab `lab-cmem-heap`:** build a dynamic list of lines; free each node; leak detector via simple counting in the teaching build, ASan in “See it for real”.
 
-### 7. Common bugs (`bugs`)
+### 8. Common bugs (`bugs`)
 
 - Table: bug name, one-line symptom, typical cause.
   - Buffer overrun (write past end)
@@ -130,40 +140,41 @@ Section IDs are proposals for `H2(..., 'id')`; the coding agent checks for clash
 - **Warning box (new, not locked):** undefined behaviour means the compiler may assume your code is correct; crashes can be far from the mistake.
 - No attacker narrative.
 
-### 8. Sanitizers (`sanitizers`)
+### 9. Sanitizers (`sanitizers`)
 
 - **Home** for AddressSanitizer and UndefinedBehaviourSanitizer on macOS/`clang`.
-- `-g -fsanitize=address`, `-fsanitize=undefined`; run the same small bugs from section 7 and read the report.
+- `-g -fsanitize=address`, `-fsanitize=undefined`; run the same small bugs from section 8 and read the report.
 - Mention `-fsanitize=address` pairs with leak detection at process exit; do not teach MSan (needs whole-program instrumentation).
 - Link forward: `#sec-memory` defences assume programmers still write C/C++.
 
-### 9. From source to bytes (`compile`)
+### 10. From source to bytes (`compile`)
 
 - Preprocessor, compile, link; `.o` file; `objdump -d` on one function (extend `#machine` example).
+- In that listing, point at a register use, a call, a branch and a loop back, and match each to the C line. Keep the names generic. `#re-malware` repeats the reading on x86-64 and arm64.
 - Relate text, data, bss, stack, heap regions to what the linker allocates (conceptual; details of ELF/Mach-O stay in `#formats` / `#itp-binary`).
 - **Lab `lab-cmem-disasm`:** change one line of C, recompile, find the instruction that changed.
 
-### 10. Command reference (`reference`)
+### 11. Command reference (`reference`)
 
 - Cards grouped here if runs exceed three: `clang`, `lldb` break-on-crash (minimal), `leaks` on macOS as optional note (ASan preferred for teaching).
 
-### 11. Common mistakes (`common-mistakes`)
+### 12. Common mistakes (`common-mistakes`)
 
 - `scanf("%s")` into a fixed buffer; `sizeof` on a pointer; returning address of local; freeing stack memory; confusing `char *` with string object.
 
-### 12. Practice (`practice`)
+### 13. Practice (`practice`)
 
 See **Practice** below.
 
-### 13. See it for real (`real`)
+### 14. See it for real (`real`)
 
 - Fix a real small utility (for example argument copy) with sanitizers on; keep files in `data/book.json` lab kit if the lead approves.
 - Optional: `sample` binary from the book with symbols stripped versus not, as foreshadowing for `#itp-binary` (static only).
 
-### 14. Key terms and what comes next (`glossary-and-next-steps`)
+### 15. Key terms and what comes next (`glossary-and-next-steps`)
 
-- Terms listed under **Goals**.
-- Next: `#networks`. Later: `#sec-memory` when the reader reaches Defensive Security.
+- Terms listed under **Goals**, including register, stack frame, call, branch and loop.
+- Next: `#networks`. Later: `#sec-memory` when the reader reaches Defensive Security, and `#re-malware` after `#c-memory` exists.
 
 ---
 
@@ -174,10 +185,11 @@ See **Practice** below.
 | `lab-cmem-compile` | `why-c` | Toolchain and error messages |
 | `lab-cmem-pointers` | `pointers` | `&`, `*`, swap |
 | `lab-cmem-stack` | `stack` | Frame addresses |
+| `lab-cmem-branch` | `control` | Branch and counted loop in C |
 | `lab-cmem-heap` | `heap` | Linked list allocate/free |
-| `lab-cmem-disasm` | `compile` | Source change ↔ machine code |
+| `lab-cmem-disasm` | `compile` | Source change ↔ machine code; call, branch and loop |
 
-At least seven **working** labs required for expand chapters with briefs; this chapter has no brief but Step 2A should aim for ≥7 labs total. Propose adding two in-page Apex or widget labs during the build plan (for example sanitizer report reading, malloc fail `NULL` path) so the count is met without padding.
+The labs table now names 6 labs. Step 2A still aims for at least 7 working labs. Add one in-page lab during the build (for example sanitizer report reading, or a `malloc` failure that returns `NULL`) so the count is met without padding.
 
 ---
 
@@ -252,7 +264,8 @@ Primary references for the coding agent (check versions on the author’s Mac be
 | `lab-cmem-compile` | Apex lab (register in `packages/apex` if used) |
 | `lab-cmem-pointers` | Apex lab |
 | `lab-cmem-stack` | Apex lab |
+| `lab-cmem-branch` | Apex lab |
 | `lab-cmem-heap` | Apex lab |
 | `lab-cmem-disasm` | Apex lab |
 
-Section IDs: `why-c`, `types`, `pointers`, `arrays`, `stack`, `heap`, `bugs`, `sanitizers`, `compile`, `reference`, `common-mistakes`, `practice`, `real`, `glossary-and-next-steps`.
+Section IDs: `why-c`, `types`, `pointers`, `arrays`, `stack`, `control`, `heap`, `bugs`, `sanitizers`, `compile`, `reference`, `common-mistakes`, `practice`, `real`, `glossary-and-next-steps`.
