@@ -5569,9 +5569,9 @@
    "id": "hdmi",
    "num": 35,
    "title": "TV and HDMI",
-   "sub": "HDMI is High-Definition Multimedia Interface, the cable and the two ports that carry the picture and the sound. Read how the television makes light, how fast that connection must run, what the cable name limits, and what the saved display description says.",
+   "sub": "Read how the television makes light, how fast the HDMI connection must run, what the cable name limits, and what the saved display description says.",
    "part": "found",
-   "time": 140,
+   "time": 135,
    "level": "core",
    "sections": [
     {
@@ -12007,7 +12007,7 @@
    "sub": "Choose between rented machines, packaged applications and single pieces of code that run on demand, plan a private network, lock down access, describe the setup in files and keep the bill under control",
    "part": "srv",
    "section": "Running services",
-   "time": 180,
+   "time": 175,
    "level": "intermediate",
    "sections": [
     {

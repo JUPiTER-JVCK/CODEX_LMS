@@ -243,8 +243,13 @@
     V.button(controls, 'Step i', function () { fixed = false; i = Math.min(i + 1, 4); draw(); });
     V.button(controls, 'Run i < list.length', function () { fixed = true; draw(); });
     const form = h('div', { class: 'wave-form' });
+    const itemOpts = [
+      { v: 'printer', text: 'printer', ok: false, msg: 'The list[i] box is wrong. When i is 4 the list has no item 4.' },
+      { v: 'undefined', text: 'undefined', ok: true },
+      { v: 'device', text: 'a device', ok: false, msg: 'The list[i] box is wrong. Look at the evidence when i is 4.' },
+    ];
     const len = field(form, id, 'length', 'List length', 'text');
-    const item = field(form, id, 'item', 'list[i] when i is 4', 'text');
+    const item = field(form, id, 'item', 'list[i] when i is 4', 'choice', itemOpts);
     const summary = field(form, id, 'summary', 'Summary after the fixed loop', 'text');
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
@@ -254,9 +259,7 @@
         gradeText(len, ['4'], 'The length box is wrong. Count the devices in app.js.', [
           { match: ['3', '5'], msg: 'The length box is wrong. Count the devices in app.js.' },
         ]),
-        gradeText(item, ['undefined'], 'The list[i] box is wrong. When i is 4 the list has no item 4.', [
-          { match: ['printer', 'a device'], msg: 'The list[i] box is wrong. When i is 4 the list has no item 4.' },
-        ]),
+        gradeChoice(item, itemOpts, 'The list[i] choice is empty. Choose an answer, then check again.'),
         gradeText(summary, ['3 of 4 online'], 'The summary box is wrong. Count the devices marked online after the fixed loop.', [
           { match: ['3 of 4', '3/4'], msg: 'The summary box is short. Write the count and the word online, as the page does.' },
           { match: ['loading...', 'loading'], msg: 'Changing only the summary line leaves the loop as it is.' },
@@ -379,9 +382,14 @@
       if (e.target && e.target.textContent === 'Show the cookie list') sawList = true;
     });
     const form = h('div', { class: 'wave-form' });
+    const missingOpts = [
+      { v: 'no', text: 'No. A missing name means the cookie was not stored', ok: false, msg: 'A cookie missing from document.cookie can still be stored.' },
+      { v: 'script', text: 'Only if document.cookie shows it', ok: false, msg: 'That choice uses the script view alone. Compare the two views.' },
+      { v: 'yes', text: 'Yes. It can still be stored', ok: true },
+    ];
     const script = field(form, id, 'document-cookie', 'What document.cookie shows', 'text');
     const list = field(form, id, 'cookie-list', 'What the cookie list shows', 'text');
-    const missing = field(form, id, 'missing', 'Was the missing cookie stored', 'text');
+    const missing = field(form, id, 'missing', 'Was the missing cookie stored', 'choice', missingOpts);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
@@ -391,9 +399,7 @@
           { match: ['session=hidden', 'both', 'httponly'], msg: 'The document.cookie box is wrong. That string shows only cookies scripts can read.' },
         ]),
         cookieList(list),
-        gradeText(missing, ['yes', 'stored'], 'A cookie missing from document.cookie can still be stored.', [
-          { match: ['no', 'not stored'], msg: 'A cookie missing from document.cookie can still be stored.' },
-        ]),
+        gradeChoice(missing, missingOpts, 'Was the missing cookie stored is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, 'document.cookie shows the readable cookie. The cookie list shows the HttpOnly cookie as well.', 'ok');
@@ -463,7 +469,7 @@
     const ev = evidence('Long-task observer');
     function draw() {
       ev.textContent = ran
-        ? 'The page blocked the main thread.\nThe observer reported one long task.\nLabelled Safari line: no long task reported'
+        ? 'The page blocked the main thread.\nThe observer reported one long task of 80 ms.\nLabelled Safari line: no long task reported'
         : 'The observer has not run.';
     }
     V.button(controls, 'Run the observer', function () { ran = true; draw(); });
@@ -473,20 +479,21 @@
       { v: 'notproof', text: 'The Safari line is not proof that Safari has no long tasks', ok: true },
     ];
     const form = h('div', { class: 'wave-form' });
-    const dur = field(form, id, 'duration', 'Observer duration', 'text');
+    const dur = field(form, id, 'duration', 'How many milliseconds over the 50 ms line', 'text');
     const safariIn = field(form, id, 'safari-line', 'What the Safari line proves', 'choice', safari);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
       if (!ran) { setResult(out, 'Run the observer, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(dur, ['80', '80 ms', 'long tasks ms: 80'], 'The duration box is wrong. Use the duration from the Chrome capture in this section.', [
-          { match: ['50', 'under 50'], msg: '50 ms is the long-task line, not the observer duration.' },
+        gradeText(dur, ['30', '30 ms'], 'That box asks how many milliseconds are over the 50 ms line. Compare the observer duration with that line.', [
+          { match: ['80', '80 ms', 'long tasks ms: 80'], msg: 'That figure is the observer duration. The box asks how many milliseconds are over the 50 ms line.' },
+          { match: ['50', 'under 50'], msg: '50 ms is the long-task line. The box asks how far the task went past that line.' },
         ]),
         gradeChoice(safariIn, safari, 'What the Safari line proves is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
-      else setResult(out, 'The observer reported 80 ms, which is over 50. The Safari line is not proof of a short loop.', 'ok');
+      else setResult(out, 'The task is 30 ms over the 50 ms line. The Safari line is not proof of a short loop.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
     draw();

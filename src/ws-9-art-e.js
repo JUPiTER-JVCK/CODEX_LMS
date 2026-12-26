@@ -40,16 +40,17 @@
   };
 
   SC.hdmi = function () {
-    // the narrowest limit on the path decides the mode; a refresh range is not a list of modes
-    var o = '', L = [['panel', 78, 'a'], ['colour', 248, 'b'], ['timing', 418, 'c'], ['cable', 588, 'warn']];
-    L.forEach(function (s, i) {
-      var x = s[1];
-      o += box(x - 62, 28, 124, 54, 'panel', 8) + box(x - 62, 28, 124, 54, 's' + s[2] + ' w2', 8) + text(x, 60, s[0] === 'panel' ? 'television' : s[0], 'tb mid');
-      if (i < 3) o += arrow(x + 66, 55, L[i + 1][1] - 66, 55, 'smu w2');
-    });
-    o += box(16, 100, 728, 18, 'mu', 4) + text(28, 113, 'source, cable and television', 'tb', 'style="font-size:12px"') + text(640, 113, 'three limits', 'tb end', 'style="font-size:12px"');
-    o += box(16, 132, 728, 18, 'mu', 4) + text(276, 145, 'cable name', 'tb', 'style="font-size:12px"') + text(640, 145, 'read the name', 'tx end', 'style="font-size:12px"');
-    return o + text(380, 178, 'the range and the mode lists are both on the dump', 'tx mid', 'style="font-size:12px"');
+    // one path from the source to the television; the narrowest limit wins
+    var o = '';
+    o += box(36, 36, 168, 78, 'a', 10) + text(120, 80, 'source', 'tp mid');
+    o += line(70, 50, 170, 50, 'sa w2') + line(70, 100, 170, 100, 'sa w2');
+    o += path('M204 50H292L312 68V82L292 100H204Z', 'a');
+    o += box(312, 68, 136, 14, 'warn', 4) + text(380, 58, 'cable', 'tb mid');
+    o += line(328, 75, 432, 75, 'smu w1');
+    o += path('M448 68L468 50H556V100H468L448 82Z', 'b');
+    o += box(556, 36, 168, 78, 'b', 10) + text(640, 80, 'television', 'tp mid');
+    o += line(590, 50, 690, 50, 'sa w2') + line(590, 100, 690, 100, 'sa w2');
+    return o + text(380, 148, 'the narrowest limit wins', 'tb mid');
   };
 
   SC.formats = function () {

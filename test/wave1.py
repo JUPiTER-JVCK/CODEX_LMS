@@ -174,7 +174,7 @@ def right_then_wrong(page):
     check('Those 40 include .git' in lab.locator('.dock-note').inner_text(), 'the context note says the starting 40 includes .git and .env')
     fill(lab, 'lab-dock-order-base', 'slim')
     fill(lab, 'lab-dock-order-ignore-path', '.env')
-    fill(lab, 'lab-dock-order-start-command', 'exec form')
+    pick(lab, 'lab-dock-order-start-command', 'exec')
     fill(lab, 'lab-dock-order-context-size', '9')
     text = check_lab(lab)
     check('Context 9' in text, 'order right answers pass (%s)' % text[:120])
@@ -189,10 +189,10 @@ def right_then_wrong(page):
     text = check_lab(lab)
     check('one path' in text and 'still in the context' not in text, 'typing both ignore paths has its own message')
     fill(lab, 'lab-dock-order-ignore-path', '.env')
-    fill(lab, 'lab-dock-order-start-command', 'shell form')
+    pick(lab, 'lab-dock-order-start-command', 'shell')
     text = check_lab(lab)
     check('exec form' in text, 'shell form has its own message')
-    fill(lab, 'lab-dock-order-start-command', 'exec')
+    pick(lab, 'lab-dock-order-start-command', 'exec')
     fill(lab, 'lab-dock-order-context-size', '9 MB')
     text = check_lab(lab)
     check('units are a model' in text, 'calling the size megabytes has its own message')
@@ -223,7 +223,7 @@ def right_then_wrong(page):
     ])
     fill(lab, 'lab-dock-order-base', 'slim')
     fill(lab, 'lab-dock-order-ignore-path', '.env')
-    fill(lab, 'lab-dock-order-start-command', 'exec form')
+    pick(lab, 'lab-dock-order-start-command', 'exec')
     fill(lab, 'lab-dock-order-context-size', '9')
     text = check_lab(lab)
     check('source change reruns the install' in text, 'COPY . . before RUN pip is refused (%s)' % text[:140])
@@ -342,17 +342,17 @@ def right_then_wrong(page):
     lab.locator('label', has_text='Mac host and a database').locator('input').check()
     check('Linux virtual machine' in evidence(lab), 'the Mac bind note is on screen')
     choose(lab, 'Mount', 'volume')
-    fill(lab, 'lab-dock-volume-store-that-survives', 'named volume')
+    pick(lab, 'lab-dock-volume-store-that-survives', 'volume')
     pick(lab, 'lab-dock-volume-database-on-a-mac', 'volume')
     text = check_lab(lab)
     check('named volume kept the row' in text, 'volume right answers pass (%s)' % text[:100])
-    fill(lab, 'lab-dock-volume-store-that-survives', 'writable layer')
+    pick(lab, 'lab-dock-volume-store-that-survives', 'layer')
     text = check_lab(lab)
     check('writable layer went with the container' in text, 'the writable layer has its own message')
-    fill(lab, 'lab-dock-volume-store-that-survives', 'bind')
+    pick(lab, 'lab-dock-volume-store-that-survives', 'bind')
     text = check_lab(lab)
     check('host folder' in text, 'naming the bind as the surviving store has its own message')
-    fill(lab, 'lab-dock-volume-store-that-survives', 'named volume')
+    pick(lab, 'lab-dock-volume-store-that-survives', 'volume')
     pick(lab, 'lab-dock-volume-database-on-a-mac', 'bind')
     text = check_lab(lab)
     check('Linux virtual machine' in text, 'a bind for a Mac database has its own message')
@@ -401,19 +401,19 @@ def right_then_wrong(page):
     check('volume is kept' in evidence(lab), 'down keeps the volume')
     press(lab, 'docker compose down -v')
     check('volume is gone' in evidence(lab), 'down -v deletes the volume')
-    fill(lab, 'lab-dock-compose-depends-on', 'service_healthy')
-    fill(lab, 'lab-dock-compose-secret', 'secret file')
+    pick(lab, 'lab-dock-compose-depends-on', 'healthy')
+    pick(lab, 'lab-dock-compose-secret', 'secret')
     pick(lab, 'lab-dock-compose-what-down-does', 'keeps')
     text = check_lab(lab)
     check('down keeps the volume' in text, 'compose right answers pass (%s)' % text[:100])
-    fill(lab, 'lab-dock-compose-depends-on', 'short')
+    pick(lab, 'lab-dock-compose-depends-on', 'short')
     text = check_lab(lab)
     check('started before the database was healthy' in text, 'short depends_on has its own message')
-    fill(lab, 'lab-dock-compose-depends-on', 'healthy')
-    fill(lab, 'lab-dock-compose-secret', 'environment')
+    pick(lab, 'lab-dock-compose-depends-on', 'healthy')
+    pick(lab, 'lab-dock-compose-secret', 'environment')
     text = check_lab(lab)
     check('container environment' in text, 'a password in the environment has its own message')
-    fill(lab, 'lab-dock-compose-secret', 'secret')
+    pick(lab, 'lab-dock-compose-secret', 'secret')
     pick(lab, 'lab-dock-compose-what-down-does', 'deletes')
     text = check_lab(lab)
     check('down keeps it' in text, 'saying down deletes the volume has its own message')
@@ -469,7 +469,7 @@ def right_then_wrong(page):
                 continue
             choices += 1
             # the right option is the one whose value the lab treats as correct; read data from the option order by checking length later
-    check(choices == 11, 'docker labs have 11 choice questions (%d)' % choices)
+    check(choices == 15, 'docker labs have 15 choice questions (%d)' % choices)
     # positions: inspect option values against the known correct values in a fixed order
     expect_pos = {
         'lab-dock-digest-what-to-pull': ('digest', 1),
@@ -483,6 +483,10 @@ def right_then_wrong(page):
         'lab-dock-scan-what-to-check-next': ('user', 0),
         'lab-dock-stop-why-labapi-waits': ('pid1', 1),
         'lab-dock-stop-what-to-change': ('handler', 2),
+        'lab-dock-order-start-command': ('exec', 1),
+        'lab-dock-volume-store-that-survives': ('volume', 0),
+        'lab-dock-compose-depends-on': ('healthy', 2),
+        'lab-dock-compose-secret': ('secret', 1),
     }
     positions = set()
     for field_id, (value, pos) in expect_pos.items():
@@ -522,15 +526,15 @@ def other_labs(page):
         choose(lab, 'Model', {'IaaS': 'iaas', 'PaaS': 'paas', 'SaaS': 'saas'}[model])
         choose(lab, 'Who patches the OS', 'provider' if model != 'IaaS' else 'you')
         press(lab, 'Mark this model')
-    fill(lab, 'lab-cloud-patch-iaas', 'you')
-    fill(lab, 'lab-cloud-patch-paas', 'provider')
-    fill(lab, 'lab-cloud-patch-saas', 'provider')
+    pick(lab, 'lab-cloud-patch-iaas', 'you')
+    pick(lab, 'lab-cloud-patch-paas', 'provider')
+    pick(lab, 'lab-cloud-patch-saas', 'provider')
     text = check_lab(lab)
     check('provider' in text and 'IaaS leaves' in text, 'cloud patch right answers pass (%s)' % text[:120])
-    fill(lab, 'lab-cloud-patch-iaas', 'provider')
+    pick(lab, 'lab-cloud-patch-iaas', 'provider')
     refused(lab, 'IaaS box is wrong', 'cloud patch refuses provider for IaaS')
-    fill(lab, 'lab-cloud-patch-iaas', 'you')
-    fill(lab, 'lab-cloud-patch-saas', 'you')
+    pick(lab, 'lab-cloud-patch-iaas', 'you')
+    pick(lab, 'lab-cloud-patch-saas', 'you')
     refused(lab, 'SaaS box is wrong', 'cloud patch refuses you for SaaS')
 
     lab = wave_lab(page, 'cloudaddr')
@@ -554,31 +558,31 @@ def other_labs(page):
     for control in ('aws', 'azure', 'google'):
         choose(lab, 'Control', control)
         press(lab, 'Add deny')
-    fill(lab, 'lab-cloud-deny-aws', 'refused')
-    fill(lab, 'lab-cloud-deny-azure', 'accepted')
-    fill(lab, 'lab-cloud-deny-google', 'accepted')
-    fill(lab, 'lab-cloud-deny-stateful', 'yes')
+    pick(lab, 'lab-cloud-deny-aws', 'refused')
+    pick(lab, 'lab-cloud-deny-azure', 'accepted')
+    pick(lab, 'lab-cloud-deny-google', 'accepted')
+    pick(lab, 'lab-cloud-deny-stateful', 'yes')
     text = check_lab(lab)
     check('refused the deny' in text, 'cloud deny right answers pass (%s)' % text[:100])
-    fill(lab, 'lab-cloud-deny-aws', 'accepted')
-    refused(lab, 'allow rules only', 'cloud deny refuses an AWS deny')
-    fill(lab, 'lab-cloud-deny-aws', 'refused')
-    fill(lab, 'lab-cloud-deny-azure', 'refused')
-    refused(lab, 'Allow or deny', 'cloud deny refuses saying Azure cannot deny')
+    pick(lab, 'lab-cloud-deny-aws', 'accepted')
+    refused(lab, 'AWS security-group card', 'cloud deny refuses an AWS deny')
+    pick(lab, 'lab-cloud-deny-aws', 'refused')
+    pick(lab, 'lab-cloud-deny-azure', 'refused')
+    refused(lab, 'Azure card', 'cloud deny refuses saying Azure cannot deny')
 
     lab = wave_lab(page, 'cloudzone')
     refused(lab, 'Fail zone A', 'cloud zone refuses Check before a zone fails')
     press(lab, 'Fail zone A')
     choose(lab, 'Placement', 'split')
     press(lab, 'Fail zone A')
-    fill(lab, 'lab-cloud-zone-same-zone', 'no')
-    fill(lab, 'lab-cloud-zone-split-zone', 'yes')
+    pick(lab, 'lab-cloud-zone-same-zone', 'no')
+    pick(lab, 'lab-cloud-zone-split-zone', 'yes')
     text = check_lab(lab)
     check('disappear together' in text, 'cloud zone right answers pass (%s)' % text[:100])
-    fill(lab, 'lab-cloud-zone-same-zone', 'yes')
+    pick(lab, 'lab-cloud-zone-same-zone', 'yes')
     refused(lab, 'copies left after the failure', 'cloud zone refuses calling one zone redundant')
-    fill(lab, 'lab-cloud-zone-same-zone', 'no')
-    fill(lab, 'lab-cloud-zone-split-zone', 'no')
+    pick(lab, 'lab-cloud-zone-same-zone', 'no')
+    pick(lab, 'lab-cloud-zone-split-zone', 'no')
     refused(lab, 'copies left after the failure', 'cloud zone refuses saying the split placement dies')
 
     lab = wave_lab(page, 'cloudrecover')
@@ -607,7 +611,7 @@ def other_labs(page):
     fill(lab, 'lab-cloud-scale-copies', '5')
     refused(lab, 'maximum is 4', 'cloud scale refuses a count above 4')
     fill(lab, 'lab-cloud-scale-copies', '1')
-    refused(lab, 'zone loss is Lab 4', 'cloud scale refuses a count of 1')
+    refused(lab, 'Set the load, then read the count', 'cloud scale refuses a count of 1')
 
     lab = wave_lab(page, 'cloudmatch')
     refused(lab, 'both ideas', 'cloud match refuses Check before both ideas')
@@ -669,15 +673,15 @@ def other_labs(page):
     refused(lab, 'both panel cards', 'hdmi panel refuses Check before both cards')
     press(lab, 'Turn the pixel black')
     choose(lab, 'Panel', 'oled')
-    fill(lab, 'lab-hdmi-panel-lcd-black', 'backlight')
-    fill(lab, 'lab-hdmi-panel-oled-black', 'switched off')
-    fill(lab, 'lab-hdmi-panel-led-name', 'lcd')
+    pick(lab, 'lab-hdmi-panel-lcd-black', 'backlight')
+    pick(lab, 'lab-hdmi-panel-oled-black', 'off')
+    pick(lab, 'lab-hdmi-panel-led-name', 'lcd')
     text = check_lab(lab)
     check('OLED black pixel' in text, 'hdmi panel right answers pass (%s)' % text[:100])
-    fill(lab, 'lab-hdmi-panel-led-name', 'oled')
+    pick(lab, 'lab-hdmi-panel-led-name', 'oled')
     refused(lab, 'shop name', 'hdmi panel refuses LED as emissive')
-    fill(lab, 'lab-hdmi-panel-led-name', 'lcd')
-    fill(lab, 'lab-hdmi-panel-lcd-black', 'own light')
+    pick(lab, 'lab-hdmi-panel-led-name', 'lcd')
+    pick(lab, 'lab-hdmi-panel-lcd-black', 'own')
     refused(lab, 'LCD pixel makes the light', 'hdmi panel refuses an LCD that makes its own light')
 
     lab = wave_lab(page, 'hdmichroma')
@@ -710,14 +714,14 @@ def other_labs(page):
     choose(lab, 'Mode', '4k60')
     choose(lab, 'Cable', 'premium')
     fill(lab, 'lab-hdmi-cable-cable-4k60', 'Premium High Speed')
-    fill(lab, 'lab-hdmi-cable-version', 'no')
-    fill(lab, 'lab-hdmi-cable-frl-label', 'FRL figure')
+    pick(lab, 'lab-hdmi-cable-version', 'no')
+    pick(lab, 'lab-hdmi-cable-frl-label', 'frl')
     text = check_lab(lab)
     check('Premium High Speed' in text, 'hdmi cable right answers pass (%s)' % text[:100])
     fill(lab, 'lab-hdmi-cable-cable-4k60', 'High Speed')
     refused(lab, 'stops at 10.2', 'hdmi cable refuses High Speed for 4K60')
     fill(lab, 'lab-hdmi-cable-cable-4k60', 'Premium High Speed')
-    fill(lab, 'lab-hdmi-cable-version', 'yes')
+    pick(lab, 'lab-hdmi-cable-version', 'yes')
     refused(lab, 'does not promise every feature', 'hdmi cable refuses HDMI 2.1 as a 4K120 promise')
 
     lab = wave_lab(page, 'hdmiedid')
@@ -741,25 +745,25 @@ def other_labs(page):
     text = check_lab(lab)
     check('not a mode list' in text, 'hdmi range right answer passes (%s)' % text[:100])
     pick(lab, 'lab-hdmi-range-means-4k120', 'yes')
-    refused(lab, 'not a mode list', 'hdmi range refuses 120 Hz as 4K120')
+    refused(lab, 'list of modes', 'hdmi range refuses 120 Hz as 4K120')
     pick(lab, 'lab-hdmi-range-means-4k120', 'hdr')
-    refused(lab, 'transfer function', 'hdmi range refuses HDR as 4K120')
+    refused(lab, 'HDR block', 'hdmi range refuses HDR as 4K120')
 
     lab = wave_lab(page, 'hdmireturn')
     refused(lab, 'both return modes', 'hdmi return refuses Check before the controls')
     press(lab, 'Send the picture')
     choose(lab, 'Return audio', 'arc')
     choose(lab, 'Return audio', 'earc')
-    fill(lab, 'lab-hdmi-return-cec', 'optional')
-    fill(lab, 'lab-hdmi-return-earc-cable', 'Ultra High Speed')
-    fill(lab, 'lab-hdmi-return-arc-earc', 'no')
+    pick(lab, 'lab-hdmi-return-cec', 'optional')
+    pick(lab, 'lab-hdmi-return-earc-cable', 'ultra')
+    pick(lab, 'lab-hdmi-return-arc-earc', 'no')
     text = check_lab(lab)
     check('CEC is optional' in text, 'hdmi return right answers pass (%s)' % text[:100])
-    fill(lab, 'lab-hdmi-return-earc-cable', 'any')
-    refused(lab, 'not certified for eARC', 'hdmi return refuses any cable for eARC')
-    fill(lab, 'lab-hdmi-return-earc-cable', 'Ultra High Speed')
-    fill(lab, 'lab-hdmi-return-cec', 'required')
-    refused(lab, 'optional', 'hdmi return refuses CEC as required')
+    pick(lab, 'lab-hdmi-return-earc-cable', 'any')
+    refused(lab, 'which cables the chapter certifies', 'hdmi return refuses any cable for eARC')
+    pick(lab, 'lab-hdmi-return-earc-cable', 'ultra')
+    pick(lab, 'lab-hdmi-return-cec', 'required')
+    refused(lab, 'treats CEC as required', 'hdmi return refuses CEC as required')
 
     lab = wave_lab(page, 'hdmifrl')
     refused(lab, '8 bits and at 10 bits', 'hdmi frl refuses Check before both bit depths')
@@ -770,21 +774,21 @@ def other_labs(page):
     text = check_lab(lab)
     check('32.076' in text, 'hdmi frl right answers pass (%s)' % text[:100])
     pick(lab, 'lab-hdmi-frl-fit', 'under')
-    refused(lab, 'omitted list', 'hdmi frl refuses 40.095 as proof of a fit')
+    refused(lab, 'proof of a fit', 'hdmi frl refuses 40.095 as proof of a fit')
     pick(lab, 'lab-hdmi-frl-fit', 'tmds')
-    refused(lab, '16/18', 'hdmi frl refuses a TMDS fit')
+    refused(lab, 'TMDS rate', 'hdmi frl refuses a TMDS fit')
 
     lab = wave_lab(page, 'hdmisettings')
     refused(lab, 'Open the notes', 'hdmi settings refuses Check before the notes')
     press(lab, 'Open the notes')
-    fill(lab, 'lab-hdmi-settings-input-signal-plus', 'input setting')
+    pick(lab, 'lab-hdmi-settings-input-signal-plus', 'setting')
     pick(lab, 'lab-hdmi-settings-missing-mode', 'setting')
-    fill(lab, 'lab-hdmi-settings-dumps', 'no')
+    pick(lab, 'lab-hdmi-settings-dumps', 'no')
     text = check_lab(lab)
     check('input setting' in text, 'hdmi settings right answers pass (%s)' % text[:100])
-    fill(lab, 'lab-hdmi-settings-input-signal-plus', 'cable')
+    pick(lab, 'lab-hdmi-settings-input-signal-plus', 'cable')
     refused(lab, 'does not name the cable', 'hdmi settings refuses Input Signal Plus as a cable rating')
-    fill(lab, 'lab-hdmi-settings-input-signal-plus', 'input setting')
+    pick(lab, 'lab-hdmi-settings-input-signal-plus', 'setting')
     pick(lab, 'lab-hdmi-settings-missing-mode', 'panel')
     refused(lab, 'before you name the panel', 'hdmi settings refuses the panel type')
 
@@ -836,16 +840,16 @@ def other_labs(page):
         press(lab, 'Step i')
     press(lab, 'Run i < list.length')
     fill(lab, 'lab-devtools-summary-length', '4')
-    fill(lab, 'lab-devtools-summary-item', 'undefined')
+    pick(lab, 'lab-devtools-summary-item', 'undefined')
     fill(lab, 'lab-devtools-summary-summary', '3 of 4 online')
     text = check_lab(lab)
     check('3 of 4 online' in text, 'devtools summary right answers pass (%s)' % text[:100])
     fill(lab, 'lab-devtools-summary-length', '3')
     refused(lab, 'Count the devices', 'devtools summary refuses length 3')
     fill(lab, 'lab-devtools-summary-length', '4')
-    fill(lab, 'lab-devtools-summary-item', 'printer')
+    pick(lab, 'lab-devtools-summary-item', 'printer')
     refused(lab, 'no item 4', 'devtools summary refuses printer as list[4]')
-    fill(lab, 'lab-devtools-summary-item', 'undefined')
+    pick(lab, 'lab-devtools-summary-item', 'undefined')
     fill(lab, 'lab-devtools-summary-summary', '3 of 4')
     refused(lab, 'summary box is short', 'devtools summary refuses the short summary')
 
@@ -880,15 +884,15 @@ def other_labs(page):
     press(lab, 'Show the cookie list')
     fill(lab, 'lab-devtools-cookie-document-cookie', 'lab=ok')
     fill(lab, 'lab-devtools-cookie-cookie-list', 'both')
-    fill(lab, 'lab-devtools-cookie-missing', 'yes')
+    pick(lab, 'lab-devtools-cookie-missing', 'yes')
     text = check_lab(lab)
     check('HttpOnly' in text, 'devtools cookie right answers pass (%s)' % text[:100])
     fill(lab, 'lab-devtools-cookie-document-cookie', 'both')
     refused(lab, 'scripts can read', 'devtools cookie refuses HttpOnly in document.cookie')
     fill(lab, 'lab-devtools-cookie-document-cookie', 'lab=ok')
-    fill(lab, 'lab-devtools-cookie-missing', 'no')
+    pick(lab, 'lab-devtools-cookie-missing', 'no')
     refused(lab, 'can still be stored', 'devtools cookie refuses treating a missing cookie as absent')
-    fill(lab, 'lab-devtools-cookie-missing', 'yes')
+    pick(lab, 'lab-devtools-cookie-missing', 'yes')
     fill(lab, 'lab-devtools-cookie-cookie-list', 'session=hidden')
     refused(lab, 'names only the HttpOnly cookie', 'devtools cookie refuses a list that drops lab=ok')
     fill(lab, 'lab-devtools-cookie-cookie-list', 'lab=ok\nsession=hidden HttpOnly')
@@ -911,13 +915,15 @@ def other_labs(page):
     lab = wave_lab(page, 'devlong')
     refused(lab, 'Run the observer', 'devtools long task refuses Check before the observer')
     press(lab, 'Run the observer')
-    fill(lab, 'lab-devtools-longtask-duration', '80')
+    fill(lab, 'lab-devtools-longtask-duration', '30')
     pick(lab, 'lab-devtools-longtask-safari-line', 'notproof')
     text = check_lab(lab)
-    check('80 ms' in text, 'devtools long task right answers pass (%s)' % text[:100])
+    check('30 ms' in text, 'devtools long task right answers pass (%s)' % text[:100])
     fill(lab, 'lab-devtools-longtask-duration', '50')
-    refused(lab, 'not the observer duration', 'devtools long task refuses 50 as the duration')
+    refused(lab, 'long-task line', 'devtools long task refuses 50 as the overage')
     fill(lab, 'lab-devtools-longtask-duration', '80')
+    refused(lab, 'observer duration', 'devtools long task refuses 80 as the overage')
+    fill(lab, 'lab-devtools-longtask-duration', '30')
     pick(lab, 'lab-devtools-longtask-safari-line', 'proof')
     refused(lab, 'missing observer report', 'devtools long task refuses the Safari line as proof')
     pick(lab, 'lab-devtools-longtask-safari-line', 'short')
@@ -1007,7 +1013,135 @@ def hidden_answers(page):
     lab = wave_lab(page, 'devlong')
     press(lab, 'Run the observer')
     shown = evidence(lab)
-    check('80' not in shown, 'devtools long task hides the duration (%s)' % shown[:120])
+    check('30' not in shown, 'devtools long task hides the overage (%s)' % shown[:120])
+
+
+NEW_CHOICES = {
+    'hdmi': [
+        ('hdmipanel', 'lab-hdmi-panel-lcd-black', 'backlight', ('own', 'off'), 1),
+        ('hdmipanel', 'lab-hdmi-panel-oled-black', 'off', ('backlight', 'same'), 2),
+        ('hdmipanel', 'lab-hdmi-panel-led-name', 'lcd', ('oled', 'lamps'), 0),
+        ('hdmicable', 'lab-hdmi-cable-version', 'no', ('yes', 'ultra'), 1),
+        ('hdmicable', 'lab-hdmi-cable-frl-label', 'frl', ('tmds', 'payload'), 0),
+        ('hdmireturn', 'lab-hdmi-return-cec', 'optional', ('required', 'oled'), 2),
+        ('hdmireturn', 'lab-hdmi-return-earc-cable', 'ultra', ('any', 'high'), 1),
+        ('hdmireturn', 'lab-hdmi-return-arc-earc', 'no', ('yes', 'cable'), 0),
+        ('hdmisettings', 'lab-hdmi-settings-input-signal-plus', 'setting', ('cable', 'panel'), 0),
+        ('hdmisettings', 'lab-hdmi-settings-dumps', 'no', ('yes', 'plus'), 1),
+    ],
+    'cloud': [
+        ('cloudpatch', 'lab-cloud-patch-iaas', 'you', ('provider', 'nobody'), 1),
+        ('cloudpatch', 'lab-cloud-patch-paas', 'provider', ('you', 'nobody'), 0),
+        ('cloudpatch', 'lab-cloud-patch-saas', 'provider', ('you', 'nobody'), 2),
+        ('clouddeny', 'lab-cloud-deny-aws', 'refused', ('accepted', 'stateless'), 1),
+        ('clouddeny', 'lab-cloud-deny-azure', 'accepted', ('refused', 'stateless'), 0),
+        ('clouddeny', 'lab-cloud-deny-google', 'accepted', ('refused', 'stateless'), 2),
+        ('clouddeny', 'lab-cloud-deny-stateful', 'yes', ('no', 'mixed'), 1),
+        ('cloudzone', 'lab-cloud-zone-same-zone', 'no', ('yes', 'both'), 0),
+        ('cloudzone', 'lab-cloud-zone-split-zone', 'yes', ('no', 'same'), 2),
+    ],
+    'devtools': [
+        ('devsummary', 'lab-devtools-summary-item', 'undefined', ('printer', 'device'), 1),
+        ('devcookie', 'lab-devtools-cookie-missing', 'yes', ('no', 'script'), 2),
+    ],
+    'docker': [
+        ('dockorder', 'lab-dock-order-start-command', 'exec', ('shell', 'cmd'), 1),
+        ('dockvolume', 'lab-dock-volume-store-that-survives', 'volume', ('layer', 'bind'), 0),
+        ('dockcompose', 'lab-dock-compose-depends-on', 'healthy', ('short', 'started'), 2),
+        ('dockcompose', 'lab-dock-compose-secret', 'secret', ('environment', 'image'), 1),
+    ],
+}
+
+
+def option_values(page, field_id):
+    sel = page.locator('#' + field_id)
+    return [o.get_attribute('value') for o in sel.locator('option').all() if o.get_attribute('value')]
+
+
+def choice_and_round_tests(page):
+    positions = set()
+    for chapter, rows in NEW_CHOICES.items():
+        page.goto(BASE + chapter)
+        page.wait_for_timeout(500)
+        for widget, field_id, right, wrongs, pos in rows:
+            values = option_values(page, field_id)
+            check(len(values) >= 3, field_id + ' has a right option and at least two wrong options (%s)' % values)
+            check(right in values and all(w in values for w in wrongs), field_id + ' keeps the listed options')
+            check(values[pos] == right, '%s keeps the right option at position %d' % (field_id, pos))
+            positions.add(pos)
+            wrong_seen = [v for v in values if v != right]
+            check(len(wrong_seen) >= 2, field_id + ' offers at least two wrong options')
+    check(positions == {0, 1, 2}, 'new choice answers use more than one position')
+
+    page.goto(BASE + 'hdmi')
+    page.wait_for_timeout(500)
+    lab = wave_lab(page, 'hdmirate')
+    choose(lab, 'Refresh', '60')
+    choose(lab, 'Refresh', '30')
+    fill(lab, 'lab-hdmi-rate-clock-60', '594000000')
+    fill(lab, 'lab-hdmi-rate-rate-60', '17.8')
+    fill(lab, 'lab-hdmi-rate-rate-30', '8.9')
+    text = check_lab(lab)
+    check('17.82' in text, 'hdmi rate accepts 17.8 and 8.9 (%s)' % text[:120])
+    fill(lab, 'lab-hdmi-rate-rate-60', '17.7')
+    refused(lab, 'TMDS rate', 'hdmi rate refuses 17.7')
+
+    lab = wave_lab(page, 'hdmifrl')
+    choose(lab, 'Bits', '8')
+    choose(lab, 'Bits', '10')
+    fill(lab, 'lab-hdmi-frl-frl-8', '32.08')
+    fill(lab, 'lab-hdmi-frl-frl-10', '40.1')
+    pick(lab, 'lab-hdmi-frl-fit', 'no')
+    text = check_lab(lab)
+    check('32.076' in text, 'hdmi frl accepts 32.08 and 40.1 (%s)' % text[:120])
+    fill(lab, 'lab-hdmi-frl-frl-8', '32.0')
+    refused(lab, 'FRL figure', 'hdmi frl refuses 32.0')
+
+    book = page.evaluate('() => window.__BOOK.chapters')
+    hdmi = next(chapter for chapter in book if chapter['id'] == 'hdmi')
+    order = []
+
+    def walk(blocks):
+        for block in blocks or []:
+            order.append(block)
+            walk(block.get('blocks'))
+    walk(hdmi.get('blocks'))
+
+    def index_of(pred):
+        for i, block in enumerate(order):
+            if pred(block):
+                return i
+        return -1
+
+    rate_lab = index_of(lambda b: b.get('t') == 'widget' and (b.get('args') or {}).get('id') == 'lab-hdmi-rate')
+    rate_run = index_of(lambda b: b.get('t') == 'code' and '594000000' in (b.get('out') or ''))
+    chroma_lab = index_of(lambda b: b.get('t') == 'widget' and (b.get('args') or {}).get('id') == 'lab-hdmi-chroma')
+    chroma_run = index_of(lambda b: b.get('t') == 'code' and (b.get('out') or '').startswith('297'))
+    frl_lab = index_of(lambda b: b.get('t') == 'widget' and (b.get('args') or {}).get('id') == 'lab-hdmi-frl')
+    frl_run = index_of(lambda b: b.get('t') == 'code' and '32.076' in (b.get('out') or ''))
+    check(0 <= rate_lab < rate_run, 'hdmi rate lab comes before the run that prints the rates')
+    check(0 <= chroma_lab < chroma_run, 'hdmi chroma lab comes before the run that prints the half')
+    check(0 <= frl_lab < frl_run, 'hdmi frl lab comes before the run that prints the figures')
+    for lab_at, answer in ((rate_lab, '17.82'), (chroma_lab, '8.91'), (frl_lab, '32.076')):
+        before = order[lab_at - 1] if lab_at > 0 else {}
+        text = before.get('text') or ''
+        check(answer not in text, 'hdmi lab is not preceded by its answer %s' % answer)
+
+    page.goto(BASE + 'devtools')
+    page.wait_for_timeout(500)
+    label = page.locator('label[for="lab-devtools-longtask-duration"]').inner_text()
+    check('over the 50 ms line' in label, 'devtools long task asks for the milliseconds over 50 (%s)' % label)
+    dev = next(chapter for chapter in page.evaluate('() => window.__BOOK.chapters') if chapter['id'] == 'devtools')
+    blocks = []
+
+    def walk_dev(items):
+        for block in items or []:
+            blocks.append(block)
+            walk_dev(block.get('blocks'))
+    walk_dev(dev.get('blocks'))
+    long_at = next(i for i, block in enumerate(blocks) if block.get('t') == 'widget' and (block.get('args') or {}).get('id') == 'lab-devtools-longtask')
+    before = blocks[long_at - 1].get('text') or ''
+    check('80' not in before and '30' not in before, 'devtools long task is not preceded by its answer')
 
 
 def main():
@@ -1018,6 +1152,7 @@ def main():
         other_labs(page)
         projects_and_phrases(page)
         hidden_answers(page)
+        choice_and_round_tests(page)
         for path in ('src/ws-cloud.js', 'src/ws-hdmi.js', 'src/ws-devtools.js', 'src/ws-docker.js'):
             check('Function(' not in open(path, encoding='utf-8').read(), path + ' is not built with Function()')
         browser.close()

@@ -207,9 +207,14 @@
       ev.textContent = lines.join('\n') + '\nOrder: ' + order + '\nContext still sent: ' + parts.join(', ') + '. The note names the units. The listing does not add them.\n' + secret + '\nBase adds ' + added() + '. ' + trade() + '\nStart command: ' + start + rejected;
     }
     const form = h('div', { class: 'dock-form' });
+    const startOpts = [
+      { v: 'shell', text: 'Shell form', ok: false, msg: 'That box is the start command. Look at the start-command line. The careful start is exec form.' },
+      { v: 'exec', text: 'Exec form', ok: true },
+      { v: 'cmd', text: 'CMD python app.py', ok: false, msg: 'That box is the start command. Look at the start-command line. The careful start is exec form.' },
+    ];
     const baseIn = field(form, id, 'base', 'Base', 'text');
     const ignIn = field(form, id, 'ignore-path', 'Ignore path', 'text');
-    const startIn = field(form, id, 'start-command', 'Start command', 'text');
+    const startIn = field(form, id, 'start-command', 'Start command', 'choice', startOpts);
     const sizeIn = field(form, id, 'context-size', 'Context size', 'text');
     const out = resultBox();
     const row = h('div', { class: 'dock-row' });
@@ -238,10 +243,8 @@
       if (ignMsg) msgs.push(ignIn.value.trim() ? ignMsg : 'The ignore path box is empty. Look at the secret mark.');
       if (base === 'distroless' && !execForm()) msgs.push('That box is the start command. Distroless has no shell. Look at the start-command line.');
       else {
-        const st = gradeText(startIn, ['exec', 'exec form', 'json', 'cmd ["python", "app.py"]'], 'That box is the start command. Distroless has no shell. Look at the start-command line.', [
-          { match: ['shell', 'shell form', 'cmd python app.py'], msg: 'That box is the start command. Look at the start-command line. The careful start is exec form.' },
-        ]);
-        if (st) msgs.push(startIn.value.trim() ? st : 'The start command box is empty. Look at the start-command line.');
+        const st = gradeChoice(startIn, startOpts, 'The start command is empty. Choose an answer, then check again.');
+        if (st) msgs.push(st);
       }
       const sizeRaw = norm(sizeIn.value);
       if (!sizeRaw) msgs.push('The context size box is empty. Look at the note under the size.');
@@ -448,7 +451,12 @@
       { v: 'volume', text: 'Prefer a named volume', ok: true },
     ];
     const form = h('div', { class: 'dock-form' });
-    const storeIn = field(form, id, 'store-that-survives', 'Store that survives Remove', 'text');
+    const storeOpts = [
+      { v: 'volume', text: 'A named volume', ok: true },
+      { v: 'layer', text: 'The writable layer of the container', ok: false, msg: 'That box is the store. Look at the mount after Remove. The writable layer went with the container.' },
+      { v: 'bind', text: 'A bind mount into a host folder', ok: false, msg: 'That box is the store. A bind keeps the row in the host folder. The question asks what survives with the volume.' },
+    ];
+    const storeIn = field(form, id, 'store-that-survives', 'Store that survives Remove', 'choice', storeOpts);
     const dbIn = field(form, id, 'database-on-a-mac', 'Database files on a Mac', 'choice', dbOpts);
     const out = resultBox();
     const row = h('div', { class: 'dock-row' });
@@ -456,11 +464,8 @@
       if (!sawVolume) { setResult(out, 'Store a row on a named volume, remove the container, and read where the row is.', 'bad'); return; }
       if (!sawMacBind) { setResult(out, 'Turn on Mac host and a database, choose the bind mount, and read the Mac note.', 'bad'); return; }
       const msgs = [];
-      const st = gradeText(storeIn, ['named volume', 'volume', 'named'], 'That box is the store. Look at the mount after Remove. The writable layer went with the container.', [
-        { match: ['writable layer', 'container layer', 'tmpfs'], msg: 'That box is the store. Look at the mount after Remove. The writable layer went with the container.' },
-        { match: ['bind', 'bind mount'], msg: 'That box is the store. A bind keeps the row in the host folder. The question asks what survives with the volume.' },
-      ]);
-      if (st) msgs.push(storeIn.value.trim() ? st : 'The store box is empty. Look at the mount after Remove.');
+      const st = gradeChoice(storeIn, storeOpts, 'The store choice is empty. Choose an answer, then check again.');
+      if (st) msgs.push(st);
       const db = gradeChoice(dbIn, dbOpts, 'Database files on a Mac is empty. Choose an answer, then check again.');
       if (db) msgs.push(db);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
@@ -569,22 +574,28 @@
       { v: 'same', text: 'down and down -v do the same thing', ok: false, msg: 'The two buttons leave different volume lines. down keeps the volume.' },
     ];
     const form = h('div', { class: 'dock-form' });
-    const depIn = field(form, id, 'depends-on', 'depends_on', 'text');
-    const secIn = field(form, id, 'secret', 'Secret', 'text');
+    const depOpts = [
+      { v: 'short', text: 'Short depends_on', ok: false, msg: 'That box is depends_on. Look at the timeline. The web service started before the database was healthy.' },
+      { v: 'started', text: 'The web service started', ok: false, msg: 'That box is depends_on. Look at the timeline after the database became healthy.' },
+      { v: 'healthy', text: 'service_healthy', ok: true },
+    ];
+    const secOpts = [
+      { v: 'environment', text: 'The container environment', ok: false, msg: 'That box is the secret. Look at the inspect sketch. The password is in the container environment.' },
+      { v: 'secret', text: 'A secret file', ok: true },
+      { v: 'image', text: 'The image layer', ok: false, msg: 'That box is the secret. Look at the inspect sketch.' },
+    ];
+    const depIn = field(form, id, 'depends-on', 'depends_on', 'choice', depOpts);
+    const secIn = field(form, id, 'secret', 'Secret', 'choice', secOpts);
     const downIn = field(form, id, 'what-down-does', 'What down does to the volume', 'choice', downOpts);
     const out = resultBox();
     const row = h('div', { class: 'dock-row' });
     button(row, 'Check', function () {
       if (!sawShort || !sawHealthy || !sawSecret || !sawDown || !sawDownV) { setResult(out, 'Step short depends_on and service_healthy. Set the secret file. Press both down and down -v.', 'bad'); return; }
       const msgs = [];
-      const dp = gradeText(depIn, ['service_healthy', 'healthy', 'wait for health'], 'That box is depends_on. Look at the timeline. The web service started before the database was healthy.', [
-        { match: ['short', 'depends_on', 'started'], msg: 'That box is depends_on. Look at the timeline. The web service started before the database was healthy.' },
-      ]);
-      if (dp) msgs.push(depIn.value.trim() ? dp : 'The depends_on box is empty. Look at the timeline.');
-      const sc = gradeText(secIn, ['secret', 'secret file', '/run/secrets/db_password', 'run/secrets/db_password'], 'That box is the secret. Look at the inspect sketch. The password is in the container environment.', [
-        { match: ['environment', 'env'], msg: 'That box is the secret. Look at the inspect sketch. The password is in the container environment.' },
-      ]);
-      if (sc) msgs.push(secIn.value.trim() ? sc : 'The secret box is empty. Look at the inspect sketch.');
+      const dp = gradeChoice(depIn, depOpts, 'The depends_on choice is empty. Choose an answer, then check again.');
+      if (dp) msgs.push(dp);
+      const sc = gradeChoice(secIn, secOpts, 'The secret choice is empty. Choose an answer, then check again.');
+      if (sc) msgs.push(sc);
       const dn = gradeChoice(downIn, downOpts, 'What down does is empty. Choose an answer, then check again.');
       if (dn) msgs.push(dn);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');

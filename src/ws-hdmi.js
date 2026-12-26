@@ -38,10 +38,29 @@
     if (!opt.ok) return opt.msg;
     return '';
   }
+  function decimalPlaces(text) {
+    const m = String(text || '').trim().match(/^-?\d+\.(\d+)/);
+    return m ? m[1].length : 0;
+  }
+  function roundedOk(got, accept) {
+    const places = decimalPlaces(got);
+    if (places < 1) return false;
+    const n = Number(got);
+    if (!isFinite(n)) return false;
+    const factor = Math.pow(10, places);
+    return accept.some(function (a) {
+      const raw = String(a);
+      if (raw.indexOf('.') < 0) return false;
+      const exact = Number(raw.replace(/[^0-9.+-]/g, ''));
+      if (!isFinite(exact)) return false;
+      return Math.abs(Math.round(exact * factor) / factor - n) < 1e-9;
+    });
+  }
   function gradeText(input, accept, miss, wrong) {
     const got = norm(input.value).replace(/ gbit\/s$/, '').replace(/ gbps$/, '').replace(/ mhz$/, '').replace(/ hz$/, '');
     if (!norm(input.value)) return miss.replace('Look', 'The box is empty. Look');
     if (accept.some(function (a) { return norm(a) === norm(input.value) || norm(a) === got; })) return '';
+    if (roundedOk(got, accept)) return '';
     const hit = (wrong || []).find(function (w) { return w.match.some(function (m) { return norm(m) === norm(input.value) || norm(m) === got; }); });
     return hit ? hit.msg : miss;
   }
@@ -161,26 +180,35 @@
     V.select(controls, 'Panel', [['lcd', 'LCD'], ['oled', 'OLED']], function (v) { kind = v; draw(); }, 'lcd');
     V.button(controls, 'Turn the pixel black', function () { black = true; draw(); });
     V.button(controls, 'Switch the backlight', function () { backlightTried = true; if (kind === 'lcd') backlight = !backlight; draw(); });
+    const lcdOpts = [
+      { v: 'own', text: 'The pixel makes its own light', ok: false, msg: 'That choice says the LCD pixel makes the light. Look at the backlight on the LCD card.' },
+      { v: 'backlight', text: 'The pixel still needs the backlight', ok: true },
+      { v: 'off', text: 'The pixel is switched off and needs no backlight', ok: false, msg: 'That choice treats the LCD pixel as if it could be switched off. Look at the LCD card.' },
+    ];
+    const oledOpts = [
+      { v: 'backlight', text: 'A backlight is still required', ok: false, msg: 'That choice treats the OLED pixel as if a backlight were still required. Look at the OLED card.' },
+      { v: 'same', text: 'The pixel works the same way as an LCD pixel', ok: false, msg: 'That choice treats the two panels as the same. Look at whether the OLED card lists a backlight.' },
+      { v: 'off', text: 'The pixel can be switched off', ok: true },
+    ];
+    const ledOpts = [
+      { v: 'lcd', text: 'An LCD set with a backlight', ok: true },
+      { v: 'oled', text: 'An OLED set', ok: false, msg: 'LED on this card is a shop name. Look at whether a backlight is still listed.' },
+      { v: 'lamps', text: 'A grid of lamps with no backlight', ok: false, msg: 'That choice treats the shop name as a different kind of panel. Look at the LED card.' },
+    ];
     const form = h('div', { class: 'wave-form' });
-    const lcd = field(form, id, 'lcd-black', 'LCD black pixel', 'text');
-    const oled = field(form, id, 'oled-black', 'OLED black pixel', 'text');
-    const led = field(form, id, 'led-name', 'LED television', 'text');
+    const lcd = field(form, id, 'lcd-black', 'LCD black pixel', 'choice', lcdOpts);
+    const oled = field(form, id, 'oled-black', 'OLED black pixel', 'choice', oledOpts);
+    const led = field(form, id, 'led-name', 'LED television', 'choice', ledOpts);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
       if (!seen.lcd || !seen.oled || !black) { setResult(out, 'Open both panel cards and turn a pixel black, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(lcd, ['backlight', 'needs the backlight', 'lcd', 'shutter', 'the shutter', 'lcd shutter'], 'That answer does not match the LCD card. Look at where the light comes from when the pixel is black.', [
-          { match: ['own light', 'emits', 'emissive'], msg: 'That answer says the LCD pixel makes the light. Look at the backlight on the LCD card.' },
-        ]),
-        gradeText(oled, ['switched off', 'off', 'oled', 'emissive'], 'That answer does not match the OLED card. Look at whether a backlight is listed.', [
-          { match: ['backlight', 'needs the backlight'], msg: 'That answer treats the OLED pixel as if a backlight were still required. Look at the OLED card.' },
-        ]),
-        gradeText(led, ['lcd', 'backlight'], 'LED is the shop name on the card. Look at whether a backlight is still listed.', [
-          { match: ['oled', 'own light', 'emits'], msg: 'LED on this card is a shop name. Look at whether a backlight is still listed.' },
-        ]),
+        gradeChoice(lcd, lcdOpts, 'The LCD black pixel is empty. Choose an answer, then check again.'),
+        gradeChoice(oled, oledOpts, 'The OLED black pixel is empty. Choose an answer, then check again.'),
+        gradeChoice(led, ledOpts, 'The LED television is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
-      if (msgs.length) setResult(out, msgs.map(function (m, i) { return [lcd, oled, led][i] && ![lcd, oled, led][i].value.trim() ? m : m; }).join(' '), 'bad');
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, 'An LCD black pixel still needs the backlight. An OLED black pixel can be switched off.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
@@ -290,9 +318,19 @@
     V.select(controls, 'Mode', [['4k30', '4K30'], ['4k60', '4K60'], ['4k120', '4K120']], function (v) { mode = v; draw(); }, '4k30');
     V.select(controls, 'Cable', [['standard', 'Standard'], ['high', 'High Speed'], ['premium', 'Premium High Speed'], ['ultra', 'Ultra High Speed'], ['ultra96', 'Ultra96']], function (v) { cable = v; draw(); }, 'high');
     const form = h('div', { class: 'wave-form' });
+    const versionOpts = [
+      { v: 'yes', text: 'Yes. HDMI 2.1 promises 4K120', ok: false, msg: 'A version number does not promise every feature. Look at the cable name and at the features the product lists.' },
+      { v: 'no', text: 'No. A version number is not a feature list', ok: true },
+      { v: 'ultra', text: 'Yes, if the cable is marked Ultra High Speed', ok: false, msg: 'That choice reads a cable name as a version promise. Look at what a version number does not list.' },
+    ];
+    const frlOpts = [
+      { v: 'frl', text: 'An FRL figure', ok: true },
+      { v: 'tmds', text: 'A TMDS rate', ok: false, msg: 'TMDS stops at 18 Gbit/s. Look at which signalling the timing section uses above that limit.' },
+      { v: 'payload', text: 'The visible-pixel payload', ok: false, msg: 'That choice names the visible pixels. Look at which figure the timing section uses for 4K120.' },
+    ];
     const need = field(form, id, 'cable-4k60', 'Lowest cable rating for 4K60', 'text');
-    const version = field(form, id, 'version', 'Does HDMI 2.1 promise 4K120', 'text');
-    const frl = field(form, id, 'frl-label', 'What 32.076 is', 'text');
+    const version = field(form, id, 'version', 'Does HDMI 2.1 promise 4K120', 'choice', versionOpts);
+    const frl = field(form, id, 'frl-label', 'What 32.076 is', 'choice', frlOpts);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
@@ -302,12 +340,8 @@
           { match: ['high speed', 'any', 'every cable'], msg: 'High Speed stops at 10.2 Gbit/s. Compare that rating with the 4K60 rate.' },
           { match: ['ultra high speed', 'ultra', 'ultra96'], msg: 'That cable fits, but it is not the lowest rating that fits. Look at the next rating down.' },
         ]),
-        gradeText(version, ['no'], 'A version number does not promise every feature. Look at the cable name and at the features the product lists.', [
-          { match: ['yes', 'hdmi 2.1'], msg: 'A version number does not promise every feature. Look at the cable name and at the features the product lists.' },
-        ]),
-        gradeText(frl, ['frl', 'frl figure', 'an frl figure'], '4K120 is above the TMDS limit. Look at which signalling the timing section uses above that limit.', [
-          { match: ['tmds', 'tmds rate'], msg: 'TMDS stops at 18 Gbit/s. Look at which signalling the timing section uses above that limit.' },
-        ]),
+        gradeChoice(version, versionOpts, 'Does HDMI 2.1 promise 4K120 is empty. Choose an answer, then check again.'),
+        gradeChoice(frl, frlOpts, 'What 32.076 is is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, '4K60 at 17.82 needs Premium High Speed. 4K120 is an FRL figure. A version number is not a feature list.', 'ok');
@@ -363,12 +397,12 @@
     V.button(row, 'Check', function () {
       if (!opened) { setResult(out, 'Open the dump, then check.', 'bad'); return; }
       const msgs = [gradeChoice(zeroIn, zero, 'A zero remainder is empty. Choose an answer, then check again.')];
-      const b = gradeText(base, ['0x36', '36', '36h'], 'The checksum box is the named block. Look at byte 127 for the base block, and at the last byte of the dump for the extension.', []);
+      const b = gradeText(base, ['0x36', '36', '36h'], 'That checksum does not match the block named on the label. Read the last byte of that block.', []);
       if (b) msgs.push(b);
-      const e = gradeText(ext, ['0x77', '77', '77h'], 'The checksum box is the named block. Look at byte 127 for the base block, and at the last byte of the dump for the extension.', []);
+      const e = gradeText(ext, ['0x77', '77', '77h'], 'That checksum does not match the block named on the label. Read the last byte of that block.', []);
       if (e) msgs.push(e);
-      const t = gradeText(timing, ['3840x2160 at 30 hz', '3840x2160 30', '3840 x 2160 at 30', '4k30', '4k at 30', '4k at 30 hz', 'preferred 4k30'], 'The preferred timing box is the first detailed timing. Panel A prefers 4K30. Look at the chapter decode of the opened dump.', [
-        { match: ['60', '4k60', '3840x2160 at 60 hz'], msg: 'The preferred timing box is panel A. Look at the project dump, not the comparison dump.' },
+      const t = gradeText(timing, ['3840x2160 at 30 hz', '3840x2160 30', '3840 x 2160 at 30', '4k30', '4k at 30', '4k at 30 hz', 'preferred 4k30'], 'The preferred timing box is the first detailed timing. Look at the opened dump.', [
+        { match: ['60', '4k60', '3840x2160 at 60 hz'], msg: 'That timing is not the preferred timing on the opened dump. Look at the first detailed timing.' },
       ]);
       if (t) msgs.push(t);
       const bad = msgs.filter(Boolean);
@@ -393,9 +427,9 @@
     }
     V.button(controls, 'Read the video lists', function () { list = true; draw(); });
     const choice = [
-      { v: 'hdr', text: 'Yes, because the HDR block names a transfer function', ok: false, msg: 'The HDR box is a transfer function. Look at the video lists for 4K120.' },
+      { v: 'hdr', text: 'Yes, because the HDR block names a transfer function', ok: false, msg: 'That choice reads the HDR block. Look at the video lists.' },
       { v: 'no', text: 'No. The range is not a mode list, and VIC 118 is absent', ok: true },
-      { v: 'yes', text: 'Yes, because the range includes 120 Hz', ok: false, msg: 'The range box is not a mode list. Look for VIC 118 in the video data blocks.' },
+      { v: 'yes', text: 'Yes, because the range includes 120 Hz', ok: false, msg: 'That choice treats the range as a list of modes. Look at the video data blocks.' },
     ];
     const form = h('div', { class: 'wave-form' });
     const pick = field(form, id, 'means-4k120', 'Does 24-120 Hz mean 4K120', 'choice', choice);
@@ -427,23 +461,32 @@
     V.button(controls, 'Turn CEC on or off', function () { cec = !cec; draw(); });
     V.select(controls, 'Return audio', [['', 'none'], ['arc', 'ARC'], ['earc', 'eARC']], function (v) { ret = v; if (v === 'arc') sawArc = true; if (v === 'earc') sawEarc = true; draw(); }, '');
     const form = h('div', { class: 'wave-form' });
-    const cecIn = field(form, id, 'cec', 'Is CEC required', 'text');
-    const earc = field(form, id, 'earc-cable', 'Cable certified for eARC', 'text');
-    const same = field(form, id, 'arc-earc', 'Are ARC and eARC the same', 'text');
+    const cecOpts = [
+      { v: 'required', text: 'Yes. Every device must support CEC', ok: false, msg: 'That choice treats CEC as required. Look at the sentence about whether every device must support it.' },
+      { v: 'oled', text: 'Only on an OLED television', ok: false, msg: 'That choice ties CEC to the panel. Look at the sentence about CEC.' },
+      { v: 'optional', text: 'No. CEC is optional', ok: true },
+    ];
+    const earcOpts = [
+      { v: 'any', text: 'Any HDMI cable', ok: false, msg: 'That choice names any cable. Look at which cables the chapter certifies for eARC.' },
+      { v: 'ultra', text: 'Ultra High Speed or Ultra96', ok: true },
+      { v: 'high', text: 'High Speed with Ethernet', ok: false, msg: 'A High Speed cable is not certified for eARC. Look at which cables the chapter names.' },
+    ];
+    const sameOpts = [
+      { v: 'no', text: 'No. They are not the same', ok: true },
+      { v: 'yes', text: 'Yes. They are the same feature', ok: false, msg: 'That choice treats the two return paths as one feature. Look at the sentence that compares them.' },
+      { v: 'cable', text: 'Yes, on every cable', ok: false, msg: 'That choice says every cable carries both. Look at the sentence that compares the two.' },
+    ];
+    const cecIn = field(form, id, 'cec', 'Is CEC required', 'choice', cecOpts);
+    const earc = field(form, id, 'earc-cable', 'Cable certified for eARC', 'choice', earcOpts);
+    const same = field(form, id, 'arc-earc', 'Are ARC and eARC the same', 'choice', sameOpts);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
       if (!picture || !sawArc || !sawEarc) { setResult(out, 'Send the picture and choose both return modes, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(cecIn, ['optional', 'no'], 'That answer does not match the CEC note. Look at whether the chapter says every device must support CEC.', [
-          { match: ['yes', 'required'], msg: 'That answer treats CEC as required. Look at the sentence that says CEC is optional.' },
-        ]),
-        gradeText(earc, ['ultra', 'ultra high speed', 'ultra96'], 'That cable is not the one the eARC note certifies. Look at which cables HDMI.org names for eARC.', [
-          { match: ['any', 'high speed', 'any hdmi cable'], msg: 'A High Speed cable is not certified for eARC. Look at which cables HDMI.org names.' },
-        ]),
-        gradeText(same, ['no', 'not backwards compatible', 'not backward compatible'], 'ARC and eARC are not the same feature. Look at the sentence that compares the two.', [
-          { match: ['yes', 'same'], msg: 'ARC and eARC are not the same feature. Look at the sentence that compares the two.' },
-        ]),
+        gradeChoice(cecIn, cecOpts, 'Is CEC required is empty. Choose an answer, then check again.'),
+        gradeChoice(earc, earcOpts, 'Cable certified for eARC is empty. Choose an answer, then check again.'),
+        gradeChoice(same, sameOpts, 'Are ARC and eARC the same is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, 'CEC is optional. eARC is not ARC, and a High Speed cable with Ethernet is not certified for eARC.', 'ok');
@@ -468,9 +511,9 @@
     }
     V.select(controls, 'Bits', [['8', '8'], ['10', '10']], function (v) { bits = v; draw(); }, '8');
     const fit = [
-      { v: 'tmds', text: 'A TMDS rate decides the fit', ok: false, msg: 'The rate box is an FRL figure. Look at 16/18, the other way of writing the 18/16 FRL encoding, not the 8b/10b of TMDS.' },
+      { v: 'tmds', text: 'A TMDS rate decides the fit', ok: false, msg: 'That choice uses a TMDS rate. Look at which encoding the figure on this card uses.' },
       { v: 'no', text: 'The simple formula does not prove the fit', ok: true },
-      { v: 'under', text: 'The 10-bit figure is under 48, so it fits', ok: false, msg: 'The fit box is not decided by the simple formula. Look at the omitted list.' },
+      { v: 'under', text: 'The 10-bit figure is under 48, so it fits', ok: false, msg: 'That choice treats the simple figure as proof of a fit. Look at what the formula leaves out.' },
     ];
     const form = h('div', { class: 'wave-form' });
     const eight = field(form, id, 'frl-8', 'FRL figure at 8 bits', 'text');
@@ -518,21 +561,27 @@
       { v: 'cable', text: 'The cable rating', ok: false, msg: 'The notes name a software update, Game Mode, Picture Mode and Input Signal Plus. They do not name the cable.' },
     ];
     const form = h('div', { class: 'wave-form' });
-    const plus = field(form, id, 'input-signal-plus', 'Input Signal Plus', 'text');
+    const plusOpts = [
+      { v: 'setting', text: 'An input setting', ok: true },
+      { v: 'cable', text: 'A cable rating', ok: false, msg: 'The Samsung note does not name the cable. Look at what Input Signal Plus is turned on for.' },
+      { v: 'panel', text: 'The panel type', ok: false, msg: 'The Samsung note does not name the panel. Look at what Input Signal Plus is turned on for.' },
+    ];
+    const dumpOpts = [
+      { v: 'yes', text: 'Yes. The two dumps show the setting', ok: false, msg: 'The two dumps were not shown to be the same port. Look at the note under the dumps.' },
+      { v: 'no', text: 'No. The dumps do not prove that setting', ok: true },
+      { v: 'plus', text: 'Yes, if Input Signal Plus is on', ok: false, msg: 'That choice uses a setting the dumps do not record. Look at the note under the dumps.' },
+    ];
+    const plus = field(form, id, 'input-signal-plus', 'Input Signal Plus', 'choice', plusOpts);
     const miss = field(form, id, 'missing-mode', 'A missing 4K mode', 'choice', missing);
-    const dump = field(form, id, 'dumps', 'Do the two dumps prove the setting', 'text');
+    const dump = field(form, id, 'dumps', 'Do the two dumps prove the setting', 'choice', dumpOpts);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
       if (!opened) { setResult(out, 'Open the notes, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(plus, ['input setting', 'input signal plus'], 'That answer does not match the Samsung note. Look at what Input Signal Plus is turned on for.', [
-          { match: ['cable', 'cable rating', 'panel'], msg: 'The Samsung note does not name the cable or the panel. Look at what Input Signal Plus is turned on for.' },
-        ]),
+        gradeChoice(plus, plusOpts, 'Input Signal Plus is empty. Choose an answer, then check again.'),
         gradeChoice(miss, missing, 'A missing 4K mode is empty. Choose an answer, then check again.'),
-        gradeText(dump, ['no'], 'The dump box is not a capture of that setting. Look at the note that the two dumps were not shown to be the same port.', [
-          { match: ['yes'], msg: 'The two dumps were not shown to be the same port. Look at the note under the dumps.' },
-        ]),
+        gradeChoice(dump, dumpOpts, 'Do the two dumps prove the setting is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, 'Input Signal Plus is an input setting. A missing mode can be the setting or the software. The dumps do not prove that setting.', 'ok');

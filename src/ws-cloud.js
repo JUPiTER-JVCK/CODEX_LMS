@@ -126,26 +126,33 @@
     function draw() {
       ev.textContent = ['IaaS: ' + (marks.iaas || 'not marked'), 'PaaS: ' + (marks.paas || 'not marked'), 'SaaS: ' + (marks.saas || 'not marked')].join('\n');
     }
+    const iaasOpts = [
+      { v: 'provider', text: 'The provider', ok: false, msg: 'The IaaS box is wrong. Look at the service-model table in this section.' },
+      { v: 'you', text: 'You', ok: true },
+      { v: 'nobody', text: 'Nobody', ok: false, msg: 'The IaaS box is wrong. Look at the IaaS row of the service-model table.' },
+    ];
+    const paasOpts = [
+      { v: 'provider', text: 'The provider', ok: true },
+      { v: 'you', text: 'You', ok: false, msg: 'The PaaS box is wrong. Look at the PaaS row.' },
+      { v: 'nobody', text: 'Nobody', ok: false, msg: 'The PaaS box is wrong. Look at who the PaaS row leaves the machine with.' },
+    ];
+    const saasOpts = [
+      { v: 'you', text: 'You', ok: false, msg: 'The SaaS box is wrong. Look at the SaaS row of the same table.' },
+      { v: 'nobody', text: 'Nobody', ok: false, msg: 'The SaaS box is wrong. Look at who the SaaS row leaves the application with.' },
+      { v: 'provider', text: 'The provider', ok: true },
+    ];
     const form = h('div', { class: 'wave-form' });
-    const iaas = field(form, id, 'iaas', 'IaaS', 'text');
-    const paas = field(form, id, 'paas', 'PaaS', 'text');
-    const saas = field(form, id, 'saas', 'SaaS', 'text');
+    const iaas = field(form, id, 'iaas', 'IaaS', 'choice', iaasOpts);
+    const paas = field(form, id, 'paas', 'PaaS', 'choice', paasOpts);
+    const saas = field(form, id, 'saas', 'SaaS', 'choice', saasOpts);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
       if (!used || !marks.iaas || !marks.paas || !marks.saas) { setResult(out, 'Mark who patches the operating system on all three models, then check.', 'bad'); return; }
-      const you = ['you', 'the customer', 'the reader', 'i'];
-      const prov = ['provider', 'the provider', 'the cloud provider'];
       const msgs = [
-        gradeText(iaas, you, 'The IaaS box is wrong. In IaaS the operating system is on your side of the line. Look at the service-model table in this section.', [
-          { match: prov, msg: 'The IaaS box is wrong. In IaaS the operating system is on your side of the line. Look at the service-model table in this section.' },
-        ]),
-        gradeText(paas, prov, 'The PaaS box is wrong. Look at the PaaS row. The provider runs the runtime and the machine under it.', [
-          { match: you, msg: 'The PaaS box is wrong. Look at the PaaS row. The provider runs the runtime and the machine under it.' },
-        ]),
-        gradeText(saas, prov, 'The SaaS box is wrong. For SaaS the provider runs the application and the machine under it. Look at the SaaS row of the same table.', [
-          { match: you, msg: 'The SaaS box is wrong. For SaaS the provider runs the application and the machine under it. Look at the SaaS row of the same table.' },
-        ]),
+        gradeChoice(iaas, iaasOpts, 'The IaaS choice is empty. Choose an answer, then check again.'),
+        gradeChoice(paas, paasOpts, 'The PaaS choice is empty. Choose an answer, then check again.'),
+        gradeChoice(saas, saasOpts, 'The SaaS choice is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, 'IaaS leaves the operating system with you. PaaS and SaaS leave it with the provider.', 'ok');
@@ -211,29 +218,39 @@
     V.select(controls, 'Control', [['aws', 'AWS security group'], ['azure', 'Azure network security group'], ['google', 'Google Cloud VPC firewall rule']], function (v) { control = v; draw(); }, 'aws');
     V.button(controls, 'Add deny', function () { tried[control] = true; draw(); });
     const form = h('div', { class: 'wave-form' });
-    const aws = field(form, id, 'aws', 'AWS security group', 'text');
-    const azure = field(form, id, 'azure', 'Azure network security group', 'text');
-    const google = field(form, id, 'google', 'Google Cloud VPC firewall rule', 'text');
-    const stateful = field(form, id, 'stateful', 'Are the three controls stateful', 'text');
+    const awsOpts = [
+      { v: 'accepted', text: 'Accepted the deny', ok: false, msg: 'The AWS security group box is wrong. Look at the AWS security-group card, then try Add deny again.' },
+      { v: 'refused', text: 'Refused the deny', ok: true },
+      { v: 'stateless', text: 'The control is stateless', ok: false, msg: 'The AWS security group box is wrong. Look at the note under the cards.' },
+    ];
+    const azureOpts = [
+      { v: 'accepted', text: 'Accepted the deny', ok: true },
+      { v: 'refused', text: 'Refused the deny', ok: false, msg: 'The Azure box is wrong. Look at the Azure card.' },
+      { v: 'stateless', text: 'The control is stateless', ok: false, msg: 'The Azure box is wrong. Look at the note under the cards.' },
+    ];
+    const googleOpts = [
+      { v: 'refused', text: 'Refused the deny', ok: false, msg: 'The Google Cloud box is wrong. Look at the Google Cloud card.' },
+      { v: 'stateless', text: 'The control is stateless', ok: false, msg: 'The Google Cloud box is wrong. Look at the note under the cards.' },
+      { v: 'accepted', text: 'Accepted the deny', ok: true },
+    ];
+    const stateOpts = [
+      { v: 'no', text: 'No. A reply needs its own rule', ok: false, msg: 'The stateful box is wrong. Look at the note under the cards.' },
+      { v: 'yes', text: 'Yes. A reply to an allowed request is allowed', ok: true },
+      { v: 'mixed', text: 'Only the AWS control is stateful', ok: false, msg: 'The stateful box is wrong. Look at the note under the cards.' },
+    ];
+    const aws = field(form, id, 'aws', 'AWS security group', 'choice', awsOpts);
+    const azure = field(form, id, 'azure', 'Azure network security group', 'choice', azureOpts);
+    const google = field(form, id, 'google', 'Google Cloud VPC firewall rule', 'choice', googleOpts);
+    const stateful = field(form, id, 'stateful', 'Are the three controls stateful', 'choice', stateOpts);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
       if (!tried.aws || !tried.azure || !tried.google) { setResult(out, 'Try Add deny on all three controls, then check.', 'bad'); return; }
-      const refused = ['refused', 'no', 'cannot deny', 'allow only'];
-      const accepted = ['accepted', 'yes', 'can deny'];
       const msgs = [
-        gradeText(aws, refused, 'The AWS security group box is wrong. That control stores allow rules only. Look at the AWS security-group card, then try Add deny again.', [
-          { match: accepted, msg: 'The AWS security group box is wrong. That control stores allow rules only. Look at the AWS security-group card, then try Add deny again.' },
-        ]),
-        gradeText(azure, accepted, 'The Azure box is wrong. A network security group rule’s action is Allow or deny. Look at the Azure card.', [
-          { match: refused, msg: 'The Azure box is wrong. A network security group rule’s action is Allow or deny. Look at the Azure card.' },
-        ]),
-        gradeText(google, accepted, 'The Google Cloud box is wrong. A VPC firewall rule can allow or deny. Look at the Google Cloud card.', [
-          { match: refused, msg: 'The Google Cloud box is wrong. A VPC firewall rule can allow or deny. Look at the Google Cloud card.' },
-        ]),
-        gradeText(stateful, ['yes', 'stateful'], 'The stateful box is wrong. These three controls remember an allowed request and allow the reply. Look at the note under the cards.', [
-          { match: ['no', 'stateless'], msg: 'The stateful box is wrong. These three controls remember an allowed request and allow the reply. Look at the note under the cards.' },
-        ]),
+        gradeChoice(aws, awsOpts, 'The AWS security group choice is empty. Choose an answer, then check again.'),
+        gradeChoice(azure, azureOpts, 'The Azure choice is empty. Choose an answer, then check again.'),
+        gradeChoice(google, googleOpts, 'The Google Cloud choice is empty. Choose an answer, then check again.'),
+        gradeChoice(stateful, stateOpts, 'The stateful choice is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, 'The AWS security group refused the deny. Azure and Google Cloud accepted it. All three are stateful.', 'ok');
@@ -263,19 +280,25 @@
     V.select(controls, 'Placement', [['same', 'both copies in zone A'], ['split', 'one copy in each zone']], function (v) { place = v; failed = ''; draw(); }, 'same');
     V.button(controls, 'Fail zone A', function () { failed = 'a'; seen[place] = true; draw(); });
     const form = h('div', { class: 'wave-form' });
-    const same = field(form, id, 'same-zone', 'Does the same-zone placement survive', 'text');
-    const split = field(form, id, 'split-zone', 'Does the split placement survive', 'text');
+    const sameOpts = [
+      { v: 'no', text: 'No. No copy is left', ok: true },
+      { v: 'yes', text: 'Yes. One copy remains', ok: false, msg: 'The same-zone answer does not match the copies left after the failure. Count the copies in each zone.' },
+      { v: 'both', text: 'Yes, because two copies were placed', ok: false, msg: 'The same-zone answer does not match the copies left after the failure. Count the copies after Fail zone A.' },
+    ];
+    const splitOpts = [
+      { v: 'no', text: 'No. Both copies disappear', ok: false, msg: 'The split answer does not match the copies left after the failure. Look at both zones after Fail zone.' },
+      { v: 'same', text: 'No. The split placement matches the same-zone placement', ok: false, msg: 'The split answer does not match the copies left after the failure. Look at the zone that was not failed.' },
+      { v: 'yes', text: 'Yes. One copy remains', ok: true },
+    ];
+    const same = field(form, id, 'same-zone', 'Does the same-zone placement survive', 'choice', sameOpts);
+    const split = field(form, id, 'split-zone', 'Does the split placement survive', 'choice', splitOpts);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
       if (!seen.same || !seen.split) { setResult(out, 'Fail zone A for both placements, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(same, ['no', 'does not survive', '0 copies'], 'The same-zone answer does not match the copies left after the failure. Count the copies in each zone.', [
-          { match: ['yes', 'survives', 'zone-redundant'], msg: 'The same-zone answer does not match the copies left after the failure. Count the copies in each zone.' },
-        ]),
-        gradeText(split, ['yes', 'survives', '1 copy'], 'The split answer does not match the copies left after the failure. Look at both zones after Fail zone.', [
-          { match: ['no', 'does not survive'], msg: 'The split answer does not match the copies left after the failure. Look at both zones after Fail zone.' },
-        ]),
+        gradeChoice(same, sameOpts, 'The same-zone choice is empty. Choose an answer, then check again.'),
+        gradeChoice(split, splitOpts, 'The split choice is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, 'Two copies in one zone disappear together. One copy in the other zone still answers.', 'ok');
@@ -356,7 +379,7 @@
       const want = load === 'below' ? ['2', 'two'] : ['4', 'four'];
       const msg = gradeText(count, want, 'The copy-count box is wrong. Set the load, then read the count.', [
         { match: ['5', '6', '8'], msg: 'The copy-count box is wrong. This group’s maximum is 4. Read the maximum on the group card.' },
-        { match: ['1', 'one'], msg: 'The copy-count box is wrong. Autoscaling changes how many copies run. A zone loss is Lab 4. Set the load, then read the count.' },
+        { match: ['1', 'one'], msg: 'The copy-count box is wrong. Set the load, then read the count.' },
       ]);
       if (msg) setResult(out, count.value.trim() ? msg : 'The copy-count box is empty. Work out the count from the minimum, the desired count and the maximum.', 'bad');
       else setResult(out, load === 'below' ? 'Load below the line keeps 2 copies.' : 'Load above the line raises the group to 4, and not above 4.', 'ok');
@@ -401,7 +424,7 @@
       spec.forEach(function (rowSpec) {
         const wrong = idea === 'object' && rowSpec[0] === 'aws' ? [{ match: ['cloud storage', 'gcs', 'blob storage'], msg: rowSpec[3] }] : [];
         const msg = gradeText(rowSpec[1], rowSpec[2], rowSpec[3], wrong);
-        if (msg) msgs.push(rowSpec[1].value.trim() ? msg : 'The ' + rowSpec[0] + ' box is empty. Look at the matching table.');
+        if (msg) msgs.push(rowSpec[1].value.trim() ? msg : 'The ' + ({ aws: 'AWS', azure: 'Azure', google: 'Google Cloud' }[rowSpec[0]]) + ' name is empty. Read the matching table, then check again.');
       });
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else if (idea === 'object') setResult(out, 'The three names match the row for the idea on screen. Google’s own name is Cloud Storage.', 'ok');
@@ -434,7 +457,7 @@
     const gives = [
       { v: 'copy', text: 'It gives up the copy that would still serve', ok: true },
       { v: 'nothing', text: 'Nothing, because both designs keep a copy', ok: false, msg: 'Design C puts both copies in the zone that failed.' },
-      { v: 'price', text: 'The monthly figure from the cost example', ok: false, msg: 'The choice is not a price copied from the cost example. Say which design still serves.' },
+      { v: 'price', text: 'The monthly figure from the cost example', ok: false, msg: 'That choice uses a monthly figure. Say what the design gives up after the zone fails.' },
     ];
     const form = h('div', { class: 'wave-form' });
     const servesIn = field(form, id, 'still-serves', 'Which design still serves', 'choice', serves);

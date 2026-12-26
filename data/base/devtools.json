@@ -1479,7 +1479,7 @@
   },
   {
    "t": "p",
-   "text": "A task longer than 50 ms is a long task. Chrome’s Performance reference says the part over 50 milliseconds is shaded. Chrome 159 printed long tasks ms: 80. A labelled Safari line said no long task reported. That line is not proof that Safari has no long tasks.",
+   "text": "A task longer than 50 ms is a long task. Chrome’s Performance reference says the part over 50 milliseconds is shaded. Run the observer on the card. A labelled Safari line said no long task reported. That line is not proof that Safari has no long tasks.",
    "line": 1
   },
   {
@@ -1490,6 +1490,11 @@
     "title": "Find the long task",
     "about": "Use the controls, then check. This is a simplified model."
    },
+   "line": 1
+  },
+  {
+   "t": "p",
+   "text": "Chrome 159 printed long tasks ms: 80.",
    "line": 1
   },
   {
