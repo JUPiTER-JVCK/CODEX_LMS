@@ -187,15 +187,21 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       event.preventDefault();
     });
   }
-  function captureBox(text) {
-    const pre = h('pre', { class: 'foren-capture', 'data-capture': '1', tabindex: '0', role: 'region', 'aria-label': 'Captured listing' });
+  function captureBox(text, name) {
+    const pre = h('pre', { class: 'foren-capture', 'data-capture': '1', tabindex: '0', role: 'region', 'aria-label': name });
     pre.textContent = text;
     scrollKeys(pre);
     return pre;
   }
+  function reveal(el) {
+    const box = el.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth) return;
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }
   function setResult(el, text, kind) {
     el.className = 'foren-result' + (kind ? ' ' + kind : '');
     el.textContent = text;
+    reveal(el);
   }
   function field(parent, label, value) {
     const input = h('input', { type: 'text', spellcheck: 'false', autocomplete: 'off', 'aria-label': label, value: value || '' });
@@ -207,7 +213,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'Read the partition map', a.about || 'Answer with the start sector of the file system from the captured rows.');
     const out = resultBox();
-    const capture = captureBox(MMLS);
+    const capture = captureBox(MMLS, 'mmls listing');
     const rows = h('div', { class: 'foren-rows' });
     let marked = '';
     const start = field(root, 'File-system start sector', '');
@@ -243,7 +249,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'Read fsstat', a.about || 'Find the cluster size and the root directory in the captured fsstat text.');
     const out = resultBox();
-    const capture = captureBox(FSSTAT);
+    const capture = captureBox(FSSTAT, 'fsstat listing');
     const cluster = field(root, 'Cluster size from CONTENT INFORMATION', '');
     const inode = field(root, 'Root directory from METADATA INFORMATION', '');
     V.button(root, 'Check', () => {
@@ -267,7 +273,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'From name to inode to bytes', a.about || 'Choose a name, then step to the inode, then to the bytes.');
     const out = resultBox();
-    const capture = captureBox(FLS);
+    const capture = captureBox(FLS, 'fls listing');
     let name = 'agenda.txt', step = 0;
     const steps = h('div', { class: 'foren-steps' });
     V.select(root, 'File name', FILES.map(f => [f.name, f.name]), v => { name = v; step = 0; draw(); }, 'agenda.txt');
@@ -313,9 +319,9 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'List and recover', a.about || 'List names, then copy bytes by inode. A file name is not an icat argument.');
     const out = resultBox();
-    const capture = captureBox(FLS + '\nDeleted only:\n' + FLS_D + '\n' + ISTAT_RECOVER + '\n' + PARTIAL_CHECK);
+    const capture = captureBox(FLS + '\nDeleted only:\n' + FLS_D + '\n' + ISTAT_RECOVER + '\n' + PARTIAL_CHECK, 'fls and icat listing');
     let deletedOnly = false;
-    const listing = h('pre', { class: 'foren-capture', tabindex: '0', role: 'region', 'aria-label': 'Captured listing' });
+    const listing = h('pre', { class: 'foren-capture', tabindex: '0', role: 'region', 'aria-label': 'deleted names listing' });
     listing.textContent = FLS;
     scrollKeys(listing);
     const inode = field(root, 'Inode for icat', '');
@@ -353,7 +359,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'Build the timeline', a.about || 'Set the case zone before you order events.');
     const out = resultBox();
-    const capture = captureBox(MACTIME_UTC);
+    const capture = captureBox(MACTIME_UTC, 'mactime listing');
     let zone = '';
     V.select(root, 'Zone', [['', 'unset'], ['UTC', 'UTC'], ['America/New_York', 'America/New_York']], v => {
       zone = v;
@@ -416,7 +422,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'Read the process list', a.about || 'Find each parent by PPID. The captured process rows are the evidence.');
     const out = h('p', { class: 'foren-result', role: 'status', text: 'Read the PPID column, then check.' });
-    const capture = captureBox(PSLIST + '\nTree:\n' + PSTREE);
+    const capture = captureBox(PSLIST + '\nTree:\n' + PSTREE, 'process listing');
     const pidA = field(root, 'Parent PID of PID 83, or none', '');
     const pidB = field(root, 'Parent PID of PID 1, or none', '');
     V.button(root, 'Check', () => {
@@ -451,7 +457,8 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const root = V.card(a.title || 'Deleted, or reused', a.about || 'Read the book-image clusters, then say whether the old bytes are intact.');
     const out = resultBox();
     const evidence = captureBox(
-      ISTAT_RECOVER + '\n' + ISTAT_REPLACEMENT + '\n' + PARTIAL_CHECK
+      ISTAT_RECOVER + '\n' + ISTAT_REPLACEMENT + '\n' + PARTIAL_CHECK,
+      'istat listing'
     );
     const row = h('div', { class: 'foren-clusters' });
     CLUSTERS.forEach(c => {
@@ -485,7 +492,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const root = V.card(a.title || 'What happened before the deletion', a.about || 'Set the case zone, then mark the last content modify before the deletion.');
     const out = resultBox();
     const journalShown = USNJLS + '\nJournal clock times:\n' + journalClock();
-    const capture = captureBox(MACTIME_UTC + '\nAmerica/New_York:\n' + MACTIME_NY + '\nJournal:\n' + journalShown);
+    const capture = captureBox(MACTIME_UTC + '\nAmerica/New_York:\n' + MACTIME_NY + '\nJournal:\n' + journalShown, 'case listing');
     let zone = '';
     V.select(root, 'Case zone', [['', 'unset'], ['UTC', 'UTC'], ['America/New_York', 'America/New_York']], v => {
       zone = v;
@@ -506,26 +513,19 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
         setResult(out, 'Use the case zone named in the case note.', 'bad');
         return;
       }
-      const event = marked.value.trim();
+      const event = marked.value.trim().toLowerCase().replace(/\\/g, '/').split('/').pop();
       const source = when.value.trim().toLowerCase();
-      if (event === 'replacement.txt' || event === 'replacement') {
-        setResult(out, 'That name is the later new file. It is not the last content modify before the deletion.', 'bad');
-        return;
-      }
-      if (event === 'staff-roster.txt' || event === 'roster.txt') {
-        setResult(out, 'staff-roster.txt is the rename at 07:52:22 UTC. The timeline marks that row ..c., a name change, not a content rewrite.', 'bad');
-        return;
-      }
-      if (event === 'filler.bin' || event === 'filler') {
-        setResult(out, 'filler.bin appears at 07:53:07 UTC. It is a later new file, not the last content modify of the case files.', 'bad');
-        return;
-      }
-      const journal = source.indexOf('journal') >= 0 && (source.indexOf('07:55:12') >= 0 || source.indexOf('07:53:52') >= 0);
-      if (event === 'minutes.txt' && journal) {
+      const nameOk = event === 'minutes' || event === 'minutes.txt';
+      const journalNamed = source.indexOf('journal') >= 0 || /(^|[^a-z])usn([^a-z]|$)/.test(source) || source.indexOf('$usnjrnl') >= 0;
+      const timeOk = source.indexOf('07:55:12') >= 0 || source.indexOf('07:53:52') >= 0;
+      if (nameOk && journalNamed && timeOk) {
         setResult(out, 'The last content modify before the deletions is minutes.txt at 07:51:37 UTC. roster.txt was renamed to staff-roster.txt at 07:52:22 UTC. The deletion times are the change-journal records: partial.txt at 2026-12-26 07:53:52 UTC and recover.txt at 2026-12-26 07:55:12 UTC.', 'ok');
         return;
       }
-      setResult(out, 'Name the last content modify before the deletion, and take the deletion time from the journal record.', 'bad');
+      const wrong = [];
+      if (!nameOk) wrong.push('The last-content-modify box is wrong. Look at the content-modify rows in the UTC timeline.');
+      if (!journalNamed || !timeOk) wrong.push('The deletion-time box is wrong. Look at the change-journal listing for the deletion time and where that time comes from.');
+      setResult(out, wrong.join(' '), 'bad');
     }, true);
 
     const dl = downloadBox(downloadNames());

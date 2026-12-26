@@ -279,19 +279,29 @@ def main():
         case.get_by_label('Case zone').select_option('UTC')
         case.get_by_label('Last content modify before the deletion').fill('replacement.txt')
         case.get_by_role('button', name='Check', exact=True).click()
-        check('later new file' in result(case), 'the later new file is not the last content modify before the deletion')
-        case.get_by_label('Last content modify before the deletion').fill('staff-roster.txt')
-        case.get_by_role('button', name='Check', exact=True).click()
-        check('rename' in result(case).lower(), 'the rename is not the last content modify')
-        case.get_by_label('Last content modify before the deletion').fill('filler.bin')
-        case.get_by_role('button', name='Check', exact=True).click()
-        check('later new file' in result(case), 'filler.bin is not the last content modify of the case files')
+        wrong = result(case)
+        check('last-content-modify box is wrong' in wrong and 'minutes.txt' not in wrong,
+              'a wrong file name says which box is wrong and does not give the answer (%s)' % wrong)
         case.get_by_label('Last content modify before the deletion').fill('minutes.txt')
-        case.get_by_label('Deletion time and its source').fill('change journal 07:55:12 UTC')
+        case.get_by_label('Deletion time and its source').fill('07:55:12')
         case.get_by_role('button', name='Check', exact=True).click()
-        check(case.locator('.foren-result').evaluate('el => el.classList.contains("ok")'),
-              'the last content modify before the deletion is accepted with the journal time')
+        wrong = result(case)
+        check('deletion-time box is wrong' in wrong and 'journal record' not in wrong.lower(),
+              'a time without its source says which box is wrong (%s)' % wrong)
+        for name, source in (
+            ('MINUTES.TXT', 'USN 07:55:12'),
+            ('/case/docs/minutes.txt', '$UsnJrnl 07:53:52'),
+            ('minutes', 'change journal 07:55:12 UTC'),
+        ):
+            case.get_by_label('Last content modify before the deletion').fill(name)
+            case.get_by_label('Deletion time and its source').fill(source)
+            case.get_by_role('button', name='Check', exact=True).click()
+            check(case.locator('.foren-result').evaluate('el => el.classList.contains("ok")'),
+                  'the case lab accepts %s with %s' % (name, source))
         check('07:55:12' in result(case) or '07:53:52' in result(case), 'the deletion time is the journal record')
+        listing_names = page.locator('.foren-capture').evaluate_all('els => els.map(el => el.getAttribute("aria-label"))')
+        check(len(listing_names) == 9 and len(set(listing_names)) == 9 and 'Captured listing' not in listing_names,
+              'each of the nine forensics listings has its own accessible name (%s)' % listing_names)
 
         names = sorted(n for n in os.listdir(DATA) if not n.startswith('.') and os.path.isfile(os.path.join(DATA, n)))
         if 'book.raw' not in names:
@@ -306,23 +316,30 @@ def main():
             else:
                 want = sums.get(name) or sha256(os.path.join(DATA, name))
                 check(digest == want, 'file:// download of %s matches the recorded SHA-256' % name)
+        for motion in ('no-preference', 'reduce'):
+            page.emulate_media(reduced_motion=motion)
+            for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):
+                page.set_viewport_size({'width': width, 'height': height})
+                page.goto(PAGE)
+                page.wait_for_timeout(800)
+                for ident, button in (
+                    ('lab-foren-mmls', 'Check'),
+                    ('lab-foren-fsstat', 'Check'),
+                    ('lab-foren-inode', 'Check'),
+                    ('lab-foren-icat', 'Run icat'),
+                    ('lab-foren-mactime', 'Check'),
+                    ('lab-foren-memory', 'Check'),
+                    ('lab-foren-reuse', 'Check'),
+                    ('lab-foren-case', 'Check'),
+                ):
+                    box = lab(page, ident)
+                    check(result_on_screen(page, box, '.foren-result', button),
+                          '%s result is on screen after %s at %s width with %s motion' % (ident, button, label, motion))
+        page.emulate_media(reduced_motion='no-preference')
         for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):
             page.set_viewport_size({'width': width, 'height': height})
             page.goto(PAGE)
             page.wait_for_timeout(800)
-            for ident, button in (
-                ('lab-foren-mmls', 'Check'),
-                ('lab-foren-fsstat', 'Check'),
-                ('lab-foren-inode', 'Check'),
-                ('lab-foren-icat', 'Run icat'),
-                ('lab-foren-mactime', 'Check'),
-                ('lab-foren-memory', 'Check'),
-                ('lab-foren-reuse', 'Check'),
-                ('lab-foren-case', 'Check'),
-            ):
-                box = lab(page, ident)
-                check(result_on_screen(page, box, '.foren-result', button),
-                      '%s result is on screen after %s at %s width' % (ident, button, label))
             fsstat = lab(page, 'lab-foren-fsstat')
             stacked = fsstat.evaluate('''el => {
               const label = [...el.querySelectorAll('label')].find(l => (l.innerText || '').indexOf('Root directory') >= 0);

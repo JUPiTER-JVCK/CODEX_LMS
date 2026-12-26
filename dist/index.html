@@ -22876,6 +22876,24 @@ window.__pcapCols = {"arp":[["Apple_4a:2e:17","Broadcast","ARP","Who has 192.168
     }
     function verify(k) { var c = csumOf(k), s = 0; c.list.forEach(function (x) { s += x.w; }); return fold(s) === 0xffff; }
     function recompute(k) { var c = csumOf(k), s = 0; u[c.at] = 0; u[c.at + 1] = 0; csumOf(k).list.forEach(function (x) { s += x.w; }); var v = ~fold(s) & 0xffff; u[c.at] = v >> 8; u[c.at + 1] = v & 255; }
+    function flipAllowed(at, bit) {
+      if (lay !== 'ipv4' || !L.ipv4 || at !== L.ipv4.o) return true;
+      return ((u[at] ^ (1 << bit)) & 15) >= 5;
+    }
+    r.hdrAllowedFlips = function () {
+      var Y = L[lay], out = [], at, bit;
+      if (!Y || lay === 'eth') return out;
+      for (at = 0; at < Y.n; at++) for (bit = 0; bit < 8; bit++) if (flipAllowed(Y.o + at, bit)) out.push([at, bit]);
+      return out;
+    };
+    r.hdrFlip = function (at, bit) {
+      var Y = L[lay];
+      if (!Y || !flipAllowed(Y.o + at, bit)) return false;
+      u[Y.o + at] ^= 1 << bit;
+      msg = 'Bit ' + bit + ' of byte ' + (Y.o + at) + ' flipped, as if by electrical noise.';
+      draw();
+      return true;
+    };
     function sum() {
       var el = $('[data-sum]', b), k = lay;
       if (k === 'eth') { el.innerHTML = '<p class="fm-note">Ethernet\'s check is the 4-byte FCS after the data, a CRC-32 the network card computes and checks in hardware. Capture tools receive frames after it has been checked and removed.</p>' + (msg ? '<p class="hg-msg">' + msg + '</p>' : ''); return; }
@@ -22897,7 +22915,17 @@ window.__pcapCols = {"arp":[["Apple_4a:2e:17","Broadcast","ARP","Who has 192.168
         else if (a === 'hop') {
           if (u[ip.o + 8] === 0) msg = 'TTL is already 0: this packet was dropped at the last router.';
           else { u[ip.o + 8]--; recompute('ipv4'); msg = u[ip.o + 8] === 0 ? '<b>TTL reached 0.</b> The router drops the packet and sends an ICMP "time exceeded" message back to the source. traceroute sends packets with TTL 1, 2, 3 ... on purpose, to make each router on the path answer.' : 'A router decremented the TTL to ' + u[ip.o + 8] + ' and wrote a new header checksum. Only the header checksum changes: TCP\'s does not cover the TTL.'; }
-        } else if (a === 'dmg') { var Y = L[lay], at = Y.o + Math.floor(Math.random() * Y.n), bit = Math.floor(Math.random() * 8); u[at] ^= 1 << bit; msg = 'Bit ' + bit + ' of byte ' + at + ' flipped, as if by electrical noise.'; }
+        } else if (a === 'dmg') {
+          var Y = L[lay], at = Y.o, bit = 0, tries = 0;
+          do {
+            at = Y.o + Math.floor(Math.random() * Y.n);
+            bit = Math.floor(Math.random() * 8);
+            tries++;
+          } while (!flipAllowed(at, bit) && tries < 40);
+          if (!flipAllowed(at, bit)) { at = Y.o + 1; bit = 0; }
+          u[at] ^= 1 << bit;
+          msg = 'Bit ' + bit + ' of byte ' + at + ' flipped, as if by electrical noise.';
+        }
         else if (a === 'fix') { recompute(lay); msg = 'Checksum recomputed. (An attacker who changes a packet can do the same: a checksum catches accidents, not tampering. Catching tampering takes a MAC, as in TLS or IPsec.)'; }
         draw();
       }
@@ -27568,15 +27596,21 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       event.preventDefault();
     });
   }
-  function captureBox(text) {
-    const pre = h('pre', { class: 'foren-capture', 'data-capture': '1', tabindex: '0', role: 'region', 'aria-label': 'Captured listing' });
+  function captureBox(text, name) {
+    const pre = h('pre', { class: 'foren-capture', 'data-capture': '1', tabindex: '0', role: 'region', 'aria-label': name });
     pre.textContent = text;
     scrollKeys(pre);
     return pre;
   }
+  function reveal(el) {
+    const box = el.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth) return;
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }
   function setResult(el, text, kind) {
     el.className = 'foren-result' + (kind ? ' ' + kind : '');
     el.textContent = text;
+    reveal(el);
   }
   function field(parent, label, value) {
     const input = h('input', { type: 'text', spellcheck: 'false', autocomplete: 'off', 'aria-label': label, value: value || '' });
@@ -27588,7 +27622,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'Read the partition map', a.about || 'Answer with the start sector of the file system from the captured rows.');
     const out = resultBox();
-    const capture = captureBox(MMLS);
+    const capture = captureBox(MMLS, 'mmls listing');
     const rows = h('div', { class: 'foren-rows' });
     let marked = '';
     const start = field(root, 'File-system start sector', '');
@@ -27624,7 +27658,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'Read fsstat', a.about || 'Find the cluster size and the root directory in the captured fsstat text.');
     const out = resultBox();
-    const capture = captureBox(FSSTAT);
+    const capture = captureBox(FSSTAT, 'fsstat listing');
     const cluster = field(root, 'Cluster size from CONTENT INFORMATION', '');
     const inode = field(root, 'Root directory from METADATA INFORMATION', '');
     V.button(root, 'Check', () => {
@@ -27648,7 +27682,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'From name to inode to bytes', a.about || 'Choose a name, then step to the inode, then to the bytes.');
     const out = resultBox();
-    const capture = captureBox(FLS);
+    const capture = captureBox(FLS, 'fls listing');
     let name = 'agenda.txt', step = 0;
     const steps = h('div', { class: 'foren-steps' });
     V.select(root, 'File name', FILES.map(f => [f.name, f.name]), v => { name = v; step = 0; draw(); }, 'agenda.txt');
@@ -27694,9 +27728,9 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'List and recover', a.about || 'List names, then copy bytes by inode. A file name is not an icat argument.');
     const out = resultBox();
-    const capture = captureBox(FLS + '\nDeleted only:\n' + FLS_D + '\n' + ISTAT_RECOVER + '\n' + PARTIAL_CHECK);
+    const capture = captureBox(FLS + '\nDeleted only:\n' + FLS_D + '\n' + ISTAT_RECOVER + '\n' + PARTIAL_CHECK, 'fls and icat listing');
     let deletedOnly = false;
-    const listing = h('pre', { class: 'foren-capture', tabindex: '0', role: 'region', 'aria-label': 'Captured listing' });
+    const listing = h('pre', { class: 'foren-capture', tabindex: '0', role: 'region', 'aria-label': 'deleted names listing' });
     listing.textContent = FLS;
     scrollKeys(listing);
     const inode = field(root, 'Inode for icat', '');
@@ -27734,7 +27768,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'Build the timeline', a.about || 'Set the case zone before you order events.');
     const out = resultBox();
-    const capture = captureBox(MACTIME_UTC);
+    const capture = captureBox(MACTIME_UTC, 'mactime listing');
     let zone = '';
     V.select(root, 'Zone', [['', 'unset'], ['UTC', 'UTC'], ['America/New_York', 'America/New_York']], v => {
       zone = v;
@@ -27797,7 +27831,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const a = args || {};
     const root = V.card(a.title || 'Read the process list', a.about || 'Find each parent by PPID. The captured process rows are the evidence.');
     const out = h('p', { class: 'foren-result', role: 'status', text: 'Read the PPID column, then check.' });
-    const capture = captureBox(PSLIST + '\nTree:\n' + PSTREE);
+    const capture = captureBox(PSLIST + '\nTree:\n' + PSTREE, 'process listing');
     const pidA = field(root, 'Parent PID of PID 83, or none', '');
     const pidB = field(root, 'Parent PID of PID 1, or none', '');
     V.button(root, 'Check', () => {
@@ -27832,7 +27866,8 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const root = V.card(a.title || 'Deleted, or reused', a.about || 'Read the book-image clusters, then say whether the old bytes are intact.');
     const out = resultBox();
     const evidence = captureBox(
-      ISTAT_RECOVER + '\n' + ISTAT_REPLACEMENT + '\n' + PARTIAL_CHECK
+      ISTAT_RECOVER + '\n' + ISTAT_REPLACEMENT + '\n' + PARTIAL_CHECK,
+      'istat listing'
     );
     const row = h('div', { class: 'foren-clusters' });
     CLUSTERS.forEach(c => {
@@ -27866,7 +27901,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const root = V.card(a.title || 'What happened before the deletion', a.about || 'Set the case zone, then mark the last content modify before the deletion.');
     const out = resultBox();
     const journalShown = USNJLS + '\nJournal clock times:\n' + journalClock();
-    const capture = captureBox(MACTIME_UTC + '\nAmerica/New_York:\n' + MACTIME_NY + '\nJournal:\n' + journalShown);
+    const capture = captureBox(MACTIME_UTC + '\nAmerica/New_York:\n' + MACTIME_NY + '\nJournal:\n' + journalShown, 'case listing');
     let zone = '';
     V.select(root, 'Case zone', [['', 'unset'], ['UTC', 'UTC'], ['America/New_York', 'America/New_York']], v => {
       zone = v;
@@ -27887,26 +27922,19 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
         setResult(out, 'Use the case zone named in the case note.', 'bad');
         return;
       }
-      const event = marked.value.trim();
+      const event = marked.value.trim().toLowerCase().replace(/\\/g, '/').split('/').pop();
       const source = when.value.trim().toLowerCase();
-      if (event === 'replacement.txt' || event === 'replacement') {
-        setResult(out, 'That name is the later new file. It is not the last content modify before the deletion.', 'bad');
-        return;
-      }
-      if (event === 'staff-roster.txt' || event === 'roster.txt') {
-        setResult(out, 'staff-roster.txt is the rename at 07:52:22 UTC. The timeline marks that row ..c., a name change, not a content rewrite.', 'bad');
-        return;
-      }
-      if (event === 'filler.bin' || event === 'filler') {
-        setResult(out, 'filler.bin appears at 07:53:07 UTC. It is a later new file, not the last content modify of the case files.', 'bad');
-        return;
-      }
-      const journal = source.indexOf('journal') >= 0 && (source.indexOf('07:55:12') >= 0 || source.indexOf('07:53:52') >= 0);
-      if (event === 'minutes.txt' && journal) {
+      const nameOk = event === 'minutes' || event === 'minutes.txt';
+      const journalNamed = source.indexOf('journal') >= 0 || /(^|[^a-z])usn([^a-z]|$)/.test(source) || source.indexOf('$usnjrnl') >= 0;
+      const timeOk = source.indexOf('07:55:12') >= 0 || source.indexOf('07:53:52') >= 0;
+      if (nameOk && journalNamed && timeOk) {
         setResult(out, 'The last content modify before the deletions is minutes.txt at 07:51:37 UTC. roster.txt was renamed to staff-roster.txt at 07:52:22 UTC. The deletion times are the change-journal records: partial.txt at 2026-12-26 07:53:52 UTC and recover.txt at 2026-12-26 07:55:12 UTC.', 'ok');
         return;
       }
-      setResult(out, 'Name the last content modify before the deletion, and take the deletion time from the journal record.', 'bad');
+      const wrong = [];
+      if (!nameOk) wrong.push('The last-content-modify box is wrong. Look at the content-modify rows in the UTC timeline.');
+      if (!journalNamed || !timeOk) wrong.push('The deletion-time box is wrong. Look at the change-journal listing for the deletion time and where that time comes from.');
+      setResult(out, wrong.join(' '), 'bad');
     }, true);
 
     const dl = downloadBox(downloadNames());
@@ -28625,6 +28653,10 @@ time_total      ${i(l)}`}function je(e){let r=/^v?(\d+)\.(\d+)\.(\d+)$/.exec(e.t
   function setResult(el, text, ok) {
     el.className = 'remal-result' + (ok === true ? ' ok' : ok === false ? ' bad' : '');
     el.textContent = text;
+    const box = el.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
   }
   function decodeB64(b64) {
     const bin = atob(b64), out = new Uint8Array(bin.length);
@@ -29331,6 +29363,10 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
   function setResult(el, text, kind) {
     el.className = 'winad-result' + (kind ? ' ' + kind : '');
     el.textContent = text;
+    const box = el.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
   }
   function btn(label, onClick) {
     const b = h('button', { type: 'button', class: 'btn', text: label });

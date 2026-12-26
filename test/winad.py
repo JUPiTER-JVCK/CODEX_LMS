@@ -269,15 +269,17 @@ def main():
         }''')
         check(beside, 'each filter checkbox sits beside its event number')
 
-        for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):
-            page.set_viewport_size({'width': width, 'height': height})
-            page.goto(BASE + 'win-ad')
-            page.wait_for_timeout(800)
-            for ident in ('lab-winad-pipeline', 'lab-winad-token', 'lab-winad-dacl', 'lab-winad-logon',
-                          'lab-winad-filter', 'lab-winad-policy', 'lab-winad-spray', 'lab-winad-admin'):
-                box = page.locator('#' + ident)
-                check(result_on_screen(page, box, '.winad-result'),
-                      '%s result is on screen after Check at %s width' % (ident, label))
+        for motion in ('no-preference', 'reduce'):
+            page.emulate_media(reduced_motion=motion)
+            for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):
+                page.set_viewport_size({'width': width, 'height': height})
+                page.goto(BASE + 'win-ad')
+                page.wait_for_timeout(800)
+                for ident in ('lab-winad-pipeline', 'lab-winad-token', 'lab-winad-dacl', 'lab-winad-logon',
+                              'lab-winad-filter', 'lab-winad-policy', 'lab-winad-spray', 'lab-winad-admin'):
+                    box = page.locator('#' + ident)
+                    check(result_on_screen(page, box, '.winad-result'),
+                          '%s result is on screen after Check at %s width with %s motion' % (ident, label, motion))
 
         body = page.locator('#page').inner_text()
         check('constructed for this book, not exported from a real machine' in body,

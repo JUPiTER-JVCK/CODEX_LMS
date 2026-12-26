@@ -162,6 +162,24 @@
     }
     function verify(k) { var c = csumOf(k), s = 0; c.list.forEach(function (x) { s += x.w; }); return fold(s) === 0xffff; }
     function recompute(k) { var c = csumOf(k), s = 0; u[c.at] = 0; u[c.at + 1] = 0; csumOf(k).list.forEach(function (x) { s += x.w; }); var v = ~fold(s) & 0xffff; u[c.at] = v >> 8; u[c.at + 1] = v & 255; }
+    function flipAllowed(at, bit) {
+      if (lay !== 'ipv4' || !L.ipv4 || at !== L.ipv4.o) return true;
+      return ((u[at] ^ (1 << bit)) & 15) >= 5;
+    }
+    r.hdrAllowedFlips = function () {
+      var Y = L[lay], out = [], at, bit;
+      if (!Y || lay === 'eth') return out;
+      for (at = 0; at < Y.n; at++) for (bit = 0; bit < 8; bit++) if (flipAllowed(Y.o + at, bit)) out.push([at, bit]);
+      return out;
+    };
+    r.hdrFlip = function (at, bit) {
+      var Y = L[lay];
+      if (!Y || !flipAllowed(Y.o + at, bit)) return false;
+      u[Y.o + at] ^= 1 << bit;
+      msg = 'Bit ' + bit + ' of byte ' + (Y.o + at) + ' flipped, as if by electrical noise.';
+      draw();
+      return true;
+    };
     function sum() {
       var el = $('[data-sum]', b), k = lay;
       if (k === 'eth') { el.innerHTML = '<p class="fm-note">Ethernet\'s check is the 4-byte FCS after the data, a CRC-32 the network card computes and checks in hardware. Capture tools receive frames after it has been checked and removed.</p>' + (msg ? '<p class="hg-msg">' + msg + '</p>' : ''); return; }
@@ -183,7 +201,17 @@
         else if (a === 'hop') {
           if (u[ip.o + 8] === 0) msg = 'TTL is already 0: this packet was dropped at the last router.';
           else { u[ip.o + 8]--; recompute('ipv4'); msg = u[ip.o + 8] === 0 ? '<b>TTL reached 0.</b> The router drops the packet and sends an ICMP "time exceeded" message back to the source. traceroute sends packets with TTL 1, 2, 3 ... on purpose, to make each router on the path answer.' : 'A router decremented the TTL to ' + u[ip.o + 8] + ' and wrote a new header checksum. Only the header checksum changes: TCP\'s does not cover the TTL.'; }
-        } else if (a === 'dmg') { var Y = L[lay], at = Y.o + Math.floor(Math.random() * Y.n), bit = Math.floor(Math.random() * 8); u[at] ^= 1 << bit; msg = 'Bit ' + bit + ' of byte ' + at + ' flipped, as if by electrical noise.'; }
+        } else if (a === 'dmg') {
+          var Y = L[lay], at = Y.o, bit = 0, tries = 0;
+          do {
+            at = Y.o + Math.floor(Math.random() * Y.n);
+            bit = Math.floor(Math.random() * 8);
+            tries++;
+          } while (!flipAllowed(at, bit) && tries < 40);
+          if (!flipAllowed(at, bit)) { at = Y.o + 1; bit = 0; }
+          u[at] ^= 1 << bit;
+          msg = 'Bit ' + bit + ' of byte ' + at + ' flipped, as if by electrical noise.';
+        }
         else if (a === 'fix') { recompute(lay); msg = 'Checksum recomputed. (An attacker who changes a packet can do the same: a checksum catches accidents, not tampering. Catching tampering takes a MAC, as in TLS or IPsec.)'; }
         draw();
       }

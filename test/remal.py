@@ -332,17 +332,19 @@ def main():
         got = hashlib.sha256(base64.b64decode(copied)).hexdigest()
         check(got == sha256_file('greet'), 'the copy fallback recovers greet with the recorded SHA-256')
 
-        for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):
-            page.set_viewport_size({'width': width, 'height': height})
-            page.goto(BASE + 're-malware')
-            page.wait_for_timeout(800)
-            for ident in ('lab-remal-args', 'lab-remal-frame', 'lab-remal-branch', 'lab-remal-match',
-                          'lab-remal-ghidra', 'lab-remal-string', 'lab-remal-yara', 'lab-remal-versions'):
-                box = lab(page, ident)
-                if box.get_by_role('button', name='Check', exact=True).count() == 0:
-                    continue
-                check(result_on_screen(page, box, '.remal-result'),
-                      '%s result is on screen after Check at %s width' % (ident, label))
+        for motion in ('no-preference', 'reduce'):
+            page.emulate_media(reduced_motion=motion)
+            for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):
+                page.set_viewport_size({'width': width, 'height': height})
+                page.goto(BASE + 're-malware')
+                page.wait_for_timeout(800)
+                for ident in ('lab-remal-args', 'lab-remal-frame', 'lab-remal-branch', 'lab-remal-match',
+                              'lab-remal-ghidra', 'lab-remal-string', 'lab-remal-yara', 'lab-remal-versions'):
+                    box = lab(page, ident)
+                    if box.get_by_role('button', name='Check', exact=True).count() == 0:
+                        continue
+                    check(result_on_screen(page, box, '.remal-result'),
+                          '%s result is on screen after Check at %s width with %s motion' % (ident, label, motion))
 
         body = page.inner_text('body')
         check('Linux x86-64' in body, 'the chapter says the captured build is Linux x86-64')

@@ -15,6 +15,10 @@
   function setResult(el, text, ok) {
     el.className = 'remal-result' + (ok === true ? ' ok' : ok === false ? ' bad' : '');
     el.textContent = text;
+    const box = el.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
   }
   function decodeB64(b64) {
     const bin = atob(b64), out = new Uint8Array(bin.length);

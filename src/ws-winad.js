@@ -29,6 +29,10 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
   function setResult(el, text, kind) {
     el.className = 'winad-result' + (kind ? ' ' + kind : '');
     el.textContent = text;
+    const box = el.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
   }
   function btn(label, onClick) {
     const b = h('button', { type: 'button', class: 'btn', text: label });
