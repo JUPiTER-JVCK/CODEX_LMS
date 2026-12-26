@@ -64,8 +64,8 @@ blocks = [
     H2('Voltage, current and ground', 'voltage'),
     P('A pin is not an abstract 1 or 0. High is a voltage near the chip’s supply. Low is a voltage near ground. The chip’s datasheet names the highest voltage the pin may see, the current it may source or sink, and the levels it will call high or low. Join a 5 V signal to a pin rated 3.3 V and the pin can be destroyed. The number that matters is the datasheet of the chip in front of you, not a figure copied from another board.'),
     P('Raspberry Pi documentation, read on 25 December 2026, is one public example. Those GPIO pins operate at 3.3 V and are not 5 V tolerant. The same page says never to apply 5 V directly to a GPIO pin. One GPIO pin on that board can supply up to 16 mA, and all GPIO pins together up to 50 mA. The header also has 3.3 V and 5 V power pins; those power pins are not GPIO pins. The page also says `GP2` (SDA) and `GP3` (SCL) have fixed 1.8 kΩ pull-up resistors. Those figures belong to that board. They are not a rule for every chip, and the 1.8 kΩ value is not a resistor to copy onto a generic design.'),
-    P('A logic analyser input has its own limit. Saleae’s supported-voltages page, read on 25 December 2026, shows why one analyser limit must not be copied onto another model. Logic 8 records a low at or below 0.6 V and a high at or above 1.2 V, and its over-voltage protection is stated as ±25 V. The first-generation Logic has over-voltage protection to ±15 V, and the page says that protection is not meant for continuous operation outside −0.5 V to 5.25 V. Logic 4’s page says its ±25 V protection is enough for direct RS-232. The first-generation Logic page says that device is unsuitable for safe direct recording of RS-232. This chapter uses Saleae only as an example. It does not require a Saleae, and it does not state a price.'),
-    P('Two boards can agree on high and low only if they share ground. High and low are voltages relative to that common floor. Without it, a receiving pin cannot know whether a wire is high or low. Say this before any bus. Power off before moving a clip. Do not connect an output to another output. This chapter stays at logic voltages. The offline path never asks you to touch a pin.'),
+    P('A logic analyser input has its own limit. Saleae’s supported-voltages page, read on 25 December 2026, shows why one analyser limit must not be copied onto another model. Logic 8 records a low at or below 0.6 V and a high at or above 1.2 V, and its over-voltage protection is stated as ±25 V. The first-generation Logic has over-voltage protection to ±15 V, and the page says that protection is not meant for continuous operation outside −0.5 V to 5.25 V. Logic 4’s page says its ±25 V protection is enough for direct RS-232. The first-generation Logic page says that device is unsuitable for safe direct recording of RS-232. This chapter uses Saleae only as an example. It does not require a Saleae.'),
+    P('Two boards can agree on high and low only if they share ground. High and low are voltages relative to that common floor. Without it, a receiving pin cannot know whether a wire is high or low. Join ground before you name a bus. Power off before moving a clip. Do not connect an output to another output. This chapter stays at logic voltages. The offline path never asks you to touch a pin.'),
     ASCII('''
       5 V source ----X---- 3.3 V pin     damage: do not join them
       5 V source --[level shifter]-- 3.3 V pin
@@ -73,8 +73,8 @@ blocks = [
     '''),
     P('A 5 V CMOS input often wants about 0.7 of its supply before it calls a level high. In the lab that threshold is the lab’s own rule: 0.7 of 5 V is 3.5 V, and 3.3 V sits below it. The pin is not damaged, and the high may still not be read. The model does not include current.'),
     WIDGET('hwembvoltage', id='hwemb-voltage', title='Voltage and ground',
-           about='Choose source voltage, target rating and whether ground is joined. Four results appear: safe, damage, unread high, or undefined without ground. Simplified model: no current and no real chip.'),
-    P('The failure to discover is the unread high. A reader who only checks for damage misses 3.3 V into a 5 V input with ground connected. Same voltage and rating, with ground, is safe and readable. If ground is off, the result is undefined even when the voltages match.'),
+           about='Choose source voltage, target rating and whether ground is joined. Read the result the lab prints.'),
+    P('Try 3.3 V into a 5 V input with ground connected, as well as the cases that damage a pin. Same voltage and rating, with ground, is safe and readable. If ground is off, the result is undefined even when the voltages match. Checking only for damage misses the unread high: the pin is not destroyed, and 3.3 V may still sit below the level that 5 V input calls high.'),
     RUN('''
     def lab1(source, target, ground):
         if not ground:
@@ -103,12 +103,12 @@ blocks = [
 
     H2('Pins and a capture', 'capture'),
     P('A logic analyser samples each input at a fixed rate and stores high or low. If the sample rate is too low, a short pulse can fall between samples. This chapter says “several samples per bit” rather than a quoted minimum. Any number in a lab is a teaching rule of that lab.'),
-    P('A book capture needs a note: which channel was which pin, the sample rate, and the voltage. The reader opens the supplied file. The project does not require the analyser that made it. The two captures in this chapter are labelled synthetic, not recorded from a board. They were made, then decoded with `sigrok-cli` 0.7.2 on the writing Mac.'),
+    P('A book capture needs a note: which channel was which pin, the sample rate, and the voltage. The reader opens the supplied file. The project does not require the analyser that made it. The two captures in this chapter are labelled synthetic, not recorded from a board. They were made, then decoded with `sigrok-cli` 0.7.2.'),
     P('[Firmware on the nRF52840 Dongle](#rfdev-nrf) already said a serial port is a stream without packets. UART produces the bytes. SLIP, already taught there, marks messages once those bytes exist. This chapter does not reteach SLIP.'),
     P('`#HEX` can show a file as bytes. The Bytes panel Hexdump tool can show bytes. The ordinary command beside them is `hexdump -C FILE`. Neither panel is a bus decoder. [File Formats](#formats) already treated bytes as the contents of a file. A capture file begins as bytes like any other file:'),
     TEXT(HEX_UART),
     P('That hexdump is the start of `uart.csv`. The first bytes are the header `rx` and then a run of high samples written as the character `1`. The hex view does not know UART. It only shows the file.'),
-    P('The project ships a text export of the samples so the work still proceeds when `sigrok-cli` is not installed. Each export is run-length: a level, then how many consecutive samples held that level. Copy the export, rebuild the CSV with the expander, then decode. The captures themselves live beside the chapter as `uart.csv` and `i2c.csv` for the writing tree; the reader of the page saves the exports and rebuilds the same bytes.'),
+    P('The project ships a text export of the samples so the work still proceeds when `sigrok-cli` is not installed. Each export is run-length: a level, then how many consecutive samples held that level. Copy the export, rebuild the CSV with the expander, then decode. Save the exports from the page and rebuild `uart.csv` and `i2c.csv`. The rebuilt files are the captures the decode commands read.'),
     FILE('uart-samples.txt', UART_SAMPLES),
     FILE('i2c-samples.txt', I2C_SAMPLES),
     FILE('pins.txt', PINS),
@@ -142,7 +142,7 @@ blocks = [
     '''),
     P('Least-significant bit first means the first data bit after the start bit is bit 0 of the byte. Reading those eight bits as a left-to-right binary number gives a different byte. The teaching byte `0x4B` is `K` in ASCII. The shipped UART capture carries the three bytes `4F 4B 0A`, the characters `O`, `K` and a newline, at 115200 baud, 8 data bits, no parity, one stop bit.'),
     WIDGET('hwembuart', id='hwemb-uart', title='UART frame',
-           about='Step through the teaching frame for 0x4B. Set the decoder baud to 115200 or 9600. Simplified model: perfect edges, exact baud.'),
+           about='Step through the teaching frame for 0x4B. Set the decoder baud to 115200 or 9600.'),
     P('When the decoder baud is 115200, the eight data samples are `1, 1, 0, 1, 0, 0, 1, 0` and the byte is `0x4B`. When the decoder baud is 9600, each decoder bit lasts 12 wire bits. The sample at the middle of decoder bit n falls at `(n + 0.5) × 12` wire-bit times after the start edge. Those samples, for the eight data bits, are all 1, because by then the fast frame has ended and the line is idle high. The byte is `0xFF`. Leave the decoder at 9600 and `0xFF` looks like a message. It is a wrong reading of the same edges.'),
     P('The shipped capture shows the same trap. After the text export was rebuilt to `uart.csv`, this command was run with `sigrok-cli` 0.7.2:'),
     SH('''
@@ -184,7 +184,7 @@ blocks = [
     '''),
     P('Missing pull-ups: a released line cannot rise. The lab draws that as an unsettled level, not as a steady low. A device holding the line low is a different picture: the line stays low on every sample for as long as that device drives it. Call a floating line a driven low and the missing resistor stays hidden. Real I²C edges rise through the region between low and high. Saleae’s Logic 8 page says a slow I²C edge can sit between that model’s thresholds. The lab does not pretend to have measured a real rise time. This chapter does not invent a resistor value for a generic board.'),
     WIDGET('hwembi2c', id='hwemb-i2c', title='I²C transaction',
-           about='Step through START, address 0xA0, ACK or NACK, one data byte and STOP. Switch target present, pull-ups, and a held line. Simplified model: ideal edges. Teaching address 0x50 is not a claim about a real part.'),
+           about='Step through START, address 0xA0, ACK or NACK, one data byte and STOP. Switch target present, pull-ups, and a held line.'),
     P('The address byte for a write to teaching address `0x50` is `0xA0`. Target present: ACK. Target absent: NACK. The shipped I²C capture is shorter than the UART capture. After it was rebuilt, `sigrok-cli` 0.7.2 printed:'),
     SH('''
     sigrok-cli -i i2c.csv -I csv:samplerate=1000000:header=true -P i2c:scl=scl:sda=sda -A i2c=addr-data
@@ -233,46 +233,68 @@ blocks = [
       MOSI  controller to peripheral
       MISO  peripheral to controller, if that wire exists
     '''),
-    P('Lab 4 carries a datasheet card: mode 3, most-significant bit first, four-wire. The teaching waveform is invented for the lab. Mode 3 in the lab samples the falling clock edge. Mode 0 samples the rising edge, and the same edges then yield a different byte. One-way wiring still carries the MOSI byte and has no returned byte. Three-wire wiring uses the shared line in one direction at a time; the return trip is a later turnaround, not a second wire.'),
+    P('SPI modes name clock idle and the edge that samples the data. Modes 0 and 3 sample on the rising edge. Modes 1 and 2 sample on the falling edge. Mode 3 idles with the clock high. The teaching waveform is invented for the lab and is built for that mode. The lab carries a datasheet card: mode 3, most-significant bit first, four-wire. Compare mode 3 with mode 2. One-way wiring still carries the MOSI byte and has no returned byte. Three-wire wiring uses the shared line in one direction at a time; the return trip is a later turnaround, not a second wire.'),
     WIDGET('hwembspi', id='hwemb-spi', title='SPI mode',
-           about='Use the datasheet card: mode 3, most-significant bit first, four-wire. Try mode 0, one-way wiring and three-wire wiring. Simplified model: the card belongs to the lab.'),
-    P('Leave mode 0 selected, or expect a MISO byte on the one-way wiring, and the lab fails. The decoder settings are part of the reading.'),
+           about='Use the datasheet card: mode 3, most-significant bit first, four-wire. Compare mode 3 with mode 2, and try one-way wiring and three-wire wiring.'),
+    P('Mode 3 reads MOSI `0xA5` and MISO `0x5A` from this waveform. Mode 2 samples the falling edge, while the previous bit is still on the line, and reads MOSI `0x52`. Mode 0 also samples the rising edge, so these edges can still yield `0xA5`, but mode 0 expects the clock to idle low and this card’s clock idles high. One-way wiring has no MISO byte. The decoder settings are part of the reading.'),
     RUN('''
-    mosi = [1, 0, 1, 0, 0, 1, 0, 1]
-    value = 0
-    for bit in mosi:
-        value = (value << 1) | bit
-    print(hex(value))
-    print("mode 0 on the lab waveform reads the complementary bits")
+    def wave():
+        mosi = [1, 0, 1, 0, 0, 1, 0, 1]
+        clk, mo, prev = [1], [0], 0
+        for bit in mosi:
+            clk += [0, 0, 1]
+            mo += [prev, bit, bit]
+            prev = bit
+        clk.append(1)
+        mo.append(prev)
+        return clk, mo
+
+    def decode(mode, clk, mo):
+        rising = mode in (0, 3)
+        bits = []
+        for i in range(1, len(clk)):
+            edge = (clk[i - 1] == 0 and clk[i] == 1) if rising else (clk[i - 1] == 1 and clk[i] == 0)
+            if edge:
+                bits.append(mo[i])
+        value = 0
+        for bit in bits[:8]:
+            value = (value << 1) | bit
+        return value
+
+    clk, mo = wave()
+    for mode in (0, 1, 2, 3):
+        print("mode", mode, hex(decode(mode, clk, mo)))
     ''', out='''
-    0xa5
-    mode 0 on the lab waveform reads the complementary bits
+    mode 0 0xa5
+    mode 1 0x52
+    mode 2 0x52
+    mode 3 0xa5
     '''),
     P('`0xA5` is the teaching MOSI byte under the card’s mode and bit order. It is not a recording of a real chip.'),
 
     H2('JTAG and SWD', 'debug'),
     P('JTAG and SWD are debug ports. [Firmware on the nRF52840 Dongle](#rfdev-nrf) already said a debug probe talks to the chip through debug pins. This section names the pins. It does not give an attack procedure, and it does not discuss bypassing a locked debug port. On a device you own, a debug port can halt a processor and read memory; that is how firmware is recovered, as the nRF chapter already says. If a debug port is a physical path to a machine, [Physical and Local Access](#hack-physical) is the chapter about physical access. This chapter stays at recognition.'),
-    P('IEEE 1149.1-2013, published 13 May 2013, is Inactive-Reserved as of 21 March 2024. The IEEE page lists no active 1149.1 standard while P1149.1 is open. Microsemi application note AC160, May 2012, says four pins are required for the families it describes: TMS, TCK, TDI and TDO, and TRST is optional. Those are the names this chapter uses. The note describes particular FPGA families. Real boards print other names. This chapter does not name TAP states: the 2013 standard text was not the source of a state list here.'),
-    P('Arm Debug Interface Architecture Specification ADIv6.0, issue D, 25 February 2022, document IHI 0074D, describes SWD. SWD uses one bidirectional data pin, SWDIO, and a clock pin, SWCLK. An operation has a packet request, an acknowledge response, and a data phase when the transfer needs one. The specification says it does not describe physical characteristics such as signal timings. An older Arm note says SWDIO and SWCLK can be overlaid on JTAG TMS and TCK; that overlay is a board fact to check, not a reason to treat two UART wires as SWD.'),
+    P('IEEE 1149.1-2013, published 13 May 2013, is Inactive-Reserved as of 21 March 2024. The IEEE page lists no active 1149.1 standard while P1149.1 is open. Microsemi application note AC160, May 2012, describes the JTAG pins for the families it covers, and says TRST is optional. Those names are the ones this chapter uses. The note describes particular FPGA families. Real boards print other names. This chapter does not name TAP states, because the 2013 standard text was not the source of a state list here.'),
+    P('Arm Debug Interface Architecture Specification ADIv6.0, issue D, 25 February 2022, document IHI 0074D, describes SWD. An operation has a packet request, an acknowledge response, and a data phase when the transfer needs one. The specification says it does not describe physical characteristics such as signal timings. An older Arm note says the SWD pins can be overlaid on two JTAG pins; that overlay is a board fact to check, not a reason to treat any two wires as SWD.'),
+    WIDGET('hwembdebug', id='hwemb-debug', title='Which debug port',
+           about='Pick a pin list. Name the port from the pin names. Real boards may print other names.'),
     ASCII('''
       JTAG: TCK  TMS  TDI  TDO   (TRST optional)
       SWD:  SWCLK  SWDIO
       UART: TX  RX     not a debug port
     '''),
-    WIDGET('hwembdebug', id='hwemb-debug', title='Which debug port',
-           about='Pick a pin list: JTAG, SWD, UART, or a mixed list. Two wires named SWCLK and SWDIO are SWD, not UART. Simplified model: real boards use other names.'),
-    P('TCK, TMS, TDI, TDO means JTAG. SWCLK and SWDIO means SWD. TX and RX means UART, not a debug port. A mixed list means “not one port”. Call SWDIO and SWCLK a UART because there are two wires, and the lab fails.'),
+    P('TCK, TMS, TDI, TDO means JTAG. SWCLK and SWDIO means SWD. TX and RX means UART, not a debug port. A mixed list means “not one port”. Two wires are not enough to call a pair UART: SWCLK and SWDIO are SWD. SWD uses one bidirectional data pin, SWDIO, and a clock pin, SWCLK.'),
 
     H2('Logic analysers', 'analyser'),
-    P('PulseView is the viewer. `sigrok-cli` is the command-line tool. The taught install is `brew install sigrok-cli`. On the writing Mac that formula reported `sigrok-cli` 0.7.2, with libsigrok 0.5.2 and libsigrokdecode 0.5.3. The in-page labs still work with no install. PulseView stays optional. The official Mac DMGs are x86 only. The downloads table, the Mac section of the same page, and the Mac OS X wiki disagree about a minimum macOS version, and one of those pages says “OS X 12 Mojave”, which is not a real Apple version name. This chapter does not print one minimum macOS version for PulseView. It does not tell you to install PulseView as the required path. GitHub issue 77, about a nightly that may fail to open, was still a reason to keep the viewer optional.'),
-    P('No PulseView or sigrok CVE was found on the pages searched for the brief on 25 December 2026. Say that, not “the tools are safe”. A capture from a stranger is still untrusted input to a parser. The book ships its own captures.'),
+    P('PulseView is the viewer. `sigrok-cli` is the command-line tool. The taught install is `brew install sigrok-cli`. That formula reported `sigrok-cli` 0.7.2, with libsigrok 0.5.2 and libsigrokdecode 0.5.3. The in-page labs still work with no install. PulseView stays optional. The official Mac DMGs are x86 only. The downloads table, the Mac section of the same page, and the Mac OS X wiki disagree about a minimum macOS version, and one of those pages says “OS X 12 Mojave”, which is not a real Apple version name. This chapter does not print one minimum macOS version for PulseView. PulseView is not the required path. GitHub issue 77, about a nightly that may fail to open, is a reason to keep the viewer optional.'),
+    P('On 25 December 2026, the PulseView and sigrok pages named no CVE. That is not a promise that the tools are safe. A capture from a stranger is still untrusted input to a parser. The book ships its own captures.'),
     P('The slider sets samples per bit from 1 to 8. The half-bit pulse starts a quarter of a bit after the bit boundary and ends three quarters of the way through the bit. Samples fall at the start of each sample interval.'),
     WIDGET('hwembsample', id='hwemb-sample', title='Sample rate',
-           about='Move the slider and watch whether the pulse is seen. Simplified model: ideal pulse, fixed grid.'),
+           about='Move the slider and watch whether the pulse is seen.'),
     P('At 1 sample per bit the pulse is missed. At 2 samples per bit it is seen. A one-bit pulse is the wrong teaching shape: at 1 sample per bit or more, a pulse that lasts a whole bit is hit by at least one sample on this grid. The half-bit pulse is the lab’s rule, not a quoted standard.'),
     WIDGET('hwembchannels', id='hwemb-channels', title='Build the decode',
-           about='Assign channel 0, 1 and 2 to SCL, SDA or unused, then Decode. Channel 0 has data-like edges, channel 1 has clock-like edges, and channel 2 stays idle high. Keyboard: select a channel, then choose the pin. Simplified model: one short invented capture.'),
-    P('Channel assignment is part of the decode. Dragging is optional. The analyser section’s two labs stay on sampling and assignment. The project files use named channels `rx`, `sda` and `scl`.'),
+           about='Assign channel 0, 1 and 2 to SCL, SDA or unused, then Decode. Keyboard: select a channel, then choose the pin.'),
+    P('Channel 1 is the repeating clock, so it is SCL. Channel 0 changes with the data, so it is SDA. Channel 2 stays idle high and is unused. Swapping SCL and SDA does not decode. Dragging is optional. The project files use named channels `rx`, `sda` and `scl`.'),
     RUN('''
     def pulse_seen(samples_per_bit):
         t = 0.0
@@ -293,8 +315,8 @@ blocks = [
     H2('Fault finding on a capture', 'faults'),
     P('Order: common ground, voltage, which pin is which, sample rate, decoder settings, then the bytes. A clean-looking decode with the wrong baud rate is a trap. The UART section already showed `4F 4B 0A` at 115200 and `FF` at 9600 on the shipped capture. Identify the bus from the edges before trusting a decode.'),
     WIDGET('hwembbus', id='hwemb-bus', title='Which bus is this?',
-           about='Choose UART, I²C or SPI from the teaching trace. One line idles high and shows start bits. No line is a clock. A third channel never moves. Simplified model: this is not the project file. The lab does not ask for a baud rate.'),
-    P('Pick SPI because three channels are visible, and the lab fails. UART is the bus on that trace. I²C and SPI both have a clock.'),
+           about='Read the teaching trace, then choose UART, I²C or SPI. This is not the project file, and the lab does not ask for a baud rate.'),
+    P('UART is the bus on that trace: one line idles high and falls for start bits, and no line is a clock. Three visible channels do not make SPI. I²C and SPI both have a clock.'),
 
     H2('Common mistakes', 'mistakes'),
     UL(
@@ -414,7 +436,7 @@ blocks = [
             ['captures', 'sigrok-cli', 'UART', 'I²C'],
             P('Question: what did the pins say, and which settings does that reading depend on? Level intermediate. Time 75 minutes. Needs this chapter. No board. No analyser. `sigrok-cli` is the decode tool. PulseView is optional. Both captures are labelled synthetic, not recorded from a board.'),
             H3('Collect the files'),
-            P('Save `uart-samples.txt`, `i2c-samples.txt`, `pins.txt` and `expand_captures.py` from this chapter. Rebuild `uart.csv` and `i2c.csv`. Hash the rebuilt CSV files with `shasum -a 256`. The writing tree’s hashes were:'),
+            P('Save `uart-samples.txt`, `i2c-samples.txt`, `pins.txt` and `expand_captures.py` from this chapter. Rebuild `uart.csv` and `i2c.csv`. Hash the rebuilt CSV files with `shasum -a 256`. The hashes of the rebuilt files are:'),
             TEXT(HASHES),
             P('If your hashes differ, the rebuild did not reproduce the shipped samples. Stop and compare the exports.'),
             H3('Decode, including one wrong baud rate'),
@@ -428,7 +450,7 @@ blocks = [
     H3('Decode a capture', 'ref-decode'),
     CMD('sigrok-cli', 'found-hwemb', 'mac', 'Decode a saved logic capture.', 'sigrok-cli -i CAPTURE -P uart:baudrate=BAUD', [
         '`-i` names the input file. `-I csv:samplerate=…:header=true` tells the CSV reader the sample rate and that the first line names the channels. `-P` loads a protocol decoder. `-A` limits the annotations.',
-        'The writing Mac ran `sigrok-cli --version` and printed `sigrok-cli 0.7.2`.',
+        'A run of `sigrok-cli --version` printed `sigrok-cli 0.7.2`.',
     ], flags=[
         ('-i FILE', 'read a saved capture'),
         ('-I csv:samplerate=HZ:header=true', 'CSV input with a sample rate'),
@@ -444,11 +466,11 @@ blocks = [
     H3('Look at bytes and hashes', 'ref-bytes'),
     P('`hexdump -C FILE` shows a file as bytes. The existing card is [hexdump](#computers/cmd-hexdump). `#HEX` and the Bytes Hexdump show bytes too. None of the three decodes a bus. The start of the shipped UART capture, from a real `hexdump -C` run:'),
     TEXT(HEX_UART),
-    P('`shasum -a 256 FILE` hashes a file. The existing card is [shasum](#files/cmd-shasum). Record the hash of each rebuilt capture in the project notes. The writing tree’s hashes were:'),
+    P('`shasum -a 256 FILE` hashes a file. The existing card is [shasum](#files/cmd-shasum). Record the hash of each rebuilt capture in the project notes. The hashes of the rebuilt files are:'),
     TEXT(HASHES),
     H3('Optional serial console', 'ref-screen'),
-    P('`screen /dev/cu.NAME 115200` opens a serial device. The existing card is [screen](#ssh/cmd-screen). Leave `screen` with Control-A, then K. The baud rate must match the board. This command was not run against a USB serial adapter on the writing Mac. UNTESTED. A 5 V adapter TX into a 3.3 V RX is the Lab 1 fault.'),
-    P('`ls /dev/cu.*` lists candidate serial devices. The existing card is [ls](#files/cmd-ls). On the writing Mac this listing printed `/dev/cu.virtio`. That is not a UART adapter. Opening a board was not done.'),
+    P('`screen /dev/cu.NAME 115200` opens a serial device. The existing card is [screen](#ssh/cmd-screen). Leave `screen` with Control-A, then K. The baud rate must match the board. This command was not run against a USB serial adapter. UNTESTED. A 5 V adapter TX into a 3.3 V RX is the Lab 1 fault.'),
+    P('`ls /dev/cu.*` lists candidate serial devices. The existing card is [ls](#files/cmd-ls). One listing printed `/dev/cu.virtio`. That is not a UART adapter. Opening a board was not done.'),
 
     H2('See it for real', 'real'),
     P('The labs used simplified models so that the page works offline. Here you rebuild the shipped captures and decode them if `sigrok-cli` is installed. Keep the files in a folder of their own. If the tool is not installed, use the text exports and the labs. PulseView stays optional.'),
@@ -462,13 +484,13 @@ blocks = [
     sigrok-cli -i uart.csv -I csv:samplerate=1000000:header=true -P uart:rx=rx:baudrate=9600:format=hex -A uart=rx-data
     sigrok-cli -i i2c.csv -I csv:samplerate=1000000:header=true -P i2c:scl=scl:sda=sda -A i2c=addr-data
     '''),
-    P('The writing Mac’s decode of those files is the output quoted in the UART and I²C sections. A wrong baud rate stays in the notes.'),
+    P('The decode of those files is the output quoted in the UART and I²C sections. A wrong baud rate stays in the notes.'),
     CALLOUT('tip', 'Optional: with real hardware',
             P('This box is optional. The chapter and the project do not require it. It is for a reader who owns a board and chooses to look.'),
             P('Find UART pins from the board’s own pin labels or schematic: usually TX, RX and GND. Do not guess from a photograph.'),
             P('With the board unpowered, a multimeter on continuity can show which pin is ground. With the board powered, and only on that reader’s own board, the meter can show whether a pin sits near 0 V or near the board’s logic voltage. The meter does not decode UART.'),
             P('Use a USB serial adapter that can run at 3.3 V. A 5 V adapter TX into a 3.3 V RX is the Lab 1 fault. A 3.3 V UART pin is not an RS-232 pin.'),
-            P('On macOS the adapter appears as a `/dev/cu.*` device. `ls /dev/cu.*` lists candidates. `screen /dev/cu.NAME 115200` opens one. Leave `screen` with Control-A, then K. The baud rate must match the board. On the writing Mac, `ls /dev/cu.*` printed `/dev/cu.virtio`. `screen` was not run against a serial adapter. Those `screen` steps stay UNTESTED.'),
+            P('On macOS the adapter appears as a `/dev/cu.*` device. `ls /dev/cu.*` lists candidates. `screen /dev/cu.NAME 115200` opens one. Leave `screen` with Control-A, then K. The baud rate must match the board. `ls /dev/cu.*` printed `/dev/cu.virtio`. `screen` was not run against a serial adapter. Those `screen` steps stay UNTESTED.'),
             P('No step in this box attaches to a device the reader does not own.')),
 
     H2('Key terms and what comes next', 'terms'),

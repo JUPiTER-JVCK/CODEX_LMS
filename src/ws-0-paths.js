@@ -24,7 +24,25 @@
       id: 'networks',
       name: 'Networks',
       purpose: 'See how machines find each other, then capture traffic and repair a network.',
-      chapters: ['os-internals', 'c-memory', 'networks', 'addressing', 'net-local', 'net-reach', 'ports', 'tcp', 'dns', 'http', 'webproto', 'capture', 'wireshark', 'nmap', 'ssh', 'vpn', 'routing', 'troubleshoot', 'py-net']
+      chapters: ['os-internals', 'networks', 'addressing', 'net-local', 'net-reach', 'ports', 'tcp', 'dns', 'http', 'webproto', 'capture', 'wireshark', 'nmap', 'ssh', 'vpn', 'routing', 'troubleshoot', 'py-net']
+    },
+    {
+      id: 'data',
+      name: 'Data and machine learning',
+      purpose: 'Read tables, then use the maths and the models that learn from them.',
+      chapters: ['csv', 'sql', 'sql-analytics', 'datascience', 'stats', 'ml-maths', 'ml', 'ml-linear', 'ml-trees', 'ml-unsup', 'ml-neural']
+    },
+    {
+      id: 'systems',
+      name: 'Systems and hardware',
+      purpose: 'See the machine, the pins, the operating system, and the addresses a C program uses.',
+      chapters: ['machine', 'hw-embedded', 'os-internals', 'c-memory']
+    },
+    {
+      id: 'servers',
+      name: 'Servers and cloud',
+      purpose: 'Run a service, then place it in containers, the cloud, and a design that stays up.',
+      chapters: ['servers', 'containers', 'cloud', 'terraform', 'distributed', 'reliability']
     },
     {
       id: 'security',

@@ -311,6 +311,14 @@
       host = h('div', { id: 'notes-host' });
       document.body.appendChild(host);
     }
+    var side = document.getElementById('side');
+    if (side && !side.querySelector('[data-notes="menu"]')) {
+      var link = h('button', { type: 'button', class: 'navl notes-menu', 'data-notes': 'menu' });
+      link.textContent = 'Notes and bookmarks';
+      var label = document.getElementById('plabel');
+      if (label && label.parentNode === side) label.after(link);
+      else side.insertBefore(link, side.firstChild);
+    }
     return host;
   }
 
@@ -336,7 +344,7 @@
     var t = e.target.closest && e.target.closest('[data-notes]');
     if (!t) return;
     var act = t.getAttribute('data-notes');
-    if (act === 'open' || act === 'list') { listOpen = true; draw(); return; }
+    if (act === 'open' || act === 'list' || act === 'menu') { listOpen = true; draw(); return; }
     if (act === 'close') { listOpen = false; draw(); return; }
     if (act === 'mark') { toggleBookmark(currentPlace()); return; }
     if (act === 'mark-ch') { toggleBookmark(chapterPlace()); return; }
@@ -353,6 +361,11 @@
     wrapProgress();
     document.addEventListener('click', onClick);
     window.addEventListener('hashchange', function () { setTimeout(draw, 0); });
+    var side = document.getElementById('side');
+    if (side) {
+      var sideWatch = new MutationObserver(function () { ensureChrome(); });
+      sideWatch.observe(side, { childList: true });
+    }
     var apply = window.__applyState;
     if (apply) {
       window.__applyState = function (x) { apply(x); draw(); };

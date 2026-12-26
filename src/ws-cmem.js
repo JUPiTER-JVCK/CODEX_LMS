@@ -118,10 +118,14 @@ Disassembly of section __TEXT,__text:
   W.cmemcompile = function (args) {
     const a = args || {};
     const root = V.card(a.title || 'Read a compiler error', a.about || 'The compiler has already run. Click the source line that the error names.');
-    const status = note('Click the line you think is wrong.');
+    const status = note('Click the line you think the compiler rejected. The captured error stays hidden until you choose.');
+    const captured = h('pre', { class: 'cmem-out', text: '' });
+    captured.hidden = true;
     root.append(sourceList(COMPILE_SRC, (n, row, box) => {
       box.querySelectorAll('.cmem-line').forEach(el => el.classList.remove('pick', 'ok', 'bad'));
       row.classList.add('pick');
+      captured.hidden = false;
+      captured.textContent = COMPILE_ERR;
       if (n === 4) {
         row.classList.add('ok');
         status.className = 'vz-note cmem-note-ok';
@@ -132,7 +136,7 @@ Disassembly of section __TEXT,__text:
         status.textContent = 'Not that line. Read the file name and the line number in the first line of the error.';
       }
     }));
-    root.append(h('pre', { class: 'cmem-out', text: COMPILE_ERR }), status);
+    root.append(status, captured);
     return root;
   };
 
@@ -201,7 +205,15 @@ Disassembly of section __TEXT,__text:
         ? 'Yes. The captured run printed larger(4, 9) = 9, larger(9, 4) = 9 and sum_to(5) = 15. The if chose a branch; the for repeated while i <= n stayed true.'
         : 'Not yet. Follow the if for each pair, then add 1+2+3+4+5.';
     }, true);
-    root.append(h('pre', { class: 'cmem-out', text: BRANCH_SRC }), row, status, h('p', { class: 'vz-note', text: 'Captured program output:' }), h('pre', { class: 'cmem-out', text: BRANCH_OUT }));
+    const capturedLabel = h('p', { class: 'vz-note', text: 'Captured program output:' });
+    const captured = h('pre', { class: 'cmem-out', text: BRANCH_OUT });
+    capturedLabel.hidden = true;
+    captured.hidden = true;
+    row.querySelector('button').addEventListener('click', () => {
+      capturedLabel.hidden = false;
+      captured.hidden = false;
+    });
+    root.append(h('pre', { class: 'cmem-out', text: BRANCH_SRC }), row, status, capturedLabel, captured);
     return root;
   };
 

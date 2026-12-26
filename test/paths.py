@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 from served import BASE, DIST, ORIGIN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = {'hardware', 'ml-maths'}
+SKIP = {'hardware'}
 bad = []
 
 
@@ -41,11 +41,17 @@ def main():
         title = heading.inner_text() if heading.count() else ''
         check(title == 'Learning Paths', 'the paths page is open (heading %r)' % title)
         check(page.locator('.lp-wrap').count() == 1, 'the paths widget is mounted')
-        check(page.locator('[data-path]').count() >= 4, 'at least four named routes are shown')
+        check(page.locator('[data-path]').count() >= 7, 'at least seven named routes are shown')
 
         names = page.locator('.lp-name').all_inner_texts()
-        for want in ('First steps', 'Programming', 'Networks', 'Security'):
+        for want in ('First steps', 'Programming', 'Networks', 'Security', 'Data and machine learning', 'Systems and hardware', 'Servers and cloud'):
             check(want in names, 'route %r is listed' % want)
+        networks = page.locator('[data-path="networks"]').inner_text()
+        check('c-memory' not in networks and 'C and Memory' not in networks, 'Networks does not include c-memory')
+        data_path = page.locator('[data-path="data"]').inner_text()
+        check('Maths for Machine Learning' in data_path, 'Data and machine learning includes ml-maths')
+        systems = page.locator('[data-path="systems"]').inner_text()
+        check('C and Memory' in systems and 'Embedded Hardware' in systems, 'Systems and hardware includes c-memory and hw-embedded')
 
         hrefs = page.eval_on_selector_all('.lp-wrap a[href^="#"]', 'els => els.map(e => e.getAttribute("href"))')
         ids = [h[1:].split('/')[0] for h in hrefs if h and h != '#contents']

@@ -157,24 +157,30 @@
 
   function spiWave() {
     // Teaching waveform built for mode 3, MSB first. MOSI 0xA5, MISO 0x5A.
-    // The lab holds each bit while the clock is low, and changes the line when the clock returns high,
-    // so mode 3 (sample falling) and mode 0 (sample rising) read different bytes.
+    // Clock idle is high. The previous bit is still on the line at the falling edge.
+    // The new bit is launched after that edge and is held through the rising edge.
+    // Modes 0 and 3 sample the rising edge. Modes 1 and 2 sample the falling edge.
     const mosi = [1, 0, 1, 0, 0, 1, 0, 1];
     const miso = [0, 1, 0, 1, 1, 0, 1, 0];
-    const clk = [1], mo = [1], mi = [0];
+    const clk = [1], mo = [0], mi = [0];
+    let prevMo = 0, prevMi = 0;
     for (let i = 0; i < 8; i++) {
+      clk.push(0); mo.push(prevMo); mi.push(prevMi);
       clk.push(0); mo.push(mosi[i]); mi.push(miso[i]);
-      clk.push(1); mo.push(mosi[i] ^ 1); mi.push(miso[i] ^ 1);
+      clk.push(1); mo.push(mosi[i]); mi.push(miso[i]);
+      prevMo = mosi[i]; prevMi = miso[i];
     }
+    clk.push(1); mo.push(prevMo); mi.push(prevMi);
     return { clk, mo, mi, mosi, miso };
   }
 
   function spiDecode(mode, order, wave) {
     const bitsMosi = [], bitsMiso = [];
+    const risingMode = mode === 0 || mode === 3;
     for (let i = 1; i < wave.clk.length; i++) {
       const rising = wave.clk[i - 1] === 0 && wave.clk[i] === 1;
       const falling = wave.clk[i - 1] === 1 && wave.clk[i] === 0;
-      const sample = mode === 3 ? falling : rising;
+      const sample = risingMode ? rising : falling;
       if (sample) {
         bitsMosi.push(wave.mo[i]);
         bitsMiso.push(wave.mi[i]);
@@ -194,21 +200,21 @@
     const a = args || {};
     const root = V.card(a.title || 'SPI mode', a.about || 'Compare clock modes and wiring on one teaching waveform. This is a simplified model.');
     const wave = spiWave();
-    let mode = 3, order = 'msb', wiring = 'four-wire';
+    let mode = 2, order = 'msb', wiring = 'four-wire';
     const trace = h('pre', { class: 'hwemb-trace' });
     const out = resultBox('');
     function hex(n) { return '0x' + n.toString(16).toUpperCase().padStart(2, '0'); }
     function draw() {
       const got = spiDecode(mode, order, wave);
       trace.textContent = 'Datasheet card: mode 3, most-significant bit first, four-wire. MOSI and MISO are the names on the card.\n' +
-        'This lab samples mode 3 on the falling clock edge and mode 0 on the rising edge.\n' +
+        'Modes 0 and 3 sample the rising clock edge. Modes 1 and 2 sample the falling clock edge.\n' +
         levels('CLK', wave.clk) + '\n' +
         levels('MOSI', wave.mo) + '\n' +
         (wiring === 'one-way' ? 'MISO   (not wired)\n' : wiring === 'three-wire' ? levels('DATA', wave.mo) + '  shared line\n' : levels('MISO', wave.mi) + '\n') +
         'CS     L while the transfer runs, H when idle';
       let text, kind = 'ok';
       if (mode !== 3) {
-        text = 'Wrong mode for this datasheet card. The same edges decode as MOSI ' + hex(got.mosi) + '.';
+        text = 'Wrong mode for this datasheet card. Mode ' + mode + ' reads MOSI ' + hex(got.mosi) + ' from these edges.';
         kind = 'bad';
       } else if (wiring === 'one-way') {
         text = 'Mode 3 matches the card. MOSI carries ' + hex(got.mosi) + '. This wiring has no MISO, so there is no returned byte.';
@@ -222,7 +228,7 @@
       out.textContent = text;
     }
     const row = h('div', { class: 'hwemb-row' });
-    V.select(row, 'Clock mode', [['3', 'mode 3'], ['0', 'mode 0']], v => { mode = +v; draw(); }, '3');
+    V.select(row, 'Clock mode', [['3', 'mode 3'], ['2', 'mode 2'], ['1', 'mode 1'], ['0', 'mode 0']], v => { mode = +v; draw(); }, '2');
     V.select(row, 'Bit order', [['msb', 'most-significant first'], ['lsb', 'least-significant first']], v => { order = v; draw(); }, 'msb');
     V.select(row, 'Wiring', [['four-wire', 'four-wire'], ['one-way', 'one-way (MOSI only)'], ['three-wire', 'three-wire']], v => { wiring = v; draw(); }, 'four-wire');
     root.append(modelNote('Simplified model. The datasheet card belongs to the lab. Do not treat this waveform as a recording of a real chip.'), row, trace, out);
@@ -253,7 +259,7 @@
     }
     const row = h('div', { class: 'hwemb-row' });
     lists.forEach(([id, label]) => V.button(row, label, () => pick(id)));
-    root.append(modelNote('Simplified model: these are the names the lab uses. A real board may print other names. Two UART wires are not SWD.'), row, out);
+    root.append(modelNote('Simplified model: these are the names the lab uses. A real board may print other names.'), row, out);
     return root;
   };
 
@@ -304,7 +310,7 @@
     const root = V.card(a.title || 'Build the decode', a.about || 'Assign each channel, then Decode. Keyboard: choose a channel, then a pin. This is a simplified model.');
     const assign = { 0: 'unused', 1: 'unused', 2: 'unused' };
     const out = resultBox('Assign the channels, then press Decode.');
-    const trace = h('pre', { class: 'hwemb-trace', text: 'Teaching capture, invented for the lab.\nchannel 0: edges that change with the data bits\nchannel 1: a repeating high-low clock\nchannel 2: idle high, never moves' });
+    const trace = h('pre', { class: 'hwemb-trace', text: 'Teaching capture, invented for the lab.\nchannel 0: HLHLHHLHHLHHLHHLHH\nchannel 1: HLHLHLHLHLHLHLHLHL\nchannel 2: HHHHHHHHHHHHHHHHHH' });
     function decode() {
       const scl = Object.keys(assign).find(k => assign[k] === 'SCL');
       const sda = Object.keys(assign).find(k => assign[k] === 'SDA');
@@ -329,7 +335,7 @@
   W.hwembbus = function (args) {
     const a = args || {};
     const root = V.card(a.title || 'Which bus is this?', a.about || 'Read the edges before you trust a decode. This is a simplified model, not the project file.');
-    const trace = h('pre', { class: 'hwemb-trace', text: 'channel 0: HHHHHHLLLLHHHHLLLLHHHH  idle high, then low pulses\nchannel 1: HHHHHHHHHHHHHHHHHHHHHH  never moves\nchannel 2: LLLLLLLLLLLLLLLLLLLLLL  never moves\nNo line is a repeating clock.' });
+    const trace = h('pre', { class: 'hwemb-trace', text: 'Teaching capture, invented for the lab.\nchannel 0: HHHHHHLLLLHHHHLLLLHHHH\nchannel 1: HHHHHHHHHHHHHHHHHHHHHH\nchannel 2: LLLLLLLLLLLLLLLLLLLLLL' });
     const out = resultBox('Choose UART, I²C or SPI.');
     function pick(choice) {
       const ok = choice === 'UART';

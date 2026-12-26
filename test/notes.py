@@ -150,6 +150,18 @@ def main():
         check(page3.evaluate("() => (window.__core.S.notes || {}).dns && window.__core.S.notes.dns.text") == 'Read the resolver twice.', 'notes load from an old-format save that already has them')
         check(page3.evaluate("() => (window.__core.S.bookmarks || [])[0] && window.__core.S.bookmarks[0].href") == 'dns/practice', 'bookmarks load from a save that already has them')
         page3.close()
+
+        phone = browser.new_page(viewport={'width': 390, 'height': 844})
+        phone.goto(BASE + 'welcome')
+        phone.wait_for_timeout(700)
+        phone.click('#menu')
+        phone.wait_for_timeout(200)
+        menu_notes = phone.locator('#side [data-notes="menu"]')
+        check(menu_notes.count() == 1 and menu_notes.is_visible(), 'the phone Contents menu has a Notes link')
+        menu_notes.click()
+        phone.wait_for_timeout(200)
+        check(phone.locator('[data-notes="panel"]').count() == 1, 'the phone Notes link opens notes and bookmarks')
+        phone.close()
         page.close()
         browser.close()
 

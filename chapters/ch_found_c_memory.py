@@ -10,14 +10,6 @@ int main(void) {
 }
 '''
 
-MISSING_ERR = r'''
-missing.c:4:14: error: expected ';' at end of declaration
-    4 |     int n = 3
-      |              ^
-      |              ;
-1 error generated.
-'''
-
 SIZES_C = r'''
 #include <stdio.h>
 #include <stddef.h>
@@ -179,12 +171,6 @@ int main(void) {
 }
 '''
 
-BRANCH_OUT = '''
-larger(4, 9) = 9
-larger(9, 4) = 9
-sum_to(5) = 15
-'''
-
 HEAP_C = r'''
 #include <stdio.h>
 #include <stdlib.h>
@@ -253,6 +239,24 @@ int main(void) {
     printf("%s\n", name);
     return 0;
 }
+'''
+
+COPY_ASAN = r'''
+=================================================================
+==10216==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6020000000d4 at pc 0x000100e2ecc4 bp 0x00016f936d00 sp 0x00016f9364b0
+WRITE of size 8 at 0x6020000000d4 thread T0
+    #0 0x000100e2ecc0 in __asan_memcpy+0x330 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x3ecc0)
+    #1 0x0001004c8874 in fill copy.c:5
+    #2 0x0001004c8838 in main copy.c:10
+    #3 0x0001859484e0 in start+0x1b4c (dyld:arm64e+0x204e0)
+
+0x6020000000d4 is located 0 bytes after 4-byte region [0x6020000000d0,0x6020000000d4)
+allocated by thread T0 here:
+    #0 0x000100e31274 in malloc+0x78 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x41274)
+    #1 0x0001004c882c in main copy.c:9
+    #2 0x0001859484e0 in start+0x1b4c (dyld:arm64e+0x204e0)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow copy.c:5 in fill
 '''
 
 OVER_ASAN = r'''
@@ -594,12 +598,12 @@ blocks = [
     H2('Why C here: addresses the language will not hide', 'why-c'),
     P('A Python list knows its length. A JavaScript string knows its length. A C array is a row of values and nothing else. If you write past the last element, the language does not stop you. The next bytes belong to something else: another local, a neighbour on the heap, or a region the process is not allowed to touch. That is why C still sits under operating systems, databases, language runtimes and much of the network stack. The cost of the speed and the control is that you must honour every address you use.'),
     P('The habit from [Errors, Debugging & Testing](#py-errors) still holds. Read the report, find the line, fix one bug, run again. A C compiler error looks different from a Python traceback, but it still names a file and a line. A crash often happens far from the mistake, because undefined behaviour lets the compiler assume your program is correct. The sanitizers later in this chapter pull the report back to the line that broke the rule.'),
-    P('Start with a program that cannot even compile. The missing semicolon is a small fault, and the compiler’s reply is the first skill of this chapter: read the file name, the line number and the caret.'),
+    P('Start with a program that cannot even compile. The compiler’s reply is the first skill of this chapter: read the file name, the line number and the caret.'),
     FILE('missing.c', MISSING_C),
-    TEXT(MISSING_ERR),
-    P('The first line of the error is the one to read: `missing.c:4:14` means file `missing.c`, line 4, column 14. The caret sits after the `3`, where a semicolon was expected. The later lines are the compiler showing its work. They are useful, and they are not a second error.'),
+    P('The compiler has already rejected this file. In the lab, click the source line you think it named. The captured error appears after you choose.'),
     WIDGET('cmemcompile', id='cmem-compile', title='Read a compiler error',
-           about='The compiler has already run. Click the source line that the captured error names. Compiling with clang belongs in See it for real.'),
+           about='The compiler has already run. Click the source line you think is wrong. The captured error appears after you choose. Compiling with clang belongs in See it for real.'),
+    P('The first line of the captured error is the one to read: `missing.c:4:14` means file `missing.c`, line 4, column 14. The caret sits after the `3`, where a semicolon was expected. The later lines are the compiler showing its work. They are useful, and they are not a second error. The lab keeps that captured error hidden until you choose a line.'),
     P('Once a program compiles, `./a.out` or the name you gave with `-o` runs it. A non-zero exit status is the program’s way of saying that something went wrong. Sanitizers use a distinctive status as well, often 134 on this Mac when they abort. Read the text they print; the number alone is not the diagnosis.'),
 
     H2('Values, types and object representations', 'types'),
@@ -734,10 +738,10 @@ blocks = [
     P('A **call** puts the arguments and, later, the result somewhere the next instruction can find. This chapter shows that idea with one short function. It does not name the registers that a particular chip uses for arguments. A later reverse-engineering chapter will do that on each machine. Fetch and execute stay in the machine chapter; the pipeline is not reteught here.'),
     P('An `if` chooses a **branch**. The compiled form tests a condition and jumps to one of two places. A **loop** repeats a body while a test stays true. The compiled form jumps backwards. You already wrote that shape as `JNZ` on the small computer in the machine chapter. C’s `for` and `while` become the same kind of jump.'),
     FILE('branch.c', BRANCH_C),
-    TEXT(BRANCH_OUT),
-    P('`larger` returns the greater of two numbers. The captured run printed 9 for both orders of 4 and 9. `sum_to` counted from 1 to 5 and printed 15. Those three lines are the whole observable behaviour. The listing in the compile section shows the jumps that produced them.'),
+    P('Read `larger` and `sum_to`. Predict the three printed numbers, then check them in the lab. The captured run stays hidden until you check.'),
     WIDGET('cmembranch', id='cmem-branch', title='A branch and a counted loop',
-           about='Read the two functions, predict the printed numbers, then compare with the captured run. Compiling belongs in See it for real.'),
+           about='Read the two functions, predict the printed numbers, then compare with the captured run. The captured output appears after you check. Compiling belongs in See it for real.'),
+    P('`larger` returns the greater of two numbers. The captured run printed 9 for both orders of 4 and 9. `sum_to` counted from 1 to 5 and printed 15. Those three lines are the whole observable behaviour. The listing in the compile section shows the jumps that produced them. The lab keeps the captured run hidden until you check.'),
     RUN('''
     def larger(a, b):
         return a if a > b else b
@@ -842,7 +846,7 @@ blocks = [
     TEXT(OVF_UBSAN),
     P('Read a report from the top. The ERROR line names the bug. The next line says READ or WRITE and a size. The first frame that names your source file is the line that touched the bad address. Later frames say who called that function, and earlier allocator frames say where the block was allocated or freed. The SUMMARY line repeats the bug and the line. The shadow-byte dump is a map of poisoned and live bytes; you can ignore it until the frames are not enough.'),
     WIDGET('cmemsanitizer', id='cmem-sanitizer', title='Read a sanitizer report',
-           about='Click the source line named by the first frame of the captured AddressSanitizer report. The report is real output from a sanitizer run made before this chapter was written.'),
+           about='Click the source line named by the first frame of the captured AddressSanitizer report. The report is captured sanitizer output.'),
     P('[Memory Safety](#sec-memory) later assumes that programmers still write C and C++. Its defences sit around programs that can still contain these bugs. Arriving there with addresses, frames and sanitizers already familiar leaves that chapter free to talk about attack and defence.'),
 
     H2('From source to bytes: compile, link and read a listing', 'compile'),
@@ -861,9 +865,10 @@ blocks = [
     P('[Inside the Machine](#machine) already compiled `int add(int a, int b) { return a + b; }` with `clang -O2 -c` and listed it with `objdump -d`. This section extends that reading at `-O0`, without optimisation, so that stores and loads stay visible. The listing names registers. Treat those names as numbered stores. This chapter does not assign calling-convention roles to them.'),
     TEXT(ADD_DIS),
     P('Read the listing as a story of one function. The first instruction makes room on the stack. The next stores copy the two incoming values into that frame. Two loads bring them back into registers. The `add` computes the sum. The stack room is released, and `ret` returns. A register use and a return are visible in these eight lines. This listing has no call, no branch and no loop.'),
-    P('Change the C to `return a - b`, recompile, and list again. The only instruction that changed in the captured pair was the arithmetic at offset 14: `add` became `subs`. The labs ask you to find that change yourself.'),
+    P('Change the C to `return a - b`, recompile, and list again. In the lab, compare the two captured listings and click the instruction that changed. The explanation waits until after the lab.'),
     WIDGET('cmemdisasm', id='cmem-disasm', title='Find the instruction that changed',
            about='Compare two captured objdump listings, from before and after one line of C changed, and find the instruction that changed. Recompiling belongs in See it for real.'),
+    P('The only instruction that changed in the captured pair was the arithmetic at offset 14: `add` became `subs`. The surrounding stores, loads and the return stayed the same.'),
     P('The listing of `add` is too small for a call, a branch or a loop. Here is a short pair of functions compiled at `-O0` and linked, then listed with `objdump -d`. `sum_twice` calls `twice`, chooses a branch, and repeats a loop. A captured run of `sum_twice(3)` printed `12`.'),
     FILE('call.c', CALL_C),
     TEXT(CALL_DIS),
@@ -959,10 +964,10 @@ blocks = [
        starter='The allocation that leaks is …',
        why='A leak is often one pointer field away from a free that looks complete. Walk the owned pointers, not only the outer object.'),
     EX('cmem-ex-sanitizer', 'Read an ASan report', 'terminal',
-       ['This AddressSanitizer report was captured from `over.c`. Name the file and the line of the first frame that belongs to the program, and name the bug.',
-        TEXT(OVER_ASAN)],
-       'The first program frame is `main over.c:6`. The SUMMARY repeats `stack-buffer-overflow over.c:6 in main`. Line 6 is the `strcpy` that wrote 14 bytes into an 8-byte array.',
-       hints=['Ignore frames that name the sanitizer runtime or `strcpy` itself until you have found a frame with your file name.', 'The SUMMARY line is a second copy of the same file and line.'],
+       ['This AddressSanitizer report was captured from `copy.c`. Name the file and the line of the first frame that belongs to the program, and name the bug.',
+        TEXT(COPY_ASAN)],
+       'The first program frame is `fill copy.c:5`. The SUMMARY repeats `heap-buffer-overflow copy.c:5 in fill`. Line 5 is the `memcpy` that wrote 8 bytes into a 4-byte block.',
+       hints=['Ignore frames that name the sanitizer runtime or `memcpy` itself until you have found a frame with your file name.', 'The SUMMARY line is a second copy of the same file and line.'],
        starter='# file:line and bug name',
        why='A report is a stack of frames. The first frame in your own source is the line that touched the bad address.'),
     CHECK('cmem-check', 'Check your understanding',

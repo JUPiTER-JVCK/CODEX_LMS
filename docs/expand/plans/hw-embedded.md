@@ -133,7 +133,7 @@ The chapter builder writes the chapter, the lab widget and the project files. Th
 | `lab-hwemb-voltage` | Chapter builder, in `src/ws-hwemb.js` | `docs/expand/research/hw-embedded-checks.py` Lab 1 rules, and a page check that the four results appear |
 | `lab-hwemb-uart` | Chapter builder | The same checks script, Lab 2: `0x4B` at a matching baud and `0xFF` at 9600 |
 | `lab-hwemb-i2c` | Chapter builder | The same checks script, Lab 3: ACK, NACK, floating line, held line |
-| `lab-hwemb-spi` | Chapter builder | The same checks script, Lab 4: mode 3, mode 0, one-way, three-wire |
+| `lab-hwemb-spi` | Chapter builder | `test/hwemb.py`: mode 3 reads `0xA5`, mode 2 reads `0x52`, and modes 0 and 1 are checked too |
 | `lab-hwemb-debug` | Chapter builder | The same checks script, Lab 5: JTAG, SWD, UART, mixed list |
 | `lab-hwemb-sample` | Chapter builder | The same checks script, Lab 6: half-bit pulse missed at 1 sample per bit, seen at 2 |
 | `lab-hwemb-channels` | Chapter builder | The same checks script, Lab 7: channel 1 SCL and channel 0 SDA decode; the swap fails |

@@ -1,3 +1,4 @@
+.notes-menu{display:block;width:calc(100% - 8px);margin:4px;text-align:left;border:0;background:transparent;color:var(--fg);font:14px var(--font-ui);cursor:pointer}
 .notes-bar{margin:1rem 0 1.25rem;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);font-family:var(--font-ui)}
 .notes-bar-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .notes-where{color:var(--mute);font-size:13px;margin-right:auto}
