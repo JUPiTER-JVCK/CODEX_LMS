@@ -94,7 +94,7 @@
     var next = nextItem(page);
     wrap.innerHTML = '<h2 class="s" id="what-next">What next?</h2>' +
       (next
-        ? '<p class="hub-next">' + K.esc(next.why) + ' ' + K.inl(next.title) + ' <button type="button" class="btn" data-hub-go="' + K.esc(next.href) + '">Open it</button></p>'
+        ? '<p class="hub-next">' + K.esc(next.why) + ' <a href="' + K.esc(next.href) + '">' + K.inl(next.title) + '</a></p>'
         : '<p class="hub-next">Every listed practice item is marked done.</p>') +
       '<div class="hub-row">' +
       '<label>Type <select data-hub="type"><option value="all">All types</option><option>Python</option><option>JavaScript</option><option>Think</option><option>Terminal</option><option>Checkpoint</option><option>Project</option></select></label>' +
@@ -114,13 +114,12 @@
     try {
       var old = page.querySelector('#hub-filters');
       if (old) old.remove();
-      var anchor = page.querySelector('#all');
-      anchor.parentNode.insertBefore(controls(page), anchor);
+      var head = page.querySelector('header.chead');
+      if (head) head.insertAdjacentElement('afterend', controls(page));
+      else page.insertBefore(controls(page), page.firstChild);
       page.querySelectorAll('[data-hub]').forEach(function (el) {
         if (el.tagName === 'SELECT') el.addEventListener('change', function () { apply(page); });
       });
-      var go = page.querySelector('[data-hub-go]');
-      if (go) go.addEventListener('click', function () { location.hash = go.getAttribute('data-hub-go'); });
       apply(page);
     } finally {
       painting = false;

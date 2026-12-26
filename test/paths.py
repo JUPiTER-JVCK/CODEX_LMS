@@ -50,6 +50,9 @@ def main():
         check('c-memory' not in networks and 'C and Memory' not in networks, 'Networks does not include c-memory')
         data_path = page.locator('[data-path="data"]').inner_text()
         check('Maths for Machine Learning' in data_path, 'Data and machine learning includes ml-maths')
+        data_order = page.eval_on_selector_all('[data-path="data"] .lp-ol a[href^="#"]', 'els => els.map(e => e.getAttribute("href"))')
+        check('#ml' in data_order and '#ml-maths' in data_order and data_order.index('#ml') < data_order.index('#ml-maths'),
+              'Data and machine learning puts ml before ml-maths')
         systems = page.locator('[data-path="systems"]').inner_text()
         check('C and Memory' in systems and 'Embedded Hardware' in systems, 'Systems and hardware includes c-memory and hw-embedded')
 

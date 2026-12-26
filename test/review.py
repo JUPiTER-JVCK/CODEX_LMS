@@ -66,7 +66,13 @@ def main():
         check(page.locator('[data-hub="part"]').count() == 1, 'the Practice Hub filters by part')
         check(page.locator('[data-hub="done"]').count() == 1, 'the Practice Hub filters by done or not done')
         check(page.locator('#what-next').count() == 1, 'the Practice Hub offers What next')
-        check(page.locator('[data-hub-go]').count() == 1, 'What next can open the suggested item')
+        check(page.locator('#hub-filters .hub-next a[href^="#"]').count() == 1, 'What next links to the suggested item')
+        order = page.evaluate("""() => {
+          const next = document.querySelector('#what-next');
+          const term = document.querySelector('#page .wmount[data-w="sim"]');
+          return !!(next && term && (next.compareDocumentPosition(term) & Node.DOCUMENT_POSITION_FOLLOWING));
+        }""")
+        check(order, 'What next is above the practice terminal')
         before = page.locator('h3.s + .tw tbody tr').count()
         page.select_option('[data-hub="type"]', 'Checkpoint')
         page.wait_for_timeout(100)

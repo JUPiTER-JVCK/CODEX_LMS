@@ -30,7 +30,7 @@
       id: 'data',
       name: 'Data and machine learning',
       purpose: 'Read tables, then use the maths and the models that learn from them.',
-      chapters: ['csv', 'sql', 'sql-analytics', 'datascience', 'stats', 'ml-maths', 'ml', 'ml-linear', 'ml-trees', 'ml-unsup', 'ml-neural']
+      chapters: ['csv', 'sql', 'sql-analytics', 'datascience', 'stats', 'ml', 'ml-maths', 'ml-linear', 'ml-trees', 'ml-unsup', 'ml-neural']
     },
     {
       id: 'systems',

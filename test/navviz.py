@@ -208,7 +208,13 @@ def listings(browser):
     expect('About %d hours' % hours in p.locator('.toc-foot').inner_text(), 'and the real study time, %d hours' % hours)
     expect(p.locator('#plabel').inner_text() == '0 of %d practice items done' % ITEMS, 'the number of practice items: ' + p.locator('#plabel').inner_text())
     go(p, 'practice')
-    double = p.evaluate("() => { const all = [...document.querySelectorAll('#page a[href^=\"#\"]')].map(a => a.getAttribute('href')); return all.filter((h, i) => h.includes('/') && all.indexOf(h) !== i); }")
+    p.wait_for_selector('#hub-filters')
+    double = p.evaluate("""() => {
+      const all = [...document.querySelectorAll('#page a[href^="#"]')]
+        .filter(a => !a.closest('#hub-filters') && !a.closest('#review-hub'))
+        .map(a => a.getAttribute('href'));
+      return all.filter((h, i) => h.includes('/') && all.indexOf(h) !== i);
+    }""")
     expect(not double, 'the Practice Hub names nothing twice: %s' % double[:3])
 
 
