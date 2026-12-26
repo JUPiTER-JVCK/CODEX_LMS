@@ -284,7 +284,7 @@ blocks = [
 
        print(already_late(10, 5), already_late(5, 15))
        ''',
-       hints=['The lab labels the three inputs X, Y and Z; this exercise fixes Z.', 'Use the same at-risk test the **harvest** timeline shows for Mosca's inequality.'],
+       hints=['The lab labels the three inputs X, Y and Z; this exercise fixes Z.', "Use the same at-risk test the **harvest** timeline shows for Mosca's inequality."],
        why='''A long migration plus a long confidentiality requirement can expose recorded traffic even when the data lifetime alone looks shorter than the migration window; Mosca's inequality is how the lab makes that visible.''',
        starter='''
        Z = 15
