@@ -141,6 +141,15 @@ final class CodexCoreTests: XCTestCase {
         XCTAssertTrue(search.search(last.plainTitle).contains { $0.kind == .chapter && $0.route == last.id })
     }
 
+    func testStateKeepsCompletedDates() throws {
+        let json = #"{"done":{"ex-1":1},"completed":{"ex-1":"2024-05-10","ex-2":"2024-05-11"}}"#
+        let s = BookState.decode(Data(json.utf8))
+        let fields = try JSONDecoder().decode([String: JSONValue].self, from: s.encoded())
+        XCTAssertEqual(fields["completed"], .object(["ex-1": .string("2024-05-10"), "ex-2": .string("2024-05-11")]))
+        let again = BookState.decode(s.encoded())
+        XCTAssertEqual(fields["completed"], try XCTUnwrap(JSONDecoder().decode([String: JSONValue].self, from: again.encoded())["completed"]))
+    }
+
     func testStateKeepsUnknownFieldsWhenThemeChanges() throws {
         let json = #"{"vals":{"host":"my.example"},"theme":"dark","future":{"tabs":["wifi",2,true,null]},"nullable":null,"0":"numeric key"}"#
         var state = BookState.decode(Data(json.utf8))
