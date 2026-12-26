@@ -1,0 +1,22 @@
+/* Labs of C and Memory: captured compiler, sanitizer and listing output. */
+.cmem-src, .cmem-out, .cmem-dis { font: 13px/1.45 var(--font-mono); background: var(--code-bg); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 12px; overflow: auto; white-space: pre; margin: 8px 0; }
+.cmem-src { padding: 6px 0; }
+.cmem-line { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 10px; padding: 2px 12px; cursor: pointer; }
+.cmem-line:hover, .cmem-line:focus-visible { background: color-mix(in srgb, var(--accent) 12%, var(--code-bg)); outline: none; }
+.cmem-line.pick { background: color-mix(in srgb, var(--accent) 22%, var(--code-bg)); }
+.cmem-line.ok { background: color-mix(in srgb, var(--ch-3, #00a888) 22%, var(--code-bg)); }
+.cmem-line.bad { background: color-mix(in srgb, #c44 18%, var(--code-bg)); }
+.cmem-num { color: var(--mute); text-align: right; user-select: none; }
+.cmem-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 760px) { .cmem-pair { grid-template-columns: minmax(0, 1fr); } }
+.cmem-stack { display: grid; gap: 6px; margin: 8px 0; }
+.cmem-frame { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; background: var(--panel2); font: 13px var(--font-mono); }
+.cmem-frame.on { border-color: var(--accent); }
+.cmem-heap { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.cmem-node { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; min-width: 7em; background: var(--panel2); font: 13px var(--font-mono); }
+.cmem-note-ok { color: var(--ch-3, #00a888); }
+.cmem-note-bad { color: #c44; }
+.cmem-dis button { display: block; width: 100%; text-align: left; font: inherit; background: transparent; color: inherit; border: 0; padding: 1px 0; cursor: pointer; }
+.cmem-dis button.pick { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.cmem-dis button.ok { background: color-mix(in srgb, var(--ch-3, #00a888) 22%, transparent); }
+.cmem-dis button.bad { background: color-mix(in srgb, #c44 18%, transparent); }
