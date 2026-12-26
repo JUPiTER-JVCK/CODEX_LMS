@@ -713,7 +713,7 @@
     });
   };
   W.dockstopfig = function () {
-    return fig('Stop signal', 'The scale is 0 to 10.2 seconds. A handler returned in 605 ms. With no handler, grace ends and SIGKILL are the same moment.', 'Stop signal drawn to the measured times', '0 0 760 220', function (svg) {
+    return fig('Stop signal', 'The scale is 0 to 10.2 seconds. A handler returned in 605 ms. With no handler, grace ends and SIGKILL are the same moment.', 'Stop signal drawn to the measured times', '0 0 760 236', function (svg) {
       const x0 = 48, x1 = 712, span = 10200;
       function xAt(ms) { return x0 + (x1 - x0) * (ms / span); }
       add(svg, 'line', { x1: x0, y1: 118, x2: x1, y2: 118, class: 'smu w2' });
@@ -732,7 +732,8 @@
       label(svg, xAt(10000) - 8, 54, 'SIGKILL', 'tbad end');
       add(svg, 'circle', { cx: xAt(10000), cy: 118, r: 8, class: 'bad' });
       label(svg, xAt(10127), 188, 'no handler 10127 ms', 'tbad end');
-      label(svg, 48, 206, 'hello with a handler: 2608 ms. The grace still ends at 10 s when nothing handles the signal.', 'tx');
+      label(svg, 48, 196, 'hello with a handler: 2608 ms.', 'tx');
+      label(svg, 48, 214, 'The grace still ends at 10 s when nothing handles the signal.', 'tx');
     });
   };
   W.dockports = function () {
@@ -745,7 +746,6 @@
       label(svg, 365, 70, 'held by AirPlay', 'tp mid');
       label(svg, 700, 58, 'blocked', 'tbad end');
       add(svg, 'path', { d: 'M204 60 H250', class: 'sbad w3' });
-      add(svg, 'path', { d: 'M300 42 L330 70 M330 42 L300 70', class: 'sbad w3' });
       panel(svg, 250, 140, 230, 78, 'ok');
       label(svg, 365, 168, '127.0.0.1:5001', 'tp mid');
       label(svg, 365, 190, 'this Mac only', 'tp mid');

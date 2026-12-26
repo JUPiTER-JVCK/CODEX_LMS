@@ -1,4 +1,4 @@
-/* Browser DevTools labs and diagrams. Each lab owns its controls. Safari results stay NOT RUN. */
+/* Browser DevTools labs and diagrams. Each lab owns its controls. */
 (function () {
   'use strict';
   const V = window.__viz, h = V.h, W = window.__widgets;
@@ -114,14 +114,14 @@
     const a = args || {};
     const id = a.id || 'lab-devtools-consoles';
     const root = V.card(a.title || 'The same broken page', a.about || 'Step the loop.');
-    root.append(note('Simplified model. The Chrome line is a capture. Safari is NOT RUN. The book drawer is not Chrome.'));
+    root.append(note('Simplified model. The Chrome line is a capture. The book drawer is not Chrome.'));
     let i = 0;
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Loop step and console line');
     const devices = ['router', 'pi', 'nas', 'printer'];
     function draw() {
       const item = i < devices.length ? devices[i] : 'undefined';
-      ev.textContent = 'Summary: loading...\ni: ' + i + '\nlist[i]: ' + item + '\nChrome: TypeError: Cannot read properties of undefined (reading \'online\') at app.js:12:17\nSafari: NOT RUN';
+      ev.textContent = 'Summary: loading...\ni: ' + i + '\nlist[i]: ' + item + '\nChrome: TypeError: Cannot read properties of undefined (reading \'online\') at app.js:12:17';
     }
     V.button(controls, 'Step the loop', function () { i = Math.min(i + 1, 4); draw(); });
     const cause = [
@@ -157,7 +157,7 @@
     const a = args || {};
     const id = a.id || 'lab-devtools-cors';
     const root = V.card(a.title || 'The other server answered', a.about || 'Read the response headers.');
-    root.append(note('Simplified model. Both URLs are HTTP. Safari’s own line stays NOT RUN.'));
+    root.append(note('Simplified model. Both URLs are HTTP.'));
     let headers = false;
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Cross-origin response');
@@ -237,7 +237,7 @@
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Loop index and summary');
     function draw() {
-      if (fixed) ev.textContent = 'Bound: i < list.length\nSummary: 3 of 4 online';
+      if (fixed) ev.textContent = 'Bound: i < list.length\nrouter online: true\npi online: true\nnas online: false\nprinter online: true';
       else ev.textContent = 'i: ' + i + '\nlist length: 4\nlist[i]: ' + (i < 4 ? 'a device' : 'undefined') + '\nSummary: loading...';
     }
     V.button(controls, 'Step i', function () { fixed = false; i = Math.min(i + 1, 4); draw(); });
@@ -257,8 +257,8 @@
         gradeText(item, ['undefined'], 'The list[i] box is wrong. When i is 4 the list has no item 4.', [
           { match: ['printer', 'a device'], msg: 'The list[i] box is wrong. When i is 4 the list has no item 4.' },
         ]),
-        gradeText(summary, ['3 of 4 online'], 'The summary box is wrong. The throw happens before render writes the summary.', [
-          { match: ['3 of 4', '3/4'], msg: 'The summary box is short. The fixed loop writes 3 of 4 online.' },
+        gradeText(summary, ['3 of 4 online'], 'The summary box is wrong. Count the devices marked online after the fixed loop.', [
+          { match: ['3 of 4', '3/4'], msg: 'The summary box is short. Write the count and the word online, as the page does.' },
           { match: ['loading...', 'loading'], msg: 'Changing only the summary line leaves the loop as it is.' },
         ]),
       ].filter(Boolean);
@@ -319,7 +319,7 @@
     const a = args || {};
     const id = a.id || 'lab-devtools-har';
     const root = V.card(a.title || 'What the HAR leaves out', a.about || 'Open the sanitised note.');
-    root.append(note('Simplified model. A headed Chrome export is NOT RUN.'));
+    root.append(note('Simplified model. The export on this card is a labelled example.'));
     let opened = false;
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Sanitised HAR note');
@@ -407,13 +407,13 @@
     const a = args || {};
     const id = a.id || 'lab-devtools-stores';
     const root = V.card(a.title || 'Three stores, two browsers', a.about || 'Open IndexedDB and the cache.');
-    root.append(note('Simplified model. Chrome’s panel is Application. Safari’s tab is Storage. Safari storage is NOT RUN.'));
+    root.append(note('Simplified model. Chrome’s panel is Application. Safari’s tab is Storage.'));
     let view = '';
     let sawDb = false, sawCache = false;
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Store view');
     function draw() {
-      const lines = ['Page line: indexedDB pi | cache cached-app', 'Safari: NOT RUN'];
+      const lines = ['Page line: indexedDB pi | cache cached-app'];
       if (view === 'db') lines.push('IndexedDB router: pi');
       if (view === 'cache') lines.push('Cache lab-cache: cached-app');
       if (view === 'local') lines.push('Local Storage: no pi');
@@ -457,19 +457,19 @@
     const a = args || {};
     const id = a.id || 'lab-devtools-longtask';
     const root = V.card(a.title || 'Find the long task', a.about || 'Run the observer.');
-    root.append(note('Simplified model. Chrome’s observer line is a capture. Safari is NOT RUN.'));
+    root.append(note('Simplified model. Chrome’s observer line is a capture.'));
     let ran = false;
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Long-task observer');
     function draw() {
       ev.textContent = ran
-        ? 'The page blocks for about 80 ms.\nChrome: long tasks ms: 80\nSafari 26.6.2 brief recording: no long task reported\nBook Safari recheck: NOT RUN'
+        ? 'The page blocked the main thread.\nThe observer reported one long task.\nLabelled Safari line: no long task reported'
         : 'The observer has not run.';
     }
     V.button(controls, 'Run the observer', function () { ran = true; draw(); });
     const safari = [
-      { v: 'proof', text: 'The labelled Safari line proves there was no long task', ok: false, msg: 'The Safari box is wrong. Use the labelled Safari recording, and do not treat a missing observer report as a short loop.' },
-      { v: 'short', text: '80 ms is under the 50 ms line', ok: false, msg: 'The 50 ms box is wrong. 80 is over 50.' },
+      { v: 'proof', text: 'The labelled Safari line proves there was no long task', ok: false, msg: 'A missing observer report is not proof that the loop was short. Look at what the Safari line actually says.' },
+      { v: 'short', text: 'The duration is under the 50 ms line', ok: false, msg: 'That choice treats the task as short. Compare the observer duration with the 50 ms line.' },
       { v: 'notproof', text: 'The Safari line is not proof that Safari has no long tasks', ok: true },
     ];
     const form = h('div', { class: 'wave-form' });
@@ -480,8 +480,8 @@
     V.button(row, 'Check', function () {
       if (!ran) { setResult(out, 'Run the observer, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(dur, ['80', '80 ms', 'long tasks ms: 80'], 'The duration box is wrong. The observer card shows 80.', [
-          { match: ['50', 'under 50'], msg: 'The 50 ms box is wrong. 80 is over 50.' },
+        gradeText(dur, ['80', '80 ms', 'long tasks ms: 80'], 'The duration box is wrong. Use the duration from the Chrome capture in this section.', [
+          { match: ['50', 'under 50'], msg: '50 ms is the long-task line, not the observer duration.' },
         ]),
         gradeChoice(safariIn, safari, 'What the Safari line proves is empty. Choose an answer, then check again.'),
       ].filter(Boolean);

@@ -95,7 +95,7 @@
     });
   };
   W.cloudrecoverfig = function () {
-    return fig('Recovery point and recovery time', 'Backups at minute 0 and minute 60. Failure at minute 95. The gap is 35 minutes. The restore takes 40 minutes.', 'Backup timeline', '0 0 760 200', function (svg) {
+    return fig('Recovery point and recovery time', 'Backups at minute 0 and minute 60. Failure at minute 95. Restore ends at minute 135.', 'Backup timeline', '0 0 760 210', function (svg) {
       add(svg, 'line', { x1: 40, y1: 90, x2: 720, y2: 90, class: 'smu w2' });
       [[0, '0'], [60, '60'], [95, '95'], [135, '135']].forEach(function (tick) {
         const x = 40 + tick[0] * 4.8;
@@ -103,10 +103,11 @@
         label(svg, x, 128, 'minute ' + tick[1], 'tx mid');
       });
       label(svg, 40, 48, 'backup', 'tok');
-      label(svg, 328, 48, 'last backup', 'tok');
+      label(svg, 328, 48, 'backup', 'tok');
       label(svg, 470, 48, 'failure', 'tbad');
       label(svg, 620, 48, 'restore ends', 'tb');
-      label(svg, 40, 172, 'Recovery point is 95 − 60 = 35. Recovery time is 40. The failure minute is not the data lost.', 'tx');
+      label(svg, 40, 164, 'Backups at minute 0 and minute 60. Failure at minute 95.', 'tx');
+      label(svg, 40, 184, 'Work out the gap, and how long the restore takes.', 'tx');
     });
   };
 
@@ -166,10 +167,10 @@
     function draw() {
       seen[provider] = true;
       if (provider === 'google') {
-        ev.textContent = 'Provider: Google Cloud\nSubnet: 10.20.0.0/20\nSize: 4096\nReserved: 10.20.0.0, 10.20.0.1, 10.20.15.254, 10.20.15.255\nReserved count: 4';
+        ev.textContent = 'Provider: Google Cloud\nSubnet: 10.20.0.0/20\nSize: 4096\nReserved: 10.20.0.0, 10.20.0.1, 10.20.15.254, 10.20.15.255';
       } else {
         const name = provider === 'aws' ? 'AWS' : 'Azure';
-        ev.textContent = 'Provider: ' + name + '\nSubnet: 10.20.0.0/20\nSize: 4096\nReserved: network, gateway, two further addresses, and broadcast\nReserved count: 5';
+        ev.textContent = 'Provider: ' + name + '\nSubnet: 10.20.0.0/20\nSize: 4096\nReserved: network, gateway, two further addresses, and broadcast';
       }
     }
     V.select(controls, 'Provider', [['aws', 'AWS'], ['azure', 'Azure'], ['google', 'Google Cloud']], function (v) { provider = v; draw(); }, 'aws');
@@ -257,8 +258,7 @@
     }
     function draw() {
       const c = copies();
-      const healthy = c.a + c.b;
-      ev.textContent = 'Placement: ' + (place === 'same' ? 'both copies in zone A' : 'one copy in zone A and one in zone B') + '\nFailed zone: ' + (failed || 'none') + '\nZone A copies: ' + c.a + '\nZone B copies: ' + c.b + '\nLoad balancer: ' + (healthy ? 'a healthy copy remains' : 'no healthy copy');
+      ev.textContent = 'Placement: ' + (place === 'same' ? 'both copies in zone A' : 'one copy in zone A and one in zone B') + '\nFailed zone: ' + (failed || 'none') + '\nZone A copies: ' + c.a + '\nZone B copies: ' + c.b;
     }
     V.select(controls, 'Placement', [['same', 'both copies in zone A'], ['split', 'one copy in each zone']], function (v) { place = v; failed = ''; draw(); }, 'same');
     V.button(controls, 'Fail zone A', function () { failed = 'a'; seen[place] = true; draw(); });
@@ -270,11 +270,11 @@
     V.button(row, 'Check', function () {
       if (!seen.same || !seen.split) { setResult(out, 'Fail zone A for both placements, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(same, ['no', 'does not survive', '0 copies'], 'The placement box is wrong. Both copies sit in the zone that failed. Put one copy in the other zone, then fail a zone again.', [
-          { match: ['yes', 'survives', 'zone-redundant'], msg: 'The placement box is wrong. Both copies sit in the zone that failed. Put one copy in the other zone, then fail a zone again.' },
+        gradeText(same, ['no', 'does not survive', '0 copies'], 'The same-zone answer does not match the copies left after the failure. Count the copies in each zone.', [
+          { match: ['yes', 'survives', 'zone-redundant'], msg: 'The same-zone answer does not match the copies left after the failure. Count the copies in each zone.' },
         ]),
-        gradeText(split, ['yes', 'survives', '1 copy'], 'The answer box is wrong. One copy sat in the zone that did not fail. Look at the two zone cards after Fail zone.', [
-          { match: ['no', 'does not survive'], msg: 'The answer box is wrong. The load balancer has no healthy copy left only when every copy was in the failed zone. Look at the split placement.' },
+        gradeText(split, ['yes', 'survives', '1 copy'], 'The split answer does not match the copies left after the failure. Look at both zones after Fail zone.', [
+          { match: ['no', 'does not survive'], msg: 'The split answer does not match the copies left after the failure. Look at both zones after Fail zone.' },
         ]),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
@@ -296,8 +296,8 @@
     const marks = [
       'Backups at minute 0 and minute 60.',
       'Failure at minute 95.',
-      'Last backup before the failure: minute 60.',
-      'Restore takes 40 minutes.',
+      'Backup marks: minute 0 and minute 60. Failure: minute 95.',
+      'Restore ends at minute 135.',
     ];
     function draw() { ev.textContent = marks.slice(0, step + 1).join('\n'); }
     V.button(controls, 'Next mark', function () { step = Math.min(step + 1, marks.length - 1); draw(); });
@@ -344,8 +344,7 @@
     const ev = evidence('Copy count for the chosen load');
     function draw() {
       seen[load] = true;
-      const count = load === 'below' ? 2 : 4;
-      ev.textContent = 'Minimum 2. Desired 2. Maximum 4.\nLoad: ' + load + ' the scale-out line\nCopies running: ' + count;
+      ev.textContent = 'Minimum 2. Desired 2. Maximum 4.\nLoad: ' + load + ' the scale-out line';
     }
     V.select(controls, 'Load', [['below', 'below the line'], ['above', 'above the line']], function (v) { load = v; draw(); }, 'below');
     const form = h('div', { class: 'wave-form' });
@@ -359,7 +358,7 @@
         { match: ['5', '6', '8'], msg: 'The copy-count box is wrong. This group’s maximum is 4. Read the maximum on the group card.' },
         { match: ['1', 'one'], msg: 'The copy-count box is wrong. Autoscaling changes how many copies run. A zone loss is Lab 4. Set the load, then read the count.' },
       ]);
-      if (msg) setResult(out, count.value.trim() ? msg : 'The copy-count box is empty. Read the count on the evidence.', 'bad');
+      if (msg) setResult(out, count.value.trim() ? msg : 'The copy-count box is empty. Work out the count from the minimum, the desired count and the maximum.', 'bad');
       else setResult(out, load === 'below' ? 'Load below the line keeps 2 copies.' : 'Load above the line raises the group to 4, and not above 4.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
@@ -394,7 +393,7 @@
       const spec = idea === 'object'
         ? [['aws', aws, ['s3', 'amazon s3'], 'The AWS box is wrong. Cloud Storage is the Google Cloud name. Look at the object-storage row of the matching table.'],
            ['azure', azure, ['blob storage', 'azure blob storage', 'blobs'], 'The Azure box is wrong. Look at the object-storage row of the matching table.'],
-           ['google', google, ['cloud storage'], 'The Google Cloud box is wrong. The matching table says Cloud Storage. Look at the object-storage row.']]
+           ['google', google, ['cloud storage', 'gcs', 'google cloud storage'], 'The Google Cloud box is wrong. Look at the object-storage row of the matching table.']]
         : [['aws', aws, ['availability zone', 'az'], 'The AWS box is wrong. Look at the zone row of the matching table.'],
            ['azure', azure, ['availability zone'], 'The Azure box is wrong. Look at the zone row of the matching table.'],
            ['google', google, ['zone'], 'The Google Cloud box is wrong. Google Cloud says zone. Look at the zone row of the matching table.']];
@@ -402,11 +401,10 @@
       spec.forEach(function (rowSpec) {
         const wrong = idea === 'object' && rowSpec[0] === 'aws' ? [{ match: ['cloud storage', 'gcs', 'blob storage'], msg: rowSpec[3] }] : [];
         const msg = gradeText(rowSpec[1], rowSpec[2], rowSpec[3], wrong);
-        if (msg && idea === 'object' && rowSpec[0] === 'google' && ['gcs', 'google cloud storage'].indexOf(norm(google.value)) >= 0) {
-          msgs.push('The Google Cloud box is wrong. The matching table says Cloud Storage, not GCS.');
-        } else if (msg) msgs.push(rowSpec[1].value.trim() ? msg : 'The ' + rowSpec[0] + ' box is empty. Look at the matching table.');
+        if (msg) msgs.push(rowSpec[1].value.trim() ? msg : 'The ' + rowSpec[0] + ' box is empty. Look at the matching table.');
       });
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else if (idea === 'object') setResult(out, 'The three names match the row for the idea on screen. Google’s own name is Cloud Storage.', 'ok');
       else setResult(out, 'The three names match the row for the idea on screen.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
@@ -424,8 +422,7 @@
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Design after one zone fails');
     function draw() {
-      const left = !failed ? 'both copies placed' : (design === 'c' ? 'no copy remains' : 'one copy remains');
-      ev.textContent = 'Design ' + design.toUpperCase() + ': ' + (design === 'c' ? 'both copies in one zone' : 'one copy in each zone') + '\nZone failed: ' + (failed ? 'yes' : 'no') + '\nAfter the failure: ' + left;
+      ev.textContent = 'Design ' + design.toUpperCase() + ': ' + (design === 'c' ? 'both copies in one zone' : 'one copy in each zone') + '\nZone failed: ' + (failed ? 'yes' : 'no');
     }
     V.select(controls, 'Design', [['c', 'design C'], ['d', 'design D']], function (v) { design = v; failed = false; draw(); }, 'c');
     V.button(controls, 'Fail one zone', function () { failed = true; seen[design] = true; draw(); });

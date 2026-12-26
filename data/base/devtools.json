@@ -38,7 +38,7 @@
   },
   {
    "t": "p",
-   "text": "Why does the summary stay at loading...? On 26 December 2026, Chrome 159 left the summary at `loading...` and printed `TypeError: Cannot read properties of undefined (reading 'online')` at `app.js:12:17`. The loop uses `i <= list.length`. The list has 4 devices, so when `i` is 4 there is no device, and the read of `online` throws before the summary is written. Changing the bound to `i < list.length` makes the summary `3 of 4 online`. Safari is NOT RUN."
+   "text": "Why does the summary stay at loading...? On 26 December 2026, Chrome 159 left the summary at `loading...` and printed `TypeError: Cannot read properties of undefined (reading 'online')` at `app.js:12:17`. The loop uses `i <= list.length`. The list has 4 devices, so when `i` is 4 there is no device, and the read of `online` throws before the summary is written. Changing the bound to `i < list.length` makes the summary `3 of 4 online`. Safari and iPhone steps in this chapter are for you to try. No Safari or iPhone result is shown."
   },
   {
    "t": "h",
@@ -1272,7 +1272,7 @@
   },
   {
    "t": "p",
-   "text": "IndexedDB, cache storage and a service worker are inspected in Chrome’s Application panel and in Safari’s Storage tab. A leftover worker on 127.0.0.1 can keep serving an old file. After a check, unregister it. Chrome and Chromium on 26 December 2026 printed indexedDB pi | cache cached-app. Safari storage stays NOT RUN.",
+   "text": "IndexedDB, cache storage and a service worker are inspected in Chrome’s Application panel and in Safari’s Storage tab. A leftover worker on 127.0.0.1 can keep serving an old file. After a check, unregister it. Chrome and Chromium on 26 December 2026 printed indexedDB pi | cache cached-app.",
    "line": 1
   },
   {
@@ -1479,7 +1479,7 @@
   },
   {
    "t": "p",
-   "text": "A task longer than 50 ms is a long task. Chrome’s Performance reference says the part over 50 milliseconds is shaded. Chrome 159 printed long tasks ms: 80. The Safari 26.6.2 brief recording said no long task reported. That line is not proof that Safari has no long tasks. Safari is NOT RUN.",
+   "text": "A task longer than 50 ms is a long task. Chrome’s Performance reference says the part over 50 milliseconds is shaded. Chrome 159 printed long tasks ms: 80. A labelled Safari line said no long task reported. That line is not proof that Safari has no long tasks.",
    "line": 1
   },
   {
@@ -1645,12 +1645,12 @@
   },
   {
    "t": "p",
-   "text": "CORS is the browser rule for reading another origin. The other server can answer 200, and the page still fails if the response has no Access-Control-Allow-Origin header naming this page’s origin. On 26 December 2026, curl of the other local server showed 200 and no such header. Chrome’s page catch was TypeError: Failed to fetch. Safari’s catch and console line stay NOT RUN.",
+   "text": "CORS is the browser rule for reading another origin. The other server can answer 200, and the page still fails if the response has no Access-Control-Allow-Origin header naming this page’s origin. On 26 December 2026, curl of the other local server showed 200 and no such header. Chrome’s page catch was TypeError: Failed to fetch. Try the same page in Safari and read its own catch and Console line.",
    "line": 1
   },
   {
    "t": "p",
-   "text": "Mixed content is an HTTPS page asking for an HTTP resource. A script from http://127.0.0.1 on an HTTPS page is the loopback case. In Chrome 159 that script loaded, the page text was loaded http script, and the Console printed no mixed-content line. That is allowed browser behaviour. The blocked case needs a host name that is not loopback. Chrome 159, with a host-resolver rule mapping example.test to 127.0.0.1, opened https://example.test:8444/host.html, which requested http://example.test:8002/mixed-probe.js. The page text was http script did not run. The Console printed: Mixed Content: The page at 'https://example.test:8444/host.html' was loaded over HTTPS, but requested an insecure script 'http://example.test:8002/mixed-probe.js'. This request has been blocked; the content must be served over HTTPS. Safari mixed content stays NOT RUN. A page served as http://127.0.0.1 is a different case from an HTTPS page that fetches http:.",
+   "text": "Mixed content is an HTTPS page asking for an HTTP resource. A script from http://127.0.0.1 on an HTTPS page is the loopback case. In Chrome 159 that script loaded, the page text was loaded http script, and the Console printed no mixed-content line. That is allowed browser behaviour. The blocked case needs a host name that is not loopback. Chrome 159, with a host-resolver rule mapping example.test to 127.0.0.1, opened https://example.test:8444/host.html, which requested http://example.test:8002/mixed-probe.js. The page text was http script did not run. The Console printed: Mixed Content: The page at 'https://example.test:8444/host.html' was loaded over HTTPS, but requested an insecure script 'http://example.test:8002/mixed-probe.js'. This request has been blocked; the content must be served over HTTPS. Try the same blocked case in Safari. A page served as http://127.0.0.1 is a different case from an HTTPS page that fetches http:.",
    "line": 1
   },
   {
@@ -1672,7 +1672,7 @@
   },
   {
    "t": "p",
-   "text": "Apple’s page says to turn on Web Inspector on the iPhone, connect the phone with a cable, trust the Mac, and open the phone’s page from Safari’s Develop menu. The iPhone cannot open the Mac’s 127.0.0.1. No iPhone was attached for this chapter, so every iPhone result stays NOT RUN.",
+   "text": "Apple’s page says to turn on Web Inspector on the iPhone, connect the phone with a cable, trust the Mac, and open the phone’s page from Safari’s Develop menu. The iPhone cannot open the Mac’s 127.0.0.1. Try those steps on an iPhone if you have one.",
    "line": 1
   },
   {
@@ -2100,12 +2100,67 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Serve labs/devtools-project on 127.0.0.1. Open picker.html in Chrome and in Safari. Chrome 159 printed showOpenFilePicker type: function. Safari stays NOT RUN. The fix is feature detection and a normal file input, as picker-fixed.html does. Temporal is not this bug. safari-only.html is labelled as an example an update can change. Do not claim a Safari line that was not sent.",
+     "text": "Why does this page work in Chrome but break in Safari? Serve the shipped folder on 127.0.0.1. file:// is not the route for the live page. Temporal is not this bug. safari-only.html is labelled as an example an update can change.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Question",
+     "id": "project-question",
      "line": 1
     },
     {
      "t": "p",
-     "text": "Offline route: if a browser is missing, use the labelled recordings and say which browser was not opened. file:// is not the route for the live page.",
+     "text": "Write the question. Name picker.html as the page that breaks.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Collect",
+     "id": "project-collect",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "In Terminal, serve the folder with python3 -m http.server 8765 --bind 127.0.0.1. Open http://127.0.0.1:8765/picker.html in Chrome and in Safari before changing anything. Record what each browser does. Chrome 159 printed showOpenFilePicker type: function. Record your own Safari line. Check the collection by keeping both recordings, each with the browser and the version.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Inspect",
+     "id": "project-inspect",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Use the Console in both browsers. Name the missing showOpenFilePicker function, or the other difference your recheck found. Check the inspection by quoting the Console line, not by copying a research result as if every Safari were the same version.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Explain",
+     "id": "project-explain",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Explain why Chrome succeeded and Safari failed, on the versions you opened. The fix is feature detection and a normal file input, as picker-fixed.html does. Open the fixed page in both browsers and check that each one can choose a file.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Report",
+     "id": "project-report",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The report holds the question, both recordings, the fix, and the hashes of the shipped files. Pass: the report records both browsers and does not claim a Web Inspector screenshot that was not taken. Offline route: if a browser is missing, use the labelled recordings and say which browser was not opened.",
      "line": 1
     }
    ],
@@ -2120,7 +2175,7 @@
   },
   {
    "t": "p",
-   "text": "Chrome and Safari answer the same questions with different panel names. A 304 is a revalidation, not a failed download. A missing CORS header hides a body the other server already sent. A loopback HTTP script on an HTTPS page can load. The blocked mixed-content case needs a host name that is not loopback. Safari and iPhone results stay NOT RUN until they are sent.",
+   "text": "Chrome and Safari answer the same questions with different panel names. A 304 is a revalidation, not a failed download. A missing CORS header hides a body the other server already sent. A loopback HTTP script on an HTTPS page can load. The blocked mixed-content case needs a host name that is not loopback. Safari and iPhone steps are for you to try.",
    "line": 1
   },
   {

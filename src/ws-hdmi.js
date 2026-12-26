@@ -61,17 +61,17 @@
   function panel(svg, x, y, w, hgt, cls) { add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: cls || 'panel' }); }
 
   W.hdmipath = function () {
-    return fig('The narrowest limit', 'The asked mode is 17.82 Gbit/s. High Speed stops at 10.2. The television clock of 300 MHz is 9.0 Gbit/s.', 'Source, cable and television limits', '0 0 760 210', function (svg) {
+    return fig('The narrowest limit', 'The source asks for 4K60. High Speed stops at 10.2 Gbit/s. The television clock is 300 MHz.', 'Source, cable and television limits', '0 0 760 210', function (svg) {
       panel(svg, 20, 36, 220, 120, 'a');
       label(svg, 130, 78, 'source asks', 'tp mid');
-      label(svg, 130, 106, '17.82 Gbit/s', 'tp mid');
+      label(svg, 130, 106, '4K60', 'tp mid');
       panel(svg, 270, 36, 220, 120, 'b');
       label(svg, 380, 78, 'High Speed cable', 'tp mid');
       label(svg, 380, 106, '10.2 Gbit/s', 'tp mid');
       panel(svg, 520, 36, 220, 120, 'bad');
       label(svg, 630, 78, 'television', 'tp mid');
-      label(svg, 630, 106, '9.0 Gbit/s', 'tp mid');
-      label(svg, 20, 190, 'Both the cable and the television refuse 17.82. The lower limit is the television.', 'tx');
+      label(svg, 630, 106, '300 MHz', 'tp mid');
+      label(svg, 20, 190, 'Work out each rate. The narrowest limit decides the mode.', 'tx');
     });
   };
   W.hdmitiming = function () {
@@ -114,13 +114,13 @@
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Source, cable and television limits');
     function draw() {
-      ev.textContent = 'Asked mode: 4K60 at 8-bit 4:4:4\nTMDS rate: 17.82 Gbit/s\nVisible-pixel payload: 11.944 Gbit/s, not the cable rate\nCable: High Speed, up to 10.2 Gbit/s\nTelevision: maximum TMDS clock 300 MHz' + (converted ? '\n300 MHz × 30 bits = 9.0 Gbit/s' : '\nConvert the television clock before you compare.');
+      ev.textContent = 'Asked mode: 4K60 at 8-bit 4:4:4\nTotals: 4400 x 2250\nRefresh: 60 Hz\nBits: 8-bit, then 8b/10b\nCable: High Speed, up to 10.2 Gbit/s\nTelevision: maximum TMDS clock 300 MHz' + (converted ? '\nWork out the television rate from 300 MHz and 30 bits.' : '\nConvert the television clock before you compare.');
     }
     V.button(controls, 'Convert the television clock', function () { converted = true; draw(); });
     const narrow = [
-      { v: 'cable', text: 'The cable', ok: false, msg: 'The cable stops at 10.2 Gbit/s. The television stops at 9.0 Gbit/s. Both refuse 17.82.' },
+      { v: 'cable', text: 'The cable', ok: false, msg: 'The cable is not the lowest limit here. Convert the television clock, then compare the three limits.' },
       { v: 'tv', text: 'The television', ok: true },
-      { v: 'both', text: 'Both, because both refuse 17.82', ok: false, msg: 'Both refuse the mode. The narrowest limit is the lower one.' },
+      { v: 'both', text: 'Both, because both refuse the mode', ok: false, msg: 'Both limits can refuse the mode. The narrowest limit is the lower of the two.' },
     ];
     const form = h('div', { class: 'wave-form' });
     const narrowIn = field(form, id, 'narrowest', 'Narrowest limit', 'choice', narrow);
@@ -131,8 +131,8 @@
       if (!converted) { setResult(out, 'Convert the television clock, then check.', 'bad'); return; }
       const msgs = [gradeChoice(narrowIn, narrow, 'The narrowest limit is empty. Choose an answer, then check again.')];
       const rate = gradeText(rateIn, ['9.0', '9', '9.0 gbit/s', '9 gbit/s'], 'The television box is a clock, not a cable rating. Multiply 300 MHz by 30 bits.', [
-        { match: ['11.944', '11.94'], msg: 'The payload box is the visible pixels only. Look at the TMDS rate, which uses the totals and the encoding.' },
-        { match: ['300', '300 gbit/s'], msg: 'The television box is a clock, not a cable rating. Multiply 300 MHz by 30 bits.' },
+        { match: ['11.944', '11.94'], msg: 'That figure counts the visible pixels only. The television limit uses the clock and the encoding.' },
+        { match: ['300', '300 gbit/s'], msg: '300 MHz is a clock, not a rate in Gbit/s. Multiply the clock by 30 bits.' },
       ]);
       if (rate) msgs.push(rateIn.value.trim() ? rate : 'The television limit box is empty. Convert the clock.');
       const bad = msgs.filter(Boolean);
@@ -155,8 +155,8 @@
     const ev = evidence('Panel card');
     function draw() {
       seen[kind] = true;
-      if (kind === 'lcd') ev.textContent = 'LCD\nBacklight: ' + (backlight ? 'on' : 'off') + '\nPixel: ' + (black ? 'black, still depends on the backlight' : 'showing') + '\nAn LED shop name still means this backlight.';
-      else ev.textContent = 'OLED\nBacklight: none\nPixel: ' + (black ? 'black, switched off' : 'emitting') + (backlightTried ? '\nSwitch the backlight: OLED has no backlight.' : '');
+      if (kind === 'lcd') ev.textContent = 'LCD\nBacklight: ' + (backlight ? 'on' : 'off') + '\nPixel: ' + (black ? 'black' : 'showing') + '\nShop name on this card: LED';
+      else ev.textContent = 'OLED\nBacklight: none\nPixel: ' + (black ? 'black' : 'showing') + (backlightTried ? '\nSwitch the backlight: this card has no backlight control.' : '');
     }
     V.select(controls, 'Panel', [['lcd', 'LCD'], ['oled', 'OLED']], function (v) { kind = v; draw(); }, 'lcd');
     V.button(controls, 'Turn the pixel black', function () { black = true; draw(); });
@@ -170,14 +170,14 @@
     V.button(row, 'Check', function () {
       if (!seen.lcd || !seen.oled || !black) { setResult(out, 'Open both panel cards and turn a pixel black, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(lcd, ['backlight', 'needs the backlight', 'lcd', 'shutter', 'the shutter', 'lcd shutter'], 'The LCD box is the shutter. Look at the backlight card.', [
-          { match: ['own light', 'emits', 'emissive'], msg: 'The LCD box is the shutter. Look at the backlight card.' },
+        gradeText(lcd, ['backlight', 'needs the backlight', 'lcd', 'shutter', 'the shutter', 'lcd shutter'], 'That answer does not match the LCD card. Look at where the light comes from when the pixel is black.', [
+          { match: ['own light', 'emits', 'emissive'], msg: 'That answer says the LCD pixel makes the light. Look at the backlight on the LCD card.' },
         ]),
-        gradeText(oled, ['switched off', 'off', 'oled', 'emissive'], 'The OLED box is the pixel that can be switched off. Look at the OLED card.', [
-          { match: ['backlight', 'needs the backlight'], msg: 'The OLED box is the pixel that can be switched off. Look at the OLED card.' },
+        gradeText(oled, ['switched off', 'off', 'oled', 'emissive'], 'That answer does not match the OLED card. Look at whether a backlight is listed.', [
+          { match: ['backlight', 'needs the backlight'], msg: 'That answer treats the OLED pixel as if a backlight were still required. Look at the OLED card.' },
         ]),
-        gradeText(led, ['lcd', 'backlight'], 'The panel box is the pixel, not the marketing name. Look at whether a backlight is still required.', [
-          { match: ['oled', 'own light', 'emits'], msg: 'The panel box is the pixel, not the marketing name. Look at whether a backlight is still required.' },
+        gradeText(led, ['lcd', 'backlight'], 'LED is the shop name on the card. Look at whether a backlight is still listed.', [
+          { match: ['oled', 'own light', 'emits'], msg: 'LED on this card is a shop name. Look at whether a backlight is still listed.' },
         ]),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.map(function (m, i) { return [lcd, oled, led][i] && ![lcd, oled, led][i].value.trim() ? m : m; }).join(' '), 'bad');
@@ -200,31 +200,27 @@
     function draw() {
       seen[chroma] = true;
       ev.textContent = chroma === '444'
-        ? '4:4:4\nPixel clock: 594 MHz\nTMDS rate: 17.82 Gbit/s\nOrdinary list does not name VIC 97.'
-        : '4:2:0\nPixel clock: 297 MHz\nTMDS rate: 8.91 Gbit/s\nYCbCr 4:2:0 video data block lists VIC 97.';
+        ? '4:4:4\nFull-sample pixel clock: 594 MHz\nWork out the TMDS rate from this clock.'
+        : '4:2:0\nFull-sample pixel clock: 594 MHz\nCTA-861 halves the pixel rate for 4:2:0.';
     }
     V.select(controls, 'Chroma', [['444', '4:4:4'], ['420', '4:2:0']], function (v) { chroma = v; draw(); }, '444');
     const form = h('div', { class: 'wave-form' });
     const clock = field(form, id, 'clock-420', 'Pixel clock for 4:2:0', 'text');
     const rate = field(form, id, 'rate-420', 'TMDS rate for 4:2:0', 'text');
-    const vic = field(form, id, 'vic-97', 'Where VIC 97 is listed', 'text');
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
       if (!seen['444'] || !seen['420']) { setResult(out, 'Open both chroma cards, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(clock, ['297', '297 mhz'], 'The pixel-clock box is the rate after the CTA-861 half. Look at half of 594 MHz.', [
-          { match: ['594', '594 mhz'], msg: 'The pixel-clock box is the rate after the CTA-861 half. Look at half of 594 MHz.' },
+        gradeText(clock, ['297', '297 mhz'], 'The pixel-clock box is the clock after the CTA-861 half. Look at half of 594 MHz.', [
+          { match: ['594', '594 mhz'], msg: '594 MHz is the full-sample clock. Look at half of that clock for 4:2:0.' },
         ]),
-        gradeText(rate, ['8.91', '8.91 gbit/s'], 'The rate box is the TMDS rate after the half. Look at 8.91.', [
-          { match: ['11.944', '17.82'], msg: 'That box is the visible-pixel payload. Look at the TMDS rate.' },
-        ]),
-        gradeText(vic, ['4:2:0', '420', 'ycbcr 4:2:0', 'ycbcr 4:2:0 video data block', '4:2:0 video data block', 'the 4:2:0 video data block'], 'The list box is the block that names VIC 97. Look at the YCbCr 4:2:0 video data block, not the ordinary video data block.', [
-          { match: ['4:4:4', '444', 'ordinary'], msg: 'The list box is the block that names VIC 97. Look at the YCbCr 4:2:0 video data block, not the ordinary video data block.' },
+        gradeText(rate, ['8.91', '8.91 gbit/s'], 'The rate box is the TMDS rate after the half. Work it out from the halved clock.', [
+          { match: ['11.944', '17.82'], msg: 'That figure is not the 4:2:0 TMDS rate. Use the halved clock and the encoding.' },
         ]),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
-      else setResult(out, '4:2:0 uses 297 MHz and 8.91 Gbit/s. VIC 97 is listed only in the 4:2:0 block.', 'ok');
+      else setResult(out, '4:2:0 uses 297 MHz and 8.91 Gbit/s.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
     draw();
@@ -242,9 +238,7 @@
     const ev = evidence('Refresh, pixel clock and TMDS rate');
     function draw() {
       seen[hz] = true;
-      const clock = hz === '60' ? '594000000' : '297000000';
-      const rate = hz === '60' ? '17.82' : '8.91';
-      ev.textContent = 'Visible frame: 3840 x 2160\nTotals: 4400 x 2250\nRefresh: ' + hz + ' Hz\nPixel clock: ' + clock + ' Hz\nTMDS rate: ' + rate + ' Gbit/s\nVisible-pixel payload: 11.944 Gbit/s, not the cable rate';
+      ev.textContent = 'Visible frame: 3840 x 2160\nTotals: 4400 x 2250\nRefresh: ' + hz + ' Hz\nColour: 8-bit 4:4:4\nWork out the pixel clock and the TMDS rate from the totals and the refresh.';
     }
     V.select(controls, 'Refresh', [['60', '60 Hz'], ['30', '30 Hz']], function (v) { hz = v; draw(); }, '60');
     const form = h('div', { class: 'wave-form' });
@@ -256,15 +250,15 @@
     V.button(row, 'Check', function () {
       if (!seen['60'] || !seen['30']) { setResult(out, 'Read the evidence at 60 Hz and at 30 Hz, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(clock, ['594000000', '594 000 000', '594 mhz', '594'], 'The totals box is 4400 × 2250. Look at the blanking outside the visible frame.', [
-          { match: ['497664000', '497664000 hz'], msg: 'The totals box is 4400 × 2250. Look at the blanking outside the visible frame.' },
+        gradeText(clock, ['594000000', '594 000 000', '594 mhz', '594'], 'The clock box does not use the totals. Multiply 4400 by 2250, then by 60.', [
+          { match: ['497664000', '497664000 hz'], msg: 'That clock uses the visible frame. The totals include the blanking.' },
         ]),
-        gradeText(rate, ['17.82', '17.82 gbit/s'], 'The rate box is the TMDS rate. Look at the totals, then at 24-bit colour and 8b/10b encoding.', [
-          { match: ['11.944', '11.94'], msg: 'The rate box is the TMDS rate. Look at the totals, then at 24-bit colour and 8b/10b encoding.' },
-          { match: ['4k120', '35.64'], msg: 'The 120 Hz box is not a TMDS mode. Look at the sentence that TMDS stops at 18 Gbit/s.' },
+        gradeText(rate, ['17.82', '17.82 gbit/s'], 'The rate box is not the TMDS rate. Use the totals, 24-bit colour and 8b/10b encoding.', [
+          { match: ['11.944', '11.94'], msg: 'That figure counts the visible pixels only. The TMDS rate uses the totals and the encoding.' },
+          { match: ['4k120', '35.64'], msg: 'This box asks for the 60 Hz TMDS rate. Look at the sentence that TMDS stops at 18 Gbit/s.' },
         ]),
-        gradeText(rate30, ['8.91', '8.91 gbit/s'], 'The 30 Hz box is the TMDS rate of the same totals. Look at the 30 Hz evidence.', [
-          { match: ['17.82'], msg: 'The 30 Hz box is the TMDS rate of the same totals. Look at the 30 Hz evidence.' },
+        gradeText(rate30, ['8.91', '8.91 gbit/s'], 'The 30 Hz box is not the TMDS rate of the same totals. Use the 30 Hz refresh.', [
+          { match: ['17.82'], msg: '17.82 is the 60 Hz rate. This box asks for the same totals at 30 Hz.' },
         ]),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
@@ -291,7 +285,7 @@
       const need = modes[mode].rate;
       const ok = rates[cable] >= need;
       if (ok) fit = true; else refuse = true;
-      ev.textContent = 'Mode: ' + mode + '\nRate: ' + modes[mode].label + '\nCable rating: ' + rates[cable] + ' Gbit/s\nFits: ' + (ok ? 'yes' : 'no');
+      ev.textContent = 'Mode: ' + mode + '\nCable: ' + cable + '\nCable rating: ' + rates[cable] + ' Gbit/s\nCompare the mode rate from the timing section with this cable rating.';
     }
     V.select(controls, 'Mode', [['4k30', '4K30'], ['4k60', '4K60'], ['4k120', '4K120']], function (v) { mode = v; draw(); }, '4k30');
     V.select(controls, 'Cable', [['standard', 'Standard'], ['high', 'High Speed'], ['premium', 'Premium High Speed'], ['ultra', 'Ultra High Speed'], ['ultra96', 'Ultra96']], function (v) { cable = v; draw(); }, 'high');
@@ -304,15 +298,15 @@
     V.button(row, 'Check', function () {
       if (!fit || !refuse) { setResult(out, 'Try a cable that fits the mode and a cable that refuses it, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(need, ['premium high speed', 'premium high speed hdmi cable', 'premium'], 'The cable box is the lowest rating that fits. Look at the High Speed card, which stops at 10.2 Gbit/s.', [
-          { match: ['high speed', 'any', 'every cable'], msg: 'The cable box is the lowest rating that fits. Look at the High Speed card, which stops at 10.2 Gbit/s.' },
-          { match: ['ultra high speed', 'ultra', 'ultra96'], msg: 'Ultra High Speed also fits 4K60. The lowest rating that fits is Premium High Speed.' },
+        gradeText(need, ['premium high speed', 'premium high speed hdmi cable', 'premium'], 'That cable is not the lowest rating that fits 4K60. Compare the 4K60 rate with each cable rating.', [
+          { match: ['high speed', 'any', 'every cable'], msg: 'High Speed stops at 10.2 Gbit/s. Compare that rating with the 4K60 rate.' },
+          { match: ['ultra high speed', 'ultra', 'ultra96'], msg: 'That cable fits, but it is not the lowest rating that fits. Look at the next rating down.' },
         ]),
-        gradeText(version, ['no'], 'The version box is not a feature list. Look at the cable name and at the features the product lists.', [
-          { match: ['yes', 'hdmi 2.1'], msg: 'The version box is not a feature list. Look at the cable name and at the features the product lists.' },
+        gradeText(version, ['no'], 'A version number does not promise every feature. Look at the cable name and at the features the product lists.', [
+          { match: ['yes', 'hdmi 2.1'], msg: 'A version number does not promise every feature. Look at the cable name and at the features the product lists.' },
         ]),
-        gradeText(frl, ['frl', 'frl figure', 'an frl figure'], 'The 4K120 box is an FRL figure. Look at the label on that rate.', [
-          { match: ['tmds', 'tmds rate'], msg: 'The 4K120 box is an FRL figure. Look at the label on that rate.' },
+        gradeText(frl, ['frl', 'frl figure', 'an frl figure'], '4K120 is above the TMDS limit. Look at which signalling the timing section uses above that limit.', [
+          { match: ['tmds', 'tmds rate'], msg: 'TMDS stops at 18 Gbit/s. Look at which signalling the timing section uses above that limit.' },
         ]),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
@@ -333,7 +327,7 @@
     const ev = evidence('Constructed EDID bytes');
     function draw() {
       ev.textContent = opened
-        ? ['Constructed dump, 256 bytes. Checksum bytes are at offset 127 and at the last byte.',
+        ? ['Constructed dump, 256 bytes. A checksum is the last byte of each 128-byte block: byte 127, counting from 0, and the last byte of the dump.',
           '00 FF FF FF FF FF FF 00 6B 11 01 00 00 00 00 00',
           '01 24 01 03 80 3C 22 78 0E EE 91 A3 54 4C 99 26',
           '0F 50 54 20 00 00 01 01 01 01 01 01 01 01 01 01',
@@ -395,7 +389,7 @@
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Range and video lists');
     function draw() {
-      ev.textContent = 'Range: 24-120 Hz\n' + (list ? 'Ordinary list: VIC 95, VIC 1, VIC 16\n4:2:0 list: VIC 97\nVIC 118: absent' : 'Open the video lists before you treat the range as a mode.');
+      ev.textContent = 'Range: 24-120 Hz\n' + (list ? 'Ordinary list: VIC 95, VIC 1, VIC 16\n4:2:0 list: VIC 97' : 'Open the video lists before you treat the range as a mode.');
     }
     V.button(controls, 'Read the video lists', function () { list = true; draw(); });
     const choice = [
@@ -427,7 +421,7 @@
     const controls = h('div', { class: 'wave-controls' });
     const ev = evidence('Picture, CEC and return audio');
     function draw() {
-      ev.textContent = 'Picture: ' + (picture ? 'sent' : 'not sent') + '\nCEC: ' + (cec ? 'on, optional commands' : 'off') + '\nReturn: ' + (ret || 'none') + '\nUltra cables are designed for eARC. A High Speed cable with Ethernet is not certified for eARC.';
+      ev.textContent = 'Picture: ' + (picture ? 'sent' : 'not sent') + '\nCEC: ' + (cec ? 'on' : 'off') + '\nReturn: ' + (ret || 'none');
     }
     V.button(controls, 'Send the picture', function () { picture = true; draw(); });
     V.button(controls, 'Turn CEC on or off', function () { cec = !cec; draw(); });
@@ -441,14 +435,14 @@
     V.button(row, 'Check', function () {
       if (!picture || !sawArc || !sawEarc) { setResult(out, 'Send the picture and choose both return modes, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(cecIn, ['optional', 'no'], 'The CEC box is optional. Look at the archived HDMI FAQ sentence.', [
-          { match: ['yes', 'required'], msg: 'The CEC box is optional. Look at the archived HDMI FAQ sentence.' },
+        gradeText(cecIn, ['optional', 'no'], 'That answer does not match the CEC note. Look at whether the chapter says every device must support CEC.', [
+          { match: ['yes', 'required'], msg: 'That answer treats CEC as required. Look at the sentence that says CEC is optional.' },
         ]),
-        gradeText(earc, ['ultra', 'ultra high speed', 'ultra96'], 'The eARC box is the cable note. Look at which cables HDMI.org certifies for eARC.', [
-          { match: ['any', 'high speed', 'any hdmi cable'], msg: 'The eARC box is the cable note. Look at which cables HDMI.org certifies for eARC.' },
+        gradeText(earc, ['ultra', 'ultra high speed', 'ultra96'], 'That cable is not the one the eARC note certifies. Look at which cables HDMI.org names for eARC.', [
+          { match: ['any', 'high speed', 'any hdmi cable'], msg: 'A High Speed cable is not certified for eARC. Look at which cables HDMI.org names.' },
         ]),
-        gradeText(same, ['no', 'not backwards compatible', 'not backward compatible'], 'The return-audio box names two features. Look at the sentence that eARC is not defined to be backwards compatible with ARC.', [
-          { match: ['yes', 'same'], msg: 'The return-audio box names two features. Look at the sentence that eARC is not defined to be backwards compatible with ARC.' },
+        gradeText(same, ['no', 'not backwards compatible', 'not backward compatible'], 'ARC and eARC are not the same feature. Look at the sentence that compares the two.', [
+          { match: ['yes', 'same'], msg: 'ARC and eARC are not the same feature. Look at the sentence that compares the two.' },
         ]),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
@@ -470,32 +464,31 @@
     const ev = evidence('FRL figure for the chosen bit depth');
     function draw() {
       seen[bits] = true;
-      const fig = bits === '8' ? '32.076' : '40.095';
-      ev.textContent = 'Pixel clock: 1188 MHz\nBits: ' + bits + '\nFRL figure: ' + fig + ' Gbit/s\nOmitted: blanking repeat count, FEC, packet overhead, audio, metadata';
+      ev.textContent = 'Pixel clock: 1188 MHz\nBits: ' + bits + '\nFormula: pixel clock in MHz × bits × 3 × 18/16, divided by 1000\nOmitted: blanking repeat count, FEC, packet overhead, audio, metadata';
     }
     V.select(controls, 'Bits', [['8', '8'], ['10', '10']], function (v) { bits = v; draw(); }, '8');
     const fit = [
       { v: 'tmds', text: 'A TMDS rate decides the fit', ok: false, msg: 'The rate box is an FRL figure. Look at 16/18 encoding, not 8b/10b.' },
       { v: 'no', text: 'The simple formula does not prove the fit', ok: true },
-      { v: 'under', text: '40.095 is under 48, so it fits', ok: false, msg: 'The fit box is not decided by the simple formula. Look at the omitted list.' },
+      { v: 'under', text: 'The 10-bit figure is under 48, so it fits', ok: false, msg: 'The fit box is not decided by the simple formula. Look at the omitted list.' },
     ];
     const form = h('div', { class: 'wave-form' });
     const eight = field(form, id, 'frl-8', 'FRL figure at 8 bits', 'text');
     const ten = field(form, id, 'frl-10', 'FRL figure at 10 bits', 'text');
-    const fitIn = field(form, id, 'fit', 'Does 40.095 prove the fit', 'choice', fit);
+    const fitIn = field(form, id, 'fit', 'Does the 10-bit figure prove the fit', 'choice', fit);
     const out = resultBox();
     const row = h('div', { class: 'wave-row' });
     V.button(row, 'Check', function () {
       if (!seen['8'] || !seen['10']) { setResult(out, 'Read the figure at 8 bits and at 10 bits, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(eight, ['32.076', '32.076 gbit/s'], 'The clock box is the 4K120 pixel clock. Look at 1188 MHz.', [
-          { match: ['17.82', '8.91'], msg: 'The rate box is an FRL figure. Look at 16/18 encoding, not 8b/10b.' },
-          { match: ['594'], msg: 'The clock box is the 4K120 pixel clock. Look at 1188 MHz.' },
+        gradeText(eight, ['32.076', '32.076 gbit/s'], 'The 8-bit box is not the FRL figure. Use the formula on the card, with 8 bits.', [
+          { match: ['17.82', '8.91'], msg: 'That figure is a TMDS rate. The FRL formula uses 18/16, not 8b/10b.' },
+          { match: ['594'], msg: '594 MHz is the 4K60 clock. This card uses the 4K120 pixel clock.' },
         ]),
-        gradeText(ten, ['40.095', '40.095 gbit/s'], 'The 10-bit box is the FRL figure. Look at the 10-bit evidence.', [
-          { match: ['32.076'], msg: 'The 10-bit box is the FRL figure. Look at the 10-bit evidence.' },
+        gradeText(ten, ['40.095', '40.095 gbit/s'], 'The 10-bit box is not the FRL figure. Use the same formula with 10 bits.', [
+          { match: ['32.076'], msg: '32.076 is the 8-bit figure. This box asks for the 10-bit figure.' },
         ]),
-        gradeChoice(fitIn, fit, 'Does 40.095 prove the fit is empty. Choose an answer, then check again.'),
+        gradeChoice(fitIn, fit, 'Does the 10-bit figure prove the fit is empty. Choose an answer, then check again.'),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, 'The FRL figures are 32.076 and 40.095. The simple formula does not prove the fit.', 'ok');
@@ -533,12 +526,12 @@
     V.button(row, 'Check', function () {
       if (!opened) { setResult(out, 'Open the notes, then check.', 'bad'); return; }
       const msgs = [
-        gradeText(plus, ['input setting', 'input signal plus'], 'The Input Signal Plus box is an input setting. Look at the Samsung connection note, which names one HDMI port.', [
-          { match: ['cable', 'cable rating', 'panel'], msg: 'The Input Signal Plus box is an input setting. Look at the Samsung connection note, which names one HDMI port.' },
+        gradeText(plus, ['input setting', 'input signal plus'], 'That answer does not match the Samsung note. Look at what Input Signal Plus is turned on for.', [
+          { match: ['cable', 'cable rating', 'panel'], msg: 'The Samsung note does not name the cable or the panel. Look at what Input Signal Plus is turned on for.' },
         ]),
         gradeChoice(miss, missing, 'A missing 4K mode is empty. Choose an answer, then check again.'),
         gradeText(dump, ['no'], 'The dump box is not a capture of that setting. Look at the note that the two dumps were not shown to be the same port.', [
-          { match: ['yes'], msg: 'The dump box is not a capture of that setting. Look at the note that the two dumps were not shown to be the same port.' },
+          { match: ['yes'], msg: 'The two dumps were not shown to be the same port. Look at the note under the dumps.' },
         ]),
       ].filter(Boolean);
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');

@@ -576,10 +576,10 @@ def other_labs(page):
     text = check_lab(lab)
     check('disappear together' in text, 'cloud zone right answers pass (%s)' % text[:100])
     fill(lab, 'lab-cloud-zone-same-zone', 'yes')
-    refused(lab, 'Both copies sit in the zone', 'cloud zone refuses calling one zone redundant')
+    refused(lab, 'copies left after the failure', 'cloud zone refuses calling one zone redundant')
     fill(lab, 'lab-cloud-zone-same-zone', 'no')
     fill(lab, 'lab-cloud-zone-split-zone', 'no')
-    refused(lab, 'no healthy copy left only when every copy', 'cloud zone refuses saying the split placement dies')
+    refused(lab, 'copies left after the failure', 'cloud zone refuses saying the split placement dies')
 
     lab = wave_lab(page, 'cloudrecover')
     refused(lab, 'every mark', 'cloud recovery refuses Check before the timeline is read')
@@ -622,7 +622,11 @@ def other_labs(page):
     refused(lab, 'Google Cloud name', 'cloud match refuses Cloud Storage as the AWS name')
     fill(lab, 'lab-cloud-match-aws', 'S3')
     fill(lab, 'lab-cloud-match-google', 'GCS')
-    refused(lab, 'Cloud Storage, not GCS', 'cloud match refuses GCS for Cloud Storage')
+    text = check_lab(lab)
+    check('Google’s own name is Cloud Storage' in text, 'cloud match accepts GCS (%s)' % text[:140])
+    fill(lab, 'lab-cloud-match-google', 'Google Cloud Storage')
+    text = check_lab(lab)
+    check('Google’s own name is Cloud Storage' in text, 'cloud match accepts Google Cloud Storage (%s)' % text[:140])
     fill(lab, 'lab-cloud-match-google', 'Cloud Storage')
     fill(lab, 'lab-cloud-match-aws', 'S3')
     fill(lab, 'lab-cloud-match-azure', 'S3')
@@ -654,9 +658,9 @@ def other_labs(page):
     text = check_lab(lab)
     check('narrowest limit' in text, 'hdmi limit right answers pass (%s)' % text[:100])
     pick(lab, 'lab-hdmi-limit-narrowest', 'cable')
-    refused(lab, 'television stops at 9.0', 'hdmi limit refuses the cable as narrowest')
+    refused(lab, 'not the lowest limit', 'hdmi limit refuses the cable as narrowest')
     pick(lab, 'lab-hdmi-limit-narrowest', 'both')
-    refused(lab, 'lower one', 'hdmi limit refuses both as the narrowest')
+    refused(lab, 'lower of the two', 'hdmi limit refuses both as the narrowest')
     pick(lab, 'lab-hdmi-limit-narrowest', 'tv')
     fill(lab, 'lab-hdmi-limit-television-rate', '11.944')
     refused(lab, 'visible pixels only', 'hdmi limit refuses the payload as the television rate')
@@ -671,24 +675,21 @@ def other_labs(page):
     text = check_lab(lab)
     check('OLED black pixel' in text, 'hdmi panel right answers pass (%s)' % text[:100])
     fill(lab, 'lab-hdmi-panel-led-name', 'oled')
-    refused(lab, 'marketing name', 'hdmi panel refuses LED as emissive')
+    refused(lab, 'shop name', 'hdmi panel refuses LED as emissive')
     fill(lab, 'lab-hdmi-panel-led-name', 'lcd')
     fill(lab, 'lab-hdmi-panel-lcd-black', 'own light')
-    refused(lab, 'LCD box is the shutter', 'hdmi panel refuses an LCD that makes its own light')
+    refused(lab, 'LCD pixel makes the light', 'hdmi panel refuses an LCD that makes its own light')
 
     lab = wave_lab(page, 'hdmichroma')
     refused(lab, 'both chroma cards', 'hdmi chroma refuses Check before both cards')
     choose(lab, 'Chroma', '420')
     fill(lab, 'lab-hdmi-chroma-clock-420', '297')
     fill(lab, 'lab-hdmi-chroma-rate-420', '8.91')
-    fill(lab, 'lab-hdmi-chroma-vic-97', '4:2:0')
     text = check_lab(lab)
     check('297 MHz' in text, 'hdmi chroma right answers pass (%s)' % text[:100])
     fill(lab, 'lab-hdmi-chroma-clock-420', '594')
-    refused(lab, 'half of 594', 'hdmi chroma refuses 594 for 4:2:0')
+    refused(lab, 'full-sample clock', 'hdmi chroma refuses 594 for 4:2:0')
     fill(lab, 'lab-hdmi-chroma-clock-420', '297')
-    fill(lab, 'lab-hdmi-chroma-vic-97', '4:4:4')
-    refused(lab, '4:2:0 video data block', 'hdmi chroma refuses VIC 97 as 4:4:4')
 
     lab = wave_lab(page, 'hdmirate')
     refused(lab, '60 Hz and at 30 Hz', 'hdmi rate refuses Check before both refresh rates')
@@ -702,7 +703,7 @@ def other_labs(page):
     refused(lab, 'TMDS rate', 'hdmi rate refuses the payload')
     fill(lab, 'lab-hdmi-rate-rate-60', '17.82')
     fill(lab, 'lab-hdmi-rate-clock-60', '497664000')
-    refused(lab, '4400', 'hdmi rate refuses the visible-size clock')
+    refused(lab, 'visible frame', 'hdmi rate refuses the visible-size clock')
 
     lab = wave_lab(page, 'hdmicable')
     refused(lab, 'fits the mode and a cable that refuses', 'hdmi cable refuses Check before a fitting and a refusal')
@@ -717,7 +718,7 @@ def other_labs(page):
     refused(lab, 'stops at 10.2', 'hdmi cable refuses High Speed for 4K60')
     fill(lab, 'lab-hdmi-cable-cable-4k60', 'Premium High Speed')
     fill(lab, 'lab-hdmi-cable-version', 'yes')
-    refused(lab, 'not a feature list', 'hdmi cable refuses HDMI 2.1 as a 4K120 promise')
+    refused(lab, 'does not promise every feature', 'hdmi cable refuses HDMI 2.1 as a 4K120 promise')
 
     lab = wave_lab(page, 'hdmiedid')
     refused(lab, 'Open the dump', 'hdmi edid refuses Check before the dump is open')
@@ -755,7 +756,7 @@ def other_labs(page):
     text = check_lab(lab)
     check('CEC is optional' in text, 'hdmi return right answers pass (%s)' % text[:100])
     fill(lab, 'lab-hdmi-return-earc-cable', 'any')
-    refused(lab, 'certifies for eARC', 'hdmi return refuses any cable for eARC')
+    refused(lab, 'not certified for eARC', 'hdmi return refuses any cable for eARC')
     fill(lab, 'lab-hdmi-return-earc-cable', 'Ultra High Speed')
     fill(lab, 'lab-hdmi-return-cec', 'required')
     refused(lab, 'optional', 'hdmi return refuses CEC as required')
@@ -782,7 +783,7 @@ def other_labs(page):
     text = check_lab(lab)
     check('input setting' in text, 'hdmi settings right answers pass (%s)' % text[:100])
     fill(lab, 'lab-hdmi-settings-input-signal-plus', 'cable')
-    refused(lab, 'input setting', 'hdmi settings refuses Input Signal Plus as a cable rating')
+    refused(lab, 'does not name the cable', 'hdmi settings refuses Input Signal Plus as a cable rating')
     fill(lab, 'lab-hdmi-settings-input-signal-plus', 'input setting')
     pick(lab, 'lab-hdmi-settings-missing-mode', 'panel')
     refused(lab, 'before you name the panel', 'hdmi settings refuses the panel type')
@@ -846,7 +847,7 @@ def other_labs(page):
     refused(lab, 'no item 4', 'devtools summary refuses printer as list[4]')
     fill(lab, 'lab-devtools-summary-item', 'undefined')
     fill(lab, 'lab-devtools-summary-summary', '3 of 4')
-    refused(lab, '3 of 4 online', 'devtools summary refuses the short summary')
+    refused(lab, 'summary box is short', 'devtools summary refuses the short summary')
 
     lab = wave_lab(page, 'devcache')
     refused(lab, 'first load and the reload', 'devtools cache refuses Check before both rows')
@@ -915,12 +916,98 @@ def other_labs(page):
     text = check_lab(lab)
     check('80 ms' in text, 'devtools long task right answers pass (%s)' % text[:100])
     fill(lab, 'lab-devtools-longtask-duration', '50')
-    refused(lab, '80 is over 50', 'devtools long task refuses 50 as the duration')
+    refused(lab, 'not the observer duration', 'devtools long task refuses 50 as the duration')
     fill(lab, 'lab-devtools-longtask-duration', '80')
     pick(lab, 'lab-devtools-longtask-safari-line', 'proof')
     refused(lab, 'missing observer report', 'devtools long task refuses the Safari line as proof')
     pick(lab, 'lab-devtools-longtask-safari-line', 'short')
-    refused(lab, '80 is over 50', 'devtools long task refuses 80 as under 50')
+    refused(lab, 'task as short', 'devtools long task refuses 80 as under 50')
+
+
+BANNED = [
+    'The April 2023 date is not taught here',
+    'This chapter keeps the object, the key and the slash sentence',
+    'That is the only DisplayPort sentence here',
+    'This chapter stops there',
+    'until they are sent',
+    'Do not claim a Safari line that was not sent',
+    'the Safari 26.6.2 brief recording',
+]
+PROJECTS = ('dock-project', 'cloud-pr-lose-a-zone', 'devtools-project', 'hdmi-project')
+
+
+def chapter_text(chapter):
+    parts = []
+
+    def walk(blocks):
+        for block in blocks or []:
+            if isinstance(block, dict):
+                if isinstance(block.get('text'), str):
+                    parts.append(block['text'])
+                if isinstance(block.get('code'), str):
+                    parts.append(block['code'])
+                walk(block.get('blocks'))
+                for item in block.get('items') or []:
+                    if isinstance(item, str):
+                        parts.append(item)
+    walk(chapter.get('blocks'))
+    return '\n'.join(parts)
+
+
+def projects_and_phrases(page):
+    page.goto(BASE + 'hdmi')
+    page.wait_for_timeout(400)
+    book = page.evaluate('() => window.__BOOK.chapters')
+    by_id = {chapter['id']: chapter for chapter in book}
+    found = {}
+
+    def walk(blocks):
+        for block in blocks or []:
+            if block.get('t') == 'project':
+                found[block['id']] = block
+            walk(block.get('blocks'))
+    for chapter_id in ('docker', 'cloud', 'devtools', 'hdmi'):
+        chapter = by_id[chapter_id]
+        walk(chapter.get('blocks'))
+        text = chapter_text(chapter)
+        for phrase in BANNED:
+            check(phrase not in text, chapter_id + ' does not contain: ' + phrase)
+        if chapter_id == 'devtools':
+            check(text.count('NOT RUN') == 0, 'devtools contains no NOT RUN')
+    for project_id in PROJECTS:
+        project = found.get(project_id)
+        steps = [block for block in (project or {}).get('blocks') or [] if block.get('t') == 'h' and block.get('level') == 3]
+        check(project is not None and len(steps) >= 3, project_id + ' has at least 3 steps (%d)' % len(steps))
+
+
+def hidden_answers(page):
+    page.goto(BASE + 'hdmi')
+    page.wait_for_timeout(500)
+    lab = wave_lab(page, 'hdmilimit')
+    press(lab, 'Convert the television clock')
+    shown = evidence(lab)
+    check('9.0' not in shown and '17.82' not in shown, 'hdmi limit shows inputs only (%s)' % shown[:120])
+    lab = wave_lab(page, 'hdmichroma')
+    choose(lab, 'Chroma', '420')
+    shown = evidence(lab)
+    check('297' not in shown and '8.91' not in shown and 'lists VIC 97' not in shown and 'does not name VIC 97' not in shown, 'hdmi chroma shows inputs only (%s)' % shown[:120])
+    lab = wave_lab(page, 'hdmirate')
+    shown = evidence(lab)
+    check('594000000' not in shown and '17.82' not in shown, 'hdmi rate shows inputs only (%s)' % shown[:120])
+    lab = wave_lab(page, 'hdmifrl')
+    shown = evidence(lab)
+    check('32.076' not in shown and '40.095' not in shown, 'hdmi frl shows inputs only (%s)' % shown[:120])
+    page.goto(BASE + 'cloud')
+    page.wait_for_timeout(500)
+    lab = wave_lab(page, 'cloudscale')
+    shown = evidence(lab)
+    check('Copies running' not in shown and 'stays at the desired' not in shown and 'rises to the maximum' not in shown, 'cloud scale hides the copy count (%s)' % shown[:120])
+    page.goto(BASE + 'devtools')
+    page.wait_for_timeout(500)
+    lab = wave_lab(page, 'devlong')
+    press(lab, 'Run the observer')
+    shown = evidence(lab)
+    check('80' not in shown, 'devtools long task hides the duration (%s)' % shown[:120])
 
 
 def main():
@@ -929,6 +1016,8 @@ def main():
         page = browser.new_page(viewport={'width': 1280, 'height': 900})
         right_then_wrong(page)
         other_labs(page)
+        projects_and_phrases(page)
+        hidden_answers(page)
         for path in ('src/ws-cloud.js', 'src/ws-hdmi.js', 'src/ws-devtools.js', 'src/ws-docker.js'):
             check('Function(' not in open(path, encoding='utf-8').read(), path + ' is not built with Function()')
         browser.close()
