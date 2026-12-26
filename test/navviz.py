@@ -12,7 +12,7 @@ from served import BASE, DIST, ORIGIN
 with open(os.path.join(DIST, 'toc.json'), encoding='utf-8') as f:
     TOC = json.load(f)
 CHAPTERS = TOC['chapters']
-ITEMS = 1406
+ITEMS = 1417
 problems = []
 
 

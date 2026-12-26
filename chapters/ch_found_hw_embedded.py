@@ -440,23 +440,15 @@ blocks = [
         ('sh', 'The same capture at the wrong baud', 'sigrok-cli -i uart.csv -I csv:samplerate=1000000:header=true -P uart:rx=rx:baudrate=9600:format=hex -A uart=rx-data', UART_9600),
         ('sh', 'Decode the I²C capture', 'sigrok-cli -i i2c.csv -I csv:samplerate=1000000:header=true -P i2c:scl=scl:sda=sda -A i2c=addr-data', I2C_OUT),
     ], gotchas=['A wrong baud rate can still print bytes.', 'CSV needs the sample rate.']),
-    CMD('brew', 'found-hwemb', 'mac', 'Install the taught decode tool.', 'brew install sigrok-cli', [
-        'Homebrew’s formula page lists stable 0.7.2, licence GPL-3.0-or-later, with bottles for Apple silicon and Intel. The labs do not need this install.',
-    ], examples=[('sh', 'Install the command-line decoder', 'brew install sigrok-cli')]),
+    P('The taught install is `brew install sigrok-cli`. The existing card is [brew install](#setup/cmd-brew-install). Homebrew’s formula page lists stable 0.7.2. The labs do not need this install.'),
     H3('Look at bytes and hashes', 'ref-bytes'),
-    CMD('hexdump', 'found-hwemb', 'mac', 'Show a file as bytes.', 'hexdump -C FILE', [
-        '`#HEX` and the Bytes Hexdump show bytes. `hexdump -C` is the ordinary command beside them. None of the three decodes a bus.',
-    ], examples=[('sh', 'The start of the UART capture', 'hexdump -C uart.csv', HEX_UART)]),
-    CMD('shasum', 'found-hwemb', 'mac', 'Hash a file with SHA-256.', 'shasum -a 256 FILE', [
-        'Record the hash of each rebuilt capture in the project notes.',
-    ], examples=[('sh', 'Hash the rebuilt captures', 'shasum -a 256 uart.csv i2c.csv', HASHES)]),
+    P('`hexdump -C FILE` shows a file as bytes. The existing card is [hexdump](#computers/cmd-hexdump). `#HEX` and the Bytes Hexdump show bytes too. None of the three decodes a bus. The start of the shipped UART capture, from a real `hexdump -C` run:'),
+    TEXT(HEX_UART),
+    P('`shasum -a 256 FILE` hashes a file. The existing card is [shasum](#files/cmd-shasum). Record the hash of each rebuilt capture in the project notes. The writing tree’s hashes were:'),
+    TEXT(HASHES),
     H3('Optional serial console', 'ref-screen'),
-    CMD('screen', 'found-hwemb', 'mac', 'Open a serial device. Optional hardware path only.', 'screen /dev/cu.NAME 115200', [
-        'Leave `screen` with Control-A, then K. The baud rate must match the board. This command was not run against a USB serial adapter on the writing Mac. UNTESTED.',
-    ], gotchas=['A 5 V adapter TX into a 3.3 V RX is the Lab 1 fault.']),
-    CMD('ls', 'found-hwemb', 'mac', 'List candidate serial devices.', 'ls /dev/cu.*', [
-        'On the writing Mac this listing printed `/dev/cu.virtio`. That is not a UART adapter. Opening a board was not done.',
-    ], examples=[('sh', 'List callout devices', 'ls /dev/cu.*', '/dev/cu.virtio')]),
+    P('`screen /dev/cu.NAME 115200` opens a serial device. The existing card is [screen](#ssh/cmd-screen). Leave `screen` with Control-A, then K. The baud rate must match the board. This command was not run against a USB serial adapter on the writing Mac. UNTESTED. A 5 V adapter TX into a 3.3 V RX is the Lab 1 fault.'),
+    P('`ls /dev/cu.*` lists candidate serial devices. The existing card is [ls](#files/cmd-ls). On the writing Mac this listing printed `/dev/cu.virtio`. That is not a UART adapter. Opening a board was not done.'),
 
     H2('See it for real', 'real'),
     P('The labs used simplified models so that the page works offline. Here you rebuild the shipped captures and decode them if `sigrok-cli` is installed. Keep the files in a folder of their own. If the tool is not installed, use the text exports and the labs. PulseView stays optional.'),
@@ -485,7 +477,7 @@ blocks = [
 
 CHAPTER = chapter('hw-embedded', 'Embedded Hardware: What the Pins Say',
                   'Read pin voltages, UART, I²C, SPI and debug-port names, and decode a supplied capture without owning a board.',
-                  'hardware', 160,
+                  'hardware', 165,
                   ['Say why a pin has a voltage limit, a current limit and a common ground, and why 5 V on a 3.3 V pin can destroy the chip',
                    'Read a UART frame and say why both ends must already share a baud rate',
                    'Read an I²C transaction: START, 7-bit address, read or write, ACK or NACK, data, STOP, and why the lines need pull-ups',

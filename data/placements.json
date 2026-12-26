@@ -175,6 +175,11 @@
    "file": "0350",
    "section": ""
   },
+  "hw-embedded": {
+   "part": "found",
+   "file": "0355",
+   "section": ""
+  },
   "os-internals": {
    "part": "found",
    "file": "0360",

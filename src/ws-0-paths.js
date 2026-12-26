@@ -5,7 +5,7 @@
   var K = window.__core, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};
 
   /* Unwritten chapters stay out of every route, even if a later book lists them. */
-  var SKIP = { hardware: 1, 'hw-embedded': 1 };
+  var SKIP = { hardware: 1 };
 
   var PATHS = [
     {
