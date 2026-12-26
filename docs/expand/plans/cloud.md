@@ -193,7 +193,7 @@ New: sections `firewalls`, `failure`, `names`, `mistakes`; eight new labs; Pytho
 
 ## Labs
 
-Ten working labs. Each works offline in the page. Keyboard. One column near 390 px. Light and dark. State not by colour alone. Step buttons when motion is reduced. Each lab says once that it is a simplified model. Labs show the evidence and hide only the answer. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. The Check result sits directly under the button and is on screen after Check. Long listings scroll in their own box and have their own names. Accept reasonable answers: letter case, common names and paths. A wrong answer says which box is wrong and where to look.
+Ten working labs. Each works offline in the page. Keyboard. One column near 390 px. Light and dark. State not by colour alone. Step buttons when motion is reduced. Each lab says once that it is a simplified model. Labs show the evidence and hide only the answer. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value. The Check result sits directly under the button and is on screen after Check. Long listings scroll in their own box and have their own names. Accept reasonable answers: letter case, common names and paths. A wrong answer says which box is wrong and where to look.
 
 `vpclab` and `iamsim` stay interactive widgets. They keep their current teaching rules, retold with general names first. A page test still toggles a route, a public IP and a security-group rule in `vpclab`, and still shows allow, explicit deny and implicit deny in `iamsim`. They are not given new Check boxes unless the builder needs them for the three-name retelling.
 
@@ -251,10 +251,9 @@ The lab may name the AWS network ACL as a different control that can deny. It do
 ### Lab 8 — `lab-cloud-designs`
 
 - **Evidence on screen:** design C and design D, each with its own illustration rates; a Fail one zone control. The monthly totals stay hidden until Check. These rates are not the rates in the cost example. They are not a checked provider price.
-- **Question.** Ask which design still serves after one zone is lost, and what the reader gives up by choosing the cheaper design.
-- **Answer:** design C does not survive, because both copies sit in the zone that failed. Design D still has a copy. Design D costs more. The cheaper design is the one that fails.
-- **Accept:** `D`, `design D`, `the two-zone design`; `C fails`, `design C does not survive`; `D costs more`. A copied monthly figure is not the answer. Letter case is ignored.
-- **Wrong:** choosing design C because it is cheaper. Message: `The choice box is wrong. Fail the zone, then read whether a copy remains.` Copying a monthly figure from the cost example. Message: `The choice box is not a price copied from the cost example. Say which design still serves.`
+- **Question.** Ask which design still serves after one zone is lost, and what the reader gives up by choosing the cheaper design. These are choices. A monthly figure is not the answer.
+- **Choices, which design still serves.** Correct: design D. Wrong: design C, because it is cheaper. Message: “Fail the zone, then read whether a copy remains.” Wrong: neither, because a load balancer cannot use two zones. Message: “Design D still has a copy in the zone that did not fail.”
+- **Choices, what the cheaper design gives up.** Correct: it gives up the copy that would still serve. Design D costs more. Wrong: nothing, because both designs keep a copy. Message: “Design C puts both copies in the zone that failed.” Wrong: the monthly figure copied from the cost example. Message: “The choice is not a price copied from the cost example. Say which design still serves.”
 
 ## Practice
 
@@ -503,7 +502,7 @@ These apply to the expanded chapter.
 7. When a chapter is added, update in the same commit: the target order in `BLUEPRINT.md`, the ledger, the chapter count in the Apple test, the item count in `test/navviz.py`, closing links and glossary homes. Expanding `cloud` in place does not add a chapter. The Docker chapter’s commit does, and that same commit moves the Trivy step.
 8. Tests must not depend on random values.
 9. Run every step of the classic-site job locally before pushing.
-10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value.
 
 Also: British spelling in prose. IDs stay. Warning boxes stay locked. Practice sites stay `badssl.com` and `toscrape.com` with local fallbacks. Whoever writes the chapter does not approve it.
 

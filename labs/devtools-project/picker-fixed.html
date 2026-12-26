@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>picker fixed</title>
+<p id="status"></p>
+<input id="file" type="file" hidden>
+<script>
+const status = document.getElementById('status');
+const file = document.getElementById('file');
+if (typeof window.showOpenFilePicker !== 'function') {
+  status.textContent = 'missing: using file input';
+  file.hidden = false;
+} else {
+  status.textContent = 'picker available';
+}
+</script>

@@ -180,17 +180,17 @@ No checkpoint question is the cache rule.
 
 ## Labs
 
-Nine labs. Each works offline in the page. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. Each shows the evidence and hides only the answer. Text outside a lab stays visible. The Check result sits directly under the button and is on screen after Check. A wrong answer says which box is wrong and where to look. Letter case is ignored unless a box is a path or a digest that the evidence itself prints in one case. Common names and paths are accepted as listed. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows once that it is a simplified model. In-page labs do not talk to a daemon. Teaching units, short digest labels and stop results are the documented rule or the brief’s model, not a timed run.
+Nine labs. Each works offline in the page. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value. Each shows the evidence and hides only the answer. Text outside a lab stays visible. The Check result sits directly under the button and is on screen after Check. A wrong answer says which box is wrong and where to look. Letter case is ignored unless a box is a path or a digest that the evidence itself prints in one case. Common names and paths are accepted as listed. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows once that it is a simplified model. In-page labs do not talk to a daemon. Teaching units, short digest labels and stop results are the documented rule or the brief’s model, not a timed run.
 
 `python3.12 docs/expand/research/docker-checks.py` proves the brief’s rules. It does not test a finished widget. After the chapter exists, `test/docker.py` proves the nine labs in the page. No lab box is answered by copying a line already on screen.
 
 ### Lab 1 — `lab-dock-digest` — Name, tag and digest
 
 - **Evidence the reader sees.** Two columns: what was asked, and what was got. A host selector, `arm64` or `amd64`. A pull by tag or by digest. A toggle “the publisher moved the tag”. `hello:1` is digest `D1` on arm64 before the move, and `D2` after it. `legacy:1` is amd64 only, and its command is a script. After a moved tag, a warning is on screen. When the image has no variant for the host, the lab marks “needs emulation”, including when the command is a script. Digests here are short labels. The lab says that a real digest hashes the manifest.
-- **Question.** The digest column is evidence. Ask what the reader should pull after the tag has moved, and why the tag is not enough. Ask what the arm64 host must do with `legacy:1`.
-- **Answer.** Pull by digest, because a tag can move. `legacy:1` needs emulation on an arm64 host, even though the command is a script.
-- **Wrong-answer messages.** If the reader pins `hello:1` or `latest` after the move: “That box is what to pull. A tag can move. Use the digest from before the move.” If the reader copies `D1` and stops: “That box is why the tag is not enough. The digest column is the evidence.” If the reader says a script skips emulation: “That box is the platform. The interpreter inside an amd64 image is amd64.”
-- **Accepted answers.** `pull by digest`, `pin the digest`, `the tag can move`. `D1` is accepted only with that reason. For the platform box: `needs emulation`, `emulation`, `not native`. Case is ignored.
+- **Question.** The digest column is evidence. Ask what the reader should pull after the tag has moved, and why the tag is not enough. Ask what the arm64 host must do with `legacy:1`. These are choices. The digest label `D1` may stay a typed short value.
+- **Choices, what to pull.** Correct: pull the digest recorded before the move. Wrong: pull `hello:1` again. Message: “A tag can move. Use the digest from before the move.” Wrong: pull `latest`. Message: “`latest` is another tag. It can move as well.”
+- **Choices, why the tag is not enough.** Correct: a tag can move to a different digest. Wrong: the digest column is only a label and the tag is the image. Message: “The digest names the bytes. The tag does not.” Wrong: the warning means the image was deleted. Message: “The moved-tag warning says the bytes behind the tag changed.”
+- **Choices, `legacy:1` on arm64.** Correct: it needs emulation, even though the command is a script. Wrong: a script runs natively on any host. Message: “The interpreter inside an amd64 image is amd64.” Wrong: the pull fails, so there is nothing to run. Message: “The lab marks needs emulation. It does not mark the pull as failed.”
 
 ### Lab 2 — `lab-dock-order` — Dockerfile order, context and base
 
@@ -209,10 +209,9 @@ Nine labs. Each works offline in the page. No lab box can be answered by copying
 ### Lab 4 — `lab-dock-stage` — Multi-stage size and platform
 
 - **Evidence the reader sees.** A slider from binary only, to binary and sources, to the whole build tree. Teaching sizes 52, 120 and 840, labelled as a model. Host architecture against image architecture. A toggle “the image command is a Python script”. The platform line reads “runs natively” or “needs emulation”. The script toggle does not clear emulation. No timings.
-- **Question.** The sizes are already on the cards. Ask what the small image left out, and what the reader should ship. Ask what to do when the image architecture does not match the host, including when the command is a script.
-- **Answer.** The small image holds the binary and leaves out the compiler and the sources. An architecture mismatch needs emulation. A script does not skip that.
-- **Wrong-answer messages.** If the reader copies 52 or 840: “That box is not the size already printed on the card. Say what the small image left out.” If the reader copies the whole tree and still calls the image small: “That box is the contents. The compiler and the sources are still in the image.” If the reader says a script skips emulation: “That box is the platform. The script toggle does not change the architecture line.”
-- **Accepted answers.** `compiler`, `the compiler and the sources`, `sources and compiler`, `build tools`. `needs emulation`, `emulation`, `run it under emulation`. `52` and `840` are not accepted. Case is ignored.
+- **Question.** The sizes are already on the cards. Ask what the small image left out, and what to do when the image architecture does not match the host. These are choices. A teaching size may stay a typed number.
+- **Choices, what the small image left out.** Correct: the compiler and the sources. Wrong: nothing, because 52 is smaller than 840. Message: “The size is already on the card. Say what the small image left out.” Wrong: the binary, and it kept the compiler. Message: “The small image holds the binary. The compiler and the sources stay in the build stage.”
+- **Choices, architecture mismatch.** Correct: run it under emulation. A script does not skip that. Wrong: a Python script skips emulation. Message: “The script toggle does not change the architecture line.” Wrong: rebuild the host to match the image. Message: “The host stays as it is. The image architecture is the mismatch.”
 
 ### Lab 5 — `lab-dock-volume` — Volume, bind and tmpfs
 
@@ -238,18 +237,17 @@ Nine labs. Each works offline in the page. No lab box can be answered by copying
 ### Lab 8 — `lab-dock-scan` — Read a scan
 
 - **Evidence the reader sees.** Image `fat-root` or `hello:1`. A severity filter. A toggle “also check USER and ports”. Fixture findings labelled `FIXTURE-`, not real CVE numbers. Fat image: two base findings, one old library, USER root, port on `0.0.0.0`. `hello:1`: fewer findings, USER 10001, publish on `127.0.0.1`. A version list marks 0.69.4, 0.69.5 and 0.69.6 as unsafe, and shows v0.77.0 as the release recorded on 25 December 2026 and rechecked on 26 December 2026. The lab does not simulate the Trivy payload.
-- **Question.** The finding list and the USER line are on screen. Ask whether the fat image is safe to ship, and what the reader should check next. Ask which scanner versions must not be installed, and what to do instead.
-- **Answer.** The fat image is not safe to ship from the finding count alone: it runs as root and publishes the port on every interface. Check USER and the published port after the scan. Do not install 0.69.4, 0.69.5 or 0.69.6. Use the official formula or a pinned release at or after 0.77.0, or at or before 0.69.3.
-- **Wrong-answer messages.** If the reader declares the fat image fine from findings alone: “That box is the next check. A scan is not a configuration review. Look at USER and the published port.” If the reader copies `USER root` and stops: “That box is what to do next. The card already shows the user. Say whether the image is safe to ship.” If the reader picks 0.69.4, 0.69.5 or 0.69.6: “That box is the scanner version. Those three are unsafe.”
-- **Accepted answers.** `not safe`, `do not ship`, `check USER and the port`, `runs as root and the port is public`. Versions `0.77.0` and `v0.77.0`. Unsafe versions with or without the `v` prefix. `root` alone is not accepted. Case is ignored.
+- **Question.** The finding list and the USER line are on screen. Ask whether the fat image is safe to ship, and what to check next. Those are choices. The scanner version may stay a typed short value.
+- **Choices, safe to ship.** Correct: no. It runs as root and publishes the port on every interface. Wrong: yes, because the finding count is the whole review. Message: “A scan is not a configuration review. Look at USER and the published port.” Wrong: yes, if the reader copies `USER root` and stops. Message: “The card already shows the user. Say whether the image is safe to ship.”
+- **Choices, what to check next.** Correct: USER and the published port. Wrong: only the severity filter. Message: “The filter hides findings. It does not show who the process runs as.” Wrong: install 0.69.4, 0.69.5 or 0.69.6. Message: “Those three scanner versions are unsafe.”
+- **Accepted typed values.** `0.77.0`, `v0.77.0`. Unsafe versions with or without the `v` prefix fail.
 
 ### Lab 9 — `lab-dock-stop` — The stop that still waits
 
 - **Evidence the reader sees.** Four stop scenarios: shell form, exec form with no `SIGTERM` handler, exec form with a handler, exec form with `--init`. The Dockerfile line for each start command. Stop results are the documented rule, not a timed run. This lab sits in the `dockerfiles` section.
-- **Question.** The scenario card already names the form. Ask why `labapi` still waits when the start command is already exec form, and what the reader should change.
-- **Answer.** PID 1 ignores `SIGTERM` unless the program handles it. Exec form alone does not make the stop prompt. Add a handler, or run with `--init`.
-- **Wrong-answer messages.** If the reader says exec form makes `labapi` stop promptly: “That box is the cause. Look at the scenario with exec form and no handler. The brackets are already there.” If the reader copies the scenario name and stops: “That box is what to change. The card already names the form.”
-- **Accepted answers.** `PID 1`, `process 1`, `does not handle SIGTERM`, `ignores the stop signal`, `add a handler`, `--init`, `init`. `exec form` alone is not accepted. Case is ignored.
+- **Question.** The scenario card already names the form. Ask why `labapi` still waits when the start command is already exec form, and what the reader should change. These are choices.
+- **Choices, why it waits.** Correct: PID 1 ignores `SIGTERM` unless the program handles it. Wrong: exec form still starts a shell, so the signal never arrives. Message: “Look at the scenario with exec form and no handler. The brackets are already there.” Wrong: `docker stop` always waits ten seconds, even when the program handles the signal. Message: “The handler scenario is the one that can stop without that wait.”
+- **Choices, what to change.** Correct: add a `SIGTERM` handler, or run with `--init`. Wrong: change only the start command to exec form. Message: “The card already names exec form. The wait is still there.” Wrong: copy the scenario name and stop. Message: “The card already names the form. Say what to change.”
 
 ## Project
 
@@ -493,7 +491,7 @@ Access date for the fetches below: **26 December 2026** (America/New_York), unle
 7. When the chapter is added, the same commit updates the target order in `BLUEPRINT.md`, the ledger, the chapter count in the Apple test, the item count in `test/navviz.py`, closing links and glossary homes.
 8. Tests must not depend on random values.
 9. Run every step of the classic-site job locally before pushing.
-10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value.
 
 Labs do not ship on invented Docker output. Until the capture exists, any listing in a lab is labelled as the teaching model. See it for real uses the reader’s own command output when a runtime is present, and the labelled reports otherwise.
 

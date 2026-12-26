@@ -39,6 +39,20 @@
     return o.replace(arrow(150, 95, 214, 95, 'smu w2'), arrow(150, 95, 214, 95, 'smu w2'));
   };
 
+  SC.hdmi = function () {
+    // one path from the source to the television; the narrowest limit wins
+    var o = '';
+    o += box(36, 36, 168, 78, 'a', 10) + text(120, 80, 'source', 'tp mid');
+    o += line(70, 50, 170, 50, 'sa w2') + line(70, 100, 170, 100, 'sa w2');
+    o += path('M204 50H292L312 68V82L292 100H204Z', 'a');
+    o += box(312, 68, 136, 14, 'warn', 4) + text(380, 58, 'cable', 'tb mid');
+    o += line(328, 75, 432, 75, 'smu w1');
+    o += path('M448 68L468 50H556V100H468L448 82Z', 'b');
+    o += box(556, 36, 168, 78, 'b', 10) + text(640, 80, 'television', 'tp mid');
+    o += line(590, 50, 690, 50, 'sa w2') + line(590, 100, 690, 100, 'sa w2');
+    return o + text(380, 148, 'the narrowest limit wins', 'tb mid');
+  };
+
   SC.formats = function () {
     // the first 33 bytes of every PNG picture and the picture they announce (20 by 12 pixels)
     var B = '89 50 4E 47 0D 0A 1A 0A 00 00 00 0D 49 48 44 52 00 00 00 14 00 00 00 0C 08 02 00 00 00 ED 6E 0A AC'.split(' '), Z = [[0, 8, 'a', 'signature'], [8, 12, 'mu3', 'length'], [12, 16, 'b', 'IHDR'], [16, 24, 'c', 'width, height'], [24, 29, 'mu3', 'colours'], [29, 33, 'ok', 'checksum']], o = '';

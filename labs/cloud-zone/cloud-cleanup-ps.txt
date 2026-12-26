@@ -1,0 +1,5 @@
+COMMAND: docker ps -a --format {{.Names}}
+LIMIT_S: 20
+UTC: 2026-12-26T14:49:45Z
+buildx_buildkit_wave10
+EXIT: 0

@@ -109,7 +109,7 @@ jobs:
       matrix:
         suites:
           - studioviz ascii netviz navviz
-          - codeviz formatsviz labs hwemb winad remal forensics
+          - codeviz formatsviz labs hwemb winad remal forensics wave1
           - cryptoviz itpviz dataviz aiviz devviz theme offline hacklab
           - hackviz httpclientviz cookieviz links rfviz artviz sqlviz reader progress upgrade review paths notes searchtypo a11y
     steps:
