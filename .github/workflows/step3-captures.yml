@@ -270,8 +270,7 @@ jobs:
             echo "fls did not name staff-roster.txt" | tee out/ICAT-FAILED.txt
             exit 1
           fi
-          recover=$(inode_of 'recover\.txt' out/fls-deleted.txt)
-          partial=$(inode_of 'partial\.txt' out/fls-deleted.txt)
+          recover=$(inode_of 'recover.txt' out/fls-deleted.txt)
           if [ -n "${recover:-}" ]; then
             icat -o "$start" -r out/book.raw "$recover" > out/icat-recover.txt
             istat -o "$start" out/book.raw "$recover" > out/istat-recover.txt
@@ -283,23 +282,29 @@ jobs:
             echo "fls did not name deleted recover.txt" | tee out/RECOVER-FAILED.txt
             exit 1
           fi
-          if [ -n "${partial:-}" ]; then
-            icat -o "$start" -r out/book.raw "$partial" > out/icat-partial.txt
-            istat -o "$start" out/book.raw "$partial" > out/istat-partial.txt
-            python3 - << 'PY'
-            from pathlib import Path
-            data = Path("out/icat-partial.txt").read_bytes()
-            original = data.count(b"partial deleted file AAA")
-            overwritten = data.count(b"replacement overwrote some clusters BBB")
-            Path("out/partial-check.txt").write_text(
-                f"original marker count: {original}\noverwrite marker count: {overwritten}\n",
-                encoding="utf-8",
-            )
-            if original == 0 or overwritten == 0:
-                raise SystemExit("partial.txt was not partly overwritten")
-            PY
-          else
-            echo "fls did not name deleted partial.txt" | tee out/PARTIAL-FAILED.txt
+          replacement=$(inode_of 'replacement.txt' out/fls.txt)
+          if [ -n "${replacement:-}" ]; then
+            istat -o "$start" out/book.raw "$replacement" > out/istat-replacement.txt
+            icat -o "$start" out/book.raw "$replacement" > out/icat-replacement.txt
+          fi
+          usnjls -o "$start" out/book.raw > out/usnjls.txt
+          python3 -c '
+          from pathlib import Path
+          raw = Path("out/book.raw").read_bytes()
+          recover = raw.count(b"recoverable deleted file")
+          partial = raw.count(b"partial deleted file AAA")
+          replacement = raw.count(b"replacement overwrote some clusters BBB")
+          Path("out/partial-check.txt").write_text(
+              "recover marker count: %d\npartial marker count: %d\nreplacement marker count: %d\n" % (recover, partial, replacement),
+              encoding="utf-8",
+          )
+          if recover < 360:
+              raise SystemExit("recover.txt bytes are not intact on the image")
+          if partial == 0 or partial >= 400 or replacement == 0:
+              raise SystemExit("partial.txt was not partly overwritten")
+          '
+          if ! grep -q 'partial.txt' out/usnjls.txt; then
+            echo "the journal does not name partial.txt" | tee out/PARTIAL-FAILED.txt
             exit 1
           fi
           sha256sum out/book.raw | tee out/book.raw.sha256.txt
@@ -322,8 +327,9 @@ jobs:
             out/istat-staff-roster.txt
             out/icat-recover.txt
             out/istat-recover.txt
-            out/icat-partial.txt
-            out/istat-partial.txt
+            out/icat-replacement.txt
+            out/istat-replacement.txt
+            out/usnjls.txt
             out/partial-check.txt
             out/book.raw
             out/book.raw.gz
@@ -372,7 +378,6 @@ jobs:
           #!/bin/busybox sh
           /bin/busybox mount -t proc proc /proc
           /bin/busybox mount -t sysfs sys /sys
-          /bin/busybox echo book-capture-ready
           /bin/busybox cat > /bookwork.sh << 'SCRIPT'
           #!/bin/busybox sh
           /bin/busybox sleep 180 &
@@ -383,6 +388,7 @@ jobs:
           /bin/busybox sh /bookwork.sh &
           /bin/busybox sleep 180 &
           /bin/busybox sleep 180 &
+          /bin/busybox echo book-capture-ready
           /bin/busybox sleep 240
           /bin/busybox poweroff -f
           EOF
@@ -403,7 +409,7 @@ jobs:
             kill $qpid || true
             exit 0
           fi
-          sleep 3
+          sleep 5
           python3 - << 'PY'
           import socket, time
           s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
