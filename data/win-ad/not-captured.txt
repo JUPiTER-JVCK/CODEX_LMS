@@ -1,0 +1,5 @@
+Domain events not captured
+The GitHub-hosted Windows runner was not a domain controller.
+Not captured: 4662, 4728, 4768, 4769, 4771.
+Those IDs are not present in local-events.json.
+The project log contains constructed rows for those IDs and is labelled: constructed for this book, not exported from a real machine.

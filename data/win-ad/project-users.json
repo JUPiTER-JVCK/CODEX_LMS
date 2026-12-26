@@ -1,0 +1,99 @@
+{
+  "label": "constructed for this book, not exported from a real machine",
+  "domain": "BOOKLAB",
+  "users": [
+    {
+      "Name": "admin.lab",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-500"
+    },
+    {
+      "Name": "helpdesk",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1108"
+    },
+    {
+      "Name": "kim",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1110"
+    },
+    {
+      "Name": "nia",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1112"
+    },
+    {
+      "Name": "clerk",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1114"
+    },
+    {
+      "Name": "ann",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1200"
+    },
+    {
+      "Name": "ben",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1201"
+    },
+    {
+      "Name": "cara",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1202"
+    },
+    {
+      "Name": "dev",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1203"
+    },
+    {
+      "Name": "erin",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1204"
+    },
+    {
+      "Name": "faye",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1205"
+    },
+    {
+      "Name": "gus",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1206"
+    },
+    {
+      "Name": "hana",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1207"
+    },
+    {
+      "Name": "svc.files",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1301"
+    },
+    {
+      "Name": "sync.help",
+      "Enabled": true,
+      "SID": "S-1-5-21-1000-2000-3000-1401"
+    }
+  ],
+  "groups": [
+    {
+      "Name": "Domain Admins",
+      "SID": "S-1-5-21-1000-2000-3000-512",
+      "Members": [
+        "admin.lab",
+        "helpdesk",
+        "nia"
+      ]
+    },
+    {
+      "Name": "Administrators",
+      "SID": "S-1-5-32-544",
+      "Members": [
+        "helpdesk"
+      ]
+    }
+  ]
+}

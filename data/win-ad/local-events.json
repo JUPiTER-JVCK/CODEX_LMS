@@ -1,0 +1,164 @@
+[
+  {
+    "Id": 4624,
+    "TimeCreated": "2026-12-26 05:49:25",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4624,
+    "TimeCreated": "2026-12-26 05:49:25",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4624,
+    "TimeCreated": "2026-12-26 05:49:23",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4624,
+    "TimeCreated": "2026-12-26 05:49:22",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4624,
+    "TimeCreated": "2026-12-26 05:49:22",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4624,
+    "TimeCreated": "2026-12-26 05:49:00",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4625,
+    "TimeCreated": "2026-12-26 05:49:20",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4625,
+    "TimeCreated": "2026-12-26 05:49:18",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4625,
+    "TimeCreated": "2026-12-26 05:49:16",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4625,
+    "TimeCreated": "2026-12-26 05:49:14",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4625,
+    "TimeCreated": "2026-12-26 05:49:12",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4625,
+    "TimeCreated": "2026-12-26 05:49:12",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4672,
+    "TimeCreated": "2026-12-26 05:49:25",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4672,
+    "TimeCreated": "2026-12-26 05:49:25",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4672,
+    "TimeCreated": "2026-12-26 05:49:23",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4672,
+    "TimeCreated": "2026-12-26 05:49:22",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4672,
+    "TimeCreated": "2026-12-26 05:49:22",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4672,
+    "TimeCreated": "2026-12-26 05:49:00",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4720,
+    "TimeCreated": "2026-12-26 05:49:04",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4732,
+    "TimeCreated": "2026-12-26 05:49:05",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4740,
+    "TimeCreated": "2026-12-26 05:49:12",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4776,
+    "TimeCreated": "2026-12-26 05:49:20",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4776,
+    "TimeCreated": "2026-12-26 05:49:18",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4776,
+    "TimeCreated": "2026-12-26 05:49:16",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4776,
+    "TimeCreated": "2026-12-26 05:49:14",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4776,
+    "TimeCreated": "2026-12-26 05:49:12",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  },
+  {
+    "Id": 4776,
+    "TimeCreated": "2026-12-26 05:49:12",
+    "MachineName": "runnervm8z2it",
+    "Provider": "Microsoft-Windows-Security-Auditing"
+  }
+]

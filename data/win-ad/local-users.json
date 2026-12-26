@@ -1,0 +1,22 @@
+[
+  {
+    "Name": "booklab",
+    "Enabled": true
+  },
+  {
+    "Name": "DefaultAccount",
+    "Enabled": false
+  },
+  {
+    "Name": "Guest",
+    "Enabled": false
+  },
+  {
+    "Name": "runneradmin",
+    "Enabled": true
+  },
+  {
+    "Name": "WDAGUtilityAccount",
+    "Enabled": false
+  }
+]
