@@ -46,36 +46,90 @@ jobs:
           cmd /c 'net use \\127.0.0.1\IPC$ /user:booklab Book-Lab-Pass-1!' | Out-Null
           cmd /c 'net use \\127.0.0.1\IPC$ /delete' | Out-Null
           Start-Sleep -Seconds 4
+          function Get-EventData($ev) {
+            $map = [ordered]@{}
+            $xml = [xml]$ev.ToXml()
+            foreach ($item in @($xml.Event.EventData.Data)) {
+              if ($null -eq $item) { continue }
+              $name = [string]$item.Name
+              if (-not $name) { continue }
+              $map[$name] = [string]$item.'#text'
+            }
+            return $map
+          }
+          function Test-BooklabEvent($data) {
+            foreach ($key in @('TargetUserName','SubjectUserName','AccountName','MemberName','SamAccountName')) {
+              if ($data.Contains($key) -and ([string]$data[$key] -match '(^|\\)booklab$')) { return $true }
+            }
+            foreach ($key in @('TargetUserSid','SubjectUserSid','MemberSid')) {
+              if ($data.Contains($key) -and $booklabSid -and ([string]$data[$key] -eq $booklabSid)) { return $true }
+            }
+            return $false
+          }
+          $booklabSid = (Get-LocalUser -Name 'booklab').SID.Value
           $want = 4624,4625,4672,4720,4732,4740,4776
           $rows = @()
           foreach ($id in $want) {
-            $found = @(Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = $id } -MaxEvents 6 -ErrorAction SilentlyContinue)
+            $found = @(Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = $id } -MaxEvents 40 -ErrorAction SilentlyContinue)
             foreach ($ev in $found) {
-              $rows += [pscustomobject]@{
+              $data = Get-EventData $ev
+              if (-not (Test-BooklabEvent $data)) { continue }
+              $row = [ordered]@{
                 Id = $ev.Id
                 TimeCreated = $ev.TimeCreated.ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss')
                 MachineName = $ev.MachineName
                 Provider = $ev.ProviderName
               }
+              foreach ($key in $data.Keys) { $row[$key] = $data[$key] }
+              $rows += [pscustomobject]$row
             }
           }
           $captured = @($rows | Select-Object -ExpandProperty Id -Unique)
           $missing = @($want | Where-Object { $captured -notcontains $_ })
           if ($rows.Count -gt 0) {
-            $rows | ConvertTo-Json -Depth 3 | Set-Content -Encoding utf8 out/local-events.json
+            $rows | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 out/local-events.json
           } else {
             '[]' | Set-Content -Encoding utf8 out/local-events.json
           }
           $note = @(
             'Filtered local Security events from a GitHub-hosted Windows runner.',
             'This is not a full Security log. No passwords, tokens or keys are included.',
+            'Only events whose EventData names the workflow account booklab, or its SID, are kept.',
             ('Captured IDs: ' + ($(if ($captured) { $captured -join ', ' } else { 'none' }))),
             ('Not captured: ' + ($(if ($missing) { $missing -join ', ' } else { 'none' }))),
             'Domain events 4662, 4728, 4768, 4769 and 4771 were not requested. This runner is not a domain controller.'
           )
           $note | Set-Content -Encoding utf8 out/local-events-note.txt
-          Get-LocalUser | Select-Object Name, Enabled | ConvertTo-Json | Set-Content -Encoding utf8 out/local-users.json
-          Get-LocalGroupMember -Group 'Administrators' | Select-Object Name, PrincipalSource | ConvertTo-Json | Set-Content -Encoding utf8 out/local-admins.json
+          Get-LocalUser | Select-Object Name, Enabled, SID | ConvertTo-Json | Set-Content -Encoding utf8 out/local-users.json
+          Get-LocalGroupMember -Group 'Administrators' | Select-Object Name, PrincipalSource, SID | ConvertTo-Json | Set-Content -Encoding utf8 out/local-admins.json
+          Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4624 } -MaxEvents 20 |
+            Where-Object { (Get-EventData $_) -and (Test-BooklabEvent (Get-EventData $_)) } |
+            Select-Object TimeCreated, Id | Format-Table -AutoSize | Out-String | Set-Content -Encoding utf8 out/cmd-pipeline-4624.txt
+          Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4625 } -MaxEvents 20 |
+            Where-Object { Test-BooklabEvent (Get-EventData $_) } |
+            Select-Object TimeCreated, Id, MachineName | Format-Table -AutoSize | Out-String | Set-Content -Encoding utf8 out/cmd-pipeline-4625.txt
+          Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4624,4625,4740 } -MaxEvents 30 |
+            Where-Object { Test-BooklabEvent (Get-EventData $_) } |
+            Where-Object { $_.Id -eq 4624 } |
+            Select-Object TimeCreated, Id | Format-Table -AutoSize | Out-String | Set-Content -Encoding utf8 out/cmd-where-object.txt
+          $one = Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4624 } -MaxEvents 20 |
+            Where-Object { Test-BooklabEvent (Get-EventData $_) } |
+            Select-Object -First 1
+          if ($one) {
+            $one | Get-Member | Out-String | Set-Content -Encoding utf8 out/cmd-get-member.txt
+            $one | Get-Member -MemberType Method | Out-String | Set-Content -Encoding utf8 out/cmd-get-member-method.txt
+          } else {
+            'No booklab 4624 event was available for Get-Member.' | Set-Content -Encoding utf8 out/cmd-get-member.txt
+          }
+          Get-WinEvent -ListLog Security,System,Application | Format-Table -AutoSize | Out-String | Set-Content -Encoding utf8 out/cmd-listlog.txt
+          Get-LocalUser | Format-Table -AutoSize | Out-String | Set-Content -Encoding utf8 out/cmd-get-localuser.txt
+          Get-LocalGroupMember -Group 'Administrators' | Format-Table -AutoSize | Out-String | Set-Content -Encoding utf8 out/cmd-get-localgroupmember.txt
+          $private = Get-ChildItem out -File | Select-String -Pattern 'Book-Lab-Pass|Wrong-Pass|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|BEGIN .*PRIVATE' -CaseSensitive:$false
+          if ($private) {
+            $private | Out-String | Set-Content -Encoding utf8 out/PRIVATE-DATA.txt
+            throw 'Published capture files contain a password, key or email-like string'
+          }
+          'No password, key or email-like string was found in the published capture files.' | Set-Content -Encoding utf8 out/privacy-check.txt
           Remove-LocalUser -Name 'booklab' -ErrorAction SilentlyContinue
           exit 0
       - uses: actions/upload-artifact@v4
@@ -104,20 +158,43 @@ jobs:
           "@ | diskpart
           if (-not (Test-Path 'V:\')) { throw 'The virtual disk was not assigned letter V' }
           fsutil usn createjournal m=8388608 a=1048576 V:
-          Set-Content -Encoding ascii V:\keep.txt 'kept for the book'
-          Set-Content -Encoding ascii V:\gone.txt 'deleted and left alone'
-          Set-Content -Encoding ascii V:\note.txt 'first text'
-          Start-Sleep -Seconds 2
-          Set-Content -Encoding ascii V:\note.txt 'edited text'
-          Start-Sleep -Seconds 2
-          Remove-Item V:\gone.txt
-          Remove-Item V:\note.txt
-          Start-Sleep -Seconds 2
-          Set-Content -Encoding ascii V:\reuse.txt 'this file reuses clusters'
-          Start-Sleep -Seconds 2
-          Get-ChildItem V:\ | Select-Object Name, Length, LastWriteTime | Format-Table | Set-Content -Encoding utf8 out/volume-listing.txt
+          function Write-BookFile($path, $marker, $copies) {
+            $line = $marker + (' ' * [Math]::Max(1, 72 - $marker.Length))
+            $text = ($line + "`r`n") * $copies
+            [System.IO.File]::WriteAllText($path, $text)
+          }
+          New-Item -ItemType Directory -Force -Path V:\case\docs, V:\case\notes, V:\case\archive | Out-Null
+          Write-BookFile V:\case\docs\agenda.txt 'agenda kept' 4
+          Write-BookFile V:\case\docs\roster.txt 'roster first name' 320
+          Write-BookFile V:\case\docs\minutes.txt 'minutes first draft' 320
+          Write-BookFile V:\case\notes\shift.txt 'shift note' 8
+          Write-BookFile V:\case\notes\handover.txt 'handover kept' 320
+          Write-BookFile V:\case\archive\old-shift.txt 'old shift kept' 280
+          Write-BookFile V:\case\recover.txt 'recoverable deleted file' 360
+          Write-BookFile V:\case\partial.txt 'partial deleted file AAA' 400
+          Write-BookFile V:\case\docs\brief.txt 'brief kept' 280
+          Write-BookFile V:\case\notes\todo.txt 'todo kept' 6
+          Write-BookFile V:\case\archive\index.txt 'archive index' 5
+          Write-BookFile V:\case\readme.txt 'case readme' 4
+          Start-Sleep -Seconds 45
+          Write-BookFile V:\case\docs\minutes.txt 'minutes edited draft' 340
+          Start-Sleep -Seconds 45
+          Rename-Item V:\case\docs\roster.txt staff-roster.txt
+          Start-Sleep -Seconds 45
+          Remove-Item V:\case\recover.txt
+          Start-Sleep -Seconds 45
+          Remove-Item V:\case\partial.txt
+          Start-Sleep -Seconds 40
+          Write-BookFile V:\case\docs\replacement.txt 'replacement overwrote some clusters BBB' 180
+          Start-Sleep -Seconds 40
+          Get-ChildItem V:\case -Recurse | Select-Object FullName, Length, LastWriteTime | Format-Table -AutoSize | Set-Content -Encoding utf8 out/volume-listing.txt
+          @(
+            'recover.txt was deleted and its clusters were left alone.',
+            'partial.txt was deleted, then replacement.txt was written.',
+            'The Sleuth Kit job checks whether recover.txt is fully recoverable and whether partial.txt kept only some of its bytes.'
+          ) | Set-Content -Encoding utf8 out/disk-story.txt
           fsutil usn queryjournal V: | Set-Content -Encoding utf8 out/usn-journal.txt
-          fsutil usn readjournal V: csv | Select-String -Pattern 'keep.txt|gone.txt|note.txt|reuse.txt' | Set-Content -Encoding utf8 out/usn-book-files.txt
+          fsutil usn readjournal V: csv | Select-String -Pattern 'agenda.txt|roster.txt|staff-roster.txt|minutes.txt|shift.txt|handover.txt|old-shift.txt|recover.txt|partial.txt|brief.txt|todo.txt|index.txt|readme.txt|replacement.txt' | Set-Content -Encoding utf8 out/usn-book-files.txt
           @"
           select vdisk file="$vhd"
           detach vdisk
@@ -158,14 +235,49 @@ jobs:
           fi
           fls -o "$start" -m / out/book.raw > out/body.txt
           mactime -b out/body.txt -d > out/mactime.txt
-          inode=$(awk '/keep\.txt/ { print $2; exit }' out/fls.txt | tr -d ':')
+          inode=$(awk '/staff-roster\.txt/ { print $2; exit }' out/fls.txt | tr -d ':')
           if [ -n "${inode:-}" ]; then
-            icat -o "$start" out/book.raw "$inode" > out/icat-keep.txt
+            icat -o "$start" out/book.raw "$inode" > out/icat-staff-roster.txt
+            istat -o "$start" out/book.raw "$inode" > out/istat-staff-roster.txt
           else
-            echo "fls did not name keep.txt" | tee out/ICAT-FAILED.txt
+            echo "fls did not name staff-roster.txt" | tee out/ICAT-FAILED.txt
+          fi
+          recover=$(awk '/recover\.txt/ { print $2; exit }' out/fls-deleted.txt | tr -d ':')
+          partial=$(awk '/partial\.txt/ { print $2; exit }' out/fls-deleted.txt | tr -d ':')
+          if [ -n "${recover:-}" ]; then
+            icat -o "$start" out/book.raw "$recover" > out/icat-recover.txt
+            istat -o "$start" out/book.raw "$recover" > out/istat-recover.txt
+            if ! grep -q 'recoverable deleted file' out/icat-recover.txt; then
+              echo "recover.txt was not fully recoverable" | tee out/RECOVER-FAILED.txt
+              exit 1
+            fi
+          else
+            echo "fls did not name deleted recover.txt" | tee out/RECOVER-FAILED.txt
+            exit 1
+          fi
+          if [ -n "${partial:-}" ]; then
+            icat -o "$start" out/book.raw "$partial" > out/icat-partial.txt
+            istat -o "$start" out/book.raw "$partial" > out/istat-partial.txt
+            python3 - << 'PY'
+            from pathlib import Path
+            data = Path("out/icat-partial.txt").read_bytes()
+            original = data.count(b"partial deleted file AAA")
+            overwritten = data.count(b"replacement overwrote some clusters BBB")
+            Path("out/partial-check.txt").write_text(
+                f"original marker count: {original}\noverwrite marker count: {overwritten}\n",
+                encoding="utf-8",
+            )
+            if original == 0 or overwritten == 0:
+                raise SystemExit("partial.txt was not partly overwritten")
+            PY
+          else
+            echo "fls did not name deleted partial.txt" | tee out/PARTIAL-FAILED.txt
+            exit 1
           fi
           sha256sum out/book.raw | tee out/book.raw.sha256.txt
-          ls -l out/book.raw
+          gzip -n -c out/book.raw > out/book.raw.gz
+          sha256sum out/book.raw.gz | tee out/book.raw.gz.sha256.txt
+          ls -l out/book.raw out/book.raw.gz
       - uses: actions/upload-artifact@v4
         with:
           name: sleuth
@@ -178,9 +290,17 @@ jobs:
             out/DELETED-FAILED.txt
             out/body.txt
             out/mactime.txt
-            out/icat-keep.txt
+            out/icat-staff-roster.txt
+            out/istat-staff-roster.txt
+            out/icat-recover.txt
+            out/istat-recover.txt
+            out/icat-partial.txt
+            out/istat-partial.txt
+            out/partial-check.txt
             out/book.raw
+            out/book.raw.gz
             out/book.raw.sha256.txt
+            out/book.raw.gz.sha256.txt
             out/SLEUTH-FAILED.txt
             out/ICAT-FAILED.txt
           if-no-files-found: warn
@@ -225,8 +345,17 @@ jobs:
           /bin/busybox mount -t proc proc /proc
           /bin/busybox mount -t sysfs sys /sys
           /bin/busybox echo book-capture-ready
-          /bin/busybox sleep 90 &
+          /bin/busybox cat > /bookwork.sh << 'SCRIPT'
+          #!/bin/busybox sh
+          /bin/busybox sleep 180 &
+          /bin/busybox sleep 180 &
           /bin/busybox sleep 180
+          SCRIPT
+          /bin/busybox chmod +x /bookwork.sh
+          /bin/busybox sh /bookwork.sh &
+          /bin/busybox sleep 180 &
+          /bin/busybox sleep 180 &
+          /bin/busybox sleep 240
           /bin/busybox poweroff -f
           EOF
           chmod +x work/root/init
@@ -304,10 +433,28 @@ jobs:
           mkdir -p out
           gcc -O0 -g -o out/greet tools/captures/greet.c
           gcc -O0 -g -o out/greet_addone tools/captures/greet_addone.c
+          ./out/greet_addone | tee out/greet_addone-run.txt
+          if ! grep -qx 'hello from the book' out/greet_addone-run.txt; then
+            echo 'greet_addone did not print the greeting' | tee out/ADDONE-FAILED.txt
+            exit 1
+          fi
+          if strings out/greet_addone | grep -q 'hello from the book'; then
+            echo 'greet_addone still contains the plain greeting' | tee out/ADDONE-FAILED.txt
+            exit 1
+          fi
+          python3 - << 'PY'
+          from pathlib import Path
+          data = Path("out/greet_addone").read_bytes()
+          addone = bytes.fromhex("69666d6d70216773706e21756966216370706c")
+          if addone not in data:
+              raise SystemExit("add-one bytes are not in one contiguous run")
+          Path("out/addone-bytes.txt").write_text("add-one bytes are contiguous\n", encoding="utf-8")
+          PY
           printf 'hello from the book' | iconv -t UTF-16LE > out/greet_utf16.bin
           printf 'hello there\n' > out/hello-only.txt
           printf 'notes from the lab\n' > out/notes.txt
           objdump -d out/greet > out/greet.objdump.txt
+          objdump -d out/greet_addone > out/greet_addone.objdump.txt
           sha256sum out/greet out/greet_addone out/greet_utf16.bin out/hello-only.txt out/notes.txt | tee out/SHA256SUMS
           cat > out/book_greeting.yar << 'EOF'
           rule book_greeting
@@ -346,10 +493,13 @@ jobs:
           EOF
           mkdir -p /tmp/ghidra-proj
           "$GHIDRA/support/analyzeHeadless" /tmp/ghidra-proj book -import out/greet -scriptPath /tmp -postScript DecompileBook.py -deleteProject > out/ghidra-decompile.txt 2>&1 || true
-          if ! grep -q 'FUNCTION' out/ghidra-decompile.txt; then
+          "$GHIDRA/support/analyzeHeadless" /tmp/ghidra-proj addone -import out/greet_addone -scriptPath /tmp -postScript DecompileBook.py -deleteProject > out/ghidra-addone.txt 2>&1 || true
+          if ! grep -q 'FUNCTION' out/ghidra-decompile.txt || ! grep -q 'FUNCTION' out/ghidra-addone.txt; then
             echo 'Ghidra headless did not produce decompiler text' | tee out/GHIDRA-FAILED.txt
+            exit 1
           fi
-          if ! grep -q 'FUNCTION' out/ghidra-decompile.txt; then
+          if ! grep -q 'book_greeting' out/yara-addone.txt; then
+            echo 'book_greeting did not match greet_addone' | tee out/YARA-FAILED.txt
             exit 1
           fi
       - uses: actions/upload-artifact@v4
