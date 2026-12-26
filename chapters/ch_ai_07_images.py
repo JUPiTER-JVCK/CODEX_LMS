@@ -114,13 +114,13 @@ blocks = [
        ''',
        why='Large photos are shrunk before the model sees them, which is why small text and serial numbers are easy to misread unless you crop to what matters.'),
     EX('aiimg-ex-denoise-step', 'Take one denoising step', 'py',
-       'Diffusion moves from noisy towards clean one step at a time. For equal-length lists `noisy` and `clean`, with noise levels `sigma` and `next_sigma`, write `step(noisy, clean, sigma, next_sigma)` that performs one update between a noisy picture and the denoiser’s guess—the same `step` the Guidance section defines.',
+       'Diffusion moves from noisy towards clean one step at a time. For equal-length lists `noisy` and `clean`, with noise levels `sigma` and `next_sigma`, write `step(noisy, clean, sigma, next_sigma)` that moves one step from the current noisy picture towards the denoiser’s guess.',
        '''
        def step(noisy, clean, sigma, next_sigma):
            keep = next_sigma / sigma
            return [c + keep * (n - c) for n, c in zip(noisy, clean)]
        ''',
-       hints=['When `next_sigma` is zero, the result should be the clean guess.', 'The Guidance section defines how `step` uses `sigma` and `next_sigma`.'],
+       hints=['When `next_sigma` is zero, the result should be the clean guess.', 'The two-pixel diffusion section shows why generation uses many small moves from snow back towards a picture rather than one jump.'],
        starter='def step(noisy, clean, sigma, next_sigma):\n    return clean',
        check='''
        assert step([10, 0], [2, 4], 2.0, 0.0) == [2, 4]

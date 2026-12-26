@@ -107,14 +107,14 @@ blocks = [
     P('Errors can come from anywhere, then: from the program, the processor, the chip. What remains is the lesson of [threat modelling](#sec-threat): assume that something will break, and make sure it does not take everything else with it. The next chapter, [Sandboxes: Make a Break-In Boring](#sec-sandbox), is about that.'),
     H2('Practice', 'practice'),
     EX('secmem-ex-admin-byte', 'One byte too many', 'py',
-       'The chapter’s stack frame uses 16 bytes for a name and 8 little-endian bytes for an `admin` flag starting at offset 16. Write `admin_after(memory, data)`: copy each byte of `data` into `memory` from the start, without checking lengths (like the unchecked copy in the chapter), then return the `admin` value as an integer.',
+       'Round one’s unchecked name copy can change neighbouring values in the frame. Write `admin_after(memory, data)` that performs that copy on `memory`, then returns the `admin` flag as an integer.',
        '''
        def admin_after(memory, data):
            for i, byte in enumerate(data):
                memory[i] = byte
            return int.from_bytes(memory[16:24], "little")
        ''',
-       hints=['The flag is eight bytes immediately after the 16-byte name.', 'Little-endian order means the least significant byte of the integer comes first in the frame.'],
+       hints=['Re-read the buffer-overflow simulation: what sits beside the name buffer in the frame?', 'The flag is stored as a little-endian integer in the frame layout from that round.'],
        starter='def admin_after(memory, data):\n    return int.from_bytes(memory[16:24], "little")',
        check='''
        m = bytearray(16) + (0).to_bytes(8, "little") + (0x401136).to_bytes(8, "little")
@@ -157,12 +157,12 @@ blocks = [
        ''',
        why='Return-oriented programming needs exact addresses. A single leaked pointer from a library reveals the slide, which is why error messages that print addresses are treated as security bugs.'),
     EX('secmem-ex-shadow-match', 'Planned return only', 'py',
-       'A **shadow stack** keeps a protected copy of each return address. Write `return_allowed(stored, shadow)` that returns `True` only when the address about to be used matches the copy.',
+       'Round six adds a **shadow stack**: a protected copy of each return address checked on the way out. Write `return_allowed(stored, shadow)` that returns whether a return may proceed under that rule, where `stored` is the address on the stack and `shadow` is the protected copy.',
        '''
        def return_allowed(stored, shadow):
            return stored == shadow
        ''',
-       hints=['The check runs at return time, not when the copy is written.', 'Compare the address about to be used with the value recorded when the call was made.'],
+       hints=['The check runs at return time, not when the copy is written.'],
        starter='def return_allowed(stored, shadow):\n    return True',
        check='''
        assert return_allowed(0x401136, 0x401136) is True
