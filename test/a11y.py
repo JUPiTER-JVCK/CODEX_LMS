@@ -30,12 +30,26 @@ def check(cond, msg):
 def contrast_script():
     return '''() => {
       function paint(c) {
+        const text = String(c || '');
+        let m = text.match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%)?)?\s*\)/);
+        if (m) {
+          const alpha = m[4] == null ? 1 : (m[5] ? Number(m[4]) / 100 : Number(m[4]));
+          return [Number(m[1]), Number(m[2]), Number(m[3]), Math.round(alpha * 255)];
+        }
+        m = text.match(/color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+)(%)?)?\s*\)/);
+        if (m) {
+          const alpha = m[4] == null ? 1 : (m[5] ? Number(m[4]) / 100 : Number(m[4]));
+          return [Math.round(Number(m[1]) * 255), Math.round(Number(m[2]) * 255), Math.round(Number(m[3]) * 255), Math.round(alpha * 255)];
+        }
         const canvas = document.createElement('canvas');
         canvas.width = canvas.height = 1;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, 1, 1);
-        ctx.fillStyle = c;
+        ctx.fillStyle = '#000000';
+        ctx.fillStyle = text;
+        const parsed = String(ctx.fillStyle);
+        if (parsed === '#000000' && text !== '#000' && text !== '#000000' && text !== 'rgb(0, 0, 0)' && text !== 'black') return null;
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = parsed;
         ctx.fillRect(0, 0, 1, 1);
         const d = ctx.getImageData(0, 0, 1, 1).data;
         return [d[0], d[1], d[2], d[3]];
@@ -51,10 +65,10 @@ def contrast_script():
         let n = el;
         while (n) {
           const painted = paint(getComputedStyle(n).backgroundColor);
-          if (painted[3] > 10) return painted;
+          if (painted && painted[3] > 10) return painted;
           n = n.parentElement;
         }
-        return paint(getComputedStyle(document.body).backgroundColor);
+        return paint(getComputedStyle(document.body).backgroundColor) || [255, 255, 255, 255];
       }
       function visible(el) {
         const style = getComputedStyle(el);
@@ -79,6 +93,7 @@ def contrast_script():
         if (!el || !visible(el)) continue;
         const fg = paint(getComputedStyle(el).color);
         const back = bg(el);
+        if (!fg || !back) { bad.push(text.slice(0, 40) + ' colour'); if (bad.length > 8) break; continue; }
         const ratio = (Math.max(lum(fg), lum(back)) + 0.05) / (Math.min(lum(fg), lum(back)) + 0.05);
         if (ratio < worst) worst = ratio;
         if (ratio < 4.5) bad.push(text.slice(0, 40) + ' ' + (Math.round(ratio * 100) / 100));
@@ -90,6 +105,7 @@ def contrast_script():
         if (!text) continue;
         const fg = paint(getComputedStyle(el).color);
         const back = bg(el);
+        if (!fg || !back) { bad.push((el.className || el.tagName) + ' colour'); if (bad.length > 8) break; continue; }
         const ratio = (Math.max(lum(fg), lum(back)) + 0.05) / (Math.min(lum(fg), lum(back)) + 0.05);
         if (ratio < worst) worst = ratio;
         if (ratio < 4.5) bad.push((el.className || el.tagName) + ' ' + text.slice(0, 30) + ' ' + (Math.round(ratio * 100) / 100));
