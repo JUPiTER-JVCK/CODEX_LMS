@@ -1,0 +1,30 @@
+MFT Entry Header Values:
+Entry: 40        Sequence: 2
+$LogFile Sequence Number: 1076963
+Allocated File
+Links: 1
+
+$STANDARD_INFORMATION Attribute Values:
+Flags: Archive
+Owner ID: 0
+Security ID: 263  ()
+Last User Journal Update Sequence Number: 1360
+Created:	2026-12-25 21:49:11.928776000 (PST)
+File Modified:	2026-12-25 21:49:11.928776000 (PST)
+MFT Modified:	2026-12-25 21:49:11.928776000 (PST)
+Accessed:	2026-12-25 21:49:11.928776000 (PST)
+
+$FILE_NAME Attribute Values:
+Flags: Archive
+Name: reuse.txt
+Parent MFT Entry: 5 	Sequence: 5
+Allocated Size: 0   	Actual Size: 0
+Created:	2026-12-25 21:49:11.928776000 (PST)
+File Modified:	2026-12-25 21:49:11.928776000 (PST)
+MFT Modified:	2026-12-25 21:49:11.928776000 (PST)
+Accessed:	2026-12-25 21:49:11.928776000 (PST)
+
+Attributes: 
+Type: $STANDARD_INFORMATION (16-0)   Name: N/A   Resident   size: 72
+Type: $FILE_NAME (48-2)   Name: N/A   Resident   size: 84
+Type: $DATA (128-1)   Name: N/A   Resident   size: 27

@@ -1,0 +1,23 @@
+Case note for book.raw
+
+Image: book.raw
+SHA-256: 07408fbbd554af036c55a9ad9138868a6c9417c5ec940e5def013e372b67150f
+Size: 67109376 bytes
+Zone: UTC
+NTFS stores file times in UTC. The captured mactime listing in mactime.txt was printed in UTC.
+
+Question: What happened on this disk before the files were deleted?
+
+Deletion times come from the NTFS change journal, not from MFT times.
+The journal still holds these delete records:
+- gone.txt FILE_DELETE CLOSE at 2026-12-26 05:49:09 UTC (MFT entry 40, sequence 1)
+- note.txt FILE_DELETE CLOSE at 2026-12-26 05:49:09 UTC (MFT entry 41, sequence 1)
+
+The MFT times are file times. They are not a deletion clock.
+Do not treat Created, File Modified, MFT Modified or Accessed as the time of deletion.
+
+The memory image is not included.
+The Linux process list is the captured linux.pslist and linux.pstree text.
+Windows Volatility plugins: NOT RUN.
+No Windows memory image was captured.
+Do not claim that a memory image was examined.

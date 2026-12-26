@@ -1,0 +1,10 @@
+Usn Journal ID   : 0x01dd94fcd1897aa1
+First Usn        : 0x0000000000000000
+Next Usn         : 0x00000000000005a0
+Lowest Valid Usn : 0x0000000000000000
+Max Usn          : 0x00000fffffff0000
+Maximum Size     : 0x0000000000100000 (  1.0 MB)
+Allocation Delta : 0x0000000000040000 (256.0 KB)
+Minimum record version supported : 2
+Maximum record version supported : 4
+Write range tracking: Disabled
