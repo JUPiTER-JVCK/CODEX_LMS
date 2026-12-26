@@ -105,7 +105,7 @@
 
   W.forenmmls = function (args) {
     const a = args || {};
-    const root = V.card(a.title || 'Read the partition map', a.about || 'Answer from the case, then open the captured mmls listing.');
+    const root = V.card(a.title || 'Read the partition map', a.about || 'Answer with the start sector of the file system from the captured rows.');
     const out = resultBox();
     const capture = captureBox(MMLS);
     const rows = h('div', { class: 'foren-rows' });
@@ -443,8 +443,10 @@ OFFSET (V)	PID	TID	PPID	COMM
     const capture = captureBox(PSLIST + '\nTree:\n' + PSTREE);
     const pidA = field(root, 'Parent PID of PID 82, or none', '');
     const pidB = field(root, 'Parent PID of PID 1, or none', '');
+    const dl = h('div', { class: 'foren-dl', hidden: true });
     V.button(root, 'Check', () => {
       reveal(capture);
+      dl.hidden = false;
       const a82 = pidA.value.trim().toLowerCase();
       const a1 = pidB.value.trim().toLowerCase();
       const idx82 = PSLIST_ROWS.findIndex(r => r.pid === '82');
@@ -467,7 +469,6 @@ OFFSET (V)	PID	TID	PPID	COMM
       setResult(out, 'Use the PPID column. If that PPID is not a PID in the list, mark the process as having no listed parent.', 'bad');
     }, true);
 
-    const dl = h('div', { class: 'foren-dl' });
     ['linux.pslist.txt', 'linux.pstree.txt'].forEach(name => {
       const item = h('div', { class: 'foren-dl-item' });
       item.append(
@@ -522,7 +523,7 @@ OFFSET (V)	PID	TID	PPID	COMM
 
   W.forenreuse = function (args) {
     const a = args || {};
-    const root = V.card(a.title || 'Deleted, or reused', a.about || 'Mark each cluster. The deleted name can still show either way.');
+    const root = V.card(a.title || 'Deleted, or reused', a.about || 'Mark each cluster, then say whether icat can still return the old bytes.');
     const out = resultBox();
     const state = ['deleted', 'deleted', 'free', 'free', 'live', 'live', 'free', 'free'];
     const row = h('div', { class: 'foren-clusters' });
