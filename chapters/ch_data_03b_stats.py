@@ -142,9 +142,9 @@ blocks = [
            half = z * sqrt(p*(1-p)/n + z*z / (4*n*n)) / (1 + z*z / n)
            return middle - half, middle + half
        ''',
-       hints=['Turn the Wilson interval routine from the proportions section into this function.', 'Before you split into low and high, the same adjustment applies to centre and width.'],
+       hints=['The percentages section introduces Wilson intervals for small samples and extreme proportions.', 'Before you split into low and high, the same adjustment applies to centre and width.'],
        starter='def wilson(passed, n, z=1.96):\n    p = passed / n\n    return p, p',
-       check='from math import isclose\nlow, high = wilson(20, 20)\nassert low > 0.838 and isclose(high, 1.0)\nl, h = wilson(1, 40)\nassert l < 0.05 and h > 0.1\nassert wilson(0, 10)[0] < 0.001',
+       check='from math import isclose\nlow, high = wilson(20, 20)\nassert low > 0.838 and isclose(high, 1.0)\nl, h = wilson(1, 40)\nassert l < 0.05 and h > 0.1\nassert wilson(0, 10)[0] < 0.001\nl, h = wilson(63, 100)\nassert isclose(l, 0.5322034757513312) and isclose(h, 0.7181778743049083)\nl, h = wilson(630, 1000)\nassert isclose(l, 0.5996311529703994) and isclose(h, 0.659373853397139)',
        why='The naive interval says 100% when every trial passes, which is absurd for a small test. Wilson widens the ends so that rare events do not look certain.'),
     EX('stats-ex-sem', 'Standard error', 'py',
        'Write `standard_error(population_stdev, n)`: return the **standard error** from the sampling section — how far sample averages typically spread from the true mean, given the population spread and sample size `n`.',
@@ -167,7 +167,7 @@ blocks = [
        ''',
        hints=['The sharper reading, the one with smaller variance, should pull the average more.', 'After fusion, the uncertainty should be smaller than either variance on its own.'],
        starter='def combine(a, var_a, b, var_b):\n    return (a + b) / 2, var_a + var_b',
-       check='from math import isclose\nest, var = combine(20.9, 0.16, 21.4, 0.04)\nassert isclose(est, 21.3, abs_tol=0.05)\nassert var < 0.04 and var > 0\nassert isclose(combine(5, 1, 5, 3)[0], 5)',
+       check='from math import isclose\nest, var = combine(20.9, 0.16, 21.4, 0.04)\nassert isclose(est, 21.3, abs_tol=0.05)\nassert isclose(var, 0.032)\nassert isclose(combine(5, 1, 5, 3)[0], 5)',
        why='More weight goes to the sharper instrument. The result is better than either source alone.'),
     CHECK('stats-check', 'Check your understanding',
           Q('You want an interval half as wide. How much more data do you need?', [('Four times as much', True), ('Twice as much', False)], 'Uncertainty shrinks with the square root of the sample size.'),

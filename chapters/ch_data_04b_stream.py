@@ -163,7 +163,7 @@ blocks = [
        ''',
        hints=['Track the largest event time seen so far; arrival time does not define the window.', 'Once a window is closed, a belated event for that window belongs in `dropped`.'],
        starter='def windows(events, size, lateness):\n    return {}, 0',
-       check='events = [(1,1),(2,2),(4,4),(3,6),(6,6),(7,8),(4,11),(11,12),(12,12)]\nassert windows(events, 5, 0) == ({0: 4, 5: 2, 10: 2}, 1)\nassert windows(events, 5, 5) == ({0: 5, 5: 2, 10: 2}, 0)',
+       check='events = [(1,1),(2,2),(4,4),(3,6),(6,6),(7,8),(4,11),(11,12),(12,12)]\nassert windows(events, 5, 0) == ({0: 4, 5: 2, 10: 2}, 1)\nassert windows(events, 5, 5) == ({0: 5, 5: 2, 10: 2}, 0)\nlate = [(0, 10), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]\nassert windows(late, 5, 0) == ({0: 5, 5: 1}, 0)',
        why='Late events reopen nothing that was already closed unless you widen lateness. Every result waits for that trade-off.'),
     EX('stream-ex-idempotent', 'Make handling safe to repeat', 'py',
        'Under at-least-once delivery the same `(id, delta)` event may arrive twice. State is `(balance, seen)` with `seen` holding ids already applied. Write `apply(state, event)` so repeating an id is harmless, as the chapter describes for idempotent handling.',

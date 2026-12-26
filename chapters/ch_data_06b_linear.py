@@ -150,7 +150,7 @@ blocks = [
        ''',
        hints=['`step` is zero when the guess is already right.', 'Move weights in the direction of the example when you are wrong.'],
        starter='def update(w, b, x, y, rate):\n    return w, b',
-       check='w, b = update([0.0, 0.0], 0.0, [0.8, 0.2], 1, 0.5)\nassert b == 0.5 and w == [0.4, 0.1]\nw, b = update([1.0, 0.0], 0.0, [0.2, 0.1], 0, 0.5)\nassert w == [0.9, -0.05] and b == -0.5',
+       check='w, b = update([0.0, 0.0], 0.0, [0.8, 0.2], 1, 0.5)\nassert b == 0.5 and w == [0.4, 0.1]\nw, b = update([1.0, 0.0], 0.0, [0.2, 0.1], 0, 0.5)\nassert w == [0.9, -0.05] and b == -0.5\nw, b = update([1.0, 1.0], 0.0, [1.0, 1.0], 1, 0.5)\nassert w == [1.0, 1.0] and b == 0.0',
        why='This is the learning rule from the perceptron section: nudge every weight towards the answer you should have given.'),
     EX('mllin-ex-loss', 'Cost of one prediction', 'py',
        'For binary label `y` (0 or 1) and predicted probability `p` strictly between 0 and 1, write `cross_entropy(p, y)`: return the single-example **cross-entropy** cost from this chapter for what actually happened.',
