@@ -12,18 +12,21 @@ def require(phrase):
         raise AssertionError(f"brief is missing: {phrase}")
 
 
-def decision(statements, action):
-    hits = [item for item in statements if item["Action"] == action]
-    if any(item["Effect"] == "Deny" for item in hits):
+def signed_decision(identity, resource):
+    effects = list(identity) + list(resource)
+    if "deny" in effects:
         return "explicit-deny"
-    if any(item["Effect"] == "Allow" for item in hits):
+    if "allow" in effects:
         return "allow"
     return "implicit-deny"
 
 
-def inside_limit(where, seconds):
-    limit = 43200 if where == "console" else 604800
-    return seconds <= limit
+def public_decision(policy_public, block_public_policy, restrict_public_buckets):
+    if not policy_public:
+        return "private"
+    if block_public_policy or restrict_public_buckets:
+        return "refused"
+    return "allowed"
 
 
 def check_time():
@@ -64,57 +67,51 @@ def check_time():
 
 def main():
     require("# Research brief: AWS")
-    require("Who can read this storage bucket?")
-    require("console maximum expiration is 12 hours")
-    require("The AWS CLI maximum is 7 days")
-    require("--expires-in` is in seconds")
-    require("604800")
-    require("the intersection of the identity policy, service control policies")
-    require("new buckets, access points, and objects don't allow public access")
-    require("S3 Block Public Access settings override these policies and permissions")
-    require("lab closed refused 403")
-    require("read named note")
-    require("IsPublic: False")
-    require("read open note")
-    require("Moto did not refuse the unsigned read after Block Public Access was set")
+    require("Who can read this storage object?")
+    require("set_initial_no_auth_action_count(0)")
+    require("reader` returned `lab note`")
+    require("bare` was refused with `AccessDenied`")
+    require("owner` read `project report`")
+    require("clerk` was refused with `AccessDenied`")
+    require("blocked` was refused with `AccessDenied`")
+    require("KeyError: 'HTTP_AUTHORIZATION'")
+    require("arn:aws:sts::123456789012:assumed-role/lab-reader/lab-session")
+    require("[profile lab]")
+    require("region = eu-west-1")
+    require("past 90 days of management events")
+    require("by default users and roles do not have permission to create or modify Billing resources")
     require("NOT RUN")
-    require("budget alert")
-    require("least privilege")
+    require("Lambda invoke")
     for number in range(1, 9):
         require(f"### Lab {number} —")
     if "### Lab 9" in BRIEF:
         raise AssertionError("unexpected Lab 9")
+    before_labs = BRIEF.split("### Lab 1", 1)[0]
+    if "project report" in before_labs or "codex-project" in before_labs:
+        raise AssertionError("a project result is stated before the labs")
     lab_block = BRIEF.split("### Lab 1", 1)[1].split("## 6.", 1)[0]
-    if "codex-notes" in lab_block or "open note" in lab_block:
+    if "codex-project" in lab_block or "project report" in lab_block:
         raise AssertionError("a lab names the project bucket or its object body")
     if re.search(r"match(ing)? quiz|naming quiz", BRIEF, re.I):
         raise AssertionError("a quiz lab is still described")
+    if "reader records their own" in BRIEF.lower():
+        raise AssertionError("a lab still asks the reader to record their own result")
 
-    assert 12 * 60 * 60 == 43200
-    assert 7 * 24 * 60 * 60 == 604800
-    assert 604800 / 3600 == 168
+    assert signed_decision(["allow"], []) == "allow"
+    assert signed_decision([], ["allow"]) == "allow"
+    assert signed_decision(["deny"], ["allow"]) == "explicit-deny"
+    assert signed_decision([], []) == "implicit-deny"
+    require('Identity `["allow"]` and resource `[]`: `allow`')
+    require('Identity `["deny"]` and resource `["allow"]`: `explicit-deny`')
 
-    assert decision([{"Effect": "Allow", "Action": "s3:GetObject"}], "s3:GetObject") == "allow"
-    assert decision(
-        [
-            {"Effect": "Allow", "Action": "s3:GetObject"},
-            {"Effect": "Deny", "Action": "s3:GetObject"},
-        ],
-        "s3:GetObject",
-    ) == "explicit-deny"
-    assert decision([{"Effect": "Allow", "Action": "s3:PutObject"}], "s3:GetObject") == "implicit-deny"
-    require('Allow `s3:GetObject` only: `allow`')
-    require("Allow and deny for `s3:GetObject`: `explicit-deny`")
-    require("Allow for `s3:PutObject` when the action is `s3:GetObject`: `implicit-deny`")
-
-    assert inside_limit("console", 43200) is True
-    assert inside_limit("console", 43201) is False
-    assert inside_limit("cli", 604800) is True
-    assert inside_limit("cli", 604801) is False
-    assert inside_limit("console", 604800) is False
-    require('`inside_limit("console", 43200)` is true')
-    require('`inside_limit("cli", 604800)` is true')
-    require('`inside_limit("console", 604800)` is false')
+    assert public_decision(True, False, False) == "allowed"
+    assert public_decision(True, True, False) == "refused"
+    assert public_decision(True, False, True) == "refused"
+    assert public_decision(False, False, False) == "private"
+    assert public_decision(False, True, True) == "private"
+    require("`(True, False, False)` is `allowed`")
+    require("`(True, True, False)` is `refused`")
+    require("`(False, True, True)` is `private`")
 
     check_time()
     print("all checks passed")
