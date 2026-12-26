@@ -308,7 +308,7 @@ blocks += [
        for use in USES:
            print(use, collision_matters(use))
        ''',
-       hints=['Read the table under "When a collision matters": three rows say **yes, directly**.', 'Download checking needs a second preimage on a file the attacker did not make; HMAC and passwords are different attacks.'],
+       hints=['Read the table headed "When a collision matters" and its **Does an MD5 or SHA-1 collision hurt?** column.', 'Download checking needs a second preimage on a file the attacker did not make; HMAC and passwords are different attacks.'],
        why='''Knowing where collisions bite (anything the attacker can prepare two versions of) saves you from both panic and complacency: Git and deduplication really are at risk, but a publisher's SHA-256 on a file you did not author is a preimage problem, not a collision.''',
        starter='''
        USES = ("signing", "git", "dedup", "download_check", "hmac", "passwords")
@@ -322,7 +322,7 @@ blocks += [
        assert out.splitlines() == ["signing True", "git True", "dedup True", "download_check False", "hmac False", "passwords False"], repr(out)
        '''),
     EX('coll-ex-kind', 'Identical or chosen prefix?', 'py',
-       '''Write `attack_kind(name)` that returns `"identical"` or `"chosen"` for the attack names in the chapter's timeline table: `Wang`, `FastColl`, `UniColl`, `HashClash`, `SHAttered`, `Shambles` (match those spellings). Print `HashClash` and `UniColl` on separate lines.''',
+       '''Write `attack_kind(name)` that returns `"identical"` or `"chosen"` from the **Kind** column of the table "Collision attacks you can run" for: `Wang`, `FastColl`, `UniColl`, `HashClash`, `SHAttered`, `Shambles` (match those spellings). Map identical prefix to `"identical"` and chosen prefix to `"chosen"`. Print `HashClash` and `UniColl` on separate lines.''',
        '''
        def attack_kind(name):
            return "chosen" if name in ("HashClash", "Shambles") else "identical"
@@ -330,7 +330,7 @@ blocks += [
        for name in ("HashClash", "UniColl"):
            print(name, attack_kind(name))
        ''',
-       hints=['Chosen-prefix attacks join two different prefixes; identical-prefix attacks share one prefix up to the collision blocks.', 'Only two names in the list are chosen-prefix attacks in the table.'],
+       hints=['In that table, the Kind column labels each attack as identical prefix or chosen prefix.', 'Chosen prefix means the two inputs may start with different content; identical prefix means they share a prefix until the collision blocks.'],
        why='''The kind tells you what an attacker could control: identical-prefix collisions can only *select* among content already embedded in both files, whereas chosen-prefix collisions are what forged certificates need.''',
        starter='''
        def attack_kind(name):

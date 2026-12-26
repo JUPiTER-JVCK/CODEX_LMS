@@ -163,7 +163,7 @@ blocks = [
        assert len(got) == 7, got
        '''),
     EX('secpriv-ex-tor-knows', 'What each Tor relay knows', 'py',
-       '''In a three-hop Tor circuit, relay 1 sees the client, relay 3 sees the destination and relay 2 sees neither end. Write `knows_client(relay)` and `knows_destination(relay)` for `relay` in `1`, `2`, `3`. Print four lines: `1 client`, `1 dest`, `2 client`, `3 dest` with `True` or `False`.''',
+       '''In a three-hop Tor circuit, relay 1 sees the client, relay 3 sees the destination and relay 2 sees neither end. Write `knows_client(relay)` and `knows_destination(relay)` for `relay` in `1`, `2`, `3`. For each relay in order, print two lines — `N client` and `N dest` with `True` or `False` — six lines in total.''',
        '''
        def knows_client(relay):
            return relay == 1
@@ -204,7 +204,7 @@ blocks = [
        for key in ("forward_secrecy", "post_compromise_security", "deniability"):
            print(key, thanks_to(key))
        ''',
-       hints=['Forward secrecy comes from deleting old chain values after each message.', 'Deniability is about shared keys rather than public signatures.'],
+       hints=['Use the table just above: each property has a **Thanks to** cell with one of three phrases.', 'One row is about keys before a theft; another about healing once the other side answers again.'],
        why='''Knowing which mechanism delivers which property is how you read messenger specs and spot what a theft of today’s state can still recover.''',
        starter='''
        def thanks_to(property):
