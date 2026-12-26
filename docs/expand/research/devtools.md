@@ -38,7 +38,7 @@ Keep the six current goals, and add these:
 
 ### Time and level
 
-Current chapter time in `data/base/devtools.json`: **115 minutes**. The current chapter has no project. Expanded plan: **166 minutes**, inside the 160–180 band. New project: **90 minutes**, outside that total. Level stays core.
+Current chapter time in `data/base/devtools.json`: **115 minutes**. The current chapter has no project. Expanded plan: **176 minutes**, inside the 160–180 band. New project: **90 minutes**, outside that total. Level stays core.
 
 ### What this chapter is not
 
@@ -70,7 +70,7 @@ These are already in `data/base/devtools.json`. The expansion links them or keep
 
 ### Changes
 
-- Chapter time moves from 115 minutes to the recounted total. The plan is 166.
+- Chapter time moves from 115 minutes to the recounted total. The plan is 176.
 - The chapter gains a project of 90 minutes. The current chapter has none.
 - The debug-page error messages were rechecked. They stay, with the captured wording in section 4.
 - The copy-as-cURL exercise expects `200 text/javascript`. On this machine, Python’s server labelled `app.js` as `text/javascript`. The chapter’s note about older Python versions stays.
@@ -106,15 +106,15 @@ Minutes = words / 200 + lines of code / 6 + 0.5 for each runnable example + 12 f
 | Runnable examples | 4 | 4 × 0.5 = **2** |
 | Labs | 8 | 8 × 5 = **40** |
 | JavaScript exercises | 3 | 3 × 12 = **36** |
-| Terminal or thinking | 4 | 4 × 5 = **20** |
+| Terminal or thinking | 6 | 6 × 5 = **30** |
 | Checkpoint questions | 8 | 8 × 1 = **8** |
-| **Total** | | **166** |
+| **Total** | | **176** |
 
-**50 + 10 + 2 + 40 + 36 + 20 + 8 = 166 minutes.**
+**50 + 10 + 2 + 40 + 36 + 30 + 8 = 176 minutes.**
 
-The three JavaScript exercises are the kept scrape, the kept four-bug hunt and the kept retry. The four terminal or thinking exercises are the kept Network reading, the kept copy-as-cURL task, and two new thinking tasks.
+The three JavaScript exercises are the kept scrape, the kept four-bug hunt and the kept retry. The six terminal or thinking exercises are the kept Network reading, the kept copy-as-cURL task, and the four new thinking tasks in section 6.
 
-### Section budgets (must sum to 166)
+### Section budgets (must sum to 176)
 
 | Section | Words | Code lines | Runnables | Labs | JS | Term | Q | Minutes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -126,8 +126,8 @@ The three JavaScript exercises are the kept scrape, the kept four-bug hunt and t
 | Storage and the HttpOnly cookie | 900 | 6 | 0 | 1 | 0 | 0 | 0 | 10.500 |
 | Performance, kept short, and the link to the DOM | 700 | 0 | 0 | 1 | 0 | 0 | 0 | 8.500 |
 | Common mistakes, See it for real, terms | 600 | 0 | 0 | 0 | 0 | 0 | 0 | 3.000 |
-| Practice | 2,000 | 0 | 0 | 0 | 3 | 4 | 8 | 74.000 |
-| **Sum** | **10,000** | **60** | **4** | **8** | **3** | **4** | **8** | **166** |
+| Practice | 2,000 | 0 | 0 | 0 | 3 | 6 | 8 | 84.000 |
+| **Sum** | **10,000** | **60** | **4** | **8** | **3** | **6** | **8** | **176** |
 
 Word check: 1600+900+700+1400+1200+900+700+600+2000 = 10,000. Line check: 12+12+12+18+6 = 60.
 
@@ -400,19 +400,19 @@ Do not choose file names, lab IDs or widget structure. Chapter ID `devtools` sta
 2. Position stays after `#js-async` and before `#dom`.
 3. Needs stay `js-deeper`, `css` and `http`.
 4. Project: 90 minutes. Offline route required.
-5. Planned time: 166 minutes.
+5. Planned time: 176 minutes.
 
 ### Still open
 
-The coding agent recounts the finished chapter. The lead may later decide that 166 is the wrong length. The brief does not change the chapter ID.
+The coding agent recounts the finished chapter. The lead may later decide that 176 is the wrong length. The brief does not change the chapter ID.
 
 ### Deliverables
 
 1. **Expanded chapter shell.** Keep the stays list. Apply the changes list. Add the new sections.
 2. **Labs 1 to 8**, with the rules above.
-3. **The three kept JavaScript exercises**, four thinking or terminal exercises, eight checkpoint questions.
+3. **The three kept JavaScript exercises**, six thinking or terminal exercises, eight checkpoint questions.
 4. **Project**, 90 minutes.
-5. **Time recount** to 160–180. The plan is 166.
+5. **Time recount** to 160–180. The plan is 176.
 6. **Links** to `#js-deeper`, `#css`, `#http`, `#dom` and `#cookies`.
 
 ### Dependencies

@@ -80,15 +80,16 @@ def check_time():
     assert code == 60, code
     assert labs == 8
     assert js == 3
-    assert term == 4
+    assert term == 6
     assert questions == 8
     assert 160 <= minutes <= 180
     assert abs(computed - minutes) < 0.01, (computed, minutes)
-    assert abs(minutes - 166) < 0.01, minutes
+    assert abs(minutes - 176) < 0.01, minutes
     for row in rows:
         row_minutes = row[0] / 200 + row[1] / 6 + row[2] * 0.5 + row[3] * 5 + row[4] * 12 + row[5] * 5 + row[6]
         assert abs(row_minutes - row[7]) < 0.01, (row, row_minutes)
-    require("50 + 10 + 2 + 40 + 36 + 20 + 8 = 166 minutes")
+    require("50 + 10 + 2 + 40 + 36 + 30 + 8 = 176 minutes")
+    require("the four new thinking tasks in section 6")
 
 
 def main():
