@@ -203,9 +203,9 @@ jobs:
           curl -fsSL -o pkg/dbgsym.ddeb "http://ddebs.ubuntu.com/pool/main/l/linux/linux-image-unsigned-${version}-dbgsym_${version%-generic}.149_amd64.ddeb"
           dpkg-deb -x pkg/image.deb pkg/image
           dpkg-deb -x pkg/dbgsym.ddeb pkg/dbgsym
-          kernel=$(find pkg/image -name "vmlinuz-$version" | head -1)
-          vmlinux=$(find pkg/dbgsym -name "vmlinux-$version" | head -1)
-          sysmap=$(find pkg/image -name "System.map-$version" | head -1)
+          kernel=$(find pkg/image -type f -name "vmlinuz-$version" | head -1)
+          vmlinux=$(find pkg/dbgsym -type f -name "vmlinux-$version" | head -1)
+          sysmap=$(find pkg/image -type f -name "System.map-$version" | head -1)
           if [ -z "${kernel:-}" ] || [ -z "${vmlinux:-}" ]; then
             echo "The kernel image or its debug symbols were not in the downloaded packages" | tee out/SYMBOLS-FAILED.txt
             find pkg -name 'vmlinu*' | tee -a out/SYMBOLS-FAILED.txt
