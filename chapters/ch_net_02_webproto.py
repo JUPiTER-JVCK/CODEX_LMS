@@ -149,6 +149,90 @@ blocks = [
         ['sound and pictures with the least delay', 'WebRTC, a browser protocol for live sound and pictures that goes directly between the devices'],
     ]),
     H2('Practice', 'practice'),
+    EX('webp-ex-varint', 'Read a varint', 'py',
+       'Protocol Buffers stores integers as **varints**: seven data bits per byte, with the top bit set while more bytes follow. Write `read_varint(data, at=0)` that returns `(value, next_position)`.',
+       '''
+       def read_varint(data, at=0):
+           value = shift = 0
+           while True:
+               byte = data[at]
+               value |= (byte & 0x7F) << shift
+               at += 1
+               shift += 7
+               if byte < 0x80:
+                   return value, at
+       ''',
+       hints=['Use the chapter rule: seven data bits per byte, with the top bit marking whether another byte follows.', 'The protobuf parser earlier in this chapter reads field tags the same way.'],
+       starter='def read_varint(data, at=0):\n    return data[at], at + 1',
+       check='''
+       assert read_varint(bytes([0x00])) == (0, 1)
+       assert read_varint(bytes([0xac, 0x02])) == (300, 2)
+       data = bytes([0x8a, 0x02])
+       v, n = read_varint(data, 0)
+       assert (v, n) == (266, 2)
+       ''',
+       why='Every protobuf field tag and length starts as a varint. Reading them is the first step towards understanding a message without the interface file.'),
+    EX('webp-ex-frame-header', 'Nine bytes of HTTP/2', 'py',
+       'An HTTP/2 frame header is nine bytes: three-byte length (big-endian), one-byte type, one-byte flags, four-byte stream id (the top bit is reserved and cleared). Write `frame_header(data)` returning `(length, kind, flags, stream)` for the header at the start of `data`.',
+       '''
+       def frame_header(data):
+           length = int.from_bytes(data[0:3], "big")
+           kind, flags = data[3], data[4]
+           stream = int.from_bytes(data[5:9], "big") & 0x7FFFFFFF
+           return length, kind, flags, stream
+       ''',
+       hints=['Follow the frame diagram in the HTTP/2 section: length, type, flags, then the 31-bit stream number.', 'The diagram shows one reserved bit before the stream number; use only the 31 bits that identify the stream.'],
+       starter='def frame_header(data):\n    return len(data), data[0], 0, 0',
+       check='''
+       hdr = bytes.fromhex("000005000000000003")
+       assert frame_header(hdr) == (5, 0, 0, 3)
+       hdr = bytes.fromhex("000006000100000001")
+       assert frame_header(hdr) == (6, 0, 1, 1)
+       hdr = bytes.fromhex("000006010000000001")
+       assert frame_header(hdr) == (6, 1, 0, 1)
+       hdr = bytes.fromhex("000005000080000003")
+       assert frame_header(hdr) == (5, 0, 0, 3)
+       ''',
+       why='Once you can read the header, you know which stream a slice belongs to and how many bytes of payload follow—the same layout the chapter’s parser uses on the wire.'),
+    EX('webp-ex-sse-parse', 'Lines in server-sent events', 'py',
+       'Server-sent events use lines of `name: value`, and a blank line ends one event. Lines starting with `:` are comments. Write `events(stream)` that yields a dict per event (combine repeated names with newlines, like the chapter example).',
+       '''
+       def events(stream):
+           event = {}
+           for line in stream.splitlines():
+               if not line:
+                   if event:
+                       yield event
+                   event = {}
+               elif not line.startswith(":"):
+                   name, _, value = line.partition(":")
+                   value = value.removeprefix(" ")
+                   event[name] = event[name] + "\\n" + value if name in event else value
+       ''',
+       hints=['Use the `events` parser in the runnable example a few sections above as your model.', 'Treat comment lines and duplicate field names the way that example does.'],
+       starter='def events(stream):\n    yield {}',
+       check='''
+       text = "id: 7\\nevent: price\\ndata: 18.40\\n\\n: still here\\n\\nid: 8\\ndata: two\\ndata: lines\\n\\n"
+       out = list(events(text))
+       assert out[0] == {"id": "7", "event": "price", "data": "18.40"}
+       assert out[1] == {"id": "8", "data": "two\\nlines"}
+       ''',
+       why='Many live pages, including streamed model answers, use this format. Parsing it is choosing HTTP for a one-way feed instead of opening a WebSocket.'),
+    EX('webp-ex-h2-tcp-hol', 'One TCP, many streams', 'py',
+       'Write `loss_stalls_all_streams(protocol)` where `protocol` is one of the strings `"http2"`, `"http1.1"`, `"quic"` or `"http3"`. Return whether **one lost packet can stall every multiplexed stream** on that connection—the TCP head-of-line problem from the section on what HTTP/2 could not fix. Use the chapter’s comparison of HTTP/2 on TCP with QUIC and HTTP/3.',
+       '''
+       def loss_stalls_all_streams(protocol):
+           return protocol == "http2"
+       ''',
+       hints=['Ask which protocol still shares one ordered byte stream between all HTTP/2 streams.', 'QUIC keeps streams independent inside the transport.'],
+       starter='def loss_stalls_all_streams(protocol):\n    return False',
+       check='''
+       assert loss_stalls_all_streams("http2") is True
+       assert loss_stalls_all_streams("quic") is False
+       assert loss_stalls_all_streams("http3") is False
+       assert loss_stalls_all_streams("http1.1") is False
+       ''',
+       why='HTTP/2 removed head-of-line blocking between requests on the wire, but TCP retransmission can still stall every stream until one missing packet arrives.'),
     CHECK('webp-check', 'Check your understanding',
           Q('Why can one lost packet stop all HTTP/2 streams?', [('They share a TCP connection, and TCP delivers everything in order', True), ('HTTP/2 allows only one stream at a time', False)], 'TCP does not know that the streams are independent.'),
           Q('Why was QUIC built on UDP and not as a new protocol next to TCP?', [('Boxes on the way let UDP through and drop unknown protocols', True), ('UDP is more reliable', False)], 'UDP itself does almost nothing. That is the attraction.'),

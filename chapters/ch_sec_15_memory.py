@@ -106,6 +106,70 @@ blocks = [
     LAB('rowhammer', 'The last floor: the memory chip. Read one row of cells often enough and a bit next door falls over. Count how many reads it takes, and look at what refreshing twice as often does.'),
     P('Errors can come from anywhere, then: from the program, the processor, the chip. What remains is the lesson of [threat modelling](#sec-threat): assume that something will break, and make sure it does not take everything else with it. The next chapter, [Sandboxes: Make a Break-In Boring](#sec-sandbox), is about that.'),
     H2('Practice', 'practice'),
+    EX('secmem-ex-admin-byte', 'One byte too many', 'py',
+       'Round one’s unchecked name copy can change neighbouring values in the frame. Write `admin_after(memory, data)` that performs that copy on `memory`, then returns the `admin` flag as an integer.',
+       '''
+       def admin_after(memory, data):
+           for i, byte in enumerate(data):
+               memory[i] = byte
+           return int.from_bytes(memory[16:24], "little")
+       ''',
+       hints=['Re-read the buffer-overflow simulation: what sits beside the name buffer in the frame?', 'The flag is stored as a little-endian integer in the frame layout from that round.'],
+       starter='def admin_after(memory, data):\n    return int.from_bytes(memory[16:24], "little")',
+       check='''
+       m = bytearray(16) + (0).to_bytes(8, "little") + (0x401136).to_bytes(8, "little")
+       assert admin_after(m, b"Dana") == 0
+       m = bytearray(16) + (0).to_bytes(8, "little") + b"\\x00" * 8
+       assert admin_after(m, b"A" * 16 + b"\\x01") == 1
+       ''',
+       why='One byte past the end of the name is enough to change a decision variable. Several defences below protect only the return address, not neighbours like `admin`.'),
+    EX('secmem-ex-nx-page', 'Writable or executable', 'py',
+       'NX / W^X allows a memory page to be **writable or executable, not both**. Write `can_execute(writable, executable)` that returns `True` only when the page may run as code under this rule.',
+       '''
+       def can_execute(writable, executable):
+           return executable and not writable
+       ''',
+       hints=['Think of the rule as forbidding one combination of the two flags.', 'A page that is only writable holds data; a page that is only executable holds code.'],
+       starter='def can_execute(writable, executable):\n    return executable',
+       check='''
+       assert can_execute(False, True) is True
+       assert can_execute(True, False) is False
+       assert can_execute(False, False) is False
+       assert can_execute(True, True) is False
+       ''',
+       why='Injected shellcode needs memory that is both writable and executable. NX blocks that combination, which forces attackers to reuse code that is already in the program.'),
+    EX('secmem-ex-library-slide', 'Same distance for every symbol', 'py',
+       'When ASLR is on, every address in one load of a library moves by the same **slide**. Write `slide(leaked, known_at_default)` to return how far the library moved, and `rebase(address, slide)` to apply that slide to another address from the same map.',
+       '''
+       def slide(leaked, known_at_default):
+           return leaked - known_at_default
+
+       def rebase(address, slide):
+           return address + slide
+       ''',
+       hints=['Compare the leaked runtime address with where the same symbol sits in the default map.', 'Every symbol in one library load shifts by the same amount; apply that offset to the next address you need.'],
+       starter='def slide(leaked, known_at_default):\n    return leaked\n\ndef rebase(address, slide):\n    return address',
+       check='''
+       assert slide(0x401200, 0x401000) == 0x200
+       assert rebase(0x401136, 0x200) == 0x401336
+       s = slide(0x7fff4000, 0x4000)
+       assert rebase(0x4100, s) == 0x7fff4100
+       ''',
+       why='Return-oriented programming needs exact addresses. A single leaked pointer from a library reveals the slide, which is why error messages that print addresses are treated as security bugs.'),
+    EX('secmem-ex-shadow-match', 'Planned return only', 'py',
+       'Round six adds a **shadow stack**: a protected copy of each return address checked on the way out. Write `return_allowed(stored, shadow)` that returns whether a return may proceed under that rule, where `stored` is the address on the stack and `shadow` is the protected copy.',
+       '''
+       def return_allowed(stored, shadow):
+           return stored == shadow
+       ''',
+       hints=['The check runs at return time, not when the copy is written.'],
+       starter='def return_allowed(stored, shadow):\n    return True',
+       check='''
+       assert return_allowed(0x401136, 0x401136) is True
+       assert return_allowed(0x41414141, 0x401136) is False
+       assert return_allowed(0, 0) is True
+       ''',
+       why='Shadow stacks and related checks stop any return that was not planned by the normal call path, including many return-oriented chains.'),
     CHECK('secmem-check', 'Check your understanding',
           Q('Memory cannot be both writable and executable. Which attack does this stop?', [('Running code that came with the input', True), ('Changing the variable next to the buffer', False), ('Chaining borrowed code', False)], 'The other two bring no code of their own.'),
           Q('Why is a printed memory address in an error message a security problem?', [('It reveals where a whole library was loaded', True), ('It confuses users', False)], 'All parts of a library move together, so one address is enough to know all.'),
