@@ -1,6 +1,6 @@
 # Build plan: TV and HDMI
 
-This plan is for a new chapter. Gotti has not approved it. The chapter is not built until Gotti approves this plan. This file is a build plan. It is not chapter text.
+This plan is for a new chapter. Gotti approved it on 26 December 2026, with the changes in that approval. The chapter may now be built from this plan. This file is a build plan. It is not chapter text.
 
 Brief: `docs/expand/research/hdmi.md`. Checks: `docs/expand/research/hdmi-checks.py`. The brief is unverified in places. Every claim the chapter prints is rechecked against the cited source or a real run on the day of writing. Do not invent decoder output, display reports, or cable measurements.
 
@@ -10,14 +10,14 @@ Brief: `docs/expand/research/hdmi.md`. Checks: `docs/expand/research/hdmi-checks
 
 | Item | Value |
 | --- | --- |
-| ID | `hdmi`. The brief names this ID and says the lead decides if the title change should also change the ID. PLAN.md Wave 1 already calls the chapter `hdmi`. This plan keeps `hdmi` as a proposal for Gotti. |
+| ID | `hdmi`. Gotti confirmed this ID on 26 December 2026. |
 | Title | TV and HDMI |
 | Part | Hardware and Operating Systems (`found`) |
 | Place | After `#hardware`, before `#hw-embedded`. Hardware is currently followed by `hw-embedded`. |
 | Proposed file number | Between `0350` (`hardware`) and `0355` (`hw-embedded`). The lead chooses the number when placing the chapter. |
 | Level | core |
-| Planned time | 180 minutes. Recount after the text exists. Stay inside 160–180. |
-| Project time | 90 minutes, stated on the project, outside the 180. |
+| Planned time | 172 minutes. Recount after the text exists. Stay inside 160–180. |
+| Project time | 90 minutes, stated on the project, outside the 172. |
 
 Proposed `needs`: `#machine`. `#hardware` is not a `needs` slot. `#hw-embedded` is a later chapter about pins and buses. This chapter does not depend on it.
 
@@ -39,21 +39,21 @@ The lead places the chapter in `data/placements.json`. The lead updates the Next
 - Say that a smart television runs software that can be updated, separately from the panel and the cable, and that Picture Mode, Game Mode and an input setting can change what the set does with an HDMI signal.
 - On a Mac, find the display resolution, and say what Apple’s page says to do if a resolution change leaves no picture.
 
-The taught path needs no HDMI cable and no television. The supplied dumps and the arithmetic are enough. A television is optional.
+The taught path needs no HDMI cable and no television. The constructed dumps and the arithmetic are enough. A television is optional.
 
 ## What this chapter does not do
 
 - No repair manual for a television.
-- No DisplayPort lesson. DisplayPort is named only as a different link a Mac may use.
+- DisplayPort gets one sentence and no lesson. That sentence may say a Mac may use DisplayPort as a different link.
 - No menus for one television brand. Samsung and LG pages are examples. Menus differ by model.
 - HDCP is explained from Digital Content Protection’s pages: what it protects, and that it is copy protection of the link, not DRM. The chapter does not teach a bypass, a handshake to defeat, key extraction, key handling, stripping, or recording a protected stream. A lab, an exercise or the project that asks for any of those fails the plan.
-- No claim that the two Samsung sample files are two ports, or the same port with Input Signal Plus off and on.
+- No claim that the two constructed dumps are two ports of one television, or the same port with Input Signal Plus off and on. The Samsung sample files are not shipped.
 - No claim that a measured television, cable or Mac display was tested for this book.
 - Do not edit `#hardware`.
 
 ## Sections
 
-The shape is the one in `docs/restructure/STYLE.md`. See it for real uses System Settings and, if a television is connected, the reader’s own resolution. The project uses the supplied dump.
+The shape is the one in `docs/restructure/STYLE.md`. See it for real uses System Settings and, if a television is connected, the reader’s own resolution. The project uses the constructed dump.
 
 | Section ID | Heading | Labs |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ The shape is the one in `docs/restructure/STYLE.md`. See it for real uses System
 
 Ten labs. That is above the minimum of seven. The brief specified nine labs and a time table that already counted two labs in the EDID section. This plan keeps the brief’s nine and adds `lab-hdmi-range`, so the 24–120 Hz trap is a checked lab of its own. The IDs in this table are proposed. They stay as written only after Gotti approves this plan.
 
-Each lab works offline in the page. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows its simplified-model note once. The lab shows the evidence and hides only the answer. The Check result sits directly under the button and is on screen after Check. Long listings scroll in their own box and have their own names. A wrong answer says which box is wrong and where to look. Letter case, a leading `0x`, spaces in a hex byte, and the common unit spellings named below are accepted. The answer is not printed before Check, and it is not printed inside the lab text.
+Each lab works offline in the page. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows its simplified-model note once. The lab shows the evidence and hides only the answer. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. The Check result sits directly under the button and is on screen after Check. Long listings scroll in their own box and have their own names. A wrong answer says which box is wrong and where to look. Letter case, a leading `0x`, spaces in a hex byte, and the common unit spellings named below are accepted. The answer is not printed before Check, and it is not printed inside the lab text.
 
 A lab does not pretend to have measured a television, a cable or this machine’s display.
 
@@ -92,7 +92,7 @@ Formula in `tools/restructure.py`: words / 200 + code lines / 6 + 0.5 per runnab
 
 | Item | Count | Minutes |
 | --- | ---: | ---: |
-| Prose | 12,600 words | 12,600 / 200 = 63 |
+| Prose | 11,000 words | 11,000 / 200 = 55 |
 | Code | 48 lines | 48 / 6 = 8 |
 | Runnable examples | 4 | 4 × 0.5 = 2 |
 | Labs | 10 | 10 × 5 = 50 |
@@ -100,50 +100,50 @@ Formula in `tools/restructure.py`: words / 200 + code lines / 6 + 0.5 per runnab
 | Terminal or thinking | 5 | 5 × 5 = 25 |
 | Checkpoint questions | 8 | 8 × 1 = 8 |
 | Command cards, pictures, project | | 0 |
-| **Total** | | **180** |
+| **Total** | | **172** |
 
-63 + 8 + 2 + 50 + 24 + 25 + 8 = 180.
+55 + 8 + 2 + 50 + 24 + 25 + 8 = 172.
 
-The brief planned 175 with nine labs. The tenth lab adds 5 minutes. 180 is the top of the 160–180 band.
+The earlier plan used 12,600 words and 180 minutes, which left no room. Cutting the prose to 11,000 words gives 172 minutes.
 
 ### Section budgets
 
 | Section | Words | Code lines | Runnables | Labs | Py | Term | Q | Minutes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Opening: the television and the link | 1,400 | 0 | 0 | 1 | 0 | 0 | 0 | 12 |
-| Panels: LCD, backlight and OLED | 1,200 | 0 | 0 | 1 | 0 | 0 | 0 | 11 |
-| Chroma subsampling and HDR | 1,600 | 12 | 1 | 1 | 0 | 0 | 0 | 15.5 |
-| Timing, the pixel clock and 18 Gbit/s | 1,600 | 18 | 2 | 2 | 0 | 0 | 0 | 22 |
-| Cables and HDMI version limits | 1,200 | 0 | 0 | 1 | 0 | 0 | 0 | 11 |
-| EDID, CTA-861 and a real dump | 1,800 | 18 | 1 | 2 | 0 | 0 | 0 | 22.5 |
-| CEC, ARC, eARC, VRR and HDCP | 1,400 | 0 | 0 | 1 | 0 | 0 | 0 | 12 |
-| Smart-television software and the Mac | 1,000 | 0 | 0 | 1 | 0 | 0 | 0 | 10 |
-| Common mistakes, See it for real, terms | 600 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| Opening: the television and the link | 1,200 | 0 | 0 | 1 | 0 | 0 | 0 | 11 |
+| Panels: LCD, backlight and OLED | 1,000 | 0 | 0 | 1 | 0 | 0 | 0 | 10 |
+| Chroma subsampling and HDR | 1,400 | 12 | 1 | 1 | 0 | 0 | 0 | 14.5 |
+| Timing, the pixel clock and 18 Gbit/s | 1,400 | 18 | 2 | 2 | 0 | 0 | 0 | 21 |
+| Cables and HDMI version limits | 1,000 | 0 | 0 | 1 | 0 | 0 | 0 | 10 |
+| EDID, CTA-861 and a constructed dump | 1,600 | 18 | 1 | 2 | 0 | 0 | 0 | 21.5 |
+| CEC, ARC, eARC, VRR and HDCP | 1,200 | 0 | 0 | 1 | 0 | 0 | 0 | 11 |
+| Smart-television software and the Mac | 900 | 0 | 0 | 1 | 0 | 0 | 0 | 9.5 |
+| Common mistakes, See it for real, terms | 500 | 0 | 0 | 0 | 0 | 0 | 0 | 2.5 |
 | Practice | 800 | 0 | 0 | 0 | 2 | 5 | 8 | 61 |
-| **Sum** | **12,600** | **48** | **4** | **10** | **2** | **5** | **8** | **180** |
+| **Sum** | **11,000** | **48** | **4** | **10** | **2** | **5** | **8** | **172** |
 
-Word check: 1400 + 1200 + 1600 + 1600 + 1200 + 1800 + 1400 + 1000 + 600 + 800 = 12,600.
+Word check: 1200 + 1000 + 1400 + 1400 + 1000 + 1600 + 1200 + 900 + 500 + 800 = 11,000.
 
 Line check: 12 + 18 + 18 = 48.
 
 Row arithmetic:
 
-- Opening: 1400 / 200 + 5 = 7 + 5 = 12.
-- Panels: 1200 / 200 + 5 = 6 + 5 = 11.
-- Chroma: 1600 / 200 + 12 / 6 + 0.5 + 5 = 8 + 2 + 0.5 + 5 = 15.5.
-- Timing: 1600 / 200 + 18 / 6 + 1 + 10 = 8 + 3 + 1 + 10 = 22.
-- Cables: 1200 / 200 + 5 = 6 + 5 = 11.
-- EDID: 1800 / 200 + 18 / 6 + 0.5 + 10 = 9 + 3 + 0.5 + 10 = 22.5.
-- Control: 1400 / 200 + 5 = 7 + 5 = 12.
-- Software: 1000 / 200 + 5 = 5 + 5 = 10.
-- Mistakes, See it for real, terms: 600 / 200 = 3.
+- Opening: 1200 / 200 + 5 = 6 + 5 = 11.
+- Panels: 1000 / 200 + 5 = 5 + 5 = 10.
+- Chroma: 1400 / 200 + 12 / 6 + 0.5 + 5 = 7 + 2 + 0.5 + 5 = 14.5.
+- Timing: 1400 / 200 + 18 / 6 + 1 + 10 = 7 + 3 + 1 + 10 = 21.
+- Cables: 1000 / 200 + 5 = 5 + 5 = 10.
+- EDID: 1600 / 200 + 18 / 6 + 0.5 + 10 = 8 + 3 + 0.5 + 10 = 21.5.
+- Control: 1200 / 200 + 5 = 6 + 5 = 11.
+- Software: 900 / 200 + 5 = 4.5 + 5 = 9.5.
+- Mistakes, See it for real, terms: 500 / 200 = 2.5.
 - Practice: 800 / 200 + 24 + 25 + 8 = 4 + 24 + 25 + 8 = 61.
 
-12 + 11 + 15.5 + 22 + 11 + 22.5 + 12 + 10 + 3 + 61 = 180.
+11 + 10 + 14.5 + 21 + 10 + 21.5 + 11 + 9.5 + 2.5 + 61 = 172.
 
 `python3.12 docs/expand/research/hdmi-checks.py` printed `all checks passed` on this machine, including the brief’s time table. After the chapter text exists, recount with `tools/restructure.py`. If the recount leaves the 160–180 band, propose a split. Do not add a lab or an exercise only to buy minutes.
 
-The runnables are the TMDS arithmetic, the 30 Hz repeat, the 4:2:0 half-rate, and one checksum walk of the supplied dump. They are examples the reader can run. They are not a substitute for a captured `edid-decode` listing.
+The runnables are the TMDS arithmetic, the 30 Hz repeat, the 4:2:0 half-rate, and one checksum walk of the constructed dump. They are examples the reader can run. They are not a substitute for a captured `edid-decode` listing.
 
 ## Labs
 
@@ -151,17 +151,21 @@ The runnables are the TMDS arithmetic, the 30 Hz repeat, the 4:2:0 half-rate, an
 
 Kind: investigation.
 
-Evidence the reader sees: three limit cards for the source, the cable and the television; the asked mode, 4K60 at 8-bit 4:4:4; the TMDS rate 17.82 Gbit/s; the visible-pixel payload 11.944 Gbit/s, labelled as the payload and not as the cable rate. The cable card shows the rating of the chosen cable. The television card shows the supplied dump’s maximum TMDS clock, 300 MHz, and the 4K60 pixel clock, 594 MHz.
+Evidence the reader sees: three limit cards for the source, the cable and the television; the asked mode, 4K60 at 8-bit 4:4:4; the TMDS rate 17.82 Gbit/s; the visible-pixel payload 11.944 Gbit/s, labelled as the payload and not as the cable rate. The cable card shows High Speed, up to 10.2 Gbit/s. The television card shows the constructed dump’s maximum TMDS clock, 300 MHz. The lab also shows the conversion: 300 MHz × 30 bits = 9.0 Gbit/s, because 8-bit 4:4:4 sends 24 bits and 8b/10b encoding sends 30 bits for those 24.
 
-Answer: the narrowest limit that refuses the mode. In the taught starting set, a High Speed cable rated up to 10.2 Gbit/s refuses 17.82 Gbit/s, and the supplied dump’s 300 MHz clock is below 594 MHz. The reader names the limit that refuses, after setting the three cards. The lab’s checked question is: which limit refuses 4K60 at 8-bit 4:4:4 when the cable is High Speed and the television is the supplied dump.
+Question: which limit is the narrowest? Both the cable and the television refuse 17.82 Gbit/s. Only the television is the narrowest, because 9.0 Gbit/s is lower than 10.2 Gbit/s.
+
+Answer: the television. 300 MHz × 30 = 9,000 Mbit/s, which is 9.0 Gbit/s.
 
 Wrong-answer messages:
 
+- If the reader names the cable as the narrowest: “The narrowest box is the lower limit. The cable stops at 10.2 Gbit/s. The television stops at 9.0 Gbit/s. Both refuse 17.82.”
 - If the reader names the visible-pixel payload as the rate: “The payload box is the visible pixels only. Look at the TMDS rate, which uses the totals and the encoding.”
-- If the reader chooses a Premium High Speed cable as the refusing cable while High Speed is selected: “The cable box does not match the card. Look at the rating printed on the cable card.”
-- If the reader says the television accepts 594 MHz: “The television box is the maximum TMDS clock. Look at 300 MHz on the supplied dump, and at 594 MHz for this mode.”
+- If the reader treats 300 MHz as 300 Gbit/s: “The television box is a clock, not a cable rating. Multiply 300 MHz by 30 bits.”
 
-Accepts: `cable`, `the cable`, `High Speed`, `High Speed HDMI Cable`; `television`, `TV`, `the television`, `sink`; `source` only when the source card is the one set below the mode. Case does not matter. `11.944` is not accepted as the cable rate.
+Accepts: `television`, `TV`, `the television`, `sink`. `cable`, `High Speed` and `both` fail as the narrowest limit. `9.0`, `9.0 Gbit/s` and `9 Gbit/s` are accepted for the converted television limit. Case does not matter. `11.944` is not accepted as the cable rate.
+
+The page test checks that the narrowest answer is the television, that `cable` and `both` fail, and that the lab shows `300 MHz × 30 bits = 9.0 Gbit/s`.
 
 ### Lab 2 — `lab-hdmi-panel` — LCD or OLED
 
@@ -231,9 +235,11 @@ Accepts: the five official cable names, with or without “HDMI Cable”; `10.2`
 
 Kind: investigation.
 
-Evidence the reader sees: the supplied 256-byte dump, labelled as a published sample from edid-decode, not as a capture made for this book, once the licence is cleared. Until then the lab stays unbuilt, or it uses the stand-in named in the licence section. The reader sees both 128-byte blocks, the checksum bytes, the preferred timing, the video lists, the TMDS clock and the HDR block. The captured `edid-decode` lines for those fields may be opened after Check. They stay hidden until the reader answers.
+Evidence the reader sees: the constructed 256-byte project dump, labelled as constructed for this book. The maker and product name are invented. The dump has no serial number. The Samsung sample dumps are not shipped. The reader sees both 128-byte blocks. The decoded field values stay hidden until Check. The captured `edid-decode` lines may be opened after Check.
 
-Answer, on the published sample `samsung-q800t-hdmi2.0`: base checksum byte `0x62`, sum of the first 128 bytes `10240`, sum modulo 256 `0`. Extension checksum byte `0x10`, sum of the second 128 bytes `6656`, sum modulo 256 `0`. Preferred timing 3840x2160 at 30 Hz and 297 MHz. Ordinary video data block lists VIC 95 and does not list VIC 97 or VIC 118. YCbCr 4:2:0 video data block lists VIC 97. HDR static metadata lists SMPTE ST 2084 and Hybrid Log-Gamma. Maximum TMDS clock 300 MHz. VIC 118 is absent. This lab does not decide the HDMI Forum block. That decode is the project.
+Question: the bytes are evidence. Ask what a zero checksum remainder means, and what the preferred timing and the video lists mean for 4K60 and 4K120. Do not ask the reader to copy a decoded line that is already on screen.
+
+Answer: filled from the packaged `edid-decode` run on the Ubuntu 24.04 runner, after that capture exists. Until then the answer values are NOT RUN. The project dump has no HDMI Forum block. VIC 118 is absent. This lab does not decide the Forum block. That decode is the project.
 
 Wrong-answer messages:
 
@@ -334,9 +340,9 @@ Check values, recalculated on this machine: `tmds_gbps(4400, 2250, 60)` is `17.8
 
 `mode_support(edid, vic)` reads a 256-byte EDID. It returns `video` if the ordinary CTA video data block lists that VIC, `420` if only the YCbCr 4:2:0 video data block lists it, and `absent` otherwise. The low 7 bits of a short video descriptor are the VIC.
 
-The starter searches only the ordinary video data block. For VIC 97 on the supplied dump, the starter returns `absent`, not `420`.
+The starter searches only the ordinary video data block. For VIC 97 on the constructed project dump, the starter returns `absent`, not `420`.
 
-Check values, confirmed by `hdmi-checks.py` against the brief’s hex: on the supplied dump, `mode_support(dump, 95)` is `video`, `mode_support(dump, 97)` is `420`, `mode_support(dump, 118)` is `absent`. On the comparison dump, `mode_support(other, 118)` is `video`.
+Check values are confirmed against the constructed dumps after those files exist. The project dump lists VIC 97 only in the 4:2:0 block, and does not list VIC 118. The comparison dump lists VIC 118. Do not reuse the Samsung sample check values.
 
 ### Thinking exercises
 
@@ -367,12 +373,12 @@ HDCP stays a “what it does” question. The checkpoint does not ask how a hand
 
 ### Files to ship
 
-Until the licence question below is cleared, do not ship the published sample bytes. After it is cleared, ship:
+Do not ship `samsung-q800t-hdmi2.0` or `samsung-q800t-hdmi2.1`, now or later. Ship:
 
-- the 256-byte dump `samsung-q800t-hdmi2.0` and SHA-256 `194451a8d90a2ed97089cdfc1cfad4259ac4563328e9ddb04750c61dcb5778a4`;
-- the comparison dump `samsung-q800t-hdmi2.1` and SHA-256 `d0a6ea740d3c21fe015a74821d3fbfc3aa48deda083b692d6c8faa797f0d7b64`, labelled as a second published sample, not as a proven different port and not as the project file;
+- the constructed project dump and the constructed comparison dump, each 256 bytes, each with an invented maker and product name, and with no serial number;
+- the SHA-256 of each constructed file, recorded after the file is written;
 - a note that 4K120 is not a TMDS mode, and the FRL figures 32.076 Gbit/s for 8-bit and 40.095 Gbit/s for 10-bit, with the list of what that formula leaves out;
-- the captured `edid-decode` listing of each shipped dump, from the book’s own decode, not from this plan’s temporary build unless that listing is reproduced on the day of writing.
+- the captured `edid-decode` listing of each constructed dump, from the packaged decoder on an Ubuntu 24.04 runner.
 
 Each download works from `file://` and keeps its exact name and hash. The files are 256 bytes. They are not stored compressed.
 
@@ -383,14 +389,14 @@ A television is optional. No cable is required. The reader can finish from the s
 1. **Question.** Write the question above.
 2. **Collect.** Hash the project dump. Confirm 256 bytes. Check both checksums. Decode both blocks, from the captured listing or with `edid-decode` if it is installed. Compute the 8-bit and 10-bit FRL figures.
 3. **Inspect.** Say whether VIC 118 is listed, what the TMDS clock is, whether an HDMI Forum block is present, and what FRL code that block carries. Do the same decode on the comparison dump.
-4. **Explain.** On the published project sample, there is no HDMI Forum block, so the dump offers no FRL. The comparison sample has one. The byte after the SCDC flags is `0x59`. The high nibble is 5. A public Linux parser maps Max FRL rate 5 to 4 lanes at 10 Gbit/s. The captured decoder line is `Max Fixed Rate Link: 3 and 6 Gbps per lane on 3 lanes, 6, 8 and 10 Gbps on 4 lanes`. Say why HDR support does not answer the question, why the range 24–120 Hz does not either, and why the two dumps must not be assumed to be two ports. Input Signal Plus is a setting that can change a port, and that change was not captured here.
+4. **Explain.** On the constructed project dump, there is no HDMI Forum block, so the dump offers no FRL. The constructed comparison dump has one. The Forum rate and the decoder line come from the Ubuntu 24.04 capture. Until that capture exists, those lines are NOT RUN. Say why HDR support does not answer the question, why the range 24–120 Hz does not either, and why the two dumps must not be assumed to be two ports. Input Signal Plus is a setting that can change a port, and that change was not captured here.
 5. **Report.** The question, the decoded fields, the Forum result, the FRL figures, the cable limit, and the limits of the dumps. The report does not claim a measured television test. It does not describe a way around copy protection. It does not treat the comparison dump as the project dump.
 
 If `edid-decode` is not installed, the offline route uses the captured listing shipped with the dump. The chapter still teaches the command. It does not invent a listing.
 
-The comparison dump’s ordinary video data block lists VIC 97 and VIC 118. Its preferred timing is 3840x2160 at 60 Hz and 594 MHz. Its HDMI vendor block still prints `Maximum TMDS clock: 300 MHz`. Its Forum block prints `Maximum TMDS Character Rate: 600 MHz`. The project reads both clocks and does not treat 300 MHz as the whole story once a Forum block is present.
+The constructed comparison dump lists VIC 118 and carries an HDMI Forum block. Its exact clocks and decoder lines come from the Ubuntu 24.04 capture. Until that capture exists, those lines are NOT RUN. The project reads both clocks and does not treat 300 MHz as the whole story once a Forum block is present.
 
-The third file in the same sample directory, `samsung-q800t-hdmi2.1-game`, is not a project file.
+The Samsung sample files, including `samsung-q800t-hdmi2.1-game`, are not project files.
 
 ### Rubric
 
@@ -422,21 +428,15 @@ The sample dumps do not carry a licence of their own. The MIT text covers the so
 
 The licence question is open. The dumps are not treated as cleared for this MIT book.
 
-### What the chapter ships until the question is cleared
+### What the chapter ships
 
-Do not ship `samsung-q800t-hdmi2.0` or `samsung-q800t-hdmi2.1`.
+Do not ship `samsung-q800t-hdmi2.0` or `samsung-q800t-hdmi2.1`, now or later.
 
 Ship two 256-byte teaching dumps constructed for this book, labelled in the file note, the lab and the project:
 
 `constructed for this book, not a capture made for this book, and not a copy of the edid-decode sample`
 
-Each constructed dump keeps the teaching fields the labs need: a valid header, both checksums, a preferred timing, the VIC lists the exercise checks, the HDR static metadata names, the maximum TMDS clock, and, on the comparison dump only, an HDMI Forum block with FRL code 5. The bytes are not the published sample bytes. The SHA-256 of each constructed file is recorded after it is written. The published sample names and the published hashes stay in the source list, so a later clearance can replace the stand-ins.
-
-If Gotti later clears the samples, ship the two published files, labelled:
-
-`published sample from the edid-decode data directory in v4l-utils, not a capture made for this book`
-
-and include the notice Gotti names. If that notice is the MIT text, include the copyright lines and the permission notice from `utils/edid-decode/LICENSE`. Do not relicense the dumps as GPL merely because they sit in a GPL repository. Do not ship the `linuxhw/EDID` collection. Its licence was not checked.
+Each constructed dump uses an invented maker and product name, not Samsung’s, and no serial number. Each keeps the teaching fields the labs need: a valid header, both checksums, a preferred timing, the VIC lists the exercise checks, the HDR static metadata names, the maximum TMDS clock of 300 MHz on the project dump, and, on the comparison dump only, an HDMI Forum block with FRL code 5. The bytes are not the published sample bytes. The SHA-256 of each constructed file is recorded after it is written. Decode both files for real with the packaged `edid-decode` on an Ubuntu 24.04 runner. Do not ship the `linuxhw/EDID` collection.
 
 ### What could not be confirmed
 
@@ -615,7 +615,7 @@ No HDMI cable and no television are assumed. Capture on the day of writing. Stor
 | Dolby HDR10 page body through the fetch tool | Re-read the page | The fetch tool returned the title and the trademark line only. A search extract of the same URL was read. A full-page re-read on the day of writing is still required. |
 | Live HDMI FAQ | The brief used an archive copy | The live FAQ was not rechecked. Prefer the current HDMI.org pages already cited for ARC, eARC and VRR. |
 
-If the licence stays open, capture the decode of the constructed dumps, not a pretend decode of the published samples. The published-sample decode above is evidence for this plan. It is not a chapter listing until those files are cleared and shipped.
+Capture the decode of the constructed dumps with the packaged `edid-decode` on an Ubuntu 24.04 runner. The earlier decode of the Samsung samples is plan evidence only. Those sample files are not shipped, now or later.
 
 ## Step 3 rules
 
@@ -628,6 +628,7 @@ If the licence stays open, capture the decode of the constructed dumps, not a pr
 7. When the chapter is added, the same commit updates the target order in `BLUEPRINT.md`, the ledger, the chapter count in the Apple test, the item count in `test/navviz.py`, closing links and glossary homes. Those files are lead work where the plan says so.
 8. Tests must not depend on random values.
 9. Run every step of the classic-site job locally before pushing.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
 
 ## Links
 
@@ -715,8 +716,7 @@ Read on for this plan: 26 December 2026. The brief’s sources were accessed on 
 
 ## Still open
 
-- Gotti confirms the ID `hdmi`, or names another ID.
 - The lead chooses the reading-order number and places the chapter.
-- The sample-dump licence stays open until Gotti clears it.
+- The constructed dumps still need their Ubuntu 24.04 `edid-decode` capture.
 - CTA-861-J rows stay unread.
 - Whether DisplayPort belongs in this chapter stays a lead decision. This plan covers TV and HDMI only.

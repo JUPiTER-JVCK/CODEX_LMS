@@ -115,7 +115,7 @@ Start only after Step 3 is released. Work on `expand/v4`, created from `main` at
 
 Wave 1: `docker`, `cloud`, `devtools`, `hdmi`. Wave 2: `aws`, `gcp`, `foundry`, `cloudflare`. All briefs are approved, in PRs #85, #90 to #92 and #95 to #98. Do not merge those research pull requests.
 
-Wave 1 starts with build plans only. Do not write chapter text until Gotti approves those plans. `docker` is a new chapter after `#containers` and before `#cloud`. `hdmi` is a new chapter after `#hardware`. `cloud` and `devtools` keep every existing ID. Do not write the `hardware` chapter. Wave 2 waits.
+Wave 1 starts with build plans only. Gotti approved the four Wave 1 plans on 26 December 2026, with the changes in that approval. `docker` is a new chapter after `#containers` and before `#cloud`. `hdmi` is a new chapter after `#hardware`. The HDMI ID is `hdmi`. DisplayPort gets one sentence and no lesson. `cloud` and `devtools` keep every existing ID. Do not write the `hardware` chapter. Wave 2 waits.
 
 The rules below apply to every new chapter and to every expanded chapter in this step.
 
@@ -132,6 +132,7 @@ GATE 4: show the draft pull request, the CI result, measured time per chapter, l
 7. When you add a chapter, update in the same commit: the target order in `BLUEPRINT.md`, the ledger, the chapter count in the Apple test, the item count in `test/navviz.py`, closing links and glossary homes.
 8. Tests must not depend on random values.
 9. Run every step of the classic-site job locally before pushing.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
 
 ## Saved progress, Step 1
 

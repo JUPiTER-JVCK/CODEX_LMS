@@ -1,6 +1,6 @@
 # Build plan: Browser DevTools
 
-This plan is for chapter `devtools`. It is a build plan, not chapter prose. Gotti has not yet approved it. Do not write the chapter until that approval.
+This plan is for chapter `devtools`. It is a build plan, not chapter prose. Gotti approved it on 26 December 2026, with the changes in that approval. The chapter may now be built from this plan. Safari and iPhone results stay NOT RUN until Gotti sends them.
 
 Brief: `docs/expand/research/devtools.md`. Checks: `docs/expand/research/devtools-checks.py`. The brief is unverified in places. Every claim below was rechecked against a source, a repository file, or a run that this plan names. Browser output that was not captured is marked **NOT RUN**. Do not invent browser output.
 
@@ -230,7 +230,7 @@ The two new runnable examples are the CORS `fetch` on the local pair of ports, a
 
 ## Labs
 
-Nine new labs, plus the kept `netwaterfall`. Each new lab works offline in the page. Keyboard. One column near 390 px. Light and dark. State not by colour alone. Step buttons when motion is reduced. The lab shows the evidence and hides only the answer. Check sits directly under the button. A wrong answer says which box is wrong and where to look. Letter case is ignored unless the box asks for a browser message. A lab that quotes Safari uses the labelled recording until Gotti rechecks Safari. The book’s drawer is not Chrome and not Safari.
+Nine new labs, plus the kept `netwaterfall`. Each new lab works offline in the page. Keyboard. One column near 390 px. Light and dark. State not by colour alone. Step buttons when motion is reduced. The lab shows the evidence and hides only the answer. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. Check sits directly under the button. A wrong answer says which box is wrong and where to look. Letter case is ignored unless the box asks for a browser message. A lab that quotes Safari uses the labelled recording until Gotti rechecks Safari. Every Safari and iPhone result stays NOT RUN until Gotti sends it. The book’s drawer is not Chrome and not Safari.
 
 `netwaterfall` stays as it is. `test/labs.py` already checks that Slow database query says the server is the bottleneck and shows `time_total`.
 
@@ -238,10 +238,11 @@ Nine new labs, plus the kept `netwaterfall`. Each new lab works offline in the p
 
 The same broken page in both browsers.
 
-- **Evidence the reader sees:** the debug page `index.html` and `app.js`; the summary `loading...`; the Chrome line captured on this Mac; the labelled Safari 26.6.2 line from the brief, marked as a recording until Gotti rechecks it.
-- **Answer:** Chrome: `Uncaught TypeError: Cannot read properties of undefined (reading 'online')` at `countOnline` in `app.js` line 12. Safari 26.6.2 recording: `TypeError: undefined is not an object (evaluating 'list[i].online')` at `app.js:12:16`. The summary stayed `loading...`.
-- **Wrong-answer messages:** “The Chrome box needs the Chrome message, or the words `reading 'online'`. Look at the Chrome card.” “The Safari box needs the Safari message, or the words `list[i].online`. Look at the Safari card.” “The line box is wrong. Both cards name line 12 of `app.js`.” “The summary box is wrong. The page still says `loading...`.”
-- **Accepts:** `TypeError`; `Cannot read properties of undefined (reading 'online')`; `Uncaught TypeError: Cannot read properties of undefined (reading 'online')`; `undefined is not an object (evaluating 'list[i].online')`; `12`; `line 12`; `app.js:12`; `loading...`. An answer that gives only the Chrome sentence for the Safari box fails.
+- **Evidence the reader sees:** the debug page `index.html` and `app.js`; the summary `loading...`; the Chrome line captured on this Mac; the labelled Safari line, marked NOT RUN until Gotti sends it.
+- **Question.** The error lines are evidence. Ask what caused the summary to stay at `loading...`, and what the reader should change in `app.js`.
+- **Answer:** the loop reads past the last device, so `list[i]` is `undefined` and the read of `online` throws before the summary is written. Change `i <= list.length` to `i < list.length`.
+- **Wrong-answer messages:** “The cause box is wrong. The summary is written only after `countOnline` returns. Look at the loop bound.” “The change box is wrong. Copying the error line does not say what to edit.”
+- **Accepts:** `the loop reads past the end`, `list[i] is undefined`, `i < list.length`, `change <= to <`. The Chrome sentence or the Safari sentence alone is not accepted.
 
 On this planning Mac, Playwright Chromium 153.0.8010.12 and Chrome 159.0.8154.113 both left the summary at `loading...`. CDP reported `Uncaught` and `TypeError: Cannot read properties of undefined (reading 'online')` at `app.js:12:17`. Safari was **NOT RUN**.
 
@@ -250,9 +251,10 @@ On this planning Mac, Playwright Chromium 153.0.8010.12 and Chrome 159.0.8154.11
 The other server answered, and the page still failed.
 
 - **Evidence the reader sees:** origin `http://127.0.0.1:8777`; request `http://127.0.0.1:8778/data.json`; the other server’s `200` and `{"ok":true}`; the browser’s refusal. Ports in the shipped lab follow the files the coding agent ships. The ports 8777 and 8778 are the capture ports in this plan.
-- **Answer:** the other server returned 200 and `{"ok":true}` and sent no `Access-Control-Allow-Origin` header. Chrome and Chromium console: `Access to fetch at 'http://127.0.0.1:8778/data.json' from origin 'http://127.0.0.1:8777' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.` The page catch was `TypeError: Failed to fetch`. The Safari page catch in the brief is `TypeError: Load failed`. Safari’s Web Inspector line was not copied in the brief and was **NOT RUN** here.
-- **Wrong-answer messages:** “The status box is wrong. The other server’s card shows 200.” “The body box is wrong. The other server’s card shows `{"ok":true}`.” “The header box is wrong. Look for `Access-Control-Allow-Origin`.” “The page box is wrong. Status 200 on the other server is not proof that this page read the body.”
-- **Accepts:** `200`; `{"ok":true}`; `Access-Control-Allow-Origin`; `No 'Access-Control-Allow-Origin' header is present`; `TypeError: Failed to fetch`; `Failed to fetch`; `TypeError: Load failed`; `Load failed`. Treating status 200 as proof that the page read the JSON fails.
+- **Question.** The status, the body and the browser refusal are evidence. Ask why this page failed even though the other server answered, and what the other server would have to send before the page could read the body.
+- **Answer:** the browser hid the body because the other origin sent no `Access-Control-Allow-Origin` header. Status 200 does not mean this page read the JSON. The other server must allow this page’s origin.
+- **Wrong-answer messages:** “The cause box is wrong. The other server’s card shows 200, and this page still failed. Look at the missing header.” “The next-step box is wrong. Status 200 is not permission for this page to read the body.”
+- **Accepts:** `CORS`, `no Access-Control-Allow-Origin`, `the browser hid the body`, `allow this origin`. `200` or `{"ok":true}` alone is not accepted. Safari’s own line stays NOT RUN until Gotti sends it.
 
 Captured on this Mac: `curl -sI http://127.0.0.1:8778/data.json` showed `200` and no `Access-Control-Allow-Origin`. Chromium 153 and Chrome 159 both printed the CORS console line above. Both page catches were `TypeError: Failed to fetch`. CDP `Network.loadingFailed` reported `corsError: MissingAllowOriginHeader`.
 
@@ -281,9 +283,10 @@ Why the summary stays loading.
 First load and revalidation.
 
 - **Evidence the reader sees:** two request rows for `app.js`: status, content type and size.
-- **Answer:** the first request is `200 text/javascript` and size `675`. The revalidated request is `304` and size `0`.
-- **Wrong-answer messages:** “The first status box is wrong. The first row is the full file.” “The first size box is wrong. `app.js` in this chapter is 675 bytes.” “The second status box is wrong. Revalidation of an unchanged file is 304.” “The second size box is wrong. A 304 sends no body.” “A 304 is not a failed download.”
-- **Accepts:** `200`; `text/javascript`; `675`; `304`; `0`; `no body`. Reading `304` as a failed download fails. `application/javascript` is accepted as the content type only if the shipped recording used that label. Python 3.12.16 on this Mac labelled the file `text/javascript`.
+- **Question.** The two rows are evidence. Ask what the second response means, and whether the file failed to download.
+- **Answer:** the second response is a revalidation. The file did not fail. The browser can use the copy it already has. A 304 sends no body.
+- **Wrong-answer messages:** “The meaning box is wrong. Read the second row, then say what it means for the download.” “A 304 is not a failed download.”
+- **Accepts:** `revalidation`, `not modified`, `the file did not fail`, `use the cached copy`, `no body`. `304` alone is not accepted.
 
 Captured on this Mac with `python3.12 -m http.server` serving the chapter’s `app.js`:
 
@@ -296,10 +299,11 @@ Captured on this Mac with `python3.12 -m http.server` serving the chapter’s `a
 
 What the HAR leaves out.
 
-- **Evidence the reader sees:** a sanitised export note, and a list of header names.
-- **Answer:** the sanitised export leaves out `Cookie`, `Set-Cookie` and `Authorization`.
-- **Wrong-answer messages:** “The Cookie box is wrong. The sanitised list leaves that header out.” “The Set-Cookie box is wrong. Look at the three names on the Chrome Network page.” “The Authorization box is wrong. A sanitised HAR is still not safe to publish.”
-- **Accepts:** `Cookie`; `Set-Cookie`; `Authorization`; `left out`; `absent`; `not present`. Treating a sanitised HAR as safe to publish fails.
+- **Evidence the reader sees:** a sanitised export note, and a list of header names that stayed in the file.
+- **Question.** Ask what a reader must still do before sharing the export, and why leaving those headers out does not make the file safe to publish.
+- **Answer:** do not publish the HAR. A sanitised export can still hold URLs, bodies and other secrets. Leaving cookies and Authorization out is not a publish check.
+- **Wrong-answer messages:** “The next-step box is wrong. Copying the three header names does not say whether the file is safe to share.” “A sanitised HAR is still not safe to publish.”
+- **Accepts:** `do not publish`, `do not share`, `it can still hold secrets`, `check the bodies`. The three header names alone are not accepted.
 
 Chrome’s Network reference, fetched on 26 December 2026, says a default sanitised HAR excludes `Cookie`, `Set-Cookie` and `Authorization`. A Playwright HAR of the debug page on this Mac is not a Chrome DevTools export. Headed Chrome HAR export: **NOT RUN**.
 
@@ -318,10 +322,11 @@ The current chapter already teaches this rule. This lab is the investigation. A 
 
 Three stores, two browsers.
 
-- **Evidence the reader sees:** the database value, the cache body, and the service-worker scope. Chrome’s panel is Application. Safari’s tab is Storage.
-- **Answer:** `indexedDB pi | cache cached-app`. The service worker registered. The IndexedDB value is not in Local Storage.
-- **Wrong-answer messages:** “The IndexedDB box is wrong. Open IndexedDB, not Local Storage.” “The cache box is wrong. Open Cache storage and read `lab-cache`.” “The worker box is wrong. The store page registers `/sw.js`.” “Safari’s name box is wrong. Safari lists IndexedDB on the Storage tab.”
-- **Accepts:** `pi`; `cached-app`; `indexedDB pi | cache cached-app`; `lab`; `lab-cache`; `Storage`; `Application`. Looking only in Local Storage and deciding the page stored nothing fails.
+- **Evidence the reader sees:** the page line, the database value, the cache body, and the service-worker scope. Chrome’s panel is Application. Safari’s tab is Storage.
+- **Question.** The page line is evidence. Ask where `pi` is stored, why Local Storage is the wrong place to look, and what the reader should do with the service worker after the check.
+- **Answer:** `pi` is in IndexedDB, not in Local Storage. After the check, unregister the worker, because a leftover worker can serve an old file.
+- **Wrong-answer messages:** “The place box is wrong. Open IndexedDB, not Local Storage.” “The next-step box is wrong. Remove the test service worker after the check.”
+- **Accepts:** `IndexedDB`, `not Local Storage`, `unregister the worker`, `remove the service worker`. The page line `indexedDB pi | cache cached-app` alone is not accepted. Safari storage stays NOT RUN until Gotti sends it.
 
 Captured on this Mac, page served at `http://127.0.0.1:8790/`: Chromium 153 and Chrome 159 both printed `indexedDB pi | cache cached-app`. Both registered scope `http://127.0.0.1:8790/`. IndexedDB held `pi` under `router`. Cache `lab-cache` held `cached-app`. Safari storage: **NOT RUN**. After the check, the lab says to unregister the worker. A worker on `127.0.0.1` can keep serving an old file.
 
@@ -364,13 +369,13 @@ Keep the six current questions:
 Add:
 
 7. Where does Safari show IndexedDB? The Storage tab.
-8. On the research Mac, which browser threw on `window.showOpenFilePicker`? Safari 26.6.2. Chrome 159 exposed the function. The finished chapter tells the reader to recheck the Safari in front of them.
+8. How should a page check for a feature before it uses that feature? Check that the feature exists, for example with `typeof window.showOpenFilePicker === 'function'`, and use another path when it does not. Do not assume one browser name.
 
 The brief listed five current checkpoint questions. The current checkpoint has six. The sixth, `debugger`, stays.
 
 ## Project
 
-**Question.** Why does this page break only in Safari?
+**Question.** Why does this page work in Chrome but break in Safari?
 
 **ID.** `devtools-project`.  
 **Time.** 90 minutes, stated on the project.  
@@ -378,7 +383,7 @@ The brief listed five current checkpoint questions. The current checkpoint has s
 
 ### Files to ship
 
-- `picker.html`: calls `window.showOpenFilePicker`. Works in the Chromium captured here. The brief’s Safari 26.6.2 recording is `TypeError: window.showOpenFilePicker is not a function.`
+- `picker.html`: calls `window.showOpenFilePicker`. Works in the Chromium captured here. Firefox on 26 December 2026 printed `showOpenFilePicker type: undefined` and threw. Safari stays NOT RUN until Gotti sends the result.
 - `picker-fixed.html`: checks `typeof window.showOpenFilePicker !== 'function'` and uses a normal file input.
 - Labelled recordings: Chrome or Chromium line, and Safari line, each with the version that produced it.
 - Temporal page `safari-only.html`, labelled as the example of a bug an update fixes. It is not the project bug.
@@ -390,6 +395,8 @@ Capture copies used on 26 December 2026, not yet the shipped project:
 - debug `app.js`: `c29ee54c24880fd8398787087b3cadaddfeda8f14d390fafc6bdf7f6e2d44cf9`
 
 On this Mac, Chromium 153 and Chrome 159 both printed `showOpenFilePicker type: function`. The fixed page printed `picker available`. Safari: **NOT RUN**.
+
+Firefox was checked on 26 December 2026 with Playwright Firefox. On `picker.html`, Firefox printed `showOpenFilePicker type: undefined` and threw `window.showOpenFilePicker is not a function`. The fixed page printed `missing: using file input` and showed the file input. MDN, fetched the same day, says `showOpenFilePicker` is not Baseline. caniuse, fetched the same day, marks Firefox and Safari as not supporting the File System Access API, and marks Chrome as supporting it. Safari itself stays NOT RUN until Gotti sends the result. The project question is therefore “Why does this page work in Chrome but break in Safari?”, not “only in Safari”.
 
 The Temporal page on this Mac printed `today 2026-12-26` in both Chromium 153 and Chrome 159. The brief recorded Chrome 159 as `today 2026-12-25` on 25 December 2026. The date in that line is the day of the run. caniuse, fetched on 26 December 2026, still says Safari 27.3 supports Temporal and Safari 27.2 does not. This Mac’s Safari is 26.6.2. Do not say current Safari lacks Temporal. Recheck the page on the Safari used for the chapter.
 
@@ -477,9 +484,9 @@ This repeats the brief’s Safari 26.6.2 storage recording.
 ### S5. Safari file-picker page — NOT RUN
 
 1. Serve the picker folder on `http://127.0.0.1:8765`.
-2. Open `http://127.0.0.1:8765/` in Safari. Develop > Show JavaScript Console.
+2. Open `http://127.0.0.1:8765/picker.html` in Safari. Develop > Show JavaScript Console.
 3. Write down the Console line and the page text.
-4. Open `http://127.0.0.1:8765/fixed.html`. Write down the page text and whether a file input is visible.
+4. Open `http://127.0.0.1:8765/picker-fixed.html`. Write down the page text and whether a file input is visible.
 5. Confirming result for Safari 26.6.2: `TypeError: window.showOpenFilePicker is not a function.` Fixed page: `missing: using file input`, file input shown.
 6. Correcting result: Safari exposes the function. The project bug has gone. Recheck, and do not keep the old Safari line as if it were current.
 
@@ -627,6 +634,7 @@ Do not paste a **NOT RUN** line into the chapter as if it had been captured. Saf
 7. This is an expansion, not a new chapter. The same commit that changes the chapter updates the ledger, study times after the text exists, closing links and glossary homes. `BLUEPRINT.md` already places `devtools` between `js-async` and `dom`. The chapter count does not change.
 8. Tests must not depend on random values. `/api/flaky` stays the deterministic first-fail, second-success route.
 9. Run every step of the classic-site job locally before pushing.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
 
 ## Pictures
 

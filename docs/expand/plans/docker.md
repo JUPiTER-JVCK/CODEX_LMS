@@ -1,6 +1,6 @@
 # Build plan: Docker in Depth
 
-This plan is for chapter `docker`. It is a build plan, not chapter prose. Gotti has not yet approved it. Do not write the chapter until that approval.
+This plan is for chapter `docker`. It is a build plan, not chapter prose. Gotti approved it on 26 December 2026, with the changes in that approval. The chapter may now be built from this plan.
 
 Brief: `docs/expand/research/docker.md`. Checks: `docs/expand/research/docker-checks.py`. The brief is unverified. Every claim below was rechecked against a source, a repository file, or a run that this plan names. Commands that were not run are marked **NOT RUN**. Do not invent command output.
 
@@ -17,7 +17,7 @@ The plan uses British spelling. Code, commands, product names and interface labe
 | Kind | New chapter |
 | Proposed file number | `0775`, between `0770` (`containers`) and `0780` (`cloud`). The lead chooses the number when placing the chapter. |
 | Level | intermediate |
-| Planned time | 170 minutes. Recount after the text exists. Stay inside 160–180. |
+| Planned time | 175 minutes. Recount after the text exists. Stay inside 160–180. |
 | Project time | 90 minutes, stated on the project. Not in the 170. |
 
 `needs`, at most three: `#containers`, `#servers`, `#files`. Decided in the brief.
@@ -70,7 +70,7 @@ Heading IDs are proposed. They stay as written only after Gotti approves this pl
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | `opening` | A crate that is large, slow and still running as root | | 400 | 0 | 0 | 0 | 2.000 |
 | `names` | Image names, tags and digests | `lab-dock-digest` | 850 | 8 | 1 | 1 | 11.083 |
-| `dockerfiles` | Dockerfiles, stop signals and ARG | `lab-dock-order` | 1,500 | 16 | 1 | 1 | 15.667 |
+| `dockerfiles` | Dockerfiles, stop signals and ARG | `lab-dock-order`, `lab-dock-stop` | 1,500 | 16 | 1 | 2 | 20.667 |
 | `bases` | Choosing a base image | | 850 | 6 | 0 | 0 | 5.250 |
 | `layers` | Layers and the build cache | `lab-dock-cache` | 750 | 10 | 1 | 1 | 10.917 |
 | `stages` | Multi-stage builds and platforms | `lab-dock-stage` | 750 | 12 | 0 | 1 | 10.750 |
@@ -85,15 +85,15 @@ Heading IDs are proposed. They stay as written only after Gotti approves this pl
 | `mistakes` | Common mistakes, In short, See it for real, terms | | 350 | 0 | 0 | 0 | 1.750 |
 | `practice` | Practice | | 450 | 0 | 0 | 0 | 2.250 |
 | Practice items | Two Python, five thinking, eight questions | | | | | | 57.000 |
-| **Sum** | | **8 labs** | **11,000** | **96** | **4** | **8** | **170.002** |
+| **Sum** | | **9 labs** | **11,000** | **96** | **4** | **9** | **175.002** |
 
-The 0.002 is rounding of the repeating sixths. The unrounded formula total is 170.
+The 0.002 is rounding of the repeating sixths. The unrounded formula total is 175. The ninth lab is `lab-dock-stop`.
 
 Chapter shape: title, subtitle, time, level. After this chapter you can. Before this chapter. Opening situation. Sections. Common mistakes. In short. Practice. Command reference. See it for real. Key terms and what comes next. The last paragraph links to `#cloud`. Sources and “read on” dates sit in one place at the end of the chapter.
 
 Command cards, pictures and the project count 0. The 96 lines do not include command cards.
 
-The mix is unchanged from the brief, so the brief’s 170 still stands. Recount after the text exists. If the finished chapter leaves 160–180, propose a split. Do not buy minutes with a second cache exercise.
+The brief’s mix was 170 with eight labs. Moving the stop scenarios into `lab-dock-stop` adds 5 minutes, so the plan is 175. Recount after the text exists. If the finished chapter leaves 160–180, propose a split. Do not buy minutes with a second cache exercise.
 
 ## Time arithmetic
 
@@ -104,18 +104,18 @@ Formula in `tools/restructure.py`: minutes = words / 200 + code lines / 6 + 0.5 
 | Prose | 11,000 words | 11,000 / 200 | 55 |
 | Code | 96 lines | 96 / 6 | 16 |
 | Runnable examples | 4 | 4 × 0.5 | 2 |
-| Labs | 8 | 8 × 5 | 40 |
+| Labs | 9 | 9 × 5 | 45 |
 | Python exercises | 2 | 2 × 12 | 24 |
 | Terminal or thinking | 5 | 5 × 5 | 25 |
 | Checkpoint questions | 8 | 8 × 1 | 8 |
 | Command cards, pictures, project | | | 0 |
-| **Total** | | **55 + 16 + 2 + 40 + 24 + 25 + 8** | **170** |
+| **Total** | | **55 + 16 + 2 + 45 + 24 + 25 + 8** | **175** |
 
 Word check: 400+850+1500+850+750+750+650+750+650+550+950+650+450+450+350+450 = 11,000.
 
 Line check: 8+16+6+10+12+6+6+10+4+4+6+4+4 = 96.
 
-`study_times` rounds to the nearest five. 170 is already a multiple of five.
+`study_times` rounds to the nearest five. 175 is already a multiple of five.
 
 The cache rule is taught in `layers`, practised in `lab-dock-cache` and in the runnable model, and tested once, in `dock-ex-rebuilds`. It is not a checkpoint question and not a terminal exercise. Do not add a second cache lab. `#containers` already has the OverlayFS lab, a Python cache model, and a checkpoint on copying `requirements.txt` first. Link that. Do not set leftover secrets as a fresh exercise.
 
@@ -180,16 +180,17 @@ No checkpoint question is the cache rule.
 
 ## Labs
 
-Eight labs. Each works offline in the page. Each shows the evidence and hides only the answer. Text outside a lab stays visible. The Check result sits directly under the button and is on screen after Check. A wrong answer says which box is wrong and where to look. Letter case is ignored unless a box is a path or a digest that the evidence itself prints in one case. Common names and paths are accepted as listed. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows once that it is a simplified model. In-page labs do not talk to a daemon. Teaching units, short digest labels and stop results are the documented rule or the brief’s model, not a timed run.
+Nine labs. Each works offline in the page. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. Each shows the evidence and hides only the answer. Text outside a lab stays visible. The Check result sits directly under the button and is on screen after Check. A wrong answer says which box is wrong and where to look. Letter case is ignored unless a box is a path or a digest that the evidence itself prints in one case. Common names and paths are accepted as listed. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows once that it is a simplified model. In-page labs do not talk to a daemon. Teaching units, short digest labels and stop results are the documented rule or the brief’s model, not a timed run.
 
-`python3.12 docs/expand/research/docker-checks.py` proves the brief’s rules. It does not test a finished widget. After the chapter exists, `test/docker.py` proves the eight labs in the page.
+`python3.12 docs/expand/research/docker-checks.py` proves the brief’s rules. It does not test a finished widget. After the chapter exists, `test/docker.py` proves the nine labs in the page. No lab box is answered by copying a line already on screen.
 
 ### Lab 1 — `lab-dock-digest` — Name, tag and digest
 
 - **Evidence the reader sees.** Two columns: what was asked, and what was got. A host selector, `arm64` or `amd64`. A pull by tag or by digest. A toggle “the publisher moved the tag”. `hello:1` is digest `D1` on arm64 before the move, and `D2` after it. `legacy:1` is amd64 only, and its command is a script. After a moved tag, a warning is on screen. When the image has no variant for the host, the lab marks “needs emulation”, including when the command is a script. Digests here are short labels. The lab says that a real digest hashes the manifest.
-- **Answer.** After the tag has moved, yesterday’s bytes come back only by pulling the digest `D1`. On an arm64 host, `legacy:1` needs emulation even though the command is a script.
-- **Wrong-answer messages.** If the reader pins `hello:1` or `latest` after the move: “That box is the tag. A tag can move. Look at the digest column, and pull `D1`.” If the reader says a script skips emulation: “That box is the platform. Look at the architecture line. The interpreter inside an amd64 image is amd64.”
-- **Accepted answers.** `D1`, `d1`. `hello:1@D1` and `hello@D1`. “digest”, “by digest”, “pin the digest”. For the platform box: “needs emulation”, “emulation”, “not native”. Case is ignored.
+- **Question.** The digest column is evidence. Ask what the reader should pull after the tag has moved, and why the tag is not enough. Ask what the arm64 host must do with `legacy:1`.
+- **Answer.** Pull by digest, because a tag can move. `legacy:1` needs emulation on an arm64 host, even though the command is a script.
+- **Wrong-answer messages.** If the reader pins `hello:1` or `latest` after the move: “That box is what to pull. A tag can move. Use the digest from before the move.” If the reader copies `D1` and stops: “That box is why the tag is not enough. The digest column is the evidence.” If the reader says a script skips emulation: “That box is the platform. The interpreter inside an amd64 image is amd64.”
+- **Accepted answers.** `pull by digest`, `pin the digest`, `the tag can move`. `D1` is accepted only with that reason. For the platform box: `needs emulation`, `emulation`, `not native`. Case is ignored.
 
 ### Lab 2 — `lab-dock-order` — Dockerfile order, context and base
 
@@ -207,10 +208,11 @@ Eight labs. Each works offline in the page. Each shows the evidence and hides on
 
 ### Lab 4 — `lab-dock-stage` — Multi-stage size and platform
 
-- **Evidence the reader sees.** A slider from binary only, to binary and sources, to the whole build tree. Teaching sizes 52, 120 and 840. Host architecture against image architecture. A toggle “the image command is a Python script”. The platform line reads “runs natively” or “needs emulation”. The script toggle does not clear emulation. No timings. Sizes are a model.
-- **Answer.** Binary only is 52. The whole tree is 840. An architecture mismatch needs emulation, including when the script toggle is on.
-- **Wrong-answer messages.** If the reader copies the whole tree and still calls the image small: “That box is the contents. Look at the size. The compiler and the sources are still in the image.” If the reader says a script skips emulation: “That box is the platform. Look at the emulation line. The script toggle does not change it.”
-- **Accepted answers.** `52`, `840`. `needs emulation`, `emulation`. `binary only`, `the binary`. Case is ignored.
+- **Evidence the reader sees.** A slider from binary only, to binary and sources, to the whole build tree. Teaching sizes 52, 120 and 840, labelled as a model. Host architecture against image architecture. A toggle “the image command is a Python script”. The platform line reads “runs natively” or “needs emulation”. The script toggle does not clear emulation. No timings.
+- **Question.** The sizes are already on the cards. Ask what the small image left out, and what the reader should ship. Ask what to do when the image architecture does not match the host, including when the command is a script.
+- **Answer.** The small image holds the binary and leaves out the compiler and the sources. An architecture mismatch needs emulation. A script does not skip that.
+- **Wrong-answer messages.** If the reader copies 52 or 840: “That box is not the size already printed on the card. Say what the small image left out.” If the reader copies the whole tree and still calls the image small: “That box is the contents. The compiler and the sources are still in the image.” If the reader says a script skips emulation: “That box is the platform. The script toggle does not change the architecture line.”
+- **Accepted answers.** `compiler`, `the compiler and the sources`, `sources and compiler`, `build tools`. `needs emulation`, `emulation`, `run it under emulation`. `52` and `840` are not accepted. Case is ignored.
 
 ### Lab 5 — `lab-dock-volume` — Volume, bind and tmpfs
 
@@ -233,12 +235,21 @@ Eight labs. Each works offline in the page. Each shows the evidence and hides on
 - **Wrong-answer messages.** If the reader uses short `depends_on` with a slow database: “That box is depends_on. Look at the timeline. The web service started before the database was healthy.” If the password is in `environment`: “That box is the secret. Look at the inspect sketch. The password is in the container environment.”
 - **Accepted answers.** `service_healthy`, `healthy`, `wait for health`. `secret`, `secret file`, `/run/secrets/db_password`, `run/secrets/db_password`. `down` keeps the volume. `down -v` and `down --volumes` delete it. Case is ignored. The path is accepted with or without the leading slash.
 
-### Lab 8 — `lab-dock-scan` — Read a scan, and the stop that still waits
+### Lab 8 — `lab-dock-scan` — Read a scan
 
-- **Evidence the reader sees.** Image `fat-root` or `hello:1`. A severity filter. A toggle “also check USER and ports”. Stop scenarios: shell form, exec form with no `SIGTERM` handler, exec form with a handler, exec form with `--init`. Fixture findings labelled `FIXTURE-`, not real CVE numbers. Fat image: two base findings, one old library, USER root, port on `0.0.0.0`. `hello:1`: fewer findings, USER 10001, publish on `127.0.0.1`. A version list marks 0.69.4, 0.69.5 and 0.69.6 as unsafe, and shows v0.77.0 as the release recorded on 25 December 2026 and rechecked on 26 December 2026. The lab does not simulate the Trivy payload. Stop results are the documented rule, not a timed run.
-- **Answer.** The fat image is not fine from package findings alone: USER is root and the port is on `0.0.0.0`. Exec form with no handler still waits, matching `labapi`. A handler or `--init` returns without the kill. Do not install 0.69.4, 0.69.5 or 0.69.6.
-- **Wrong-answer messages.** If the reader declares the fat image fine from findings alone: “That box is the configuration. Look at USER and the published port. A scan is not that check.” If the reader says exec form makes `labapi` stop promptly: “That box is the stop. Look at the scenario. Exec form with no handler still waits the grace period.” If the reader picks 0.69.4, 0.69.5 or 0.69.6: “That box is the scanner version. Look at the version list. Those three are unsafe.”
-- **Accepted answers.** `root`, `USER root`, `0`. User `10001`, `uid 10001`. `waits`, `waits the grace period`, `about 10 seconds` as the documented grace, not as a measured time. Versions `0.77.0` and `v0.77.0`. Unsafe versions with or without the `v` prefix. Case is ignored.
+- **Evidence the reader sees.** Image `fat-root` or `hello:1`. A severity filter. A toggle “also check USER and ports”. Fixture findings labelled `FIXTURE-`, not real CVE numbers. Fat image: two base findings, one old library, USER root, port on `0.0.0.0`. `hello:1`: fewer findings, USER 10001, publish on `127.0.0.1`. A version list marks 0.69.4, 0.69.5 and 0.69.6 as unsafe, and shows v0.77.0 as the release recorded on 25 December 2026 and rechecked on 26 December 2026. The lab does not simulate the Trivy payload.
+- **Question.** The finding list and the USER line are on screen. Ask whether the fat image is safe to ship, and what the reader should check next. Ask which scanner versions must not be installed, and what to do instead.
+- **Answer.** The fat image is not safe to ship from the finding count alone: it runs as root and publishes the port on every interface. Check USER and the published port after the scan. Do not install 0.69.4, 0.69.5 or 0.69.6. Use the official formula or a pinned release at or after 0.77.0, or at or before 0.69.3.
+- **Wrong-answer messages.** If the reader declares the fat image fine from findings alone: “That box is the next check. A scan is not a configuration review. Look at USER and the published port.” If the reader copies `USER root` and stops: “That box is what to do next. The card already shows the user. Say whether the image is safe to ship.” If the reader picks 0.69.4, 0.69.5 or 0.69.6: “That box is the scanner version. Those three are unsafe.”
+- **Accepted answers.** `not safe`, `do not ship`, `check USER and the port`, `runs as root and the port is public`. Versions `0.77.0` and `v0.77.0`. Unsafe versions with or without the `v` prefix. `root` alone is not accepted. Case is ignored.
+
+### Lab 9 — `lab-dock-stop` — The stop that still waits
+
+- **Evidence the reader sees.** Four stop scenarios: shell form, exec form with no `SIGTERM` handler, exec form with a handler, exec form with `--init`. The Dockerfile line for each start command. Stop results are the documented rule, not a timed run. This lab sits in the `dockerfiles` section.
+- **Question.** The scenario card already names the form. Ask why `labapi` still waits when the start command is already exec form, and what the reader should change.
+- **Answer.** PID 1 ignores `SIGTERM` unless the program handles it. Exec form alone does not make the stop prompt. Add a handler, or run with `--init`.
+- **Wrong-answer messages.** If the reader says exec form makes `labapi` stop promptly: “That box is the cause. Look at the scenario with exec form and no handler. The brackets are already there.” If the reader copies the scenario name and stops: “That box is what to change. The card already names the form.”
+- **Accepted answers.** `PID 1`, `process 1`, `does not handle SIGTERM`, `ignores the stop signal`, `add a handler`, `--init`, `init`. `exec form` alone is not accepted. Case is ignored.
 
 ## Project
 
@@ -324,7 +335,7 @@ The coding agent does not edit `data/parts.json`, `data/placements.json`, `dist/
 
 This planning Mac has no Docker. On 26 December 2026, `command -v docker`, `command -v colima` and `command -v trivy` each found nothing. Every Docker, Colima, Compose, Buildx and Trivy command in this plan is **NOT RUN** here.
 
-The real capture runs on a GitHub-hosted Linux runner, which has Docker. The workflow lives on its own branch and is never merged into `expand/v4` or `main`. Publish only the filtered results the chapter needs. Do not publish credentials, tokens or a full vulnerability database dump.
+The real capture runs on a GitHub-hosted Linux runner, which has Docker. One capture branch covers Docker, the cloud two-zone run and `edid-decode`. That branch is never merged into `expand/v4` or `main`. Publish only the filtered results the chapter needs. Do not publish credentials, tokens or a full vulnerability database dump.
 
 The Linux runner is not a Mac. Capture the engine behaviour there. Do not treat that output as a Colima transcript, and do not treat it as proof of AirPlay, of `host.docker.internal`, or of Mac file-share speed. Those Mac facts stay **NOT RUN** until a Mac with a working engine records them. Lab 6’s AirPlay line stays a model.
 
@@ -430,7 +441,7 @@ Access date for the fetches below: **26 December 2026** (America/New_York), unle
 | Restart policies `no`, `on-failure`, `always`, `unless-stopped`; policy takes effect after 10 seconds up; delay from 100 ms to 1 minute | Confirmed. Do not combine a restart policy with a host process manager. | https://docs.docker.com/engine/containers/start-containers-automatically/; run page |
 | E295: binding a Mac service to `127.0.0.1` does not by itself stop containers from reaching it, on Docker Desktop | The erratum says that, and says Docker was not run. Keep the Desktop qualification. Do not generalise to Colima. | `docs/restructure/errata.md` |
 | iTERMiNAL Containers panel has no stats | Confirmed in `docs/itp-facts.md`. | that file |
-| Brief time 170, eight labs, project 90 minutes outside the 170 | Rechecked. Mix unchanged, so 170 stands. | formula above |
+| Brief time 170, eight labs, project 90 minutes outside the 170 | Rechecked. The approved plan adds `lab-dock-stop`, so the time is 175. | formula above |
 | `docker-checks.py` | Run on 26 December 2026 with `python3.12`. Result: `all checks passed`. | this plan’s run |
 | Research machine results in brief section 8 | Not re-run. Colima start, plugin paths and client versions from that machine stay labelled as the brief’s record, dated 25 December 2026. This planning Mac did not repeat them. | brief section 8 |
 
@@ -482,6 +493,7 @@ Access date for the fetches below: **26 December 2026** (America/New_York), unle
 7. When the chapter is added, the same commit updates the target order in `BLUEPRINT.md`, the ledger, the chapter count in the Apple test, the item count in `test/navviz.py`, closing links and glossary homes.
 8. Tests must not depend on random values.
 9. Run every step of the classic-site job locally before pushing.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
 
 Labs do not ship on invented Docker output. Until the capture exists, any listing in a lab is labelled as the teaching model. See it for real uses the reader’s own command output when a runtime is present, and the labelled reports otherwise.
 

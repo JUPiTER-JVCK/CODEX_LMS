@@ -1,6 +1,6 @@
 # Build plan: Cloud Computing
 
-This plan is for expanding chapter `cloud`. It is a build plan. It is not chapter prose. Gotti has not yet approved it. The chapter is not to be written until that approval.
+This plan is for expanding chapter `cloud`. It is a build plan. It is not chapter prose. Gotti approved it on 26 December 2026, with the changes in that approval. The chapter may now be built from this plan.
 
 Brief: `docs/expand/research/cloud.md`. Checks: `docs/expand/research/cloud-checks.py`. The brief is unverified in places. Every claim the chapter prints is rechecked against the cited source or a real run on the day of writing. Do not invent command output. Run it, or mark it NOT RUN.
 
@@ -18,7 +18,8 @@ Access date for sources fetched for this plan: **26 December 2026** (America/New
 | Level | intermediate |
 | Current stated time | 65 minutes. Formula recount of the current compiled chapter: 65.253 minutes, which rounds to 65. |
 | Planned time | 176 minutes. Recount after the text exists. Stay inside 160–180. |
-| Project time | 90 minutes, stated on the project. Outside the chapter total. |
+| Kept project time | 60 minutes, on `cloud-pr-ship-the-lab-api`. Outside the chapter total. |
+| New project time | 90 minutes, on `cloud-pr-lose-a-zone`. Outside the chapter total. |
 | Current project time | 60 minutes |
 
 `needs` stay `#servers`, `#containers`, `#addressing`. At most three. `#docker` is a link, and the project’s scan step, once that chapter exists. It is not a fourth `needs` slot.
@@ -66,11 +67,11 @@ Every existing ID stays. None is renamed. None is reused. Readers’ progress is
 | `real` | H2 | See it for real: your cloud account | Changes. A reader who already has one provider CLI may run it. The taught path uses captured or skipped output. No account is required. |
 | `your-cloud-account` | H3 | Your cloud account | Changes with `real`. Same rule: optional, and NOT RUN unless that CLI is present. |
 | `glossary-and-next-steps` | H2 | Key terms and what comes next | Changes. Next link stays `#terraform`. Add the new terms. |
-| `1-containerise` | project H3 | 1. Containerise | Changes. Becomes the local two-zone start, or stays as the first local container step if the project still builds an image. ID stays. |
-| `2-make-it-twelve-factor-friendly` | project H3 | 2. Make it twelve-factor friendly | Changes. Keep the idea only if it still serves the new question. ID stays. |
+| `1-containerise` | project H3 | 1. Containerise | Stays. ID stays. |
+| `2-make-it-twelve-factor-friendly` | project H3 | 2. Make it twelve-factor friendly | Stays. ID stays. |
 | `3-check-what-you-ship` | project H3 | 3. Check what you ship | Changes. When `#docker` is added, this Trivy step becomes a link to `#docker`. That change happens in the same commit as the Docker chapter. ID stays. |
-| `4-deploy-optional-with-a-budget-alarm-in-place` | project H3 | 4. Deploy (optional, with a budget alarm in place) | Stays as the optional deploy step. Cloud keeps the deploy step. A real cloud deploy is NOT RUN unless the reader already has an account. The required route does not use one. |
-| `5-stretch-goals` | project H3 | 5. Stretch goals | Changes. Stretch work stays optional and still needs no required cloud account. |
+| `4-deploy-optional-with-a-budget-alarm-in-place` | project H3 | 4. Deploy (optional, with a budget alarm in place) | Stays as the optional deploy step. A real cloud deploy is NOT RUN unless the reader already has an account. |
+| `5-stretch-goals` | project H3 | 5. Stretch goals | Stays. ID stays. |
 
 The opening paragraphs have no heading ID. They stay as the opening. The first sentence stays: the cloud is other people’s computers, rented through an API.
 
@@ -79,9 +80,9 @@ The opening paragraphs have no heading ID. They stay as the opening. The first s
 | ID | Kind | Fate |
 | --- | --- | --- |
 | `cloud-ex-a-tiny-policy-evaluator` | Python `decide` | Stays. Check values stay. Case-insensitive actions, case-sensitive resources. |
-| `cloud-ex-design-a-small-deployment` | Thinking | Changes. The ID stays. The task is rewritten so it still designs a small deployment, now with zones, private copies, the three firewall names, and a backup. This is not the brief’s “Python exercise B”. The current chapter has no Python exercise that returns `route_to_igw and public_ip and sg_allows`. |
+| `cloud-ex-design-a-small-deployment` | Thinking | Stays the same task. The ID stays. Extend the task: keep the lab API, the database, the subnets, the inbound rules, the password, the deploy and the day-one bill and breach checks. Add zones, the three firewall names, and a backup. Do not replace it with a different task. A different task would need a new ID. |
 | `cloud-ch-cloud-checkpoint` | Checkpoint | Changes. Five questions become eight. Questions that named only AWS are rewritten. ID stays. |
-| `cloud-pr-ship-the-lab-api` | Project | Changes. The brief replaces the project question. The ID stays. Title, time, question and steps change. See the project section. |
+| `cloud-pr-ship-the-lab-api` | Project | Stays. Title, time, question and step IDs stay. Only step `3-check-what-you-ship` changes, to a link to `#docker`. Readers who finished this project keep that tick. |
 
 ### Widgets and the command card
 
@@ -121,6 +122,7 @@ Proposed. They stay as written only after Gotti approves this plan. None of thes
 | `cloud-ex-public-copies` | Thinking. Brief thinking 2 |
 | `cloud-ex-scale-back` | Thinking. Brief thinking 3 |
 | `cloud-ex-same-zone-copy` | Thinking. Brief thinking 4 |
+| `cloud-pr-lose-a-zone` | Project. Which design survives losing a zone |
 
 New pictures, if drawn, are original drawings. They count 0. They are not extra widgets unless the builder uses `art`.
 
@@ -185,13 +187,13 @@ The `$RANDOM` token in the current `aws s3 mb s3://lab-reports-$RANDOM` listing 
 
 Stays: chapter ID and title; the opening sentence; NIST’s five characteristics; the service-model table; regions, zones and the latency floor; VMs, containers, functions and the local handler; block, file and object storage; the private-network pieces; `vpclab` and `iamsim`; IAM evaluation in one account; the `decide` exercise and its check values; the short Terraform file; the cost habits and the labelled rate table; the homelab comparison; `needs`; every existing ID.
 
-Changes: the chapter teaches the idea first, then the AWS, Azure and Google Cloud names. Time moves from 65 to 176. The project moves from 60 to 90 minutes and asks which design survives losing a zone. AWS-only depth leaves: the April 2023 sentence, the 12-hour console limit, the 7-day CLI limit, service control policies. Reserved addresses add Azure and Google Cloud. The firewall section names the three instance controls and the AWS network ACL. Checkpoint questions are rewritten and three are added. `cloud-ex-design-a-small-deployment` is rewritten and kept. See it for real no longer assumes an account. `$RANDOM` is removed.
+Changes: the chapter teaches the idea first, then the AWS, Azure and Google Cloud names. Time moves from 65 to 176. `cloud-pr-ship-the-lab-api` stays, and only its Trivy step becomes a link to `#docker`. The new project `cloud-pr-lose-a-zone` asks which design survives losing a zone. AWS-only depth leaves: the April 2023 sentence, the 12-hour console limit, the 7-day CLI limit, service control policies. Reserved addresses add Azure and Google Cloud. The firewall section names the three instance controls and the AWS network ACL. Checkpoint questions are rewritten and three are added. `cloud-ex-design-a-small-deployment` keeps the same task and is extended. See it for real no longer assumes an account. `$RANDOM` is removed.
 
 New: sections `firewalls`, `failure`, `names`, `mistakes`; eight new labs; Python A and Python B; four new thinking exercises; the two-zone local project route and its offline route; the matching-service table; the later-AWS list, which this chapter does not teach.
 
 ## Labs
 
-Ten working labs. Each works offline in the page. Keyboard. One column near 390 px. Light and dark. State not by colour alone. Step buttons when motion is reduced. Each lab says once that it is a simplified model. Labs show the evidence and hide only the answer. The Check result sits directly under the button and is on screen after Check. Long listings scroll in their own box and have their own names. Accept reasonable answers: letter case, common names and paths. A wrong answer says which box is wrong and where to look.
+Ten working labs. Each works offline in the page. Keyboard. One column near 390 px. Light and dark. State not by colour alone. Step buttons when motion is reduced. Each lab says once that it is a simplified model. Labs show the evidence and hide only the answer. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. The Check result sits directly under the button and is on screen after Check. Long listings scroll in their own box and have their own names. Accept reasonable answers: letter case, common names and paths. A wrong answer says which box is wrong and where to look.
 
 `vpclab` and `iamsim` stay interactive widgets. They keep their current teaching rules, retold with general names first. A page test still toggles a route, a public IP and a security-group rule in `vpclab`, and still shows allow, explicit deny and implicit deny in `iamsim`. They are not given new Check boxes unless the builder needs them for the three-name retelling.
 
@@ -248,10 +250,11 @@ The lab may name the AWS network ACL as a different control that can deny. It do
 
 ### Lab 8 — `lab-cloud-designs`
 
-- **Evidence on screen:** design C and design D, each with its own illustration rates; a Fail one zone control; two monthly figures.
-- **Answer:** design C costs `$26.90` and does not survive. Design D costs `$103.55` and still has a copy. Design D costs `$76.65` more. These rates are not the rates in the cost example. They are not a checked provider price.
-- **Accept:** `26.90`, `$26.90`, `26.9`; `103.55`, `$103.55`; `76.65`, `$76.65`. Survive: `no` / `yes` as in Lab 4. Letter case is ignored.
-- **Wrong:** reusing `$63.40` or `$78.00`. Message: `The monthly box is wrong. Those figures belong to the cost example. Add design C and design D from the rates on these cards.` Choosing design C because it is cheaper, without saying it fails. Message: `The survive box is wrong. Design C keeps one copy. Fail the zone, then read whether a copy remains.` Reporting either figure as a live price. Message: `The monthly box is a sum of illustration rates. It is not a provider quote. Label it as the lab’s own arithmetic.`
+- **Evidence on screen:** design C and design D, each with its own illustration rates; a Fail one zone control. The monthly totals stay hidden until Check. These rates are not the rates in the cost example. They are not a checked provider price.
+- **Question.** Ask which design still serves after one zone is lost, and what the reader gives up by choosing the cheaper design.
+- **Answer:** design C does not survive, because both copies sit in the zone that failed. Design D still has a copy. Design D costs more. The cheaper design is the one that fails.
+- **Accept:** `D`, `design D`, `the two-zone design`; `C fails`, `design C does not survive`; `D costs more`. A copied monthly figure is not the answer. Letter case is ignored.
+- **Wrong:** choosing design C because it is cheaper. Message: `The choice box is wrong. Fail the zone, then read whether a copy remains.` Copying a monthly figure from the cost example. Message: `The choice box is not a price copied from the cost example. Say which design still serves.`
 
 ## Practice
 
@@ -287,17 +290,29 @@ Checkpoint, from the brief, with the three names where a question needs them:
 7. What does the recovery point objective name? The point in time to which data must be recovered after an outage.
 8. Which command shows the plan before a change? `terraform plan`.
 
-## Project
+## Projects
 
-**ID stays:** `cloud-pr-ship-the-lab-api`.
+### Kept project: `cloud-pr-ship-the-lab-api`
 
-**What changes:** the brief replaces the project. Title becomes a name that matches the new question, for example `Which design survives losing a zone?`. Time becomes 90 minutes. The required question is **Which design survives losing a zone?** The required route uses two local copies behind a load balancer, or the offline route. The old scan step and the old optional deploy step keep their IDs, as the tables above say.
+**ID stays:** `cloud-pr-ship-the-lab-api`. Title stays `Ship the lab API: container, scan, deploy`. Time stays 60 minutes. The five step IDs stay.
+
+**What changes:** only `3-check-what-you-ship`. That step becomes a link to `#docker` for the image scan. It keeps `docker history` if that line is still needed, and it stops teaching `brew install trivy`. The same commit that adds `#docker` makes this change. Do not replace this project. A reader who finished it keeps the tick.
+
+### New project: `cloud-pr-lose-a-zone`
+
+**ID.** `cloud-pr-lose-a-zone`.
+
+**Title.** Which design survives losing a zone?
+
+**Time.** 90 minutes, stated on the project. Outside the chapter total.
+
+**Question.** Which design survives losing a zone? The required route uses two local copies behind a load balancer, or the offline route.
 
 **Needs.** This chapter. A local container runtime, or the offline route. No cloud account.
 
 ### Hands-on route: local containers only
 
-The two-zone run uses local containers only. AWS, Azure and Google Cloud accounts are not used. Nothing is created in a provider account. No access key is written. No paid resource is started.
+The two-zone run uses real local containers on the approved Linux capture runner. AWS, Azure and Google Cloud accounts are not used. Nothing is created in a provider account. No access key is written. No paid resource is started. The process version is used only if that container run fails, and it is labelled as processes.
 
 Exact local containers, once a runtime exists:
 
@@ -324,7 +339,7 @@ This planning machine has no `docker`, no Colima, no HAProxy and no nginx. The c
 
 ### Offline route
 
-The project ships the recorded stand-in, labelled as processes, because the research machine did not run containers. The brief recorded HAProxy 3.5.2 in front of two local HTTP servers on `127.0.0.1:18081` and `127.0.0.1:18082`, with the load balancer on `127.0.0.1:18080`:
+The new project ships the captured container run. The process stand-in is used only if the container capture fails, and it is labelled as processes. The brief recorded HAProxy 3.5.2 in front of two local HTTP servers on `127.0.0.1:18081` and `127.0.0.1:18082`, with the load balancer on `127.0.0.1:18080`:
 
 - Both zones up: 20 successes, 0 failures.
 - Zone B stopped: 20 successes, 0 failures, every body `zone-a`.
@@ -350,7 +365,7 @@ The report includes the request counts and the clean-up check. It includes no ac
 
 ### Docker chapter, same commit
 
-The current project step `3-check-what-you-ship` asks for `docker history` and `trivy image`. When the Docker chapter is added, that Trivy step becomes a link to `#docker`. **That change happens in the same commit as the Docker chapter.** Cloud keeps the deploy step `4-deploy-optional-with-a-budget-alarm-in-place`. The new project question does not depend on a scan. `#cloud` currently prints `brew install trivy`. The Docker brief records a March 2026 Trivy incident and a pin. The cloud chapter stops teaching the install in that same Docker commit.
+The current project step `3-check-what-you-ship` asks for `docker history` and `trivy image`. When the Docker chapter is added, that Trivy step becomes a link to `#docker`. **That change happens in the same commit as the Docker chapter.** The project ID and the other step IDs stay. Cloud keeps the deploy step `4-deploy-optional-with-a-budget-alarm-in-place`. `#cloud` currently prints `brew install trivy`. The Docker brief records a March 2026 Trivy incident and a pin. The cloud chapter stops teaching the install in that same Docker commit.
 
 Until that Docker commit, the cloud expansion may leave the current scan wording in place, or point forward only after `#docker` exists. The lead decides the order of the two wave-1 builds. The rule is the same-commit update.
 
@@ -452,8 +467,8 @@ Capture on the day of writing. Store the real text. If a command cannot run, mar
 | Subnet plan for three providers | Same. Print AWS, Azure and Google Cloud usable counts for `10.20.0.0/20`. |
 | Design A/B and C/D arithmetic | Same. Label illustration. |
 | `cloud-checks.py` | Run again after the chapter exists, if the brief sentences it reads are unchanged. A finished chapter needs its own tests. |
-| Two zone containers and the load balancer | On a Mac that can start a container runtime: start `cloud-zone-a`, `cloud-zone-b` and `cloud-lb`; capture `docker ps`; capture 20 `curl` results in each of the three failure states; capture the clean-up check. |
-| Process stand-in, if containers cannot start | HAProxy or nginx plus two local HTTP servers on the ports above. Capture the same counts. Label the capture as processes. |
+| Two zone containers and the load balancer | On the approved GitHub Linux runner: start real containers `cloud-zone-a`, `cloud-zone-b` and `cloud-lb`; capture `docker ps`; capture 20 `curl` results in each of the three failure states; capture the clean-up check. This is the required capture. |
+| Process stand-in, only if the container run fails | HAProxy or nginx plus two local HTTP servers on the ports above. Capture the same counts. Label the capture as processes. |
 | Offline project files | Ship the capture, a short note of names and ports, and SHA-256 hashes. Downloads work from `file://`. |
 | `aws sts get-caller-identity`, `gcloud config list`, `az account show` | Only if that CLI and an identity already exist. Otherwise NOT RUN. |
 | `terraform plan` / `apply` / `destroy` | Only against a real account, which this path does not use. NOT RUN. |
@@ -488,6 +503,7 @@ These apply to the expanded chapter.
 7. When a chapter is added, update in the same commit: the target order in `BLUEPRINT.md`, the ledger, the chapter count in the Apple test, the item count in `test/navviz.py`, closing links and glossary homes. Expanding `cloud` in place does not add a chapter. The Docker chapter’s commit does, and that same commit moves the Trivy step.
 8. Tests must not depend on random values.
 9. Run every step of the classic-site job locally before pushing.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
 
 Also: British spelling in prose. IDs stay. Warning boxes stay locked. Practice sites stay `badssl.com` and `toscrape.com` with local fallbacks. Whoever writes the chapter does not approve it.
 
