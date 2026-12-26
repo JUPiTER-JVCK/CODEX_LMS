@@ -81,13 +81,26 @@ GATE 2: show the pull request, the CI result, and light, dark and phone screensh
 
 ## Step 3: advanced chapters, full test and release
 
-Start only after Gate 2 is approved. 3A, 3B and 3C each need an approved brief and a build plan.
+Start only after Gate 2 is approved. 3A, 3B and 3C each need an approved brief and a build plan. Gate 2 was approved on 26 December 2026, and the three build plans were approved the same day.
+
+| Task | Work |
+| --- | --- |
+| 3A | Chapter `win-ad`, from its brief and `docs/expand/plans/win-ad.md`. |
+| 3B | Chapter `re-malware`, from its brief and `docs/expand/plans/re-malware.md`. |
+| 3C | Chapter `forensics`, from its brief and `docs/expand/plans/forensics.md`. |
+| 3D | Accessibility and devices: keyboard only, screen reader labels, contrast, reduced motion, 200% zoom, and phone, tablet and desktop widths in Chromium and WebKit. Start on the Step 2 pages, then repeat for the new chapters. |
+| 3E | Upgrade: load saved progress made in v1.5.1 and v2.4.6 into the new build. Nothing may be lost in the web or terminal reader. Start now. |
+| 3F | Final review, after 3A to 3E. Two reviewers who did not build the chapters read them as new readers. Fix what they find, then update the README, wiki, counts and Welcome hours. |
+
+Captures for 3A, 3B and 3C run on GitHub-hosted runners from a branch that is never merged into `expand/v3` or `main`. Publish only the filtered results.
 
 GATE 3: show the pull request into `expand/v3`, the CI result, reader findings and everything not tested. Stop. Only after Gotti approves, open the final pull request from `expand/v3` into `main`, and wait for a second approval before merging.
 
 ## Step 4: cloud, Docker, HDMI and developer tools
 
 Start only after Step 3 is released. Create `expand/v4` from `main`.
+
+Wave 1: `docker`, `cloud`, `devtools`, `hdmi`. Wave 2: `aws`, `gcp`, `foundry`, `cloudflare`. All briefs are approved, in PRs #85, #90 to #92 and #95 to #98. Do not merge those research pull requests.
 
 GATE 4: show the draft pull request, the CI result, measured time per chapter, lab screenshots, and everything not run. Stop.
 
