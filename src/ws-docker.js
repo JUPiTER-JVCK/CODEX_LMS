@@ -63,6 +63,7 @@
     const root = V.card(a.title || 'Name, tag and digest', a.about || 'Pull by tag or by digest, then move the tag. The short labels are not real manifest hashes.');
     root.append(note('Simplified model. D1 and D2 stand in for digests so the two pulls stay readable. A real digest hashes the manifest.'));
     let host = 'arm64', image = 'hello:1', how = 'tag', moved = false, pulled = false;
+    let sawDigest = false;
     const controls = h('div', { class: 'dock-controls' });
     V.select(controls, 'Host', [['arm64', 'arm64'], ['amd64', 'amd64']], function (v) { host = v; pulled = false; draw(); }, 'arm64');
     V.select(controls, 'Image', [['hello:1', 'hello:1'], ['legacy:1', 'legacy:1']], function (v) { image = v; pulled = false; draw(); }, 'hello:1');
@@ -72,17 +73,20 @@
     const ev = evidence('Asked and got');
     function digestNow() {
       if (image === 'legacy:1') return 'D-legacy';
+      if (how === 'digest') return 'D1';
       return moved ? 'D2' : 'D1';
     }
     function draw() {
       const asked = how === 'tag' ? image : (image.split(':')[0] + '@' + (image === 'hello:1' ? 'D1' : 'D-legacy'));
       const got = !pulled ? 'Press Pull.' : digestNow();
+      if (pulled && how === 'digest' && image === 'hello:1' && moved && got === 'D1') sawDigest = true;
       const lines = [
         'Host: ' + host,
         'Asked: ' + asked,
         'Got: ' + got,
       ];
-      if (moved && image === 'hello:1') lines.push('Warning: the publisher moved hello:1. A pull by tag no longer gets the digest from before the move.');
+      if (moved && image === 'hello:1' && how === 'tag') lines.push('Warning: the publisher moved hello:1. A pull by tag no longer gets the digest from before the move.');
+      if (pulled && how === 'digest' && image === 'hello:1' && moved) lines.push('A pull by the earlier digest still gets D1.');
       if (pulled && image === 'legacy:1' && host === 'arm64') lines.push('needs emulation. The command is a script. The pull did not fail.');
       if (pulled && image === 'legacy:1' && host === 'amd64') lines.push('runs natively on this amd64 host.');
       if (pulled && image === 'hello:1') lines.push('hello:1 has a variant for ' + host + '.');
@@ -111,6 +115,7 @@
     const row = h('div', { class: 'dock-row' });
     button(row, 'Check', function () {
       if (!moved) { setResult(out, 'Move the tag, then pull hello:1 again and read the warning.', 'bad'); return; }
+      if (!sawDigest) { setResult(out, 'Pull hello by the digest recorded before the move, and read what that pull got.', 'bad'); return; }
       if (!pulled || image !== 'legacy:1' || host !== 'arm64') { setResult(out, 'Set the host to arm64, choose legacy:1, and pull. Then read the platform line.', 'bad'); return; }
       const msgs = [
         gradeChoice(pullIn, pullOpts, 'What to pull is empty. Choose an answer, then check again.'),
@@ -157,12 +162,6 @@
       draw();
     });
     const ev = evidence('Dockerfile, context and base');
-    function contextSize() {
-      let n = 9;
-      if (!ignoreGit) n += 30;
-      if (!ignoreEnv) n += 1;
-      return n;
-    }
     function added() {
       return { full: 30, slim: 10, alpine: 4, distroless: 2 }[base];
     }
@@ -189,7 +188,10 @@
       const secret = ignoreEnv ? 'no secret mark' : 'secret mark: .env is in the context';
       const start = lines[lines.length - 1];
       const rejected = base === 'distroless' && !execForm() ? '\nStart rejected: distroless has no shell.' : '';
-      ev.textContent = lines.join('\n') + '\nOrder: ' + order + '\nContext size: ' + contextSize() + ' teaching units. The note under this listing says these units are not megabytes.\n' + secret + '\nBase adds ' + added() + '. ' + trade() + '\nStart command: ' + start + rejected;
+      const parts = ['app files'];
+      if (!ignoreGit) parts.push('.git');
+      if (!ignoreEnv) parts.push('.env');
+      ev.textContent = lines.join('\n') + '\nOrder: ' + order + '\nContext still sent: ' + parts.join(', ') + '. The note names the units. The listing does not add them.\n' + secret + '\nBase adds ' + added() + '. ' + trade() + '\nStart command: ' + start + rejected;
     }
     const form = h('div', { class: 'dock-form' });
     const baseIn = field(form, id, 'base', 'Base', 'text');
@@ -200,7 +202,7 @@
     const row = h('div', { class: 'dock-row' });
     button(row, 'Check', function () {
       const careful = ignoreGit && ignoreEnv && base === 'slim' && lines.indexOf('COPY requirements.txt .') < lines.indexOf('COPY . .') && execForm();
-      if (!careful) { setResult(out, 'Set the careful Dockerfile with the controls, then read the context size. Move up and Move down change the order.', 'bad'); return; }
+      if (!careful) { setResult(out, 'Set the careful Dockerfile with the controls, then add the context units still in the listing. Move up and Move down change the order.', 'bad'); return; }
       const msgs = [];
       if (!ignoreEnv) msgs.push('That box is the ignore list. Look at the secret mark. .env is still in the context.');
       const baseMsg = gradeText(baseIn, ['slim', 'python slim', 'python:3.13-slim'], 'The base box is the careful base. Look at the slim line.', [
@@ -289,7 +291,7 @@
     const a = args || {};
     const id = a.id || 'lab-dock-cache';
     const root = V.card(a.title || 'Cache invalidation', a.about || 'Choose the order, change app.py, then rebuild. The seconds are teaching weights.');
-    root.append(note('Simplified model. FROM 0, COPY 1, RUN pip 40, COPY app 1, CMD 0. A cache mount makes a re-run install cost 8. These seconds are not a timed build.'));
+    root.append(note('Simplified model. FROM 0, COPY 1, RUN pip 40, COPY app 1, CMD 0. A cache mount makes a re-run install cost 8. The listing marks each step. It does not add the seconds. These seconds are not a timed build.'));
     let order = 'careless', changed = false, mount = false, built = false;
     const controls = h('div', { class: 'dock-controls' });
     V.select(controls, 'Dockerfile order', [['careless', 'careless: copy the app before the install'], ['careful', 'careful: copy the lock file first']], function (v) { order = v; built = false; draw(); }, 'careless');
@@ -308,17 +310,14 @@
       }
       const rows = steps();
       let dirty = !changed ? -1 : (order === 'careful' ? 3 : 1);
-      let seconds = 0;
       const lines = rows.map(function (step, i) {
         const run = dirty < 0 ? true : i >= dirty;
         if (!changed) {
           return step[0] + ' RUN';
         }
-        if (run) seconds += step[1];
         return step[0] + ' ' + (run ? 'RUN' : 'CACHED');
       });
-      if (!changed) seconds = rows.reduce(function (n, s) { return n + s[1]; }, 0);
-      ev.textContent = lines.join('\n') + '\nTeaching seconds: ' + seconds;
+      ev.textContent = lines.join('\n') + '\nThe listing marks each step. Add the weights of the steps marked RUN.';
     }
     const form = h('div', { class: 'dock-form' });
     const secIn = field(form, id, 'teaching-seconds', 'Teaching seconds', 'text');
@@ -326,7 +325,7 @@
     const out = resultBox();
     const row = h('div', { class: 'dock-row' });
     button(row, 'Check', function () {
-      if (order !== 'careful' || !changed || !built || mount) { setResult(out, 'Choose the careful order, leave the cache mount off, change app.py, and rebuild.', 'bad'); return; }
+      if (order !== 'careful' || !changed || !built || mount) { setResult(out, 'Choose the careful order, leave the cache mount off, change app.py, and rebuild. Then add the weights of the steps marked RUN.', 'bad'); return; }
       const msgs = [];
       const sec = norm(secIn.value);
       if (!sec) msgs.push('The teaching seconds box is empty. Look at the model note.');
@@ -349,7 +348,7 @@
     const id = a.id || 'lab-dock-stage';
     const root = V.card(a.title || 'Multi-stage size and platform', a.about || 'Move the slider. Sizes 52, 120 and 840 are teaching sizes. A script does not clear emulation.');
     root.append(note('Simplified model. The sizes are not megabytes from a runner.'));
-    let stage = 2, host = 'arm64', image = 'amd64', script = false;
+    let stage = 2, host = 'arm64', image = 'arm64', script = false;
     const controls = h('div', { class: 'dock-controls' });
     V.slider(controls, 'What the final image keeps', { min: 0, max: 2, step: 1, value: 2, format: function (v) { return ['binary only', 'binary and sources', 'whole build tree'][v]; } }, function (v) { stage = v; draw(); });
     V.select(controls, 'Host', [['arm64', 'arm64'], ['amd64', 'amd64']], function (v) { host = v; draw(); }, 'arm64');
@@ -475,7 +474,7 @@
       else if (client === 'web' && target === 'db:5432' && !dns) lines.push('name not found. Compose DNS is off.');
       else if (client === 'web' && target === 'db:5432' && dns) { lines.push('success. web reached db by name.'); sawName = true; }
       else if (target === 'registry:5000' && publish === 'all') { lines.push('host port 5000 held by AirPlay. The publish failed in this lab.'); sawAir = true; }
-      else if (target === 'registry:5000' && publish === 'mac') { lines.push('success. Host port 5001. The container still listens on 5000.'); sawMacPub = true; }
+      else if (target === 'registry:5000' && publish === 'mac') { lines.push('success. The Mac reached the registry on the publish you chose. The container still listens on 5000.'); sawMacPub = true; }
       else if (publish === 'dball') lines.push('published on all interfaces.');
       else lines.push('success, or no route for this pair. Read the client and the target.');
       ev.textContent = lines.join('\n');
@@ -508,7 +507,7 @@
     const a = args || {};
     const id = a.id || 'lab-dock-compose';
     const root = V.card(a.title || 'Compose health and secrets', a.about || 'Step the timeline. Health in this lab is a timer, not pg_isready. The command is docker compose.');
-    root.append(note('Simplified model. db is healthy at step 3.'));
+    root.append(note('Simplified model. Step the timeline. The listing does not say when the database becomes healthy until that step is on screen.'));
     let dep = 'short', secret = 'environment', step = 0, down = '';
     let sawShort = false, sawHealthy = false, sawSecret = false, sawDown = false, sawDownV = false;
     const controls = h('div', { class: 'dock-controls' });
@@ -571,8 +570,9 @@
     const a = args || {};
     const id = a.id || 'lab-dock-scan';
     const root = V.card(a.title || 'Read a scan', a.about || 'Choose an image, a severity and a scanner version. Finding IDs are FIXTURE labels.');
-    root.append(note('Simplified model. The lab does not run Trivy. Versions 0.69.4, 0.69.5 and 0.69.6 are marked unsafe. v0.77.0 is the release recorded on 26 December 2026.'));
-    let image = 'fat-root', sev = 'all', review = false, version = '0.77.0';
+    root.append(note('Simplified model. The lab does not run Trivy. Choose a scanner version and read whether that version is marked unsafe. The listing does not name the recorded release.'));
+    let image = 'fat-root', sev = 'all', review = false, version = '0.69.4';
+    let sawSafe = false, sawUnsafe = false;
     const findings = {
       'fat-root': [
         ['FIXTURE-BASE-1', 'high'],
@@ -588,15 +588,17 @@
     V.select(controls, 'Severity', [['all', 'all'], ['critical', 'critical'], ['high', 'high']], function (v) { sev = v; draw(); }, 'all');
     V.check(controls, 'Also check USER and ports', false, function (on) { review = on; draw(); });
     V.select(controls, 'Scanner version', [
-      ['0.77.0', 'v0.77.0'],
-      ['0.69.4', '0.69.4 unsafe'],
-      ['0.69.5', '0.69.5 unsafe'],
-      ['0.69.6', '0.69.6 unsafe'],
-    ], function (v) { version = v; draw(); }, '0.77.0');
+      ['0.69.4', '0.69.4'],
+      ['0.69.5', '0.69.5'],
+      ['0.69.6', '0.69.6'],
+      ['0.77.0', '0.77.0'],
+    ], function (v) { version = v; draw(); }, '0.69.4');
     const ev = evidence('Scan fixture');
     function draw() {
       const rows = findings[image].filter(function (f) { return sev === 'all' || f[1] === sev; });
-      const lines = ['Image: ' + image, 'Scanner: ' + version + (version.indexOf('0.69.') === 0 ? ' unsafe' : '')];
+      if (version.indexOf('0.69.') === 0) sawUnsafe = true;
+      else sawSafe = true;
+      const lines = ['Image: ' + image, 'Scanner: ' + (version.indexOf('0.69.') === 0 ? 'this version is marked unsafe' : 'this version is not marked unsafe')];
       rows.forEach(function (f) { lines.push(f[0] + ' ' + f[1]); });
       if (!rows.length) lines.push('The filter hid every finding.');
       if (review && image === 'fat-root') lines.push('USER root. Port published on 0.0.0.0.');
@@ -622,7 +624,7 @@
     const row = h('div', { class: 'dock-row' });
     button(row, 'Check', function () {
       if (image !== 'fat-root' || !review) { setResult(out, 'Choose fat-root and turn on the USER and ports review. Then read the card.', 'bad'); return; }
-      if (version.indexOf('0.69.') === 0) { setResult(out, 'Those three scanner versions are unsafe. Choose the recorded release, then check.', 'bad'); return; }
+      if (!sawUnsafe || !sawSafe) { setResult(out, 'Choose a version the listing marks unsafe, and a version it does not. Then type the version that was not marked unsafe.', 'bad'); return; }
       const msgs = [
         gradeChoice(shipIn, shipOpts, 'Safe to ship is empty. Choose an answer, then check again.'),
         gradeChoice(nextIn, nextOpts, 'What to check next is empty. Choose an answer, then check again.'),
@@ -630,7 +632,7 @@
       const ver = norm(verIn.value).replace(/^v/, '');
       if (!verIn.value.trim()) msgs.push('The safe scanner version box is empty. Look at the version list.');
       else if (ver === '0.69.4' || ver === '0.69.5' || ver === '0.69.6') msgs.push('Those three scanner versions are unsafe.');
-      else if (ver !== '0.77.0') msgs.push('The version box is the recorded safe release. Look at the version list.');
+      else if (ver !== '0.77.0') msgs.push('The version box is the release the listing did not mark unsafe. Look at the scanner line after you change the version.');
       if (msgs.length) setResult(out, msgs.join(' '), 'bad');
       else setResult(out, 'fat-root is not safe to ship. The next check is USER and the published port. The recorded scanner is 0.77.0.', 'ok');
     }, true);
