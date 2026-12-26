@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build two constructed EDID dumps for the HDMI chapter capture.
 
-Invented maker NVL (Northvale). No serial number. Not a Samsung dump.
+Invented maker ZXQ. ZXQ was absent from the UEFI PNP ID export fetched on
+26 December 2026. NVL is registered to Novell Inc and is not used.
+No serial number. Not a Samsung dump. HDMI EDIDs use version 1.3.
 """
 from pathlib import Path
 
@@ -35,7 +37,7 @@ def dtd(clock_10khz: int, hact: int, hblank: int, vact: int, vblank: int,
     b[12] = hmm & 0xFF
     b[13] = vmm & 0xFF
     b[14] = ((hmm >> 8) << 4) | ((vmm >> 8) & 0x0F)
-    b[17] = 0x1E  # digital separate, +hsync +vsync
+    b[17] = 0x1E
     return bytes(b)
 
 
@@ -46,30 +48,57 @@ def descriptor_text(tag: int, text: str) -> bytes:
 
 
 def range_limits(vmin: int, vmax: int, hmin: int, hmax: int, max_clock_mhz: int) -> bytes:
-    return bytes([0, 0, 0, 0xFD, 0, vmin, vmax, hmin, hmax, max_clock_mhz // 10, 0x00]) + b"\n      "
+    # EDID 1.3 default GTF. A max horizontal byte of 255 is treated as 510 kHz
+    # by the decoder, which is how a 270 kHz mode can sit inside the range.
+    clock = min(255, (max_clock_mhz + 9) // 10)
+    return bytes([0, 0, 0, 0xFD, 0, vmin, vmax, hmin, hmax, clock, 0x00]) + b"\n      "
 
 
-def base(name: str, preferred: bytes, max_clock_div10: int) -> bytearray:
+def chroma() -> bytes:
+    # sRGB primaries and D65 white, packed as EDID 10-bit fractions.
+    vals = [
+        0.640, 0.330,
+        0.300, 0.600,
+        0.150, 0.060,
+        0.3127, 0.3290,
+    ]
+    bits = [int(round(v * 1024)) & 0x3FF for v in vals]
+    out = bytearray(10)
+    out[0] = ((bits[0] & 0x03) << 6) | ((bits[1] & 0x03) << 4) | ((bits[2] & 0x03) << 2) | (bits[3] & 0x03)
+    out[1] = ((bits[4] & 0x03) << 6) | ((bits[5] & 0x03) << 4) | ((bits[6] & 0x03) << 2) | (bits[7] & 0x03)
+    out[2] = bits[0] >> 2
+    out[3] = bits[1] >> 2
+    out[4] = bits[2] >> 2
+    out[5] = bits[3] >> 2
+    out[6] = bits[4] >> 2
+    out[7] = bits[5] >> 2
+    out[8] = bits[6] >> 2
+    out[9] = bits[7] >> 2
+    return bytes(out)
+
+
+def base(name: str, preferred: bytes, hmax: int, max_clock_mhz: int) -> bytearray:
     block = bytearray(128)
     block[0:8] = bytes([0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00])
-    block[8:10] = mfg("N", "V", "L")
+    block[8:10] = mfg("Z", "X", "Q")
     block[10:12] = (1).to_bytes(2, "little")
-    block[12:16] = (0).to_bytes(4, "little")  # no serial number
+    block[12:16] = (0).to_bytes(4, "little")
     block[16] = 1
-    block[17] = 36  # 2026
+    block[17] = 36
     block[18] = 1
-    block[19] = 4
+    block[19] = 3  # HDMI asks for EDID 1.3
     block[20] = 0x80
     block[21] = 60
     block[22] = 34
     block[23] = 0x78
-    block[24] = 0x0A
-    # sRGB-like chromaticity, not copied from a published dump
-    block[25:35] = bytes([0xEE, 0x91, 0xA3, 0x54, 0x4C, 0x99, 0x26, 0x0F, 0x50, 0x54])
-    block[35:38] = bytes([0x00, 0x00, 0x00])
+    # preferred timing is native, and the colour space is sRGB
+    block[24] = 0x0E
+    block[25:35] = chroma()
+    block[35] = 0x20  # 640x480 at 60 Hz
+    block[36:38] = bytes([0x00, 0x00])
     block[38:54] = bytes([0x01, 0x01] * 8)
     block[54:72] = preferred
-    block[72:90] = range_limits(24, 120, 15, 140, max_clock_div10 * 10)
+    block[72:90] = range_limits(24, 120, 15, hmax, max_clock_mhz)
     block[90:108] = descriptor_text(0xFC, name)
     block[108:126] = descriptor_text(0xFE, "constructed")
     block[126] = 1
@@ -79,28 +108,28 @@ def base(name: str, preferred: bytes, max_clock_div10: int) -> bytearray:
 
 def cta(vics: list[int], y420: list[int], forum: bool, max_tmds_mhz: int) -> bytearray:
     blocks = bytearray()
-    video = bytes([0x80 | (0x40) | len(vics)]) + bytes(vics)  # tag 2, native bit left clear
-    # rebuild video tag properly: tag 2 is bits 7:5 = 010, so 0x40 | len
-    video = bytes([0x40 | len(vics)]) + bytes(vics)
-    blocks += video
-    # HDMI VSDB, OUI 00-0C-03, max TMDS in the last payload byte
+    # The native bit is defined only for VICs 1-64. VIC 95 and VIC 97 stay
+    # unflagged. Preferred timing is the first detailed timing, and the CTA
+    # header marks one native detailed mode.
+    blocks += bytes([0x40 | len(vics)]) + bytes(vics)
     hdmi = bytes([0x03, 0x0C, 0x00, 0x10, 0x00, 0x00, max_tmds_mhz // 5])
     blocks += bytes([0x60 | len(hdmi)]) + hdmi
+    if forum:
+        hf = bytes([0xD8, 0x5D, 0xC4, 0x01, 600 // 5, 0x80, 0x50])
+        blocks += bytes([0x60 | len(hf)]) + hf
     if y420:
         payload = bytes([0x0E]) + bytes(y420)
         blocks += bytes([0xE0 | len(payload)]) + payload
-    # HDR static metadata: ET_2 and ET_3, traditional SDR also set
     hdr = bytes([0x06, 0x0D, 0x01])
     blocks += bytes([0xE0 | len(hdr)]) + hdr
-    if forum:
-        # version 1, 600 MHz character rate, SCDC present, FRL rate 5 in the high nibble
-        hf = bytes([0xD8, 0x5D, 0xC4, 0x01, 600 // 5, 0x80, 0x50])
-        blocks += bytes([0x60 | len(hf)]) + hf
+    # Video Capability Data Block: selectable RGB quantization, IT and CE
+    # formats always underscanned.
+    blocks += bytes([0xE2, 0x00, 0x4A])
     ext = bytearray(128)
     ext[0] = 0x02
     ext[1] = 0x03
     ext[2] = 4 + len(blocks)
-    ext[3] = 0x00
+    ext[3] = 0x81  # underscanned IT formats, one native detailed mode
     ext[4:4 + len(blocks)] = blocks
     if ext[2] > 127:
         raise SystemExit("CTA data blocks overflow the extension")
@@ -116,24 +145,22 @@ def write(name: str, data: bytes) -> None:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    # 4K30: 297 MHz, 3840x2160, blanking 560 x 90
     dtd30 = dtd(29700, 3840, 560, 2160, 90, 176, 88, 8, 10, 600, 340)
-    # 4K60: 594 MHz
     dtd60 = dtd(59400, 3840, 560, 2160, 90, 176, 88, 8, 10, 600, 340)
-    project = base("NVL PANEL A", dtd30, 30) + cta(
-        vics=[16, 95],
+    project = base("ZXQ PANEL A", dtd30, 140, 300) + cta(
+        vics=[95, 1, 16],
         y420=[97],
         forum=False,
         max_tmds_mhz=300,
     )
-    comparison = base("NVL PANEL B", dtd60, 60) + cta(
-        vics=[16, 95, 97, 118],
+    comparison = base("ZXQ PANEL B", dtd60, 255, 1190) + cta(
+        vics=[97, 1, 16, 95, 118],
         y420=[],
         forum=True,
         max_tmds_mhz=300,
     )
-    write("nvl-panel-a.bin", project)
-    write("nvl-panel-b.bin", comparison)
+    write("zxq-panel-a.bin", project)
+    write("zxq-panel-b.bin", comparison)
 
 
 if __name__ == "__main__":

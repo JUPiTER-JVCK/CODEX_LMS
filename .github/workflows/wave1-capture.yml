@@ -5,6 +5,9 @@ on:
     branches: [cursor/step4-captures-f98c]
 permissions:
   contents: read
+concurrency:
+  group: wave1-capture
+  cancel-in-progress: true
 jobs:
   capture:
     runs-on: ubuntu-24.04
@@ -18,10 +21,16 @@ jobs:
           edid-decode --version || true
           dpkg -s edid-decode | sed -n '1,8p'
       - name: Run the filtered capture
+        id: capture
+        continue-on-error: true
         run: bash capture/wave1/run.sh
       - name: Publish filtered results only
+        if: always() && hashFiles('capture/wave1/out/SECRET_CHECK_PASSED') != ''
         uses: actions/upload-artifact@v4
         with:
           name: wave1-capture
           path: capture/wave1/out
           if-no-files-found: error
+      - name: Fail when the capture failed
+        if: always() && steps.capture.outcome != 'success'
+        run: exit 1
