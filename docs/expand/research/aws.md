@@ -23,7 +23,7 @@ The reading-order number is a lead decision.
 ### After this chapter the reader can
 
 - Say what an AWS account and its root user are for, and that IAM users and roles need a Billing policy before they can use Billing.
-- Say that a Region is isolated, and that a client sees the resources of the Region it names.
+- Say that a Region is isolated, that an EC2 client sees the instances of the Region it names, and that S3 `ListBuckets` is the exception that lists the account’s buckets.
 - Tell an IAM user, which can have long-term keys, from an IAM role, which issues temporary credentials when assumed.
 - Read a CLI `config` profile and say which Region it names.
 - Create an S3 bucket in Moto, read an object as a signed user, and say when that user is refused.
@@ -116,6 +116,10 @@ No billing console was opened. Billing access on a real account is **NOT RUN**.
 
 The EC2 Regions and Zones page, accessed 25 December 2026, says Regions are separate geographic areas. Each Region is isolated from the other Regions. Resources are not automatically replicated across Regions. When the reader views resources, they see the resources tied to the Region they specified. An Availability Zone code is the Region code followed by a letter, for example `us-east-1a`. A subnet stays in one Availability Zone. https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html
 
+The S3 `ListBuckets` page, rechecked 25 December 2026, says the operation returns a list of all buckets owned by the authenticated sender. An optional `bucket-region` parameter limits the response to buckets in the named Region. The page does not say that the client’s own Region hides buckets stored in another Region. https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html
+
+**TESTED** with Moto 5.2.7. A bucket `codex-region-east` was created with a `us-east-1` client. A `us-east-1` S3 client and a `eu-west-1` S3 client both listed `codex-region-east`. An instance was launched with a `us-east-1` EC2 client. The `us-east-1` client listed that instance. The `eu-west-1` EC2 client returned 0 reservations. A real AWS listing was **NOT RUN**.
+
 ### IAM users, roles and temporary credentials
 
 The same roles page says an IAM role is an identity with permission policies. A role does not have long-term credentials such as a password or access keys. When a principal assumes a role, the role provides temporary security credentials for that session. A trust policy names who may assume the role. A permissions policy names what the role may do.
@@ -130,7 +134,7 @@ The chapter’s profile example names a Region and an output format. It contains
 
 ### S3
 
-The S3 default-settings page says new buckets and their objects are private, and Block Public Access is on by default. The Block Public Access page says those settings override a public policy, and S3 rejects a request the setting prohibits. The four settings are BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy and RestrictPublicBuckets. https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-settings.html and https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+The S3 default-settings page says new buckets and their objects are private, and Block Public Access is on by default. The Block Public Access page, rechecked 25 December 2026, says those settings override a public policy, and S3 rejects a request the setting prohibits. The four settings are BlockPublicAcls, IgnorePublicAcls, BlockPublicPolicy and RestrictPublicBuckets. `BlockPublicPolicy` set to true rejects `PutBucketPolicy` when the policy allows public access. The same page says enabling `BlockPublicPolicy` does not affect existing access point or bucket policies. `RestrictPublicBuckets` set to true restricts access to a bucket with a public policy to AWS service principals and authorised users in the owner’s account, and blocks public and cross-account access derived from any public policy. The settings do not alter an existing policy. Order matters. A public policy attached first stays attached when `BlockPublicPolicy` is turned on later. A public policy sent after `BlockPublicPolicy` is on is rejected. https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-settings.html and https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
 
 The IAM evaluation page says identity-based policies and resource-based policies are a union, and an explicit deny overrides an allow. https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
 
@@ -186,13 +190,13 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 
 ### Lab 1 — Which Region’s resources (investigation)
 
-- **Teaches:** a client sees the Region it names.
-- **Reader controls:** read two supplied client notes. Note A says Region `us-east-1` and lists bucket `lab-east`. Note B says Region `eu-west-1` and lists no bucket.
-- **On screen:** the Region and the bucket list for the note the reader selects.
-- **Rules:** note A shows `lab-east`. Note B shows an empty list. The AWS page says resources are not replicated across Regions. A cross-Region Moto listing was not used for this lab.
-- **Failure to discover:** expect `lab-east` in the `eu-west-1` note.
-- **Sketch:** two Region cards.
-- **Simplified:** supplied notes. No AWS account.
+- **Teaches:** an EC2 client sees the Region it names. S3 `ListBuckets` lists the account’s buckets from either client Region.
+- **Reader controls:** choose the EC2 notes or the S3 notes. EC2 note A is a `us-east-1` client and lists one instance. EC2 note B is a `eu-west-1` client and lists 0 reservations. S3 note A is a `us-east-1` client and lists bucket `codex-region-east`, created in `us-east-1`. S3 note B is a `eu-west-1` client and lists the same bucket.
+- **On screen:** the list for the note the reader selects.
+- **Rules:** the `us-east-1` EC2 note shows the instance. The `eu-west-1` EC2 note shows 0 reservations. Both S3 notes show `codex-region-east`. The EC2 page says a client sees the resources tied to the Region it specified. The `ListBuckets` page says the call returns all buckets owned by the authenticated sender. These notes are the Moto run in section 4. A real AWS listing was **NOT RUN**.
+- **Failure to discover:** expect the `eu-west-1` EC2 note to show the `us-east-1` instance, or expect the `eu-west-1` S3 note to hide `codex-region-east`.
+- **Sketch:** an EC2 pair and an S3 pair.
+- **Simplified:** recorded Moto notes. No AWS account.
 
 ### Lab 2 — A profile with no key (investigation)
 
@@ -237,13 +241,13 @@ output = text
 
 ### Lab 5 — Public policy and the two block flags (adjust)
 
-- **Teaches:** Block Public Policy and Restrict Public Buckets each refuse a public policy. A private policy stays private.
-- **Reader controls:** set whether the policy is public, and set each of the two flags.
+- **Teaches:** `BlockPublicPolicy` rejects a new public policy and leaves an existing public policy in place. `RestrictPublicBuckets` cuts anonymous access under an existing public policy. Order matters.
+- **Reader controls:** choose `policy-then-flag` or `flag-then-policy`. Set `BlockPublicPolicy` and `RestrictPublicBuckets`. The policy in each case allows public access.
 - **On screen:** `allowed`, `refused` or `private`.
-- **Rules:** public policy with both flags off: `allowed`. Public policy with Block Public Policy on: `refused`. Public policy with Restrict Public Buckets on: `refused`. Private policy with both flags off: `private`. Private policy with both flags on: `private`.
-- **Failure to discover:** treat a public policy as allowed after either flag is on.
-- **Sketch:** a policy card and two flags.
-- **Simplified:** the checker applies the documented AWS rules. It is not a Moto read.
+- **Rules:** `policy-then-flag` with both flags off: `allowed`. `policy-then-flag` with only `BlockPublicPolicy` on: `allowed`, because that setting does not affect an existing policy. `policy-then-flag` with `RestrictPublicBuckets` on: `refused`. `flag-then-policy` with `BlockPublicPolicy` on: `refused`, because the new public policy is rejected. `flag-then-policy` with `BlockPublicPolicy` off and `RestrictPublicBuckets` on: `refused`. A private policy with both flags on: `private`.
+- **Failure to discover:** treat `BlockPublicPolicy` as a cut-off for a policy that was already attached, or ignore the order.
+- **Sketch:** two order cards and two flags.
+- **Simplified:** the checker applies the documented AWS rules. It is not a Moto read. A real `PutBucketPolicy` was **NOT RUN**.
 
 ### Lab 6 — Launch, read the rule, terminate (build)
 
@@ -293,21 +297,21 @@ output = text
 
 ### Python exercise B — Public access decision
 
-**Task.** `public_decision(policy_public, block_public_policy, restrict_public_buckets)` returns `"private"` when `policy_public` is false. When the policy is public, return `"refused"` if either flag is true. Otherwise return `"allowed"`.
+**Task.** `public_decision(order, policy_public, block_public_policy, restrict_public_buckets)` receives `"policy-then-flag"` or `"flag-then-policy"`. Return `"private"` when `policy_public` is false and the order is not a rejected new policy. When the order is `"flag-then-policy"` and `block_public_policy` is true, return `"refused"` for a public policy that has not yet been attached. When a public policy is already attached, return `"refused"` only if `restrict_public_buckets` is true. Otherwise return `"allowed"`.
 
-**Starter.** Return `"allowed"` whenever the policy is public, and ignore both flags.
+**Starter.** Return `"refused"` whenever either flag is true, and ignore the order.
 
-**Hint.** Either block flag refuses a public policy.
+**Hint.** `BlockPublicPolicy` rejects a new public policy. It does not cut access under a policy that is already attached. `RestrictPublicBuckets` does that.
 
-**Solution sketch.** If the policy is not public, return `"private"`. If either flag is true, return `"refused"`. Otherwise return `"allowed"`.
+**Solution sketch.** If the order is `"flag-then-policy"` and `block_public_policy` is true and the caller is trying to attach a public policy, return `"refused"`. If the policy is not public, return `"private"`. If `restrict_public_buckets` is true, return `"refused"`. Otherwise return `"allowed"`.
 
-**Check values, written here and tested by the script.** `(True, False, False)` is `allowed`. `(True, True, False)` is `refused`. `(True, False, True)` is `refused`. `(False, False, False)` is `private`. `(False, True, True)` is `private`.
+**Check values, written here and tested by the script.** `("policy-then-flag", True, False, False)` is `allowed`. `("policy-then-flag", True, True, False)` is `allowed`. `("policy-then-flag", True, False, True)` is `refused`. `("flag-then-policy", True, True, False)` is `refused`. `("flag-then-policy", True, False, True)` is `refused`. `("policy-then-flag", False, True, True)` is `private`.
 
 ### Thinking 1
 
-**Task.** A CLI profile names Region `eu-west-1`. The reader lists buckets and expects to see a bucket that was created in `us-east-1`. What should the list show, according to the Regions page?
+**Task.** A CLI profile names Region `eu-west-1`. The reader describes EC2 instances and expects to see an instance that was launched in `us-east-1`. What should that list show, according to the EC2 Regions page? What does the S3 `ListBuckets` page say a bucket list returns?
 
-**Answer.** The `eu-west-1` resources. The page says resources are not replicated across Regions, and a client sees the Region it specified.
+**Answer.** The EC2 list shows the `eu-west-1` instances. The EC2 page says a client sees the resources tied to the Region it specified. The `ListBuckets` page says the call returns all buckets owned by the authenticated sender. S3 listing is the exception to the EC2 Region lesson.
 
 ### Thinking 2
 
@@ -329,12 +333,12 @@ output = text
 
 ### Checkpoint
 
-1. **What does a Region isolation rule say about a bucket created in another Region?** The other Region’s resources are not shown, and resources are not replicated across Regions.
+1. **What does a `eu-west-1` EC2 client show for an instance launched in `us-east-1`?** It does not show that instance. The EC2 page says a client sees the resources tied to the Region it specified. S3 `ListBuckets` still lists the account’s buckets.
 2. **What does assuming a role return?** Temporary security credentials for that session.
 3. **How is a named profile written in the config file?** `[profile user1]`.
 4. **In the signed lab, what did user `reader` receive?** `lab note`.
 5. **In the signed lab, what did user `bare` receive?** `AccessDenied` and status `403`.
-6. **What does the policy checker return for a public policy when Block Public Policy is on?** `refused`.
+6. **A public policy is attached, and then Block Public Policy is turned on. Restrict Public Buckets stays off. What does the checker return for anonymous access?** `allowed`. Block Public Policy does not affect an existing policy. Restrict Public Buckets is the setting that cuts anonymous access.
 7. **What was the recorded instance state after terminate?** `terminated`.
 8. **How long is CloudTrail Event history?** 90 days of management events in a Region.
 
@@ -353,7 +357,7 @@ output = text
 - A Moto script that creates users `owner`, `clerk` and `blocked`, a bucket `codex-project`, and object `report.txt` with body `project report`.
 - `owner` has Allow `s3:GetObject` on that bucket. `clerk` has no policy. `blocked` has Allow and Deny for `s3:GetObject`.
 - Setup runs before `@set_initial_no_auth_action_count(0)`. Each signed read runs inside that decorator.
-- A policy-checker run for a public policy on a second bucket name, with Block Public Policy off and then on. The checker does not call Moto.
+- A policy-checker run for a public policy on a second bucket name. One case attaches the policy first and then turns Block Public Policy on, with Restrict Public Buckets off. The other case turns Block Public Policy on first and then tries to attach the public policy. The checker does not call Moto.
 - Clean-up that deletes the object and the bucket and lists remaining buckets and the three users.
 - The recorded results, for the offline route.
 
@@ -361,7 +365,7 @@ output = text
 
 1. **Question.** Write the question above.
 2. **Collect.** Create the users, keys, bucket and object. Turn permission checks on. Read as each user.
-3. **Inspect.** Run the policy checker for the public policy with the flag off and with the flag on.
+3. **Inspect.** Run the policy checker for policy first and then the flag, and for the flag first and then the policy.
 4. **Explain.** Say who could read the object in the signed run. Say what the checker decided for the public policy. Say that the anonymous Moto read failed and was not used as an AWS result.
 5. **Report.** The question, the three signed results, the two checker results, and the clean-up lists.
 6. **Clean up.** Delete the object and the bucket. List buckets and users.
@@ -374,13 +378,13 @@ output = text
 - `clerk` was refused with `AccessDenied` and status `403`.
 - `blocked` was refused with `AccessDenied` and status `403`.
 
-The policy checker recorded: public policy and Block Public Policy off, `allowed`; public policy and Block Public Policy on, `refused`.
+The policy checker recorded: policy first, then Block Public Policy on, Restrict Public Buckets off, `allowed`. Flag first, then the public policy, Block Public Policy on, `refused`. Policy first, then Restrict Public Buckets on, `refused`.
 
 An unsigned Moto read in permission mode raised `ClientError` with `403` and `Forbidden`. The traceback ended in `KeyError: 'HTTP_AUTHORIZATION'`. That call is not evidence that AWS refused or allowed the object.
 
 After the object and the bucket were deleted, the bucket list was empty. Users `blocked`, `clerk` and `owner` were still listed.
 
-Who can read the object in that signed run: `owner`. `clerk` and `blocked` cannot. On AWS, a public policy is a separate question, and the checker says Block Public Policy refuses that public policy. The AWS request was **NOT RUN**.
+Who can read the object in that signed run: `owner`. `clerk` and `blocked` cannot. On AWS, a public policy is a separate question. Block Public Policy rejects a new public policy and does not affect a policy that is already attached. Restrict Public Buckets cuts anonymous access under an existing public policy. The AWS request was **NOT RUN**.
 
 ### Rubric
 
@@ -411,7 +415,8 @@ The terminal can run the Moto script. Do not claim that a panel creates an AWS b
 | Signed `denied` | `AccessDenied` 403 | Project mapping |
 | Default dummy key with checks on | `InvalidAccessKeyId` 403 | Setup warning |
 | Anonymous read with checks on | boto3 `403` `Forbidden`; traceback `KeyError: 'HTTP_AUTHORIZATION'` | Project explanation |
-| Policy checker | the five cases in exercise B | Lab 5 and exercise B |
+| Policy checker | the six cases in exercise B | Lab 5 and exercise B |
+| Region listing | S3 `eu-west-1` listed `codex-region-east`; EC2 `eu-west-1` returned 0 reservations | Lab 1 and Thinking 1 |
 | Role session | ARN above, key prefix `ASIA`, session token present | Lab 3 |
 | EC2 | `pending`, TCP 443 from `10.0.0.0/16`, then `terminated` | Lab 6 |
 | Lambda create | `lab-fn`, `python3.12`, `Active`; list empty after delete | Section 4 |

@@ -21,10 +21,12 @@ def signed_decision(identity, resource):
     return "implicit-deny"
 
 
-def public_decision(policy_public, block_public_policy, restrict_public_buckets):
+def public_decision(order, policy_public, block_public_policy, restrict_public_buckets):
+    if order == "flag-then-policy" and policy_public and block_public_policy:
+        return "refused"
     if not policy_public:
         return "private"
-    if block_public_policy or restrict_public_buckets:
+    if restrict_public_buckets:
         return "refused"
     return "allowed"
 
@@ -104,14 +106,25 @@ def main():
     require('Identity `["allow"]` and resource `[]`: `allow`')
     require('Identity `["deny"]` and resource `["allow"]`: `explicit-deny`')
 
-    assert public_decision(True, False, False) == "allowed"
-    assert public_decision(True, True, False) == "refused"
-    assert public_decision(True, False, True) == "refused"
-    assert public_decision(False, False, False) == "private"
-    assert public_decision(False, True, True) == "private"
-    require("`(True, False, False)` is `allowed`")
-    require("`(True, True, False)` is `refused`")
-    require("`(False, True, True)` is `private`")
+    assert public_decision("policy-then-flag", True, False, False) == "allowed"
+    assert public_decision("policy-then-flag", True, True, False) == "allowed"
+    assert public_decision("policy-then-flag", True, False, True) == "refused"
+    assert public_decision("flag-then-policy", True, True, False) == "refused"
+    assert public_decision("flag-then-policy", True, False, True) == "refused"
+    assert public_decision("policy-then-flag", False, True, True) == "private"
+    require('`("policy-then-flag", True, True, False)` is `allowed`')
+    require('`("flag-then-policy", True, True, False)` is `refused`')
+    require('`("policy-then-flag", False, True, True)` is `private`')
+    require("codex-region-east")
+    require("0 reservations")
+    require("does not affect existing access point or bucket policies")
+    require("ListBuckets")
+    require("policy-then-flag")
+    require("flag-then-policy")
+    if "Note B says Region `eu-west-1` and lists no bucket" in BRIEF:
+        raise AssertionError("Lab 1 still treats S3 listing as Region-isolated")
+    if "Public policy with Block Public Policy on: `refused`" in BRIEF:
+        raise AssertionError("Lab 5 still treats Block Public Policy as a cut-off for an existing policy")
 
     check_time()
     print("all checks passed")
