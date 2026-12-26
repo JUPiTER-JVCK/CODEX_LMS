@@ -167,10 +167,10 @@ def main():
         string.get_by_role('button', name='Check').click()
         check('stored' in string.locator('.remal-result').inner_text().lower() or 'does not' in string.locator('.remal-result').inner_text(),
               'the lab accepts the source explanation (%s)' % string.locator('.remal-result').inner_text())
-        check('strings on the shipped greet printed' in page.inner_text('body') and 'ifmmp!gsH' in page.inner_text('body'),
+        check('strings on the shipped greet printed' in page.inner_text('body') and 'ifmmp!gspn!uif!cppl' in page.inner_text('body'),
               'the strings commentary opens after a correct check')
-        check('A later YARA rule that looks for that contiguous run will miss this build' not in page.inner_text('body'),
-              'the later YARA miss stays closed until the versions lab is checked')
+        check('matched A, B and C' not in page.inner_text('body'),
+              'the version match sentence stays closed until the versions lab is checked')
 
         yara = lab(page, 'lab-remal-yara')
         check(yara.count() == 1, 'lab-remal-yara is on the chapter')
@@ -215,9 +215,8 @@ def main():
         check(rows['greet_utf16.bin'].endswith('match') and 'no match' not in rows['greet_utf16.bin'], 'the good rule matches B')
         check('no match' in rows['hello-only.txt'] and 'no match' in rows['notes.txt'],
               'the good rule matches neither clean file')
-        # Captured yara of this Linux build did not match greet_addone: the add-one bytes are split.
-        check('no match' in rows['greet_addone'],
-              'the model matcher agrees with the stored yara miss on greet_addone (%s)' % rows['greet_addone'])
+        check(rows['greet_addone'].endswith('match') and 'no match' not in rows['greet_addone'],
+              'the good rule matches the add-one build (%s)' % rows['greet_addone'])
         check('matched A and missed B and C' not in versions.inner_text(),
               'the versions lab does not print the grid answer before Check')
         check('A rule that looks only for the plain ASCII greeting matches A' not in page.inner_text('body'),
@@ -232,8 +231,8 @@ def main():
         versions.get_by_role('button', name='Check').click()
         check('A rule that looks only for the plain ASCII greeting matches A' in page.inner_text('body'),
               'the version commentary opens after a correct check')
-        check('A later YARA rule that looks for that contiguous run will miss this build' in page.inner_text('body'),
-              'the later YARA miss opens after the versions lab is checked')
+        check('matched A, B and C' in page.inner_text('body'),
+              'the version match sentence opens after the versions lab is checked')
 
         notes = page.locator('.remal-model')
         check(notes.count() >= 8, 'each lab shows a simplified-model or capture note (%d)' % notes.count())
@@ -247,6 +246,7 @@ def main():
             'greet.c', 'greet_addone.c', 'greet', 'greet_addone', 'greet_utf16.bin',
             'hello-only.txt', 'notes.txt', 'book_greeting.yar', 'hello_only.yar',
             'greet.objdump.txt', 'greet_addone.objdump.txt', 'ghidra-decompile.txt',
+            'ghidra-addone.txt',
             'runner-SHA256SUMS', 'yara-greet.txt', 'yara-addone.txt', 'yara-utf16.txt',
             'yara-hello-only.txt', 'yara-notes.txt', 'yara-shipped.txt', 'yr-shipped.txt',
         ]
@@ -263,6 +263,7 @@ def main():
             'greet.objdump.txt': 'captures/greet.objdump.txt',
             'greet_addone.objdump.txt': 'captures/greet_addone.objdump.txt',
             'ghidra-decompile.txt': 'captures/ghidra-decompile.txt',
+            'ghidra-addone.txt': 'captures/ghidra-addone.txt',
             'runner-SHA256SUMS': 'captures/SHA256SUMS',
             'yara-greet.txt': 'captures/yara-greet.txt',
             'yara-addone.txt': 'captures/yara-addone.txt',
@@ -302,7 +303,7 @@ def main():
               'the samples are not called malware')
         check('#HEX' not in body and 'Do not claim that a panel' not in body, 'the reader page has no author notes')
         check('Ghidra shows param_1' not in body, 'the name exercise matches the shipped decompile')
-        check('not a runner capture' in body, 'the later greet_addone listing is not called a runner capture')
+        check('subtracts 1' in body or 'subtract of 1' in body, 'the chapter describes the subtract loop')
         sums = open(os.path.join(DATA, 'SHA256SUMS'), encoding='utf-8').read()
         for name in ['captures/yara-shipped.txt', 'captures/yr-shipped.txt', 'captures/yara-greet.txt',
                      'captures/greet_addone.objdump.txt', 'captures/ghidra-decompile.txt']:
