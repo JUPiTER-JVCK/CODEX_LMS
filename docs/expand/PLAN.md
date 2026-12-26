@@ -119,9 +119,9 @@ A Step 4 chapter may measure 120 to 180 minutes with the formula in `tools/restr
 
 Wave 1 is released: `docker`, `cloud`, `devtools` and `hdmi`, in v3.3.3 from `main` at `8f56569`. Gotti approved the four Wave 1 plans on 26 December 2026, with the changes in that approval. `docker` is a new chapter after `#containers` and before `#cloud`. `hdmi` is a new chapter after `#hardware`. The HDMI ID is `hdmi`. DisplayPort gets one sentence and no lesson. `cloud` and `devtools` keep every existing ID. Do not write the `hardware` chapter.
 
-Wave 2 is open: `aws`, `gcp`, `foundry` and `cloudflare`. The base is `8f56569`. `expand/v4` was recreated from that commit. All four briefs are approved, in PRs #95 to #98. Do not merge those research pull requests, PRs #85 to #92, or any capture branch. Wave 2 starts with build plans only. The four plans are `docs/expand/plans/aws.md`, `gcp.md`, `foundry.md` and `cloudflare.md`. Do not write chapter text until Gotti approves those plans.
+Wave 2 is open: `aws`, `gcp`, `foundry` and `cloudflare`. The base is `8f56569`. `expand/v4` was recreated from that commit. All four briefs are approved, in PRs #95 to #98. Do not merge those research pull requests, PRs #85 to #92, or any capture branch. Gotti approved the four plans on 26 December 2026, with the corrections in that approval. The plans are `docs/expand/plans/aws.md`, `gcp.md`, `foundry.md` and `cloudflare.md`. Build `aws` first. Do not start `gcp`, `foundry` or `cloudflare` until the aws chapter is reported.
 
-Proposed reading order, waiting for Gotti: `aws`, `gcp` and `cloudflare` after `#cloud` and before `#terraform`; `foundry` after `#ai-evals` and before `#ai-security`. After the four chapters the book would have 202 chapters. The lead places them. Permanent IDs stay.
+Approved reading order: `aws`, `gcp` and `cloudflare` after `#cloud` and before `#terraform`; `foundry` after `#ai-evals` and before `#ai-security`. After the four chapters the book would have 202 chapters. After `aws` alone the book has 199 chapters. The lead places them. Permanent IDs stay.
 
 The rules below apply to every new chapter and to every expanded chapter in this step.
 
