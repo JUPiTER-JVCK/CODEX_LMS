@@ -92,8 +92,9 @@ def main():
 
         lab = page.locator('#lab-winad-logon')
         check(lab.count() == 1, 'lab-winad-logon is on the chapter')
-        hidden = lab.locator('.winad-trace').inner_text()
-        check('BOOK-DC' not in hidden and '4768' not in hidden, 'logon events stay hidden until the reader answers (%s)' % hidden)
+        shown = lab.locator('.winad-trace').inner_text()
+        check('BOOK-DC' in shown and '4768' in shown and '4769' in shown and '4624' in shown,
+              'logon event rows are shown before check (%s)' % shown)
         lab.get_by_role('button', name='Domain logon').click()
         lab.get_by_role('button', name='Kerberos available').click()
         lab.get_by_label('Where is 4768 written').fill('domain controller')
