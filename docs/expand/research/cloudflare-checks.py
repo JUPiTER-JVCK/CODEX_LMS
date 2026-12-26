@@ -73,6 +73,16 @@ def main():
     require("start with Workers")
     require("NOT RUN")
     require("no header that states the answer")
+    require("request 1 sets the counter to 1 and is allowed")
+    require("Request 3 raises the counter above 2 and is blocked")
+    require("a few seconds")
+    require("lock icon")
+    require("expired, self-signed or missing certificate can produce 526")
+    require("missing certificate can produce 525")
+    if "Count 2 reaches the limit and is block" in BRIEF:
+        raise AssertionError("Lab 5 still blocks the request that reaches a limit of 2")
+    if "### Lab 4 — Full or Full (strict)" in BRIEF:
+        raise AssertionError("Lab 4 is still the old Full versus Full (strict) card")
     if "X-Answer" in BRIEF:
         raise AssertionError("the brief still names the header that stated the answer")
     for number in range(1, 9):

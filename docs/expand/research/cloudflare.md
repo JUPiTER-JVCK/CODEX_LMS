@@ -25,7 +25,7 @@ The reading-order number is a lead decision.
 - Say that nameservers answer for a zone, and read a recorded NS answer.
 - Tell a proxied record from a DNS-only record, and say which record types can be proxied.
 - Say what CDN caching does for a proxied hostname.
-- Name the TLS modes and say what Full and Full (strict) do to the origin connection.
+- Name the TLS modes, explain Flexible, and say what each mode does with a valid, expired, self-signed or missing origin certificate.
 - Say that the WAF checks requests with rulesets, custom rules, managed rules and rate limiting rules.
 - Say that DDoS protection is automatic on every plan for layers 3/4 and 7.
 - Say that Tunnel uses outbound-only connections from `cloudflared`.
@@ -127,11 +127,27 @@ A local `wrangler dev` cache is not Cloudflare’s global network. The project r
 
 The encryption-modes page, accessed 25 December 2026, names Off, Flexible, Full, Full (strict), and Strict (SSL-Only Origin Pull). Full uses HTTPS to the origin when the visitor uses HTTPS, and does not validate the origin certificate. Full (strict) validates the origin certificate. Strict is Enterprise only. https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/
 
+The Off page, rechecked 25 December 2026, says Off redirects any HTTPS request to plaintext HTTP. https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/off/
+
+The Flexible page, rechecked 25 December 2026, says HTTPS requests on port 443 are encrypted between the visitor and Cloudflare. Cloudflare uses HTTP to connect to the origin for those requests, so the origin does not need an SSL certificate for that traffic. The page diagram labels the visitor-to-Cloudflare hop encrypted and the Cloudflare-to-origin hop unencrypted. If the origin redirects HTTP to HTTPS, Flexible creates a redirect loop. https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/flexible/
+
+The mixed-content page says that when a site loads all resources over HTTPS, visitors observe a lock icon in the address bar. The visitor’s browser judges the HTTPS connection it opened to Cloudflare. In Flexible that connection is encrypted, so the lock can appear, while the later hop from Cloudflare to the origin is HTTP. https://developers.cloudflare.com/ssl/troubleshooting/mixed-content-errors/
+
+The Full page, rechecked 25 December 2026, says the origin certificate is not validated. It can be expired, self-signed, or missing a matching name. The origin must present a certificate, or visitors may see a 525 error. https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/
+
+The Full (strict) page says the certificate must be within its validity period, chain to a trusted CA, and match the hostname. Otherwise visitors may see a 526 error. https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/
+
+The Strict page says connections to the origin always use SSL/TLS, and the origin certificate is validated the same way as Full (strict). Strict is Enterprise only. https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull/
+
 No zone TLS setting was changed. **NOT RUN**.
 
 ### WAF, rate limiting and DDoS
 
 The WAF overview, accessed 25 December 2026, says the WAF checks incoming requests and filters traffic with rulesets. Custom rules, managed rules and rate limiting rules are listed features. Rate limiting rules define a limit and the action when the limit is reached. https://developers.cloudflare.com/waf/
+
+The request-rate page, rechecked 25 December 2026, uses a rule with Requests `1`. Request 1 sets the counter to 1 and is allowed, because the counter is within the limit. A later matching request that raises the counter to 2 is blocked, because the counter is above the limit. With a limit of 2, the same rule therefore allows the requests that set the counter to 1 and 2, and blocks the request that raises the counter to 3. https://developers.cloudflare.com/waf/rate-limiting-rules/request-rate/
+
+The rate limiting rules page says counting is not designed to allow a precise number of requests to reach the origin. There may be a delay of up to a few seconds between detecting a request and updating the counters. Excess requests can still reach the origin before a block is enforced. https://developers.cloudflare.com/waf/rate-limiting-rules/
 
 The DDoS page, accessed 25 December 2026, says Cloudflare automatically detects and mitigates DDoS attacks. Standard protection covers layers 3/4 and layer 7 on every plan in the availability table. https://developers.cloudflare.com/ddos-protection/
 
@@ -201,23 +217,23 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Sketch:** three record-type cards.
 - **Simplified:** the proxy-status rule. No zone was edited.
 
-### Lab 4 — Full or Full (strict) (investigation)
+### Lab 4 — Origin certificate in each TLS mode (investigation)
 
-- **Teaches:** Full and Full (strict) both use HTTPS to the origin, and only Full (strict) validates the certificate.
-- **Reader controls:** choose Full or Full (strict) for a visitor HTTPS request.
-- **On screen:** whether the origin certificate is validated.
-- **Rules:** Full does not validate the origin certificate. Full (strict) validates it.
-- **Failure to discover:** treat the two modes as the same because both use HTTPS.
-- **Sketch:** two mode cards.
-- **Simplified:** the documentation. No certificate was checked.
+- **Teaches:** each TLS mode treats a valid, expired, self-signed or missing origin certificate differently.
+- **Reader controls:** choose Off, Flexible, Full, Full (strict) or Strict. Then choose a valid certificate, an expired certificate, a self-signed certificate, or no certificate. The visitor request is HTTPS. The lab uses the default trust store.
+- **On screen:** what the cited page says happens.
+- **Rules:** Off redirects the HTTPS request to HTTP, so the origin certificate is not the connection the visitor keeps. Flexible encrypts the visitor hop and uses HTTP to the origin, so a valid, expired, self-signed or missing origin certificate is not checked on that hop; if the origin redirects HTTP to HTTPS, the Flexible page says the result is a redirect loop. Full does not validate the certificate, so a valid, expired or self-signed certificate can be used; a missing certificate can produce 525. Full (strict) accepts a valid certificate that meets the three requirements, and an expired, self-signed or missing certificate can produce 526. Strict validates the certificate the same way as Full (strict), always uses HTTPS to the origin, and is Enterprise only.
+- **Failure to discover:** treat an expired certificate as a Full failure, or treat a missing certificate as acceptable in Full (strict).
+- **Sketch:** five mode cards and four certificate cards.
+- **Simplified:** the documentation. No certificate was checked. **NOT RUN**.
 
 ### Lab 5 — A rate limit and a DDoS rule (investigation)
 
-- **Teaches:** a rate limiting rule acts when a request count reaches the limit, and DDoS protection is automatic.
-- **Reader controls:** read a supplied rule: path `/lab`, limit 2 requests, action block. Then read three supplied request counts: 1, 2 and 3.
-- **On screen:** allow or block for each count, and whether DDoS protection needs a custom rule to be on.
-- **Rules:** count 1 is allow. Count 2 reaches the limit and is block. Count 3 is block. The DDoS page says protection is automatic.
-- **Failure to discover:** allow the request that reaches the limit, or wait for a custom rule before DDoS protection applies.
+- **Teaches:** with a limit of 2, the first two matching requests stay within the limit, and the third is blocked. Counting can lag by a few seconds. DDoS protection is automatic.
+- **Reader controls:** read a supplied rule: path `/lab`, limit 2 requests, action block. Then read three supplied matching requests, numbered 1, 2 and 3.
+- **On screen:** allow or block for each request, and whether DDoS protection needs a custom rule to be on.
+- **Rules:** request 1 sets the counter to 1 and is allowed. Request 2 sets the counter to 2 and is allowed. Request 3 raises the counter above 2 and is blocked. The request-rate page uses that counter rule for a limit of 1, and the same rule with a limit of 2 allows requests 1 and 2. The rate limiting rules page says counting can lag by a few seconds, so an excess request can still reach the origin before the block. The DDoS page says protection is automatic.
+- **Failure to discover:** block request 2 because the count has reached the limit, or wait for a custom rule before DDoS protection applies.
 - **Sketch:** a counter and three request cards.
 - **Simplified:** a supplied rule. No WAF rule was created.
 
@@ -309,7 +325,7 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 2. **What TTL does a proxied record use by default?** Auto, which is 300 seconds.
 3. **What does `CF-Cache-Status: HIT` mean on the cache page?** The resource was found in cache.
 4. **Which TLS mode validates the origin certificate and is available beyond Enterprise?** Full (strict).
-5. **What does a rate limiting rule define?** A limit for matching requests, and the action when the limit is reached.
+5. **With a rate limit of 2, what happens to matching requests 1, 2 and 3?** Requests 1 and 2 are allowed. Request 3 is blocked. Counting can lag by a few seconds.
 6. **Which side starts a Tunnel connection?** The origin, through `cloudflared`, outbound to Cloudflare.
 7. **Which product fits a table of orders?** D1.
 8. **In the recorded lab response for `/lab-note`, was `Age` present?** No.
