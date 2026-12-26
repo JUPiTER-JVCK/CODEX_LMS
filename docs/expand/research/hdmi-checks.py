@@ -22,15 +22,16 @@ def dumps():
 
 def checksum_rules():
     match = re.search(
-        r"The supplied dump is 256 bytes\. The base checksum byte is `(\d+)`, "
+        r"The supplied dump is 256 bytes\. The base checksum byte is `0x([0-9a-f]+)`, "
         r"the sum of the first 128 bytes is `(\d+)`, and that sum modulo 256 is `(\d+)`\. "
-        r"The extension checksum byte is `(\d+)`, the sum of the second 128 bytes is `(\d+)`, "
+        r"The extension checksum byte is `0x([0-9a-f]+)`, the sum of the second 128 bytes is `(\d+)`, "
         r"and that sum modulo 256 is `(\d+)`\.",
         BRIEF,
     )
     if not match:
         raise AssertionError("checksum sentence was not found")
-    return [int(item) for item in match.groups()]
+    base_hex, base_total, base_mod, ext_hex, ext_total, ext_mod = match.groups()
+    return [int(base_hex, 16), int(base_total), int(base_mod), int(ext_hex, 16), int(ext_total), int(ext_mod)]
 
 
 def rate_rules():
@@ -48,12 +49,15 @@ def python_a():
     match = re.search(
         r"`tmds_gbps\(4400, 2250, 60\)` is `([0-9.]+)`\. "
         r"`tmds_gbps\(4400, 2250, 30\)` is `([0-9.]+)`\. "
-        r"`tmds_gbps\(4400, 2250, 120\)` is `([0-9.]+)`\.",
+        r"`tmds_gbps\(4400, 2250, 120\)` is `([^`]+)`\. "
+        r"`frl_gbps\(1188, 8\)` is `([0-9.]+)`\. "
+        r"`frl_gbps\(1188, 10\)` is `([0-9.]+)`\.",
         BRIEF,
     )
     if not match:
         raise AssertionError("Python A check-value sentence was not found")
-    return [float(item) for item in match.groups()]
+    rate60, rate30, rate120, frl8, frl10 = match.groups()
+    return [float(rate60), float(rate30), rate120, float(frl8), float(frl10)]
 
 
 def python_b():
@@ -70,7 +74,23 @@ def python_b():
 
 
 def tmds_gbps(htotal, vtotal, refresh):
-    return round(htotal * vtotal * refresh * 30 / 1_000_000_000, 2)
+    rate = round(htotal * vtotal * refresh * 30 / 1_000_000_000, 2)
+    if rate > 18:
+        return "not TMDS"
+    return rate
+
+
+def frl_gbps(pixel_clock_mhz, bits):
+    return round(pixel_clock_mhz * bits * 3 * 18 / 16 / 1000, 3)
+
+
+def forum_code(edid):
+    marker = bytes.fromhex("d85dc4")
+    index = edid.find(marker)
+    if index < 0:
+        return None
+    # OUI, version, max TMDS, flags, then the Max FRL byte.
+    return edid[index + 6] >> 4
 
 
 def starter_payload(refresh):
@@ -130,18 +150,18 @@ def check_time():
     computed = words / 200 + code / 6 + runs * 0.5 + labs * 5 + py * 12 + term * 5 + questions
     assert words == 12600, words
     assert code == 48, code
-    assert labs == 8
+    assert labs == 9
     assert py == 2
     assert term == 5
     assert questions == 8
     assert 160 <= minutes <= 180
     assert abs(computed - minutes) < 0.01, (computed, minutes)
-    assert abs(minutes - 170) < 0.01, minutes
+    assert abs(minutes - 175) < 0.01, minutes
     for row in rows:
         row_minutes = row[0] / 200 + row[1] / 6 + row[2] * 0.5 + row[3] * 5 + row[4] * 12 + row[5] * 5 + row[6]
         assert abs(row_minutes - row[7]) < 0.01, (row, row_minutes)
-    require("63 + 8 + 2 + 40 + 24 + 25 + 8 = 170 minutes")
-    require("New chapter. Planned time: **170 minutes**")
+    require("63 + 8 + 2 + 45 + 24 + 25 + 8 = 175 minutes")
+    require("New chapter. Planned time: **175 minutes**")
 
 
 def main():
@@ -154,7 +174,18 @@ def main():
     require("Premium High Speed HDMI Cable: certified for 4K up to 18 Gbit/s")
     require("Ultra High Speed HDMI Cable: up to 48 Gbit/s")
     require("11.944")
-    require("35.64")
+    require("32.076")
+    require("40.095")
+    require("4K120 is not a TMDS mode")
+    require("0x62")
+    require("0x10")
+    require("FRL code 5")
+    require("Input Signal Plus")
+    require("HDR10+")
+    require("Dolby Vision")
+    require("Lab 9 — Software, picture mode and the input setting")
+    if "35.64" in BRIEF:
+        raise AssertionError("brief still contains the TMDS figure 35.64")
     require("wait 15 seconds")
     require("SMPTE ST 2084")
     require("Hybrid Log-Gamma")
@@ -166,14 +197,22 @@ def main():
     assert 4400 * 2250 * 30 == int(clock30) == 297000000
     assert tmds_gbps(4400, 2250, 60) == float(rate60) == 17.82
     assert tmds_gbps(4400, 2250, 30) == float(rate30) == 8.91
-    assert tmds_gbps(4400, 2250, 120) == 35.64
+    assert tmds_gbps(4400, 2250, 120) == "not TMDS"
+    assert frl_gbps(1188, 8) == 32.076
+    assert frl_gbps(1188, 10) == 40.095
     assert round(3840 * 2160 * 60 * 24 / 1_000_000_000, 3) == 11.944
 
     stated = python_a()
-    actual = [tmds_gbps(4400, 2250, 60), tmds_gbps(4400, 2250, 30), tmds_gbps(4400, 2250, 120)]
+    actual = [
+        tmds_gbps(4400, 2250, 60),
+        tmds_gbps(4400, 2250, 30),
+        tmds_gbps(4400, 2250, 120),
+        frl_gbps(1188, 8),
+        frl_gbps(1188, 10),
+    ]
     assert actual == stated, (actual, stated)
     assert starter_payload(60) == 11.94
-    require("returns `11.94`, not `17.82`")
+    require("For refresh 120 the starter returns a TMDS rate. That mode is not TMDS.")
 
     dump, other = dumps()
     assert len(dump) == 256 and len(other) == 256
@@ -182,10 +221,10 @@ def main():
     assert dump[:8] == bytes.fromhex("00ffffffffffff00")
 
     base_sum, base_total, base_mod, ext_sum, ext_total, ext_mod = checksum_rules()
-    assert dump[127] == base_sum == 98
+    assert dump[127] == base_sum == 0x62
     assert sum(dump[:128]) == base_total == 10240
     assert sum(dump[:128]) % 256 == base_mod == 0
-    assert dump[255] == ext_sum == 16
+    assert dump[255] == ext_sum == 0x10
     assert sum(dump[128:]) == ext_total == 6656
     assert sum(dump[128:]) % 256 == ext_mod == 0
 
@@ -201,6 +240,9 @@ def main():
     assert mode_support(dump, 97) == video97 == "420"
     assert mode_support(dump, 118) == video118 == "absent"
     assert mode_support(other, 118) == other118 == "video"
+    assert forum_code(dump) is None
+    assert forum_code(other) == 5
+    assert other[other.find(bytes.fromhex("d85dc4")) + 6] == 0x59
     assert mode_support(dump, 97) != "absent"
 
     # HDR static metadata extended tag 0x06, EOTF byte includes PQ and HLG.

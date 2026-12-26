@@ -31,12 +31,15 @@ Proposed chapter ID: `hdmi`. The lead decides the ID if the title change should 
 - Say that an LCD television lights the picture with a backlight, and that an OLED pixel makes its own light.
 - Say what 4:4:4, 4:2:2 and 4:2:0 mean, and that CTA-861 halves the pixel rate for YCbCr 4:2:0.
 - Name PQ and HLG as the two HDR methods in ITU-R BT.2100, and read those names from an EDID HDR block.
+- Say that HDR10 uses static metadata and 10-bit colour, and that HDR10+ and Dolby Vision use dynamic metadata.
 - Compute the pixel clock from the total timing, and the TMDS rate from that clock, 24-bit colour and 8b/10b encoding.
 - Say why 4K60 at 8-bit 4:4:4 needs a cable rated for 18 Gbit/s: the totals are 4400 × 2250, the pixel clock is 594 MHz, and the TMDS rate is 17.82 Gbit/s. The same totals at 30 Hz give 8.91 Gbit/s.
+- Say that 4K120 is not a TMDS mode. TMDS stops at 600 MHz, or 18 Gbit/s. Compute the FRL bandwidth with 16b/18b encoding.
 - Read a cable name as a bandwidth limit, and say that an HDMI version number is not a feature list.
-- Decode a real EDID: the header, both checksums, the preferred timing, the short video descriptors, the 4:2:0 list, the maximum TMDS clock and the HDR block.
+- Name the connector’s data lanes, the DDC, hot plug detect and the CEC pin.
+- Decode a real EDID: the header, both checksums in hex, the preferred timing, the short video descriptors, the 4:2:0 list, the maximum TMDS clock, the HDR block and the HDMI Forum block.
 - Name CEC, ARC, eARC and VRR, and say what HDCP does, without describing a way around it.
-- Say that a smart television runs software that can be updated, separately from the panel and the cable.
+- Say that a smart television runs an operating system and firmware that can be updated, separately from the panel and the cable, and that picture mode, Game Mode and an input setting can change what the set does with an HDMI signal.
 - On a Mac, find the display resolution, and say what Apple’s page says to do if a resolution change leaves no picture.
 
 ### Before this chapter
@@ -45,7 +48,7 @@ Proposed: `#machine`.
 
 ### Time and level
 
-New chapter. Planned time: **170 minutes**, inside the 160–180 band. Project: **90 minutes**, outside that total. Level: core. The reader has met the GPU. The reader has not been assumed to own a television.
+New chapter. Planned time: **175 minutes**, inside the 160–180 band. Project: **90 minutes**, outside that total. Level: core. The reader has met the GPU. The reader has not been assumed to own a television.
 
 ### What this chapter is not
 
@@ -68,7 +71,7 @@ Not a chapter on one television brand’s menus. Samsung and LG pages are cited 
 
 ### What is new
 
-The television and the link to it. LCD, OLED and the backlight. Chroma subsampling and HDR. The pixel clock, blanking and the TMDS rate. Cable bandwidth names and HDMI version limits. EDID and the CTA-861 extension, decoded from a real dump. CEC, ARC, eARC and VRR. HDCP as link protection. Smart-television software. The Mac’s display settings. Supplied dumps, so the reader does not need a television.
+The television and the link to it. LCD, OLED and the backlight. Chroma subsampling and HDR10, HDR10+ and Dolby Vision. The pixel clock, blanking, the TMDS rate and the FRL rate. The connector. Cable bandwidth names and HDMI version limits. EDID and the CTA-861 extension, decoded from a real dump, including the HDMI Forum block. CEC, ARC, eARC and VRR. HDCP as link protection. Smart-television software, picture mode, Game Mode and input settings. The Mac’s display settings. Supplied dumps, so the reader does not need a television.
 
 ---
 
@@ -85,15 +88,15 @@ Minutes = words / 200 + lines of code / 6 + 0.5 for each runnable example + 12 f
 | Prose | 12,600 words | 12,600 / 200 = **63** |
 | Code | 48 lines | 48 / 6 = **8** |
 | Runnable examples | 4 | 4 × 0.5 = **2** |
-| Labs | 8 | 8 × 5 = **40** |
+| Labs | 9 | 9 × 5 = **45** |
 | Python exercises | 2 | 2 × 12 = **24** |
 | Terminal or thinking | 5 | 5 × 5 = **25** |
 | Checkpoint questions | 8 | 8 × 1 = **8** |
-| **Total** | | **170** |
+| **Total** | | **175** |
 
-**63 + 8 + 2 + 40 + 24 + 25 + 8 = 170 minutes.**
+**63 + 8 + 2 + 45 + 24 + 25 + 8 = 175 minutes.**
 
-### Section budgets (must sum to 170)
+### Section budgets (must sum to 175)
 
 | Section | Words | Code lines | Runnables | Labs | Py | Term | Q | Minutes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -102,12 +105,12 @@ Minutes = words / 200 + lines of code / 6 + 0.5 for each runnable example + 12 f
 | Chroma subsampling and HDR | 1,600 | 12 | 1 | 1 | 0 | 0 | 0 | 15.500 |
 | Timing, the pixel clock and 18 Gbit/s | 1,600 | 18 | 2 | 1 | 0 | 0 | 0 | 17.000 |
 | Cables and HDMI version limits | 1,200 | 0 | 0 | 1 | 0 | 0 | 0 | 11.000 |
-| EDID, CTA-861 and a real dump | 1,800 | 18 | 1 | 1 | 0 | 0 | 0 | 17.500 |
+| EDID, CTA-861 and a real dump | 1,800 | 18 | 1 | 2 | 0 | 0 | 0 | 22.500 |
 | CEC, ARC, eARC, VRR and HDCP | 1,400 | 0 | 0 | 1 | 0 | 0 | 0 | 12.000 |
 | Smart-television software and the Mac | 1,000 | 0 | 0 | 1 | 0 | 0 | 0 | 10.000 |
 | Common mistakes, See it for real, terms | 600 | 0 | 0 | 0 | 0 | 0 | 0 | 3.000 |
 | Practice | 800 | 0 | 0 | 0 | 2 | 5 | 8 | 61.000 |
-| **Sum** | **12,600** | **48** | **4** | **8** | **2** | **5** | **8** | **170** |
+| **Sum** | **12,600** | **48** | **4** | **9** | **2** | **5** | **8** | **175** |
 
 Word check: 1400+1200+1600+1600+1200+1800+1400+1000+600+800 = 12,600. Line check: 12+18+18 = 48.
 
@@ -159,6 +162,18 @@ ITU-R BT.2100-3, approved February 2025 and in force, specifies HDR television u
 
 HDMI.org’s cable page certifies Premium High Speed for 4K60 and HDR up to 18 Gbit/s. The chapter does not claim that every HDR mode fits in 18 Gbit/s. Bit depth and chroma still change the rate.
 
+Dolby’s HDR10 and Dolby Vision page, accessed 25 December 2026, says HDR10 is static HDR with 10-bit colour. HDR10 uses static metadata: the settings are based on average values for the content. HDR10+ is 10-bit and uses dynamic metadata, and it defaults to HDR10. Dolby Vision is dynamic HDR, can use up to 12-bit colour, and defaults to HDR10 or SDR. Dolby’s page says dynamic metadata uses different settings for each scene. https://www.dolby.com/experience/home-entertainment/articles/the-difference-between-hdr10-and-dolby-vision/
+
+HDMI.org’s overview says the specification supports various static and dynamic HDR solutions. The supplied dump’s HDR static metadata block lists SMPTE ST 2084 and Hybrid Log-Gamma. edid-decode also printed a Vendor-Specific Video Data Block (HDR10+), OUI `90-84-8B`. That block is not a Dolby Vision decode. This brief did not find a Dolby Vision block in the supplied dump.
+
+### The connector
+
+Altera’s HDMI overview, accessed 25 December 2026, says the cable and connectors carry four differential pairs. In HDMI 1.4 and HDMI 2.0 those pairs are three TMDS data channels and a TMDS clock. In FRL mode the clock channel carries data as well, so the link uses four FRL lanes. The same page says the source uses the Display Data Channel (DDC) to read the sink’s E-EDID. It says Consumer Electronics Control (CEC) is optional, and that Hot-Plug Detect (HPD) is used for link detection. https://docs.altera.com/r/docs/683798/23.4/hdmi-ip-user-guide/hdmi-overview
+
+FeinTech’s connector note says EDID data is exchanged on the DDC, that CEC is a single-pin bidirectional serial bus, and that pin 19 is hot-plug detection. https://feintech.eu/en/blogs/know-how/die-hdmi-verbindung
+
+The HDMI adopter specification’s pin table was not downloaded. The chapter teaches those four parts of the connector: the data lanes, the DDC that carries EDID, hot plug detect, and the CEC pin.
+
 ### Timing, pixel clock and the cable rate
 
 **TESTED.** CTA-861-H lists VIC 97, 3840 × 2160 progressive at 60 Hz, with horizontal total 4400, vertical total 2250, and pixel clock 594.000 MHz. VIC 95, the same picture at 30 Hz, has the same totals and pixel clock 297.000 MHz. VIC 118, the same picture at 120 Hz, has the same totals and pixel clock 1188.000 MHz.
@@ -175,9 +190,16 @@ Three channels of 8-bit colour are 24 bits. With 8b/10b encoding, each pixel occ
 
 - 4K60: 594000000 × 30 = 17,820,000,000 bits per second, which is **17.82** Gbit/s.
 - 4K30: 297000000 × 30 = 8,910,000,000 bits per second, which is **8.91** Gbit/s.
-- 4K120: 1188000000 × 30 = 35,640,000,000 bits per second, which is **35.64** Gbit/s.
 
-17.82 is under the Premium cable’s 18 Gbit/s and over the High Speed cable’s 10.2 Gbit/s. That is why 4K60 at 8-bit 4:4:4 needs the 18 Gbit/s cable. 8.91 fits in 10.2, which matches the cable page’s statement that High Speed includes 4K at 30 Hz. 35.64 is over 18 and under 48, which matches the Ultra High Speed cable’s 4K120 statement.
+17.82 is under the Premium cable’s 18 Gbit/s and over the High Speed cable’s 10.2 Gbit/s. That is why 4K60 at 8-bit 4:4:4 needs the 18 Gbit/s cable. 8.91 fits in 10.2, which matches the cable page’s statement that High Speed includes 4K at 30 Hz.
+
+4K120 is not a TMDS mode. FeinTech’s note says HDMI 2.0 has a bandwidth of 600 MHz, and that TMDS at 3 × 600 MHz is up to 18 Gbit/s, which is not enough for 4K at 120 Hz. AMD’s PG351 clocking page says a data clock of 1188 MHz exceeds the TMDS bandwidth, so FRL mode is used. VIC 118’s pixel clock is 1188 MHz. Do not write a 4K120 TMDS rate.
+
+AMD PG351, release date 24 July 2026, accessed 25 December 2026, gives the FRL bandwidth as pixel clock × bits per component × 3 × 18/16, because HDMI 2.1 uses 16/18 encoding. The page’s example uses a 1188 MHz pixel clock and 8 bits: `1188 × 8 × 3 × 18/16 = 32.076` Gbit/s. VIC 118 uses that same 1188 MHz pixel clock, so the same arithmetic is the 8-bit 4K120 FRL figure. https://docs.amd.com/r/en-US/pg351-v-hdmi-rxss1/Clocking
+
+**TESTED.** 1188 × 8 × 3 × 18/16 = `32.076` Gbit/s. HDR normally uses 10-bit colour. 1188 × 10 × 3 × 18/16 = `40.095` Gbit/s.
+
+The same page lists FRL totals: 8 Gbit/s on 4 lanes is 32 Gbit/s, and 10 Gbit/s on 4 lanes is 40 Gbit/s. 32.076 is just over 32. 40.095 is just over 40. The simple formula leaves several things out. AMD says section 6.5 of the HDMI specification defines a repeat count that compresses blanking when the blanking carries no auxiliary metadata, and that 8 Gbit/s on 4 lanes is therefore enough for the page’s 32.076 Gbit/s example. The formula counts RGB video only. It does not add audio, HDR metadata, FRL packet overhead or FEC. AMD’s receiver page says the FRL path removes FEC parity and depacketises FRL packets. This brief did not download section 6.5, so it does not claim that 10-bit 4K120 fits in 40 Gbit/s.
 
 CTA-861-H says 4:2:0 halves the pixel rate. Half of 594 MHz is 297 MHz, so 4K60 at 8-bit 4:2:0 has the same TMDS rate as 4K30 at 4:4:4: **8.91** Gbit/s.
 
@@ -201,13 +223,19 @@ edid-decode is the open-source parser. Its old repository says the tool moved in
 00ffffffffffff004c2d3e70000e0001011e010380a55d780aa833ab5045a5270d4848bdef80714f81c0810081809500a9c0b300d1c004740030f2705a80b0588a00501d7400001e565e00a0a0a0295030203500501d7400001a000000fd0018780f871e000a202020202020000000fc0053414d53554e470a20202020200162020350f0545f101f041305142021225d5e6264071603123f402c09070715075057070067540083010000e2004fe30503016e030c004000b83c20008001020304e3060d01e50e60616566e5018b849001011d80d0721c1620102c2580501d7400009e023a801871382d40582c4500501d7400001e000000000000000000000010
 ```
 
-The supplied dump is 256 bytes. The base checksum byte is `98`, the sum of the first 128 bytes is `10240`, and that sum modulo 256 is `0`. The extension checksum byte is `16`, the sum of the second 128 bytes is `6656`, and that sum modulo 256 is `0`.
+The supplied dump is 256 bytes. The base checksum byte is `0x62`, the sum of the first 128 bytes is `10240`, and that sum modulo 256 is `0`. The extension checksum byte is `0x10`, the sum of the second 128 bytes is `6656`, and that sum modulo 256 is `0`. edid-decode printed `Checksum: 0x62` and `Checksum: 0x10`.
+
+The supplied dump has no HDMI Forum block. The bytes `d8 5d c4` do not appear. It offers no FRL. Its HDMI vendor block is the older OUI `00-0C-03`, and edid-decode printed `Maximum TMDS clock: 300 MHz`.
 
 edid-decode reported manufacturer `SAM`, product name `SAMSUNG`, made in week 1 of 2020, and one extension block. The preferred timing is `3840x2160` at `30.000000` Hz, pixel clock `297.000000` MHz. The detailed timing bytes give horizontal active 3840 and blanking 560, so the horizontal total is 4400. Vertical active 2160 and blanking 90 give the vertical total 2250.
 
 The ordinary video data block lists VIC `95` and does not list VIC `97` or VIC `118`. The YCbCr 4:2:0 video data block lists VIC `97`. The HDR static metadata block lists SMPTE ST 2084 and Hybrid Log-Gamma. The maximum TMDS clock is `300` MHz. The display range limits say `24-120` Hz. That range is not a list of supported modes. VIC `118` is absent.
 
-A second dump in the same directory, `samsung-q800t-hdmi2.1`, is also 256 bytes. SHA-256 `d0a6ea740d3c21fe015a74821d3fbfc3aa48deda083b692d6c8faa797f0d7b64`. edid-decode listed VIC `118` at 3840x2160 and 120 Hz, with pixel clock 1188.000000 MHz, and a maximum TMDS character rate of 600 MHz. The same television model name can publish different EDIDs on different ports. The project uses the first dump.
+A second dump in the same directory, `samsung-q800t-hdmi2.1`, is also 256 bytes. SHA-256 `d0a6ea740d3c21fe015a74821d3fbfc3aa48deda083b692d6c8faa797f0d7b64`. edid-decode printed `Checksum: 0x6e` and `Checksum: 0x67`. It listed VIC `118` at 3840x2160 and 120 Hz, with pixel clock 1188.000000 MHz. It printed `Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8` and `Max Fixed Rate Link: 3 and 6 Gbps per lane on 3 lanes, 6, 8 and 10 Gbps on 4 lanes`.
+
+**TESTED.** In that Forum block the byte after the SCDC flags is `0x59`. The high nibble is `5`. A public Linux parser maps Max FRL rate 5 to 4 lanes at 10 Gbit/s. https://lists.freedesktop.org/archives/dri-devel/2020-December/292150.html The HDMI specification’s own table was not downloaded. edid-decode’s printed line matches that mapping: the highest rate it names is 10 Gbps on 4 lanes.
+
+The sample directory names the files `hdmi2.0` and `hdmi2.1`. It does not say they came from two ports. Samsung’s support page says a 4K device needs UHD HDMI Color (Input Signal Plus), and that the setting is turned on for one HDMI port. https://www.samsung.com/us/support/answer/ANS10003978/ That page does not say the EDID changes. A comment on the Intel graphics bug list says the only difference between HDMI UHD Color on and off, on the television that commenter tested, was that the television sent different EDID data. https://lists.freedesktop.org/archives/intel-gfx-bugs/2019-November/121223.html This brief did not capture both settings from one television. The project must not assume the two dumps are two different ports. Input Signal Plus is a setting that can change what a port offers, and whether it rewrote these two dumps was not verified here. The project uses the first dump.
 
 ```
 00ffffffffffff004c2d4070000e0001011e010380a55d780aa833ab5045a5270d4848bdef80714f81c0810081809500a9c0b300d1c008e80030f2705a80b0588a00501d7400001e6fc200a0a0a0555030203500501d7400001a000000fd0018780fff77000a202020202020000000fc0053414d53554e470a2020202020016e020367f05d61101f041305142021225d5e5f60656662643f407576dadbc2c3c4c6c72c09070715075057070067540083010000e2004fe305c3016e030c004000983c280080010203046dd85dc401788059020000c1340be3060d01e50f01e0f01fe5018b8490016fc200a0a0a0555030203500501d7400001a00000000000067
@@ -243,7 +271,13 @@ Samsung’s support page, accessed 25 December 2026, says a Samsung smart TV rec
 
 LG’s support page says a software update can add features and improve stability, including support for streaming apps. The update can arrive over the internet or from a USB flash drive. The page tells the reader not to unplug the TV during the update. https://www.lg.com/us/support/help-library/how-to-update-your-lg-tv-software-and-turn-on-automatic-updates--20155444905539
 
-The chapter treats these as examples. A smart television’s apps and software are separate from the panel type and from the HDMI cable rating.
+LG’s update page says the reader can check the webOS version by pressing Settings or Mute three times. On 2020 and later televisions the path is All Settings, Support, Software Update, Check for Updates. The page says updates provide security patches and support for new smart features and streaming apps. https://www.lg.com/us/support/help-library/how-to-update-your-lg-tv-software-and-turn-on-automatic-updates--20155444905539
+
+Samsung’s picture page says Picture Mode includes Dynamic, Standard, Eco, Movie and FILMMAKER MODE, and that Expert Settings include Brightness, Sharpness and Color Tone. When Game Mode is enabled, Picture Mode and Sound Mode switch to Game. https://www.samsung.com/sg/support/tv-audio-video/adjust-picture-settings-on-your-samsung-smart-tv/
+
+Samsung’s Game Mode page says Game Mode reduces input lag. If the option is unavailable, the connected device may be on the wrong HDMI port. The page also says outdated television software can stop Game Mode from activating. https://www.samsung.com/au/support/tv-audio-video/game-mode-settings-on-your-samsung-tv/
+
+Input Signal Plus is an input setting, described above. The chapter treats these pages as examples. Menus differ by model. A smart television’s software, apps and input settings are separate from the panel type and from the HDMI cable rating. No television software was updated for this brief.
 
 Apple’s display-connection page, accessed 25 December 2026, says the reader should identify the Mac’s video ports. The table includes USB-C, Thunderbolt, Mini DisplayPort and HDMI. How many displays a Mac supports is in that Mac’s specifications, under Display Support or Video Support. If the display is not recognised, Apple’s checks include that the display is on, the cable is seated in the correct port, and the cable and adapter are the right ones. Detect Displays is behind the Option key in Displays settings. https://support.apple.com/guide/mac-help/connect-an-external-display-mchl7c7ebe08/mac
 
@@ -253,7 +287,7 @@ Apple’s resolution page, accessed 25 December 2026, says the Mac uses the best
 
 ### What is simplified
 
-The TMDS rate in the labs is the 8-bit 4:4:4 rate. Deep Color and FRL packing are named and not fully calculated. The EDID labs use the supplied dumps. No cable was tested. No television software was updated.
+The TMDS rate in the labs is the 8-bit 4:4:4 rate, and only for modes that fit in TMDS. The FRL figure is AMD’s simple formula. Repeat count, FEC, audio and metadata are named as things that formula leaves out. The EDID labs use the supplied dumps. No cable was tested. No television software was updated.
 
 ---
 
@@ -316,7 +350,7 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Teaches:** the cable name is a bandwidth limit, and a version number is not a feature list.
 - **Reader controls:** pick a cable name; ask for 4K30, 4K60 or 4K120.
 - **On screen:** the cable limit and whether the computed rate fits.
-- **Rules:** High Speed is up to `10.2` Gbit/s and includes 4K at 30 Hz. Premium High Speed is up to `18` Gbit/s and includes 4K60. Ultra High Speed is up to `48` Gbit/s and includes 4K120. The 4K120 8-bit rate is `35.64` Gbit/s, which is over `18` and under `48`.
+- **Rules:** High Speed is up to `10.2` Gbit/s and includes 4K at 30 Hz. Premium High Speed is up to `18` Gbit/s and includes 4K60. Ultra High Speed is up to `48` Gbit/s and includes 4K120. 4K120 is not a TMDS mode. TMDS stops at `18` Gbit/s. The 8-bit FRL figure from AMD’s formula is `32.076` Gbit/s, which is over `18` and under `48`.
 - **Failure to discover:** treat every HDMI cable as able to carry 4K60, or treat the words “HDMI 2.1” as a promise of 4K120.
 - **Sketch:** cable cards.
 - **Simplified:** the five names on the cable page.
@@ -326,7 +360,7 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Teaches:** a real EDID states modes, a TMDS limit and HDR support.
 - **Reader controls:** open the supplied dump; check both checksums; read the preferred timing, the video lists, the TMDS clock and the HDR block.
 - **On screen:** those fields, and whether VIC 118 is present.
-- **Rules:** the supplied dump is 256 bytes. The base checksum byte is `98`, the sum of the first 128 bytes is `10240`, and that sum modulo 256 is `0`. The extension checksum byte is `16`, the sum of the second 128 bytes is `6656`, and that sum modulo 256 is `0`. The preferred timing is 3840x2160 at 30 Hz and `297` MHz. The ordinary video data block lists VIC `95` and does not list VIC `97` or VIC `118`. The YCbCr 4:2:0 video data block lists VIC `97`. The HDR static metadata block lists SMPTE ST 2084 and Hybrid Log-Gamma. The maximum TMDS clock is `300` MHz. The display range limits say `24-120` Hz, and VIC `118` is still absent.
+- **Rules:** the supplied dump is 256 bytes. The base checksum byte is `0x62`, the sum of the first 128 bytes is `10240`, and that sum modulo 256 is `0`. The extension checksum byte is `0x10`, the sum of the second 128 bytes is `6656`, and that sum modulo 256 is `0`. The preferred timing is 3840x2160 at 30 Hz and `297` MHz. The ordinary video data block lists VIC `95` and does not list VIC `97` or VIC `118`. The YCbCr 4:2:0 video data block lists VIC `97`. The HDR static metadata block lists SMPTE ST 2084 and Hybrid Log-Gamma. The maximum TMDS clock is `300` MHz. The display range limits say `24-120` Hz, and VIC `118` is still absent. Lab 6 does not decide whether the dump has an HDMI Forum block. That decode is part of the project.
 - **Failure to discover:** read the range `24-120` Hz as support for 4K at 120 Hz.
 - **Sketch:** the dump and the decoded fields.
 - **Simplified:** the fields named above. The dump is a real sample from edid-decode, not a capture from this machine.
@@ -341,35 +375,45 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Sketch:** three paths on one cable.
 - **Simplified:** the cited sentences. No soundbar was tested.
 
-### Lab 8 — Why this port will not show 4K120 (investigation)
+### Lab 8 — The FRL figure and what the formula leaves out (build)
 
-- **Teaches:** HDR support in the EDID does not mean the port advertises 4K120.
-- **Reader controls:** ask the supplied dump for 4K at 120 Hz with HDR; check the mode list, the TMDS clock, the cable and the HDR block.
-- **On screen:** the check that fails.
-- **Rules:** the HDR block lists SMPTE ST 2084 and Hybrid Log-Gamma. VIC `118` is absent. The maximum TMDS clock is `300` MHz. The 4K120 8-bit rate is `35.64` Gbit/s, which needs more than a Premium `18` Gbit/s cable. HDMI.org says Ultra cables are necessary for 4K120 with HDR.
-- **Failure to discover:** see HDR in the EDID and conclude that 4K120 HDR must work.
-- **Sketch:** four check cards.
-- **Simplified:** the supplied dump. The second dump is available as a comparison and is not the project file.
+- **Teaches:** 4K120 uses FRL, and AMD’s simple formula is not the whole link budget.
+- **Reader controls:** enter 8-bit and then 10-bit; read the FRL figure; mark what the formula leaves out.
+- **On screen:** `32.076` Gbit/s and `40.095` Gbit/s, and the omitted items.
+- **Rules:** `1188 × 8 × 3 × 18/16` is `32.076`. `1188 × 10 × 3 × 18/16` is `40.095`. The formula leaves out blanking repeat count, FEC, FRL packet overhead, audio and metadata. Answering with a TMDS rate fails. This lab does not use the supplied dump.
+- **Failure to discover:** treat `32.076` as a TMDS rate, or treat the simple formula as proof that 10-bit 4K120 fits in 40 Gbit/s.
+- **Sketch:** the formula and the omitted list.
+- **Simplified:** AMD’s published formula. The HDMI specification’s repeat-count section was not downloaded.
 
-Eight labs. Kinds: investigation, build, step-through, adjust.
+### Lab 9 — Software, picture mode and the input setting (investigation)
+
+- **Teaches:** a smart television’s software and menus can change the picture and the HDMI input, separately from the cable.
+- **Reader controls:** open the supplied support notes; mark whether a software update, Game Mode, Picture Mode and Input Signal Plus belong to the panel, the cable or the television software.
+- **On screen:** the four settings and the page that describes each one.
+- **Rules:** Samsung’s update page says software updates add features or fix bugs, over the internet or from USB. LG’s page says the reader can check the webOS version. Samsung’s picture page says Game Mode switches Picture Mode to Game. Samsung’s connection page says Input Signal Plus is turned on for one HDMI port. Marking Input Signal Plus as a cable rating fails. The lab does not claim that the setting rewrote the supplied EDID.
+- **Failure to discover:** treat a missing 4K mode as a panel fault and ignore the input setting and the software version.
+- **Sketch:** four setting cards.
+- **Simplified:** the cited support pages. No television menu was opened.
+
+Nine labs. Kinds: investigation, build, step-through, adjust.
 
 ---
 
 ## 6. Exercises and checkpoint questions with answers
 
-### Python exercise A — The TMDS rate
+### Python exercise A — The TMDS rate and the FRL figure
 
-**Task.** `tmds_gbps(htotal, vtotal, refresh)` returns the 8-bit TMDS rate in Gbit/s, rounded to two decimal places. It multiplies the totals by the refresh rate and by 30, then divides by `1_000_000_000`.
+**Task.** `tmds_gbps(htotal, vtotal, refresh)` returns the 8-bit TMDS rate in Gbit/s, rounded to two decimal places, and only when that rate is at most 18. It multiplies the totals by the refresh rate and by 30, then divides by `1_000_000_000`. If the result would be over 18, it returns `"not TMDS"`. `frl_gbps(pixel_clock_mhz, bits)` returns AMD’s FRL figure, rounded to three decimal places: pixel clock in MHz × bits × 3 × 18/16, divided by 1000.
 
-**Starter.** Return `round(3840 * 2160 * refresh * 24 / 1_000_000_000, 2)`. That uses the visible pixels and leaves out blanking and 8b/10b. For refresh 60 it returns `11.94`, not `17.82`.
+**Starter.** Always use the TMDS formula. For refresh 120 the starter returns a TMDS rate. That mode is not TMDS.
 
-**Hint.** The totals include the blanking. Each 8-bit channel value becomes 10 bits on the link, so 24 bits become 30.
+**Hint.** TMDS stops at 18 Gbit/s. FRL uses 16/18 encoding, not 8b/10b.
 
-**Solution sketch.** Return `round(htotal * vtotal * refresh * 30 / 1_000_000_000, 2)`.
+**Solution sketch.** Compute the TMDS rate. If it is over 18, return `"not TMDS"`. For FRL, return `round(pixel_clock_mhz * bits * 3 * 18 / 16 / 1000, 3)`.
 
-**Why.** Lab 4’s rates are the TMDS rates. The visible-pixel payload is a different number.
+**Why.** Lab 4’s rates are the TMDS rates. Lab 8’s rates are the FRL figures. 4K120 is not a TMDS mode.
 
-**Check values, written here and tested by the script.** `tmds_gbps(4400, 2250, 60)` is `17.82`. `tmds_gbps(4400, 2250, 30)` is `8.91`. `tmds_gbps(4400, 2250, 120)` is `35.64`.
+**Check values, written here and tested by the script.** `tmds_gbps(4400, 2250, 60)` is `17.82`. `tmds_gbps(4400, 2250, 30)` is `8.91`. `tmds_gbps(4400, 2250, 120)` is `not TMDS`. `frl_gbps(1188, 8)` is `32.076`. `frl_gbps(1188, 10)` is `40.095`.
 
 ### Python exercise B — Where the EDID lists a mode
 
@@ -401,7 +445,7 @@ Eight labs. Kinds: investigation, build, step-through, adjust.
 
 **Task.** The supplied dump’s HDR block lists SMPTE ST 2084. Does that mean the port will show 4K at 120 Hz with HDR?
 
-**Answer.** No. HDR support and the 4K120 mode are separate. This dump does not list VIC 118, and its maximum TMDS clock is 300 MHz.
+**Answer.** No. HDR support and the 4K120 mode are separate. This dump does not list VIC 118. The project still has to decode the HDMI Forum block before it can say whether the dump offers FRL.
 
 ### Thinking 4
 
@@ -420,7 +464,7 @@ Eight labs. Kinds: investigation, build, step-through, adjust.
 1. **Where does an LCD get the light for the picture?** From the backlight. The liquid crystals pass or block that light.
 2. **What does CTA-861 say happens to the pixel rate for YCbCr 4:2:0?** The pixel rate is reduced by half.
 3. **What are the total timings and the pixel clock for 4K60 in the CTA table used here?** 4400 × 2250, and 594 MHz.
-4. **What TMDS rate does 4K60 at 8-bit 4:4:4 give, and what does 4K30 give?** 17.82 Gbit/s, and 8.91 Gbit/s.
+4. **What TMDS rate does 4K60 at 8-bit 4:4:4 give, and what does 4K30 give?** 17.82 Gbit/s, and 8.91 Gbit/s. 4K120 is not a TMDS mode.
 5. **Which cable does the cable page certify for 4K60 up to 18 Gbit/s?** Premium High Speed HDMI Cable.
 6. **On the supplied dump, where is VIC 97 listed?** Only in the YCbCr 4:2:0 video data block.
 7. **What does HDCP do, according to Digital Content Protection?** It protects digital pictures, programmes and audio against unauthorised interception and copying on the link to the display.
@@ -439,17 +483,17 @@ Eight labs. Kinds: investigation, build, step-through, adjust.
 ### Files to ship
 
 - The 256-byte dump `samsung-q800t-hdmi2.0` and its SHA-256.
-- The comparison dump, labelled as a different port’s EDID, not as the project file.
-- A note of the 4K120 TMDS rate, `35.64` Gbit/s, and the cable limits.
-- The decoded fields from Lab 6.
+- The comparison dump, labelled as a second sample, not as a proven different port and not as the project file.
+- A note that 4K120 is not a TMDS mode, and the FRL figures `32.076` Gbit/s for 8-bit and `40.095` Gbit/s for 10-bit, with the list of what that formula leaves out.
+- The decoded fields from Lab 6, plus the HDMI Forum decode.
 
 ### Loop
 
 1. **Question.** Write the question above.
-2. **Collect.** Hash the dump. Decode both blocks. Compute the 4K120 rate.
-3. **Inspect.** Say whether VIC 118 is listed, what the TMDS clock is, and whether the HDR block is present.
-4. **Explain.** Say why HDR support does not answer the question, and why the range 24-120 Hz does not either.
-5. **Report.** The question, the decoded fields, the rate, the cable limit, and the limits of the dump.
+2. **Collect.** Hash the dump. Decode both blocks. Compute the 8-bit and 10-bit FRL figures.
+3. **Inspect.** Say whether VIC 118 is listed, what the TMDS clock is, whether an HDMI Forum block is present, and what FRL code that block carries. Do the same decode on the comparison dump.
+4. **Explain.** The supplied dump has no HDMI Forum block, so it offers no FRL. The comparison dump has one, with FRL code 5, which is 4 lanes at 10 Gbit/s. Say why HDR support does not answer the question, why the range 24-120 Hz does not either, and why the two dumps must not be assumed to be two ports. Input Signal Plus is a setting that can change a port, and that change was not captured here.
+5. **Report.** The question, the decoded fields, the Forum result, the FRL figures, the cable limit, and the limits of the dumps.
 
 ### Rubric
 
@@ -471,9 +515,9 @@ The supplied dump and the arithmetic. No television required. The Mac steps are 
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| CTA totals | 4400 × 2250 × 60 gave 594000000 Hz. The 8-bit TMDS rate was 17.82 Gbit/s. At 30 Hz the rate was 8.91 Gbit/s. At 120 Hz the rate was 35.64 Gbit/s. | Labs 1, 3, 4, 5 and 8, and Python A, use those values. |
-| Supplied dump | 256 bytes. Checksums 98 and 16. edid-decode listed VIC 95, listed VIC 97 only as 4:2:0, did not list VIC 118, reported a 300 MHz TMDS clock, and listed SMPTE ST 2084 and HLG. | Lab 6, Lab 8 and Python B use those values. The check script reads the hex from this brief. |
-| Comparison dump | edid-decode listed VIC 118 and a 600 MHz TMDS character rate. | The project may mention it as a different port. It is not the supplied dump. |
+| CTA totals and FRL arithmetic | 4400 × 2250 × 60 gave 594000000 Hz. The 8-bit TMDS rate was 17.82 Gbit/s. At 30 Hz the rate was 8.91 Gbit/s. The 8-bit FRL figure was 32.076 Gbit/s. The 10-bit FRL figure was 40.095 Gbit/s. | Labs 1, 3, 4, 5 and 8, and Python A, use those values. |
+| Supplied dump | 256 bytes. Checksums 0x62 and 0x10. edid-decode listed VIC 95, listed VIC 97 only as 4:2:0, did not list VIC 118, reported a 300 MHz TMDS clock, listed SMPTE ST 2084 and HLG, and printed an HDR10+ block. The dump has no HDMI Forum OUI. | Lab 6 and Python B use the mode values. The project uses the missing Forum block. The check script reads the hex from this brief. |
+| Comparison dump | Checksums 0x6e and 0x67. edid-decode listed VIC 118 and an HDMI Forum block whose highest FRL rate is 10 Gbps on 4 lanes. The FRL byte is 0x59, so the code is 5. | The project compares this dump with the supplied dump. It is not the supplied dump, and it is not assumed to be a different port. |
 | Display profiler | `system_profiler SPDisplaysDataType` printed nothing. | Do not treat this virtual Mac as a display example. |
 
 ### Could not verify
@@ -485,14 +529,18 @@ The supplied dump and the arithmetic. No television required. The Mac steps are 
 | A real cable or television | None was connected. The dumps were taken from edid-decode’s sample directory. | Say that the dumps are published real samples, not captures from this machine. |
 | VESA’s own E-EDID download | The free-standards page lists E-EDID. The text read was a public copy of Release A, Revision 2. | Recheck the header and checksum rules against VESA’s file. |
 | Live HDMI FAQ | The archived FAQ was read. The live FAQ URL was not confirmed. | Prefer the current HDMI.org pages for ARC, eARC and VRR. |
-| Deep Color and FRL packing | Not calculated from the adopter specification. | Teach the 8-bit rates. Name Deep Color and FRL without a second rate table. |
+| Deep Color packing on TMDS | Not calculated from the adopter specification. | Keep TMDS labs at 8-bit. Teach the FRL figure from AMD’s public formula, and say what it leaves out. |
+| Input Signal Plus and these two dumps | Samsung’s page does not say the EDID changes. No television was available to capture both settings. | Do not claim these two dumps are the same port with the setting off and on. |
+| The HDMI pin table | The adopter specification was not downloaded. | Teach the data lanes, DDC, hot plug detect and CEC from the public pages cited above. Do not invent the other pin numbers. |
 | A reader’s Mac display report | Not available on this virtual machine. | See it for real stays a reader step. |
 
 ### Risks
 
 - A payload rate can be mistaken for a cable rating. The labs keep 11.944 and 17.82 apart.
 - A range limit can be mistaken for a mode list. Lab 6 uses the 24-120 Hz range as the trap.
-- HDR support can be mistaken for 4K120 support. Lab 8 keeps those fields apart.
+- HDR support can be mistaken for 4K120 support. The project keeps those fields apart.
+- A missing HDMI Forum block can be missed if the reader stops at the HDR block. The project decodes that block.
+- The two sample dumps can be assumed to be two ports. The project leaves Input Signal Plus open.
 - Copy-protection material can turn into a circumvention guide. The chapter stops at what HDCP does.
 
 ### Easy to oversimplify
@@ -500,7 +548,8 @@ The supplied dump and the arithmetic. No television required. The Mac steps are 
 - “Any HDMI cable carries 4K60.” False. The cable page gives different limits.
 - “11.944 Gbit/s is the rate 4K60 needs.” False. The TMDS rate is 17.82 Gbit/s.
 - “A 24-120 Hz range means 4K120.” False. The supplied dump does not list VIC 118.
-- “HDR in the EDID means 4K120 HDR will work.” False. The mode, the clock and the cable still have to allow it.
+- “HDR in the EDID means 4K120 HDR will work.” False. The mode, the Forum block and the cable still have to allow it.
+- “4K120 has a TMDS rate.” False. TMDS stops at 18 Gbit/s. 4K120 uses FRL.
 - “LED television means the pixels make their own light.” False for an LCD with an LED backlight.
 
 ---
@@ -515,8 +564,8 @@ Do not choose file names, lab IDs or widget structure. This is a new chapter. Pr
 2. Title: TV and HDMI. Hardware and software.
 3. Proposed place: after `#hardware`. Do not edit the hardware placeholder.
 4. Proposed need: `#machine`.
-5. Project: 90 minutes. Question: Why won't this TV show 4K at 120 Hz with HDR? Offline route required.
-6. Planned time: 170 minutes.
+5. Project: 90 minutes. Question: Why won't this TV show 4K at 120 Hz with HDR? Offline route required. The Forum decode is part of the answer.
+6. Planned time: 175 minutes.
 7. HDCP is explained from Digital Content Protection’s pages. No circumvention.
 8. The supplied EDID is the real `samsung-q800t-hdmi2.0` sample.
 
@@ -527,10 +576,10 @@ The chapter ID, the reading-order number, and whether the lead wants DisplayPort
 ### Deliverables
 
 1. **Chapter shell** in the book’s shape, with the sections in the time table.
-2. **Labs 1 to 8**, offline, with the rules above.
+2. **Labs 1 to 9**, offline, with the rules above.
 3. **Python A and B**, five thinking exercises, eight checkpoint questions.
 4. **Project**, 90 minutes, using the supplied dump.
-5. **Time recount** to 160–180. The plan is 170.
+5. **Time recount** to 160–180. The plan is 175.
 6. **Links** to `#machine` and `#hardware`.
 
 ### Dependencies
