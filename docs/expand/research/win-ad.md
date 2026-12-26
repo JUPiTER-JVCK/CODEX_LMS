@@ -4,7 +4,7 @@ This file is a research brief for a later coding agent. It is not the finished c
 
 Access date for sources fetched for this brief: **25 December 2026** (America/New_York).
 
-Decided by Gotti: title **Windows and Active Directory**; the chapter sits after `#sec-access`; needs `#sec-identity`, `#sec-access` and `#files`; the project is 90 minutes. The chapter ID is not decided. The research file stays `win-ad.md`.
+Decided by Gotti: chapter ID `win-ad`; title **Windows and Active Directory**; the chapter sits after `#sec-access`; needs `#sec-identity`, `#sec-access` and `#files`; the project is 90 minutes.
 
 The reader’s machine is a Mac. Real tools are taught. The project has a full offline route on supplied exports.
 
@@ -30,7 +30,7 @@ After `#sec-access`. That chapter ends with sessions. This chapter asks who sign
 - Read events 4624, 4625, 4662, 4672, 4720, 4728, 4732, 4740, 4768, 4769, 4771 and 4776.
 - Place Group Policy in local, site, domain and OU order, including enforced links and blocked inheritance.
 - For password spraying, Kerberoasting, pass-the-hash, DCSync, a golden ticket, and an account added to an admin group: say what the abuse depends on, which logs can show it, how a defender looks for it, and how to reduce it. No attack tool commands.
-- Say which Windows 11 options Microsoft currently documents for a Mac with an Apple M-series chip, and that the fetched Microsoft page does not cover Intel Macs.
+- Say that a domain needs a domain controller, and which optional home-lab path is documented for an Intel Mac and for an Apple silicon Mac.
 
 ### Before this chapter
 
@@ -54,7 +54,7 @@ Read for this revision:
 
 - `#sec-identity`, `chapters/ch_sec_13_identity.py`. Kerberos is the cinema: one login, a day pass, a ticket for each film. Active Directory is named as Microsoft’s directory. A service account should not be used for an interactive login. The two attack names and the two defences — long service passwords, and guarding the domain controller — are already there. The chapter has a ticket lab.
 - `#sec-access`, `chapters/ch_sec_13b_access.py`. Authorisation is “is it yours?”. The models are roles, attributes and relations. Sessions and session fixation are the rest. Nothing in that chapter is a Windows token or a DACL.
-- `#files`. The source file was not found under `chapters/` in the earlier search. The curriculum map and the restructure audit `docs/restructure/audit/U02a.md` say the chapter teaches the Mac file tree and who may do what, including mode bits. Cite the map. Do not claim a source file that was not found.
+- `#files`, `data/base/files.json`. The chapter is “Files, Folders & Permissions”. It teaches the Mac tree, absolute and relative paths, `ls -l`, owners, groups and the nine permission bits, `chmod`, and that `Permission denied` can come from the bits, the owner or an ACL. It also teaches `find`, archives and checksums. It does not teach Windows tokens or DACL order. `data/base/` was checked for the other needs. The directory holds the base chapters, including `files` and `devtools`. It does not hold `sec-identity`, `sec-access`, `cloud` or `hdmi`. `#sec-identity` and `#sec-access` were read from `chapters/ch_sec_13_identity.py` and `chapters/ch_sec_13b_access.py`.
 - `#sec-detect`, read because the win-ad project is a log investigation. That chapter already teaches log sources, correlation, thresholds, false alarms, and “do not switch the machine off, because memory is evidence.” It uses SSH and a SIEM lab. It does not teach Windows event IDs. Link it for thresholds and false alarms. Do not repeat the SIEM lesson.
 - `#hack-blue` turns earlier attacks into a detection inventory and teaches report severity. Link it for the report habit only if the project text needs it. Do not repeat the inventory.
 
@@ -130,7 +130,14 @@ Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4624 } -MaxEvents 20
 
 The reader on a Mac uses the supplied export. The command is still taught, because the home lab and See it for real use it.
 
-Reading users and groups: `Get-LocalUser` and `Get-LocalGroupMember` are the local commands. Domain cmdlets such as `Get-ADUser` need the Active Directory module, which a stock Windows client may not have. This brief did not fetch those cmdlet pages. The chapter may name the local commands only after the coding agent reads their pages. Until then, the taught path is the supplied user and group export, plus `Get-WinEvent` for the log. Mark the unread cmdlet pages in section 8.
+Reading users and groups, pages accessed 25 December 2026:
+
+- `Get-LocalUser` gets local user accounts, including built-in accounts. `-Name` and `-SID` select an account. The output includes `Name` and `Enabled`. The LocalAccounts module is not available in 32-bit PowerShell on a 64-bit system. https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.localaccounts/get-localuser
+- `Get-LocalGroupMember` gets members of a local group. The page’s example is `Get-LocalGroupMember -Group "Administrators"`. The same 32-bit note applies. https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.localaccounts/get-localgroupmember
+- `Get-ADUser` gets Active Directory users. `-Identity` accepts a distinguished name, GUID, SID or SAM account name. A search of more than one user uses `-Filter`. The cmdlet returns a default property set; `-Properties` asks for more. https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser
+- `Get-ADGroupMember` gets the members of an Active Directory group. Members can be users, groups and computers. `-Identity` accepts a distinguished name, GUID, SID or SAM account name. `-Recursive` includes members of child groups. https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adgroupmember
+
+The Active Directory cmdlets need the Active Directory module. A stock Windows client may not have it. The Mac reader uses the supplied export. The commands are still taught. They were not run on Windows.
 
 ### SIDs, tokens, UAC
 
@@ -142,13 +149,17 @@ UAC: an administrator sign-in creates a standard token and an administrator toke
 
 If an object has no DACL, access is granted. If it has a DACL, the system reads ACEs in order. A matching deny of a requested right stops the check and denies access. Allows accumulate until every requested right is granted. If the list ends with a right still not granted, access is denied. Order matters: a deny that sits after an allow may never be read. https://learn.microsoft.com/en-us/windows/win32/secauthz/how-dacls-control-access-to-an-object, accessed 25 December 2026. The ACL overview says an empty DACL denies everyone. https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists, accessed 25 December 2026.
 
+Windows defines a preferred ACE order so that a deny actually denies. Explicit ACEs come before inherited ACEs. Inside the explicit group, deny ACEs come before allow ACEs. Inherited ACEs follow the order of inheritance, and at each level deny comes before allow. https://learn.microsoft.com/en-us/windows/win32/secauthz/order-of-aces-in-a-dacl, accessed 25 December 2026. The access check still reads the list in the order the ACEs are stored. An explicit allow that sits before an inherited deny can grant the right and end the check, so the inherited deny is never read. The preferred order is what Windows tools normally write. A list that is not in that order can give a different result.
+
 ### Kerberos in a domain, and NTLM
 
 Link `#sec-identity/kerberos` for the ticket idea. This chapter adds the domain events.
 
 4768: a domain controller writes this when the KDC issues a TGT. A failure has a result code other than `0x0`. Failures with result codes `0x10` and `0x18` are not written as 4768; 4771 is written instead. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4768, accessed 25 December 2026. Windows Server 2016 and later show an updated 4768 after the 14 January 2025 update. The chapter says the fields can differ by update, and the project fixture states which shape it uses.
 
-4769: a domain controller writes this for a service-ticket request. Ticket encryption type `0x17` is RC4-HMAC. The monitoring note says that, starting with Windows Vista and Windows Server 2008, a type other than `0x11` and `0x12` should be monitored, because those two are the AES types expected since those versions. Failure code `0x20` means an expired service ticket and is usually informational. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769, accessed 25 December 2026.
+4769: a domain controller writes this for a service-ticket request. Ticket encryption type `0x17` is RC4-HMAC. The 4769 page’s monitoring note says that, starting with Windows Vista and Windows Server 2008, a type other than `0x11` and `0x12` should be monitored, because those two are the AES types. Failure code `0x20` means an expired service ticket and is usually informational. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4769, accessed 25 December 2026.
+
+KB5073381, accessed 25 December 2026, is the later rule for domain controllers. The page was first published on 13 January 2026. Windows updates on and after 14 April 2026 change the default `DefaultDomainSupportedEncTypes` to AES-SHA1 only (`0x18`) when that value is not set explicitly, for accounts that have no explicit `msDS-SupportedEncryptionTypes`. An administrator can still allow RC4 explicitly on a service account. If RC4 must stay after April 2026, the page says to enable it in `msDS-SupportedEncryptionTypes` on the services that need it. Audit events KDCSVC 201 to 209 are written to the System log on Windows Server 2012 and later domain controllers. Event 205 is written when `DefaultDomainSupportedEncTypes` is defined to include anything except AES-SHA1. Windows updates in or after July 2026 remove the `RC4DefaultDisablementPhase` rollback. https://support.microsoft.com/kb/5073381. The chapter uses the April 2026 default. It still teaches `0x17` on event 4769, because an explicit RC4 setting can still produce that type.
 
 4771: Kerberos pre-authentication failed. Written only on domain controllers. Not written if the account has “Do not require Kerberos preauthentication”. https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4771, accessed 25 December 2026.
 
@@ -179,25 +190,34 @@ No tool commands. The mechanism is only what a defender needs in order to read a
 
 **Password spraying.** The abuse tries one common password against many accounts, so that no single account reaches the lockout threshold. What it leaves: many 4625 or 4771 events, often from one source, spread across accounts, inside a short window. A lockout, 4740, may appear for an account that was tried too often. Detection: count distinct accounts with a failure from one source, not only failures of one account. `#sec-detect` already teaches that one failure is noise and a burst is not. Stop: ban common passwords, require a second factor, and set lockout so that a spray still trips a cross-account rule. Do not print a password list or a tool.
 
-**Kerberoasting.** `#sec-identity` already says a weak service-account password can be guessed offline from a service ticket. What it leaves: 4769 requests for service accounts. A ticket encryption type of `0x17` is the RC4 type on the 4769 page, and that page says to monitor types other than the AES types `0x11` and `0x12`. One 4769 is normal. A burst of service-ticket requests for many service accounts, or RC4 where AES is expected, is the pattern to investigate. Stop: long random service passwords, or a managed service account, and AES. Do not describe how to request or crack a ticket.
+**Kerberoasting.** `#sec-identity` already says a weak service-account password can be guessed offline from a service ticket. What it leaves: 4769 requests for service accounts. Since 14 April 2026, an updated domain controller defaults to AES-SHA1 for a service account that has no explicit encryption setting. On such a domain, a 4769 with type `0x17` is no longer the ordinary case. It means RC4 was still issued, which the KB ties to an explicit RC4 setting or to a domain controller that has not taken the change. One 4769 is normal. A burst of service-ticket requests for many service accounts is still the pattern to investigate. An RC4 ticket on a domain whose controllers default to AES is a second signal, not proof by itself. Also look at KDCSVC events 201 to 209 in the System log, which the KB adds for RC4 dependency. Stop: long random service passwords, or a managed service account; keep the April 2026 AES default; do not add an explicit RC4 setting unless a named service cannot use AES. Do not describe how to request or crack a ticket.
 
 **Pass-the-hash.** NTLM credentials include a hash of the password. The NTLM page says the client proves it has the hash, and the password is not sent. If someone else has that hash, the same proof can be made without the password. This brief does not describe how a hash is taken from a machine. What it leaves: a network logon, 4624 type 3, and a 4776 on the domain controller, for an account that should not be signing in from that workstation. Detection: NTLM logons for privileged accounts, and logons from unexpected workstations. Stop: Credential Guard, where the edition and hardware allow it. The Credential Guard page says it protects NTLM hashes and Kerberos tickets, and that it helps against pass-the-hash. It is not supported as a recommendation on domain controllers. Starting with Windows 11 22H2, it is enabled by default on domain-joined non-DC systems that meet the requirements. https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/, accessed 25 December 2026. Also: unique local administrator passwords, and fewer privileged logons on ordinary workstations.
 
-**DCSync.** A domain controller replicates directory data. The AD DS overview says domain controllers replicate a copy of the domain. https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview, accessed 25 December 2026. The abuse is a request for that replication by an account that is not a domain controller. What it can leave: 4662, if the directory object’s SACL audits the operation. The 4662 page does not use the name DCSync. The chapter must not invent the replication-right GUIDs. Section 8 records that those GUIDs were not read from a Microsoft page. Detection, once the GUIDs are cited: a 4662 whose subject is not a domain controller. Stop: only domain controllers hold replication rights. Review 4662 on the domain object.
+**DCSync.** A domain controller replicates directory data. The AD DS overview says domain controllers replicate a copy of the domain. https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview, accessed 25 December 2026. The abuse is a request for that replication by an account that is not a domain controller. Microsoft lists the two rights:
 
-**Golden ticket.** `#sec-identity` already says theft of the ticket-signing key lets someone print day passes. The defender’s problem is that a forged ticket is meant to be accepted as a real one. This brief did not find a Microsoft event page that says one event proves a golden ticket. The chapter says that, and it does not invent a detection recipe. Stop: guard the domain controller, limit who can reach it, and follow Microsoft’s guidance to rotate the ticket-signing account after a compromise of that key. The rotation procedure was not read for this brief. Do not print the steps until a Microsoft page for that rotation is read. Do not describe how a ticket is forged.
+- DS-Replication-Get-Changes, display name “Replicating Directory Changes”, rights GUID `1131f6aa-9c07-11d1-f79f-00c04fc2dcd2`. https://learn.microsoft.com/en-us/windows/win32/adschema/r-ds-replication-get-changes
+- DS-Replication-Get-Changes-All, display name “Replicating Directory Changes All”, rights GUID `1131f6ad-9c07-11d1-f79f-00c04fc2dcd2`. The page says this right allows replication of secret domain data. https://learn.microsoft.com/en-us/windows/win32/adschema/r-ds-replication-get-changes-all
+
+Both pages were accessed 25 December 2026. What the abuse can leave: 4662, if the directory object’s SACL audits the operation. The 4662 page does not use the name DCSync. Detection: a 4662 on the domain object whose properties include one of those two GUIDs, and whose subject is not a domain controller. Stop: only domain controllers hold those two rights. Review 4662 on the domain object.
+
+**Golden ticket.** `#sec-identity` already says theft of the ticket-signing key lets someone print day passes. The defender’s problem is that a forged ticket is meant to be accepted as a real one. This brief did not find a Microsoft event page that says one event proves a golden ticket. The chapter says that, and it does not invent a detection recipe. Stop: guard the domain controller and limit who can reach it. After a compromise of the ticket-signing key, Microsoft’s forest-recovery page says to reset the `krbtgt` password twice, and to wait 10 hours between the two resets. Ten hours is the default maximum lifetime of a user ticket and of a service ticket. If that lifetime was changed, the wait must be longer than the configured value. The password history of `krbtgt` is 2, so two resets clear the old passwords. The page says the password typed in the dialog does not matter, because the system generates a strong password. The procedure applies to writable domain controllers, not to read-only domain controllers. https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password, accessed 25 December 2026. The chapter may summarise those facts. It does not turn the reset into a lab on a domain the reader does not own. Do not describe how a ticket is forged.
 
 **Adding an account to an admin group.** 4720 if the account is new. 4728 if the group is a domain global group such as Domain Admins. 4732 if the group is a local group such as Administrators. The subject is who made the change. A later 4624 and 4672 show that account signing in with special privileges. Detection: every add to Domain Admins, Enterprise Admins and Administrators. Appendix L marks 4728 as low potential criticality on its own; the chapter says one add is investigated when the group is an admin group, and quotes that the appendix says environments differ. Stop: few members, a change alert, and no daily account in those groups.
 
 ### Optional home lab
 
-Microsoft’s page “Options for using Windows 11 with Mac computers with Apple M1, M2, and M3 chips”, accessed 25 December 2026: Windows 365 can stream Windows 11 to M-series Macs; Parallels Desktop versions 18, 19 and 20 are authorized to run Arm versions of Windows 11 Pro and Enterprise on M1, M2 and M3. Nested virtualisation is not supported in that Parallels setup, including Windows Sandbox and virtualisation-based security. A separate Windows licence is required. https://support.microsoft.com/en-us/windows/experience/platform-variants/options-for-using-windows-11-with-mac-computers-with-apple-m1-m2-and-m3-chips
+A domain needs a domain controller. A Windows client alone is not a domain.
 
-That page does not mention Intel Macs, M4 or M5. Do not fill those gaps from a vendor blog. **LIKELY TO CHANGE:** Parallels versions, Windows 365 prices, and the chip list.
+**Intel Mac.** The Windows Server 2025 evaluation is a 64-bit download. The evaluation expires in 180 days, and it must be activated over the internet in the first 10 days. https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025, accessed 25 December 2026. Windows Server 2025 requires a 64-bit processor compatible with the x64 instruction set. https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements, accessed 25 December 2026. An Intel Mac has that instruction set. The evaluation page does not say that the image runs on a Mac. Apple’s Boot Camp page documents Windows 10 on named Intel Macs, not Windows Server. https://support.apple.com/en-us/102622, accessed 25 December 2026. The chapter may offer the Server 2025 evaluation as the optional Intel path, and it must say that neither Microsoft page is a Mac install guide. The lab is a virtual machine or a separate disk the reader is allowed to use. It is not required.
 
-Windows 11 minimum requirements on Microsoft’s specifications page, accessed 25 December 2026, include a 64-bit processor, 4 GB RAM, 64 GB storage, UEFI with Secure Boot, and TPM 2.0. https://www.microsoft.com/en-us/windows/windows-11-specifications That page is about a PC. It is not a Mac install guide.
+**Apple silicon.** The Windows Server requirements page specifies x64. The Server 2025 evaluation download is labelled 64-bit, and that page does not offer an Arm server image. Microsoft’s Mac page covers Windows 11 on M1, M2 and M3, including Parallels for Arm Windows 11 Pro and Enterprise, and Windows 365. It does not offer a domain controller. https://support.microsoft.com/en-us/windows/experience/platform-variants/options-for-using-windows-11-with-mac-computers-with-apple-m1-m2-and-m3-chips, accessed 25 December 2026. That page does not mention M4 or M5.
 
-The home lab is optional. The chapter and the project do not require it. Prices and product names are **LIKELY TO CHANGE**.
+Samba’s wiki documents setting up Samba as an Active Directory domain controller on a Unix system: `samba-tool domain provision`, a static address, and the DC acting as DNS for domain members. https://wiki.samba.org/index.php/Setting_up_Samba_as_an_Active_Directory_Domain_Controller, accessed 25 December 2026. The wiki tutorial is written for a fresh Unix install. This brief did not install Samba on macOS, and it did not find a Samba page that says the domain-controller role is supported on macOS. On Apple silicon, the documented optional path is a Linux virtual machine or another Linux host running Samba as the domain controller, if the reader can run one. The Windows events in this chapter come from a Windows domain controller. A Samba domain is a way to see users, groups and Kerberos. It is not a source of the Windows Security event IDs. The project’s offline route does not need either lab.
+
+**LIKELY TO CHANGE:** the evaluation period, Parallels versions, Windows 365 prices, and the chip list.
+
+The home lab is optional. The chapter and the project do not require it.
 
 ### What is simplified
 
@@ -224,8 +244,8 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Teaches:** each stage receives objects and passes objects on.
 - **Reader controls:** add or remove a `Where-Object` stage and a `Select-Object` stage; step the pipeline one object at a time.
 - **On screen:** the object entering a stage, the property the stage reads, and the objects that leave.
-- **Rules:** the teaching input is four event objects with `Id` 4624, 4625, 4624, 4740. A filter `Id -eq 4624` passes the first and third. `Select-Object Id` then drops every other property. If the select runs before the filter, the filter has no `Id` left to read and the lab reports that the property is gone.
-- **Failure to discover:** put `Select-Object` before the filter and see the filter fail.
+- **Rules:** the teaching input is four event objects with `Id` 4624, 4625, 4624 and 4740, and with `TimeCreated` 10:00, 10:01, 10:02 and 10:03. A filter `Id -eq 4624` passes the first and third. `Select-Object TimeCreated` then keeps only `TimeCreated`. `Select-Object Id` keeps `Id`, so a later filter on `Id` still works. The failing order is `Select-Object TimeCreated` and then `Where-Object Id -eq 4624`. The objects that reach the filter have no `Id`, and the lab reports that the property is gone.
+- **Failure to discover:** put `Select-Object TimeCreated` before the filter on `Id` and see the filter fail.
 - **Sketch:** pipeline slots, Step, the current object.
 - **Simplified:** four objects, two properties.
 
@@ -244,8 +264,8 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Teaches:** the check reads ACEs in order and stops at the first deny of a requested right.
 - **Reader controls:** reorder three ACEs; choose the user; step the check.
 - **On screen:** the ACE being read, and allow, deny, or still checking.
-- **Rules:** ACE order in the failing case is allow Everyone read, then deny the user read. The allow is read first, read is granted, and the deny is never reached. Moving the deny above the allow makes the same user denied.
-- **Failure to discover:** leave the deny below the allow and expect the deny to win.
+- **Rules:** ACE order in the failing case is allow Everyone read, then deny the user read. The allow is read first, read is granted, and the deny is never reached. Moving the deny above the allow makes the same user denied. A second case places an explicit allow for the user before an inherited deny for the same read. The explicit allow is read first and the user is allowed. Windows tools normally write explicit denies before explicit allows, and explicit ACEs before inherited ACEs, so that a deny is read before a later allow can end the check.
+- **Failure to discover:** leave the deny below the allow and expect the deny to win, or assume an inherited deny always beats an explicit allow.
 - **Sketch:** ACE list, Move up, Step.
 - **Simplified:** one right, read.
 
@@ -274,8 +294,8 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Teaches:** local, site, domain, OU; later wins unless enforced or blocked.
 - **Reader controls:** set a value at local, domain and OU; mark the domain link enforced; block inheritance on the OU; apply.
 - **On screen:** the winning value and the link that supplied it.
-- **Rules:** with no enforced link and no block, the OU value wins. If the domain link is enforced, the domain value wins even when the OU blocks inheritance. If the OU blocks inheritance and the domain link is not enforced, the OU’s own value wins and the domain value does not apply.
-- **Failure to discover:** block inheritance and expect it to defeat an enforced domain link.
+- **Rules:** with no enforced link and no block, the OU value wins when the OU sets one. If the OU sets its own value, blocking inheritance changes nothing: the OU value already wins. The case that shows the block is an OU with no value of its own. Without the block, the domain value applies. With the block, and with the domain link not enforced, the domain value does not apply. If the domain link is enforced, the domain value wins even when the OU blocks inheritance.
+- **Failure to discover:** block inheritance on an OU that already sets the value, and conclude that the block changed the result. Or block inheritance and expect it to defeat an enforced domain link.
 - **Sketch:** three link cards and two toggles.
 - **Simplified:** one setting.
 
@@ -367,7 +387,7 @@ Hints move one step. Commands **UNTESTED**. The checks were run against each sta
 
 **Task.** `#sec-identity` already says to guard the domain controller. What does this chapter add for a golden ticket?
 
-**Answer.** That a forged ticket is meant to look valid, that this brief found no Microsoft page naming one event as proof, and that the signing key and the domain controller are the things to protect. It does not add a forging procedure.
+**Answer.** That a forged ticket is meant to look valid, that this brief found no Microsoft page naming one event as proof, and that the signing key and the domain controller are the things to protect. After that key is compromised, Microsoft’s forest-recovery page says to reset the `krbtgt` password twice and to wait 10 hours between the resets. It does not add a forging procedure.
 
 **Why.** The earlier chapter owns the name and the two-sentence defence. This chapter owns the log caution.
 
@@ -419,7 +439,7 @@ The report names the group-add event, not only the later logon. It does not incl
 
 ### Stretch
 
-Say whether any 4769 in the fixture uses encryption type `0x17`, and what the 4769 page says to monitor. Do not call that proof of Kerberoasting by itself.
+Say whether any 4769 in the fixture uses encryption type `0x17`. Then say what KB5073381 changed on 14 April 2026: an updated domain controller defaults to AES-SHA1 when the account has no explicit encryption setting. An RC4 ticket after that date is a reason to check for an explicit RC4 setting, or for a domain controller that has not taken the update. Do not call one `0x17` ticket proof of Kerberoasting.
 
 ### Offline route
 
@@ -437,7 +457,7 @@ The whole project works from the exports. No Windows machine. No account. `Get-W
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| Lab rules, Python exercises and the time table | `python3 docs/expand/research/win-ad-checks.py` printed `all checks passed`. Each of the eight labs passed its success case and its failure case. Both solutions passed. Both starters failed. The section table summed to 170. | The script tests the brief’s rules and the planned minutes. It does not test a finished lab. |
+| Lab rules, Python exercises and the time table | `python3 docs/expand/research/win-ad-checks.py` reads the Lab 1 event IDs and times, the Lab 6 cases, the DCSync GUIDs and the other examples from this brief, then runs the models on those values. A previous script passed while it tested different values from the text. | The script fails if the brief’s example text and the tested values diverge. It does not test a finished lab. |
 
 ### Could not verify
 
@@ -445,12 +465,10 @@ The whole project works from the exports. No Windows machine. No account. `Get-W
 | --- | --- | --- |
 | Any Windows command | Not executed. | `Get-WinEvent` and every other Windows command stay UNTESTED. |
 | Event 4728 page | The usual event URL returned 404. The group-management page and Appendix L were read instead. | Cite those two pages. Recheck the event URL on the day of writing. |
-| Replication-right GUIDs for DCSync detection | Not read from a Microsoft page. | Do not print the GUIDs until they are cited. |
 | Golden-ticket detection | No Microsoft event page said one event proves it. | Say the logs may not prove it. Do not invent a recipe. |
-| krbtgt rotation steps | Not read. | Do not print the steps yet. |
-| `Get-LocalUser`, `Get-ADUser` | Cmdlet pages not fetched. | Do not print those commands until the pages are read. |
-| Intel Macs, M4, M5 | The Microsoft Mac page names M1, M2 and M3 only. | Do not claim the other machines. |
-| `#files` source | Not found under `chapters/`. | Cite the map. |
+| Samba as a domain controller on macOS | The Samba wiki documents the role on a Unix host. No install was tried on this Mac, and no Samba page said the role is supported on macOS. | Offer Samba on a Linux host. Do not claim a macOS Samba domain controller. |
+| Windows Server 2025 on an Intel Mac | The evaluation and the x64 requirement were read. Neither page says the image runs on a Mac. Apple’s Boot Camp page documents Windows 10, not Windows Server. | Do not call the evaluation a supported Mac install. |
+| M4 and M5 | The Microsoft Mac page names M1, M2 and M3 only. | Do not claim the other chips. |
 | Fixture bytes | Not built. | Do not invent export rows. |
 
 ### Risks
@@ -474,7 +492,7 @@ The whole project works from the exports. No Windows machine. No account. `Get-W
 
 ## 9. Handoff to the coding agent
 
-Do not choose file names, lab IDs or widget structure. The chapter ID is still open. Title, position, prerequisites and project time are decided.
+Do not choose file names, lab IDs or widget structure. Chapter ID `win-ad`, title, position, prerequisites and project time are decided.
 
 ### Decisions already made
 
@@ -486,20 +504,20 @@ Do not choose file names, lab IDs or widget structure. The chapter ID is still o
 
 ### Still open
 
-The chapter ID.
+None of the identity decisions. The coding agent still recounts the finished chapter.
 
 ### Deliverables
 
 1. **Chapter shell** in the book’s shape. Finish: goals, needs, opening, sections, mistakes, In short, Practice, command reference, See it for real, terms.
-2. **PowerShell section and Lab 1.** Finish: objects, pipeline order, and the select-before-filter failure.
+2. **PowerShell section and Lab 1.** Finish: objects, pipeline order, and the failure when `Select-Object TimeCreated` runs before the filter on `Id`. `Select-Object Id` keeps `Id`.
 3. **SID, token, UAC section and Lab 2.**
-4. **DACL section and Lab 3.** Finish: a deny below an allow does not win.
+4. **DACL section and Lab 3.** Finish: a deny below an allow does not win. Say that Windows tools normally put explicit denies first, and that an explicit allow can still beat an inherited deny.
 5. **Kerberos and NTLM section and Lab 4.** Link `#sec-identity/kerberos`. Finish: 4768 is on the domain controller.
 6. **Events section, Get-WinEvent, Lab 5.** Finish: all twelve event IDs appear, each with the machine that writes it where the page says so.
-7. **Group Policy section and Lab 6.** Finish: LSDOU, enforced, block inheritance.
+7. **Group Policy section and Lab 6.** Finish: LSDOU, enforced, block inheritance, and the case where the OU has no value of its own.
 8. **Defender section and Lab 7.** Finish: the six abuses, each with logs, detection and a stop. No tool commands.
-9. **Users and groups section and Lab 8.** Finish: the path from the add to the logon.
-10. **Optional home lab.** Finish: only what the Microsoft Mac page says, marked LIKELY TO CHANGE.
+9. **Users and groups section and Lab 8.** Finish: `Get-LocalUser`, `Get-LocalGroupMember`, `Get-ADUser` and `Get-ADGroupMember`, and the path from the add to the logon.
+10. **Optional home lab.** Finish: a domain needs a server. Intel path: Windows Server 2025 evaluation, 180 days, with the caveat that the Microsoft pages are not a Mac install guide. Apple silicon path: no x64 Server image; Samba on a Linux host is the documented domain-controller option, and it does not produce the Windows Security events.
 11. **Python A and B, five thinking exercises, eight checkpoint questions.**
 12. **Project**, 90 minutes, offline route.
 13. **Time recount** to 160–180. The plan is 170.
