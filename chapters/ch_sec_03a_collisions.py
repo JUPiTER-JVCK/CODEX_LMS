@@ -326,7 +326,7 @@ blocks += [
        print("A", attack_for("REPORT-east.pdf", "REPORT-west.pdf"))
        print("B", attack_for("YES-contract.pdf", "NO-contract.pdf"))
        ''',
-       hints=['Compare the start of the two names before the distinguishing part.', 'The section on the two kinds of collision says what each kind lets the attacker choose.'],
+       hints=['Look at what the two names already share before they differ.', 'The section on the two kinds of collision says what each kind lets the attacker choose.'],
        why='''The kind tells you what an attacker could control. Identical-prefix collisions can only select among content already embedded in both files. Chosen-prefix collisions are what forged certificates need.''',
        starter='''
        def attack_for(first, second):

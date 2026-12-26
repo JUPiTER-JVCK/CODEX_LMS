@@ -166,29 +166,31 @@ blocks = [
        assert "body" not in still_in_the_export(message)
        '''),
     EX('secpriv-ex-tor-knows', 'What each Tor relay knows', 'py',
-       '''A three-hop circuit runs from a laptop to `news.example`. You are shown one relay at a time and must say, from that relay's place on the circuit, whether it can name the laptop, the site, or neither. Write `can_name(role)` for `entry`, `middle` and `exit`. Return `"client"`, `"destination"` or `"neither"`. Print one line per role.''',
+       '''Three relay logs come from one circuit. The laptop is `203.0.113.9` and the site is `news.example`. Any other address in a log is another relay. Write `named_by(seen)` that returns `"client"` when the log contains the laptop address, `"destination"` when it contains the site, and `"neither"` when it contains neither. Print the result for a log that saw the laptop, a log that saw only relays, and a log that saw the site.''',
        '''
-       def can_name(role):
-           if role == "entry":
+       def named_by(seen):
+           if "203.0.113.9" in seen:
                return "client"
-           if role == "exit":
+           if "news.example" in seen:
                return "destination"
            return "neither"
 
-       for role in ("entry", "middle", "exit"):
-           print(role, can_name(role))
+       print(named_by(["203.0.113.9", "198.51.100.20"]))
+       print(named_by(["198.51.100.20", "198.51.100.30"]))
+       print(named_by(["198.51.100.30", "news.example"]))
        ''',
-       hints=['For each relay, write down the two neighbours it can see.', 'The Tor section says which volunteer is next to the reader and which is next to the site.'],
+       hints=['Read each log for the laptop address and for the site name.', 'The Tor section says what a volunteer next to the reader can see, and what a volunteer next to the site can see.'],
        why='''Tor's security goal is that no single volunteer should be enough to link client and destination. An adversary who sees both ends is a different problem.''',
        starter='''
-       def can_name(role):
+       def named_by(seen):
            return "client"
        ''',
        check='''
-       assert can_name("entry") == "client"
-       assert can_name("middle") == "neither"
-       assert can_name("exit") == "destination"
-       assert out.splitlines() == ["entry client", "middle neither", "exit destination"], repr(out)
+       assert named_by(["203.0.113.9", "198.51.100.20"]) == "client"
+       assert named_by(["198.51.100.20", "198.51.100.30"]) == "neither"
+       assert named_by(["198.51.100.30", "news.example"]) == "destination"
+       assert named_by(["203.0.113.9", "news.example"]) == "client"
+       assert out.splitlines() == ["client", "neither", "destination"], repr(out)
        '''),
     EX('secpriv-ex-ratchet-property', 'Name the wheel', 'py',
        '''A phone is stolen after message 3. The thief copies only the chain state that message 3 left behind. Later messages use keys derived from that state. Earlier keys were destroyed. Write `still_hidden(stolen_after, message_number)` that returns `True` when the thief cannot open that message from the stolen state. Print the result for messages 1, 3 and 4.''',
