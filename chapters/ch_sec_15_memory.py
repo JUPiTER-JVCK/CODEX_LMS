@@ -147,7 +147,7 @@ blocks = [
        def rebase(address, slide):
            return address + slide
        ''',
-       hints=['If one symbol moved, they all moved by the same number of bytes.', 'Adding the slide to any old address gives where that symbol landed this run.'],
+       hints=['Compare the leaked runtime address with where the same symbol sits in the default map.', 'Every symbol in one library load shifts by the same amount; apply that offset to the next address you need.'],
        starter='def slide(leaked, known_at_default):\n    return leaked\n\ndef rebase(address, slide):\n    return address',
        check='''
        assert slide(0x401200, 0x401000) == 0x200

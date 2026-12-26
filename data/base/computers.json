@@ -1094,8 +1094,8 @@
     }
    ],
    "hints": [
-    "Use `n & 0xFF` to keep one byte; values below 128 stay as they are.",
-    "If the top bit is 1, treat the pattern as a number in the signed byte range from the Negative numbers section."
+    "Work on a single eight-bit pattern: the Negative numbers section shows how signed and unsigned readings differ.",
+    "If the top bit is 1, treat the pattern as a number in the signed byte range from that section."
    ],
    "solution": "def signed_byte(n):\n    n &= 0xFF\n    return n if n < 128 else n - 256",
    "why": [
@@ -1126,8 +1126,8 @@
     }
    ],
    "hints": [
-    "Shift the port right by eight bits to get the first byte.",
-    "Mask with `0xFF` to keep the lowest eight bits for the second byte."
+    "Re-read network byte order for a 16-bit port: the wire sends the more significant octet before the less significant one.",
+    "Think of the port as one unsigned 16-bit value split into two bytes for the header, not as decimal digits."
    ],
    "solution": "def port_on_wire(port):\n    return ((port >> 8) & 0xFF, port & 0xFF)",
    "why": [

@@ -162,7 +162,7 @@ blocks = [
                if byte < 0x80:
                    return value, at
        ''',
-       hints=['Mask each byte with `0x7F` before shifting it into place.', 'Stop when the byte you just read is less than `0x80`.'],
+       hints=['Use the chapter rule: seven data bits per byte, with the top bit marking whether another byte follows.', 'Accumulate each seven-bit group at increasing bit positions until you read a byte whose continuation bit is clear.'],
        starter='def read_varint(data, at=0):\n    return data[at], at + 1',
        check='''
        assert read_varint(bytes([0x00])) == (0, 1)
@@ -181,13 +181,15 @@ blocks = [
            stream = int.from_bytes(data[5:9], "big") & 0x7FFFFFFF
            return length, kind, flags, stream
        ''',
-       hints=['Length is the first three bytes read as one big-endian number.', 'Stream id is bytes 5–8 with the high bit masked off.'],
+       hints=['Follow the frame diagram in the HTTP/2 section: length, type, flags, then the 31-bit stream number.', 'The stream field may have the reserved high bit set on the wire; the chapter tells you to clear it before using the id.'],
        starter='def frame_header(data):\n    return len(data), data[0], 0, 0',
        check='''
-       hdr = bytes.fromhex("0000050000000003")
+       hdr = bytes.fromhex("000005000000000003")
        assert frame_header(hdr) == (5, 0, 0, 3)
-       hdr = bytes.fromhex("0000060100000001")
+       hdr = bytes.fromhex("000006010000000001")
        assert frame_header(hdr) == (6, 1, 0, 1)
+       hdr = bytes.fromhex("000005000080000003")
+       assert frame_header(hdr) == (5, 0, 0, 3)
        ''',
        why='Once you can read the header, you know which stream a slice belongs to and how many bytes of payload follow—the same layout the chapter’s parser uses on the wire.'),
     EX('webp-ex-sse-parse', 'Lines in server-sent events', 'py',
@@ -215,7 +217,7 @@ blocks = [
        ''',
        why='Many live pages, including streamed model answers, use this format. Parsing it is choosing HTTP for a one-way feed instead of opening a WebSocket.'),
     EX('webp-ex-h2-tcp-hol', 'One TCP, many streams', 'py',
-       'HTTP/2 multiplexes streams on **one** TCP connection, and TCP delivers bytes in order. Write `loss_stalls_all_streams(protocol)` that returns `True` when a lost packet can hold up every stream on that connection, and `False` for QUIC/HTTP/3.',
+       'HTTP/2 puts many streams on **one** TCP connection; TCP still delivers every byte in order, so one lost packet can stall all streams. Write `loss_stalls_all_streams(protocol)` for the strings `"http2"`, `"http1.1"`, `"quic"` and `"http3"`. Return `True` only for `"http2"`. Return `False` for `"quic"` and `"http3"` (streams stay independent) and for `"http1.1"` (this function is about multiplexed streams sharing one ordered byte stream, not HTTP/1.1’s queue between sequential responses).',
        '''
        def loss_stalls_all_streams(protocol):
            return protocol == "http2"

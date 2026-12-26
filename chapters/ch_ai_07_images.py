@@ -105,7 +105,7 @@ blocks = [
                across, down = int(across * scale), int(down * scale)
            return across * down
        ''',
-       hints=['`patch * merge` is the step size along each axis before counting tiles.', 'When the picture is too large, shrink both grid dimensions by the same factor.'],
+       hints=['Match the tile grid implied by the Vision section’s runnable example and its default arguments.', 'When the raw tile count would exceed the limit, reduce width and height counts before you multiply them.'],
        starter='def picture_tokens(width, height, patch=14, merge=2, limit=1600):\n    return width * height',
        check='''
        assert picture_tokens(64, 64) == 4
@@ -120,7 +120,7 @@ blocks = [
            keep = next_sigma / sigma
            return [c + keep * (n - c) for n, c in zip(noisy, clean)]
        ''',
-       hints=['When `next_sigma` is zero, the result should be the clean guess.', 'Each channel moves partway from `clean` towards `noisy`; the fraction depends on the two sigma values.'],
+       hints=['When `next_sigma` is zero, the result should be the clean guess.', 'Read the Guidance exercise above: each value should land between the noisy input and the denoised guess for that step.'],
        starter='def step(noisy, clean, sigma, next_sigma):\n    return clean',
        check='''
        assert step([10, 0], [2, 4], 2.0, 0.0) == [2, 4]
@@ -134,7 +134,7 @@ blocks = [
        def guided(free, told, g):
            return [f + g * (t - f) for f, t in zip(free, told)]
        ''',
-       hints=['With `g` = 0 the prompt should have no effect; with `g` = 1 you should get exactly `told`.', 'Values above 1 continue past `told` in the same direction.'],
+       hints=['With `g` = 0 the prompt should have no effect; with `g` = 1 you should get exactly `told`.', 'The Guidance section describes going further than `told` when the scale is above 1.'],
        starter='def guided(free, told, g):\n    return told',
        check='''
        assert guided([0, 2], [1, 2], 0) == [0, 2]
