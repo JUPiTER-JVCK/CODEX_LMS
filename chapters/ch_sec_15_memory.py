@@ -124,20 +124,24 @@ blocks = [
        ''',
        why='One byte past the end of the name is enough to change a decision variable. Several defences below protect only the return address, not neighbours like `admin`.'),
     EX('secmem-ex-nx-page', 'Writable or executable', 'py',
-       'NX / W^X allows a memory page to be **writable or executable, not both**. Write `can_execute(writable, executable)` that returns `True` only when the page may run as code under this rule.',
+       'A process tries to jump into four pages. Each page is described by whether it is writable and whether it is marked executable: a data buffer `(True, False)`, program code `(False, True)`, a freshly mapped page `(False, False)`, and a page an attacker made both writable and executable `(True, True)`. Write `jump_blocked(writable, executable)` that returns `True` when NX stops that jump. Print the four results in that order.',
        '''
-       def can_execute(writable, executable):
-           return executable and not writable
+       def jump_blocked(writable, executable):
+           return writable or not executable
+
+       for flags in ((True, False), (False, True), (False, False), (True, True)):
+           print(jump_blocked(*flags))
        ''',
-       hints=['Think of the rule as forbidding one combination of the two flags.', 'A page that is only writable holds data; a page that is only executable holds code.'],
-       starter='def can_execute(writable, executable):\n    return executable',
+       hints=['NX is about whether the processor will run the page, not about whether the bytes look like code.', 'Round two states the rule for a page that is writable and a page that is not executable.'],
+       why='Injected shellcode needs memory that is both writable and executable. NX blocks that combination, which forces attackers to reuse code that is already in the program.',
+       starter='def jump_blocked(writable, executable):\n    return False',
        check='''
-       assert can_execute(False, True) is True
-       assert can_execute(True, False) is False
-       assert can_execute(False, False) is False
-       assert can_execute(True, True) is False
-       ''',
-       why='Injected shellcode needs memory that is both writable and executable. NX blocks that combination, which forces attackers to reuse code that is already in the program.'),
+       assert jump_blocked(True, False) is True
+       assert jump_blocked(False, True) is False
+       assert jump_blocked(False, False) is True
+       assert jump_blocked(True, True) is True
+       assert out.splitlines() == ["True", "False", "True", "True"], repr(out)
+       '''),
     EX('secmem-ex-library-slide', 'Same distance for every symbol', 'py',
        'When ASLR is on, every address in one load of a library moves by the same **slide**. Write `slide(leaked, known_at_default)` to return how far the library moved, and `rebase(address, slide)` to apply that slide to another address from the same map.',
        '''
@@ -157,19 +161,27 @@ blocks = [
        ''',
        why='Return-oriented programming needs exact addresses. A single leaked pointer from a library reveals the slide, which is why error messages that print addresses are treated as security bugs.'),
     EX('secmem-ex-shadow-match', 'Planned return only', 'py',
-       'Round six adds a **shadow stack**: a protected copy of each return address checked on the way out. Write `return_allowed(stored, shadow)` that returns whether a return may proceed under that rule, where `stored` is the address on the stack and `shadow` is the protected copy.',
+       'Three calls left return addresses `0x401100`, `0x401180` and `0x4011c0` on the stack, and the shadow stack holds the same three addresses. An overflow then changes the top stack address to `0x41414141` and leaves the shadow stack alone. Write `first_bad_return(stack, shadow)` that returns the first stack address, from the top, that does not match the shadow copy, or `None` when every return still matches. The top of each list is the last item. Print the result for the overwritten stack and for an untouched stack.',
        '''
-       def return_allowed(stored, shadow):
-           return stored == shadow
+       def first_bad_return(stack, shadow):
+           for stored, planned in zip(reversed(stack), reversed(shadow)):
+               if stored != planned:
+                   return stored
+           return None
+
+       shadow = [0x401100, 0x401180, 0x4011c0]
+       print(hex(first_bad_return([0x401100, 0x401180, 0x41414141], shadow)))
+       print(first_bad_return(list(shadow), shadow))
        ''',
-       hints=['The check runs at return time, not when the copy is written.'],
-       starter='def return_allowed(stored, shadow):\n    return True',
+       hints=['Compare from the top of the stack, because that is the return that runs next.', 'The shadow stack still holds the address the call saved.'],
+       why='Shadow stacks and related checks stop any return that was not planned by the normal call path, including many return-oriented chains.',
+       starter='def first_bad_return(stack, shadow):\n    return None',
        check='''
-       assert return_allowed(0x401136, 0x401136) is True
-       assert return_allowed(0x41414141, 0x401136) is False
-       assert return_allowed(0, 0) is True
-       ''',
-       why='Shadow stacks and related checks stop any return that was not planned by the normal call path, including many return-oriented chains.'),
+       shadow = [0x401100, 0x401180, 0x4011c0]
+       assert first_bad_return([0x401100, 0x401180, 0x41414141], shadow) == 0x41414141
+       assert first_bad_return(list(shadow), shadow) is None
+       assert first_bad_return([0x401100, 0x401199, 0x4011c0], shadow) == 0x401199
+       '''),
     CHECK('secmem-check', 'Check your understanding',
           Q('Memory cannot be both writable and executable. Which attack does this stop?', [('Running code that came with the input', True), ('Changing the variable next to the buffer', False), ('Chaining borrowed code', False)], 'The other two bring no code of their own.'),
           Q('Why is a printed memory address in an error message a security problem?', [('It reveals where a whole library was loaded', True), ('It confuses users', False)], 'All parts of a library move together, so one address is enough to know all.'),
@@ -198,7 +210,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-memory', 'Memory Safety: Thirty-Eight Years of One Bug',
-                  'Play every round of the arms race between overflows and defences, down to the processor.', 'sec-web', 80,
+                  'Play every round of the arms race between overflows and defences, down to the processor.', 'sec-web', 130,
                   ['Explain how an overflow takes over a program', 'Say what NX, ASLR, canaries and CFI each stop', 'Explain how Spectre leaks through timing', 'Choose tools and languages that remove the cause'],
                   blocks, [('stack frame', 'the part of the stack that belongs to one function call'),
                            ('buffer overflow', 'writing past the end of a reserved area into its neighbours'),

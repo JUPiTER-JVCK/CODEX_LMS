@@ -302,7 +302,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sql-analytics', 'SQL for Analysis: Joins, Windows and Time',
-                  'Answer a real complaint with SQL that runs in this page, then with DuckDB on your own files.', 'sql', 90,
+                  'Answer a real complaint with SQL that runs in this page, then with DuckDB on your own files.', 'sql', 125,
                   ['Name the grain of a table and join without counting twice', 'Compare rows with window functions', 'Find gaps, walk hierarchies and compute percentiles', 'Query CSV and Parquet files with DuckDB'],
                   blocks, [('grain', 'what one row of a table or result stands for'),
                            ('fan-out', 'the multiplication of rows when two “many” tables are joined through the same “one”'),

@@ -220,59 +220,53 @@ blocks = [
        assert combine(s[:2], p) != 999, "Two shares must not pin down the secret"
        '''),
     EX('crymod-ex-lwe-decrypt', 'Read the hidden bit', 'py',
-       '''Write `decrypt(u, v, secret, Q)` with the same behaviour as `decrypt` in the learning-with-errors **RUN** block (recover 0 or 1 from a published `(u, v)` pair and the secret vector). Then test it: with `Q = 257`, `secret = [3, 11, 5, 7, 2, 13, 9, 1]` and `u = [10, 4, 0, 1, 0, 6, 0, 12]`, print `decrypt(u, v, secret, Q)` and the intended bit for `v = 236` (bit 1) and `v = 221` (bit 0), one pair per line.''',
+       '''A receiver holds `Q = 257` and `secret = [3, 11, 5, 7, 2, 13, 9, 1]`. One published pair is `u = [10, 4, 0, 1, 0, 6, 0, 12]` and `v = 236`. The learning-with-errors section shows how the secret turns that pair back into a bit. Write `noise_flips(u, v, secret, Q, extra)` that returns `True` when adding `extra` to `v`, modulo `Q`, changes the bit the receiver recovers. Print the recovered bit for the published pair, then `noise_flips` for `extra` equal to `0` and to `130`.''',
        '''
-       def decrypt(u, v, secret, Q):
+       def recovered(u, v, secret, Q):
            rest = (v - sum(a * s for a, s in zip(u, secret))) % Q
            return 1 if Q // 4 < rest < 3 * Q // 4 else 0
 
+       def noise_flips(u, v, secret, Q, extra):
+           return recovered(u, v, secret, Q) != recovered(u, (v + extra) % Q, secret, Q)
+
        Q, secret = 257, [3, 11, 5, 7, 2, 13, 9, 1]
        u = [10, 4, 0, 1, 0, 6, 0, 12]
-       for v, bit in [(236, 1), (221, 0)]:
-           print(decrypt(u, v, secret, Q), bit)
+       print(recovered(u, 236, secret, Q))
+       print(noise_flips(u, 236, secret, Q, 0), noise_flips(u, 236, secret, Q, 130))
        ''',
-       hints=['After subtracting the secret contribution from `v`, work modulo `Q`.', 'The **RUN** block names this function and uses it on pairs from `encrypt`.'],
-       why='''Decryption is ordinary algebra once you hold the secret; the hardness assumption is that without it, the noisy equations look random.''',
+       hints=['Recover the bit the same way the learning-with-errors example does, then recover it again after the extra is added.', 'A small extra can leave the bit alone. A large extra can push the remainder across the boundary the example uses.'],
+       why='''Decryption is ordinary algebra once you hold the secret. The noise has to stay small, or the recovered bit flips.''',
        starter='''
-       def decrypt(u, v, secret, Q):
-           return 0
-       ''',
-       check='''
-       import random
-       random.seed(11)
-       Q, N, ROWS = 257, 8, 12
-       secret = [random.randrange(Q) for _ in range(N)]
-       A = [[random.randrange(Q) for _ in range(N)] for _ in range(ROWS)]
-       noisy = [(sum(a * s for a, s in zip(row, secret)) + random.choice([-1, 0, 1])) % Q for row in A]
-       def encrypt(bit):
-           chosen = [i for i in range(ROWS) if random.random() < 0.5]
-           return [sum(A[i][j] for i in chosen) % Q for j in range(N)], (sum(noisy[i] for i in chosen) + bit * (Q // 2)) % Q
-       message = [1, 0, 1, 0, 1, 1, 0, 0]
-       assert [decrypt(*encrypt(b), secret, Q) for b in message] == message
-       '''),
-    EX('crymod-ex-pq-survives', 'What survives a quantum computer?', 'py',
-       '''Use the three-column table in **Harvest now, decrypt later** (**What you use**, **Against a quantum computer**, **Do**). Write `survives_quantum(name)` for `rsa`, `ecdh`, `aes128`, `aes256`, `sha256`, `hmac` (treat `ecdh` as the elliptic-curves row). Return `True` when that row is still usable for this exercise; a **weakened in theory** note in the middle column still counts as `True`. Return `False` when the table treats the row as broken outright for a quantum computer. Print each name with the result, in that order, one per line.''',
-       '''
-       NAMES = ("rsa", "ecdh", "aes128", "aes256", "sha256", "hmac")
-
-       def survives_quantum(name):
-           return name not in ("rsa", "ecdh")
-
-       for name in NAMES:
-           print(name, survives_quantum(name))
-       ''',
-       hints=['Each name matches one row in the **What you use** column (sometimes a phrase in that cell).', 'Read **Against a quantum computer** for that row, then decide `True` or `False`.'],
-       why='''Harvest-now-decrypt-later makes the split urgent for key agreement, but symmetric tools with long keys remain the backbone while post-quantum standards replace the public-key pieces.''',
-       starter='''
-       NAMES = ("rsa", "ecdh", "aes128", "aes256", "sha256", "hmac")
-
-       def survives_quantum(name):
+       def noise_flips(u, v, secret, Q, extra):
            return False
        ''',
        check='''
-       assert not survives_quantum("rsa") and not survives_quantum("ecdh")
-       assert survives_quantum("aes128") and survives_quantum("aes256") and survives_quantum("sha256") and survives_quantum("hmac")
-       assert out.splitlines() == ["rsa False", "ecdh False", "aes128 True", "aes256 True", "sha256 True", "hmac True"], repr(out)
+       Q, secret = 257, [3, 11, 5, 7, 2, 13, 9, 1]
+       u = [10, 4, 0, 1, 0, 6, 0, 12]
+       assert noise_flips(u, 236, secret, Q, 0) is False
+       assert noise_flips(u, 236, secret, Q, 130) is True
+       assert noise_flips(u, 221, secret, Q, 1) is False
+       '''),
+    EX('crymod-ex-pq-survives', 'What survives a quantum computer?', 'py',
+       '''An archive holds recorded sessions. Each record names the key exchange that wrapped the session key, and the cipher that protected the payload: `rsa` with `aes256`, `x25519` with `aes256`, and `mlkem` with `aes256`. Write `payload_stays_secret(kex, bulk)` that returns `True` only when a later quantum computer cannot recover that recorded payload from the archive. Treat `x25519` as an elliptic-curve key exchange. Print one line per record.''',
+       '''
+       def payload_stays_secret(kex, bulk):
+           return kex not in ("rsa", "x25519") and bulk == "aes256"
+
+       for kex in ("rsa", "x25519", "mlkem"):
+           print(kex, payload_stays_secret(kex, "aes256"))
+       ''',
+       hints=['The archive stores the handshake as well as the payload. Ask which recorded handshake a quantum computer can open later.', 'The harvest section separates key agreement from the symmetric cipher that protected the bytes.'],
+       why='''Harvest-now-decrypt-later makes the split urgent for key agreement. A long symmetric key still protects the payload only when the session key itself stays out of reach.''',
+       starter='''
+       def payload_stays_secret(kex, bulk):
+           return True
+       ''',
+       check='''
+       assert payload_stays_secret("rsa", "aes256") is False
+       assert payload_stays_secret("x25519", "aes256") is False
+       assert payload_stays_secret("mlkem", "aes256") is True
+       assert out.splitlines() == ["rsa False", "x25519 False", "mlkem True"], repr(out)
        '''),
     EX('crymod-ex-harvest-late', 'Are you already late?', 'py',
        '''The **harvest** lab uses **Mosca's inequality** with three year counts: how long data must stay secret, how long migration to post-quantum key agreement takes, and how many years until a cryptographically relevant quantum computer might arrive. Use **Z = 15** for that last estimate. Write `already_late(data_years, migration_years)` that applies the lab's rule with this fixed **Z**. Print `already_late(10, 5)` and `already_late(5, 15)`.''',
@@ -329,7 +323,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('crypto-modern', 'Modern Cryptography: Post-Quantum, Shares and Proofs',
-                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'sec-privacy', 105,
+                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'sec-privacy', 155,
                   ['Explain what a quantum computer breaks, what it does not, and which standards replace the broken methods', 'Hide a bit in noise and find it again', 'Split a secret so that any k of n people can use it', 'Run a zero-knowledge proof and a joint calculation'],
                   blocks, [('post-quantum cryptography', 'methods believed to resist quantum computers and run on ordinary ones'),
                            ('learning with errors', 'finding a secret from equations that are all slightly wrong'),

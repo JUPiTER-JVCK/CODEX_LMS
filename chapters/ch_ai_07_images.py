@@ -76,41 +76,46 @@ blocks = [
     CALLOUT('warn', 'Pictures of real people', 'Do not generate or alter pictures of real people in ways they would not agree to. In many countries it is illegal as well. The rule is simple: would you show it to them?'),
     H2('Practice', 'practice'),
     EX('aiimg-ex-best-guess', 'Average the possibilities', 'py',
-       'At high noise the denoiser’s best guess blends training values. Given a list `training` of one-pixel brightnesses, write `best_guess(seen, noise, training)` with the same behaviour as the one-pixel example in the Training section.',
+       'A one-pixel training set has `dark` pictures of brightness 0.1 and `bright` pictures of brightness 0.9. At very high noise the denoiser’s guess sits near the average of the whole training set, not near the value that was seen. Write `nearer_brightness(dark, bright)` that returns `0.1` or `0.9`, whichever brightness that high-noise average is closer to. If the average is exactly halfway, return `0.1`. Print the result for 70 dark and 30 bright, and for 20 dark and 80 bright.',
        '''
-       from math import exp
+       def nearer_brightness(dark, bright):
+           average = (0.1 * dark + 0.9 * bright) / (dark + bright)
+           return 0.1 if abs(average - 0.1) <= abs(average - 0.9) else 0.9
 
-       def best_guess(seen, noise, training):
-           weights = [exp(-(seen - t) ** 2 / (2 * noise ** 2)) for t in training]
-           total = sum(weights)
-           return sum(w * t for w, t in zip(weights, training)) / total
+       print(nearer_brightness(70, 30))
+       print(nearer_brightness(20, 80))
        ''',
-       hints=['Gaussian weight falls off with distance between `seen` and each training value.', 'Follow the loop in the Training section’s runnable example: combine training values, each with its own weight from the noise level.'],
-       starter='def best_guess(seen, noise, training):\n    return sum(training) / len(training)',
+       hints=['At high noise the guess follows how many training pictures of each brightness there are.', 'The Training section shows the average of this same one-pixel set.'],
+       starter='def nearer_brightness(dark, bright):\n    return 0.9',
        check='''
-       training = [0.1] * 70 + [0.9] * 30
-       assert abs(best_guess(0.52, 2.0, training) - 0.34) < 0.02
-       assert abs(best_guess(0.52, 0.05, training) - 0.90) < 0.05
-       assert abs(best_guess(0.3, 0.2, training) - 0.11) < 0.05
+       assert nearer_brightness(70, 30) == 0.1
+       assert nearer_brightness(20, 80) == 0.9
+       assert nearer_brightness(50, 50) == 0.1
+       assert out.splitlines() == ["0.1", "0.9"], repr(out)
        ''',
-       why='At high noise many originals are plausible, so the network predicts their average—a blur. As noise falls, fewer training pictures could have led to what was seen, and the guess sharpens.'),
+       why='At high noise many originals are plausible, so the network predicts their average. Whatever is common in the training data wins the doubtful cases.'),
     EX('aiimg-ex-patch-count', 'Count the patches', 'py',
-       'A vision language model counts patch tokens before it reads a photo. Write `picture_tokens(width, height, patch=14, merge=2, limit=1600)` with the same behaviour as the `picture_tokens` function in the Vision section (including what happens when the grid would exceed `limit`).',
+       'A phone photo is 4032 by 3024 pixels. The Vision section shrinks a picture when its patch grid would pass 1600 tokens, with patch 14 and merge 2. A serial-number label on that photo is 40 pixels wide. Write `label_fits_in_one_token(width, height, label_px)` that returns `True` when the label is no wider than the pixels one token covers after that shrink. Print the result for a 40-pixel label and for a 200-pixel label.',
        '''
-       def picture_tokens(width, height, patch=14, merge=2, limit=1600):
-           across, down = width // (patch * merge), height // (patch * merge)
+       def label_fits_in_one_token(width, height, label_px):
+           across, down = width // 28, height // 28
            tokens = across * down
-           if tokens > limit:
-               scale = (limit / tokens) ** 0.5
+           if tokens > 1600:
+               scale = (1600 / tokens) ** 0.5
                across, down = int(across * scale), int(down * scale)
-           return across * down
+           token_px = (width / across) if across else width
+           return label_px <= token_px
+
+       print(label_fits_in_one_token(4032, 3024, 40))
+       print(label_fits_in_one_token(4032, 3024, 200))
        ''',
-       hints=['Match the tile grid implied by the Vision section’s runnable example and its default arguments.', 'When the raw tile count would exceed the limit, reduce width and height counts before you multiply them.'],
-       starter='def picture_tokens(width, height, patch=14, merge=2, limit=1600):\n    return width * height',
+       hints=['Work out how many tokens the photo becomes after the limit, then how many pixels of the original photo one token covers.', 'The Vision section says a large photo is shrunk before the model sees it.'],
+       starter='def label_fits_in_one_token(width, height, label_px):\n    return False',
        check='''
-       assert picture_tokens(64, 64) == 4
-       assert picture_tokens(1280, 800) == 1260
-       assert picture_tokens(4032, 3024) == 1564
+       assert label_fits_in_one_token(4032, 3024, 40) is True
+       assert label_fits_in_one_token(4032, 3024, 200) is False
+       assert label_fits_in_one_token(64, 64, 40) is False
+       assert out.splitlines() == ["True", "False"], repr(out)
        ''',
        why='Large photos are shrunk before the model sees them, which is why small text and serial numbers are easy to misread unless you crop to what matters.'),
     EX('aiimg-ex-denoise-step', 'Take one denoising step', 'py',
@@ -167,7 +172,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-images', 'Images from Noise: Diffusion and Vision',
-                  'Watch a diffusion model work in a world of two-pixel pictures, then scale the idea up.', 'ai-inference', 35,
+                  'Watch a diffusion model work in a world of two-pixel pictures, then scale the idea up.', 'ai-inference', 80,
                   ['Explain generation as repeated denoising', 'Say what steps, seed and guidance do', 'Describe how a language model reads a photo', 'Judge claims about the origin of a picture'],
                   blocks, [('diffusion model', 'a model that generates by removing noise step by step'),
                            ('denoiser', 'a network that guesses the clean picture behind a noisy one'),

@@ -219,18 +219,23 @@ blocks = [
        ''',
        why='Many live pages, including streamed model answers, use this format. Parsing it is choosing HTTP for a one-way feed instead of opening a WebSocket.'),
     EX('webp-ex-h2-tcp-hol', 'One TCP, many streams', 'py',
-       'Write `loss_stalls_all_streams(protocol)` where `protocol` is one of the strings `"http2"`, `"http1.1"`, `"quic"` or `"http3"`. Return whether **one lost packet can stall every multiplexed stream** on that connection—the TCP head-of-line problem from the section on what HTTP/2 could not fix. Use the chapter’s comparison of HTTP/2 on TCP with QUIC and HTTP/3.',
+       'A page opens streams `document`, `style` and `photo` on one connection. A packet of `style` is lost, and later bytes of all three streams are already waiting. Write `streams_waiting(protocol, lost)` that returns the **sorted** tuple of streams that cannot deliver those later bytes until the lost packet arrives. Use `"http2"` and `"http3"`. Print both answers.',
        '''
-       def loss_stalls_all_streams(protocol):
-           return protocol == "http2"
+       def streams_waiting(protocol, lost):
+           if protocol == "http2":
+               return ("document", "photo", "style")
+           return (lost,)
+
+       print(streams_waiting("http2", "style"))
+       print(streams_waiting("http3", "style"))
        ''',
-       hints=['Ask which protocol still shares one ordered byte stream between all HTTP/2 streams.', 'QUIC keeps streams independent inside the transport.'],
-       starter='def loss_stalls_all_streams(protocol):\n    return False',
+       hints=['Ask whether the three streams share one ordered byte stream, or keep their own order.', 'The section on what HTTP/2 could not fix compares that with QUIC and HTTP/3.'],
+       starter='def streams_waiting(protocol, lost):\n    return ()',
        check='''
-       assert loss_stalls_all_streams("http2") is True
-       assert loss_stalls_all_streams("quic") is False
-       assert loss_stalls_all_streams("http3") is False
-       assert loss_stalls_all_streams("http1.1") is False
+       assert streams_waiting("http2", "style") == ("document", "photo", "style")
+       assert streams_waiting("http3", "style") == ("style",)
+       assert streams_waiting("http3", "photo") == ("photo",)
+       assert out.splitlines() == ["('document', 'photo', 'style')", "('style',)"], repr(out)
        ''',
        why='HTTP/2 removed head-of-line blocking between requests on the wire, but TCP retransmission can still stall every stream until one missing packet arrives.'),
     CHECK('webp-check', 'Check your understanding',
@@ -252,7 +257,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('webproto', 'HTTP/2, QUIC and HTTP/3',
-                  'Why the web left TCP, step by step, with WebSocket and gRPC along the way.', 'http', 75,
+                  'Why the web left TCP, step by step, with WebSocket and gRPC along the way.', 'http', 125,
                   ['Explain head-of-line blocking on both levels', 'Read HTTP/2 frames', 'Say what QUIC changes and what early data risks', 'Choose between HTTP, events, WebSocket and gRPC'],
                   blocks, [('head-of-line blocking', 'waiting because something in front of you is not finished'),
                            ('stream (web protocols)', 'one of several independent conversations on a connection'),

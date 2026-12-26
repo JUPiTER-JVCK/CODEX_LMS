@@ -28,7 +28,7 @@ After this chapter the reader can:
 | Reserved place | Matches “Vectors, Matrices and Derivatives” in `docs/restructure/PLAN.md` (Part 10, before `ml-linear`). |
 | Neighbours | Before: `#ml` (splits, baselines, informal gradient intuition in `gradient-intuition`). After: `#ml-linear` (perceptron, logistic, softmax, Newton). |
 | Level | **intermediate** (same part as neighbours; concrete numbers, not proof-heavy) |
-| Planned chapter time | **155 minutes** (project extra). Target 160–180 if build adds depth; avoid going under 155 without Gotti’s approval. |
+| Planned chapter time | **160 minutes** (project extra). Inside the 160–180 band. |
 
 ```text
 … → reliability → ml → ml-maths → ml-linear → ml-trees → …
@@ -101,6 +101,7 @@ Each major topic below includes a **small lab** as requested.
 - `np.array`, `shape`, `dtype`; `@` and `np.dot`; broadcasting only as far as adding a bias vector to rows.
 - **Runnable:** small matrix times vector matches hand calculation.
 - Common mistake: confusing `(n,)` with `(n, 1)`.
+- **Lab `lab-mlmath-shapes`:** show two arrays, try `@` and `+`, and say whether the shapes fit. A wrong shape is refused, with the two shapes named. The lab runs in the page.
 
 ### 5. Derivatives in one variable (`derivative`)
 
@@ -154,11 +155,12 @@ See **Practice** below.
 | `lab-mlmath-vectors` | `vectors` | Vector geometry |
 | `lab-mlmath-dot` | `dot` | Dot product |
 | `lab-mlmath-matvec` | `matrices` | Matrix–vector |
+| `lab-mlmath-shapes` | `numpy` | Array shapes |
 | `lab-mlmath-derivative` | `derivative` | Single-variable slope |
 | `lab-mlmath-partials` | `partials` | Partials on a loss surface |
 | `lab-mlmath-gradient` | `gradient` | One gradient descent step |
 
-Six topic labs plus widget work in `worked` should reach seven working labs with Step 2B build (count includes `mlgrad`-style reuse only if it is duplicated here with a new teaching goal — prefer new small labs to avoid Apex duplication checks).
+Seven labs, including array shapes in the NumPy section.
 
 ---
 
@@ -181,14 +183,14 @@ Project: start from two points, implement loss and gradient in plain Python/NumP
 
 ## Time budget
 
-Target **155–170 minutes**:
+Target **160 minutes**:
 
 | Item | Count | Minutes |
 | ---: | ---: | ---: |
 | Prose | ~8,000 words | 40 |
 | Code | ~70 lines | 12 |
 | Runnable | 5 | 2.5 |
-| Labs | 6 | 30 |
+| Labs | 7 | 35 |
 | Python exercises | 4 | 48 |
 | Checkpoint | 1 | 1 |
 | Project | 1 | 35 (stated on project) |
@@ -228,6 +230,7 @@ Target **155–170 minutes**:
 | `lab-mlmath-vectors` | Lab |
 | `lab-mlmath-dot` | Lab |
 | `lab-mlmath-matvec` | Lab |
+| `lab-mlmath-shapes` | Lab |
 | `lab-mlmath-derivative` | Lab |
 | `lab-mlmath-partials` | Lab |
 | `lab-mlmath-gradient` | Lab |

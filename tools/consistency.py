@@ -369,12 +369,15 @@ def m12():
 
 def m13():
     place = {c['id']: i for i, c in enumerate(book()['chapters'])}
+    formula = R.study_times(book())
     for c in book()['chapters']:
         if c['level'] not in LEVELS:
             yield 'FAIL', f"{c['id']}: unknown level {c['level']!r}"
         if c['id'] not in UNWRITTEN:
             if not c['time']:
                 yield 'FAIL', f"{c['id']}: no study time"
+            elif c.get('part') not in R.FREE and c['id'] in formula and c['time'] != formula[c['id']]:
+                yield 'FAIL', f"{c['id']}: study time {c['time']} does not match the formula ({formula[c['id']]})"
             if not c['goals']:
                 yield 'FAIL', f"{c['id']}: no goals"
     for line in R.needs(book()):

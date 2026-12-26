@@ -4,7 +4,7 @@
  "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
  "part": "found",
  "num": "",
- "time": 80,
+ "time": 115,
  "level": "basics",
  "goals": [
   "Convert numbers between binary, decimal and hexadecimal by hand",

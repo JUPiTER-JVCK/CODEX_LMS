@@ -269,27 +269,40 @@ blocks += [
        '''),
 
     EX('tls-ex-observer', 'What the path can still see', 'py',
-       '''TLS 1.3 hides application data, but a network observer still learns several things. Write `observer_sees()` returning a **sorted** tuple drawn from: `client_ip`, `server_ip`, `server_name_sni`, `record_lengths`, `packet_timing`, `certificate_private_key`, `http_body`. Include only items the chapter says remain visible without breaking TLS (ignore ECH for this exercise). Print the tuple length and the first element.''',
+       '''A capture of one TLS 1.3 visit holds `client`, `server`, `sni`, `lengths` and `gaps`. The key `body` is present and empty, because the page text was encrypted. ECH was not used. Write `observer_notes(capture)` that returns a **sorted** tuple naming what that capture still reveals. Use `client_ip`, `server_ip`, `sni`, `record_lengths`, `packet_timing` and `http_body`. Leave out a name whose value is missing. Print the length of the tuple and its first name.''',
        '''
-       def observer_sees():
-           return tuple(sorted(("client_ip", "server_ip", "server_name_sni", "record_lengths", "packet_timing")))
+       def observer_notes(capture):
+           names = []
+           if capture.get("client"):
+               names.append("client_ip")
+           if capture.get("server"):
+               names.append("server_ip")
+           if capture.get("sni"):
+               names.append("sni")
+           if capture.get("lengths"):
+               names.append("record_lengths")
+           if capture.get("gaps"):
+               names.append("packet_timing")
+           if capture.get("body"):
+               names.append("http_body")
+           return tuple(sorted(names))
 
-       vis = observer_sees()
-       print(len(vis), vis[0])
+       capture = {"client": "203.0.113.8", "server": "198.51.100.4", "sni": "shop.example", "lengths": [120, 840], "gaps": [4, 7], "body": None}
+       notes = observer_notes(capture)
+       print(len(notes), notes[0])
        ''',
-       hints=['Start from **What TLS provides** and the handshake walkthrough: what can an eavesdropper see at each step?', 'Drop any candidate that would need breaking the cryptography or reading application plaintext.'],
-       why='''Threat modelling for TLS must separate confidentiality of content from anonymity of destination and traffic shape.''',
+       hints=['Walk the capture and keep only what is written there in the clear.', 'A missing body means the observer does not have the page contents. Do not invent a field the capture does not show.'],
+       why='''Threat modelling for TLS must separate confidentiality of content from the destination and the shape of the traffic.''',
        starter='''
-       def observer_sees():
+       def observer_notes(capture):
            return ("http_body",)
        ''',
        check='''
-       seen = observer_sees()
-       assert isinstance(seen, tuple) and seen == tuple(sorted(seen))
-       assert "client_ip" in seen and "server_ip" in seen and "server_name_sni" in seen
-       assert "record_lengths" in seen and "packet_timing" in seen
-       assert "certificate_private_key" not in seen and "http_body" not in seen
-       assert len(seen) == 5
+       capture = {"client": "203.0.113.8", "server": "198.51.100.4", "sni": "shop.example", "lengths": [120, 840], "gaps": [4, 7], "body": None}
+       notes = observer_notes(capture)
+       assert notes == ("client_ip", "packet_timing", "record_lengths", "server_ip", "sni")
+       assert observer_notes({"client": "203.0.113.8", "body": None}) == ("client_ip",)
+       assert "http_body" not in notes
        '''),
 
     EX('tls-ex-read-the-error', 'Diagnose the handshake', 'think',
@@ -345,7 +358,7 @@ terms = [
 
 CHAPTER = chapter('tls', 'TLS: Encryption in Transit',
                   'The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac',
-                  'crypto-pki', 65,
+                  'crypto-pki', 90,
                   ['Describe what TLS provides and what it does not, and trace the versions from SSL 2.0 to TLS 1.3',
                    'Follow a TLS 1.3 handshake step by step, and say what an observer can see at each step',
                    'Decode a cipher suite, and tell a good one (ECDHE, AEAD) from a weak one',

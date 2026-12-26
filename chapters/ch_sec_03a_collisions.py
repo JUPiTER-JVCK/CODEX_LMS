@@ -298,49 +298,45 @@ blocks += [
        assert "True" in out, "Print whether the Wang pair still collides after a suffix"
        '''),
     EX('coll-ex-matters', 'When a collision hurts', 'py',
-       '''Use the table headed "When a collision matters". Write `collision_matters(use)` from the **Does an MD5 or SHA-1 collision hurt?** column for each row. Recognise these `use` strings: `signing`, `git`, `dedup`, `download_check`, `hmac`, `passwords`. Print one line per use in that order: the name and `True` or `False`.''',
+       '''A publisher posted the SHA-256 of a driver they had already written. A week later two different installers arrive with that same digest. Separately, a notary signed a contract after hashing it with SHA-1, and someone later shows a second contract with that same SHA-1. Write `collision_breaks_the_check(case)` for the cases `publisher_digest` and `signed_contract`. Return `True` only when a collision lets someone swap in other content after the honest party had already fixed the hash. Print both cases, one per line, with the result.''',
        '''
-       USES = ("signing", "git", "dedup", "download_check", "hmac", "passwords")
+       def collision_breaks_the_check(case):
+           return case == "signed_contract"
 
-       def collision_matters(use):
-           return use in ("signing", "git", "dedup")
-
-       for use in USES:
-           print(use, collision_matters(use))
+       for case in ("publisher_digest", "signed_contract"):
+           print(case, collision_breaks_the_check(case))
        ''',
-       hints=['Read the table headed "When a collision matters" and its **Does an MD5 or SHA-1 collision hurt?** column.', 'Each `use` string stands for a row; decide `True` or `False` from what that column says.'],
-       why='''Knowing where collisions bite (anything the attacker can prepare two versions of) saves you from both panic and complacency: Git and deduplication really are at risk, but a publisher's SHA-256 on a file you did not author is a preimage problem, not a collision.''',
+       hints=['Ask who chose both files, and whether the honest party fixed the hash before the second file existed.', 'A digest published for a file the author already chose is a different problem from a signature on a hash the attacker prepared twice.'],
+       why='''Knowing where collisions bite saves you from both panic and complacency. A signature covers a hash the attacker can prepare twice. A publisher's digest of a file you did not author is a preimage problem, not a collision.''',
        starter='''
-       USES = ("signing", "git", "dedup", "download_check", "hmac", "passwords")
-
-       def collision_matters(use):
+       def collision_breaks_the_check(case):
            return True
        ''',
        check='''
-       assert collision_matters("signing") and collision_matters("git") and collision_matters("dedup")
-       assert not collision_matters("download_check") and not collision_matters("hmac") and not collision_matters("passwords")
-       assert out.splitlines() == ["signing True", "git True", "dedup True", "download_check False", "hmac False", "passwords False"], repr(out)
+       assert collision_breaks_the_check("signed_contract") is True
+       assert collision_breaks_the_check("publisher_digest") is False
+       assert out.splitlines() == ["publisher_digest False", "signed_contract True"], repr(out)
        '''),
     EX('coll-ex-kind', 'Identical or chosen prefix?', 'py',
-       '''Write `attack_kind(name)` that returns `"identical"` or `"chosen"` from the **Kind** column of the table "Collision attacks you can run" for: `Wang`, `FastColl`, `UniColl`, `HashClash`, `SHAttered`, `Shambles` (match those spellings). Map identical prefix to `"identical"` and chosen prefix to `"chosen"`. Print `HashClash` and `UniColl` on separate lines.''',
+       '''Two colliding pairs are on the desk. Pair A is `REPORT-east.pdf` and `REPORT-west.pdf`. Pair B is `YES-contract.pdf` and `NO-contract.pdf`. Write `attack_for(first, second)` that returns `"identical"` or `"chosen"` for the attack that could produce that pair, judging from the start of each name. Print the result for pair A and for pair B.''',
        '''
-       def attack_kind(name):
-           return "chosen" if name in ("HashClash", "Shambles") else "identical"
+       def attack_for(first, second):
+           return "identical" if first.split("-", 1)[0] == second.split("-", 1)[0] else "chosen"
 
-       for name in ("HashClash", "UniColl"):
-           print(name, attack_kind(name))
+       print("A", attack_for("REPORT-east.pdf", "REPORT-west.pdf"))
+       print("B", attack_for("YES-contract.pdf", "NO-contract.pdf"))
        ''',
-       hints=['In that table, read the **Kind** column for each attack name.', 'Map each row wording to the two return strings the exercise uses.'],
-       why='''The kind tells you what an attacker could control: identical-prefix collisions can only *select* among content already embedded in both files, whereas chosen-prefix collisions are what forged certificates need.''',
+       hints=['Compare the start of the two names before the distinguishing part.', 'The section on the two kinds of collision says what each kind lets the attacker choose.'],
+       why='''The kind tells you what an attacker could control. Identical-prefix collisions can only select among content already embedded in both files. Chosen-prefix collisions are what forged certificates need.''',
        starter='''
-       def attack_kind(name):
+       def attack_for(first, second):
            return "identical"
        ''',
        check='''
-       for name in ("Wang", "FastColl", "UniColl", "SHAttered"):
-           assert attack_kind(name) == "identical", name
-       assert attack_kind("HashClash") == attack_kind("Shambles") == "chosen"
-       assert out.strip().split("\\n") == ["HashClash chosen", "UniColl identical"], repr(out)
+       assert attack_for("REPORT-east.pdf", "REPORT-west.pdf") == "identical"
+       assert attack_for("YES-contract.pdf", "NO-contract.pdf") == "chosen"
+       assert attack_for("invoice-1", "invoice-2") == "identical"
+       assert out.splitlines() == ["A identical", "B chosen"], repr(out)
        '''),
     CHECK('coll-checkpoint', 'Hash collisions checkpoint',
           Q('`md5(A) == md5(B)` for two different 128-byte inputs. What about `md5(A + C)` and `md5(B + C)`?', [('They differ: the suffix breaks the collision', False), ('They are equal for any suffix C', True), ('Equal only if C is a multiple of 64 bytes', False), ('It depends on C', False)],
@@ -377,7 +373,7 @@ terms = [
 
 CHAPTER = chapter('crypto-collisions', 'Hash Collisions',
                   'What "MD5 and SHA-1 are broken" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5',
-                  'crypto-hashing', 50,
+                  'crypto-hashing', 90,
                   ['Verify an MD5 collision and explain, with the chaining value, why it survives any common suffix',
                    'Tell identical-prefix from chosen-prefix collisions, and know what each attack costs and lets you control',
                    'Explain how a one-byte difference in a length field makes two files show different content, and build such a pair from a reusable prefix',

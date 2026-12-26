@@ -195,7 +195,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('stats', 'Probability and Statistics You Can Watch',
-                  'How sure can you be? Samples, intervals, tests and evidence, by simulation.', 'datascience', 75,
+                  'How sure can you be? Samples, intervals, tests and evidence, by simulation.', 'datascience', 110,
                   ['Explain why averages of samples form a bell', 'Give a success rate with an honest interval', 'Compare two versions without fooling yourself', 'Update a belief with Bayes’ rule'],
                   blocks, [('standard error', 'the typical distance between an estimate and the truth across repeated samples'),
                            ('confidence interval', 'a range from a recipe that catches the true value in a stated share of repetitions'),

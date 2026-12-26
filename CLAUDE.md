@@ -41,7 +41,7 @@ Two checkouts can test at the same time: give each server its own port and set `
 
 The browser tests need Playwright in the version that `.github/workflows/ci.yml` installs.
 
-Study time is the formula in `tools/restructure.py`.
+Study time is the formula in `tools/restructure.py`. After practice changes, run `python3.12 tools/study_times.py --write`, then rebuild, then `tools/add_v3_updates.py` and `tools/sync_docs.py`. `tools/consistency.py` fails when a stated time does not match the formula.
 
 ## Files only the lead changes
 

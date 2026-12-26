@@ -86,7 +86,7 @@ Section IDs are proposals for `H2(..., 'id')`; the coding agent checks for clash
 
 - Opening: Python and JavaScript hide addresses; C and C++ (and much of the systems stack) do not. You already met virtual memory; now you meet what a single program does inside its allowance.
 - Install nothing new: Xcode Command Line Tools / `clang` as in `#machine`.
-- **Lab `lab-cmem-compile`:** edit, compile, run `hello.c`; break it on purpose (missing semicolon) and read the error line.
+- **Lab `lab-cmem-compile`:** in the page, read a captured `clang` error for a missing semicolon and point at the faulty line. The reader does not compile here. Compiling belongs in **See it for real**.
 
 ### 2. Values, types and object representations (`types`)
 
@@ -98,7 +98,7 @@ Section IDs are proposals for `H2(..., 'id')`; the coding agent checks for clash
 
 - Address-of `&`, dereference `*`, `NULL`; pointer versus integer (do not cast blindly).
 - Diagram: variable in memory, arrow from pointer to object.
-- **Lab `lab-cmem-pointers`:** swap two integers with pointers; watch addresses in `%p` output (ASLR noted in one sentence, detail in `#sec-memory`).
+- **Lab `lab-cmem-pointers`:** in the page, swap two integers through pointers and read the captured `%p` addresses from a run made before the chapter was written. ASLR is noted in one sentence; detail stays in `#sec-memory`.
 
 ### 4. Arrays, strings and pointer arithmetic (`arrays`)
 
@@ -111,21 +111,21 @@ Section IDs are proposals for `H2(..., 'id')`; the coding agent checks for clash
 - Local variables, parameters, return address in conceptual diagram only (no exploit geometry).
 - A call creates a frame. The frame holds the locals and the place the call returns to. A nested call creates a second frame. Returning removes that frame.
 - Recursion depth and stack overflow mentioned; link `#sec-memory/layout` for the security view later.
-- **Lab `lab-cmem-stack`:** nested calls printing addresses of locals; see addresses move “down” the stack. Optional: compare with `#sec-memory`’s simulated layout after readers reach that chapter.
+- **Lab `lab-cmem-stack`:** in the page, read captured addresses of locals from nested calls and see the addresses move “down” the stack. Optional: compare with `#sec-memory`’s simulated layout after readers reach that chapter.
 
 ### 6. Registers, branches and loops (`control`)
 
 - A register is a small store inside the CPU. A value the program is using now may sit in a register. A local whose address is taken lives in the frame.
 - A call puts the arguments and the result somewhere the next instruction can find. This chapter shows that idea with one short function. It does not name `rdi` or `X0`; `#re-malware` does that on both machines.
 - `if` chooses a branch. A loop repeats a body while a test stays true. Show one short C function of each shape, and say that the compiled form jumps.
-- **Lab `lab-cmem-branch`:** compile a function that returns the larger of two numbers, and a counted loop. Read the source beside the idea of a jump. Leave the machine-specific listing to `#re-malware`.
+- **Lab `lab-cmem-branch`:** in the page, read a function that returns the larger of two numbers, and a counted loop, beside captured output from a run made before the chapter was written. Leave the machine-specific listing to `#re-malware`. Compiling belongs in **See it for real**.
 - Link `#machine` for fetch and execute. Do not reteach the pipeline.
 
 ### 7. The heap: `malloc` and `free` (`heap`)
 
 - Request lifetime longer than the call; `malloc`, `free`, `calloc`, `realloc`; always check for `NULL`.
 - Ownership rule: every `malloc` has exactly one `free` on every path.
-- **Lab `lab-cmem-heap`:** build a dynamic list of lines; free each node; leak detector via simple counting in the teaching build, ASan in “See it for real”.
+- **Lab `lab-cmem-heap`:** in the page, build a dynamic list of lines, free each node, and count allocations against frees. ASan belongs in **See it for real**.
 
 ### 8. Common bugs (`bugs`)
 
@@ -143,7 +143,8 @@ Section IDs are proposals for `H2(..., 'id')`; the coding agent checks for clash
 ### 9. Sanitizers (`sanitizers`)
 
 - **Home** for AddressSanitizer and UndefinedBehaviourSanitizer on macOS/`clang`.
-- `-g -fsanitize=address`, `-fsanitize=undefined`; run the same small bugs from section 8 and read the report.
+- Show captured reports from `-g -fsanitize=address` and `-fsanitize=undefined` for the small bugs in section 8. The page uses that captured output. It does not run `clang`.
+- **Lab `lab-cmem-sanitizer`:** read a captured sanitizer report and match its first frame to the faulty line. The report is real output captured before the chapter is written. Do not invent the text.
 - Mention `-fsanitize=address` pairs with leak detection at process exit; do not teach MSan (needs whole-program instrumentation).
 - Link forward: `#sec-memory` defences assume programmers still write C/C++.
 
@@ -152,7 +153,7 @@ Section IDs are proposals for `H2(..., 'id')`; the coding agent checks for clash
 - Preprocessor, compile, link; `.o` file; `objdump -d` on one function (extend `#machine` example).
 - In that listing, point at a register use, a call, a branch and a loop back, and match each to the C line. Keep the names generic. `#re-malware` repeats the reading on x86-64 and arm64.
 - Relate text, data, bss, stack, heap regions to what the linker allocates (conceptual; details of ELF/Mach-O stay in `#formats` / `#itp-binary`).
-- **Lab `lab-cmem-disasm`:** change one line of C, recompile, find the instruction that changed.
+- **Lab `lab-cmem-disasm`:** compare two captured `objdump` listings, from before and after one line of C changed, and find the instruction that changed. Recompiling belongs in **See it for real**.
 
 ### 11. Command reference (`reference`)
 
@@ -168,7 +169,7 @@ See **Practice** below.
 
 ### 14. See it for real (`real`)
 
-- Fix a real small utility (for example argument copy) with sanitizers on; keep files in `data/book.json` lab kit if the lead approves.
+- Compile and run with `clang` here, including a sanitizer build of a small utility such as an argument copy. Keep files in `data/book.json` lab kit if the lead approves. Capture the compiler and sanitizer output the in-page labs will show.
 - Optional: `sample` binary from the book with symbols stripped versus not, as foreshadowing for `#itp-binary` (static only).
 
 ### 15. Key terms and what comes next (`glossary-and-next-steps`)
@@ -182,14 +183,15 @@ See **Practice** below.
 
 | Lab ID | Section | Purpose |
 | --- | --- | --- |
-| `lab-cmem-compile` | `why-c` | Toolchain and error messages |
+| `lab-cmem-compile` | `why-c` | Read a captured compiler error |
 | `lab-cmem-pointers` | `pointers` | `&`, `*`, swap |
 | `lab-cmem-stack` | `stack` | Frame addresses |
 | `lab-cmem-branch` | `control` | Branch and counted loop in C |
 | `lab-cmem-heap` | `heap` | Linked list allocate/free |
-| `lab-cmem-disasm` | `compile` | Source change ↔ machine code; call, branch and loop |
+| `lab-cmem-sanitizer` | `sanitizers` | Read a captured sanitizer report |
+| `lab-cmem-disasm` | `compile` | Compare captured listings; call, branch and loop |
 
-The labs table now names 6 labs. Step 2A still aims for at least 7 working labs. Add one in-page lab during the build (for example sanitizer report reading, or a `malloc` failure that returns `NULL`) so the count is met without padding.
+Seven labs. Each one works in the page offline, from captured real output. Compiling with `clang` belongs in **See it for real**.
 
 ---
 
@@ -266,6 +268,7 @@ Primary references for the coding agent (check versions on the author’s Mac be
 | `lab-cmem-stack` | Apex lab |
 | `lab-cmem-branch` | Apex lab |
 | `lab-cmem-heap` | Apex lab |
+| `lab-cmem-sanitizer` | Apex lab |
 | `lab-cmem-disasm` | Apex lab |
 
 Section IDs: `why-c`, `types`, `pointers`, `arrays`, `stack`, `control`, `heap`, `bugs`, `sanitizers`, `compile`, `reference`, `common-mistakes`, `practice`, `real`, `glossary-and-next-steps`.

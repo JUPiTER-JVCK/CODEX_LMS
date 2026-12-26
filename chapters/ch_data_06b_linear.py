@@ -211,7 +211,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ml-linear', 'Linear Models from Scratch',
-                  'One idea, a weighted sum, from the first artificial neuron to the last layer of a language model.', 'ml', 65,
+                  'One idea, a weighted sum, from the first artificial neuron to the last layer of a language model.', 'ml', 110,
                   ['Train a perceptron and a logistic regression in plain Python', 'Explain cross-entropy, softmax and the learning rate', 'Read the weights of a model', 'Recognise a problem that no straight line can solve'],
                   blocks, [('perceptron', 'a weighted sum followed by a threshold, trained by correcting mistakes'),
                            ('sigmoid', 'the function that bends any score into a value between 0 and 1'),

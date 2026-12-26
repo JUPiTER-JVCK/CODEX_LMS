@@ -141,80 +141,76 @@ blocks = [
        assert "1 " in out and "3 " in out
        '''),
     EX('secpriv-ex-metadata-list', 'What stays visible?', 'py',
-       '''End-to-end encryption hides the body of a message, but metadata often remains on the path or at the provider. Write `metadata_still_visible()` returning a **sorted** tuple of these strings when they still apply to typical messengers or web browsing: `who`, `to_whom`, `when`, `how_often`, `message_length`, `page_contents`, `server_name_sni`, `dns_query`.''',
+       '''A provider hands over an export for one account. The messenger row has `sender`, `recipient`, `sent_at`, `byte_count` and an empty `body`. A browser row from the same week has `site`, `looked_up` and an empty `page`. Write `still_in_the_export(row)` that returns the **sorted** tuple of fields whose values the export still holds. Leave out a field that is empty, including the hidden text. Print the messenger row and the browser row.''',
        '''
-       def metadata_still_visible():
-           return tuple(sorted(("who", "to_whom", "when", "how_often", "message_length", "server_name_sni", "dns_query")))
+       def still_in_the_export(row):
+           hidden = {"body", "page"}
+           return tuple(sorted(key for key, value in row.items() if value not in (None, "") and key not in hidden))
 
-       print(len(metadata_still_visible()), metadata_still_visible()[0])
+       message = {"sender": "ana", "recipient": "bo", "sent_at": "2026-12-01T09:14:00Z", "byte_count": 480, "body": None}
+       visit = {"site": "shop.example", "looked_up": "shop.example", "page": None}
+       print(still_in_the_export(message))
+       print(still_in_the_export(visit))
        ''',
-       hints=['Read the **Metadata** section and the browsing paragraphs that follow it.', 'Keep only kinds of information the chapter says stay visible despite encryption.'],
+       hints=['Keep a field only when the export actually contains its value.', 'The metadata section says what encryption hides and what the provider still stores.'],
        why='''Security reviews must list what is left in the clear, because that is often enough to tell a story without reading a single word.''',
        starter='''
-       def metadata_still_visible():
-           return ("page_contents",)
+       def still_in_the_export(row):
+           return ("body",)
        ''',
        check='''
-       got = metadata_still_visible()
-       assert isinstance(got, tuple) and got == tuple(sorted(got)), "Return a sorted tuple"
-       assert "who" in got and "when" in got and "to_whom" in got and "message_length" in got
-       assert "page_contents" not in got, "TLS encrypts the page body"
-       assert "server_name_sni" in got and "dns_query" in got
-       assert len(got) == 7, got
+       message = {"sender": "ana", "recipient": "bo", "sent_at": "2026-12-01T09:14:00Z", "byte_count": 480, "body": None}
+       visit = {"site": "shop.example", "looked_up": "shop.example", "page": None}
+       assert still_in_the_export(message) == ("byte_count", "recipient", "sender", "sent_at")
+       assert still_in_the_export(visit) == ("looked_up", "site")
+       assert "body" not in still_in_the_export(message)
        '''),
     EX('secpriv-ex-tor-knows', 'What each Tor relay knows', 'py',
-       '''From **Three strangers in a row: Tor**, write `knows_client(relay)` and `knows_destination(relay)` on a three-hop circuit for `relay` in `1`, `2`, `3`. For each relay in order, print two lines — `N client` and `N dest` with `True` or `False` — six lines in total.''',
+       '''A three-hop circuit runs from a laptop to `news.example`. You are shown one relay at a time and must say, from that relay's place on the circuit, whether it can name the laptop, the site, or neither. Write `can_name(role)` for `entry`, `middle` and `exit`. Return `"client"`, `"destination"` or `"neither"`. Print one line per role.''',
        '''
-       def knows_client(relay):
-           return relay == 1
+       def can_name(role):
+           if role == "entry":
+               return "client"
+           if role == "exit":
+               return "destination"
+           return "neither"
 
-       def knows_destination(relay):
-           return relay == 3
-
-       for relay in (1, 2, 3):
-           print(relay, "client", knows_client(relay))
-           print(relay, "dest", knows_destination(relay))
+       for role in ("entry", "middle", "exit"):
+           print(role, can_name(role))
        ''',
-       hints=['Re-read **Three strangers in a row: Tor** and which volunteer learns what.', 'Each hop removes one layer; neither endpoint is visible to every relay.'],
-       why='''Tor's security goal is that no single volunteer should be enough to link client and destination; you still must worry about an adversary who sees both ends.''',
+       hints=['For each relay, write down the two neighbours it can see.', 'The Tor section says which volunteer is next to the reader and which is next to the site.'],
+       why='''Tor's security goal is that no single volunteer should be enough to link client and destination. An adversary who sees both ends is a different problem.''',
        starter='''
-       def knows_client(relay):
-           return True
-
-       def knows_destination(relay):
-           return True
+       def can_name(role):
+           return "client"
        ''',
        check='''
-       assert knows_client(1) and not knows_client(2) and not knows_client(3)
-       assert knows_destination(3) and not knows_destination(1) and not knows_destination(2)
-       assert out.splitlines() == ["1 client True", "1 dest False", "2 client False", "2 dest False", "3 client False", "3 dest True"], repr(out)
+       assert can_name("entry") == "client"
+       assert can_name("middle") == "neither"
+       assert can_name("exit") == "destination"
+       assert out.splitlines() == ["entry client", "middle neither", "exit destination"], repr(out)
        '''),
     EX('secpriv-ex-ratchet-property', 'Name the wheel', 'py',
-       '''The double ratchet table links each property to what makes it work. Write `thanks_to(property)` returning `"first wheel"`, `"second wheel"` or `"shared keys"` for exactly these keys: `forward_secrecy`, `post_compromise_security`, `deniability`. Print all three mappings, one per line.''',
+       '''A phone is stolen after message 3. The thief copies only the chain state that message 3 left behind. Later messages use keys derived from that state. Earlier keys were destroyed. Write `still_hidden(stolen_after, message_number)` that returns `True` when the thief cannot open that message from the stolen state. Print the result for messages 1, 3 and 4.''',
        '''
-       MAP = {
-           "forward_secrecy": "first wheel",
-           "post_compromise_security": "second wheel",
-           "deniability": "shared keys",
-       }
+       def still_hidden(stolen_after, message_number):
+           return message_number < stolen_after
 
-       def thanks_to(property):
-           return MAP[property]
-
-       for key in ("forward_secrecy", "post_compromise_security", "deniability"):
-           print(key, thanks_to(key))
+       for number in (1, 3, 4):
+           print(number, still_hidden(3, number))
        ''',
-       hints=['The table under **The double ratchet** has Property, Means and **Thanks to** columns.', 'One row is about keys before a theft; another about healing once the other side answers again.'],
-       why='''Knowing which mechanism delivers which property is how you read messenger specs and spot what a theft of today’s state can still recover.''',
+       hints=['The stolen state is the state after message 3. Ask which earlier keys that state can still produce.', 'The ratchet section says what a theft of today\'s state can and cannot recover.'],
+       why='''Knowing what a theft of today's state can still recover is how you read a messenger's promise about earlier messages.''',
        starter='''
-       def thanks_to(property):
-           return "first wheel"
+       def still_hidden(stolen_after, message_number):
+           return False
        ''',
        check='''
-       assert thanks_to("forward_secrecy") == "first wheel"
-       assert thanks_to("post_compromise_security") == "second wheel"
-       assert thanks_to("deniability") == "shared keys"
-       assert out.splitlines() == ["forward_secrecy first wheel", "post_compromise_security second wheel", "deniability shared keys"], repr(out)
+       assert still_hidden(3, 1) is True
+       assert still_hidden(3, 2) is True
+       assert still_hidden(3, 3) is False
+       assert still_hidden(3, 4) is False
+       assert out.splitlines() == ["1 True", "3 False", "4 False"], repr(out)
        '''),
     CHECK('secpriv-check', 'Check your understanding',
           Q('Your phone is copied. Why can the thief not read last month’s messages from the network?', [('Each message key was destroyed, and old ones cannot be computed from new ones', True), ('They are encrypted with your PIN', False)], 'That is forward secrecy. Messages still stored on the phone are another matter.'),
@@ -232,7 +228,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sec-privacy', 'Private Messages and Hidden Paths',
-                  'From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.', 'ipsec', 70,
+                  'From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.', 'ipsec', 120,
                   ['Explain how a messenger changes keys for every message', 'Say what remains visible despite encryption', 'Compare VPN, Tor and mix networks', 'Reduce what a data set reveals about a person'],
                   blocks, [('double ratchet', 'a method that gives every message its own key and recovers after a theft'),
                            ('safety number', 'a fingerprint of both keys that two people compare to exclude a man in the middle'),
