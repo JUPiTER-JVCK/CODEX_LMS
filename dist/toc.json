@@ -14823,8 +14823,145 @@
    ]
   },
   {
-   "id": "sec-web",
+   "id": "win-ad",
    "num": 123,
+   "title": "Windows and Active Directory",
+   "sub": "Read who signed in, which token they received, and how an account became an administrator.",
+   "part": "sec",
+   "section": "Planning",
+   "time": 175,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "opening",
+     "text": "Who signed in",
+     "level": 2
+    },
+    {
+     "id": "powershell",
+     "text": "PowerShell: objects and the pipeline",
+     "level": 2
+    },
+    {
+     "id": "tokens",
+     "text": "SIDs, tokens and UAC",
+     "level": 2
+    },
+    {
+     "id": "dacl",
+     "text": "Access-control lists and their order",
+     "level": 2
+    },
+    {
+     "id": "kerberos",
+     "text": "Kerberos in a domain, and NTLM",
+     "level": 2
+    },
+    {
+     "id": "events",
+     "text": "Security events and Get-WinEvent",
+     "level": 2
+    },
+    {
+     "id": "policy",
+     "text": "Group Policy",
+     "level": 2
+    },
+    {
+     "id": "defender",
+     "text": "Six abuses, read by a defender",
+     "level": 2
+    },
+    {
+     "id": "accounts",
+     "text": "Users and groups",
+     "level": 2
+    },
+    {
+     "id": "homelab",
+     "text": "Optional home lab",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "sources",
+     "text": "Sources",
+     "level": 2
+    },
+    {
+     "id": "terms",
+     "text": "Key terms and what comes next",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-get-winevent",
+     "name": "Get-WinEvent",
+     "sum": "Read Windows event logs.",
+     "cat": "sec-winad"
+    },
+    {
+     "id": "cmd-get-localuser",
+     "name": "Get-LocalUser",
+     "sum": "List local user accounts.",
+     "cat": "sec-winad"
+    },
+    {
+     "id": "cmd-get-localgroupmember",
+     "name": "Get-LocalGroupMember",
+     "sum": "List members of a local group.",
+     "cat": "sec-winad"
+    },
+    {
+     "id": "cmd-get-aduser",
+     "name": "Get-ADUser",
+     "sum": "Read Active Directory users.",
+     "cat": "sec-winad"
+    },
+    {
+     "id": "cmd-get-adgroupmember",
+     "name": "Get-ADGroupMember",
+     "sum": "List members of an Active Directory group.",
+     "cat": "sec-winad"
+    }
+   ],
+   "items": [
+    "winad-ex-admin",
+    "winad-ex-spray",
+    "winad-ex-pipeline",
+    "winad-ex-dacl",
+    "winad-ex-krb",
+    "winad-ex-lockout",
+    "winad-ex-ticket",
+    "winad-check",
+    "winad-project#0",
+    "winad-project#1",
+    "winad-project#2"
+   ]
+  },
+  {
+   "id": "sec-web",
+   "num": 124,
    "title": "The Browser’s Defences",
    "sub": "Headers, attributes and habits that make the classic web attacks fail, each tried out in a lab.",
    "part": "sec",
@@ -14917,7 +15054,7 @@
   },
   {
    "id": "sec-memory",
-   "num": 124,
+   "num": 125,
    "title": "Memory Safety: Thirty-Eight Years of One Bug",
    "sub": "Play every round of the arms race between overflows and defences, down to the processor.",
    "part": "sec",
@@ -14998,7 +15135,7 @@
   },
   {
    "id": "sec-sandbox",
-   "num": 125,
+   "num": 126,
    "title": "Sandboxes: Make a Break-In Boring",
    "sub": "Take away everything a program does not need, so that taking it over is worth little.",
    "part": "sec",
@@ -15073,7 +15210,7 @@
   },
   {
    "id": "sec-supply",
-   "num": 126,
+   "num": 127,
    "title": "The Software Supply Chain",
    "sub": "Most of your program was written by strangers. Take in less, check it, and prove what you ship.",
    "part": "sec",
@@ -15148,7 +15285,7 @@
   },
   {
    "id": "sec-files",
-   "num": 127,
+   "num": 128,
    "title": "Strange Files: Polyglots, Mocks and Bombs",
    "sub": "Build a file that is two files, let real parsers open it, and design a check it cannot pass.",
    "part": "sec",
@@ -15227,8 +15364,128 @@
    ]
   },
   {
+   "id": "re-malware",
+   "num": 129,
+   "title": "Reverse Engineering and Malware Analysis",
+   "sub": "Read a small compiled program from its source, its listing and a decompiler, then write a YARA rule and test it on clean files.",
+   "part": "sec",
+   "section": "Systems and applications",
+   "time": 175,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "opening",
+     "text": "What the program did",
+     "level": 2
+    },
+    {
+     "id": "registers",
+     "text": "Registers on x86-64 and arm64",
+     "level": 2
+    },
+    {
+     "id": "frames",
+     "text": "Stack frames, calls, branches and loops",
+     "level": 2
+    },
+    {
+     "id": "assembly",
+     "text": "From C to assembly",
+     "level": 2
+    },
+    {
+     "id": "ghidra",
+     "text": "Ghidra: source, assembly and decompiled output",
+     "level": 2
+    },
+    {
+     "id": "strings",
+     "text": "Strings, imports, packing and obfuscation",
+     "level": 2
+    },
+    {
+     "id": "yara",
+     "text": "YARA rules",
+     "level": 2
+    },
+    {
+     "id": "versions",
+     "text": "False positives, and versions of one program",
+     "level": 2
+    },
+    {
+     "id": "notrun",
+     "text": "What not to run",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "in-short",
+     "text": "In short",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "terms",
+     "text": "Key terms and what comes next",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-objdump",
+     "name": "objdump",
+     "sum": "Disassemble an object file or executable.",
+     "cat": "sec-remal"
+    },
+    {
+     "id": "cmd-yara",
+     "name": "yara",
+     "sum": "Scan a file with a YARA rule.",
+     "cat": "sec-remal"
+    },
+    {
+     "id": "cmd-ghidra",
+     "name": "ghidra",
+     "sum": "Open a binary for disassembly and decompilation.",
+     "cat": "sec-remal"
+    }
+   ],
+   "items": [
+    "remal-ex-rule",
+    "remal-ex-loop",
+    "remal-ex-regs",
+    "remal-ex-x30",
+    "remal-ex-param",
+    "remal-ex-addone",
+    "remal-ex-hello",
+    "remal-check",
+    "remal-project#0",
+    "remal-project#1",
+    "remal-project#2"
+   ]
+  },
+  {
    "id": "sec-detect",
-   "num": 128,
+   "num": 130,
    "title": "Detection: Notice in Time",
    "sub": "Write rules that find three hidden attackers in an ordinary day without crying wolf.",
    "part": "sec",
@@ -15302,8 +15559,136 @@
    ]
   },
   {
+   "id": "forensics",
+   "num": 131,
+   "title": "Memory and Disk Forensics",
+   "sub": "Hash a disk image, read partitions, inodes and deleted names, and say what a timeline and a memory capture can still show.",
+   "part": "sec",
+   "section": "Watching and responding",
+   "time": 165,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "opening",
+     "text": "What the disk still holds",
+     "level": 2
+    },
+    {
+     "id": "hash",
+     "text": "Hash and working copy",
+     "level": 2
+    },
+    {
+     "id": "partitions",
+     "text": "Partitions, mmls and fsstat",
+     "level": 2
+    },
+    {
+     "id": "inode",
+     "text": "Inodes and the MFT",
+     "level": 2
+    },
+    {
+     "id": "space",
+     "text": "Allocated and unallocated space",
+     "level": 2
+    },
+    {
+     "id": "time",
+     "text": "Timestamps and mactime",
+     "level": 2
+    },
+    {
+     "id": "memory",
+     "text": "Memory analysis",
+     "level": 2
+    },
+    {
+     "id": "deleted",
+     "text": "What a deleted name proves",
+     "level": 2
+    },
+    {
+     "id": "case",
+     "text": "The timeline investigation",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "reference",
+     "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "terms",
+     "text": "Key terms and what comes next",
+     "level": 2
+    }
+   ],
+   "cards": [
+    {
+     "id": "cmd-mmls",
+     "name": "mmls",
+     "sum": "Display the partition layout of a disk image.",
+     "cat": "sec-forensics"
+    },
+    {
+     "id": "cmd-fsstat",
+     "name": "fsstat",
+     "sum": "Display file-system details.",
+     "cat": "sec-forensics"
+    },
+    {
+     "id": "cmd-fls",
+     "name": "fls",
+     "sum": "List file and folder names in a disk image.",
+     "cat": "sec-forensics"
+    },
+    {
+     "id": "cmd-icat",
+     "name": "icat",
+     "sum": "Copy a file out by inode.",
+     "cat": "sec-forensics"
+    },
+    {
+     "id": "cmd-mactime",
+     "name": "mactime",
+     "sum": "Build a timeline from a body file.",
+     "cat": "sec-forensics"
+    }
+   ],
+   "items": [
+    "foren-ex-intact",
+    "foren-ex-zone",
+    "foren-ex-free",
+    "foren-ex-reuse",
+    "foren-ex-fat",
+    "foren-ex-vol",
+    "foren-ex-copy",
+    "foren-check",
+    "foren-project#0",
+    "foren-project#1",
+    "foren-project#2",
+    "foren-project#3"
+   ]
+  },
+  {
    "id": "defend",
-   "num": 129,
+   "num": 132,
    "title": "Defending Your Mac and Servers",
    "sub": "Read an attack stage by stage, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "sec",
@@ -15420,7 +15805,7 @@
   },
   {
    "id": "rf-physics",
-   "num": 130,
+   "num": 133,
    "title": "Radio from the Ground Up: Waves, Decibels and Link Budgets",
    "sub": "Work out whether a signal should be there: wavelength, dBm, antennas, path loss, noise, interference and the ways bits ride on a wave",
    "part": "rf",
@@ -15505,7 +15890,7 @@
   },
   {
    "id": "sdr-basics",
-   "num": 131,
+   "num": 134,
    "title": "SDR Fundamentals: RTL-SDR V3 and IQ Samples",
    "sub": "Turn raw receiver bytes into complex samples, find a tone, choose a sample rate, and recognise an alias",
    "part": "rf",
@@ -15623,7 +16008,7 @@
   },
   {
    "id": "sdr-signals",
-   "num": 132,
+   "num": 135,
    "title": "Signals and Line Codes: From Samples to Bits",
    "sub": "Demodulate OOK and FSK, find the timing, undo PWM, PPM and Manchester, and work out the frame format and checksum of an unknown sensor",
    "part": "rf",
@@ -15705,7 +16090,7 @@
   },
   {
    "id": "sdr-decode",
-   "num": 133,
+   "num": 136,
    "title": "RF Decoding and Spectrum Measurements",
    "sub": "Follow FM stereo, decode and check aircraft positions, clean sensor data, measure drift against receiver error, and report what the evidence supports",
    "part": "rf",
@@ -15801,7 +16186,7 @@
   },
   {
    "id": "wifi",
-   "num": 134,
+   "num": 137,
    "title": "Wi-Fi: 802.11 and Its Security",
    "sub": "Frames and Frame Control, joining a network, the WPA2 four-way handshake and CCMP, WPA3 (SAE, PMF, OWE), 802.1X, and a real capture to open in Wireshark and a hex viewer",
    "part": "rf",
@@ -15885,7 +16270,7 @@
   },
   {
    "id": "rfdev-alfa",
-   "num": 135,
+   "num": 138,
    "title": "Know Your Wi-Fi Adapter: Alfa AWUS036AXML",
    "sub": "Take a Wi-Fi 6E adapter apart: radio, link rates, channels, USB identity and declared modes, and tell a claim from a proven capability",
    "part": "rf",
@@ -16013,7 +16398,7 @@
   },
   {
    "id": "rfdev-stack",
-   "num": 136,
+   "num": 139,
    "title": "Firmware, Drivers and the Kernel: From USB Plug to Packet",
    "sub": "Follow a radio device through driver matching, firmware loading, mac80211, nl80211 and the programs on top, and find the first step that failed",
    "part": "rf",
@@ -16122,7 +16507,7 @@
   },
   {
    "id": "rfdev-wifimon",
-   "num": 137,
+   "num": 140,
    "title": "Capture, Monitor Mode and Injection: Capabilities and Limits",
    "sub": "Read a beacon capture as an instrument reading, test what an adapter really does on your kernel, and write claims that survive review",
    "part": "rf",
@@ -16231,7 +16616,7 @@
   },
   {
    "id": "ble",
-   "num": 138,
+   "num": 141,
    "title": "Bluetooth and Bluetooth Low Energy",
    "sub": "The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer",
    "part": "rf",
@@ -16326,7 +16711,7 @@
   },
   {
    "id": "lowpower",
-   "num": 139,
+   "num": 142,
    "title": "Zigbee, Thread and Matter",
    "sub": "The 802.15.4 radio and its mesh protocols, and Matter: frames, joining, keys, AES-CCM message protection and replay defence, with three captures to open in Wireshark and a script that decrypts, tampers and detects replay",
    "part": "rf",
@@ -16406,7 +16791,7 @@
   },
   {
    "id": "lora",
-   "num": 140,
+   "num": 143,
    "title": "LoRa and LoRaWAN",
    "sub": "Long-range low-power radio: what LoRa and LoRaWAN each provide, the join and its derived keys, MIC and payload encryption, frame counters and replay, with a capture to open in Wireshark and a script that verifies it",
    "part": "rf",
@@ -16479,7 +16864,7 @@
   },
   {
    "id": "rfdev-nrf",
-   "num": 141,
+   "num": 144,
    "title": "Firmware on the nRF52840 Dongle: Flash, Boot and Sniff",
    "sub": "See how a radio chip boots, read a firmware image, follow an update over USB, and use the dongle as a Bluetooth or 802.15.4 sniffer",
    "part": "rf",
@@ -16589,7 +16974,7 @@
   },
   {
    "id": "wltest",
-   "num": 142,
+   "num": 145,
    "title": "Testing Wireless Security",
    "sub": "A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up and judge findings",
    "part": "rf",
@@ -16667,7 +17052,7 @@
   },
   {
    "id": "rf-capstone",
-   "num": 143,
+   "num": 146,
    "title": "RF Capstone: Scope, Evidence and a Wireless Report",
    "sub": "Combine three instruments, keep to the asset list, separate findings from guesses, and write a report that can be repeated",
    "part": "rf",
@@ -16754,7 +17139,7 @@
   },
   {
    "id": "hack-rules",
-   "num": 144,
+   "num": 147,
    "title": "Rules, Law and Your Lab",
    "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
    "part": "hack",
@@ -16824,7 +17209,7 @@
   },
   {
    "id": "hack-osint",
-   "num": 145,
+   "num": 148,
    "title": "OSINT and Passive Reconnaissance",
    "sub": "Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you",
    "part": "hack",
@@ -16900,7 +17285,7 @@
   },
   {
    "id": "hack-dns",
-   "num": 146,
+   "num": 149,
    "title": "DNS Through an Attacker's Eyes",
    "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
    "part": "hack",
@@ -16993,7 +17378,7 @@
   },
   {
    "id": "hack-enum",
-   "num": 147,
+   "num": 150,
    "title": "Active Reconnaissance",
    "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
    "part": "hack",
@@ -17074,7 +17459,7 @@
   },
   {
    "id": "hack-physical",
-   "num": 148,
+   "num": 151,
    "title": "Physical and Local Access",
    "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
    "part": "hack",
@@ -17131,7 +17516,7 @@
   },
   {
    "id": "hack-ssh",
-   "num": 149,
+   "num": 152,
    "title": "SSH, Attack, Pivot, Defend",
    "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
    "part": "hack",
@@ -17198,7 +17583,7 @@
   },
   {
    "id": "hack-spoof",
-   "num": 150,
+   "num": 153,
    "title": "Spoofing and Man-in-the-Middle",
    "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
    "part": "hack",
@@ -17254,7 +17639,7 @@
   },
   {
    "id": "hack-web",
-   "num": 151,
+   "num": 154,
    "title": "Web and API Attacks",
    "sub": "SQL injection as text, not magic, a short return to XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
    "part": "hack",
@@ -17325,7 +17710,7 @@
   },
   {
    "id": "hack-priv",
-   "num": 152,
+   "num": 155,
    "title": "Privilege Escalation: Machines, Containers and Cloud",
    "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, risky container flags, over-broad cloud IAM policies, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
@@ -17412,7 +17797,7 @@
   },
   {
    "id": "hack-blue",
-   "num": 153,
+   "num": 156,
    "title": "Defence and Reporting",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
@@ -17469,7 +17854,7 @@
   },
   {
    "id": "itp-intro",
-   "num": 154,
+   "num": 157,
    "title": "Field Projects: How They Work",
    "sub": "Thirteen real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report",
    "part": "field",
@@ -17519,7 +17904,7 @@
   },
   {
    "id": "httpclient",
-   "num": 155,
+   "num": 158,
    "title": "Web Studio: Requests",
    "sub": "Send and read requests, keep them in shareable collections with safe secrets, and read the connection and the certificate: the Requests mode of iTERMiNAL’s HTTP client, and the real work it is for",
    "part": "field",
@@ -17577,7 +17962,7 @@
   },
   {
    "id": "httpclient-explore",
-   "num": 156,
+   "num": 159,
    "title": "Web Studio: Extract, Site Explorer and Host Lookup",
    "sub": "Pull lists and tables out of a response, map a site from what it publishes, and look up what a name or an address is: the rest of iTERMiNAL’s HTTP client",
    "part": "field",
@@ -17645,7 +18030,7 @@
   },
   {
    "id": "itp-magic",
-   "num": 157,
+   "num": 160,
    "title": "P01: What Is Really on This USB Stick?",
    "sub": "Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone",
    "part": "field",
@@ -17714,7 +18099,7 @@
   },
   {
    "id": "itp-cert",
-   "num": 158,
+   "num": 161,
    "title": "P02: Why Does This HTTPS Connection Fail?",
    "sub": "Build a private CA, serve one good and five broken certificates on localhost, read them as DER, and say exactly which check fails, why two tools word it differently, and what the fix on the server is; without ever turning a check off",
    "part": "field",
@@ -17776,7 +18161,7 @@
   },
   {
    "id": "itp-pcap",
-   "num": 159,
+   "num": 162,
    "title": "P03: What Happened on the Wire?",
    "sub": "Read a short capture field by field and byte by byte: the pcap and pcapng containers, Ethernet, IPv4, UDP, DNS and TCP, the timing of each phase, and the IPv4 checksum worked by hand",
    "part": "field",
@@ -17834,7 +18219,7 @@
   },
   {
    "id": "itp-binary",
-   "num": 160,
+   "num": 163,
    "title": "P04: What Will This Program Load and Do?",
    "sub": "Read ELF, Mach-O and PE files without running them: what each will load, which sections are code and which are data, where something is packed, what an ad-hoc signature proves, and what mangled names reveal; then find what a tampered copy changes",
    "part": "field",
@@ -17892,7 +18277,7 @@
   },
   {
    "id": "itp-decode",
-   "num": 161,
+   "num": 164,
    "title": "P05: What Does This Phishing Kit Hide?",
    "sub": "Read a phishing email as a mail server, its link as a browser, and its attachment as its author hoped nobody would: authentication results, a user-info and Punycode trick, four layers of encoding, a single-byte XOR, and a JWT signed with the kit’s own secret",
    "part": "field",
@@ -17954,7 +18339,7 @@
   },
   {
    "id": "itp-inventory",
-   "num": 162,
+   "num": 165,
    "title": "P06: What Is Listening, and Who Can Reach It?",
    "sub": "List every listening port on your own Mac, containers and lab hosts, read its bind address as a reach, compare what is with what should be, and fix the gaps; with an optional Proxmox layer",
    "part": "field",
@@ -18012,7 +18397,7 @@
   },
   {
    "id": "itp-tunnels",
-   "num": 163,
+   "num": 166,
    "title": "P07: How Do I Reach the Machine I Cannot Reach?",
    "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
    "part": "field",
@@ -18080,7 +18465,7 @@
   },
   {
    "id": "itp-api",
-   "num": 164,
+   "num": 167,
    "title": "P08: Make the Terminal Do the Boring Part",
    "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
    "part": "field",
@@ -18143,7 +18528,7 @@
   },
   {
    "id": "itp-extract",
-   "num": 165,
+   "num": 168,
    "title": "P09: Get the Data Out of the Page",
    "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
    "part": "field",
@@ -18201,7 +18586,7 @@
   },
   {
    "id": "itp-triage",
-   "num": 166,
+   "num": 169,
    "title": "P10: Something Is Wrong on This Machine",
    "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
    "part": "field",
@@ -18264,7 +18649,7 @@
   },
   {
    "id": "itp-site",
-   "num": 167,
+   "num": 170,
    "title": "P11: Who Changed This Website, and What?",
    "sub": "A shop that works perfectly and steals cards: compare it with its release, find the time zone nobody remembers, and count exactly who has to be told",
    "part": "field",
@@ -18328,7 +18713,7 @@
   },
   {
    "id": "itp-phone",
-   "num": 168,
+   "num": 171,
    "title": "P12: What Does This Phone Still Remember?",
    "sub": "A message database from a drowned phone: the last evening that hides in a second file, times from three calendars, and a deleted message that is still there",
    "part": "field",
@@ -18386,7 +18771,7 @@
   },
   {
    "id": "itp-slow",
-   "num": 169,
+   "num": 172,
    "title": "P13: Why Is This Page So Slow?",
    "sub": "Six pages with the same symptom and six different illnesses: split each request into its phases, measure often enough, and find the treatment that fits",
    "part": "field",
@@ -18448,7 +18833,7 @@
   },
   {
    "id": "pr-map",
-   "num": 170,
+   "num": 173,
    "title": "Projects: Find Yours",
    "sub": "Every project in the book in one place, fourteen large ones, and how to bring one to the end.",
    "part": "proj",
@@ -18494,7 +18879,7 @@
   },
   {
    "id": "pr-backup",
-   "num": 171,
+   "num": 174,
    "title": "B01: A Backup You Have Tested",
    "sub": "Encrypted copies in two places, every day by themselves, with a restore test that proves they work.",
    "part": "proj",
@@ -18576,7 +18961,7 @@
   },
   {
    "id": "pr-game",
-   "num": 172,
+   "num": 175,
    "title": "B02: A Game in the Browser",
    "sub": "244 lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.",
    "part": "proj",
@@ -18669,7 +19054,7 @@
   },
   {
    "id": "pr-dns",
-   "num": 173,
+   "num": 176,
    "title": "B03: A DNS Server That Says No",
    "sub": "Block advertising for the whole home, name your own devices and encrypt the rest, in two hundred lines.",
    "part": "proj",
@@ -18747,7 +19132,7 @@
   },
   {
    "id": "pr-search",
-   "num": 174,
+   "num": 177,
    "title": "B04: A Search Engine for Your Notes",
    "sub": "An index, a formula from 1994, and twenty questions that tell you whether it is any good.",
    "part": "proj",
@@ -18829,7 +19214,7 @@
   },
   {
    "id": "pr-climate",
-   "num": 175,
+   "num": 178,
    "title": "B05: One Question, Real Data",
    "sub": "Two hundred years of thermometer readings, one honest number, and a picture that needs no words.",
    "part": "proj",
@@ -18906,7 +19291,7 @@
   },
   {
    "id": "pr-kv",
-   "num": 176,
+   "num": 179,
    "title": "B06: A Database That Survives the Plug",
    "sub": "Log, tables, tombstones and merging: a small store that is tested with 121 power cuts.",
    "part": "proj",
@@ -18988,7 +19373,7 @@
   },
   {
    "id": "pr-digits",
-   "num": 177,
+   "num": 180,
    "title": "B07: Teach a Page to Read Digits",
    "sub": "Train a small network, pack it into one byte per number, and let it read what a finger draws.",
    "part": "proj",
@@ -19056,7 +19441,7 @@
   },
   {
    "id": "pr-agent",
-   "num": 178,
+   "num": 181,
    "title": "B08: An Assistant on a Leash",
    "sub": "A helper on your own computer that reads freely, asks before it changes anything, and cannot be talked into sending your data away.",
    "part": "proj",
@@ -19128,7 +19513,7 @@
   },
   {
    "id": "pr-watch",
-   "num": 179,
+   "num": 182,
    "title": "B09: Watch Your Own Systems",
    "sub": "Prometheus, Grafana, an exporter of your own, and alarms that are tested before they wake anybody.",
    "part": "proj",
@@ -19201,7 +19586,7 @@
   },
   {
    "id": "pr-ca",
-   "num": 180,
+   "num": 183,
    "title": "B10: Two Services That Trust Nobody",
    "sub": "Your own certificate authority, papers on both sides, and certificates that renew themselves every hour.",
    "part": "proj",
@@ -19274,7 +19659,7 @@
   },
   {
    "id": "pr-siem",
-   "num": 181,
+   "num": 184,
    "title": "B11: A Detective’s Desk",
    "sub": "Eight hours of traffic, three intruders: find them with SQL, then build the desk that finds the next ones.",
    "part": "proj",
@@ -19350,7 +19735,7 @@
   },
   {
    "id": "pr-poster",
-   "num": 182,
+   "num": 185,
    "title": "B12: Draw a File",
    "sub": "A program that turns any PNG, GIF, WAV, ZIP or ELF file into a poster, and finds what stands behind its end.",
    "part": "proj",
@@ -19417,7 +19802,7 @@
   },
   {
    "id": "pr-chat",
-   "num": 183,
+   "num": 186,
    "title": "B13: Chat from Scratch",
    "sub": "A chat for your home, with a WebSocket server written by hand and tested by a client that breaks the rules.",
    "part": "proj",
@@ -19490,7 +19875,7 @@
   },
   {
    "id": "pr-ship",
-   "num": 184,
+   "num": 187,
    "title": "B14: Ship It",
    "sub": "Build, check, open in a browser, publish: an assembly line that puts your projects on the internet and lets nothing broken through.",
    "part": "proj",
@@ -19563,7 +19948,7 @@
   },
   {
    "id": "capstone",
-   "num": 185,
+   "num": 188,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -19659,7 +20044,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 186,
+   "num": 189,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -19741,7 +20126,7 @@
   },
   {
    "id": "next",
-   "num": 187,
+   "num": 190,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -19828,7 +20213,7 @@
   },
   {
    "id": "cheats",
-   "num": 188,
+   "num": 191,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables: shell, networking, HTTP, Python, git, the web, SQL, containers, certificates, regular expressions and AI",
    "part": "ref",
@@ -19961,7 +20346,7 @@
   },
   {
    "id": "cisco",
-   "num": 189,
+   "num": 192,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -20481,7 +20866,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 190,
+   "num": 193,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -20558,7 +20943,7 @@
   },
   {
    "id": "posters",
-   "num": 191,
+   "num": 194,
    "title": "Poster Gallery: File Formats",
    "sub": "126 file formats, drawn byte by byte by Ange Albertini.",
    "part": "ref",
@@ -20588,7 +20973,7 @@
   },
   {
    "id": "fixes",
-   "num": 192,
+   "num": 195,
    "title": "Common Mac Errors and Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

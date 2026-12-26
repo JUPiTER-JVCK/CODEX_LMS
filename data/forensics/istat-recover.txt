@@ -1,0 +1,31 @@
+MFT Entry Header Values:
+Entry: 49        Sequence: 2
+$LogFile Sequence Number: 1089131
+Not Allocated File
+Links: 1
+
+$STANDARD_INFORMATION Attribute Values:
+Flags: Archive
+Owner ID: 0
+Security ID: 264  ()
+Last User Journal Update Sequence Number: 2280
+Created:	2026-12-26 07:50:52.277625200 (UTC)
+File Modified:	2026-12-26 07:50:52.277625200 (UTC)
+MFT Modified:	2026-12-26 07:50:52.277625200 (UTC)
+Accessed:	2026-12-26 07:50:52.277625200 (UTC)
+
+$FILE_NAME Attribute Values:
+Flags: Archive
+Name: recover.txt
+Parent MFT Entry: 39 	Sequence: 1
+Allocated Size: 0   	Actual Size: 0
+Created:	2026-12-26 07:50:52.277625200 (UTC)
+File Modified:	2026-12-26 07:50:52.277625200 (UTC)
+MFT Modified:	2026-12-26 07:50:52.277625200 (UTC)
+Accessed:	2026-12-26 07:50:52.277625200 (UTC)
+
+Attributes: 
+Type: $STANDARD_INFORMATION (16-0)   Name: N/A   Resident   size: 72
+Type: $FILE_NAME (48-2)   Name: N/A   Resident   size: 88
+Type: $DATA (128-3)   Name: N/A   Non-Resident   size: 26640  init_size: 26640
+1504 1505 1506 1507 1508 1509 1510 

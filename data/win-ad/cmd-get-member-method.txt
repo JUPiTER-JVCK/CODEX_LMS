@@ -1,0 +1,15 @@
+
+   TypeName: System.Diagnostics.Eventing.Reader.EventLogRecord
+
+Name              MemberType Definition
+----              ---------- ----------
+Dispose           Method     void Dispose(), void IDisposable.Dispose()
+Equals            Method     bool Equals(System.Object obj)
+FormatDescription Method     string FormatDescription(), string FormatDescription(System.Collections.Generic.IEnumerabl…
+GetHashCode       Method     int GetHashCode()
+GetPropertyValues Method     System.Collections.Generic.IList[System.Object] GetPropertyValues(System.Diagnostics.Event…
+GetType           Method     type GetType()
+ToString          Method     string ToString()
+ToXml             Method     string ToXml()
+
+

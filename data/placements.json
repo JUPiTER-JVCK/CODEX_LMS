@@ -620,9 +620,19 @@
    "file": "1210",
    "section": ""
   },
+  "re-malware": {
+   "part": "sec",
+   "file": "1215",
+   "section": ""
+  },
   "sec-detect": {
    "part": "sec",
    "file": "1220",
+   "section": ""
+  },
+  "forensics": {
+   "part": "sec",
+   "file": "1225",
    "section": ""
   },
   "defend": {
@@ -945,6 +955,11 @@
    "file": "1165",
    "section": ""
   },
+  "win-ad": {
+   "part": "sec",
+   "file": "1167",
+   "section": ""
+  },
   "js-data": {
    "part": "web",
    "file": "0665",
@@ -1119,17 +1134,20 @@
    "sec-threat",
    "netsec",
    "sec-identity",
-   "sec-access"
+   "sec-access",
+   "win-ad"
   ],
   "Systems and applications": [
    "sec-web",
    "sec-memory",
    "sec-sandbox",
    "sec-supply",
-   "sec-files"
+   "sec-files",
+   "re-malware"
   ],
   "Watching and responding": [
    "sec-detect",
+   "forensics",
    "defend"
   ],
   "Radio": [

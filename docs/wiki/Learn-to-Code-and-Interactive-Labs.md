@@ -128,12 +128,15 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Defensive Security | `#netsec` | `art`, `apex`, `fwlab`, `segmentlab` |
 | Defensive Security | `#sec-identity` | `art`, `apex`, `hkmfa`, `hkrelay`, `hkrecovery`, `hkphish` |
 | Defensive Security | `#sec-access` | `art`, `seqview`, `apex`, `hkoauth`, `hkfix` |
+| Defensive Security | `#win-ad` | `winadpipeline`, `winadtoken`, `winaddacl`, `winadlogon`, `winadfilter`, `winadpolicy`, `winadspray`, `winadadmin`, `winaddownload` |
 | Defensive Security | `#sec-web` | `art`, `apex` |
 | Defensive Security | `#sec-memory` | `art`, `apex` |
 | Defensive Security | `#sec-sandbox` | `art`, `apex` |
 | Defensive Security | `#sec-supply` | `art`, `hksupply`, `apex` |
 | Defensive Security | `#sec-files` | `art`, `polybuild`, `poster` |
+| Defensive Security | `#re-malware` | `remalargs`, `remalframe`, `remalbranch`, `remalmatch`, `remalghidra`, `remalstring`, `remalyara`, `remalversions`, `remalfiles` |
 | Defensive Security | `#sec-detect` | `art`, `apex`, `detectlab` |
+| Defensive Security | `#forensics` | `forenmmls`, `forenfsstat`, `foreninode`, `forenicat`, `forenmactime`, `forenmemory`, `forenreuse`, `forencase` |
 | Defensive Security | `#defend` | `art`, `triage` |
 | Wireless and Radio | `#rf-physics` | `art`, `rflink` |
 | Wireless and Radio | `#sdr-basics` | `art`, `rfiq`, `apex`, `rffold` |

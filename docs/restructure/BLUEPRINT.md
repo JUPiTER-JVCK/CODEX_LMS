@@ -23,7 +23,7 @@ Each one has a recommendation. "As recommended" is a complete answer.
 
 ## 2. Final order
 
-The restructure finished at 190 chapters, numbered 000 to 189. The expansion then added `c-memory`, `ml-maths` and, once it is built, `hw-embedded`. † is absorbed in Phase 3, ‡ is the empty chapter that Gotti writes, § is created by a split. Hours are study time by the formula in section 5; projects are extra. The live chapter count is the one in Contents.
+The restructure finished at 190 chapters, numbered 000 to 189. The expansion then added `c-memory`, `ml-maths`, `hw-embedded`, `win-ad`, `re-malware` and `forensics`. † is absorbed in Phase 3, ‡ is the empty chapter that Gotti writes, § is created by a split. Hours are study time by the formula in section 5; projects are extra. The live chapter count is the one in Contents.
 
 | Part | ID | Title | Chapters | Hours | Projects | Order |
 | ---: | --- | --- | ---: | ---: | ---: | --- |
@@ -39,7 +39,7 @@ The restructure finished at 190 chapters, numbered 000 to 189. The expansion the
 | 10 | `mlearn` | Machine Learning | 7 | 7 | 3 | `ml`, `ml-maths`, `ml-linear`, `ml-trees`, `ml-unsup`, `opencv`, `ml-neural` |
 | 11 | `ai` | AI Engineering | 13 | 13 | 14 | **Large models:** `ai-foundations`, `ai-transformer`, `ai-train`, `ai-inference`, `ai-images`<br>**Building with models:** `ai-apis`, `ai-context`, `ai-rag`, `ai-agents`, `ai-mcp`, `ai-systems`<br>**Quality and safety:** `ai-evals`, `ai-security` |
 | 12 | `cry` | Cryptography | 13 | 22 | 3 | **Foundations:** `crypto`, `crypto-classical`<br>**Algorithms:** `crypto-hashing`, `crypto-collisions`, `crypto-symmetric`, `crypto-asymmetric`, `crypto-signatures`<br>**Protocols:** `crypto-pki`, `tls`, `ipsec`, `sec-privacy`<br>**Further topics:** `crypto-modern`, `blockchain` |
-| 13 | `sec` | Defensive Security | 11 | 12 | 9 | **Planning:** `sec-threat`, `netsec`, `sec-identity`, `sec-access`§<br>**Systems and applications:** `sec-web`, `sec-memory`, `sec-sandbox`, `sec-supply`, `sec-files`<br>**Watching and responding:** `sec-detect`, `defend` |
+| 13 | `sec` | Defensive Security | 14 | 12 | 9 | **Planning:** `sec-threat`, `netsec`, `sec-identity`, `sec-access`§, `win-ad`<br>**Systems and applications:** `sec-web`, `sec-memory`, `sec-sandbox`, `sec-supply`, `sec-files`, `re-malware`<br>**Watching and responding:** `sec-detect`, `forensics`, `defend` |
 | 14 | `rf` | Wireless and Radio | 14 | 25 | 2 | **Radio:** `rf-physics`, `sdr-basics`, `sdr-signals`, `sdr-decode`<br>**Wi-Fi:** `wifi`, `rfdev-alfa`, `rfdev-stack`, `rfdev-wifimon`<br>**Low-power networks:** `ble`, `lowpower`, `rfdev-layers`†, `lora`, `rfdev-nrf`<br>**Testing and reporting:** `wltest`, `rf-capstone` |
 | 15 | `hack` | Ethical Hacking | 10 | 15 | 16 | `hack-rules`, `hack-osint`, `hack-dns`, `hack-enum`, `hack-physical`, `hack-identity`†, `hack-ssh`, `hack-spoof`, `hack-web`, `hack-priv`, `hack-modern`†, `hack-blue` |
 | 16 | `field` | Field Projects (iTERMiNAL) | 16 | 13 | 23 | `itp-intro`, `httpclient`, `httpclient-explore`§, `itp-magic`, `itp-cert`, `itp-pcap`, `itp-binary`, `itp-decode`, `itp-inventory`, `itp-tunnels`, `itp-api`, `itp-extract`, `itp-triage`, `itp-site`, `itp-phone`, `itp-slow` |
