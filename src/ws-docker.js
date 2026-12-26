@@ -204,14 +204,14 @@
       const careful = ignoreGit && ignoreEnv && base === 'slim' && lines.indexOf('COPY requirements.txt .') < lines.indexOf('COPY . .') && execForm();
       if (!careful) { setResult(out, 'Set the careful Dockerfile with the controls, then add the context units still in the listing. Move up and Move down change the order.', 'bad'); return; }
       const msgs = [];
-      if (!ignoreEnv) msgs.push('That box is the ignore list. Look at the secret mark. .env is still in the context.');
       const baseMsg = gradeText(baseIn, ['slim', 'python slim', 'python:3.13-slim'], 'The base box is the careful base. Look at the slim line.', [
         { match: ['alpine'], msg: 'That box is the base. Look at the trade-off line. Alpine uses musl.' },
         { match: ['full', 'python:3.13'], msg: 'That box is the base. Look at the trade-off line. The full image adds compilers this app does not need.' },
       ]);
       if (baseMsg) msgs.push(baseMsg.indexOf('empty') >= 0 ? 'The base box is empty. Look at the slim line.' : baseMsg);
-      const ignMsg = gradeText(ignIn, ['.env', './.env', '.env*'], 'That box is the ignore list. Look at the secret mark. .env is still in the context.', [
-        { match: ['.git'], msg: 'That box is the ignore list. Look at the secret mark. .env is still in the context.' },
+      const ignMsg = gradeText(ignIn, ['.env', './.env', '.env*'], 'That box is the ignore list. Look at the secret mark. Name the secret path.', [
+        { match: ['.git'], msg: 'That box is the ignore list. Look at the secret mark. That path is not the secret.' },
+        { match: ['.git and .env', '.git,.env', '.git .env'], msg: 'That box is the ignore list. Look at the secret mark. This box asks for one path.' },
       ]);
       if (ignMsg) msgs.push(ignIn.value.trim() ? ignMsg : 'The ignore path box is empty. Look at the secret mark.');
       if (base === 'distroless' && !execForm()) msgs.push('That box is the start command. Distroless has no shell. Look at the start-command line.');
