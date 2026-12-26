@@ -86,7 +86,7 @@
         return '<details class="vp-t' + (res.ok ? ' ok' : ' no') + (res.ok === want ? '' : ' miss') + '"><summary><span class="vp-r">' + (res.ok ? '✓ connects' : '✗ blocked') + '</span>' + esc(t[3]) + ' <code>' + NODES[t[0]].ip + ' → ' + (NODES[t[1]].ip) + ':' + t[2] + '</code>' + (res.ok === want ? '' : '<span class="vp-w">' + (want ? 'should work' : 'should be blocked') + '</span>') + '</summary><ol>' + res.tr.map(function (x) { return '<li><b>' + x[0] + '</b> ' + x[1] + '</li>'; }).join('') + '</ol></details>';
       }).join('');
       var f = [];
-      if (st.rules.sshany) f.push('SSH is open to the whole internet. Automated scanners find port 22 within minutes and start guessing passwords. Keep it to your own IP, or use a bastion or the provider\'s session manager.');
+      if (st.rules.sshany) f.push('SSH is open to the whole internet. Automated scanners find port 22 within minutes and start guessing passwords. Keep it to your own IP, or use a bastion, a hardened jump host, or the provider\'s session manager, the provider login that opens the machine without a public SSH port.');
       if (st.rules.pgany) f.push('db-sg allows Postgres from <code>0.0.0.0/0</code>. Today the private subnet saves you, but one routing change would expose the database. Rules should say who, not "anyone".');
       if (st.dbIp) f.push('db has a public IP it does not need. Remove it: an address nobody can route to is still an address that can be attached to a mistake later.');
       if (st.rules.http) f.push('Port 80 is open. That is fine if it only redirects to HTTPS.');

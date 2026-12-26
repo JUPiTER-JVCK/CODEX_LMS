@@ -23,18 +23,18 @@ def shipped(rel, name):
 
 
 blocks = [
-    P('''The cloud is other people's computers, rented by the minute through an API, a way for one program to ask another for a service. [Web APIs](#apis) teaches that idea. [Docker in Depth](#docker) is the chapter just read. Docker is the tool that builds and runs containers. The container image from [Containers and Kubernetes](#containers) is still the starting point. A container image is the packaged application. Kubernetes is the system that runs containers across machines. Everything so far still applies. Cloud servers
-    are Linux machines, computers running the Linux operating system, running services behind reverse proxies, servers that receive a request and pass it on. Those services are managed through REST APIs, web APIs that use ordinary web requests, and protected with TLS and signed requests. [Server Basics](#servers) covers Linux services and reverse proxies. TLS, Transport Layer Security, is the encryption [Cryptography Foundations](#crypto) uses for HTTPS, the encrypted form of web traffic. A signed request carries a signature that shows who sent it.
+    P('''The cloud is other people's computers, rented by the minute through an API, a way for one program to ask another for a service. [Web APIs](#apis) teaches that idea. A container packages an application with what it needs to run. Docker is the tool that builds and runs containers. [Docker in Depth](#docker) is the chapter just read. A container image is the packaged application. Kubernetes is the system that runs containers across machines. The container image from [Containers and Kubernetes](#containers) is still the starting point. Everything so far still applies. Cloud servers
+    are Linux machines, computers running the Linux operating system, running services behind reverse proxies, servers that receive a request and pass it on. Those services are managed through REST APIs, web APIs that use ordinary web requests. TLS, Transport Layer Security, is the encryption [Cryptography Foundations](#crypto) uses for HTTPS, the encrypted form of web traffic. Those services are protected with TLS and signed requests. [Server Basics](#servers) covers Linux services and reverse proxies. A signed request carries a signature that shows who sent it.
     What changes is that the network, the disks, the firewalls and even the permissions are now software you configure, mostly with
-    JSON, the text format those APIs use, and mistakes are one API call away from the whole internet. AWS, Azure and Google Cloud are the three providers whose names this chapter maps. This chapter teaches the idea first, then those names. You do not need an account to do the labs: the VPC and IAM simulators and the
-    Python work all run on your Mac or in this page. A VPC is a private network. IAM is the permission check on each API call. A runtime is the program that runs the application code. A region is a geographic area. A failure domain is a part that can fail on its own. A zone is one failure domain inside a region.'''),
+    JSON, the text format those APIs use, and mistakes are one API call away from the whole internet. AWS, Azure and Google Cloud are the three providers whose names this chapter maps. This chapter teaches the idea first, then those names. A VPC is a private network. IAM is the permission check on each API call. A runtime is the program that runs the application code. A region is a geographic area. A failure domain is a part that can fail on its own. A zone is one failure domain inside a region. You do not need an account to do the labs: the VPC and IAM simulators and the
+    Python work, written in the programming language used earlier in this book, all run on your Mac or in this page.'''),
     P('If one zone is lost, does the service still answer? A zone is a group of data centres with its own power. A load balancer sends each request to one of several copies. The twenty-request counts sit with that explanation, later in this chapter. The labs on this page are models. A command that needs a real AWS, Azure or Google Cloud account can be skipped.'),
 
     H2('What you are actually renting', 'models'),
-    P('''NIST, the US National Institute of Standards and Technology, published the definition SP 800-145. It names five characteristics: on-demand self-service, broad network access, resource pooling,
-    rapid elasticity and measured service. In plain words: you get resources through an API in seconds, from anywhere, sharing hardware
-    with other customers, scaling up and down, and paying for what you use. Services come in layers, and the higher you go the less you
-    manage and the less you control. The shared-responsibility line is the split between what you manage and what the provider manages. OS means operating system. SP 800-145 is the number of that NIST definition. Virtualisation means running several virtual machines on one computer. A homelab is a set of machines you run yourself. A Raspberry Pi is a small computer. A NAS is network storage. A rack is a frame that holds servers. A VPS is a rented virtual server. IaaS, PaaS and SaaS mean infrastructure, platform and software as a service. CaaS means containers as a service. Orchestration starts and replaces containers. FaaS means functions as a service. Each example in the table is a provider product name for that row:'''),
+    P('''NIST, the US National Institute of Standards and Technology, published a definition numbered SP 800-145. In plain words: you get resources through an API in seconds, from anywhere, sharing hardware
+    with other customers, scaling up and down, and paying for what you use. It names those five characteristics as on-demand self-service, broad network access, resource pooling,
+    rapid elasticity and measured service. Services come in layers, and the higher you go the less you
+    manage and the less you control. The shared-responsibility line is the split between what you manage and what the provider manages. OS means operating system. SP 800-145 is the number of that NIST definition. A virtual machine is a rented computer. Virtualisation means running several virtual machines on one computer. On-premises means machines you run yourself, on your own site. A homelab is a set of machines you run yourself. A Raspberry Pi is a small computer. A NAS is network storage. A rack is a frame that holds servers. A VPS is a rented virtual server. IaaS, PaaS and SaaS mean infrastructure, platform and software as a service. CaaS means containers as a service. Orchestration starts and replaces containers. FaaS means functions as a service. GitHub is a site that stores code. A patch is a fix applied to installed software. Each example in the table is a provider product name for that row:'''),
     TABLE(['Model', 'You manage', 'Provider manages', 'Examples'], [
         ['On-premises (your homelab)', 'everything, down to power and disks', 'nothing', 'your Raspberry Pi, a NAS, a rack'],
         ['**IaaS**: infrastructure', 'OS, patches, runtime, app, data', 'hardware, network, virtualisation', 'EC2, Azure Virtual Machines, Compute Engine, a VPS'],
@@ -52,15 +52,15 @@ blocks = [
       ⟪c:PROVIDER⟫  physical security  ·  hardware  ·  hypervisor  ·  the network between data centres  ·  the API itself
     '''),
     WIDGET('cloudmodels', title='Who patches the machine', about='IaaS leaves the operating system on your side. PaaS and SaaS put it on the provider’s side.'),
-    P('''Most cloud breaches happen on the *you* side of
-    that line: a storage bucket left public, an access key committed to GitHub, a security group open to the world, an unpatched virtual machine. An access key is a long-lived credential. A security group is the instance firewall named later. The
-    provider's side rarely fails. GitHub is a site that stores code. An instance is one running virtual machine. A virtual machine is a rented computer, defined in the compute section. A bucket is a named store of files, defined in the storage section. That is why this chapter spends as long on networks and permissions as on servers.'''),
+    P('''A credential is a secret that proves who is calling. An access key is a long-lived credential. An instance is one running virtual machine. A security group is the instance firewall named later. A bucket is a named store of files, defined in the storage section. Most cloud breaches happen on the *you* side of
+    that line: a storage bucket left public, an access key committed to GitHub, a security group open to the world, an unpatched virtual machine. The
+    provider's side rarely fails. A virtual machine is a rented computer, defined again in the compute section. That is why this chapter spends as long on networks and permissions as on servers.'''),
     lab('lab-cloud-patch'),
 
-    H2('Regions, zones and latency', 'regions'),
+    H2('Regions, zones and the wait', 'regions'),
     P('''Latency is the wait before an answer comes back. A **region** is a geographic area such as `us-east-1` (northern Virginia) or `eu-west-2` (London). Each region has several failure domains. AWS and Azure call one an **availability zone**. Google Cloud calls one a **zone**: separate data centres with their own power and cooling, a few milliseconds apart. Spread a service across
     two or more availability zones, written AZ, and one building can fail without taking you down. Pick a region by where your users are,     which laws apply to the data,
-    which services exist there and the price, which differs between regions.'''),
+    which services exist there and the price, which differs between regions. A database is the store of records. RTT means round-trip time, the wait there and back. The example below uses that name.'''),
     RUN('''
     # Light in fibre covers about 200 km per millisecond, and real paths are longer than straight lines.
     ROUTES = {"London to Dublin": 460, "London to Frankfurt": 640, "London to N. Virginia": 5900, "London to Sydney": 17000}
@@ -74,15 +74,15 @@ blocks = [
 
     P('Some Azure regions have no availability zones. Look the region up before you plan two zones. A second region can shorten the wait for distant users, and it also creates a second copy of the data. The labs stay inside one region and ask what happens when one zone is lost.'),
     H2('Compute: virtual machines, containers and functions', 'compute'),
-    P('''A **virtual machine** (EC2 instance, Azure VM, Compute Engine instance) is the closest thing to your own server. VM means virtual machine. You pick an image
-    (Ubuntu, Debian, Amazon Linux), a size (CPUs and memory), a disk and a network, and you get SSH access, a secure login to the machine. An image here is the disk the machine starts from. Ubuntu, Debian and Amazon Linux are Linux systems. A CPU is the processor. Everything from [the Server Basics
+    P('''A **virtual machine**, written VM, (EC2 instance, Azure VM, Compute Engine instance) is the closest thing to your own server. An image here is the disk the machine starts from. Ubuntu, Debian and Amazon Linux are Linux systems. A CPU is the processor. You pick an image
+    (Ubuntu, Debian, Amazon Linux), a size (CPUs and memory), a disk and a network, and you get SSH access, a secure login to the machine. Everything from [the Server Basics
     chapter](#servers) applies unchanged. A **container** packages an application with its dependencies so it runs the same on your Mac and in the cloud. [Containers](#containers/containers) shows how to build and run one.
-    A **function** is a single handler that the platform runs on demand.'''),
+    A handler is the function that receives one event. A **function** is a single handler that the platform runs on demand.'''),
     H3('Functions', 'functions'),
-    P('''With **FaaS** you upload a handler, and the platform runs it when an event arrives: an HTTP request, a file landing in storage,
-    a message on a queue, a waiting line of messages, a timer. An HTTP request is a web request. You pay per invocation, each time the function runs, and per millisecond, and nothing runs (or costs) when there are no events. The
+    P('''With **FaaS** you upload a handler, and the platform runs it when an event arrives: an HTTP request, a web request, a file landing in storage,
+    a message on a queue, a waiting line of messages, a timer. You pay per invocation, each time the function runs, and per millisecond, and nothing runs (or costs) when there are no events. The
     catch is the **cold start**: the first call after a quiet period waits while the platform starts a fresh environment. An AWS Lambda
-    handler in Python is just a function, so you can call it locally with a sample event exactly as the platform would:'''),
+    handler in Python is just a function, so you can call it locally with a sample event exactly as the platform would. In that sample, GET is the web method that asks for a page, 200 means the request succeeded, and 400 means the request was refused. `rawPath` is the path of the request. `queryStringParameters` are the values after the question mark. `requestContext` holds request details such as the method. `Content-Type` names the kind of the reply body:'''),
     RUN('''
     import json
 
@@ -108,19 +108,20 @@ blocks = [
     without the platform. Functions suit spiky or occasional work (webhooks, automatic calls from another service, thumbnails, scheduled jobs). Long-running, steady or latency-critical
     services are usually cheaper and simpler as containers or VMs.'''),
 
-    H2('Storage: block, file and object', 'storage'),
-    P('A network share is a folder served to other machines. NFS, Network File System, and SMB, Server Message Block, are two ways to serve that share. S3 is Amazon object storage. EBS is Amazon block storage. EFS and FSx are Amazon file storage. A data lake is a store kept for later analysis. A VM here is a virtual machine. GB means gigabyte. GB-month means one gigabyte stored for one month.'),
+    H2('Storage: three kinds', 'storage'),
+    P('Block storage is a raw disk attached to one machine. File storage is a shared folder. Object storage keeps whole files, each addressed by a name. A key-value store finds a whole file by its key, the name of that file.'),
+    P('A network share is a folder served to other machines. NFS, Network File System, and SMB, Server Message Block, are two ways to serve that share. S3 is Amazon object storage. EBS is Amazon block storage. EFS and FSx are Amazon file storage. Managed Disks, Persistent Disk, Azure Files, Filestore, Blob Storage and Cloud Storage are the matching Azure and Google Cloud product names. A data lake is a store kept for later analysis. A VM here is a virtual machine. GB means gigabyte. GB-month means one gigabyte stored for one month.'),
     TABLE(['Kind', 'Looks like', 'Typical use', 'AWS', 'Azure', 'Google Cloud'], [
         ['Block', 'a raw disk attached to one VM', 'the OS disk, a database\'s data files', 'EBS', 'Managed Disks', 'Persistent Disk'],
         ['File', 'a network share (NFS or SMB)', 'files shared by several servers', 'EFS, FSx', 'Azure Files', 'Filestore'],
         ['Object', 'a key-value store of whole files over HTTPS', 'backups, media, logs, static sites, data lakes', 'S3', 'Blob Storage', 'Cloud Storage'],
     ]),
     P('''**Object storage** is the cloud's most important invention. A **bucket** holds objects addressed by a **key** such as
-    `reports/2026/q3.csv`: the slashes are just characters, not real folders. You read and write whole objects through a REST API. `PUT` writes an object and `GET` reads it. It scales to any size, and S3 is designed for 99.999999999% (eleven nines) durability by storing copies across several AZs.
+    `reports/2026/q3.csv`: the slashes are just characters, not real folders. You read and write whole objects through a REST API. `PUT` writes an object and `GET` reads it. It scales to any size, and Durability is the chance the stored bytes are still there. S3 is designed for 99.999999999% (eleven nines) durability by storing copies across several AZs.
     Objects are private by default. A new bucket blocks public access unless that block is turned off.'''),
     P('''To give someone temporary access to one private object without making it public or sharing your keys, generate a **presigned
-    URL**, a web address: a link whose query string, the part after the question mark, carries an expiry time and an HMAC signature made with your credentials. HMAC is a signature made with a shared secret (the same idea as the webhook
-    signatures in [the APIs chapter](#apis)). Anyone with the link can download that object until it expires, and nothing else. Bucket names must be unique across the provider, so replace `YOURNAME` with a name of your own.'''),
+    URL**, a web address: a link whose query string, the part after the question mark, carries an expiry time and a signature made with your credentials. That signature is an HMAC, a signature made with a shared secret, the same idea as the webhook
+    signatures in [the APIs chapter](#apis). Anyone with the link can download that object until it expires, and nothing else. Bucket names must be unique across the provider, so replace `YOURNAME` with a name of your own. In the commands below, `mb` means make bucket, `cp` copies a file, `ls` lists, and `sync` copies a folder.'''),
     SH('''
     aws s3 mb s3://lab-reports-YOURNAME
     aws s3 cp report.csv s3://lab-reports-YOURNAME/2026/q3.csv
@@ -128,12 +129,12 @@ blocks = [
     aws s3 presign s3://lab-reports-YOURNAME/2026/q3.csv --expires-in 3600
     aws s3 sync ./site s3://lab-reports-YOURNAME/site --delete
     '''),
-    P('In the commands below, `sts` is the security token service, and `0.0.0.0/0` means every IPv4 address. IPv4 is the common form of internet address. `curl` is the command that sends a web request. `brew` is the Mac package installer, and `awscli` is the package that installs the AWS command-line interface.'),
+    P('In the commands below, `sts` is the security token service, and `0.0.0.0/0` means every IPv4 address. IPv4 is the common form of internet address. `CidrIp` is the address-range field in the security-group query. Environment variables are named settings outside the program. `curl` is the command that sends a web request. `brew` is the Mac package installer, and `awscli` is the package that installs the AWS command-line interface.'),
     CMD('aws', 'srv-cloud', 'brew:awscli', 'The AWS command-line interface: every AWS API, as subcommands, from your terminal.',
         'aws SERVICE COMMAND [--options] [--profile NAME] [--region REGION] [--output json|table|text]',
         ['`aws` turns each AWS API call into a command: `aws ec2 describe-instances` is the `DescribeInstances` API. It signs every request with your credentials using SigV4, a signing scheme that uses HMAC, sends it over HTTPS, and prints the JSON response. `--query` filters the output with JMESPath, a query language for JSON, so you rarely need `jq`, a command-line JSON filter.',
          'Credentials come from `aws configure sso` (single sign-on, preferred), environment variables, or `~/.aws/credentials`. `--profile` picks a named set. Long-lived access keys on a laptop are the classic way accounts get compromised: prefer SSO with short-lived credentials.',
-         'Azure has `az` and Google Cloud has `gcloud`; they follow the same pattern of service, verb and JSON output.'],
+         'Azure has `az`, its command-line tool, and Google Cloud has `gcloud`, its command-line tool; they follow the same pattern of service, verb and JSON output.'],
         flags=[('--profile NAME', 'use a named credential profile'), ('--region REGION', 'override the default region'), ('--query EXPR', 'JMESPath filter on the JSON output'),
                ('--output table', 'readable tables instead of JSON'), ('sts get-caller-identity', 'print which account and identity you are using: run it first, every time')],
         examples=[('ex', 'Who am I, and in which account?', 'aws sts get-caller-identity'),
@@ -142,10 +143,10 @@ blocks = [
         gotchas=['Commands act on whatever account and region your profile points at. A habit of `aws sts get-caller-identity` before anything destructive prevents the worst mistakes.'],
         see=['curl', 'jq'], tags=['cloud']),
 
-    H2('Networking: VPCs, subnets and security groups', 'vpc'),
-    P('''A **VPC** (virtual private cloud; a VNet in Azure) is your own private network in a region, with an address range you choose from
+    H2('Networking: private networks, address ranges and security groups', 'vpc'),
+    P('''A **VPC** (virtual private cloud; Azure calls the same idea a VNet, a virtual network) is your own private network in a region, with an address range you choose from
     the private blocks you met in [the addressing chapter](#addressing). You divide it into **subnets**, smaller address ranges, each in one availability zone. What makes a subnet
-    "public" or "private" is not a setting on the subnet but its **route table**, the list of where packets, the pieces of data sent on the network, go for each destination. An IP address is an internet address. NAT is network address translation. A stateful firewall remembers an allowed request and allows the reply. A stateless filter needs its own rule for the reply. An ACL is an access control list. A network interface is the connection from the machine to the network. A `/20` or `/24` names how many bits of that address are the network part:'''),
+    "public" or "private" is not a setting on the subnet but its **route table**, the list of where packets, the pieces of data sent on the network, go for each destination. An IP address is an internet address. NAT, network address translation, lets a private machine use a shared public address for outbound traffic. A stateful firewall remembers an allowed request and allows the reply. A stateless filter needs its own rule for the reply. An ACL, an access control list, is a list of allow and deny rules. A network interface is the connection from the machine to the network. A `/20` or `/24` names how many bits of that address are the network part. [Addressing](#addressing) already defines the broadcast address, the last address of a block, and a `/32`, a single host:'''),
     TABLE(['Piece', 'What it does', 'Lives where'], [
         ['Route table', 'decides where packets for each destination go; every table has a `local` route for the VPC range', 'attached to subnets'],
         ['Internet gateway (IGW)', 'connects the VPC to the internet and translates public IPs', 'the VPC edge'],
@@ -156,7 +157,7 @@ blocks = [
         ['Network ACL', 'a **stateless** filter on each subnet: allow and deny rules, both directions checked', 'each subnet'],
     ], 'The parts of a VPC'),
     P('''Planning the address space is the `ipaddress` work from [the addressing chapter](#addressing). Leave room to grow: you cannot shrink a VPC later,
-    and overlapping ranges make it impossible to connect two VPCs or your home network over a VPN, a virtual private network. LAN means the local network:'''),
+    and overlapping ranges make it impossible to connect two VPCs or your home network over a VPN, a virtual private network. LAN means the local network. A prefix is the number after the slash:'''),
     RUN('''
     import ipaddress
 
@@ -185,7 +186,7 @@ Google Cloud usable on public-a: 4092
 '''),
     P('A `/20` holds 4,096 addresses. AWS and Azure reserve five, so 4,091 are usable. Google Cloud reserves four in a primary range, the main address range of the subnet, so 4,092 are usable. For `10.20.0.0/20` those four are `10.20.0.0`, `10.20.0.1`, `10.20.15.254` and `10.20.15.255`. 4,096 is the size, not the usable count.'),
     lab('lab-cloud-addresses'),
-    P('''Now wire it up. The lab below is a small VPC: a web server and a NAT gateway in a public subnet, a database in a private one. Postgres is the PostgreSQL database in that lab. TCP is the transport that carries the connection. Ports 80, 22, 443 and 5432 are the web, login, HTTPS and database ports. The
+    P('''Now wire it up. The lab below is a small VPC: a web server and a NAT gateway in a public subnet, a database in a private one. Postgres is the PostgreSQL database in that lab. TCP is the transport that carries the connection. Ports 80, 22, 443 and 5432 are the web, login, HTTPS and database ports. A bastion is a hardened jump host used to reach a private machine. A session manager is the provider login that opens a machine without a public SSH port. The
     seven tests show who can reach what, and each one expands to the reasoning a cloud network actually applies. Break it on purpose: remove
     routes, add public IPs, open ports to the world, and read which step fails.'''),
     WIDGET('vpclab'),
@@ -195,9 +196,10 @@ Google Cloud usable on public-a: 4092
 
     H2('IAM: who may do what', 'iam'),
     P('MFA means multi-factor authentication. The permission check below can require it.'),
+    P('A deny that matches is an explicit deny. A call that nothing allows is an implicit deny. The exercises below use those two names for the answer.'),
     P('''Every cloud API call is checked against **IAM** (identity and access management). A **principal** (a user, a role assumed by a
-    service or a person, or another account) makes a **request** (an action such as `s3:GetObject` on a **resource** such as
-    `arn:aws:s3:::lab-reports/2026/q3.csv`), and **policies** decide. An ARN is an Amazon Resource Name, the name of one resource. Policies are JSON documents of statements. `Sid` is a name for the statement:'''),
+    service or a person, or another account) makes a **request**: an action such as `s3:GetObject` on a **resource**. The resource is named by an ARN, an Amazon Resource Name, such as
+    `arn:aws:s3:::lab-reports/2026/q3.csv`. Policies, JSON documents of statements, decide. A statement is one allow or deny rule. `Effect` is the field that says Allow or Deny. `Version` is the policy language version, always `2012-10-17`, not a date you change. `Condition` is an extra test on the statement. `Sid` is a name for the statement:'''),
     JSON_('''
     {
       "Version": "2012-10-17",
@@ -219,9 +221,9 @@ Google Cloud usable on public-a: 4092
     }
     '''),
     P('''The evaluation logic, simplified to one account, has three rules. Everything starts **denied**. A matching `Allow` statement
-    allows. A matching `Deny` statement overrides any number of allows. `Version` is the policy language version, always `2012-10-17`, not
-    a date you change. An identity policy is attached to a user or a role. A resource-based policy is attached to the resource, such as a bucket. Test that in the simulator below, then try the "Far too broad" preset with `iam:CreateAccessKey`: `"Action": "*"` on
+    allows. A matching `Deny` statement overrides any number of allows. An identity policy is attached to a user or a role. A resource-based policy is attached to the resource, such as a bucket. Test that in the simulator below, then try the "Far too broad" preset with `iam:CreateAccessKey`: `"Action": "*"` on
     `"Resource": "*"` is a full administrator, and is the policy most often found attached to leaked keys.'''),
+    P('In a bucket policy, `Principal` names who the statement applies to. `"Principal": "*"` means anyone.'),
     WIDGET('iamsim'),
     UL('**Least privilege**: grant the specific actions on the specific resources a job needs, and nothing else. Start narrow and add; it is much harder to take permissions away later.',
        '**Roles, not keys**: give a VM, container or function a *role*, and the platform hands it short-lived credentials that rotate automatically. Nothing to leak in code.',
@@ -230,7 +232,7 @@ Google Cloud usable on public-a: 4092
     EX('cloud-ex-a-tiny-policy-evaluator', 'A tiny policy evaluator', 'py',
        '''Write `decide(policy, action, resource)` that returns `"allow"`, `"explicit-deny"` or `"implicit-deny"` for a policy shaped like the
        JSON above, without conditions. `Action` and `Resource` may be a string or a list. Wildcards: `*` matches any run of characters, and
-       actions compare case-insensitively (resources do not). Use `fnmatch.fnmatchcase` and lower-case the action and pattern yourself.''',
+       actions compare case-insensitively (resources do not). Use `fnmatch.fnmatchcase`, the Python function that matches a pattern, and lower-case the action and pattern yourself.''',
        '''
        from fnmatch import fnmatchcase
 
@@ -253,8 +255,8 @@ Google Cloud usable on public-a: 4092
        hints=['Collect every statement that matches first, then decide: any Deny wins, then any Allow, otherwise the default.',
               '`fnmatchcase("s3:getobject", "s3:get*")` is True; `fnmatch` without `case` would follow the operating system\'s case rules, which differ between macOS and Linux.'],
        why='''Evaluating all matching statements before deciding is the point: the order of statements in a policy never matters, and one
-       Deny anywhere beats every Allow. Real IAM adds conditions, `NotAction`, resource policies, permission boundaries and organisation
-       policies, but each of those is another place a Deny can come from or an Allow must also exist. `NotAction` names every action except the listed ones. A permission boundary is a second policy that caps what an identity may be allowed.''',
+       Deny anywhere beats every Allow. `NotAction` names every action except the listed ones. A permission boundary is a second policy that caps what an identity may be allowed. Organisation policies are rules set above one account, and no one below can override them. Real IAM adds conditions, `NotAction`, resource policies, permission boundaries and organisation
+       policies, but each of those is another place a Deny can come from or an Allow must also exist.''',
        starter='''
        from fnmatch import fnmatchcase
 
@@ -276,10 +278,10 @@ Google Cloud usable on public-a: 4092
        assert decide(one, "iam:CreateUser", "anything") == "allow", "Statement may be a single object, and * matches everything"
        '''),
 
-    H2('Infrastructure as code', 'iac'),
+    H2('Describing the setup in files', 'iac'),
     P('''Clicking through a web console is fine for learning and terrible for anything you need twice. **Infrastructure as code** describes
     resources in files that live in Git, the version control that stores the file history: you review changes like code, recreate an environment from scratch, and see exactly what will change
-    before it changes. Terraform is the tool that reads those files and creates the resources. Its open-source fork OpenTofu does the same job. Both use HCL, HashiCorp Configuration Language, and work with every major cloud. This file creates
+    before it changes. Terraform is the tool that reads those files and creates the resources. A fork is a separate project copied from another. Its open-source fork OpenTofu does the same job. Both use HCL, HashiCorp Configuration Language, and work with every major cloud. This file creates
     a private, versioned S3 bucket:'''),
     FILE('main.tf', '''
     terraform {
@@ -314,6 +316,7 @@ Google Cloud usable on public-a: 4092
       value = aws_s3_bucket.reports.arn
     }
     '''),
+    P('`terraform init` prepares the folder. `terraform fmt` rewrites the files into the usual layout. `terraform validate` checks the files. `terraform plan` prints what would change. `terraform apply` makes the change. `terraform destroy` removes what those files created.'),
     SH('''
     brew install hashicorp/tap/terraform
     terraform init
@@ -323,7 +326,7 @@ Google Cloud usable on public-a: 4092
     terraform destroy
     '''),
     P('''`plan` is the important one: it compares the files with what exists and prints every create, change and destroy before anything
-    happens. Read it every time, especially lines that say `must be replaced`. Terraform records what it manages in a **state** file; for
+    happens. Read it every time, especially lines that say `must be replaced`, which means the old resource is destroyed and a new one is created. Terraform records what it manages in a **state** file; for
     anything shared, keep state in remote storage with locking, so two changes cannot write the state at once, never in Git, because it can contain secrets. OpenTofu installs with
     `brew install opentofu` and uses `tofu` in place of `terraform`. The chapter
     [Terraform and OpenTofu](#terraform) continues from here: how the tool works out the order of things, what the state is for, and how to read a longer plan.'''),
@@ -332,7 +335,7 @@ Google Cloud usable on public-a: 4092
     P('''Cloud bills are usage-based, which is wonderful until something runs that you forgot about. New AWS accounts now start on a
     credit-based free plan with spending limits, and Azure and Google Cloud offer trial credits plus always-free tiers; the details change
     often, so read each provider's current terms before you create resources. Whatever the provider, these habits keep a learning account
-    cheap:'''),
+    cheap. A vCPU is a virtual processor.'''),
     OL('**Set a budget alarm on day one** (AWS Budgets, Azure Cost Management, Google Cloud Billing budgets) at a figure you would not mind losing.',
        '**Turn on MFA for the root account**, the first account, which can do everything, then stop using it. Work as an SSO user or IAM user with limited permissions.',
        '**Tag everything** with `project` and `owner`, so you can find and delete it later.',
@@ -360,13 +363,14 @@ Google Cloud usable on public-a: 4092
     print(f"{'monthly total':<42} ${total:7.2f}")
     print(f"the NAT gateway alone is {100 * (RATES['NAT gateway'][0] * 730 + 0.045 * 50) / total:.0f}% of the bill")
     '''),
-    P('''A vCPU is a virtual processor. The example rate uses two of them. The surprise in that estimate is typical: the NAT gateway costs more than the server it serves. In a learning account, a private
+    P('''The example rate uses two virtual processors. The surprise in that estimate is typical: the NAT gateway costs more than the server it serves. In a learning account, a private
     subnet that needs only occasional updates can use VPC endpoints (private connections from your VPC to the provider's own services)
     for those services, or simply be short-lived.'''),
 
     P('The designs lab calls two placements Design C and Design D. Design C puts both copies in one zone. Design D puts one copy in each of two zones. They use their own illustration rates. Those rates are not the rates in the monthly example above, and they are not a checked provider price. Fail one zone, then say which design still serves and what the cheaper design gives up. A monthly figure copied from the example above is not the answer.'),
     lab('lab-cloud-designs'),
     H2('Cloud, homelab or both?', 'homelab'),
+    P('DNS is the system that turns names into addresses. Port forwarding sends an internet port to a machine at home. Dynamic DNS is a name that follows a changing address. A tunnel is an outbound connection that carries traffic back in.'),
     TABLE(['Question', 'Homelab', 'Cloud'], [
         ['Upfront cost', 'hardware you buy once', 'nothing'],
         ['Running cost', 'electricity; predictable', 'per hour and per GB; can surprise you'],
@@ -384,7 +388,7 @@ Google Cloud usable on public-a: 4092
     P('An instance firewall decides which packets reach a machine. An AWS security group stores allow rules only. An Azure network security group rule can allow or deny. A Google Cloud VPC firewall rule can allow or deny. All three are stateful: a reply to an allowed request is allowed. An AWS network ACL is a different control, attached to a subnet. It can allow or deny, and it is stateless, so a reply needs its own rule. This chapter does not ask you to write ACL rules.'),
     P('Write the firewall rule after you know where each machine sits. TCP is the transport that carries the connection. Port 443 is HTTPS. The load balancer accepts 443 from the internet. The application accepts its port only from the load balancer. The database accepts 5432 only from the application. A database rule that accepts 5432 from the internet has skipped those hops, the steps from one machine to the next.'),
     lab('lab-cloud-deny'),
-    H2('Zones, load balancing, autoscaling, backups, recovery', 'failure'),
+    H2('Zones, load balancing, scaling the copy count, backups, recovery', 'failure'),
     P('A zone is a failure domain inside a region. Two copies in one zone disappear together when that zone is lost. One copy in each of two zones leaves one copy. A load balancer sends requests to healthy copies. If no copy is healthy, it cannot answer. Autoscaling changes how many copies run, between a minimum and a maximum. The scale-out line is the load at which the group adds copies. Below that line the group stays at the desired count. Above it the group rises toward the maximum. The scale-in line is the load at which the group removes copies, not below the minimum. Autoscaling does not by itself survive a zone loss.'),
     H3('Twenty requests, then one zone stopped', 'twenty-requests'),
     P('The capture used nginx 1.27.5, a web server acting as the load balancer, on an Ubuntu runner on 26 December 2026. Ubuntu is a Linux system. A runner here is the Linux machine that ran the capture. It is not a cloud account and not a real region. Status 200 means the request succeeded. Status 502 means the load balancer had no healthy copy to ask. With both copies up, 20 of 20 requests returned 200. Eleven bodies were `zone-a` and nine were `zone-b`. After zone B stopped, 19 requests returned 200 with body `zone-a`, and 1 request was `curl-fail`, which means no HTTP status came back. curl is the command that sent those requests. With both copies stopped, 19 requests returned 502 and 1 was `curl-fail`. The sample error body was the nginx page `502 Bad Gateway`. A 20-request run can show 19 statuses when one request gets no status at all.'),
@@ -414,7 +418,7 @@ Google Cloud usable on public-a: 4092
     P('The table is a map of names. The services are not identical. A right AWS name and a wrong Google Cloud name still miss the row.'),
     lab('lab-cloud-match'),
     H2('Common mistakes', 'mistakes'),
-    UL('Treating two copies in one zone as zone-redundant.',
+    UL('Treating two copies in one zone as if they sat in separate zones.',
        'Expecting an AWS security group to store a deny rule.',
        'Using 4,096 as the usable count of a `/20`.',
        'Reading a recovery time as the amount of data lost.'),
@@ -426,10 +430,10 @@ Google Cloud usable on public-a: 4092
        how the API gets the database password; how you would deploy a new version; where the backup sits; and two things you would set up
        on day one to avoid a surprise bill or breach.''',
        '''Load balancer in public subnets in two availability zones, or two Google Cloud zones; the firewall allows 443 from 0.0.0.0/0. On AWS that firewall is a security group, which stores allow rules only. On Azure it is a network security group, which can allow or deny. On Google Cloud it is a VPC firewall rule, which can allow or deny.
-API containers (or VMs) in private subnets in two AZs; security group allows 8080 only from the load balancer's security group.
+API containers (or VMs) in private subnets in two AZs; security group allows 8080, the port this exercise uses for the API, only from the load balancer's security group.
 Database (managed, e.g. RDS, Amazon's managed database) in private data subnets; security group allows 5432 only from the API's security group. No public IPs anywhere except the load balancer.
-Database password in a secret store (Secrets Manager on AWS, Key Vault on Azure, Secret Manager on Google Cloud), read at start-up by the API through its IAM role; nothing in the image or the repository.
-Deploy by building and pushing a new image tag, then updating the service (rolling update behind the health check), all described in Terraform and applied after reading terraform plan.
+Database password in a secret store, the service that holds secrets (Secrets Manager on AWS, Key Vault on Azure, Secret Manager on Google Cloud), read at start-up by the API through its IAM role; nothing in the image or the repository.
+Deploy by building and pushing a new image tag, the version label, then updating the service with a rolling update, replacing copies a few at a time, behind the health check, which asks the service whether it is ready, all described in Terraform and applied after reading terraform plan.
 Backup: a scheduled copy of the database in the same region, with the recovery point and the recovery time written down before the first deploy.
 Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail (audit logging) on, and tags on every resource.''',
        hints=['Follow a request from the internet inward and allow only the previous hop at each layer.', 'Every secret needs a home that is not code, an image or Git.'],
@@ -446,7 +450,7 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
        starter='def effective(allow, deny, boundary):\n    return "allow"\n',
        check='assert effective(True, False, True) == "allow"\nassert effective(True, True, True) == "explicit-deny"\nassert effective(True, False, False) == "implicit-deny"\nassert effective(False, False, True) == "implicit-deny"\n'),
     EX('cloud-ex-usable-addresses', 'Usable addresses', 'py',
-       'Write `usable_addresses(provider, prefix)`. The subnet size is `2 ** (32 - prefix)`. AWS and Azure reserve five addresses. Google Cloud reserves four in a primary range.',
+       'A prefix is the number after the slash. Write `usable_addresses(provider, prefix)`. The subnet size is `2 ** (32 - prefix)`. AWS and Azure reserve five addresses. Google Cloud reserves four in a primary range.',
        'def usable_addresses(provider, prefix):\n    size = 2 ** (32 - prefix)\n    reserved = 4 if provider == "google" else 5\n    return size - reserved\n',
        hints=['Google Cloud reserves four, not five.'],
        why='The reserved count depends on the provider.',
@@ -492,14 +496,14 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
             'plan shows every create, change and destroy before it happens.')),
 
     PROJECT('cloud-pr-ship-the-lab-api', 'Ship the lab API: container, scan, deploy', 'intermediate', 60,
-            ['Docker', 'health checks', 'infrastructure as code', 'least privilege', 'cost control'],
+            ['Docker', 'health checks, which ask whether a service is ready', 'infrastructure as code', 'least privilege', 'cost control'],
             P('''Take the API from [Server Basics](#servers) all the way to something deployable, with every step reproducible from files in one Git
             repository. Parts 1 to 3 need only your Mac. Part 4 is optional and uses a cloud account with a budget alarm set first.'''),
             H3('1. Containerise'),
             P('''Make the bind address, the address the service listens on, and the port come from environment variables, named settings outside the code, build the image with the `Dockerfile` from [Containers](#containers/containers), the file that says how to build the image, run it with
             the port published to `127.0.0.1`, this machine only, and confirm `docker ps`, which lists running containers, shows the container as `healthy` after the health check has run. A health check asks the service whether it is ready.'''),
             H3('2. Make it twelve-factor friendly'),
-            P('''Twelve-factor here means the habits in this step. Log to stdout, the standard output, only (the platform collects it), read every setting from the environment, and handle `SIGTERM`, the stop signal, by finishing the
+            P('''Twelve-factor is a set of habits for a service. Here it means the habits in this step. Log to stdout, the standard output, only (the platform collects it), read every setting from the environment, and handle `SIGTERM`, the stop signal, by finishing the
             current request and exiting, which is how platforms stop containers during a deploy. Test with `docker stop`, which sends `SIGTERM`
             and waits ten seconds before killing.'''),
             H3('3. Check what you ship'),
@@ -510,15 +514,15 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
                'Give it a role with no permissions at all, since it needs none, and confirm with the provider\'s IAM tools.',
                'Point `watch_api.zsh`, the watch script from Server Basics, at the public URL, then `terraform destroy` and check the bill the next day.'),
             H3('5. Stretch goals'),
-            UL('Add a managed database in a private subnet and store its password in the platform\'s secret store, the service that holds secrets.', 'Put the service behind a custom domain with an automatically renewed certificate, and check it with `openssl s_client`, which opens a TLS connection and shows the certificate.')),
+            UL('Add a managed database in a private subnet and store its password in the platform\'s secret store, the service that holds secrets.', 'A certificate is the document that proves the name of the service. Put the service behind a custom domain with an automatically renewed certificate, and check it with `openssl s_client`, which opens a TLS connection and shows the certificate.')),
 ]
 
 blocks += [
 
     PROJECT('cloud-pr-lose-a-zone', 'Which design survives losing a zone?', 'intermediate', 90,
             ['zones', 'load balancer', 'local containers'],
-            P('Which design survives losing a zone? No cloud account is needed. Nothing is created in a provider account, no access key is written, and no paid resource is started. The shipped capture used nginx. When both copies are down, the status is 502.'),
-            WIDGET('wavedl', title='Two-zone capture files', about='Each download keeps its name and SHA-256, a hash of the file.', files=[
+            P('Which design survives losing a zone? No cloud account is needed. Nothing is created in a provider account, no access key is written, and no paid resource is started. The shipped capture used nginx. When both copies are down, the status is 502. HAProxy is a different load balancer. Status 503 means the service is unavailable. The research note in the shipped README used HAProxy and 503. That note is not this capture. `buildx_buildkit_wave10` in the process list is a Docker build helper, not one of the zone copies. In the shipped capture files, LIMIT_S is the time limit in seconds, and UTC is Coordinated Universal Time.'),
+            WIDGET('wavedl', title='Two-zone capture files', about='Each download keeps its name and SHA-256, a hash of the file. Base64 is a text form of the file bytes, used when a download does not start.', files=[
                 shipped('labs/cloud-zone/cloud-counts.txt', 'cloud-counts.txt'),
                 shipped('labs/cloud-zone/cloud-ps.txt', 'cloud-ps.txt'),
                 shipped('labs/cloud-zone/cloud-cleanup-ps.txt', 'cloud-cleanup-ps.txt'),
@@ -538,9 +542,9 @@ blocks += [
 
     H2("See it for real: your cloud account", "real"),
     H3("Your cloud account"),
+    P("An account is optional. A provider CLI is the command-line interface for that provider. If it is already set up, the two commands below print who and where you are. If the CLI is missing, skip those two commands. The taught path needs no account."),
     SH("aws sts get-caller-identity"),
     SH("gcloud config list"),
-    P("An account is optional. If a provider CLI, the command-line interface, is already set up, these commands print who and where you are. If the CLI is missing, skip those two commands. The taught path needs no account."),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
@@ -563,15 +567,15 @@ terms = [
 ]
 
 CHAPTER = chapter('cloud', 'Cloud Computing',
-                  'Choose between rented machines, packaged applications and single functions, plan a private network, lock down access, describe the setup in files and keep the bill under control',
+                  'Choose between rented machines, packaged applications and single pieces of code that run on demand, plan a private network, lock down access, describe the setup in files and keep the bill under control',
                   'apis', 180,
-                  ['Explain the three service layers, infrastructure, platform and software, and where the line falls between what you manage and what the provider manages',
-                   'Plan private-network address space and predict which machines can reach each other from routes, public addresses and the firewall on each machine',
-                   'Read and write permission policies, and explain how a written deny, an allow and a starting deny combine',
+                  ['Explain the three kinds of rented service, and where the line falls between what you manage and what the provider manages',
+                   'Plan the addresses of a private network and predict which machines can reach each other from the path each address takes, the public addresses and the firewall, the rule that decides which connections reach a machine',
+                   'Read and write the permission rules, and explain how a written deny, an allow and a deny that is there until something allows the call combine',
                    'Describe the resources in files, and keep a learning account safe and cheap'],
                   blocks, terms, file='40-cloud.gm',
                   needs=['servers', 'containers', 'addressing'],
-                  summary=['The cloud is other people’s computers, rented by the minute through an API. In IaaS you still patch the operating system; higher up the stack the provider runs more of it.',
+                  summary=['The cloud is other people’s computers, rented by the minute through an API. In IaaS you still patch the operating system; higher up the layers the provider runs more of it.',
                            'A region holds several availability zones. Distance still sets a floor on latency, which is why content is cached near users.',
                            'A VPC is a private network divided into subnets. A subnet is public when its route table sends `0.0.0.0/0` to an internet gateway. A security group is a stateful, allow-only firewall.',
                            'IAM starts denied. A matching Allow allows; a matching Deny overrides any number of allows. Least privilege grants only the actions a job needs.',

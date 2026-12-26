@@ -5569,7 +5569,7 @@
    "id": "hdmi",
    "num": 35,
    "title": "TV and HDMI",
-   "sub": "Read how the television makes light, how fast the link must run, what the cable name limits, and what the saved display description says.",
+   "sub": "HDMI is High-Definition Multimedia Interface, the cable and the two ports that carry the picture and the sound. Read how the television makes light, how fast that connection must run, what the cable name limits, and what the saved display description says.",
    "part": "found",
    "time": 140,
    "level": "core",
@@ -5586,7 +5586,7 @@
     },
     {
      "id": "chroma",
-     "text": "Chroma subsampling and HDR",
+     "text": "Colour samples and HDR",
      "level": 2
     },
     {
@@ -12004,7 +12004,7 @@
    "id": "cloud",
    "num": 84,
    "title": "Cloud Computing",
-   "sub": "Choose between rented machines, packaged applications and single functions, plan a private network, lock down access, describe the setup in files and keep the bill under control",
+   "sub": "Choose between rented machines, packaged applications and single pieces of code that run on demand, plan a private network, lock down access, describe the setup in files and keep the bill under control",
    "part": "srv",
    "section": "Running services",
    "time": 180,
@@ -12017,7 +12017,7 @@
     },
     {
      "id": "regions",
-     "text": "Regions, zones and latency",
+     "text": "Regions, zones and the wait",
      "level": 2
     },
     {
@@ -12027,12 +12027,12 @@
     },
     {
      "id": "storage",
-     "text": "Storage: block, file and object",
+     "text": "Storage: three kinds",
      "level": 2
     },
     {
      "id": "vpc",
-     "text": "Networking: VPCs, subnets and security groups",
+     "text": "Networking: private networks, address ranges and security groups",
      "level": 2
     },
     {
@@ -12042,7 +12042,7 @@
     },
     {
      "id": "iac",
-     "text": "Infrastructure as code",
+     "text": "Describing the setup in files",
      "level": 2
     },
     {
@@ -12062,7 +12062,7 @@
     },
     {
      "id": "failure",
-     "text": "Zones, load balancing, autoscaling, backups, recovery",
+     "text": "Zones, load balancing, scaling the copy count, backups, recovery",
      "level": 2
     },
     {

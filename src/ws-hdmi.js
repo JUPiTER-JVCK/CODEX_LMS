@@ -456,7 +456,7 @@
   W.hdmifrl = function (args) {
     const a = args || {};
     const id = a.id || 'lab-hdmi-frl';
-    const root = V.card(a.title || 'The FRL figure', a.about || 'Change the bit depth.');
+    const root = V.card(a.title || 'The FRL figure', a.about || 'Change 8 bits to 10 bits.');
     root.append(note('Simplified model. The formula leaves out blanking repeat count, FEC, FRL packet overhead, audio and metadata.'));
     let bits = '8';
     const seen = {};
@@ -468,7 +468,7 @@
     }
     V.select(controls, 'Bits', [['8', '8'], ['10', '10']], function (v) { bits = v; draw(); }, '8');
     const fit = [
-      { v: 'tmds', text: 'A TMDS rate decides the fit', ok: false, msg: 'The rate box is an FRL figure. Look at 16/18 encoding, not 8b/10b.' },
+      { v: 'tmds', text: 'A TMDS rate decides the fit', ok: false, msg: 'The rate box is an FRL figure. Look at 16/18, the other way of writing the 18/16 FRL encoding, not the 8b/10b of TMDS.' },
       { v: 'no', text: 'The simple formula does not prove the fit', ok: true },
       { v: 'under', text: 'The 10-bit figure is under 48, so it fits', ok: false, msg: 'The fit box is not decided by the simple formula. Look at the omitted list.' },
     ];
