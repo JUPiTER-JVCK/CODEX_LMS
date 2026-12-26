@@ -404,54 +404,68 @@ Disassembly of section __TEXT,__text:
       1c: d65f03c0     	ret
 '''
 
-LARGER_DIS = r'''
-larger.o:	file format mach-o arm64
+CALL_C = r'''
+int twice(int n) {
+    return n + n;
+}
+
+int sum_twice(int n) {
+    int s = 0;
+    for (int i = 1; i <= n; i++) {
+        if (i > 0)
+            s += twice(i);
+    }
+    return s;
+}
+'''
+
+CALL_DIS = r'''
+callmain:	file format mach-o arm64
 
 Disassembly of section __TEXT,__text:
 
-0000000000000000 <ltmp0>:
-       0: d10043ff     	sub	sp, sp, #0x10
-       4: b9000be0     	str	w0, [sp, #0x8]
-       8: b90007e1     	str	w1, [sp, #0x4]
-       c: b9400be8     	ldr	w8, [sp, #0x8]
-      10: b94007e9     	ldr	w9, [sp, #0x4]
-      14: 6b090108     	subs	w8, w8, w9
-      18: 540000ad     	b.le	0x2c <ltmp0+0x2c>
-      1c: 14000001     	b	0x20 <ltmp0+0x20>
-      20: b9400be8     	ldr	w8, [sp, #0x8]
-      24: b9000fe8     	str	w8, [sp, #0xc]
-      28: 14000004     	b	0x38 <ltmp0+0x38>
-      2c: b94007e8     	ldr	w8, [sp, #0x4]
-      30: b9000fe8     	str	w8, [sp, #0xc]
-      34: 14000001     	b	0x38 <ltmp0+0x38>
-      38: b9400fe0     	ldr	w0, [sp, #0xc]
-      3c: 910043ff     	add	sp, sp, #0x10
-      40: d65f03c0     	ret
+0000000100000460 <_twice>:
+100000460: d10043ff    	sub	sp, sp, #0x10
+100000464: b9000fe0    	str	w0, [sp, #0xc]
+100000468: b9400fe8    	ldr	w8, [sp, #0xc]
+10000046c: b9400fe9    	ldr	w9, [sp, #0xc]
+100000470: 0b090100    	add	w0, w8, w9
+100000474: 910043ff    	add	sp, sp, #0x10
+100000478: d65f03c0    	ret
 
-0000000000000044 <_sum_to>:
-      44: d10043ff     	sub	sp, sp, #0x10
-      48: b9000fe0     	str	w0, [sp, #0xc]
-      4c: b9000bff     	str	wzr, [sp, #0x8]
-      50: 52800028     	mov	w8, #0x1                ; =1
-      54: b90007e8     	str	w8, [sp, #0x4]
-      58: 14000001     	b	0x5c <_sum_to+0x18>
-      5c: b94007e8     	ldr	w8, [sp, #0x4]
-      60: b9400fe9     	ldr	w9, [sp, #0xc]
-      64: 6b090108     	subs	w8, w8, w9
-      68: 5400016c     	b.gt	0x94 <_sum_to+0x50>
-      6c: 14000001     	b	0x70 <_sum_to+0x2c>
-      70: b94007e9     	ldr	w9, [sp, #0x4]
-      74: b9400be8     	ldr	w8, [sp, #0x8]
-      78: 0b090108     	add	w8, w8, w9
-      7c: b9000be8     	str	w8, [sp, #0x8]
-      80: 14000001     	b	0x84 <_sum_to+0x40>
-      84: b94007e8     	ldr	w8, [sp, #0x4]
-      88: 11000508     	add	w8, w8, #0x1
-      8c: b90007e8     	str	w8, [sp, #0x4]
-      90: 17fffff3     	b	0x5c <_sum_to+0x18>
-      94: b9400be0     	ldr	w0, [sp, #0x8]
-      98: 910043ff     	add	sp, sp, #0x10
-      9c: d65f03c0     	ret
+000000010000047c <_sum_twice>:
+10000047c: d10083ff    	sub	sp, sp, #0x20
+100000480: a9017bfd    	stp	x29, x30, [sp, #0x10]
+100000484: 910043fd    	add	x29, sp, #0x10
+100000488: b81fc3a0    	stur	w0, [x29, #-0x4]
+10000048c: b9000bff    	str	wzr, [sp, #0x8]
+100000490: 52800028    	mov	w8, #0x1                ; =1
+100000494: b90007e8    	str	w8, [sp, #0x4]
+100000498: 14000001    	b	0x10000049c <_sum_twice+0x20>
+10000049c: b94007e8    	ldr	w8, [sp, #0x4]
+1000004a0: b85fc3a9    	ldur	w9, [x29, #-0x4]
+1000004a4: 6b090108    	subs	w8, w8, w9
+1000004a8: 5400022c    	b.gt	0x1000004ec <_sum_twice+0x70>
+1000004ac: 14000001    	b	0x1000004b0 <_sum_twice+0x34>
+1000004b0: b94007e8    	ldr	w8, [sp, #0x4]
+1000004b4: 71000108    	subs	w8, w8, #0x0
+1000004b8: 5400010d    	b.le	0x1000004d8 <_sum_twice+0x5c>
+1000004bc: 14000001    	b	0x1000004c0 <_sum_twice+0x44>
+1000004c0: b94007e0    	ldr	w0, [sp, #0x4]
+1000004c4: 97ffffe7    	bl	0x100000460 <_twice>
+1000004c8: b9400be8    	ldr	w8, [sp, #0x8]
+1000004cc: 0b000108    	add	w8, w8, w0
+1000004d0: b9000be8    	str	w8, [sp, #0x8]
+1000004d4: 14000001    	b	0x1000004d8 <_sum_twice+0x5c>
+1000004d8: 14000001    	b	0x1000004dc <_sum_twice+0x60>
+1000004dc: b94007e8    	ldr	w8, [sp, #0x4]
+1000004e0: 11000508    	add	w8, w8, #0x1
+1000004e4: b90007e8    	str	w8, [sp, #0x4]
+1000004e8: 17ffffed    	b	0x10000049c <_sum_twice+0x20>
+1000004ec: b9400be0    	ldr	w0, [sp, #0x8]
+1000004f0: a9417bfd    	ldp	x29, x30, [sp, #0x10]
+1000004f4: 910083ff    	add	sp, sp, #0x20
+1000004f8: d65f03c0    	ret
 '''
 
 LLDB_OUT = r'''
@@ -846,13 +860,14 @@ blocks = [
     P('`N` had become `3`. The `#include` had been replaced by the contents of the header, which is why the full `-E` output is long. `clang -c hello.c` then wrote `hello.o`. Linking that object produced a program that printed `3`.'),
     P('[Inside the Machine](#machine) already compiled `int add(int a, int b) { return a + b; }` with `clang -O2 -c` and listed it with `objdump -d`. This section extends that reading at `-O0`, without optimisation, so that stores and loads stay visible. The listing names registers. Treat those names as numbered stores. This chapter does not assign calling-convention roles to them.'),
     TEXT(ADD_DIS),
-    P('Read the listing as a story of one function. The first instruction makes room on the stack. The next stores copy the two incoming values into that frame. Two loads bring them back into registers. The `add` computes the sum. The stack room is released, and `ret` returns. A call, a register use, and a return are all visible without leaving the eight lines.'),
+    P('Read the listing as a story of one function. The first instruction makes room on the stack. The next stores copy the two incoming values into that frame. Two loads bring them back into registers. The `add` computes the sum. The stack room is released, and `ret` returns. A register use and a return are visible in these eight lines. This listing has no call, no branch and no loop.'),
     P('Change the C to `return a - b`, recompile, and list again. The only instruction that changed in the captured pair was the arithmetic at offset 14: `add` became `subs`. The labs ask you to find that change yourself.'),
     WIDGET('cmemdisasm', id='cmem-disasm', title='Find the instruction that changed',
            about='Compare two captured objdump listings, from before and after one line of C changed, and find the instruction that changed. Recompiling belongs in See it for real.'),
-    P('The same reading works for a branch and a loop. Here is the captured listing of `larger` and `sum_to`, compiled at `-O0`:'),
-    TEXT(LARGER_DIS),
-    P('In `larger`, a compare is followed by a conditional branch, `b.le`, and later by unconditional branches that join the two arms. That is the compiled `if`. In `_sum_to`, the instruction `b 0x5c` jumps backwards to the test. That is the compiled `for`. A register is loaded, a comparison sets the condition, and a branch either leaves the loop or repeats the body. Match each of those shapes to the C lines you already read.'),
+    P('The listing of `add` is too small for a call, a branch or a loop. Here is a short pair of functions compiled at `-O0` and linked, then listed with `objdump -d`. `sum_twice` calls `twice`, chooses a branch, and repeats a loop. A captured run of `sum_twice(3)` printed `12`.'),
+    FILE('call.c', CALL_C),
+    TEXT(CALL_DIS),
+    P('Point at four shapes in that captured listing, and match each to the C. A **register use** is `ldr w8, [sp, #0x4]` at `10000049c`: the loop counter `i` is loaded from the frame into a register before the test. A **call** is `bl 0x100000460 <_twice>` at `1000004c4`: that is `twice(i)` in the body of `sum_twice`. A **branch** is `b.gt 0x1000004ec` at `1000004a8`: when `i <= n` fails, control leaves the `for`. The other conditional branch, `b.le` at `1000004b8`, is the compiled `if (i > 0)`. A **loop back** is `b 0x10000049c` at `1000004e8`: after `i++`, control jumps back to the test. The listing names registers. Treat those names as numbered stores. This chapter does not assign calling-convention roles to them.'),
     P('A finished executable is divided into regions. **Text** holds code. **Data** holds initialised globals. **bss** holds globals that start as zero and occupy no file bytes until load. The stack and the heap are not stored as sections of the file; the loader and the running program create them. [File Formats](#formats) names the executable formats. [P04](#itp-binary) later reads those files without running untrusted code. Symbols and sections make more sense once you have written the C that produced them.'),
     P('A struct layout is the same kind of reading, in data rather than in code. The capturing Mac printed this layout for `struct item { char label[8]; int count; }`:'),
     TEXT(LAYOUT_OUT),
@@ -918,7 +933,7 @@ blocks = [
            values[i], values[j] = values[j], values[i]
            return values
        ''',
-       hints=['Read both items before you write either of them.', 'A temporary name, or a simultaneous assignment, keeps the first value from being lost.'],
+       hints=['Read both items before you write either of them.', 'The starter writes one item over the other. What original value is then gone, and why does a later write need it?'],
        starter='def swap(values, i, j):\n    values[i] = values[j]\n    return values',
        check='assert swap([7, 19], 0, 1) == [19, 7]\nassert swap([1, 2, 3], 0, 2) == [3, 2, 1]\nassert swap([4], 0, 0) == [4]\nv = [9, 8, 7]\nassert swap(v, 1, 1) is v and v == [9, 8, 7]',
        why='A swap needs both original values. Writing one over the other without keeping a copy loses information, whether the names are indices or pointers.'),
