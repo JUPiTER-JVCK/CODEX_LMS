@@ -498,7 +498,7 @@ blocks = [
     P('When you finish, you should be able to point at a captured row and a constructed row and say which is which, name the machine that writes 4768, and name the group-add event that comes before an administrator logon. Next: [The Browser’s Defences](#sec-web).'),
 
     H2('Key terms and what comes next', 'terms'),
-    P('You can now read a PowerShell pipeline as objects, read a SID and a token, step a DACL, place a domain logon on the machine that writes each event, and follow an admin-group add to a later logon.'),
+    P('You can now read a PowerShell pipeline as objects, read a SID and a token, step a DACL, place a domain logon on the machine that writes each event, and follow an admin-group add to a later logon. Next: [The Browser’s Defences](#sec-web).'),
 ]
 
 CHAPTER = chapter('win-ad', 'Windows and Active Directory',
