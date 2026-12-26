@@ -207,7 +207,7 @@ blocks = [
                    value = value.removeprefix(" ")
                    event[name] = event[name] + "\\n" + value if name in event else value
        ''',
-       hints=['`line.partition(":")` splits on the first colon only.', 'An empty line means “yield what you have and start a new dict”.'],
+       hints=['Use the `events` parser in the runnable example a few sections above as your model.', 'Treat comment lines and duplicate field names the way that example does.'],
        starter='def events(stream):\n    yield {}',
        check='''
        text = "id: 7\\nevent: price\\ndata: 18.40\\n\\n: still here\\n\\nid: 8\\ndata: two\\ndata: lines\\n\\n"
@@ -217,7 +217,7 @@ blocks = [
        ''',
        why='Many live pages, including streamed model answers, use this format. Parsing it is choosing HTTP for a one-way feed instead of opening a WebSocket.'),
     EX('webp-ex-h2-tcp-hol', 'One TCP, many streams', 'py',
-       'HTTP/2 puts many streams on **one** TCP connection; TCP still delivers every byte in order, so one lost packet can stall all streams. Write `loss_stalls_all_streams(protocol)` for the strings `"http2"`, `"http1.1"`, `"quic"` and `"http3"`. Return `True` only for `"http2"`. Return `False` for `"quic"` and `"http3"` (streams stay independent) and for `"http1.1"` (this function is about multiplexed streams sharing one ordered byte stream, not HTTP/1.1’s queue between sequential responses).',
+       'Write `loss_stalls_all_streams(protocol)` where `protocol` is one of the strings `"http2"`, `"http1.1"`, `"quic"` or `"http3"`. Return whether **one lost packet can stall every multiplexed stream** on that connection—the TCP head-of-line problem from the section on what HTTP/2 could not fix. Use the chapter’s comparison of HTTP/2 on TCP with QUIC and HTTP/3; HTTP/1.1’s queue between sequential responses is a different kind of blocking.',
        '''
        def loss_stalls_all_streams(protocol):
            return protocol == "http2"

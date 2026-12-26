@@ -114,7 +114,7 @@ blocks = [
        ''',
        why='Large photos are shrunk before the model sees them, which is why small text and serial numbers are easy to misread unless you crop to what matters.'),
     EX('aiimg-ex-denoise-step', 'Take one denoising step', 'py',
-       'Diffusion moves from noisy towards clean one step at a time. For lists `noisy` and `clean` of pixel values, with noise levels `sigma` and `next_sigma`, write `step(noisy, clean, sigma, next_sigma)` so the next picture lies between the guess and the noisy input, keeping the share `next_sigma / sigma` of the distance, as in the Guidance section.',
+       'Diffusion moves from noisy towards clean one step at a time. For equal-length lists `noisy` and `clean`, with noise levels `sigma` and `next_sigma`, write `step(noisy, clean, sigma, next_sigma)` that performs one update between a noisy picture and the denoiser’s guess—the same `step` the Guidance section defines.',
        '''
        def step(noisy, clean, sigma, next_sigma):
            keep = next_sigma / sigma
@@ -129,7 +129,7 @@ blocks = [
        ''',
        why='Generation repeats many small steps like this. Each one removes a little noise while staying close to what the denoiser believes is underneath.'),
     EX('aiimg-ex-guided-scale', 'Strength of the prompt', 'py',
-       '**Guidance** exaggerates how much the prompt steers the denoised guess. Given equal-length lists `free` (no prompt) and `told` (with prompt), write `guided(free, told, g)` that starts at `free` and walks `g` times towards `told`, matching the Guidance section.',
+       '**Guidance** exaggerates how much the prompt steers the denoised guess. Given equal-length lists `free` (without the prompt) and `told` (with it), write `guided(free, told, g)` that applies guidance at strength `g` the way the Guidance section defines.',
        '''
        def guided(free, told, g):
            return [f + g * (t - f) for f, t in zip(free, told)]

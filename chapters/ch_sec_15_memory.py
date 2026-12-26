@@ -162,7 +162,7 @@ blocks = [
        def return_allowed(stored, shadow):
            return stored == shadow
        ''',
-       hints=['The check runs at return time, not when the copy is written.', 'Only an exact match should let execution continue.'],
+       hints=['The check runs at return time, not when the copy is written.', 'Compare the address about to be used with the value recorded when the call was made.'],
        starter='def return_allowed(stored, shadow):\n    return True',
        check='''
        assert return_allowed(0x401136, 0x401136) is True
