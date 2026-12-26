@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the exact examples written in hdmi.md."""
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -12,51 +13,98 @@ def require(phrase):
         raise AssertionError(f"brief is missing: {phrase}")
 
 
-def payload_gbps(width, height, refresh, bits):
-    return round(width * height * refresh * bits / 1_000_000_000, 3)
+def dumps():
+    blocks = re.findall(r"```\n([0-9a-f]+)\n```", BRIEF)
+    if len(blocks) != 2:
+        raise AssertionError(f"expected two hex dumps, found {len(blocks)}")
+    return [bytes.fromhex(block) for block in blocks]
 
 
-def starter_payload(width, height, refresh, bits):
-    return round(width * height * bits / 1_000_000_000, 3)
-
-
-def payload_cases():
+def checksum_rules():
     match = re.search(
-        r"`payload_gbps\(1920, 1080, 60, 24\)` is `([0-9.]+)`\. "
-        r"`payload_gbps\(1920, 1080, 60, 30\)` is `([0-9.]+)`\. "
-        r"`payload_gbps\(3840, 2160, 60, 24\)` is `([0-9.]+)`\. "
-        r"`payload_gbps\(3840, 2160, 120, 24\)` is `([0-9.]+)`\.",
+        r"The supplied dump is 256 bytes\. The base checksum byte is `(\d+)`, "
+        r"the sum of the first 128 bytes is `(\d+)`, and that sum modulo 256 is `(\d+)`\. "
+        r"The extension checksum byte is `(\d+)`, the sum of the second 128 bytes is `(\d+)`, "
+        r"and that sum modulo 256 is `(\d+)`\.",
         BRIEF,
     )
     if not match:
-        raise AssertionError("payload check-value sentence was not found")
-    return [float(item) for item in match.groups()]
+        raise AssertionError("checksum sentence was not found")
+    return [int(item) for item in match.groups()]
 
 
-def edid_rules():
+def rate_rules():
     match = re.search(
-        r"[Tt]he fixture is 128 bytes\. The header is `([0-9a-f]+)`\. The checksum byte is `(\d+)`\. "
-        r"The sum of all 128 bytes is `(\d+)`, and that sum modulo 256 is `(\d+)`\. "
-        r"Changing byte 56 makes the sum modulo 256 equal to `(\d+)`\.",
+        r"4400 × 2250 × 60 is `(\d+)` Hz\. With 24-bit colour and 8b/10b encoding, the rate is `([0-9.]+)` Gbit/s\. "
+        r"At 30 Hz the clock is `(\d+)` Hz and the rate is `([0-9.]+)` Gbit/s\.",
         BRIEF,
     )
     if not match:
-        raise AssertionError("Lab 5 rules sentence was not found")
+        raise AssertionError("Lab 4 rate sentence was not found")
     return match.groups()
 
 
-def fixture():
-    block = bytearray(128)
-    block[0:8] = bytes.fromhex("00ffffffffffff00")
-    block[18] = 1
-    block[19] = 4
-    block[20] = 0x80
-    block[54] = 14850 & 0xFF
-    block[55] = (14850 >> 8) & 0xFF
-    block[56] = 1920 & 0xFF
-    block[58] = 1080 & 0xFF
-    block[127] = (256 - (sum(block[:127]) % 256)) % 256
-    return block
+def python_a():
+    match = re.search(
+        r"`tmds_gbps\(4400, 2250, 60\)` is `([0-9.]+)`\. "
+        r"`tmds_gbps\(4400, 2250, 30\)` is `([0-9.]+)`\. "
+        r"`tmds_gbps\(4400, 2250, 120\)` is `([0-9.]+)`\.",
+        BRIEF,
+    )
+    if not match:
+        raise AssertionError("Python A check-value sentence was not found")
+    return [float(item) for item in match.groups()]
+
+
+def python_b():
+    match = re.search(
+        r"`mode_support\(dump, 95\)` is `([^`]+)`\. "
+        r"`mode_support\(dump, 97\)` is `([^`]+)`\. "
+        r"`mode_support\(dump, 118\)` is `([^`]+)`\. "
+        r"On the comparison dump, `mode_support\(other, 118\)` is `([^`]+)`\.",
+        BRIEF,
+    )
+    if not match:
+        raise AssertionError("Python B check-value sentence was not found")
+    return match.groups()
+
+
+def tmds_gbps(htotal, vtotal, refresh):
+    return round(htotal * vtotal * refresh * 30 / 1_000_000_000, 2)
+
+
+def starter_payload(refresh):
+    return round(3840 * 2160 * refresh * 24 / 1_000_000_000, 2)
+
+
+def data_blocks(edid):
+    start = 128 + 4
+    end = 128 + edid[128 + 2]
+    blocks = []
+    offset = start
+    while offset < end:
+        header = edid[offset]
+        tag = header >> 5
+        length = header & 0x1F
+        payload = edid[offset + 1 : offset + 1 + length]
+        blocks.append((tag, payload))
+        offset += 1 + length
+    return blocks
+
+
+def mode_support(edid, vic):
+    video = False
+    chroma = False
+    for tag, payload in data_blocks(edid):
+        if tag == 2:
+            video = video or any((byte & 0x7F) == vic for byte in payload)
+        if tag == 7 and payload and payload[0] == 0x0E:
+            chroma = chroma or any((byte & 0x7F) == vic for byte in payload[1:])
+    if video:
+        return "video"
+    if chroma:
+        return "420"
+    return "absent"
 
 
 def check_time():
@@ -80,7 +128,7 @@ def check_time():
     questions = sum(row[6] for row in rows)
     minutes = sum(row[7] for row in rows)
     computed = words / 200 + code / 6 + runs * 0.5 + labs * 5 + py * 12 + term * 5 + questions
-    assert words == 11000, words
+    assert words == 12600, words
     assert code == 48, code
     assert labs == 8
     assert py == 2
@@ -88,54 +136,77 @@ def check_time():
     assert questions == 8
     assert 160 <= minutes <= 180
     assert abs(computed - minutes) < 0.01, (computed, minutes)
-    assert abs(minutes - 162) < 0.01, minutes
+    assert abs(minutes - 170) < 0.01, minutes
     for row in rows:
         row_minutes = row[0] / 200 + row[1] / 6 + row[2] * 0.5 + row[3] * 5 + row[4] * 12 + row[5] * 5 + row[6]
         assert abs(row_minutes - row[7]) < 0.01, (row, row_minutes)
-    require("55 + 8 + 2 + 40 + 24 + 25 + 8 = 162 minutes")
-    require("New chapter. Planned time: **162 minutes**")
+    require("63 + 8 + 2 + 40 + 24 + 25 + 8 = 170 minutes")
+    require("New chapter. Planned time: **170 minutes**")
 
 
 def main():
+    require("# Research brief: TV and HDMI")
+    require("The chapter title is **TV and HDMI**")
     require("This is a **new chapter**")
     require("`data/base/` has no `hdmi.json`")
-    require("`data/base/files.json`")
-    require("High Speed is up to `10.2` Gbit/s")
-    require("Premium High Speed is up to `18` Gbit/s")
-    require("Ultra High Speed is up to `48` Gbit/s")
-    require("Ultra96 is up to `96` Gbit/s")
+    require("Why won't this TV show 4K at 120 Hz with HDR?")
+    require("High Speed HDMI Cable: up to 10.2 Gbit/s")
+    require("Premium High Speed HDMI Cable: certified for 4K up to 18 Gbit/s")
+    require("Ultra High Speed HDMI Cable: up to 48 Gbit/s")
+    require("11.944")
+    require("35.64")
     require("wait 15 seconds")
-    require("2,985,984,000")
-    require("11,943,936,000")
-    require("23,887,872,000")
+    require("SMPTE ST 2084")
+    require("Hybrid Log-Gamma")
+    require("HDCP protects high-value digital motion pictures")
+    require("Lab 4 — Why 4K60 needs 18 Gbit/s (build)")
 
-    stated = payload_cases()
-    actual = [
-        payload_gbps(1920, 1080, 60, 24),
-        payload_gbps(1920, 1080, 60, 30),
-        payload_gbps(3840, 2160, 60, 24),
-        payload_gbps(3840, 2160, 120, 24),
-    ]
+    clock60, rate60, clock30, rate30 = rate_rules()
+    assert 4400 * 2250 * 60 == int(clock60) == 594000000
+    assert 4400 * 2250 * 30 == int(clock30) == 297000000
+    assert tmds_gbps(4400, 2250, 60) == float(rate60) == 17.82
+    assert tmds_gbps(4400, 2250, 30) == float(rate30) == 8.91
+    assert tmds_gbps(4400, 2250, 120) == 35.64
+    assert round(3840 * 2160 * 60 * 24 / 1_000_000_000, 3) == 11.944
+
+    stated = python_a()
+    actual = [tmds_gbps(4400, 2250, 60), tmds_gbps(4400, 2250, 30), tmds_gbps(4400, 2250, 120)]
     assert actual == stated, (actual, stated)
-    assert 1920 * 1080 * 60 * 24 == 2985984000
-    assert starter_payload(1920, 1080, 60, 24) == 0.050
-    require("returns `0.050`, not `2.986`")
+    assert starter_payload(60) == 11.94
+    require("returns `11.94`, not `17.82`")
 
-    header, checksum, total, modulo, changed = edid_rules()
-    require("Changing byte 56 makes the sum modulo 256 equal to `1`.")
-    if BRIEF.count("Changing byte 56 makes the sum modulo 256 equal to `1`.") != 2:
-        raise AssertionError("the changed-checksum sentence must appear in the research note and in Lab 5")
-    if "Changing byte 56 makes the sum modulo 256 equal to `0`." in BRIEF:
-        raise AssertionError("brief says the changed block still sums to a multiple of 256")
-    block = fixture()
-    assert len(block) == 128
-    assert block[:8].hex() == header == "00ffffffffffff00"
-    assert block[127] == int(checksum) == 141
-    assert sum(block) == int(total) == 2048
-    assert sum(block) % 256 == int(modulo) == 0
-    bad = bytearray(block)
-    bad[56] ^= 1
-    assert sum(bad) % 256 == int(changed) == 1
+    dump, other = dumps()
+    assert len(dump) == 256 and len(other) == 256
+    assert hashlib.sha256(dump).hexdigest() == "194451a8d90a2ed97089cdfc1cfad4259ac4563328e9ddb04750c61dcb5778a4"
+    assert hashlib.sha256(other).hexdigest() == "d0a6ea740d3c21fe015a74821d3fbfc3aa48deda083b692d6c8faa797f0d7b64"
+    assert dump[:8] == bytes.fromhex("00ffffffffffff00")
+
+    base_sum, base_total, base_mod, ext_sum, ext_total, ext_mod = checksum_rules()
+    assert dump[127] == base_sum == 98
+    assert sum(dump[:128]) == base_total == 10240
+    assert sum(dump[:128]) % 256 == base_mod == 0
+    assert dump[255] == ext_sum == 16
+    assert sum(dump[128:]) == ext_total == 6656
+    assert sum(dump[128:]) % 256 == ext_mod == 0
+
+    hactive = dump[56] + ((dump[58] & 0xF0) << 4)
+    hblank = dump[57] + ((dump[58] & 0x0F) << 8)
+    vactive = dump[59] + ((dump[61] & 0xF0) << 4)
+    vblank = dump[60] + ((dump[61] & 0x0F) << 8)
+    pixel_clock = (dump[54] + (dump[55] << 8)) * 10000
+    assert (hactive + hblank, vactive + vblank, pixel_clock) == (4400, 2250, 297000000)
+
+    video95, video97, video118, other118 = python_b()
+    assert mode_support(dump, 95) == video95 == "video"
+    assert mode_support(dump, 97) == video97 == "420"
+    assert mode_support(dump, 118) == video118 == "absent"
+    assert mode_support(other, 118) == other118 == "video"
+    assert mode_support(dump, 97) != "absent"
+
+    # HDR static metadata extended tag 0x06, EOTF byte includes PQ and HLG.
+    hdr = [payload for tag, payload in data_blocks(dump) if tag == 7 and payload and payload[0] == 0x06]
+    assert hdr, "HDR block missing"
+    assert hdr[0][1] & 0x04 and hdr[0][1] & 0x08
 
     check_time()
     print("all checks passed")
