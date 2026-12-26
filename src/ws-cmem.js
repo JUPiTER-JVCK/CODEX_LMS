@@ -189,9 +189,9 @@ Disassembly of section __TEXT,__text:
     const largerA = h('select', {});
     const largerB = h('select', {});
     const sum = h('select', {});
+    [largerA, largerB, sum].forEach(sel => sel.append(h('option', { value: '', text: 'choose' })));
     [4, 9].forEach(n => { largerA.append(h('option', { value: String(n), text: String(n) })); largerB.append(h('option', { value: String(n), text: String(n) })); });
     [10, 14, 15, 16].forEach(n => sum.append(h('option', { value: String(n), text: String(n) })));
-    largerB.value = '9';
     const status = note('Choose the results, then check them against the captured output.');
     const row = h('div', { class: 'vz-row' }, [
       h('label', {}, [h('span', { text: 'larger(4, 9)' }), largerA]),
@@ -203,7 +203,7 @@ Disassembly of section __TEXT,__text:
       status.className = 'vz-note ' + (ok ? 'cmem-note-ok' : 'cmem-note-bad');
       status.textContent = ok
         ? 'Yes. The captured run printed larger(4, 9) = 9, larger(9, 4) = 9 and sum_to(5) = 15. The if chose a branch; the for repeated while i <= n stayed true.'
-        : 'Not yet. Follow the if for each pair, then add 1+2+3+4+5.';
+        : 'Not yet. Read the if for each pair, then follow the loop from 1 to n.';
     }, true);
     const capturedLabel = h('p', { class: 'vz-note', text: 'Captured program output:' });
     const captured = h('pre', { class: 'cmem-out', text: BRANCH_OUT });

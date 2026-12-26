@@ -469,7 +469,7 @@ blocks = [
     P('`shasum -a 256 FILE` hashes a file. The existing card is [shasum](#files/cmd-shasum). Record the hash of each rebuilt capture in the project notes. The hashes of the rebuilt files are:'),
     TEXT(HASHES),
     H3('Optional serial console', 'ref-screen'),
-    P('`screen /dev/cu.NAME 115200` opens a serial device. The existing card is [screen](#ssh/cmd-screen). Leave `screen` with Control-A, then K. The baud rate must match the board. This command was not run against a USB serial adapter. UNTESTED. A 5 V adapter TX into a 3.3 V RX is the Lab 1 fault.'),
+    P('`screen /dev/cu.NAME 115200` opens a serial device. The existing card is [screen](#ssh/cmd-screen). Leave `screen` with Control-A, then K. The baud rate must match the board. This command was not run against a USB serial adapter. A 5 V adapter TX into a 3.3 V RX is the Lab 1 fault.'),
     P('`ls /dev/cu.*` lists candidate serial devices. The existing card is [ls](#files/cmd-ls). One listing printed `/dev/cu.virtio`. That is not a UART adapter. Opening a board was not done.'),
 
     H2('See it for real', 'real'),
@@ -490,7 +490,7 @@ blocks = [
             P('Find UART pins from the board’s own pin labels or schematic: usually TX, RX and GND. Do not guess from a photograph.'),
             P('With the board unpowered, a multimeter on continuity can show which pin is ground. With the board powered, and only on that reader’s own board, the meter can show whether a pin sits near 0 V or near the board’s logic voltage. The meter does not decode UART.'),
             P('Use a USB serial adapter that can run at 3.3 V. A 5 V adapter TX into a 3.3 V RX is the Lab 1 fault. A 3.3 V UART pin is not an RS-232 pin.'),
-            P('On macOS the adapter appears as a `/dev/cu.*` device. `ls /dev/cu.*` lists candidates. `screen /dev/cu.NAME 115200` opens one. Leave `screen` with Control-A, then K. The baud rate must match the board. `ls /dev/cu.*` printed `/dev/cu.virtio`. `screen` was not run against a serial adapter. Those `screen` steps stay UNTESTED.'),
+            P('On macOS the adapter appears as a `/dev/cu.*` device. `ls /dev/cu.*` lists candidates. `screen /dev/cu.NAME 115200` opens one. Leave `screen` with Control-A, then K. The baud rate must match the board. `ls /dev/cu.*` printed `/dev/cu.virtio`. `screen` was not run against a serial adapter.'),
             P('No step in this box attaches to a device the reader does not own.')),
 
     H2('Key terms and what comes next', 'terms'),
