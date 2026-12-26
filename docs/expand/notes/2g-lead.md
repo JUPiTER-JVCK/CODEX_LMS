@@ -41,9 +41,9 @@ Replace with:
 
 Exact matching is unchanged: every query token must still hit the title or the body, as a whole title, a title prefix, a title substring, or a body substring.
 
-If a token misses that exact test, and the indexed word has four or more letters, the token may differ from that word by one missing, extra or substituted letter. A three-letter query can therefore recover a four-letter word that lost one letter, when the leftover is not already a substring. Words shorter than four letters stay exact-only.
+If a token misses that exact test, and the indexed word has four or more letters, the token may differ from that word by one missing, extra or substituted letter, or by one swap of two neighbouring letters. A three-letter query can therefore recover a four-letter word that lost one letter, when the leftover is not already a substring. Words shorter than four letters stay exact-only. Queries such as `wireshakr` and `gerp` are swaps of that kind.
 
-A hit that needed a typo scores less than the same kind of exact hit. Every record whose tokens all matched exactly receives a large bonus, so exact matches still rank above typo matches.
+A hit that needed a typo scores less than the same kind of exact hit: a title typo scores 4, below an exact title substring at 5. Exact matches of the same kind therefore still rank above typo matches.
 
 ## Rebuild
 

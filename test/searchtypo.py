@@ -1,8 +1,10 @@
-"""Search that tolerates one missing, extra or substituted letter, and the phone search placeholder.
+"""Search that tolerates one missing, extra or substituted letter, or one swap of two neighbouring letters,
+and the phone search placeholder.
 
-A one-letter typo of an existing command must still find that command. Exact search of the same
-name still ranks that command first, and the result list stays at most 12. On a narrow phone the
-placeholder must fit; the accessible name stays the longer one.
+A one-letter typo of an existing command must still find that command. A swap such as wireshakr or gerp
+must still find Wireshark or grep. Exact search of the same name still ranks that command first, and the
+result list stays at most 12. On a narrow phone the placeholder must fit; the accessible name stays the
+longer one.
 
 If the built page does not yet call the matcher, this test fails: the lead must apply the engine
 change in docs/expand/notes/2g-lead.md and rebuild.
@@ -96,6 +98,21 @@ def main():
         chapter_found = any('cryptography' in t.lower() for t in chapter_texts)
         check(chapter_found, 'one missing letter in Cryptography (cryptograpy) still finds that chapter'
               + ('' if chapter_found else '; ' + LEAD))
+
+        shark = search(page, 'wireshakr')
+        shark_texts = [shark.nth(i).inner_text() for i in range(shark.count())]
+        shark_found = any('wireshark' in t.lower() for t in shark_texts)
+        check(shark_found, 'a swap of neighbouring letters in Wireshark (wireshakr) still finds Wireshark'
+              + ('' if shark_found else '; ' + LEAD + '. Hits: ' + repr(shark_texts[:5])))
+        check(shark.count() <= 12, 'wireshakr still keeps at most 12 results (%d)' % shark.count())
+
+        gerp = search(page, 'gerp')
+        gerp_texts = [gerp.nth(i).inner_text() for i in range(gerp.count())]
+        gerp_found = any(t.lower().split('\n')[0].startswith('grep') or t.lower().startswith('grep')
+                         for t in gerp_texts)
+        check(gerp_found, 'a swap of neighbouring letters in grep (gerp) still finds grep in the first 12'
+              + ('' if gerp_found else '; ' + LEAD + '. Hits: ' + repr(gerp_texts[:12])))
+        check(gerp.count() <= 12, 'gerp still keeps at most 12 results (%d)' % gerp.count())
 
         # nmp is a substring of snmpwalk and one missing letter from nmap. Exact hits stay first.
         mixed = search(page, 'nmp')

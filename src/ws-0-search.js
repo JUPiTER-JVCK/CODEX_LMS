@@ -5,23 +5,36 @@
   var LONG_PLACEHOLDER = 'Search commands and topics';
   var SHORT_PLACEHOLDER = 'Search';
   var PHONE_QUERY = '(max-width: 600px)';
-  var EXACT_BONUS = 10000;
   var WORD = /[a-z0-9][a-z0-9+._-]*/g;
 
   function wordsOf(s) {
     return String(s || '').toLowerCase().match(WORD) || [];
   }
 
-  /** True when a and b differ by one missing, extra or substituted letter. */
+  /** True when a and b are the same length and differ only by one swap of two neighbouring letters. */
+  function adjacentSwap(a, b) {
+    var i = 0, n = a.length;
+    if (n !== b.length || n < 2) return false;
+    while (i < n && a.charCodeAt(i) === b.charCodeAt(i)) i++;
+    if (i >= n - 1) return false;
+    if (a.charCodeAt(i) !== b.charCodeAt(i + 1) || a.charCodeAt(i + 1) !== b.charCodeAt(i)) return false;
+    for (i += 2; i < n; i++) {
+      if (a.charCodeAt(i) !== b.charCodeAt(i)) return false;
+    }
+    return true;
+  }
+
+  /** True when a and b differ by one missing, extra or substituted letter, or one swap of two neighbouring letters. */
   function oneEdit(a, b) {
     var la = a.length, lb = b.length, i, d;
     if (a === b || Math.abs(la - lb) > 1) return false;
     if (la === lb) {
       d = 0;
       for (i = 0; i < la; i++) {
-        if (a.charCodeAt(i) !== b.charCodeAt(i) && ++d > 1) return false;
+        if (a.charCodeAt(i) !== b.charCodeAt(i) && ++d > 1) break;
       }
-      return d === 1;
+      if (d === 1) return true;
+      return adjacentSwap(a, b);
     }
     var longer = la > lb ? a : b, shorter = la > lb ? b : a;
     i = 0;
@@ -56,25 +69,26 @@
   /**
    * Score one index record against the query tokens.
    * Exact rules match the engine: whole title 12, title prefix 8, title substring 5, body 1.
-   * A token of a word of four or more letters may then match with one missing, extra or substituted letter.
-   * Returns 0 when any token misses. Exact hits of every token receive EXACT_BONUS so they rank above typo hits.
+   * A token of a word of four or more letters may then match with one missing, extra or substituted letter,
+   * or one swap of two neighbouring letters.
+   * Returns 0 when any token misses. A title typo scores 4, below an exact title substring (5),
+   * so an exact title hit of the same kind still ranks above a typo hit.
    */
   function scoreRecord(r, toks) {
-    var p = prepared(r), sc = 0, exact = true, i, k, add;
+    var p = prepared(r), sc = 0, i, k, add;
     for (i = 0; i < toks.length; i++) {
       k = toks[i];
       if (p.t === k) add = 12;
       else if (p.t.indexOf(k) === 0) add = 8;
       else if (p.t.indexOf(k) >= 0) add = 5;
       else if (p.s.indexOf(k) >= 0) add = 1;
-      else if (fuzzyWord(k, p.tw)) { add = 4; exact = false; }
-      else if (fuzzyWord(k, p.sw)) { add = 0.5; exact = false; }
+      else if (fuzzyWord(k, p.tw)) add = 4;
+      else if (fuzzyWord(k, p.sw)) add = 0.5;
       else return 0;
       sc += add;
     }
     if (!sc) return 0;
     sc += r.k === 'Command' ? 2 : r.k === 'Chapter' ? 1 : 0;
-    if (exact) sc += EXACT_BONUS;
     return sc;
   }
 
