@@ -60,8 +60,8 @@
 
   W.hwembuart = function (args) {
     const a = args || {};
-    const root = V.card(a.title || 'UART frame', a.about || 'Step through one UART frame. The wire baud is 115200. This is a simplified model.');
-    let step = 0, decoder = 115200;
+    const root = V.card(a.title || 'UART frame', a.about || 'Step through the teaching frame for 0x4B. Set the decoder baud to 115200 or 9600. Simplified model: perfect edges, exact baud.');
+    let step = 0, decoder = 115200, explored = false;
     const bits = h('div', { class: 'hwemb-bits', role: 'list', 'aria-label': 'UART frame bits' });
     const out = resultBox('');
     const ruler = h('pre', { class: 'hwemb-trace' });
@@ -73,6 +73,14 @@
         el.append(document.createTextNode(String(bit)), h('span', { class: 'lab', text: FRAME_LABS[i] }));
         return el;
       }));
+      if (!explored) {
+        ruler.textContent = 'Frame bits: ' + FRAME.join(' ') + '\n' +
+          'Step ' + (step + 1) + ' of ' + FRAME.length + ': ' + FRAME_LABS[step] + ' = ' + FRAME[step] + '\n' +
+          'Decoder baud ' + decoder + '. Step through the frame, then set the decoder baud.';
+        out.className = 'hwemb-result';
+        out.textContent = 'Step through the frame and set the decoder baud. Read the byte those samples produce.';
+        return;
+      }
       ruler.textContent = 'Frame bits: ' + FRAME.join(' ') + '\n' +
         'Step ' + (step + 1) + ' of ' + FRAME.length + ': ' + FRAME_LABS[step] + ' = ' + FRAME[step] + '\n' +
         'Decoder baud ' + decoder + '. Sample points for the eight data bits:\n' +
@@ -84,10 +92,10 @@
         : 'Decoder baud is 9600 while the wire is 115200. The eight data samples give ' + hex + ', not the teaching byte.';
     }
     const row = h('div', { class: 'hwemb-row' });
-    V.button(row, 'Back', () => { step = Math.max(0, step - 1); draw(); });
-    V.button(row, 'Next', () => { step = Math.min(FRAME.length - 1, step + 1); draw(); }, true);
+    V.button(row, 'Back', () => { explored = true; step = Math.max(0, step - 1); draw(); });
+    V.button(row, 'Next', () => { explored = true; step = Math.min(FRAME.length - 1, step + 1); draw(); }, true);
     V.select(row, 'Wire baud', [['115200', '115200']], () => {}, '115200');
-    V.select(row, 'Decoder baud', [['115200', '115200'], ['9600', '9600']], v => { decoder = +v; draw(); }, '115200');
+    V.select(row, 'Decoder baud', [['115200', '115200'], ['9600', '9600']], v => { explored = true; decoder = +v; draw(); }, '115200');
     root.append(modelNote('Simplified model: perfect edges and an exact baud. The teaching byte is 0x4B. Idle is high.'), row, bits, ruler, out);
     draw();
     return root;
@@ -262,9 +270,10 @@
 
   W.hwembsample = function (args) {
     const a = args || {};
-    const root = V.card(a.title || 'Sample rate', a.about || 'Move the slider. The low pulse lasts half a bit. This is a simplified model.');
+    const root = V.card(a.title || 'Sample rate', a.about || 'Move the slider and watch whether the pulse is seen. Simplified model: ideal pulse, fixed grid.');
     const trace = h('pre', { class: 'hwemb-trace' });
     const out = resultBox('');
+    let moved = false;
     function draw(n) {
       const seen = pulseSeen(n);
       const marks = [];
@@ -275,11 +284,16 @@
       trace.textContent = 'True pulse: high, then a low from 0.25 to 0.75 of the bit, then high.\n' +
         'Samples at interval starts, ' + n + ' per bit: ' + marks.join(' ') + '\n' +
         'v marks a sample that lands inside the low pulse.';
+      if (!moved) {
+        out.className = 'hwemb-result';
+        out.textContent = 'Move the slider and watch whether the pulse is seen.';
+        return;
+      }
       out.className = 'hwemb-result ' + (seen ? 'ok' : 'bad');
       out.textContent = seen ? 'seen: a sample landed inside the half-bit pulse.' : 'missed: no sample landed inside the half-bit pulse.';
     }
     const row = h('div', { class: 'hwemb-row' });
-    V.slider(row, 'Samples per bit', { min: 1, max: 8, value: 1 }, draw);
+    V.slider(row, 'Samples per bit', { min: 1, max: 8, value: 1 }, n => { moved = true; draw(n); });
     root.append(modelNote('Simplified model: ideal pulse, fixed grid. The half-bit pulse is the lab’s rule, not a quoted standard. A one-bit pulse would be the wrong teaching shape here.'), row, trace, out);
     draw(1);
     return root;
@@ -290,14 +304,14 @@
     const root = V.card(a.title || 'Build the decode', a.about || 'Assign each channel, then Decode. Keyboard: choose a channel, then a pin. This is a simplified model.');
     const assign = { 0: 'unused', 1: 'unused', 2: 'unused' };
     const out = resultBox('Assign the channels, then press Decode.');
-    const trace = h('pre', { class: 'hwemb-trace', text: 'Teaching capture, invented for the lab.\nchannel 0: data-like edges\nchannel 1: clock-like edges\nchannel 2: idle high\nCorrect assignment: channel 1 is SCL, channel 0 is SDA. Channel 2 may be unused.' });
+    const trace = h('pre', { class: 'hwemb-trace', text: 'Teaching capture, invented for the lab.\nchannel 0: edges that change with the data bits\nchannel 1: a repeating high-low clock\nchannel 2: idle high, never moves' });
     function decode() {
       const scl = Object.keys(assign).find(k => assign[k] === 'SCL');
       const sda = Object.keys(assign).find(k => assign[k] === 'SDA');
       const ok = scl === '1' && sda === '0';
       out.className = 'hwemb-result ' + (ok ? 'ok' : 'bad');
       out.textContent = ok
-        ? 'Decode succeeded: channel 1 is SCL and channel 0 is SDA.'
+        ? 'Decode succeeded. This assignment reads as I²C.'
         : 'Decode failed. Channel assignment is part of the decode. Swapped SCL and SDA does not read as I²C.';
     }
     const box = h('div', { class: 'hwemb-channels' });
