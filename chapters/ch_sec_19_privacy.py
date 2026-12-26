@@ -88,6 +88,134 @@ blocks = [
        why='The smallest group is the person who is easiest to find. Coarser values make the groups larger and the table less useful, and you have to choose. If everybody in a group shares the same diagnosis, the group size does not protect them at all.'),
     P('A group of two is not much of a hiding place. And if everybody in a group has the same illness, the group protects nobody. For published statistics use [differential privacy](#data-stream/privacy), which does not depend on guessing what others already know.'),
     H2('Practice', 'practice'),
+    EX('secpriv-ex-turn', 'Step the ratchet', 'py',
+       '''The first wheel of the double ratchet derives a message key and a new chain with HMAC-SHA256. Write `turn(chain)` returning `(key, new_chain)` where `key = HMAC(chain, b"message")` and `new_chain = HMAC(chain, b"chain")`, each as a 32-byte digest. Starting from `chain = hashlib.sha256(b"start").digest()`, print the hex of the key for the first three messages.''',
+       '''
+       import hashlib, hmac
+
+       def turn(chain):
+           key = hmac.new(chain, b"message", hashlib.sha256).digest()
+           new = hmac.new(chain, b"chain", hashlib.sha256).digest()
+           return key, new
+
+       chain = hashlib.sha256(b"start").digest()
+       for n in range(3):
+           key, chain = turn(chain)
+           print(n + 1, key.hex())
+       ''',
+       hints=['`hmac.new` takes the key first, then the message bytes.', 'Each call to `turn` uses the chain value *before* the update.'],
+       why='''Forward secrecy comes from throwing away old chain values: knowing today's `chain` lets you compute future message keys, but not earlier ones.''',
+       starter='''
+       import hashlib, hmac
+
+       def turn(chain):
+           return chain, chain
+       ''',
+       check='''
+       import hashlib, hmac
+       def ref(chain):
+           return hmac.new(chain, b"message", hashlib.sha256).digest(), hmac.new(chain, b"chain", hashlib.sha256).digest()
+       c = hashlib.sha256(b"x").digest()
+       for _ in range(3):
+           assert turn(c) == ref(c)
+           _, c = turn(c)
+       start = hashlib.sha256(b"lab").digest()
+       def message_keys(chain, n):
+           keys = []
+           for _ in range(n):
+               k, chain = turn(chain)
+               keys.append(k)
+           return keys, chain
+       all_keys, _ = message_keys(start, 8)
+       stolen_chain = start
+       for _ in range(3):
+           _, stolen_chain = turn(stolen_chain)
+       guess = stolen_chain
+       thief_keys = []
+       for _ in range(4):
+           k, guess = turn(guess)
+           thief_keys.append(k)
+       assert thief_keys == all_keys[3:7], "After three turns, the thief matches keys for messages 4–7"
+       wrong, _ = turn(start)
+       assert wrong not in thief_keys, "The first message key is not reachable from the stolen chain"
+       assert "1 " in out and "3 " in out
+       '''),
+    EX('secpriv-ex-metadata-list', 'What stays visible?', 'py',
+       '''End-to-end encryption hides the body of a message, but metadata often remains on the path or at the provider. Write `metadata_still_visible()` returning a **sorted** tuple of these strings when they still apply to typical messengers or web browsing: `who`, `to_whom`, `when`, `how_often`, `message_length`, `page_contents`, `server_name_sni`, `dns_query`.''',
+       '''
+       def metadata_still_visible():
+           return tuple(sorted(("who", "to_whom", "when", "how_often", "message_length", "server_name_sni", "dns_query")))
+
+       print(len(metadata_still_visible()), metadata_still_visible()[0])
+       ''',
+       hints=['The metadata section names who talks to whom, timing, frequency, location and lengths.', 'TLS hides page contents; DNS and SNI are called out as leaks unless encrypted.'],
+       why='''Security reviews must list what is left in the clear, because that is often enough to tell a story without reading a single word.''',
+       starter='''
+       def metadata_still_visible():
+           return ("page_contents",)
+       ''',
+       check='''
+       got = metadata_still_visible()
+       assert isinstance(got, tuple) and got == tuple(sorted(got)), "Return a sorted tuple"
+       assert "who" in got and "when" in got and "to_whom" in got and "message_length" in got
+       assert "page_contents" not in got, "TLS encrypts the page body"
+       assert "server_name_sni" in got and "dns_query" in got
+       assert len(got) == 7, got
+       '''),
+    EX('secpriv-ex-tor-knows', 'What each Tor relay knows', 'py',
+       '''In a three-hop Tor circuit, relay 1 sees the client, relay 3 sees the destination and relay 2 sees neither end. Write `knows_client(relay)` and `knows_destination(relay)` for `relay` in `1`, `2`, `3`. Print four lines: `1 client`, `1 dest`, `2 client`, `3 dest` with `True` or `False`.''',
+       '''
+       def knows_client(relay):
+           return relay == 1
+
+       def knows_destination(relay):
+           return relay == 3
+
+       for relay in (1, 2, 3):
+           print(relay, "client", knows_client(relay))
+           print(relay, "dest", knows_destination(relay))
+       ''',
+       hints=['Each hop peels one layer; only the first guard sees you, only the exit sees the site.', 'The middle relay forwards between two onion addresses it cannot decode.'],
+       why='''Tor's security goal is that no single volunteer should be enough to link client and destination; you still must worry about an adversary who sees both ends.''',
+       starter='''
+       def knows_client(relay):
+           return True
+
+       def knows_destination(relay):
+           return True
+       ''',
+       check='''
+       assert knows_client(1) and not knows_client(2) and not knows_client(3)
+       assert knows_destination(3) and not knows_destination(1) and not knows_destination(2)
+       assert out.splitlines() == ["1 client True", "1 dest False", "2 client False", "2 dest False", "3 client False", "3 dest True"], repr(out)
+       '''),
+    EX('secpriv-ex-ratchet-property', 'Name the wheel', 'py',
+       '''The double ratchet table links each property to what makes it work. Write `thanks_to(property)` returning `"first wheel"`, `"second wheel"` or `"shared keys"` for exactly these keys: `forward_secrecy`, `post_compromise_security`, `deniability`. Print all three mappings, one per line.''',
+       '''
+       MAP = {
+           "forward_secrecy": "first wheel",
+           "post_compromise_security": "second wheel",
+           "deniability": "shared keys",
+       }
+
+       def thanks_to(property):
+           return MAP[property]
+
+       for key in ("forward_secrecy", "post_compromise_security", "deniability"):
+           print(key, thanks_to(key))
+       ''',
+       hints=['Forward secrecy comes from deleting old chain values after each message.', 'Deniability is about shared keys rather than public signatures.'],
+       why='''Knowing which mechanism delivers which property is how you read messenger specs and spot what a theft of today’s state can still recover.''',
+       starter='''
+       def thanks_to(property):
+           return "first wheel"
+       ''',
+       check='''
+       assert thanks_to("forward_secrecy") == "first wheel"
+       assert thanks_to("post_compromise_security") == "second wheel"
+       assert thanks_to("deniability") == "shared keys"
+       assert out.splitlines() == ["forward_secrecy first wheel", "post_compromise_security second wheel", "deniability shared keys"], repr(out)
+       '''),
     CHECK('secpriv-check', 'Check your understanding',
           Q('Your phone is copied. Why can the thief not read last month’s messages from the network?', [('Each message key was destroyed, and old ones cannot be computed from new ones', True), ('They are encrypted with your PIN', False)], 'That is forward secrecy. Messages still stored on the phone are another matter.'),
           Q('What does end-to-end encryption not hide?', [('Who talks to whom and when', True), ('The text', False), ('The pictures', False)], 'The envelope stays readable for whoever delivers it.'),

@@ -183,6 +183,116 @@ blocks = [
        'The clever protocols have audited libraries. The small programs here are for understanding. They leak through timing and use tiny numbers.',
        'If somebody sells you “quantum-safe” without naming ML-KEM, ML-DSA or SLH-DSA, ask further.'),
     H2('Practice', 'practice'),
+    EX('crymod-ex-split', 'Split the secret', 'py',
+       '''Write `split(secret, k, n, rng, p)` that returns *n* shares `(x, y)` with `x` from 1 to *n*, for Shamir secret sharing modulo prime `p`: the secret is the constant term of a random polynomial of degree *k - 1`. Use the same layout as the program above the exercise.''',
+       '''
+       def split(secret, k, n, rng, p):
+           coeffs = [secret] + [rng.randrange(p) for _ in range(k - 1)]
+           return [(x, sum(c * pow(x, i, p) for i, c in enumerate(coeffs)) % p) for x in range(1, n + 1)]
+
+       import random
+       p = 2**127 - 1
+       shares = split(42, 3, 5, random.Random(1), p)
+       print(len(shares), shares[0][0], shares[-1][0])
+       ''',
+       hints=['The first coefficient is the secret; draw the rest with `rng.randrange(p)`.', 'Evaluate the polynomial at each `x` from 1 through `n` with `pow(x, i, p)`.'],
+       why='''Splitting is the easy direction of secret sharing; the security property is that any *k - 1* shares fit every possible secret, which is what the `combine` exercise recovers.''',
+       starter='''
+       def split(secret, k, n, rng, p):
+           return [(1, secret)]
+       ''',
+       check='''
+       import random
+       def combine(shares, p):
+           total = 0
+           for i, (xi, yi) in enumerate(shares):
+               top = bottom = 1
+               for j, (xj, _) in enumerate(shares):
+                   if i != j:
+                       top = top * -xj % p
+                       bottom = bottom * (xi - xj) % p
+               total += yi * top * pow(bottom, -1, p)
+           return total % p
+       r, p = random.Random(8), 2**61 - 1
+       s = split(999, 3, 5, r, p)
+       assert len(s) == 5 and [x for x, _ in s] == [1, 2, 3, 4, 5]
+       assert combine(s[:3], p) == combine(s[1:], p) == 999, "Three shares among five restore the secret"
+       assert combine(s[:2], p) != 999, "Two shares must not pin down the secret"
+       '''),
+    EX('crymod-ex-lwe-decrypt', 'Read the hidden bit', 'py',
+       '''In the learning-with-errors example, `encrypt(bit, A, noisy, Q, N)` returns a pair `(u, v)` built from random rows of `A` and their noisy inner products, with the bit encoded near 0 or near `Q//2`. Write `decrypt(u, v, secret, Q)` using the same rule as the chapter's `decrypt`: subtract the inner product of `u` with `secret`, reduce modulo `Q`, and return 1 if the remainder lies in the upper middle quarter.''',
+       '''
+       def decrypt(u, v, secret, Q):
+           rest = (v - sum(a * s for a, s in zip(u, secret))) % Q
+           return 1 if Q // 4 < rest < 3 * Q // 4 else 0
+
+       Q, secret = 257, [3, 11, 5, 7, 2, 13, 9, 1]
+       u = [10, 4, 0, 1, 0, 6, 0, 12]
+       for v, bit in [(200, 1), (50, 0)]:
+           print(decrypt(u, v, secret, Q), bit)
+       ''',
+       hints=['Only the remainder modulo `Q` matters after you remove the secret contribution.', 'The chapter treats the bit as 1 when the leftover lies strictly between `Q//4` and `3*Q//4`.'],
+       why='''Decryption is ordinary algebra once you hold the secret; the hardness assumption is that without it, the noisy equations look random.''',
+       starter='''
+       def decrypt(u, v, secret, Q):
+           return 0
+       ''',
+       check='''
+       import random
+       random.seed(11)
+       Q, N, ROWS = 257, 8, 12
+       secret = [random.randrange(Q) for _ in range(N)]
+       A = [[random.randrange(Q) for _ in range(N)] for _ in range(ROWS)]
+       noisy = [(sum(a * s for a, s in zip(row, secret)) + random.choice([-1, 0, 1])) % Q for row in A]
+       def encrypt(bit):
+           chosen = [i for i in range(ROWS) if random.random() < 0.5]
+           return [sum(A[i][j] for i in chosen) % Q for j in range(N)], (sum(noisy[i] for i in chosen) + bit * (Q // 2)) % Q
+       message = [1, 0, 1, 0, 1, 1, 0, 0]
+       assert [decrypt(*encrypt(b), secret, Q) for b in message] == message
+       '''),
+    EX('crymod-ex-pq-survives', 'What survives a quantum computer?', 'py',
+       '''NIST's transition table in this chapter lists what a large quantum computer breaks and what it does not. Write `survives_quantum(name)` returning `True` when the table says you need no replacement (perhaps with a note about key length), and `False` when it says **broken** or **replace**. Accept these names: `rsa`, `ecdh`, `aes128`, `aes256`, `sha256`, `hmac`. Print each name with the result, in that order, one per line.''',
+       '''
+       NAMES = ("rsa", "ecdh", "aes128", "aes256", "sha256", "hmac")
+
+       def survives_quantum(name):
+           return name in ("aes256", "sha256", "hmac")
+
+       for name in NAMES:
+           print(name, survives_quantum(name))
+       ''',
+       hints=['RSA and elliptic-curve key agreement are in the **broken / replace** row.', 'AES-256, SHA-256 and HMAC stay in the **fine / nothing** row; AES-128 is only weakened in theory.'],
+       why='''Harvest-now-decrypt-later makes the split urgent for key agreement, but symmetric tools with long keys remain the backbone while post-quantum standards replace the public-key pieces.''',
+       starter='''
+       NAMES = ("rsa", "ecdh", "aes128", "aes256", "sha256", "hmac")
+
+       def survives_quantum(name):
+           return False
+       ''',
+       check='''
+       assert not survives_quantum("rsa") and not survives_quantum("ecdh") and not survives_quantum("aes128")
+       assert survives_quantum("aes256") and survives_quantum("sha256") and survives_quantum("hmac")
+       assert out.splitlines() == ["rsa False", "ecdh False", "aes128 False", "aes256 True", "sha256 True", "hmac True"], repr(out)
+       '''),
+    EX('crymod-ex-harvest-late', 'Are you already late?', 'py',
+       '''**Harvest now, decrypt later** matters when encrypted data must stay confidential longer than your organisation needs to migrate off broken key agreement. Write `already_late(years_data_must_stay_secret, years_to_change_systems)` returning whether you should treat the risk as urgent today. Print `already_late(30, 10)` and `already_late(5, 15)`.''',
+       '''
+       def already_late(years_data_must_stay_secret, years_to_change_systems):
+           return years_data_must_stay_secret > years_to_change_systems
+
+       print(already_late(30, 10), already_late(5, 15))
+       ''',
+       hints=['If the data outlives the migration plan, traffic recorded now could still be valuable when a quantum computer arrives.', 'Compare the two numbers with a single relation.'],
+       why='''The lab is a schedule check, not a prediction of when quantum computers arrive: long-lived secrets need post-quantum key agreement before the migration window closes.''',
+       starter='''
+       def already_late(years_data_must_stay_secret, years_to_change_systems):
+           return False
+       ''',
+       check='''
+       assert already_late(50, 8) and already_late(25, 25) is False
+       assert already_late(1, 20) is False
+       assert out.strip() == "True False", repr(out)
+       '''),
     CHECK('crymod-check', 'Check your understanding',
           Q('Why is key agreement more urgent to replace than signatures?', [('Traffic recorded today can be opened later', True), ('Signatures are never used', False)], 'A signature only has to hold until it has been checked.'),
           Q('You hold two of the three shares needed. What do you know about the secret?', [('Nothing', True), ('Two thirds of it', False)], 'For every possible secret there is a polynomial through your two points.'),
