@@ -218,6 +218,80 @@ blocks += [
        assert "'kex': 'RSA'" in out, "Print the parsed dict"
        '''),
 
+    EX('tls-ex-grade-suites', 'Pick the strongest suite', 'py',
+       '''You are tightening a TLS 1.2 server's list. Write `best_suite(names)` that returns one cipher suite string from `names`, chosen the way the **Look for / Avoid** table in this chapter would: keep the strong combinations, drop the weak ones, and on a tie return the lexicographically first name. Test on these four suites and print the winner:
+
+- `TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384`
+- `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`
+- `TLS_RSA_WITH_AES_256_CBC_SHA`
+- `TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA`''',
+       '''
+       def rank(name):
+           fs = "ECDHE" in name or "DHE_RSA" in name or "DHE_ECDSA" in name
+           aead = "GCM" in name or "POLY1305" in name or "CCM" in name
+           weak = "RC4" in name or "3DES" in name or "_CBC_" in name
+           return (-int(fs), -int(aead), int(weak), name)
+
+       def best_suite(names):
+           return min(names, key=rank)
+
+       options = (
+           "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+           "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+           "TLS_RSA_WITH_AES_256_CBC_SHA",
+           "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA",
+       )
+       print(best_suite(options))
+       ''',
+       hints=['Use the **Avoid** column to rule names out before you rank what remains.', 'If two names are equally good on those rules, compare the strings.'],
+       why='''This is the decision scanners automate: drop RSA key transport and CBC, keep ECDHE with GCM or ChaCha20-Poly1305, and only then worry about symmetric key length.''',
+       starter='''
+       def best_suite(names):
+           return names[0]
+       ''',
+       check='''
+       options = (
+           "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+           "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+           "TLS_RSA_WITH_AES_256_CBC_SHA",
+           "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA",
+       )
+       assert best_suite(options) == "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+       assert best_suite(("TLS_RSA_WITH_AES_256_CBC_SHA", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA")) == "TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
+       assert best_suite(("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256", "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384")) == "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+       assert best_suite(("TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256")) == "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+       assert best_suite((
+           "TLS_RSA_WITH_AES_256_CBC_SHA",
+           "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+           "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+       )) == "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+       assert out.strip() == "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384", repr(out)
+       '''),
+
+    EX('tls-ex-observer', 'What the path can still see', 'py',
+       '''TLS 1.3 hides application data, but a network observer still learns several things. Write `observer_sees()` returning a **sorted** tuple drawn from: `client_ip`, `server_ip`, `server_name_sni`, `record_lengths`, `packet_timing`, `certificate_private_key`, `http_body`. Include only items the chapter says remain visible without breaking TLS (ignore ECH for this exercise). Print the tuple length and the first element.''',
+       '''
+       def observer_sees():
+           return tuple(sorted(("client_ip", "server_ip", "server_name_sni", "record_lengths", "packet_timing")))
+
+       vis = observer_sees()
+       print(len(vis), vis[0])
+       ''',
+       hints=['Start from **What TLS provides** and the handshake walkthrough: what can an eavesdropper see at each step?', 'Drop any candidate that would need breaking the cryptography or reading application plaintext.'],
+       why='''Threat modelling for TLS must separate confidentiality of content from anonymity of destination and traffic shape.''',
+       starter='''
+       def observer_sees():
+           return ("http_body",)
+       ''',
+       check='''
+       seen = observer_sees()
+       assert isinstance(seen, tuple) and seen == tuple(sorted(seen))
+       assert "client_ip" in seen and "server_ip" in seen and "server_name_sni" in seen
+       assert "record_lengths" in seen and "packet_timing" in seen
+       assert "certificate_private_key" not in seen and "http_body" not in seen
+       assert len(seen) == 5
+       '''),
+
     EX('tls-ex-read-the-error', 'Diagnose the handshake', 'think',
        '''For each failure say what is wrong and the safe fix: (a) `curl: (60) SSL certificate problem: unable to get local issuer certificate`, against a server that works in your browser; (b) `curl: (35) ... alert protocol version` when a very old appliance is called with a modern client; (c) `curl: (60) SSL: no alternative certificate subject name matches target host name 'api.example.com'` and the certificate lists `*.example.com` and `example.com` only for a request to `api.v2.example.com`; (d) a security scan reports your server accepts `TLS_RSA_WITH_AES_128_CBC_SHA`.''',
        '''(a) the server did not send the intermediate certificate (the browser fetches it through AIA, curl does not), or curl does not trust a private CA. Fix the server's chain (send leaf + intermediates) or give curl the CA with --cacert. Never use -k
