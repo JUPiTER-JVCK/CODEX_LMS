@@ -93,6 +93,17 @@ def check_brief_examples():
     require("`USN_REASON_FILE_DELETE` is `0x00000200`")
     require("The main recovery case is NTFS")
     require("this `debugfs` deletion did not clear the block pointers `icat` needs")
+    sentence = "A normal `rm` clears what `icat` needs, while `debugfs` removal does not."
+    if BRIEF.count(sentence) != 2:
+        raise AssertionError("the kernel-rm sentence must appear in the ext4 text and in the could not verify row")
+    require(sentence)
+    require("size 0, block count 0 and no extents")
+    require("`mkfs.ext4` defaults")
+    require("The main recovery case stays NTFS")
+    if "The kernel unlink was not run" in BRIEF:
+        raise AssertionError("the brief still says the kernel unlink was not run")
+    if "Do not claim what a kernel unlink does to the block pointers" in BRIEF:
+        raise AssertionError("the could not verify row still refuses the kernel result")
     require("TRIM operations are issued asynchronously from when files are deleted")
     require("FileVault uses AES-XTS")
     require("with an SSD, secure erase options are not available")

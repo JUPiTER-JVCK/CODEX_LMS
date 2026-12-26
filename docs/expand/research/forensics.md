@@ -238,7 +238,9 @@ A deletion time is not a universal file-system field. The chapter says which sou
 - extents still `(0):1204` and `(0-2148):1205-3353`
 - `icat` returned `small deleted payload` and 2,200,000 bytes
 
-So this `debugfs` deletion did not clear the block pointers `icat` needs. The chapter must not say a Linux kernel deletion always leaves those pointers, and must not say it always clears them. The kernel unlink was not run.
+So this `debugfs` deletion did not clear the block pointers `icat` needs.
+
+**Kernel `rm`.** A real kernel delete was tested on ext4. The volume was made with `mkfs.ext4` defaults. The file was removed with `rm`, and the volume was then unmounted. `debugfs` showed `dtime` set, but size 0, block count 0 and no extents. A normal `rm` clears what `icat` needs, while `debugfs` removal does not. This research machine could not repeat that kernel delete: Virtualization.framework reported that virtualization is not available on this hardware. The inode number, the `dtime` clock text and an `icat` dump from that run were not recorded here, and the brief does not invent them. The main recovery case stays NTFS. The chapter must not use this ext4 `rm` as a recovery case.
 
 **NTFS.** The MFT entry’s times are the file times. On the research NTFS image, `istat` of a deleted entry printed created, modified and accessed times, and no deletion time. The change journal is the NTFS record that can carry a deletion time. Microsoft says that when a file is deleted, the journal is updated with a description of the change and the name. A journal record has a UTC `TimeStamp`. The reason flag `USN_REASON_FILE_DELETE` is `0x00000200`. The journal records the fact and the reason of a change. It does not record enough information to reverse the change. Old records may be deleted to conserve space. Administrators can create, delete and re-create a journal, so a volume may have no journal. https://learn.microsoft.com/en-us/windows/win32/fileio/change-journals, https://learn.microsoft.com/en-us/windows/win32/fileio/change-journal-records and https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-usn_record_v2, accessed 25 December 2026. If the journal still holds the delete record, that timestamp is the deletion time. If it does not, the case note supplies the deletion window, and the chapter says the file system times on the MFT entry are not a deletion clock.
 
@@ -501,7 +503,7 @@ Captured tool output, and the in-page model. The report says the tools were not 
 | Lab rules, Python exercises and the time table | The check script reads the exercise B timestamps and the deletion-time statements from this brief, then tests those values. | The script fails if the brief’s example text and the tested values diverge. |
 | NTFS recovery | The public image `7-ntfs-undel.dd` matched MD5 `e7dbb96759d9cd62b729463ebfe61dab`. `icat` recovered `sing1.dat`, `res1.dat` and `frag3.dat` with the published MD5 values. `istat` printed no deletion time. No `$UsnJrnl` name was listed. | NTFS is the main recovery case. This image is not the book fixture. |
 | FAT deletion | A FAT image made with `hdiutil` listed a deleted name. `icat` returned `delete this note`. `istat` printed written, accessed and created times, and no deletion time. | FAT stores no deletion time. |
-| ext4 deletion | `debugfs` removal left link count 0, set `dtime`, and left the size and the extents. `icat` recovered both files. | `debugfs` did not clear the block pointers. A kernel unlink was not run. |
+| ext4 deletion | `debugfs` removal left link count 0, set `dtime`, and left the size and the extents. `icat` recovered both files. | `debugfs` removal does not clear what `icat` needs. The kernel `rm` result is recorded in section 4. |
 | Sleuth Kit | Homebrew Sleuth Kit ran `mmls`, `fsstat`, `fls`, `icat` and `istat` on the research images. | Those commands are TESTED on those images only. The book image still needs its own capture. |
 | Image creation | `hdiutil create -fs NTFS` failed with “Invalid argument”. | The NTFS book image must be built on a machine that can format NTFS. |
 | Virtualization | `kern.hv_support` is 0. | No test VM, so no Volatility capture. |
@@ -512,7 +514,7 @@ Captured tool output, and the in-page model. The report says the tools were not 
 | --- | --- | --- |
 | Volatility | Not installed. No image opened. | Plugin commands stay UNTESTED. Do not invent plugin output. The coding agent captures it from the book’s VM. |
 | NTFS change journal on a live volume | The research NTFS image listed no `$UsnJrnl` name. The journal facts come from the Microsoft pages. | Do not claim the research image showed a journal deletion time. |
-| Linux kernel unlink on ext4 | Only `debugfs` removal was run. | Do not claim what a kernel unlink does to the block pointers. |
+| Kernel `rm` inode detail on this machine | A kernel `rm` on an `mkfs.ext4` default volume, after unmount, left `dtime` set, size 0, block count 0 and no extents. The inode number, the `dtime` clock text and an `icat` dump from that run were not recorded. This machine could not repeat the kernel delete, because virtualization is not available. | A normal `rm` clears what `icat` needs, while `debugfs` removal does not. Do not invent the missing inode values. Do not use the ext4 `rm` as the recovery case. NTFS stays the recovery case. |
 | Volatility install on macOS | Not checked. | Do not print an install command until the method is checked. |
 | ARM support in current Volatility | The May 2025 post said ARM support was in development. Not rechecked beyond that post and the 2.28.2 release note. | Do not claim ARM Windows or ARM Linux images work. |
 | `#files` source | Read from `data/base/files.json`. | Cite that file. |
