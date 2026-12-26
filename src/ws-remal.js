@@ -496,10 +496,10 @@
   W.remalghidra = function (args) {
     const a = args || {};
     const root = V.card(a.title || 'Three views in Ghidra', a.about || 'Open the three views, compare the names, and mark the decompiled condition.');
-    const nameAns = h('input', { type: 'text', 'aria-label': 'Name the decompiled text gives the count argument', spellcheck: 'false' });
+    const nameAns = h('input', { type: 'text', 'aria-label': 'Name the decompiled text gives the argument', spellcheck: 'false' });
     const cond = h('select', { 'aria-label': 'Is the decompiled larger comparison reversed?' });
     [['', 'choose'], ['same', 'same test, written the other way'], ['reversed', 'reversed comparison']].forEach(([v, t]) => cond.append(h('option', { value: v, text: t })));
-    const sameVal = h('select', { 'aria-label': 'Source count and decompiled count' });
+    const sameVal = h('select', { 'aria-label': 'Source argument and decompiled argument' });
     [['', 'choose'], ['same', 'same value'], ['different', 'different values']].forEach(([v, t]) => sameVal.append(h('option', { value: v, text: t })));
     const out = resultBox('Read the three views, then answer.');
     const captured = h('pre', { class: 'remal-out', hidden: true });
@@ -518,7 +518,7 @@
       } else setResult(out, 'Not yet. Compare the names and the two comparisons with the shipped source.', false);
     }, true);
     root.append(
-      modelNote('Offline route: these three panes hold the shipped source, the captured objdump listing, and the captured Ghidra headless decompile of the Linux x86-64 build of greet. This capture kept debug names, so the decompiler used count rather than an invented name.'),
+      modelNote('Offline route: these three panes hold the shipped source, the captured objdump listing, and the captured Ghidra headless decompile of the Linux x86-64 build of greet. Name the argument from the decompiled pane.'),
       h('div', { class: 'remal-three' }, [
         h('div', {}, [h('p', { class: 'remal-note', text: 'Source' }), h('pre', { class: 'remal-pre', text: LOOP_SRC })]),
         h('div', {}, [h('p', { class: 'remal-note', text: 'Assembly' }), h('pre', { class: 'remal-pre', text: LOOP_ASM })]),
@@ -527,8 +527,8 @@
       h('p', { class: 'remal-note', text: 'Decompiled larger, from the same capture:' }),
       h('pre', { class: 'remal-pre', text: LARGER_DEC }),
       h('div', { class: 'remal-row' }, [
-        h('label', {}, [h('span', { text: 'Decompiled name of the count argument' }), nameAns]),
-        h('label', {}, [h('span', { text: 'Source count and decompiled count' }), sameVal]),
+        h('label', {}, [h('span', { text: 'Decompiled name of the argument' }), nameAns]),
+        h('label', {}, [h('span', { text: 'Source argument and decompiled argument' }), sameVal]),
         h('label', {}, [h('span', { text: 'Decompiled larger comparison' }), cond])
       ]),
       buttons, out, captured
@@ -639,34 +639,39 @@
     const grid = h('div', { class: 'remal-grid' });
     const out = resultBox('Run the rule. Version A is greet. Version B is greet_utf16.bin. Version C is greet_addone.');
     const captured = h('pre', { class: 'remal-out', hidden: true, text: a.captured || '' });
-    let ran = false;
+    let ran = false, lastGrid = null, lastRule = '';
     const buttons = h('div', { class: 'remal-row' });
     V.button(buttons, 'Run model matcher', () => {
       ran = true;
+      lastRule = editor.value;
       const got = matchRule(editor.value, files);
+      lastGrid = got.grid;
       drawGrid(grid, got.grid);
-      const plainA = got.grid.greet;
-      const missB = !got.grid['greet_utf16.bin'];
-      const missC = !got.grid.greet_addone;
-      setResult(out, 'Read the grid, then answer the check. A rule that is too narrow misses a version. A rule that is too wide can match a clean file.');
+      setResult(out, 'Read the grid, then report each row.');
     }, true);
-    const plainAns = h('select', { 'aria-label': 'What the plain ASCII greeting did' });
-    [['', 'choose'], ['narrow', 'matched A and missed B and C'], ['all', 'matched every version'], ['clean', 'matched a clean file']].forEach(([v, t]) => plainAns.append(h('option', { value: v, text: t })));
+    const report = h('div', { class: 'remal-row' });
+    const reports = {};
+    ['greet', 'greet_utf16.bin', 'greet_addone', 'hello-only.txt', 'notes.txt'].forEach(name => {
+      const sel = h('select', { 'aria-label': 'Report for ' + name });
+      [['', 'choose'], ['match', 'match'], ['no match', 'no match']].forEach(([v, t]) => sel.append(h('option', { value: v, text: t })));
+      reports[name] = sel;
+      report.append(h('label', {}, [h('span', { text: name }), sel]));
+    });
     V.button(buttons, 'Check', () => {
-      if (!ran) { setResult(out, 'Run the model matcher before you check.', false); return; }
-      if (plainAns.value === 'narrow') {
-        setResult(out, 'The plain ASCII greeting matched version A and missed the UTF-16LE file and the add-one build.', true);
+      if (!ran || !lastGrid) { setResult(out, 'Run the model matcher before you check.', false); return; }
+      const plain = lastRule.indexOf('hello from the book') !== -1 && lastRule.indexOf('wide') === -1 && lastRule.indexOf('addone') === -1;
+      const reported = Object.keys(reports).every(name => reports[name].value === (lastGrid[name] ? 'match' : 'no match'));
+      if (plain && reported) {
+        setResult(out, 'The report matches the grid.', true);
         labDone('remal-versions');
-      } else setResult(out, 'Not yet. Run the plain ASCII greeting and read every row of the grid.', false);
+      } else setResult(out, 'Not yet. Run the plain ASCII greeting and report each row of that grid.', false);
     });
     V.button(buttons, 'Show stored yara results', () => {
       if (!ran) { setResult(out, 'Run the model matcher before you open the stored scanner results.', false); return; }
       captured.hidden = false;
     });
     root.append(modelNote('Three versions and two clean files. The in-page matcher is a model, not YARA. Version B is the UTF-16LE file, not a clang wchar_t build.'),
-      editor, buttons, grid,
-      h('label', {}, [h('span', { text: 'What the plain ASCII greeting did' }), plainAns]),
-      out, captured);
+      editor, buttons, grid, report, out, captured);
     gateFollowing(root, 'remal-versions');
     return root;
   };

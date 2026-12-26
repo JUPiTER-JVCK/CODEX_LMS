@@ -123,8 +123,14 @@ def main():
         panes = ghidra.inner_text()
         check('FUNCTION loop_total' in panes and 'int loop_total(int start,int count)' in panes,
               'the Ghidra panes show the captured decompiler text')
-        ghidra.get_by_label('Name the decompiled text gives the count argument').fill('count')
-        ghidra.get_by_label('Source count and decompiled count').select_option('same')
+        note = ghidra.locator('.remal-model').inner_text()
+        check('count' not in note, 'the Ghidra note does not name the argument before Check (%s)' % note)
+        check('Decompiled name of the argument' in ghidra.inner_text(),
+              'the Ghidra field asks for the decompiled name without giving it')
+        check('Decompiled name of the count argument' not in ghidra.inner_text(),
+              'the Ghidra label does not name the count argument')
+        ghidra.get_by_label('Name the decompiled text gives the argument').fill('count')
+        ghidra.get_by_label('Source argument and decompiled argument').select_option('same')
         check('The captured decompile of loop_total is' not in page.inner_text('body'),
               'the loop_total decompile stays hidden until the Ghidra lab is checked')
         ghidra.get_by_label('Is the decompiled larger comparison reversed?').select_option('reversed')
@@ -158,6 +164,8 @@ def main():
               'the lab accepts the source explanation (%s)' % string.locator('.remal-result').inner_text())
         check('strings on the shipped greet printed' in page.inner_text('body') and 'ifmmp!gsH' in page.inner_text('body'),
               'the strings commentary opens after a correct check')
+        check('A later YARA rule that looks for that contiguous run will miss this build' not in page.inner_text('body'),
+              'the later YARA miss stays closed until the versions lab is checked')
 
         yara = lab(page, 'lab-remal-yara')
         check(yara.count() == 1, 'lab-remal-yara is on the chapter')
@@ -205,12 +213,22 @@ def main():
         # Captured yara of this Linux build did not match greet_addone: the add-one bytes are split.
         check('no match' in rows['greet_addone'],
               'the model matcher agrees with the stored yara miss on greet_addone (%s)' % rows['greet_addone'])
+        check('matched A and missed B and C' not in versions.inner_text(),
+              'the versions lab does not print the grid answer before Check')
         check('A rule that looks only for the plain ASCII greeting matches A' not in page.inner_text('body'),
               'the version match grid stays hidden until the versions lab is checked')
-        versions.get_by_label('What the plain ASCII greeting did').select_option('narrow')
+        versions.locator('textarea').fill('rule versions\n{\n    strings:\n        $plain = "hello from the book"\n    condition:\n        $plain\n}')
+        versions.get_by_role('button', name='Run model matcher').click()
+        versions.get_by_label('Report for greet', exact=True).select_option('match')
+        versions.get_by_label('Report for greet_utf16.bin', exact=True).select_option('no match')
+        versions.get_by_label('Report for greet_addone', exact=True).select_option('no match')
+        versions.get_by_label('Report for hello-only.txt', exact=True).select_option('no match')
+        versions.get_by_label('Report for notes.txt', exact=True).select_option('no match')
         versions.get_by_role('button', name='Check').click()
         check('A rule that looks only for the plain ASCII greeting matches A' in page.inner_text('body'),
               'the version commentary opens after a correct check')
+        check('A later YARA rule that looks for that contiguous run will miss this build' in page.inner_text('body'),
+              'the later YARA miss opens after the versions lab is checked')
 
         notes = page.locator('.remal-model')
         check(notes.count() >= 8, 'each lab shows a simplified-model or capture note (%d)' % notes.count())
