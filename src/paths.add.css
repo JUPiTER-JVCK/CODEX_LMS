@@ -1,0 +1,22 @@
+/* Learning paths: named routes through existing chapters (src/ws-0-paths.js) */
+.lp-wrap{margin-top:4px}
+.lp-intro,.lp-foot{color:var(--mute);font-size:15px;line-height:1.5}
+.lp-card{margin:0 0 22px;padding:16px 16px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.lp-name{margin:0 0 6px;font:700 20px var(--font-ui);color:var(--fg)}
+.lp-purpose{margin:0 0 8px;line-height:1.45}
+.lp-hint{margin:0 0 10px;font:13px var(--font-ui);color:var(--mute)}
+.lp-go{margin:0 0 12px}
+.lp-go .btn{text-decoration:none;display:inline-block}
+.lp-ol{list-style:none;margin:0;padding:0}
+.lp-li a{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:baseline;padding:8px;border-radius:8px;text-decoration:none;color:var(--fg)}
+.lp-li a:hover,.lp-li a:focus-visible{background:var(--panel2)}
+.lp-n{font:600 13px var(--font-mono);color:var(--accent)}
+.lp-t b{font-weight:600}
+.lp-t em{display:block;font-style:normal;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.lp-m{font:12px var(--font-ui);color:var(--mute);white-space:nowrap}
+.lp-next a{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.lp-done .lp-m{color:var(--ok)}
+@media (max-width:600px){
+  .lp-li a{grid-template-columns:2em minmax(0,1fr) minmax(0,auto);gap:6px 8px}
+  .lp-m{white-space:normal;text-align:right;max-width:7.5em;line-height:1.3}
+}

@@ -1779,7 +1779,7 @@
      "kind": "pipe",
      "desc": "Which IPs appear in both files?",
      "code": "comm -12 <(sort ips.txt | uniq) <(awk '{print $1}' access.log | sort | uniq)",
-     "out": "",
+     "out": "172.16.5.9\n198.51.100.23\n198.51.100.8\n45.33.32.156",
      "anat": null,
      "line": 302
     }

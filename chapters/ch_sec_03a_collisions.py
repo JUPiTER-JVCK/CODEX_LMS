@@ -250,6 +250,94 @@ blocks += [
        assert shown(y) == (2, 9), "File 2 should show image b, but a chunk walk reaches " + repr(shown(y))
        assert hashlib.sha256(x).digest() != hashlib.sha256(y).digest()
        '''),
+    EX('coll-ex-suffix', 'The suffix still collides', 'py',
+       '''Two different byte strings `m1` and `m2` already share one MD5 digest. Write `suffix_collides(m1, m2, suffix)` returning whether the pair is still a collision after the same suffix bytes are added to both strings. The chapter's Wang pair is given as `WANG1` and `WANG2`; print the result for suffix `b" anything at all"` and for `b" different lengths do not matter if both get the same"`.''',
+       '''
+       import hashlib
+
+       WANG1 = bytes.fromhex(
+           "d131dd02c5e6eec4693d9a0698aff95c2fcab58712467eab4004583eb8fb7f89"
+           "55ad340609f4b30283e488832571415a085125e8f7cdc99fd91dbdf280373c5b"
+           "d8823e3156348f5bae6dacd436c919c6dd53e2b487da03fd02396306d248cda0"
+           "e99f33420f577ee8ce54b67080a80d1ec69821bcb6a8839396f9652b6ff72a70")
+       WANG2 = bytes.fromhex(
+           "d131dd02c5e6eec4693d9a0698aff95c2fcab50712467eab4004583eb8fb7f89"
+           "55ad340609f4b30283e4888325f1415a085125e8f7cdc99fd91dbd7280373c5b"
+           "d8823e3156348f5bae6dacd436c919c6dd53e23487da03fd02396306d248cda0"
+           "e99f33420f577ee8ce54b67080280d1ec69821bcb6a8839396f965ab6ff72a70")
+
+       def suffix_collides(m1, m2, suffix):
+           return hashlib.md5(m1 + suffix).digest() == hashlib.md5(m2 + suffix).digest()
+
+       for suffix in (b" anything at all", b" different lengths do not matter if both get the same"):
+           print(suffix, suffix_collides(WANG1, WANG2, suffix))
+       ''',
+       hints=['The **Verify a collision** program asks what happens when both inputs receive the same extra bytes.', 'Return a boolean you can check on the Wang pair and the two suffixes named in the task.'],
+       why='''This is the Merkle–Damgård property every collision attack exploits: the collision is not a one-off trick but survives any shared suffix, which is why a signature on one document can bind another.''',
+       starter='''
+       import hashlib
+
+       WANG1 = bytes.fromhex(
+           "d131dd02c5e6eec4693d9a0698aff95c2fcab58712467eab4004583eb8fb7f89"
+           "55ad340609f4b30283e488832571415a085125e8f7cdc99fd91dbdf280373c5b"
+           "d8823e3156348f5bae6dacd436c919c6dd53e2b487da03fd02396306d248cda0"
+           "e99f33420f577ee8ce54b67080a80d1ec69821bcb6a8839396f9652b6ff72a70")
+       WANG2 = bytes.fromhex(
+           "d131dd02c5e6eec4693d9a0698aff95c2fcab50712467eab4004583eb8fb7f89"
+           "55ad340609f4b30283e4888325f1415a085125e8f7cdc99fd91dbd7280373c5b"
+           "d8823e3156348f5bae6dacd436c919c6dd53e23487da03fd02396306d248cda0"
+           "e99f33420f577ee8ce54b67080280d1ec69821bcb6a8839396f965ab6ff72a70")
+
+       def suffix_collides(m1, m2, suffix):
+           return False
+       ''',
+       check='''
+       assert suffix_collides(WANG1, WANG2, b"tail") and suffix_collides(WANG1, WANG2, b""), "Any common suffix must keep a collision"
+       assert not suffix_collides(WANG1, WANG2 + b"x", b""), "Different lengths break the property even before the suffix"
+       assert hashlib.md5(WANG1).digest() != hashlib.md5(WANG2 + b"x").digest()
+       assert "True" in out, "Print whether the Wang pair still collides after a suffix"
+       '''),
+    EX('coll-ex-matters', 'When a collision hurts', 'py',
+       '''A publisher posted the SHA-256 of a driver they had already written. A week later two different installers arrive with that same digest. Separately, a notary signed a contract after hashing it with SHA-1, and someone later shows a second contract with that same SHA-1. Write `collision_breaks_the_check(case)` for the cases `publisher_digest` and `signed_contract`. Return `True` only when a collision lets someone swap in other content after the honest party had already fixed the hash. Print both cases, one per line, with the result.''',
+       '''
+       def collision_breaks_the_check(case):
+           return case == "signed_contract"
+
+       for case in ("publisher_digest", "signed_contract"):
+           print(case, collision_breaks_the_check(case))
+       ''',
+       hints=['Ask who chose both files, and whether the honest party fixed the hash before the second file existed.', 'A digest published for a file the author already chose is a different problem from a signature on a hash the attacker prepared twice.'],
+       why='''Knowing where collisions bite saves you from both panic and complacency. A signature covers a hash the attacker can prepare twice. A publisher's digest of a file you did not author is a preimage problem, not a collision.''',
+       starter='''
+       def collision_breaks_the_check(case):
+           return True
+       ''',
+       check='''
+       assert collision_breaks_the_check("signed_contract") is True
+       assert collision_breaks_the_check("publisher_digest") is False
+       assert out.splitlines() == ["publisher_digest False", "signed_contract True"], repr(out)
+       '''),
+    EX('coll-ex-kind', 'Identical or chosen prefix?', 'py',
+       '''Two colliding pairs are on the desk. Pair A is `REPORT-east.pdf` and `REPORT-west.pdf`. Pair B is `YES-contract.pdf` and `NO-contract.pdf`. Write `attack_for(first, second)` that returns `"identical"` or `"chosen"` for the attack that could produce that pair, judging from the start of each name. Print the result for pair A and for pair B.''',
+       '''
+       def attack_for(first, second):
+           return "identical" if first.split("-", 1)[0] == second.split("-", 1)[0] else "chosen"
+
+       print("A", attack_for("REPORT-east.pdf", "REPORT-west.pdf"))
+       print("B", attack_for("YES-contract.pdf", "NO-contract.pdf"))
+       ''',
+       hints=['Look at what the two names already share before they differ.', 'The section on the two kinds of collision says what each kind lets the attacker choose.'],
+       why='''The kind tells you what an attacker could control. Identical-prefix collisions can only select among content already embedded in both files. Chosen-prefix collisions are what forged certificates need.''',
+       starter='''
+       def attack_for(first, second):
+           return "identical"
+       ''',
+       check='''
+       assert attack_for("REPORT-east.pdf", "REPORT-west.pdf") == "identical"
+       assert attack_for("YES-contract.pdf", "NO-contract.pdf") == "chosen"
+       assert attack_for("invoice-1", "invoice-2") == "identical"
+       assert out.splitlines() == ["A identical", "B chosen"], repr(out)
+       '''),
     CHECK('coll-checkpoint', 'Hash collisions checkpoint',
           Q('`md5(A) == md5(B)` for two different 128-byte inputs. What about `md5(A + C)` and `md5(B + C)`?', [('They differ: the suffix breaks the collision', False), ('They are equal for any suffix C', True), ('Equal only if C is a multiple of 64 bytes', False), ('It depends on C', False)],
             'Merkle–Damgård hashes carry only the state between blocks. Once the states are equal and the lengths match, identical blocks keep them equal.'),
@@ -285,7 +373,7 @@ terms = [
 
 CHAPTER = chapter('crypto-collisions', 'Hash Collisions',
                   'What "MD5 and SHA-1 are broken" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5',
-                  'crypto-hashing', 50,
+                  'crypto-hashing', 90,
                   ['Verify an MD5 collision and explain, with the chaining value, why it survives any common suffix',
                    'Tell identical-prefix from chosen-prefix collisions, and know what each attack costs and lets you control',
                    'Explain how a one-byte difference in a length field makes two files show different content, and build such a pair from a reusable prefix',

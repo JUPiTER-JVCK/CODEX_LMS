@@ -1,0 +1,36 @@
+/* Labs of Reverse Engineering and Malware Analysis. Theme variables keep light and dark readable. State is never colour alone. */
+.remal-note { margin: 8px 0; }
+.remal-rule, .remal-answer { display: block; width: 100%; box-sizing: border-box; }
+.remal-model { color: var(--mute); font-size: 13px; margin: 8px 0; }
+.remal-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
+.remal-row label { display: grid; gap: 4px; font: 13px var(--font-ui); min-width: min(100%, 12em); }
+.remal-pre, .remal-out { font: 12px/1.45 var(--font-mono); background: var(--code-bg); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; overflow: auto; white-space: pre; margin: 8px 0; }
+.remal-result { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; margin: 8px 0; background: var(--panel2); }
+.remal-result.ok { border-color: var(--ch-3, #00a888); }
+.remal-result.bad { border-color: #c44; }
+.remal-regs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7em, 1fr)); gap: 6px; margin: 8px 0; }
+.remal-reg { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: 12px var(--font-mono); background: var(--panel2); }
+.remal-reg.on { outline: 2px solid var(--accent); }
+.remal-reg .lab { display: block; color: var(--mute); font: 11px var(--font-ui); }
+.remal-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.remal-three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.remal-line { display: block; width: 100%; text-align: left; font: inherit; background: transparent; color: inherit; border: 0; padding: 1px 0; cursor: pointer; }
+.remal-line.pick { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.remal-line.ok { background: color-mix(in srgb, var(--ch-3, #00a888) 22%, transparent); }
+.remal-line.bad { background: color-mix(in srgb, #c44 18%, transparent); }
+.remal-grid { display: grid; gap: 6px; margin: 8px 0; }
+.remal-file { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 6px 8px; background: var(--panel2); }
+.remal-mark { font: 12px var(--font-ui); }
+.remal-files { display: grid; gap: 8px; margin: 8px 0; }
+.remal-dl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 100%; }
+.remal-dl span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .remal-pair, .remal-three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .remal-row { flex-direction: column; align-items: stretch; }
+  .remal-pre, .remal-out { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .remal-reg, .remal-result, .remal-line { transition: none; }
+}

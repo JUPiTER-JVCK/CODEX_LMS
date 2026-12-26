@@ -183,6 +183,115 @@ blocks = [
        'The clever protocols have audited libraries. The small programs here are for understanding. They leak through timing and use tiny numbers.',
        'If somebody sells you “quantum-safe” without naming ML-KEM, ML-DSA or SLH-DSA, ask further.'),
     H2('Practice', 'practice'),
+    EX('crymod-ex-split', 'Split the secret', 'py',
+       '''Write `split(secret, k, n, rng, p)` that returns *n* shares `(x, y)` with `x` from 1 to *n*, for Shamir secret sharing modulo prime `p`: the secret is the constant term of a random polynomial of degree `k - 1`. Follow the **Secret sharing** program printed earlier in this chapter.''',
+       '''
+       def split(secret, k, n, rng, p):
+           coeffs = [secret] + [rng.randrange(p) for _ in range(k - 1)]
+           return [(x, sum(c * pow(x, i, p) for i, c in enumerate(coeffs)) % p) for x in range(1, n + 1)]
+
+       import random
+       p = 2**127 - 1
+       shares = split(42, 3, 5, random.Random(1), p)
+       print(len(shares), shares[0][0], shares[-1][0])
+       ''',
+       hints=['Count how many coefficients the earlier `split` uses for threshold `k`.', 'Each share is a point; match the `x` values that program prints.'],
+       why='''Splitting is the easy direction of secret sharing; the security property is that any *k - 1* shares fit every possible secret, which is what the `combine` exercise recovers.''',
+       starter='''
+       def split(secret, k, n, rng, p):
+           return [(1, secret)]
+       ''',
+       check='''
+       import random
+       def combine(shares, p):
+           total = 0
+           for i, (xi, yi) in enumerate(shares):
+               top = bottom = 1
+               for j, (xj, _) in enumerate(shares):
+                   if i != j:
+                       top = top * -xj % p
+                       bottom = bottom * (xi - xj) % p
+               total += yi * top * pow(bottom, -1, p)
+           return total % p
+       r, p = random.Random(8), 2**61 - 1
+       s = split(999, 3, 5, r, p)
+       assert len(s) == 5 and [x for x, _ in s] == [1, 2, 3, 4, 5]
+       assert combine(s[:3], p) == combine(s[1:], p) == 999, "Three shares among five restore the secret"
+       assert combine(s[:2], p) != 999, "Two shares must not pin down the secret"
+       '''),
+    EX('crymod-ex-lwe-decrypt', 'Read the hidden bit', 'py',
+       '''A receiver holds `Q = 257` and `secret = [3, 11, 5, 7, 2, 13, 9, 1]`. One published pair is `u = [10, 4, 0, 1, 0, 6, 0, 12]` and `v = 236`. The learning-with-errors section shows how the secret turns that pair back into a bit. Write `noise_flips(u, v, secret, Q, extra)` that returns `True` when adding `extra` to `v`, modulo `Q`, changes the bit the receiver recovers. Print the recovered bit for the published pair, then `noise_flips` for `extra` equal to `0` and to `130`.''',
+       '''
+       def recovered(u, v, secret, Q):
+           rest = (v - sum(a * s for a, s in zip(u, secret))) % Q
+           return 1 if Q // 4 < rest < 3 * Q // 4 else 0
+
+       def noise_flips(u, v, secret, Q, extra):
+           return recovered(u, v, secret, Q) != recovered(u, (v + extra) % Q, secret, Q)
+
+       Q, secret = 257, [3, 11, 5, 7, 2, 13, 9, 1]
+       u = [10, 4, 0, 1, 0, 6, 0, 12]
+       print(recovered(u, 236, secret, Q))
+       print(noise_flips(u, 236, secret, Q, 0), noise_flips(u, 236, secret, Q, 130))
+       ''',
+       hints=['Recover the bit the same way the learning-with-errors example does, then recover it again after the extra is added.', 'A small extra can leave the bit alone. A large extra can push the remainder across the boundary the example uses.'],
+       why='''Decryption is ordinary algebra once you hold the secret. The noise has to stay small, or the recovered bit flips.''',
+       starter='''
+       def noise_flips(u, v, secret, Q, extra):
+           return False
+       ''',
+       check='''
+       Q, secret = 257, [3, 11, 5, 7, 2, 13, 9, 1]
+       u = [10, 4, 0, 1, 0, 6, 0, 12]
+       assert noise_flips(u, 236, secret, Q, 0) is False
+       assert noise_flips(u, 236, secret, Q, 130) is True
+       assert noise_flips(u, 221, secret, Q, 1) is False
+       '''),
+    EX('crymod-ex-pq-survives', 'What survives a quantum computer?', 'py',
+       '''An archive holds recorded sessions. Each record names the key exchange that wrapped the session key, and the cipher that protected the payload: `rsa` with `aes256`, `x25519` with `aes256`, and `mlkem` with `aes256`. Write `payload_stays_secret(kex, bulk)` that returns `True` only when a later quantum computer cannot recover that recorded payload from the archive. Treat `x25519` as an elliptic-curve key exchange. Print one line per record.''',
+       '''
+       def payload_stays_secret(kex, bulk):
+           return kex not in ("rsa", "x25519") and bulk == "aes256"
+
+       for kex in ("rsa", "x25519", "mlkem"):
+           print(kex, payload_stays_secret(kex, "aes256"))
+       ''',
+       hints=['The archive stores the handshake as well as the payload. Ask which recorded handshake a quantum computer can open later.', 'The harvest section separates key agreement from the symmetric cipher that protected the bytes.'],
+       why='''Harvest-now-decrypt-later makes the split urgent for key agreement. A long symmetric key still protects the payload only when the session key itself stays out of reach.''',
+       starter='''
+       def payload_stays_secret(kex, bulk):
+           return True
+       ''',
+       check='''
+       assert payload_stays_secret("rsa", "aes256") is False
+       assert payload_stays_secret("x25519", "aes256") is False
+       assert payload_stays_secret("mlkem", "aes256") is True
+       assert out.splitlines() == ["rsa False", "x25519 False", "mlkem True"], repr(out)
+       '''),
+    EX('crymod-ex-harvest-late', 'Are you already late?', 'py',
+       '''The **harvest** lab uses **Mosca's inequality** with three year counts: how long data must stay secret, how long migration to post-quantum key agreement takes, and how many years until a cryptographically relevant quantum computer might arrive. Use **Z = 15** for that last estimate. Write `already_late(data_years, migration_years)` that applies the lab's rule with this fixed **Z**. Print `already_late(10, 5)` and `already_late(5, 15)`.''',
+       '''
+       Z = 15
+
+       def already_late(data_years, migration_years):
+           return data_years + migration_years > Z
+
+       print(already_late(10, 5), already_late(5, 15))
+       ''',
+       hints=['The lab labels the three inputs X, Y and Z; this exercise fixes Z.', "Use the same at-risk test the **harvest** timeline shows for Mosca's inequality."],
+       why='''A long migration plus a long confidentiality requirement can expose recorded traffic even when the data lifetime alone looks shorter than the migration window; Mosca's inequality is how the lab makes that visible.''',
+       starter='''
+       Z = 15
+
+       def already_late(data_years, migration_years):
+           return False
+       ''',
+       check='''
+       assert already_late(10, 5) is False, "Comparing only the two year counts would say True; Mosca's rule does not"
+       assert already_late(5, 15) is True, "Comparing only the two year counts would say False; Mosca's rule says at risk"
+       assert already_late(50, 8) and already_late(25, 25) is True and already_late(1, 3) is False
+       assert out.strip() == "False True", repr(out)
+       '''),
     CHECK('crymod-check', 'Check your understanding',
           Q('Why is key agreement more urgent to replace than signatures?', [('Traffic recorded today can be opened later', True), ('Signatures are never used', False)], 'A signature only has to hold until it has been checked.'),
           Q('You hold two of the three shares needed. What do you know about the secret?', [('Nothing', True), ('Two thirds of it', False)], 'For every possible secret there is a polynomial through your two points.'),
@@ -214,7 +323,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('crypto-modern', 'Modern Cryptography: Post-Quantum, Shares and Proofs',
-                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'sec-privacy', 105,
+                  'Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.', 'sec-privacy', 155,
                   ['Explain what a quantum computer breaks, what it does not, and which standards replace the broken methods', 'Hide a bit in noise and find it again', 'Split a secret so that any k of n people can use it', 'Run a zero-knowledge proof and a joint calculation'],
                   blocks, [('post-quantum cryptography', 'methods believed to resist quantum computers and run on ordinary ones'),
                            ('learning with errors', 'finding a secret from equations that are all slightly wrong'),

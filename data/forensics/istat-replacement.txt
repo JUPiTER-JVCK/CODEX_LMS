@@ -1,0 +1,31 @@
+MFT Entry Header Values:
+Entry: 50        Sequence: 2
+$LogFile Sequence Number: 1088432
+Allocated File
+Links: 1
+
+$STANDARD_INFORMATION Attribute Values:
+Flags: Archive
+Owner ID: 0
+Security ID: 264  ()
+Last User Journal Update Sequence Number: 4712
+Created:	2026-12-26 07:54:32.493146200 (UTC)
+File Modified:	2026-12-26 07:54:32.493480700 (UTC)
+MFT Modified:	2026-12-26 07:54:32.493480700 (UTC)
+Accessed:	2026-12-26 07:54:32.493480700 (UTC)
+
+$FILE_NAME Attribute Values:
+Flags: Archive
+Name: replacement.txt
+Parent MFT Entry: 40 	Sequence: 1
+Allocated Size: 0   	Actual Size: 0
+Created:	2026-12-26 07:54:32.493146200 (UTC)
+File Modified:	2026-12-26 07:54:32.493146200 (UTC)
+MFT Modified:	2026-12-26 07:54:32.493146200 (UTC)
+Accessed:	2026-12-26 07:54:32.493146200 (UTC)
+
+Attributes: 
+Type: $STANDARD_INFORMATION (16-0)   Name: N/A   Resident   size: 72
+Type: $FILE_NAME (48-2)   Name: N/A   Resident   size: 96
+Type: $DATA (128-3)   Name: N/A   Non-Resident   size: 20720  init_size: 20720
+1511 1512 1513 1514 1515 1516 

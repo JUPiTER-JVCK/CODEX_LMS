@@ -1,0 +1,52 @@
+# synthetic, not recorded from a board
+# file i2c.csv
+# samplerate 1000000
+# channel sda: serial data
+# channel scl: serial clock
+# logic 1 is high, logic 0 is low
+# text export: consecutive samples at the same pair, as sda scl count
+1 1 20
+0 1 5
+1 0 5
+1 1 5
+0 0 5
+0 1 5
+1 0 5
+1 1 5
+0 0 5
+0 1 5
+0 0 5
+0 1 5
+0 0 5
+0 1 5
+0 0 5
+0 1 5
+0 0 5
+0 1 5
+1 0 2
+0 0 3
+0 1 5
+1 0 3
+0 0 5
+0 1 5
+0 0 5
+0 1 5
+1 0 5
+1 1 5
+1 0 5
+1 1 5
+1 0 5
+1 1 5
+1 0 5
+1 1 5
+0 0 5
+0 1 5
+0 0 5
+0 1 5
+1 0 2
+0 0 3
+0 1 5
+1 0 3
+0 0 5
+0 1 5
+1 1 20

@@ -258,10 +258,24 @@ def hdrgrid(pg):
     l.get_by_role('button', name='through a router: TTL - 1').click()
     l.get_by_role('button', name='through a router: TTL - 1').click()
     expect(ok() and '62' in ttl(), 'hdrgrid: two hops later TTL is 62 and the rewritten checksum still verifies (%s)' % ttl())
-    l.get_by_role('button', name='flip a random bit in transit').click()
-    expect(l.locator('.hg-res.bad').count() == 1, 'hdrgrid: a flipped bit breaks the checksum')
-    l.get_by_role('button', name='recompute the checksum').click()
-    expect(ok(), 'hdrgrid: recomputing makes it verify again')
+    flips = l.locator('.wg.hg').evaluate('el => el.hdrAllowedFlips()')
+    expect(len(flips) > 0, 'hdrgrid: the IPv4 header has allowed flips (%d)' % len(flips))
+    failed = []
+    for at, bit in flips:
+        l.get_by_role('button', name='reset').click()
+        flipped = l.locator('.wg.hg').evaluate('(el, pair) => el.hdrFlip(pair[0], pair[1])', [at, bit])
+        broke = l.locator('.hg-res.bad').count() == 1
+        l.get_by_role('button', name='recompute the checksum').click()
+        if not (flipped and broke and ok()):
+            failed.append('byte %s bit %s' % (at, bit))
+    expect(not failed, 'hdrgrid: every allowed flip breaks the checksum and recomputing repairs it (%s)' % (', '.join(failed[:6]) or 'all %d' % len(flips)))
+    l.get_by_role('button', name='reset').click()
+    length = l.locator('.wg.hg').evaluate('''el => {
+      const before = el.hdrAllowedFlips().length;
+      const refused = el.hdrFlip(0, 2) === false && el.hdrFlip(0, 0) === false;
+      return refused && el.hdrAllowedFlips().length === before;
+    }''')
+    expect(length, 'hdrgrid: a flip that would make the header shorter than 5 words is refused')
     l.locator('[data-pk="dns"]').click()
     l.locator('[data-lay="udp"]').click()
     expect(ok() and 'pseudo-header' in txt(l.locator('[data-sum]')), 'hdrgrid: the DNS query\'s UDP checksum, with the pseudo-header, verifies')

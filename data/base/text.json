@@ -356,7 +356,7 @@
      "kind": "pipe",
      "desc": "Keep only the log lines whose client appears in a block list",
      "code": "grep -F -f ips.txt access.log | wc -l",
-     "out": "",
+     "out": "      55",
      "anat": null,
      "line": 115
     },
@@ -669,7 +669,7 @@
     "sim": true,
     "filled": true
    },
-   "code": "$ cd ~/lab\n$ sort ips.txt | uniq -c | sort -rn | head -4\n   4 10.0.0.5\n   3 192.168.1.50\n   3 10.0.0.12\n   2 192.168.1.1\n$ sort ips.txt | uniq -d\n1.1.1.1\n10.0.0.12\n10.0.0.5\n172.16.0.9\n192.168.1.1\n192.168.1.50\n$ cut -d, -f4 users.csv | tail -n +2 | sort -n | tail -3\n5432\n8000\n8080\n$ wc -l access.log ips.txt hosts.txt\n     120 access.log\n      23 ips.txt\n      10 hosts.txt\n     153 total",
+   "code": "$ cd ~/lab\n$ sort ips.txt | uniq -c | sort -rn | head -4\n   4 10.0.0.5\n   3 192.168.1.50\n   3 10.0.0.12\n   2 192.168.1.1\n$ sort ips.txt | uniq -d\n10.0.0.12\n10.0.0.5\n192.168.1.1\n192.168.1.50\n$ cut -d, -f4 users.csv | tail -n +2 | sort -n | tail -3\n5432\n8000\n8080\n$ wc -l access.log ips.txt hosts.txt\n     120 access.log\n      23 ips.txt\n      10 hosts.txt\n     153 total",
    "line": 192
   },
   {
@@ -1733,7 +1733,7 @@
     "sim": true,
     "filled": true
    },
-   "code": "$ cd ~/lab\n$ sort ips.txt | uniq -d\n1.1.1.1\n10.0.0.12\n10.0.0.5\n172.16.0.9\n192.168.1.1\n192.168.1.50\n$ awk 'seen[$0]++' ips.txt | head -3\n10.0.0.5\n192.168.1.50\n10.0.0.12\n$ sort ips.txt | uniq -c | awk '$1 > 2 {print $2, $1}'\n10.0.0.12 3\n10.0.0.5 4\n192.168.1.50 3",
+   "code": "$ cd ~/lab\n$ sort ips.txt | uniq -d\n10.0.0.12\n10.0.0.5\n192.168.1.1\n192.168.1.50\n$ awk 'seen[$0]++' ips.txt | head -3\n10.0.0.5\n192.168.1.50\n10.0.0.12\n$ sort ips.txt | uniq -c | awk '$1 > 2 {print $2, $1}'\n10.0.0.12 3\n10.0.0.5 4\n192.168.1.50 3",
    "line": 956
   },
   {
@@ -2422,7 +2422,7 @@
      "kind": "ex",
      "desc": "Sort IP addresses correctly, octet by octet",
      "code": "sort -t. -k1,1n -k2,2n -k3,3n -k4,4n -u ips.txt",
-     "out": "1.1.1.1\n8.8.4.4\n8.8.8.8\n10.0.0.5\n10.0.0.7\n10.0.0.12\n10.0.0.99\n10.0.0.200\n172.16.0.9\n192.168.1.1\n192.168.1.23\n192.168.1.50\n192.168.1.60",
+     "out": "1.1.1.1\n10.0.0.5\n10.0.0.7\n10.0.0.12\n10.0.0.99\n10.0.0.200\n45.33.32.156\n172.16.0.9\n172.16.5.9\n192.168.1.1\n192.168.1.23\n192.168.1.50\n192.168.1.60\n198.51.100.8\n198.51.100.23",
      "anat": null,
      "line": 223
     },
@@ -2508,7 +2508,7 @@
      "kind": "ex",
      "desc": "Which IPs appear more than once?",
      "code": "sort ips.txt | uniq -d",
-     "out": "",
+     "out": "10.0.0.12\n10.0.0.5\n192.168.1.1\n192.168.1.50",
      "anat": null,
      "line": 264
     },
@@ -2961,7 +2961,7 @@
      "kind": "ex",
      "desc": "IPs seen in the log but missing from your inventory",
      "code": "comm -23 <(awk '{print $1}' access.log | sort -u) <(sort -u ips.txt)",
-     "out": "",
+     "out": "10.0.0.15\n185.220.101.4\n192.0.2.200\n192.0.2.44\n203.0.113.250\n203.0.113.7\n203.0.113.99\n66.249.66.1",
      "anat": null,
      "line": 418
     },
@@ -2969,7 +2969,7 @@
      "kind": "pipe",
      "desc": "IPs that are in both files",
      "code": "comm -12 <(sort -u ips.txt) <(awk '{print $1}' access.log | sort -u)",
-     "out": "",
+     "out": "172.16.5.9\n198.51.100.23\n198.51.100.8\n45.33.32.156",
      "anat": null,
      "line": 420
     }
@@ -3039,7 +3039,7 @@
      "kind": "pipe",
      "desc": "Compare the sorted contents of two commands without temp files",
      "code": "diff <(sort ips.txt | uniq) <(awk '{print $1}' access.log | sort -u)",
-     "out": "",
+     "out": "1,7c1\n< 1.1.1.1\n< 10.0.0.12\n< 10.0.0.200\n< 10.0.0.5\n< 10.0.0.7\n< 10.0.0.99\n< 172.16.0.9\n---\n> 10.0.0.15\n9,12c3,5\n< 192.168.1.1\n< 192.168.1.23\n< 192.168.1.50\n< 192.168.1.60\n---\n> 185.220.101.4\n> 192.0.2.200\n> 192.0.2.44\n14a8,10\n> 203.0.113.250\n> 203.0.113.7\n> 203.0.113.99\n15a12\n> 66.249.66.1",
      "anat": null,
      "line": 450
     }

@@ -78,7 +78,7 @@ blocks = [
     LAB('portknock', 'Knock in the right order and the door opens. Then listen on the wire and ask how secret the sequence is.'),
     P('Port knocking keeps the noise out of your logs, and it is not a lock. A service that is reachable only through a [VPN](#vpn) is a better solution with the same effect.'),
     H2('From an alarm to an answer', 'triage'),
-    P('An alarm is not yet an answer. Look at the raw events, not only at the alarm text, and write down what you see and when. If it is real, lock the account, disconnect the machine from the network, and do not switch it off, because memory is evidence. The whole routine, from the first hour to the clean restore, is in [Defending Your Mac and Servers](#defend/ir), the next chapter. When it is over, write the rule that was missing. That last step closes the circle. The attack exercises in [Ethical Hacking](#hack-blue), later in the book, end the same way: every successful attack becomes a detection that would have caught it.'),
+    P('An alarm is not yet an answer. Look at the raw events, not only at the alarm text, and write down what you see and when. If it is real, lock the account, disconnect the machine from the network, and do not switch it off, because memory is evidence. The next chapter is [Memory and Disk Forensics](#forensics). The whole routine, from the first hour to the clean restore, is in [Defending Your Mac and Servers](#defend/ir), after that. When it is over, write the rule that was missing. That last step closes the circle. The attack exercises in [Ethical Hacking](#hack-blue), later in the book, end the same way: every successful attack becomes a detection that would have caught it.'),
     H2('Practice', 'practice'),
     CHECK('secdet-check', 'Check your understanding',
           Q('Which detail costs an attacker the most to change?', [('The way they work', True), ('The IP address', False), ('The hash of their tool', False)], 'Addresses and hashes change in seconds, habits do not.'),
@@ -99,7 +99,7 @@ blocks = [
     '''),
     P('On a Mac, `log show --last 1h --predicate \'process == "sshd-session" OR process == "loginwindow"\'` shows logins. The rules of the [Sigma project](https://github.com/SigmaHQ/sigma) are worth reading even if you never run them. Each is a short lesson on what an attack looks like from the inside. [MITRE ATT&CK](https://attack.mitre.org/) lists for every technique how it can be noticed.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Next: [Defending Your Mac and Servers](#defend) puts all of this to work on your own machines.'),
+    P('Next: [Memory and Disk Forensics](#forensics) reads what a disk image and a memory capture can still show.'),
 ]
 
 CHAPTER = chapter('sec-detect', 'Detection: Notice in Time',

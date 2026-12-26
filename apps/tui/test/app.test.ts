@@ -45,7 +45,7 @@ test("every line of every chapter fits its width, at three widths, with every ca
   assert.equal(bad.length, 0, `${bad.length} lines too wide, e.g.\n` + bad.slice(0, 12).join("\n"));
 });
 
-test("the four generated pages build and lay out", () => {
+test("the generated pages build and lay out", () => {
   const store = new Store(null);
   for (const id of SPECIAL_IDS) {
     const c = buildSpecial(book, store, id)!;
@@ -341,6 +341,24 @@ test("subnet lab calculates as you type", () => {
   app.render();
   send("\r");
   assert.match(screen(), /192\.168\.1\.128/); // network of 192.168.1.130/26
+});
+
+test("m bookmarks the chapter, w writes a note, o lists both", () => {
+  const { app, store, screen } = mk();
+  app.go("dns");
+  app.handle({ type: "key", key: "m", ctrl: false, alt: false, shift: false, text: "m" });
+  assert.ok(store.bookmarks.some((b) => b.href === "dns" || b.href.startsWith("dns/")));
+  app.handle({ type: "key", key: "w", ctrl: false, alt: false, shift: false, text: "w" });
+  for (const ch of "look here") app.handle({ type: "key", key: ch, ctrl: false, alt: false, shift: false, text: ch });
+  app.handle({ type: "key", key: "enter", ctrl: false, alt: false, shift: false });
+  const href = Object.keys(store.notes)[0];
+  assert.ok(href === "dns" || href.startsWith("dns/"));
+  assert.equal(store.notes[href].text, "look here");
+  assert.match(store.notes[href].updated, /^\d{4}-\d{2}-\d{2}$/);
+  app.handle({ type: "key", key: "o", ctrl: false, alt: false, shift: false, text: "o" });
+  const listed = screen();
+  assert.match(listed, /Notes and bookmarks/);
+  assert.match(listed, /look here/);
 });
 
 test("no lab draws past its bottom border", async () => {

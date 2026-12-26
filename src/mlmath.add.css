@@ -1,0 +1,9 @@
+/* Maths-for-ML labs: vector arrows, loss heat and shape refusals. */
+.v3-mlmath{--v3-accent:var(--c-data);--v3-alt:var(--c-py)}
+.v3-mlmath .v3-canvas{height:clamp(180px,42vw,280px);touch-action:none;cursor:crosshair}
+.v3-mlmath .mlmath-refuse{color:var(--bad);font-weight:600}
+.v3-mlmath .mlmath-ok{color:var(--ok);font-weight:600}
+.v3-mlmath .mlmath-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;width:min(100%,16rem)}
+.v3-mlmath .mlmath-grid input{width:100%}
+.v3-mlmath .mlmath-pair{display:grid;gap:.6rem}
+@media (max-width:640px){.v3-mlmath .mlmath-pair{grid-template-columns:minmax(0,1fr)}}

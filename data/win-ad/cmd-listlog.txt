@@ -1,0 +1,8 @@
+
+LogMode  MaximumSizeInBytes RecordCount LogName
+-------  ------------------ ----------- -------
+Circular           20971520       15004 Security
+Circular           20971520        1094 System
+Circular           20971520         162 Application
+
+

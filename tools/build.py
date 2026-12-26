@@ -61,6 +61,7 @@ def js_json(obj):
 
 # Same as EXTRA in src/engine.js: pages the engine generates rather than chapters.
 SPECIAL = [{'id': 'contents', 'title': 'Contents', 'sub': 'Every chapter of the book, part by part'},
+           {'id': 'paths', 'title': 'Learning Paths', 'sub': 'Named routes through chapters of the book'},
            {'id': 'atlas', 'title': 'Command Atlas', 'sub': 'Every command in the book, searchable'},
            {'id': 'practice', 'title': 'Practice Hub', 'sub': 'Exercises, checkpoints, projects and the practice terminal'},
            {'id': 'glossary', 'title': 'Glossary', 'sub': 'Every term, one line each'},

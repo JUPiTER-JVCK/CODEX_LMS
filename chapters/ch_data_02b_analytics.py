@@ -191,10 +191,53 @@ blocks = [
                last[device] = value
            return out
        ''',
-       hints=['Sort first. Tuples sort by device, then by day.', 'Keep the last value of each device in a dictionary: that is PARTITION BY.'],
+       hints=['`lag()` needs rows in partition order; tuples sort by device, then by day.', 'Each row may look at its predecessor in the same partition, like the `change` column in the latency example.'],
        starter='def changes(rows):\n    return []',
        check='assert changes([("b",1,5),("a",2,9),("a",1,4)]) == [("a",1,None),("a",2,5),("b",1,None)]\nassert changes([]) == []\nassert changes([("a",1,3),("a",2,3)])[1][2] == 0',
        why='One dictionary entry per device is all the memory that is needed, because the rows arrive in order. The database works in the same way, which is why a window function is usually cheaper than joining the table with itself.'),
+    EX('sqlan-ex-fanout', 'Summarise before you join', 'py',
+       'Outages are `(device, minutes)` pairs and tickets are `(device, ticket_id)` pairs. Joining both tables directly multiplies rows. Write `totals(outages, tickets)`: return a sorted list of `(device, total_minutes, ticket_count)` with each minute and ticket counted once.',
+       '''
+       def totals(outages, tickets):
+           minutes, counts = {}, {}
+           for device, m in outages:
+               minutes[device] = minutes.get(device, 0) + m
+           for device, _ in tickets:
+               counts[device] = counts.get(device, 0) + 1
+           return [(d, minutes.get(d, 0), counts.get(d, 0)) for d in sorted(set(minutes) | set(counts))]
+       ''',
+       hints=['Add up outages and tickets in two separate passes first.', 'Outer join the summaries: a device may appear in only one of the lists.'],
+       starter='def totals(outages, tickets):\n    return [(d, sum(m for dev, m in outages if dev == d), sum(1 for dev, _ in tickets if dev == d)) for d in {d for d, _ in outages}]',
+       check='assert totals([(1,10),(1,20),(2,5)], [(1,101),(1,102),(2,201)]) == [(1,30,2),(2,5,1)]\nassert totals([], [(3,1)]) == [(3,0,1)]\nassert totals([(4,7)], []) == [(4,7,0)]',
+       why='Two “many” sides joined through the same “one” multiply every row. Each table must reach “one row per device” before they meet.'),
+    EX('sqlan-ex-latest', 'The newest ticket of each device', 'py',
+       'Tickets are `(device, ticket_id, opened)` tuples; `opened` sorts correctly as text. Write `newest(tickets)`: return `(device, ticket_id)` for the newest ticket of each device, sorted by device.',
+       '''
+       def newest(tickets):
+           best = {}
+           for device, ticket_id, opened in tickets:
+               if device not in best or opened > best[device][0]:
+                   best[device] = (opened, ticket_id)
+           return sorted((device, best[device][1]) for device in best)
+       ''',
+       hints=['One row per device, like the `row_number` example with `n = 1`.', 'Sort the result by device at the end.'],
+       starter='def newest(tickets):\n    return sorted((d, t) for d, t, _ in tickets)',
+       check='assert newest([(2,"b","2026-03-02"),(1,"a","2026-03-01"),(1,"c","2026-03-03")]) == [(1,"c"),(2,"b")]\nassert newest([]) == []\nassert newest([(5,"x","2026-01-01"),(5,"y","2026-01-01")])[0][1] in ("x","y")',
+       why='This is `row_number() OVER (PARTITION BY device ORDER BY opened DESC)` with `n = 1`, without SQL’s rule that `WHERE` runs before windows.'),
+    EX('sqlan-ex-pivot', 'Turn kinds into columns', 'py',
+       'Devices are `(site, kind)` pairs where `kind` is `router`, `switch` or `ap`. Write `by_site(devices)`: return a sorted list of `(site, routers, switches, aps)` counts.',
+       '''
+       def by_site(devices):
+           counts = {}
+           for site, kind in devices:
+               row = counts.setdefault(site, {"router": 0, "switch": 0, "ap": 0})
+               row[kind] += 1
+           return sorted((site, row["router"], row["switch"], row["ap"]) for site, row in counts.items())
+       ''',
+       hints=['A dictionary keyed by site is the GROUP BY.', 'Count each kind inside that site’s row.'],
+       starter='def by_site(devices):\n    return []',
+       check='assert by_site([("East","router"),("East","switch"),("East","router"),("West","ap")]) == [("East",2,1,0),("West",0,0,1)]\nassert by_site([]) == []',
+       why='This is the pivot with `FILTER (WHERE kind = …)` from earlier in the chapter: each kind becomes its own column in the result.'),
     CHECK('sqlan-check', 'Check your understanding',
           Q('A device has 2 outages and 4 tickets. How many rows does joining it to both tables give?', [('8', True), ('6', False), ('4', False)], 'Every outage pairs with every ticket. Sums over either table are then too large.'),
           Q('What does a window function do that GROUP BY does not?', [('Keeps every row while computing across several', True), ('Runs faster', False), ('Removes duplicates', False)], 'The rows stay; each gets a value computed from the rows its window can see.'),
@@ -259,7 +302,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('sql-analytics', 'SQL for Analysis: Joins, Windows and Time',
-                  'Answer a real complaint with SQL that runs in this page, then with DuckDB on your own files.', 'sql', 90,
+                  'Answer a real complaint with SQL that runs in this page, then with DuckDB on your own files.', 'sql', 125,
                   ['Name the grain of a table and join without counting twice', 'Compare rows with window functions', 'Find gaps, walk hierarchies and compute percentiles', 'Query CSV and Parquet files with DuckDB'],
                   blocks, [('grain', 'what one row of a table or result stands for'),
                            ('fan-out', 'the multiplication of rows when two “many” tables are joined through the same “one”'),

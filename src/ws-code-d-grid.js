@@ -365,6 +365,12 @@
       setBit(ev.x, ev.y, ev.d);
       st.x = ev.x; st.y = ev.y; st.d = ev.d; st.e = ev.e; st.c = ev.c; chips();
     }
+    function markBitSolved() {
+      var key = 'bg:' + def.id;
+      K.S.done[key] = 1;
+      if (K.noteCompleted) K.noteCompleted(key);
+      K.save();
+    }
     function finish() {
       busy = false; runB.textContent = '▶ Run'; stepB.textContent = 'Step';
       var bad = judge(def, g, res, code[lang]);
@@ -376,7 +382,7 @@
         out += '<p class="cxg-msg ok"><b>Solved on map ' + (wi + 1) + '.</b> A good program works everywhere: press <b>Check all ' + worlds.length + ' maps</b> to test the others.</p>'; root.classList.add('cxg-won');
       } else if (!bad.length) {
         out += '<p class="cxg-msg ok"><b>Solved!</b> Bit did exactly what you asked.</p>'; root.classList.add('cxg-won');
-        K.S.done['bg:' + def.id] = 1; K.save();
+        markBitSolved();
       } else if (!res.err) out += '<p class="cxg-msg warn"><b>Not yet.</b> ' + bad.map(esc).join(' ') + '</p>';
       resEl.className = 'cxg-res show'; resEl.innerHTML = out;
       svg.setAttribute('aria-label', 'Bit is at column ' + (st.x + 1) + ', row ' + (st.y + 1) + ', facing ' + DIRNAME[st.d]);
@@ -411,7 +417,7 @@
         var first = -1; rows.forEach(function (x, k) { if (x.bad.length && first < 0) first = k; });
         if (first >= 0 && first !== wi) loadWorld(first); else reset(false);
         var html = '<ul class="cxg-all">' + rows.map(function (x, k) { return '<li class="' + (x.bad.length ? 'no' : 'yes') + '"><b>Map ' + (k + 1) + '</b> ' + (x.bad.length ? '✗ ' + esc(x.bad[0]) : '✓ solved') + '</li>'; }).join('') + '</ul>';
-        if (first < 0) { html += '<p class="cxg-msg ok"><b>Solved on every map!</b> Your program does not depend on one lucky layout.</p>'; root.classList.add('cxg-won'); K.S.done['bg:' + def.id] = 1; K.save(); }
+        if (first < 0) { html += '<p class="cxg-msg ok"><b>Solved on every map!</b> Your program does not depend on one lucky layout.</p>'; root.classList.add('cxg-won'); markBitSolved(); }
         else html += '<p class="cxg-msg warn"><b>Not on every map yet.</b> Map ' + (first + 1) + ' is showing: press <b>Run</b> or <b>Step</b> to watch what goes wrong there.</p>';
         resEl.className = 'cxg-res show'; resEl.innerHTML = html;
       })();

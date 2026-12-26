@@ -40,7 +40,9 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#formats` | `art`, `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `jpegdct`, `jpegscans`, `exifmap`, `polyglot` |
 | Data Representation and Algorithms | `#codes` | `art`, `apex`, `poster` |
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
+| Hardware and Operating Systems | `#hw-embedded` | `hwembvoltage`, `hwembuart`, `hwembi2c`, `hwembspi`, `hwembdebug`, `hwembsample`, `hwembchannels`, `hwembbus` |
 | Hardware and Operating Systems | `#os-internals` | `art`, `apex` |
+| Hardware and Operating Systems | `#c-memory` | `cmemcompile`, `cmempointers`, `cmemstack`, `cmembranch`, `cmemheap`, `cmemsanitizer`, `cmemdisasm` |
 | Networking | `#networks` | `art`, `layers`, `apex`, `hdrgrid`, `handshake`, `dns`, `http`, `sim` |
 | Networking | `#addressing` | `art`, `baseconv`, `subnet`, `cidrquiz`, `apex` |
 | Networking | `#net-local` | `art`, `myvalues`, `sim` |
@@ -90,6 +92,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Servers and Cloud | `#distributed` | `art`, `apex` |
 | Servers and Cloud | `#reliability` | `art`, `apex` |
 | Machine Learning | `#ml` | `art`, `mlgrad`, `mlneighbours`, `mlconf` |
+| Machine Learning | `#ml-maths` | `mlmathvectors`, `mlmathdot`, `mlmathmatvec`, `mlmathshapes`, `mlmathderivative`, `mlmathpartials`, `mlmathgradient` |
 | Machine Learning | `#ml-linear` | `art`, `apex`, `nnplay` |
 | Machine Learning | `#ml-trees` | `art`, `codestep`, `apex` |
 | Machine Learning | `#ml-unsup` | `art`, `apex` |
@@ -125,12 +128,15 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Defensive Security | `#netsec` | `art`, `apex`, `fwlab`, `segmentlab` |
 | Defensive Security | `#sec-identity` | `art`, `apex`, `hkmfa`, `hkrelay`, `hkrecovery`, `hkphish` |
 | Defensive Security | `#sec-access` | `art`, `seqview`, `apex`, `hkoauth`, `hkfix` |
+| Defensive Security | `#win-ad` | `winadpipeline`, `winadtoken`, `winaddacl`, `winadlogon`, `winadfilter`, `winadpolicy`, `winadspray`, `winadadmin`, `winaddownload` |
 | Defensive Security | `#sec-web` | `art`, `apex` |
 | Defensive Security | `#sec-memory` | `art`, `apex` |
 | Defensive Security | `#sec-sandbox` | `art`, `apex` |
 | Defensive Security | `#sec-supply` | `art`, `hksupply`, `apex` |
 | Defensive Security | `#sec-files` | `art`, `polybuild`, `poster` |
+| Defensive Security | `#re-malware` | `remalargs`, `remalframe`, `remalbranch`, `remalmatch`, `remalghidra`, `remalstring`, `remalyara`, `remalversions`, `remalfiles` |
 | Defensive Security | `#sec-detect` | `art`, `apex`, `detectlab` |
+| Defensive Security | `#forensics` | `forenmmls`, `forenfsstat`, `foreninode`, `forenicat`, `forenmactime`, `forenmemory`, `forenreuse`, `forencase` |
 | Defensive Security | `#defend` | `art`, `triage` |
 | Wireless and Radio | `#rf-physics` | `art`, `rflink` |
 | Wireless and Radio | `#sdr-basics` | `art`, `rfiq`, `apex`, `rffold` |

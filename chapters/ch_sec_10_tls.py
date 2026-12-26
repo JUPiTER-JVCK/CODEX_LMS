@@ -218,6 +218,93 @@ blocks += [
        assert "'kex': 'RSA'" in out, "Print the parsed dict"
        '''),
 
+    EX('tls-ex-grade-suites', 'Pick the strongest suite', 'py',
+       '''You are tightening a TLS 1.2 server's list. Write `best_suite(names)` that returns one cipher suite string from `names`, chosen the way the **Look for / Avoid** table in this chapter would: keep the strong combinations, drop the weak ones, and on a tie return the lexicographically first name. Test on these four suites and print the winner:
+
+- `TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384`
+- `TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`
+- `TLS_RSA_WITH_AES_256_CBC_SHA`
+- `TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA`''',
+       '''
+       def rank(name):
+           fs = "ECDHE" in name or "DHE_RSA" in name or "DHE_ECDSA" in name
+           aead = "GCM" in name or "POLY1305" in name or "CCM" in name
+           weak = "RC4" in name or "3DES" in name or "_CBC_" in name
+           return (-int(fs), -int(aead), int(weak), name)
+
+       def best_suite(names):
+           return min(names, key=rank)
+
+       options = (
+           "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+           "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+           "TLS_RSA_WITH_AES_256_CBC_SHA",
+           "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA",
+       )
+       print(best_suite(options))
+       ''',
+       hints=['Use the **Avoid** column to rule names out before you rank what remains.', 'If two names are equally good on those rules, compare the strings.'],
+       why='''This is the decision scanners automate: drop RSA key transport and CBC, keep ECDHE with GCM or ChaCha20-Poly1305, and only then worry about symmetric key length.''',
+       starter='''
+       def best_suite(names):
+           return names[0]
+       ''',
+       check='''
+       options = (
+           "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+           "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+           "TLS_RSA_WITH_AES_256_CBC_SHA",
+           "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA",
+       )
+       assert best_suite(options) == "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+       assert best_suite(("TLS_RSA_WITH_AES_256_CBC_SHA", "TLS_DHE_RSA_WITH_AES_128_CBC_SHA")) == "TLS_DHE_RSA_WITH_AES_128_CBC_SHA"
+       assert best_suite(("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256", "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384")) == "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+       assert best_suite(("TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256")) == "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+       assert best_suite((
+           "TLS_RSA_WITH_AES_256_CBC_SHA",
+           "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+           "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+       )) == "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+       assert out.strip() == "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384", repr(out)
+       '''),
+
+    EX('tls-ex-observer', 'What the path can still see', 'py',
+       '''A capture of one TLS 1.3 visit holds `client`, `server`, `sni`, `lengths` and `gaps`. The key `body` is present and empty, because the page text was encrypted. ECH was not used. Write `observer_notes(capture)` that returns a **sorted** tuple naming what that capture still reveals. Use `client_ip`, `server_ip`, `sni`, `record_lengths`, `packet_timing` and `http_body`. Leave out a name whose value is missing. Print the length of the tuple and its first name.''',
+       '''
+       def observer_notes(capture):
+           names = []
+           if capture.get("client"):
+               names.append("client_ip")
+           if capture.get("server"):
+               names.append("server_ip")
+           if capture.get("sni"):
+               names.append("sni")
+           if capture.get("lengths"):
+               names.append("record_lengths")
+           if capture.get("gaps"):
+               names.append("packet_timing")
+           if capture.get("body"):
+               names.append("http_body")
+           return tuple(sorted(names))
+
+       capture = {"client": "203.0.113.8", "server": "198.51.100.4", "sni": "shop.example", "lengths": [120, 840], "gaps": [4, 7], "body": None}
+       notes = observer_notes(capture)
+       print(len(notes), notes[0])
+       ''',
+       hints=['Walk the capture and keep only what is written there in the clear.', 'A missing body means the observer does not have the page contents. Do not invent a field the capture does not show.'],
+       why='''Threat modelling for TLS must separate confidentiality of content from the destination and the shape of the traffic.''',
+       starter='''
+       def observer_notes(capture):
+           return ("http_body",)
+       ''',
+       check='''
+       capture = {"client": "203.0.113.8", "server": "198.51.100.4", "sni": "shop.example", "lengths": [120, 840], "gaps": [4, 7], "body": None}
+       notes = observer_notes(capture)
+       assert notes == ("client_ip", "packet_timing", "record_lengths", "server_ip", "sni")
+       assert observer_notes({"client": "203.0.113.8", "body": None}) == ("client_ip",)
+       assert "http_body" not in notes
+       '''),
+
     EX('tls-ex-read-the-error', 'Diagnose the handshake', 'think',
        '''For each failure say what is wrong and the safe fix: (a) `curl: (60) SSL certificate problem: unable to get local issuer certificate`, against a server that works in your browser; (b) `curl: (35) ... alert protocol version` when a very old appliance is called with a modern client; (c) `curl: (60) SSL: no alternative certificate subject name matches target host name 'api.example.com'` and the certificate lists `*.example.com` and `example.com` only for a request to `api.v2.example.com`; (d) a security scan reports your server accepts `TLS_RSA_WITH_AES_128_CBC_SHA`.''',
        '''(a) the server did not send the intermediate certificate (the browser fetches it through AIA, curl does not), or curl does not trust a private CA. Fix the server's chain (send leaf + intermediates) or give curl the CA with --cacert. Never use -k
@@ -271,7 +358,7 @@ terms = [
 
 CHAPTER = chapter('tls', 'TLS: Encryption in Transit',
                   'The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac',
-                  'crypto-pki', 65,
+                  'crypto-pki', 90,
                   ['Describe what TLS provides and what it does not, and trace the versions from SSL 2.0 to TLS 1.3',
                    'Follow a TLS 1.3 handshake step by step, and say what an observer can see at each step',
                    'Decode a cipher suite, and tell a good one (ECDHE, AEAD) from a weak one',

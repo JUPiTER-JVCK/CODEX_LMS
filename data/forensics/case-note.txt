@@ -1,0 +1,26 @@
+Case note for book.raw
+
+Image: book.raw
+SHA-256: c33d526c165156d745a7ee87e76822c4fa26c8869e6909ceb8ee64681b58a9b0
+Size: 67108864 bytes
+The page ships book.raw.gz, SHA-256 43d5647f79476203f42a3a71a8946fe7034029f3cb8cea2dd7a90492a1b5a271. Unpacking that file gives the same book.raw and the same SHA-256.
+Zone: UTC
+NTFS stores file times in UTC. The captured mactime listing in mactime.txt was printed in UTC. mactime-america-new-york.txt is the same body file printed in America/New_York.
+
+Question: What happened on this disk before the files were deleted?
+
+Deletion times come from the NTFS change journal, not from MFT times.
+The journal still holds these delete records:
+- partial.txt FILE_DELETE CLOSE at 2026-12-26 07:53:52 UTC (journal record 50-1). fls -d -r does not list partial.txt. Entry 50 now names replacement.txt. istat of replacement.txt prints Sequence: 2.
+- recover.txt FILE_DELETE CLOSE at 2026-12-26 07:55:12 UTC (journal record 49-1). fls -d -r still lists case/recover.txt, and icat 49 returns 26640 bytes. The journal delete names sequence 1. istat of recover.txt prints Sequence: 2.
+
+The MFT times are file times. They are not a deletion clock.
+Do not treat Created, File Modified, MFT Modified or Accessed as the time of deletion.
+
+The workflow body file from fls -m listed only the root. body.txt in this set was written from this same book.raw with fls -o 128 -r -m /. mactime.txt and mactime-america-new-york.txt were printed from that body file.
+
+The memory image is not included.
+The Linux process list is the captured linux.pslist and linux.pstree text.
+Windows Volatility plugins: NOT RUN.
+No Windows memory image was captured.
+Do not claim that a memory image was examined.

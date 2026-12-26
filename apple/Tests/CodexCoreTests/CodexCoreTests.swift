@@ -80,7 +80,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         let rows = toc.parts.flatMap { toc.rows(in: $0) }
         XCTAssertEqual(Set(rows.map(\.id)).count, rows.count)
-        XCTAssertEqual(toc.chapters.count, 190)
+        XCTAssertEqual(toc.chapters.count, 196)
         XCTAssertEqual(rows.filter { !$0.isListing }.map(\.chapter.id), toc.chapters.map(\.id))
         XCTAssertEqual(rows.filter(\.isListing).count, 35)
         for row in rows {
@@ -92,6 +92,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         XCTAssertEqual(toc.homePart(of: "wifi"), "rf")
         XCTAssertEqual(toc.homePart(of: "atlas"), "ref")
+        XCTAssertEqual(toc.homePart(of: "paths"), "start")
         XCTAssertNil(toc.homePart(of: "missing"))
     }
 
@@ -139,6 +140,55 @@ final class CodexCoreTests: XCTestCase {
         XCTAssertEqual(last.numberLabel, String(toc.chapters.count - 1), "three digits are shown in full")
         XCTAssertEqual(toc.chapters.first?.numberLabel, "00", "short numbers get a zero in front")
         XCTAssertTrue(search.search(last.plainTitle).contains { $0.kind == .chapter && $0.route == last.id })
+    }
+
+    func testStateKeepsCompletedDates() throws {
+        let json = #"{"done":{"ex-1":1},"completed":{"ex-1":"2024-05-10","ex-2":"2024-05-11"}}"#
+        let s = BookState.decode(Data(json.utf8))
+        let fields = try JSONDecoder().decode([String: JSONValue].self, from: s.encoded())
+        XCTAssertEqual(fields["completed"], .object(["ex-1": .string("2024-05-10"), "ex-2": .string("2024-05-11")]))
+        let again = BookState.decode(s.encoded())
+        XCTAssertEqual(fields["completed"], try XCTUnwrap(JSONDecoder().decode([String: JSONValue].self, from: again.encoded())["completed"]))
+    }
+
+    func testOldDoneSaveDoesNotInventACompletionDate() throws {
+        let json = #"{"done":{"ex-1":1},"theme":"dark","last":"dns"}"#
+        let s = BookState.decode(Data(json.utf8))
+        XCTAssertTrue(s.isDone("ex-1"))
+        let fields = try JSONDecoder().decode([String: JSONValue].self, from: s.encoded())
+        XCTAssertNil(fields["completed"])
+    }
+
+    func testOldSaveWithoutNotesOrBookmarksOpens() throws {
+        let json = #"{"done":{"ex-1":1},"theme":"dark","last":"dns"}"#
+        let s = BookState.decode(Data(json.utf8))
+        XCTAssertTrue(s.isDone("ex-1"))
+        XCTAssertEqual(s.last, "dns")
+        let fields = try JSONDecoder().decode([String: JSONValue].self, from: s.encoded())
+        XCTAssertNil(fields["notes"])
+        XCTAssertNil(fields["bookmarks"])
+    }
+
+    func testStateKeepsNotesAndBookmarks() throws {
+        let json = #"{"done":{"ex-1":1},"notes":{"dns":{"text":"Read the resolver twice.","updated":"2026-03-01"}},"bookmarks":[{"href":"dns/practice","title":"Practice"}]}"#
+        let s = BookState.decode(Data(json.utf8))
+        let fields = try JSONDecoder().decode([String: JSONValue].self, from: s.encoded())
+        XCTAssertEqual(fields["notes"], .object(["dns": .object(["text": .string("Read the resolver twice."), "updated": .string("2026-03-01")])]))
+        XCTAssertEqual(fields["bookmarks"], .array([.object(["href": .string("dns/practice"), "title": .string("Practice")])]))
+        let again = BookState.decode(s.encoded())
+        let againFields = try JSONDecoder().decode([String: JSONValue].self, from: again.encoded())
+        XCTAssertEqual(againFields["notes"], fields["notes"])
+        XCTAssertEqual(againFields["bookmarks"], fields["bookmarks"])
+        XCTAssertTrue(again.isDone("ex-1"))
+    }
+
+    func testStateKeepsFormatAndAnUnknownField() throws {
+        let json = #"{"done":{"ex-1":1},"format":1,"futureNote":"keep-me"}"#
+        let again = BookState.decode(BookState.decode(Data(json.utf8)).encoded())
+        let fields = try JSONDecoder().decode([String: JSONValue].self, from: again.encoded())
+        XCTAssertEqual(fields["futureNote"], .string("keep-me"))
+        XCTAssertEqual(fields["format"], .number(1))
+        XCTAssertTrue(again.isDone("ex-1"))
     }
 
     func testStateKeepsUnknownFieldsWhenThemeChanges() throws {

@@ -1,0 +1,42 @@
+
+   TypeName: System.Diagnostics.Eventing.Reader.EventLogRecord
+
+Name                 MemberType   Definition
+----                 ----------   ----------
+Dispose              Method       void Dispose(), void IDisposable.Dispose()
+Equals               Method       bool Equals(System.Object obj)
+FormatDescription    Method       string FormatDescription(), string FormatDescription(System.Collections.Generic.IEnum…
+GetHashCode          Method       int GetHashCode()
+GetPropertyValues    Method       System.Collections.Generic.IList[System.Object] GetPropertyValues(System.Diagnostics.…
+GetType              Method       type GetType()
+ToString             Method       string ToString()
+ToXml                Method       string ToXml()
+Message              NoteProperty string Message=An account was successfully logged on.…
+ActivityId           Property     System.Nullable[guid] ActivityId {get;}
+Bookmark             Property     System.Diagnostics.Eventing.Reader.EventBookmark Bookmark {get;}
+ContainerLog         Property     string ContainerLog {get;}
+Id                   Property     int Id {get;}
+Keywords             Property     System.Nullable[long] Keywords {get;}
+KeywordsDisplayNames Property     System.Collections.Generic.IEnumerable[string] KeywordsDisplayNames {get;}
+Level                Property     System.Nullable[byte] Level {get;}
+LevelDisplayName     Property     string LevelDisplayName {get;}
+LogName              Property     string LogName {get;}
+MachineName          Property     string MachineName {get;}
+MatchedQueryIds      Property     System.Collections.Generic.IEnumerable[int] MatchedQueryIds {get;}
+Opcode               Property     System.Nullable[short] Opcode {get;}
+OpcodeDisplayName    Property     string OpcodeDisplayName {get;}
+ProcessId            Property     System.Nullable[int] ProcessId {get;}
+Properties           Property     System.Collections.Generic.IList[System.Diagnostics.Eventing.Reader.EventProperty] Pr…
+ProviderId           Property     System.Nullable[guid] ProviderId {get;}
+ProviderName         Property     string ProviderName {get;}
+Qualifiers           Property     System.Nullable[int] Qualifiers {get;}
+RecordId             Property     System.Nullable[long] RecordId {get;}
+RelatedActivityId    Property     System.Nullable[guid] RelatedActivityId {get;}
+Task                 Property     System.Nullable[int] Task {get;}
+TaskDisplayName      Property     string TaskDisplayName {get;}
+ThreadId             Property     System.Nullable[int] ThreadId {get;}
+TimeCreated          Property     System.Nullable[datetime] TimeCreated {get;}
+UserId               Property     System.Security.Principal.SecurityIdentifier UserId {get;}
+Version              Property     System.Nullable[byte] Version {get;}
+
+
