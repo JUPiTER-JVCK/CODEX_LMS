@@ -356,7 +356,7 @@
      "kind": "pipe",
      "desc": "Keep only the log lines whose client appears in a block list",
      "code": "grep -F -f ips.txt access.log | wc -l",
-     "out": "55",
+     "out": "      55",
      "anat": null,
      "line": 115
     },
