@@ -11879,7 +11879,7 @@
    "sub": "Read an image name, write a Dockerfile a colleague would accept, and say why stop can still wait.",
    "part": "srv",
    "section": "Running services",
-   "time": 160,
+   "time": 135,
    "level": "intermediate",
    "sections": [
     {

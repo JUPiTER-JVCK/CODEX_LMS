@@ -1,0 +1,690 @@
+/* Docker in Depth labs and diagrams. Each lab owns its controls. Teaching models, not a daemon. */
+(function () {
+  'use strict';
+  const V = window.__viz, h = V.h, W = window.__widgets;
+
+  function norm(s) {
+    return String(s || '').trim().toLowerCase().replace(/,/g, '').replace(/\s+/g, ' ');
+  }
+  function note(text) {
+    return h('p', { class: 'dock-note', text: text });
+  }
+  function resultBox() {
+    const out = h('p', { class: 'dock-result', text: 'Use the controls, then check.', role: 'status' });
+    return out;
+  }
+  function setResult(el, text, kind) {
+    el.className = 'dock-result' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+  function evidence(label) {
+    const pre = h('pre', { class: 'dock-evidence', text: '' });
+    pre.setAttribute('aria-label', label);
+    return pre;
+  }
+  function button(parent, label, onClick) {
+    return V.button(parent, label, onClick);
+  }
+  function field(form, labId, id, label, kind, options) {
+    const row = h('div', { class: 'dock-row' });
+    const lab = h('label', { text: label });
+    lab.htmlFor = labId + '-' + id;
+    row.append(lab);
+    let input;
+    if (kind === 'choice') {
+      input = h('select', { id: labId + '-' + id });
+      input.append(h('option', { value: '', text: 'Choose' }));
+      options.forEach(function (opt) { input.append(h('option', { value: opt.v, text: opt.text })); });
+    } else {
+      input = h('input', { id: labId + '-' + id, type: 'text' });
+      input.setAttribute('autocomplete', 'off');
+    }
+    row.append(input);
+    form.append(row);
+    return input;
+  }
+  function gradeChoice(input, options, empty) {
+    const opt = options.find(function (o) { return o.v === input.value; });
+    if (!opt) return empty;
+    if (!opt.ok) return opt.msg;
+    return '';
+  }
+  function gradeText(input, accept, miss, wrong) {
+    const got = norm(input.value);
+    if (!got) return miss.replace('Look', 'The box is empty. Look');
+    if (accept.some(function (a) { return norm(a) === got; })) return '';
+    const hit = (wrong || []).find(function (w) { return w.match.some(function (m) { return norm(m) === got; }); });
+    return hit ? hit.msg : miss;
+  }
+
+  W.dockdigest = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-dock-digest';
+    const root = V.card(a.title || 'Name, tag and digest', a.about || 'Pull by tag or by digest, then move the tag. The short labels are not real manifest hashes.');
+    root.append(note('Simplified model. D1 and D2 stand in for digests so the two pulls stay readable. A real digest hashes the manifest.'));
+    let host = 'arm64', image = 'hello:1', how = 'tag', moved = false, pulled = false;
+    const controls = h('div', { class: 'dock-controls' });
+    V.select(controls, 'Host', [['arm64', 'arm64'], ['amd64', 'amd64']], function (v) { host = v; pulled = false; draw(); }, 'arm64');
+    V.select(controls, 'Image', [['hello:1', 'hello:1'], ['legacy:1', 'legacy:1']], function (v) { image = v; pulled = false; draw(); }, 'hello:1');
+    V.select(controls, 'Pull by', [['tag', 'tag'], ['digest', 'digest recorded before any move']], function (v) { how = v; pulled = false; draw(); }, 'tag');
+    button(controls, 'Pull', function () { pulled = true; draw(); });
+    button(controls, 'The publisher moved the tag', function () { moved = true; pulled = false; draw(); });
+    const ev = evidence('Asked and got');
+    function digestNow() {
+      if (image === 'legacy:1') return 'D-legacy';
+      return moved ? 'D2' : 'D1';
+    }
+    function draw() {
+      const asked = how === 'tag' ? image : (image.split(':')[0] + '@' + (image === 'hello:1' ? 'D1' : 'D-legacy'));
+      const got = !pulled ? 'Press Pull.' : digestNow();
+      const lines = [
+        'Host: ' + host,
+        'Asked: ' + asked,
+        'Got: ' + got,
+      ];
+      if (moved && image === 'hello:1') lines.push('Warning: the publisher moved hello:1. A pull by tag no longer gets the digest from before the move.');
+      if (pulled && image === 'legacy:1' && host === 'arm64') lines.push('needs emulation. The command is a script. The pull did not fail.');
+      if (pulled && image === 'legacy:1' && host === 'amd64') lines.push('runs natively on this amd64 host.');
+      if (pulled && image === 'hello:1') lines.push('hello:1 has a variant for ' + host + '.');
+      ev.textContent = lines.join('\n');
+    }
+    const pullOpts = [
+      { v: 'tag', text: 'Pull hello:1 again, because the name is unchanged', ok: false, msg: 'A tag can move. Use the digest from before the move.' },
+      { v: 'digest', text: 'Pull the earlier digest', ok: true },
+      { v: 'latest', text: 'Pull latest, which is a second moving name', ok: false, msg: 'latest is another tag. It can move as well.' },
+    ];
+    const whyOpts = [
+      { v: 'label', text: 'The digest column is only a label', ok: false, msg: 'The digest names the bytes. The tag does not.' },
+      { v: 'deleted', text: 'The warning means the image was deleted', ok: false, msg: 'The moved-tag warning says the bytes behind the tag changed.' },
+      { v: 'moves', text: 'A tag can move', ok: true },
+    ];
+    const legOpts = [
+      { v: 'script', text: 'A script runs natively on any host', ok: false, msg: 'The interpreter inside an amd64 image is amd64.' },
+      { v: 'emu', text: 'It needs emulation', ok: true },
+      { v: 'fail', text: 'The pull fails, so there is nothing to run', ok: false, msg: 'The lab marks needs emulation. It does not mark the pull as failed.' },
+    ];
+    const form = h('div', { class: 'dock-form' });
+    const pullIn = field(form, id, 'what-to-pull', 'What to pull after the move', 'choice', pullOpts);
+    const whyIn = field(form, id, 'why-the-tag', 'Why the tag is not enough', 'choice', whyOpts);
+    const legIn = field(form, id, 'legacy-on-arm64', 'legacy:1 on arm64', 'choice', legOpts);
+    const out = resultBox();
+    const row = h('div', { class: 'dock-row' });
+    button(row, 'Check', function () {
+      if (!moved) { setResult(out, 'Move the tag, then pull hello:1 again and read the warning.', 'bad'); return; }
+      if (!pulled || image !== 'legacy:1' || host !== 'arm64') { setResult(out, 'Set the host to arm64, choose legacy:1, and pull. Then read the platform line.', 'bad'); return; }
+      const msgs = [
+        gradeChoice(pullIn, pullOpts, 'What to pull is empty. Choose an answer, then check again.'),
+        gradeChoice(whyIn, whyOpts, 'Why the tag is not enough is empty. Choose an answer, then check again.'),
+        gradeChoice(legIn, legOpts, 'legacy:1 on arm64 is empty. Choose an answer, then check again.'),
+      ].filter(Boolean);
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else setResult(out, 'The tag moved. The earlier digest is the pull that keeps the bytes. legacy:1 needs emulation on arm64.', 'ok');
+    }, true);
+    root.append(controls, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  W.dockorder = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-dock-order';
+    const root = V.card(a.title || 'Dockerfile order, context and base', a.about || 'Select a line, then Move up or Move down. Teaching units are not megabytes.');
+    root.append(note('Simplified model. Context starts at 40 units. .git is 30. .env is 1 and is a secret. These units are not megabytes.'));
+    let lines = [
+      'FROM python:3.13',
+      'COPY . .',
+      'RUN pip install -r requirements.txt',
+      'COPY requirements.txt .',
+      'CMD python app.py',
+    ];
+    let pick = 0, base = 'full', ignoreGit = false, ignoreEnv = false, compiled = false;
+    const controls = h('div', { class: 'dock-controls' });
+    const cards = h('div', { class: 'dock-cards' });
+    V.select(controls, 'Base', [['full', 'full'], ['slim', 'slim'], ['alpine', 'Alpine'], ['distroless', 'distroless']], function (v) { base = v; draw(); }, 'full');
+    V.select(controls, 'Start command', [['shell', 'shell form'], ['exec', 'exec form']], function (v) {
+      lines[lines.length - 1] = v === 'exec' ? 'CMD ["python", "app.py"]' : 'CMD python app.py';
+      draw();
+    }, 'shell');
+    V.check(controls, 'Ignore .git', false, function (on) { ignoreGit = on; draw(); });
+    V.check(controls, 'Ignore .env', false, function (on) { ignoreEnv = on; draw(); });
+    V.check(controls, 'A dependency must be compiled', false, function (on) { compiled = on; draw(); });
+    button(controls, 'Move up', function () {
+      if (pick > 0) { const t = lines[pick - 1]; lines[pick - 1] = lines[pick]; lines[pick] = t; pick -= 1; }
+      draw();
+    });
+    button(controls, 'Move down', function () {
+      if (pick < lines.length - 1) { const t = lines[pick + 1]; lines[pick + 1] = lines[pick]; lines[pick] = t; pick += 1; }
+      draw();
+    });
+    const ev = evidence('Dockerfile, context and base');
+    function contextSize() {
+      let n = 9;
+      if (!ignoreGit) n += 30;
+      if (!ignoreEnv) n += 1;
+      return n;
+    }
+    function added() {
+      return { full: 30, slim: 10, alpine: 4, distroless: 2 }[base];
+    }
+    function trade() {
+      if (base === 'full') return 'Full adds compilers and a second distro Python.';
+      if (base === 'slim') return 'Slim is smaller and may need a compiler in a build stage.';
+      if (base === 'alpine') return compiled ? 'Alpine uses musl. A compiled dependency may find no musl wheel, and a compiler may be needed.' : 'Alpine is small and uses musl.';
+      return 'Distroless has no shell. The start command must be exec form.';
+    }
+    function execForm() {
+      return lines[lines.length - 1].indexOf('CMD [') === 0;
+    }
+    function draw() {
+      cards.textContent = '';
+      lines.forEach(function (line, i) {
+        const b = h('button', { type: 'button', class: 'dock-card' + (i === pick ? ' on' : ''), text: (i + 1) + '. ' + line });
+        b.setAttribute('aria-pressed', String(i === pick));
+        b.addEventListener('click', function () { pick = i; draw(); });
+        cards.append(b);
+      });
+      const lockAt = lines.indexOf('COPY requirements.txt .');
+      const srcAt = lines.indexOf('COPY . .');
+      const order = lockAt >= 0 && srcAt >= 0 && lockAt < srcAt ? 'lock file before the source' : 'source copied before the lock file';
+      const secret = ignoreEnv ? 'no secret mark' : 'secret mark: .env is in the context';
+      const start = lines[lines.length - 1];
+      const rejected = base === 'distroless' && !execForm() ? '\nStart rejected: distroless has no shell.' : '';
+      ev.textContent = lines.join('\n') + '\nOrder: ' + order + '\nContext size: ' + contextSize() + ' teaching units. The note under this listing says these units are not megabytes.\n' + secret + '\nBase adds ' + added() + '. ' + trade() + '\nStart command: ' + start + rejected;
+    }
+    const form = h('div', { class: 'dock-form' });
+    const baseIn = field(form, id, 'base', 'Base', 'text');
+    const ignIn = field(form, id, 'ignore-path', 'Ignore path', 'text');
+    const startIn = field(form, id, 'start-command', 'Start command', 'text');
+    const sizeIn = field(form, id, 'context-size', 'Context size', 'text');
+    const out = resultBox();
+    const row = h('div', { class: 'dock-row' });
+    button(row, 'Check', function () {
+      const careful = ignoreGit && ignoreEnv && base === 'slim' && lines.indexOf('COPY requirements.txt .') < lines.indexOf('COPY . .') && execForm();
+      if (!careful) { setResult(out, 'Set the careful Dockerfile with the controls, then read the context size. Move up and Move down change the order.', 'bad'); return; }
+      const msgs = [];
+      if (!ignoreEnv) msgs.push('That box is the ignore list. Look at the secret mark. .env is still in the context.');
+      const baseMsg = gradeText(baseIn, ['slim', 'python slim', 'python:3.13-slim'], 'The base box is the careful base. Look at the slim line.', [
+        { match: ['alpine'], msg: 'That box is the base. Look at the trade-off line. Alpine uses musl.' },
+        { match: ['full', 'python:3.13'], msg: 'That box is the base. Look at the trade-off line. The full image adds compilers this app does not need.' },
+      ]);
+      if (baseMsg) msgs.push(baseMsg.indexOf('empty') >= 0 ? 'The base box is empty. Look at the slim line.' : baseMsg);
+      const ignMsg = gradeText(ignIn, ['.env', './.env', '.env*'], 'That box is the ignore list. Look at the secret mark. .env is still in the context.', [
+        { match: ['.git'], msg: 'That box is the ignore list. Look at the secret mark. .env is still in the context.' },
+      ]);
+      if (ignMsg) msgs.push(ignIn.value.trim() ? ignMsg : 'The ignore path box is empty. Look at the secret mark.');
+      if (base === 'distroless' && !execForm()) msgs.push('That box is the start command. Distroless has no shell. Look at the start-command line.');
+      else {
+        const st = gradeText(startIn, ['exec', 'exec form', 'json', 'cmd ["python", "app.py"]'], 'That box is the start command. Distroless has no shell. Look at the start-command line.', [
+          { match: ['shell', 'shell form', 'cmd python app.py'], msg: 'That box is the start command. Look at the start-command line. The careful start is exec form.' },
+        ]);
+        if (st) msgs.push(startIn.value.trim() ? st : 'The start command box is empty. Look at the start-command line.');
+      }
+      const sizeRaw = norm(sizeIn.value);
+      if (!sizeRaw) msgs.push('The context size box is empty. Look at the note under the size.');
+      else if (sizeRaw === '40' || sizeRaw === '40 mb' || sizeRaw === '9 mb' || sizeRaw.indexOf('mb') >= 0) msgs.push('That box is the size. These units are a model. Look at the note under the size.');
+      else if (sizeRaw !== '9' && sizeRaw !== '9 units') msgs.push('That box is the size. These units are a model. Look at the note under the size.');
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else setResult(out, 'The careful Dockerfile ignores .git and .env, uses slim, copies the lock file first, and starts in exec form. Context 9 teaching units.', 'ok');
+    }, true);
+    root.append(controls, cards, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  W.dockstop = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-dock-stop';
+    const root = V.card(a.title || 'The stop that still waits', a.about || 'Choose a scenario and send the stop. The result follows the documented rule, not a timed run of this page.');
+    root.append(note('Simplified model. The chapter quotes the Ubuntu runner timings beside this lab. This card shows who receives SIGTERM.'));
+    const scenes = {
+      shell: { line: 'CMD python app.py', pid: 'the shell is process 1', result: 'The program does not receive SIGTERM. The stop waits out the grace period.' },
+      nohandler: { line: 'CMD ["python", "app.py"]', pid: 'the program is process 1', result: 'The brackets are already there. Process 1 ignores SIGTERM. The stop waits.' },
+      handler: { line: 'CMD ["python", "app.py"]', pid: 'the program is process 1 and handles SIGTERM', result: 'The handler shuts the server down. The stop returns without that wait.' },
+      init: { line: 'CMD ["python", "app.py"] with --init', pid: 'docker-init is process 1', result: 'The init receives the signal, forwards it, and reaps children.' },
+    };
+    let scene = 'shell', sent = false, seen = {};
+    const controls = h('div', { class: 'dock-controls' });
+    V.select(controls, 'Scenario', [
+      ['shell', 'shell form'],
+      ['nohandler', 'exec form, no handler'],
+      ['handler', 'exec form, with a handler'],
+      ['init', 'exec form, with --init'],
+    ], function (v) { scene = v; sent = false; draw(); }, 'shell');
+    button(controls, 'Send stop', function () { sent = true; seen[scene] = true; draw(); });
+    const ev = evidence('Stop scenario');
+    function draw() {
+      const s = scenes[scene];
+      ev.textContent = 'Start: ' + s.line + '\nProcess 1: ' + s.pid + '\n' + (sent ? s.result : 'Press Send stop.');
+    }
+    const whyOpts = [
+      { v: 'shell', text: 'Exec form still starts a shell', ok: false, msg: 'Look at the scenario with exec form and no handler. The brackets are already there.' },
+      { v: 'pid1', text: 'PID 1 ignores SIGTERM', ok: true },
+      { v: 'always', text: 'docker stop always waits ten seconds', ok: false, msg: 'The handler scenario is the one that can stop without that wait.' },
+    ];
+    const changeOpts = [
+      { v: 'brackets', text: 'Change only the start command to exec form', ok: false, msg: 'The card already names exec form. The wait is still there.' },
+      { v: 'copy', text: 'Copy the scenario name and stop', ok: false, msg: 'The card already names the form. Say what to change.' },
+      { v: 'handler', text: 'Add a handler, or use --init', ok: true },
+    ];
+    const form = h('div', { class: 'dock-form' });
+    const whyIn = field(form, id, 'why-labapi-waits', 'Why labapi waits', 'choice', whyOpts);
+    const changeIn = field(form, id, 'what-to-change', 'What to change', 'choice', changeOpts);
+    const out = resultBox();
+    const row = h('div', { class: 'dock-row' });
+    button(row, 'Check', function () {
+      if (!seen.nohandler || !seen.handler) { setResult(out, 'Send the stop on exec form with no handler, and again with a handler. Then compare the two results.', 'bad'); return; }
+      const msgs = [
+        gradeChoice(whyIn, whyOpts, 'Why labapi waits is empty. Choose an answer, then check again.'),
+        gradeChoice(changeIn, changeOpts, 'What to change is empty. Choose an answer, then check again.'),
+      ].filter(Boolean);
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else setResult(out, 'Exec form was not enough. Process 1 ignored SIGTERM until a handler or --init received it.', 'ok');
+    }, true);
+    root.append(controls, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  W.dockcache = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-dock-cache';
+    const root = V.card(a.title || 'Cache invalidation', a.about || 'Choose the order, change app.py, then rebuild. The seconds are teaching weights.');
+    root.append(note('Simplified model. FROM 0, COPY 1, RUN pip 40, COPY app 1, CMD 0. A cache mount makes a re-run install cost 8. These seconds are not a timed build.'));
+    let order = 'careless', changed = false, mount = false, built = false;
+    const controls = h('div', { class: 'dock-controls' });
+    V.select(controls, 'Dockerfile order', [['careless', 'careless: copy the app before the install'], ['careful', 'careful: copy the lock file first']], function (v) { order = v; built = false; draw(); }, 'careless');
+    V.check(controls, 'Cache mount on the install', false, function (on) { mount = on; built = false; draw(); });
+    button(controls, 'Change app.py', function () { changed = true; built = false; draw(); });
+    button(controls, 'Rebuild', function () { built = true; draw(); });
+    const ev = evidence('Cache marks');
+    function steps() {
+      if (order === 'careful') return [['FROM', 0], ['COPY requirements', 1], ['RUN pip', mount && changed ? 8 : 40], ['COPY app', 1], ['CMD', 0]];
+      return [['FROM', 0], ['COPY app', 1], ['RUN pip', mount && changed ? 8 : 40], ['CMD', 0]];
+    }
+    function draw() {
+      if (!built) {
+        ev.textContent = 'app.py ' + (changed ? 'has changed' : 'is unchanged') + '. Order: ' + order + '. Press Rebuild.';
+        return;
+      }
+      const rows = steps();
+      let dirty = !changed ? -1 : (order === 'careful' ? 3 : 1);
+      let seconds = 0;
+      const lines = rows.map(function (step, i) {
+        const run = dirty < 0 ? true : i >= dirty;
+        if (!changed) {
+          return step[0] + ' RUN';
+        }
+        if (run) seconds += step[1];
+        return step[0] + ' ' + (run ? 'RUN' : 'CACHED');
+      });
+      if (!changed) seconds = rows.reduce(function (n, s) { return n + s[1]; }, 0);
+      ev.textContent = lines.join('\n') + '\nTeaching seconds: ' + seconds;
+    }
+    const form = h('div', { class: 'dock-form' });
+    const secIn = field(form, id, 'teaching-seconds', 'Teaching seconds', 'text');
+    const stepIn = field(form, id, 'first-changed-step', 'First changed step', 'text');
+    const out = resultBox();
+    const row = h('div', { class: 'dock-row' });
+    button(row, 'Check', function () {
+      if (order !== 'careful' || !changed || !built || mount) { setResult(out, 'Choose the careful order, leave the cache mount off, change app.py, and rebuild.', 'bad'); return; }
+      const msgs = [];
+      const sec = norm(secIn.value);
+      if (!sec) msgs.push('The teaching seconds box is empty. Look at the model note.');
+      else if (sec === '40' || sec === '40 seconds') msgs.push('That box is the time. The seconds are teaching weights. Look at the model note.');
+      else if (sec !== '1' && sec !== '1 second' && sec !== 'one') msgs.push('That box is the time. The seconds are teaching weights. Look at the model note.');
+      const step = norm(stepIn.value);
+      if (!step) msgs.push('The first changed step box is empty. Look at the CACHED and RUN marks.');
+      else if (step === 'run pip' || step === 'cmd') msgs.push('That box is the first changed step. Look at the CACHED and RUN marks from that step onward.');
+      else if (step !== 'copy app' && step !== 'copy app.py' && step !== 'copy the app') msgs.push('That box is the first changed step. Look at the CACHED and RUN marks from that step onward.');
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else setResult(out, 'After the app copy changed, the earlier steps stayed cached and the teaching seconds were 1.', 'ok');
+    }, true);
+    root.append(controls, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  W.dockstage = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-dock-stage';
+    const root = V.card(a.title || 'Multi-stage size and platform', a.about || 'Move the slider. Sizes 52, 120 and 840 are teaching sizes. A script does not clear emulation.');
+    root.append(note('Simplified model. The sizes are not megabytes from a runner.'));
+    let stage = 2, host = 'arm64', image = 'amd64', script = false;
+    const controls = h('div', { class: 'dock-controls' });
+    V.slider(controls, 'What the final image keeps', { min: 0, max: 2, step: 1, value: 2, format: function (v) { return ['binary only', 'binary and sources', 'whole build tree'][v]; } }, function (v) { stage = v; draw(); });
+    V.select(controls, 'Host', [['arm64', 'arm64'], ['amd64', 'amd64']], function (v) { host = v; draw(); }, 'arm64');
+    V.select(controls, 'Image architecture', [['amd64', 'amd64'], ['arm64', 'arm64']], function (v) { image = v; draw(); }, 'amd64');
+    V.check(controls, 'The image command is a Python script', false, function (on) { script = on; draw(); });
+    const ev = evidence('Stage size and platform');
+    function draw() {
+      const size = [52, 120, 840][stage];
+      const kept = ['the binary', 'the binary and the sources', 'the whole build tree, including the compiler'][stage];
+      const plat = host === image ? 'runs natively' : 'needs emulation';
+      ev.textContent = 'Final image keeps ' + kept + '.\nTeaching size: ' + size + '\nHost ' + host + ', image ' + image + ': ' + plat + (script ? '\nThe command is a Python script. The platform line is unchanged.' : '');
+    }
+    const leftOpts = [
+      { v: 'nothing', text: 'Nothing, because 52 is smaller than 840', ok: false, msg: 'The size is already on the card. Say what the small image left out.' },
+      { v: 'compiler', text: 'The compiler and the sources', ok: true },
+      { v: 'binary', text: 'The binary, and it kept the compiler', ok: false, msg: 'The small image holds the binary. The compiler and the sources stay in the build stage.' },
+    ];
+    const archOpts = [
+      { v: 'script', text: 'A Python script skips emulation', ok: false, msg: 'The script toggle does not change the architecture line.' },
+      { v: 'host', text: 'Rebuild the host to match the image', ok: false, msg: 'The host stays as it is. The image architecture is the mismatch.' },
+      { v: 'emu', text: 'Run it under emulation', ok: true },
+    ];
+    const form = h('div', { class: 'dock-form' });
+    const leftIn = field(form, id, 'what-was-left-out', 'What the small image left out', 'choice', leftOpts);
+    const archIn = field(form, id, 'architecture-mismatch', 'Architecture mismatch', 'choice', archOpts);
+    const out = resultBox();
+    const row = h('div', { class: 'dock-row' });
+    button(row, 'Check', function () {
+      if (stage !== 0) { setResult(out, 'Move the slider to binary only and read what the final image kept.', 'bad'); return; }
+      if (host === image || !script) { setResult(out, 'Set a host and an image architecture that differ, and turn the script toggle on. Then read the platform line.', 'bad'); return; }
+      const msgs = [
+        gradeChoice(leftIn, leftOpts, 'What the small image left out is empty. Choose an answer, then check again.'),
+        gradeChoice(archIn, archOpts, 'Architecture mismatch is empty. Choose an answer, then check again.'),
+      ].filter(Boolean);
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else setResult(out, 'The small image kept the binary. The architecture mismatch still needs emulation when the command is a script.', 'ok');
+    }, true);
+    root.append(controls, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  W.dockvolume = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-dock-volume';
+    const root = V.card(a.title || 'Volume, bind and tmpfs', a.about || 'Store a row, remove the container, and read where the row still is. There is no slowdown number.');
+    root.append(note('Simplified model. No real filesystem, and no Mac speed measurement.'));
+    let mount = 'layer', stored = false, removed = false, macDb = false;
+    let sawVolume = false, sawMacBind = false;
+    const controls = h('div', { class: 'dock-controls' });
+    V.select(controls, 'Mount', [['layer', 'writable layer'], ['volume', 'named volume'], ['bind', 'bind mount'], ['tmpfs', 'tmpfs']], function (v) { mount = v; stored = false; removed = false; draw(); }, 'layer');
+    V.check(controls, 'Mac host and a database', false, function (on) { macDb = on; draw(); });
+    button(controls, 'Store a row', function () { stored = true; removed = false; draw(); });
+    button(controls, 'Remove the container', function () { removed = true; draw(); });
+    const ev = evidence('Where the row is');
+    function draw() {
+      const lines = ['Mount: ' + mount, 'Image files at /data are hidden when the mount is a bind or a non-empty volume.'];
+      if (!stored) lines.push('No row stored yet.');
+      else if (!removed) lines.push('The row is in the container mount.');
+      else if (mount === 'volume') lines.push('The container is gone. The named volume still has the row.');
+      else if (mount === 'bind') lines.push('The container is gone. The Mac folder still has the row.');
+      else if (mount === 'tmpfs') lines.push('The container is gone. The tmpfs row is gone.');
+      else lines.push('The container is gone. The writable layer went with it. The row is gone.');
+      if (macDb && mount === 'bind') {
+        lines.push('Mac note: prefer a volume. The write crosses into the Linux virtual machine.');
+        sawMacBind = true;
+      }
+      if (removed && mount === 'volume' && stored) sawVolume = true;
+      ev.textContent = lines.join('\n');
+    }
+    const dbOpts = [
+      { v: 'bind', text: 'A bind mount is the right home', ok: false, msg: 'That box is the mount type. Look at the Mac note. The write crosses into the Linux virtual machine.' },
+      { v: 'layer', text: 'The writable layer is enough', ok: false, msg: 'That box is the store. Look at the mount after Remove. The writable layer went with the container.' },
+      { v: 'volume', text: 'Prefer a named volume', ok: true },
+    ];
+    const form = h('div', { class: 'dock-form' });
+    const storeIn = field(form, id, 'store-that-survives', 'Store that survives Remove', 'text');
+    const dbIn = field(form, id, 'database-on-a-mac', 'Database files on a Mac', 'choice', dbOpts);
+    const out = resultBox();
+    const row = h('div', { class: 'dock-row' });
+    button(row, 'Check', function () {
+      if (!sawVolume) { setResult(out, 'Store a row on a named volume, remove the container, and read where the row is.', 'bad'); return; }
+      if (!sawMacBind) { setResult(out, 'Turn on Mac host and a database, choose the bind mount, and read the Mac note.', 'bad'); return; }
+      const msgs = [];
+      const st = gradeText(storeIn, ['named volume', 'volume', 'named'], 'That box is the store. Look at the mount after Remove. The writable layer went with the container.', [
+        { match: ['writable layer', 'container layer', 'tmpfs'], msg: 'That box is the store. Look at the mount after Remove. The writable layer went with the container.' },
+        { match: ['bind', 'bind mount'], msg: 'That box is the store. A bind keeps the row in the host folder. The question asks what survives with the volume.' },
+      ]);
+      if (st) msgs.push(storeIn.value.trim() ? st : 'The store box is empty. Look at the mount after Remove.');
+      const db = gradeChoice(dbIn, dbOpts, 'Database files on a Mac is empty. Choose an answer, then check again.');
+      if (db) msgs.push(db);
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else setResult(out, 'The named volume kept the row. On a Mac, the database belongs in that volume.', 'ok');
+    }, true);
+    root.append(controls, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  W.docknet = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-dock-net';
+    const root = V.card(a.title || 'Names and published ports', a.about || 'Choose the client, the target and the publish, then connect. The AirPlay line is a model of the macOS conflict.');
+    root.append(note('Simplified model. Not a live port check. Binding a Mac service to 127.0.0.1 does not by itself stop containers from reaching it, on Docker Desktop.'));
+    let client = 'web', target = 'db:5432', dns = true, publish = 'none', tried = false;
+    let sawName = false, sawLoop = false, sawAir = false, sawMacPub = false;
+    const controls = h('div', { class: 'dock-controls' });
+    V.select(controls, 'Client', [['mac', 'Mac browser'], ['web', 'web'], ['db', 'db']], function (v) { client = v; tried = false; draw(); }, 'web');
+    V.select(controls, 'Target', [['db:5432', 'db:5432'], ['localhost:5432', 'localhost:5432'], ['registry:5000', 'registry:5000']], function (v) { target = v; tried = false; draw(); }, 'db:5432');
+    V.check(controls, 'Compose DNS on', true, function (on) { dns = on; tried = false; draw(); });
+    V.select(controls, 'Publish', [
+      ['none', 'not published'],
+      ['all', '5000:5000'],
+      ['mac', '127.0.0.1:5001:5000'],
+      ['dball', '5432:5432'],
+    ], function (v) { publish = v; tried = false; draw(); }, 'none');
+    button(controls, 'Connect', function () { tried = true; draw(); });
+    const ev = evidence('Connection result');
+    function draw() {
+      if (!tried) { ev.textContent = 'Press Connect.'; return; }
+      const lines = [];
+      if (client === 'web' && target === 'localhost:5432') { lines.push('refused on loopback. Inside web, localhost is web.'); sawLoop = true; }
+      else if (client === 'web' && target === 'db:5432' && !dns) lines.push('name not found. Compose DNS is off.');
+      else if (client === 'web' && target === 'db:5432' && dns) { lines.push('success. web reached db by name.'); sawName = true; }
+      else if (target === 'registry:5000' && publish === 'all') { lines.push('host port 5000 held by AirPlay. The publish failed in this lab.'); sawAir = true; }
+      else if (target === 'registry:5000' && publish === 'mac') { lines.push('success. Host port 5001. The container still listens on 5000.'); sawMacPub = true; }
+      else if (publish === 'dball') lines.push('published on all interfaces.');
+      else lines.push('success, or no route for this pair. Read the client and the target.');
+      ev.textContent = lines.join('\n');
+    }
+    const form = h('div', { class: 'dock-form' });
+    const targetIn = field(form, id, 'target-from-web', 'Target from web', 'text');
+    const pubIn = field(form, id, 'registry-publish', 'Registry publish', 'text');
+    const out = resultBox();
+    const row = h('div', { class: 'dock-row' });
+    button(row, 'Check', function () {
+      if (!sawName || !sawLoop || !sawAir || !sawMacPub) { setResult(out, 'Connect from web to db:5432 and to localhost:5432. Then try the registry on host port 5000 and on 127.0.0.1:5001.', 'bad'); return; }
+      const msgs = [];
+      const tg = gradeText(targetIn, ['db:5432', 'db', 'the db service'], 'That box is the target. Inside web, localhost is web. Look at the service name.', [
+        { match: ['localhost:5432', '127.0.0.1:5432', 'localhost'], msg: 'That box is the target. Inside web, localhost is web. Look at the service name.' },
+      ]);
+      if (tg) msgs.push(targetIn.value.trim() ? tg : 'The target box is empty. Look at the service name.');
+      const pb = gradeText(pubIn, ['127.0.0.1:5001:5000', '5001:5000'], 'That box is the host port. Look at the AirPlay line. Use 5001 on the Mac. The container still listens on 5000.', [
+        { match: ['5000', '5000:5000'], msg: 'That box is the host port. Look at the AirPlay line. Use 5001 on the Mac. The container still listens on 5000.' },
+      ]);
+      if (pb) msgs.push(pubIn.value.trim() ? pb : 'The registry publish box is empty. Look at the AirPlay line.');
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else setResult(out, 'From web, the database is db. On the Mac, publish the registry on host port 5001.', 'ok');
+    }, true);
+    root.append(controls, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  W.dockcompose = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-dock-compose';
+    const root = V.card(a.title || 'Compose health and secrets', a.about || 'Step the timeline. Health in this lab is a timer, not pg_isready. The command is docker compose.');
+    root.append(note('Simplified model. db is healthy at step 3.'));
+    let dep = 'short', secret = 'environment', step = 0, down = '';
+    let sawShort = false, sawHealthy = false, sawSecret = false, sawDown = false, sawDownV = false;
+    const controls = h('div', { class: 'dock-controls' });
+    V.select(controls, 'depends_on', [['short', 'short depends_on'], ['healthy', 'service_healthy']], function (v) { dep = v; step = 0; draw(); }, 'short');
+    V.select(controls, 'Password', [['environment', 'environment'], ['secret', 'secret file']], function (v) { secret = v; if (v === 'secret') sawSecret = true; draw(); }, 'environment');
+    button(controls, 'Step', function () { if (step < 4) step += 1; draw(); });
+    button(controls, 'docker compose down', function () { down = 'kept'; sawDown = true; draw(); });
+    button(controls, 'docker compose down -v', function () { down = 'gone'; sawDownV = true; draw(); });
+    const ev = evidence('Compose timeline');
+    function draw() {
+      const lines = ['Step ' + step + ' of 4.'];
+      if (step >= 1) lines.push('db started.');
+      if (step >= 2) {
+        if (dep === 'short') { lines.push('web started. First connect fails: connection refused.'); sawShort = true; }
+        else lines.push('web is waiting for health.');
+      }
+      if (step >= 3) lines.push('db is healthy.');
+      if (step >= 4) {
+        if (dep === 'healthy') { lines.push('web started and connected.'); sawHealthy = true; }
+        else lines.push('web is up after the early failure.');
+      }
+      lines.push(secret === 'secret' ? 'Inspect sketch: /run/secrets/db_password' : 'Inspect sketch: the password is in the container environment.');
+      if (down === 'kept') lines.push('docker compose down: the named volume is kept.');
+      if (down === 'gone') lines.push('docker compose down -v: the named volume is gone.');
+      ev.textContent = lines.join('\n');
+    }
+    const downOpts = [
+      { v: 'deletes', text: 'docker compose down deletes the volume', ok: false, msg: 'Look at the volume line. down keeps it. down -v deletes it.' },
+      { v: 'keeps', text: 'down keeps the volume', ok: true },
+      { v: 'same', text: 'down and down -v do the same thing', ok: false, msg: 'The two buttons leave different volume lines. down keeps the volume.' },
+    ];
+    const form = h('div', { class: 'dock-form' });
+    const depIn = field(form, id, 'depends-on', 'depends_on', 'text');
+    const secIn = field(form, id, 'secret', 'Secret', 'text');
+    const downIn = field(form, id, 'what-down-does', 'What down does to the volume', 'choice', downOpts);
+    const out = resultBox();
+    const row = h('div', { class: 'dock-row' });
+    button(row, 'Check', function () {
+      if (!sawShort || !sawHealthy || !sawSecret || !sawDown || !sawDownV) { setResult(out, 'Step short depends_on and service_healthy. Set the secret file. Press both down and down -v.', 'bad'); return; }
+      const msgs = [];
+      const dp = gradeText(depIn, ['service_healthy', 'healthy', 'wait for health'], 'That box is depends_on. Look at the timeline. The web service started before the database was healthy.', [
+        { match: ['short', 'depends_on', 'started'], msg: 'That box is depends_on. Look at the timeline. The web service started before the database was healthy.' },
+      ]);
+      if (dp) msgs.push(depIn.value.trim() ? dp : 'The depends_on box is empty. Look at the timeline.');
+      const sc = gradeText(secIn, ['secret', 'secret file', '/run/secrets/db_password', 'run/secrets/db_password'], 'That box is the secret. Look at the inspect sketch. The password is in the container environment.', [
+        { match: ['environment', 'env'], msg: 'That box is the secret. Look at the inspect sketch. The password is in the container environment.' },
+      ]);
+      if (sc) msgs.push(secIn.value.trim() ? sc : 'The secret box is empty. Look at the inspect sketch.');
+      const dn = gradeChoice(downIn, downOpts, 'What down does is empty. Choose an answer, then check again.');
+      if (dn) msgs.push(dn);
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else setResult(out, 'service_healthy waits for the database. The password stays in the secret file. down keeps the volume.', 'ok');
+    }, true);
+    root.append(controls, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  W.dockscan = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-dock-scan';
+    const root = V.card(a.title || 'Read a scan', a.about || 'Choose an image, a severity and a scanner version. Finding IDs are FIXTURE labels.');
+    root.append(note('Simplified model. The lab does not run Trivy. Versions 0.69.4, 0.69.5 and 0.69.6 are marked unsafe. v0.77.0 is the release recorded on 26 December 2026.'));
+    let image = 'fat-root', sev = 'all', review = false, version = '0.77.0';
+    const findings = {
+      'fat-root': [
+        ['FIXTURE-BASE-1', 'high'],
+        ['FIXTURE-BASE-2', 'medium'],
+        ['FIXTURE-LIB-1', 'critical'],
+      ],
+      'hello:1': [
+        ['FIXTURE-HELLO-1', 'medium'],
+      ],
+    };
+    const controls = h('div', { class: 'dock-controls' });
+    V.select(controls, 'Image', [['fat-root', 'fat-root'], ['hello:1', 'hello:1']], function (v) { image = v; draw(); }, 'fat-root');
+    V.select(controls, 'Severity', [['all', 'all'], ['critical', 'critical'], ['high', 'high']], function (v) { sev = v; draw(); }, 'all');
+    V.check(controls, 'Also check USER and ports', false, function (on) { review = on; draw(); });
+    V.select(controls, 'Scanner version', [
+      ['0.77.0', 'v0.77.0'],
+      ['0.69.4', '0.69.4 unsafe'],
+      ['0.69.5', '0.69.5 unsafe'],
+      ['0.69.6', '0.69.6 unsafe'],
+    ], function (v) { version = v; draw(); }, '0.77.0');
+    const ev = evidence('Scan fixture');
+    function draw() {
+      const rows = findings[image].filter(function (f) { return sev === 'all' || f[1] === sev; });
+      const lines = ['Image: ' + image, 'Scanner: ' + version + (version.indexOf('0.69.') === 0 ? ' unsafe' : '')];
+      rows.forEach(function (f) { lines.push(f[0] + ' ' + f[1]); });
+      if (!rows.length) lines.push('The filter hid every finding.');
+      if (review && image === 'fat-root') lines.push('USER root. Port published on 0.0.0.0.');
+      if (review && image === 'hello:1') lines.push('USER 10001. Publish on 127.0.0.1.');
+      if (!review) lines.push('USER and ports are hidden until the review toggle is on.');
+      ev.textContent = lines.join('\n');
+    }
+    const shipOpts = [
+      { v: 'count', text: 'Yes, because the finding count is the whole review', ok: false, msg: 'A scan is not a configuration review. Look at USER and the published port.' },
+      { v: 'copy', text: 'Yes, if the reader copies USER root and stops', ok: false, msg: 'The card already shows the user. Say whether the image is safe to ship.' },
+      { v: 'no', text: 'No. It runs as root', ok: true },
+    ];
+    const nextOpts = [
+      { v: 'user', text: 'USER and the port', ok: true },
+      { v: 'filter', text: 'Only the severity filter', ok: false, msg: 'The filter hides findings. It does not show who the process runs as.' },
+      { v: 'old', text: 'Install 0.69.4, 0.69.5 or 0.69.6', ok: false, msg: 'Those three scanner versions are unsafe.' },
+    ];
+    const form = h('div', { class: 'dock-form' });
+    const shipIn = field(form, id, 'safe-to-ship', 'Safe to ship', 'choice', shipOpts);
+    const nextIn = field(form, id, 'what-to-check-next', 'What to check next', 'choice', nextOpts);
+    const verIn = field(form, id, 'safe-scanner-version', 'Safe scanner version', 'text');
+    const out = resultBox();
+    const row = h('div', { class: 'dock-row' });
+    button(row, 'Check', function () {
+      if (image !== 'fat-root' || !review) { setResult(out, 'Choose fat-root and turn on the USER and ports review. Then read the card.', 'bad'); return; }
+      if (version.indexOf('0.69.') === 0) { setResult(out, 'Those three scanner versions are unsafe. Choose the recorded release, then check.', 'bad'); return; }
+      const msgs = [
+        gradeChoice(shipIn, shipOpts, 'Safe to ship is empty. Choose an answer, then check again.'),
+        gradeChoice(nextIn, nextOpts, 'What to check next is empty. Choose an answer, then check again.'),
+      ].filter(Boolean);
+      const ver = norm(verIn.value).replace(/^v/, '');
+      if (!verIn.value.trim()) msgs.push('The safe scanner version box is empty. Look at the version list.');
+      else if (ver === '0.69.4' || ver === '0.69.5' || ver === '0.69.6') msgs.push('Those three scanner versions are unsafe.');
+      else if (ver !== '0.77.0') msgs.push('The version box is the recorded safe release. Look at the version list.');
+      if (msgs.length) setResult(out, msgs.join(' '), 'bad');
+      else setResult(out, 'fat-root is not safe to ship. The next check is USER and the published port. The recorded scanner is 0.77.0.', 'ok');
+    }, true);
+    root.append(controls, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  function fig(title, about, label, draw) {
+    const root = V.card(title, about);
+    const box = h('div', { class: 'dock-fig' });
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', label);
+    const svg = V.s('svg', { viewBox: '0 0 640 180', width: '640', height: '180' });
+    draw(svg);
+    box.append(svg);
+    root.append(box);
+    return root;
+  }
+  function tx(svg, x, y, text) {
+    svg.append(V.s('text', { x: x, y: y, fill: 'currentColor', 'font-size': '13', text: text }));
+  }
+  function rect(svg, x, y, w, hgt) {
+    svg.append(V.s('rect', { x: x, y: y, width: w, height: hgt, fill: 'none', stroke: 'currentColor' }));
+  }
+
+  W.docklayers = function () {
+    return fig('Image layers', 'Each instruction that changes files adds a layer. The writable layer belongs to one container.', 'Stack of image layers', function (svg) {
+      rect(svg, 40, 20, 240, 28); tx(svg, 50, 39, 'CMD, no new files');
+      rect(svg, 40, 52, 240, 28); tx(svg, 50, 71, 'COPY app.py');
+      rect(svg, 40, 84, 240, 28); tx(svg, 50, 103, 'RUN install');
+      rect(svg, 40, 116, 240, 28); tx(svg, 50, 135, 'FROM base');
+      rect(svg, 320, 52, 260, 60); tx(svg, 332, 78, 'container writable layer');
+      tx(svg, 332, 100, 'gone after docker rm');
+    });
+  };
+  W.dockstopfig = function () {
+    return fig('Stop signal', 'docker stop sends SIGTERM, waits the grace period, then sends SIGKILL.', 'Stop signal timeline', function (svg) {
+      svg.append(V.s('line', { x1: 30, y1: 90, x2: 610, y2: 90, stroke: 'currentColor' }));
+      rect(svg, 40, 70, 16, 40); tx(svg, 30, 140, 'SIGTERM');
+      rect(svg, 280, 70, 16, 40); tx(svg, 250, 140, 'grace ends');
+      rect(svg, 500, 70, 16, 40); tx(svg, 490, 140, 'SIGKILL');
+      tx(svg, 40, 40, 'handler or --init can return here');
+      tx(svg, 300, 40, 'no handler waits');
+    });
+  };
+  W.dockports = function () {
+    return fig('Published ports', 'A Mac browser reaches the host port. The container still listens on its own port.', 'Ports from the Mac to the container', function (svg) {
+      rect(svg, 20, 50, 150, 70); tx(svg, 36, 90, 'Mac browser');
+      rect(svg, 230, 50, 170, 70); tx(svg, 246, 80, 'host 127.0.0.1:5001');
+      tx(svg, 246, 100, '5000 is AirPlay');
+      rect(svg, 450, 50, 160, 70); tx(svg, 466, 90, 'container :5000');
+      svg.append(V.s('line', { x1: 170, y1: 85, x2: 230, y2: 85, stroke: 'currentColor' }));
+      svg.append(V.s('line', { x1: 400, y1: 85, x2: 450, y2: 85, stroke: 'currentColor' }));
+    });
+  };
+})();

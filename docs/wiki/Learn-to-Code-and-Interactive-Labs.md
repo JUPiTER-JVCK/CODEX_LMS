@@ -88,7 +88,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Web Development | `#react` | `art`, `jsxcompile`, `reactqueue`, `reacttree` |
 | Servers and Cloud | `#servers` | `art`, `reqjourney`, `proxyroute`, `apex` |
 | Servers and Cloud | `#containers` | `art`, `apex` |
-| Servers and Cloud | `#docker` | `art`, `wavelab`, `wavedl` |
+| Servers and Cloud | `#docker` | `art`, `dockdigest`, `dockstopfig`, `dockorder`, `dockstop`, `docklayers`, `dockcache`, `dockstage`, `dockvolume`, `dockports`, `docknet`, `dockcompose`, `dockscan`, `wavedl` |
 | Servers and Cloud | `#cloud` | `art`, `vpclab`, `iamsim`, `wavelab`, `wavedl` |
 | Servers and Cloud | `#terraform` | `art`, `tfkeys`, `tfdag`, `tfplan`, `codestep`, `codetry` |
 | Servers and Cloud | `#distributed` | `art`, `apex` |

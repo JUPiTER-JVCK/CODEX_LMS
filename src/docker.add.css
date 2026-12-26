@@ -1,0 +1,16 @@
+.dock-note { margin: 0.4rem 0; }
+.dock-evidence, .dock-fig { max-height: 18rem; overflow: auto; white-space: pre-wrap; border: 1px solid var(--line, #888); padding: 0.6rem; margin: 0.4rem 0; }
+.dock-controls, .dock-form, .dock-row, .dock-cards { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; max-width: 100%; min-width: 0; }
+.dock-row label, .dock-controls label { min-width: 8rem; max-width: 100%; }
+.dock-row select, .dock-row input, .dock-controls select, .dock-controls input { max-width: 100%; width: 100%; box-sizing: border-box; min-height: 44px; }
+.dock-controls input[type="checkbox"], .dock-controls input[type="range"] { width: auto; min-height: 44px; }
+.dock-row button, .dock-controls button, .dock-cards button { min-height: 44px; max-width: 100%; white-space: normal; }
+.dock-card { border: 1px solid var(--line, #888); padding: 0.4rem 0.6rem; max-width: 100%; }
+.dock-card.on { outline: 2px solid currentColor; }
+.dock-result { margin: 0.5rem 0 0; font-weight: 650; }
+.dock-fig svg { display: block; max-width: 100%; height: auto; }
+.dock-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+@media (max-width: 420px) {
+  .dock-row, .dock-controls, .dock-cards, .dock-cols { flex-direction: column; align-items: stretch; grid-template-columns: 1fr; }
+  .dock-row label, .dock-controls label { min-width: 0; }
+}
