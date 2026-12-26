@@ -497,8 +497,7 @@
     const a = args || {};
     const root = V.card(a.title || 'Three views in Ghidra', a.about || 'Open the three views, compare the names, and mark the decompiled condition.');
     const nameAns = h('input', { type: 'text', 'aria-label': 'Name the decompiled text gives the argument', spellcheck: 'false' });
-    const cond = h('select', { 'aria-label': 'Is the decompiled larger comparison reversed?' });
-    [['', 'choose'], ['same', 'same test, written the other way'], ['reversed', 'reversed comparison']].forEach(([v, t]) => cond.append(h('option', { value: v, text: t })));
+    const cond = h('input', { type: 'text', 'aria-label': 'Comparison written in the decompiled larger pane', spellcheck: 'false' });
     const sameVal = h('select', { 'aria-label': 'Source argument and decompiled argument' });
     [['', 'choose'], ['same', 'same value'], ['different', 'different values']].forEach(([v, t]) => sameVal.append(h('option', { value: v, text: t })));
     const out = resultBox('Read the three views, then answer.');
@@ -506,16 +505,17 @@
     const buttons = h('div', { class: 'remal-row' });
     V.button(buttons, 'Check', () => {
       const name = nameAns.value.trim();
-      if (!name || !cond.value || !sameVal.value) { setResult(out, 'Answer all three questions before checking.', false); return; }
+      const written = cond.value.replace(/\s+/g, '');
+      if (!name || !written || !sameVal.value) { setResult(out, 'Answer all three questions before checking.', false); return; }
       const nameOk = name === 'count';
-      const condOk = cond.value === 'same';
+      const condOk = written === 'b<a';
       const valOk = sameVal.value === 'same';
       if (nameOk && condOk && valOk) {
         captured.hidden = false;
         captured.textContent = 'Captured Ghidra text for loop_total names the argument count. Captured larger uses if (b < a), which is the same test as a > b.';
         setResult(out, 'The decompiled count is the source count. The comparison is the same test, written the other way.', true);
         labDone('remal-ghidra');
-      } else setResult(out, 'Not yet. Compare the names and the two comparisons with the shipped source.', false);
+      } else setResult(out, 'Not yet. Name the argument from the decompiled pane, and write the comparison that pane shows.', false);
     }, true);
     root.append(
       modelNote('Offline route: these three panes hold the shipped source, the captured objdump listing, and the captured Ghidra headless decompile of the Linux x86-64 build of greet. Name the argument from the decompiled pane.'),
@@ -546,8 +546,7 @@
     const source = h('pre', { class: 'remal-pre', hidden: true, text: a.addoneSource || '' });
     const out = resultBox('Search each build for the greeting. Open the changed source before you decide.');
     const captured = h('pre', { class: 'remal-out', hidden: true });
-    const reason = h('select', { 'aria-label': 'Why the greeting is missing from the changed build' });
-    [['', 'choose a reason'], ['bytes', 'the source stored different bytes'], ['other', 'it is a different program with no source link'], ['pack', 'a packed section hid it']].forEach(([v, t]) => reason.append(h('option', { value: v, text: t })));
+    const reason = h('input', { type: 'text', 'aria-label': 'Why the greeting is missing from the changed build', spellcheck: 'false' });
     function bytesOf(name) { return decodeB64(files[name] || ''); }
     function search() {
       const data = bytesOf(which);
@@ -568,7 +567,9 @@
       const plainHit = containsBytes(bytesOf('greet'), asciiBytes('hello from the book'));
       const changedHit = containsBytes(bytesOf('greet_addone'), asciiBytes('hello from the book'));
       if (!opened) { setResult(out, 'Open the source of the changed build before you decide.', false); return; }
-      if (reason.value === 'bytes' && plainHit && !changedHit) {
+      const said = reason.value.toLowerCase();
+      const citesStored = said.indexOf('0x69') !== -1 || said.indexOf('69') !== -1;
+      if (citesStored && plainHit && !changedHit) {
         captured.hidden = false;
         captured.textContent = 'Plain build contains the greeting: ' + plainHit + '. Changed build contains the greeting: ' + changedHit + '.';
         setResult(out, 'The plain build contains the greeting. The changed build does not. The source stores other bytes.', true);

@@ -133,12 +133,14 @@ def main():
         ghidra.get_by_label('Source argument and decompiled argument').select_option('same')
         check('The captured decompile of loop_total is' not in page.inner_text('body'),
               'the loop_total decompile stays hidden until the Ghidra lab is checked')
-        ghidra.get_by_label('Is the decompiled larger comparison reversed?').select_option('reversed')
+        check('same test, written the other way' not in ghidra.inner_text() and 'reversed comparison' not in ghidra.inner_text(),
+              'the Ghidra comparison menu does not write the conclusion before Check')
+        ghidra.get_by_label('Comparison written in the decompiled larger pane').fill('a > b')
         ghidra.get_by_role('button', name='Check').click()
-        check('Not yet' in ghidra.locator('.remal-result').inner_text(), 'a reversed comparison is a mismatch')
+        check('Not yet' in ghidra.locator('.remal-result').inner_text(), 'a comparison copied from the source is a mismatch')
         check('count versus' not in page.inner_text('body') and 'The captured decompile of loop_total is' not in page.inner_text('body'),
               'a failed Ghidra check does not open the commentary')
-        ghidra.get_by_label('Is the decompiled larger comparison reversed?').select_option('same')
+        ghidra.get_by_label('Comparison written in the decompiled larger pane').fill('b < a')
         ghidra.get_by_role('button', name='Check').click()
         check('same value' in ghidra.locator('.remal-result').inner_text() or 'same test' in ghidra.locator('.remal-result').inner_text(),
               'count in the decompiled text is the same value as the source count (%s)' % ghidra.locator('.remal-result').inner_text())
@@ -158,7 +160,10 @@ def main():
         string.get_by_role('button', name='Open changed source').click()
         src = string.inner_text()
         check('0x69' in src and 'stored' in src, 'the source of the changed build shows the stored add-one bytes')
-        string.get_by_label('Why the greeting is missing').select_option('bytes')
+        check('the source stored different bytes' not in string.inner_text() and 'a packed section hid it' not in string.inner_text()
+              and 'it is a different program with no source link' not in string.inner_text(),
+              'the string lab menu does not write the reason before Check')
+        string.get_by_label('Why the greeting is missing from the changed build').fill('the changed source stores 0x69')
         string.get_by_role('button', name='Check').click()
         check('stored' in string.locator('.remal-result').inner_text().lower() or 'does not' in string.locator('.remal-result').inner_text(),
               'the lab accepts the source explanation (%s)' % string.locator('.remal-result').inner_text())
