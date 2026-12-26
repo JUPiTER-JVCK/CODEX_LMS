@@ -103,7 +103,8 @@ p.cx-bad,p.cx-ok{margin:8px 0}
 .cx-node.root{border-width:2px}
 .cx-node[data-leaf]{cursor:pointer}
 /* firewall */
-.cx-rules{margin:6px 0 10px}
+.cx-rules-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.cx-rules{margin:6px 0 10px;width:max-content;min-width:100%}
 .cx-rules tr.hit td{background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .cx-rules td,.cx-rules th{width:auto;padding:5px 6px;font-size:13px}
 .cx-mv{white-space:nowrap}

@@ -1,0 +1,9 @@
+COMMAND: docker system df
+LIMIT_S: 30
+UTC: 2026-12-26T14:43:00Z
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          19        2         4.075GB   3.772GB (92%)
+Containers      2         2         9.907kB   0B (0%)
+Local Volumes   2         2         237MB     0B (0%)
+Build Cache     61        0         6.878kB   6.878kB
+EXIT: 0

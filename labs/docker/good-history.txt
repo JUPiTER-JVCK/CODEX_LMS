@@ -1,0 +1,20 @@
+COMMAND: docker history good:1
+LIMIT_S: 30
+UTC: 2026-12-26T14:43:00Z
+IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
+6526bd52f147   1 second ago         CMD ["python" "app.py"]                         0B        buildkit.dockerfile.v0
+<missing>      1 second ago         USER 10001                                      0B        buildkit.dockerfile.v0
+<missing>      1 second ago         COPY app.py . # buildkit                        14B       buildkit.dockerfile.v0
+<missing>      About a minute ago   WORKDIR /app                                    0B        buildkit.dockerfile.v0
+<missing>      About a minute ago   RUN /bin/sh -c useradd --system --uid 10001 …   3.86kB    buildkit.dockerfile.v0
+<missing>      7 days ago           CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      7 days ago           RUN /bin/sh -c set -eux;  for src in idle3 p…   0B        buildkit.dockerfile.v0
+<missing>      7 days ago           RUN /bin/sh -c set -eux;   savedAptMark="$(a…   35.7MB    buildkit.dockerfile.v0
+<missing>      7 days ago           ENV PYTHON_SHA256=abb0102e6d4ae027509bcb8232…   0B        buildkit.dockerfile.v0
+<missing>      7 days ago           ENV PYTHON_VERSION=3.13.18                      0B        buildkit.dockerfile.v0
+<missing>      7 days ago           ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      7 days ago           RUN /bin/sh -c set -eux;  apt-get update;  a…   3.66MB    buildkit.dockerfile.v0
+<missing>      7 days ago           ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      7 days ago           ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      8 days ago           # debian.sh --arch 'amd64' out/ 'trixie' '@1…   79.1MB    debuerreotype 0.18
+EXIT: 0

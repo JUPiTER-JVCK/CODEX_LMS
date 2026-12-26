@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Open a notes file</title>
+<h1>Open a notes file</h1>
+<button id="open" type="button">Open a file</button>
+<p id="result">No file chosen yet.</p>
+<script>
+const result = document.getElementById('result');
+
+document.getElementById('open').addEventListener('click', async () => {
+  const [handle] = await window.showOpenFilePicker();
+  const file = await handle.getFile();
+  result.textContent = file.name + ', ' + file.size + ' bytes';
+});
+</script>
+</html>

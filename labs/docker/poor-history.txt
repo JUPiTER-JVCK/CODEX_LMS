@@ -1,0 +1,20 @@
+COMMAND: docker history poor:1
+LIMIT_S: 30
+UTC: 2026-12-26T14:43:00Z
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+eeb6d127a32e   3 seconds ago   CMD ["python" "app.py"]                         0B        buildkit.dockerfile.v0
+<missing>      3 seconds ago   COPY . . # buildkit                             90B       buildkit.dockerfile.v0
+<missing>      7 days ago      CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      7 days ago      RUN /bin/sh -c set -eux;  for src in idle3 p…   0B        buildkit.dockerfile.v0
+<missing>      7 days ago      RUN /bin/sh -c set -eux;   wget -O python.ta…   71.4MB    buildkit.dockerfile.v0
+<missing>      7 days ago      ENV PYTHON_SHA256=abb0102e6d4ae027509bcb8232…   0B        buildkit.dockerfile.v0
+<missing>      7 days ago      ENV PYTHON_VERSION=3.13.18                      0B        buildkit.dockerfile.v0
+<missing>      7 days ago      ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      7 days ago      RUN /bin/sh -c set -eux;  apt-get update;  a…   17.9MB    buildkit.dockerfile.v0
+<missing>      7 days ago      ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      7 days ago      ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      7 days ago      RUN /bin/sh -c set -ex;  apt-get update;  ap…   658MB     buildkit.dockerfile.v0
+<missing>      7 days ago      RUN /bin/sh -c set -eux;  apt-get update;  a…   186MB     buildkit.dockerfile.v0
+<missing>      7 days ago      RUN /bin/sh -c set -eux;  apt-get update;  a…   60.1MB    buildkit.dockerfile.v0
+<missing>      8 days ago      # debian.sh --arch 'amd64' out/ 'trixie' '@1…   120MB     debuerreotype 0.18
+EXIT: 0
