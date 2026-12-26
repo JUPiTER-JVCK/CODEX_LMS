@@ -1,0 +1,11 @@
+.rv-hub{margin:0 0 1.6rem;padding:0 0 1rem;border-bottom:1px solid var(--line)}
+.rv-rule,.rv-empty,.rv-progress{color:var(--mute)}
+.rv-list{list-style:none;margin:.6rem 0 1rem;padding:0}
+.rv-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rv-link{font-weight:600}
+.rv-ch,.rv-due{font:13px var(--font-ui);color:var(--mute)}
+.rv-due{color:var(--warn)}
+.rv-mark{margin-left:auto}
+.rv-progress{margin:1rem 0 .4rem}
+.rv-pg .pg-wrap{margin-top:.4rem}
+@media (max-width:600px){.rv-mark{margin-left:0}}
