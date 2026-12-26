@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the exact examples written in gcp.md."""
 
+import re
 from pathlib import Path
 
 BRIEF = Path(__file__).with_name("gcp.md").read_text(encoding="utf-8")
@@ -11,21 +12,14 @@ def require(phrase):
         raise AssertionError(f"brief is missing: {phrase}")
 
 
-def listen_port(environ):
-    if "PORT" in environ:
-        return int(environ["PORT"])
-    return 8080
+def parent_of(name, parents):
+    if name in parents:
+        return parents[name]
+    return "missing"
 
 
-def leftovers(port_open, process_running, directory_present):
-    names = []
-    if port_open:
-        names.append("port")
-    if process_running:
-        names.append("process")
-    if directory_present:
-        names.append("directory")
-    return names
+def leftovers(inventory, commands):
+    return [item["name"] for item in inventory if item["deleted_by"] not in commands]
 
 
 def check_time():
@@ -66,34 +60,49 @@ def check_time():
 
 def main():
     require("# Research brief: Google Cloud")
-    require("Can I ship a small service and remove every trace?")
-    require("must listen for requests on `0.0.0.0`")
-    require("By default, requests are sent to `8080`")
-    require("doesn't automatically cap usage or spending")
-    require("response shipped")
-    require("nothing listening on 18090")
-    require("process stopped")
-    require("service directory removed")
+    require("What did this deploy create, and what do these delete commands leave behind?")
+    require("retained for 400 days")
+    require("30 days")
+    require("does not automatically remove container images from Artifact Registry")
+    require("does not automatically delete those triggers")
+    require("`shipped`")
+    require("shop:1")
+    require("shop-events")
+    require("example-project-3")
     require("NOT RUN")
-    require("budget alert")
-    require("least privilege")
+    require("Lab 5 — The image on the shelf")
+    require("Lab 8 — What the lab deletes leave")
+    if "Lab 5 — Bind address" in BRIEF or "Lab 8 — Remove a lab directory" in BRIEF:
+        raise AssertionError("an old lab is still present")
     for number in range(1, 9):
         require(f"### Lab {number} —")
+    before_labs = BRIEF.split("### Lab 1", 1)[0]
+    if "shop:1" in before_labs or "shop-events" in before_labs:
+        raise AssertionError("a project leftover is stated before the labs")
     lab_block = BRIEF.split("### Lab 1", 1)[1].split("## 6.", 1)[0]
-    if "18090" in lab_block or "shipped" in lab_block:
-        raise AssertionError("a lab uses the project port or the project body")
+    if "shop:1" in lab_block or "`shop`" in lab_block:
+        raise AssertionError("a lab uses the project service or its image")
+    if re.search(r"match(ing)? quiz|naming quiz", BRIEF, re.I):
+        raise AssertionError("a quiz lab is still described")
+    if "reader records their own" in BRIEF.lower():
+        raise AssertionError("a lab still asks the reader to record their own result")
 
-    assert listen_port({}) == 8080
-    assert listen_port({"PORT": "8080"}) == 8080
-    assert listen_port({"PORT": "18091"}) == 18091
-    require('`listen_port({})` is `8080`')
-    require('`listen_port({"PORT": "18091"})` is `18091`')
+    parents = {"lab-notes": "lab-store", "lab-store": "Teaching"}
+    assert parent_of("lab-notes", parents) == "lab-store"
+    assert parent_of("lab-store", parents) == "Teaching"
+    assert parent_of("other", {"lab-store": "Teaching"}) == "missing"
+    require('is `lab-store`')
+    require("is `missing`")
 
-    assert leftovers(False, False, False) == []
-    assert leftovers(True, False, False) == ["port"]
-    assert leftovers(True, True, True) == ["port", "process", "directory"]
-    require('All false: `[]`')
-    require('Port true only: `["port"]`')
+    inventory = [
+        {"name": "notes", "deleted_by": "delete-service"},
+        {"name": "notes:1", "deleted_by": "delete-image"},
+        {"name": "notes-events", "deleted_by": "delete-trigger"},
+    ]
+    assert leftovers(inventory, ["delete-service"]) == ["notes:1", "notes-events"]
+    assert leftovers(inventory, ["delete-service", "delete-image", "delete-trigger"]) == []
+    require('returns `["notes:1", "notes-events"]`')
+    require("returns `[]`")
 
     check_time()
     print("all checks passed")
