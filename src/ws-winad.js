@@ -92,12 +92,19 @@ window.__winadHashes={"SHA256SUMS":"a9bb73fc95ea7866aadd6420a5e6d55079de71ba71a7
     let step = 0;
     let current = rows.map(function (o) { return Object.assign({}, o); });
     let failed = '';
+    function formatRow(o, i) {
+      const bits = [String(i + 1) + '.'];
+      if (Object.prototype.hasOwnProperty.call(o, 'TimeCreated')) bits.push(o.TimeCreated);
+      if (Object.prototype.hasOwnProperty.call(o, 'Id')) bits.push(String(o.Id));
+      if (o.TargetUserName) bits.push(o.TargetUserName);
+      if (o.TargetUserSid) bits.push(o.TargetUserSid);
+      if (o.LogonType) bits.push('LogonType ' + o.LogonType);
+      if (o.Status) bits.push(o.Status);
+      return bits.join('  ');
+    }
     function show() {
-      trace.textContent = failed
-        ? failed + '\n' + current.map(function (o, i) { return (i + 1) + ': ' + JSON.stringify(o); }).join('\n')
-        : current.map(function (o, i) {
-            return (i + 1) + ': ' + JSON.stringify(o);
-          }).join('\n') || '(no objects)';
+      const lines = current.map(formatRow);
+      trace.textContent = (failed ? failed + '\n' : '') + (lines.join('\n') || '(no objects)');
     }
     function reset(next) {
       stages = next;
@@ -280,7 +287,7 @@ window.__winadHashes={"SHA256SUMS":"a9bb73fc95ea7866aadd6420a5e6d55079de71ba71a7
     let kind = 'domain';
     let krb = true;
     let answered = false;
-    const tray = h('pre', { class: 'winad-trace' });
+    const tray = h('pre', { class: 'winad-trace', text: 'Answer the question, then open the event list.' });
     const out = resultBox('Choose the logon, then answer where 4768 is written.');
     const answer = h('input', { type: 'text', 'aria-label': 'Where is 4768 written' });
     function events() {
@@ -303,6 +310,10 @@ window.__winadHashes={"SHA256SUMS":"a9bb73fc95ea7866aadd6420a5e6d55079de71ba71a7
     }
     const row = h('div', { class: 'winad-row' });
     function showEvents() {
+      if (!answered) {
+        tray.textContent = 'Answer the question, then open the event list.';
+        return;
+      }
       tray.textContent = (kind === 'local' ? '' : LOG.label + '\n') + events().join('\n');
     }
     row.append(btn('Domain logon', function () { kind = 'domain'; answered = false; showEvents(); }));
@@ -508,7 +519,7 @@ window.__winadHashes={"SHA256SUMS":"a9bb73fc95ea7866aadd6420a5e6d55079de71ba71a7
   W.winadadmin = function (args) {
     const a = args || {};
     const root = V.card(a.title || 'Who became an administrator', a.about || '');
-    root.append(modelNote('Simplified model: one domain, two groups. Path rows come from the labelled constructed log. ' + LOG.label + '. The captured local events include 4720 and 4732, and those captured rows do not name the member.'));
+    root.append(modelNote('Simplified model: one domain, two groups. Path rows come from the labelled constructed log. ' + LOG.label + '. The captured 4720 names booklab. The captured 4732 member is named by MemberSid S-1-5-21-1326781838-1725453237-3268527573-1003, and MemberName is "-".'));
     const fixtures = {
       path: ['4720 helpdesk created', '4728 helpdesk added to Domain Admins', '4624 helpdesk logon', '4672 helpdesk special privileges'],
       waiting: ['4728 nia added to Domain Admins'],

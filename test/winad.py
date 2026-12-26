@@ -36,10 +36,10 @@ def main():
 
         lab = page.locator('#lab-winad-pipeline')
         check(lab.count() == 1, 'lab-winad-pipeline is on the chapter')
-        check('hidden until you check' in lab.locator('.winad-trace').inner_text(),
-              'pipeline captured rows stay hidden until check')
-        check('05:49:00' not in lab.locator('.winad-trace').inner_text(),
-              'pipeline does not show a captured time before check')
+        shown = lab.locator('.winad-trace').inner_text()
+        check('booklab' in shown and '4624' in shown and '2026-12-26 07:50:55' in shown,
+              'pipeline captured rows are shown before check (%s)' % shown)
+        check(lab.locator('.winad-trace').is_visible(), 'pipeline rows are visible before check')
         lab.get_by_role('button', name='Filter Id, then keep TimeCreated').click()
         for _ in range(3):
             lab.get_by_role('button', name='Step').click()
@@ -55,8 +55,8 @@ def main():
         lab.get_by_role('button', name='Keep TimeCreated, then filter Id').click()
         lab.get_by_role('button', name='Step').click()
         lab.get_by_role('button', name='Step').click()
-        check('Id is gone' not in lab.locator('.winad-trace').inner_text(),
-              'pipeline keeps the stopped stage hidden until check')
+        check('2026-12-26 07:50:55' in lab.locator('.winad-trace').inner_text(),
+              'pipeline still shows the remaining TimeCreated objects after a stopped stage')
         lab.get_by_role('button', name='Check').click()
         text = lab.locator('.winad-trace').inner_text() + ' ' + result(lab)
         check('Id is gone' in text, 'Select-Object TimeCreated before the filter reports that Id is gone (%s)' % text)
@@ -66,8 +66,9 @@ def main():
         lab.get_by_role('button', name='Rename to alex.admin').click()
         lab.get_by_role('button', name='Step sign-in').click()
         lab.get_by_role('button', name='Open the token').click()
-        check('filtered token' not in lab.locator('.winad-trace').inner_text(),
-              'the token stays hidden until check')
+        token = lab.locator('.winad-trace').inner_text()
+        check('S-1-5-21-1-2-3-1104' in token and 'filtered token' in token,
+              'the opened token shows the SID and the filtered desktop token before check (%s)' % token)
         lab.get_by_role('button', name='Check').click()
         token = lab.locator('.winad-trace').inner_text()
         check('S-1-5-21-1-2-3-1104' in token, 'rename keeps SID S-1-5-21-1-2-3-1104 (%s)' % token)
@@ -92,7 +93,7 @@ def main():
         lab = page.locator('#lab-winad-logon')
         check(lab.count() == 1, 'lab-winad-logon is on the chapter')
         hidden = lab.locator('.winad-trace').inner_text()
-        check('4768' not in hidden, 'logon events stay hidden until the reader answers')
+        check('BOOK-DC' not in hidden and '4768' not in hidden, 'logon events stay hidden until the reader answers (%s)' % hidden)
         lab.get_by_role('button', name='Domain logon').click()
         lab.get_by_role('button', name='Kerberos available').click()
         lab.get_by_label('Where is 4768 written').fill('domain controller')
@@ -116,7 +117,8 @@ def main():
 
         lab = page.locator('#lab-winad-filter')
         check(lab.count() == 1, 'lab-winad-filter is on the chapter')
-        check('Rows stay hidden' in lab.locator('.winad-trace').inner_text(), 'filter rows stay hidden until check')
+        check('4624' in lab.locator('.winad-trace').inner_text() and lab.locator('.winad-trace').is_visible(),
+              'filter rows are shown before check (%s)' % lab.locator('.winad-trace').inner_text())
         lab.get_by_role('button', name='Only 4625').click()
         lab.get_by_role('button', name='Check').click()
         text = lab.locator('.winad-trace').inner_text()
@@ -157,30 +159,23 @@ def main():
 
         lab = page.locator('#lab-winad-spray')
         check(lab.count() == 1, 'lab-winad-spray is on the chapter')
-        check('hidden' in lab.locator('.winad-trace').inner_text(), 'spray counts stay hidden until check')
+        spray_rows = lab.locator('.winad-trace').inner_text()
+        check('ann' in spray_rows and 'kim' in spray_rows and '4771' in spray_rows and '4625' in spray_rows,
+              'spray failure rows are shown before check (%s)' % spray_rows)
+        check(lab.locator('.winad-trace').is_visible(), 'spray failure rows are visible before check')
+        check('spray' not in result(lab).lower() or 'then name the pattern' in result(lab).lower(),
+              'spray classification stays closed until check (%s)' % result(lab))
         lab.get_by_label('Window in minutes').fill('10')
         lab.get_by_label('Distinct-account threshold').fill('5')
         lab.get_by_label('Pattern').select_option('spray')
         lab.get_by_role('button', name='Check').click()
         check('spray' in result(lab), 'eight accounts with one failure each are a spray at a threshold of five (%s)' % result(lab))
-        # burst is the densest window only when the spray no longer meets the threshold
-        lab.get_by_label('Distinct-account threshold').fill('8')
-        lab.get_by_label('Window in minutes').fill('10')
-        # eight distinct accounts still meet threshold 8, so raise past the spray by using threshold 9? slider max is 8
-        # At threshold 8 the eight accounts are still a spray. Use threshold 8 and confirm spray; burst is checked at a window that isolates kim.
         lab.get_by_label('Window in minutes').fill('1')
         lab.get_by_label('Distinct-account threshold').fill('5')
         lab.get_by_label('Pattern').select_option('burst')
         lab.get_by_role('button', name='Check').click()
-        text = lab.locator('.winad-trace').inner_text() + ' ' + result(lab)
-        check('spray disappears' in text or 'burst' in result(lab) or 'Classification: burst' in lab.locator('.winad-trace').inner_text(),
-              'a one-minute window splits the eight (%s)' % text)
-        check('Classification: spray' not in lab.locator('.winad-trace').inner_text(),
-              'the one-minute window is not a spray (%s)' % lab.locator('.winad-trace').inner_text())
-
-        # six failures of one account: 1-minute window, threshold 5, classification burst
-        check('burst' in lab.locator('.winad-trace').inner_text(),
-              'six failures of one account are a burst when the spray is split (%s)' % lab.locator('.winad-trace').inner_text())
+        check('burst' in result(lab), 'a one-minute window splits the eight and the kim failures are a burst (%s)' % result(lab))
+        check('spray' not in result(lab), 'the one-minute window is not a spray (%s)' % result(lab))
 
         lab = page.locator('#lab-winad-admin')
         check(lab.count() == 1, 'lab-winad-admin is on the chapter')
@@ -210,6 +205,9 @@ def main():
         lab.get_by_role('button', name='Check').click()
         check('not a Domain Admins change' in result(lab),
               'a 4732 into local Administrators is not a Domain Admins change (%s)' % result(lab))
+        note = lab.locator('.winad-model').inner_text()
+        check('MemberSid' in note and 'MemberName' in note and 'do not name the member' not in note,
+              'the admin lab names the captured 4732 member by MemberSid (%s)' % note)
 
         files = page.locator('#lab-winad-files')
         check(files.count() == 1, 'the project download box is on the chapter')
@@ -225,6 +223,7 @@ def main():
             download = pending.value
             got = hashlib.sha256(open(download.path(), 'rb').read()).hexdigest()
             check(got == expect, 'download of %s matches SHA-256 %s' % (name, expect))
+            page.wait_for_timeout(1100)
             check(files.get_by_role('button', name='Copy ' + name + ' as base64').count() == 1,
                   'copy fallback is offered for %s' % name)
 
