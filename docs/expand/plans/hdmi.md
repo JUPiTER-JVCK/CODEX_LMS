@@ -72,7 +72,7 @@ The shape is the one in `docs/restructure/STYLE.md`. See it for real uses System
 
 Ten labs. That is above the minimum of seven. The brief specified nine labs and a time table that already counted two labs in the EDID section. This plan keeps the brief’s nine and adds `lab-hdmi-range`, so the 24–120 Hz trap is a checked lab of its own. The IDs in this table are proposed. They stay as written only after Gotti approves this plan.
 
-Each lab works offline in the page. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows its simplified-model note once. The lab shows the evidence and hides only the answer. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. The Check result sits directly under the button and is on screen after Check. Long listings scroll in their own box and have their own names. A wrong answer says which box is wrong and where to look. Letter case, a leading `0x`, spaces in a hex byte, and the common unit spellings named below are accepted. The answer is not printed before Check, and it is not printed inside the lab text.
+Each lab works offline in the page. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows its simplified-model note once. The lab shows the evidence and hides only the answer. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value. The Check result sits directly under the button and is on screen after Check. Long listings scroll in their own box and have their own names. A wrong answer says which box is wrong and where to look. Letter case, a leading `0x`, spaces in a hex byte, and the common unit spellings named below are accepted. The answer is not printed before Check, and it is not printed inside the lab text.
 
 A lab does not pretend to have measured a television, a cable or this machine’s display.
 
@@ -153,7 +153,9 @@ Kind: investigation.
 
 Evidence the reader sees: three limit cards for the source, the cable and the television; the asked mode, 4K60 at 8-bit 4:4:4; the TMDS rate 17.82 Gbit/s; the visible-pixel payload 11.944 Gbit/s, labelled as the payload and not as the cable rate. The cable card shows High Speed, up to 10.2 Gbit/s. The television card shows the constructed dump’s maximum TMDS clock, 300 MHz. The lab also shows the conversion: 300 MHz × 30 bits = 9.0 Gbit/s, because 8-bit 4:4:4 sends 24 bits and 8b/10b encoding sends 30 bits for those 24.
 
-Question: which limit is the narrowest? Both the cable and the television refuse 17.82 Gbit/s. Only the television is the narrowest, because 9.0 Gbit/s is lower than 10.2 Gbit/s.
+Question: which limit is the narrowest? Both the cable and the television refuse 17.82 Gbit/s. Only the television is the narrowest, because 9.0 Gbit/s is lower than 10.2 Gbit/s. The narrowest limit is a choice. The converted television rate may stay a typed number.
+
+Choices, the narrowest limit. Correct: the television. Wrong: the cable. Message: “The cable stops at 10.2 Gbit/s. The television stops at 9.0 Gbit/s. Both refuse 17.82.” Wrong: both, because both refuse 17.82. Message: “Both refuse the mode. The narrowest limit is the lower one.”
 
 Answer: the television. 300 MHz × 30 = 9,000 Mbit/s, which is 9.0 Gbit/s.
 
@@ -237,7 +239,9 @@ Kind: investigation.
 
 Evidence the reader sees: the constructed 256-byte project dump, labelled as constructed for this book. The maker and product name are invented. The dump has no serial number. The Samsung sample dumps are not shipped. The reader sees both 128-byte blocks. The decoded field values stay hidden until Check. The captured `edid-decode` lines may be opened after Check.
 
-Question: the bytes are evidence. Ask what a zero checksum remainder means, and what the preferred timing and the video lists mean for 4K60 and 4K120. Do not ask the reader to copy a decoded line that is already on screen.
+Question: the bytes are evidence. Ask what a zero checksum remainder means, and what the preferred timing and the video lists mean for 4K60 and 4K120. Do not ask the reader to copy a decoded line that is already on screen. Those meaning questions are choices. Checksum bytes, sizes, clocks and VIC numbers may stay typed short values.
+
+Choices, a zero remainder. Correct: the sum of the 128 bytes, including the checksum byte, is 0 modulo 256. Wrong: the checksum byte must equal the sum of the other 127 bytes, and the checksum byte is left out of the sum. Message: “The sum box is the sum of all 128 bytes, including the checksum byte.” Wrong: a zero remainder means the dump supports 4K120. Message: “The remainder checks the bytes. It does not list a mode.”
 
 Answer: filled from the packaged `edid-decode` run on the Ubuntu 24.04 runner, after that capture exists. Until then the answer values are NOT RUN. The project dump has no HDMI Forum block. VIC 118 is absent. This lab does not decide the Forum block. That decode is the project.
 
@@ -255,14 +259,9 @@ Kind: investigation. This is the second EDID lab. The brief’s Lab 6 already as
 
 Evidence the reader sees: the supplied dump’s display range, `24-120 Hz`, and the video lists from Lab 6. VIC 118 is not in those lists.
 
-Answer: the range does not mean the port supports 4K at 120 Hz. VIC 118 is absent.
+Answer: the range does not mean the port supports 4K at 120 Hz. VIC 118 is absent. This why question is a choice.
 
-Wrong-answer messages:
-
-- If the reader answers yes because the range includes 120: “The range box is not a mode list. Look for VIC 118 in the video data blocks.”
-- If the reader answers from the HDR block: “The HDR box is a transfer function. Look at the video lists for 4K120.”
-
-Accepts: `no`, `absent`, `VIC 118 is absent`, `not listed`. `yes` fails.
+Choices. Correct: no. The range is not a mode list, and VIC 118 is absent. Wrong: yes, because the range includes 120 Hz. Message: “The range box is not a mode list. Look for VIC 118 in the video data blocks.” Wrong: yes, because the HDR block names a transfer function. Message: “The HDR box is a transfer function. Look at the video lists for 4K120.”
 
 ### Lab 8 — `lab-hdmi-return` — Picture, control and return audio
 
@@ -292,6 +291,7 @@ Wrong-answer messages:
 
 - If the reader answers with a TMDS rate: “The rate box is an FRL figure. Look at 16/18 encoding, not 8b/10b.”
 - If the reader says 40.095 proves 10-bit 4K120 fits in 40 Gbit/s: “The fit box is not decided by the simple formula. Look at the omitted list.”
+- The fit question is a choice. Correct: the simple formula does not prove that 10-bit 4K120 fits in 40 Gbit/s. Wrong: 40.095 is under 48, so it fits an Ultra High Speed cable. Message: “The fit box is not decided by the simple formula. Look at the omitted list.” Wrong: a TMDS rate decides the fit. Message: “The rate box is an FRL figure. Look at 16/18 encoding, not 8b/10b.”
 - If the reader uses 594 MHz: “The clock box is the 4K120 pixel clock. Look at 1188 MHz.”
 
 Accepts: `32.076`, `32.076 Gbit/s`; `40.095`, `40.095 Gbit/s`; each omitted item by its common name: `repeat count`, `blanking repeat count`, `FEC`, `packet overhead`, `audio`, `metadata`. A TMDS answer fails.
@@ -311,6 +311,8 @@ Wrong-answer messages:
 - If the reader says the two sample dumps prove the setting: “The dump box is not a capture of that setting. Look at the note that the two dumps were not shown to be the same port.”
 
 Accepts: `software`, `television software`, `TV software`; `input setting`, `Input Signal Plus`, `UHD HDMI Color`; `picture mode`, `Picture Mode`; `Game Mode`. `cable` and `panel` fail for Input Signal Plus.
+
+The why question for a missing 4K mode is a choice. Correct: the input setting or the television software can hide the mode. Wrong: the panel type. Message: “Look at the four notes before you name the panel.” Wrong: the cable rating. Message: “The notes name a software update, Game Mode, Picture Mode and Input Signal Plus. They do not name the cable.” Input Signal Plus itself may stay a typed short name.
 
 ## Practice
 
@@ -628,7 +630,7 @@ Capture the decode of the constructed dumps with the packaged `edid-decode` on a
 7. When the chapter is added, the same commit updates the target order in `BLUEPRINT.md`, the ledger, the chapter count in the Apple test, the item count in `test/navviz.py`, closing links and glossary homes. Those files are lead work where the plan says so.
 8. Tests must not depend on random values.
 9. Run every step of the classic-site job locally before pushing.
-10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value.
 
 ## Links
 

@@ -1,0 +1,5 @@
+COMMAND: docker inspect -f {{.Config.User}} {{json .Config.ExposedPorts}} poor:1
+LIMIT_S: 20
+UTC: 2026-12-26T14:43:00Z
+ null
+EXIT: 0

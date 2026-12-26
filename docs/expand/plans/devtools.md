@@ -230,7 +230,7 @@ The two new runnable examples are the CORS `fetch` on the local pair of ports, a
 
 ## Labs
 
-Nine new labs, plus the kept `netwaterfall`. Each new lab works offline in the page. Keyboard. One column near 390 px. Light and dark. State not by colour alone. Step buttons when motion is reduced. The lab shows the evidence and hides only the answer. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. Check sits directly under the button. A wrong answer says which box is wrong and where to look. Letter case is ignored unless the box asks for a browser message. A lab that quotes Safari uses the labelled recording until Gotti rechecks Safari. Every Safari and iPhone result stays NOT RUN until Gotti sends it. The book’s drawer is not Chrome and not Safari.
+Nine new labs, plus the kept `netwaterfall`. Each new lab works offline in the page. Keyboard. One column near 390 px. Light and dark. State not by colour alone. Step buttons when motion is reduced. The lab shows the evidence and hides only the answer. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value. Check sits directly under the button. A wrong answer says which box is wrong and where to look. Letter case is ignored unless the box asks for a browser message. A lab that quotes Safari uses the labelled recording until Gotti rechecks Safari. Every Safari and iPhone result stays NOT RUN until Gotti sends it. The book’s drawer is not Chrome and not Safari.
 
 `netwaterfall` stays as it is. `test/labs.py` already checks that Slow database query says the server is the bottleneck and shows `time_total`.
 
@@ -239,10 +239,9 @@ Nine new labs, plus the kept `netwaterfall`. Each new lab works offline in the p
 The same broken page in both browsers.
 
 - **Evidence the reader sees:** the debug page `index.html` and `app.js`; the summary `loading...`; the Chrome line captured on this Mac; the labelled Safari line, marked NOT RUN until Gotti sends it.
-- **Question.** The error lines are evidence. Ask what caused the summary to stay at `loading...`, and what the reader should change in `app.js`.
-- **Answer:** the loop reads past the last device, so `list[i]` is `undefined` and the read of `online` throws before the summary is written. Change `i <= list.length` to `i < list.length`.
-- **Wrong-answer messages:** “The cause box is wrong. The summary is written only after `countOnline` returns. Look at the loop bound.” “The change box is wrong. Copying the error line does not say what to edit.”
-- **Accepts:** `the loop reads past the end`, `list[i] is undefined`, `i < list.length`, `change <= to <`. The Chrome sentence or the Safari sentence alone is not accepted.
+- **Question.** The error lines are evidence. Ask what caused the summary to stay at `loading...`, and what the reader should change in `app.js`. These are choices. The Chrome sentence or the Safari sentence alone is not a choice.
+- **Choices, the cause.** Correct: the loop reads past the last device, so `list[i]` is `undefined` and the read of `online` throws before the summary is written. Wrong: `render` never runs because the summary starts as `loading...`. Message: “The summary is written only after `countOnline` returns. Look at the loop bound.” Wrong: the Chrome error line is the cause, and nothing in the loop is wrong. Message: “The error line is the evidence. The loop bound is the cause.”
+- **Choices, the change.** Correct: change `i <= list.length` to `i < list.length`. Wrong: change only the summary line. Message: “Changing the summary line leaves the loop as it is.” Wrong: copy the error line into the change box. Message: “Copying the error line does not say what to edit.”
 
 On this planning Mac, Playwright Chromium 153.0.8010.12 and Chrome 159.0.8154.113 both left the summary at `loading...`. CDP reported `Uncaught` and `TypeError: Cannot read properties of undefined (reading 'online')` at `app.js:12:17`. Safari was **NOT RUN**.
 
@@ -251,10 +250,9 @@ On this planning Mac, Playwright Chromium 153.0.8010.12 and Chrome 159.0.8154.11
 The other server answered, and the page still failed.
 
 - **Evidence the reader sees:** origin `http://127.0.0.1:8777`; request `http://127.0.0.1:8778/data.json`; the other server’s `200` and `{"ok":true}`; the browser’s refusal. Ports in the shipped lab follow the files the coding agent ships. The ports 8777 and 8778 are the capture ports in this plan.
-- **Question.** The status, the body and the browser refusal are evidence. Ask why this page failed even though the other server answered, and what the other server would have to send before the page could read the body.
-- **Answer:** the browser hid the body because the other origin sent no `Access-Control-Allow-Origin` header. Status 200 does not mean this page read the JSON. The other server must allow this page’s origin.
-- **Wrong-answer messages:** “The cause box is wrong. The other server’s card shows 200, and this page still failed. Look at the missing header.” “The next-step box is wrong. Status 200 is not permission for this page to read the body.”
-- **Accepts:** `CORS`, `no Access-Control-Allow-Origin`, `the browser hid the body`, `allow this origin`. `200` or `{"ok":true}` alone is not accepted. Safari’s own line stays NOT RUN until Gotti sends it.
+- **Question.** The status, the body and the browser refusal are evidence. Ask why this page failed even though the other server answered, and what the other server would have to send. These are choices. Safari’s own line stays NOT RUN until Gotti sends it.
+- **Choices, why the page failed.** Correct: the browser hid the body because the other origin sent no `Access-Control-Allow-Origin` header. Wrong: the other server did not answer, because the page failed. Message: “The other server’s card shows 200, and this page still failed. Look at the missing header.” Wrong: status 200 means this page already read the JSON. Message: “Status 200 is not permission for this page to read the body.”
+- **Choices, what the other server must send.** Correct: `Access-Control-Allow-Origin` naming this page’s origin. Wrong: the same `200` and `{"ok":true}` again. Message: “The other server already sent that body. The page still could not read it.” Wrong: a mixed-content warning. Message: “Both URLs in this lab are HTTP. Look at the missing CORS header.”
 
 Captured on this Mac: `curl -sI http://127.0.0.1:8778/data.json` showed `200` and no `Access-Control-Allow-Origin`. Chromium 153 and Chrome 159 both printed the CORS console line above. Both page catches were `TypeError: Failed to fetch`. CDP `Network.loadingFailed` reported `corsError: MissingAllowOriginHeader`.
 
@@ -283,10 +281,9 @@ Why the summary stays loading.
 First load and revalidation.
 
 - **Evidence the reader sees:** two request rows for `app.js`: status, content type and size.
-- **Question.** The two rows are evidence. Ask what the second response means, and whether the file failed to download.
-- **Answer:** the second response is a revalidation. The file did not fail. The browser can use the copy it already has. A 304 sends no body.
-- **Wrong-answer messages:** “The meaning box is wrong. Read the second row, then say what it means for the download.” “A 304 is not a failed download.”
-- **Accepts:** `revalidation`, `not modified`, `the file did not fail`, `use the cached copy`, `no body`. `304` alone is not accepted.
+- **Question.** The two rows are evidence. Ask what the second response means, and whether the file failed to download. These are choices. `304` alone is not a choice.
+- **Choices, what the second response means.** Correct: a revalidation. The browser can use the copy it already has, and a 304 sends no body. Wrong: the file failed, because the second size is 0. Message: “A 304 is not a failed download. Read the second row.” Wrong: the server sent the whole file again. Message: “The second row has no body. The browser already had the file.”
+- **Choices, did the file fail.** Correct: no. Wrong: yes, because the status is not 200. Message: “Read the second row, then say what it means for the download.” Wrong: yes, because the Console is empty. Message: “An empty Console does not mean the download failed.”
 
 Captured on this Mac with `python3.12 -m http.server` serving the chapter’s `app.js`:
 
@@ -300,10 +297,9 @@ Captured on this Mac with `python3.12 -m http.server` serving the chapter’s `a
 What the HAR leaves out.
 
 - **Evidence the reader sees:** a sanitised export note, and a list of header names that stayed in the file.
-- **Question.** Ask what a reader must still do before sharing the export, and why leaving those headers out does not make the file safe to publish.
-- **Answer:** do not publish the HAR. A sanitised export can still hold URLs, bodies and other secrets. Leaving cookies and Authorization out is not a publish check.
-- **Wrong-answer messages:** “The next-step box is wrong. Copying the three header names does not say whether the file is safe to share.” “A sanitised HAR is still not safe to publish.”
-- **Accepts:** `do not publish`, `do not share`, `it can still hold secrets`, `check the bodies`. The three header names alone are not accepted.
+- **Question.** Ask what a reader must still do before sharing the export, and why leaving those headers out is not enough. These are choices. The three header names alone are not a choice.
+- **Choices, what to do next.** Correct: do not publish the HAR until the URLs and bodies have been checked. Wrong: publish it, because Cookie, Set-Cookie and Authorization are already gone. Message: “A sanitised HAR is still not safe to publish.” Wrong: copy the three header names and stop. Message: “Copying the three header names does not say whether the file is safe to share.”
+- **Choices, why the header list is not enough.** Correct: the export can still hold URLs, bodies and other secrets. Wrong: the sanitised export holds no page data. Message: “Leaving cookies and Authorization out is not a publish check.” Wrong: a HAR is only a status list. Message: “The export can still hold bodies. Look at what the sanitised note leaves in.”
 
 Chrome’s Network reference, fetched on 26 December 2026, says a default sanitised HAR excludes `Cookie`, `Set-Cookie` and `Authorization`. A Playwright HAR of the debug page on this Mac is not a Chrome DevTools export. Headed Chrome HAR export: **NOT RUN**.
 
@@ -323,10 +319,9 @@ The current chapter already teaches this rule. This lab is the investigation. A 
 Three stores, two browsers.
 
 - **Evidence the reader sees:** the page line, the database value, the cache body, and the service-worker scope. Chrome’s panel is Application. Safari’s tab is Storage.
-- **Question.** The page line is evidence. Ask where `pi` is stored, why Local Storage is the wrong place to look, and what the reader should do with the service worker after the check.
-- **Answer:** `pi` is in IndexedDB, not in Local Storage. After the check, unregister the worker, because a leftover worker can serve an old file.
-- **Wrong-answer messages:** “The place box is wrong. Open IndexedDB, not Local Storage.” “The next-step box is wrong. Remove the test service worker after the check.”
-- **Accepts:** `IndexedDB`, `not Local Storage`, `unregister the worker`, `remove the service worker`. The page line `indexedDB pi | cache cached-app` alone is not accepted. Safari storage stays NOT RUN until Gotti sends it.
+- **Question.** The page line is evidence. Ask where `pi` is stored, and what to do with the service worker after the check. These are choices. The page line alone is not a choice. Safari storage stays NOT RUN until Gotti sends it.
+- **Choices, where `pi` is stored.** Correct: IndexedDB, not Local Storage. Wrong: Local Storage, because the page line mentions storage. Message: “Open IndexedDB, not Local Storage.” Wrong: only in the cache named on the page line. Message: “The cache holds `cached-app`. `pi` is the database value.”
+- **Choices, what to do next.** Correct: unregister the worker, because a leftover worker can serve an old file. Wrong: leave the worker, because the check is finished. Message: “Remove the test service worker after the check.” Wrong: clear Local Storage and leave the worker. Message: “The leftover worker is the thing that can serve an old file.”
 
 Captured on this Mac, page served at `http://127.0.0.1:8790/`: Chromium 153 and Chrome 159 both printed `indexedDB pi | cache cached-app`. Both registered scope `http://127.0.0.1:8790/`. IndexedDB held `pi` under `router`. Cache `lab-cache` held `cached-app`. Safari storage: **NOT RUN**. After the check, the lab says to unregister the worker. A worker on `127.0.0.1` can keep serving an old file.
 
@@ -500,13 +495,16 @@ This repeats the brief’s Safari 26.6.2 storage recording.
 
 ### S7. Safari mixed content — NOT RUN
 
-The HTTPS capture on this planning Mac used Chromium and Chrome only.
+A script from `http://127.0.0.1` on an HTTPS page is the loopback case. In Chrome 159 on 26 December 2026 that script loaded, the page text was `loaded http script`, and the Console printed no mixed-content line. That is allowed browser behaviour, not a failed test.
 
-1. Serve an HTTPS page that requests `http://127.0.0.1:8000/app.js`. A local certificate is enough if Safari is told to continue.
-2. Open the HTTPS URL in Safari. Develop > Show JavaScript Console.
-3. Write down every warning.
-4. Confirming result: a mixed-content warning. The exact Safari wording is whatever Safari prints.
-5. Also open `http://127.0.0.1:8777/` and confirm that this HTTP loopback page does not print that mixed-content warning. Write down what it does print.
+The blocked case uses a host name that is not loopback. Chrome 159, with `--host-resolver-rules="MAP example.test 127.0.0.1"`, opened `https://example.test:8444/host.html`, which requested `http://example.test:8002/mixed-probe.js`. The page text was `http script did not run`. The Console printed: `Mixed Content: The page at 'https://example.test:8444/host.html' was loaded over HTTPS, but requested an insecure script 'http://example.test:8002/mixed-probe.js'. This request has been blocked; the content must be served over HTTPS.`
+
+Safari on this planning Mac is not the book result. Every Safari result stays NOT RUN until Gotti sends it. The kit does not change system settings. If `localtest.me` does not open, the blocked Safari case stays NOT RUN.
+
+1. Serve the kit. Open `https://127.0.0.1:8743/` in Safari. Continue only for this local certificate.
+2. Write the page text and every Console warning. If the Console prints no warning, write that.
+3. If `localtest.me` resolves, open `https://localtest.me:8743/host.html` and write the page text and every Console warning. If the name does not open, write NOT RUN.
+4. Also open `http://127.0.0.1:8777/` and write what that HTTP page prints.
 
 ### S8. Safari Responsive Design Mode — NOT RUN
 
@@ -559,7 +557,7 @@ Access date for pages fetched for this plan: **26 December 2026** (America/New_Y
 | CORS: `fetch()` reads another origin only with the right headers | Confirmed. | https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS |
 | Missing `Access-Control-Allow-Origin` | Confirmed. | https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSMissingAllowOrigin |
 | Mixed content: HTTPS page fetching HTTP; some media upgraded; scripts and `fetch()` blocked; console warnings; `127.0.0.1` treated as a secure origin | Confirmed on MDN. | https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content |
-| Mixed-content console line not reproduced | **Correction.** The brief served HTTP. On this Mac an HTTPS page at `https://127.0.0.1:8443/` requesting `http://127.0.0.1:8000/app.js` made Chromium 153 and Chrome 159 print: `Mixed Content: The page at 'https://127.0.0.1:8443/' was loaded over HTTPS, but requested an insecure element 'http://127.0.0.1:8000/app.js'. This request was not upgraded to HTTPS because its URL's host is an IP address.` The same fetch also printed the CORS line, because that HTTP response had no `Access-Control-Allow-Origin`. An HTTP page on `127.0.0.1:8777` fetching `8778` printed the CORS line and no mixed-content line. | this plan’s run |
+| Mixed-content console line not reproduced | **Correction.** A script tag from `http://127.0.0.1` on an HTTPS page is allowed. On 26 December 2026, Chrome 159 loaded `http://127.0.0.1:8002/mixed-probe.js` from `https://127.0.0.1:8444/loopback.html`, the page text was `loaded http script`, and the Console printed no mixed-content line. The earlier `fetch()` capture printed a mixed-content line and a CORS line. That fetch is not the script-tag case. The blocked case needs a host name that is not loopback. Chrome 159 with `--host-resolver-rules="MAP example.test 127.0.0.1"` blocked `http://example.test:8002/mixed-probe.js` and printed `requested an insecure script` and `This request has been blocked`. Safari’s wording stays NOT RUN until Gotti sends it. An HTTP page on `127.0.0.1:8777` fetching `8778` printed the CORS line and no mixed-content line. | this plan’s run |
 | A `file://` page loading `http:` is mixed content | **Correction for the case run here.** Chromium printed CORS from origin `null`, and no mixed-content line. | this plan’s run |
 | IndexedDB follows the same-origin policy | Confirmed. | https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API |
 | iPhone: Settings > Apps > Safari > Advanced > Web Inspector; cable; Develop menu; trust; Connect via Network after a cable connection | Confirmed on Apple’s page. No iPhone was connected. | https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios |
@@ -634,7 +632,7 @@ Do not paste a **NOT RUN** line into the chapter as if it had been captured. Saf
 7. This is an expansion, not a new chapter. The same commit that changes the chapter updates the ledger, study times after the text exists, closing links and glossary homes. `BLUEPRINT.md` already places `devtools` between `js-async` and `dom`. The chapter count does not change.
 8. Tests must not depend on random values. `/api/flaky` stays the deterministic first-fail, second-success route.
 9. Run every step of the classic-site job locally before pushing.
-10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value.
 
 ## Pictures
 

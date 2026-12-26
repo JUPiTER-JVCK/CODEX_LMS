@@ -53,7 +53,7 @@ Those pull requests stay unmerged. Before coding a Step 4 chapter, write `docs/e
 
 Chapters 2C, 3A, 3B, 3C and all of Step 4 need an approved brief. Briefs are unverified: check key claims against the linked sources and run every command that can be run. Before coding such a chapter, write `docs/expand/plans/NAME.md` and wait for Gotti.
 
-Each of those chapters must measure 160 to 180 minutes with the formula in `tools/restructure.py`, and have at least 7 working labs and its project. If it runs over, propose a split.
+Chapters 2C, 3A, 3B and 3C must measure 160 to 180 minutes with the formula in `tools/restructure.py`, and have at least 7 working labs and its project. A Step 4 chapter may measure 120 to 180 minutes. Never add text to reach a number. If a chapter runs over 180, propose a split.
 
 ## Step 1: foundation and fixes
 
@@ -111,6 +111,8 @@ GATE 3: show the pull request into `expand/v3`, the CI result, reader findings a
 
 ## Step 4: cloud, Docker, HDMI and developer tools
 
+A Step 4 chapter may measure 120 to 180 minutes with the formula in `tools/restructure.py`. Never add text to reach a number.
+
 Start only after Step 3 is released. Work on `expand/v4`, created from `main` at `6ecac82`.
 
 Wave 1: `docker`, `cloud`, `devtools`, `hdmi`. Wave 2: `aws`, `gcp`, `foundry`, `cloudflare`. All briefs are approved, in PRs #85, #90 to #92 and #95 to #98. Do not merge those research pull requests.
@@ -132,7 +134,7 @@ GATE 4: show the draft pull request, the CI result, measured time per chapter, l
 7. When you add a chapter, update in the same commit: the target order in `BLUEPRINT.md`, the ledger, the chapter count in the Apple test, the item count in `test/navviz.py`, closing links and glossary homes.
 8. Tests must not depend on random values.
 9. Run every step of the classic-site job locally before pushing.
-10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value.
 
 ## Saved progress, Step 1
 

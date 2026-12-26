@@ -4,7 +4,7 @@
  "sub": "Drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
  "part": "web",
  "num": "",
- "time": 115,
+ "time": 180,
  "level": "core",
  "goals": [
   "Pick the panel of Web Inspector or DevTools that answers your question",
@@ -12,7 +12,10 @@
   "Scrape and change a live page from the Console and turn the result into JSON for Terminal",
   "Read a request in the Network pane, from status and headers to timing phases, and replay it with fetch or curl",
   "Debug a script with line, conditional and DOM breakpoints, stepping, Scope and the call stack",
-  "Inspect and edit localStorage, sessionStorage and cookies, and say which of them the server sees"
+  "Inspect and edit localStorage, sessionStorage and cookies, and say which of them the server sees",
+  "Name the Chrome panel and the Safari tab that answer the same question",
+  "Say why a page can fail after the other server answered",
+  "Say what mixed content is, including the loopback case"
  ],
  "needs": [
   "js-deeper",
@@ -32,6 +35,20 @@
    "t": "p",
    "text": "Asynchronous JavaScript left you with `fetch`, promises and the event loop: a page can talk to a server without freezing. Browser DevTools is how you watch that page while it runs. Every browser ships a full development environment, hidden one shortcut away. In this chapter you will learn what each panel is for and use it the way professionals do: query and scrape a router's status page from the Console, find out which CSS rule paints a button, watch a retry against a flaky API in the Network pane, copy a request as a `curl` command for Terminal, pause a buggy script on the exact line that fails, and edit what a site stores about you. The skill underneath all of it is the same as in [Errors and debugging](#py-errors): stop guessing, observe the program while it runs, and change one thing at a time.",
    "line": 14
+  },
+  {
+   "t": "p",
+   "text": "Why does the summary stay at loading...? On 26 December 2026, Chrome 159 left the summary at `loading...` and printed `TypeError: Cannot read properties of undefined (reading 'online')` at `app.js:12:17`. The loop uses `i <= list.length`. The list has 4 devices, so when `i` is 4 there is no device, and the read of `online` throws before the summary is written. Changing the bound to `i < list.length` makes the summary `3 of 4 online`. Safari and iPhone steps in this chapter are for you to try. No Safari or iPhone result is shown."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Three of four, after the loop stops",
+   "id": "three-of-four"
+  },
+  {
+   "t": "p",
+   "text": "The devices in the shipped `app.js` are four. Three of them are online. The inclusive bound visits a fifth step that does not exist. The error line is the evidence. The loop bound is the cause."
   },
   {
    "t": "callout",
@@ -82,6 +99,14 @@
    "text": "The panels and the questions they answer",
    "id": "panels",
    "line": 40
+  },
+  {
+   "t": "widget",
+   "name": "devpanels",
+   "args": {
+    "title": "Chrome panel and Safari tab",
+    "about": "The same question has a Chrome panel and a Safari tab. Application matches Storage. Performance matches Timelines."
+   }
   },
   {
    "t": "table",
@@ -544,6 +569,16 @@
    "line": 521
   },
   {
+   "t": "widget",
+   "name": "devedit",
+   "args": {
+    "id": "lab-devtools-edit",
+    "title": "The edit disappears",
+    "about": "Use the controls, then check. This is a simplified model."
+   },
+   "line": 1
+  },
+  {
    "t": "p",
    "text": "**Know what you changed.** Every edit lives in the page's memory. Reloading throws it away and the server's files are untouched, which also means you cannot break a website for anyone else from your Console. To keep an edit across reloads in Chrome, use **Local Overrides** (Sources > Overrides: pick a folder, then edits in Sources or Styles are saved and served in place of the network copy), or map a local folder with **Workspaces** so DevTools edits write straight to your project files.",
    "line": 523
@@ -785,6 +820,26 @@
    "line": 600
   },
   {
+   "t": "widget",
+   "name": "devcache",
+   "args": {
+    "id": "lab-devtools-cache",
+    "title": "First load and revalidation",
+    "about": "Use the controls, then check. This is a simplified model."
+   },
+   "line": 1
+  },
+  {
+   "t": "widget",
+   "name": "devhar",
+   "args": {
+    "id": "lab-devtools-har",
+    "title": "What the HAR leaves out",
+    "about": "Use the controls, then check. This is a simplified model."
+   },
+   "line": 1
+  },
+  {
    "t": "p",
    "text": "Replaying from the Console is also how you learn exactly what a request sends. The practice server's `/api/echo` returns what it received:",
    "line": 605
@@ -907,9 +962,37 @@
    "line": 682
   },
   {
+   "t": "widget",
+   "name": "devloop",
+   "args": {
+    "title": "The summary stays loading",
+    "about": "Four devices. When i is 4, list[i] is undefined and the summary is still loading...."
+   }
+  },
+  {
    "t": "p",
    "text": "`console.log` debugging means guessing where to print, reloading, reading, and guessing again. A debugger pauses the program at a line you choose and shows you **everything**: every variable in scope, the chain of calls that led there, and the ability to run one line at a time. It is the same tool you used in PyCharm in [Errors and debugging](#py-errors/pycharm), built into the browser. This book's drawer has no debugger, so practise in a real browser with this two-file page. Create it in `~/lab/web/debug/` (PyCharm or `nano`):",
    "line": 684
+  },
+  {
+   "t": "widget",
+   "name": "devconsoles",
+   "args": {
+    "id": "lab-devtools-consoles",
+    "title": "The same broken page in both browsers",
+    "about": "Use the controls, then check. This is a simplified model."
+   },
+   "line": 1
+  },
+  {
+   "t": "widget",
+   "name": "devsummary",
+   "args": {
+    "id": "lab-devtools-summary",
+    "title": "Why the summary stays loading",
+    "about": "Use the controls, then check. This is a simplified model."
+   },
+   "line": 1
   },
   {
    "t": "code",
@@ -1188,6 +1271,31 @@
    "line": 802
   },
   {
+   "t": "p",
+   "text": "IndexedDB, cache storage and a service worker are inspected in Chrome’s Application panel and in Safari’s Storage tab. A leftover worker on 127.0.0.1 can keep serving an old file. After a check, unregister it. Chrome and Chromium on 26 December 2026 printed indexedDB pi | cache cached-app.",
+   "line": 1
+  },
+  {
+   "t": "widget",
+   "name": "devcookie",
+   "args": {
+    "id": "lab-devtools-cookie",
+    "title": "The cookie the script cannot read",
+    "about": "Use the controls, then check. This is a simplified model."
+   },
+   "line": 1
+  },
+  {
+   "t": "widget",
+   "name": "devstores",
+   "args": {
+    "id": "lab-devtools-stores",
+    "title": "Three stores, two browsers",
+    "about": "Use the controls, then check. This is a simplified model."
+   },
+   "line": 1
+  },
+  {
    "t": "table",
    "head": [
     "Store",
@@ -1370,6 +1478,21 @@
    "line": 871
   },
   {
+   "t": "p",
+   "text": "A task longer than 50 ms is a long task. Chrome’s Performance reference says the part over 50 milliseconds is shaded. Chrome 159 printed long tasks ms: 80. A labelled Safari line said no long task reported. That line is not proof that Safari has no long tasks.",
+   "line": 1
+  },
+  {
+   "t": "widget",
+   "name": "devlong",
+   "args": {
+    "id": "lab-devtools-longtask",
+    "title": "Find the long task",
+    "about": "Use the controls, then check. This is a simplified model."
+   },
+   "line": 1
+  },
+  {
    "t": "ol",
    "items": [
     {
@@ -1508,6 +1631,53 @@
   {
    "t": "h",
    "level": 2,
+   "text": "CORS and mixed content",
+   "id": "cors-and-mixed-content",
+   "line": 1
+  },
+  {
+   "t": "widget",
+   "name": "devcorsfig",
+   "args": {
+    "title": "The other server answered",
+    "about": "The other origin returned 200 and a body. The browser hid the body because Access-Control-Allow-Origin was missing."
+   }
+  },
+  {
+   "t": "p",
+   "text": "CORS is the browser rule for reading another origin. The other server can answer 200, and the page still fails if the response has no Access-Control-Allow-Origin header naming this page’s origin. On 26 December 2026, curl of the other local server showed 200 and no such header. Chrome’s page catch was TypeError: Failed to fetch. Try the same page in Safari and read its own catch and Console line.",
+   "line": 1
+  },
+  {
+   "t": "p",
+   "text": "Mixed content is an HTTPS page asking for an HTTP resource. A script from http://127.0.0.1 on an HTTPS page is the loopback case. In Chrome 159 that script loaded, the page text was loaded http script, and the Console printed no mixed-content line. That is allowed browser behaviour. The blocked case needs a host name that is not loopback. Chrome 159, with a host-resolver rule mapping example.test to 127.0.0.1, opened https://example.test:8444/host.html, which requested http://example.test:8002/mixed-probe.js. The page text was http script did not run. The Console printed: Mixed Content: The page at 'https://example.test:8444/host.html' was loaded over HTTPS, but requested an insecure script 'http://example.test:8002/mixed-probe.js'. This request has been blocked; the content must be served over HTTPS. Try the same blocked case in Safari. A page served as http://127.0.0.1 is a different case from an HTTPS page that fetches http:.",
+   "line": 1
+  },
+  {
+   "t": "widget",
+   "name": "devcors",
+   "args": {
+    "id": "lab-devtools-cors",
+    "title": "The other server answered",
+    "about": "Use the controls, then check. This is a simplified model."
+   },
+   "line": 1
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Inspect an iPhone from a Mac",
+   "id": "iphone",
+   "line": 1
+  },
+  {
+   "t": "p",
+   "text": "Apple’s page says to turn on Web Inspector on the iPhone, connect the phone with a cable, trust the Mac, and open the phone’s page from Safari’s Develop menu. The iPhone cannot open the Mac’s 127.0.0.1. Try those steps on an iPhone if you have one.",
+   "line": 1
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "Common mistakes",
    "id": "mistakes",
    "line": 950
@@ -1549,6 +1719,14 @@
     },
     {
      "text": "**Leaving `debugger;` and noisy `console.log` calls in committed code.** Use logpoints and conditional breakpoints, which live in DevTools.",
+     "children": []
+    },
+    {
+     "text": "**Treating a missing CORS header as a dead server.** The other origin can answer 200, and the browser still hides the body.",
+     "children": []
+    },
+    {
+     "text": "**Calling a loopback HTTP script on an HTTPS page a failed mixed-content test.** Chrome allowed that loopback script. The blocked case used a host name that is not loopback.",
      "children": []
     }
    ],
@@ -1856,9 +2034,149 @@
      ],
      "why": "`debugger;` acts as a breakpoint when a debugger is attached and does nothing otherwise. Remove it before committing.",
      "line": 1164
+    },
+    {
+     "q": "Where does Safari show IndexedDB?",
+     "options": [
+      {
+       "text": "The Application panel",
+       "ok": false
+      },
+      {
+       "text": "The Storage tab",
+       "ok": true
+      },
+      {
+       "text": "The Console only",
+       "ok": false
+      },
+      {
+       "text": "The Network panel",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Safari’s Storage tab is the place that matches Chrome’s Application panel.",
+     "line": 1
+    },
+    {
+     "q": "How should a page check for a feature before it uses that feature?",
+     "options": [
+      {
+       "text": "Assume Chrome, because the page worked there",
+       "ok": false
+      },
+      {
+       "text": "Check that the feature exists, and use another path when it does not",
+       "ok": true
+      },
+      {
+       "text": "Read the browser name and stop",
+       "ok": false
+      },
+      {
+       "text": "Disable the cross-origin check",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Check that the feature exists, for example with typeof window.showOpenFilePicker === \"function\".",
+     "line": 1
     }
    ],
    "line": 1132
+  },
+  {
+   "t": "project",
+   "id": "devtools-project",
+   "title": "Why does this page work in Chrome but break in Safari?",
+   "level": "core",
+   "time": 90,
+   "skills": [
+    "feature detection",
+    "Safari",
+    "Chrome"
+   ],
+   "blocks": [
+    {
+     "t": "p",
+     "text": "Why does this page work in Chrome but break in Safari? Serve the shipped folder on 127.0.0.1. file:// is not the route for the live page. Temporal is not this bug. safari-only.html is labelled as an example an update can change.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Question",
+     "id": "project-question",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Write the question. Name picker.html as the page that breaks.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Collect",
+     "id": "project-collect",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "In Terminal, serve the folder with python3 -m http.server 8765 --bind 127.0.0.1. Open http://127.0.0.1:8765/picker.html in Chrome and in Safari before changing anything. Record what each browser does. Chrome 159 printed showOpenFilePicker type: function. Record your own Safari line. Check the collection by keeping both recordings, each with the browser and the version.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Inspect",
+     "id": "project-inspect",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Use the Console in both browsers. Name the missing showOpenFilePicker function, or the other difference your recheck found. Check the inspection by quoting the Console line, not by copying a research result as if every Safari were the same version.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Explain",
+     "id": "project-explain",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Explain why Chrome succeeded and Safari failed, on the versions you opened. The fix is feature detection and a normal file input, as picker-fixed.html does. Open the fixed page in both browsers and check that each one can choose a file.",
+     "line": 1
+    },
+    {
+     "t": "h",
+     "level": 3,
+     "text": "Report",
+     "id": "project-report",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "The report holds the question, both recordings, the fix, and the hashes of the shipped files. Pass: the report records both browsers and does not claim a Web Inspector screenshot that was not taken. Offline route: if a browser is missing, use the labelled recordings and say which browser was not opened.",
+     "line": 1
+    }
+   ],
+   "line": 1
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "In short",
+   "id": "in-short",
+   "line": 1
+  },
+  {
+   "t": "p",
+   "text": "Chrome and Safari answer the same questions with different panel names. A 304 is a revalidation, not a failed download. A missing CORS header hides a body the other server already sent. A loopback HTTP script on an HTTPS page can load. The blocked mixed-content case needs a host name that is not loopback. Safari and iPhone steps are for you to try.",
+   "line": 1
   },
   {
    "t": "h",
