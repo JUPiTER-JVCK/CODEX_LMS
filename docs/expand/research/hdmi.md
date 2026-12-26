@@ -41,7 +41,7 @@ Proposed: `#machine`.
 
 ### Time and level
 
-New chapter. Planned time: **168 minutes**, inside the 160–180 band. Project: **90 minutes**, outside that total. Level: core. The reader has met the GPU. The reader has not been assumed to own a display.
+New chapter. Planned time: **162 minutes**, inside the 160–180 band. Project: **90 minutes**, outside that total. Level: core. The reader has met the GPU. The reader has not been assumed to own a display.
 
 ### What this chapter is not
 

@@ -93,6 +93,7 @@ def check_time():
         row_minutes = row[0] / 200 + row[1] / 6 + row[2] * 0.5 + row[3] * 5 + row[4] * 12 + row[5] * 5 + row[6]
         assert abs(row_minutes - row[7]) < 0.01, (row, row_minutes)
     require("55 + 8 + 2 + 40 + 24 + 25 + 8 = 162 minutes")
+    require("New chapter. Planned time: **162 minutes**")
 
 
 def main():
