@@ -2105,7 +2105,28 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Why does this page work in Chrome but break in Safari? Serve the shipped folder on 127.0.0.1. file:// is not the route for the live page. Temporal is not this bug. safari-only.html is labelled as an example an update can change.",
+     "text": "Why does this page work in Chrome but break in Safari? Download the two files into one folder and serve that folder on 127.0.0.1. Do not open the pages as file:// pages.",
+     "line": 1
+    },
+    {
+     "t": "widget",
+     "name": "wavedl",
+     "args": {
+      "title": "DevTools project files",
+      "about": "Each download keeps its name and SHA-256. Base64 is a text form of the file bytes, used when a download does not start.",
+      "files": [
+       {
+        "name": "picker.html",
+        "sha": "9225b42aa0bfd798be599ead67db97431d50871c4bc2c2b1df6091d79354a52a",
+        "b64": "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPG1ldGEgY2hhcnNldD0idXRmLTgiPgo8dGl0bGU+T3BlbiBhIG5vdGVzIGZpbGU8L3RpdGxlPgo8aDE+T3BlbiBhIG5vdGVzIGZpbGU8L2gxPgo8YnV0dG9uIGlkPSJvcGVuIiB0eXBlPSJidXR0b24iPk9wZW4gYSBmaWxlPC9idXR0b24+CjxwIGlkPSJyZXN1bHQiPk5vIGZpbGUgY2hvc2VuIHlldC48L3A+CjxzY3JpcHQ+CmNvbnN0IHJlc3VsdCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdyZXN1bHQnKTsKCmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdvcGVuJykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBhc3luYyAoKSA9PiB7CiAgY29uc3QgW2hhbmRsZV0gPSBhd2FpdCB3aW5kb3cuc2hvd09wZW5GaWxlUGlja2VyKCk7CiAgY29uc3QgZmlsZSA9IGF3YWl0IGhhbmRsZS5nZXRGaWxlKCk7CiAgcmVzdWx0LnRleHRDb250ZW50ID0gZmlsZS5uYW1lICsgJywgJyArIGZpbGUuc2l6ZSArICcgYnl0ZXMnOwp9KTsKPC9zY3JpcHQ+CjwvaHRtbD4K"
+       },
+       {
+        "name": "picker-fixed.html",
+        "sha": "965a5c64c3c6cebac642628095d7e41313af2cc011c10e2c7926e163b43ce903",
+        "b64": "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPG1ldGEgY2hhcnNldD0idXRmLTgiPgo8dGl0bGU+T3BlbiBhIG5vdGVzIGZpbGUgKGZpeGVkKTwvdGl0bGU+CjxoMT5PcGVuIGEgbm90ZXMgZmlsZTwvaDE+CjxidXR0b24gaWQ9Im9wZW4iIHR5cGU9ImJ1dHRvbiI+T3BlbiBhIGZpbGU8L2J1dHRvbj4KPGlucHV0IGlkPSJmYWxsYmFjayIgdHlwZT0iZmlsZSIgYXJpYS1sYWJlbD0iQ2hvb3NlIGEgZmlsZSIgaGlkZGVuPgo8cCBpZD0icmVzdWx0Ij5ObyBmaWxlIGNob3NlbiB5ZXQuPC9wPgo8c2NyaXB0Pgpjb25zdCByZXN1bHQgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgncmVzdWx0Jyk7CmNvbnN0IGZhbGxiYWNrID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2ZhbGxiYWNrJyk7CgpmdW5jdGlvbiBzaG93KGZpbGUpIHsKICByZXN1bHQudGV4dENvbnRlbnQgPSBmaWxlLm5hbWUgKyAnLCAnICsgZmlsZS5zaXplICsgJyBieXRlcyc7Cn0KCmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdvcGVuJykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBhc3luYyAoKSA9PiB7CiAgaWYgKHR5cGVvZiB3aW5kb3cuc2hvd09wZW5GaWxlUGlja2VyICE9PSAnZnVuY3Rpb24nKSB7CiAgICBmYWxsYmFjay5jbGljaygpOwogICAgcmV0dXJuOwogIH0KICB0cnkgewogICAgY29uc3QgW2hhbmRsZV0gPSBhd2FpdCB3aW5kb3cuc2hvd09wZW5GaWxlUGlja2VyKCk7CiAgICBzaG93KGF3YWl0IGhhbmRsZS5nZXRGaWxlKCkpOwogIH0gY2F0Y2ggKGVycm9yKSB7CiAgICBpZiAoZXJyb3IubmFtZSAhPT0gJ0Fib3J0RXJyb3InKSB0aHJvdyBlcnJvcjsKICB9Cn0pOwoKZmFsbGJhY2suYWRkRXZlbnRMaXN0ZW5lcignY2hhbmdlJywgKCkgPT4gewogIGlmIChmYWxsYmFjay5maWxlcy5sZW5ndGgpIHNob3coZmFsbGJhY2suZmlsZXNbMF0pOwp9KTsKPC9zY3JpcHQ+CjwvaHRtbD4K"
+       }
+      ]
+     },
      "line": 1
     },
     {
@@ -2129,7 +2150,7 @@
     },
     {
      "t": "p",
-     "text": "In Terminal, serve the folder with python3 -m http.server 8765 --bind 127.0.0.1. Open http://127.0.0.1:8765/picker.html in Chrome and in Safari before changing anything. Record what each browser does. Chrome 159 printed showOpenFilePicker type: function. Record your own Safari line. Check the collection by keeping both recordings, each with the browser and the version.",
+     "text": "In Terminal, go to the folder and run `python3 -m http.server 8765 --bind 127.0.0.1`. Open http://127.0.0.1:8765/picker.html in Chrome and in Safari before you change anything. Press Open a file in each. Record what each browser does, with its version. Check the collection by keeping both recordings.",
      "line": 1
     },
     {
@@ -2141,7 +2162,7 @@
     },
     {
      "t": "p",
-     "text": "Use the Console in both browsers. Name the missing showOpenFilePicker function, or the other difference your recheck found. Check the inspection by quoting the Console line, not by copying a research result as if every Safari were the same version.",
+     "text": "In the Console of both browsers, run `typeof window.showOpenFilePicker`. Then press the button and read the error line, if there is one. Check the inspection by quoting the Console line you saw.",
      "line": 1
     },
     {
@@ -2153,7 +2174,7 @@
     },
     {
      "t": "p",
-     "text": "Explain why Chrome succeeded and Safari failed, on the versions you opened. The fix is feature detection and a normal file input, as picker-fixed.html does. Open the fixed page in both browsers and check that each one can choose a file.",
+     "text": "Say why the button works in one browser and not in the other, on the versions you opened. Compare picker.html with picker-fixed.html, and say what the fixed page checks before it calls the picker. Open the fixed page in both browsers and check that each one can choose a file.",
      "line": 1
     },
     {
@@ -2165,7 +2186,12 @@
     },
     {
      "t": "p",
-     "text": "The report holds the question, both recordings, the fix, and the hashes of the shipped files. Pass: the report records both browsers and does not claim a Web Inspector screenshot that was not taken. Offline route: if a browser is missing, use the labelled recordings and say which browser was not opened.",
+     "text": "The report holds the question, both recordings, the fix, and the SHA-256 of both files. Pass: it names each browser and version, quotes the Console lines, and says what was not opened. Offline route: if you have only one browser, use the recorded lines below and say which browser was not opened.",
+     "line": 1
+    },
+    {
+     "t": "p",
+     "text": "Recorded lines. Chrome 159.0.8154.113: `typeof window.showOpenFilePicker` was `function`. Pressing Open a file opened the file chooser. Cancelling it printed `Uncaught (in promise) AbortError: Failed to execute 'showOpenFilePicker' on 'Window': The user aborted a request.` WebKit, the engine Safari uses, not Safari itself, Playwright WebKit 26.6: `typeof window.showOpenFilePicker` was `undefined`. Pressing Open a file printed `Unhandled Promise Rejection: TypeError: window.showOpenFilePicker is not a function. (In 'window.showOpenFilePicker()', 'window.showOpenFilePicker' is undefined)`. Safari itself was not opened.",
      "line": 1
     }
    ],

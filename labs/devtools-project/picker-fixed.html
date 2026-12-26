@@ -1,15 +1,34 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
-<title>picker fixed</title>
-<p id="status"></p>
-<input id="file" type="file" hidden>
+<title>Open a notes file (fixed)</title>
+<h1>Open a notes file</h1>
+<button id="open" type="button">Open a file</button>
+<input id="fallback" type="file" aria-label="Choose a file" hidden>
+<p id="result">No file chosen yet.</p>
 <script>
-const status = document.getElementById('status');
-const file = document.getElementById('file');
-if (typeof window.showOpenFilePicker !== 'function') {
-  status.textContent = 'missing: using file input';
-  file.hidden = false;
-} else {
-  status.textContent = 'picker available';
+const result = document.getElementById('result');
+const fallback = document.getElementById('fallback');
+
+function show(file) {
+  result.textContent = file.name + ', ' + file.size + ' bytes';
 }
+
+document.getElementById('open').addEventListener('click', async () => {
+  if (typeof window.showOpenFilePicker !== 'function') {
+    fallback.click();
+    return;
+  }
+  try {
+    const [handle] = await window.showOpenFilePicker();
+    show(await handle.getFile());
+  } catch (error) {
+    if (error.name !== 'AbortError') throw error;
+  }
+});
+
+fallback.addEventListener('change', () => {
+  if (fallback.files.length) show(fallback.files[0]);
+});
 </script>
+</html>

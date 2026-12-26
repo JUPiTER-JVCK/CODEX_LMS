@@ -77,7 +77,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Web Development | `#js-data` | `art` |
 | Web Development | `#js-deeper` | `art`, `regex` |
 | Web Development | `#js-async` | `art`, `eventloop`, `apex` |
-| Web Development | `#devtools` | `art`, `devpanels`, `devedit`, `netwaterfall`, `devcache`, `devhar`, `devloop`, `devconsoles`, `devsummary`, `devcookie`, `devstores`, `devlong`, `devcorsfig`, `devcors` |
+| Web Development | `#devtools` | `art`, `devpanels`, `devedit`, `netwaterfall`, `devcache`, `devhar`, `devloop`, `devconsoles`, `devsummary`, `devcookie`, `devstores`, `devlong`, `devcorsfig`, `devcors`, `wavedl` |
 | Web Development | `#dom` | `art`, `propagation`, `apex` |
 | Web Development | `#cookies` | `art`, `ckdance`, `ckbuilder`, `apex`, `cksort`, `ckshop`, `ckattack`, `ckprofile`, `cktrack`, `ckpersist`, `ckfinger` |
 | Web Development | `#xml` | `art`, `poster`, `xpath` |
