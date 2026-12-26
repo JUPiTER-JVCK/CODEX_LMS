@@ -131,6 +131,56 @@ blocks = [
        starter='def merge_hll(a, b):\n    return [x + y for x, y in zip(a, b)]\n\ndef merge_cm(a, b):\n    return a',
        check='assert merge_hll([3,0,5],[1,4,5]) == [3,4,5]\nassert merge_cm([[1,2],[0,3]],[[4,0],[1,1]]) == [[5,2],[1,4]]',
        why='Both sketches give the same result whether the data were seen in one go or in parts. That is what makes them useful: a thousand servers count on their own, and only a few kilobytes travel. Counting distinct visitors with ordinary numbers could not be added up like that.'),
+    EX('stream-ex-bloom', 'Set and test the bits', 'py',
+       'A Bloom filter stores bits in a `bytearray` and uses `places(item)` to return bit positions. Write `bloom_add(bits, places, item)` to set them, and `bloom_contains(bits, places, item)` to return whether all are set.',
+       '''
+       def bloom_add(bits, places, item):
+           for position in places(item):
+               bits[position // 8] |= 1 << position % 8
+
+       def bloom_contains(bits, places, item):
+           return all(bits[p // 8] >> p % 8 & 1 for p in places(item))
+       ''',
+       hints=['Set bit `p` with `bits[p // 8] |= 1 << p % 8`.', 'Test with `>> p % 8 & 1`.'],
+       starter='def bloom_add(bits, places, item):\n    pass\n\ndef bloom_contains(bits, places, item):\n    return False',
+       check='bits = bytearray(2)\ndef places(s):\n    return [0, 7] if s == "a" else [7, 15]\nbloom_add(bits, places, "a")\nassert bloom_contains(bits, places, "a")\nassert not bloom_contains(bits, places, "b")\nbloom_add(bits, places, "b")\nassert bloom_contains(bits, places, "b")',
+       why='The filter never says “no” to a member because every bit was set at insert time. A “probably” means every bit is on, which may be a coincidence.'),
+    EX('stream-ex-watermark', 'Close event-time windows', 'py',
+       'Events are `(minute_of_event, minute_of_arrival)` pairs. Write `windows(events, size, lateness)`: count events in each window start `happened // size * size`, close a window when `start + size <= newest_event - lateness`, drop events whose window is already closed, and return `(counts_dict, dropped)`.',
+       '''
+       def windows(events, size, lateness):
+           open_, done, dropped, newest = {}, {}, 0, 0
+           for happened, arrived in events:
+               newest = max(newest, happened)
+               start = happened // size * size
+               if start in done:
+                   dropped += 1
+                   continue
+               open_[start] = open_.get(start, 0) + 1
+               for s in [s for s in open_ if s + size <= newest - lateness]:
+                   done[s] = open_.pop(s)
+           return {**done, **open_}, dropped
+       ''',
+       hints=['`newest` is the largest event time seen so far, not arrival time.', 'Copy closed windows out of `open_` before you continue.'],
+       starter='def windows(events, size, lateness):\n    return {}, 0',
+       check='events = [(1,1),(2,2),(4,4),(3,6),(6,6),(7,8),(4,11),(11,12),(12,12)]\nassert windows(events, 5, 0) == ({0: 4, 5: 2, 10: 2}, 1)\nassert windows(events, 5, 5) == ({0: 5, 5: 2, 10: 2}, 0)',
+       why='Late events reopen nothing that was already closed unless you widen lateness. Every result waits for that trade-off.'),
+    EX('stream-ex-idempotent', 'Make handling safe to repeat', 'py',
+       'A stream worker stores `balance` and `seen` (ids already applied). Each event is `(id, delta)`. Write `apply(state, event)`: if the id is new, add `delta` to `balance`, record the id, and return the new state; if the id was seen before, return state unchanged.',
+       '''
+       def apply(state, event):
+           balance, seen = state
+           event_id, delta = event
+           if event_id in seen:
+               return state
+           seen = set(seen)
+           seen.add(event_id)
+           return balance + delta, frozenset(seen)
+       ''',
+       hints=['Copy `seen` before you add to it if the caller may reuse the old set.', 'Only change `balance` when the id is new.'],
+       starter='def apply(state, event):\n    balance, seen = state\n    event_id, delta = event\n    return balance + delta, seen',
+       check='s = (10, frozenset())\ns = apply(s, (1, 5))\nassert s == (15, frozenset({1}))\ns2 = apply(s, (1, 5))\nassert s2 == s and s == (15, frozenset({1}))',
+       why='At-least-once delivery may run the same event twice. Updating the balance only once makes a repeat harmless.'),
     CHECK('stream-check', 'Check your understanding',
           Q('A Bloom filter says “not in the set”. How sure is that?', [('Certain', True), ('Probably right', False)], 'Adding an item sets all of its bits. One zero proves it was never added.'),
           Q('Server A has a p99 of 200 ms and server B of 400 ms. What is the p99 of both together?', [('It cannot be computed from these two numbers', True), ('300 ms', False)], 'It depends on how much traffic each had and on the whole distribution. Merge sketches, not percentiles.'),

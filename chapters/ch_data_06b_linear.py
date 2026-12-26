@@ -125,6 +125,55 @@ blocks = [
     WIDGET('nnplay', title='A model with no hidden layer', data='blobs', layers=0, neurons=1, rate=0.3),
     P('On the ring it gives up: whatever line it draws, half of the outer points are on the wrong side. You have two ways out. Invent a better input, such as the distance from the centre, and one weight is enough. Or let the model invent it. That is what hidden layers do, and the chapter on [Neural Networks](#ml-neural) starts there. The next chapter tries something else entirely: asking questions.'),
     H2('Practice', 'practice'),
+    EX('mllin-ex-sigmoid', 'Score to probability', 'py',
+       'Write `sigmoid(z)`: map a score to a value between 0 and 1 using `1 / (1 + exp(-z))`.',
+       '''
+       from math import exp
+
+       def sigmoid(z):
+           return 1 / (1 + exp(-z))
+       ''',
+       hints=['Large positive `z` should give a value near 1.', '`exp(-z)` for negative `z` is `exp(|z|)`, which is large.'],
+       starter='def sigmoid(z):\n    return z',
+       check='from math import isclose\nassert isclose(sigmoid(0), 0.5)\nassert sigmoid(6) > 0.99 and sigmoid(-6) < 0.01\nassert isclose(sigmoid(1), 1 / (1 + 2.718281828459045 ** -1), rel_tol=1e-9)',
+       why='Logistic regression bends the weighted sum into a probability instead of cutting hard at zero.'),
+    EX('mllin-ex-step', 'One perceptron correction', 'py',
+       'Weights are `[w0, w1]`, bias is `b`, features are `[x0, x1]` and the label is `y` in {0, 1}. Write `update(w, b, x, y, rate)`: if `w[0]*x[0] + w[1]*x[1] + b > 0` guess 1 else 0; when guess differs from `y`, add `rate * (y - guess) * x[i]` to each weight and `rate * (y - guess)` to `b`; return the new `(w, b)`.',
+       '''
+       def update(w, b, x, y, rate):
+           guess = 1 if w[0] * x[0] + w[1] * x[1] + b > 0 else 0
+           step = rate * (y - guess)
+           if step:
+               w = [w[0] + step * x[0], w[1] + step * x[1]]
+               b += step
+           return w, b
+       ''',
+       hints=['`step` is zero when the guess is already right.', 'Move weights in the direction of the example when you are wrong.'],
+       starter='def update(w, b, x, y, rate):\n    return w, b',
+       check='w, b = update([0.0, 0.0], 0.0, [0.8, 0.2], 1, 0.5)\nassert b == 0.5 and w == [0.4, 0.1]\nw, b = update([1.0, 0.0], 0.0, [0.2, 0.1], 0, 0.5)\nassert w == [0.9, -0.05] and b == -0.5',
+       why='This is the learning rule from the perceptron section: nudge every weight towards the answer you should have given.'),
+    EX('mllin-ex-loss', 'Cost of one prediction', 'py',
+       'For label `y` in {0, 1} and predicted probability `p` strictly between 0 and 1, write `cross_entropy(p, y)`: return `-log(p)` when `y` is 1 and `-log(1 - p)` when `y` is 0.',
+       '''
+       from math import log
+
+       def cross_entropy(p, y):
+           return -log(p) if y else -log(1 - p)
+       ''',
+       hints=['Confident and right is cheap; confident and wrong is expensive.', 'Use the natural logarithm from `math.log`.'],
+       starter='def cross_entropy(p, y):\n    return abs(p - y)',
+       check='from math import isclose, log\nassert isclose(cross_entropy(0.9, 1), -log(0.9))\nassert isclose(cross_entropy(0.9, 0), -log(0.1))\nassert cross_entropy(0.5, 1) > cross_entropy(0.9, 1)',
+       why='Cross-entropy charges the logarithm of the probability you gave the event that happened. Misplaced confidence hurts.'),
+    EX('mllin-ex-predict', 'Classify with a weighted sum', 'py',
+       'Given weights `[w0, w1]`, bias `b` and features `[x0, x1]`, write `predict(w, b, x)`: return 1 when `w[0]*x[0] + w[1]*x[1] + b` is strictly greater than zero, otherwise 0.',
+       '''
+       def predict(w, b, x):
+           return 1 if w[0] * x[0] + w[1] * x[1] + b > 0 else 0
+       ''',
+       hints=['Multiply each weight by its matching feature and add `b`.', 'Zero counts as “not positive”, so the answer is 0 on the line itself.'],
+       starter='def predict(w, b, x):\n    return 0',
+       check='assert predict([1, -1], 0, [2, 3]) == 0\nassert predict([1, 1], -0.5, [1, 1]) == 1\nassert predict([0.5, 0], 0, [0, 10]) == 0',
+       why='This is the perceptron decision before learning: a weighted sum compared with zero.'),
     CHECK('mllin-check', 'Check your understanding',
           Q('What shape is the border of a model that computes a weighted sum and compares it with a limit?', [('A straight line (or a flat plane)', True), ('Any shape, with enough training', False)], 'Training moves and turns the line. It cannot bend it.'),
           Q('A model says 0.99 and is wrong. Compared with 0.6 and wrong, its cross-entropy is …', [('much larger', True), ('about the same', False)], '−log(0.01) is 4.6 and −log(0.4) is 0.9.'),
