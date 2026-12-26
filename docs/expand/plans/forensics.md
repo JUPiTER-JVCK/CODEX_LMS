@@ -1,8 +1,8 @@
 # Build plan: Memory and Disk Forensics
 
-This plan is for chapter `forensics`. It is waiting for Gotti. Do not build the chapter until this plan is approved.
+This plan is for chapter `forensics`. Gotti approved it on 26 December 2026, with the changes in the approval section. The chapter may now be built. The approval overrides the brief where the two differ.
 
-Brief: `docs/expand/research/forensics.md`. Checks: `docs/expand/research/forensics-checks.py`. The brief is unverified in places. Every claim the chapter prints is rechecked against the cited source or a real run on the day of writing. Disk commands marked **TESTED** were run on research images, not on the book image. Volatility was not run. Do not invent `mmls`, `fsstat`, `fls`, `icat`, `mactime` or plugin output. Do not paste the research image’s output into the chapter as if it were the book image.
+Brief: `docs/expand/research/forensics.md`. Checks: `docs/expand/research/forensics-checks.py`. The brief is unverified in places. Every claim the chapter prints is rechecked against the cited source or a real run on the day of writing. Disk commands marked **TESTED** were run on research images, not on the book image. The book image and the Sleuth Kit output come from the capture workflow. Do not invent `mmls`, `fsstat`, `fls`, `icat`, `mactime` or plugin output. Do not paste the research image’s output into the chapter as if it were the book image. Do not publish a memory image.
 
 ## Identity
 
@@ -53,7 +53,7 @@ The taught path can use captured tool output. The real commands are still taught
 | `real` | See it for real | |
 | `terms` | Key terms and what comes next | |
 
-Eight labs, matching the brief. Each lab works offline in the page, from captured output of the book image or the book’s test VM. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows its simplified-model note once. Labs 1 to 5 stay unbuilt until the book image’s own capture exists. Lab 6 stays unbuilt until the Volatility text is captured.
+Eight labs, matching the brief. Each lab works offline in the page, from captured output of the book image or the Linux memory capture. Keyboard, one column near 390 px, light and dark, state not by colour alone, step buttons when motion is reduced. Each lab shows its simplified-model note once. Labs 1 to 5 stay unbuilt until the book image’s own capture exists. Lab 6 stays unbuilt until the Linux Volatility text is captured. No lab ships on placeholder data.
 
 The IDs in this table are proposed. They stay as written only after Gotti approves this plan.
 
@@ -82,12 +82,14 @@ The project ships:
 - a small NTFS disk image made with a real formatter, so the reader can run the tools. If the image is too large to ship, ship the captured tool output instead, and say so;
 - the case note: the time zone, the hash of the image, and where the deletion time comes from;
 - captured `mmls`, `fsstat`, `fls`, `fls -d`, `icat`, `fls -m` and `mactime` output for that image;
-- captured Volatility output from the book’s test VM, for the Windows and Linux process list and process tree;
+- captured Volatility output from the Linux VM, `linux.pslist` and `linux.pstree`. Windows plugins are marked `NOT RUN` unless a Windows capture exists;
 - a statement that the memory image itself is not included.
 
-`hdiutil create -fs NTFS` failed on the research machine. Build the NTFS image on a machine that can format NTFS. Make it with a real formatter, so the timestamps are real. Then run The Sleuth Kit on that image and store the real output. The main recovery case is NTFS, not FAT. A FAT image, if one is also shipped, has no deletion time.
+On a GitHub-hosted Windows runner, make a small partitioned virtual disk, format it NTFS, and turn on the change journal. Create, edit, delete and overwrite files, then export the image. Run The Sleuth Kit on that image and store the real output. The main recovery case is NTFS, not FAT. The capture workflow lives on its own branch and is never merged into `expand/v3` or `main`. Publish the image only if it is small enough to ship. Otherwise publish the captured tool output and say so.
 
-The research machine could not start a test VM. Capture `windows.pslist`, `windows.pstree`, `linux.pslist` and `linux.pstree` from the book’s VM. If the VM cannot run, stop and report that. Do not invent the process lists. Do not teach `windows.hashdump`, and do not print password hashes. Do not print a Volatility install command until the method is checked.
+QEMU runs without hardware virtualisation. Boot a small Linux VM, dump its memory, and run `linux.pslist` and `linux.pstree` with symbols for that exact kernel. Publish only that plugin text. Do not publish the memory image. If Windows memory cannot be captured, Lab 6 uses the Linux output and the Windows plugins are marked `NOT RUN`. Do not invent a Windows process list. Do not teach `windows.hashdump`, and do not print password hashes.
+
+The reader downloads each shipped file by the method in `src/ws-7-pktlab.js`, including the copy fallback. A browser test checks that the downloaded bytes match the recorded hash.
 
 The case note does not describe MFT times as a deletion clock. If the change journal does not hold the delete, the note states the deletion window. Do not claim the research NTFS image showed a journal deletion time.
 
@@ -110,6 +112,9 @@ A normal kernel `rm` on ext4 clears what `icat` needs. `debugfs` removal does no
 - No `hashdump`.
 - No claim that a deleted name means the file was recovered.
 - No invented tool output, hashes or deletion times.
+- No lab ships on placeholder data. If a capture fails, report what failed and carry on with the rest.
+- No answer before or inside a lab. Captured output stays hidden until the reader answers. No author notes in the text.
+- Do not publish a memory image.
 - Carving is not the main method. The stretch task may link `#formats`.
 
 ## Links
@@ -131,23 +136,36 @@ The chapter builder writes the chapter, the lab widget, the page test and the pr
 | `lab-foren-inode` | Chapter builder | `test/forensics.py`: the name, the inode and the bytes are three steps; two names with the same inode are one file. The mapping is the book image’s capture |
 | `lab-foren-icat` | Chapter builder | `test/forensics.py`: `icat` needs the inode, not the name; the deleted file whose clusters were not reused returns its text; the reused file does not |
 | `lab-foren-mactime` | Chapter builder | `test/forensics.py`: the timeline uses the book image’s captured `mactime` output for at least two zones; ordering events from two zones without setting the case zone fails |
-| `lab-foren-memory` | Chapter builder | `test/forensics.py`: the parent is the PPID in the captured text, not the previous row; a missing parent is marked as having no listed parent |
+| `lab-foren-memory` | Chapter builder | `test/forensics.py`: the parent is the PPID in the captured Linux text, not the previous row; a missing parent is marked as having no listed parent. If Windows memory was not captured, the lab and the chapter mark the Windows plugins `NOT RUN` |
 | `lab-foren-reuse` | Chapter builder | `test/forensics.py`: every cluster still free means the old bytes are recoverable; any reused cluster means they are not; the deleted name can show in both cases |
 | `lab-foren-case` | Chapter builder | `test/forensics.py`: the answer is the last modify before the deletion, not the later new file; an unset zone is refused; the deletion time is the journal record or the window in the case note |
 | `foren-ex-intact` | Chapter builder | `python3.12 test/blocks.py forensics`: starter fails, solution passes |
 | `foren-ex-zone` | Chapter builder | The same `blocks.py` run, including the brief’s `late` example and a missing zone |
-| `foren-ex-free` | Chapter builder | The same `blocks.py` run |
-| `foren-ex-reuse` | Chapter builder | The same `blocks.py` run |
-| `foren-ex-fat` | Chapter builder | The same `blocks.py` run |
-| `foren-ex-vol` | Chapter builder | The same `blocks.py` run |
-| `foren-ex-copy` | Chapter builder | The same `blocks.py` run |
-| `foren-check` | Chapter builder | The same `blocks.py` run, eight questions |
-| `foren-project` | Chapter builder | The same `blocks.py` run, and the project files below |
-| NTFS disk image | Chapter builder | The image is made with a real formatter. `shasum -a 256` matches the case note. The Sleuth Kit runs on a copy |
+| `foren-ex-free` | Chapter builder | Independent reviewer, against the Sleuth Kit pages cited in the brief. `blocks.py` does not check thinking exercises |
+| `foren-ex-reuse` | Chapter builder | The same reviewer check |
+| `foren-ex-fat` | Chapter builder | The same reviewer check |
+| `foren-ex-vol` | Chapter builder | The same reviewer check |
+| `foren-ex-copy` | Chapter builder | The same reviewer check |
+| `foren-check` | Chapter builder | Independent reviewer, all eight answers against the sources cited in the brief |
+| `foren-project` | Chapter builder | Independent reviewer, against the book image, the case note and the rubric. The project files are checked below |
+| NTFS disk image | Capture workflow, on a Windows runner | The disk is partitioned, formatted NTFS, and the change journal is on. Files are created, edited, deleted and overwritten. `shasum -a 256` matches the case note |
 | Case note | Chapter builder | The note names the zone, the image hash, and the source of the deletion time. It does not call MFT times a deletion clock |
-| Captured Sleuth Kit output | Chapter builder | Each stored listing matches a fresh run of the same command on the book image |
-| Captured Volatility output | Chapter builder | The stored text is the plugin output from the book’s VM. Lab 6 reads only that text |
-| Memory-image statement | Chapter builder | The project says the memory image is not included |
+| Captured Sleuth Kit output | Capture workflow | Each stored listing is the real run on the book image |
+| Captured Volatility output | Capture workflow | The stored text is `linux.pslist` and `linux.pstree` for the captured kernel. Lab 6 reads only that text. Windows plugins are `NOT RUN` unless a Windows capture exists |
+| Memory-image statement | Chapter builder | The project says the memory image is not included, and the published files contain no memory image |
+| Download of each project file | Chapter builder, reusing the download method in `src/ws-7-pktlab.js`, including the copy fallback | A browser test downloads the file and checks that the bytes match the recorded SHA-256 |
 | Optional FAT image | Chapter builder | If shipped, `istat` of a deleted entry shows no deletion time |
 
-`python3.12 docs/expand/research/forensics-checks.py` proves the brief’s exercise rules and the deletion-time statements in the brief. It does not test a finished lab, and it does not read the book image. After the lead rebuilds, `test/forensics.py` proves the eight labs in the page, and `test/blocks.py forensics` proves the exercises, the checkpoint and the project.
+`python3.12 docs/expand/research/forensics-checks.py` proves the brief’s exercise rules and the deletion-time statements in the brief. It does not test a finished lab, and it does not read the book image. After the lead rebuilds, `test/forensics.py` proves the eight labs in the page and the project-file downloads. `test/blocks.py forensics` proves only the Python exercises. An independent reviewer checks every thinking exercise, the checkpoint and the project against the source, and records the result. The builder does not approve that check. Every browser suite is run locally before a push.
+
+## Approval, 26 December 2026
+
+Gotti approved this plan with these changes. The IDs stay as written.
+
+1. The NTFS image is made on a Windows runner: partitioned, journal on, files created, edited, deleted and overwritten. The Sleuth Kit then runs on that image.
+2. Memory capture uses QEMU without hardware virtualisation, a Linux VM, and symbols for that exact kernel. Only `linux.pslist` and `linux.pstree` text is published. If Windows memory cannot be captured, Lab 6 uses the Linux output and the Windows plugins are marked `NOT RUN`.
+3. The capture workflow lives on its own branch and is never merged into `expand/v3` or `main`. No memory image is published.
+4. The reader downloads each project file by the method in `src/ws-7-pktlab.js`, including the copy fallback. The downloaded bytes must match the recorded hash.
+5. `test/blocks.py` proves the Python exercises only. The independent reviewer checks the thinking exercises, the checkpoint and the project.
+6. Gate 2 lessons apply: no answer before or inside a lab, captured output hidden until the reader answers, no author notes, and every browser test run locally before pushing.
+7. No lab ships on placeholder data.

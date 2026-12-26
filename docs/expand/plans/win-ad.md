@@ -1,8 +1,8 @@
 # Build plan: Windows and Active Directory
 
-This plan is for chapter `win-ad`. It is waiting for Gotti. Do not build the chapter until this plan is approved.
+This plan is for chapter `win-ad`. Gotti approved it on 26 December 2026, with the changes in the approval section. The chapter may now be built. The approval overrides the brief where the two differ.
 
-Brief: `docs/expand/research/win-ad.md`. Checks: `docs/expand/research/win-ad-checks.py`. The brief is unverified in places. Every claim the chapter prints is rechecked against the cited source or a real run on the day of writing. Windows commands in the brief are **UNTESTED**. The fixture rows were not built. Do not invent export rows or command output.
+Brief: `docs/expand/research/win-ad.md`. Checks: `docs/expand/research/win-ad-checks.py`. The brief is unverified in places. Every claim the chapter prints is rechecked against the cited source or a real run on the day of writing. Windows output is taken from the capture workflow, or marked not run. Do not invent command output.
 
 ## Identity
 
@@ -85,9 +85,11 @@ The project ships:
 - a short note of which audit policies the fixture assumes;
 - recorded SHA-256 hashes of those files.
 
-Build the exports on a Windows machine the builder is allowed to use, then hash them. Store the real rows. Do not invent event text. If no Windows machine is available, stop and report that. The offline route cannot be finished from imagined rows.
+Capture the local events on a GitHub-hosted Windows runner, from the capture branch. Try 4624, 4625, 4672, 4720, 4732, 4740 and 4776. Publish only those filtered events. Do not publish a full Security log, and do not publish tokens or keys. Domain events 4662, 4728, 4768, 4769 and 4771 need a domain controller. If that runner has no domain controller, mark those events not captured. Do not invent them as if they were exported.
 
-`Get-WinEvent` and the other Windows commands stay marked untested until they are run. See it for real uses `Get-WinEvent` when the reader has a Windows machine, and the supplied export otherwise.
+The project log is one consistent file written from Microsoft’s documented fields. The real local events check the format. Label the file, the chapter and the project: `constructed for this book, not exported from a real machine`. That sentence is the approved exception to inventing export rows. It applies only to this labelled project log.
+
+`Get-WinEvent` stays marked untested until a captured run shows it. See it for real uses `Get-WinEvent` when the reader has a Windows machine, and the supplied export otherwise.
 
 The twelve event IDs each appear with the machine that writes them, where the Microsoft page says so. 4768 is on the domain controller. 4728 is cited from the group-management page and Appendix L until the dedicated event page is rechecked. A missing event can mean auditing was off.
 
@@ -107,7 +109,9 @@ The optional home lab stays optional. On an Intel Mac, the Server 2025 evaluatio
 - No second Kerberos introduction.
 - No claim that one event proves a golden ticket. The brief found no Microsoft page that says so.
 - No claim that one `0x17` ticket proves Kerberoasting.
-- Do not invent fixture bytes.
+- Do not invent fixture bytes, except the labelled project log described above.
+- No lab ships on placeholder data. If a capture fails, report what failed and carry on with the rest.
+- No answer before or inside a lab. Captured output stays hidden until the reader answers. No author notes in the text.
 
 ## Links
 
@@ -133,17 +137,30 @@ The chapter builder writes the chapter, the lab widget, the page test and the pr
 | `lab-winad-admin` | Chapter builder | `test/winad.py`: 4720, then 4728 into Domain Admins, then 4624 and 4672, is the path; a 4728 with no later 4624 is “added, not yet seen signing in”; a 4732 into local Administrators is not a Domain Admins change |
 | `winad-ex-admin` | Chapter builder | `python3.12 test/blocks.py win-ad`: starter fails, solution passes |
 | `winad-ex-spray` | Chapter builder | The same `blocks.py` run |
-| `winad-ex-pipeline` | Chapter builder | The same `blocks.py` run |
-| `winad-ex-dacl` | Chapter builder | The same `blocks.py` run |
-| `winad-ex-krb` | Chapter builder | The same `blocks.py` run |
-| `winad-ex-lockout` | Chapter builder | The same `blocks.py` run |
-| `winad-ex-ticket` | Chapter builder | The same `blocks.py` run |
-| `winad-check` | Chapter builder | The same `blocks.py` run, eight questions |
-| `winad-project` | Chapter builder | The same `blocks.py` run, and the project files below |
-| Security-log export | Chapter builder | The file contains the twelve event IDs. Its SHA-256 is the hash recorded beside it. Labs 5, 7 and 8 read these rows |
-| User and group export | Chapter builder | The export names `helpdesk` and the groups the project asks about. Its SHA-256 is the hash recorded beside it |
-| Audit-policy note | Chapter builder | The note names the policies the fixture assumes. The project text does not claim an event the note says was not audited |
-| Recorded hashes | Chapter builder | `shasum -a 256` of each shipped file matches the recorded hash |
+| `winad-ex-pipeline` | Chapter builder | Independent reviewer, against the brief’s answer. `blocks.py` does not check thinking exercises |
+| `winad-ex-dacl` | Chapter builder | The same reviewer check |
+| `winad-ex-krb` | Chapter builder | The same reviewer check |
+| `winad-ex-lockout` | Chapter builder | The same reviewer check |
+| `winad-ex-ticket` | Chapter builder | The same reviewer check |
+| `winad-check` | Chapter builder | Independent reviewer, all eight answers against the Microsoft pages cited in the brief |
+| `winad-project` | Chapter builder | Independent reviewer, against the labelled project log and the rubric. The project files are checked below |
+| Filtered local events | Capture workflow, on its own branch | The published file holds only the event IDs that were captured. It is not a full Security log. Missing IDs are listed as not captured |
+| Project Security log | Chapter builder | The file, the chapter and the project say `constructed for this book, not exported from a real machine`. The format matches the captured local events. Its SHA-256 is the recorded hash |
+| User and group export | Chapter builder, from the same Windows run where the runner can export local users and groups | The export names the accounts the project asks about. Its SHA-256 is the recorded hash. If the export cannot be taken, report that |
+| Audit-policy note | Chapter builder | The note names the policies the capture assumes. The project text does not claim an event the note says was not audited |
+| Download of each project file | Chapter builder, reusing the download method in `src/ws-7-pktlab.js`, including the copy fallback | A browser test downloads the file and checks that the bytes match the recorded SHA-256 |
+| Recorded hashes | Chapter builder | `shasum -a 256` of each shipped file matches the recorded hash. A sample the reader compiles is not one of these files |
 | Optional home lab | Chapter builder | The box is marked optional. Untested install steps stay marked untested |
 
-`python3.12 docs/expand/research/win-ad-checks.py` proves the brief’s Lab 1, Lab 3 and Lab 6 rules, and the two Python solutions against their starters. It does not test a finished lab. After the lead rebuilds, `test/winad.py` proves the eight labs in the page, and `test/blocks.py win-ad` proves the exercises, the checkpoint and the project.
+`python3.12 docs/expand/research/win-ad-checks.py` proves the brief’s Lab 1, Lab 3 and Lab 6 rules, and the two Python solutions against their starters. It does not test a finished lab. After the lead rebuilds, `test/winad.py` proves the eight labs in the page and the project-file downloads. `test/blocks.py win-ad` proves only the Python exercises. An independent reviewer checks every thinking exercise, the checkpoint and the project against the source, and records the result. The builder does not approve that check. Every browser suite is run locally before a push.
+
+## Approval, 26 December 2026
+
+Gotti approved this plan with these changes. The IDs stay as written.
+
+1. Capture on a GitHub-hosted runner. The capture workflow lives on its own branch and is never merged into `expand/v3` or `main`.
+2. Try the local event IDs named above. Domain events stay uncaptured unless a domain controller produced them.
+3. The project log is constructed from documented fields, checked against the real local events, and labelled `constructed for this book, not exported from a real machine`.
+4. The reader downloads each project file by the method in `src/ws-7-pktlab.js`, including the copy fallback. The downloaded bytes must match the recorded hash.
+5. `test/blocks.py` proves the Python exercises only. The independent reviewer checks the thinking exercises, the checkpoint and the project.
+6. Gate 2 lessons apply: no answer before or inside a lab, captured output hidden until the reader answers, no author notes, and every browser test run locally before pushing.
