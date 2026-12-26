@@ -181,11 +181,13 @@ blocks = [
            stream = int.from_bytes(data[5:9], "big") & 0x7FFFFFFF
            return length, kind, flags, stream
        ''',
-       hints=['Follow the frame diagram in the HTTP/2 section: length, type, flags, then the 31-bit stream number.', 'The stream field may have the reserved high bit set on the wire; the chapter tells you to clear it before using the id.'],
+       hints=['Follow the frame diagram in the HTTP/2 section: length, type, flags, then the 31-bit stream number.', 'The diagram shows one reserved bit before the stream number; use only the 31 bits that identify the stream.'],
        starter='def frame_header(data):\n    return len(data), data[0], 0, 0',
        check='''
        hdr = bytes.fromhex("000005000000000003")
        assert frame_header(hdr) == (5, 0, 0, 3)
+       hdr = bytes.fromhex("000006000100000001")
+       assert frame_header(hdr) == (6, 0, 1, 1)
        hdr = bytes.fromhex("000006010000000001")
        assert frame_header(hdr) == (6, 1, 0, 1)
        hdr = bytes.fromhex("000005000080000003")
@@ -217,7 +219,7 @@ blocks = [
        ''',
        why='Many live pages, including streamed model answers, use this format. Parsing it is choosing HTTP for a one-way feed instead of opening a WebSocket.'),
     EX('webp-ex-h2-tcp-hol', 'One TCP, many streams', 'py',
-       'Write `loss_stalls_all_streams(protocol)` where `protocol` is one of the strings `"http2"`, `"http1.1"`, `"quic"` or `"http3"`. Return whether **one lost packet can stall every multiplexed stream** on that connection—the TCP head-of-line problem from the section on what HTTP/2 could not fix. Use the chapter’s comparison of HTTP/2 on TCP with QUIC and HTTP/3; HTTP/1.1’s queue between sequential responses is a different kind of blocking.',
+       'Write `loss_stalls_all_streams(protocol)` where `protocol` is one of the strings `"http2"`, `"http1.1"`, `"quic"` or `"http3"`. Return whether **one lost packet can stall every multiplexed stream** on that connection—the TCP head-of-line problem from the section on what HTTP/2 could not fix. Use the chapter’s comparison of HTTP/2 on TCP with QUIC and HTTP/3.',
        '''
        def loss_stalls_all_streams(protocol):
            return protocol == "http2"

@@ -1153,13 +1153,13 @@
    "task": [
     {
      "t": "p",
-     "text": "Write `char_len(text)` returning how many Unicode characters are in `text`, and `byte_len(text)` returning how many UTF-8 bytes `text.encode('utf-8')` uses.",
+     "text": "Write `char_len(text)` returning how many Unicode characters are in `text`, and `byte_len(text)` returning how many bytes the text occupies when encoded as UTF-8.",
      "line": 1
     }
    ],
    "hints": [
     "A Python `str` length counts characters, not bytes.",
-    "Call `.encode(\"utf-8\")` before you measure bytes."
+    "The Unicode and UTF-8 section shows the same text measured as characters and as encoded bytes."
    ],
    "solution": "def char_len(text):\n    return len(text)\n\ndef byte_len(text):\n    return len(text.encode(\"utf-8\"))",
    "why": [
