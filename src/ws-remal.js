@@ -509,7 +509,7 @@
       } else setResult(out, 'Not yet. Name the second argument from the decompiled pane, and write the comparison that pane shows.', false);
     }, true);
     root.append(
-      modelNote('Offline route: these three panes hold the shipped source, the captured objdump listing, and the captured Ghidra headless decompile of the Linux x86-64 build of greet. Name the argument from the decompiled pane.'),
+      modelNote('Offline route: these three panes hold the shipped source, the captured objdump listing, and the captured Ghidra headless decompile of the Linux x86-64 build of greet. Name the second argument from the decompiled pane.'),
       h('div', { class: 'remal-three' }, [
         h('div', {}, [h('p', { class: 'remal-note', text: 'Source' }), h('pre', { class: 'remal-pre', text: LOOP_SRC })]),
         h('div', {}, [h('p', { class: 'remal-note', text: 'Assembly' }), h('pre', { class: 'remal-pre', text: LOOP_ASM })]),

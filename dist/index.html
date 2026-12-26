@@ -2327,7 +2327,6 @@ button.lb-mb{cursor:pointer;color:var(--fg)}button.lb-mb:hover{border-color:var(
 .rg-doc .rg-n{display:inline-block;background:var(--fg);color:var(--bg);border-radius:4px;font:600 11px/1.5 var(--font-ui);padding:0 5px;margin:0 4px 0 2px;vertical-align:2px}
 /* Labs of Reverse Engineering and Malware Analysis. Theme variables keep light and dark readable. State is never colour alone. */
 .remal-note { margin: 8px 0; }
-.remal-gate { color: var(--mute); font-size: 13px; margin: 8px 0; }
 .remal-model { color: var(--mute); font-size: 13px; margin: 8px 0; }
 .remal-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
 .remal-row label { display: grid; gap: 4px; font: 13px var(--font-ui); min-width: min(100%, 12em); }
@@ -29099,7 +29098,7 @@ time_total      ${i(l)}`}function je(e){let r=/^v?(\d+)\.(\d+)\.(\d+)$/.exec(e.t
       } else setResult(out, 'Not yet. Name the second argument from the decompiled pane, and write the comparison that pane shows.', false);
     }, true);
     root.append(
-      modelNote('Offline route: these three panes hold the shipped source, the captured objdump listing, and the captured Ghidra headless decompile of the Linux x86-64 build of greet. Name the argument from the decompiled pane.'),
+      modelNote('Offline route: these three panes hold the shipped source, the captured objdump listing, and the captured Ghidra headless decompile of the Linux x86-64 build of greet. Name the second argument from the decompiled pane.'),
       h('div', { class: 'remal-three' }, [
         h('div', {}, [h('p', { class: 'remal-note', text: 'Source' }), h('pre', { class: 'remal-pre', text: LOOP_SRC })]),
         h('div', {}, [h('p', { class: 'remal-note', text: 'Assembly' }), h('pre', { class: 'remal-pre', text: LOOP_ASM })]),
