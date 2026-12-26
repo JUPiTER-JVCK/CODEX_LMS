@@ -1,5 +1,5 @@
 /* Reverse Engineering and Malware Analysis labs. Teaching models are labelled.
-   Captured listings and scanner results stay hidden until the reader answers.
+   Captured listings the reader must read stay visible. The graded conclusion stays closed until Check.
    The in-page matcher is a model. It is not YARA. Downloads reuse the packet-lab method. */
 (function () {
   'use strict';
@@ -541,10 +541,10 @@
     const a = args || {};
     const files = a.files || {};
     const root = V.card(a.title || 'Why the string disappeared', a.about || 'Search the two builds, then open the source of the changed build.');
-    let which = 'greet', query = 'hello from the book', opened = false, answered = false;
+    let which = 'greet', query = 'hello from the book', opened = true, answered = false;
     const dump = h('pre', { class: 'remal-pre' });
-    const source = h('pre', { class: 'remal-pre', hidden: true, text: a.addoneSource || '' });
-    const out = resultBox('Search each build for the greeting. Open the changed source before you decide.');
+    const source = h('pre', { class: 'remal-pre', text: a.addoneSource || '' });
+    const out = resultBox('Search each build for the greeting. The changed source is on this card.');
     const captured = h('pre', { class: 'remal-out', hidden: true });
     const reason = h('input', { type: 'text', 'aria-label': 'Why the greeting is missing from the changed build', spellcheck: 'false' });
     function bytesOf(name) { return decodeB64(files[name] || ''); }
@@ -566,7 +566,7 @@
       answered = true;
       const plainHit = containsBytes(bytesOf('greet'), asciiBytes('hello from the book'));
       const changedHit = containsBytes(bytesOf('greet_addone'), asciiBytes('hello from the book'));
-      if (!opened) { setResult(out, 'Open the source of the changed build before you decide.', false); return; }
+      if (!opened) { setResult(out, 'Read the source of the changed build before you decide.', false); return; }
       const said = reason.value.toLowerCase();
       const citesStored = said.indexOf('0x69') !== -1 || said.indexOf('69') !== -1;
       if (citesStored && plainHit && !changedHit) {
@@ -577,7 +577,7 @@
       } else setResult(out, 'Not yet. Search both builds and read the stored bytes in the changed source.', false);
     });
     dump.textContent = 'Press Search to look in the selected build.';
-    root.append(modelNote('The search reads the shipped file bytes. No packer was run. This chapter does not ship a packed fixture.'), row, dump, buttons, source,
+    root.append(modelNote('The search reads the shipped file bytes. No packer was run. No packed fixture is shipped.'), row, dump, buttons, source,
       h('label', {}, [h('span', { text: 'Why the greeting is missing' }), reason]), out, captured);
     gateFollowing(root, 'remal-string');
     return root;

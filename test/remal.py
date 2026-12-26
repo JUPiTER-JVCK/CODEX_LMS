@@ -131,8 +131,10 @@ def main():
               'the Ghidra label does not name the count argument')
         ghidra.get_by_label('Name the decompiled text gives the argument').fill('count')
         ghidra.get_by_label('Source argument and decompiled argument').select_option('same')
+        check('FUNCTION loop_total' in ghidra.inner_text() and 'int loop_total(int start,int count)' in ghidra.inner_text(),
+              'the Ghidra lab shows the captured decompile before Check')
         check('The captured decompile of loop_total is' not in page.inner_text('body'),
-              'the loop_total decompile stays hidden until the Ghidra lab is checked')
+              'the loop_total commentary stays hidden until the Ghidra lab is checked')
         check('same test, written the other way' not in ghidra.inner_text() and 'reversed comparison' not in ghidra.inner_text(),
               'the Ghidra comparison menu does not write the conclusion before Check')
         ghidra.get_by_label('Comparison written in the decompiled larger pane').fill('a > b')
@@ -147,8 +149,14 @@ def main():
         check('The captured decompile of loop_total is' in page.inner_text('body'),
               'the Ghidra commentary opens after a correct check')
 
-        check('strings on the shipped greet printed' not in page.inner_text('body'),
-              'the strings result stays hidden until the string lab is checked')
+        check('strings on the shipped greet printed' in page.inner_text('body') and 'ifmmp!gspn!uif!cppl' in page.inner_text('body'),
+              'the strings result is visible before the string lab is checked')
+        check('1169:' in page.inner_text('body') and 'stored.0' in page.inner_text('body'),
+              'the greet_addone listing is visible before the string lab is checked')
+        check('static const' in page.inner_text('body') and 'stored[i] - 1' in page.inner_text('body'),
+              'the stored-array source is visible before the string lab is checked')
+        check('The source stores those bytes in a' not in page.inner_text('body'),
+              'the missing-string conclusion stays hidden until the string lab is checked')
         string = lab(page, 'lab-remal-string')
         check(string.count() == 1, 'lab-remal-string is on the chapter')
         string.locator('select').first.select_option('greet')
@@ -157,9 +165,10 @@ def main():
         string.locator('select').first.select_option('greet_addone')
         string.get_by_role('button', name='Search').click()
         check('did not find' in string.locator('.remal-pre').first.inner_text(), 'the add-one build does not contain the greeting')
-        string.get_by_role('button', name='Open changed source').click()
         src = string.inner_text()
-        check('0x69' in src and 'stored' in src, 'the source of the changed build shows the stored add-one bytes')
+        check('0x69' in src and 'stored' in src and 'stored[i] - 1' in src,
+              'the source of the changed build shows the stored array and the subtract loop')
+        string.get_by_role('button', name='Open changed source').click()
         check('the source stored different bytes' not in string.inner_text() and 'a packed section hid it' not in string.inner_text()
               and 'it is a different program with no source link' not in string.inner_text(),
               'the string lab menu does not write the reason before Check')
@@ -167,8 +176,8 @@ def main():
         string.get_by_role('button', name='Check').click()
         check('stored' in string.locator('.remal-result').inner_text().lower() or 'does not' in string.locator('.remal-result').inner_text(),
               'the lab accepts the source explanation (%s)' % string.locator('.remal-result').inner_text())
-        check('strings on the shipped greet printed' in page.inner_text('body') and 'ifmmp!gspn!uif!cppl' in page.inner_text('body'),
-              'the strings commentary opens after a correct check')
+        check('The source stores those bytes in a' in page.inner_text('body') and 'subtracts 1' in page.inner_text('body'),
+              'the missing-string conclusion opens after a correct check')
         check('matched A, B and C' not in page.inner_text('body'),
               'the version match sentence stays closed until the versions lab is checked')
 
