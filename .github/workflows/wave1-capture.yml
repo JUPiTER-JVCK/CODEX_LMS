@@ -1,0 +1,27 @@
+name: Wave 1 capture
+# This workflow lives only on the capture branch. That branch is never merged.
+on:
+  push:
+    branches: [cursor/step4-captures-f98c]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the packaged EDID decoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y edid-decode
+          edid-decode --version || true
+          dpkg -s edid-decode | sed -n '1,8p'
+      - name: Run the filtered capture
+        run: bash capture/wave1/run.sh
+      - name: Publish filtered results only
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave1-capture
+          path: capture/wave1/out
+          if-no-files-found: error
