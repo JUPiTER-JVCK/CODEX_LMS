@@ -34,8 +34,11 @@ Approved and copied onto `expand/v3`, without merging their pull requests:
 
 - `docs/expand/research/docker.md` and `docker-checks.py` from `cursor/docker-research-brief-1f56` (PR #85)
 - `docs/expand/research/hw-embedded.md` and `hw-embedded-checks.py` from `cursor/hw-embedded-research-brief-1f56` (PR #86)
+- `docs/expand/research/win-ad.md` and `win-ad-checks.py` from `cursor/win-ad-research-brief-1f56` (PR #87)
+- `docs/expand/research/re-malware.md` and `re-malware-checks.py` from `cursor/re-malware-research-brief-1f56` (PR #88)
+- `docs/expand/research/forensics.md` and `forensics-checks.py` from `cursor/forensics-research-brief-1f56` (PR #89)
 
-PRs #87, #88 and #89 stay uncopied until Gotti says they are ready.
+Those pull requests stay unmerged. Do not start the Step 3 chapters from the copied briefs until Gate 2 is approved and each chapter has a build plan.
 
 Chapters 2C, 3A, 3B, 3C and all of Step 4 need an approved brief. Briefs are unverified: check key claims against the linked sources and run every command that can be run. Before coding such a chapter, write `docs/expand/plans/NAME.md` and wait for Gotti.
 
