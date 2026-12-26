@@ -14,6 +14,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Continue'
+          $PSNativeCommandUseErrorActionPreference = $false
           New-Item -ItemType Directory -Force -Path out | Out-Null
           auditpol /set /subcategory:"Logon" /success:enable /failure:enable | Out-Null
           auditpol /set /subcategory:"Special Logon" /success:enable | Out-Null
@@ -76,6 +77,7 @@ jobs:
           Get-LocalUser | Select-Object Name, Enabled | ConvertTo-Json | Set-Content -Encoding utf8 out/local-users.json
           Get-LocalGroupMember -Group 'Administrators' | Select-Object Name, PrincipalSource | ConvertTo-Json | Set-Content -Encoding utf8 out/local-admins.json
           Remove-LocalUser -Name 'booklab' -ErrorAction SilentlyContinue
+          exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -185,40 +187,36 @@ jobs:
 
   memory:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 70
     steps:
       - name: Boot a Linux VM without KVM and capture process lists
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y qemu-system-x86 busybox-static cpio golang-go linux-image-generic
+          sudo apt-get install -y qemu-system-x86 busybox-static cpio golang-go dpkg
           python3 -m pip install --quiet volatility3
-          mkdir -p out work symbols
-          version=$(ls /lib/modules | grep generic | sort | tail -1)
+          mkdir -p out work symbols pkg
+          # The runner's own kernel had no published debug symbols. Use a kernel whose symbols are still published.
+          version=6.8.0-149-generic
           echo "$version" | tee out/kernel-version.txt
-          kernel="/boot/vmlinuz-$version"
-          sudo chmod a+r "$kernel"
-          # Debug symbols for this exact kernel. The package name may be the unsigned image.
-          sudo apt-get install -y ubuntu-dbgsym-keyring
-          printf '%s\n' "Types: deb" "URIs: http://ddebs.ubuntu.com/" "Suites: $(lsb_release -cs) $(lsb_release -cs)-updates $(lsb_release -cs)-proposed" "Components: main restricted universe multiverse" "Signed-by: /usr/share/keyrings/ubuntu-dbgsym-keyring.gpg" | sudo tee /etc/apt/sources.list.d/ddebs.sources
-          sudo apt-get update
-          apt-cache search --names-only "linux-image.*${version}.*dbgsym" | tee out/dbgsym-candidates.txt || true
-          pkg=$(awk '{ print $1; exit }' out/dbgsym-candidates.txt)
-          if [ -n "${pkg:-}" ]; then
-            sudo apt-get install -y "$pkg" || echo "dbgsym package $pkg was not installed" | tee out/SYMBOLS-FAILED.txt
-          else
-            echo "No dbgsym package named for $version" | tee out/SYMBOLS-FAILED.txt
+          curl -fsSL -o pkg/image.deb "http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux-image-unsigned-${version}_${version%-generic}.149_amd64.deb"
+          curl -fsSL -o pkg/dbgsym.ddeb "http://ddebs.ubuntu.com/pool/main/l/linux/linux-image-unsigned-${version}-dbgsym_${version%-generic}.149_amd64.ddeb"
+          dpkg-deb -x pkg/image.deb pkg/image
+          dpkg-deb -x pkg/dbgsym.ddeb pkg/dbgsym
+          kernel=$(find pkg/image -name "vmlinuz-$version" | head -1)
+          vmlinux=$(find pkg/dbgsym -name "vmlinux-$version" | head -1)
+          sysmap=$(find pkg/image -name "System.map-$version" | head -1)
+          if [ -z "${kernel:-}" ] || [ -z "${vmlinux:-}" ]; then
+            echo "The kernel image or its debug symbols were not in the downloaded packages" | tee out/SYMBOLS-FAILED.txt
+            find pkg -name 'vmlinu*' | tee -a out/SYMBOLS-FAILED.txt
+            exit 0
           fi
-          vmlinux="/usr/lib/debug/boot/vmlinux-$version"
-          if [ ! -f "$vmlinux" ]; then
-            vmlinux=$(find /usr/lib/debug/boot -name "vmlinux-${version}*" | head -1 || true)
-          fi
-          if [ -n "${vmlinux:-}" ] && [ -f "$vmlinux" ]; then
-            git clone --depth 1 https://github.com/volatilityfoundation/dwarf2json /tmp/dwarf2json
-            (cd /tmp/dwarf2json && go build -o dwarf2json)
-            /tmp/dwarf2json/dwarf2json linux --elf "$vmlinux" --system-map "/boot/System.map-$version" > "symbols/${version}.json"
+          git clone --depth 1 https://github.com/volatilityfoundation/dwarf2json /tmp/dwarf2json
+          (cd /tmp/dwarf2json && go build -o dwarf2json)
+          if [ -n "${sysmap:-}" ]; then
+            /tmp/dwarf2json/dwarf2json linux --elf "$vmlinux" --system-map "$sysmap" > "symbols/${version}.json"
           else
-            echo "No vmlinux with debug symbols for $version" | tee -a out/SYMBOLS-FAILED.txt
+            /tmp/dwarf2json/dwarf2json linux --elf "$vmlinux" > "symbols/${version}.json"
           fi
           mkdir -p work/root/bin work/root/proc work/root/sys work/root/dev
           cp /bin/busybox work/root/bin/busybox
