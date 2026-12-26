@@ -117,7 +117,7 @@ blocks = [
     P('That settles the two thermometers from the first paragraph. The combined uncertainty, 0.18, is smaller than that of the better instrument. Bad data, honestly described, still help.'),
     H2('Practice', 'practice'),
     EX('stats-ex-permutation', 'Shuffle the labels', 'py',
-       'Write `p_value(a, b, stat, rounds, rng)`. `stat` is a function such as `statistics.median`. Compute the absolute difference between `stat(a)` and `stat(b)`. Shuffle all values together `rounds` times with `rng.shuffle`, split them into groups of the original sizes, and return the share of rounds in which the difference was at least as large.',
+       'Write `p_value(a, b, stat, rounds, rng)`. `stat` is a function such as `statistics.median`. Return the **permutation p-value** from the significance section: how often shuffling the pooled values into two groups of the original sizes produces a gap at least as large as the one you actually saw.',
        '''
        def p_value(a, b, stat, rounds, rng):
            seen = abs(stat(a) - stat(b))

@@ -130,7 +130,7 @@ blocks = [
                    high = middle
            return low
        ''',
-       hints=['Keep two borders and look in the middle.', 'If the middle key is smaller than the wanted one, the answer is to its right.', 'You wrote this loop as binary search in [Thinking](#thinking). Python has it ready made as `bisect.bisect_left`. Write it once yourself, and return the insertion place when the key is missing.'],
+       hints=['Keep two borders and look in the middle.', 'If the middle key is smaller than the wanted one, the answer is to its right.', 'You wrote this loop as binary search in [Thinking](#thinking). Return the insertion place when the key is missing.'],
        starter='def find(keys, wanted):\n    return 0',
        check='''
        import random

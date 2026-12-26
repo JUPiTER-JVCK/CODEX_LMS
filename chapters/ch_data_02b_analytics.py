@@ -191,7 +191,7 @@ blocks = [
                last[device] = value
            return out
        ''',
-       hints=['Sort first. Tuples sort by device, then by day.', 'Keep the last value of each device in a dictionary: that is PARTITION BY.'],
+       hints=['`lag()` needs rows in partition order; tuples sort by device, then by day.', 'Each row may look at its predecessor in the same partition, like the `change` column in the latency example.'],
        starter='def changes(rows):\n    return []',
        check='assert changes([("b",1,5),("a",2,9),("a",1,4)]) == [("a",1,None),("a",2,5),("b",1,None)]\nassert changes([]) == []\nassert changes([("a",1,3),("a",2,3)])[1][2] == 0',
        why='One dictionary entry per device is all the memory that is needed, because the rows arrive in order. The database works in the same way, which is why a window function is usually cheaper than joining the table with itself.'),

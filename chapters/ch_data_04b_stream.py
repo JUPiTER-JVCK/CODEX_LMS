@@ -127,7 +127,7 @@ blocks = [
        def merge_cm(a, b):
            return [[x + y for x, y in zip(r, s)] for r, s in zip(a, b)]
        ''',
-       hints=['A register holds the longest run of zeros seen. What is it after both streams?', 'Counts add up.'],
+       hints=['HyperLogLog merging is mergeable, as the distinct-count section describes.', 'The Count-Min sketch section says how two partial sketches combine.'],
        starter='def merge_hll(a, b):\n    return [x + y for x, y in zip(a, b)]\n\ndef merge_cm(a, b):\n    return a',
        check='assert merge_hll([3,0,5],[1,4,5]) == [3,4,5]\nassert merge_cm([[1,2],[0,3]],[[4,0],[1,1]]) == [[5,2],[1,4]]',
        why='Both sketches give the same result whether the data were seen in one go or in parts. That is what makes them useful: a thousand servers count on their own, and only a few kilobytes travel. Counting distinct visitors with ordinary numbers could not be added up like that.'),
@@ -177,7 +177,7 @@ blocks = [
            seen.add(event_id)
            return balance + delta, frozenset(seen)
        ''',
-       hints=['Copy `seen` before you add to it if the caller may reuse the old set.', 'Only change `balance` when the id is new.'],
+       hints=['Copy `seen` before you add to it if the caller may reuse the old set.', 'Idempotent handling, in the events section, means a second delivery changes nothing.'],
        starter='def apply(state, event):\n    balance, seen = state\n    event_id, delta = event\n    return balance + delta, seen',
        check='s = (10, frozenset())\ns = apply(s, (1, 5))\nassert s == (15, frozenset({1}))\ns2 = apply(s, (1, 5))\nassert s2 == s and s == (15, frozenset({1}))',
        why='At-least-once delivery may run the same event twice. Updating the balance only once makes a repeat harmless.'),
