@@ -134,7 +134,7 @@
     const a = args || {};
     const id = a.id || 'lab-dock-order';
     const root = V.card(a.title || 'Dockerfile order, context and base', a.about || 'Select a line, then Move up or Move down. Teaching units are not megabytes.');
-    root.append(note('Simplified model. Context starts at 40 units. .git is 30. .env is 1 and is a secret. These units are not megabytes.'));
+    root.append(note('Simplified model. Context starts at 40 units. Those 40 include .git, which is 30, and .env, which is 1 and is a secret. These units are not megabytes.'));
     let lines = [
       'FROM python:3.13',
       'COPY . .',
@@ -312,10 +312,9 @@
       let dirty = !changed ? -1 : (order === 'careful' ? 3 : 1);
       const lines = rows.map(function (step, i) {
         const run = dirty < 0 ? true : i >= dirty;
-        if (!changed) {
-          return step[0] + ' RUN';
-        }
-        return step[0] + ' ' + (run ? 'RUN' : 'CACHED');
+        const mark = (!changed || run) ? 'RUN' : 'CACHED';
+        if (step[0] === 'RUN pip' && mark === 'RUN') return step[0] + ' RUN, install weight ' + step[1];
+        return step[0] + ' ' + mark;
       });
       ev.textContent = lines.join('\n') + '\nThe listing marks each step. Add the weights of the steps marked RUN.';
     }
@@ -352,7 +351,7 @@
     const controls = h('div', { class: 'dock-controls' });
     V.slider(controls, 'What the final image keeps', { min: 0, max: 2, step: 1, value: 2, format: function (v) { return ['binary only', 'binary and sources', 'whole build tree'][v]; } }, function (v) { stage = v; draw(); });
     V.select(controls, 'Host', [['arm64', 'arm64'], ['amd64', 'amd64']], function (v) { host = v; draw(); }, 'arm64');
-    V.select(controls, 'Image architecture', [['amd64', 'amd64'], ['arm64', 'arm64']], function (v) { image = v; draw(); }, 'amd64');
+    V.select(controls, 'Image architecture', [['amd64', 'amd64'], ['arm64', 'arm64']], function (v) { image = v; draw(); }, 'arm64');
     V.check(controls, 'The image command is a Python script', false, function (on) { script = on; draw(); });
     const ev = evidence('Stage size and platform');
     function draw() {
@@ -476,7 +475,13 @@
       else if (target === 'registry:5000' && publish === 'all') { lines.push('host port 5000 held by AirPlay. The publish failed in this lab.'); sawAir = true; }
       else if (target === 'registry:5000' && publish === 'mac') { lines.push('success. The Mac reached the registry on the publish you chose. The container still listens on 5000.'); sawMacPub = true; }
       else if (publish === 'dball') lines.push('published on all interfaces.');
-      else lines.push('success, or no route for this pair. Read the client and the target.');
+      else if (target === 'registry:5000' && publish === 'none') lines.push('no route. The registry is not published.');
+      else if (client === 'mac' && target === 'db:5432' && publish !== 'dball') lines.push('no route. The database is not published.');
+      else if (client === 'mac' && target === 'registry:5000' && publish === 'mac') { lines.push('success. The Mac browser reached the published registry.'); sawMacPub = true; }
+      else if (client === 'db' && target === 'localhost:5432') lines.push('refused on loopback. Inside db, localhost is db.');
+      else if (client === 'web' && target === 'registry:5000') lines.push('no route from web to the registry on this lab network.');
+      else if (target === 'localhost:5432') lines.push('refused on loopback. Inside ' + client + ', localhost is ' + client + '.');
+      else lines.push('no route for this client and target. Read the publish and Compose DNS.');
       ev.textContent = lines.join('\n');
     }
     const form = h('div', { class: 'dock-form' });
