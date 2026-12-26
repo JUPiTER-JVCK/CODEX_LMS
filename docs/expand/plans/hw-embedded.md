@@ -1,6 +1,6 @@
 # Build plan: Embedded Hardware
 
-This plan is for chapter `hw-embedded`. It is not the chapter. Do not start the chapter until Gotti approves this plan.
+This plan is for chapter `hw-embedded`. Gotti approved it on 25 December 2026, with the additions in the approval section below. The chapter may now be built.
 
 Brief: `docs/expand/research/hw-embedded.md`. Checks: `docs/expand/research/hw-embedded-checks.py`. The brief is unverified in places. Every claim the chapter prints is rechecked against the cited source or a real run on the day of writing.
 
@@ -116,8 +116,41 @@ On the day of writing, recheck `sigrok-cli` version. The brief recorded 0.7.2. `
 
 The coding agent writes `chapters/ch_found_hw_embedded.py`, the lab widget in its own `src/ws-*.js` file, and any capture files the project needs. The lead places the chapter in `data/placements.json` after `#hardware`, rebuilds `dist/`, and updates the generated tables.
 
-## Decisions for Gotti
+## Approval, 25 December 2026
 
-1. Approve this plan, or send changes. The chapter is not started until then.
-2. The IDs above are new. Say if any name should change before the chapter is written.
-3. Synthetic captures are allowed if each is labelled and `sigrok-cli` decodes it. Say if a recorded capture is required instead.
+Gotti approved this plan and the names in it. Labelled synthetic captures are allowed when `sigrok-cli` decodes them.
+
+1. Include the brief’s optional “with real hardware” box: finding UART pins, using a multimeter for ground and voltage, a 3.3 V USB serial adapter, and opening `/dev/cu.*` with `screen`. The box stays optional. The taught path still needs no board.
+2. Each lab, exercise and project file names who builds it and which test proves it works. That table is below.
+3. The IDs in this plan stay as written.
+
+## Who builds each piece, and the test
+
+The chapter builder writes the chapter, the lab widget and the project files. The lead places the chapter, rebuilds `dist/`, and updates the generated tables. An independent reviewer compares the finished chapter with this plan and the brief. The builder does not approve the chapter.
+
+| Piece | Built by | Proved by |
+| --- | --- | --- |
+| `lab-hwemb-voltage` | Chapter builder, in `src/ws-hwemb.js` | `docs/expand/research/hw-embedded-checks.py` Lab 1 rules, and a page check that the four results appear |
+| `lab-hwemb-uart` | Chapter builder | The same checks script, Lab 2: `0x4B` at a matching baud and `0xFF` at 9600 |
+| `lab-hwemb-i2c` | Chapter builder | The same checks script, Lab 3: ACK, NACK, floating line, held line |
+| `lab-hwemb-spi` | Chapter builder | The same checks script, Lab 4: mode 3, mode 0, one-way, three-wire |
+| `lab-hwemb-debug` | Chapter builder | The same checks script, Lab 5: JTAG, SWD, UART, mixed list |
+| `lab-hwemb-sample` | Chapter builder | The same checks script, Lab 6: half-bit pulse missed at 1 sample per bit, seen at 2 |
+| `lab-hwemb-channels` | Chapter builder | The same checks script, Lab 7: channel 1 SCL and channel 0 SDA decode; the swap fails |
+| `lab-hwemb-bus` | Chapter builder | The same checks script, Lab 8: UART, not SPI |
+| `hwemb-ex-uart` | Chapter builder | `python3.12 test/blocks.py hw-embedded`: starter fails, solution passes |
+| `hwemb-ex-i2c` | Chapter builder | The same `blocks.py` run |
+| `hwemb-ex-ground` | Chapter builder | The same `blocks.py` run |
+| `hwemb-ex-pullup` | Chapter builder | The same `blocks.py` run |
+| `hwemb-ex-spi` | Chapter builder | The same `blocks.py` run |
+| `hwemb-ex-bus` | Chapter builder | The same `blocks.py` run |
+| `hwemb-ex-pulseview` | Chapter builder | The same `blocks.py` run |
+| `hwemb-check` | Chapter builder | The same `blocks.py` run, eight questions |
+| `hwemb-project` | Chapter builder | The same `blocks.py` run, and the project files below |
+| UART capture | Chapter builder | `sigrok-cli` decodes the shipped file. Store that real output. A wrong baud rate is decoded too |
+| I²C capture | Chapter builder | `sigrok-cli` decodes the shipped file. Store that real output |
+| Pin note | Chapter builder | The note names each channel. The project text does not invent a channel the note lacks |
+| Text export of the samples | Chapter builder | The export matches the capture samples, so the project works without `sigrok-cli` |
+| Optional hardware box | Chapter builder | The box is marked optional and covers UART pins, the multimeter, a 3.3 V adapter, and `screen` on `/dev/cu.*`. Commands that were not run stay marked untested |
+
+`python3.12 docs/expand/research/hw-embedded-checks.py` proves the brief’s rules. It does not replace the page check of the finished labs. After the lead rebuilds, `test/blocks.py hw-embedded` proves the exercises, the checkpoint and the project in the page.
