@@ -184,7 +184,7 @@ def main():
     require("`data/base/` has no `cloud.json`")
     require("`chapters/ch_4_cloud.py`")
     require("provider-neutral")
-    require("Which design survives losing a zone, and what does it cost?")
+    require("Which design survives losing a zone?")
     require("460 km, gives a floor of 4.6 ms")
     require("17,000 km, gives 170.0 ms")
     require("You can specify allow rules, but not deny rules.")
@@ -276,8 +276,23 @@ def main():
     assert abs(design_a - printed[0]) < 0.001, (design_a, printed[0])
     assert abs(design_b - printed[1]) < 0.001, (design_b, printed[1])
     assert abs((design_b - design_a) - printed[2]) < 0.001
-    require("design A costs `$63.40` and does not survive losing its only zone.")
-    require("Design B costs `$78.00` and still has a copy in the other zone.")
+    require("leaves out traffic between zones")
+    require("Design C costs `$26.90` and does not survive.")
+    require("Design D costs `$103.55` and still has a copy.")
+    require("Design D costs `$76.65` more.")
+    assert abs((0.03 * 730 + 5) - 26.90) < 0.001
+    assert abs((0.06 * 2 * 730 + 0.015 * 730 + 5) - 103.55) < 0.001
+    assert abs((103.55 - 26.90) - 76.65) < 0.001
+    require("Which design survives losing a zone?")
+    require("20 successes and 0 failures")
+    require("0 successes and 20 failures")
+    require("NOT RUN")
+    if "design A costs `$63.40` and does not survive losing its only zone." in BRIEF:
+        raise AssertionError("Lab 8 still gives the cost example")
+    if "Google Cloud reserves four addresses in the primary range. AWS reserves five." in BRIEF and "### Thinking 1" in BRIEF:
+        thinking = BRIEF.split("### Thinking 1", 1)[1].split("### Thinking 2", 1)[0]
+        if "4,092" in thinking:
+            raise AssertionError("Thinking 1 still repeats Lab 2")
 
     check_time()
     print("all checks passed")

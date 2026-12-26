@@ -72,7 +72,7 @@ These are already in `chapters/ch_4_cloud.py`. The expansion links them or keeps
 
 - The opening currently says the chapter uses AWS names and gives the Azure and Google Cloud equivalents. The expansion teaches the idea first, then the three names.
 - Chapter time moves from 65 minutes to the recounted total. The plan is 174.
-- Project time moves from 60 minutes to 90. The question becomes **Which design survives losing a zone, and what does it cost?**
+- Project time moves from 60 minutes to 90. The question becomes **Which design survives losing a zone?** The project runs two local copies behind a load balancer.
 - AWS-only detail leaves this chapter. Presigned URL limits, service control policies and S3 default settings move to the list in section 8 for the later AWS brief. The current sentences about the April 2023 date, the 12-hour console limit and the 7-day CLI limit do not stay in this chapter.
 - The five reserved addresses stay as an AWS fact, and the expansion adds the Azure five and the Google Cloud four.
 - The firewall section no longer treats “security group” as the only name. It says which rules can deny.
@@ -227,15 +227,23 @@ Container and function names already in the current chapter stay in that table�
 
 ### Illustrative cost of two designs
 
-These rates are **illustration**, not a bill and not a checked price page. They exist so the project can compare two designs with the same arithmetic.
+These rates are **illustration**, not a bill and not a checked price page. They exist so the chapter can show the arithmetic. The project does not use these figures.
 
-Design A keeps both copies in one zone. Design B puts one copy in each of two zones and adds a load balancer. Both keep backups.
+Design A keeps both copies in one zone. Design B puts one copy in each of two zones and adds a load balancer. Both keep backups. The example leaves out traffic between zones.
 
 - One VM copy costs `$0.04` an hour for 730 hours.
 - The load balancer costs `$0.02` an hour for 730 hours, and only design B has one.
 - Backup storage costs `$0.05` a GB-month for 100 GB-month, on both designs.
 
-**TESTED** on the research machine. Design A costs `$63.40` a month. Design B costs `$78.00` a month. Design B costs `$14.60` more. Design A does not survive losing its only zone. Design B still has one copy in the other zone. The project asks the reader to show that comparison, not to treat `$78.00` as a real quote.
+**TESTED** on the research machine. Design A costs `$63.40` a month. Design B costs `$78.00` a month. Design B costs `$14.60` more. Design A does not survive losing its only zone. Design B still has one copy in the other zone. These figures leave out traffic between zones. They are not the project’s answer, and `$78.00` is not a real quote.
+
+### The local zone run
+
+**NOT RUN** for containers. Colima could not start. The log said `Virtualization is not available on this hardware.` Docker was not available. No container was started.
+
+**TESTED** as a process stand-in, because the same failure can be counted without a container runtime. Two local HTTP servers stood for two zones, on `127.0.0.1:18081` and `127.0.0.1:18082`. HAProxy 3.5.2 listened on `127.0.0.1:18080` and health-checked both. Twenty `curl` requests with both zones up returned 20 successes and 0 failures. Zone B was then stopped. Twenty further requests returned 20 successes and 0 failures, and every body was `zone-a`. Both copies were then stopped, which is the case where both copies sit in the zone that failed. Twenty requests returned 0 successes and 20 failures, and HAProxy returned `503`. After clean-up, nothing was listening on ports 18080, 18081 or 18082, and the three processes had stopped.
+
+The project’s hands-on route uses two containers as the two zones, HAProxy or nginx in front, and `curl` in a loop. The iTERMiNAL Containers panel can show those containers when the course runtime is running. The offline route uses the recorded stand-in above, labelled as processes because containers were not run on this machine.
 
 ### What is simplified
 
@@ -327,15 +335,15 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Sketch:** idea card and three name fields.
 - **Simplified:** the rows in section 4 only.
 
-### Lab 8 — Which design survives, and what it costs (investigation)
+### Lab 8 — A different pair of designs (investigation)
 
-- **Teaches:** surviving a zone loss has a cost, and the cost here is an illustration.
-- **Reader controls:** open design A and design B; fail one zone; read the monthly figure.
-- **On screen:** survives or does not, and the illustrative monthly cost.
-- **Rules:** design A costs `$63.40` and does not survive losing its only zone. Design B costs `$78.00` and still has a copy in the other zone. Design B costs `$14.60` more. Reporting `$78.00` as a checked provider price fails.
-- **Failure to discover:** choose the cheaper design and ignore the zone loss, or treat the illustration as a bill.
+- **Teaches:** a monthly figure is the sum of the rates, and a cheaper design can still fail.
+- **Reader controls:** open design C and design D; fail one zone; add the monthly figures from the lab’s own rates.
+- **On screen:** survives or does not, and the two monthly figures.
+- **Rules:** design C keeps one copy at `$0.03` an hour for 730 hours, plus `$5` of storage. Design C costs `$26.90` and does not survive. Design D keeps two copies at `$0.06` an hour each, a load balancer at `$0.015` an hour, and the same `$5` of storage. Design D costs `$103.55` and still has a copy. Design D costs `$76.65` more. These rates are not the rates in the cost example. Reporting either figure as a checked provider price fails.
+- **Failure to discover:** reuse the cost example’s figures, or choose design C because it is cheaper.
 - **Sketch:** two design cards.
-- **Simplified:** the rates in section 4 only.
+- **Simplified:** illustration rates for this lab only. Traffic between zones is left out here too.
 
 Eight labs. Kinds: investigation, build, step-through, adjust.
 
@@ -371,21 +379,21 @@ Eight labs. Kinds: investigation, build, step-through, adjust.
 
 ### Thinking 1
 
-**Task.** `10.20.0.0/20` has 4,096 addresses. Why does Google Cloud leave 4,092 usable, while AWS leaves 4,091?
+**Task.** A load balancer sends requests to two copies. Both copies are in zone A, and the only database is in zone B. Zone A fails. Can the load balancer still answer from a healthy copy?
 
-**Answer.** Google Cloud reserves four addresses in the primary range. AWS reserves five.
+**Answer.** No. Both copies were in the zone that failed. The database in zone B does not give the load balancer a healthy copy.
 
 ### Thinking 2
 
-**Task.** Can an AWS security group rule deny one address?
+**Task.** The load balancer must accept requests from the internet. The copies must not have public addresses. The copies are placed in the same public subnet as the load balancer. What is wrong with that placement?
 
-**Answer.** No. Security groups have allow rules only.
+**Answer.** A public subnet is the wrong place for copies that must not have public addresses. The copies need a subnet that is not the public one, and the load balancer is the part that faces the internet.
 
 ### Thinking 3
 
-**Task.** Can an Azure network security group rule deny traffic?
+**Task.** Autoscaling raised a group from 2 copies to 4 during a spike. The spike has ended, and the group is still at 4. What should happen, and what happens to the cost if the count stays at 4?
 
-**Answer.** Yes. The rule action is Allow or deny.
+**Answer.** The group should scale back toward its usual count, and not below its minimum. If it stays at 4, the extra copies keep costing money after the spike has ended.
 
 ### Thinking 4
 
@@ -412,38 +420,42 @@ The current chapter already checks this exercise. The expansion keeps it. Its wr
 
 ## 7. The project
 
-**Question.** Which design survives losing a zone, and what does it cost?
+**Question.** Which design survives losing a zone?
 
 **Level.** Intermediate.  
 **Time.** 90 minutes.  
-**Needs.** This chapter. A cloud account is optional. The offline route uses the two supplied designs and the illustrative rates.
+**Needs.** This chapter. A container runtime, or the offline route. No cloud account.
 
 ### Files to ship
 
-- Design A and design B, with the zone placement of each copy.
-- The illustrative rate card, labelled as illustration.
-- A short report that states which design survives, both monthly figures, and the `$14.60` difference.
-- Recorded hashes of those files.
+- Two local containers, one for each zone, each answering with its zone name.
+- An HAProxy or nginx configuration that sends requests to both.
+- A `curl` loop of 20 requests, and the success and failure counts.
+- The same loop after one zone is stopped.
+- The comparison run with both copies in one zone.
+- A clean-up note, and a check that nothing is left running.
+- The recorded stand-in results, for the offline route.
 
 ### Loop
 
 1. **Question.** Write the question above.
-2. **Collect.** Hash the designs. Fail one zone on paper for each design.
-3. **Inspect.** Show the surviving copy, or show that none remains. Recompute both monthly costs from the rate card.
-4. **Explain.** Say what the illustration does not prove, and what a backup’s recovery point would still leave open.
-5. **Report.** The question, the hashes, the two results, the two costs, and the limits.
+2. **Collect.** Start the two zone containers and the load balancer. Run `curl` 20 times and count successes and failures.
+3. **Inspect.** Stop one zone. Run the loop again. Then put both copies in one zone, stop that zone, and count again.
+4. **Explain.** Say why the two-zone design still answered, and why both copies in one zone did not. Say what the local run does not prove about a real region.
+5. **Report.** The question, the counts, the comparison, the clean-up check, and the limits.
+6. **Clean up.** Stop the load balancer and both containers. Check that nothing is left listening and that no container from the project is still running.
 
 ### Rubric
 
-The report does not include an access key. It does not treat `$78.00` as a checked price. It says whether any cloud deploy was done or the offline route was used.
+The report includes the request counts. It includes the clean-up check. It does not include an access key. It does not start a paid resource. It says whether containers were run or the offline route was used.
 
 ### Offline route
 
-The two designs and the rate card. No account.
+Use the recorded stand-in. With both zones up, 20 requests had 20 successes and 0 failures. After one zone stopped, 20 requests had 20 successes and 0 failures. With both copies in the stopped zone, 20 requests had 0 successes and 20 failures, and the load balancer returned `503`. Those numbers came from two local processes and HAProxy, not from containers. Containers were not run on the research machine.
 
 ### iTERMiNAL
 
-Do not claim a panel deploys to a cloud unless the fact sheet says so.
+The Containers panel can show the two zone containers when they are running. Do not claim a panel deploys to a cloud.
 
 ---
 
@@ -454,7 +466,8 @@ Do not claim a panel deploys to a cloud unless the fact sheet says so.
 | Item | What happened | Consequence |
 | --- | --- | --- |
 | Subnet arithmetic | `10.20.0.0/20` has 4,096 addresses. Subtracting five leaves 4,091. Subtracting four leaves 4,092. | Lab 2 and exercise B use those values. |
-| Design costs | Design A printed `$63.40`. Design B printed `$78.00`. The difference is `$14.60`. | Lab 8 uses those figures, labelled as illustration. |
+| Design costs | Design A printed `$63.40`. Design B printed `$78.00`. The difference is `$14.60`. The example leaves out traffic between zones. | The cost section keeps those figures, labelled as illustration. Lab 8 uses different designs and rates. |
+| Zone stand-in | Both zones up: 20 successes, 0 failures. One zone stopped: 20 successes, 0 failures, bodies `zone-a`. Both copies stopped: 0 successes, 20 failures, status `503`. Clean-up left nothing listening on 18080, 18081 or 18082. | The offline route uses these counts. They are process results, not container results. |
 | Latency floors | London to Dublin 460 km gave 4.6 ms. London to Sydney 17,000 km gave 170.0 ms. | The kept example can keep those floors. |
 | Chapter source | Read `chapters/ch_4_cloud.py`. `data/base/cloud.json` is absent. | Cite the chapter file. |
 
@@ -463,6 +476,7 @@ Do not claim a panel deploys to a cloud unless the fact sheet says so.
 | Item | What happened | Consequence |
 | --- | --- | --- |
 | Any AWS, Azure or Google command | No account was used. | Cloud commands stay untested. |
+| Two containers as two zones | Colima failed because virtualization is not available on this hardware. Docker was not available. | Mark the container run NOT RUN. The hands-on route still asks for containers when a runtime exists. |
 | Live prices | The design rates are illustration. | Do not print them as current prices. |
 | Azure Load Balancer product page | The name is taken from the Virtual Machine Scale Sets page, which says scale sets support the Azure load balancer. | Recheck the product page before the chapter is written. |
 | Microsoft Foundry and Cloudflare | Out of scope for this chapter. | Do not add sections for them here. |
@@ -491,7 +505,7 @@ Do not choose file names, lab IDs or widget structure. Chapter ID `cloud` stays.
 1. Expand `#cloud` in place. Keep it provider-neutral.
 2. Position stays after `#containers` and before `#terraform`.
 3. Needs stay `#servers`, `#containers`, `#addressing`.
-4. Project: 90 minutes. Question: Which design survives losing a zone, and what does it cost? Offline route required.
+4. Project: 90 minutes. Question: Which design survives losing a zone? Offline route required. The hands-on route uses two local containers, a load balancer and `curl`.
 5. Planned time: 174 minutes.
 6. Presigned URL limits, service control policies and S3 defaults belong on the later AWS brief list, not in this chapter.
 
