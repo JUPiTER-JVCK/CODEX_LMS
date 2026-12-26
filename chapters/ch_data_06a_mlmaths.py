@@ -71,7 +71,16 @@ blocks = [
     for a, b in pairs:
         print(a, b, float(sum(x * y for x, y in zip(a, b))))
     ''', '[3.0, 1.0] [1.0, 2.0] 5.0\n[1.0, 0.0] [0.0, 1.0] 0.0\n[2.0, 1.0] [-1.0, 2.0] 0.0'),
-    P('A local NumPy run of the same three pairs, with `float(np.dot(a, b))`, printed the same products: 5.0, then 0.0, then 0.0.'),
+    P('Run this listing locally. The page runner cannot import NumPy. `np.dot` is the library form of the loop above.'),
+    FILE('dots.py', '''
+    import numpy as np
+
+    a = np.array([3.0, 1.0])
+    b = np.array([1.0, 2.0])
+    print("dot", float(np.dot(a, b)))
+    print("orthogonal", float(np.dot([2.0, 1.0], [-1.0, 2.0])))
+    '''),
+    P('That local run printed `dot 5.0` and `orthogonal 0.0`. The loop on the page printed the same two products.'),
     P('The first pair points into the same quadrant, and the product is 5. The second pair is a classic right angle. The third pair also has product 0, even though neither arrow lies on an axis: `2*(−1) + 1*2 = 0`. Orthogonality is about the products cancelling, not about the drawing looking like a letter L. Compute the products when the picture is crowded.'),
     P('Length and the dot product are related by `a · a = ‖a‖²`. That identity is a useful check. If you claim a length of 5 for a vector whose self-dot is 16, one of the two numbers is wrong. Distance uses the same identity: `‖a − b‖² = (a − b) · (a − b)`. Expanding that expression produces `‖a‖² + ‖b‖² − 2 a · b`. Two long vectors that point the same way are closer than two long vectors that point opposite ways. The middle term is the alignment.'),
     TABLE(['You computed', 'You received', 'A sensible next question'], [
@@ -433,21 +442,18 @@ blocks = [
     P('A further mistake is to change two things at once. If the loss rises, do not also rewrite the residual, rescale the features and change the learning rate in the same edit. Restore the last run that printed a falling loss, then change one choice. The gradient is local. Your debugging should be local too.'),
     P('Finally, do not skip the hand calculation because a library exists. The library will compute a gradient for a model you did not mean, as cheerfully as for the model you did. One hand-checked step on two rows is the difference between using NumPy and trusting it.'),
     H2('Practice', 'practice'),
-    EX('mlmath-ex-dot', 'Dot product by hand and with NumPy', 'py',
-       'Write `dot_hand(a, b)` and `dot_numpy(a, b)`. Both take two sequences of equal length and return their dot product as a float. `dot_hand` must use a loop or a comprehension. The page checker has no NumPy, so `dot_numpy` here returns the same float from the sequences. Locally, once NumPy is installed, replace that body with `float(np.dot(a, b))` and re-run the same checks. The two results should agree.',
+    EX('mlmath-ex-dot', 'Dot product by hand', 'py',
+       'Write `dot_hand(a, b)`. It takes two sequences of equal length and returns their dot product as a float. Use a loop or a comprehension.',
        '''
        def dot_hand(a, b):
            return float(sum(x * y for x, y in zip(a, b)))
-
-       def dot_numpy(a, b):
-           return float(sum(x * y for x, y in zip(a, b)))
        ''',
-       hints=['Matching positions are multiplied, then those products are added.',
-              'A right angle is a useful check: one result should be zero.',
-              'Locally, `np.dot` returns a NumPy scalar. The function asked for a float.'],
-       starter='def dot_hand(a, b):\n    return 0.0\n\ndef dot_numpy(a, b):\n    return 0.0',
-       check='assert abs(dot_hand([3, 1], [1, 2]) - 5) < 1e-9\nassert abs(dot_numpy([3, 1], [1, 2]) - 5) < 1e-9\nassert abs(dot_hand([1, 0], [0, 1])) < 1e-9\nassert abs(dot_numpy([2, 1], [-1, 2])) < 1e-9\nassert abs(dot_hand([1, 2, 3], [4, -1, 2]) - 8) < 1e-9\nassert abs(dot_numpy([1, 2, 3], [4, -1, 2]) - 8) < 1e-9',
-       why='The loop is the definition. NumPy is the same definition applied to arrays. Checking both on a pair whose product is zero catches a sum that forgot a sign.'),
+       hints=['Walk the two sequences together, one shared position at a time.',
+              'A pair that meets at a right angle is a useful check.',
+              'The function returns one number, not a new sequence.'],
+       starter='def dot_hand(a, b):\n    return 0.0',
+       check='assert abs(dot_hand([3, 1], [1, 2]) - 5) < 1e-9\nassert abs(dot_hand([1, 0], [0, 1])) < 1e-9\nassert abs(dot_hand([2, 1], [-1, 2])) < 1e-9\nassert abs(dot_hand([1, 2, 3], [4, -1, 2]) - 8) < 1e-9',
+       why='The loop is the definition of the dot product. A pair whose product is zero catches a total that forgot a sign.'),
     EX('mlmath-ex-shape', 'Predict shape after @', 'py',
        'Write `after_matmul(left, right)`. `left` and `right` are shape tuples such as `(3, 2)` or `(2,)`. Return the shape of `left @ right` as a tuple when this chapter’s rules allow the product, otherwise return `None`. Cover a matrix times a flat vector, a matrix times a column, and two flat vectors of equal length. Refuse a mismatch.',
        '''
@@ -462,7 +468,7 @@ blocks = [
        ''',
        hints=['The inner lengths have to agree: columns of the left, rows or length of the right.',
               'A flat result and a column result are different shapes.',
-              'Two flat vectors of the same length produce a 0-dimensional result, the empty shape `()`.'],
+              'A product of two flat vectors is a different case from a matrix times a vector. Decide that case from the ranks of the two shapes.'],
        starter='def after_matmul(left, right):\n    return left',
        check='assert after_matmul((3, 2), (2,)) == (3,)\nassert after_matmul((3, 2), (2, 1)) == (3, 1)\nassert after_matmul((2,), (2,)) == ()\nassert after_matmul((3, 2), (3,)) is None\nassert after_matmul((3, 2), (3, 2)) is None\nassert after_matmul((4, 1), (1,)) == (4,)',
        why='Shape is decided before any multiply. If the inner sizes differ, there is no result to print. A column on the right keeps a column on the output.'),
@@ -511,7 +517,28 @@ blocks = [
             H3('Optional picture'),
             P('If you want a drawing, [Data Science](#datascience) already plots points and a line. The picture is optional. The printed loss is not. A falling loss with a remaining gap to the two points is a successful first fitter. A rising loss is a step-size problem, not a reason to invent a new formula.')),
     H2('See it for real: one step on a tiny table', 'real'),
-    P('The page cannot open a local file, so the table is written as text. Three rows, one feature, one target. The intercept column is the constant 1. One averaged gradient step with a cautious rate should lower the mean squared error. Compare the printed loss before and after. Then change the rate to 0.5 and run again. If the loss rises, you have reproduced the lesson of the worked section on a slightly larger table.'),
+    P('Run NumPy locally for this step. The page runner cannot import it. Save the three rows as a tiny CSV, or keep the same table as text. Form `X` with a leading column of ones, form `y`, take one averaged gradient step, and compare the loss before and after. Each prediction below is `np.dot(row, w)`.'),
+    FILE('one_step.py', '''
+    import numpy as np
+
+    text = "vibration,hours\\n3,10\\n1,4\\n5,14"
+    rows = [line.split(",") for line in text.splitlines()]
+    X = np.array([[1.0, float(v)] for v, _ in rows[1:]])
+    y = np.array([float(h) for _, h in rows[1:]])
+    w = np.zeros(2)
+    pred = np.array([float(np.dot(row, w)) for row in X])
+    resid = pred - y
+    before = float(np.mean(resid ** 2))
+    grad = 2 * X.T @ resid / len(y)
+    w = w - 0.05 * grad
+    after = float(np.mean((np.array([float(np.dot(row, w)) for row in X]) - y) ** 2))
+    print("X")
+    print(X)
+    print("y", y)
+    print("loss before", round(before, 3), "after", round(after, 3))
+    print("weights", np.round(w, 3))
+    '''),
+    P('That local run printed `loss before 104.0 after 6.714` and `weights [0.933 3.467]`. Change the rate to 0.5 and run the file again. If the loss rises, you have reproduced the lesson of the worked section on a slightly larger table. A page run of the same arithmetic, without NumPy, is only a check of the numbers.'),
     RUN('''
     text = "vibration,hours\\n3,10\\n1,4\\n5,14"
     rows = [line.split(",") for line in text.splitlines()]
@@ -529,13 +556,12 @@ blocks = [
     print("loss before", round(before, 3), "after", round(after, 3))
     print("weights", [round(v, 3) for v in w])
     ''', 'X [[1.0, 3.0], [1.0, 1.0], [1.0, 5.0]]\ny [10.0, 4.0, 14.0]\nloss before 104.0 after 6.714\nweights [0.933, 3.467]'),
-    P('A local NumPy run of the same step printed `loss before 104.0 after 6.714` and `weights [0.933 3.467]`, matching the page run.'),
     P('The rows of `X` are `(1, 3)`, `(1, 1)` and `(1, 5)`. The targets are 10, 4 and 14, so a slope near 2.5 and a small intercept would already be close. One step from zero does not finish that fit. It does move both weights in the right direction and drops the loss from 104 to about 6.7. A plot of the three points is optional; [Data Science](#datascience) is the home of that drawing. The numerical comparison is the check that matters here.'),
     P('The same five lines, with a loop around the gradient, are a trainer. Stop when the loss is small, or when a validation split from [Machine Learning Fundamentals](#ml) stops improving. Do not add a test-set row to `X` while you are still choosing the learning rate.'),
     P('Read the three rows as vectors. After the constant feature is added, the examples are `(1, 3)`, `(1, 1)` and `(1, 5)`. Their targets rise with the second coordinate, so a positive slope is plausible before any training. The starting weights `(0, 0)` predict 0 for every row. The residuals are the negated targets, and the starting mean squared error is `(100 + 16 + 196) / 3 = 104`. That matches the printed 104.0. After one step the weights are about `(0.933, 3.467)`, which is already a positive intercept and a large slope, and the loss has fallen to about 6.714. The slope overshot the roughly 2.5 that a visual fit might suggest, and the intercept has not yet settled. Further steps would trade those two weights against each other.'),
     P('Try the same table with the intercept column removed, so that `X` holds only the vibration values. The model can then only draw a line through the origin. On these three points that line cannot fit well, because a vibration of 1 already needs a target of 4. The loss will stall above zero. That stalled loss is a modelling limit, not a gradient bug. Adding the constant feature is what lets the intercept move. The shape of `X` changes from `(3,)` or `(3, 1)` to `(3, 2)`, and the weight vector grows from one number to two. Print those shapes before you compare the two runs.'),
     P('If you copy this pattern to a larger table, keep the split rules from the previous chapter. Fit any scale on the training rows only. Keep a validation set for the learning rate. Keep a test set for the last report. The arithmetic of one step does not change when the table grows. The opportunities to leak information do.'),
-    P('A local script can read the same three rows from a CSV file with the `csv` module or with `np.loadtxt`. The page run used a string because the in-page Python has no real files. The arrays, the shapes and the gradient are the same either way. Once the arrays exist, nothing in the step cares where the numbers were stored.'),
+    P('A local script can read the same three rows from a CSV file with the `csv` module or with `np.loadtxt`. The listing used a string so the numbers stay visible. Once `X` and `y` exist, the NumPy step does not care where the numbers were stored.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Carry three checks into the next chapter. First, write the shape of every array before you multiply. Second, compute one gradient by hand, or by a secant, on a batch small enough to print. Third, print the loss before and after the first step. If those three checks pass, a perceptron score is a dot product you already trust, and a descent loop is the one-step update repeated. Next: [Linear Models from Scratch](#ml-linear), which uses this notation for a perceptron, a logistic model and repeated descent. Trees come after that, and they ask questions instead of taking dot products.'),
 ]
@@ -546,7 +572,7 @@ CHAPTER = chapter('ml-maths', 'Maths for Machine Learning: Vectors, Matrices and
                    'Multiply a matrix by a vector and say which row produced which output',
                    'Compute a derivative and a pair of partial derivatives of a small squared loss',
                    'Assemble a gradient and take one descent step on two weights',
-                   'Use NumPy `@`, `shape` and broadcasting without treating them as a black box'],
+                   'Use NumPy `np.dot`, `@`, `shape` and broadcasting without treating them as a black box'],
                   blocks, [('feature vector', 'an ordered list of numbers that describe one example'),
                            ('dot product', 'the sum of products of matching coordinates, a measure of alignment'),
                            ('matrix', 'a rectangular table of numbers, with a row count and a column count'),
