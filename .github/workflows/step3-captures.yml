@@ -21,13 +21,27 @@ jobs:
           auditpol /set /subcategory:"Security Group Management" /success:enable | Out-Null
           auditpol /set /subcategory:"Account Lockout" /success:enable /failure:enable | Out-Null
           auditpol /set /subcategory:"Credential Validation" /success:enable /failure:enable | Out-Null
-          net accounts /lockoutthreshold:5 /lockoutduration:5 /lockoutwindow:5 | Out-Null
+          net accounts /lockoutthreshold:3 /lockoutduration:10 /lockoutwindow:10 | Out-Null
+          net accounts | Set-Content -Encoding utf8 out/lockout-policy.txt
           $pass = ConvertTo-SecureString 'Book-Lab-Pass-1!' -AsPlainText -Force
           New-LocalUser -Name 'booklab' -Password $pass -PasswordNeverExpires | Out-Null
           Add-LocalGroupMember -Group 'Administrators' -Member 'booklab' -ErrorAction SilentlyContinue
-          1..8 | ForEach-Object {
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          public class BookLogon {
+            [DllImport("advapi32.dll", SetLastError=true, CharSet=CharSet.Unicode)]
+            public static extern bool LogonUser(string user, string domain, string pass, int type, int provider, out IntPtr token);
+          }
+          '@
+          1..6 | ForEach-Object {
+            $token = [IntPtr]::Zero
+            [void][BookLogon]::LogonUser('booklab', $env:COMPUTERNAME, 'Wrong-Pass-1!', 2, 0, [ref]$token)
+          }
+          1..4 | ForEach-Object {
             cmd /c 'net use \\127.0.0.1\IPC$ /user:booklab Wrong-Pass-1!' | Out-Null
           }
+          net user booklab | Set-Content -Encoding utf8 out/booklab-after-failures.txt
           cmd /c 'net use \\127.0.0.1\IPC$ /user:booklab Book-Lab-Pass-1!' | Out-Null
           cmd /c 'net use \\127.0.0.1\IPC$ /delete' | Out-Null
           Start-Sleep -Seconds 4
@@ -63,6 +77,7 @@ jobs:
           Get-LocalGroupMember -Group 'Administrators' | Select-Object Name, PrincipalSource | ConvertTo-Json | Set-Content -Encoding utf8 out/local-admins.json
           Remove-LocalUser -Name 'booklab' -ErrorAction SilentlyContinue
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: win-events
           path: out/
@@ -87,16 +102,20 @@ jobs:
           "@ | diskpart
           if (-not (Test-Path 'V:\')) { throw 'The virtual disk was not assigned letter V' }
           fsutil usn createjournal m=8388608 a=1048576 V:
-          fsutil usn queryjournal V: | Set-Content -Encoding utf8 out/usn-journal.txt
           Set-Content -Encoding ascii V:\keep.txt 'kept for the book'
+          Set-Content -Encoding ascii V:\gone.txt 'deleted and left alone'
           Set-Content -Encoding ascii V:\note.txt 'first text'
           Start-Sleep -Seconds 2
           Set-Content -Encoding ascii V:\note.txt 'edited text'
           Start-Sleep -Seconds 2
+          Remove-Item V:\gone.txt
           Remove-Item V:\note.txt
           Start-Sleep -Seconds 2
           Set-Content -Encoding ascii V:\reuse.txt 'this file reuses clusters'
           Start-Sleep -Seconds 2
+          Get-ChildItem V:\ | Select-Object Name, Length, LastWriteTime | Format-Table | Set-Content -Encoding utf8 out/volume-listing.txt
+          fsutil usn queryjournal V: | Set-Content -Encoding utf8 out/usn-journal.txt
+          fsutil usn readjournal V: csv | Select-String -Pattern 'keep.txt|gone.txt|note.txt|reuse.txt' | Set-Content -Encoding utf8 out/usn-book-files.txt
           @"
           select vdisk file="$vhd"
           detach vdisk
@@ -131,6 +150,10 @@ jobs:
           fsstat -o "$start" out/book.raw | tee out/fsstat.txt
           fls -o "$start" -r out/book.raw | tee out/fls.txt
           fls -o "$start" -r -d out/book.raw | tee out/fls-deleted.txt
+          fls -o "$start" -r -d -p out/book.raw | tee out/fls-deleted-paths.txt
+          if [ ! -s out/fls-deleted.txt ]; then
+            echo "fls -d listed no deleted names" | tee out/DELETED-FAILED.txt
+          fi
           fls -o "$start" -m / out/book.raw > out/body.txt
           mactime -b out/body.txt -d > out/mactime.txt
           inode=$(awk '/keep\.txt/ { print $2; exit }' out/fls.txt | tr -d ':')
@@ -149,6 +172,8 @@ jobs:
             out/fsstat.txt
             out/fls.txt
             out/fls-deleted.txt
+            out/fls-deleted-paths.txt
+            out/DELETED-FAILED.txt
             out/body.txt
             out/mactime.txt
             out/icat-keep.txt
@@ -173,14 +198,22 @@ jobs:
           echo "$version" | tee out/kernel-version.txt
           kernel="/boot/vmlinuz-$version"
           sudo chmod a+r "$kernel"
-          # Debug symbols for this exact installed kernel, so Volatility can match the banner.
-          echo "deb http://ddebs.ubuntu.com $(lsb_release -cs) main restricted universe multiverse" | sudo tee /etc/apt/sources.list.d/ddebs.list
-          echo "deb http://ddebs.ubuntu.com $(lsb_release -cs)-updates main restricted universe multiverse" | sudo tee -a /etc/apt/sources.list.d/ddebs.list
-          sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys F2EDC64DC5AEE1F6B9C621F0C8CAB6595FDFF622 || true
-          sudo apt-get update || true
-          sudo apt-get install -y "linux-image-${version}-dbgsym" || echo "dbgsym package was not installed" | tee out/SYMBOLS-FAILED.txt
+          # Debug symbols for this exact kernel. The package name may be the unsigned image.
+          sudo apt-get install -y ubuntu-dbgsym-keyring
+          printf '%s\n' "Types: deb" "URIs: http://ddebs.ubuntu.com/" "Suites: $(lsb_release -cs) $(lsb_release -cs)-updates $(lsb_release -cs)-proposed" "Components: main restricted universe multiverse" "Signed-by: /usr/share/keyrings/ubuntu-dbgsym-keyring.gpg" | sudo tee /etc/apt/sources.list.d/ddebs.sources
+          sudo apt-get update
+          apt-cache search --names-only "linux-image.*${version}.*dbgsym" | tee out/dbgsym-candidates.txt || true
+          pkg=$(awk '{ print $1; exit }' out/dbgsym-candidates.txt)
+          if [ -n "${pkg:-}" ]; then
+            sudo apt-get install -y "$pkg" || echo "dbgsym package $pkg was not installed" | tee out/SYMBOLS-FAILED.txt
+          else
+            echo "No dbgsym package named for $version" | tee out/SYMBOLS-FAILED.txt
+          fi
           vmlinux="/usr/lib/debug/boot/vmlinux-$version"
-          if [ -f "$vmlinux" ]; then
+          if [ ! -f "$vmlinux" ]; then
+            vmlinux=$(find /usr/lib/debug/boot -name "vmlinux-${version}*" | head -1 || true)
+          fi
+          if [ -n "${vmlinux:-}" ] && [ -f "$vmlinux" ]; then
             git clone --depth 1 https://github.com/volatilityfoundation/dwarf2json /tmp/dwarf2json
             (cd /tmp/dwarf2json && go build -o dwarf2json)
             /tmp/dwarf2json/dwarf2json linux --elf "$vmlinux" --system-map "/boot/System.map-$version" > "symbols/${version}.json"
@@ -255,6 +288,7 @@ jobs:
           rm -f "symbols/${version}.json"
           ls -l out
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: memory
           path: out/
@@ -312,11 +346,16 @@ jobs:
                   else:
                       print("DECOMPILE FAILED " + name)
           EOF
+          mkdir -p /tmp/ghidra-proj
           "$GHIDRA/support/analyzeHeadless" /tmp/ghidra-proj book -import out/greet -scriptPath /tmp -postScript DecompileBook.py -deleteProject > out/ghidra-decompile.txt 2>&1 || true
           if ! grep -q 'FUNCTION' out/ghidra-decompile.txt; then
             echo 'Ghidra headless did not produce decompiler text' | tee out/GHIDRA-FAILED.txt
           fi
+          if ! grep -q 'FUNCTION' out/ghidra-decompile.txt; then
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ghidra
           path: out/
