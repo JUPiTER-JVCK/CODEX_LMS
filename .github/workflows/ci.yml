@@ -111,14 +111,14 @@ jobs:
           - studioviz ascii netviz navviz
           - codeviz formatsviz labs hwemb
           - cryptoviz itpviz dataviz aiviz devviz theme offline hacklab
-          - hackviz httpclientviz cookieviz links rfviz artviz sqlviz reader progress upgrade review paths notes searchtypo
+          - hackviz httpclientviz cookieviz links rfviz artviz sqlviz reader progress upgrade review paths notes searchtypo a11y
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       # without cryptography, formatsviz skips its AES-GCM check
-      - run: python -m pip install playwright==1.63.0 cryptography && python -m playwright install --with-deps chromium
+      - run: python -m pip install playwright==1.63.0 cryptography && python -m playwright install --with-deps chromium webkit
       - name: Run ${{ matrix.suites }}
         run: |
           (cd dist && python -m http.server 8765 >/dev/null 2>&1 &)
