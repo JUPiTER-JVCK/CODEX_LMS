@@ -1,10 +1,10 @@
 # Research brief: Memory and Disk Forensics
 
-This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. Disk commands marked **TESTED** were run on the research machine against a hand-built FAT16 image. That image is not the book’s image. Volatility was not run. No memory image was opened. Plugin output was not captured.
+This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. Disk commands marked **TESTED** were run on the research machine. The main recovery check used a public NTFS undelete image. FAT and ext4 images were also checked. None of those images is the book’s image. Volatility was not run. No memory image was opened. Plugin output was not captured.
 
 Access date for sources fetched for this brief: **25 December 2026** (America/New_York).
 
-Decided by Gotti: title **Memory and Disk Forensics**; the chapter sits after `#sec-detect`; needs `#files`, `#formats` and `#crypto-hashing`; the project is 90 minutes. The chapter ID is not decided. The research file stays `forensics.md`.
+Decided by Gotti: chapter ID `forensics`; title **Memory and Disk Forensics**; the chapter sits after `#sec-detect`; needs `#files`, `#formats` and `#crypto-hashing`; the project is 90 minutes.
 
 The reader’s machine is a Mac. Real tools are taught. The project has a full offline route. A full memory image is not shipped.
 
@@ -20,7 +20,7 @@ After `#sec-detect`. That chapter ends by saying that a machine under investigat
 
 `#crypto-hashing` is the home of what a hash promises. One link.
 
-`#files` is paths and permissions. The source file was not found under `chapters/`. The curriculum map lists “Files, Folders & Permissions” as `#files`. Cite the map.
+`#files` is `data/base/files.json`, “Files, Folders & Permissions”. It teaches paths, `ls -l`, owners, groups, the nine permission bits, and that `Permission denied` can come from an ACL. It does not teach inodes, the MFT, or deletion times. `data/base/` was checked for the other needs. It does not hold `formats` or `crypto-hashing`. Those were read from `chapters/ch_found_formats.py` and `chapters/ch_sec_03_hashing.py`.
 
 `#formats` is the home of signatures and of carving as a way to find a file by its bytes. This chapter links carving and does not reteach it.
 
@@ -61,7 +61,7 @@ Read for this revision:
 - `#crypto-hashing`, `chapters/ch_sec_03_hashing.py`. A hash is a fingerprint. A hash proves integrity, not origin. The `shasum -a 256` example is already there.
 - `#formats`, `chapters/ch_found_formats.py`. A carver reports signatures anywhere in a buffer. `file` reports the first match.
 - `#sec-detect`, `chapters/ch_sec_20_detect.py`. Set the clocks. If two machines disagree, cause and effect swap. Disconnect the machine and leave it running, because memory is evidence.
-- `#files`. Map entry only. Source not found.
+- `#files`, `data/base/files.json`. Paths, permissions and ACLs. Not inodes or deletion.
 
 ### What is new
 
@@ -100,14 +100,14 @@ Minutes = words / 200 + lines of code / 6 + 0.5 for each runnable example + 12 f
 | Inodes and the MFT | 1,500 | 0 | 0 | 1 | 0 | 0 | 0 | 12.500 |
 | Allocated and unallocated space | 1,700 | 8 | 1 | 1 | 0 | 0 | 0 | 15.333 |
 | Timestamps and mactime | 1,400 | 8 | 0 | 1 | 0 | 0 | 0 | 13.333 |
-| Memory analysis | 2,000 | 8 | 0 | 1 | 0 | 0 | 0 | 16.333 |
-| What a deleted name proves | 1,400 | 0 | 0 | 1 | 0 | 0 | 0 | 12.000 |
+| Memory analysis | 1,600 | 8 | 0 | 1 | 0 | 0 | 0 | 14.333 |
+| What a deleted name proves | 1,800 | 0 | 0 | 1 | 0 | 0 | 0 | 14.000 |
 | The timeline investigation | 1,200 | 0 | 0 | 1 | 0 | 0 | 0 | 11.000 |
 | Common mistakes, In short, See it for real, terms | 500 | 0 | 0 | 0 | 0 | 0 | 0 | 2.500 |
 | Practice | 1,400 | 0 | 0 | 0 | 2 | 5 | 8 | 64.000 |
 | **Sum** | **13,400** | **30** | **2** | **8** | **2** | **5** | **8** | **170** |
 
-Word check: 600+500+1200+1500+1700+1400+2000+1400+1200+500+1400 = 13,400. Line check: 6+8+8+8 = 30.
+Word check: 600+500+1200+1500+1700+1400+1600+1800+1200+500+1400 = 13,400. Line check: 6+8+8+8 = 30.
 
 Allocated versus unallocated space is taught in its own section, practised in Lab 4 and Lab 7, and tested once in Python exercise A. It is not a checkpoint question.
 
@@ -131,7 +131,7 @@ Short. Link `#itp-intro`, P01 and `#crypto-hashing`. The new point is only that 
 
 Homebrew formula `sleuthkit`, fetched 25 December 2026: stable 4.15.0. Bottles listed for Apple silicon (golden gate, tahoe, sequoia, sonoma) and for Intel sonoma, and for Linux. Licence line: IPL-1.0 AND CPL-1.0 AND GPL-2.0-or-later. Binaries include `mmls`, `fsstat`, `fls`, `icat` and `mactime`. https://formulae.brew.sh/formula/sleuthkit. **LIKELY TO CHANGE.**
 
-**TESTED** on the research machine, 25 December 2026: Homebrew installed Sleuth Kit 4.15.0 on arm64. `mmls -V` was not separately recorded; the formula version is 4.15.0. Commands below were run on a hand-built FAT16 image at `/tmp/forensic-lab-check/lab.img`. The image is not a book fixture.
+**TESTED** on the research machine, 25 December 2026: Homebrew installed Sleuth Kit 4.15.0 on arm64. `mmls -V` was not separately recorded; the formula version is 4.15.0. The partition listing below is from an earlier FAT16 research image. It is not a book fixture. The later FAT deletion check used a separate image made with `hdiutil`. The main recovery check is the NTFS image described below.
 
 `mmls` output from that run:
 
@@ -158,7 +158,18 @@ NTFS has a master file table. There is at least one MFT entry for every file, in
 
 `fls` says that if no inode is given, the root inode is used: 5 on NTFS, 2 on Ext3. https://www.sleuthkit.org/sleuthkit/man/fls.html, accessed 25 December 2026.
 
-The research machine tested FAT16 only. NTFS and an inode-based Unix file system were not run. The chapter teaches both models. The book image should include one NTFS volume or one inode-based volume, and the captured `fls` output must come from that image.
+The main recovery case is NTFS. The book image is an NTFS volume. This Mac could not format NTFS: `hdiutil create -fs NTFS` failed with “Invalid argument”, and the Homebrew `ntfs-3g` formula requires Linux. The research check used the public Digital Forensics Tool Testing image “NTFS Undelete Image #1”, `7-ntfs-undel.dd`, MD5 `e7dbb96759d9cd62b729463ebfe61dab`, which matched the hash published with the image. The image is a research check. It is not the book fixture, and the chapter does not ship it unless the author decides to.
+
+**TESTED** on that NTFS image:
+
+- `fsstat` reported NTFS, volume name `NTFS_DEL`, root directory 5.
+- `fls -d` listed deleted names, including `sing1.dat` as MFT entry 31 and the resident file `res1.dat` as entry 37.
+- `istat` of entry 31 printed `Not Allocated File`. It printed Created, File Modified, MFT Modified and Accessed. It did not print a deletion time.
+- The `$DATA` attribute was still present, non-resident, size 780. `icat` of `31-128-3` returned 780 bytes. The MD5 was `59b20779f69ff9f0ac5fcd2c38835a79`, the hash published for `sing1.dat`.
+- `icat` of resident `res1.dat` returned MD5 `9036637712b491904cd0bfbdbe648453`, the published hash. `icat` of fragmented `dir1/dir2/frag3.dat` returned the published MD5 `21121699487f3fbbdb9a4b3391b6d3e0`.
+- `fls -r` did not show a `$UsnJrnl` name. This 2004 image does not demonstrate the change journal. The journal facts below come from the Microsoft pages, not from this image.
+
+The Microsoft MFT page says a deleted file’s entry is marked free and may be reused. It does not say the data runs are cleared. On this image the runs were still there, and `icat` recovered the published bytes. The chapter says recovery worked here because the entry and the clusters had not been reused. It does not say `icat` always recovers a deleted NTFS file.
 
 ### Allocated and unallocated space
 
@@ -171,11 +182,11 @@ Two layers, and they are different.
 
 `icat` copies a file to standard output by inode. `-r` uses recovery techniques if the file is deleted. `-o` is the file-system offset. https://www.sleuthkit.org/sleuthkit/man/icat.html, accessed 25 December 2026.
 
-**TESTED** on the research FAT16 image:
+FAT is a secondary example, not the main recovery case. A later research run made a FAT image with `hdiutil`. **TESTED** on that FAT image:
 
-- `fls -o 2048` listed `BEFORE.TXT` as inode 3, and a deleted name as inode 4. The deleted name printed as `_ONE.TXT`. The script had stored `GONE.TXT` and then set the first byte of the directory entry to `0xE5`. The chapter may say that on this test image the deleted FAT name lost its first character. It must not claim every file system does that.
-- `icat -o 2048` of inode 3 printed `note from before delete`.
-- `icat -o 2048` of the deleted inode 4 printed `this file will be deleted`, both with and without `-r`. The clusters had not been reused. The chapter says recovery worked on this image because the bytes were still there. It does not say `icat` always recovers a deleted file.
+- `fls -o 1 -d` listed the deleted name as `_ONE.TXT`, inode 5. Deletion had replaced the first character. The chapter may say that on this test image the deleted FAT name lost its first character. It must not claim every file system does that.
+- `icat -o 1` of inode 5 printed `delete this note`, both with and without `-r`. The clusters had not been reused.
+- `istat -o 1` of inode 5 printed `Not Allocated`, size 17, Written `2026-12-25 17:59:44 (PST)`, Accessed `2026-12-25 00:00:00 (PST)` and Created `2026-12-25 17:59:45 (PST)`. The research machine’s zone was Pacific. Those are 20:59 Eastern on 25 December 2026. `istat` printed no deletion time.
 
 ### Timestamps
 
@@ -211,13 +222,44 @@ The Windows tutorial also demonstrates `windows.hashdump`. This chapter does not
 
 Install method for Volatility on a Mac was not checked. Mark install **UNTESTED** and the version **LIKELY TO CHANGE**.
 
+### Where a deletion time comes from
+
+A deletion time is not a universal file-system field. The chapter says which source supplied the time.
+
+**FAT.** The Microsoft FAT directory entry lists the name, attributes, creation time, last access date, last write time and date, first cluster and size. It has no deletion-time field. Deletion sets the first byte of the name to `0xE5`. The other fields can remain. The later FAT research run’s `istat` of the deleted entry printed written, accessed and created times, and no deletion time. https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf, the Microsoft FAT specification dated 30 August 2005, accessed 25 December 2026. A FAT timeline cannot order “the deletion” from a deletion timestamp, because FAT does not store one.
+
+**ext4.** The inode field `i_dtime` is “Deletion Time, in seconds since the epoch.” The kernel documentation says `dtime` is one of the timestamps in the inode, that `dtime` was not widened to 64 bits, and that neither `crtime` nor `dtime` is available through `stat()`, though `debugfs` reports them. https://www.kernel.org/doc/html/latest/filesystems/ext4/inodes.html, accessed 25 December 2026.
+
+**TESTED** on an ext4 image made with `mkfs.ext4` 1.47.4. Two files were written and then removed with `debugfs`, not by a Linux kernel unlink. No Linux virtual machine was available. After `debugfs` removed `small.txt`, inode 13, and `large.txt`, inode 14:
+
+- link count 0
+- `dtime` `Fri Dec 25 17:59:27 2026` in the tool’s Pacific output, which is 20:59 Eastern
+- size still 22 and 2200000
+- extents still `(0):1204` and `(0-2148):1205-3353`
+- `icat` returned `small deleted payload` and 2,200,000 bytes
+
+So this `debugfs` deletion did not clear the block pointers `icat` needs. The chapter must not say a Linux kernel deletion always leaves those pointers, and must not say it always clears them. The kernel unlink was not run.
+
+**NTFS.** The MFT entry’s times are the file times. On the research NTFS image, `istat` of a deleted entry printed created, modified and accessed times, and no deletion time. The change journal is the NTFS record that can carry a deletion time. Microsoft says that when a file is deleted, the journal is updated with a description of the change and the name. A journal record has a UTC `TimeStamp`. The reason flag `USN_REASON_FILE_DELETE` is `0x00000200`. The journal records the fact and the reason of a change. It does not record enough information to reverse the change. Old records may be deleted to conserve space. Administrators can create, delete and re-create a journal, so a volume may have no journal. https://learn.microsoft.com/en-us/windows/win32/fileio/change-journals, https://learn.microsoft.com/en-us/windows/win32/fileio/change-journal-records and https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ns-winioctl-usn_record_v2, accessed 25 December 2026. If the journal still holds the delete record, that timestamp is the deletion time. If it does not, the case note supplies the deletion window, and the chapter says the file system times on the MFT entry are not a deletion clock.
+
+### A modern Mac: TRIM, FileVault and APFS
+
+Deleted files on a modern Mac often cannot be recovered by reading leftover clusters.
+
+- Apple’s APFS FAQ says APFS supports TRIM. “TRIM operations are issued asynchronously from when files are deleted or free space is reclaimed,” and only after the metadata changes are on stable storage. https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html, accessed 25 December 2026. After TRIM, the drive may no longer return the old bytes.
+- APFS is designed with encryption in mind. It uses copy-on-write metadata and snapshots. https://support.apple.com/guide/security/role-of-apple-file-system-seca6147599e/web, accessed 25 December 2026. A snapshot that still holds the file is a different source from the live volume. The chapter mentions that limit and does not teach snapshot recovery as the main method.
+- FileVault uses AES-XTS. On a Mac with Apple silicon, and on a Mac with a T2 chip, the internal storage is encrypted. After FileVault is turned on, credentials are required at boot. Without valid credentials or the recovery key, the internal APFS volumes stay encrypted even if the storage device is moved to another computer. Data deleted before FileVault was turned on is not encrypted and may still be recoverable. https://support.apple.com/guide/security/volume-encryption-with-filevault-sec4c6dc1b6e/web, accessed 25 December 2026.
+- Disk Utility says that with an SSD, secure erase options are not available. https://support.apple.com/guide/disk-utility/erase-and-reformat-a-storage-device-dskutl14079/mac, accessed 25 December 2026.
+
+The book’s recovery labs use the NTFS image, where a deleted entry can still point at unread clusters. The Mac section says why the same expectation often fails on the reader’s own disk: the volume may be encrypted, and TRIM may already have discarded the blocks. The chapter does not say every deleted Mac file is gone. It says those two facts are why recovery often fails.
+
 ### What a deleted name proves
 
 P01 already says a `.DS_Store` name that is no longer in the folder means Finder once showed that name. The same limit applies here. A deleted directory entry means the name was present and was marked deleted. It does not, by itself, say who deleted it, or that the bytes are gone, or that the bytes are intact. The reader checks the inode or MFT entry, then tries `icat`, then says whether the bytes came back.
 
 ### What is simplified
 
-The research image is FAT16 and hand-built. A real disk can have several partitions, a different sector size, and a file system whose deleted entries vanish. Memory output depends on the capture and the symbols. The labs use captured output and a model. They say so.
+The research images are a public NTFS image, a FAT image and an ext4 image. None of them is the book image. A real disk can have several partitions, a different sector size, and a file system whose deleted entries vanish. Memory output depends on the capture and the symbols. The labs use captured output and a model. They say so.
 
 ---
 
@@ -310,7 +352,7 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Teaches:** the project question, practised on a short case.
 - **Reader controls:** order the timeline events; mark the last modify before the deletion; write which file that was.
 - **On screen:** the ordered events, and whether the marked event is the last modify before the deleted name’s time.
-- **Rules:** the teaching case has a modify, then a delete, then a new file that reuses clusters. The answer is the modify, not the later new file. If the zone is unset, the lab refuses to accept an order.
+- **Rules:** the teaching case is the NTFS case. It has a modify, then a delete, then a new file that reuses clusters. The deletion time comes from the change-journal record, or from the case note if the lab says the journal has no remaining delete record. The lab does not invent a FAT deletion time. The answer is the modify, not the later new file. Events carry full dates. If the zone is unset, the lab refuses to accept an order.
 - **Failure to discover:** pick the newest event on the disk, or accept an order while the zone is unset.
 - **Sketch:** event cards, a zone field, Check.
 - **Simplified:** five events.
@@ -321,7 +363,7 @@ Eight labs. Kinds: investigation, step-through, adjust.
 
 ## 6. Exercises and checkpoint questions with answers
 
-Hints move one step. Sleuth Kit commands in this section are **TESTED** only on the research FAT16 image, not on the book image. Volatility commands are **UNTESTED**. The checks below were run against each starter and each solution. See section 8.
+Hints move one step. Sleuth Kit commands in this section were run on the research NTFS, FAT and ext4 images, not on the book image. Volatility commands are **UNTESTED**. The checks read the exercise B example from this brief. See section 8.
 
 ### Python exercise A — Which deleted files are still intact
 
@@ -337,15 +379,17 @@ Hints move one step. Sleuth Kit commands in this section are **TESTED** only on 
 
 ### Python exercise B — Order events in one zone
 
-**Task.** `before_deadline(events, zone_hours, local_deadline)` receives events with `name` and `utc_minutes`, an integer hour offset, and a local deadline in minutes from local midnight. If `zone_hours` is `None`, raise `ValueError`. Local minutes are UTC minutes plus `zone_hours * 60`. If that value is negative, add 24 * 60. If it is 24 * 60 or more, subtract 24 * 60. Return the sorted names whose local minutes are strictly before the deadline. The offset may be negative.
+**Task.** `before_deadline(events, zone_hours, deadline)` receives events with `name` and `utc`, an integer hour offset, and a local `deadline`. Each time is a full timestamp, `YYYY-MM-DD HH:MM`. If `zone_hours` is `None`, raise `ValueError`. The local time is the UTC timestamp plus `zone_hours` hours, and the date moves when the addition crosses midnight. Return the sorted names whose local timestamp is strictly before the deadline. The offset may be negative. Do not wrap times into one day.
 
-**Starter.** Compare `utc_minutes` with the deadline and ignore the zone. An event at 23:00 UTC is before a 01:00 local deadline when the zone is UTC+3, and the starter misses it, so the check fails.
+**Example.** Event `late` is `2026-12-25 23:00` UTC. At UTC+3 that is `2026-12-26 02:00`. A deadline of `2026-12-26 01:00` does not include `late`, because 02:00 is not before 01:00. A deadline of `2026-12-26 01:30` does not include it either. The starter ignores the zone and compares the UTC timestamp with the deadline. For deadline `2026-12-26 01:30`, the starter treats `2026-12-25 23:00` as before the deadline and wrongly includes `late`.
 
-**Hint.** Convert every event to the local clock before you compare it with a local deadline.
+**Order.** Event `morning` is `2026-12-25 08:00` UTC. Event `night` is `2026-12-26 00:30` UTC. With full dates, `morning` is earlier. If both times are reduced to a clock time on one day, `00:30` sorts before `08:00`, and the order is lost.
 
-**Solution sketch.** If the zone is missing, raise. Convert each event to local minutes and wrap into one day. Keep the name if those minutes are less than the deadline. Sort the names.
+**Hint.** Convert every event to a local timestamp, with its date, before you compare it with the deadline.
 
-**Why.** A timeline is an order of events only after the clocks are in one zone. `#sec-detect` already makes that point for logs.
+**Solution sketch.** If the zone is missing, raise. Parse each UTC timestamp, add the offset, and keep the name when the local timestamp is earlier than the deadline. Sort the names.
+
+**Why.** A timeline is an order of events only after the clocks are in one zone and the dates are kept. `#sec-detect` already makes that point for logs.
 
 ### Thinking 1
 
@@ -412,8 +456,8 @@ The reused-cluster rule is not a checkpoint. Lab 7 and exercise A already test i
 
 ### Files to ship
 
-- A disk image made with a real formatter, or the captured tool output if the image is too large. Prefer a small image the reader can run the tools on.
-- The case note: the time zone, and the hash of the image.
+- An NTFS disk image made with a real formatter, or the captured tool output if the image is too large. Prefer a small NTFS image the reader can run the tools on. The main recovery case is NTFS, not FAT.
+- The case note: the time zone, the hash of the image, and where the deletion time comes from. On NTFS that source is a change-journal record with a UTC timestamp, if the journal still holds the delete. If the journal does not hold it, the case note states the deletion window. The MFT times are not described as a deletion clock. A FAT image, if one is also shipped, has no deletion time.
 - Captured Volatility output from the book’s test VM, for the process list and the process tree.
 - A statement that the memory image itself is not included.
 
@@ -422,12 +466,12 @@ The reused-cluster rule is not a checkpoint. Lab 7 and exercise A already test i
 1. **Question.** Write the question above.
 2. **Collect.** Hash the image with `shasum -a 256`. Work on a copy. **UNTESTED** on the book image.
 3. **Inspect.** `mmls`, then `fsstat` at the partition offset, then `fls` and `fls -d`, then `icat` for the deleted inodes, then `fls -m` and `mactime`. Read the captured process list for anything that was running and is relevant to the case note.
-4. **Explain.** Say what was modified before the deletion, which deleted files are still intact, and what the evidence does not show.
+4. **Explain.** Say what was modified before the deletion, where the deletion time came from, which deleted files are still intact, and what the evidence does not show. If the reader’s own Mac is mentioned, say why TRIM, FileVault and APFS often prevent the same recovery.
 5. **Report.** The question, the hash, the timeline, the recovered text or the reason it was not recovered, and the limits.
 
 ### Expected evidence
 
-The image hash, the partition offset, the deleted names, the `icat` result for each, and a timeline in the case zone.
+The image hash, the partition offset, the deleted names, the `icat` result for each, the source of each deletion time, and a timeline of full dates in the case zone.
 
 ### Rubric
 
@@ -453,9 +497,13 @@ Captured tool output, and the in-page model. The report says the tools were not 
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| Lab rules, Python exercises and the time table | `python3 docs/expand/research/forensics-checks.py` printed `all checks passed`. Each of the eight labs passed its success case and its failure case. Both solutions passed. Both starters failed. The section table summed to 170. | The script tests the brief’s rules and the planned minutes. It does not replace a run on the book image. |
-| Sleuth Kit | Homebrew installed 4.15.0 on arm64. `mmls`, `fsstat -o 2048`, `fls`, `fls -d`, `fls -l`, `fls -m`, `icat` and `mactime` ran on the hand-built FAT16 image. Key output is quoted in section 4. | Those commands are TESTED on that image only. The book image still needs its own capture. |
-| Image creation | `hdiutil create` failed with “Operation not permitted”. `newfs_msdos` failed on a plain file. | The book image must be built on a machine that can format a volume. Do not reuse the hand-built image as the book fixture. |
+| Earlier check | The previous script passed while exercise B used a deadline the brief did not state. | The current script reads the example from the brief. |
+| Lab rules, Python exercises and the time table | The check script reads the exercise B timestamps and the deletion-time statements from this brief, then tests those values. | The script fails if the brief’s example text and the tested values diverge. |
+| NTFS recovery | The public image `7-ntfs-undel.dd` matched MD5 `e7dbb96759d9cd62b729463ebfe61dab`. `icat` recovered `sing1.dat`, `res1.dat` and `frag3.dat` with the published MD5 values. `istat` printed no deletion time. No `$UsnJrnl` name was listed. | NTFS is the main recovery case. This image is not the book fixture. |
+| FAT deletion | A FAT image made with `hdiutil` listed a deleted name. `icat` returned `delete this note`. `istat` printed written, accessed and created times, and no deletion time. | FAT stores no deletion time. |
+| ext4 deletion | `debugfs` removal left link count 0, set `dtime`, and left the size and the extents. `icat` recovered both files. | `debugfs` did not clear the block pointers. A kernel unlink was not run. |
+| Sleuth Kit | Homebrew Sleuth Kit ran `mmls`, `fsstat`, `fls`, `icat` and `istat` on the research images. | Those commands are TESTED on those images only. The book image still needs its own capture. |
+| Image creation | `hdiutil create -fs NTFS` failed with “Invalid argument”. | The NTFS book image must be built on a machine that can format NTFS. |
 | Virtualization | `kern.hv_support` is 0. | No test VM, so no Volatility capture. |
 
 ### Could not verify
@@ -463,10 +511,11 @@ Captured tool output, and the in-page model. The report says the tools were not 
 | Item | What happened | Consequence |
 | --- | --- | --- |
 | Volatility | Not installed. No image opened. | Plugin commands stay UNTESTED. Do not invent plugin output. The coding agent captures it from the book’s VM. |
-| NTFS and inode-based file systems | Not run. | MFT and inode teaching rests on the Microsoft and POSIX pages. Captured `fls` output for those file systems is still required. |
+| NTFS change journal on a live volume | The research NTFS image listed no `$UsnJrnl` name. The journal facts come from the Microsoft pages. | Do not claim the research image showed a journal deletion time. |
+| Linux kernel unlink on ext4 | Only `debugfs` removal was run. | Do not claim what a kernel unlink does to the block pointers. |
 | Volatility install on macOS | Not checked. | Do not print an install command until the method is checked. |
 | ARM support in current Volatility | The May 2025 post said ARM support was in development. Not rechecked beyond that post and the 2.28.2 release note. | Do not claim ARM Windows or ARM Linux images work. |
-| `#files` source | Not found under `chapters/`. | Cite the map. |
+| `#files` source | Read from `data/base/files.json`. | Cite that file. |
 | Book image bytes | Not built. | Do not invent the book image’s hashes or listings. |
 
 ### Risks
@@ -483,6 +532,8 @@ Captured tool output, and the in-page model. The report says the tools were not 
 - “A deleted name means the file is gone.” False.
 - “A deleted name means the file can be recovered.” False if the clusters were reused.
 - “FAT times are UTC.” False.
+- “Every file system stores a deletion time.” False. FAT does not.
+- “23:00 UTC at UTC+3 is before 01:00.” False. It is 02:00 on the next date.
 - “The Volatility warning ends Windows support.” False.
 - “The previous process in the list is the parent.” False.
 
@@ -490,7 +541,7 @@ Captured tool output, and the in-page model. The report says the tools were not 
 
 ## 9. Handoff to the coding agent
 
-Do not choose file names, lab IDs or widget structure. The chapter ID is still open. Title, position, prerequisites and project time are decided.
+Do not choose file names, lab IDs or widget structure. Chapter ID `forensics`, title, position, prerequisites and project time are decided.
 
 ### Decisions already made
 
@@ -504,7 +555,7 @@ Do not choose file names, lab IDs or widget structure. The chapter ID is still o
 
 ### Still open
 
-The chapter ID.
+None of the identity decisions. The coding agent still recounts the finished chapter.
 
 ### Deliverables
 
@@ -515,9 +566,9 @@ The chapter ID.
 5. **Allocated and unallocated section and Lab 4.** Finish: `fls`, `fls -d` and `icat`.
 6. **Timestamp section and Lab 5.** Finish: FAT local time, NTFS UTC, and `mactime`.
 7. **Memory section and Lab 6.** Finish: captured Windows and Linux plugin text. No full memory image. No `hashdump`.
-8. **Deleted-name section, Labs 7 and 8.**
+8. **Deleted-name section, Labs 7 and 8.** Finish: where a deletion time comes from on FAT, ext4 and NTFS, and why TRIM, FileVault and APFS often prevent recovery on a modern Mac. Lab 8 uses the NTFS case.
 9. **Python A and B, five thinking exercises, eight checkpoint questions.**
-10. **Project**, 90 minutes, offline route.
+10. **Project**, 90 minutes, offline route. The main image is NTFS. The report names the source of the deletion time.
 11. **Time recount** to 160–180. The plan is 170.
 12. **Links** to `#sec-detect`, `#itp-intro`, `#itp-magic`, `#crypto-hashing`, `#files`, `#formats`.
 
