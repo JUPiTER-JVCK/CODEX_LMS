@@ -26470,6 +26470,7 @@ Disassembly of section __TEXT,__text:
       text.split('\n').forEach(line => {
         if (!clickable) { pre.append(h('div', { text: line || ' ' })); return; }
         const b = h('button', { type: 'button', text: line || ' ' });
+        if (!line.trim()) b.setAttribute('aria-label', 'Blank line in the listing');
         b.addEventListener('click', () => {
           pre.querySelectorAll('button').forEach(el => el.classList.remove('pick', 'ok', 'bad'));
           b.classList.add('pick');
