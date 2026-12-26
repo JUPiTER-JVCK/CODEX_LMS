@@ -1,4 +1,4 @@
-"""Accessibility and device checks for the Step 2 pages.
+"""Accessibility and device checks for the Step 2 pages and the Step 3 chapters.
 
 Keyboard, names for assistive technology, contrast, reduced motion, 200% zoom,
 and phone, tablet and desktop widths, in Chromium and WebKit.
@@ -16,6 +16,9 @@ PAGES = [
     ('practice', 'Practice'),
     ('dns', 'DNS'),
     ('paths', 'Paths'),
+    ('win-ad', 'Windows'),
+    ('re-malware', 'Reverse'),
+    ('forensics', 'Forensics'),
 ]
 WIDTHS = [('phone', 390, 844), ('tablet', 768, 1024), ('desktop', 1280, 800)]
 bad = []
@@ -62,13 +65,28 @@ def contrast_script():
         return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2];
       }
       function bg(el) {
+        const layers = [];
         let n = el;
         while (n) {
           const painted = paint(getComputedStyle(n).backgroundColor);
-          if (painted && painted[3] > 10) return painted;
+          if (painted && painted[3] > 10) {
+            layers.push(painted);
+            if (painted[3] >= 250) break;
+          }
           n = n.parentElement;
         }
-        return paint(getComputedStyle(document.body).backgroundColor) || [255, 255, 255, 255];
+        let back = paint(getComputedStyle(document.body).backgroundColor) || [255, 255, 255, 255];
+        for (let i = layers.length - 1; i >= 0; i--) {
+          const top = layers[i];
+          const alpha = top[3] / 255;
+          back = [
+            Math.round(top[0] * alpha + back[0] * (1 - alpha)),
+            Math.round(top[1] * alpha + back[1] * (1 - alpha)),
+            Math.round(top[2] * alpha + back[2] * (1 - alpha)),
+            255
+          ];
+        }
+        return back;
       }
       function visible(el) {
         const style = getComputedStyle(el);

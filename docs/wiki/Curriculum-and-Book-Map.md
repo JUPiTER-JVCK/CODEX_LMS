@@ -1,6 +1,6 @@
 # Curriculum and Book Map
 
-The book has 18 parts and 193 chapters. Numbers follow the reading order. The routes in the tables use stable chapter IDs.
+The book has 18 parts and 196 chapters. Numbers follow the reading order. The routes in the tables use stable chapter IDs.
 
 To open a chapter, choose it from **Contents** or add its route to the browser address. For example, add `#csv` to the URL for the book. In the Apple and terminal readers, search for the chapter title.
 
@@ -221,13 +221,16 @@ Also listed here, Projects: P02: Why Does This HTTPS Connection Fail? (`#itp-cer
 | 120 | Network Security Fundamentals | `#netsec` |
 | 121 | Authentication: Passwords, Passkeys and Tickets | `#sec-identity` |
 | 122 | Authorisation and Sessions | `#sec-access` |
-| 123 | The Browser’s Defences | `#sec-web` |
-| 124 | Memory Safety: Thirty-Eight Years of One Bug | `#sec-memory` |
-| 125 | Sandboxes: Make a Break-In Boring | `#sec-sandbox` |
-| 126 | The Software Supply Chain | `#sec-supply` |
-| 127 | Strange Files: Polyglots, Mocks and Bombs | `#sec-files` |
-| 128 | Detection: Notice in Time | `#sec-detect` |
-| 129 | Defending Your Mac and Servers | `#defend` |
+| 123 | Windows and Active Directory | `#win-ad` |
+| 124 | The Browser’s Defences | `#sec-web` |
+| 125 | Memory Safety: Thirty-Eight Years of One Bug | `#sec-memory` |
+| 126 | Sandboxes: Make a Break-In Boring | `#sec-sandbox` |
+| 127 | The Software Supply Chain | `#sec-supply` |
+| 128 | Strange Files: Polyglots, Mocks and Bombs | `#sec-files` |
+| 129 | Reverse Engineering and Malware Analysis | `#re-malware` |
+| 130 | Detection: Notice in Time | `#sec-detect` |
+| 131 | Memory and Disk Forensics | `#forensics` |
+| 132 | Defending Your Mac and Servers | `#defend` |
 
 Also listed here, Projects: P04: What Will This Program Load and Do? (`#itp-binary`), P06: What Is Listening, and Who Can Reach It? (`#itp-inventory`), P11: Who Changed This Website, and What? (`#itp-site`), B11: A Detective’s Desk (`#pr-siem`).
 
@@ -235,35 +238,35 @@ Also listed here, Projects: P04: What Will This Program Load and Do? (`#itp-bina
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 130 | Radio from the Ground Up: Waves, Decibels and Link Budgets | `#rf-physics` |
-| 131 | SDR Fundamentals: RTL-SDR V3 and IQ Samples | `#sdr-basics` |
-| 132 | Signals and Line Codes: From Samples to Bits | `#sdr-signals` |
-| 133 | RF Decoding and Spectrum Measurements | `#sdr-decode` |
-| 134 | Wi-Fi: 802.11 and Its Security | `#wifi` |
-| 135 | Know Your Wi-Fi Adapter: Alfa AWUS036AXML | `#rfdev-alfa` |
-| 136 | Firmware, Drivers and the Kernel: From USB Plug to Packet | `#rfdev-stack` |
-| 137 | Capture, Monitor Mode and Injection: Capabilities and Limits | `#rfdev-wifimon` |
-| 138 | Bluetooth and Bluetooth Low Energy | `#ble` |
-| 139 | Zigbee, Thread and Matter | `#lowpower` |
-| 140 | LoRa and LoRaWAN | `#lora` |
-| 141 | Firmware on the nRF52840 Dongle: Flash, Boot and Sniff | `#rfdev-nrf` |
-| 142 | Testing Wireless Security | `#wltest` |
-| 143 | RF Capstone: Scope, Evidence and a Wireless Report | `#rf-capstone` |
+| 133 | Radio from the Ground Up: Waves, Decibels and Link Budgets | `#rf-physics` |
+| 134 | SDR Fundamentals: RTL-SDR V3 and IQ Samples | `#sdr-basics` |
+| 135 | Signals and Line Codes: From Samples to Bits | `#sdr-signals` |
+| 136 | RF Decoding and Spectrum Measurements | `#sdr-decode` |
+| 137 | Wi-Fi: 802.11 and Its Security | `#wifi` |
+| 138 | Know Your Wi-Fi Adapter: Alfa AWUS036AXML | `#rfdev-alfa` |
+| 139 | Firmware, Drivers and the Kernel: From USB Plug to Packet | `#rfdev-stack` |
+| 140 | Capture, Monitor Mode and Injection: Capabilities and Limits | `#rfdev-wifimon` |
+| 141 | Bluetooth and Bluetooth Low Energy | `#ble` |
+| 142 | Zigbee, Thread and Matter | `#lowpower` |
+| 143 | LoRa and LoRaWAN | `#lora` |
+| 144 | Firmware on the nRF52840 Dongle: Flash, Boot and Sniff | `#rfdev-nrf` |
+| 145 | Testing Wireless Security | `#wltest` |
+| 146 | RF Capstone: Scope, Evidence and a Wireless Report | `#rf-capstone` |
 
 ## Ethical Hacking
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 144 | Rules, Law and Your Lab | `#hack-rules` |
-| 145 | OSINT and Passive Reconnaissance | `#hack-osint` |
-| 146 | DNS Through an Attacker's Eyes | `#hack-dns` |
-| 147 | Active Reconnaissance | `#hack-enum` |
-| 148 | Physical and Local Access | `#hack-physical` |
-| 149 | SSH, Attack, Pivot, Defend | `#hack-ssh` |
-| 150 | Spoofing and Man-in-the-Middle | `#hack-spoof` |
-| 151 | Web and API Attacks | `#hack-web` |
-| 152 | Privilege Escalation: Machines, Containers and Cloud | `#hack-priv` |
-| 153 | Defence and Reporting | `#hack-blue` |
+| 147 | Rules, Law and Your Lab | `#hack-rules` |
+| 148 | OSINT and Passive Reconnaissance | `#hack-osint` |
+| 149 | DNS Through an Attacker's Eyes | `#hack-dns` |
+| 150 | Active Reconnaissance | `#hack-enum` |
+| 151 | Physical and Local Access | `#hack-physical` |
+| 152 | SSH, Attack, Pivot, Defend | `#hack-ssh` |
+| 153 | Spoofing and Man-in-the-Middle | `#hack-spoof` |
+| 154 | Web and API Attacks | `#hack-web` |
+| 155 | Privilege Escalation: Machines, Containers and Cloud | `#hack-priv` |
+| 156 | Defence and Reporting | `#hack-blue` |
 
 Also listed here, Wireless: Capture, Monitor Mode and Injection: Capabilities and Limits (`#rfdev-wifimon`), Testing Wireless Security (`#wltest`).
 
@@ -273,52 +276,52 @@ Also listed here, Projects: P05: What Does This Phishing Kit Hide? (`#itp-decode
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 154 | Field Projects: How They Work | `#itp-intro` |
-| 155 | Web Studio: Requests | `#httpclient` |
-| 156 | Web Studio: Extract, Site Explorer and Host Lookup | `#httpclient-explore` |
-| 157 | P01: What Is Really on This USB Stick? | `#itp-magic` |
-| 158 | P02: Why Does This HTTPS Connection Fail? | `#itp-cert` |
-| 159 | P03: What Happened on the Wire? | `#itp-pcap` |
-| 160 | P04: What Will This Program Load and Do? | `#itp-binary` |
-| 161 | P05: What Does This Phishing Kit Hide? | `#itp-decode` |
-| 162 | P06: What Is Listening, and Who Can Reach It? | `#itp-inventory` |
-| 163 | P07: How Do I Reach the Machine I Cannot Reach? | `#itp-tunnels` |
-| 164 | P08: Make the Terminal Do the Boring Part | `#itp-api` |
-| 165 | P09: Get the Data Out of the Page | `#itp-extract` |
-| 166 | P10: Something Is Wrong on This Machine | `#itp-triage` |
-| 167 | P11: Who Changed This Website, and What? | `#itp-site` |
-| 168 | P12: What Does This Phone Still Remember? | `#itp-phone` |
-| 169 | P13: Why Is This Page So Slow? | `#itp-slow` |
+| 157 | Field Projects: How They Work | `#itp-intro` |
+| 158 | Web Studio: Requests | `#httpclient` |
+| 159 | Web Studio: Extract, Site Explorer and Host Lookup | `#httpclient-explore` |
+| 160 | P01: What Is Really on This USB Stick? | `#itp-magic` |
+| 161 | P02: Why Does This HTTPS Connection Fail? | `#itp-cert` |
+| 162 | P03: What Happened on the Wire? | `#itp-pcap` |
+| 163 | P04: What Will This Program Load and Do? | `#itp-binary` |
+| 164 | P05: What Does This Phishing Kit Hide? | `#itp-decode` |
+| 165 | P06: What Is Listening, and Who Can Reach It? | `#itp-inventory` |
+| 166 | P07: How Do I Reach the Machine I Cannot Reach? | `#itp-tunnels` |
+| 167 | P08: Make the Terminal Do the Boring Part | `#itp-api` |
+| 168 | P09: Get the Data Out of the Page | `#itp-extract` |
+| 169 | P10: Something Is Wrong on This Machine | `#itp-triage` |
+| 170 | P11: Who Changed This Website, and What? | `#itp-site` |
+| 171 | P12: What Does This Phone Still Remember? | `#itp-phone` |
+| 172 | P13: Why Is This Page So Slow? | `#itp-slow` |
 
 ## Build Projects and Capstones
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 170 | Projects: Find Yours | `#pr-map` |
-| 171 | B01: A Backup You Have Tested | `#pr-backup` |
-| 172 | B02: A Game in the Browser | `#pr-game` |
-| 173 | B03: A DNS Server That Says No | `#pr-dns` |
-| 174 | B04: A Search Engine for Your Notes | `#pr-search` |
-| 175 | B05: One Question, Real Data | `#pr-climate` |
-| 176 | B06: A Database That Survives the Plug | `#pr-kv` |
-| 177 | B07: Teach a Page to Read Digits | `#pr-digits` |
-| 178 | B08: An Assistant on a Leash | `#pr-agent` |
-| 179 | B09: Watch Your Own Systems | `#pr-watch` |
-| 180 | B10: Two Services That Trust Nobody | `#pr-ca` |
-| 181 | B11: A Detective’s Desk | `#pr-siem` |
-| 182 | B12: Draw a File | `#pr-poster` |
-| 183 | B13: Chat from Scratch | `#pr-chat` |
-| 184 | B14: Ship It | `#pr-ship` |
-| 185 | Capstone: netkit | `#capstone` |
-| 186 | Capstone: a LAN Dashboard | `#web-capstone` |
-| 187 | Where to Go From Here | `#next` |
+| 173 | Projects: Find Yours | `#pr-map` |
+| 174 | B01: A Backup You Have Tested | `#pr-backup` |
+| 175 | B02: A Game in the Browser | `#pr-game` |
+| 176 | B03: A DNS Server That Says No | `#pr-dns` |
+| 177 | B04: A Search Engine for Your Notes | `#pr-search` |
+| 178 | B05: One Question, Real Data | `#pr-climate` |
+| 179 | B06: A Database That Survives the Plug | `#pr-kv` |
+| 180 | B07: Teach a Page to Read Digits | `#pr-digits` |
+| 181 | B08: An Assistant on a Leash | `#pr-agent` |
+| 182 | B09: Watch Your Own Systems | `#pr-watch` |
+| 183 | B10: Two Services That Trust Nobody | `#pr-ca` |
+| 184 | B11: A Detective’s Desk | `#pr-siem` |
+| 185 | B12: Draw a File | `#pr-poster` |
+| 186 | B13: Chat from Scratch | `#pr-chat` |
+| 187 | B14: Ship It | `#pr-ship` |
+| 188 | Capstone: netkit | `#capstone` |
+| 189 | Capstone: a LAN Dashboard | `#web-capstone` |
+| 190 | Where to Go From Here | `#next` |
 
 ## Reference
 
 | No. | Chapter | Route |
 | ---: | --- | --- |
-| 188 | Cheat Sheets | `#cheats` |
-| 189 | Cisco IOS Cheat Sheet | `#cisco` |
-| 190 | Wireshark Cheat Sheet | `#wireshark-ref` |
-| 191 | Poster Gallery: File Formats | `#posters` |
-| 192 | Common Mac Errors and Fixes | `#fixes` |
+| 191 | Cheat Sheets | `#cheats` |
+| 192 | Cisco IOS Cheat Sheet | `#cisco` |
+| 193 | Wireshark Cheat Sheet | `#wireshark-ref` |
+| 194 | Poster Gallery: File Formats | `#posters` |
+| 195 | Common Mac Errors and Fixes | `#fixes` |

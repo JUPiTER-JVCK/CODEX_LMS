@@ -233,7 +233,7 @@ blocks = [
     '''),
     P('Copy a token from the Network pane of your browser and run the line. Look at `exp`, `aud` and at what else the site writes into it. Never paste a real token into an online decoder: it is a key. The [OWASP cheat sheets](https://cheatsheetseries.owasp.org/) on authentication, authorisation and sessions are the best short checklists there are.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('A session lives in a cookie, and the cookie lives in a browser, next to pages from strangers. Next: [The Browser’s Defences](#sec-web).'),
+    P('A session lives in a cookie, and the cookie lives in a browser, next to pages from strangers. Next: [Windows and Active Directory](#win-ad).'),
 ]
 
 CHAPTER = chapter('sec-access', 'Authorisation and Sessions',

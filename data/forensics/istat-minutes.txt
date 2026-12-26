@@ -1,0 +1,31 @@
+MFT Entry Header Values:
+Entry: 45        Sequence: 1
+$LogFile Sequence Number: 1084012
+Allocated File
+Links: 1
+
+$STANDARD_INFORMATION Attribute Values:
+Flags: Archive
+Owner ID: 0
+Security ID: 264  ()
+Last User Journal Update Sequence Number: 3768
+Created:	2026-12-25 23:50:52.276146600 (PST)
+File Modified:	2026-12-25 23:51:37.283479700 (PST)
+MFT Modified:	2026-12-25 23:51:37.283479700 (PST)
+Accessed:	2026-12-25 23:51:37.283479700 (PST)
+
+$FILE_NAME Attribute Values:
+Flags: Archive
+Name: minutes.txt
+Parent MFT Entry: 40 	Sequence: 1
+Allocated Size: 0   	Actual Size: 0
+Created:	2026-12-25 23:50:52.276146600 (PST)
+File Modified:	2026-12-25 23:50:52.276146600 (PST)
+MFT Modified:	2026-12-25 23:50:52.276146600 (PST)
+Accessed:	2026-12-25 23:50:52.276146600 (PST)
+
+Attributes: 
+Type: $STANDARD_INFORMATION (16-0)   Name: N/A   Resident   size: 72
+Type: $FILE_NAME (48-2)   Name: N/A   Resident   size: 88
+Type: $DATA (128-3)   Name: N/A   Non-Resident   size: 25160  init_size: 25160
+1525 1526 1527 1528 1529 1530 1531 

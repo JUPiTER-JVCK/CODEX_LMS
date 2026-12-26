@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**18 parts** · **193 chapters** · **898 command cards**
+**18 parts** · **196 chapters** · **911 command cards**
 
 [Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
@@ -42,12 +42,12 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Machine Learning | 086–092 | 7 | Honest scores, then linear models, trees, clustering, OpenCV, and a neural network written from scratch |
 | AI Engineering | 093–105 | 13 | A tiny predictor, a transformer, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, and attack and defence |
 | Cryptography | 106–118 | 13 | Classical ciphers, hashes, encryption, signatures, certificates, TLS, IPsec, private messages, post-quantum methods, and blockchain |
-| Defensive Security | 119–129 | 11 | Threat modelling, network protection, authentication, authorisation, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
-| Wireless and Radio | 130–143 | 14 | Radio physics, software-defined radio, Wi-Fi adapters and captures, Bluetooth, Zigbee, Thread, Matter, LoRa, the nRF dongle, testing, and a wireless report |
-| Ethical Hacking | 144–153 | 10 | Rules and a lab of your own, then OSINT, DNS, reconnaissance, physical access, SSH, spoofing, web attacks, privilege, and the report |
-| Field Projects (iTERMiNAL) | 154–169 | 16 | How the projects work, Web Studio in two chapters, and thirteen investigations that end in a one-page report |
-| Build Projects and Capstones | 170–187 | 18 | A project map, fourteen build projects with tested code, two capstones, and Where to Go From Here |
-| Reference | 188–192 | 5 | Cheat sheets, Cisco IOS, Wireshark filters, 126 file-format posters, and common Mac errors with their fixes |
+| Defensive Security | 119–132 | 14 | Threat modelling, network protection, authentication, authorisation, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
+| Wireless and Radio | 133–146 | 14 | Radio physics, software-defined radio, Wi-Fi adapters and captures, Bluetooth, Zigbee, Thread, Matter, LoRa, the nRF dongle, testing, and a wireless report |
+| Ethical Hacking | 147–156 | 10 | Rules and a lab of your own, then OSINT, DNS, reconnaissance, physical access, SSH, spoofing, web attacks, privilege, and the report |
+| Field Projects (iTERMiNAL) | 157–172 | 16 | How the projects work, Web Studio in two chapters, and thirteen investigations that end in a one-page report |
+| Build Projects and Capstones | 173–190 | 18 | A project map, fourteen build projects with tested code, two capstones, and Where to Go From Here |
+| Reference | 191–195 | 5 | Cheat sheets, Cisco IOS, Wireshark filters, 126 file-format posters, and common Mac errors with their fixes |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

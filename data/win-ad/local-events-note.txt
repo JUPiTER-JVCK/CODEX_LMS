@@ -1,0 +1,6 @@
+Filtered local Security events from a GitHub-hosted Windows runner.
+This is not a full Security log. No passwords, tokens or keys are included.
+Only events whose EventData names the workflow account booklab, or its SID, are kept.
+Captured IDs: 4624, 4625, 4672, 4720, 4732, 4740, 4776
+Not captured: 4662, 4728, 4768, 4769, 4771.
+Domain events 4662, 4728, 4768, 4769 and 4771 were not requested. This runner is not a domain controller.

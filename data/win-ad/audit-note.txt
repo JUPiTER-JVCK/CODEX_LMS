@@ -1,0 +1,17 @@
+Audit policies this constructed log assumes
+constructed for this book, not exported from a real machine
+
+The captured local events assumed that the Windows runner was writing Security events for the IDs that were filtered: 4624, 4625, 4672, 4720, 4732, 4740 and 4776. That capture is not a full Security log. Domain events 4662, 4728, 4768, 4769 and 4771 were not captured, because the runner was not a domain controller.
+
+This constructed log assumes, for the teaching domain BOOKLAB:
+- Audit Logon success and failure
+- Audit Special Logon
+- Audit User Account Management success
+- Audit Security Group Management success
+- Audit Account Lockout
+- Audit Credential Validation
+- Audit Kerberos Authentication Service
+- Audit Kerberos Service Ticket Operations
+- a SACL on the domain object that audits Control Access, so that 4662 can be written
+
+A missing event in a real log can mean the matching audit policy was off. This note does not claim that any of those policies was on for the capture runner beyond the IDs that were actually filtered.

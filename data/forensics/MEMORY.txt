@@ -1,0 +1,15 @@
+The memory image is not included.
+
+The Linux process list is the captured linux.pslist and linux.pstree text.
+COMM names in that output are truncated, as Volatility printed them.
+Kernel: 6.8.0-149-generic
+
+User processes in that capture are busybox PIDs 83, 84, 85, 87, 88, 89 and 91.
+PID 83 is the parent of 87, 88 and 89. Several of those processes share the name busybox.
+
+Windows Volatility plugins: NOT RUN.
+No Windows memory image was captured.
+No Windows process list is included.
+
+Do not invent a process list.
+Do not treat Volatility progress lines as process rows.
