@@ -4,7 +4,7 @@ from lib import *
 blocks = [
     P('This chapter is being written.'),
     H2('Key terms and what comes next', 'next'),
-    P('Next: [Inside the Operating System](#os-internals), the program that shares this hardware among all the others.'),
+    P('Next: [Embedded Hardware: What the Pins Say](#hw-embedded), which reads the voltages and the buses on those pins.'),
 ]
 
 CHAPTER = chapter('hardware', 'Hardware', 'The physical parts of a computer.', 'machine', 0, [], blocks, [],

@@ -3,13 +3,21 @@
 import { anchorOf, itemIds, type Block, type Book, type Chapter } from "./book.ts";
 import type { Store } from "./state.ts";
 
-export const SPECIAL_IDS = ["practice", "atlas", "glossary", "values"];
+export const SPECIAL_IDS = ["paths", "practice", "atlas", "glossary", "values"];
 export const SPECIAL_TITLES: Record<string, { title: string; sub: string }> = {
+  paths: { title: "Learning Paths", sub: "Named routes through chapters of the book" },
   atlas: { title: "Command Atlas", sub: "Every command in the book, grouped by purpose" },
   practice: { title: "Practice Hub", sub: "Exercises, checkpoints and projects, with what you have finished" },
   glossary: { title: "Glossary", sub: "Every term, one line each" },
   values: { title: "My Values", sub: "Set the placeholders once; every command in the book uses them" },
 };
+
+const PATHS: { name: string; purpose: string; chapters: string[] }[] = [
+  { name: "First steps", purpose: "Set up the lab, see how a computer works, and get comfortable at the command line.", chapters: ["welcome", "setup", "computers", "zsh-basics", "files", "pipes", "text", "scripting", "system"] },
+  { name: "Programming", purpose: "Start with small programs, then write Python and keep the work in Git.", chapters: ["code-hello", "code-vars", "code-decide", "code-loops", "code-funcs", "code-lists", "code-dicts", "code-debug", "code-objects", "code-capstone", "thinking", "py-start", "py-basics", "py-flow", "py-data", "py-files", "py-errors", "py-modules", "py-oop", "github"] },
+  { name: "Networks", purpose: "See how machines find each other, then capture traffic and repair a network.", chapters: ["os-internals", "c-memory", "networks", "addressing", "net-local", "net-reach", "ports", "tcp", "dns", "http", "webproto", "capture", "wireshark", "nmap", "ssh", "vpn", "routing", "troubleshoot", "py-net"] },
+  { name: "Security", purpose: "Think about threats first, then practise defensive skills on identity, the web and your own machines.", chapters: ["sec-threat", "crypto", "http", "tls", "netsec", "sec-identity", "sec-access", "sec-web", "sec-memory", "sec-sandbox", "sec-supply", "sec-detect", "defend", "hack-rules", "hack-blue"] },
+];
 
 const base = (id: string, blocks: Block[]): Chapter => ({
   id, title: SPECIAL_TITLES[id].title, sub: SPECIAL_TITLES[id].sub, part: "ref", num: -1, time: 0, level: "", goals: [], terms: [], file: "~" + id, blocks,
@@ -48,6 +56,17 @@ export function buildSpecial(book: Book, store: Store, id: string): Chapter | un
       if (!keys.length) continue;
       blocks.push({ t: "h", level: 2, text: g.label, id: "v-" + g.id });
       for (const k of keys) blocks.push({ t: "var", key: k, desc: `${book.vars[k].label}. ${book.vars[k].desc || ""}` });
+    }
+  } else if (id === "paths") {
+    blocks.push({ t: "p", text: "Each route is a suggested order. Saved practice only hints at the next unfinished chapter. Every chapter stays open." });
+    for (const path of PATHS) {
+      blocks.push({ t: "h", level: 2, text: path.name, id: "path-" + path.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") });
+      blocks.push({ t: "p", text: path.purpose });
+      path.chapters.forEach((chapterId, i) => {
+        const chapter = book.chapters.find((c) => c.id === chapterId);
+        if (!chapter) return;
+        blocks.push({ t: "link", left: `${i + 1}. ${chapter.title}`, right: chapter.sub || "", route: chapter.id });
+      });
     }
   } else if (id === "practice") {
     let total = 0, done = 0;

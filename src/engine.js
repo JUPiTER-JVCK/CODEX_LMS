@@ -26,12 +26,14 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flushSave();
   });
-  var STATE_KNOWN = { vals: 1, done: 1, completed: 1, theme: 1, last: 1, open: 1 };
+  var STATE_KNOWN = { vals: 1, done: 1, completed: 1, theme: 1, last: 1, open: 1, notes: 1, bookmarks: 1 };
   function loaded(x) {
     if (x && typeof x === 'object') {
       S.vals = x.vals || {}; S.done = x.done || {};
       // Old saves that marked an item done have no date. Leave the date empty; do not invent one.
       S.completed = x.completed && typeof x.completed === 'object' && !Array.isArray(x.completed) ? x.completed : {};
+      if (x.notes && typeof x.notes === 'object' && !Array.isArray(x.notes)) S.notes = x.notes; else delete S.notes;
+      if (Array.isArray(x.bookmarks)) S.bookmarks = x.bookmarks; else delete S.bookmarks;
       S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null;
       Object.keys(S).forEach(function (k) { if (!STATE_KNOWN[k] && !(k in x)) delete S[k]; });
       Object.keys(x).forEach(function (k) { if (!STATE_KNOWN[k]) S[k] = x[k]; });
@@ -405,7 +407,7 @@
   });
   CH.forEach(function (c, i) { c.idx = i; });
   CH.forEach(function (c) { c.blocks.forEach(function (b) { if (b.t === 'cmd') { var rec = { ch: c.id, id: cmdId(b), b: b }; cmdIndex[b.name] = rec; if (b.id) cmdIndex[b.id] = rec; cmdByCh[c.id + '\u0000' + b.name] = rec; if (b.id) cmdByCh[c.id + '\u0000' + b.id] = rec; } }); });
-  var EXTRA = [{ id: 'contents', title: 'Contents', part: 'start', special: 1, front: 1, sub: 'Every chapter of the book, part by part' }, { id: 'atlas', title: 'Command Atlas', part: 'ref', special: 1, sub: 'Every command in the book, searchable' }, { id: 'practice', title: 'Practice Hub', part: 'ref', special: 1, sub: 'Exercises, checkpoints, projects and the practice terminal' }, { id: 'glossary', title: 'Glossary', part: 'ref', special: 1, sub: 'Every term, one line each' }, { id: 'values', title: 'My Values', part: 'ref', special: 1, sub: 'Fill the yellow placeholders once' }];
+  var EXTRA = [{ id: 'contents', title: 'Contents', part: 'start', special: 1, front: 1, sub: 'Every chapter of the book, part by part' }, { id: 'paths', title: 'Learning Paths', part: 'start', special: 1, sub: 'Named routes through chapters of the book' }, { id: 'atlas', title: 'Command Atlas', part: 'ref', special: 1, sub: 'Every command in the book, searchable' }, { id: 'practice', title: 'Practice Hub', part: 'ref', special: 1, sub: 'Exercises, checkpoints, projects and the practice terminal' }, { id: 'glossary', title: 'Glossary', part: 'ref', special: 1, sub: 'Every term, one line each' }, { id: 'values', title: 'My Values', part: 'ref', special: 1, sub: 'Fill the yellow placeholders once' }];
   function chapterList() { return CH.concat(EXTRA); }
   function projectStepIds(project) {
     return project.blocks.filter(function (b) { return b.t === 'h' && b.level === 3; })
@@ -577,7 +579,7 @@
     var last = S.last && BYID[redirect(S.last).split('/')[0]], first = BYID.welcome || CH[0];
     var tot = 0, mins = 0; CH.forEach(function (c) { tot++; mins += c.time || 0; });
     var o = '<header class="chead dom-start toc-head"><div class="eyebrow">CODEX_LMS</div><h1 class="ct">Contents</h1><p class="csub">' + tot + ' chapters in ' + PARTS.length + ' parts, from your first command to your own security projects.</p>' +
-      '<div class="toc-go">' + (last && last !== first ? '<a class="btn" href="#' + last.id + '">Continue: ' + esc(last.title) + '</a><a class="btn sec" href="#' + first.id + '">Start from the beginning</a>' : '<a class="btn" href="#' + first.id + '">Start with ' + esc(first.title) + '</a>') + '<a class="btn sec" href="#atlas">Command Atlas</a><a class="btn sec" href="#practice">Practice Hub</a></div>' +
+      '<div class="toc-go">' + (last && last !== first ? '<a class="btn" href="#' + last.id + '">Continue: ' + esc(last.title) + '</a><a class="btn sec" href="#' + first.id + '">Start from the beginning</a>' : '<a class="btn" href="#' + first.id + '">Start with ' + esc(first.title) + '</a>') + '<a class="btn sec" href="#paths">Learning Paths</a><a class="btn sec" href="#atlas">Command Atlas</a><a class="btn sec" href="#practice">Practice Hub</a></div>' +
       '<input type="search" id="tocq" class="toc-q" placeholder="Filter chapters" aria-label="Filter chapters" autocomplete="off" spellcheck="false"></header><div id="toclist">';
     PARTS.forEach(function (p, pi) {
       var own = CH.filter(function (c) { return c.part === p[0]; }).length;
@@ -606,6 +608,10 @@
 
   function specialPage(c) {
     if (c.id === 'contents') return contentsPage();
+    if (c.id === 'paths') {
+      var phead = '<header class="chead dom-start"><div class="eyebrow">Start here</div><h1 class="ct">' + esc(c.title) + '</h1><p class="csub">' + esc(c.sub) + '</p></header>';
+      return phead + '<div class="wmount" data-w="paths" data-args="{}"></div>';
+    }
     var head = '<header class="chead dom-ref"><div class="eyebrow">Reference</div><h1 class="ct">' + esc(c.title) + '</h1><p class="csub">' + esc(c.sub) + '</p></header>';
     if (c.id === 'glossary') {
       var terms = []; CH.forEach(function (x) { (x.terms || []).forEach(function (t) { terms.push({ t: t.term, d: t.def, ch: x }); }); });
@@ -616,7 +622,7 @@
     if (c.id === 'atlas') return head + '<div class="wmount" data-w="atlas" data-args="{}"></div>';
     if (c.id === 'values') return head + '<div class="wmount" data-w="progress" data-args="{}"></div><div class="wmount" data-w="myvalues" data-args="{}"></div>';
     if (c.id === 'practice') {
-      var o = head + '<div class="wmount" data-w="sim" data-args="{}"></div><h2 class="s" id="all">All practice items</h2>';
+      var o = head + '<div class="wmount" data-w="review" data-args="{}"></div><div class="wmount" data-w="sim" data-args="{}"></div><h2 class="s" id="all">All practice items</h2>';
       CH.forEach(function (x) {
         var ex = []; (function w(bl) { (bl || []).forEach(function (b) { if (b.t === 'exercise' || b.t === 'checkpoint' || b.t === 'project') ex.push(b); }); })(x.blocks);
         if (!ex.length) return;
@@ -768,7 +774,8 @@
     var res = $('#results'), input = $('#q');
     q = q.trim().toLowerCase(); if (!q) { closeSearch(); return; }
     var toks = q.split(/\s+/), scored = [];
-    IDX.forEach(function (r) {
+    if (window.__searchRank) scored = window.__searchRank(IDX, q);
+    else IDX.forEach(function (r) {
       var t = r.t.toLowerCase(), s = (r.s + ' ' + r.x).toLowerCase(), sc = 0;
       for (var i = 0; i < toks.length; i++) { var k = toks[i]; if (t === k) sc += 12; else if (t.indexOf(k) === 0) sc += 8; else if (t.indexOf(k) >= 0) sc += 5; else if (s.indexOf(k) >= 0) sc += 1; else { sc = 0; break; } }
       if (sc) scored.push([sc + (r.k === 'Command' ? 2 : r.k === 'Chapter' ? 1 : 0), r]);
@@ -815,7 +822,7 @@
   }
   function boot() {
     Array.prototype.slice.call(document.querySelectorAll('body > style, body > link[rel=stylesheet]')).forEach(function (n) { document.head.appendChild(n); });
-    document.body.innerHTML = '<button class="skip" id="skip">Skip to content</button><div id="app"><nav id="side" aria-label="Contents"></nav><div id="main"><div id="top"><button class="tb" id="menu" aria-label="Contents" aria-controls="side" aria-expanded="false">☰ Contents</button><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="Search commands and topics" aria-label="Search the book (press / to focus)"><kbd class="qk" aria-hidden="true">/</kbd><span class="sp"></span><a class="tb hide-s" href="#atlas">Atlas</a><a class="tb hide-s" href="#practice">Practice</a><a class="tb hide-s" href="#values" title="Your placeholder values">My Values</a><button class="tb" id="theme" aria-label="Theme: system. Click to change (system, light, dark)."><svg class="ti" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg><span class="tl">System</span></button></div><div id="results" role="listbox" aria-label="Search results" hidden></div><main id="page" tabindex="-1"></main></div><div id="scrim"></div></div><div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>';
+    document.body.innerHTML = '<button class="skip" id="skip">Skip to content</button><div id="app"><nav id="side" aria-label="Contents"></nav><div id="main"><div id="top"><button class="tb" id="menu" aria-label="Contents" aria-controls="side" aria-expanded="false">☰ Contents</button><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="Search commands and topics" aria-label="Search the book (press / to focus)"><kbd class="qk" aria-hidden="true">/</kbd><span class="sp"></span><a class="tb hide-s" href="#paths">Paths</a><a class="tb hide-s" href="#atlas">Atlas</a><a class="tb hide-s" href="#practice">Practice</a><a class="tb hide-s" href="#values" title="Your placeholder values">My Values</a><button class="tb" id="theme" aria-label="Theme: system. Click to change (system, light, dark)."><svg class="ti" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg><span class="tl">System</span></button></div><div id="results" role="listbox" aria-label="Search results" hidden></div><main id="page" tabindex="-1"></main></div><div id="scrim"></div></div><div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>';
     if (window.__app) document.body.classList.add('app');
     applyTheme(); buildNav(); buildIndex();
     

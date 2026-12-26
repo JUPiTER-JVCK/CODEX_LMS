@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('Hardware, the chapter before this one, is still being written. Inside the Machine built a processor and the long road to its memory. Many programs now share that one machine. Your server has eight processor cores and four hundred running programs. Each program believes that it has the processor and the whole memory to itself. The operating system maintains this illusion, thousands of times a second, and it does so well that you notice it only when something goes wrong: a program that hangs, a machine that crawls although “nothing is running”, a mysterious kill at three in the morning. This chapter shows how the illusion is made, so that you understand such nights.'),
+    P('[Embedded Hardware](#hw-embedded) read the voltages and the buses on the pins. [Hardware](#hardware), before that, is still being written. Inside the Machine built a processor and the long road to its memory. Many programs now share that one machine. Your server has eight processor cores and four hundred running programs. Each program believes that it has the processor and the whole memory to itself. The operating system maintains this illusion, thousands of times a second, and it does so well that you notice it only when something goes wrong: a program that hangs, a machine that crawls although “nothing is running”, a mysterious kill at three in the morning. This chapter shows how the illusion is made, so that you understand such nights.'),
     P('What a process and a system call are, you know from [How Computers Work](#computers) and [System, Processes & macOS Tools](#system).'),
     H2('Scheduling: who gets the processor?', 'scheduling'),
     P('A clock interrupts the processor a few hundred times a second, and the kernel asks itself: go on, or somebody else’s turn? There is no answer that is best for everybody. Finish the short jobs first, and the average wait is minimal, but a long job may never get its turn. Give each a slice in rotation, and everybody feels served, but everything finishes later.'),
@@ -181,7 +181,7 @@ blocks = [
     '''),
     P('On Linux the first minute belongs to the list by Brendan Gregg, [Linux Performance Analysis in 60,000 Milliseconds](https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55). The free textbook [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) covers everything here properly and with humour.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('The kernel keeps the programs of one machine apart and lets them share it. How two machines talk to each other is still open. Next: [How Networks Work](#networks) follows the bytes from one to the other. Later, [Containers](#containers) use the processes, memory and files of this chapter, and add namespaces and cgroups, and [Cloud Computing](#cloud) rents such a machine by the hour.'),
+    P('The kernel keeps the programs of one machine apart and lets them share it. How two machines talk to each other is still open. Next: [C and Memory](#c-memory) stays inside one process and asks what a C program does with the bytes it is given. After that, [How Networks Work](#networks) follows the bytes from one machine to another. Later, [Containers](#containers) use the processes, memory and files of this chapter, and add namespaces and cgroups, and [Cloud Computing](#cloud) rents such a machine by the hour.'),
 ]
 
 CHAPTER = chapter('os-internals', 'Inside the Operating System',

@@ -80,7 +80,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         let rows = toc.parts.flatMap { toc.rows(in: $0) }
         XCTAssertEqual(Set(rows.map(\.id)).count, rows.count)
-        XCTAssertEqual(toc.chapters.count, 190)
+        XCTAssertEqual(toc.chapters.count, 193)
         XCTAssertEqual(rows.filter { !$0.isListing }.map(\.chapter.id), toc.chapters.map(\.id))
         XCTAssertEqual(rows.filter(\.isListing).count, 35)
         for row in rows {
@@ -92,6 +92,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         XCTAssertEqual(toc.homePart(of: "wifi"), "rf")
         XCTAssertEqual(toc.homePart(of: "atlas"), "ref")
+        XCTAssertEqual(toc.homePart(of: "paths"), "start")
         XCTAssertNil(toc.homePart(of: "missing"))
     }
 
@@ -156,6 +157,29 @@ final class CodexCoreTests: XCTestCase {
         XCTAssertTrue(s.isDone("ex-1"))
         let fields = try JSONDecoder().decode([String: JSONValue].self, from: s.encoded())
         XCTAssertNil(fields["completed"])
+    }
+
+    func testOldSaveWithoutNotesOrBookmarksOpens() throws {
+        let json = #"{"done":{"ex-1":1},"theme":"dark","last":"dns"}"#
+        let s = BookState.decode(Data(json.utf8))
+        XCTAssertTrue(s.isDone("ex-1"))
+        XCTAssertEqual(s.last, "dns")
+        let fields = try JSONDecoder().decode([String: JSONValue].self, from: s.encoded())
+        XCTAssertNil(fields["notes"])
+        XCTAssertNil(fields["bookmarks"])
+    }
+
+    func testStateKeepsNotesAndBookmarks() throws {
+        let json = #"{"done":{"ex-1":1},"notes":{"dns":{"text":"Read the resolver twice.","updated":"2026-03-01"}},"bookmarks":[{"href":"dns/practice","title":"Practice"}]}"#
+        let s = BookState.decode(Data(json.utf8))
+        let fields = try JSONDecoder().decode([String: JSONValue].self, from: s.encoded())
+        XCTAssertEqual(fields["notes"], .object(["dns": .object(["text": .string("Read the resolver twice."), "updated": .string("2026-03-01")])]))
+        XCTAssertEqual(fields["bookmarks"], .array([.object(["href": .string("dns/practice"), "title": .string("Practice")])]))
+        let again = BookState.decode(s.encoded())
+        let againFields = try JSONDecoder().decode([String: JSONValue].self, from: again.encoded())
+        XCTAssertEqual(againFields["notes"], fields["notes"])
+        XCTAssertEqual(againFields["bookmarks"], fields["bookmarks"])
+        XCTAssertTrue(again.isDone("ex-1"))
     }
 
     func testStateKeepsFormatAndAnUnknownField() throws {
