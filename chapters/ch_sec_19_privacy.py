@@ -166,7 +166,7 @@ blocks = [
        assert "body" not in still_in_the_export(message)
        '''),
     EX('secpriv-ex-tor-knows', 'What each Tor relay knows', 'py',
-       '''Three relay logs come from one circuit. The laptop is `203.0.113.9` and the site is `news.example`. Any other address in a log is another relay. Write `named_by(seen)` that returns `"client"` when the log contains the laptop address, `"destination"` when it contains the site, and `"neither"` when it contains neither. Print the result for a log that saw the laptop, a log that saw only relays, and a log that saw the site.''',
+       '''Three relay logs come from one circuit to `news.example`. The laptop address is `203.0.113.9`. Any other address is another relay. Log A saw `203.0.113.9` and `198.51.100.20`. Log B saw `198.51.100.20` and `198.51.100.30`. Log C saw `198.51.100.30` and `news.example`. Write `named_by(seen)`. Return `"client"`, `"destination"` or `"neither"` for what that relay can name. Print the result for log A, then B, then C.''',
        '''
        def named_by(seen):
            if "203.0.113.9" in seen:
