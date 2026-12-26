@@ -1,0 +1,24 @@
+# Pin note for the two captures shipped with hw-embedded
+# synthetic, not recorded from a board
+#
+# These files were made for the book. They are not a recording from a board.
+# The voltage named here is the intended logic voltage of the teaching model.
+# The captures store high or low. They do not store a measured voltage.
+
+UART capture: uart.csv
+- sample rate: 1000000 samples per second
+- channel rx: the capturing side's receive line, meant to be the board's transmit pin
+- intended logic voltage: 3.3 V
+- idle level: high
+- ground: assumed shared; the capture stores no ground trace
+- SHA-256 of uart.csv: e8a6e00ddad04545c5df10065d785ff64dfca079e3a47fe9b0d613f0b4975d43
+
+I2C capture: i2c.csv
+- sample rate: 1000000 samples per second
+- channel sda: serial data
+- channel scl: serial clock
+- intended logic voltage: 3.3 V
+- idle: both lines high
+- SHA-256 of i2c.csv: a3aad34f481b2a90b8b54ebc7f3573385a9b097ae31a5779e7ab153647d38ef2
+
+The reader may disagree with a channel name and must say why.

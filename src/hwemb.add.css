@@ -1,0 +1,21 @@
+/* Labs of Embedded Hardware. Theme variables keep light and dark readable. State is never colour alone. */
+.hwemb-note { margin: 8px 0; }
+.hwemb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
+.hwemb-row label { display: grid; gap: 4px; font: 13px var(--font-ui); min-width: min(100%, 12em); }
+.hwemb-trace { font: 12px/1.45 var(--font-mono); background: var(--code-bg); color: var(--fg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; overflow: auto; white-space: pre; margin: 8px 0; }
+.hwemb-result { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; margin: 8px 0; background: var(--panel2); }
+.hwemb-result.ok { border-color: var(--ch-3, #00a888); }
+.hwemb-result.bad { border-color: #c44; }
+.hwemb-bits { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.hwemb-bit { min-width: 2.4em; text-align: center; border: 1px solid var(--line); border-radius: 6px; padding: 4px 2px; font: 12px var(--font-mono); background: var(--panel2); }
+.hwemb-bit.on { outline: 2px solid var(--accent); }
+.hwemb-bit .lab { display: block; color: var(--mute); font: 10px var(--font-ui); }
+.hwemb-channels { display: grid; gap: 8px; margin: 8px 0; }
+.hwemb-model { color: var(--mute); font-size: 13px; }
+@media (max-width: 420px) {
+  .hwemb-row { flex-direction: column; align-items: stretch; }
+  .hwemb-trace { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hwemb-bit, .hwemb-result { transition: none; }
+}
