@@ -308,7 +308,7 @@ blocks += [
        for use in USES:
            print(use, collision_matters(use))
        ''',
-       hints=['Read the table headed "When a collision matters" and its **Does an MD5 or SHA-1 collision hurt?** column.', 'Treat **yes, directly** as `True`; entries that say collision alone is not enough, or point to a different kind of attack, as `False`.'],
+       hints=['Read the table headed "When a collision matters" and its **Does an MD5 or SHA-1 collision hurt?** column.', 'Answer `True` when that column is **yes** or **yes, directly**; `False` when it begins with **not**.'],
        why='''Knowing where collisions bite (anything the attacker can prepare two versions of) saves you from both panic and complacency: Git and deduplication really are at risk, but a publisher's SHA-256 on a file you did not author is a preimage problem, not a collision.''',
        starter='''
        USES = ("signing", "git", "dedup", "download_check", "hmac", "passwords")
@@ -330,7 +330,7 @@ blocks += [
        for name in ("HashClash", "UniColl"):
            print(name, attack_kind(name))
        ''',
-       hints=['In that table, the Kind column labels each attack as identical prefix or chosen prefix.', 'Chosen prefix means the two inputs may start with different content; identical prefix means they share a prefix until the collision blocks.'],
+       hints=['In that table, read the **Kind** column for each attack name.', 'Map each row wording to the two return strings the exercise uses.'],
        why='''The kind tells you what an attacker could control: identical-prefix collisions can only *select* among content already embedded in both files, whereas chosen-prefix collisions are what forged certificates need.''',
        starter='''
        def attack_kind(name):

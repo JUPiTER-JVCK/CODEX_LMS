@@ -219,7 +219,7 @@ blocks += [
        '''),
 
     EX('tls-ex-grade-suites', 'Pick the strongest suite', 'py',
-       '''You are tightening a TLS 1.2 server's list. Write `best_suite(names)` that takes cipher suite strings and returns the one the chapter would keep: prefer forward secrecy (`ECDHE` or `DHE` over static `RSA` transport), then AEAD (`GCM` or `CHACHA20`/`POLY1305` over `CBC`), then avoid broken ciphers (`RC4`, `3DES`). If several still tie, return the lexicographically first name. Test on the four suites below and print the winner.''',
+       '''You are tightening a TLS 1.2 server's list. Write `best_suite(names)` that returns one cipher suite string from `names`, chosen the way the **Look for / Avoid** table in this chapter would: keep the strong combinations, drop the weak ones, and on a tie return the lexicographically first name. Test on the four suites below and print the winner.''',
        '''
        def rank(name):
            fs = "ECDHE" in name or "DHE_RSA" in name or "DHE_ECDSA" in name
@@ -238,7 +238,7 @@ blocks += [
        )
        print(best_suite(options))
        ''',
-       hints=['Parse each name with the same rules as `parse_suite`: static `TLS_RSA_WITH` has no forward secrecy.', 'Among AEAD suites with ECDHE, both remaining candidates are strong; use the tie-break rule.'],
+       hints=['Use the **Avoid** column to rule names out before you rank what remains.', 'If two names are equally good on those rules, compare the strings.'],
        why='''This is the decision scanners automate: drop RSA key transport and CBC, keep ECDHE with GCM or ChaCha20-Poly1305, and only then worry about symmetric key length.''',
        starter='''
        def best_suite(names):

@@ -184,7 +184,7 @@ blocks = [
        'If somebody sells you “quantum-safe” without naming ML-KEM, ML-DSA or SLH-DSA, ask further.'),
     H2('Practice', 'practice'),
     EX('crymod-ex-split', 'Split the secret', 'py',
-       '''Write `split(secret, k, n, rng, p)` that returns *n* shares `(x, y)` with `x` from 1 to *n*, for Shamir secret sharing modulo prime `p`: the secret is the constant term of a random polynomial of degree *k - 1`. Use the same layout as the program above the exercise.''',
+       '''Write `split(secret, k, n, rng, p)` that returns *n* shares `(x, y)` with `x` from 1 to *n*, for Shamir secret sharing modulo prime `p`: the secret is the constant term of a random polynomial of degree `k - 1`. Follow the **Secret sharing** program printed earlier in this chapter.''',
        '''
        def split(secret, k, n, rng, p):
            coeffs = [secret] + [rng.randrange(p) for _ in range(k - 1)]
@@ -195,7 +195,7 @@ blocks = [
        shares = split(42, 3, 5, random.Random(1), p)
        print(len(shares), shares[0][0], shares[-1][0])
        ''',
-       hints=['The first coefficient is the secret; draw the rest with `rng.randrange(p)`.', 'Evaluate the polynomial at each `x` from 1 through `n` with `pow(x, i, p)`.'],
+       hints=['Count how many coefficients the earlier `split` uses for threshold `k`.', 'Each share is a point; match the `x` values that program prints.'],
        why='''Splitting is the easy direction of secret sharing; the security property is that any *k - 1* shares fit every possible secret, which is what the `combine` exercise recovers.''',
        starter='''
        def split(secret, k, n, rng, p):
@@ -220,7 +220,7 @@ blocks = [
        assert combine(s[:2], p) != 999, "Two shares must not pin down the secret"
        '''),
     EX('crymod-ex-lwe-decrypt', 'Read the hidden bit', 'py',
-       '''In the learning-with-errors example, `encrypt(bit, A, noisy, Q, N)` returns a pair `(u, v)` built from random rows of `A` and their noisy inner products, with the bit encoded near 0 or near `Q//2`. Write `decrypt(u, v, secret, Q)` using the same rule as the chapter's `decrypt`: subtract the inner product of `u` with `secret`, reduce modulo `Q`, and return 1 if the remainder lies in the upper middle quarter.''',
+       '''Write `decrypt(u, v, secret, Q)` with the same behaviour as `decrypt` in the learning-with-errors **RUN** block (recover 0 or 1 from a published `(u, v)` pair and the secret vector). Then test it: with `Q = 257`, `secret = [3, 11, 5, 7, 2, 13, 9, 1]` and `u = [10, 4, 0, 1, 0, 6, 0, 12]`, print `decrypt(u, v, secret, Q)` and the intended bit for `v = 236` (bit 1) and `v = 221` (bit 0), one pair per line.''',
        '''
        def decrypt(u, v, secret, Q):
            rest = (v - sum(a * s for a, s in zip(u, secret))) % Q
@@ -228,10 +228,10 @@ blocks = [
 
        Q, secret = 257, [3, 11, 5, 7, 2, 13, 9, 1]
        u = [10, 4, 0, 1, 0, 6, 0, 12]
-       for v, bit in [(200, 1), (50, 0)]:
+       for v, bit in [(236, 1), (221, 0)]:
            print(decrypt(u, v, secret, Q), bit)
        ''',
-       hints=['Only the remainder modulo `Q` matters after you remove the secret contribution.', 'Use the same `if` test as the `decrypt` function in the lattice **RUN** block above.'],
+       hints=['After subtracting the secret contribution from `v`, work modulo `Q`.', 'The **RUN** block names this function and uses it on pairs from `encrypt`.'],
        why='''Decryption is ordinary algebra once you hold the secret; the hardness assumption is that without it, the noisy equations look random.''',
        starter='''
        def decrypt(u, v, secret, Q):
@@ -251,7 +251,7 @@ blocks = [
        assert [decrypt(*encrypt(b), secret, Q) for b in message] == message
        '''),
     EX('crymod-ex-pq-survives', 'What survives a quantum computer?', 'py',
-       '''The table **What you use / Against a quantum computer / Do** in this chapter lists what a large quantum computer breaks and what it does not. Write `survives_quantum(name)` returning `True` when the **Against a quantum computer** column does **not** say **broken** or **replace** (a note such as weakened in theory or prefer a longer key still counts as `True` here). Return `False` only when that column says **broken** or **replace**. Accept these names: `rsa`, `ecdh`, `aes128`, `aes256`, `sha256`, `hmac`. Print each name with the result, in that order, one per line.''',
+       '''Use the three-column table in **Harvest now, decrypt later** (**What you use**, **Against a quantum computer**, **Do**). Write `survives_quantum(name)` for `rsa`, `ecdh`, `aes128`, `aes256`, `sha256`, `hmac` (treat `ecdh` as the elliptic-curves row). Print each name with `True` or `False`, in that order, one per line.''',
        '''
        NAMES = ("rsa", "ecdh", "aes128", "aes256", "sha256", "hmac")
 
@@ -261,7 +261,7 @@ blocks = [
        for name in NAMES:
            print(name, survives_quantum(name))
        ''',
-       hints=['Read the three-column table in **Harvest now, decrypt later** and match each exercise name to a row.', 'Only the words **broken** and **replace** in the middle column force `False`; every other wording is `True` for this exercise.'],
+       hints=['Each name matches one row in the **What you use** column (sometimes a phrase in that cell).', 'Read **Against a quantum computer** for that row, then decide `True` or `False`.'],
        why='''Harvest-now-decrypt-later makes the split urgent for key agreement, but symmetric tools with long keys remain the backbone while post-quantum standards replace the public-key pieces.''',
        starter='''
        NAMES = ("rsa", "ecdh", "aes128", "aes256", "sha256", "hmac")
@@ -275,22 +275,22 @@ blocks = [
        assert out.splitlines() == ["rsa False", "ecdh False", "aes128 True", "aes256 True", "sha256 True", "hmac True"], repr(out)
        '''),
     EX('crymod-ex-harvest-late', 'Are you already late?', 'py',
-       '''**Harvest now, decrypt later** matters when encrypted data must stay confidential longer than your organisation needs to migrate off broken key agreement. Write `already_late(years_data_must_stay_secret, years_to_change_systems)` returning whether you should treat the risk as urgent today. Print `already_late(30, 10)` and `already_late(5, 15)`.''',
+       '''The **harvest** lab uses Mosca's inequality with three numbers. This exercise uses only two: how many years the data must stay secret (`data_years`) and how many years your organisation needs to swap broken key agreement (`migration_years`). Write `migration_behind(data_years, migration_years)` returning whether `data_years` is greater than `migration_years` (that is a simple schedule comparison, not the lab's `X + Y > Z` rule). Print `migration_behind(30, 10)` and `migration_behind(5, 15)`.''',
        '''
-       def already_late(years_data_must_stay_secret, years_to_change_systems):
-           return years_data_must_stay_secret > years_to_change_systems
+       def migration_behind(data_years, migration_years):
+           return data_years > migration_years
 
-       print(already_late(30, 10), already_late(5, 15))
+       print(migration_behind(30, 10), migration_behind(5, 15))
        ''',
-       hints=['If the data outlives the migration plan, traffic recorded now could still be valuable when a quantum computer arrives.', 'Compare the two numbers with a single relation.'],
-       why='''The lab is a schedule check, not a prediction of when quantum computers arrive: long-lived secrets need post-quantum key agreement before the migration window closes.''',
+       hints=['The lab asks for three inputs; here you only compare two year counts.', 'When must the data still be confidential relative to the migration timeline?'],
+       why='''Long-lived confidentiality and a slow migration are a dangerous pair for recorded traffic, even before you estimate when a quantum computer might arrive (the lab's third term).''',
        starter='''
-       def already_late(years_data_must_stay_secret, years_to_change_systems):
+       def migration_behind(data_years, migration_years):
            return False
        ''',
        check='''
-       assert already_late(50, 8) and already_late(25, 25) is False
-       assert already_late(1, 20) is False
+       assert migration_behind(50, 8) and migration_behind(25, 25) is False
+       assert migration_behind(1, 20) is False
        assert out.strip() == "True False", repr(out)
        '''),
     CHECK('crymod-check', 'Check your understanding',

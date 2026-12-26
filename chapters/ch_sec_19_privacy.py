@@ -89,7 +89,7 @@ blocks = [
     P('A group of two is not much of a hiding place. And if everybody in a group has the same illness, the group protects nobody. For published statistics use [differential privacy](#data-stream/privacy), which does not depend on guessing what others already know.'),
     H2('Practice', 'practice'),
     EX('secpriv-ex-turn', 'Step the ratchet', 'py',
-       '''The first wheel of the double ratchet derives a message key and a new chain with HMAC-SHA256. Write `turn(chain)` returning `(key, new_chain)` where `key = HMAC(chain, b"message")` and `new_chain = HMAC(chain, b"chain")`, each as a 32-byte digest. Starting from `chain = hashlib.sha256(b"start").digest()`, print the hex of the key for the first three messages.''',
+       '''Write `turn(chain)` that performs one step of the **first wheel** from the double ratchet **RUN** block (the message key for this step and the updated chain, each a 32-byte digest). Starting from `chain = hashlib.sha256(b"start").digest()`, print the hex of the key for the first three messages.''',
        '''
        import hashlib, hmac
 
@@ -103,7 +103,7 @@ blocks = [
            key, chain = turn(chain)
            print(n + 1, key.hex())
        ''',
-       hints=['`hmac.new` takes the key first, then the message bytes.', 'Each call to `turn` uses the chain value *before* the update.'],
+       hints=['The double ratchet **RUN** block defines a small function for one chain step.', 'You return two digests; the chain argument is not the same as the chain you return.'],
        why='''Forward secrecy comes from throwing away old chain values: knowing today's `chain` lets you compute future message keys, but not earlier ones.''',
        starter='''
        import hashlib, hmac
@@ -163,7 +163,7 @@ blocks = [
        assert len(got) == 7, got
        '''),
     EX('secpriv-ex-tor-knows', 'What each Tor relay knows', 'py',
-       '''In a three-hop Tor circuit, relay 1 sees the client, relay 3 sees the destination and relay 2 sees neither end. Write `knows_client(relay)` and `knows_destination(relay)` for `relay` in `1`, `2`, `3`. For each relay in order, print two lines — `N client` and `N dest` with `True` or `False` — six lines in total.''',
+       '''From **Three strangers in a row: Tor**, write `knows_client(relay)` and `knows_destination(relay)` on a three-hop circuit for `relay` in `1`, `2`, `3`. For each relay in order, print two lines — `N client` and `N dest` with `True` or `False` — six lines in total.''',
        '''
        def knows_client(relay):
            return relay == 1
