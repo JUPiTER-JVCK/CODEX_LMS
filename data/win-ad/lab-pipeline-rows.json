@@ -1,29 +1,46 @@
 {
-  "source": "local-events.json: four captured rows, teaching order 4624, 4625, 4624, 4740",
+  "source": "local-events.json: four captured booklab rows, teaching order 4624, 4625, 4624, 4740",
   "rows": [
     {
       "Id": 4624,
-      "TimeCreated": "2026-12-26 05:49:00",
+      "TimeCreated": "2026-12-26 07:50:55",
       "MachineName": "runnervm8z2it",
-      "Provider": "Microsoft-Windows-Security-Auditing"
+      "Provider": "Microsoft-Windows-Security-Auditing",
+      "TargetUserName": "booklab",
+      "TargetUserSid": "S-1-5-21-1326781838-1725453237-3268527573-1003",
+      "LogonType": "3",
+      "TargetLogonId": "0x1d771e",
+      "SubjectUserName": "-"
     },
     {
       "Id": 4625,
-      "TimeCreated": "2026-12-26 05:49:12",
+      "TimeCreated": "2026-12-26 07:51:04",
       "MachineName": "runnervm8z2it",
-      "Provider": "Microsoft-Windows-Security-Auditing"
+      "Provider": "Microsoft-Windows-Security-Auditing",
+      "TargetUserName": "booklab",
+      "TargetUserSid": "S-1-0-0",
+      "LogonType": "3",
+      "SubjectUserName": "-",
+      "Status": "0xc0000234"
     },
     {
       "Id": 4624,
-      "TimeCreated": "2026-12-26 05:49:22",
+      "TimeCreated": "2026-12-26 07:50:55",
       "MachineName": "runnervm8z2it",
-      "Provider": "Microsoft-Windows-Security-Auditing"
+      "Provider": "Microsoft-Windows-Security-Auditing",
+      "TargetUserName": "booklab",
+      "TargetUserSid": "S-1-5-21-1326781838-1725453237-3268527573-1003",
+      "LogonType": "2",
+      "TargetLogonId": "0x1d73db",
+      "SubjectUserName": "runneradmin"
     },
     {
       "Id": 4740,
-      "TimeCreated": "2026-12-26 05:49:12",
+      "TimeCreated": "2026-12-26 07:50:58",
       "MachineName": "runnervm8z2it",
-      "Provider": "Microsoft-Windows-Security-Auditing"
+      "Provider": "Microsoft-Windows-Security-Auditing",
+      "TargetUserName": "booklab",
+      "SubjectUserName": "runnervm8z2it$"
     }
   ]
 }

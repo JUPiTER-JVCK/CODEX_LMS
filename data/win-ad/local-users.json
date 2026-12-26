@@ -1,22 +1,27 @@
 [
   {
     "Name": "booklab",
-    "Enabled": true
+    "Enabled": true,
+    "SID": "S-1-5-21-1326781838-1725453237-3268527573-1003"
   },
   {
     "Name": "DefaultAccount",
-    "Enabled": false
+    "Enabled": false,
+    "SID": "S-1-5-21-1326781838-1725453237-3268527573-503"
   },
   {
     "Name": "Guest",
-    "Enabled": false
+    "Enabled": false,
+    "SID": "S-1-5-21-1326781838-1725453237-3268527573-501"
   },
   {
     "Name": "runneradmin",
-    "Enabled": true
+    "Enabled": true,
+    "SID": "S-1-5-21-1326781838-1725453237-3268527573-500"
   },
   {
     "Name": "WDAGUtilityAccount",
-    "Enabled": false
+    "Enabled": false,
+    "SID": "S-1-5-21-1326781838-1725453237-3268527573-504"
   }
 ]
