@@ -225,9 +225,14 @@ run arg-history 30 docker history --no-trunc argdemo:1
 run provenance-default-tag 20 docker tag argdemo:1 127.0.0.1:5001/argdemo:1
 run provenance-default-push 60 docker push 127.0.0.1:5001/argdemo:1
 run provenance-default 30 docker buildx imagetools inspect 127.0.0.1:5001/argdemo:1
-run provenance-max 180 docker build --provenance=mode=max -t 127.0.0.1:5001/argdemo:max /tmp/argbuild
-run provenance-max-push 60 docker push 127.0.0.1:5001/argdemo:max
+run provenance-default-json 30 docker buildx imagetools inspect --format '{{json .}}' 127.0.0.1:5001/argdemo:1
+# The default docker driver cannot attach provenance. The container driver can,
+# and host networking lets that builder reach the registry on 127.0.0.1:5001.
+run provenance-builder 90 docker buildx create --name wave1 --driver docker-container --driver-opt network=host --use
+run provenance-builder-boot 90 docker buildx inspect --bootstrap
+run provenance-max 180 docker buildx build --provenance=mode=max --push -t 127.0.0.1:5001/argdemo:max /tmp/argbuild
 run provenance-max-inspect 30 docker buildx imagetools inspect 127.0.0.1:5001/argdemo:max
+run provenance-max-json 30 docker buildx imagetools inspect --format '{{json .}}' 127.0.0.1:5001/argdemo:max
 
 # multi-stage cache. The unchanged payload case changes one first-stage
 # instruction and leaves the copied file identical.
@@ -286,8 +291,9 @@ run good-history 30 docker history good:1
 run poor-inspect 20 docker inspect -f '{{.Config.User}} {{json .Config.ExposedPorts}}' poor:1
 run good-inspect 20 docker inspect -f '{{.Config.User}} {{json .Config.ExposedPorts}}' good:1
 run system-df 30 docker system df
-run hello-digest 20 docker image inspect -f '{{index .RepoDigests 0}} {{.Id}}' hello:1
-run python-digest 20 docker image inspect -f '{{index .RepoDigests 0}} {{.Id}}' python:3.13-slim
+run hello-digest 20 docker image inspect -f '{{.Id}} {{json .RepoDigests}}' hello:1
+run python-pull 120 docker pull python:3.13-slim
+run python-digest 20 docker image inspect -f '{{.Id}} {{json .RepoDigests}}' python:3.13-slim
 
 # compose start order
 COMPOSE_DIR=/tmp/compose-cap
@@ -398,13 +404,14 @@ count() {
   local i code
   local codes=""
   for i in $(seq 1 20); do
-    code=$(timeout --kill-after=2s 5 curl -sS -o /tmp/cloud-body -w '%{http_code}' http://127.0.0.1:18080/ || true)
+    code=$(timeout --kill-after=2s 20 curl -sS --max-time 15 -o /tmp/cloud-body -w '%{http_code}' http://127.0.0.1:18080/ || true)
+    if [ -z "$code" ] || [ "$code" = 000 ]; then code=curl-fail; fi
     codes="$codes $code"
     if [ "$code" = 200 ]; then ok=$((ok+1)); bodies="$bodies $(cat /tmp/cloud-body)"; else fail=$((fail+1)); fi
   done
   echo "$label ok=$ok fail=$fail codes=$(echo $codes | tr ' ' '\n' | sort | uniq -c | tr '\n' ';') bodies=$(echo $bodies | tr ' ' '\n' | sort | uniq -c | tr '\n' ';')" | tee -a "$OUT/cloud-counts.txt"
-  timeout --kill-after=2s 5 curl -sS -D "$OUT/cloud-$label-headers.txt" -o "$OUT/cloud-$label-body.txt" http://127.0.0.1:18080/ || true
-  code=$(timeout --kill-after=2s 5 curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/ || true)
+  timeout --kill-after=2s 20 curl -sS --max-time 15 -D "$OUT/cloud-$label-headers.txt" -o "$OUT/cloud-$label-body.txt" http://127.0.0.1:18080/ || true
+  code=$(timeout --kill-after=2s 20 curl -sS --max-time 15 -o /dev/null -w '%{http_code}' http://127.0.0.1:18080/ || true)
   echo "$label sample_status=$code" | tee -a "$OUT/cloud-counts.txt"
 }
 : >"$OUT/cloud-counts.txt"
