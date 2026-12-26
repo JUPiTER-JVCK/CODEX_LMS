@@ -1,11 +1,17 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
-<title>picker</title>
-<p id="status">waiting</p>
+<title>Open a notes file</title>
+<h1>Open a notes file</h1>
+<button id="open" type="button">Open a file</button>
+<p id="result">No file chosen yet.</p>
 <script>
-document.getElementById('status').textContent = 'showOpenFilePicker type: ' + typeof window.showOpenFilePicker;
-try { window.showOpenFilePicker; } catch (e) {}
-if (typeof window.showOpenFilePicker !== 'function') {
-  document.getElementById('status').textContent = 'showOpenFilePicker type: ' + typeof window.showOpenFilePicker;
-}
+const result = document.getElementById('result');
+
+document.getElementById('open').addEventListener('click', async () => {
+  const [handle] = await window.showOpenFilePicker();
+  const file = await handle.getFile();
+  result.textContent = file.name + ', ' + file.size + ' bytes';
+});
 </script>
+</html>

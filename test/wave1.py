@@ -2,8 +2,17 @@
 
 usage: python3 test/wave1.py        (needs dist/ served, see test/served.py)
 """
+import hashlib
+import os
+import re
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 from served import BASE
+
+ROOT = Path(__file__).resolve().parents[1]
 
 OTHER = {
     'cloud': [
@@ -1144,6 +1153,118 @@ def choice_and_round_tests(page):
     check('80' not in before and '30' not in before, 'devtools long task is not preceded by its answer')
 
 
+PROJECT_CHAPTER = {
+    'dock-project': 'docker',
+    'cloud-pr-lose-a-zone': 'cloud',
+    'devtools-project': 'devtools',
+    'hdmi-project': 'hdmi',
+}
+
+
+def repository_copies():
+    copies = {}
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [name for name in dirnames if name not in {'.git', 'dist', 'node_modules', 'data'}]
+        for name in filenames:
+            path = Path(dirpath) / name
+            data = path.read_bytes()
+            copies.setdefault(hashlib.sha256(data).hexdigest(), []).append(data)
+    return copies
+
+
+def project_downloads(browser):
+    copies = repository_copies()
+    context = browser.new_context(accept_downloads=True, viewport={'width': 1280, 'height': 900})
+    page = context.new_page()
+    for project_id, chapter in PROJECT_CHAPTER.items():
+        page.goto(BASE + chapter)
+        page.wait_for_timeout(500)
+        book = page.evaluate('() => window.__BOOK.chapters')
+        chapter_data = next(item for item in book if item['id'] == chapter)
+        project = None
+
+        def walk(blocks):
+            nonlocal project
+            for block in blocks or []:
+                if block.get('t') == 'project' and block.get('id') == project_id:
+                    project = block
+                walk(block.get('blocks'))
+        walk(chapter_data.get('blocks'))
+        widgets = [block for block in (project or {}).get('blocks') or [] if block.get('t') == 'widget' and block.get('name') == 'wavedl']
+        check(len(widgets) == 1, project_id + ' has a download widget')
+        files = ((widgets[0].get('args') or {}).get('files') if widgets else None) or []
+        check(len(files) > 0, project_id + ' lists files to download')
+        mount = page.locator('.wmount[data-w="wavedl"]').first
+        check(mount.count() == 1, chapter + ' shows the download widget')
+        lines = mount.locator('p.wave-dl')
+        check(lines.count() == len(files), project_id + ' prints one download line per file (%d)' % lines.count())
+        for index, file in enumerate(files):
+            line = lines.nth(index)
+            name = file['name']
+            button = line.get_by_role('button', name='Download ' + name, exact=True)
+            check(button.count() == 1, project_id + ' has a download button for ' + name)
+            printed = line.inner_text()
+            match = re.search(r'SHA-256 ([0-9a-f]{64})', printed)
+            check(match is not None and match.group(1) == file['sha'], project_id + ' prints the SHA-256 of ' + name)
+            download = None
+            for _attempt in range(2):
+                page.wait_for_timeout(400)
+                try:
+                    with page.expect_download(timeout=8000) as pending:
+                        button.click()
+                    download = pending.value
+                    break
+                except Exception:
+                    download = None
+            check(download is not None, name + ' starts a download')
+            if download is None:
+                continue
+            data = Path(download.path()).read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            check(digest == file['sha'] and (match is None or digest == match.group(1)),
+                  name + ' download matches its printed SHA-256')
+            check(data in copies.get(digest, []), name + ' download matches the repository copy')
+            check(download.suggested_filename == name, name + ' keeps its download name')
+    context.close()
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        return
+
+
+def picker_without_api(browser):
+    folder = ROOT / 'labs' / 'devtools-project'
+    handler = lambda *args, **kwargs: QuietHandler(*args, directory=str(folder), **kwargs)
+    server = ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    origin = 'http://127.0.0.1:%d/' % server.server_address[1]
+    context = browser.new_context()
+    context.add_init_script('''
+      try { delete Window.prototype.showOpenFilePicker; } catch (error) {}
+      try { delete window.showOpenFilePicker; } catch (error) {}
+      Object.defineProperty(window, 'showOpenFilePicker', { configurable: true, get() { return undefined; } });
+    ''')
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(origin + 'picker.html')
+    check(page.evaluate('() => typeof window.showOpenFilePicker') != 'function',
+          'showOpenFilePicker is removed before picker.html runs')
+    page.click('#open')
+    page.wait_for_timeout(400)
+    check(any('showOpenFilePicker' in error and 'not a function' in error for error in errors),
+          'picker.html throws when showOpenFilePicker is removed (%s)' % errors)
+    errors.clear()
+    page.goto(origin + 'picker-fixed.html')
+    with page.expect_file_chooser(timeout=3000) as pending:
+        page.click('#open')
+    check(pending.value is not None, 'picker-fixed.html opens a file chooser when showOpenFilePicker is removed')
+    context.close()
+    server.shutdown()
+
+
 def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -1153,6 +1274,8 @@ def main():
         projects_and_phrases(page)
         hidden_answers(page)
         choice_and_round_tests(page)
+        project_downloads(browser)
+        picker_without_api(browser)
         for path in ('src/ws-cloud.js', 'src/ws-hdmi.js', 'src/ws-devtools.js', 'src/ws-docker.js'):
             check('Function(' not in open(path, encoding='utf-8').read(), path + ' is not built with Function()')
         browser.close()
