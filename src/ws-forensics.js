@@ -80,12 +80,24 @@
   }
   function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
   function toast(msg) { if (K && K.toast) K.toast(msg); }
+  function packedBytes(name) {
+    const packed = window.__forensicsFiles || {};
+    const key = name === 'book.raw' ? 'book.raw.gz' : name;
+    const b64text = packed[key];
+    if (!b64text) return Promise.reject(new Error('missing ' + name));
+    const bin = atob(b64text);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (name !== 'book.raw') return Promise.resolve(bytes);
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+  }
 
   function modelNote(text) {
     return h('p', { class: 'foren-model', text: text || 'Simplified model: captured tool text from the book image, not a live Sleuth Kit run.' });
   }
   function resultBox() {
-    return h('p', { class: 'foren-result', role: 'status', text: 'Answer first. The captured output stays hidden until you check.' });
+    return h('p', { class: 'foren-result', role: 'status', text: 'Answer first. The captured output is the evidence.' });
   }
   function captureBox(text) {
     const pre = h('pre', { class: 'foren-capture', hidden: true, 'data-capture': '1' });
@@ -108,6 +120,7 @@
     const root = V.card(a.title || 'Read the partition map', a.about || 'Answer with the start sector of the file system from the captured rows.');
     const out = resultBox();
     const capture = captureBox(MMLS);
+    capture.hidden = false;
     const rows = h('div', { class: 'foren-rows' });
     let marked = '';
     const start = field(root, 'File-system start sector', '');
@@ -482,23 +495,13 @@ OFFSET (V)	PID	TID	PPID	COMM
       );
       dl.append(item);
     });
-    async function loadFile(name) {
-      const urls = ['forensics/' + name, './forensics/' + name];
-      for (const url of urls) {
-        try {
-          const res = await fetch(url);
-          if (res.ok) return new Uint8Array(await res.arrayBuffer());
-        } catch (e) { void e; }
-      }
-      throw new Error('missing ' + name);
-    }
     dl.addEventListener('click', async e => {
       const t = e.target.closest('button');
       if (!t) return;
       const name = t.getAttribute('data-dl') || t.getAttribute('data-cp');
       if (!name) return;
       let bytes;
-      try { bytes = await loadFile(name); } catch (err) { toast('The file is not beside this page.'); return; }
+      try { bytes = await packedBytes(name); } catch (err) { toast('The file is not in this page.'); return; }
       if (t.hasAttribute('data-cp')) {
         if (K && K.copyText) K.copyText(b64(bytes));
         toast('Copied. In Terminal: pbpaste | base64 -d > ' + name);
@@ -611,23 +614,13 @@ OFFSET (V)	PID	TID	PPID	COMM
       item.append(h('span', { text: name }), down, copy);
       dl.append(item);
     });
-    async function loadFile(name) {
-      const urls = ['forensics/' + name, './forensics/' + name];
-      for (const url of urls) {
-        try {
-          const res = await fetch(url);
-          if (res.ok) return new Uint8Array(await res.arrayBuffer());
-        } catch (e) { void e; }
-      }
-      throw new Error('missing ' + name);
-    }
     dl.addEventListener('click', async e => {
       const t = e.target.closest('button');
       if (!t) return;
       const name = t.getAttribute('data-dl') || t.getAttribute('data-cp');
       if (!name) return;
       let bytes;
-      try { bytes = await loadFile(name); } catch (err) { toast('The file is not beside this page.'); return; }
+      try { bytes = await packedBytes(name); } catch (err) { toast('The file is not in this page.'); return; }
       if (t.hasAttribute('data-cp')) {
         if (K && K.copyText) K.copyText(b64(bytes));
         toast('Copied. In Terminal: pbpaste | base64 -d > ' + name);
