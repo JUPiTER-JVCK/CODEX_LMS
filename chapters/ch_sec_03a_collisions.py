@@ -251,7 +251,7 @@ blocks += [
        assert hashlib.sha256(x).digest() != hashlib.sha256(y).digest()
        '''),
     EX('coll-ex-suffix', 'The suffix still collides', 'py',
-       '''Two different byte strings `m1` and `m2` already have the same MD5. Write `suffix_collides(m1, m2, suffix)` that returns whether `md5(m1 + suffix)` equals `md5(m2 + suffix)`. The chapter's Wang pair is given as `WANG1` and `WANG2`; print the result for suffix `b" anything at all"` and for `b" different lengths do not matter if both get the same"`.''',
+       '''Two different byte strings `m1` and `m2` already share one MD5 digest. Write `suffix_collides(m1, m2, suffix)` returning whether the pair is still a collision after the same suffix bytes are added to both strings. The chapter's Wang pair is given as `WANG1` and `WANG2`; print the result for suffix `b" anything at all"` and for `b" different lengths do not matter if both get the same"`.''',
        '''
        import hashlib
 
@@ -272,7 +272,7 @@ blocks += [
        for suffix in (b" anything at all", b" different lengths do not matter if both get the same"):
            print(suffix, suffix_collides(WANG1, WANG2, suffix))
        ''',
-       hints=['Once the internal states match and the lengths match, MD5 processes any common tail identically.', 'Compare digests with `digest()` or hex strings; either works if you compare the same representation.'],
+       hints=['The **Verify a collision** program asks what happens when both inputs receive the same extra bytes.', 'Return a boolean you can check on the Wang pair and the two suffixes named in the task.'],
        why='''This is the Merkle–Damgård property every collision attack exploits: the collision is not a one-off trick but survives any shared suffix, which is why a signature on one document can bind another.''',
        starter='''
        import hashlib
@@ -298,7 +298,7 @@ blocks += [
        assert "True" in out, "Print whether the Wang pair still collides after a suffix"
        '''),
     EX('coll-ex-matters', 'When a collision hurts', 'py',
-       '''The chapter's table names several uses of a hash. Write `collision_matters(use)` that returns `True` when an MD5 or SHA-1 collision is directly dangerous for that use, and `False` when the table says collision alone is not enough or HMAC/password storage is a different story. Recognise these `use` strings: `signing`, `git`, `dedup`, `download_check`, `hmac`, `passwords`. Print one line per use in that order: the name and `True` or `False`.''',
+       '''Use the table headed "When a collision matters". Write `collision_matters(use)` from the **Does an MD5 or SHA-1 collision hurt?** column for each row. Recognise these `use` strings: `signing`, `git`, `dedup`, `download_check`, `hmac`, `passwords`. Print one line per use in that order: the name and `True` or `False`.''',
        '''
        USES = ("signing", "git", "dedup", "download_check", "hmac", "passwords")
 

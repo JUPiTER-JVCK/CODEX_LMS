@@ -275,23 +275,28 @@ blocks = [
        assert out.splitlines() == ["rsa False", "ecdh False", "aes128 True", "aes256 True", "sha256 True", "hmac True"], repr(out)
        '''),
     EX('crymod-ex-harvest-late', 'Are you already late?', 'py',
-       '''The **harvest** lab uses Mosca's inequality with three numbers. This exercise uses only two: how many years the data must stay secret (`data_years`) and how many years your organisation needs to swap broken key agreement (`migration_years`). Write `migration_behind(data_years, migration_years)` by comparing those two schedules (not the lab's `X + Y > Z` rule). Print `migration_behind(30, 10)` and `migration_behind(5, 15)`.''',
+       '''The **harvest** lab uses **Mosca's inequality** with three year counts: how long data must stay secret, how long migration to post-quantum key agreement takes, and how many years until a cryptographically relevant quantum computer might arrive. Use **Z = 15** for that last estimate. Write `already_late(data_years, migration_years)` that applies the lab's rule with this fixed **Z**. Print `already_late(10, 5)` and `already_late(5, 15)`.''',
        '''
-       def migration_behind(data_years, migration_years):
-           return data_years > migration_years
+       Z = 15
 
-       print(migration_behind(30, 10), migration_behind(5, 15))
+       def already_late(data_years, migration_years):
+           return data_years + migration_years > Z
+
+       print(already_late(10, 5), already_late(5, 15))
        ''',
-       hints=['The lab asks for three inputs; here you only compare two year counts.', 'When must the data still be confidential relative to the migration timeline?'],
-       why='''Long-lived confidentiality and a slow migration are a dangerous pair for recorded traffic, even before you estimate when a quantum computer might arrive (the lab's third term).''',
+       hints=['The lab labels the three inputs X, Y and Z; this exercise fixes Z.', 'Use the same at-risk test the **harvest** timeline shows for Mosca's inequality.'],
+       why='''A long migration plus a long confidentiality requirement can expose recorded traffic even when the data lifetime alone looks shorter than the migration window; Mosca's inequality is how the lab makes that visible.''',
        starter='''
-       def migration_behind(data_years, migration_years):
+       Z = 15
+
+       def already_late(data_years, migration_years):
            return False
        ''',
        check='''
-       assert migration_behind(50, 8) and migration_behind(25, 25) is False
-       assert migration_behind(1, 20) is False
-       assert out.strip() == "True False", repr(out)
+       assert already_late(10, 5) is False, "Comparing only the two year counts would say True; Mosca's rule does not"
+       assert already_late(5, 15) is True, "Comparing only the two year counts would say False; Mosca's rule says at risk"
+       assert already_late(50, 8) and already_late(25, 25) is True and already_late(1, 3) is False
+       assert out.strip() == "False True", repr(out)
        '''),
     CHECK('crymod-check', 'Check your understanding',
           Q('Why is key agreement more urgent to replace than signatures?', [('Traffic recorded today can be opened later', True), ('Signatures are never used', False)], 'A signature only has to hold until it has been checked.'),
