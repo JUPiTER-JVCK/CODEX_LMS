@@ -220,7 +220,7 @@ blocks = [
                    best[device] = (opened, ticket_id)
            return sorted((device, best[device][1]) for device in best)
        ''',
-       hints=['Keep the best `(opened, ticket_id)` seen so far for each device.', 'Sort the result by device at the end.'],
+       hints=['One row per device, like the `row_number` example with `n = 1`.', 'Sort the result by device at the end.'],
        starter='def newest(tickets):\n    return sorted((d, t) for d, t, _ in tickets)',
        check='assert newest([(2,"b","2026-03-02"),(1,"a","2026-03-01"),(1,"c","2026-03-03")]) == [(1,"c"),(2,"b")]\nassert newest([]) == []\nassert newest([(5,"x","2026-01-01"),(5,"y","2026-01-01")])[0][1] in ("x","y")',
        why='This is `row_number() OVER (PARTITION BY device ORDER BY opened DESC)` with `n = 1`, without SQL’s rule that `WHERE` runs before windows.'),

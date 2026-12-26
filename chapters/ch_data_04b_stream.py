@@ -146,7 +146,7 @@ blocks = [
        check='bits = bytearray(2)\ndef places(s):\n    return [0, 7] if s == "a" else [7, 15]\nbloom_add(bits, places, "a")\nassert bloom_contains(bits, places, "a")\nassert not bloom_contains(bits, places, "b")\nbloom_add(bits, places, "b")\nassert bloom_contains(bits, places, "b")',
        why='The filter never says “no” to a member because every bit was set at insert time. A “probably” means every bit is on, which may be a coincidence.'),
     EX('stream-ex-watermark', 'Close event-time windows', 'py',
-       'Events are `(minute_of_event, minute_of_arrival)` pairs. Write `windows(events, size, lateness)`: count events in each window start `happened // size * size`, close a window when `start + size <= newest_event - lateness`, drop events whose window is already closed, and return `(counts_dict, dropped)`.',
+       'Events are `(minute_of_event, minute_of_arrival)` pairs. Write `windows(events, size, lateness)`: tally event-time windows as in the watermark section and lab, respect the allowed lateness when closing them, count late events as dropped, and return `(counts_dict, dropped)`.',
        '''
        def windows(events, size, lateness):
            open_, done, dropped, newest = {}, {}, 0, 0
@@ -161,12 +161,12 @@ blocks = [
                    done[s] = open_.pop(s)
            return {**done, **open_}, dropped
        ''',
-       hints=['`newest` is the largest event time seen so far, not arrival time.', 'Copy closed windows out of `open_` before you continue.'],
+       hints=['Track the largest event time seen so far; arrival time does not define the window.', 'Once a window is closed, a belated event for that window belongs in `dropped`.'],
        starter='def windows(events, size, lateness):\n    return {}, 0',
        check='events = [(1,1),(2,2),(4,4),(3,6),(6,6),(7,8),(4,11),(11,12),(12,12)]\nassert windows(events, 5, 0) == ({0: 4, 5: 2, 10: 2}, 1)\nassert windows(events, 5, 5) == ({0: 5, 5: 2, 10: 2}, 0)',
        why='Late events reopen nothing that was already closed unless you widen lateness. Every result waits for that trade-off.'),
     EX('stream-ex-idempotent', 'Make handling safe to repeat', 'py',
-       'A stream worker stores `balance` and `seen` (ids already applied). Each event is `(id, delta)`. Write `apply(state, event)`: if the id is new, add `delta` to `balance`, record the id, and return the new state; if the id was seen before, return state unchanged.',
+       'Under at-least-once delivery the same `(id, delta)` event may arrive twice. State is `(balance, seen)` with `seen` holding ids already applied. Write `apply(state, event)` so repeating an id is harmless, as the chapter describes for idempotent handling.',
        '''
        def apply(state, event):
            balance, seen = state

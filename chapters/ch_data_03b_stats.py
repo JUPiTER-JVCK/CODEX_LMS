@@ -132,7 +132,7 @@ blocks = [
        check='import random, statistics as st\nr = random.Random(2)\nassert p_value([1,2,3],[1,2,3], st.median, 200, r) == 1.0\nassert p_value(range(10), range(100,110), st.mean, 500, r) < 0.01\nx = [5,6,7,8]; p_value(x, [1,2], st.mean, 5, r); assert x == [5,6,7,8]\nassert 0.2 < p_value([1,5,9,4],[2,6,8,5,4], st.mean, 2000, r) <= 1',
        why='If the labels meant nothing, any other distribution of them would be just as good. So you count how often chance alone does as well as reality did. No assumption about a bell curve is needed, and it works for the median too.'),
     EX('stats-ex-wilson', 'Interval for a proportion', 'py',
-       'Write `wilson(passed, n, z=1.96)`: return `(low, high)` for the Wilson score interval of a success rate, using the same formula as in this chapter.',
+       'Write `wilson(passed, n, z=1.96)`: return `(low, high)` for the Wilson score interval of a success rate, using the recipe from the proportions section of this chapter.',
        '''
        from math import sqrt
 
@@ -142,19 +142,19 @@ blocks = [
            half = z * sqrt(p*(1-p)/n + z*z / (4*n*n)) / (1 + z*z / n)
            return middle - half, middle + half
        ''',
-       hints=['Start with `p = passed / n`.', 'The chapter groups the adjustment and the width into one denominator `(1 + z*z/n)`.'],
+       hints=['Turn the Wilson interval routine from the proportions section into this function.', 'Before you split into low and high, the same adjustment applies to centre and width.'],
        starter='def wilson(passed, n, z=1.96):\n    p = passed / n\n    return p, p',
        check='from math import isclose\nlow, high = wilson(20, 20)\nassert low > 0.838 and isclose(high, 1.0)\nl, h = wilson(1, 40)\nassert l < 0.05 and h > 0.1\nassert wilson(0, 10)[0] < 0.001',
        why='The naive interval says 100% when every trial passes, which is absurd for a small test. Wilson widens the ends so that rare events do not look certain.'),
     EX('stats-ex-sem', 'Standard error', 'py',
-       'Write `standard_error(population_stdev, n)`: return the standard error of the mean, population standard deviation divided by the square root of the sample size.',
+       'Write `standard_error(population_stdev, n)`: return the **standard error** from the sampling section — how far sample averages typically spread from the true mean, given the population spread and sample size `n`.',
        '''
        from math import sqrt
 
        def standard_error(population_stdev, n):
            return population_stdev / sqrt(n)
        ''',
-       hints=['Divide by `sqrt(n)`, not by `n`.', 'Use the population standard deviation the chapter names, not the sample formula.'],
+       hints=['The chapter links spread of averages to sample size through a square-root law.', 'Take the population spread figure from that formula block, not a sample-corrected variant.'],
        starter='def standard_error(population_stdev, n):\n    return population_stdev / n',
        check='from math import isclose\nassert isclose(standard_error(20, 10), 20 / 10 ** 0.5)\nassert isclose(standard_error(20, 40), 20 / 40 ** 0.5)\nassert standard_error(5, 1) == 5',
        why='Averages of samples spread with the square root law: four times the data halves the uncertainty, not quarters it.'),

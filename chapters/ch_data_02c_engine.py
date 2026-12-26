@@ -194,7 +194,7 @@ blocks = [
        check='assert misses([1,2,3,4,1,2,5,1,2,3,4,5], 3) == 10\nassert misses([], 4) == 0\nassert misses([7,7,7], 1) == 1',
        why='This is LRU: the page at the end of the list was touched longest ago. A single long scan can still evict everything useful, which is why databases use smarter variants.'),
     EX('dbeng-ex-depth', 'How deep is the tree?', 'py',
-       'Write `depth(rows, keys_per_page)`: for positive `rows`, return how many B-tree levels are needed when each page holds up to `keys_per_page` keys, using `ceil(log(rows) / log(keys_per_page))` as in the chapter. Return 0 when `rows` is 0.',
+       'Write `depth(rows, keys_per_page)`: return how many B-tree levels are needed for `rows` keys when each page holds up to `keys_per_page` keys, matching the depth calculation above the btree lab. Return 0 when `rows` is 0.',
        '''
        import math
 
@@ -203,7 +203,7 @@ blocks = [
                return 0
            return math.ceil(math.log(rows) / math.log(keys_per_page))
        ''',
-       hints=['`math.log(a) / math.log(b)` is logarithm base b.', 'Zero rows means no tree yet.'],
+       hints=['Each level shrinks the search space by about `keys_per_page`.', 'Zero rows means no tree yet.'],
        starter='def depth(rows, keys_per_page):\n    return rows',
        check='import math\nassert depth(0, 300) == 0\nassert depth(10_000, 300) == 2\nassert depth(1_000_000, 300) == 3\nassert depth(100, 10) == math.ceil(math.log(100, 10))',
        why='Each level divides the key space by hundreds, so even billions of rows are a handful of page reads from the root.'),
