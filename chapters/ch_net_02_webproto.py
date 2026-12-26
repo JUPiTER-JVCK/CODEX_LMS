@@ -162,7 +162,7 @@ blocks = [
                if byte < 0x80:
                    return value, at
        ''',
-       hints=['Use the chapter rule: seven data bits per byte, with the top bit marking whether another byte follows.', 'Accumulate each seven-bit group at increasing bit positions until you read a byte whose continuation bit is clear.'],
+       hints=['Use the chapter rule: seven data bits per byte, with the top bit marking whether another byte follows.', 'The protobuf parser earlier in this chapter reads field tags the same way.'],
        starter='def read_varint(data, at=0):\n    return data[at], at + 1',
        check='''
        assert read_varint(bytes([0x00])) == (0, 1)

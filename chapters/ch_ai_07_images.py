@@ -120,7 +120,7 @@ blocks = [
            keep = next_sigma / sigma
            return [c + keep * (n - c) for n, c in zip(noisy, clean)]
        ''',
-       hints=['When `next_sigma` is zero, the result should be the clean guess.', 'Read the Guidance exercise above: each value should land between the noisy input and the denoised guess for that step.'],
+       hints=['When `next_sigma` is zero, the result should be the clean guess.', 'The Guidance section defines how `step` uses `sigma` and `next_sigma`.'],
        starter='def step(noisy, clean, sigma, next_sigma):\n    return clean',
        check='''
        assert step([10, 0], [2, 4], 2.0, 0.0) == [2, 4]
@@ -134,7 +134,7 @@ blocks = [
        def guided(free, told, g):
            return [f + g * (t - f) for f, t in zip(free, told)]
        ''',
-       hints=['With `g` = 0 the prompt should have no effect; with `g` = 1 you should get exactly `told`.', 'The Guidance section describes going further than `told` when the scale is above 1.'],
+       hints=['With `g` = 0 the prompt should have no effect; with `g` = 1 you should get exactly `told`.', 'The Guidance section defines how `free`, `told` and `g` combine.'],
        starter='def guided(free, told, g):\n    return told',
        check='''
        assert guided([0, 2], [1, 2], 0) == [0, 2]
