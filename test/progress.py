@@ -106,6 +106,26 @@ def main():
         check(page.evaluate('() => window.__core.S.vals.host') == '192.168.1.1', 'confirm applies imported vals through the widget')
         os.unlink(imp_path)
 
+        page.evaluate("""() => {
+          window.showSaveFilePicker = () => Promise.reject(Object.assign(new Error('aborted'), { name: 'AbortError' }));
+        }""")
+        page.click('[data-pg="export"]')
+        page.wait_for_timeout(400)
+        toast_txt = page.locator('#toast').text_content() or ''
+        check('Progress exported' not in toast_txt, 'cancelled save picker does not toast exported')
+
+        page.evaluate("""() => {
+          window.showSaveFilePicker = () => Promise.resolve({
+            createWritable: () => Promise.resolve({
+              write: () => Promise.resolve(),
+              close: () => Promise.resolve(),
+            }),
+          });
+        }""")
+        page.click('[data-pg="export"]')
+        page.wait_for_timeout(400)
+        check('Progress exported' in (page.locator('#toast').text_content() or ''), 'successful save picker toasts exported')
+
         page.close()
 
         page2 = fresh(browser, 'welcome', old_save)
@@ -121,6 +141,10 @@ def main():
         check(still.get('vals', {}).get('host') == '10.0.0.1', 'bad file leaves storage alone')
         page2.close()
         browser.close()
+
+    grid_src = open(os.path.join(ROOT, 'src/ws-code-d-grid.js'), encoding='utf-8').read()
+    check('markBitSolved' in grid_src and 'K.noteCompleted' in grid_src, 'bitgrid marks done through noteCompleted when the helper exists')
+    print('(Bit completion dates in saved progress need engine noteCompleted; not exercised in the browser here.)')
 
     print('problems:', len(bad))
     sys.exit(1 if bad else 0)

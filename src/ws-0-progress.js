@@ -98,17 +98,20 @@
   function downloadJson(obj) {
     var name = 'codex-progress.json';
     var text = JSON.stringify(obj, null, 2);
+    var blob = new Blob([text], { type: 'application/json' });
     try {
-      var blob = new Blob([text], { type: 'application/json' });
       if (window.showSaveFilePicker) {
-        window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] })
+        return window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] })
           .then(function (hnd) { return hnd.createWritable(); })
           .then(function (w) { return w.write(blob).then(function () { return w.close(); }); })
-          .catch(function (e) { if (e && e.name !== 'AbortError') fallbackDl(name, text); });
-        return;
+          .catch(function (e) {
+            if (e && e.name === 'AbortError') return Promise.reject(e);
+            fallbackDl(name, text);
+          });
       }
     } catch (e) { /* offline or unsupported */ }
     fallbackDl(name, text);
+    return Promise.resolve();
   }
 
   function fallbackDl(name, text) {
@@ -149,8 +152,7 @@
       if (act === 'export') {
         clearPending();
         setMsg('');
-        downloadJson(snapshotState(K.S));
-        K.toast('Progress exported');
+        downloadJson(snapshotState(K.S)).then(function () { K.toast('Progress exported'); }, function () { /* picker cancelled */ });
         return;
       }
       if (act === 'pick') { fileIn.value = ''; fileIn.click(); return; }
@@ -194,6 +196,7 @@
     validateProgress: validateProgress,
     isRealCalendarDate: isRealCalendarDate,
     snapshotState: snapshotState,
+    downloadJson: downloadJson,
     todayISO: todayISO,
     doneCount: doneCount,
     previewHtml: previewHtml
