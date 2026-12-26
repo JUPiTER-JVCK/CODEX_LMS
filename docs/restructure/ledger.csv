@@ -1379,3 +1379,4 @@ ffe86b06890c,code,cloud/vpc,cloud/vpc,merged,"Wave 1: the subnet runnable subtra
 cd94241dc3cc,code,hack-rules/lab,hack-rules/lab,merged,"Wave 1: the Colima install line also installs Compose and Buildx"
 cloud-ex-design-a-small-deployment,exercise,cloud/homelab,cloud/practice,changed,"Wave 1: the kept design task also asks for zones, the three firewall names and a backup"
 devtools-ch-devtools-checkpoint,checkpoint,devtools/practice,devtools/practice,changed,"Wave 1: two questions added for CORS and mixed content"
+ee2b9dbd6edb,code,cloud/iac,cloud/iac,merged,"Wave 1: the bucket name is the placeholder lab-reports-YOURNAME, because bucket names must be unique"

@@ -34,18 +34,18 @@ blocks = [
     P('''NIST, the US National Institute of Standards and Technology, published the definition SP 800-145. It names five characteristics: on-demand self-service, broad network access, resource pooling,
     rapid elasticity and measured service. In plain words: you get resources through an API in seconds, from anywhere, sharing hardware
     with other customers, scaling up and down, and paying for what you use. Services come in layers, and the higher you go the less you
-    manage and the less you control. The shared-responsibility line is the split between what you manage and what the provider manages. OS means operating system. SP 800-145 is the number of that NIST definition. Virtualisation means running several virtual machines on one computer. A Raspberry Pi is a small computer. A rack is a frame that holds servers. IaaS, PaaS and SaaS mean infrastructure, platform and software as a service. Each example in the table is a provider product name for that row:'''),
+    manage and the less you control. The shared-responsibility line is the split between what you manage and what the provider manages. OS means operating system. SP 800-145 is the number of that NIST definition. Virtualisation means running several virtual machines on one computer. A homelab is a set of machines you run yourself. A Raspberry Pi is a small computer. A NAS is network storage. A rack is a frame that holds servers. A VPS is a rented virtual server. IaaS, PaaS and SaaS mean infrastructure, platform and software as a service. CaaS means containers as a service. Orchestration starts and replaces containers. FaaS means functions as a service. Each example in the table is a provider product name for that row:'''),
     TABLE(['Model', 'You manage', 'Provider manages', 'Examples'], [
-        ['On-premises (your homelab, machines you run yourself)', 'everything, down to power and disks', 'nothing', 'your Raspberry Pi, a NAS (network storage), a rack'],
-        ['**IaaS**: infrastructure', 'OS, patches, runtime, app, data', 'hardware, network, virtualisation', 'EC2, Amazon’s virtual machine, Azure Virtual Machines, Compute Engine, a VPS (a rented virtual server)'],
-        ['**CaaS**: containers as a service', 'container images, app, data', 'plus the OS and orchestration, which starts and replaces containers', 'ECS/Fargate, Cloud Run, Azure Container Apps'],
+        ['On-premises (your homelab)', 'everything, down to power and disks', 'nothing', 'your Raspberry Pi, a NAS, a rack'],
+        ['**IaaS**: infrastructure', 'OS, patches, runtime, app, data', 'hardware, network, virtualisation', 'EC2, Azure Virtual Machines, Compute Engine, a VPS'],
+        ['**CaaS**: containers', 'container images, app, data', 'plus the OS and orchestration', 'ECS/Fargate, Cloud Run, Azure Container Apps'],
         ['**PaaS**: platform', 'app code and data', 'plus runtime, scaling, deploys', 'Elastic Beanstalk, App Service, App Engine, Fly.io, Render'],
-        ['**FaaS**: functions as a service', 'single functions and data', 'plus servers entirely; billed per call', 'Lambda, Amazon’s function service, Azure Functions, Cloud Run functions'],
+        ['**FaaS**: functions', 'single functions and data', 'plus servers entirely; billed per call', 'Lambda, Azure Functions, Cloud Run functions'],
         ['**SaaS**: software', 'your settings and data', 'the whole application', 'Gmail, GitHub, Microsoft 365'],
     ], 'Service models'),
     P('The hypervisor is the program that runs virtual machines on shared hardware. On IaaS the provider runs the hypervisor, and you still patch the operating system. On PaaS and SaaS the provider runs more of the layers above that.'),
     ASCII('''
-                    ⟪w:SHARED RESPONSIBILITY⟫ (IaaS shown; PaaS and SaaS move more layers to the provider)
+                    ⟪w:SHARED RESPONSIBILITY⟫ (IaaS shown; it shifts left as you move up to PaaS and SaaS)
 
       ⟪y:YOU⟫  data  ·  who can access it (IAM)  ·  application  ·  OS patches  ·  firewall rules  ·  encryption settings
       ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -145,18 +145,18 @@ blocks = [
     H2('Networking: VPCs, subnets and security groups', 'vpc'),
     P('''A **VPC** (virtual private cloud; a VNet in Azure) is your own private network in a region, with an address range you choose from
     the private blocks you met in [the addressing chapter](#addressing). You divide it into **subnets**, smaller address ranges, each in one availability zone. What makes a subnet
-    "public" or "private" is not a setting on the subnet but its **route table**, the list of where packets, the pieces of data sent on the network, go for each destination. An IP address is an internet address. A `/20` or `/24` names how many bits of that address are the network part:'''),
+    "public" or "private" is not a setting on the subnet but its **route table**, the list of where packets, the pieces of data sent on the network, go for each destination. An IP address is an internet address. NAT is network address translation. A stateful firewall remembers an allowed request and allows the reply. A stateless filter needs its own rule for the reply. An ACL is an access control list. A network interface is the connection from the machine to the network. A `/20` or `/24` names how many bits of that address are the network part:'''),
     TABLE(['Piece', 'What it does', 'Lives where'], [
         ['Route table', 'decides where packets for each destination go; every table has a `local` route for the VPC range', 'attached to subnets'],
         ['Internet gateway (IGW)', 'connects the VPC to the internet and translates public IPs', 'the VPC edge'],
-        ['Public subnet', 'its route table sends `0.0.0.0/0`, every IPv4 address, to the IGW', 'one AZ'],
-        ['NAT gateway', 'NAT is network address translation. The gateway lets instances without public IPs start outbound connections (updates, APIs), but accepts none inbound', 'a public subnet'],
+        ['Public subnet', 'its route table sends `0.0.0.0/0` to the IGW', 'one AZ'],
+        ['NAT gateway', 'lets instances without public IPs start outbound connections (updates, APIs), but accepts none inbound', 'a public subnet'],
         ['Private subnet', 'its route table sends `0.0.0.0/0` to a NAT gateway, or nowhere', 'one AZ'],
-        ['Security group', 'a **stateful** firewall on each instance, meaning it remembers an allowed request and allows the reply: allow rules only, deny by default, replies allowed automatically', 'each network interface, the connection from the machine to the network'],
-        ['Network ACL', 'ACL is access control list. This is a **stateless** filter on each subnet, meaning a reply needs its own rule: allow and deny rules, both directions checked', 'each subnet'],
+        ['Security group', 'a **stateful** firewall on each instance: allow rules only, deny by default, replies allowed automatically', 'each network interface'],
+        ['Network ACL', 'a **stateless** filter on each subnet: allow and deny rules, both directions checked', 'each subnet'],
     ], 'The parts of a VPC'),
     P('''Planning the address space is the `ipaddress` work from [the addressing chapter](#addressing). Leave room to grow: you cannot shrink a VPC later,
-    and overlapping ranges make it impossible to connect two VPCs or your home network over a VPN, a virtual private network:'''),
+    and overlapping ranges make it impossible to connect two VPCs or your home network over a VPN, a virtual private network. LAN means the local network:'''),
     RUN('''
     import ipaddress
 
@@ -171,7 +171,7 @@ blocks = [
         usable = net.num_addresses - 5                  # AWS and Azure reserve 5; Google Cloud reserves 4
         print(f"{name:<10} {str(net):<15} {usable:>5} usable")
     print("spare /20 blocks for later:", len(subnets) - len(plan))
-    print("overlaps home LAN 192.168.1.0/24?", vpc.overlaps(ipaddress.ip_network("192.168.1.0/24")))  # LAN is the local network
+    print("overlaps home LAN 192.168.1.0/24?", vpc.overlaps(ipaddress.ip_network("192.168.1.0/24")))
     print("Google Cloud usable on public-a:", subnets[0].num_addresses - 4)
     ''', out='''public-a   10.20.0.0/20     4091 usable
 public-b   10.20.16.0/20    4091 usable
@@ -341,7 +341,7 @@ Google Cloud usable on public-a: 4092
     RUN('''
     # Example rates for illustration only: real prices differ by provider, region and date.
     RATES = {
-        "small VM (2 vCPU, 4 GB)": (0.04, "hour"),  # vCPU is a virtual processor
+        "small VM (2 vCPU, 4 GB)": (0.04, "hour"),
         "public IPv4 address": (0.005, "hour"),
         "NAT gateway": (0.045, "hour"),
         "NAT data processed": (0.045, "GB"),

@@ -47,7 +47,7 @@
       o += box(x - 62, 28, 124, 54, 'panel', 8) + box(x - 62, 28, 124, 54, 's' + s[2] + ' w2', 8) + text(x, 60, s[0] === 'panel' ? 'television' : s[0], 'tb mid');
       if (i < 3) o += arrow(x + 66, 55, L[i + 1][1] - 66, 55, 'smu w2');
     });
-    o += box(16, 100, 728, 18, 'mu', 4) + text(28, 113, 'source, cable and television', 'tp', 'style="font-size:12px"') + text(640, 113, 'three limits', 'tb end', 'style="font-size:12px"');
+    o += box(16, 100, 728, 18, 'mu', 4) + text(28, 113, 'source, cable and television', 'tb', 'style="font-size:12px"') + text(640, 113, 'three limits', 'tb end', 'style="font-size:12px"');
     o += box(16, 132, 728, 18, 'mu', 4) + text(276, 145, 'cable name', 'tb', 'style="font-size:12px"') + text(640, 145, 'read the name', 'tx end', 'style="font-size:12px"');
     return o + text(380, 178, 'the range and the mode lists are both on the dump', 'tx mid', 'style="font-size:12px"');
   };
