@@ -2,6 +2,8 @@
 
 Work happens in four steps. Stop at every gate and wait for Gotti. A separate research agent writes the briefs.
 
+Steps 1 to 3 are released. `main` is the merge of pull request #103 at `6ecac82`, published as prerelease v3.1.4. Step 4 works on `expand/v4`, which starts from that commit.
+
 The restructure is finished. Ignore its phases and the `restructure/v2` branch. Its rules on permanent IDs, locked warning boxes, practice sites and independent review still apply. Those rules, the build and the tests are in `CLAUDE.md`. The text rules are in `docs/restructure/STYLE.md`. Ideas that were left for later are in `docs/restructure/later.md`.
 
 Integration branches: `expand/v3` for Steps 1 to 3, `expand/v4` for Step 4. Both start from `main`. Nobody merges into `main` or publishes a release without Gotti's explicit approval.
@@ -38,7 +40,16 @@ Approved and copied onto `expand/v3`, without merging their pull requests:
 - `docs/expand/research/re-malware.md` and `re-malware-checks.py` from `cursor/re-malware-research-brief-1f56` (PR #88)
 - `docs/expand/research/forensics.md` and `forensics-checks.py` from `cursor/forensics-research-brief-1f56` (PR #89)
 
-Those pull requests stay unmerged. Do not start the Step 3 chapters from the copied briefs until Gate 2 is approved and each chapter has a build plan.
+Those pull requests stay unmerged.
+
+Approved for Step 4 and copied onto `expand/v4`, without merging their pull requests:
+
+- `docs/expand/research/docker.md` and `docker-checks.py` from `cursor/docker-research-brief-1f56` (PR #85). These files were already on `main` and match that pull request.
+- `docs/expand/research/cloud.md` and `cloud-checks.py` from `cursor/cloud-research-brief-1f56` (PR #90)
+- `docs/expand/research/devtools.md` and `devtools-checks.py` from `cursor/devtools-research-brief-1f56` (PR #91)
+- `docs/expand/research/hdmi.md` and `hdmi-checks.py` from `cursor/hdmi-research-brief-1f56` (PR #92)
+
+Those pull requests stay unmerged. Before coding a Step 4 chapter, write `docs/expand/plans/NAME.md` and wait for Gotti.
 
 Chapters 2C, 3A, 3B, 3C and all of Step 4 need an approved brief. Briefs are unverified: check key claims against the linked sources and run every command that can be run. Before coding such a chapter, write `docs/expand/plans/NAME.md` and wait for Gotti.
 
@@ -81,6 +92,8 @@ GATE 2: show the pull request, the CI result, and light, dark and phone screensh
 
 ## Step 3: advanced chapters, full test and release
 
+Released as prerelease v3.1.4 from `main` at `6ecac82`. That prerelease stays a prerelease until Gotti marks a release as latest. The notes below are the record of the step.
+
 Start only after Gate 2 is approved. 3A, 3B and 3C each need an approved brief and a build plan. Gate 2 was approved on 26 December 2026, and the three build plans were approved the same day.
 
 | Task | Work |
@@ -98,11 +111,28 @@ GATE 3: show the pull request into `expand/v3`, the CI result, reader findings a
 
 ## Step 4: cloud, Docker, HDMI and developer tools
 
-Start only after Step 3 is released. Create `expand/v4` from `main`.
+Start only after Step 3 is released. Work on `expand/v4`, created from `main` at `6ecac82`.
 
 Wave 1: `docker`, `cloud`, `devtools`, `hdmi`. Wave 2: `aws`, `gcp`, `foundry`, `cloudflare`. All briefs are approved, in PRs #85, #90 to #92 and #95 to #98. Do not merge those research pull requests.
 
+Wave 1 starts with build plans only. Gotti approved the four Wave 1 plans on 26 December 2026, with the changes in that approval. `docker` is a new chapter after `#containers` and before `#cloud`. `hdmi` is a new chapter after `#hardware`. The HDMI ID is `hdmi`. DisplayPort gets one sentence and no lesson. `cloud` and `devtools` keep every existing ID. Do not write the `hardware` chapter. Wave 2 waits.
+
+The rules below apply to every new chapter and to every expanded chapter in this step.
+
 GATE 4: show the draft pull request, the CI result, measured time per chapter, lab screenshots, and everything not run. Stop.
+
+## Rules from Step 3, for every new chapter
+
+1. Labs show the evidence and hide only the answer. Text outside a lab is always visible.
+2. The Check result sits directly under the button and is on screen after Check. Long listings scroll in their own box and have their own names.
+3. Accept reasonable answers: letter case, common names and paths. A wrong answer says which box is wrong and where to look.
+4. Every download works from `file://` and keeps its exact name and hash. Store large files compressed only.
+5. Never invent output. Run it, or mark it NOT RUN.
+6. No filler. Put sources and "read on" dates in one place at the end.
+7. When you add a chapter, update in the same commit: the target order in `BLUEPRINT.md`, the ledger, the chapter count in the Apple test, the item count in `test/navviz.py`, closing links and glossary homes.
+8. Tests must not depend on random values.
+9. Run every step of the classic-site job locally before pushing.
+10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next.
 
 ## Saved progress, Step 1
 
