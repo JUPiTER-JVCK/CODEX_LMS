@@ -66,6 +66,7 @@ def main():
         check(page.locator('[data-hub="part"]').count() == 1, 'the Practice Hub filters by part')
         check(page.locator('[data-hub="done"]').count() == 1, 'the Practice Hub filters by done or not done')
         check(page.locator('#what-next').count() == 1, 'the Practice Hub offers What next')
+        check(page.locator('[data-hub-go]').count() == 1, 'What next can open the suggested item')
         before = page.locator('h3.s + .tw tbody tr').count()
         page.select_option('[data-hub="type"]', 'Checkpoint')
         page.wait_for_timeout(100)

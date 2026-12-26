@@ -1,6 +1,7 @@
 /* Practice Hub filters (src/ws-0-hub.js) */
 .hub-filters{margin:1.2rem 0 1rem}
 .hub-next{margin:.4rem 0 .8rem}
+.hub-next .btn{margin-left:.4rem}
 .hub-row{display:flex;flex-wrap:wrap;gap:10px 16px;margin:.4rem 0}
 .hub-row label{display:flex;flex-direction:column;gap:4px;font:13px var(--font-ui);color:var(--mute)}
 .hub-row select{font:14px var(--font-ui);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-width:10rem}
