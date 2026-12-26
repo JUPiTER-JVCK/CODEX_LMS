@@ -1,6 +1,6 @@
 # Research brief: Cloud Computing, expanded
 
-This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. No AWS, Azure or Google Cloud account was used. The address arithmetic in section 4 was run on the research machine. Any other command output is a sketch, not a captured cloud run.
+This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. No AWS, Azure or Google Cloud account was used. The address arithmetic and the illustrative cost figures in section 4 were run on the research machine. Any other command output is a sketch, not a captured cloud run.
 
 Access date for sources fetched for this brief: **25 December 2026** (America/New_York).
 
@@ -8,40 +8,43 @@ This is an **expansion** of the existing chapter `#cloud`, not a second cloud ch
 
 The reader’s machine is a Mac. The expanded chapter and the project work without a cloud account. A cloud account is optional.
 
+This chapter is **provider-neutral**. AWS, Google Cloud, Microsoft Foundry and Cloudflare get their own chapters later. This brief does not start those chapters. Teach each idea generally, then show how AWS, Azure and Google Cloud name it and where they behave differently. Microsoft Foundry and Cloudflare are named only as later chapters. Do not teach them here.
+
 ---
 
 ## 1. Goals, prerequisites and position in the book
 
 ### Position
 
-The current chapter is **Cloud Computing**, `#cloud`, curriculum number 080. It sits after `#containers` and before `#terraform`. The expansion stays in that place. It does not become a new chapter in front of Terraform.
+The current chapter is **Cloud Computing**, `#cloud`, curriculum number 080. It sits after `#containers` and before `#terraform`. The expansion stays in that place.
 
 `#terraform` already continues from the short infrastructure-as-code section. The expansion links that chapter. It does not teach state, the graph, or a long plan.
 
-`#docker` is a planned chapter. The current cloud project tells the reader to install Trivy and scan `labapi:1.0`. The Docker research brief says that step becomes a link to `#docker` when that chapter is added. The expansion does the same if `#docker` exists. It does not reteach image scanning.
+`#docker` is a planned chapter. If the current project still names a scan, that step becomes a link to `#docker` when that chapter exists. The new project question does not depend on a scan.
 
 ### After the expanded chapter the reader can
 
 Keep the four current goals, and add these:
 
-- Say which five addresses AWS reserves in every subnet, and compute the usable count.
-- Say that a security group has allow rules only and is stateful, and that a network ACL is stateless and can deny.
-- Read an IAM decision that also has a resource policy, a permissions boundary, or an organisation policy, and say that an explicit deny still wins.
-- Say what a presigned URL grants, and the two expiry limits the S3 page states.
-- Read a cost line for a public IPv4 address, and say why a stopped instance can still cost money.
-- Follow one request from the internet to a private database, and name the route, the public address and the security-group rule that each hop needs.
+- Say that a region holds zones, and that a zone is a failure domain inside the region. Name the AWS and Azure term availability zone, and the Google Cloud term zone.
+- Compute usable addresses for one subnet on AWS, Azure and Google Cloud, and say that Google Cloud reserves four addresses in a primary range while AWS and Azure reserve five.
+- Say which of those providers’ instance firewalls can write a deny rule, and which can write only allow rules.
+- Say that a load balancer sends requests to healthy copies, and that autoscaling changes how many copies run.
+- Define a recovery point and a recovery time from the NIST glossary, and read both from a backup schedule.
+- Match one service across AWS, Azure and Google Cloud from the table in section 4.
+- Say which of two designs still serves requests after one zone is lost, and what the illustrative monthly cost of each design is.
 
 ### Before this chapter
 
-Current `needs`: `#servers`, `#containers`, `#addressing`. Keep them. `#files` is useful and is already a prerequisite of nearby chapters. Do not add a new need unless the lead asks.
+Current `needs`: `#servers`, `#containers`, `#addressing`. Keep them.
 
 ### Time and level
 
-Current chapter time in the source: **65 minutes**. Current project: **60 minutes**. Expanded plan: **170 minutes**, inside the 160–180 band. Expanded project: **90 minutes**, outside that total. Level stays intermediate.
+Current chapter time in the source: **65 minutes**. Current project: **60 minutes**. Expanded plan: **174 minutes**, inside the 160–180 band. Expanded project: **90 minutes**, outside that total. Level stays intermediate.
 
 ### What this chapter is not
 
-Not a second Terraform chapter. Not a Docker scanning lesson. Not an attack lab. No account keys in the repository. No instruction to open SSH to `0.0.0.0/0`.
+Not an AWS chapter, a Google Cloud chapter, a Microsoft Foundry chapter or a Cloudflare chapter. Not a second Terraform chapter. Not an attack lab. No account keys in the repository. No instruction to open SSH to `0.0.0.0/0`.
 
 ---
 
@@ -49,48 +52,50 @@ Not a second Terraform chapter. Not a Docker scanning lesson. Not an attack lab.
 
 ### Stays
 
-These are already in `chapters/ch_4_cloud.py`. The expansion links them or keeps them short. It does not teach them again as if they were new.
+These are already in `chapters/ch_4_cloud.py`. The expansion links them or keeps them short.
 
 - The opening sentence: the cloud is other people’s computers, rented through an API.
-- NIST’s five characteristics, named and then put in plain words. The NIST page fetched for this brief confirms five essential characteristics, three service models and four deployment models. https://csrc.nist.gov/pubs/sp/800/145/final, accessed 25 December 2026.
-- The service-model table: on-premises, IaaS, CaaS, PaaS, FaaS, SaaS, and the shared-responsibility picture.
-- Regions, availability zones, and the latency floor. The runnable example’s London to Dublin figure, 460 km, gives a floor of 4.6 ms. London to Sydney, 17,000 km, gives 170.0 ms. Those two results were recomputed for this brief.
-- VMs, containers and functions, including the local Lambda handler the reader can call without an account.
-- Block, file and object storage, and the sentence that a slash in an object key is not a folder.
-- The VPC pieces: route table, internet gateway, public subnet, NAT gateway, private subnet, security group, network ACL. The rule that a subnet is public because its route table sends `0.0.0.0/0` to an internet gateway.
-- The `vpclab` widget and the four questions under it.
-- IAM as principal, action, resource and policy. The simplified rule: default deny, a matching allow, and a matching deny that overrides allows. The `iamsim` widget.
-- The existing Python exercise `decide`, including case-insensitive actions and case-sensitive resources.
+- NIST’s five characteristics, named and then put in plain words. https://csrc.nist.gov/pubs/sp/800/145/final, accessed 25 December 2026.
+- The service-model table and the shared-responsibility picture.
+- Regions, zones, and the latency floor. London to Dublin, 460 km, gives a floor of 4.6 ms. London to Sydney, 17,000 km, gives 170.0 ms.
+- VMs, containers and functions, including the local handler the reader can call without an account.
+- Block, file and object storage, and the sentence that a slash in an object key is not a folder. The storage table already names AWS, Azure and Google Cloud.
+- The private-network pieces: route table, internet gateway, public subnet, NAT, private subnet, firewall.
+- The `vpclab` widget and the `iamsim` widget, retold with general names first.
+- IAM as principal, action, resource and policy. Default deny, a matching allow, and a matching deny that overrides allows.
+- The existing Python exercise `decide`, including case-insensitive actions and case-sensitive resources. Its check values stay.
 - The short Terraform file, `plan` before `apply`, and the link to `#terraform`.
-- The cost habits: budget alarm, MFA, tags, destroy, and the quiet costs. The illustrative rate table stays labelled as illustration.
+- The cost habits: budget alarm, MFA, tags, destroy. The illustrative rate table stays labelled as illustration.
 - The homelab comparison.
-- The design exercise, the five checkpoint questions, and the See it for real commands, updated only where section 2 says they change.
 
 ### Changes
 
-- Chapter time moves from 65 minutes to the recounted total. The plan is 176.
-- Project time moves from 60 minutes to 90. The question stays about shipping the lab API, with the scan step changed as below.
-- The project’s Trivy install and scan become a link to `#docker` if that chapter exists. If it does not, the project says to scan with the tool the containers chapter already names, and does not add a second scanning lesson.
-- The sentence “since April 2023, new S3 buckets block public access” was not on the S3 page fetched for this brief. That page says: by default, new buckets, access points and objects do not allow public access. The expansion uses that sentence and drops the date unless the coding agent finds the date on an AWS page.
-- The cost example uses `$0.005` an hour for a public IPv4 address. The VPC pricing page, accessed 25 December 2026, lists `$0.005` an hour for an in-use public IPv4 address and `$0.005` for an idle one, billed per second with a 60-second minimum. https://aws.amazon.com/vpc/pricing/. The rate is **LIKELY TO CHANGE**. The free-tier hours are not copied into the chapter until the coding agent re-reads the current free-tier page.
-- The subnet example already subtracts 5. The expansion says which five addresses those are, from the AWS page below.
-- The IAM section’s “simplified to one account” stays true for the first pass. The expansion adds the other policy types the evaluation page names, without turning the first widget into a full IAM engine.
-- The existing exercise `decide` stays. Its check values stay too: `s3:GetObject` on `arn:aws:s3:::lab/a.txt` is `allow`; `S3:GETOBJECT` is `allow`; `arn:aws:s3:::LAB/a.txt` is `implicit-deny`; `s3:DeleteObject` on `arn:aws:s3:::lab/keep/x` is `explicit-deny`; `s3:ListBucket` on `arn:aws:s3:::lab` is `implicit-deny`.
-- The five current checkpoint questions stay. Three new questions are added, so the expansion has eight.
-- The cost runnable stays labelled as illustration. The printed total of that example, run for this brief, is `$81.55`, and the NAT gateway line is `43%` of it. Those figures follow from the illustrative rates, not from a bill. Only the public IPv4 rate was checked against a current price page.
+- The opening currently says the chapter uses AWS names and gives the Azure and Google Cloud equivalents. The expansion teaches the idea first, then the three names.
+- Chapter time moves from 65 minutes to the recounted total. The plan is 174.
+- Project time moves from 60 minutes to 90. The question becomes **Which design survives losing a zone, and what does it cost?**
+- AWS-only detail leaves this chapter. Presigned URL limits, service control policies and S3 default settings move to the list in section 8 for the later AWS brief. The current sentences about the April 2023 date, the 12-hour console limit and the 7-day CLI limit do not stay in this chapter.
+- The five reserved addresses stay as an AWS fact, and the expansion adds the Azure five and the Google Cloud four.
+- The firewall section no longer treats “security group” as the only name. It says which rules can deny.
+- The five current checkpoint questions are rewritten where they named only AWS. Three questions are added, so the expansion has eight.
+- Python exercise B is replaced. The old exercise returned `route_to_igw and public_ip and sg_allows`. That is only a conjunction. The new exercise computes usable addresses from the provider’s reservation rule.
 
 ### New
 
-- The five reserved subnet addresses, and the `/28` to `/16` subnet size limit.
-- Security groups: allow rules only; stateful replies. Network ACLs: numbered rules, first match wins, stateless, allow and deny.
-- Security-group references: the database rule names the API’s security group, not the whole VPC.
-- IAM evaluation beyond one identity policy: same-account resource policy is a union with the identity policy; a permissions boundary and an organisation policy are intersections; an explicit deny in any of them overrides an allow.
-- Presigned URLs: private by default; the URL grants time-limited download with the signer’s credentials; console maximum 12 hours; AWS CLI maximum 7 days, and `--expires-in` is in seconds.
-- A request path the reader can step: internet, load balancer in a public subnet, API in a private subnet, database with no public path.
-- An audit fixture: one API call, who made it, and what the record does not prove. CloudTrail is named only after the coding agent reads its page. Until then the lab uses a labelled fixture, not a claimed field list.
-- Eight labs, two new Python exercises beside the kept `decide` exercise, and a 90-minute project with an offline route.
-- A public NAT gateway sits in a public subnet, needs an Elastic IP address, and lets private instances start outbound connections. External services cannot start a connection to those instances. https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html, accessed 25 December 2026.
-- New buckets have Block Public Access turned on by default. Buckets and objects are private unless access is granted. ACLs are disabled by default; Object Ownership defaults to Bucket owner enforced. https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-settings.html, accessed 25 December 2026.
+- A provider-neutral path: region, zone, private network, subnet, firewall, load balancer, copies of the service, backup.
+- Reserved-address rules for AWS, Azure and Google Cloud, checked on the pages cited below.
+- Firewall deny behaviour for an AWS security group, an AWS network ACL, an Azure network security group and a Google Cloud VPC firewall rule.
+- Failure and scaling: zones, load balancing, autoscaling, backups, recovery time and recovery point.
+- A table of matching services across the three providers.
+- Eight labs, the kept `decide` exercise, Python exercise A, the new Python exercise B, and a 90-minute project with an offline route.
+- A list of AWS-only detail for the later AWS brief. This brief does not write that chapter.
+
+### For the later AWS brief
+
+Do not teach these in the cloud chapter. Record them here so the AWS brief can pick them up.
+
+- Presigned URL limits. The S3 page, accessed 25 December 2026, says the console maximum is 12 hours, the AWS CLI maximum is 7 days, and `--expires-in` is in seconds. The page’s example uses `604800`. https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html. The command was not run.
+- Service control policies. The IAM evaluation page says an organisation service control policy is an intersection with the identity policy, and an explicit deny overrides an allow. https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html, accessed 25 December 2026.
+- S3 defaults. The default-settings page says new buckets, access points and objects do not allow public access, and that Block Public Access is on by default. The page fetched for the earlier brief did not give an April 2023 date. https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-settings.html.
 
 ---
 
@@ -105,80 +110,136 @@ Minutes = words / 200 + lines of code / 6 + 0.5 for each runnable example + 12 f
 | Item | Count | Minutes |
 | --- | ---: | ---: |
 | Prose | 12,000 words | 12,000 / 200 = **60** |
-| Code | 60 lines | 60 / 6 = **10** |
+| Code | 48 lines | 48 / 6 = **8** |
 | Runnable examples | 4 | 4 × 0.5 = **2** |
 | Labs | 8 | 8 × 5 = **40** |
 | Python exercises | 3 | 3 × 12 = **36** |
 | Terminal or thinking | 4 | 4 × 5 = **20** |
 | Checkpoint questions | 8 | 8 × 1 = **8** |
-| **Total** | | **176** |
+| **Total** | | **174** |
 
-**60 + 10 + 2 + 40 + 36 + 20 + 8 = 176 minutes.** The three Python exercises are the kept `decide` exercise and the two new ones.
+**60 + 8 + 2 + 40 + 36 + 20 + 8 = 174 minutes.** The three Python exercises are the kept `decide` exercise, exercise A and the new exercise B.
 
-### Section budgets (must sum to 176)
+### Section budgets (must sum to 174)
 
 | Section | Words | Code lines | Runnables | Labs | Py | Term | Q | Minutes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Opening, models and shared responsibility, kept | 900 | 0 | 0 | 1 | 0 | 0 | 0 | 9.500 |
-| Regions, latency, compute and storage, kept short | 1,100 | 12 | 2 | 0 | 0 | 0 | 0 | 8.500 |
-| VPC addresses, routes and the five reserved addresses | 1,400 | 18 | 1 | 1 | 0 | 0 | 0 | 15.500 |
-| Security groups and network ACLs | 1,300 | 0 | 0 | 1 | 0 | 0 | 0 | 11.500 |
-| The request path | 1,100 | 0 | 0 | 1 | 0 | 0 | 0 | 10.500 |
-| IAM evaluation, boundaries and organisation policies | 1,500 | 12 | 0 | 1 | 0 | 0 | 0 | 14.500 |
-| Object access and presigned URLs | 1,000 | 6 | 0 | 1 | 0 | 0 | 0 | 11.000 |
-| Cost, public addresses and the audit fixture | 1,200 | 12 | 1 | 1 | 0 | 0 | 0 | 13.500 |
-| Infrastructure as code, kept short, and the link to Terraform | 700 | 0 | 0 | 1 | 0 | 0 | 0 | 8.500 |
-| Common mistakes, In short, See it for real, terms | 500 | 0 | 0 | 0 | 0 | 0 | 0 | 2.500 |
-| Practice | 1,300 | 0 | 0 | 0 | 3 | 4 | 8 | 70.500 |
-| **Sum** | **12,000** | **60** | **4** | **8** | **3** | **4** | **8** | **176** |
+| Regions, zones, compute and storage | 1,100 | 12 | 2 | 0 | 0 | 0 | 0 | 8.500 |
+| Private networks and reserved addresses on three providers | 1,400 | 12 | 1 | 1 | 0 | 0 | 0 | 14.500 |
+| Firewalls, and which rules can deny | 1,200 | 0 | 0 | 1 | 0 | 0 | 0 | 11.000 |
+| Identity, with the three names | 1,000 | 12 | 0 | 1 | 0 | 0 | 0 | 12.000 |
+| Failure and scaling: zones, load balancing, autoscaling, backups, recovery | 1,800 | 6 | 1 | 2 | 0 | 0 | 0 | 20.500 |
+| Matching services across AWS, Azure and Google Cloud | 1,400 | 0 | 0 | 1 | 0 | 0 | 0 | 12.000 |
+| Cost, labelled as illustration | 900 | 6 | 0 | 1 | 0 | 0 | 0 | 10.500 |
+| Infrastructure as code, kept short | 600 | 0 | 0 | 0 | 0 | 0 | 0 | 3.000 |
+| Common mistakes, See it for real, terms | 500 | 0 | 0 | 0 | 0 | 0 | 0 | 2.500 |
+| Practice | 1,200 | 0 | 0 | 0 | 3 | 4 | 8 | 70.000 |
+| **Sum** | **12,000** | **48** | **4** | **8** | **3** | **4** | **8** | **174** |
 
-Word check: 900+1100+1400+1300+1100+1500+1000+1200+700+500+1300 = 12,000. Line check: 12+18+12+6+12 = 60.
-
-The default-deny IAM rule is already a checkpoint in the current chapter. The expansion tests the boundary and the deny in Lab 6 and Python exercise A. It is not a second checkpoint of the same sentence.
+Word check: 900+1100+1400+1200+1000+1800+1400+900+600+500+1200 = 12,000. Line check: 12+12+12+6+6 = 48.
 
 ### Chapter shape
 
-The shape in `docs/restructure/STYLE.md`. See it for real uses `aws sts get-caller-identity` only when the reader has an account. The project works offline.
+The shape in `docs/restructure/STYLE.md`. See it for real may use one provider CLI the reader already has. The project works offline from the supplied designs.
 
 ---
 
 ## 4. Research notes per section, with sources
 
-### Addresses
+### Regions and zones
 
-AWS, Subnet CIDR blocks, accessed 25 December 2026: an IPv4 subnet is between `/28` and `/16`. The first four addresses and the last address in each subnet are reserved. For `10.0.0.0/24` they are `10.0.0.0` network, `10.0.0.1` VPC router, `10.0.0.2` DNS, `10.0.0.3` reserved for future use, and `10.0.0.255` broadcast. AWS does not support broadcast in a VPC. For the brief’s subnet `10.20.0.0/20`, those five addresses are `10.20.0.0`, `10.20.0.1`, `10.20.0.2`, `10.20.0.3` and `10.20.15.255`. https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html
+AWS: Regions are separate geographic areas. Availability Zones are multiple, isolated locations within each Region. Launching instances in multiple Availability Zones protects an application from the failure of a single location. https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html, accessed 25 December 2026.
 
-**TESTED** on the research machine, using the chapter’s own range. `10.20.0.0/16` split into `/20` gives 16 subnets. The first is `10.20.0.0/20`, with 4,096 addresses and 4,091 usable after the five reserved addresses. The second is `10.20.16.0/20`. The fifth, used by the chapter as `private-a`, is `10.20.64.0/20`.
+Azure: Many regions provide availability zones, which are separated groups of datacenters within a region. Each availability zone has independent power, cooling and networking. Some regions do not have availability zones. https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview, accessed 25 December 2026. The page was updated on 8 December 2026.
 
-### Security groups and network ACLs
+Google Cloud: Regions are independent geographic areas that contain zones. A zone is a deployment area within a region, and zones should be considered a single failure domain within a region. A Compute Engine VM is a zonal resource. A regional managed instance group spreads load across multiple zones. https://cloud.google.com/docs/geography-and-regions, accessed 25 December 2026. The page says it was last updated 10 December 2026.
 
-Security groups are stateful. If a security group allows inbound traffic, the response is allowed out regardless of the outbound rules. A new security group has no inbound rules, so no inbound traffic is allowed until a rule is added. A new security group has an outbound rule that allows all outbound traffic. You can specify allow rules, not deny rules. https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html and https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html, both accessed 25 December 2026.
+The chapter uses “zone” as the general word, then gives the three names.
 
-A network ACL is stateless. A rule can allow or deny. Rules are evaluated in number order, and the first match wins. If an inbound rule allows traffic, the response is not automatically allowed. https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html, accessed 25 December 2026.
+### Reserved addresses
 
-The security-group rules page’s example puts the load balancer open to the internet on 80 and 443, the web servers open only from the load balancer’s security group, and the database open only from the web servers’ security group. The expansion uses that shape. It does not open SSH to the world. The same page says that for SSH the reader should authorise only a specific address range.
+**TESTED** arithmetic on the research machine for the chapter subnet `10.20.0.0/20`, which has 4,096 addresses.
 
-### IAM evaluation
+AWS reserves the first four addresses and the last address. For `10.0.0.0/24` those are `10.0.0.0` network, `10.0.0.1` VPC router, `10.0.0.2` DNS, `10.0.0.3` reserved for future use, and `10.0.0.255` broadcast. AWS does not support broadcast in a VPC. A subnet is between `/28` and `/16`. https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html, accessed 25 December 2026. For `10.20.0.0/20`, AWS usable addresses are 4,091.
 
-Within the same account, identity-based and resource-based policies are a union: an allow in either allows the action. An explicit deny in either overrides the allow. A permissions boundary is an intersection with the identity policy. An organisation service control policy is also an intersection. An explicit deny in the identity policy, the boundary, the SCP or the RCP overrides the allow. https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html, accessed 25 December 2026.
+Azure reserves the first four addresses and the last address, for a total of five. For `192.168.1.0/24` those are the network address, the default gateway, two addresses that map Azure DNS, and the broadcast address. The smallest supported IPv4 subnet is `/29`. https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq, accessed 25 December 2026. For `10.20.0.0/20`, Azure usable addresses are 4,091.
 
-The current chapter’s simplified rule remains the first model. The expansion adds one boundary case and one explicit deny. It does not claim to implement every AWS policy type.
+Google Cloud uses the first two and last two IPv4 addresses in each subnet primary range: the network address, the default gateway, the second-to-last address reserved for future use, and the broadcast address. Secondary ranges can use all addresses. The longest subnet mask is `/29`. https://cloud.google.com/vpc/docs/subnets, accessed 25 December 2026. For `10.20.0.0/20`, the four unusable addresses are `10.20.0.0`, `10.20.0.1`, `10.20.15.254` and `10.20.15.255`, and Google Cloud usable addresses are 4,092.
 
-### Presigned URLs
+The difference the chapter must not flatten: on this `/20`, AWS and Azure leave 4,091 usable addresses, and Google Cloud leaves 4,092.
 
-Objects are private by default. A presigned URL grants time-limited permission, using the credentials of the user who generated it. Anyone with the URL can use that permission until it expires. In the console the maximum is 12 hours. With the AWS CLI the maximum is 7 days, and `--expires-in` is in seconds. The page’s example is `aws s3 presign s3://amzn-s3-demo-bucket/mydoc.txt --expires-in 604800`. https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html, accessed 25 December 2026. The command was not run. The expansion teaches the limits and the risk of a shared URL. It does not ask the reader to publish a URL.
+### Firewalls and deny
 
-### Cost
+AWS security groups are stateful. You can specify allow rules, but not deny rules. Responses to allowed inbound traffic are allowed to leave, regardless of the outbound rules. A new security group has no inbound rules. https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html and https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html, both accessed 25 December 2026.
 
-Public IPv4: `$0.005` an hour, in use or idle, from the pricing page cited above. A stopped instance can still have a disk and, if one is attached, a public address. The current chapter already says stopped VMs still pay for disks and public IPv4 addresses. The expansion keeps that sentence and uses the checked hourly rate.
+An AWS network ACL is stateless and can allow or deny. That fact was read for the earlier brief from https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html. The expansion mentions the network ACL as the AWS control that can deny. It does not turn the chapter into an AWS networking lesson.
 
-The kept cost runnable, run for this brief with its illustrative rates, printed `$81.55` for the month and `43%` for the NAT gateway line. Those two figures are the output of the illustration. They are not a measured bill. The NAT gateway rate `$0.045` an hour was not rechecked on a price page.
+Azure: a network security group rule’s action is Allow or deny. Rules are processed in priority order, lower numbers first, and the first match stops processing. A network security group is stateful. The default inbound rules end with DenyAllInbound at priority 65500. https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview, accessed 25 December 2026. The page was updated on 15 July 2025.
 
-The illustration’s rates and quantities, copied from the current chapter, are: small VM `$0.04` an hour for 730 hours; public IPv4 address `$0.005` an hour for 730 hours; NAT gateway `$0.045` an hour for 730 hours; NAT data processed `$0.045` a GB for 50 GB; object storage `$0.023` a GB-month for 200 GB-month; data out to the internet `$0.09` a GB for 100 GB.
+Google Cloud: each VPC firewall rule’s action is either `allow` or `deny`. VPC firewall rules are stateful. Priority is an integer from 0 to 65535, and the default is 1000. The highest priority matching rule is applied. A deny overrides an allow only when the two rules have the same priority. https://cloud.google.com/firewall/docs/firewalls, accessed 25 December 2026.
+
+The chapter’s sentence: an AWS security group cannot deny. An Azure network security group can deny. A Google Cloud VPC firewall rule can deny. An AWS network ACL can deny, and it is a different control from the security group.
+
+### Load balancing and autoscaling
+
+Elastic Load Balancing distributes incoming traffic across multiple targets in one or more Availability Zones, and routes traffic only to healthy targets. https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html, accessed 25 December 2026.
+
+Amazon EC2 Auto Scaling keeps a group between a minimum and a maximum size, and can balance instances across Availability Zones. There is no additional fee for Auto Scaling itself; the instances are charged. https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html, accessed 25 December 2026.
+
+Azure Virtual Machine Scale Sets create and manage a group of load-balanced virtual machines. The number of instances can increase or decrease with demand. A scale set alone cannot protect against a datacenter failure; spreading instances across availability zones can. https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview, accessed 25 December 2026.
+
+Google Cloud managed instance groups support autoscaling, autohealing and regional deployment across multiple zones. A zonal group deploys to one zone. A regional group deploys to multiple zones in the same region. https://cloud.google.com/compute/docs/instance-groups, accessed 25 December 2026.
+
+Cloud Load Balancing distributes traffic across instances. https://cloud.google.com/load-balancing/docs/load-balancing-overview, accessed 25 December 2026.
+
+### Backups, recovery time and recovery point
+
+NIST’s glossary says the recovery time objective is “The overall length of time an information system’s components can be in the recovery phase before negatively impacting the organization’s mission or mission/business processes.” https://csrc.nist.gov/glossary/term/recovery_time_objective, accessed 25 December 2026.
+
+The same glossary says the recovery point objective is “The point in time to which data must be recovered after an outage.” https://csrc.nist.gov/glossary/term/Recovery_Point_Objective, accessed 25 December 2026.
+
+AWS Backup centralises backup plans and schedules. https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html, accessed 25 December 2026.
+
+Azure Backup stores recovery points and restores them. Its design notes say to define RPO and RTO so as to decide how often backups run and how quickly data must be restored. https://learn.microsoft.com/en-us/azure/backup/backup-overview, accessed 25 December 2026.
+
+Google Cloud Backup and DR provides policy-based backup and recovery, and names recovery point objectives and recovery time objectives. https://cloud.google.com/backup-disaster-recovery/docs/concepts/backup-dr, accessed 25 December 2026.
+
+**TESTED** fixture for the labs, not a provider measurement. Backups run at minute 0 and minute 60. The failure is at minute 95. The last backup is at minute 60, so the data since that backup covers 35 minutes. Restore takes 40 minutes. The fixture’s recovery-point gap is 35 minutes, and its recovery time is 40 minutes. A design whose backups are 60 minutes apart can lose up to 60 minutes of data if the failure falls just before the next backup.
+
+### Matching services
+
+The current chapter already names several of these. The pages above confirm the failure, scaling and backup names. The coding agent rechecks any name this brief did not fetch.
+
+| Idea | AWS | Azure | Google Cloud |
+| --- | --- | --- | --- |
+| Virtual machine | EC2 | Azure Virtual Machines | Compute Engine |
+| Object storage | S3 | Blob Storage | Cloud Storage |
+| Block storage | EBS | Managed Disks | Persistent Disk |
+| Zone inside a region | Availability Zone | availability zone | zone |
+| Load balancer | Elastic Load Balancing | Azure Load Balancer | Cloud Load Balancing |
+| Autoscaling group | EC2 Auto Scaling | Virtual Machine Scale Sets | managed instance group |
+| Backup service | AWS Backup | Azure Backup | Backup and DR |
+| Private network | VPC | virtual network | VPC network |
+| Instance firewall that this chapter compares | security group | network security group | VPC firewall rule |
+
+Container and function names already in the current chapter stay in that table’s shorter form: ECS or Fargate, Azure Container Apps, Cloud Run; Lambda, Azure Functions, Cloud Run functions.
+
+### Illustrative cost of two designs
+
+These rates are **illustration**, not a bill and not a checked price page. They exist so the project can compare two designs with the same arithmetic.
+
+Design A keeps both copies in one zone. Design B puts one copy in each of two zones and adds a load balancer. Both keep backups.
+
+- One VM copy costs `$0.04` an hour for 730 hours.
+- The load balancer costs `$0.02` an hour for 730 hours, and only design B has one.
+- Backup storage costs `$0.05` a GB-month for 100 GB-month, on both designs.
+
+**TESTED** on the research machine. Design A costs `$63.40` a month. Design B costs `$78.00` a month. Design B costs `$14.60` more. Design A does not survive losing its only zone. Design B still has one copy in the other zone. The project asks the reader to show that comparison, not to treat `$78.00` as a real quote.
 
 ### What is simplified
 
-The labs are models. They do not call AWS. A real account has quotas, default routes and organisation policies the model leaves out. The chapter says so.
+The labs are models. They do not call a cloud API. A real region can lack zones, and a real backup can fail. The chapter says so.
 
 ---
 
@@ -186,11 +247,11 @@ The labs are models. They do not call AWS. A real account has quotas, default ro
 
 ### Main analogy
 
-The VPC is a building. The route table is the corridor sign. The security group is the lock on one door, and it remembers a visitor it just let in. The network ACL is the guard at the subnet gate, who does not remember. Say once that the building is not the account.
+A region is a city. A zone is one building with its own power. A load balancer is the desk that sends each visitor to a building that is open. A backup is a copy taken earlier, so the recovery point is how far back that copy goes, and the recovery time is how long the restore takes.
 
 ### Pictures
 
-Original drawings: the five reserved addresses; a public route and a private route; a stateful reply beside a stateless ACL; the request path from the load balancer to the database; an allow crossed by a deny. Do not copy AWS console screenshots.
+Original drawings: one zone lost while the other still serves; four reserved addresses beside five; an allow-only firewall beside a firewall that can deny; the matching-service table. Do not copy provider console screenshots.
 
 ### Accessibility rules for every lab
 
@@ -206,75 +267,75 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Sketch:** three model cards and a Mark button.
 - **Simplified:** one responsibility, patching.
 
-### Lab 2 — Count the usable addresses (build)
+### Lab 2 — Usable addresses on three providers (build)
 
-- **Teaches:** AWS reserves five addresses in every subnet.
-- **Reader controls:** choose the chapter VPC `10.20.0.0/16` and the `/20` split; enter the usable count.
-- **On screen:** the subnet `10.20.0.0/20`, the five reserved addresses, and the usable count.
-- **Rules:** 4,096 addresses, five reserved, 4,091 usable. An answer of 4,096 fails. An answer of 4,094, which subtracts only network and broadcast, fails.
-- **Failure to discover:** subtract only the network and broadcast addresses.
-- **Sketch:** subnet card and a count field.
-- **Simplified:** one subnet. The arithmetic was run for this brief.
+- **Teaches:** the same subnet size does not leave the same usable count.
+- **Reader controls:** choose `10.20.0.0/20` and a provider; enter the usable count.
+- **On screen:** the reserved addresses and the usable count.
+- **Rules:** the subnet has 4,096 addresses. AWS usable addresses are 4,091. Azure usable addresses are 4,091. Google Cloud usable addresses are 4,092. An answer of 4,096 fails for every provider. An answer of 4,091 fails for Google Cloud.
+- **Failure to discover:** subtract five on Google Cloud, or subtract only network and broadcast.
+- **Sketch:** provider choice, reserved-address list, count field.
+- **Simplified:** one primary range. Google Cloud secondary ranges are named and not counted here.
 
-### Lab 3 — Why the public address is not enough (step-through)
+### Lab 3 — Which firewall can deny (step-through)
 
-- **Teaches:** reachability needs the route, the address and the security group.
-- **Reader controls:** give the database a public address; remove the public route; step a connection from the internet.
-- **On screen:** the hop that fails.
-- **Rules:** a public address on the database does not make it reachable if its subnet has no route to an internet gateway, or if its security group does not allow the port. Removing the public route also stops the private subnet’s outbound updates, because those updates leave through the NAT gateway in the public subnet.
-- **Failure to discover:** add a public address and expect the database to answer from the internet.
-- **Sketch:** three subnet cards and Step.
-- **Simplified:** the current `vpclab` questions, made into a required lab if the widget stays.
+- **Teaches:** deny is a property of the control, not of “the cloud firewall”.
+- **Reader controls:** choose an AWS security group, an Azure network security group, or a Google Cloud VPC firewall rule; try to add a deny.
+- **On screen:** accepted or refused, and whether the control is stateful.
+- **Rules:** an AWS security group refuses a deny rule. An Azure network security group accepts a deny rule. A Google Cloud VPC firewall rule accepts a deny rule. All three are stateful, so an allowed request’s reply is allowed.
+- **Failure to discover:** write a security-group deny and expect AWS to store it.
+- **Sketch:** three control cards and an Add deny button.
+- **Simplified:** one rule. Priority order is stated for Azure and Google Cloud and is not fully simulated.
 
-### Lab 4 — Security group or network ACL (adjust)
+### Lab 4 — Lose one zone (adjust)
 
-- **Teaches:** a security group remembers a connection; a network ACL does not.
-- **Reader controls:** allow inbound 443 on the security group; allow inbound 443 on the ACL and leave the ACL outbound closed; send a request.
-- **On screen:** whether the reply returns.
-- **Rules:** the security group allows the reply even with no outbound rule for that reply. The network ACL drops the reply if no outbound rule allows it. A security-group deny rule cannot be added; the lab offers only allow.
-- **Failure to discover:** add an ACL inbound allow and expect the reply to return with the outbound side closed.
-- **Sketch:** two rule cards and a request button.
-- **Simplified:** one port, one reply.
+- **Teaches:** a second copy helps only if it is not in the zone that failed.
+- **Reader controls:** place two copies in one zone, or one copy in each of two zones; fail one zone; send a request.
+- **On screen:** whether a healthy copy still answers.
+- **Rules:** two copies in one zone both disappear when that zone is lost. One copy in each of two zones leaves one copy. A load balancer with no healthy copy cannot answer.
+- **Failure to discover:** add a second copy in the same zone and call the design zone-redundant.
+- **Sketch:** two zone cards and a Fail zone button.
+- **Simplified:** one region, two zones, no data replication.
 
-### Lab 5 — Follow the request (investigation)
+### Lab 5 — Recovery point and recovery time (investigation)
 
-- **Teaches:** each hop accepts traffic only from the hop in front of it.
-- **Reader controls:** open or close the load balancer rule, the API rule and the database rule; send the request.
-- **On screen:** the hop that refused, or the database reply.
-- **Rules:** the load balancer may allow 443 from the internet. The API allows 8080 only from the load balancer’s security group. The database allows 5432 only from the API’s security group. Opening the database to the whole VPC is marked as wider than the job needs.
-- **Failure to discover:** allow 5432 from `0.0.0.0/0` and call the database private because it has no public address.
-- **Sketch:** three hops and a Send button.
-- **Simplified:** one request, no retries.
+- **Teaches:** the backup schedule sets how much data can be lost, and the restore sets how long the service is down.
+- **Reader controls:** read the fixture; mark the last backup and the restore finish.
+- **On screen:** the recovery-point gap and the recovery time.
+- **Rules:** backups at minute 0 and minute 60, failure at minute 95, last backup at minute 60. The fixture’s recovery-point gap is 35 minutes. Restore takes 40 minutes, so the fixture’s recovery time is 40 minutes. An answer that treats the gap as 95 minutes fails.
+- **Failure to discover:** use the failure minute as the amount of data lost, or treat recovery time and recovery point as the same number.
+- **Sketch:** a timeline with backup marks.
+- **Simplified:** one volume, successful backups, labelled fixture.
 
-### Lab 6 — Which policy wins (adjust)
+### Lab 6 — Autoscaling changes the copy count (adjust)
 
-- **Teaches:** an explicit deny wins, and a permissions boundary can remove an allow.
-- **Reader controls:** attach an allow for `s3:GetObject`; attach a deny for the same action; add a boundary that does not include `s3:GetObject`; evaluate.
-- **On screen:** allow, explicit deny, or implicit deny.
-- **Rules:** with only the allow, the result is allow. With the allow and the deny, the result is explicit deny. With the allow and a boundary that does not include the action, the result is implicit deny. The lab example is action `s3:GetObject` on `arn:aws:s3:::lab-reports/2026/q3.csv`.
-- **Failure to discover:** read the allow and ignore the deny, or treat a boundary as another allow.
-- **Sketch:** policy cards and Evaluate.
-- **Simplified:** one action, no wildcards in this lab. Wildcards stay in the Python exercise.
+- **Teaches:** autoscaling adds copies when load rises, and those copies cost money.
+- **Reader controls:** set load below or above the scale-out line; read the copy count.
+- **On screen:** copies, and whether the group stayed inside its minimum and maximum.
+- **Rules:** the teaching group has minimum 2, desired 2 and maximum 4. Load below the line keeps 2 copies. Load above the line raises the group to 4, and not above 4. The lab does not claim a provider’s real metric.
+- **Failure to discover:** expect the group to grow without limit, or expect one copy to survive a zone loss.
+- **Sketch:** load slider and copy count.
+- **Simplified:** one metric, no cooldown timer.
 
-### Lab 7 — When the presigned URL stops working (adjust)
+### Lab 7 — Match the name (investigation)
 
-- **Teaches:** a presigned URL is a time limit, not a public object.
-- **Reader controls:** set the expiry; move the clock; request the object with the URL and without it.
-- **On screen:** allowed or refused, and whether the object itself is public.
-- **Rules:** the object stays private. A request with no URL is refused. A request with the URL is allowed before the expiry and refused at the expiry. The lab’s teaching expiry is 3,600 seconds, the value in the current chapter’s `aws s3 presign` example. The chapter also states the console maximum of 12 hours and the CLI maximum of 7 days.
-- **Failure to discover:** treat a working URL as proof that the bucket is public.
-- **Sketch:** clock, URL card, request button.
-- **Simplified:** the signature is not computed. The lab models the expiry only, and says so.
+- **Teaches:** the same idea has a different service name on each provider.
+- **Reader controls:** pick an idea from the matching table; name the three services.
+- **On screen:** the three names, or the mismatch.
+- **Rules:** object storage is S3, Blob Storage and Cloud Storage. A zone inside a region is an Availability Zone on AWS, an availability zone on Azure, and a zone on Google Cloud. Naming Cloud Storage as the AWS object store fails.
+- **Failure to discover:** reuse one provider’s name for all three.
+- **Sketch:** idea card and three name fields.
+- **Simplified:** the rows in section 4 only.
 
-### Lab 8 — What the bill and the log show (investigation)
+### Lab 8 — Which design survives, and what it costs (investigation)
 
-- **Teaches:** an idle public address can still cost money, and one log line is not the whole story.
-- **Reader controls:** stop the instance; leave the public address allocated; open the audit fixture.
-- **On screen:** the hourly address charge, and the fixture line.
-- **Rules:** the teaching rate is `$0.005` an hour, the rate on the pricing page on 25 December 2026. One hour with the address still allocated costs `$0.005` even if the instance is stopped. The audit fixture names the caller, the action and the time. It does not, by itself, prove the action succeeded unless the fixture says so.
-- **Failure to discover:** stop the instance and report that the address charge has stopped, or read one log line as proof of a breach.
-- **Sketch:** instance card, address card, fixture line.
-- **Simplified:** one address, one fixture line. The rate is labelled LIKELY TO CHANGE.
+- **Teaches:** surviving a zone loss has a cost, and the cost here is an illustration.
+- **Reader controls:** open design A and design B; fail one zone; read the monthly figure.
+- **On screen:** survives or does not, and the illustrative monthly cost.
+- **Rules:** design A costs `$63.40` and does not survive losing its only zone. Design B costs `$78.00` and still has a copy in the other zone. Design B costs `$14.60` more. Reporting `$78.00` as a checked provider price fails.
+- **Failure to discover:** choose the cheaper design and ignore the zone loss, or treat the illustration as a bill.
+- **Sketch:** two design cards.
+- **Simplified:** the rates in section 4 only.
 
 Eight labs. Kinds: investigation, build, step-through, adjust.
 
@@ -284,55 +345,53 @@ Eight labs. Kinds: investigation, build, step-through, adjust.
 
 ### Python exercise A — A deny and a boundary
 
-**Task.** `effective(identity_allow, identity_deny, boundary_allow)` receives three booleans for one action. Return `"explicit-deny"` if `identity_deny` is true. Else return `"allow"` only if `identity_allow` is true and `boundary_allow` is true. Else return `"implicit-deny"`. The boundary cannot grant an action the identity policy does not allow.
+**Task.** `effective(identity_allow, identity_deny, boundary_allow)` receives three booleans for one action. Return `"explicit-deny"` if `identity_deny` is true. Else return `"allow"` only if `identity_allow` is true and `boundary_allow` is true. Else return `"implicit-deny"`.
 
-**Starter.** Return `"allow"` if `identity_allow` is true. That ignores the deny and the boundary, so the check fails.
+**Starter.** Return `"allow"` if `identity_allow` is true.
 
-**Hint.** Look for the deny first. An allow must also pass the boundary.
+**Hint.** Look for the deny first.
 
 **Solution sketch.** If `identity_deny`, return `"explicit-deny"`. If `identity_allow` and `boundary_allow`, return `"allow"`. Otherwise return `"implicit-deny"`.
 
-**Why.** The evaluation page says a boundary is an intersection, and an explicit deny overrides an allow.
-
 **Check values, written here and tested by the script.** Allow true, deny false, boundary true: `allow`. Allow true, deny true, boundary true: `explicit-deny`. Allow true, deny false, boundary false: `implicit-deny`. Allow false, deny false, boundary true: `implicit-deny`.
 
-### Python exercise B — Can this packet arrive?
+### Python exercise B — Usable addresses
 
-**Task.** `reachable(route_to_igw, public_ip, sg_allows)` returns true only if all three are true. A database with a public address and no route is not reachable. A route and a public address with the security group closed are not reachable.
+**Task.** `usable_addresses(provider, prefix)` returns how many addresses in that subnet a resource may use. `provider` is `"aws"`, `"azure"` or `"google"`. AWS and Azure reserve five addresses. Google Cloud reserves four in a primary range. The subnet size is `2 ** (32 - prefix)`.
 
-**Starter.** Return true if `public_ip` is true. The check fails on the case with a public address and no route.
+**Starter.** Always subtract 5. The check fails on the Google Cloud cases.
 
-**Hint.** A public address is one requirement, not the decision.
+**Hint.** The reservation is not the same on every provider.
 
-**Solution sketch.** Return `route_to_igw and public_ip and sg_allows`.
+**Solution sketch.** Compute the size. Subtract 4 when the provider is `"google"`, otherwise subtract 5.
 
-**Why.** The current chapter already asks why a public address on the database is not enough. The exercise makes the reader write the three-part rule.
+**Why.** The AWS and Azure pages reserve five addresses. The Google Cloud page reserves four in a primary range.
 
-**Check values.** Route true, public address true, security group true: reachable. Route false, public address true, security group true: not reachable. Route true, public address true, security group false: not reachable.
+**Check values, written here and tested by the script.** `usable_addresses("aws", 20)` is `4091`. `usable_addresses("azure", 20)` is `4091`. `usable_addresses("google", 20)` is `4092`. `usable_addresses("google", 24)` is `252`. `usable_addresses("azure", 24)` is `251`.
 
 ### Thinking 1
 
-**Task.** `10.20.0.0/20` has 4,096 addresses. Why are only 4,091 usable?
+**Task.** `10.20.0.0/20` has 4,096 addresses. Why does Google Cloud leave 4,092 usable, while AWS leaves 4,091?
 
-**Answer.** AWS reserves the first four addresses and the last address in the subnet.
+**Answer.** Google Cloud reserves four addresses in the primary range. AWS reserves five.
 
 ### Thinking 2
 
-**Task.** A security group allows inbound 443 and has no outbound rule for the reply. Does the reply leave?
+**Task.** Can an AWS security group rule deny one address?
 
-**Answer.** Yes. Security groups are stateful. The reply to allowed inbound traffic is allowed out.
+**Answer.** No. Security groups have allow rules only.
 
 ### Thinking 3
 
-**Task.** A network ACL allows inbound 443 and has no outbound rule for the reply. Does the reply leave?
+**Task.** Can an Azure network security group rule deny traffic?
 
-**Answer.** No. Network ACLs are stateless. The reply needs its own outbound rule.
+**Answer.** Yes. The rule action is Allow or deny.
 
 ### Thinking 4
 
-**Task.** An identity policy allows `s3:GetObject`. A permissions boundary does not include that action. Is the request allowed?
+**Task.** Design A keeps both copies in one zone. Does a second copy in that same zone survive the loss of the zone?
 
-**Answer.** No. The result is the intersection. The boundary does not include the action, so the request is implicitly denied.
+**Answer.** No. Both copies are in the zone that failed.
 
 ### Kept exercise `decide`
 
@@ -341,46 +400,46 @@ The current chapter already checks this exercise. The expansion keeps it. Its wr
 ### Checkpoint
 
 1. **In IaaS, who patches the operating system?** You.
-2. **What makes a subnet public?** Its route table sends `0.0.0.0/0` to an internet gateway.
-3. **How many addresses does AWS reserve in each subnet?** Five.
-4. **Can a security group rule deny traffic?** No. Security groups have allow rules only.
-5. **Is a network ACL stateful?** No.
+2. **What is a zone?** A failure domain inside a region. AWS and Azure call it an availability zone. Google Cloud calls it a zone.
+3. **How many addresses does Google Cloud reserve in a primary subnet range?** Four.
+4. **Can an AWS security group rule deny traffic?** No.
+5. **Can a Google Cloud VPC firewall rule deny traffic?** Yes.
 6. **An allow and a deny both match. Which wins?** The deny.
-7. **What is the console maximum for a presigned URL, on the page read for this brief?** 12 hours.
+7. **What does the recovery point objective name?** The point in time to which data must be recovered after an outage.
 8. **Which command shows the plan before a change?** `terraform plan`.
 
 ---
 
 ## 7. The project
 
-**Question.** Can someone else rebuild and run this API without your laptop, and without a public path to the database?
+**Question.** Which design survives losing a zone, and what does it cost?
 
 **Level.** Intermediate.  
 **Time.** 90 minutes.  
-**Needs.** This chapter. A cloud account is optional. The offline route uses the supplied fixtures and the local handler.
+**Needs.** This chapter. A cloud account is optional. The offline route uses the two supplied designs and the illustrative rates.
 
 ### Files to ship
 
-- The API source and a Dockerfile, or a link to the files the containers chapter already ships.
-- A Terraform or OpenTofu sketch with the three security-group hops, marked as a sketch if it was not applied.
-- A labelled audit fixture and a labelled cost fixture.
+- Design A and design B, with the zone placement of each copy.
+- The illustrative rate card, labelled as illustration.
+- A short report that states which design survives, both monthly figures, and the `$14.60` difference.
 - Recorded hashes of those files.
 
 ### Loop
 
 1. **Question.** Write the question above.
-2. **Collect.** Hash the files. Run the API locally. If an account exists, set a budget alarm first.
-3. **Inspect.** Show the request path. Show that the database rule names the API security group. Show that a presigned URL, if used, has an expiry.
-4. **Explain.** Say what is public, what is private, and what the fixtures do not prove.
-5. **Report.** The question, the hashes, the path, the IAM decision, and the limits.
+2. **Collect.** Hash the designs. Fail one zone on paper for each design.
+3. **Inspect.** Show the surviving copy, or show that none remains. Recompute both monthly costs from the rate card.
+4. **Explain.** Say what the illustration does not prove, and what a backup’s recovery point would still leave open.
+5. **Report.** The question, the hashes, the two results, the two costs, and the limits.
 
 ### Rubric
 
-The report does not include an access key. It does not open the database to `0.0.0.0/0`. It says whether the cloud deploy was done or the offline route was used.
+The report does not include an access key. It does not treat `$78.00` as a checked price. It says whether any cloud deploy was done or the offline route was used.
 
 ### Offline route
 
-Local run, the fixtures, and the policy model. No account. The commands are still taught.
+The two designs and the rate card. No account.
 
 ### iTERMiNAL
 
@@ -394,8 +453,8 @@ Do not claim a panel deploys to a cloud unless the fact sheet says so.
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| Subnet arithmetic | `10.20.0.0/16` split into `/20` gave 16 subnets. `10.20.0.0/20` has 4,096 addresses and 4,091 usable. | Lab 2 uses those values. The check script reads them from this brief. |
-| Cost illustration | The kept rates and usage printed `$81.55` and `43%`. | Keep the illustration label. Only `$0.005` was checked on the pricing page. |
+| Subnet arithmetic | `10.20.0.0/20` has 4,096 addresses. Subtracting five leaves 4,091. Subtracting four leaves 4,092. | Lab 2 and exercise B use those values. |
+| Design costs | Design A printed `$63.40`. Design B printed `$78.00`. The difference is `$14.60`. | Lab 8 uses those figures, labelled as illustration. |
 | Latency floors | London to Dublin 460 km gave 4.6 ms. London to Sydney 17,000 km gave 170.0 ms. | The kept example can keep those floors. |
 | Chapter source | Read `chapters/ch_4_cloud.py`. `data/base/cloud.json` is absent. | Cite the chapter file. |
 
@@ -404,57 +463,55 @@ Do not claim a panel deploys to a cloud unless the fact sheet says so.
 | Item | What happened | Consequence |
 | --- | --- | --- |
 | Any AWS, Azure or Google command | No account was used. | Cloud commands stay untested. |
-| S3 “April 2023” date | The fetched Block Public Access page states the default and does not give that date. | Do not repeat the date until a page gives it. |
-| CloudTrail field list | Not fetched. | The audit lab uses a labelled fixture. |
-| Current free-tier offer | Not re-read beyond the pricing page’s public IPv4 rate. | Do not copy a free-tier promise from the old chapter without a fresh page. |
-| Prices other than public IPv4 | The chapter’s other rates are marked as illustration. | Keep that label. Recheck on the day of writing. |
+| Live prices | The design rates are illustration. | Do not print them as current prices. |
+| Azure Load Balancer product page | The name is taken from the Virtual Machine Scale Sets page, which says scale sets support the Azure load balancer. | Recheck the product page before the chapter is written. |
+| Microsoft Foundry and Cloudflare | Out of scope for this chapter. | Do not add sections for them here. |
 
 ### Risks
 
-- The expansion can reteach Terraform. The handoff keeps that section short.
-- A presigned URL is a secret while it lives. The chapter says not to paste one into a report.
-- Opening SSH or a database to the world is the failure the labs are built to catch.
-- The Docker scanning step must not be taught twice.
+- The chapter can slip back into AWS-only names. The matching table is the check.
+- A zone-redundant compute tier does not by itself make the data survive. The recovery-point lab stays beside the zone lab.
+- Opening SSH or a database to the world is still a failure the chapter should catch.
 
 ### Easy to oversimplify
 
-- “A public IP makes a host reachable.” False without the route and the security group.
-- “A security group deny is how you block one address.” False. Security groups have allow rules only.
-- “An allow in the identity policy is enough.” False when a deny or a boundary also applies.
-- “A working presigned URL means the bucket is public.” False.
-- “Stopping the instance stops every charge.” False for the disk and for an address that is still allocated.
+- “Every provider reserves five subnet addresses.” False. Google Cloud reserves four in a primary range.
+- “A cloud firewall can always deny.” False for an AWS security group.
+- “Two copies survive a zone loss.” False if both copies are in that zone.
+- “A cheaper design is the better design.” Not if it does not survive the failure the question asks about.
 
 ---
 
 ## 9. Handoff to the coding agent
 
-Do not choose file names, lab IDs or widget structure. Chapter ID `cloud` stays. This is an expansion of the existing chapter.
+Do not choose file names, lab IDs or widget structure. Chapter ID `cloud` stays. This is an expansion of the existing chapter. Do not start the AWS, Google Cloud, Microsoft Foundry or Cloudflare chapters.
 
 ### Decisions already made
 
-1. Expand `#cloud` in place. Do not add a second cloud chapter.
+1. Expand `#cloud` in place. Keep it provider-neutral.
 2. Position stays after `#containers` and before `#terraform`.
 3. Needs stay `#servers`, `#containers`, `#addressing`.
-4. Project: 90 minutes. Offline route required.
-5. Planned time: 176 minutes.
+4. Project: 90 minutes. Question: Which design survives losing a zone, and what does it cost? Offline route required.
+5. Planned time: 174 minutes.
+6. Presigned URL limits, service control policies and S3 defaults belong on the later AWS brief list, not in this chapter.
 
 ### Still open
 
-The coding agent recounts the finished chapter. The lead may later decide that 176 is the wrong length. The brief does not change the chapter ID.
+The coding agent recounts the finished chapter. The lead may later decide that 174 is the wrong length.
 
 ### Deliverables
 
 1. **Expanded chapter shell.** Keep the stays list. Apply the changes list. Add the new sections.
 2. **Labs 1 to 8**, offline, with the rules above.
 3. **The kept `decide` exercise, Python A and Python B**, four thinking exercises, eight checkpoint questions.
-4. **Project**, 90 minutes. Trivy becomes a link if `#docker` exists.
-5. **Time recount** to 160–180. The plan is 176.
-6. **Links** to `#servers`, `#containers`, `#addressing`, `#terraform`, and `#docker` when it exists.
+4. **Project**, 90 minutes.
+5. **Time recount** to 160–180. The plan is 174.
+6. **Links** to `#servers`, `#containers`, `#addressing` and `#terraform`.
 
 ### Dependencies
 
 - 2 after the sections they test.
-- 4 after the request path and the IAM section.
+- 4 after the zone and cost sections.
 - 5 last.
 
 ---

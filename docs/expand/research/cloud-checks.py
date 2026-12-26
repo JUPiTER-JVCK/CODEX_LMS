@@ -44,14 +44,19 @@ def effective(identity_allow, identity_deny, boundary_allow):
     return "implicit-deny"
 
 
-def reachable(route_to_igw, public_ip, sg_allows):
-    return bool(route_to_igw and public_ip and sg_allows)
+def usable_addresses(provider, prefix):
+    size = 2 ** (32 - prefix)
+    reserved = 4 if provider == "google" else 5
+    if provider not in {"aws", "azure", "google"}:
+        raise ValueError(provider)
+    return size - reserved
 
 
 def lab2_rules():
     match = re.search(
-        r"\*\*Rules:\*\* ([\d,]+) addresses, five reserved, ([\d,]+) usable\. "
-        r"An answer of ([\d,]+) fails\. An answer of ([\d,]+), which subtracts only network and broadcast, fails\.",
+        r"AWS usable addresses are ([\d,]+)\. Azure usable addresses are ([\d,]+)\. "
+        r"Google Cloud usable addresses are ([\d,]+)\. An answer of ([\d,]+) fails for every provider\. "
+        r"An answer of ([\d,]+) fails for Google Cloud\.",
         BRIEF,
     )
     if not match:
@@ -59,14 +64,13 @@ def lab2_rules():
     return [int(item.replace(",", "")) for item in match.groups()]
 
 
-def reserved_addresses():
+def google_reserved():
     match = re.search(
-        r"For the brief’s subnet `10\.20\.0\.0/20`, those five addresses are "
-        r"`([^`]+)`, `([^`]+)`, `([^`]+)`, `([^`]+)` and `([^`]+)`\.",
+        r"the four unusable addresses are `([^`]+)`, `([^`]+)`, `([^`]+)` and `([^`]+)`",
         BRIEF,
     )
     if not match:
-        raise AssertionError("reserved-address sentence was not found")
+        raise AssertionError("Google reserved-address sentence was not found")
     return list(match.groups())
 
 
@@ -98,26 +102,45 @@ def exercise_a_cases():
     return match.groups()
 
 
-def cost_example():
+def exercise_b_cases():
     match = re.search(
-        r"small VM `\$([0-9.]+)` an hour for (\d+) hours; "
-        r"public IPv4 address `\$([0-9.]+)` an hour for (\d+) hours; "
-        r"NAT gateway `\$([0-9.]+)` an hour for (\d+) hours; "
-        r"NAT data processed `\$([0-9.]+)` a GB for (\d+) GB; "
-        r"object storage `\$([0-9.]+)` a GB-month for (\d+) GB-month; "
-        r"data out to the internet `\$([0-9.]+)` a GB for (\d+) GB\.",
+        r"`usable_addresses\(\"aws\", 20\)` is `(\d+)`\. "
+        r"`usable_addresses\(\"azure\", 20\)` is `(\d+)`\. "
+        r"`usable_addresses\(\"google\", 20\)` is `(\d+)`\. "
+        r"`usable_addresses\(\"google\", 24\)` is `(\d+)`\. "
+        r"`usable_addresses\(\"azure\", 24\)` is `(\d+)`\.",
         BRIEF,
     )
     if not match:
-        raise AssertionError("cost illustration sentence was not found")
-    printed = re.search(
-        r"printed `\$([0-9.]+)` for the month and `(\d+)%` for the NAT gateway line",
+        raise AssertionError("exercise B check-value sentence was not found")
+    return [int(item) for item in match.groups()]
+
+
+def recovery_fixture():
+    match = re.search(
+        r"The fixture’s recovery-point gap is (\d+) minutes, and its recovery time is (\d+) minutes\.",
         BRIEF,
     )
-    if not printed:
-        raise AssertionError("cost total sentence was not found")
-    numbers = [float(item) if "." in item else int(item) for item in match.groups()]
-    return numbers, float(printed.group(1)), int(printed.group(2))
+    if not match:
+        raise AssertionError("recovery fixture sentence was not found")
+    return int(match.group(1)), int(match.group(2))
+
+
+def design_costs():
+    rates = re.search(
+        r"One VM copy costs `\$([0-9.]+)` an hour for (\d+) hours\.\n"
+        r"- The load balancer costs `\$([0-9.]+)` an hour for (\d+) hours, and only design B has one\.\n"
+        r"- Backup storage costs `\$([0-9.]+)` a GB-month for (\d+) GB-month, on both designs\.",
+        BRIEF,
+    )
+    printed = re.search(
+        r"Design A costs `\$([0-9.]+)` a month\. Design B costs `\$([0-9.]+)` a month\. Design B costs `\$([0-9.]+)` more\.",
+        BRIEF,
+    )
+    if not rates or not printed:
+        raise AssertionError("design cost sentences were not found")
+    numbers = [float(item) if "." in item else int(item) for item in rates.groups()]
+    return numbers, [float(item) for item in printed.groups()]
 
 
 def check_time():
@@ -142,63 +165,70 @@ def check_time():
     minutes = sum(row[7] for row in rows)
     computed = words / 200 + code / 6 + runs * 0.5 + labs * 5 + py * 12 + term * 5 + questions
     assert words == 12000, words
-    assert code == 60, code
+    assert code == 48, code
     assert labs == 8
     assert py == 3
     assert term == 4
     assert questions == 8
     assert 160 <= minutes <= 180
     assert abs(computed - minutes) < 0.01, (computed, minutes)
-    assert abs(minutes - 176) < 0.01, minutes
+    assert abs(minutes - 174) < 0.01, minutes
     for row in rows:
         row_minutes = row[0] / 200 + row[1] / 6 + row[2] * 0.5 + row[3] * 5 + row[4] * 12 + row[5] * 5 + row[6]
         assert abs(row_minutes - row[7]) < 0.01, (row, row_minutes)
-    require("60 + 10 + 2 + 40 + 36 + 20 + 8 = 176 minutes")
+    require("60 + 8 + 2 + 40 + 36 + 20 + 8 = 174 minutes")
 
 
 def main():
     require("Chapter ID stays `cloud`")
     require("`data/base/` has no `cloud.json`")
     require("`chapters/ch_4_cloud.py`")
+    require("provider-neutral")
+    require("Which design survives losing a zone, and what does it cost?")
     require("460 km, gives a floor of 4.6 ms")
     require("17,000 km, gives 170.0 ms")
-    require("action `s3:GetObject` on `arn:aws:s3:::lab-reports/2026/q3.csv`")
-    require("3,600 seconds")
-    require("console maximum of 12 hours")
-    require("CLI maximum of 7 days")
-    require("`$0.005` an hour")
+    require("You can specify allow rules, but not deny rules.")
+    require("a network security group rule’s action is Allow or deny")
+    require("each VPC firewall rule’s action is either `allow` or `deny`")
+    require("For the later AWS brief")
+    require("console maximum is 12 hours")
+    require("AWS CLI maximum is 7 days")
+    require("service control policy is an intersection")
+    require("Block Public Access is on by default")
+    if "route_to_igw and public_ip and sg_allows" in BRIEF and "That is only a conjunction" not in BRIEF:
+        raise AssertionError("exercise B is still only the old conjunction")
+    require("Always subtract 5. The check fails on the Google Cloud cases.")
 
-    addresses, usable, wrong_all, wrong_two = lab2_rules()
-    usable_text = f"{usable:,}"
-    require(f"with 4,096 addresses and {usable_text} usable after the five reserved addresses")
-    require(f"Why are only {usable_text} usable?")
-    require(f"`10.20.0.0/20` has 4,096 addresses and {usable_text} usable")
-    vpc = ipaddress.ip_network("10.20.0.0/16")
-    subnets = list(vpc.subnets(new_prefix=20))
-    first = subnets[0]
-    assert str(first) == "10.20.0.0/20"
-    assert first.num_addresses == addresses == 4096
-    assert first.num_addresses - 5 == usable == 4091
-    assert wrong_all == 4096
-    assert wrong_two == 4094
-    assert str(subnets[1]) == "10.20.16.0/20"
-    assert str(subnets[4]) == "10.20.64.0/20"
-    require("`10.20.16.0/20`")
-    require("`10.20.64.0/20`")
-
-    reserved = reserved_addresses()
-    assert reserved == ["10.20.0.0", "10.20.0.1", "10.20.0.2", "10.20.0.3", "10.20.15.255"]
+    aws, azure, google, wrong_all, wrong_google = lab2_rules()
     network = ipaddress.ip_network("10.20.0.0/20")
-    hosts = list(network.hosts())
+    assert network.num_addresses == 4096
+    assert usable_addresses("aws", 20) == aws == 4091
+    assert usable_addresses("azure", 20) == azure == 4091
+    assert usable_addresses("google", 20) == google == 4092
+    assert wrong_all == 4096
+    assert wrong_google == 4091
+    require("For `10.20.0.0/20`, AWS usable addresses are 4,091.")
+    require("For `10.20.0.0/20`, Azure usable addresses are 4,091.")
+    if BRIEF.count("Google Cloud usable addresses are 4,092.") != 2:
+        raise AssertionError("the Google Cloud usable count must appear in section 4 and in Lab 2")
+    if "Google Cloud usable addresses are 4,091." in BRIEF:
+        raise AssertionError("a Google Cloud usable count was changed to the five-address figure")
+
+    reserved = google_reserved()
+    assert reserved == ["10.20.0.0", "10.20.0.1", "10.20.15.254", "10.20.15.255"]
     assert str(network.network_address) == reserved[0]
-    assert str(network.broadcast_address) == reserved[4]
-    assert reserved[1] == "10.20.0.1"
-    assert reserved[2] == "10.20.0.2"
-    assert reserved[3] == "10.20.0.3"
-    assert hosts[0] == ipaddress.ip_address("10.20.0.1")
+    assert str(network.broadcast_address) == reserved[3]
+    second_last = ipaddress.ip_address(int(network.broadcast_address) - 1)
+    assert str(second_last) == reserved[2]
 
     assert round(2 * 460 / 200, 1) == 4.6
     assert round(2 * 17000 / 200, 1) == 170.0
+
+    gap, restore = recovery_fixture()
+    assert 95 - 60 == gap == 35
+    assert restore == 40
+    require("The fixture’s recovery-point gap is 35 minutes")
+    require("the fixture’s recovery time is 40 minutes")
 
     policy = {
         "Statement": [
@@ -208,13 +238,6 @@ def main():
         ]
     }
     stated = decide_cases()
-    require("`s3:DeleteObject` on `arn:aws:s3:::lab/keep/x` is `explicit-deny`")
-    require("Its check values stay too:")
-    if BRIEF.count("`s3:DeleteObject` on `arn:aws:s3:::lab/keep/x` is `explicit-deny`") < 1:
-        raise AssertionError("kept deny value")
-    # The changes list and the exercise section must agree.
-    if "`s3:DeleteObject` on `arn:aws:s3:::lab/keep/x` is `allow`" in BRIEF:
-        raise AssertionError("brief states the kept deny case as allow")
     actual = (
         decide(policy, "s3:GetObject", "arn:aws:s3:::lab/a.txt"),
         decide(policy, "S3:GETOBJECT", "arn:aws:s3:::lab/a.txt"),
@@ -233,31 +256,28 @@ def main():
         effective(False, False, True),
     )
     assert a_actual == a_stated, (a_actual, a_stated)
-    assert effective(True, True, True) != "allow"
 
-    require("Route true, public address true, security group true: reachable")
-    require("Route false, public address true, security group true: not reachable")
-    require("Route true, public address true, security group false: not reachable")
-    assert reachable(True, True, True)
-    assert not reachable(False, True, True)
-    assert not reachable(True, True, False)
-    assert True  # starter that returns only public_ip would accept the no-route case
-
-    rates, printed_total, printed_share = cost_example()
-    vm_rate, vm_qty, ip_rate, ip_qty, nat_rate, nat_qty, natgb_rate, natgb_qty, obj_rate, obj_qty, out_rate, out_qty = rates
-    lines = [
-        vm_rate * vm_qty,
-        ip_rate * ip_qty,
-        nat_rate * nat_qty,
-        natgb_rate * natgb_qty,
-        obj_rate * obj_qty,
-        out_rate * out_qty,
+    b_stated = exercise_b_cases()
+    b_actual = [
+        usable_addresses("aws", 20),
+        usable_addresses("azure", 20),
+        usable_addresses("google", 20),
+        usable_addresses("google", 24),
+        usable_addresses("azure", 24),
     ]
-    total = sum(lines)
-    share = round(100 * (lines[2] + lines[3]) / total)
-    assert abs(total - printed_total) < 0.001, (total, printed_total)
-    assert share == printed_share, (share, printed_share)
-    assert abs(ip_rate - 0.005) < 1e-9
+    assert b_actual == b_stated, (b_actual, b_stated)
+    always_minus_five = 2 ** (32 - 20) - 5
+    assert always_minus_five != usable_addresses("google", 20)
+
+    rates, printed = design_costs()
+    vm_rate, hours, lb_rate, lb_hours, backup_rate, backup_gb = rates
+    design_a = 2 * vm_rate * hours + backup_rate * backup_gb
+    design_b = design_a + lb_rate * lb_hours
+    assert abs(design_a - printed[0]) < 0.001, (design_a, printed[0])
+    assert abs(design_b - printed[1]) < 0.001, (design_b, printed[1])
+    assert abs((design_b - design_a) - printed[2]) < 0.001
+    require("design A costs `$63.40` and does not survive losing its only zone.")
+    require("Design B costs `$78.00` and still has a copy in the other zone.")
 
     check_time()
     print("all checks passed")
