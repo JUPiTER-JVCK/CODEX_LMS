@@ -130,7 +130,7 @@ blocks = [
                    high = middle
            return low
        ''',
-       hints=['Keep two borders and look in the middle.', 'If the middle key is smaller than the wanted one, the answer is to its right.', 'You wrote this loop as binary search in [Thinking](#thinking). Python has it ready made as `bisect.bisect_left`. Write it once yourself, and return the insertion place when the key is missing.'],
+       hints=['Keep two borders and look in the middle.', 'If the middle key is smaller than the wanted one, the answer is to its right.', 'You wrote this loop as binary search in [Thinking](#thinking). Return the insertion place when the key is missing.'],
        starter='def find(keys, wanted):\n    return 0',
        check='''
        import random
@@ -174,6 +174,39 @@ blocks = [
        assert files[2] == {"a": 1, "d": 0}, "files never change"
        ''',
        why='A deletion has to be written down, because an older file may still contain the value. The mark may be thrown away only when nothing older is left. That is why `compact` over **all** files may drop it and a partial compaction may not.'),
+    EX('dbeng-ex-lru', 'Count buffer misses', 'py',
+       'Write `misses(accesses, frames)`: walk through page numbers in order. Keep at most `frames` pages in memory. A hit does not evict anything; a miss loads the page, evicting the page that was used longest ago if memory is full. Return the number of misses.',
+       '''
+       def misses(accesses, frames):
+           cache, n = [], 0
+           for page in accesses:
+               if page in cache:
+                   cache.remove(page)
+               else:
+                   n += 1
+                   if len(cache) >= frames:
+                       cache.pop()
+               cache.insert(0, page)
+           return n
+       ''',
+       hints=['A request for a page already in the cache still counts as a use.', 'On a miss, load the page; if the cache is full, evict one page to make room.'],
+       starter='def misses(accesses, frames):\n    return len(accesses)',
+       check='assert misses([1,2,3,4,1,2,5,1,2,3,4,5], 3) == 10\nassert misses([], 4) == 0\nassert misses([7,7,7], 1) == 1',
+       why='This is LRU: the page at the end of the list was touched longest ago. A single long scan can still evict everything useful, which is why databases use smarter variants.'),
+    EX('dbeng-ex-depth', 'How deep is the tree?', 'py',
+       'Write `depth(rows, keys_per_page)`: return how many B-tree levels are needed for `rows` keys when each page holds up to `keys_per_page` keys, matching the depth calculation above the btree lab. Return 0 when `rows` is 0.',
+       '''
+       import math
+
+       def depth(rows, keys_per_page):
+           if rows <= 0:
+               return 0
+           return math.ceil(math.log(rows) / math.log(keys_per_page))
+       ''',
+       hints=['Each level shrinks the search space by about `keys_per_page`.', 'Zero rows means no tree yet.'],
+       starter='def depth(rows, keys_per_page):\n    return rows',
+       check='import math\nassert depth(0, 300) == 0\nassert depth(10_000, 300) == 2\nassert depth(1_000_000, 300) == 3\nassert depth(100, 10) == math.ceil(math.log(100, 10))',
+       why='Each level divides the key space by hundreds, so even billions of rows are a handful of page reads from the root.'),
     CHECK('dbeng-check', 'Check your understanding',
           Q('A query needs 80% of a table. What will a good planner do, even if there is an index?', [('Scan the table', True), ('Use the index', False), ('Refuse', False)], 'Visiting rows one by one through an index would touch the same pages many times.'),
           Q('There is an index on (user_id, created). Which filter cannot use it well?', [('created > yesterday', True), ('user_id = 7', False), ('user_id = 7 AND created > yesterday', False)], 'The index is sorted by user first. Without a user the matching rows are spread over all of it.'),

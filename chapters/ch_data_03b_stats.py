@@ -117,7 +117,7 @@ blocks = [
     P('That settles the two thermometers from the first paragraph. The combined uncertainty, 0.18, is smaller than that of the better instrument. Bad data, honestly described, still help.'),
     H2('Practice', 'practice'),
     EX('stats-ex-permutation', 'Shuffle the labels', 'py',
-       'Write `p_value(a, b, stat, rounds, rng)`. `stat` is a function such as `statistics.median`. Compute the absolute difference between `stat(a)` and `stat(b)`. Shuffle all values together `rounds` times with `rng.shuffle`, split them into groups of the original sizes, and return the share of rounds in which the difference was at least as large.',
+       'Write `p_value(a, b, stat, rounds, rng)`. `stat` is a function such as `statistics.median`. Return the **permutation p-value** from the significance section: how often shuffling the pooled values into two groups of the original sizes produces a gap at least as large as the one you actually saw.',
        '''
        def p_value(a, b, stat, rounds, rng):
            seen = abs(stat(a) - stat(b))
@@ -131,6 +131,44 @@ blocks = [
        starter='def p_value(a, b, stat, rounds, rng):\n    return 0.05',
        check='import random, statistics as st\nr = random.Random(2)\nassert p_value([1,2,3],[1,2,3], st.median, 200, r) == 1.0\nassert p_value(range(10), range(100,110), st.mean, 500, r) < 0.01\nx = [5,6,7,8]; p_value(x, [1,2], st.mean, 5, r); assert x == [5,6,7,8]\nassert 0.2 < p_value([1,5,9,4],[2,6,8,5,4], st.mean, 2000, r) <= 1',
        why='If the labels meant nothing, any other distribution of them would be just as good. So you count how often chance alone does as well as reality did. No assumption about a bell curve is needed, and it works for the median too.'),
+    EX('stats-ex-wilson', 'Interval for a proportion', 'py',
+       'Write `wilson(passed, n, z=1.96)`: return `(low, high)` for the Wilson score interval of a success rate, using the recipe from the proportions section of this chapter.',
+       '''
+       from math import sqrt
+
+       def wilson(passed, n, z=1.96):
+           p = passed / n
+           middle = (p + z*z / (2*n)) / (1 + z*z / n)
+           half = z * sqrt(p*(1-p)/n + z*z / (4*n*n)) / (1 + z*z / n)
+           return middle - half, middle + half
+       ''',
+       hints=['The percentages section introduces Wilson intervals for small samples and extreme proportions.', 'Before you split into low and high, the same adjustment applies to centre and width.'],
+       starter='def wilson(passed, n, z=1.96):\n    p = passed / n\n    return p, p',
+       check='from math import isclose\nlow, high = wilson(20, 20)\nassert low > 0.838 and isclose(high, 1.0)\nl, h = wilson(1, 40)\nassert l < 0.05 and h > 0.1\nassert wilson(0, 10)[0] < 0.001\nl, h = wilson(63, 100)\nassert isclose(l, 0.5322034757513312) and isclose(h, 0.7181778743049083)\nl, h = wilson(630, 1000)\nassert isclose(l, 0.5996311529703994) and isclose(h, 0.659373853397139)',
+       why='The naive interval says 100% when every trial passes, which is absurd for a small test. Wilson widens the ends so that rare events do not look certain.'),
+    EX('stats-ex-sem', 'Standard error', 'py',
+       'Write `standard_error(population_stdev, n)`: return the **standard error** from the sampling section — how far sample averages typically spread from the true mean, given the population spread and sample size `n`.',
+       '''
+       from math import sqrt
+
+       def standard_error(population_stdev, n):
+           return population_stdev / sqrt(n)
+       ''',
+       hints=['The chapter links spread of averages to sample size through a square-root law.', 'Take the population spread figure from that formula block, not a sample-corrected variant.'],
+       starter='def standard_error(population_stdev, n):\n    return population_stdev / n',
+       check='from math import isclose\nassert isclose(standard_error(20, 10), 20 / 10 ** 0.5)\nassert isclose(standard_error(20, 40), 20 / 40 ** 0.5)\nassert standard_error(5, 1) == 5',
+       why='Averages of samples spread with the square root law: four times the data halves the uncertainty, not quarters it.'),
+    EX('stats-ex-combine', 'Fuse two uncertain measurements', 'py',
+       'Two readings `a` and `b` have known variances `var_a` and `var_b`. Write `combine(a, var_a, b, var_b)`: return `(estimate, variance)` for the best weighted average and its combined variance, as in the Kalman section.',
+       '''
+       def combine(a, var_a, b, var_b):
+           weight = var_b / (var_a + var_b)
+           return weight * a + (1 - weight) * b, var_a * var_b / (var_a + var_b)
+       ''',
+       hints=['The sharper reading, the one with smaller variance, should pull the average more.', 'After fusion, the uncertainty should be smaller than either variance on its own.'],
+       starter='def combine(a, var_a, b, var_b):\n    return (a + b) / 2, var_a + var_b',
+       check='from math import isclose\nest, var = combine(20.9, 0.16, 21.4, 0.04)\nassert isclose(est, 21.3, abs_tol=0.05)\nassert isclose(var, 0.032)\nassert isclose(combine(5, 1, 5, 3)[0], 5)',
+       why='More weight goes to the sharper instrument. The result is better than either source alone.'),
     CHECK('stats-check', 'Check your understanding',
           Q('You want an interval half as wide. How much more data do you need?', [('Four times as much', True), ('Twice as much', False)], 'Uncertainty shrinks with the square root of the sample size.'),
           Q('A test passed 20 out of 20. What can you say?', [('The true rate is probably above about 84%', True), ('The true rate is 100%', False), ('Nothing at all', False)], 'The Wilson interval for 20 of 20 starts near 84%.'),
