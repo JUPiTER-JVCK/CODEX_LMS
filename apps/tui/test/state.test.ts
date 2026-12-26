@@ -54,3 +54,18 @@ test("completed and unknown fields survive a round trip", () => {
   assert.equal(saved.future.n, 2);
   assert.equal(saved.theme, "light");
 });
+
+test("a file with an unknown field and a format number keeps both", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "codex-state-"));
+  const file = path.join(dir, "state.json");
+  fs.writeFileSync(file, JSON.stringify({ done: { a: 1 }, format: 1, futureNote: "keep-me" }));
+  const store = new Store(file);
+  assert.ok(store.isDone("a"));
+  assert.deepEqual(store.completed, {});
+  store.theme = "dark";
+  store.flush();
+  const saved = JSON.parse(fs.readFileSync(file, "utf8"));
+  assert.equal(saved.futureNote, "keep-me");
+  assert.equal(saved.format, 1);
+  assert.equal(saved.completed.a, undefined);
+});

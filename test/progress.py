@@ -1,4 +1,4 @@
-"""Export and import of saved progress: validation, preview-before-write, old saves, and the completed field.
+"""Export and import of saved progress: validation, preview, merge, replace, format version, unknown fields, old saves, and the completed field.
 
 The progress widget is mounted on #values.
 
@@ -62,6 +62,19 @@ def main():
 
         v = page.evaluate('x => window.__progress.validateProgress(x)', old_save)
         check(v['ok'] and v['data']['done']['a'] == 1 and v['data'].get('completed') == {}, 'old saves without completed validate')
+        check(page.evaluate('() => window.__core.S.done.a') == 1, 'an old done item still loads as done')
+        check(page.evaluate("() => (window.__core.S.completed || {}).a") in (None, ''), 'an old done item is left with no completion date')
+
+        no_format = page.evaluate('x => window.__progress.validateProgress(x)', {'done': {'ex-1': 1}})
+        check(no_format['ok'], 'a file with no format number is accepted')
+        format_one = page.evaluate('x => window.__progress.validateProgress(x)', {'format': 1, 'done': {'ex-1': 1}})
+        check(format_one['ok'] and format_one['data'].get('format') == 1, 'format 1 is accepted')
+        newer = page.evaluate('x => window.__progress.validateProgress(x)', {'format': 2, 'done': {'ex-1': 1}})
+        check(not newer['ok'] and 'format 2' in (newer.get('error') or '') and 'format 1' in (newer.get('error') or ''), 'a newer format is refused with a clear message')
+
+        unknown = {'vals': {'host': '10.0.0.1'}, 'done': {'a': 1}, 'theme': 'dark', 'last': 'dns', 'futureNote': 'keep-me'}
+        kept = page.evaluate('x => window.__progress.validateProgress(x)', unknown)
+        check(kept['ok'] and kept['data'].get('futureNote') == 'keep-me', 'the importer keeps a field it does not know')
 
         bad_file = page.evaluate('x => window.__progress.validateProgress(x)', {'done': 'not-an-object'})
         check(not bad_file['ok'], 'invalid done is rejected')
@@ -86,7 +99,9 @@ def main():
             preview_path = tmp.name
         page.set_input_files('[data-pg="file"]', preview_path)
         page.wait_for_timeout(150)
-        check('Replace my progress' in page.inner_text('[data-pg="slot"]'), 'preview is shown before write')
+        preview = page.inner_text('[data-pg="slot"]')
+        check('Replace my progress' in preview and 'Merge' in preview, 'preview offers merge and replace before write')
+        check('Merge would unmark' in preview and 'Replace would unmark' in preview, 'preview shows what merge and replace would change')
         check(page.evaluate("() => localStorage.getItem('ppp-v1')") == ls_before, 'choosing a file and seeing the preview does not change localStorage')
         page.click('[data-pg="cancel"]')
         page.wait_for_timeout(100)
@@ -163,6 +178,79 @@ def main():
         still = page2.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
         check(still.get('vals', {}).get('host') == '10.0.0.1', 'bad file leaves storage alone')
         page2.close()
+
+        page3 = fresh(browser, 'values', unknown)
+        page3.wait_for_timeout(500)
+        check(page3.evaluate("() => window.__core.S.futureNote") == 'keep-me', 'the web reader keeps an unknown field on load')
+        page3.evaluate('() => { window.__core.S.theme = "dark"; window.__core.save(); }')
+        page3.wait_for_timeout(500)
+        saved_unknown = page3.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
+        check(saved_unknown.get('futureNote') == 'keep-me', 'the web reader keeps an unknown field on save')
+        page3.reload()
+        page3.wait_for_timeout(600)
+        check(page3.evaluate("() => window.__core.S.futureNote") == 'keep-me', 'the unknown field is still there after a reload')
+        snap = page3.evaluate('() => window.__progress.snapshotState(window.__core.S)')
+        check(snap.get('futureNote') == 'keep-me' and snap.get('format') == 1, 'export writes the unknown field and format 1')
+        check((page3.evaluate("() => window.__core.S.completed || {}") or {}).get('a') in (None, ''), 'loading an old done item does not invent a completion date')
+        saved_old = page3.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
+        check((saved_old.get('completed') or {}).get('a') in (None, ''), 'saving an old done item does not invent a completion date')
+
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as tmp:
+            json.dump({'format': 2, 'done': {'ex-1': 1}}, tmp)
+            newer_path = tmp.name
+        page3.set_input_files('[data-pg="file"]', newer_path)
+        page3.wait_for_timeout(200)
+        newer_msg = page3.text_content('[data-pg="msg"]') or ''
+        check('format 2' in newer_msg and 'format 1' in newer_msg, 'import refuses a newer format with a clear message')
+        still_unknown = page3.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
+        check(still_unknown.get('futureNote') == 'keep-me' and still_unknown.get('vals', {}).get('host') == '10.0.0.1', 'a newer format leaves current progress alone')
+        os.unlink(newer_path)
+
+        merge_file = {
+            'vals': {'host': '192.168.1.1', 'port': '443'},
+            'done': {'b': 1},
+            'completed': {'b': '2025-03-04'},
+            'theme': 'light',
+            'last': 'welcome',
+            'futureNote': 'from-file',
+            'extraFromFile': 7,
+        }
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as tmp:
+            json.dump(merge_file, tmp)
+            merge_path = tmp.name
+        page3.set_input_files('[data-pg="file"]', merge_path)
+        page3.wait_for_timeout(150)
+        rows = page3.eval_on_selector_all('.pg-sum tr', 'els => els.map(e => [e.children[0].textContent, e.children[1].textContent])')
+        row = {a: b for a, b in rows}
+        check(row.get('Merge would unmark') == 'none', 'merge preview says finished items stay marked')
+        check(row.get('Replace would unmark') == 'a', 'replace preview names the item that would be unmarked')
+        check(row.get('Merge would mark') == 'b', 'merge preview names the item the file would add')
+        page3.click('[data-pg="merge"]')
+        page3.wait_for_timeout(500)
+        merged = page3.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
+        check(merged.get('done', {}).get('a') not in (None, False), 'merge keeps an item that was already done')
+        check(merged.get('done', {}).get('b') not in (None, False), 'merge adds an item the file marks done')
+        check(merged.get('vals', {}).get('host') == '10.0.0.1', 'merge keeps a value the reader already set')
+        check(merged.get('vals', {}).get('port') == '443', 'merge fills in a value that was empty')
+        check(merged.get('theme') == 'dark', 'merge keeps the current theme')
+        check(merged.get('futureNote') == 'keep-me', 'merge keeps the unknown field already saved')
+        check(merged.get('extraFromFile') == 7, 'merge keeps an unknown field from the file')
+        check((merged.get('completed') or {}).get('a') in (None, ''), 'merge does not invent a date for an old done item')
+        check((merged.get('completed') or {}).get('b') == '2025-03-04', 'merge copies a completion date the file recorded')
+        check('Progress merged' in (page3.text_content('[data-pg="msg"]') or ''), 'merge leaves the merged message on My Values')
+
+        page3.set_input_files('[data-pg="file"]', merge_path)
+        page3.wait_for_timeout(150)
+        page3.click('[data-pg="confirm"]')
+        page3.wait_for_timeout(500)
+        replaced = page3.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
+        check(replaced.get('done', {}).get('a') in (None, False), 'replace unmarks an item the file does not mark done')
+        check(replaced.get('done', {}).get('b') not in (None, False), 'replace marks the item from the file')
+        check(replaced.get('vals', {}).get('host') == '192.168.1.1', 'replace writes the file value')
+        check(replaced.get('extraFromFile') == 7, 'replace keeps an unknown field from the file')
+        check(replaced.get('futureNote') == 'from-file', 'replace writes the unknown field from the file')
+        os.unlink(merge_path)
+        page3.close()
         browser.close()
 
     grid_src = open(os.path.join(ROOT, 'src/ws-code-d-grid.js'), encoding='utf-8').read()

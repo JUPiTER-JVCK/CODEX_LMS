@@ -26,11 +26,15 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flushSave();
   });
+  var STATE_KNOWN = { vals: 1, done: 1, completed: 1, theme: 1, last: 1, open: 1 };
   function loaded(x) {
     if (x && typeof x === 'object') {
       S.vals = x.vals || {}; S.done = x.done || {};
+      // Old saves that marked an item done have no date. Leave the date empty; do not invent one.
       S.completed = x.completed && typeof x.completed === 'object' && !Array.isArray(x.completed) ? x.completed : {};
       S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null;
+      Object.keys(S).forEach(function (k) { if (!STATE_KNOWN[k] && !(k in x)) delete S[k]; });
+      Object.keys(x).forEach(function (k) { if (!STATE_KNOWN[k]) S[k] = x[k]; });
       if (S.done['rfdev-layers-ex-ad'] && (S.done['ble-ex-ad'] === undefined || S.done['ble-ex-ad'] === false)) S.done['ble-ex-ad'] = S.done['rfdev-layers-ex-ad'];
     }
   }

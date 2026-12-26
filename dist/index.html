@@ -4780,11 +4780,15 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flushSave();
   });
+  var STATE_KNOWN = { vals: 1, done: 1, completed: 1, theme: 1, last: 1, open: 1 };
   function loaded(x) {
     if (x && typeof x === 'object') {
       S.vals = x.vals || {}; S.done = x.done || {};
+      // Old saves that marked an item done have no date. Leave the date empty; do not invent one.
       S.completed = x.completed && typeof x.completed === 'object' && !Array.isArray(x.completed) ? x.completed : {};
       S.theme = x.theme || ''; S.last = x.last || ''; S.open = Array.isArray(x.open) ? x.open : null;
+      Object.keys(S).forEach(function (k) { if (!STATE_KNOWN[k] && !(k in x)) delete S[k]; });
+      Object.keys(x).forEach(function (k) { if (!STATE_KNOWN[k]) S[k] = x[k]; });
       if (S.done['rfdev-layers-ex-ad'] && (S.done['ble-ex-ad'] === undefined || S.done['ble-ex-ad'] === false)) S.done['ble-ex-ad'] = S.done['rfdev-layers-ex-ad'];
     }
   }
@@ -6578,6 +6582,8 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
   if (!K) return;
   var h = K.h, esc = K.esc, W = window.__widgets = window.__widgets || {};
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var FORMAT = 1;
+  var KNOWN = { vals: 1, done: 1, theme: 1, last: 1, open: 1, completed: 1, format: 1 };
 
   /** True when s is YYYY-MM-DD and names a real calendar day (rejects 2025-02-30 and 2025-13-40). */
   function isRealCalendarDate(s) {
@@ -6594,14 +6600,32 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
+  function clone(v) {
+    return v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+  }
+
+  function isMarked(v) { return v !== undefined && v !== false && v !== null; }
+
   function doneCount(done) {
     var n = 0;
-    Object.keys(done || {}).forEach(function (k) { if (done[k] !== undefined && done[k] !== false) n++; });
+    Object.keys(done || {}).forEach(function (k) { if (isMarked(done[k])) n++; });
     return n;
+  }
+
+  function markedIds(done) {
+    return Object.keys(done || {}).filter(function (k) { return isMarked(done[k]); }).sort();
   }
 
   function validateProgress(obj) {
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, error: 'The file must be a single JSON object.' };
+    if (obj.format !== undefined) {
+      if (typeof obj.format !== 'number' || obj.format % 1 !== 0 || obj.format < 1) {
+        return { ok: false, error: 'The format field must be a whole number of 1 or more.' };
+      }
+      if (obj.format > FORMAT) {
+        return { ok: false, error: 'This file uses progress format ' + obj.format + '. This reader understands format ' + FORMAT + ' and files with no format number. Update the book, then import the file again.' };
+      }
+    }
     if (obj.vals !== undefined && (typeof obj.vals !== 'object' || Array.isArray(obj.vals) || obj.vals === null)) return { ok: false, error: 'The vals field must be an object when present.' };
     if (obj.done !== undefined && (typeof obj.done !== 'object' || Array.isArray(obj.done) || obj.done === null)) return { ok: false, error: 'The done field must be an object when present.' };
     if (obj.theme !== undefined && typeof obj.theme !== 'string') return { ok: false, error: 'The theme field must be a string when present.' };
@@ -6622,50 +6646,116 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
       open: Array.isArray(obj.open) ? obj.open : null,
       completed: obj.completed && typeof obj.completed === 'object' ? obj.completed : {}
     };
+    if (obj.format !== undefined) data.format = obj.format;
     Object.keys(obj).forEach(function (k) {
-      if (k === 'vals' || k === 'done' || k === 'theme' || k === 'last' || k === 'open' || k === 'completed') return;
+      if (KNOWN[k]) return;
       data[k] = obj[k];
     });
     return { ok: true, data: data };
   }
 
   function snapshotState(S) {
-    var base = {};
-    try {
-      if (window.__store && window.__store.load) base = window.__store.load() || {};
-      else base = JSON.parse(localStorage.getItem('ppp-v1') || '{}') || {};
-    } catch (e) { base = {}; }
-    if (!base || typeof base !== 'object' || Array.isArray(base)) base = {};
-    var snap = Object.assign({}, base, {
-      vals: JSON.parse(JSON.stringify(S.vals || {})),
-      done: JSON.parse(JSON.stringify(S.done || {})),
+    S = S || {};
+    var snap = {
+      vals: clone(S.vals || {}),
+      done: clone(S.done || {}),
       theme: S.theme || '',
       last: S.last || '',
-      open: Array.isArray(S.open) ? S.open.slice() : S.open,
-      completed: JSON.parse(JSON.stringify(S.completed || {}))
+      open: Array.isArray(S.open) ? S.open.slice() : (S.open === undefined ? null : S.open),
+      completed: clone(S.completed || {}),
+      format: FORMAT
+    };
+    Object.keys(S).forEach(function (k) {
+      if (KNOWN[k] || k === 'format') return;
+      snap[k] = clone(S[k]);
     });
-    return validateProgress(snap).data;
+    var checked = validateProgress(snap);
+    return checked.ok ? checked.data : snap;
+  }
+
+  /** Merge keeps every item that is already done. It never invents a completion date. */
+  function mergeProgress(current, incoming) {
+    current = current || {};
+    incoming = incoming || {};
+    var out = snapshotState(current);
+    out.vals = clone(current.vals || {});
+    Object.keys(incoming.vals || {}).forEach(function (k) {
+      if (out.vals[k] === undefined || out.vals[k] === '') out.vals[k] = incoming.vals[k];
+    });
+    out.done = clone(current.done || {});
+    Object.keys(incoming.done || {}).forEach(function (id) {
+      if (!isMarked(out.done[id]) && isMarked(incoming.done[id])) out.done[id] = incoming.done[id];
+    });
+    out.completed = clone(current.completed || {});
+    Object.keys(incoming.completed || {}).forEach(function (id) {
+      if (!out.completed[id] && incoming.completed[id]) out.completed[id] = incoming.completed[id];
+    });
+    out.theme = current.theme || '';
+    out.last = current.last || '';
+    out.open = Array.isArray(current.open) ? current.open.slice() : (current.open == null ? null : current.open);
+    Object.keys(incoming).forEach(function (k) {
+      if (KNOWN[k]) return;
+      if (out[k] === undefined) out[k] = clone(incoming[k]);
+    });
+    out.format = FORMAT;
+    return out;
   }
 
   function previewLine(label, value) {
     return '<tr><td>' + esc(label) + '</td><td>' + esc(value) + '</td></tr>';
   }
 
+  function idList(ids) {
+    if (!ids.length) return 'none';
+    if (ids.length <= 8) return ids.join(', ');
+    return ids.slice(0, 8).join(', ') + ' and ' + (ids.length - 8) + ' more';
+  }
+
+  function changedIds(beforeDone, afterDone, wantMarked) {
+    var ids = {};
+    Object.keys(beforeDone || {}).forEach(function (k) { ids[k] = 1; });
+    Object.keys(afterDone || {}).forEach(function (k) { ids[k] = 1; });
+    return Object.keys(ids).filter(function (id) {
+      var was = isMarked((beforeDone || {})[id]);
+      var now = isMarked((afterDone || {})[id]);
+      return wantMarked ? (!was && now) : (was && !now);
+    }).sort();
+  }
+
+  function addedValKeys(before, after) {
+    return Object.keys(after.vals || {}).filter(function (k) {
+      return (before.vals || {})[k] !== after.vals[k];
+    }).sort();
+  }
+
   function previewHtml(data, current) {
+    current = snapshotState(current || {});
+    var merged = mergeProgress(current, data);
+    var mergeAdd = changedIds(current.done, merged.done, true);
+    var mergeDrop = changedIds(current.done, merged.done, false);
+    var replaceAdd = changedIds(current.done, data.done, true);
+    var replaceDrop = changedIds(current.done, data.done, false);
     var theme = data.theme || 'system';
     if (theme !== 'light' && theme !== 'dark') theme = 'system';
     var last = data.last || '(none)';
     var ch = data.last && K.BYID && K.BYID[data.last] ? K.BYID[data.last].title : '';
     if (ch) last += ' — ' + ch;
-    var rows = previewLine('Practice items marked done', String(doneCount(data.done))) +
-      previewLine('Placeholder values set', String(Object.keys(data.vals || {}).length)) +
-      previewLine('Completion dates recorded', String(Object.keys(data.completed || {}).length)) +
-      previewLine('Theme', theme) +
-      previewLine('Last chapter', last);
-  if (current) {
-      rows += previewLine('Would replace', doneCount(current.done) + ' done now → ' + doneCount(data.done) + ' in the file');
-    }
-    return '<div class="pg-preview co co-warn"><div class="ch">Preview import</div><p>Nothing changes until you press <strong>Replace my progress</strong>. A bad file never reaches this step.</p><table class="pg-sum"><tbody>' + rows + '</tbody></table><div class="pg-actions"><button type="button" class="btn" data-pg="confirm">Replace my progress</button><button type="button" class="btn sec" data-pg="cancel">Cancel</button></div></div>';
+    var rows = previewLine('Practice items marked done in the file', String(doneCount(data.done))) +
+      previewLine('Placeholder values in the file', String(Object.keys(data.vals || {}).length)) +
+      previewLine('Completion dates in the file', String(Object.keys(data.completed || {}).length)) +
+      previewLine('Theme in the file', theme) +
+      previewLine('Last chapter in the file', last) +
+      previewLine('Merge would mark', idList(mergeAdd)) +
+      previewLine('Merge would unmark', idList(mergeDrop)) +
+      previewLine('Merge would change values', idList(addedValKeys(current, merged))) +
+      previewLine('Replace would mark', idList(replaceAdd)) +
+      previewLine('Replace would unmark', idList(replaceDrop)) +
+      previewLine('Replace would change values', idList(addedValKeys(current, data)));
+    return '<div class="pg-preview co co-warn"><div class="ch">Preview import</div>' +
+      '<p>Nothing changes until you choose <strong>Merge</strong> or <strong>Replace my progress</strong>. A bad file never reaches this step.</p>' +
+      '<p>Merge keeps every item you have already finished and adds finished items from the file. It keeps the values, theme and last chapter you have now, and fills in only what is still empty. Replace writes the file over your current progress.</p>' +
+      '<table class="pg-sum"><tbody>' + rows + '</tbody></table>' +
+      '<div class="pg-actions"><button type="button" class="btn" data-pg="merge">Merge</button><button type="button" class="btn" data-pg="confirm">Replace my progress</button><button type="button" class="btn sec" data-pg="cancel">Cancel</button></div></div>';
   }
 
   function downloadJson(obj) {
@@ -6694,9 +6784,23 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
     a.click();
   }
 
+  function applyImported(state, message) {
+    window.__applyState(state);
+    K.save();
+    K.updateProgress();
+    K.refreshChips();
+    var live = document.querySelector('[data-pg="msg"]');
+    if (live) {
+      live.hidden = false;
+      live.textContent = message;
+      live.className = 'pg-msg sub pg-ok';
+    }
+    K.toast(message);
+  }
+
   W.progress = function () {
     var root = h('div', { class: 'pg-wrap' });
-    root.innerHTML = '<h4 class="s">Export and import</h4><p>Download a copy of your saved progress, or restore one from a file. Import shows a preview first and changes nothing until you confirm.</p>' +
+    root.innerHTML = '<h4 class="s">Export and import</h4><p>Download a copy of your saved progress, or restore one from a file. Import shows a preview of merge and replace, and changes nothing until you choose one.</p>' +
       '<div class="pg-row"><button type="button" class="btn" data-pg="export">Export progress</button>' +
       '<button type="button" class="btn sec" data-pg="pick">Import progress</button>' +
       '<input type="file" accept="application/json,.json" hidden data-pg="file"></div>' +
@@ -6730,18 +6834,12 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
       }
       if (act === 'pick') { fileIn.value = ''; fileIn.click(); return; }
       if (act === 'cancel') { clearPending(); setMsg('Import cancelled.'); return; }
+      if (act === 'merge' && pending) {
+        applyImported(mergeProgress(snapshotState(K.S), pending), 'Progress merged.');
+        return;
+      }
       if (act === 'confirm' && pending) {
-        window.__applyState(pending);
-        K.save();
-        K.updateProgress();
-        K.refreshChips();
-        var live = document.querySelector('[data-pg="msg"]');
-        if (live) {
-          live.hidden = false;
-          live.textContent = 'Progress imported.';
-          live.className = 'pg-msg sub pg-ok';
-        }
-        K.toast('Progress imported');
+        applyImported(pending, 'Progress imported.');
         return;
       }
     });
@@ -6773,15 +6871,18 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
   };
 
   window.__progress = {
+    FORMAT: FORMAT,
     validateProgress: validateProgress,
     isRealCalendarDate: isRealCalendarDate,
     snapshotState: snapshotState,
+    mergeProgress: mergeProgress,
     downloadJson: downloadJson,
     todayISO: todayISO,
     doneCount: doneCount,
     previewHtml: previewHtml
   };
-})();</script>
+})();
+</script>
 <script>
 /* Web APIs chapter widgets: API console (against the in-page practice server) and a token-bucket rate limiter. */
 (function () {
