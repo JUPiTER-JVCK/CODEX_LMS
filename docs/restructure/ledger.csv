@@ -1374,3 +1374,8 @@ cmd-set-difference set.difference(),card,py-data/sets,py-data/sets,changed,"Task
 6f97f2fc2c13,code,text/recipes,text/recipes,merged,"Task 1B: the same uniq -d recipe follows the new ips.txt"
 40684b189d86,code,cheats/textpipes,cheats/textpipes,merged,"Task 1B: the top clients of access.log changed when the lab log was rewritten"
 e640771369aa,code,web-capstone/preview,web-capstone/preview,merged,"Step 3: the dashboard preview adds a polling switch and stops polling while the tab is hidden"
+a6f149a22142,code,cloud/storage,cloud/storage,merged,"Wave 1: the storage example no longer uses $RANDOM"
+ffe86b06890c,code,cloud/vpc,cloud/vpc,merged,"Wave 1: the subnet runnable subtracts the five addresses AWS reserves"
+cd94241dc3cc,code,hack-rules/lab,hack-rules/lab,merged,"Wave 1: the Colima install line also installs Compose and Buildx"
+cloud-ex-design-a-small-deployment,exercise,cloud/homelab,cloud/practice,changed,"Wave 1: the kept design task also asks for zones, the three firewall names and a backup"
+devtools-ch-devtools-checkpoint,checkpoint,devtools/practice,devtools/practice,changed,"Wave 1: two questions added for CORS and mixed content"

@@ -1,0 +1,10 @@
+both-up ok=20 fail=0 codes=     20 200; bodies=     11 zone-a;      9 zone-b;
+both-up sample_status=200
+zone-b-stopped ok=19 fail=1 codes=     19 200;      1 curl-fail; bodies=     19 zone-a;
+zone-b-stopped sample_status=200
+both-stopped ok=0 fail=20 codes=     19 502;      1 curl-fail; bodies=      1 ;
+both-stopped sample_status=502
+same-zone-up ok=20 fail=0 codes=     20 200; bodies=     20 zone-a;
+same-zone-up sample_status=200
+same-zone-stopped ok=0 fail=20 codes=     18 502;      2 curl-fail; bodies=      1 ;
+same-zone-stopped sample_status=502

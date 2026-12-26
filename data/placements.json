@@ -175,6 +175,11 @@
    "file": "0350",
    "section": ""
   },
+  "hdmi": {
+   "part": "found",
+   "file": "0352",
+   "section": ""
+  },
   "hw-embedded": {
    "part": "found",
    "file": "0355",
@@ -393,6 +398,11 @@
   "containers": {
    "part": "srv",
    "file": "0770",
+   "section": ""
+  },
+  "docker": {
+   "part": "srv",
+   "file": "0775",
    "section": ""
   },
   "cloud": {
@@ -1083,6 +1093,7 @@
   "Running services": [
    "servers",
    "containers",
+   "docker",
    "cloud",
    "terraform"
   ],
@@ -1370,6 +1381,8 @@
   "os-internals": "Programs ask, and the kernel decides. It lends each of them the processor for a few thousandths of a second, in turn.",
   "cloud": "The more you rent, the less you have to look after. In every column the data remain your own responsibility.",
   "containers": "Three containers, one kernel, shared layers. On the right a cluster replaces one that died, without asking anybody.",
+  "docker": "A tag can move. The digest names the bytes, and process 1 still has to handle the stop.",
+  "hdmi": "The narrowest limit on the path decides the mode. A range of 24 to 120 Hz is not a list of modes.",
   "terraform": "Write down what should be there, read what would change, and only then let it happen.",
   "distributed": "A cable is cut, and five machines become three and two. Only the larger group may decide, so there are never two truths.",
   "reliability": "The average would look fine, but people remember the slow end on the right. A budget says how much of it is allowed.",

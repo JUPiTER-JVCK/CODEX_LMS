@@ -1,13 +1,26 @@
 from lib import *
+from wave1_defs import CLOUD
+from wave1_cloud_more import CLOUD_MORE
+from wave1_cloud_more2 import CLOUD_MORE2
+from wave1_more3 import CLOUD3
+import base64, hashlib
+from pathlib import Path
+
+def lab(ident):
+    return WIDGET('wavelab', id=ident, **CLOUD[ident])
+
+def shipped(rel, name):
+    data = (Path(__file__).resolve().parents[1] / rel).read_bytes()
+    return {'name': name, 'sha': hashlib.sha256(data).hexdigest(), 'b64': base64.b64encode(data).decode()}
+
 
 blocks = [
-    P('''[Containers and Kubernetes](#containers) packed a service into an image and ran it on your Mac. "The cloud" is other people's
-    computers, rented by the minute through an API. That sentence is glib but useful: everything so far still applies. Cloud servers
+    P('''The cloud is other people's computers, rented by the minute through an API. [Docker in Depth](#docker) is the chapter just read. [Containers and Kubernetes](#containers) remains the first image. That sentence is glib but useful: everything so far still applies. Cloud servers
     are Linux machines running services behind reverse proxies, managed through REST APIs, protected with TLS and signed requests.
     What changes is that the network, the disks, the firewalls and even the permissions are now software you configure, mostly with
-    JSON, and mistakes are one API call away from the whole internet. This chapter uses AWS names because they are the most common,
-    and gives the Azure and Google Cloud equivalents. You do not need an account to do the labs: the VPC and IAM simulators and the
+    JSON, and mistakes are one API call away from the whole internet. This chapter teaches the idea first, then the AWS, Azure and Google Cloud names. You do not need an account to do the labs: the VPC and IAM simulators and the
     Python work all run on your Mac or in this page.'''),
+    *CLOUD_MORE['opening'],
 
     H2('What you are actually renting', 'models'),
     P('''NIST's definition (SP 800-145) names five characteristics: on-demand self-service, broad network access, resource pooling,
@@ -34,8 +47,7 @@ blocks = [
     provider's side rarely fails. That is why this chapter spends as long on networks and permissions as on servers.'''),
 
     H2('Regions, zones and latency', 'regions'),
-    P('''A **region** is a geographic area such as `us-east-1` (northern Virginia) or `eu-west-2` (London). Each region has several
-    **availability zones** (AZs): separate data centres with their own power and cooling, a few milliseconds apart. Spread a service across
+    P('''A **region** is a geographic area such as `us-east-1` (northern Virginia) or `eu-west-2` (London). Each region has several failure domains. AWS and Azure call one an **availability zone**. Google Cloud calls one a **zone**: separate data centres with their own power and cooling, a few milliseconds apart. Spread a service across
     two or more AZs and one building can fail without taking you down. Pick a region by where your users are, which laws apply to the data,
     which services exist there and the price, which differs between regions.'''),
     RUN('''
@@ -49,6 +61,8 @@ blocks = [
     P('''No amount of money removes that floor. It is why CDNs (content delivery networks) cache content near users, why chatty APIs
     feel slow across oceans, and why the database should sit in the same region (ideally the same AZ) as the code that queries it.'''),
 
+    *CLOUD_MORE['regions'],
+    *CLOUD_MORE2['regions'],
     H2('Compute: VMs, containers and functions', 'compute'),
     P('''A **virtual machine** (EC2 instance, Azure VM, Compute Engine instance) is the closest thing to your own server: you pick an image
     (Ubuntu, Debian, Amazon Linux), a size (CPUs and memory), a disk and a network, and you get SSH access. Everything from [the Server Basics
@@ -93,12 +107,10 @@ blocks = [
     P('''**Object storage** is the cloud's most important invention. A **bucket** holds objects addressed by a **key** such as
     `reports/2026/q3.csv`: the slashes are just characters, not real folders. You read and write whole objects through a REST API (`PUT`
     and `GET`), it scales to any size, and S3 is designed for 99.999999999% (eleven nines) durability by storing copies across several AZs.
-    Objects are private by default; since April 2023, new S3 buckets block public access unless you deliberately turn that off.'''),
-    P('''To give someone temporary access to one private object without making it public or sharing your keys, generate a **presigned
-    URL**: a link whose query string carries an expiry time and an HMAC signature made with your credentials (the same idea as the webhook
-    signatures in [the APIs chapter](#apis)). Anyone with the link can download that object until it expires, and nothing else.'''),
+    Objects are private by default. A new bucket blocks public access unless that block is turned off. The April 2023 date is not taught here.'''),
+    P('''A temporary link to one private object is a later provider detail. This chapter keeps the object, the key and the slash sentence.'''),
     SH('''
-    aws s3 mb s3://lab-reports-$RANDOM
+    aws s3 mb s3://lab-reports-12345
     aws s3 cp report.csv s3://lab-reports-12345/2026/q3.csv
     aws s3 ls s3://lab-reports-12345 --recursive --human-readable
     aws s3 presign s3://lab-reports-12345/2026/q3.csv --expires-in 3600
@@ -143,11 +155,19 @@ blocks = [
         "data-a": subnets[8], "data-b": subnets[9],
     }
     for name, net in plan.items():
-        usable = net.num_addresses - 5                  # AWS reserves 5 addresses in every subnet
+        usable = net.num_addresses - 5                  # AWS and Azure reserve 5; Google Cloud reserves 4
         print(f"{name:<10} {str(net):<15} {usable:>5} usable")
     print("spare /20 blocks for later:", len(subnets) - len(plan))
     print("overlaps home LAN 192.168.1.0/24?", vpc.overlaps(ipaddress.ip_network("192.168.1.0/24")))
-    '''),
+    ''', out='''public-a   10.20.0.0/20     4091 usable
+public-b   10.20.16.0/20    4091 usable
+private-a  10.20.64.0/20    4091 usable
+private-b  10.20.80.0/20    4091 usable
+data-a     10.20.128.0/20   4091 usable
+data-b     10.20.144.0/20   4091 usable
+spare /20 blocks for later: 10
+overlaps home LAN 192.168.1.0/24? False
+'''),
     P('''Now wire it up. The lab below is a small VPC: a web server and a NAT gateway in a public subnet, a database in a private one. The
     seven tests show who can reach what, and each one expands to the reasoning a cloud network actually applies. Break it on purpose: remove
     routes, add public IPs, open ports to the world, and read which step fails.'''),
@@ -326,6 +346,8 @@ blocks = [
     subnet that needs only occasional updates can use VPC endpoints (private connections from your VPC to the provider's own services)
     for those services, or simply be short-lived.'''),
 
+    *CLOUD_MORE2['cost'],
+    *CLOUD3,
     H2('Cloud, homelab or both?', 'homelab'),
     TABLE(['Question', 'Homelab', 'Cloud'], [
         ['Upfront cost', 'hardware you buy once', 'nothing'],
@@ -339,33 +361,115 @@ blocks = [
     mistakes cost nothing, then reproduce the same service in the cloud with Terraform. Tools such as Tailscale or Cloudflare Tunnel connect
     the two without opening ports on your router.'''),
 
+
+    lab('lab-cloud-patch'),
+    H2('Which rules can deny', 'firewalls'),
+    P('An instance firewall decides which packets reach a machine. An AWS security group stores allow rules only. An Azure network security group rule can allow or deny. A Google Cloud VPC firewall rule can allow or deny. All three are stateful: a reply to an allowed request is allowed. An AWS network ACL is a different control. It can allow or deny, and it is stateless. This chapter does not ask you to write ACL rules.'),
+    *CLOUD_MORE['firewalls'],
+    *CLOUD_MORE2['firewalls'],
+    lab('lab-cloud-deny'),
+    H2('Zones, load balancing, autoscaling, backups, recovery', 'failure'),
+    P('A zone is a failure domain inside a region. Two copies in one zone disappear together when that zone is lost. One copy in each of two zones leaves one copy. A load balancer sends requests to healthy copies. If no copy is healthy, it cannot answer. Autoscaling changes how many copies run, between a minimum and a maximum. It does not by itself survive a zone loss.'),
+    P('A recovery point objective names the point in time to which data must be recovered after an outage. A recovery time objective names the time allowed to restore service. On the labelled fixture, backups sit at minute 0 and minute 60, the failure is at minute 95, and the restore takes 40 minutes. The recovery-point gap is 35 minutes. The recovery time is 40 minutes. Those figures are arithmetic on the fixture, not a provider measurement.'),
+    P('The two-zone capture on the Ubuntu runner used nginx/1.27.5, not HAProxy. With both copies up, 20 of 20 requests returned 200, 11 bodies `zone-a` and 9 bodies `zone-b`. After zone B stopped, 19 requests returned 200 with body `zone-a`, and 1 request was `curl-fail`. With both copies stopped, 19 requests returned 502 and 1 was `curl-fail`. The sample body was the nginx page `502 Bad Gateway`. The same-zone run returned 20 answers of `zone-a` while the copies were up. After both same-zone copies stopped, 18 requests returned 502 and 2 were `curl-fail`. The research stand-in that printed 503 was HAProxy. This chapter prints what the container capture shows.'),
+    *CLOUD_MORE['failure'],
+    *CLOUD_MORE2['failure'],
+    lab('lab-cloud-zone'),
+    lab('lab-cloud-recovery'),
+    lab('lab-cloud-scale'),
+    H2('Matching services across AWS, Azure and Google Cloud', 'names'),
+    TABLE(['Idea', 'AWS', 'Azure', 'Google Cloud'], [
+        ['virtual machine', 'EC2', 'Virtual Machines', 'Compute Engine'],
+        ['object storage', 'S3', 'Blob Storage', 'Cloud Storage'],
+        ['private network', 'VPC', 'Virtual Network', 'VPC'],
+        ['zone inside a region', 'Availability Zone', 'availability zone', 'zone'],
+        ['instance firewall', 'security group', 'network security group', 'VPC firewall rule'],
+        ['managed Kubernetes', 'EKS', 'AKS', 'GKE'],
+    ], 'Matching names'),
+    *CLOUD_MORE['names'],
+    *CLOUD_MORE2['names'],
+    lab('lab-cloud-match'),
+    lab('lab-cloud-addresses'),
+    H2('Common mistakes', 'mistakes'),
+    UL('Treating two copies in one zone as zone-redundant.',
+       'Expecting an AWS security group to store a deny rule.',
+       'Using 4,096 as the usable count of a `/20`.',
+       'Reading a recovery time as the amount of data lost.',
+       'Printing 503 for the nginx capture, which returned 502.'),
+    *CLOUD_MORE['mistakes'],
+    lab('lab-cloud-designs'),
+
     H2('Practice', 'practice'),
     EX('cloud-ex-design-a-small-deployment', 'Design a small deployment', 'think',
        '''You are deploying the lab API with a PostgreSQL database for a small team. Describe: which subnets the API, the database and a load
-       balancer go in; the inbound rules of each security group; how the API gets the database password; how you would deploy a new version;
-       and two things you would set up on day one to avoid a surprise bill or breach.''',
-       '''Load balancer in public subnets in two AZs; security group allows 443 from 0.0.0.0/0.
+       balancer go in; which zones those copies use; the inbound rules of each firewall, naming the AWS, Azure and Google Cloud control;
+       how the API gets the database password; how you would deploy a new version; where the backup sits; and two things you would set up
+       on day one to avoid a surprise bill or breach.''',
+       '''Load balancer in public subnets in two availability zones, or two Google Cloud zones; the firewall allows 443 from 0.0.0.0/0. On AWS that firewall is a security group, which stores allow rules only. On Azure it is a network security group, which can allow or deny. On Google Cloud it is a VPC firewall rule, which can allow or deny.
 API containers (or VMs) in private subnets in two AZs; security group allows 8080 only from the load balancer's security group.
 Database (managed, e.g. RDS) in private data subnets; security group allows 5432 only from the API's security group. No public IPs anywhere except the load balancer.
 Database password in a secret store (Secrets Manager / Key Vault / Secret Manager), read at start-up by the API through its IAM role; nothing in the image or the repository.
 Deploy by building and pushing a new image tag, then updating the service (rolling update behind the health check), all described in Terraform and applied after reading terraform plan.
+Backup: a scheduled copy of the database in the same region, with the recovery point and the recovery time written down before the first deploy.
 Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail (audit logging) on, and tags on every resource.''',
        hints=['Follow a request from the internet inward and allow only the previous hop at each layer.', 'Every secret needs a home that is not code, an image or Git.'],
        why='''The pattern, public entry point, private application, more private data, each layer accepting traffic only from the layer in
        front of it, is the same whether you use VMs, containers or functions. Referring to security groups instead of IP ranges keeps the rules
        correct as instances come and go.'''),
 
+
+    EX('cloud-ex-deny-and-boundary', 'Allow, deny and a boundary', 'py',
+       'Write `effective(allow, deny, boundary)`. Return `"explicit-deny"` if deny is true, `"allow"` if allow is true and boundary is true and deny is false, and `"implicit-deny"` otherwise.',
+       'def effective(allow, deny, boundary):\n    if deny:\n        return "explicit-deny"\n    if allow and boundary:\n        return "allow"\n    return "implicit-deny"\n',
+       hints=['A deny wins before the boundary is considered.', 'An allow also needs the boundary.'],
+       why='The boundary is another place an allow must also exist.',
+       starter='def effective(allow, deny, boundary):\n    return "allow"\n',
+       check='assert effective(True, False, True) == "allow"\nassert effective(True, True, True) == "explicit-deny"\nassert effective(True, False, False) == "implicit-deny"\nassert effective(False, False, True) == "implicit-deny"\n'),
+    EX('cloud-ex-usable-addresses', 'Usable addresses', 'py',
+       'Write `usable_addresses(provider, prefix)`. The subnet size is `2 ** (32 - prefix)`. AWS and Azure reserve five addresses. Google Cloud reserves four in a primary range.',
+       'def usable_addresses(provider, prefix):\n    size = 2 ** (32 - prefix)\n    reserved = 4 if provider == "google" else 5\n    return size - reserved\n',
+       hints=['Google Cloud reserves four, not five.'],
+       why='The reserved count depends on the provider.',
+       starter='def usable_addresses(provider, prefix):\n    return 2 ** (32 - prefix) - 5\n',
+       check='assert usable_addresses("aws", 20) == 4091\nassert usable_addresses("azure", 20) == 4091\nassert usable_addresses("google", 20) == 4092\nassert usable_addresses("google", 24) == 252\nassert usable_addresses("azure", 24) == 251\n'),
+    EX('cloud-ex-zone-and-database', 'A zone and a database', 'think',
+       'The API copies sit in two zones, and the database sits in one zone. What happens to writes if that database zone is lost?',
+       'The database zone is a single failure domain. The API copies do not replace a database that lived in the lost zone.',
+       hints=['Name the failure domain of the database.'],
+       why='A zone loss takes every resource that lived only in that zone.'),
+    EX('cloud-ex-public-copies', 'Public copies', 'think',
+       'Both API copies have public addresses and no load balancer. Is that the same as a load balancer in front of private copies?',
+       'No. Public copies expose each machine. A load balancer can keep the copies private and send requests only to healthy ones.',
+       hints=['Say who holds the public address.'],
+       why='The entry point and the copies are different jobs.'),
+    EX('cloud-ex-scale-back', 'Scale back', 'think',
+       'Load falls below the scale-in line. What should the group do, and what does it not do?',
+       'It reduces the copy count, not below the minimum. It does not move a remaining copy into another zone by itself.',
+       hints=['Autoscaling changes the count.'],
+       why='Scaling and zone placement are different controls.'),
+    EX('cloud-ex-same-zone-copy', 'A second copy in the same zone', 'think',
+       'A second copy is added in the same zone as the first. Does that survive losing the zone?',
+       'No. Both copies sit in the zone that failed.',
+       hints=['Count the zones, not the copies.'],
+       why='Two copies in one zone are still one failure domain.'),
+
     CHECK('cloud-ch-cloud-checkpoint', 'Cloud checkpoint',
-          Q('In IaaS, who patches the operating system of your VM?', [('The provider', False), ('You', True), ('Nobody; cloud VMs do not need patches', False), ('The hypervisor', False)],
-            'IaaS gives you a machine. Everything from the OS up, including patches and firewall rules, is on your side of the shared-responsibility line.'),
-          Q('What makes a subnet "public"?', [('A checkbox on the subnet', False), ('Its route table sends 0.0.0.0/0 to an internet gateway', True), ('It uses public IP addresses for its range', False), ('It has a NAT gateway in it', False)],
-            'Routing decides. An instance in that subnet also needs a public IP and a security group that allows the traffic.'),
-          Q('A security group allows inbound 443. Do you also need an outbound rule for the replies?', [('Yes, always', False), ('No: security groups are stateful and allow replies to allowed traffic', True), ('Only for HTTPS', False), ('Only in private subnets', False)],
-            'Stateful filters track connections. Network ACLs are stateless and do need rules for both directions.'),
-          Q('A policy allows `s3:*` on a bucket, and another attached policy denies `s3:DeleteObject`. Can the user delete objects?', [('Yes, the Allow came first', False), ('Yes, because s3:* is more general', False), ('No: an explicit Deny overrides any Allow', True), ('Only with MFA', False)],
-            'Order never matters in IAM. One matching Deny wins.'),
-          Q('Which command should you read carefully before every infrastructure change?', [('terraform init', False), ('terraform plan', True), ('terraform fmt', False), ('terraform output', False)],
-            '`plan` shows every create, change and destroy before it happens. Lines saying a resource must be replaced deserve extra attention.')),
+          Q('In IaaS, who patches the operating system?', [('The provider', False), ('You', True), ('Nobody', False), ('The hypervisor', False)],
+            'In IaaS the operating system is on your side of the line.'),
+          Q('What is a zone?', [('A whole region', False), ('A failure domain inside a region', True), ('A bucket', False), ('A billing account', False)],
+            'AWS and Azure call it an availability zone. Google Cloud calls it a zone.'),
+          Q('How many addresses does Google Cloud reserve in a primary subnet range?', [('Five', False), ('Four', True), ('None', False), ('Two', False)],
+            'Google Cloud reserves four. AWS and Azure reserve five.'),
+          Q('Can an AWS security group rule deny traffic?', [('Yes', False), ('No', True), ('Only for SSH', False), ('Only in a private subnet', False)],
+            'A security group stores allow rules only.'),
+          Q('Can a Google Cloud VPC firewall rule deny traffic?', [('No', False), ('Yes', True), ('Only on AWS', False), ('Only for object storage', False)],
+            'A VPC firewall rule can allow or deny.'),
+          Q('An allow and a deny both match. Which wins?', [('The allow', False), ('The deny', True), ('The first statement', False), ('Neither', False)],
+            'A matching deny overrides an allow.'),
+          Q('What does the recovery point objective name?', [('How long the restore takes', False), ('The point in time to which data must be recovered after an outage', True), ('The monthly bill', False), ('The zone count', False)],
+            'Recovery time is how long the restore takes.'),
+          Q('Which command shows the plan before a change?', [('terraform apply', False), ('terraform plan', True), ('terraform destroy', False), ('terraform init', False)],
+            'plan shows every create, change and destroy before it happens.')),
 
     PROJECT('cloud-pr-ship-the-lab-api', 'Ship the lab API: container, scan, deploy', 'intermediate', 60,
             ['Docker', 'health checks', 'IaC', 'least privilege', 'cost control'],
@@ -379,9 +483,7 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
             current request and exiting, which is how platforms stop containers during a deploy. Test with `docker stop`, which sends `SIGTERM`
             and waits ten seconds before killing.'''),
             H3('3. Check what you ship'),
-            P('''List the image's size and layers with `docker history labapi:1.0`. Scan it for known vulnerabilities with a scanner such as
-            Trivy (`brew install trivy`, then `trivy image labapi:1.0`) and note which findings come from the base image. Try a smaller base and
-            compare.'''),
+            P('''List the image's size and layers with `docker history labapi:1.0`. Scan the image with the method in [Docker in Depth](#docker). Do not treat this step as a fresh Trivy install. A clean scan is not a configuration review.'''),
             H3('4. Deploy (optional, with a budget alarm in place)'),
             UL('Push the image to a registry (GitHub Container Registry is free for public images).',
                'Run it on a managed container platform (Cloud Run, Azure Container Apps, or Amazon ECS on Fargate), described in Terraform or OpenTofu.',
@@ -392,11 +494,23 @@ Day one: a budget alarm, MFA on the root account with SSO for people, CloudTrail
 ]
 
 blocks += [
+
+    PROJECT('cloud-pr-lose-a-zone', 'Which design survives losing a zone?', 'intermediate', 90,
+            ['zones', 'load balancer', 'local containers'],
+            P('No cloud account. The capture used nginx, and the down status is 502, not HAProxy 503. Read the shipped counts, say which design survives, and say what the local run does not prove about a real region.'),
+            WIDGET('wavedl', title='Two-zone capture files', about='Each download keeps its name and SHA-256.', files=[
+                shipped('labs/cloud-zone/cloud-counts.txt', 'cloud-counts.txt'),
+                shipped('labs/cloud-zone/cloud-ps.txt', 'cloud-ps.txt'),
+                shipped('labs/cloud-zone/cloud-cleanup-ps.txt', 'cloud-cleanup-ps.txt'),
+                shipped('labs/cloud-zone/both-stopped-body.txt', 'both-stopped-body.txt'),
+                shipped('labs/cloud-zone/README.txt', 'README.txt'),
+            ])),
+
     H2("See it for real: your cloud account", "real"),
     H3("Your cloud account"),
     SH("aws sts get-caller-identity"),
     SH("gcloud config list"),
-    P("With the AWS or Google CLI set up, these print who and where you are before you run anything else."),
+    P("An account is optional. If a provider CLI is already set up, these commands print who and where you are. If the CLI is missing, the result is NOT RUN. The taught path needs no account."),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
@@ -420,7 +534,7 @@ terms = [
 
 CHAPTER = chapter('cloud', 'Cloud Computing',
                   'Choose between VMs, containers and functions, plan a VPC, lock down access with IAM, describe it all as code and keep the bill under control',
-                  'apis', 65,
+                  'apis', 170,
                   ['Explain IaaS, PaaS, SaaS and functions, and where the shared-responsibility line falls for each',
                    'Plan VPC address space and predict reachability from routes, public IPs and security groups',
                    'Read and write IAM policies, and explain how explicit deny, allow and default deny combine',

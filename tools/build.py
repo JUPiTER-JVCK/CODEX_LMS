@@ -27,7 +27,7 @@ Outputs:
 
 Usage: python3 tools/build.py
 """
-import base64, glob, json, os, re, sys
+import base64, glob, gzip, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -277,17 +277,35 @@ def build():
             raise SystemExit(p + ' contains </script')
         extra += '<script>\n' + ws + '</script>\n'
     big, posters = packs()
-    pub = (rd('src/head.html') + '<style>' + css + '</style>\n<noscript>This book needs JavaScript.</noscript>\n'
-           + '<script id="book-data" type="application/json">' + js_json(book) + '</script>\n'
-           + big + '@POSTERS@'
-           + '<script>window.__PARTS=' + js_json(parts) + ';'
-           + 'window.__BOOK=JSON.parse(document.getElementById("book-data").textContent);</script>\n'
-           + '<script>' + rd('src/sim.js') + '</script>\n'
-           + '<script>\n' + sb + '\n' + rd('src/engine.js') + '</script>\n'
-           + extra
-           + '<script>window.__boot();</script>\n\n')
-    # The artifact host takes at most 16 MiB, so that copy goes without the posters; their cards say where to see them.
-    lean = pub.replace('@POSTERS@', '', 1)
+    raw_book = js_json(book)
+    packed_book = base64.b64encode(gzip.compress(raw_book.encode('utf-8'), compresslevel=9, mtime=0)).decode('ascii')
+    unpack = (
+        '<script>\n' + rd('tools/bundle/inflate.min.js') + '\n</script>\n'
+        '<script>\n'
+        '(function () {\n'
+        '  var el = document.getElementById("book-data");\n'
+        '  var b = atob(el.textContent), n = b.length, u = new Uint8Array(n);\n'
+        '  for (var i = 0; i < n; i++) u[i] = b.charCodeAt(i);\n'
+        '  var text = new TextDecoder().decode(__fflate.gunzipSync(u));\n'
+        '  el.setAttribute("type", "application/json");\n'
+        '  el.textContent = text;\n'
+        '  window.__BOOK = JSON.parse(text);\n'
+        '})();\n'
+        '</script>\n'
+    )
+    head = rd('src/head.html') + '<style>' + css + '</style>\n<noscript>This book needs JavaScript.</noscript>\n'
+    tail = (big + '@POSTERS@'
+            + '<script>window.__PARTS=' + js_json(parts) + ';'
+            + 'window.__BOOK=JSON.parse(document.getElementById("book-data").textContent);</script>\n'
+            + '<script>' + rd('src/sim.js') + '</script>\n'
+            + '<script>\n' + sb + '\n' + rd('src/engine.js') + '</script>\n'
+            + extra
+            + '<script>window.__boot();</script>\n\n')
+    pub = head + '<script id="book-data" type="application/json">' + raw_book + '</script>\n' + tail
+    # The artifact host takes at most 16 MiB, so that copy goes without the posters. The book JSON is gzipped there
+    # and unpacked before the engine reads it. dist/index.html keeps the plain JSON the tests parse.
+    lean = (head + '<script id="book-data" type="text/plain">' + packed_book + '</script>\n' + unpack
+            + tail.replace('@POSTERS@', '', 1))
     pub = pub.replace('@POSTERS@', posters, 1)
     if len(lean.encode('utf-8')) > 16 * 1024 * 1024:
         raise SystemExit('pub.html is over the 16 MiB the artifact host accepts')

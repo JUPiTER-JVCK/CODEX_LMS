@@ -26,7 +26,7 @@ blocks = [
     P('On a Mac there is no Linux kernel. Docker Desktop, OrbStack and Colima start one Linux VM for all containers, so their memory setting is for that whole machine; Apple’s `container` starts a lightweight VM for each container, with its own memory limit. Access to your Mac’s files is slower than on Linux.'),
     H2('Docker: your first container', 'containers'),
     P('''The commands in this section need Docker. On a Mac this book names three ways to get the `docker` command: Docker Desktop,
-    OrbStack and Colima. Colima installs with Homebrew: `brew install colima docker`, then `colima start`. Docker Desktop and
+    OrbStack and Colima. Colima installs with Homebrew: `brew install colima docker docker-compose docker-buildx`, then `colima start`. Docker finds the Compose and Buildx plugins through `cliPluginsExtraDirs` in `~/.docker/config.json`: `/opt/homebrew/lib/docker/cli-plugins` on Apple silicon, and `/usr/local/lib/docker/cli-plugins` on Intel. If that file already exists, add the key. Do not overwrite the file. Docker Desktop and
     OrbStack also provide the `docker` command and a Linux virtual machine for the containers. Check the licence terms of Docker
     Desktop before you use it for work.'''),
     P('''A container image is a stack of read-only filesystem layers plus metadata (which command to run, which port it listens on). A
@@ -244,7 +244,7 @@ blocks = [
     P("The `web` container answers on a port of your Mac, appears in `docker ps` and can be entered and inspected; `--rm` removes it when stopped."),
     P('The tool [dive](https://github.com/wagoodman/dive) shows which file came with which layer. The official [Kubernetes tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/) walks through a cluster you start yourself, beginning with Minikube. And Kelsey Hightower’s [Kubernetes the Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) builds a cluster piece by piece. After that no part of it is magic any more.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('A cluster needs machines underneath, and few people own a room full of them. Next: [Cloud Computing](#cloud) rents them by the minute, with a network and permissions around them. After it, [Terraform and OpenTofu](#terraform) describes those machines in the same way as a cluster describes its containers.'),
+    P('A cluster needs machines underneath, and few people own a room full of them. Next: [Docker in Depth](#docker) reads the image name, the Dockerfile and the stop signal. After it, [Cloud Computing](#cloud) rents machines by the minute, with a network and permissions around them. Then [Terraform and OpenTofu](#terraform) describes those machines in the same way as a cluster describes its containers.'),
 ]
 
 CHAPTER = chapter('containers', 'Containers and Kubernetes from the Inside',

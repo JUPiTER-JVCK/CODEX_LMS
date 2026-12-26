@@ -1,0 +1,8 @@
+COMMAND: docker ps --format {{.Names}} {{.Status}} {{.Ports}}
+LIMIT_S: 20
+UTC: 2026-12-26T14:43:50Z
+cloud-lb Up Less than a second 80/tcp, 127.0.0.1:18080->8080/tcp
+cloud-zone-b Up 3 seconds 127.0.0.1:18082->8080/tcp
+cloud-zone-a Up 3 seconds 127.0.0.1:18081->8080/tcp
+buildx_buildkit_wave10 Up About a minute 
+EXIT: 0

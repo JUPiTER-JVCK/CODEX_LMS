@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>temporal example</title>
+<p id="status">waiting</p>
+<script>
+try {
+  document.getElementById('status').textContent = 'today ' + Temporal.Now.plainDateISO().toString();
+} catch (e) {
+  document.getElementById('status').textContent = String(e);
+}
+</script>
