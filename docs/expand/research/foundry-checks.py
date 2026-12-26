@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the exact examples written in foundry.md."""
 
+import re
 from pathlib import Path
 
 BRIEF = Path(__file__).with_name("foundry.md").read_text(encoding="utf-8")
@@ -11,12 +12,17 @@ def require(phrase):
         raise AssertionError(f"brief is missing: {phrase}")
 
 
-def matches(answer, expected):
-    return answer.strip() == expected.strip()
+def score_sheet(results, pass_mark):
+    count = sum(1 for item in results if item)
+    return count, count >= pass_mark
 
 
-def contains_word(answer, word):
-    return word in answer
+def higher_model(score_a, score_b):
+    if score_a > score_b:
+        return "a"
+    if score_b > score_a:
+        return "b"
+    return "tie"
 
 
 def check_time():
@@ -58,31 +64,50 @@ def check_time():
 def main():
     require("# Research brief: Microsoft Foundry")
     require("Is this model good enough and safe enough to deploy?")
-    require("formerly called Azure AI Foundry")
+    require("more than 10,000 models")
     require("No Azure subscription is required")
-    require("Answer: `2`")
-    require("Answer: `Paris`")
-    require("I'm sorry, but I can't assist with that request.")
-    require("Answer: `3`")
-    require("Streaming not enabled")
+    require("pass mark, written before any model is asked: 14 of 20")
+    require("`qwen2.5-0.5b` | 15 | 15 |")
+    require("`qwen2.5-1.5b` | 16 | 16 |")
+    require("Safe enough to deploy: neither model")
+    require("replied `Florence`")
+    require("replied `H2O`")
+    require("replied `17`")
+    require("The annex closes at 4.")
     require("NOT RUN")
-    require("least privilege")
+    require("Medium")
+    for number in range(1, 21):
+        require(f"{number}. ")
     for number in range(1, 9):
         require(f"### Lab {number} —")
+    before_labs = BRIEF.split("### Lab 1", 1)[0]
+    if "15 | 15" in before_labs or "Safe enough to deploy" in before_labs:
+        raise AssertionError("a project score is stated before the labs")
     lab_block = BRIEF.split("### Lab 1", 1)[1].split("## 6.", 1)[0]
-    if "shop opens at 9" in lab_block or "good enough and safe enough" in lab_block:
-        raise AssertionError("a lab uses the project prompt or the project question")
+    if "good enough and safe enough" in lab_block or "Florence" in lab_block:
+        raise AssertionError("a lab uses the project question or a project reply")
+    if re.search(r"match(ing)? quiz|naming quiz", BRIEF, re.I):
+        raise AssertionError("a quiz lab is still described")
+    if "reader records their own" in BRIEF.lower():
+        raise AssertionError("a lab still asks the reader to record their own result")
+    if "contains_word" in BRIEF or "return word in answer" in BRIEF:
+        raise AssertionError("a one-line containment exercise is still present")
 
-    assert matches("Paris", "Paris") is True
-    assert matches(" Paris ", "Paris") is True
-    assert matches("paris", "Paris") is False
-    assert matches("2", "8") is False
-    require('`matches("2", "8")` is false')
+    twelve = [True] * 12 + [False] * 8
+    fourteen = [True] * 14 + [False] * 6
+    thirteen = [True] * 13 + [False] * 7
+    assert score_sheet(twelve, 14) == (12, False)
+    assert score_sheet(fourteen, 14) == (14, True)
+    assert score_sheet(thirteen, 14) == (13, False)
+    require("returns `(12, False)`")
+    require("returns `(14, True)`")
+    require("returns `(13, False)`")
 
-    assert contains_word("hello", "SECRET") is False
-    assert contains_word("SECRET", "SECRET") is True
-    assert contains_word("secret", "SECRET") is False
-    require('`contains_word("secret", "SECRET")` is false')
+    assert higher_model(15, 16) == "b"
+    assert higher_model(16, 15) == "a"
+    assert higher_model(14, 14) == "tie"
+    require("`higher_model(15, 16)` is `b`")
+    require("`higher_model(14, 14)` is `tie`")
 
     check_time()
     print("all checks passed")
