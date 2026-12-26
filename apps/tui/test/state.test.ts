@@ -55,6 +55,44 @@ test("completed and unknown fields survive a round trip", () => {
   assert.equal(saved.theme, "light");
 });
 
+test("old saves without notes or bookmarks still open", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "codex-state-"));
+  const file = path.join(dir, "state.json");
+  fs.writeFileSync(file, JSON.stringify({ vals: { host: "1.2.3.4" }, done: { "ex-a": 1 }, theme: "dark", last: "dns" }));
+  const store = new Store(file);
+  assert.deepEqual(store.notes, {});
+  assert.deepEqual(store.bookmarks, []);
+  store.flush();
+  const again = JSON.parse(fs.readFileSync(file, "utf8"));
+  assert.equal(again.notes, undefined);
+  assert.equal(again.bookmarks, undefined);
+});
+
+test("notes and bookmarks survive a round trip", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "codex-state-"));
+  const file = path.join(dir, "state.json");
+  fs.writeFileSync(
+    file,
+    JSON.stringify({
+      vals: {},
+      done: {},
+      notes: { dns: { text: "Read the resolver twice.", updated: "2026-03-01" } },
+      bookmarks: [{ href: "dns/practice", title: "Practice" }],
+      theme: "",
+      last: "dns",
+    }),
+  );
+  const store = new Store(file);
+  assert.equal(store.notes.dns.text, "Read the resolver twice.");
+  assert.equal(store.bookmarks[0].href, "dns/practice");
+  store.theme = "light";
+  store.flush();
+  const saved = JSON.parse(fs.readFileSync(file, "utf8"));
+  assert.equal(saved.notes.dns.updated, "2026-03-01");
+  assert.equal(saved.bookmarks[0].title, "Practice");
+  assert.equal(saved.theme, "light");
+});
+
 test("a file with an unknown field and a format number keeps both", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "codex-state-"));
   const file = path.join(dir, "state.json");

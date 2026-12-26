@@ -26,7 +26,8 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
 type Overlay =
   | { kind: "palette"; f: TextField; sel: number; top: number; results: Entry[] }
   | { kind: "help"; top: number }
-  | { kind: "prompt"; f: TextField; label: string; desc: string; hint: string; submit: (text: string) => void };
+  | { kind: "prompt"; f: TextField; label: string; desc: string; hint: string; submit: (text: string) => void }
+  | { kind: "notes"; sel: number; top: number };
 
 interface SbRow { kind: "head" | "part" | "group" | "chapter" | "section" | "special"; id: string; anchor?: string; text: string; num?: number; also?: boolean }
 
@@ -395,6 +396,9 @@ export class App {
     if (k === "]") return this.jumpSection(1);
     if (k === "[") return this.jumpSection(-1);
     if (k === "e" && !e.ctrl) return this.toggleAllCards();
+    if (k === "m" && !e.ctrl) return this.toggleBookmark();
+    if (k === "w" && !e.ctrl) return this.openNotePrompt();
+    if (k === "o" && !e.ctrl) return this.openNotesList();
     if (k === "down" || k === "j") return this.scrollBy(1);
     if (k === "up" || k === "k") return this.scrollBy(-1);
     if (k === "space" && e.shift) return this.scrollBy(-page);
@@ -491,6 +495,7 @@ export class App {
       editField(o.f, e);
       return;
     }
+    if (o.kind === "notes") return this.onNotesKey(o, e);
     const n = o.results.length, vis = this.paletteRows();
     if (e.key === "down" || (e.ctrl && e.key === "n")) o.sel = Math.max(0, Math.min(n - 1, o.sel + 1));
     else if (e.key === "up" || (e.ctrl && e.key === "p")) o.sel = Math.max(0, o.sel - 1);
@@ -511,6 +516,7 @@ export class App {
       this.hoverId = null; // what is under the pointer is about to change
       if (o?.kind === "palette") { o.top = clamp(o.top + e.dir! * 3, 0, Math.max(0, o.results.length - this.paletteRows())); return true; }
       if (o?.kind === "help") { const { vis, total } = this.helpBox(); o.top = clamp(o.top + e.dir! * 3, 0, Math.max(0, total - vis)); return true; }
+      if (o?.kind === "notes") { const n = this.noteRows().length; o.sel = clamp(o.sel + (e.dir ?? 0), 0, Math.max(0, n - 1)); return true; }
       if (o) return false;
       const r = this.hits.at(x, y, (z) => !!z.wheel);
       if (r) { r.wheel!(e.dir!, !!e.horizontal || e.shift); return true; }
@@ -556,6 +562,7 @@ export class App {
       this.scrim(p, rect(0, 0, this.cols, this.rows), () => { if (o.kind !== "prompt") this.overlay = null; });
       if (o.kind === "palette") this.drawPalette(p, o);
       else if (o.kind === "help") this.drawHelp(p, o);
+      else if (o.kind === "notes") this.drawNotes(p, o);
       else this.drawPrompt(p, o);
     }
     return scr;
@@ -631,6 +638,15 @@ export class App {
       }
     });
     if (this.pendingRelayout) { this.pendingRelayout = false; this.relayout(); }
+    const place = this.currentPlace();
+    if (place) {
+      const marked = this.store.isBookmarked(place.href);
+      const note = this.store.notes[place.href];
+      if (marked || note) {
+        const bits = [marked ? "Bookmarked" : "", note ? "Note: " + note.text.replace(/\s+/g, " ") : ""].filter(Boolean).join("  ·  ");
+        p.text(cx, rd.y, ellipsize(bits, cw), { fg: "accent", bg: "panel" });
+      }
+    }
     // scrollbar
     const total = lines.length;
     if (total > rd.h) {
@@ -831,12 +847,99 @@ export class App {
     p.text(r.x + 2, r.y + 5, ellipsize(o.hint, w - 4), { fg: "dim", bg });
   }
 
+  private currentPlace(): { href: string; title: string } | null {
+    if (SPECIAL_IDS.includes(this.chapterId) || !this.book.byId.has(this.chapterId)) return null;
+    const sec = this.currentSection();
+    if (sec) {
+      const block = this.chapter.blocks.find((b) => b.t === "h" && b.level === 2 && b.id === sec);
+      return { href: this.chapterId + "/" + sec, title: block && block.t === "h" ? block.text : sec };
+    }
+    return { href: this.chapterId, title: this.chapter.title };
+  }
+
+  private toggleBookmark() {
+    const place = this.currentPlace();
+    if (!place) { this.toast("This page cannot be bookmarked"); return; }
+    const on = this.store.toggleBookmark(place.href, place.title);
+    this.toast(on ? "Bookmark saved" : "Bookmark removed");
+  }
+
+  private openNotePrompt() {
+    const place = this.currentPlace();
+    if (!place) { this.toast("This page cannot take a note"); return; }
+    const existing = this.store.notes[place.href]?.text ?? "";
+    this.overlay = {
+      kind: "prompt", f: field(existing), label: "Note",
+      desc: place.title, hint: "enter save   esc cancel   empty deletes the note",
+      submit: (text) => { this.store.setNote(place.href, text); this.toast(text.trim() ? "Note saved" : "Note deleted"); },
+    };
+  }
+
+  private noteRows(): { href: string; label: string; detail: string }[] {
+    const rows: { href: string; label: string; detail: string }[] = [];
+    for (const b of this.store.bookmarks) rows.push({ href: b.href, label: b.title || b.href, detail: "bookmark  " + b.href });
+    for (const href of Object.keys(this.store.notes).sort()) {
+      const n = this.store.notes[href];
+      rows.push({ href, label: n.text.replace(/\s+/g, " "), detail: "note  " + href + "  " + n.updated });
+    }
+    return rows;
+  }
+
+  private openNotesList() {
+    this.overlay = { kind: "notes", sel: 0, top: 0 };
+  }
+
+  private notesVis() { return clamp(this.rows - 8, 2, 16); }
+
+  private onNotesKey(o: Extract<Overlay, { kind: "notes" }>, e: KeyEvent) {
+    const rows = this.noteRows(), n = rows.length, vis = this.notesVis(), k = e.key;
+    if (k === "down" || k === "j") o.sel = Math.max(0, Math.min(n - 1, o.sel + 1));
+    else if (k === "up" || k === "k") o.sel = Math.max(0, o.sel - 1);
+    else if (k === "pagedown") o.sel = Math.max(0, Math.min(n - 1, o.sel + vis));
+    else if (k === "pageup") o.sel = Math.max(0, o.sel - vis);
+    else if (k === "enter") {
+      const r = rows[o.sel];
+      this.overlay = null;
+      if (r) {
+        const [id, sec] = r.href.split("/");
+        this.go(id, sec);
+      }
+      return;
+    } else if (k === "d" || k === "backspace" || k === "delete") {
+      const r = rows[o.sel];
+      if (!r) return;
+      if (r.detail.startsWith("bookmark")) this.store.toggleBookmark(r.href, r.label);
+      else this.store.setNote(r.href, "");
+      const next = this.noteRows();
+      o.sel = Math.max(0, Math.min(o.sel, next.length - 1));
+    }
+    if (o.sel < o.top) o.top = o.sel;
+    if (o.sel >= o.top + vis) o.top = o.sel - vis + 1;
+  }
+
+  private drawNotes(p: Painter, o: Extract<Overlay, { kind: "notes" }>) {
+    const rows = this.noteRows(), vis = this.notesVis(), w = Math.min(86, this.cols - 4), h = vis + 5;
+    const r = this.dialogRect(w, h);
+    this.box(p, r, "Notes and bookmarks");
+    const bg = "panel2";
+    if (!rows.length) p.text(r.x + 2, r.y + 2, "No notes or bookmarks yet.", { fg: "mute", bg });
+    rows.slice(o.top, o.top + vis).forEach((row, i) => {
+      const y = r.y + 2 + i, on = o.top + i === o.sel;
+      p.text(r.x + 2, y, ellipsize((on ? "› " : "  ") + row.label, w - 4), { fg: on ? "accent" : "fg", bg, b: on });
+    });
+    const cur = rows[o.sel];
+    if (cur) p.text(r.x + 2, r.y + h - 3, ellipsize(cur.detail, w - 4), { fg: "mute", bg });
+    p.text(r.x + 2, r.y + h - 2, ellipsize("enter open   d delete   esc close", w - 4), { fg: "dim", bg });
+  }
+
   private helpLines(): [string, string][] {
     return [
       ["↑ ↓  j k", "scroll"], ["space  PgDn  ctrl-f", "page down"], ["shift-space  PgUp  ctrl-b", "page up"], ["ctrl-d  ctrl-u", "half a page down / up"],
       ["g  G  Home  End", "top / bottom"], ["n  p", "next / previous chapter"], ["]  [", "next / previous section"], ["← →  h l", "pan wide diagrams sideways"],
       ["tab  shift-tab", "step through buttons and links"], ["enter", "press the selected button, or enter a lab"], ["e", "expand or collapse every command card"],
       ["/  ctrl-p", "search everything"], ["s", "move around the contents list"], ["b", "show or hide the contents"], ["t", "theme: system, light, dark"],
+      ["m", "bookmark this chapter or section"], ["w", "write a note on this chapter or section"],
+      ["o", "notes and bookmarks"],
       ["q  ctrl-c", "quit"], ["click  wheel", "press things · scroll (shift+wheel pans)"],
     ];
   }
