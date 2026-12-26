@@ -3039,7 +3039,7 @@
      "kind": "pipe",
      "desc": "Compare the sorted contents of two commands without temp files",
      "code": "diff <(sort ips.txt | uniq) <(awk '{print $1}' access.log | sort -u)",
-     "out": "",
+     "out": "1,7c1\n< 10.0.0.12\n< 10.0.0.200\n< 10.0.0.5\n< 10.0.0.7\n< 10.0.0.99\n< 1.1.1.1\n< 172.16.0.9\n---\n> 10.0.0.15\n9,12c3,5\n< 192.168.1.1\n< 192.168.1.23\n< 192.168.1.50\n< 192.168.1.60\n---\n> 185.220.101.4\n> 192.0.2.200\n> 192.0.2.44\n14a8,10\n> 203.0.113.250\n> 203.0.113.7\n> 203.0.113.99\n15a12\n> 66.249.66.1",
      "anat": null,
      "line": 450
     }
