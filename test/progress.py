@@ -67,7 +67,13 @@ def main():
         check(not bad_file['ok'], 'invalid done is rejected')
 
         bad_date = page.evaluate('x => window.__progress.validateProgress(x)', {'completed': {'x': '15-01-2025'}})
-        check(not bad_date['ok'], 'bad completed dates are rejected')
+        check(not bad_date['ok'], 'malformed completed dates are rejected')
+
+        feb30 = page.evaluate('x => window.__progress.validateProgress(x)', {'completed': {'ex': '2025-02-30'}})
+        check(not feb30['ok'], '2025-02-30 is rejected')
+
+        feb28 = page.evaluate('x => window.__progress.validateProgress(x)', {'completed': {'ex': '2025-02-28'}})
+        check(feb28['ok'], '2025-02-28 is accepted')
 
         before = page.evaluate('() => window.__progress.snapshotState(window.__core.S)')
         check(before['vals'].get('host') == '10.0.0.1', 'snapshot reads current progress')
@@ -82,9 +88,12 @@ def main():
         page.set_input_files('[data-pg="file"]', preview_path)
         page.wait_for_timeout(150)
         check('Replace my progress' in page.inner_text('[data-pg="slot"]'), 'preview is shown before write')
+        check(page.evaluate("() => localStorage.getItem('ppp-v1')") == ls_before, 'choosing a file and seeing the preview does not change localStorage')
         page.click('[data-pg="cancel"]')
         page.wait_for_timeout(100)
-        check(page.evaluate("() => localStorage.getItem('ppp-v1')") == ls_before, 'cancel changes nothing')
+        check(page.evaluate("() => localStorage.getItem('ppp-v1')") == ls_before, 'cancel leaves the old progress in place')
+        old_parsed = json.loads(ls_before)
+        check(page.evaluate('() => window.__core.S.vals.host') == old_parsed.get('vals', {}).get('host'), 'cancel leaves live state unchanged')
         os.unlink(preview_path)
 
         with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as tmp:

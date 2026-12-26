@@ -6,6 +6,16 @@
   var h = K.h, esc = K.esc, W = window.__widgets = window.__widgets || {};
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+  /** True when s is YYYY-MM-DD and names a real calendar day (rejects 2025-02-30 and 2025-13-40). */
+  function isRealCalendarDate(s) {
+    if (!DATE_RE.test(s)) return false;
+    var p = s.split('-');
+    var y = +p[0], m = +p[1], d = +p[2];
+    if (m < 1 || m > 12 || d < 1) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
   function todayISO(d) {
     d = d || new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -27,7 +37,8 @@
     if (obj.completed !== undefined) {
       if (typeof obj.completed !== 'object' || Array.isArray(obj.completed) || obj.completed === null) return { ok: false, error: 'The completed field must be an object when present.' };
       for (var id in obj.completed) {
-        if (!DATE_RE.test(String(obj.completed[id]))) return { ok: false, error: 'Every completed date must be YYYY-MM-DD (' + id + ').' };
+        var ds = String(obj.completed[id]);
+        if (!isRealCalendarDate(ds)) return { ok: false, error: 'Every completed date must be a real calendar day (YYYY-MM-DD) (' + id + ': ' + ds + ').' };
       }
     }
     var data = {
@@ -181,6 +192,7 @@
 
   window.__progress = {
     validateProgress: validateProgress,
+    isRealCalendarDate: isRealCalendarDate,
     snapshotState: snapshotState,
     todayISO: todayISO,
     doneCount: doneCount,
