@@ -55,6 +55,9 @@ def main():
         lab.get_by_role('button', name='Keep TimeCreated, then filter Id').click()
         lab.get_by_role('button', name='Step').click()
         lab.get_by_role('button', name='Step').click()
+        check('Id is gone' not in lab.locator('.winad-trace').inner_text(),
+              'pipeline keeps the stopped stage hidden until check')
+        lab.get_by_role('button', name='Check').click()
         text = lab.locator('.winad-trace').inner_text() + ' ' + result(lab)
         check('Id is gone' in text, 'Select-Object TimeCreated before the filter reports that Id is gone (%s)' % text)
 
@@ -63,10 +66,12 @@ def main():
         lab.get_by_role('button', name='Rename to alex.admin').click()
         lab.get_by_role('button', name='Step sign-in').click()
         lab.get_by_role('button', name='Open the token').click()
+        check('filtered token' not in lab.locator('.winad-trace').inner_text(),
+              'the token stays hidden until check')
+        lab.get_by_role('button', name='Check').click()
         token = lab.locator('.winad-trace').inner_text()
         check('S-1-5-21-1-2-3-1104' in token, 'rename keeps SID S-1-5-21-1-2-3-1104 (%s)' % token)
         check('filtered token' in token, 'an administrator who has not elevated shows the filtered token (%s)' % token)
-        lab.get_by_role('button', name='Check').click()
         check('filtered' in result(lab), 'token check reports the filtered desktop token')
 
         lab = page.locator('#lab-winad-dacl')

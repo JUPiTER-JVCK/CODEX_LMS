@@ -126,15 +126,13 @@ window.__winadHashes={"SHA256SUMS":"9243027a93c6e48004112f71dbce946879028d8db0e3
       const one = pipelineRun(current, [stages[step]]);
       if (one.error) {
         failed = 'The property Id is gone. The filter cannot read it.';
-        shown = true;
-        setResult(out, failed, 'bad');
+        setResult(out, 'A stage stopped. Check to read what the objects still hold.', 'bad');
         show();
         return;
       }
       current = one.objects;
       step += 1;
-      shown = true;
-      setResult(out, 'Stage ' + step + ' of ' + stages.length + ' finished. ' + current.length + ' object(s) left.');
+      setResult(out, 'Stage ' + step + ' of ' + stages.length + ' finished. Check to read the objects.');
       show();
     }));
     row.append(btn('Check', function () {
@@ -163,6 +161,8 @@ window.__winadHashes={"SHA256SUMS":"9243027a93c6e48004112f71dbce946879028d8db0e3
     let name = 'alex';
     let elevated = false;
     let signed = false;
+    let opened = false;
+    let checked = false;
     const card = h('div', { class: 'winad-card' });
     const token = h('pre', { class: 'winad-trace', text: 'The token is closed.' });
     const out = resultBox('Rename the account if you wish, then step the sign-in.');
@@ -171,7 +171,7 @@ window.__winadHashes={"SHA256SUMS":"9243027a93c6e48004112f71dbce946879028d8db0e3
       card.textContent = '';
       card.append(h('span', { class: 'tag', text: 'Account card' }));
       card.append(document.createTextNode('Name: ' + name + '. SID: ' + sid + '.'));
-      if (!signed) token.textContent = 'The token is closed.';
+      if (!checked) token.textContent = 'The token stays hidden until you check.';
       else {
         token.textContent = [
           'User SID: ' + sid,
@@ -181,21 +181,26 @@ window.__winadHashes={"SHA256SUMS":"9243027a93c6e48004112f71dbce946879028d8db0e3
       }
     }
     const row = h('div', { class: 'winad-row' });
-    row.append(btn('Rename to alex.admin', function () { name = 'alex.admin'; signed = false; elevated = false; draw(); setResult(out, 'The name changed. Step the sign-in again.'); }));
-    row.append(btn('Step sign-in', function () { signed = true; draw(); setResult(out, 'Sign-in finished. Open the token.'); }));
+    row.append(btn('Rename to alex.admin', function () { name = 'alex.admin'; signed = false; elevated = false; opened = false; checked = false; draw(); setResult(out, 'The name changed. Step the sign-in again.'); }));
+    row.append(btn('Step sign-in', function () { signed = true; opened = false; checked = false; draw(); setResult(out, 'Sign-in finished. Open the token, then check.'); }));
     row.append(btn('Open the token', function () {
       if (!signed) { setResult(out, 'Step the sign-in first.', 'bad'); return; }
+      opened = true;
+      checked = false;
       draw();
-      setResult(out, elevated ? 'The open token is the full administrator token.' : 'The open token is the filtered token.');
+      setResult(out, 'The token is ready. Check to read it.');
     }));
     row.append(btn('Elevate', function () {
       if (!signed) { setResult(out, 'Step the sign-in first.', 'bad'); return; }
-      elevated = true; draw();
-      setResult(out, 'Elevation issued the full administrator token.');
+      elevated = true; checked = false; draw();
+      setResult(out, 'Elevation finished. Check to read the token.');
     }));
     row.append(btn('Check', function () {
       if (name !== 'alex.admin') { setResult(out, 'Rename the account, then check the SID.', 'bad'); return; }
       if (!signed) { setResult(out, 'Step the sign-in after the rename.', 'bad'); return; }
+      if (!opened) { setResult(out, 'Open the token, then check.', 'bad'); return; }
+      checked = true;
+      draw();
       if (elevated) { setResult(out, 'The SID is still ' + sid + '. Elevation is a separate step from the desktop token.', 'ok'); }
       else setResult(out, 'The SID is still ' + sid + '. The desktop token is filtered.', 'ok');
     }));
@@ -233,34 +238,38 @@ window.__winadHashes={"SHA256SUMS":"9243027a93c6e48004112f71dbce946879028d8db0e3
     let order = cases.failing.map(function (x) { return Object.assign({}, x); });
     let at = -1;
     let verdict = '';
+    let revealed = false;
     const list = h('div', { class: 'winad-trace' });
     const out = resultBox('Choose a case, then step the check.');
     function draw() {
       list.textContent = order.map(function (ace, i) {
         const mark = i === at ? ' < reading' : '';
         return (i + 1) + '. ' + ace.effect + ' ' + ace.who + ' read' + (ace.inherited ? ' (inherited)' : ' (explicit)') + mark;
-      }).join('\n') + (verdict ? '\n' + verdict : '');
+      }).join('\n') + (revealed && verdict ? '\n' + verdict : '\nThe result stays hidden until you check.');
     }
     const row = h('div', { class: 'winad-row' });
-    row.append(btn('Allow, then deny', function () { order = cases.failing.map(function (x) { return Object.assign({}, x); }); at = -1; verdict = ''; draw(); setResult(out, 'Allow sits above deny.'); }));
-    row.append(btn('Deny, then allow', function () { order = cases.fixed.map(function (x) { return Object.assign({}, x); }); at = -1; verdict = ''; draw(); setResult(out, 'Deny sits above allow.'); }));
-    row.append(btn('Explicit allow, then inherited deny', function () { order = cases.inherited.map(function (x) { return Object.assign({}, x); }); at = -1; verdict = ''; draw(); setResult(out, 'The explicit allow sits first.'); }));
+    row.append(btn('Allow, then deny', function () { order = cases.failing.map(function (x) { return Object.assign({}, x); }); at = -1; verdict = ''; revealed = false; draw(); setResult(out, 'Case set. Step, then check.'); }));
+    row.append(btn('Deny, then allow', function () { order = cases.fixed.map(function (x) { return Object.assign({}, x); }); at = -1; verdict = ''; revealed = false; draw(); setResult(out, 'Case set. Step, then check.'); }));
+    row.append(btn('Explicit allow, then inherited deny', function () { order = cases.inherited.map(function (x) { return Object.assign({}, x); }); at = -1; verdict = ''; revealed = false; draw(); setResult(out, 'Case set. Step, then check.'); }));
     row.append(btn('Move deny up', function () {
       const i = order.findIndex(function (ace) { return ace.effect === 'deny'; });
       if (i > 0) { const t = order[i - 1]; order[i - 1] = order[i]; order[i] = t; }
-      at = -1; verdict = ''; draw();
+      at = -1; verdict = ''; revealed = false; draw();
     }));
     row.append(btn('Step', function () {
-      if (at + 1 >= order.length) { setResult(out, verdict || 'The list ended.', verdict === 'allowed' ? 'ok' : 'bad'); return; }
+      if (at + 1 >= order.length) { setResult(out, 'The list ended. Check to read the result.'); return; }
       at += 1;
       const ace = order[at];
-      if (ace.effect === 'deny') { verdict = 'denied'; setResult(out, 'Deny of the requested right. The check stops.', 'bad'); }
-      else { verdict = 'allowed'; setResult(out, 'Allow of the requested right. The check stops.', 'ok'); }
+      verdict = ace.effect === 'deny' ? 'denied' : 'allowed';
+      setResult(out, 'One entry read. Check to read the result.');
       draw();
     }));
     row.append(btn('Check', function () {
       const got = daclCheck(order);
       const key = order.map(function (ace) { return ace.effect + (ace.inherited ? '-inh' : ''); }).join();
+      verdict = got.result;
+      revealed = true;
+      draw();
       if (key === 'allow,deny' && got.result === 'allowed') setResult(out, 'The allow was read first, so read was granted. The deny was not reached.', 'ok');
       else if (key === 'deny,allow' && got.result === 'denied') setResult(out, 'The deny was read first, so read was denied.', 'ok');
       else if (key === 'allow,deny-inh' && got.result === 'allowed') setResult(out, 'The explicit allow was read first, so the inherited deny was not reached.', 'ok');
