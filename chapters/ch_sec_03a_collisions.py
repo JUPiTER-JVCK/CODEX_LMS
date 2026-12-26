@@ -308,7 +308,7 @@ blocks += [
        for use in USES:
            print(use, collision_matters(use))
        ''',
-       hints=['Read the table headed "When a collision matters" and its **Does an MD5 or SHA-1 collision hurt?** column.', 'Answer `True` when that column is **yes** or **yes, directly**; `False` when it begins with **not**.'],
+       hints=['Read the table headed "When a collision matters" and its **Does an MD5 or SHA-1 collision hurt?** column.', 'Each `use` string stands for a row; decide `True` or `False` from what that column says.'],
        why='''Knowing where collisions bite (anything the attacker can prepare two versions of) saves you from both panic and complacency: Git and deduplication really are at risk, but a publisher's SHA-256 on a file you did not author is a preimage problem, not a collision.''',
        starter='''
        USES = ("signing", "git", "dedup", "download_check", "hmac", "passwords")

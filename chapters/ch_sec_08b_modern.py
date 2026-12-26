@@ -251,7 +251,7 @@ blocks = [
        assert [decrypt(*encrypt(b), secret, Q) for b in message] == message
        '''),
     EX('crymod-ex-pq-survives', 'What survives a quantum computer?', 'py',
-       '''Use the three-column table in **Harvest now, decrypt later** (**What you use**, **Against a quantum computer**, **Do**). Write `survives_quantum(name)` for `rsa`, `ecdh`, `aes128`, `aes256`, `sha256`, `hmac` (treat `ecdh` as the elliptic-curves row). Print each name with `True` or `False`, in that order, one per line.''',
+       '''Use the three-column table in **Harvest now, decrypt later** (**What you use**, **Against a quantum computer**, **Do**). Write `survives_quantum(name)` for `rsa`, `ecdh`, `aes128`, `aes256`, `sha256`, `hmac` (treat `ecdh` as the elliptic-curves row). Return `True` when that row is still usable for this exercise; a **weakened in theory** note in the middle column still counts as `True`. Return `False` when the table treats the row as broken outright for a quantum computer. Print each name with the result, in that order, one per line.''',
        '''
        NAMES = ("rsa", "ecdh", "aes128", "aes256", "sha256", "hmac")
 
@@ -275,7 +275,7 @@ blocks = [
        assert out.splitlines() == ["rsa False", "ecdh False", "aes128 True", "aes256 True", "sha256 True", "hmac True"], repr(out)
        '''),
     EX('crymod-ex-harvest-late', 'Are you already late?', 'py',
-       '''The **harvest** lab uses Mosca's inequality with three numbers. This exercise uses only two: how many years the data must stay secret (`data_years`) and how many years your organisation needs to swap broken key agreement (`migration_years`). Write `migration_behind(data_years, migration_years)` returning whether `data_years` is greater than `migration_years` (that is a simple schedule comparison, not the lab's `X + Y > Z` rule). Print `migration_behind(30, 10)` and `migration_behind(5, 15)`.''',
+       '''The **harvest** lab uses Mosca's inequality with three numbers. This exercise uses only two: how many years the data must stay secret (`data_years`) and how many years your organisation needs to swap broken key agreement (`migration_years`). Write `migration_behind(data_years, migration_years)` by comparing those two schedules (not the lab's `X + Y > Z` rule). Print `migration_behind(30, 10)` and `migration_behind(5, 15)`.''',
        '''
        def migration_behind(data_years, migration_years):
            return data_years > migration_years
