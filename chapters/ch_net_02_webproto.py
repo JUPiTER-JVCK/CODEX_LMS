@@ -149,6 +149,71 @@ blocks = [
         ['sound and pictures with the least delay', 'WebRTC, a browser protocol for live sound and pictures that goes directly between the devices'],
     ]),
     H2('Practice', 'practice'),
+    EX('webp-ex-varint', 'Read a varint', 'py',
+       'Protocol Buffers stores integers as **varints**: seven data bits per byte, with the top bit set while more bytes follow. Write `read_varint(data, at=0)` that returns `(value, next_position)`.',
+       '''
+       def read_varint(data, at=0):
+           value = shift = 0
+           while True:
+               byte = data[at]
+               value |= (byte & 0x7F) << shift
+               at += 1
+               shift += 7
+               if byte < 0x80:
+                   return value, at
+       ''',
+       hints=['Mask each byte with `0x7F` before shifting it into place.', 'Stop when the byte you just read is less than `0x80`.'],
+       starter='def read_varint(data, at=0):\n    return data[at], at + 1',
+       check='''
+       assert read_varint(bytes([0x00])) == (0, 1)
+       assert read_varint(bytes([0xac, 0x02])) == (300, 2)
+       data = bytes([0x8a, 0x02])
+       v, n = read_varint(data, 0)
+       assert (v, n) == (266, 2)
+       ''',
+       why='Every protobuf field tag and length starts as a varint. Reading them is the first step towards understanding a message without the interface file.'),
+    EX('webp-ex-frame-header', 'Nine bytes of HTTP/2', 'py',
+       'An HTTP/2 frame header is nine bytes: three-byte length (big-endian), one-byte type, one-byte flags, four-byte stream id (the top bit is reserved and cleared). Write `frame_header(data)` returning `(length, kind, flags, stream)` for the header at the start of `data`.',
+       '''
+       def frame_header(data):
+           length = int.from_bytes(data[0:3], "big")
+           kind, flags = data[3], data[4]
+           stream = int.from_bytes(data[5:9], "big") & 0x7FFFFFFF
+           return length, kind, flags, stream
+       ''',
+       hints=['Length is the first three bytes read as one big-endian number.', 'Stream id is bytes 5–8 with the high bit masked off.'],
+       starter='def frame_header(data):\n    return len(data), data[0], 0, 0',
+       check='''
+       hdr = bytes.fromhex("0000050000000003")
+       assert frame_header(hdr) == (5, 0, 0, 3)
+       hdr = bytes.fromhex("0000060100000001")
+       assert frame_header(hdr) == (6, 1, 0, 1)
+       ''',
+       why='Once you can read the header, you know which stream a slice belongs to and how many bytes of payload follow—the same layout the chapter’s parser uses on the wire.'),
+    EX('webp-ex-sse-parse', 'Lines in server-sent events', 'py',
+       'Server-sent events use lines of `name: value`, and a blank line ends one event. Lines starting with `:` are comments. Write `events(stream)` that yields a dict per event (combine repeated names with newlines, like the chapter example).',
+       '''
+       def events(stream):
+           event = {}
+           for line in stream.splitlines():
+               if not line:
+                   if event:
+                       yield event
+                   event = {}
+               elif not line.startswith(":"):
+                   name, _, value = line.partition(":")
+                   value = value.removeprefix(" ")
+                   event[name] = event[name] + "\\n" + value if name in event else value
+       ''',
+       hints=['`line.partition(":")` splits on the first colon only.', 'An empty line means “yield what you have and start a new dict”.'],
+       starter='def events(stream):\n    yield {}',
+       check='''
+       text = "id: 7\\nevent: price\\ndata: 18.40\\n\\n: still here\\n\\nid: 8\\ndata: two\\ndata: lines\\n\\n"
+       out = list(events(text))
+       assert out[0] == {"id": "7", "event": "price", "data": "18.40"}
+       assert out[1] == {"id": "8", "data": "two\\nlines"}
+       ''',
+       why='Many live pages, including streamed model answers, use this format. Parsing it is choosing HTTP for a one-way feed instead of opening a WebSocket.'),
     CHECK('webp-check', 'Check your understanding',
           Q('Why can one lost packet stop all HTTP/2 streams?', [('They share a TCP connection, and TCP delivers everything in order', True), ('HTTP/2 allows only one stream at a time', False)], 'TCP does not know that the streams are independent.'),
           Q('Why was QUIC built on UDP and not as a new protocol next to TCP?', [('Boxes on the way let UDP through and drop unknown protocols', True), ('UDP is more reliable', False)], 'UDP itself does almost nothing. That is the attraction.'),

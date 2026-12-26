@@ -75,6 +75,62 @@ blocks = [
     P('You can no longer tell by looking, and programs that claim to detect generated pictures are wrong too often to accuse anybody with. What helps is evidence from the other side: proof of where a picture **came from**. The C2PA standard, shown to users as Content Credentials, attaches a signed record to a file: this camera, this time, these edits. It works like the certificates in [TLS in one page](#networks/tls-in-one-page) and in [PKI](#crypto-pki), and a record is easy to remove. A missing record therefore proves nothing.'),
     CALLOUT('warn', 'Pictures of real people', 'Do not generate or alter pictures of real people in ways they would not agree to. In many countries it is illegal as well. The rule is simple: would you show it to them?'),
     H2('Practice', 'practice'),
+    EX('aiimg-ex-best-guess', 'Average the possibilities', 'py',
+       'At high noise the denoiser’s best guess is a weighted average of training values. Given a list `training` of one-pixel brightnesses, write `best_guess(seen, noise, training)` using Gaussian weights `exp(-(seen - t) ** 2 / (2 * noise ** 2))` for each training value `t`, as in the chapter’s one-pixel example.',
+       '''
+       from math import exp
+
+       def best_guess(seen, noise, training):
+           weights = [exp(-(seen - t) ** 2 / (2 * noise ** 2)) for t in training]
+           total = sum(weights)
+           return sum(w * t for w, t in zip(weights, training)) / total
+       ''',
+       hints=['Gaussian weight falls off with distance between `seen` and each training value.', 'Divide the weighted sum of values by the sum of weights.'],
+       starter='def best_guess(seen, noise, training):\n    return sum(training) / len(training)',
+       check='''
+       training = [0.1] * 70 + [0.9] * 30
+       assert abs(best_guess(0.52, 2.0, training) - 0.34) < 0.02
+       assert abs(best_guess(0.52, 0.05, training) - 0.90) < 0.05
+       assert abs(best_guess(0.3, 0.2, training) - 0.11) < 0.05
+       ''',
+       why='At high noise many originals are plausible, so the network predicts their average—a blur. As noise falls, fewer training pictures could have led to what was seen, and the guess sharpens.'),
+    EX('aiimg-ex-patch-count', 'Count the patches', 'py',
+       'A vision model treats a picture as patches. Write `picture_tokens(width, height, patch=14, merge=2, limit=1600)` as in the chapter: compute tokens across and down with `width // (patch * merge)`, and if the product exceeds `limit`, scale both dimensions down by `(limit / tokens) ** 0.5` before multiplying.',
+       '''
+       def picture_tokens(width, height, patch=14, merge=2, limit=1600):
+           across, down = width // (patch * merge), height // (patch * merge)
+           tokens = across * down
+           if tokens > limit:
+               scale = (limit / tokens) ** 0.5
+               across, down = int(across * scale), int(down * scale)
+           return across * down
+       ''',
+       hints=['`patch * merge` is the step size along each axis before counting tiles.', 'When the picture is too large, shrink both grid dimensions by the same factor.'],
+       starter='def picture_tokens(width, height, patch=14, merge=2, limit=1600):\n    return width * height',
+       check='''
+       assert picture_tokens(64, 64) == 4
+       assert picture_tokens(1280, 800) == 1260
+       assert picture_tokens(4032, 3024) == 1564
+       ''',
+       why='Large photos are shrunk before the model sees them, which is why small text and serial numbers are easy to misread unless you crop to what matters.'),
+    EX('aiimg-ex-char-bytes', 'Characters versus bytes', 'py',
+       'UTF-8 can use more than one byte per character. Write `char_count(text)` and `byte_count(text)` returning the length as characters and as UTF-8 bytes respectively.',
+       '''
+       def char_count(text):
+           return len(text)
+
+       def byte_count(text):
+           return len(text.encode("utf-8"))
+       ''',
+       hints=['A Python `str` is already counted in characters.', 'Encode to bytes before you measure byte length.'],
+       starter='def char_count(text):\n    return len(text)\n\ndef byte_count(text):\n    return len(text)',
+       check='''
+       assert char_count("café") == 4
+       assert byte_count("café") == 5
+       assert byte_count("€") == 3
+       assert char_count("Hello") == byte_count("Hello") == 5
+       ''',
+       why='Confusing characters with bytes breaks on non-English text—the same distinction that explains why a 12-megapixel photo may lose tiny details when compressed to a token grid.'),
     CHECK('aiimg-check', 'Check your understanding',
           Q('What does the network in a diffusion model learn?', [('To guess the clean picture behind a noisy one', True), ('To draw a picture in one go', False), ('To copy the training pictures', False)], 'Generation repeats that guess with less and less noise.'),
           Q('At very high noise the best guess is a blur. Why?', [('Many originals are possible, and their average is a blur', True), ('The network is too small', False)], 'With less noise fewer originals remain possible.'),
