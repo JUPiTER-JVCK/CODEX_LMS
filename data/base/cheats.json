@@ -624,7 +624,7 @@
     "sim": true,
     "filled": true
    },
-   "code": "$ cd ~/lab\n$ awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -3\n  23 45.33.32.156\n  18 185.220.101.4\n  15 203.0.113.7\n$ awk '{print $9}' access.log | sort | uniq -c | sort -rn\n  57 200\n  14 301\n  12 401\n  11 404\n  10 304\n   8 403\n   6 302\n   2 500\n$ grep -c ' 404 ' access.log\n11\n$ awk '{b[$1] += $10} END {for (i in b) print b[i], i}' access.log | sort -rn | head -3\n304249 203.0.113.7\n298843 198.51.100.8\n207640 172.16.5.9\n$ cut -d, -f2 users.csv | tail -n +2 | sort | uniq -c\n   2 admin\n   4 dev\n   2 guest\n   2 ops\n$ sort ips.txt | uniq -d\n1.1.1.1\n10.0.0.12\n10.0.0.5\n172.16.0.9\n192.168.1.1\n192.168.1.50",
+   "code": "$ cd ~/lab\n$ awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -3\n  23 45.33.32.156\n  18 185.220.101.4\n  15 203.0.113.7\n$ awk '{print $9}' access.log | sort | uniq -c | sort -rn\n  57 200\n  14 301\n  12 401\n  11 404\n  10 304\n   8 403\n   6 302\n   2 500\n$ grep -c ' 404 ' access.log\n11\n$ awk '{b[$1] += $10} END {for (i in b) print b[i], i}' access.log | sort -rn | head -3\n304249 203.0.113.7\n298843 198.51.100.8\n207640 172.16.5.9\n$ cut -d, -f2 users.csv | tail -n +2 | sort | uniq -c\n   2 admin\n   4 dev\n   2 guest\n   2 ops\n$ sort ips.txt | uniq -d\n10.0.0.12\n10.0.0.5\n192.168.1.1\n192.168.1.50",
    "line": 159
   },
   {
