@@ -6,7 +6,7 @@ Access date for sources fetched for this brief: **25 December 2026** (America/Ne
 
 This is a **new chapter**. `data/base/` has no `gcp.json`. The provider-neutral chapter is `#cloud`. This chapter comes after `#cloud`.
 
-The reader’s machine is a Mac. `gcloud` was not installed. Docker was not available. A Cloud Run deploy was **NOT RUN**. The hands-on route runs a local Python service and applies the documented Cloud Run delete rules to a supplied inventory.
+The reader’s machine is a Mac. Google Cloud CLI 596.0.2 was installed. Two gcloud configurations were created, given projects, and listed with no login. Docker was not available. A Cloud Run deploy was **NOT RUN**. The hands-on route runs a local Python service and a leftover script over a documented source-deploy inventory.
 
 The planned chapter teaches the basics of the whole platform named below. A later chapter can go deeper on networking, IAM design and operations. That split is proposed in section 8. No named topic is cut.
 
@@ -24,14 +24,15 @@ The reading-order number is a lead decision.
 
 - Name the organisation, folder and project levels, and say that a project is required to use Google Cloud services.
 - Say that a service account is an identity for a workload, and that IAM roles can be inherited down the hierarchy.
-- Read a gcloud configuration and say which project it names.
+- Read a recorded gcloud configuration list and say which project the next command uses.
 - Say that Cloud Storage keeps objects in buckets that belong to a project.
 - Say that a Compute Engine instance belongs to a project and a zone.
 - Say that Artifact Registry stores packages and container images.
-- List what a Cloud Run service has, and say what a service delete does not remove.
+- List what a Cloud Run deploy from source creates, including the build, the storage bucket, the image repository and the logs, and say what a service delete leaves.
+- Say what a Compute Engine delete can leave behind, including a disk with auto-delete off and a reserved external IP address.
 - Say how long `_Default` and `_Required` logs are kept.
 - Say that an alerts-only budget sends email and does not, by itself, stop spend.
-- Answer what a supplied deploy created and what a set of delete commands left behind.
+- Write a delete list for a documented source deploy, and run a script that reports what is left.
 
 ### Before this chapter
 
@@ -52,11 +53,12 @@ This is a new chapter.
 - Organisations, folders and projects, IAM and service accounts, and gcloud configurations.
 - Cloud Storage, Compute Engine, Artifact Registry and Cloud Run.
 - Logging retention and budgets.
-- A documented inventory of a Cloud Run deploy, and a leftover check after delete commands.
+- A documented inventory of a Cloud Run deploy from source, a delete list written by the reader, and a leftover script.
+- A Compute Engine delete lab that names the disk and the reserved IP address that can stay.
 - A local Python service as the hands-on route.
 - Eight labs, two Python exercises, thinking exercises, checkpoint questions, and a 90-minute project with an offline route.
 
-Labs 5 and 8 from the earlier draft are replaced. The earlier Lab 5 repeated Lab 1. The earlier Lab 8 only deleted a folder.
+Labs 1, 2, 4 and 5 ask for a decision. Lab 8 deletes a Compute Engine VM and checks what stays. The project uses a deploy from source, with names that the labs do not use.
 
 ---
 
@@ -122,9 +124,30 @@ No IAM policy was read from a Google Cloud project. **NOT RUN**.
 
 ### gcloud
 
-The configurations page, accessed 25 December 2026, says a configuration is a named set of gcloud properties. The starting configuration is named `default`. Only one configuration is active at a time. `gcloud config set project` sets the project on the active configuration. The page’s example list shows configuration `project-2` as active, with project `example-project-3`. https://docs.cloud.google.com/sdk/docs/configurations
+The configurations page, accessed 25 December 2026, says a configuration is a named set of gcloud properties. The starting configuration is named `default`. Only one configuration is active at a time. `gcloud config set project` sets the project on the active configuration. https://docs.cloud.google.com/sdk/docs/configurations
 
-`gcloud` was not installed on the research machine. Those commands were **NOT RUN**.
+**TESTED** on 25 December 2026. Google Cloud CLI 596.0.2 was installed from the macOS ARM archive. `CLOUDSDK_CONFIG` pointed at a fresh directory. No login was run. `gcloud auth list` printed `No credentialed accounts.` These commands were run:
+
+```
+gcloud config configurations create lab-a
+gcloud config configurations create lab-b
+gcloud config configurations activate lab-a
+gcloud config set project example-project-a
+gcloud config configurations activate lab-b
+gcloud config set project example-project-b
+gcloud config configurations list
+```
+
+The list was:
+
+```
+NAME     IS_ACTIVE  ACCOUNT  PROJECT            COMPUTE_DEFAULT_ZONE  COMPUTE_DEFAULT_REGION
+default  False
+lab-a    False               example-project-a
+lab-b    True                example-project-b
+```
+
+`gcloud config list` then showed `project = example-project-b` and `Your active configuration is: [lab-b]`. `gcloud auth list` still printed `No credentialed accounts.` A Compute Engine or Cloud Run call was not made.
 
 ### Cloud Storage
 
@@ -138,11 +161,19 @@ The instances page, accessed 25 December 2026, says each instance belongs to a p
 
 The overview page says a VM instance is a zonal resource. A zone name combines a letter with the region, for example `asia-east1-a`. https://docs.cloud.google.com/docs/overview
 
+The delete-instance page, rechecked 25 December 2026, says that by default deleting a compute instance deletes the instance and its attached resources. To preserve a boot or non-boot disk, set the auto-delete setting of the disk to `false`. To reuse the static external IP address, unassign the IP address. The page also says that if disks or external IP addresses are preserved, those charges continue. https://docs.cloud.google.com/compute/docs/instances/deleting-instance
+
+The static external IP page, rechecked 25 December 2026, says an ephemeral IP address is released if the resource is stopped or deleted. A static external IP address can stay reserved after the resource is deleted. https://docs.cloud.google.com/compute/docs/ip-addresses/reserve-static-external-ip-address
+
+The Persistent Disk page says a zonal Persistent Disk is accessible only within one specific zone. https://docs.cloud.google.com/compute/docs/disks/persistent-disks
+
 No instance was created. **NOT RUN**.
 
 ### Artifact Registry
 
 The Artifact Registry overview, accessed 25 December 2026, says the service stores packages and Docker container images. Those images can be deployed to Cloud Run. A project can have several regional repositories. https://docs.cloud.google.com/artifact-registry/docs/overview
+
+The manage-images page, rechecked 25 December 2026, says that if a tag is already in use, tagging another version moves the tag from the original version to the newly tagged version. The push page says that when tag immutability is enabled, a tag must always reference the same digest, and a push that reuses the tag on another version is refused. https://docs.cloud.google.com/artifact-registry/docs/docker/manage-images and https://docs.cloud.google.com/artifact-registry/docs/docker/pushing-and-pulling
 
 No repository was created. **NOT RUN**.
 
@@ -150,7 +181,17 @@ No repository was created. **NOT RUN**.
 
 The manage-services page, accessed 25 December 2026, says a service is created by deploying a container image to it for the first time. Each service receives a permanent `run.app` URL. Deleting a service deletes all revisions of that service. Deleting a service does not automatically remove container images from Artifact Registry. Deleting a service that has Eventarc triggers does not automatically delete those triggers. https://docs.cloud.google.com/run/docs/managing/services
 
-A Cloud Run deploy was **NOT RUN**. The inventory in the project is taken from that page and labelled as documentation.
+The deploy-from-source page, rechecked 25 December 2026, says `gcloud run deploy SERVICE --source .` uses buildpacks and Cloud Build. Source deployments use Artifact Registry. If the repository `cloud-run-source-deploy` is missing in the deploy Region, the feature creates that repository. After the deploy, the new revision serves the traffic. https://docs.cloud.google.com/run/docs/deploying-source-code
+
+The build-worker-pools page, rechecked 25 December 2026, says that when source is deployed to Cloud Run, the source is stored in a Cloud Storage bucket. Cloud Build builds the code into a container image and pushes that image to an image registry. Cloud Run imports the built image. https://docs.cloud.google.com/run/docs/configuring/services/build-worker-pools
+
+The Cloud Build results page says a build has a build log, and the build history lists recent builds. https://docs.cloud.google.com/build/docs/view-build-results
+
+The Cloud Run logging page says Cloud Run sends request logs, container logs and system logs to Cloud Logging. https://docs.cloud.google.com/run/docs/logging
+
+The Python quickstart’s clean-up tells the reader to delete the Artifact Registry repository and the Cloud Run service. It does not name the source bucket, the build record or the logs as items that delete removes. https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-service
+
+A Cloud Run deploy was **NOT RUN**. The project inventory is taken from those pages and labelled as documentation. The build-worker-pools page says the source is stored in a Cloud Storage bucket and does not give that bucket’s name for a service deploy. The project uses a supplied bucket name for that documented bucket.
 
 ### Logging
 
@@ -184,55 +225,55 @@ Original drawings: organisation, folder and project; a service account beside a 
 
 Offline. Keyboard. One column at about 390 px. Light and dark, state not by colour alone. Reduced motion: step buttons. Say when a result came from the local service and when a sentence came from a Google Cloud page.
 
-### Lab 1 — Where the lab bucket sits (investigation)
+### Lab 1 — Who gains a folder role (investigation)
 
-- **Teaches:** a bucket belongs to a project, and a project can sit in a folder.
-- **Reader controls:** read this supplied hierarchy: organisation `lab.example`, folder `Teaching`, project `lab-store`, bucket `lab-notes`.
-- **On screen:** the parent of each resource.
-- **Rules:** `Teaching` is in `lab.example`. `lab-store` is in `Teaching`. `lab-notes` is in `lab-store`.
-- **Failure to discover:** attach the bucket straight to the organisation.
-- **Sketch:** four nested cards.
-- **Simplified:** supplied names. No organisation was queried.
+- **Teaches:** a role granted on a folder is inherited by the projects in that folder.
+- **Reader controls:** organisation `lab.example` contains folder `Teaching` and folder `Other`. Project `lab-store` is in `Teaching`. Project `other-store` is in `Other`. A Viewer role is granted on folder `Teaching`.
+- **On screen:** which projects inherit the role.
+- **Rules:** `lab-store` inherits the role. `other-store` does not. The hierarchy page says IAM roles granted on a folder are inherited by all project and folder resources in that folder.
+- **Failure to discover:** give the role to every project in the organisation, or deny it to `lab-store` because the grant was not made on the project.
+- **Sketch:** two folders and two projects.
+- **Simplified:** supplied names. No IAM policy was read.
 
-### Lab 2 — The active configuration (investigation)
+### Lab 2 — Which project the next command uses (investigation)
 
-- **Teaches:** only the active configuration supplies the project for the next command.
-- **Reader controls:** read the documentation example list. `default` is inactive and names `example-project-1`. `project-2` is active and names `example-project-3`.
-- **On screen:** the active name and its project.
-- **Rules:** the active configuration is `project-2`. Its project is `example-project-3`.
-- **Failure to discover:** use the project on the inactive `default` row.
-- **Sketch:** a three-row configuration table.
-- **Simplified:** the page’s example. `gcloud` was **NOT RUN**.
+- **Teaches:** the active configuration supplies the project, and a configuration can be created with no login.
+- **Reader controls:** read the recorded `gcloud config configurations list` from section 4. `lab-a` is inactive and names `example-project-a`. `lab-b` is active and names `example-project-b`. `default` is inactive and names no project. A later command omits `--project`.
+- **On screen:** the project that command uses.
+- **Rules:** the command uses `example-project-b`. The list was recorded with no credentialed account. The configurations page says only one configuration is active, and `gcloud config set project` sets the project on the active configuration.
+- **Failure to discover:** use `example-project-a` because `lab-a` was created first, or expect the list to fail because nobody logged in.
+- **Sketch:** the recorded three-row list.
+- **Simplified:** the recorded local list. No cloud resource was called.
 
-### Lab 3 — A service account is not a person (investigation)
+### Lab 3 — Which identity the job uses (investigation)
 
 - **Teaches:** a service account identifies a workload.
-- **Reader controls:** read two supplied identities: person `ada@lab.example`, and service account `runner@lab-store.iam.gserviceaccount.com` attached to a local job.
-- **On screen:** which identity the job uses.
-- **Rules:** the job uses `runner@lab-store.iam.gserviceaccount.com`. The person is not the job’s identity.
+- **Reader controls:** person `ada@lab.example` starts a local job. The job is attached to service account `runner@lab-store.iam.gserviceaccount.com`. Choose which identity the job uses.
+- **On screen:** the chosen identity.
+- **Rules:** the job uses `runner@lab-store.iam.gserviceaccount.com`. The service-account page says a service account is typically used by an application or a compute workload.
 - **Failure to discover:** give the job the person’s account because the person started it.
 - **Sketch:** two identity cards.
 - **Simplified:** supplied names. No service account was created.
 
-### Lab 4 — Zone of a lab instance (investigation)
+### Lab 4 — Can this disk attach (investigation)
 
-- **Teaches:** an instance is created in one zone, and the zone name includes the region.
-- **Reader controls:** read a supplied instance record: project `lab-store`, zone `europe-west1-b`, machine type `e2-micro`.
-- **On screen:** the project, the region and the zone.
-- **Rules:** the region is `europe-west1`. The zone is `europe-west1-b`. The project is `lab-store`.
-- **Failure to discover:** treat `europe-west1-b` as a region name.
-- **Sketch:** one instance card.
-- **Simplified:** a supplied record. No instance was created.
+- **Teaches:** a zonal Persistent Disk is accessible only in its own zone.
+- **Reader controls:** disk `lab-disk` is a zonal disk in `europe-west1-b`. Instance `lab-a` is in `europe-west1-b`. Instance `lab-c` is in `europe-west1-c`. Choose whether the disk can attach to each instance.
+- **On screen:** attach or refuse for each instance.
+- **Rules:** `lab-a` can use the disk. `lab-c` cannot. The Persistent Disk page says a zonal Persistent Disk is accessible only within one specific zone.
+- **Failure to discover:** attach the disk to `lab-c` because both instances are in region `europe-west1`.
+- **Sketch:** one disk and two zone cards.
+- **Simplified:** a supplied record. No disk was created.
 
-### Lab 5 — The image on the shelf (investigation)
+### Lab 5 — Which image the tag runs (investigation)
 
-- **Teaches:** Artifact Registry holds the image that a runtime can deploy.
-- **Reader controls:** read a supplied repository `lab-repo` in project `lab-store`, containing image `notes:1`.
-- **On screen:** the repository and the image tag.
-- **Rules:** the image is `notes:1` in repository `lab-repo`. The repository belongs to project `lab-store`.
-- **Failure to discover:** look for the image in the Cloud Run service name alone.
-- **Sketch:** a repository card and one image tag.
-- **Simplified:** supplied names. No image was pushed.
+- **Teaches:** when tag immutability is off, pushing the same tag again moves the tag to the new version.
+- **Reader controls:** repository `lab-repo` has tag immutability off. The first push stores image `notes` with tag `lab` and digest `sha256:aaa`. A second push stores a different image with the same tag `lab` and digest `sha256:bbb`. A runtime then pulls `notes:lab`.
+- **On screen:** the digest the tag points at after the second push.
+- **Rules:** the tag points at `sha256:bbb`. The manage-images page says a tag already in use moves to the newly tagged version. If immutability had been on, the push page says the reused tag would be refused. No image was pushed. **NOT RUN**.
+- **Failure to discover:** keep `sha256:aaa` because it was pushed first.
+- **Sketch:** two digest cards and one tag.
+- **Simplified:** the documented tag rule. No registry was used.
 
 ### Lab 6 — What the lab deploy created (investigation)
 
@@ -254,15 +295,15 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 - **Sketch:** two bucket cards.
 - **Simplified:** the documentation figures. No log bucket was read.
 
-### Lab 8 — What the lab deletes leave (build)
+### Lab 8 — What a VM delete leaves (build)
 
-- **Teaches:** a service delete removes the service and its revisions, and leaves the image and the trigger.
-- **Reader controls:** apply `delete-service` to the lab inventory from Lab 6. Then apply `delete-image` and `delete-trigger`.
-- **On screen:** the names that remain after each step.
-- **Rules:** after `delete-service`, `notes:1` and `notes-events` remain. After the image delete and the trigger delete, nothing in that lab inventory remains.
-- **Failure to discover:** stop after the service delete and treat the image as gone.
-- **Sketch:** a command list and the remaining names.
-- **Simplified:** the rules are applied locally. The Cloud Run delete was **NOT RUN**.
+- **Teaches:** deleting a VM removes the instance. A disk with auto-delete off stays, and a reserved external IP address stays reserved until it is released.
+- **Reader controls:** instance `lab-vm` has boot disk `lab-boot` with auto-delete true, extra disk `lab-data` with auto-delete false, and reserved external IP `lab-ip`. Delete `lab-vm`. Then release `lab-ip` and delete `lab-data`.
+- **On screen:** the names that remain after the VM delete, and the names that remain after the later deletes.
+- **Rules:** after the VM delete, `lab-vm` and `lab-boot` are gone. `lab-data` and `lab-ip` remain. After the disk delete and the IP release, nothing in that lab inventory remains. The delete page says a disk stays when auto-delete is false, and a static IP is kept for reuse by unassigning it. The static IP page says an ephemeral address is released when the resource is deleted, and a static address can remain reserved. No instance was deleted. **NOT RUN**.
+- **Failure to discover:** treat the extra disk or the reserved IP as gone because the VM is gone.
+- **Sketch:** a VM card, a disk card and an IP card.
+- **Simplified:** the documented delete rules, applied locally.
 
 ---
 
@@ -290,7 +331,7 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 
 **Solution sketch.** Keep an item when `item["deleted_by"]` is not in `commands`. Return those names.
 
-**Check values, written here and tested by the script.** Inventory `[{"name": "notes", "deleted_by": "delete-service"}, {"name": "notes:1", "deleted_by": "delete-image"}, {"name": "notes-events", "deleted_by": "delete-trigger"}]` with commands `["delete-service"]` returns `["notes:1", "notes-events"]`. The same inventory with all three commands returns `[]`.
+**Check values, written here and tested by the script.** Inventory `[{"name": "lab-vm", "deleted_by": "delete-vm"}, {"name": "lab-boot", "deleted_by": "delete-vm"}, {"name": "lab-data", "deleted_by": "delete-disk"}, {"name": "lab-ip", "deleted_by": "release-ip"}]` with commands `["delete-vm"]` returns `["lab-data", "lab-ip"]`. The same inventory with `["delete-vm", "delete-disk", "release-ip"]` returns `[]`.
 
 ### Thinking 1
 
@@ -300,9 +341,9 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 
 ### Thinking 2
 
-**Task.** The active gcloud configuration names project `example-project-3`. A command omits `--project`. Which project does the configurations page say the command uses?
+**Task.** The recorded list shows `lab-b` active with project `example-project-b`. A command omits `--project`. Which project does that command use?
 
-**Answer.** `example-project-3`, the project on the active configuration.
+**Answer.** `example-project-b`, the project on the active configuration.
 
 ### Thinking 3
 
@@ -320,18 +361,18 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 
 1. **What three levels can the resource hierarchy contain?** Organisation, optional folders, and projects.
 2. **What is a service account typically used by?** An application or a compute workload, rather than a person.
-3. **What does `gcloud config set project` change?** The project on the active configuration.
+3. **What does `gcloud config set project` change?** The project on the active configuration. The recorded list was made with no login.
 4. **Where does a Cloud Storage bucket belong?** In a project.
 5. **What does a reader specify when creating a Compute Engine instance?** The zone, the operating system and the machine type.
 6. **How long are `_Required` log entries retained?** 400 days. That period cannot be changed.
-7. **After the lab `delete-service`, which names remain?** `notes:1` and `notes-events`.
+7. **After the lab VM delete, which names remain?** `lab-data` and `lab-ip`.
 8. **What did the local service on port 18091 print?** `shipped`.
 
 ---
 
 ## 7. The project
 
-**Question.** What did this deploy create, and what do these delete commands leave behind?
+**Question.** What did this deploy from source create, and what is left after the delete list?
 
 **Level.** Intermediate.  
 **Time.** 90 minutes.  
@@ -340,28 +381,31 @@ Offline. Keyboard. One column at about 390 px. Light and dark, state not by colo
 ### Files to ship
 
 - A local Python service that prints `shipped` on port 18091, and a stop step.
-- A documented inventory for project service `shop`: service `shop`, revisions `shop-00001` and `shop-00002`, image `shop:1`, trigger `shop-events`. The inventory is labelled as documentation. It is not a live deploy.
-- Delete commands: first `delete-service` alone; then `delete-service`, `delete-image` and `delete-trigger`.
-- The recorded local reply, the stop result, and the leftover names.
+- A documented inventory for a deploy from source of service `shop`: Cloud Storage bucket `source-bucket`, Cloud Build `source-build`, Artifact Registry repository `cloud-run-source-deploy`, image `shop-image`, service `shop`, revision `shop-00001`, service logs `service-logs`, and build logs `build-logs`. The inventory is labelled as documentation. It is not a live deploy.
+- A delete list written by the reader.
+- A script that applies that list and prints the names left.
+- The recorded local reply, the stop result, the reader’s delete list, and the leftover names.
 
 ### Loop
 
 1. **Question.** Write the question above.
-2. **Collect.** Start the local service and record the reply. Write the documented inventory.
-3. **Inspect.** Apply the delete commands to the inventory and record the names that remain.
-4. **Explain.** Say what the documentation says a service delete removes and what it leaves. Say that the Cloud Run deploy was not run. Say what the local service did.
-5. **Report.** The question, the inventory, the leftover names, the local reply and the stop check.
+2. **Collect.** Start the local service and record the reply. Write the documented source-deploy inventory.
+3. **Inspect.** Write the delete list. Run the leftover script and record the names that remain.
+4. **Explain.** Say what the documentation says the source deploy creates. Say which of those items the quickstart clean-up deletes. Say that the Cloud Run deploy was not run. Say what the local service did.
+5. **Report.** The question, the inventory, the delete list, the leftover names, the local reply and the stop check.
 6. **Clean up.** Stop the local service and check that the port no longer answers.
 
 ### Recorded answer, for the coding agent
 
 **TESTED** local service: `curl` to port 18091 printed `shipped`.
 
-Documented inventory, from the manage-services page: a deploy creates service `shop` and its revisions. The supplied inventory also lists image `shop:1` and trigger `shop-events`, because the same page says those are not removed by a service delete.
+Documented inventory, from the source-deploy pages: bucket `source-bucket`, build `source-build`, repository `cloud-run-source-deploy`, image `shop-image`, service `shop`, revision `shop-00001`, logs `service-logs` and `build-logs`.
 
-**TESTED** leftover rules, applied locally:
-- after `delete-service`: `shop:1`, `shop-events`
-- after `delete-service`, `delete-image` and `delete-trigger`: no names from that inventory
+The reader’s delete list, matching the quickstart clean-up: `delete-service` and `delete-repository`.
+
+**TESTED** leftover script, applied locally:
+- after `delete-service` and `delete-repository`: `source-bucket`, `source-build`, `service-logs`, `build-logs`
+- after those two commands plus `delete-bucket`, `delete-build` and `delete-logs`: no names from that inventory
 
 The Cloud Run deploy and the Cloud Run delete were **NOT RUN**.
 
@@ -369,7 +413,7 @@ The lab server on port 18092 printed `lab-ready` and, after stop, the next reque
 
 ### Rubric
 
-The report lists the inventory and the leftovers after each command set. It says the inventory comes from the documentation. It includes the local reply. It does not include a key. It does not start a paid resource. It does not call the local Python service Cloud Run.
+The report lists every documented source-deploy item, the delete list the reader wrote, and the leftovers the script printed. It says the inventory comes from the documentation. It includes the local reply. It does not include a key. It does not start a paid resource. It does not call the local Python service Cloud Run.
 
 ### Offline route
 
@@ -377,7 +421,7 @@ Use the recorded local reply and the leftover names above.
 
 ### Optional account route
 
-**NOT RUN.** If a later reader uses an account they already have, the route starts with a budget alert and a least-privilege service account. It ends by deleting the service, the image and the trigger, and by checking each list. This brief does not create that account.
+**NOT RUN.** If a later reader uses an account they already have, the route starts with a budget alert and a least-privilege service account. It deploys from source only if that account already exists. It ends by deleting the service, the repository, the source bucket, the build record and the logs, and by checking each list. This brief does not create that account.
 
 ### iTERMiNAL
 
@@ -393,20 +437,22 @@ The terminal can run the local Python service. Do not claim that a panel deploys
 | --- | --- | --- |
 | Local service on 18091 | `shipped` | Project |
 | Lab service on 18092 | `lab-ready`, then `URLError` after stop | Section 4 |
-| Leftover rules | `shop:1`, `shop-events` after service delete; empty after all three deletes | Project and exercise B |
+| gcloud configurations | `lab-b` active, project `example-project-b`, no credentialed account | Lab 2 and section 4 |
+| Leftover script | `source-bucket`, `source-build`, `service-logs`, `build-logs` after the quickstart deletes; empty after the full list | Project |
+| Lab VM leftovers | `lab-data`, `lab-ip` after `delete-vm` | Lab 8 and exercise B |
 
 ### Could not verify
 
 | Item | Why | What the chapter may say |
 | --- | --- | --- |
-| A Cloud Run deploy | No account, no `gcloud`, no Docker | Quote the manage-services page. Mark the deploy **NOT RUN**. |
-| `gcloud` commands | `gcloud` was not installed | Teach the documentation examples. Mark the commands **NOT RUN**. |
+| A Cloud Run deploy | No account and no Docker | Quote the source-deploy pages. Mark the deploy **NOT RUN**. |
+| A live Compute Engine delete | No account | Quote the delete and static-IP pages. Mark the delete **NOT RUN**. |
 | Project port 18091 after stop | The rewrite left that server running | The reader’s project still stops it. This pass did not re-record that stop. |
 
 ### Risks
 
 - A reader may treat the local Python service as Cloud Run. The chapter keeps those two apart.
-- A reader may treat a service delete as a full clean-up. The leftover lab and the project check the image and the trigger.
+- A reader may treat a service delete as a full clean-up. The project leftover script checks the bucket, the build and the logs. Lab 8 checks the disk and the reserved IP.
 
 ### Split
 
@@ -420,9 +466,9 @@ Do not choose file names, lab IDs or widget structure. Chapter ID `gcp` is propo
 
 1. New chapter after `#cloud`.
 2. Needs `#cloud`.
-3. Project: 90 minutes. Question: What did this deploy create, and what do these delete commands leave behind?
+3. Project: 90 minutes. Question: What did this deploy from source create, and what is left after the delete list?
 4. Planned time: 162 minutes.
-5. Labs 5 and 8 are new. The old Lab 5 and Lab 8 are gone.
+5. Labs 1, 2, 4 and 5 are decisions. Lab 8 deletes a VM and checks the leftovers.
 6. No account is created by this brief.
 
 ### Still open

@@ -60,28 +60,33 @@ def check_time():
 
 def main():
     require("# Research brief: Google Cloud")
-    require("What did this deploy create, and what do these delete commands leave behind?")
+    require("What did this deploy from source create, and what is left after the delete list?")
     require("retained for 400 days")
     require("30 days")
     require("does not automatically remove container images from Artifact Registry")
     require("does not automatically delete those triggers")
     require("`shipped`")
-    require("shop:1")
-    require("shop-events")
-    require("example-project-3")
+    require("shop-image")
+    require("source-bucket")
+    require("example-project-b")
+    require("No credentialed accounts.")
     require("NOT RUN")
-    require("Lab 5 — The image on the shelf")
-    require("Lab 8 — What the lab deletes leave")
+    require("Lab 5 — Which image the tag runs")
+    require("Lab 8 — What a VM delete leaves")
+    require("sha256:bbb")
+    require("lab-data")
     if "Lab 5 — Bind address" in BRIEF or "Lab 8 — Remove a lab directory" in BRIEF:
         raise AssertionError("an old lab is still present")
     for number in range(1, 9):
         require(f"### Lab {number} —")
     before_labs = BRIEF.split("### Lab 1", 1)[0]
-    if "shop:1" in before_labs or "shop-events" in before_labs:
+    if "shop-image" in before_labs or "source-bucket" in before_labs:
         raise AssertionError("a project leftover is stated before the labs")
     lab_block = BRIEF.split("### Lab 1", 1)[1].split("## 6.", 1)[0]
-    if "shop:1" in lab_block or "`shop`" in lab_block:
-        raise AssertionError("a lab uses the project service or its image")
+    if "shop-image" in lab_block or "`shop`" in lab_block or "source-bucket" in lab_block:
+        raise AssertionError("a lab uses the project service or its source-deploy names")
+    if "gcloud` was not installed" in BRIEF or "gcloud was not installed" in BRIEF:
+        raise AssertionError("the brief still says gcloud was not installed")
     if re.search(r"match(ing)? quiz|naming quiz", BRIEF, re.I):
         raise AssertionError("a quiz lab is still described")
     if "reader records their own" in BRIEF.lower():
@@ -95,14 +100,32 @@ def main():
     require("is `missing`")
 
     inventory = [
-        {"name": "notes", "deleted_by": "delete-service"},
-        {"name": "notes:1", "deleted_by": "delete-image"},
-        {"name": "notes-events", "deleted_by": "delete-trigger"},
+        {"name": "lab-vm", "deleted_by": "delete-vm"},
+        {"name": "lab-boot", "deleted_by": "delete-vm"},
+        {"name": "lab-data", "deleted_by": "delete-disk"},
+        {"name": "lab-ip", "deleted_by": "release-ip"},
     ]
-    assert leftovers(inventory, ["delete-service"]) == ["notes:1", "notes-events"]
-    assert leftovers(inventory, ["delete-service", "delete-image", "delete-trigger"]) == []
-    require('returns `["notes:1", "notes-events"]`')
+    assert leftovers(inventory, ["delete-vm"]) == ["lab-data", "lab-ip"]
+    assert leftovers(inventory, ["delete-vm", "delete-disk", "release-ip"]) == []
+    require('returns `["lab-data", "lab-ip"]`')
     require("returns `[]`")
+    project = [
+        {"name": "source-bucket", "deleted_by": "delete-bucket"},
+        {"name": "source-build", "deleted_by": "delete-build"},
+        {"name": "cloud-run-source-deploy", "deleted_by": "delete-repository"},
+        {"name": "shop-image", "deleted_by": "delete-repository"},
+        {"name": "shop", "deleted_by": "delete-service"},
+        {"name": "shop-00001", "deleted_by": "delete-service"},
+        {"name": "service-logs", "deleted_by": "delete-logs"},
+        {"name": "build-logs", "deleted_by": "delete-logs"},
+    ]
+    assert leftovers(project, ["delete-service", "delete-repository"]) == [
+        "source-bucket",
+        "source-build",
+        "service-logs",
+        "build-logs",
+    ]
+    require("`source-bucket`, `source-build`, `service-logs`, `build-logs`")
 
     check_time()
     print("all checks passed")
