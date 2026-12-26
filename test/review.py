@@ -73,7 +73,21 @@ def main():
         check(href == '#tls/' + ITEM, 'the due item links to the practice item')
         rule = page.locator('#review-hub .rv-rule').inner_text() if page.locator('#review-hub .rv-rule').count() else ''
         check('one day after its completion date' in rule and '30 days' in rule, 'the hub states the review rule')
+        check('press Record review' in rule and 'open it from this list' not in rule, 'the hub does not say that opening an item records a review')
+        due.locator('a.rv-link').click()
+        page.wait_for_timeout(500)
+        check(page.evaluate('() => location.hash') == '#tls/' + ITEM, 'opening a due item navigates to the practice item')
+        opened = page.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
+        check(not (opened.get('reviews') or {}).get(ITEM), 'opening a due item does not record a review')
         page.close()
+
+        page_mark = fresh(browser, 'practice', due_save)
+        page_mark.locator('#review-hub .rv-item[data-rv-id="%s"] [data-rv-done]' % ITEM).click()
+        page_mark.wait_for_timeout(500)
+        marked = page_mark.evaluate("() => JSON.parse(localStorage.getItem('ppp-v1') || '{}')")
+        rec = (marked.get('reviews') or {}).get(ITEM) or {}
+        check(rec.get('count') == 1 and rec.get('last') == date.today().isoformat(), 'Record review writes last, due and count')
+        page_mark.close()
 
         page2 = fresh(browser, 'practice', old_save)
         check(page2.locator('#page h1.ct').inner_text() == 'Practice Hub', 'an old save without reviews still opens the Practice Hub')
@@ -81,7 +95,7 @@ def main():
         check(page2.evaluate('() => (window.__core.S.completed || {})["%s"]' % ITEM) in (None, ''), 'the old done item is left with no completion date')
         check(page2.evaluate('() => window.__core.S.reviews') in (None, {}), 'an old save does not invent a reviews field on load')
         due_old = page2.locator('#review-hub .rv-item[data-rv-id="%s"]' % ITEM)
-        check(due_old.count() == 1, 'the old done item is listed so a review can start the schedule')
+        check(due_old.count() == 1, 'the old done item is listed so Record review can start the schedule')
         check(page2.locator('#review-hub h2#review').count() == 1, 'due reviews are listed first on the hub')
         page2.close()
 

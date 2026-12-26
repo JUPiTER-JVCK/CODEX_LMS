@@ -162,7 +162,7 @@
     var meta = item.chapter ? '<span class="rv-ch">' + esc(item.chapter) + '</span>' : '';
     var dueBit = due ? '<span class="rv-due">due ' + esc(due) + '</span>' : '';
     return '<li class="rv-item" data-rv-id="' + esc(item.id) + '">' +
-      '<a class="rv-link" href="' + esc(href) + '" data-rv-open="' + esc(item.id) + '">' + K.inl(item.title) + '</a>' +
+      '<a class="rv-link" href="' + esc(href) + '">' + K.inl(item.title) + '</a>' +
       meta + dueBit +
       '<button type="button" class="btn sec rv-mark" data-rv-done="' + esc(item.id) + '">Record review</button></li>';
   }
@@ -179,11 +179,11 @@
     var waiting = waitingItems();
     var html = '<section class="rv-hub" id="review-hub">' +
       '<h2 class="s" id="review">Due for review</h2>' +
-      '<p class="rv-rule">' + esc(RULE) + ' An item finished before a date was stored is not scheduled until you mark it done again, or open it from this list and record a review.</p>' +
+      '<p class="rv-rule">' + esc(RULE) + ' An item finished before a date was stored is not scheduled until you mark it done again, or press Record review.</p>' +
       listHtml(due, 'Nothing is due for review.') +
       (waiting.length
         ? '<h3 class="s" id="review-wait">Finished, not yet scheduled</h3>' +
-          '<p>These items were marked done before completion dates were stored. Open one from this list and record a review, or mark it done again, to start the schedule.</p>' +
+          '<p>These items were marked done before completion dates were stored. Press Record review, or mark the item done again, to start the schedule.</p>' +
           listHtml(waiting, '')
         : '') +
       '<p class="rv-progress"><a href="#values">Export and import of saved progress</a></p>' +
@@ -208,11 +208,6 @@
         recordReview(mark.getAttribute('data-rv-done'));
         paint();
         K.toast('Review recorded');
-        return;
-      }
-      var open = e.target.closest && e.target.closest('[data-rv-open]');
-      if (open && root.contains(open)) {
-        recordReview(open.getAttribute('data-rv-open'));
       }
     });
   }
