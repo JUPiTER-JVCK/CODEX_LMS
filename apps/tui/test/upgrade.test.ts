@@ -13,9 +13,44 @@ import { Store } from "../src/state.ts";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const book = parseBook(fs.readFileSync(path.join(root, "dist/index.html"), "utf8"));
 
+function ensureTag(tag: string) {
+  // CI checks out one commit, so the release tag is not there until it is fetched.
+  try {
+    execFileSync("git", ["rev-parse", "--verify", "--quiet", `${tag}^{commit}`], { cwd: root, stdio: "ignore" });
+  } catch {
+    execFileSync("git", ["fetch", "--depth=1", "origin", `refs/tags/${tag}:refs/tags/${tag}`], { cwd: root, stdio: "inherit" });
+  }
+}
+
 function oldBook(tag: string) {
+  ensureTag(tag);
   const html = execFileSync("git", ["show", `${tag}:dist/index.html`], { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   return parseBook(html);
+}
+
+function currentIds(): Set<string> {
+  return new Set(book.chapters.map((chapter) => chapter.id));
+}
+
+function redirects(): Record<string, string> {
+  return JSON.parse(fs.readFileSync(path.join(root, "data/redirects.json"), "utf8"));
+}
+
+function lastPlace(tag: string): { last: string; dest: string } {
+  const here = currentIds();
+  const moved = redirects();
+  const old = oldBook(tag);
+  if (tag === "v1.5.1") {
+    for (const chapter of old.chapters) {
+      const target = moved[chapter.id];
+      if (target && !here.has(chapter.id)) return { last: chapter.id, dest: target.split("#")[0].split("/")[0] };
+    }
+    throw new Error("v1.5.1 has no chapter that later moved");
+  }
+  for (const chapter of old.chapters) {
+    if (here.has(chapter.id) && chapter.id !== "welcome") return { last: chapter.id, dest: chapter.id };
+  }
+  throw new Error(tag + " has no chapter that is still in the book");
 }
 
 function oldIds(tag: string): string[] {
@@ -36,27 +71,30 @@ function load(tag: string, last: string) {
 }
 
 test("v1.5.1 progress stays marked in the terminal reader", () => {
-  const { store, file, done } = load("v1.5.1", "hack-identity");
+  const place = lastPlace("v1.5.1");
+  const { store, file, done } = load("v1.5.1", place.last);
   const missing = Object.keys(done).filter((id) => !store.isDone(id) && !(id === "rfdev-layers-ex-ad" && store.isDone("ble-ex-ad")));
   assert.deepEqual(missing, []);
   assert.equal(store.vals.host, "10.0.0.8");
   assert.equal(store.theme, "dark");
-  assert.equal(redirected(book, store.last).split("#")[0], "sec-identity");
+  assert.equal(redirected(book, store.last).split("#")[0], place.dest);
   assert.deepEqual(store.completed, {});
   store.theme = "light";
   store.flush();
   const again = new Store(file);
   assert.equal(again.vals.host, "10.0.0.8");
-  assert.ok(again.isDone("hack-identity-ex-mfa"));
+  const sample = Object.keys(done).find((id) => id.startsWith(place.last + "-"));
+  assert.ok(sample && again.isDone(sample), sample);
   assert.ok(again.isDone("ble-ex-ad"));
 });
 
 test("v2.4.6 progress stays marked in the terminal reader", () => {
-  const { store, file, done } = load("v2.4.6", "dns");
+  const place = lastPlace("v2.4.6");
+  const { store, file, done } = load("v2.4.6", place.last);
   const missing = Object.keys(done).filter((id) => !store.isDone(id));
   assert.deepEqual(missing, []);
   assert.equal(store.vals.host, "10.0.0.8");
-  assert.equal(redirected(book, store.last).split("#")[0], "dns");
+  assert.equal(redirected(book, store.last).split("#")[0], place.dest);
   store.flush();
   const saved = JSON.parse(fs.readFileSync(file, "utf8"));
   assert.equal(saved.vals.host, "10.0.0.8");

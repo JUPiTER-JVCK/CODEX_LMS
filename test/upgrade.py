@@ -24,7 +24,17 @@ def check(cond, msg):
         bad.append(msg)
 
 
+def ensure_tag(tag):
+    """CI checks out one commit, so the release tag is not there until it is fetched."""
+    probe = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', tag + '^{commit}'],
+                           cwd=ROOT, capture_output=True)
+    if probe.returncode == 0:
+        return
+    subprocess.check_call(['git', 'fetch', '--depth=1', 'origin', 'refs/tags/%s:refs/tags/%s' % (tag, tag)], cwd=ROOT)
+
+
 def book_at(tag):
+    ensure_tag(tag)
     html = subprocess.check_output(['git', 'show', '%s:dist/index.html' % tag], cwd=ROOT, text=True)
     match = re.search(r'<script id="book-data" type="application/json">(.*?)</script>', html)
     if not match:
@@ -45,8 +55,8 @@ def item_ids(data):
     return ids
 
 
-def old_save(tag, last):
-    data = book_at(tag)
+def old_save(tag, last, data=None):
+    data = data if data is not None else book_at(tag)
     done = {item: 1 for item in item_ids(data)}
     save = {
         'vals': {'host': '10.0.0.8', 'user': 'reader'},
@@ -81,8 +91,36 @@ def marked(page, item):
     )
 
 
-def check_release(browser, tag, last, expect_title):
-    state, done = old_save(tag, last)
+def current_titles():
+    toc = json.load(open(os.path.join(ROOT, 'dist', 'toc.json'), encoding='utf-8'))
+    return {chapter['id']: chapter['title'] for chapter in toc['chapters']}
+
+
+def redirects():
+    return json.load(open(os.path.join(ROOT, 'data', 'redirects.json'), encoding='utf-8'))
+
+
+def last_place(tag, data):
+    """A saved last chapter: one that moved, when the old book has one, otherwise one that is still here."""
+    here = current_titles()
+    moved = redirects()
+    if tag == 'v1.5.1':
+        for chapter in data['chapters']:
+            target = moved.get(chapter['id'])
+            if target and chapter['id'] not in here:
+                dest = target.split('/')[0]
+                return chapter['id'], here[dest]
+        raise SystemExit('v1.5.1 has no chapter that later moved')
+    for chapter in data['chapters']:
+        if chapter['id'] in here and chapter['id'] != 'welcome':
+            return chapter['id'], here[chapter['id']]
+    raise SystemExit(tag + ' has no chapter that is still in the book')
+
+
+def check_release(browser, tag):
+    data = book_at(tag)
+    last, expect_title = last_place(tag, data)
+    state, done = old_save(tag, last, data)
     page = fresh(browser, state)
     missing = [item for item in done if not marked(page, item)]
     # v1.5.1 stored this exercise under its old id. The reader copies it to the current id.
@@ -117,8 +155,8 @@ def check_release(browser, tag, last, expect_title):
 def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        check_release(browser, 'v1.5.1', 'hack-identity', 'Authentication')
-        check_release(browser, 'v2.4.6', 'dns', 'DNS')
+        check_release(browser, 'v1.5.1')
+        check_release(browser, 'v2.4.6')
         browser.close()
     if bad:
         print(len(bad), 'failed')
