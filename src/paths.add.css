@@ -17,6 +17,6 @@
 .lp-next a{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .lp-done .lp-m{color:var(--ok)}
 @media (max-width:600px){
-  .lp-li a{grid-template-columns:2em 1fr}
-  .lp-m{display:none}
+  .lp-li a{grid-template-columns:2em minmax(0,1fr) minmax(0,auto);gap:6px 8px}
+  .lp-m{white-space:normal;text-align:right;max-width:7.5em;line-height:1.3}
 }
