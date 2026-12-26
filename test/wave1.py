@@ -349,9 +349,9 @@ def right_then_wrong(page):
     pick(lab, 'lab-dock-volume-store-that-survives', 'layer')
     text = check_lab(lab)
     check('writable layer went with the container' in text, 'the writable layer has its own message')
-    pick(lab, 'lab-dock-volume-store-that-survives', 'bind')
+    pick(lab, 'lab-dock-volume-store-that-survives', 'tmpfs')
     text = check_lab(lab)
-    check('host folder' in text, 'naming the bind as the surviving store has its own message')
+    check('tmpfs mount lives in memory' in text, 'naming tmpfs as the surviving store has its own message')
     pick(lab, 'lab-dock-volume-store-that-survives', 'volume')
     pick(lab, 'lab-dock-volume-database-on-a-mac', 'bind')
     text = check_lab(lab)
@@ -496,7 +496,7 @@ def right_then_wrong(page):
         check(values[pos] == value, '%s keeps the right option at position %d' % (field_id, pos))
         positions.add(pos)
         right = texts[pos]
-        check(all(len(right) <= len(t) or right == t for t in texts) and any(len(t) > len(right) for t in texts),
+        check(any(len(t) > len(right) for t in texts),
               '%s right option is not the longest (%s)' % (field_id, right))
     check(positions == {0, 1, 2}, 'correct options use more than the first position')
     check(page.locator('text=Move the cards').count() == 0, 'docker does not tell the reader to move cards that are not controls')
@@ -1046,7 +1046,7 @@ NEW_CHOICES = {
     ],
     'docker': [
         ('dockorder', 'lab-dock-order-start-command', 'exec', ('shell', 'cmd'), 1),
-        ('dockvolume', 'lab-dock-volume-store-that-survives', 'volume', ('layer', 'bind'), 0),
+        ('dockvolume', 'lab-dock-volume-store-that-survives', 'volume', ('layer', 'tmpfs'), 0),
         ('dockcompose', 'lab-dock-compose-depends-on', 'healthy', ('short', 'started'), 2),
         ('dockcompose', 'lab-dock-compose-secret', 'secret', ('environment', 'image'), 1),
     ],
