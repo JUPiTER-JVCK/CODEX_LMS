@@ -39,7 +39,7 @@ Keep the six current goals, and add these:
 
 ### Time and level
 
-Current chapter time in `data/base/devtools.json`: **115 minutes**. The current chapter has no project. Expanded plan: **178 minutes**, inside the 160–180 band. New project: **90 minutes**, outside that total. Level stays core.
+Current chapter time in `data/base/devtools.json`: **115 minutes**. The current chapter has no project. Expanded plan: **180 minutes**, inside the 160–180 band. New project: **90 minutes**, outside that total. Level stays core.
 
 ### What this chapter is not
 
@@ -66,7 +66,7 @@ These are already in `data/base/devtools.json`.
 
 ### Changes
 
-- Chapter time stays inside the band. The plan is 176.
+- Chapter time stays inside the band. The plan is 180.
 - The chapter gains a project of 90 minutes. The question becomes **Why does this page break only in Safari?**
 - Lab 1 was a four-question quiz, and Lab 2 repeated the scrape exercise. Both are replaced with investigations.
 - Every panel is shown with the Chrome name and the Safari name.
@@ -78,8 +78,8 @@ These are already in `data/base/devtools.json`.
 - Inspecting an iPhone from a Mac, from Apple’s current page. No iPhone was connected for this brief.
 - CORS and mixed-content errors.
 - IndexedDB, cache storage and service workers.
-- Eight labs. The replaced Lab 1 compares the two browsers’ names. The replaced Lab 2 investigates the CORS failure.
-- A 90-minute project that builds a page which breaks only in Safari and records both browsers.
+- Nine labs. The replaced Lab 1 investigates the debug page in both browsers. The replaced Lab 2 investigates the CORS failure. Lab 9 records a long task.
+- A 90-minute project that builds a page which breaks only in Safari and records both browsers. The page calls `window.showOpenFilePicker`. Temporal stays as an example of a bug that a Safari update fixes.
 
 ---
 
@@ -93,36 +93,36 @@ Minutes = words / 200 + lines of code / 6 + 0.5 for each runnable example + 12 f
 
 | Item | Count | Minutes |
 | --- | ---: | ---: |
-| Prose | 10,400 words | 10,400 / 200 = **52** |
+| Prose | 9,800 words | 9,800 / 200 = **49** |
 | Code | 60 lines | 60 / 6 = **10** |
 | Runnable examples | 4 | 4 × 0.5 = **2** |
-| Labs | 8 | 8 × 5 = **40** |
+| Labs | 9 | 9 × 5 = **45** |
 | JavaScript exercises | 3 | 3 × 12 = **36** |
 | Terminal or thinking | 6 | 6 × 5 = **30** |
 | Checkpoint questions | 8 | 8 × 1 = **8** |
-| **Total** | | **178** |
+| **Total** | | **180** |
 
-**52 + 10 + 2 + 40 + 36 + 30 + 8 = 178 minutes.**
+**49 + 10 + 2 + 45 + 36 + 30 + 8 = 180 minutes.**
 
 The three JavaScript exercises are the kept scrape, the kept four-bug hunt and the kept retry. The six terminal or thinking exercises are the kept Network reading, the kept copy-as-cURL task, and the four new thinking tasks in section 6.
 
-### Section budgets (must sum to 178)
+### Section budgets (must sum to 180)
 
 | Section | Words | Code lines | Runnables | Labs | JS | Term | Q | Minutes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Opening, and the two inspectors | 1,200 | 0 | 0 | 1 | 0 | 0 | 0 | 11.000 |
-| Panels side by side, including Timelines and Storage | 1,400 | 0 | 0 | 1 | 0 | 0 | 0 | 12.000 |
+| Panels side by side, including Timelines and Storage | 800 | 0 | 0 | 1 | 0 | 0 | 0 | 9.000 |
 | Console, the debug page, and the Safari-only page | 1,400 | 18 | 1 | 1 | 0 | 0 | 0 | 15.500 |
 | Network, the cache, CORS and mixed content | 1,500 | 12 | 1 | 2 | 0 | 0 | 0 | 20.000 |
 | Sources and breakpoints, kept | 900 | 12 | 1 | 0 | 0 | 0 | 0 | 7.000 |
 | Storage: cookies, IndexedDB, cache storage, service workers | 1,400 | 12 | 1 | 2 | 0 | 0 | 0 | 19.500 |
 | Inspect an iPhone from a Mac | 700 | 0 | 0 | 0 | 0 | 0 | 0 | 3.500 |
-| Performance, and Safari’s Timelines tab | 600 | 6 | 0 | 1 | 0 | 0 | 0 | 9.000 |
+| Performance, and Safari’s Timelines tab | 600 | 6 | 0 | 2 | 0 | 0 | 0 | 14.000 |
 | Common mistakes, See it for real, terms | 500 | 0 | 0 | 0 | 0 | 0 | 0 | 2.500 |
 | Practice | 800 | 0 | 0 | 0 | 3 | 6 | 8 | 78.000 |
-| **Sum** | **10,400** | **60** | **4** | **8** | **3** | **6** | **8** | **178** |
+| **Sum** | **9,800** | **60** | **4** | **9** | **3** | **6** | **8** | **180** |
 
-Word check: 1200+1400+1400+1500+900+1400+700+600+500+800 = 10,400. Line check: 18+12+12+12+6 = 60.
+Word check: 1200+800+1400+1500+900+1400+700+600+500+800 = 9,800. Line check: 18+12+12+12+6 = 60.
 
 ### Chapter shape
 
@@ -146,9 +146,15 @@ Apple’s Web Inspector page names these tabs: Elements, Console, Sources, Netwo
 | Requests | Network | Network |
 | Load and runtime activity | Performance | Timelines |
 | Cookies, IndexedDB, cache storage, service workers | Application | Storage |
-| Animations | not given a top-level name on the overview page fetched here | Graphics |
-| Compositing layers | not given a top-level name on the overview page fetched here | Layers |
-| A page audit | Lighthouse is a separate Chrome tool; this brief did not re-fetch its panel name | Audit |
+| Animations | Animations, opened from More tools > Animations | Graphics |
+| Compositing layers | Layers, opened from More tools > Layers panel | Layers |
+| A page audit | Lighthouse | Audit |
+
+Chrome’s Animations page says the panel inspects CSS animations, transitions and Web Animations, and that it opens from More tools > Animations. https://developer.chrome.com/docs/devtools/css/animations, accessed 25 December 2026. Chrome’s Layers page says the Layers panel shows a 3D diagram of the page’s layers, and that it opens from More tools > Layers panel. https://developer.chrome.com/docs/devtools/layers, accessed 25 December 2026. Chrome’s Lighthouse page says the Lighthouse panel runs an audit and reports Performance, Accessibility, Best Practices and SEO. https://developer.chrome.com/docs/devtools/lighthouse, accessed 25 December 2026.
+
+Chrome’s device-mode page says device mode simulates a mobile viewport, and that it can also throttle the CPU and the network. It says device mode is a first-order approximation and does not run the code on a mobile device. The toolbar opens from the device-toolbar button. https://developer.chrome.com/docs/devtools/device-mode, accessed 25 December 2026.
+
+Apple’s Responsive Design Mode page says the mode previews width, height and pixel ratio. It opens from Develop > Enter Responsive Design Mode, Control-Command-R. The page says viewport presets are an approximation, and that a more accurate preview uses the Simulator. https://developer.apple.com/documentation/safari-developer-tools/responsive-design-mode, accessed 25 December 2026.
 
 The chapter shows this table. It does not pretend the two products use the same names.
 
@@ -199,7 +205,11 @@ No iPhone was connected for this brief. The chapter quotes these steps and does 
 
 The research page calls `Temporal.Now.plainDateISO()`. Compatibility tables fetched on 25 December 2026 say Temporal shipped in Chrome 144 and in Safari 27.3. https://caniuse.com/temporal and https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal. This Mac has Safari 26.6.2, which is earlier than 27.3.
 
-**TESTED.** Chrome 159 set the status to `today 2026-12-25`. Safari 26.6.2 reported `ReferenceError: Can't find variable: Temporal` at `safari-only.html` line 11, column 21. The page broke only in Safari on this machine. The coding agent must run the same page on the Safari being used for the chapter. If that Safari is 27.3 or later, this Temporal page may no longer break, and the project needs a different page that does break only in that Safari. The brief does not claim that every current Safari lacks Temporal.
+**TESTED.** Chrome 159 set the status to `today 2026-12-25`. Safari 26.6.2 reported `ReferenceError: Can't find variable: Temporal` at `safari-only.html` line 11, column 21. That page is the example of a bug an update fixes. It is not the project page. The project page calls `window.showOpenFilePicker`.
+
+**TESTED.** The file-picker page was served on `http://127.0.0.1:8765`. Chrome 159 reported `showOpenFilePicker type: function`. Safari 26.6.2 reported `TypeError: window.showOpenFilePicker is not a function.` The fixed page checks `typeof window.showOpenFilePicker !== 'function'` and uses a normal file input. Chrome printed `picker available`. Safari printed `missing: using file input` and showed the file input. MDN says `showOpenFilePicker` is not Baseline and needs a secure context and a user gesture. https://developer.mozilla.org/en-US/docs/Web/API/Window/showOpenFilePicker, accessed 25 December 2026.
+
+**TESTED.** A page blocked for about 80 ms. Chrome reported `long tasks ms: 80`. Safari 26.6.2 printed `no long task reported`. Chrome’s Performance reference says long tasks are marked, with the part over 50 milliseconds shaded. https://developer.chrome.com/docs/devtools/performance/reference, accessed 25 December 2026.
 
 ### What is simplified
 
@@ -221,15 +231,15 @@ Original drawings: the side-by-side panel table; the CORS request that the other
 
 Keyboard. One column at about 390 px. Light and dark, state not by colour alone. Reduced motion: step buttons. Say when the lab needs a real browser.
 
-### Lab 1 — The same question in both browsers (investigation)
+### Lab 1 — The same broken page in both browsers (investigation)
 
-- **Teaches:** the panel name depends on the browser.
-- **Reader controls:** choose a question: a request, stored data, or a performance recording. Name the Chrome panel and the Safari tab.
-- **On screen:** the two names.
-- **Rules:** a request is Network in both. Stored data is Application in Chrome and Storage in Safari. A performance recording is Performance in Chrome and Timelines in Safari. Answering Timelines for Chrome fails. Answering Application for Safari fails.
-- **Failure to discover:** use the Chrome name in Safari.
-- **Sketch:** one question and two name fields.
-- **Simplified:** the names in the table in section 4.
+- **Teaches:** the two Consoles can describe the same bug in different words.
+- **Reader controls:** open the debug page in Chrome and in Safari; copy each error; name the line.
+- **On screen:** both messages and the line.
+- **Rules:** Chrome reported `TypeError: Cannot read properties of undefined (reading 'online')` in `countOnline` at `app.js` line 12. Safari 26.6.2 reported `TypeError: undefined is not an object (evaluating 'list[i].online')` at `app.js:12:16`. The summary stayed `loading...` in both. Answering with only the Chrome sentence fails for Safari.
+- **Failure to discover:** read one browser’s message and assume the other browser printed the same words.
+- **Sketch:** two Console cards and the unchanged summary.
+- **Simplified:** the recorded messages from section 4. The lab needs both browsers.
 
 ### Lab 2 — The other server answered, and the page still failed (investigation)
 
@@ -301,7 +311,17 @@ Keyboard. One column at about 390 px. Light and dark, state not by colour alone.
 - **Sketch:** three store cards.
 - **Simplified:** one database, one cache, one worker, on `127.0.0.1`.
 
-Eight labs. Kinds: investigation, adjust, step-through.
+### Lab 9 — Find the long task (investigation)
+
+- **Teaches:** a task longer than 50 ms is a long task, and the Performance panel is where Chrome marks it.
+- **Reader controls:** open the supplied page, which blocks for about 80 ms; record in Performance; find the long task.
+- **On screen:** the task duration, or the statement that this browser did not report one.
+- **Rules:** Chrome’s Performance reference says long tasks are highlighted, and the part over 50 milliseconds is shaded. On the research machine, Chrome reported `long tasks ms: 80` for an 80 ms busy loop. Safari 26.6.2 printed `no long task reported` for the same page. An answer that treats 80 ms as under the 50 ms line fails. The Safari result is not proof that Safari has no long tasks. It is the result of this observer page.
+- **Failure to discover:** look only at the page and miss the long task, or treat Safari’s missing observer report as proof that the loop was short.
+- **Sketch:** a recording with one bar over 50 ms.
+- **Simplified:** one busy loop. The lab needs Chrome. Safari is the comparison.
+
+Nine labs. Kinds: investigation, adjust, step-through.
 
 ---
 
@@ -325,9 +345,9 @@ The scrape, the four-bug hunt and the retry stay, with the check values in secti
 
 ### New thinking 3
 
-**Task.** Chrome calls the performance tab Performance. What does Safari call that tab?
+**Task.** Chrome’s device mode shows the layout at 390 px. Does that prove a phone will show the same layout?
 
-**Answer.** Timelines.
+**Answer.** No. Chrome’s page says device mode is a first-order approximation and does not run the code on a mobile device. Safari’s Responsive Design Mode page says the presets do not represent the exact layout on a device.
 
 ### New thinking 4
 
@@ -344,7 +364,7 @@ The scrape, the four-bug hunt and the retry stay, with the check values in secti
 5. **Why does a Styles edit disappear on reload?** The edit lived in memory.
 6. **The debug loop uses `i <= list.length`. What is `list[i]` on the last pass?** `undefined`.
 7. **Where does Safari show IndexedDB?** The Storage tab.
-8. **On the research Mac, which browser threw on `Temporal.Now.plainDateISO()`?** Safari 26.6.2. Chrome 159 printed the date.
+8. **On the research Mac, which browser threw on `window.showOpenFilePicker()`?** Safari 26.6.2. Chrome 159 exposed the function.
 
 ---
 
@@ -360,16 +380,17 @@ The scrape, the four-bug hunt and the retry stay, with the check values in secti
 
 - The page that works in Chrome and fails in Safari, and the fixed page.
 - The Chrome result and the Safari result, recorded from the browsers used for the project.
-- The research recording, labelled with the versions: Chrome 159 printed `today 2026-12-25`. Safari 26.6.2 reported `ReferenceError: Can't find variable: Temporal` at line 11, column 21.
-- A note that Safari 27.3 is reported to support Temporal, so the page must be rechecked.
+- The research recording, labelled with the versions: Chrome 159 reported `showOpenFilePicker type: function`. Safari 26.6.2 reported `TypeError: window.showOpenFilePicker is not a function.`
+- The fixed page, which checks `typeof window.showOpenFilePicker` and falls back to a normal file input. On the research machine the fixed page printed `picker available` in Chrome and `missing: using file input` in Safari, and Safari showed the file input.
+- A note that Temporal is an example of a bug an update fixes. Chrome 159 printed `today 2026-12-25`. Safari 26.6.2 reported `ReferenceError: Can't find variable: Temporal`. Compatibility tables say Safari 27.3 supports Temporal, so that page must be rechecked and is not the project bug.
 - Hashes of the two pages.
 
 ### Loop
 
 1. **Question.** Write the question above.
 2. **Collect.** Serve the page. Record Chrome and Safari before changing anything.
-3. **Inspect.** Use the Console in both browsers. Name the missing API, or the other difference the recheck found.
-4. **Explain.** Say why Chrome succeeded and Safari failed, on those versions. Say what a newer Safari might do.
+3. **Inspect.** Use the Console in both browsers. Name the missing `showOpenFilePicker` function, or the other difference the recheck found.
+4. **Explain.** Say why Chrome succeeded and Safari failed, on those versions. The fix is feature detection and a normal file input. Temporal is not this bug.
 5. **Report.** The question, both recordings, the fix, and the hashes.
 
 ### Rubric
@@ -392,7 +413,9 @@ Do not claim a panel that the fact sheet does not list.
 
 | Item | What happened | Consequence |
 | --- | --- | --- |
-| Safari-only page | Chrome 159 printed `today 2026-12-25`. Safari 26.6.2 reported `ReferenceError: Can't find variable: Temporal` at line 11, column 21. | The project uses this page only after a recheck on the Safari in use. |
+| File-picker page | Chrome 159 reported `showOpenFilePicker type: function`. Safari 26.6.2 reported `TypeError: window.showOpenFilePicker is not a function.` The fixed page printed `picker available` in Chrome and `missing: using file input` in Safari. | The project uses this page. Run it in both browsers before changing it. |
+| Temporal page | Chrome 159 printed `today 2026-12-25`. Safari 26.6.2 reported `ReferenceError: Can't find variable: Temporal` at line 11, column 21. | Keep this as the example of a bug an update fixes. It is not the project bug. |
+| Long-task page | Chrome reported `long tasks ms: 80`. Safari 26.6.2 printed `no long task reported`. | Lab 9 uses those recordings. |
 | CORS | The other server returned 200. Chrome’s console named the missing `Access-Control-Allow-Origin` header. Chrome’s catch was `TypeError: Failed to fetch`. Safari’s catch was `TypeError: Load failed`. | Lab 2 uses those messages. |
 | Storage | Both browsers stored IndexedDB `pi` and cache body `cached-app`, and registered a service worker. | Lab 8 uses those values. |
 | Debug page | The earlier Chrome and Safari messages still stand. | Keep them. |
@@ -431,7 +454,7 @@ Do not choose file names, lab IDs or widget structure. Chapter ID `devtools` sta
 2. Position stays after `#js-async` and before `#dom`.
 3. Needs stay `js-deeper`, `css` and `http`.
 4. Project: 90 minutes. Question: Why does this page break only in Safari? Record both browsers.
-5. Planned time: 178 minutes.
+5. Planned time: 180 minutes.
 6. Lab 1 and Lab 2 are investigations. The scrape stays an exercise.
 
 ### Still open
@@ -441,10 +464,10 @@ The coding agent recounts the finished chapter. Recheck the Safari-only page on 
 ### Deliverables
 
 1. **Expanded chapter shell.**
-2. **Labs 1 to 8**.
+2. **Labs 1 to 9**.
 3. **The three kept JavaScript exercises**, six thinking or terminal exercises, eight checkpoint questions.
 4. **Project**, 90 minutes.
-5. **Time recount** to 160–180. The plan is 178.
+5. **Time recount** to 160–180. The plan is 180.
 6. **Links** to `#js-deeper`, `#css`, `#http`, `#dom` and `#cookies`.
 
 ### Dependencies

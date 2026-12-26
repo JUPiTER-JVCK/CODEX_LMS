@@ -96,19 +96,19 @@ def check_time():
     questions = sum(row[6] for row in rows)
     minutes = sum(row[7] for row in rows)
     computed = words / 200 + code / 6 + runs * 0.5 + labs * 5 + js * 12 + term * 5 + questions
-    assert words == 10400, words
+    assert words == 9800, words
     assert code == 60, code
-    assert labs == 8
+    assert labs == 9
     assert js == 3
     assert term == 6
     assert questions == 8
     assert 160 <= minutes <= 180
     assert abs(computed - minutes) < 0.01, (computed, minutes)
-    assert abs(minutes - 178) < 0.01, minutes
+    assert abs(minutes - 180) < 0.01, minutes
     for row in rows:
         row_minutes = row[0] / 200 + row[1] / 6 + row[2] * 0.5 + row[3] * 5 + row[4] * 12 + row[5] * 5 + row[6]
         assert abs(row_minutes - row[7]) < 0.01, (row, row_minutes)
-    require("52 + 10 + 2 + 40 + 36 + 30 + 8 = 178 minutes")
+    require("49 + 10 + 2 + 45 + 36 + 30 + 8 = 180 minutes")
 
 
 def main():
@@ -124,8 +124,16 @@ def main():
     require("`Cookie`, `Set-Cookie` and `Authorization`")
     require("Why does this page break only in Safari?")
     require("Timelines")
-    require("A performance recording is Performance in Chrome and Timelines in Safari.")
-    require("Stored data is Application in Chrome and Storage in Safari.")
+    require("window.showOpenFilePicker is not a function")
+    require("missing: using file input")
+    require("long tasks ms: 80")
+    require("Responsive Design Mode")
+    require("Lighthouse")
+    require("Lab 9 — Find the long task")
+    if "The plan is 176" in BRIEF or "The plan is 178" in BRIEF:
+        raise AssertionError("time plan is inconsistent")
+    if "### Lab 1 — The same question in both browsers" in BRIEF:
+        raise AssertionError("Lab 1 is still the naming quiz")
     require("Enable the Web Inspector toggle.")
     require("Apps > Safari")
     require("No 'Access-Control-Allow-Origin' header is present on the requested resource.")
@@ -166,6 +174,7 @@ def main():
     assert (line, column) == ("11", "21")
     require("today 2026-12-25")
     require("Can't find variable: Temporal")
+    require("showOpenFilePicker type: function")
 
     chrome_catch, safari_catch = cors_recording()
     assert chrome_catch == "TypeError: Failed to fetch"
