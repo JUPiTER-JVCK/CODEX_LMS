@@ -1,0 +1,322 @@
+# Capture workflow for Step 3. This file lives only on cursor/step3-captures-f98c.
+# Do not merge this branch into expand/v3 or main.
+name: Step 3 captures
+on:
+  push:
+    branches: [cursor/step3-captures-f98c]
+permissions:
+  contents: read
+jobs:
+  win-events:
+    runs-on: windows-latest
+    steps:
+      - name: Capture filtered local Security events
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          auditpol /set /subcategory:"Logon" /success:enable /failure:enable | Out-Null
+          auditpol /set /subcategory:"Special Logon" /success:enable | Out-Null
+          auditpol /set /subcategory:"User Account Management" /success:enable /failure:enable | Out-Null
+          auditpol /set /subcategory:"Security Group Management" /success:enable | Out-Null
+          auditpol /set /subcategory:"Account Lockout" /success:enable /failure:enable | Out-Null
+          auditpol /set /subcategory:"Credential Validation" /success:enable /failure:enable | Out-Null
+          net accounts /lockoutthreshold:5 /lockoutduration:5 /lockoutwindow:5 | Out-Null
+          $pass = ConvertTo-SecureString 'Book-Lab-Pass-1!' -AsPlainText -Force
+          New-LocalUser -Name 'booklab' -Password $pass -PasswordNeverExpires | Out-Null
+          Add-LocalGroupMember -Group 'Administrators' -Member 'booklab' -ErrorAction SilentlyContinue
+          1..8 | ForEach-Object {
+            cmd /c 'net use \\127.0.0.1\IPC$ /user:booklab Wrong-Pass-1!' | Out-Null
+          }
+          cmd /c 'net use \\127.0.0.1\IPC$ /user:booklab Book-Lab-Pass-1!' | Out-Null
+          cmd /c 'net use \\127.0.0.1\IPC$ /delete' | Out-Null
+          Start-Sleep -Seconds 4
+          $want = 4624,4625,4672,4720,4732,4740,4776
+          $rows = @()
+          foreach ($id in $want) {
+            $found = @(Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = $id } -MaxEvents 6 -ErrorAction SilentlyContinue)
+            foreach ($ev in $found) {
+              $rows += [pscustomobject]@{
+                Id = $ev.Id
+                TimeCreated = $ev.TimeCreated.ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss')
+                MachineName = $ev.MachineName
+                Provider = $ev.ProviderName
+              }
+            }
+          }
+          $captured = @($rows | Select-Object -ExpandProperty Id -Unique)
+          $missing = @($want | Where-Object { $captured -notcontains $_ })
+          if ($rows.Count -gt 0) {
+            $rows | ConvertTo-Json -Depth 3 | Set-Content -Encoding utf8 out/local-events.json
+          } else {
+            '[]' | Set-Content -Encoding utf8 out/local-events.json
+          }
+          $note = @(
+            'Filtered local Security events from a GitHub-hosted Windows runner.',
+            'This is not a full Security log. No passwords, tokens or keys are included.',
+            ('Captured IDs: ' + ($(if ($captured) { $captured -join ', ' } else { 'none' }))),
+            ('Not captured: ' + ($(if ($missing) { $missing -join ', ' } else { 'none' }))),
+            'Domain events 4662, 4728, 4768, 4769 and 4771 were not requested. This runner is not a domain controller.'
+          )
+          $note | Set-Content -Encoding utf8 out/local-events-note.txt
+          Get-LocalUser | Select-Object Name, Enabled | ConvertTo-Json | Set-Content -Encoding utf8 out/local-users.json
+          Get-LocalGroupMember -Group 'Administrators' | Select-Object Name, PrincipalSource | ConvertTo-Json | Set-Content -Encoding utf8 out/local-admins.json
+          Remove-LocalUser -Name 'booklab' -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-events
+          path: out/
+
+  win-disk:
+    runs-on: windows-latest
+    steps:
+      - name: Make a small NTFS disk and change its files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $vhd = Join-Path (Get-Location) 'out\book.vhd'
+          @"
+          create vdisk file="$vhd" maximum=64 type=fixed
+          select vdisk file="$vhd"
+          attach vdisk
+          convert mbr
+          create partition primary
+          format fs=ntfs quick label=BOOK
+          assign letter=V
+          "@ | diskpart
+          if (-not (Test-Path 'V:\')) { throw 'The virtual disk was not assigned letter V' }
+          fsutil usn createjournal m=8388608 a=1048576 V:
+          fsutil usn queryjournal V: | Set-Content -Encoding utf8 out/usn-journal.txt
+          Set-Content -Encoding ascii V:\keep.txt 'kept for the book'
+          Set-Content -Encoding ascii V:\note.txt 'first text'
+          Start-Sleep -Seconds 2
+          Set-Content -Encoding ascii V:\note.txt 'edited text'
+          Start-Sleep -Seconds 2
+          Remove-Item V:\note.txt
+          Start-Sleep -Seconds 2
+          Set-Content -Encoding ascii V:\reuse.txt 'this file reuses clusters'
+          Start-Sleep -Seconds 2
+          @"
+          select vdisk file="$vhd"
+          detach vdisk
+          "@ | diskpart
+          Get-FileHash -Algorithm SHA256 $vhd | Format-List | Set-Content -Encoding utf8 out/book.vhd.sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-disk
+          path: out/
+
+  sleuth:
+    needs: win-disk
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: win-disk
+          path: disk
+      - name: Run The Sleuth Kit on the exported disk
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y sleuthkit qemu-utils
+          mkdir -p out
+          qemu-img convert -O raw disk/book.vhd out/book.raw
+          mmls out/book.raw | tee out/mmls.txt
+          start=$(awk '/NTFS/ { print $3; exit }' out/mmls.txt)
+          if [ -z "${start:-}" ]; then
+            echo "mmls did not name an NTFS partition" | tee out/SLEUTH-FAILED.txt
+            exit 0
+          fi
+          fsstat -o "$start" out/book.raw | tee out/fsstat.txt
+          fls -o "$start" -r out/book.raw | tee out/fls.txt
+          fls -o "$start" -r -d out/book.raw | tee out/fls-deleted.txt
+          fls -o "$start" -m / out/book.raw > out/body.txt
+          mactime -b out/body.txt -d > out/mactime.txt
+          inode=$(awk '/keep\.txt/ { print $2; exit }' out/fls.txt | tr -d ':')
+          if [ -n "${inode:-}" ]; then
+            icat -o "$start" out/book.raw "$inode" > out/icat-keep.txt
+          else
+            echo "fls did not name keep.txt" | tee out/ICAT-FAILED.txt
+          fi
+          sha256sum out/book.raw | tee out/book.raw.sha256.txt
+          ls -l out/book.raw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sleuth
+          path: |
+            out/mmls.txt
+            out/fsstat.txt
+            out/fls.txt
+            out/fls-deleted.txt
+            out/body.txt
+            out/mactime.txt
+            out/icat-keep.txt
+            out/book.raw
+            out/book.raw.sha256.txt
+            out/SLEUTH-FAILED.txt
+            out/ICAT-FAILED.txt
+          if-no-files-found: warn
+
+  memory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Boot a Linux VM without KVM and capture process lists
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 busybox-static cpio golang-go linux-image-generic
+          python3 -m pip install --quiet volatility3
+          mkdir -p out work symbols
+          version=$(ls /lib/modules | grep generic | sort | tail -1)
+          echo "$version" | tee out/kernel-version.txt
+          kernel="/boot/vmlinuz-$version"
+          sudo chmod a+r "$kernel"
+          # Debug symbols for this exact installed kernel, so Volatility can match the banner.
+          echo "deb http://ddebs.ubuntu.com $(lsb_release -cs) main restricted universe multiverse" | sudo tee /etc/apt/sources.list.d/ddebs.list
+          echo "deb http://ddebs.ubuntu.com $(lsb_release -cs)-updates main restricted universe multiverse" | sudo tee -a /etc/apt/sources.list.d/ddebs.list
+          sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys F2EDC64DC5AEE1F6B9C621F0C8CAB6595FDFF622 || true
+          sudo apt-get update || true
+          sudo apt-get install -y "linux-image-${version}-dbgsym" || echo "dbgsym package was not installed" | tee out/SYMBOLS-FAILED.txt
+          vmlinux="/usr/lib/debug/boot/vmlinux-$version"
+          if [ -f "$vmlinux" ]; then
+            git clone --depth 1 https://github.com/volatilityfoundation/dwarf2json /tmp/dwarf2json
+            (cd /tmp/dwarf2json && go build -o dwarf2json)
+            /tmp/dwarf2json/dwarf2json linux --elf "$vmlinux" --system-map "/boot/System.map-$version" > "symbols/${version}.json"
+          else
+            echo "No vmlinux with debug symbols for $version" | tee -a out/SYMBOLS-FAILED.txt
+          fi
+          mkdir -p work/root/bin work/root/proc work/root/sys work/root/dev
+          cp /bin/busybox work/root/bin/busybox
+          cat > work/root/init << 'EOF'
+          #!/bin/busybox sh
+          /bin/busybox mount -t proc proc /proc
+          /bin/busybox mount -t sysfs sys /sys
+          /bin/busybox echo book-capture-ready
+          /bin/busybox sleep 90 &
+          /bin/busybox sleep 180
+          /bin/busybox poweroff -f
+          EOF
+          chmod +x work/root/init
+          (cd work/root && find . | cpio -o -H newc | gzip) > work/initrd.img
+          qemu-system-x86_64 -accel tcg -m 512 -kernel "$kernel" -initrd work/initrd.img \
+            -append 'console=ttyS0 rdinit=/init panic=-1' -display none -serial file:out/serial.txt \
+            -monitor unix:work/qemu.sock,server,nowait -no-reboot &
+          qpid=$!
+          ready=0
+          for i in $(seq 1 90); do
+            if grep -q book-capture-ready out/serial.txt 2>/dev/null; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo 'The Linux VM did not reach the capture marker' | tee out/MEMORY-FAILED.txt
+            tail -n 40 out/serial.txt >> out/MEMORY-FAILED.txt || true
+            kill $qpid || true
+            exit 0
+          fi
+          sleep 3
+          python3 - << 'PY'
+          import socket, time
+          s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+          s.settimeout(30)
+          s.connect('work/qemu.sock')
+          time.sleep(0.4)
+          try:
+              s.recv(4096)
+          except Exception:
+              pass
+          s.sendall(b'pmemsave 0 0x20000000 work/memory.dump\n')
+          time.sleep(20)
+          s.sendall(b'quit\n')
+          s.close()
+          PY
+          wait $qpid || true
+          if [ ! -s work/memory.dump ]; then
+            echo 'QEMU did not write a memory dump' | tee -a out/MEMORY-FAILED.txt
+            exit 0
+          fi
+          symdir=$(python3 -c 'import volatility3, pathlib; print(pathlib.Path(volatility3.__file__).parent / "symbols" / "linux")')
+          mkdir -p "$symdir"
+          if [ -f "symbols/${version}.json" ]; then
+            cp "symbols/${version}.json" "$symdir/"
+          fi
+          vol -f work/memory.dump banners.Banners > out/banners.txt 2> out/banners.err || true
+          if ! vol -f work/memory.dump linux.pslist > out/linux.pslist.txt 2> out/linux.pslist.err; then
+            echo 'linux.pslist failed' | tee -a out/MEMORY-FAILED.txt
+            cat out/linux.pslist.err >> out/MEMORY-FAILED.txt
+          fi
+          if ! vol -f work/memory.dump linux.pstree > out/linux.pstree.txt 2> out/linux.pstree.err; then
+            echo 'linux.pstree failed' | tee -a out/MEMORY-FAILED.txt
+            cat out/linux.pstree.err >> out/MEMORY-FAILED.txt
+          fi
+          echo 'Windows plugins NOT RUN. No Windows memory image was captured.' > out/windows-plugins.txt
+          rm -f work/memory.dump
+          rm -f "symbols/${version}.json"
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: memory
+          path: out/
+
+  ghidra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the book samples and run Ghidra headless
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y gcc openjdk-21-jdk-headless unzip yara
+          mkdir -p out
+          gcc -O0 -g -o out/greet tools/captures/greet.c
+          gcc -O0 -g -o out/greet_addone tools/captures/greet_addone.c
+          printf 'hello from the book' | iconv -t UTF-16LE > out/greet_utf16.bin
+          printf 'hello there\n' > out/hello-only.txt
+          printf 'notes from the lab\n' > out/notes.txt
+          objdump -d out/greet > out/greet.objdump.txt
+          sha256sum out/greet out/greet_addone out/greet_utf16.bin out/hello-only.txt out/notes.txt | tee out/SHA256SUMS
+          cat > out/book_greeting.yar << 'EOF'
+          rule book_greeting
+          {
+              strings:
+                  $plain = "hello from the book" ascii wide
+                  $addone = { 69 66 6D 6D 70 21 67 73 70 6E 21 75 69 66 21 63 70 70 6C }
+              condition:
+                  $plain or $addone
+          }
+          EOF
+          yara out/book_greeting.yar out/greet | tee out/yara-greet.txt
+          yara out/book_greeting.yar out/greet_addone | tee out/yara-addone.txt
+          yara out/book_greeting.yar out/greet_utf16.bin | tee out/yara-utf16.txt
+          yara out/book_greeting.yar out/hello-only.txt | tee out/yara-hello-only.txt || true
+          yara out/book_greeting.yar out/notes.txt | tee out/yara-notes.txt || true
+          curl -fsSL -o /tmp/ghidra.zip https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_11.3.2_build/ghidra_11.3.2_PUBLIC_20250415.zip
+          echo '99d45035bdcc3d6627e7b1232b7b379905a9fad76c772c920602e2b5d8b2dac2  /tmp/ghidra.zip' | sha256sum -c
+          unzip -q /tmp/ghidra.zip -d /tmp
+          GHIDRA=$(find /tmp -maxdepth 1 -type d -name 'ghidra_*' | head -1)
+          cat > /tmp/DecompileBook.py << 'EOF'
+          # Decompile the book functions. The output is Ghidra's own text.
+          # @category Book
+          from ghidra.app.decompiler import DecompInterface
+          ifc = DecompInterface()
+          ifc.openProgram(currentProgram)
+          for f in currentProgram.getFunctionManager().getFunctions(True):
+              name = f.getName()
+              if any(part in name for part in ("main", "larger", "loop", "add")):
+                  res = ifc.decompileFunction(f, 60, monitor)
+                  print("FUNCTION " + name)
+                  if res.decompileCompleted():
+                      print(res.getDecompiledFunction().getC())
+                  else:
+                      print("DECOMPILE FAILED " + name)
+          EOF
+          "$GHIDRA/support/analyzeHeadless" /tmp/ghidra-proj book -import out/greet -scriptPath /tmp -postScript DecompileBook.py -deleteProject > out/ghidra-decompile.txt 2>&1 || true
+          if ! grep -q 'FUNCTION' out/ghidra-decompile.txt; then
+            echo 'Ghidra headless did not produce decompiler text' | tee out/GHIDRA-FAILED.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghidra
+          path: out/
