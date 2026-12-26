@@ -221,7 +221,7 @@ CHAPTER = chapter('ml-linear', 'Linear Models from Scratch',
                            ('support vector', 'a training point on the edge of the margin that fixes the border'),
                            ('L1 / L2 penalty', 'a price on the size of the weights that limits overfitting')],
                   part='data', file='28.061-linear.gm',
-                  needs=['ml', 'py-flow', 'stats'],
+                  needs=['ml', 'ml-maths', 'stats'],
                   summary=[
                       'A perceptron multiplies each measurement by a weight, adds the results and compares with a limit. It finds a separating line only when one exists.',
                       'Logistic regression bends the score with a sigmoid into a probability and trains with cross-entropy. Softmax turns several scores into probabilities that add up to one.',

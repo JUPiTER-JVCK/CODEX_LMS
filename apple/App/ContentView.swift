@@ -90,7 +90,7 @@ private struct Sidebar: View {
         }
         ForEach(store.toc.parts) { part in
             let rows = store.toc.rows(in: part)
-            let pages = part.id == "ref" ? store.toc.special : []
+            let pages = store.toc.special.filter { store.toc.homePart(of: $0.id) == part.id }
             let isOpen = Binding<Bool>(
                 get: { store.openParts.contains(part.id) },
                 set: { store.setPart(part.id, open: $0) }
@@ -152,6 +152,7 @@ private struct Sidebar: View {
 
     private func icon(for page: String) -> String {
         switch page {
+        case "paths": return "point.topleft.down.to.point.bottomright.curvepath"
         case "atlas": return "terminal"
         case "practice": return "checklist"
         case "glossary": return "character.book.closed"

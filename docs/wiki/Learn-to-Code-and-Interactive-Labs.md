@@ -41,6 +41,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#codes` | `art`, `apex`, `poster` |
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
 | Hardware and Operating Systems | `#os-internals` | `art`, `apex` |
+| Hardware and Operating Systems | `#c-memory` | `cmemcompile`, `cmempointers`, `cmemstack`, `cmembranch`, `cmemheap`, `cmemsanitizer`, `cmemdisasm` |
 | Networking | `#networks` | `art`, `layers`, `apex`, `hdrgrid`, `handshake`, `dns`, `http`, `sim` |
 | Networking | `#addressing` | `art`, `baseconv`, `subnet`, `cidrquiz`, `apex` |
 | Networking | `#net-local` | `art`, `myvalues`, `sim` |
@@ -90,6 +91,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Servers and Cloud | `#distributed` | `art`, `apex` |
 | Servers and Cloud | `#reliability` | `art`, `apex` |
 | Machine Learning | `#ml` | `art`, `mlgrad`, `mlneighbours`, `mlconf` |
+| Machine Learning | `#ml-maths` | `mlmathvectors`, `mlmathdot`, `mlmathmatvec`, `mlmathshapes`, `mlmathderivative`, `mlmathpartials`, `mlmathgradient` |
 | Machine Learning | `#ml-linear` | `art`, `apex`, `nnplay` |
 | Machine Learning | `#ml-trees` | `art`, `codestep`, `apex` |
 | Machine Learning | `#ml-unsup` | `art`, `apex` |

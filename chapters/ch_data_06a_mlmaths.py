@@ -577,8 +577,7 @@ CHAPTER = chapter('ml-maths', 'Maths for Machine Learning: Vectors, Matrices and
                            ('dot product', 'the sum of products of matching coordinates, a measure of alignment'),
                            ('matrix', 'a rectangular table of numbers, with a row count and a column count'),
                            ('partial derivative', 'the derivative with respect to one input while the others are held still'),
-                           ('gradient', 'the vector of partial derivatives, pointing uphill'),
-                           ('learning rate', 'the size of each optimisation step')],
+                           ('gradient', 'the vector of partial derivatives, pointing uphill')],
                   part='mlearn', file='0825',
                   needs=['ml', 'stats', 'py-data'],
                   summary=[

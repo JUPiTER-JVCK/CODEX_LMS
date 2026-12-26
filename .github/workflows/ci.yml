@@ -111,7 +111,7 @@ jobs:
           - studioviz ascii netviz navviz
           - codeviz formatsviz labs
           - cryptoviz itpviz dataviz aiviz devviz theme offline hacklab
-          - hackviz httpclientviz cookieviz links rfviz artviz sqlviz reader progress
+          - hackviz httpclientviz cookieviz links rfviz artviz sqlviz reader progress review paths notes searchtypo
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

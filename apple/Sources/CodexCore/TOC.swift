@@ -56,9 +56,11 @@ public struct TOC: Codable, Hashable, Sendable {
         return rows
     }
 
-    /// The part a chapter or special page belongs to. Special pages are listed under Reference.
+    /// The part a chapter or special page belongs to. Learning Paths belongs with Start here. Other special pages are listed under Reference.
     public func homePart(of id: String) -> String? {
-        chapter(id: id)?.part ?? (specialPage(id: id) == nil ? nil : "ref")
+        if let part = chapter(id: id)?.part { return part }
+        guard specialPage(id: id) != nil else { return nil }
+        return id == "paths" ? "start" : "ref"
     }
 
     public func chapter(id: String) -> Chapter? {

@@ -5,7 +5,7 @@
   var K = window.__core, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};
 
   /* Unwritten chapters stay out of every route, even if a later book lists them. */
-  var SKIP = { hardware: 1, 'c-memory': 1, 'ml-maths': 1, 'hw-embedded': 1 };
+  var SKIP = { hardware: 1, 'hw-embedded': 1 };
 
   var PATHS = [
     {
@@ -24,7 +24,7 @@
       id: 'networks',
       name: 'Networks',
       purpose: 'See how machines find each other, then capture traffic and repair a network.',
-      chapters: ['os-internals', 'networks', 'addressing', 'net-local', 'net-reach', 'ports', 'tcp', 'dns', 'http', 'webproto', 'capture', 'wireshark', 'nmap', 'ssh', 'vpn', 'routing', 'troubleshoot', 'py-net']
+      chapters: ['os-internals', 'c-memory', 'networks', 'addressing', 'net-local', 'net-reach', 'ports', 'tcp', 'dns', 'http', 'webproto', 'capture', 'wireshark', 'nmap', 'ssh', 'vpn', 'routing', 'troubleshoot', 'py-net']
     },
     {
       id: 'security',

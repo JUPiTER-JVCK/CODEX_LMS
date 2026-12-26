@@ -80,7 +80,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         let rows = toc.parts.flatMap { toc.rows(in: $0) }
         XCTAssertEqual(Set(rows.map(\.id)).count, rows.count)
-        XCTAssertEqual(toc.chapters.count, 190)
+        XCTAssertEqual(toc.chapters.count, 192)
         XCTAssertEqual(rows.filter { !$0.isListing }.map(\.chapter.id), toc.chapters.map(\.id))
         XCTAssertEqual(rows.filter(\.isListing).count, 35)
         for row in rows {
@@ -92,6 +92,7 @@ final class CodexCoreTests: XCTestCase {
         let toc = try loadTOC()
         XCTAssertEqual(toc.homePart(of: "wifi"), "rf")
         XCTAssertEqual(toc.homePart(of: "atlas"), "ref")
+        XCTAssertEqual(toc.homePart(of: "paths"), "start")
         XCTAssertNil(toc.homePart(of: "missing"))
     }
 

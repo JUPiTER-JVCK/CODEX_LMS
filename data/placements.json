@@ -180,6 +180,11 @@
    "file": "0360",
    "section": ""
   },
+  "c-memory": {
+   "part": "found",
+   "file": "0365",
+   "section": ""
+  },
   "networks": {
    "part": "net",
    "file": "0370",
@@ -408,6 +413,11 @@
   "ml": {
    "part": "mlearn",
    "file": "0820",
+   "section": ""
+  },
+  "ml-maths": {
+   "part": "mlearn",
+   "file": "0825",
    "section": ""
   },
   "ml-linear": {

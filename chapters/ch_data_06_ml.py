@@ -216,7 +216,7 @@ blocks = [
     P('A pipeline keeps preprocessing with the estimator so each cross-validation fold fits only its own training portion. Install the library with `python3 -m pip install scikit-learn`. This example uses that local installation. The browser labs and exercises use only bundled code.'),
     P('Read the feature selection example in [scikit-learn’s common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html). Find the first line that sees held-out examples. Then read [Tuning a decision threshold](https://scikit-learn.org/stable/modules/classification_threshold.html) and distinguish the data that fit the model from the data that set the operating point.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Next: the models themselves, beginning with [Linear Models from Scratch](#ml-linear). Five chapters follow in this part. The first four build models. [Computer Vision with OpenCV](#opencv) works on pictures without learning a model.'),
+    P('Next: [Maths for Machine Learning](#ml-maths), then the models themselves, beginning with [Linear Models from Scratch](#ml-linear). Six chapters follow in this part. The first is the maths those models use. The next four build models. [Computer Vision with OpenCV](#opencv) works on pictures without learning a model.'),
 ]
 
 CHAPTER = chapter('ml', 'Machine Learning Fundamentals',
