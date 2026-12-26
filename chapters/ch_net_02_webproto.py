@@ -214,6 +214,21 @@ blocks = [
        assert out[1] == {"id": "8", "data": "two\\nlines"}
        ''',
        why='Many live pages, including streamed model answers, use this format. Parsing it is choosing HTTP for a one-way feed instead of opening a WebSocket.'),
+    EX('webp-ex-h2-tcp-hol', 'One TCP, many streams', 'py',
+       'HTTP/2 multiplexes streams on **one** TCP connection, and TCP delivers bytes in order. Write `loss_stalls_all_streams(protocol)` that returns `True` when a lost packet can hold up every stream on that connection, and `False` for QUIC/HTTP/3.',
+       '''
+       def loss_stalls_all_streams(protocol):
+           return protocol == "http2"
+       ''',
+       hints=['Ask which protocol still shares one ordered byte stream between all HTTP/2 streams.', 'QUIC keeps streams independent inside the transport.'],
+       starter='def loss_stalls_all_streams(protocol):\n    return False',
+       check='''
+       assert loss_stalls_all_streams("http2") is True
+       assert loss_stalls_all_streams("quic") is False
+       assert loss_stalls_all_streams("http3") is False
+       assert loss_stalls_all_streams("http1.1") is False
+       ''',
+       why='HTTP/2 removed head-of-line blocking between requests on the wire, but TCP retransmission can still stall every stream until one missing packet arrives.'),
     CHECK('webp-check', 'Check your understanding',
           Q('Why can one lost packet stop all HTTP/2 streams?', [('They share a TCP connection, and TCP delivers everything in order', True), ('HTTP/2 allows only one stream at a time', False)], 'TCP does not know that the streams are independent.'),
           Q('Why was QUIC built on UDP and not as a new protocol next to TCP?', [('Boxes on the way let UDP through and drop unknown protocols', True), ('UDP is more reliable', False)], 'UDP itself does almost nothing. That is the attraction.'),

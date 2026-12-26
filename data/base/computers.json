@@ -1095,7 +1095,7 @@
    ],
    "hints": [
     "Use `n & 0xFF` to keep one byte; values below 128 stay as they are.",
-    "When the top bit of that byte is set, subtract 256 to get the negative value."
+    "If the top bit is 1, treat the pattern as a number in the signed byte range from the Negative numbers section."
    ],
    "solution": "def signed_byte(n):\n    n &= 0xFF\n    return n if n < 128 else n - 256",
    "why": [
@@ -1121,7 +1121,7 @@
    "task": [
     {
      "t": "p",
-     "text": "Write `port_on_wire(port)` that takes a TCP or UDP port number from 0 to 65535 and returns the two bytes in **network byte order** (most significant byte first) as a tuple of integers. For example `8080` is `0x1f90`, so the result is `(31, 144)`.",
+     "text": "Write `port_on_wire(port)` that takes a TCP or UDP port number from 0 to 65535 and returns the two bytes in **network byte order** (most significant byte first) as a tuple of integers. For example port 80 is `0x0050`, which travels as `0` then `80`.",
      "line": 1
     }
    ],

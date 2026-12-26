@@ -76,7 +76,7 @@ blocks = [
     CALLOUT('warn', 'Pictures of real people', 'Do not generate or alter pictures of real people in ways they would not agree to. In many countries it is illegal as well. The rule is simple: would you show it to them?'),
     H2('Practice', 'practice'),
     EX('aiimg-ex-best-guess', 'Average the possibilities', 'py',
-       'At high noise the denoiser’s best guess is a weighted average of training values. Given a list `training` of one-pixel brightnesses, write `best_guess(seen, noise, training)` using Gaussian weights `exp(-(seen - t) ** 2 / (2 * noise ** 2))` for each training value `t`, as in the chapter’s one-pixel example.',
+       'At high noise the denoiser’s best guess blends training values. Given a list `training` of one-pixel brightnesses, write `best_guess(seen, noise, training)` with the same behaviour as the one-pixel example in the Training section.',
        '''
        from math import exp
 
@@ -85,7 +85,7 @@ blocks = [
            total = sum(weights)
            return sum(w * t for w, t in zip(weights, training)) / total
        ''',
-       hints=['Gaussian weight falls off with distance between `seen` and each training value.', 'Divide the weighted sum of values by the sum of weights.'],
+       hints=['Gaussian weight falls off with distance between `seen` and each training value.', 'Follow the loop in the Training section’s runnable example: combine training values, each with its own weight from the noise level.'],
        starter='def best_guess(seen, noise, training):\n    return sum(training) / len(training)',
        check='''
        training = [0.1] * 70 + [0.9] * 30
@@ -95,7 +95,7 @@ blocks = [
        ''',
        why='At high noise many originals are plausible, so the network predicts their average—a blur. As noise falls, fewer training pictures could have led to what was seen, and the guess sharpens.'),
     EX('aiimg-ex-patch-count', 'Count the patches', 'py',
-       'A vision model treats a picture as patches. Write `picture_tokens(width, height, patch=14, merge=2, limit=1600)` as in the chapter: compute tokens across and down with `width // (patch * merge)`, and if the product exceeds `limit`, scale both dimensions down by `(limit / tokens) ** 0.5` before multiplying.',
+       'A vision language model counts patch tokens before it reads a photo. Write `picture_tokens(width, height, patch=14, merge=2, limit=1600)` with the same behaviour as the `picture_tokens` function in the Vision section (including what happens when the grid would exceed `limit`).',
        '''
        def picture_tokens(width, height, patch=14, merge=2, limit=1600):
            across, down = width // (patch * merge), height // (patch * merge)
@@ -113,24 +113,35 @@ blocks = [
        assert picture_tokens(4032, 3024) == 1564
        ''',
        why='Large photos are shrunk before the model sees them, which is why small text and serial numbers are easy to misread unless you crop to what matters.'),
-    EX('aiimg-ex-char-bytes', 'Characters versus bytes', 'py',
-       'UTF-8 can use more than one byte per character. Write `char_count(text)` and `byte_count(text)` returning the length as characters and as UTF-8 bytes respectively.',
+    EX('aiimg-ex-denoise-step', 'Take one denoising step', 'py',
+       'Diffusion moves from noisy towards clean one step at a time. For lists `noisy` and `clean` of pixel values, with noise levels `sigma` and `next_sigma`, write `step(noisy, clean, sigma, next_sigma)` so the next picture lies between the guess and the noisy input, keeping the share `next_sigma / sigma` of the distance, as in the Guidance section.',
        '''
-       def char_count(text):
-           return len(text)
-
-       def byte_count(text):
-           return len(text.encode("utf-8"))
+       def step(noisy, clean, sigma, next_sigma):
+           keep = next_sigma / sigma
+           return [c + keep * (n - c) for n, c in zip(noisy, clean)]
        ''',
-       hints=['A Python `str` is already counted in characters.', 'Encode to bytes before you measure byte length.'],
-       starter='def char_count(text):\n    return len(text)\n\ndef byte_count(text):\n    return len(text)',
+       hints=['When `next_sigma` is zero, the result should be the clean guess.', 'Each channel moves partway from `clean` towards `noisy`; the fraction depends on the two sigma values.'],
+       starter='def step(noisy, clean, sigma, next_sigma):\n    return clean',
        check='''
-       assert char_count("café") == 4
-       assert byte_count("café") == 5
-       assert byte_count("€") == 3
-       assert char_count("Hello") == byte_count("Hello") == 5
+       assert step([10, 0], [2, 4], 2.0, 0.0) == [2, 4]
+       assert step([10, 0], [2, 4], 2.0, 1.0) == [6, 2]
+       assert step([8, 8], [0, 0], 4.0, 2.0) == [4, 4]
        ''',
-       why='Confusing characters with bytes breaks on non-English text—the same distinction that explains why a 12-megapixel photo may lose tiny details when compressed to a token grid.'),
+       why='Generation repeats many small steps like this. Each one removes a little noise while staying close to what the denoiser believes is underneath.'),
+    EX('aiimg-ex-guided-scale', 'Strength of the prompt', 'py',
+       '**Guidance** exaggerates how much the prompt steers the denoised guess. Given equal-length lists `free` (no prompt) and `told` (with prompt), write `guided(free, told, g)` that starts at `free` and walks `g` times towards `told`, matching the Guidance section.',
+       '''
+       def guided(free, told, g):
+           return [f + g * (t - f) for f, t in zip(free, told)]
+       ''',
+       hints=['With `g` = 0 the prompt should have no effect; with `g` = 1 you should get exactly `told`.', 'Values above 1 continue past `told` in the same direction.'],
+       starter='def guided(free, told, g):\n    return told',
+       check='''
+       assert guided([0, 2], [1, 2], 0) == [0, 2]
+       assert guided([0, 2], [1, 4], 1) == [1, 4]
+       assert guided([0, 2], [1, 4], 3) == [3, 8]
+       ''',
+       why='Guidance trades variety for obedience. That is why high settings make many generated pictures look alike.'),
     CHECK('aiimg-check', 'Check your understanding',
           Q('What does the network in a diffusion model learn?', [('To guess the clean picture behind a noisy one', True), ('To draw a picture in one go', False), ('To copy the training pictures', False)], 'Generation repeats that guess with less and less noise.'),
           Q('At very high noise the best guess is a blur. Why?', [('Many originals are possible, and their average is a blur', True), ('The network is too small', False)], 'With less noise fewer originals remain possible.'),

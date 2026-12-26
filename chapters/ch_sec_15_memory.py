@@ -156,6 +156,20 @@ blocks = [
        assert rebase(0x4100, s) == 0x7fff4100
        ''',
        why='Return-oriented programming needs exact addresses. A single leaked pointer from a library reveals the slide, which is why error messages that print addresses are treated as security bugs.'),
+    EX('secmem-ex-shadow-match', 'Planned return only', 'py',
+       'A **shadow stack** keeps a protected copy of each return address. Write `return_allowed(stored, shadow)` that returns `True` only when the address about to be used matches the copy.',
+       '''
+       def return_allowed(stored, shadow):
+           return stored == shadow
+       ''',
+       hints=['The check runs at return time, not when the copy is written.', 'Only an exact match should let execution continue.'],
+       starter='def return_allowed(stored, shadow):\n    return True',
+       check='''
+       assert return_allowed(0x401136, 0x401136) is True
+       assert return_allowed(0x41414141, 0x401136) is False
+       assert return_allowed(0, 0) is True
+       ''',
+       why='Shadow stacks and related checks stop any return that was not planned by the normal call path, including many return-oriented chains.'),
     CHECK('secmem-check', 'Check your understanding',
           Q('Memory cannot be both writable and executable. Which attack does this stop?', [('Running code that came with the input', True), ('Changing the variable next to the buffer', False), ('Chaining borrowed code', False)], 'The other two bring no code of their own.'),
           Q('Why is a printed memory address in an error message a security problem?', [('It reveals where a whole library was loaded', True), ('It confuses users', False)], 'All parts of a library move together, so one address is enough to know all.'),
