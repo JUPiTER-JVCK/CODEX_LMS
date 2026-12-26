@@ -238,6 +238,16 @@ jobs:
           sudo apt-get install -y sleuthkit qemu-utils
           mkdir -p out
           qemu-img convert -O raw disk/book.vhd out/book.raw
+          python3 -c '
+          from pathlib import Path
+          path = Path("out/book.raw")
+          data = path.read_bytes()
+          if data[-512:-504] == b"conectix":
+              path.write_bytes(data[:-512])
+          data = path.read_bytes()
+          if len(data) != 64 * 1024 * 1024 or data[-512:-504] == b"conectix":
+              raise SystemExit("book.raw is not a 64 MB raw image")
+          '
           mmls out/book.raw | tee out/mmls.txt
           start=$(awk '/NTFS/ { print $3; exit }' out/mmls.txt)
           if [ -z "${start:-}" ]; then
@@ -377,7 +387,8 @@ jobs:
           cat > work/root/init << 'EOF'
           #!/bin/busybox sh
           /bin/busybox mount -t proc proc /proc
-          /bin/busybox mount -t sysfs sys /sys
+          /bin/busybox mount -t sysfs sysfs /sys
+          /bin/busybox mount -t devtmpfs devtmpfs /dev
           /bin/busybox cat > /bookwork.sh << 'SCRIPT'
           #!/bin/busybox sh
           /bin/busybox sleep 180 &
@@ -388,6 +399,7 @@ jobs:
           /bin/busybox sh /bookwork.sh &
           /bin/busybox sleep 180 &
           /bin/busybox sleep 180 &
+          /bin/busybox ps
           /bin/busybox echo book-capture-ready
           /bin/busybox sleep 240
           /bin/busybox poweroff -f
@@ -443,6 +455,12 @@ jobs:
           if ! vol -f work/memory.dump linux.pstree > out/linux.pstree.txt 2> out/linux.pstree.err; then
             echo 'linux.pstree failed' | tee -a out/MEMORY-FAILED.txt
             cat out/linux.pstree.err >> out/MEMORY-FAILED.txt
+          fi
+          user_count=$(awk 'NR>3 && $3+0 >= 80 { n++ } END { print n+0 }' out/linux.pslist.txt)
+          if [ "${user_count:-0}" -lt 4 ]; then
+            echo "The process list has only ${user_count:-0} user processes" | tee -a out/MEMORY-FAILED.txt
+            cat out/serial.txt >> out/MEMORY-FAILED.txt || true
+            exit 1
           fi
           echo 'Windows plugins NOT RUN. No Windows memory image was captured.' > out/windows-plugins.txt
           rm -f work/memory.dump
