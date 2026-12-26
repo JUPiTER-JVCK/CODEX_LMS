@@ -22,8 +22,8 @@
     pre.setAttribute('aria-label', label);
     return pre;
   }
-  function button(parent, label, onClick) {
-    return V.button(parent, label, onClick);
+  function button(parent, label, onClick, primary) {
+    return V.button(parent, label, onClick, primary);
   }
   function field(form, labId, id, label, kind, options) {
     const row = h('div', { class: 'dock-row' });
@@ -143,9 +143,22 @@
       'CMD python app.py',
     ];
     let pick = 0, base = 'full', ignoreGit = false, ignoreEnv = false, compiled = false;
+    function fromLine() {
+      return {
+        full: 'FROM python:3.13',
+        slim: 'FROM python:3.13-slim',
+        alpine: 'FROM python:3.13-alpine',
+        distroless: 'FROM gcr.io/distroless/python3-debian13',
+      }[base];
+    }
     const controls = h('div', { class: 'dock-controls' });
     const cards = h('div', { class: 'dock-cards' });
-    V.select(controls, 'Base', [['full', 'full'], ['slim', 'slim'], ['alpine', 'Alpine'], ['distroless', 'distroless']], function (v) { base = v; draw(); }, 'full');
+    V.select(controls, 'Base', [['full', 'full'], ['slim', 'slim'], ['alpine', 'Alpine'], ['distroless', 'distroless']], function (v) {
+      base = v;
+      const at = lines.findIndex(function (line) { return line.indexOf('FROM ') === 0; });
+      if (at >= 0) lines[at] = fromLine();
+      draw();
+    }, 'full');
     V.select(controls, 'Start command', [['shell', 'shell form'], ['exec', 'exec form']], function (v) {
       lines[lines.length - 1] = v === 'exec' ? 'CMD ["python", "app.py"]' : 'CMD python app.py';
       draw();
@@ -166,10 +179,10 @@
       return { full: 30, slim: 10, alpine: 4, distroless: 2 }[base];
     }
     function trade() {
-      if (base === 'full') return 'Full adds compilers and a second distro Python.';
-      if (base === 'slim') return 'Slim is smaller and may need a compiler in a build stage.';
+      if (base === 'full') return compiled ? 'Full already has compilers. A compiled dependency can use them.' : 'Full adds compilers and a second distro Python.';
+      if (base === 'slim') return compiled ? 'Slim may need a compiler in a build stage for a compiled dependency.' : 'Slim is smaller and may need a compiler in a build stage.';
       if (base === 'alpine') return compiled ? 'Alpine uses musl. A compiled dependency may find no musl wheel, and a compiler may be needed.' : 'Alpine is small and uses musl.';
-      return 'Distroless has no shell. The start command must be exec form.';
+      return compiled ? 'Distroless has no compiler. A compiled dependency needs a build stage.' : 'Distroless has no shell. The start command must be exec form.';
     }
     function execForm() {
       return lines[lines.length - 1].indexOf('CMD [') === 0;
@@ -201,8 +214,17 @@
     const out = resultBox();
     const row = h('div', { class: 'dock-row' });
     button(row, 'Check', function () {
-      const careful = ignoreGit && ignoreEnv && base === 'slim' && lines.indexOf('COPY requirements.txt .') < lines.indexOf('COPY . .') && execForm();
-      if (!careful) { setResult(out, 'Set the careful Dockerfile with the controls, then add the context units still in the listing. Move up and Move down change the order.', 'bad'); return; }
+      const fromAt = lines.findIndex(function (line) { return line.indexOf('FROM ') === 0; });
+      const lockAt = lines.indexOf('COPY requirements.txt .');
+      const pipAt = lines.indexOf('RUN pip install -r requirements.txt');
+      const srcAt = lines.indexOf('COPY . .');
+      const cmdAt = lines.length - 1;
+      if (fromAt !== 0) { setResult(out, 'FROM is not the first line. The base has to be chosen before anything else is copied.', 'bad'); return; }
+      if (lines[fromAt] !== fromLine()) { setResult(out, 'The FROM line does not match the chosen base. Look at the first line of the listing.', 'bad'); return; }
+      if (pipAt < lockAt) { setResult(out, 'The install runs before its file exists. Copy requirements.txt before RUN pip.', 'bad'); return; }
+      if (srcAt < pipAt) { setResult(out, 'A source change reruns the install. Copy requirements, then RUN pip, then COPY . .', 'bad'); return; }
+      if (lines[cmdAt].indexOf('CMD') !== 0) { setResult(out, 'The start command is not the last line. Move CMD to the end.', 'bad'); return; }
+      if (!ignoreGit || !ignoreEnv || base !== 'slim' || !execForm()) { setResult(out, 'Set the careful Dockerfile with the controls, then add the context units still in the listing. The careful base is slim, both ignores are on, and the start is exec form.', 'bad'); return; }
       const msgs = [];
       const baseMsg = gradeText(baseIn, ['slim', 'python slim', 'python:3.13-slim'], 'The base box is the careful base. Look at the slim line.', [
         { match: ['alpine'], msg: 'That box is the base. Look at the trade-off line. Alpine uses musl.' },
@@ -404,7 +426,9 @@
     button(controls, 'Remove the container', function () { removed = true; draw(); });
     const ev = evidence('Where the row is');
     function draw() {
-      const lines = ['Mount: ' + mount, 'Image files at /data are hidden when the mount is a bind or a non-empty volume.'];
+      const names = { layer: 'writable layer', volume: 'named volume', bind: 'bind mount', tmpfs: 'tmpfs' };
+      const lines = ['Mount: ' + names[mount]];
+      if (mount === 'bind' || mount === 'volume') lines.push('Image files at /data are hidden by this mount.');
       if (!stored) lines.push('No row stored yet.');
       else if (!removed) lines.push('The row is in the container mount.');
       else if (mount === 'volume') lines.push('The container is gone. The named volume still has the row.');
@@ -646,52 +670,92 @@
     return root;
   };
 
-  function fig(title, about, label, draw) {
+  function fig(title, about, label, view, draw) {
     const root = V.card(title, about);
-    const box = h('div', { class: 'dock-fig' });
+    const box = h('div', { class: 'dock-fig art' });
     box.setAttribute('role', 'img');
     box.setAttribute('aria-label', label);
-    const svg = V.s('svg', { viewBox: '0 0 640 180', width: '640', height: '180' });
+    const svg = V.s('svg', { viewBox: view, width: '760', height: view.split(' ')[3] });
     draw(svg);
     box.append(svg);
     root.append(box);
     return root;
   }
-  function tx(svg, x, y, text) {
-    svg.append(V.s('text', { x: x, y: y, fill: 'currentColor', 'font-size': '13', text: text }));
+  function add(svg, name, attrs) {
+    svg.append(V.s(name, attrs));
   }
-  function rect(svg, x, y, w, hgt) {
-    svg.append(V.s('rect', { x: x, y: y, width: w, height: hgt, fill: 'none', stroke: 'currentColor' }));
+  function label(svg, x, y, text, cls) {
+    add(svg, 'text', { x: x, y: y, class: cls || 'tx', text: text });
+  }
+  function panel(svg, x, y, w, hgt, cls) {
+    add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: cls || 'panel' });
   }
 
   W.docklayers = function () {
-    return fig('Image layers', 'Each instruction that changes files adds a layer. The writable layer belongs to one container.', 'Stack of image layers', function (svg) {
-      rect(svg, 40, 20, 240, 28); tx(svg, 50, 39, 'CMD, no new files');
-      rect(svg, 40, 52, 240, 28); tx(svg, 50, 71, 'COPY app.py');
-      rect(svg, 40, 84, 240, 28); tx(svg, 50, 103, 'RUN install');
-      rect(svg, 40, 116, 240, 28); tx(svg, 50, 135, 'FROM base');
-      rect(svg, 320, 52, 260, 60); tx(svg, 332, 78, 'container writable layer');
-      tx(svg, 332, 100, 'gone after docker rm');
+    return fig('Image layers', 'The printed sizes are the layers in poor-history.txt and good-history.txt. Zero-size lines are left out.', 'Layers of the poor image and the corrected image', '0 0 760 310', function (svg) {
+      label(svg, 24, 24, 'poor:1  1113.4 MB', 'tb');
+      label(svg, 400, 24, 'good:1  118.5 MB', 'tb');
+      const poor = [['Debian base', '120 MB', 28, 'a'], ['apt packages', '60.1 MB', 22, 'b'], ['apt packages', '186 MB', 36, 'b'], ['build tools', '658 MB', 64, 'bad'], ['apt packages', '17.9 MB', 18, 'b'], ['Python', '71.4 MB', 24, 'c'], ['COPY . .', '90 B', 16, 'mu3']];
+      const good = [['Debian slim', '79.1 MB', 28, 'a'], ['apt packages', '3.66 MB', 16, 'b'], ['Python', '35.7 MB', 22, 'c'], ['user 10001', '3.86 kB', 16, 'ok'], ['COPY app.py', '14 B', 16, 'mu3']];
+      let y = 44;
+      poor.forEach(function (row) {
+        panel(svg, 24, y, 340, row[2], row[3]);
+        label(svg, 36, y + row[2] / 2 + 4, row[0] + '  ' + row[1], row[3] === 'bad' || row[3] === 'a' || row[3] === 'b' || row[3] === 'c' ? 'tp' : 'tb');
+        y += row[2] + 4;
+      });
+      y = 44;
+      good.forEach(function (row) {
+        panel(svg, 400, y, 336, row[2], row[3]);
+        label(svg, 412, y + row[2] / 2 + 4, row[0] + '  ' + row[1], row[3] === 'a' || row[3] === 'b' || row[3] === 'c' || row[3] === 'ok' ? 'tp' : 'tb');
+        y += row[2] + 4;
+      });
+      label(svg, 24, 298, 'The 658 MB build-tools layer is the largest part of the difference.', 'tx');
     });
   };
   W.dockstopfig = function () {
-    return fig('Stop signal', 'docker stop sends SIGTERM, waits the grace period, then sends SIGKILL.', 'Stop signal timeline', function (svg) {
-      svg.append(V.s('line', { x1: 30, y1: 90, x2: 610, y2: 90, stroke: 'currentColor' }));
-      rect(svg, 40, 70, 16, 40); tx(svg, 30, 140, 'SIGTERM');
-      rect(svg, 280, 70, 16, 40); tx(svg, 250, 140, 'grace ends');
-      rect(svg, 500, 70, 16, 40); tx(svg, 490, 140, 'SIGKILL');
-      tx(svg, 40, 40, 'handler or --init can return here');
-      tx(svg, 300, 40, 'no handler waits');
+    return fig('Stop signal', 'The scale is 0 to 10.2 seconds. A handler returned in 605 ms. With no handler, grace ends and SIGKILL are the same moment.', 'Stop signal drawn to the measured times', '0 0 760 220', function (svg) {
+      const x0 = 48, x1 = 712, span = 10200;
+      function xAt(ms) { return x0 + (x1 - x0) * (ms / span); }
+      add(svg, 'line', { x1: x0, y1: 118, x2: x1, y2: 118, class: 'smu w2' });
+      [[0, '0'], [2608, '2.6 s'], [10000, '10 s']].forEach(function (tick) {
+        const x = xAt(tick[0] === 10000 ? 10000 : tick[0]);
+        add(svg, 'line', { x1: x, y1: 108, x2: x, y2: 128, class: 'sink w2' });
+        label(svg, x, 150, tick[1], 'tx mid');
+      });
+      label(svg, xAt(0), 36, 'SIGTERM', 'tb');
+      add(svg, 'circle', { cx: xAt(0), cy: 118, r: 7, class: 'a' });
+      label(svg, xAt(116), 64, '--init 116 ms', 'tok');
+      add(svg, 'circle', { cx: xAt(116), cy: 118, r: 6, class: 'ok' });
+      label(svg, xAt(605) + 8, 88, 'handler 605 ms', 'tok');
+      add(svg, 'circle', { cx: xAt(605), cy: 118, r: 6, class: 'ok' });
+      label(svg, xAt(10000) - 8, 36, 'grace ends', 'tbad end');
+      label(svg, xAt(10000) - 8, 54, 'SIGKILL', 'tbad end');
+      add(svg, 'circle', { cx: xAt(10000), cy: 118, r: 8, class: 'bad' });
+      label(svg, xAt(10127), 188, 'no handler 10127 ms', 'tbad end');
+      label(svg, 48, 206, 'hello with a handler: 2608 ms. The grace still ends at 10 s when nothing handles the signal.', 'tx');
     });
   };
   W.dockports = function () {
-    return fig('Published ports', 'A Mac browser reaches the host port. The container still listens on its own port.', 'Ports from the Mac to the container', function (svg) {
-      rect(svg, 20, 50, 150, 70); tx(svg, 36, 90, 'Mac browser');
-      rect(svg, 230, 50, 170, 70); tx(svg, 246, 80, 'host 127.0.0.1:5001');
-      tx(svg, 246, 100, '5000 is AirPlay');
-      rect(svg, 450, 50, 160, 70); tx(svg, 466, 90, 'container :5000');
-      svg.append(V.s('line', { x1: 170, y1: 85, x2: 230, y2: 85, stroke: 'currentColor' }));
-      svg.append(V.s('line', { x1: 400, y1: 85, x2: 450, y2: 85, stroke: 'currentColor' }));
+    return fig('Published ports', 'Host port 5000 is held by AirPlay. The working publish is 127.0.0.1:5001, and the registry still listens on 5000.', 'Blocked port 5000 and working port 5001', '0 0 760 250', function (svg) {
+      panel(svg, 16, 28, 188, 64, 'a');
+      label(svg, 110, 56, 'Mac browser', 'tp mid');
+      label(svg, 110, 76, 'asks for a port', 'tp mid');
+      panel(svg, 250, 20, 230, 78, 'bad');
+      label(svg, 365, 48, 'host port 5000', 'tp mid');
+      label(svg, 365, 70, 'held by AirPlay', 'tp mid');
+      label(svg, 700, 58, 'blocked', 'tbad end');
+      add(svg, 'path', { d: 'M204 60 H250', class: 'sbad w3' });
+      add(svg, 'path', { d: 'M300 42 L330 70 M330 42 L300 70', class: 'sbad w3' });
+      panel(svg, 250, 140, 230, 78, 'ok');
+      label(svg, 365, 168, '127.0.0.1:5001', 'tp mid');
+      label(svg, 365, 190, 'this Mac only', 'tp mid');
+      panel(svg, 590, 140, 154, 78, 'panel');
+      add(svg, 'rect', { x: 590, y: 140, width: 154, height: 78, rx: 8, class: 'sok w2' });
+      label(svg, 667, 168, 'registry', 'tb mid');
+      label(svg, 667, 190, 'listens on 5000', 'tx mid');
+      add(svg, 'path', { d: 'M110 92 C110 179 180 179 250 179', class: 'sok w3' });
+      add(svg, 'path', { d: 'M480 179 H590', class: 'sok w3' });
+      label(svg, 535, 128, '5001 to 5000', 'tok mid');
     });
   };
 })();

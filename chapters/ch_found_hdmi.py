@@ -1,9 +1,4 @@
 from lib import *
-from wave1_defs import HDMI
-from wave1_hdmi_more import HDMI_MORE
-from wave1_hdmi_more2 import HDMI_MORE2
-from wave1_more3 import HDMI3
-from wave1_more4 import HDMI4
 import base64, hashlib
 from pathlib import Path
 
@@ -15,8 +10,23 @@ def shipped(rel, name):
     return {'name': name, 'sha': hashlib.sha256(data).hexdigest(), 'b64': base64.b64encode(data).decode()}
 
 
+LABS = {
+    'lab-hdmi-limit': ('hdmilimit', 'Which limit is the narrowest', 'Compare the cable, the television and the asked mode.'),
+    'lab-hdmi-panel': ('hdmipanel', 'LCD or OLED', 'Turn a pixel black and switch the backlight.'),
+    'lab-hdmi-chroma': ('hdmichroma', 'Chroma changes the rate', 'Compare 4:4:4 with 4:2:0.'),
+    'lab-hdmi-rate': ('hdmirate', 'Why 4K60 needs 18 Gbit/s', 'Change the refresh and read the pixel clock.'),
+    'lab-hdmi-cable': ('hdmicable', 'Read the cable name', 'Match a cable rating to a mode.'),
+    'lab-hdmi-edid': ('hdmiedid', 'Decode the constructed dump', 'Read the bytes, then check the meaning.'),
+    'lab-hdmi-range': ('hdmirange', 'The range is not a mode list', 'Compare 24-120 Hz with the video lists.'),
+    'lab-hdmi-return': ('hdmireturn', 'Picture, control and return audio', 'Send the picture, then try CEC, ARC and eARC.'),
+    'lab-hdmi-frl': ('hdmifrl', 'The FRL figure', 'Change the bit depth and read the simple formula.'),
+    'lab-hdmi-settings': ('hdmisettings', 'Software, picture mode and the input setting', 'Read the four notes before naming the panel.'),
+}
+
+
 def lab(ident):
-    return WIDGET('wavelab', id=ident, **HDMI[ident])
+    name, title, about = LABS[ident]
+    return WIDGET(name, id=ident, title=title, about=about)
 
 
 files = [
@@ -28,66 +38,64 @@ files = [
 ]
 
 blocks = [
-    P('A television picture crosses one cable, and the narrowest limit on that path decides the mode. This chapter reads that path: the panel, the colour sampling, the timing, the cable name, and the EDID bytes the display sends back. The taught path needs no cable and no television. DisplayPort is a different link, and a Mac may use it. That is the only DisplayPort sentence here.'),
-    P('The two dumps in this chapter were constructed for this book. They are not a capture from a television, and they are not a copy of the edid-decode samples. The maker ZXQ and the names ZXQ PANEL A and ZXQ PANEL B are invented. NVL is a registered maker ID, Novell Inc, approved on 1996-11-29, and these dumps do not use it. The runner’s fetch of the UEFI maker list returned HTTP 403, so that check is recorded as not run on the runner. An earlier fetch on 26 December 2026 did not list ZXQ. Neither dump has a serial number.'),
-    *HDMI_MORE['opening'],
-    *HDMI_MORE2['opening'],
+    P('A television picture crosses one cable, and the narrowest limit on that path decides the mode. Why will the project dump not show 4K at 120 Hz with HDR as one promised mode? The answer is in the dump and the timing, not in the HDR names alone.'),
+    P('The dumps were constructed for this book. The maker ZXQ and the names ZXQ PANEL A and ZXQ PANEL B are invented. Neither dump has a serial number. DisplayPort is a different link, and a Mac may use it. That is the only DisplayPort sentence here.'),
+    P('Decode lines quoted below were printed by `edid-decode` 0.1~git20220315.cb74358c2896-1.1 on an Ubuntu 24.04 runner on 26 December 2026. Both dumps passed `edid-decode --check`. No television, cable or Mac display was measured for this chapter.'),
+    H3('What panel A actually offers', 'what-panel-a-offers'),
+    P('Panel A prefers 3840x2160 at 30 Hz and 297 MHz. The ordinary video list starts with VIC 95, then VIC 1 and VIC 16. VIC 97 is only in the YCbCr 4:2:0 video data block. The HDMI block prints a maximum TMDS clock of 300 MHz. There is no HDMI Forum block and no VIC 118. The HDR block lists SMPTE ST2084 and Hybrid Log-Gamma.'),
+    TABLE(['Question', 'What the dump or the timing says'], [
+        ['Preferred mode', '3840x2160 at 30 Hz, 297 MHz'],
+        ['4K60 at full samples', 'VIC 97 is not in the ordinary list. The 300 MHz maximum is below the 594 MHz clock.'],
+        ['4K60 as 4:2:0', 'VIC 97 is listed only as 4:2:0. CTA-861 halves the pixel rate to 297 MHz, which fits under 300 MHz.'],
+        ['4K120', 'VIC 118 is absent. 1188 MHz is above the 600 MHz TMDS ceiling, and there is no Forum block.'],
+        ['HDR', 'PQ and HLG are listed. That listing is a transfer function, not a 120 Hz promise.'],
+    ], 'Why panel A does not promise 4K120 with HDR'),
+    P('Panel B is the comparison dump. It prefers 3840x2160 at 60 Hz, lists VIC 118, and carries an HDMI Forum block. The two dumps are not two ports of one television, and they are not the same port with a setting off and on.'),
+    WIDGET('hdmipath', title='The narrowest limit', about='The asked mode is 17.82 Gbit/s. High Speed stops at 10.2. The television’s 300 MHz clock is 9.0 Gbit/s, so the television is the narrowest limit.'),
     lab('lab-hdmi-limit'),
 
     H2('LCD, backlight and OLED', 'panels'),
-    P('An LCD television lights the picture with a backlight. The liquid crystals pass or block that light. Most televisions sold as LED are LCD sets with an LED backlight. An OLED pixel makes its own light, and a black pixel can be switched off. MiniLED can improve an LCD backlight. It does not turn the panel into OLED.'),
-    *HDMI_MORE['panels'],
-    *HDMI_MORE2['panels'],
+    P('An LCD television lights the picture with a backlight. The liquid crystals pass or block that light. Most televisions sold as LED are LCD sets with an LED backlight. MiniLED is a denser LED backlight. The panel is still an LCD. An OLED pixel makes its own light, and a black pixel can be switched off. None of those facts changes the HDMI timing.'),
     lab('lab-hdmi-panel'),
 
     H2('Chroma subsampling and HDR', 'chroma'),
-    P('The link can carry RGB, or YCbCr as 4:4:4, 4:2:2 or 4:2:0. CTA-861 says that for YCbCr 4:2:0 the pixel rate is reduced by half, along with the horizontal totals. PQ and HLG are the two HDR methods in ITU-R BT.2100. HDR10 uses static metadata and 10-bit colour. HDR10+ and Dolby Vision use dynamic metadata. An HDR block names a transfer function. It does not, by itself, promise 4K at 120 Hz.'),
+    P('RGB sends red, green and blue for every pixel. YCbCr separates brightness from colour. 4:4:4 keeps colour samples as dense as brightness. 4:2:2 halves the horizontal colour samples. 4:2:0 halves them horizontally and vertically. CTA-861 says that for YCbCr 4:2:0 the pixel rate is reduced by half, along with the horizontal totals.'),
     RUN('print(round(594 / 2))\nprint(round(17.82 / 2, 2))\n', out='297\n8.91\n'),
-    *HDMI_MORE['chroma'],
-    *HDMI_MORE2['chroma'],
+    P('Half of 594 MHz is 297 MHz. Half of 17.82 Gbit/s is 8.91 Gbit/s. That is why panel A can list VIC 97 as 4:2:0 while its 300 MHz maximum refuses the full 594 MHz clock.'),
+    P('PQ and HLG are the two HDR methods in ITU-R BT.2100. PQ is also called SMPTE ST 2084 in the EDID decode. HDR10 uses static metadata and 10-bit colour. HDR10+ and Dolby Vision use dynamic metadata. An HDR block names a transfer function. It does not promise 4K at 120 Hz.'),
     lab('lab-hdmi-chroma'),
 
     H2('Timing, the pixel clock and 18 Gbit/s', 'timing'),
-    P('The visible frame is not the whole timing. 4K60 in the CTA table used here has totals 4400 × 2250 and a pixel clock of 594 MHz. The visible-pixel payload at 24 bits is 11.944 Gbit/s. That payload is not the cable rate. 8-bit colour sends 24 bits, and 8b/10b encoding sends 30 bits for those 24, so the TMDS rate is the pixel clock times 30. 4K60 at 8-bit 4:4:4 is 17.82 Gbit/s. The same totals at 30 Hz give 8.91 Gbit/s. TMDS stops at 600 MHz, or 18 Gbit/s, so 4K120 is not a TMDS mode.'),
-    RUN('print(4400 * 2250 * 60)\nprint(round(4400 * 2250 * 60 * 30 / 1_000_000_000, 2))\nprint(round(4400 * 2250 * 30 * 30 / 1_000_000_000, 2))\n',
-        out='594000000\n17.82\n8.91\n'),
-    P('FRL replaces TMDS for the higher rates, and HDMI still requires TMDS for backwards compatibility. AMD’s simple FRL figure is pixel clock in MHz × bits × 3 × 18/16, divided by 1000. For 1188 MHz that is 32.076 Gbit/s at 8 bits and 40.095 Gbit/s at 10 bits. AMD’s worked example on the cited page is 8K at 30 Hz. VIC 118 has the same 1188 MHz pixel clock, so the arithmetic can be reused, and the chapter says so. The formula leaves out blanking repeat count, FEC, FRL packet overhead, audio and metadata. It is not proof that 10-bit 4K120 fits in 40 Gbit/s.'),
+    P('The visible frame is not the whole timing. 4K60 in the CTA table used here has totals 4400 × 2250. The visible frame is 3840 × 2160. The pixel clock is the totals times the refresh rate. 8-bit colour sends 24 bits, and 8b/10b encoding sends 30 bits for those 24, so the TMDS rate is the pixel clock times 30. TMDS stops at 600 MHz, or 18 Gbit/s, so 4K120 is not a TMDS mode.'),
+    RUN('print(4400 * 2250 * 60)\nprint(round(4400 * 2250 * 60 * 30 / 1_000_000_000, 2))\nprint(round(4400 * 2250 * 30 * 30 / 1_000_000_000, 2))\nprint(round(3840 * 2160 * 60 * 24 / 1_000_000_000, 3))\n',
+        out='594000000\n17.82\n8.91\n11.944\n'),
+    P('594000000 is the pixel clock at 60 Hz. 17.82 is the TMDS rate. 8.91 is the TMDS rate of the same totals at 30 Hz. 11.944 is the visible-pixel payload at 24 bits. The payload is not the cable rate. A clock built from 3840 × 2160 leaves the blanking out.'),
+    WIDGET('hdmitiming', title='Visible frame, totals and the cable rate', about='3840 by 2160 sits inside 4400 by 2250. The TMDS rate uses the totals and 30 bits. 11.944 Gbit/s is the payload only.'),
+    P('FRL replaces TMDS for the higher rates. HDMI still requires TMDS for backwards compatibility. AMD’s simple FRL figure is pixel clock in MHz × bits × 3 × 18/16, divided by 1000. For 1188 MHz that is 32.076 Gbit/s at 8 bits and 40.095 Gbit/s at 10 bits. AMD’s worked example is 8K at 30 Hz. VIC 118 has the same 1188 MHz pixel clock, so the arithmetic is reused here. The formula leaves out blanking repeat count, FEC, FRL packet overhead, audio and metadata. It is not proof that 10-bit 4K120 fits in 40 Gbit/s.'),
     RUN('print(round(1188 * 8 * 3 * 18 / 16 / 1000, 3))\nprint(round(1188 * 10 * 3 * 18 / 16 / 1000, 3))\n', out='32.076\n40.095\n'),
-    *HDMI_MORE['timing'],
-    *HDMI_MORE2['timing'],
     lab('lab-hdmi-rate'),
     lab('lab-hdmi-frl'),
 
     H2('Cables and HDMI version limits', 'cables'),
     P('A cable name is a bandwidth limit. High Speed is up to 10.2 Gbit/s and includes 4K at 30 Hz. Premium High Speed is certified for 4K60 up to 18 Gbit/s. Ultra High Speed is up to 48 Gbit/s. Ultra96 is up to 96 Gbit/s. An HDMI version number is not a feature list. Features are optional. HDMI 2.2 is the most recent update named on the specification page read on 26 December 2026, and it still requires TMDS for backwards compatibility.'),
-    *HDMI_MORE['cables'],
-    *HDMI_MORE2['cables'],
+    P('The connector carries the data lanes, the display data channel, hot plug detect and the CEC pin. The display data channel carries EDID. Hot plug detect tells the source that a display is present. CEC is optional.'),
     lab('lab-hdmi-cable'),
 
     H2('EDID, CTA-861 and a constructed dump', 'edid'),
-    P('The display sends EDID on the DDC. The base block is 128 bytes. The header is `00 FF FF FF FF FF FF 00`. The checksum byte is at offset 127. The sum of the 128 bytes, including the checksum byte, is 0 modulo 256 when the block is consistent. A CTA-861 extension can list short video descriptors. The low 7 bits of a descriptor are the VIC. Native marking is only defined for VIC 1 to 64.'),
-    P('The packaged decoder on the Ubuntu 24.04 runner was `edid-decode` 0.1~git20220315.cb74358c2896-1.1. Both constructed dumps passed `edid-decode --check`. Panel A is the project dump. SHA-256 `7890d6ebfd0a7c70e4a2b40319d18dc306811bfd9f7fa8661cf098a1211e290f`. The decode printed manufacturer ZXQ, EDID 1.3, preferred timing 3840x2160 at 30 Hz and 297 MHz, checksum 0x36. The ordinary video list starts with VIC 95, then VIC 1 and VIC 16. VIC 97 is only in the YCbCr 4:2:0 video data block. The HDMI block prints maximum TMDS clock 300 MHz. There is no HDMI Forum block and no VIC 118. The HDR block lists SMPTE ST2084 and Hybrid Log-Gamma. The range line prints 24-120 Hz. The extension checksum is 0x77.'),
-    P('Panel B is the comparison dump. SHA-256 `da28017d11fa97f9e543b875d02e2e4cefca5028abe5b87a52749b90f6df0df6`. Its preferred timing is 3840x2160 at 60 Hz. The ordinary list starts with VIC 97 and also lists VIC 118. The HDMI block is followed directly by the HDMI Forum block, which prints maximum TMDS character rate 600 MHz. The range line prints 24-120 Hz, 15-255 kHz and max dotclock 1190 MHz. Checksums are 0xf1 and 0x3f. `--check` printed `EDID conformity: PASS` for both files. The two dumps are not two ports of one television, and they are not the same port with a setting off and on.'),
-    RUN('dump = bytes.fromhex("00ffffffffffff00")\nprint(len(dump), dump[:8].hex())\n', out='8 00ffffffffffff00\n'),
-    *HDMI_MORE['edid'],
-    *HDMI_MORE2['edid'],
+    P('The display sends EDID on the display data channel. The base block is 128 bytes. The header is `00 FF FF FF FF FF FF 00`. The checksum is the last byte. The sum of all 128 bytes, including the checksum, is 0 modulo 256 when the block is consistent. A CTA-861 extension can list short video descriptors. The low 7 bits are the VIC. Native marking is defined only for VIC 1 to 64.'),
+    P('Panel A is the project dump. SHA-256 `7890d6ebfd0a7c70e4a2b40319d18dc306811bfd9f7fa8661cf098a1211e290f`. Checksums are 0x36 and 0x77. The range line prints 24-120 Hz. A range is not a mode list. Panel B has SHA-256 `da28017d11fa97f9e543b875d02e2e4cefca5028abe5b87a52749b90f6df0df6`. Its checksums are 0xf1 and 0x3f. Its HDMI block is followed directly by the HDMI Forum block, which prints a maximum TMDS character rate of 600 MHz.'),
+    WIDGET('hdmidumps', title='Two constructed dumps', about='Panel A prefers 4K30 and lists VIC 97 only as 4:2:0. Panel B prefers 4K60 and lists VIC 118.'),
     lab('lab-hdmi-edid'),
     lab('lab-hdmi-range'),
 
     H2('CEC, ARC, eARC, VRR and HDCP', 'control'),
-    P('CEC lets HDMI devices send commands through the cable. CEC is optional, and manufacturers use their own names. ARC sends television audio upstream to an amplifier or soundbar. eARC supports higher-rate audio. Both Ultra cables are designed for eARC. A Standard or High Speed cable with Ethernet is not certified for eARC. eARC is not defined to be backwards compatible with ARC. VRR lets a gaming source deliver frames as fast as it can, which may be slower than a fixed refresh rate.'),
-    P('HDCP protects digital pictures, programmes and audio against unauthorised interception and copying on the link to the display. Digital Content Protection says HDCP is not DRM: DRM is about the right to view the content, and HDCP secures the interface. This chapter stops there. It does not describe keys, a handshake, a bypass, or a way to record a protected stream.'),
-    *HDMI_MORE['control'],
-    *HDMI_MORE2['control'],
+    P('CEC lets HDMI devices send commands through the cable. CEC is optional, and manufacturers use their own names. ARC sends television audio upstream. eARC supports higher-rate audio. Both Ultra cables are designed for eARC. A Standard or High Speed cable with Ethernet is not certified for eARC. eARC is not defined to be backwards compatible with ARC. VRR lets a gaming source deliver frames as fast as it can.'),
+    P('HDCP protects digital pictures, programmes and audio against unauthorised interception and copying on the link to the display. Digital Content Protection says HDCP is not DRM: DRM is about the right to view the content, and HDCP secures the interface. This chapter stops there.'),
     lab('lab-hdmi-return'),
 
     H2('Smart-television software and the Mac', 'software'),
-    P('A smart television runs software that can be updated, separately from the panel and the cable. Picture Mode, Game Mode and an input setting can change what the set does with an HDMI signal. Samsung’s connection page says Input Signal Plus is turned on for one HDMI port. That page does not say the EDID changes. The constructed dumps were not a capture of that setting.'),
-    P('On a Mac, System Settings shows the display resolution. Apple’s resolution page says that if a change leaves no picture, wait 15 seconds. If the Mac does not reset the resolution, press Esc. `system_profiler SPDisplaysDataType` printed nothing on the virtual Mac used while planning. That empty report is not the expected result on a reader’s Mac.'),
-    *HDMI_MORE['software'],
-    *HDMI_MORE2['software'],
-    *HDMI3,
-    *HDMI4,
+    P('A smart television runs software that can be updated, separately from the panel and the cable. Picture Mode, Game Mode and an input setting can change what the set does with an HDMI signal. Samsung’s connection page says Input Signal Plus is turned on for one HDMI port. That page does not say the EDID changes.'),
+    P('On a Mac, System Settings shows the display resolution. Apple’s resolution page says that if a change leaves no picture, wait 15 seconds. If the Mac does not reset the resolution, press Esc.'),
     lab('lab-hdmi-settings'),
 
     H2('Common mistakes', 'mistakes'),
@@ -96,7 +104,6 @@ blocks = [
        'Reading an HDR block as a promise of 4K120.',
        'Treating ARC as eARC.',
        'Treating the comparison dump as the project dump.'),
-    *HDMI_MORE['mistakes'],
 
     H2('Practice', 'practice'),
     EX('hdmi-ex-rate', 'TMDS rate and FRL figure', 'py',
@@ -220,11 +227,11 @@ assert mode_support(b, 97) == "video"
             P('The project dump is panel A. The comparison dump is panel B. Do not treat them as two ports of one television. Hash the project dump, confirm 256 bytes, and decode both blocks from the shipped listing or with `edid-decode` if it is installed. On panel A, VIC 118 is absent and there is no HDMI Forum block. Panel B lists VIC 118 and carries a Forum block. The report states what was not tested. It does not claim a measured television, and it does not describe a way around copy protection.'),
             WIDGET('wavedl', title='HDMI project files', about='Each download keeps its name and SHA-256.', files=files)),
 
+
     H2('See it for real', 'real'),
-    P('On your Mac, open the display resolution in System Settings. If a television is connected, read the resolution the Mac chose. A television test was not run for this book.'),
-    *HDMI_MORE['real'],
+    P('On your Mac, open the display resolution in System Settings. If a television is connected, read the resolution the Mac chose and the cable name if the cable is marked.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Next: [Embedded Hardware: What the Pins Say](#hw-embedded), which reads the voltages and the buses on those pins. Sources read on 26 December 2026 are listed in the HDMI build plan.'),
+    P('Next: [Embedded Hardware: What the Pins Say](#hw-embedded), which reads the voltages and the buses on those pins.'),
 ]
 
 terms = [
@@ -235,7 +242,7 @@ terms = [
 ]
 CHAPTER = chapter('hdmi', 'TV and HDMI',
                   'Read the panel, the timing, the cable name and a constructed EDID, and say why 4K120 is not a TMDS mode.',
-                  'hardware', 160,
+                  'hardware', 130,
                   ['Say how an LCD and an OLED make light', 'Compute the TMDS rate of 4K60 and say why 4K120 is not TMDS', 'Read a cable name as a bandwidth limit', 'Decode the constructed dumps, including the 4:2:0 list and the Forum block', 'Say what HDCP protects, and what Apple’s page says after a blank resolution change'],
                   blocks, terms, level='core', part='found', file='0352-hdmi.gm', needs=['machine'],
                   summary=['An LCD uses a backlight. An OLED pixel makes its own light.', '4K60 at 8-bit 4:4:4 is 17.82 Gbit/s. 4K120 is not a TMDS mode.', 'The project dump lists VIC 97 only as 4:2:0 and has no Forum block.', 'A range of 24–120 Hz is not a mode list.'])

@@ -40,7 +40,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#formats` | `art`, `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `jpegdct`, `jpegscans`, `exifmap`, `polyglot` |
 | Data Representation and Algorithms | `#codes` | `art`, `apex`, `poster` |
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
-| Hardware and Operating Systems | `#hdmi` | `art`, `wavelab`, `wavedl` |
+| Hardware and Operating Systems | `#hdmi` | `art`, `hdmipath`, `hdmilimit`, `hdmipanel`, `hdmichroma`, `hdmitiming`, `hdmirate`, `hdmifrl`, `hdmicable`, `hdmidumps`, `hdmiedid`, `hdmirange`, `hdmireturn`, `hdmisettings`, `wavedl` |
 | Hardware and Operating Systems | `#hw-embedded` | `hwembvoltage`, `hwembuart`, `hwembi2c`, `hwembspi`, `hwembdebug`, `hwembsample`, `hwembchannels`, `hwembbus` |
 | Hardware and Operating Systems | `#os-internals` | `art`, `apex` |
 | Hardware and Operating Systems | `#c-memory` | `cmemcompile`, `cmempointers`, `cmemstack`, `cmembranch`, `cmemheap`, `cmemsanitizer`, `cmemdisasm` |
@@ -77,7 +77,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Web Development | `#js-data` | `art` |
 | Web Development | `#js-deeper` | `art`, `regex` |
 | Web Development | `#js-async` | `art`, `eventloop`, `apex` |
-| Web Development | `#devtools` | `art`, `wavelab`, `netwaterfall` |
+| Web Development | `#devtools` | `art`, `devpanels`, `devedit`, `netwaterfall`, `devcache`, `devhar`, `devloop`, `devconsoles`, `devsummary`, `devcookie`, `devstores`, `devlong`, `devcorsfig`, `devcors` |
 | Web Development | `#dom` | `art`, `propagation`, `apex` |
 | Web Development | `#cookies` | `art`, `ckdance`, `ckbuilder`, `apex`, `cksort`, `ckshop`, `ckattack`, `ckprofile`, `cktrack`, `ckpersist`, `ckfinger` |
 | Web Development | `#xml` | `art`, `poster`, `xpath` |
@@ -89,7 +89,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Servers and Cloud | `#servers` | `art`, `reqjourney`, `proxyroute`, `apex` |
 | Servers and Cloud | `#containers` | `art`, `apex` |
 | Servers and Cloud | `#docker` | `art`, `dockdigest`, `dockstopfig`, `dockorder`, `dockstop`, `docklayers`, `dockcache`, `dockstage`, `dockvolume`, `dockports`, `docknet`, `dockcompose`, `dockscan`, `wavedl` |
-| Servers and Cloud | `#cloud` | `art`, `vpclab`, `iamsim`, `wavelab`, `wavedl` |
+| Servers and Cloud | `#cloud` | `art`, `cloudmodels`, `cloudpatch`, `cloudaddr`, `vpclab`, `iamsim`, `clouddesign`, `clouddeny`, `cloudzones`, `cloudzone`, `cloudrecoverfig`, `cloudrecover`, `cloudscale`, `cloudmatch`, `wavedl` |
 | Servers and Cloud | `#terraform` | `art`, `tfkeys`, `tfdag`, `tfplan`, `codestep`, `codetry` |
 | Servers and Cloud | `#distributed` | `art`, `apex` |
 | Servers and Cloud | `#reliability` | `art`, `apex` |

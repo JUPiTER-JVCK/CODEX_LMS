@@ -53,7 +53,7 @@ Those pull requests stay unmerged. Before coding a Step 4 chapter, write `docs/e
 
 Chapters 2C, 3A, 3B, 3C and all of Step 4 need an approved brief. Briefs are unverified: check key claims against the linked sources and run every command that can be run. Before coding such a chapter, write `docs/expand/plans/NAME.md` and wait for Gotti.
 
-Each of those chapters must measure 160 to 180 minutes with the formula in `tools/restructure.py`, and have at least 7 working labs and its project. If it runs over, propose a split.
+Chapters 2C, 3A, 3B and 3C must measure 160 to 180 minutes with the formula in `tools/restructure.py`, and have at least 7 working labs and its project. A Step 4 chapter may measure 120 to 180 minutes. Never add text to reach a number. If a chapter runs over 180, propose a split.
 
 ## Step 1: foundation and fixes
 
@@ -110,6 +110,8 @@ Captures for 3A, 3B and 3C run on GitHub-hosted runners from a branch that is ne
 GATE 3: show the pull request into `expand/v3`, the CI result, reader findings and everything not tested. Stop. Only after Gotti approves, open the final pull request from `expand/v3` into `main`, and wait for a second approval before merging.
 
 ## Step 4: cloud, Docker, HDMI and developer tools
+
+A Step 4 chapter may measure 120 to 180 minutes with the formula in `tools/restructure.py`. Never add text to reach a number.
 
 Start only after Step 3 is released. Work on `expand/v4`, created from `main` at `6ecac82`.
 

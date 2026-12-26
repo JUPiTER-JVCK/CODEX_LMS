@@ -1,13 +1,21 @@
 from lib import *
-from wave1_defs import CLOUD
-from wave1_cloud_more import CLOUD_MORE
-from wave1_cloud_more2 import CLOUD_MORE2
-from wave1_more3 import CLOUD3
 import base64, hashlib
 from pathlib import Path
 
+LABS = {
+    'lab-cloud-patch': ('cloudpatch', 'Who patches the machine', 'Mark who patches the operating system on each service model.'),
+    'lab-cloud-addresses': ('cloudaddr', 'Usable addresses on three providers', 'Choose a provider and count the usable addresses of 10.20.0.0/20.'),
+    'lab-cloud-deny': ('clouddeny', 'Which firewall can deny', 'Try Add deny on each instance firewall.'),
+    'lab-cloud-zone': ('cloudzone', 'Lose one zone', 'Place the copies, then fail a zone.'),
+    'lab-cloud-recovery': ('cloudrecover', 'Recovery point and recovery time', 'Read the labelled backup timeline.'),
+    'lab-cloud-scale': ('cloudscale', 'Autoscaling changes the copy count', 'Set the load and read the copy count.'),
+    'lab-cloud-match': ('cloudmatch', 'Match the name', 'Name one idea on AWS, Azure and Google Cloud.'),
+    'lab-cloud-designs': ('clouddesign', 'A different pair of designs', 'Fail one zone on design C and design D.'),
+}
+
 def lab(ident):
-    return WIDGET('wavelab', id=ident, **CLOUD[ident])
+    name, title, about = LABS[ident]
+    return WIDGET(name, id=ident, title=title, about=about)
 
 def shipped(rel, name):
     data = (Path(__file__).resolve().parents[1] / rel).read_bytes()
@@ -20,7 +28,17 @@ blocks = [
     What changes is that the network, the disks, the firewalls and even the permissions are now software you configure, mostly with
     JSON, and mistakes are one API call away from the whole internet. This chapter teaches the idea first, then the AWS, Azure and Google Cloud names. You do not need an account to do the labs: the VPC and IAM simulators and the
     Python work all run on your Mac or in this page.'''),
-    *CLOUD_MORE['opening'],
+    P('If one zone is lost, does the service still answer? The two-zone capture answers with counts, not with a diagram alone. The capture used nginx 1.27.5 on an Ubuntu runner. It is not a cloud account and not a real region.'),
+    H3('Twenty requests, then one zone stopped', 'twenty-requests'),
+    P('With both copies up, 20 of 20 requests returned 200. Eleven bodies were `zone-a` and nine were `zone-b`. After zone B stopped, 19 requests returned 200 with body `zone-a`, and 1 request was `curl-fail`, which means no HTTP status came back. With both copies stopped, 19 requests returned 502 and 1 was `curl-fail`. The sample error body was the nginx page `502 Bad Gateway`.'),
+    TABLE(['Run', 'What answered', 'What the count says'], [
+        ['both zones up', '20 of 20 returned 200', '11 bodies `zone-a`, 9 bodies `zone-b`'],
+        ['zone B stopped', '19 returned 200, body `zone-a`', '1 request was `curl-fail`'],
+        ['both copies stopped', '19 returned 502', '1 request was `curl-fail`'],
+        ['both copies in one zone, then stopped', '18 returned 502', '2 requests were `curl-fail`'],
+    ], 'The two-zone capture'),
+    P('One copy in the zone that did not fail kept the service answering. Two copies that shared the lost zone disappeared together. A request that returned no status is counted apart from the 502 answers. The same capture printed 502, not 503.'),
+    P('A time or a count quoted from 26 December 2026 was recorded on that Ubuntu runner. The labs on this page are models. A command that needs a real AWS, Azure or Google Cloud account is left unrun.'),
 
     H2('What you are actually renting', 'models'),
     P('''NIST's definition (SP 800-145) names five characteristics: on-demand self-service, broad network access, resource pooling,
@@ -42,9 +60,11 @@ blocks = [
       ─────────────────────────────────────────────────────────────────────────────────────────────────────────
       ⟪c:PROVIDER⟫  physical security  ·  hardware  ·  hypervisor  ·  the network between data centres  ·  the API itself
     '''),
+    WIDGET('cloudmodels', title='Who patches the machine', about='IaaS leaves the operating system on your side. PaaS and SaaS put it on the provider’s side.'),
     P('''The **hypervisor** is the program that runs virtual machines on shared hardware. Most cloud breaches happen on the *you* side of
     that line: a storage bucket left public, a key committed to GitHub, a security group open to the world, an unpatched VM. The
     provider's side rarely fails. That is why this chapter spends as long on networks and permissions as on servers.'''),
+    lab('lab-cloud-patch'),
 
     H2('Regions, zones and latency', 'regions'),
     P('''A **region** is a geographic area such as `us-east-1` (northern Virginia) or `eu-west-2` (London). Each region has several failure domains. AWS and Azure call one an **availability zone**. Google Cloud calls one a **zone**: separate data centres with their own power and cooling, a few milliseconds apart. Spread a service across
@@ -61,8 +81,7 @@ blocks = [
     P('''No amount of money removes that floor. It is why CDNs (content delivery networks) cache content near users, why chatty APIs
     feel slow across oceans, and why the database should sit in the same region (ideally the same AZ) as the code that queries it.'''),
 
-    *CLOUD_MORE['regions'],
-    *CLOUD_MORE2['regions'],
+    P('Some Azure regions have no availability zones. Look the region up before you plan two zones. A second region can shorten the wait for distant users, and it also creates a second copy of the data. The labs stay inside one region and ask what happens when one zone is lost.'),
     H2('Compute: VMs, containers and functions', 'compute'),
     P('''A **virtual machine** (EC2 instance, Azure VM, Compute Engine instance) is the closest thing to your own server: you pick an image
     (Ubuntu, Debian, Amazon Linux), a size (CPUs and memory), a disk and a network, and you get SSH access. Everything from [the Server Basics
@@ -159,6 +178,7 @@ blocks = [
         print(f"{name:<10} {str(net):<15} {usable:>5} usable")
     print("spare /20 blocks for later:", len(subnets) - len(plan))
     print("overlaps home LAN 192.168.1.0/24?", vpc.overlaps(ipaddress.ip_network("192.168.1.0/24")))
+    print("Google Cloud usable on public-a:", subnets[0].num_addresses - 4)
     ''', out='''public-a   10.20.0.0/20     4091 usable
 public-b   10.20.16.0/20    4091 usable
 private-a  10.20.64.0/20    4091 usable
@@ -167,7 +187,10 @@ data-a     10.20.128.0/20   4091 usable
 data-b     10.20.144.0/20   4091 usable
 spare /20 blocks for later: 10
 overlaps home LAN 192.168.1.0/24? False
+Google Cloud usable on public-a: 4092
 '''),
+    P('A `/20` holds 4,096 addresses. AWS and Azure reserve five, so 4,091 are usable. Google Cloud reserves four in a primary range, so 4,092 are usable. For `10.20.0.0/20` those four are `10.20.0.0`, `10.20.0.1`, `10.20.15.254` and `10.20.15.255`. 4,096 is the size, not the usable count.'),
+    lab('lab-cloud-addresses'),
     P('''Now wire it up. The lab below is a small VPC: a web server and a NAT gateway in a public subnet, a database in a private one. The
     seven tests show who can reach what, and each one expands to the reasoning a cloud network actually applies. Break it on purpose: remove
     routes, add public IPs, open ports to the world, and read which step fails.'''),
@@ -346,8 +369,8 @@ overlaps home LAN 192.168.1.0/24? False
     subnet that needs only occasional updates can use VPC endpoints (private connections from your VPC to the provider's own services)
     for those services, or simply be short-lived.'''),
 
-    *CLOUD_MORE2['cost'],
-    *CLOUD3,
+    P('Design C and design D use their own illustration rates. Those rates are not the rates in the monthly example above, and they are not a checked provider price. Fail one zone, then say which design still serves and what the cheaper design gives up. A monthly figure copied from the example above is not the answer.'),
+    lab('lab-cloud-designs'),
     H2('Cloud, homelab or both?', 'homelab'),
     TABLE(['Question', 'Homelab', 'Cloud'], [
         ['Upfront cost', 'hardware you buy once', 'nothing'],
@@ -362,19 +385,17 @@ overlaps home LAN 192.168.1.0/24? False
     the two without opening ports on your router.'''),
 
 
-    lab('lab-cloud-patch'),
     H2('Which rules can deny', 'firewalls'),
-    P('An instance firewall decides which packets reach a machine. An AWS security group stores allow rules only. An Azure network security group rule can allow or deny. A Google Cloud VPC firewall rule can allow or deny. All three are stateful: a reply to an allowed request is allowed. An AWS network ACL is a different control. It can allow or deny, and it is stateless. This chapter does not ask you to write ACL rules.'),
-    *CLOUD_MORE['firewalls'],
-    *CLOUD_MORE2['firewalls'],
+    P('An instance firewall decides which packets reach a machine. An AWS security group stores allow rules only. An Azure network security group rule can allow or deny. A Google Cloud VPC firewall rule can allow or deny. All three are stateful: a reply to an allowed request is allowed. An AWS network ACL is a different control, attached to a subnet. It can allow or deny, and it is stateless, so a reply needs its own rule. This chapter does not ask you to write ACL rules.'),
+    P('Write the rule after the placement. The load balancer accepts 443 from the internet. The application accepts its port only from the load balancer. The database accepts 5432 only from the application. A database rule that accepts 5432 from the internet has skipped those hops.'),
     lab('lab-cloud-deny'),
     H2('Zones, load balancing, autoscaling, backups, recovery', 'failure'),
     P('A zone is a failure domain inside a region. Two copies in one zone disappear together when that zone is lost. One copy in each of two zones leaves one copy. A load balancer sends requests to healthy copies. If no copy is healthy, it cannot answer. Autoscaling changes how many copies run, between a minimum and a maximum. It does not by itself survive a zone loss.'),
     P('A recovery point objective names the point in time to which data must be recovered after an outage. A recovery time objective names the time allowed to restore service. On the labelled fixture, backups sit at minute 0 and minute 60, the failure is at minute 95, and the restore takes 40 minutes. The recovery-point gap is 35 minutes. The recovery time is 40 minutes. Those figures are arithmetic on the fixture, not a provider measurement.'),
-    P('The two-zone capture on the Ubuntu runner used nginx/1.27.5, not HAProxy. With both copies up, 20 of 20 requests returned 200, 11 bodies `zone-a` and 9 bodies `zone-b`. After zone B stopped, 19 requests returned 200 with body `zone-a`, and 1 request was `curl-fail`. With both copies stopped, 19 requests returned 502 and 1 was `curl-fail`. The sample body was the nginx page `502 Bad Gateway`. The same-zone run returned 20 answers of `zone-a` while the copies were up. After both same-zone copies stopped, 18 requests returned 502 and 2 were `curl-fail`. The research stand-in that printed 503 was HAProxy. This chapter prints what the container capture shows.'),
-    *CLOUD_MORE['failure'],
-    *CLOUD_MORE2['failure'],
+    P('The opening capture is the evidence for that placement. A database with one primary in one zone is still one database failure domain, even when the API copies sit in two zones. The capture has no database.'),
+    WIDGET('cloudzones', title='Two zones and one load balancer', about='Two copies in one zone disappear together. One copy in each zone leaves a copy the load balancer can still reach.'),
     lab('lab-cloud-zone'),
+    WIDGET('cloudrecoverfig', title='Recovery point and recovery time', about='Backups at minute 0 and minute 60. Failure at minute 95. The gap is 35 minutes. The restore takes 40 minutes.'),
     lab('lab-cloud-recovery'),
     lab('lab-cloud-scale'),
     H2('Matching services across AWS, Azure and Google Cloud', 'names'),
@@ -386,18 +407,14 @@ overlaps home LAN 192.168.1.0/24? False
         ['instance firewall', 'security group', 'network security group', 'VPC firewall rule'],
         ['managed Kubernetes', 'EKS', 'AKS', 'GKE'],
     ], 'Matching names'),
-    *CLOUD_MORE['names'],
-    *CLOUD_MORE2['names'],
+    P('The table is a map of names. The services are not identical. A right AWS name and a wrong Google Cloud name still miss the row.'),
     lab('lab-cloud-match'),
-    lab('lab-cloud-addresses'),
     H2('Common mistakes', 'mistakes'),
     UL('Treating two copies in one zone as zone-redundant.',
        'Expecting an AWS security group to store a deny rule.',
        'Using 4,096 as the usable count of a `/20`.',
        'Reading a recovery time as the amount of data lost.',
        'Printing 503 for the nginx capture, which returned 502.'),
-    *CLOUD_MORE['mistakes'],
-    lab('lab-cloud-designs'),
 
     H2('Practice', 'practice'),
     EX('cloud-ex-design-a-small-deployment', 'Design a small deployment', 'think',
@@ -497,7 +514,7 @@ blocks += [
 
     PROJECT('cloud-pr-lose-a-zone', 'Which design survives losing a zone?', 'intermediate', 90,
             ['zones', 'load balancer', 'local containers'],
-            P('No cloud account. The capture used nginx, and the down status is 502, not HAProxy 503. Read the shipped counts, say which design survives, and say what the local run does not prove about a real region.'),
+            P('No cloud account. The capture used nginx, and the down status is 502. Read the shipped counts, say which design survives, and say what the local run does not prove about a real region.'),
             WIDGET('wavedl', title='Two-zone capture files', about='Each download keeps its name and SHA-256.', files=[
                 shipped('labs/cloud-zone/cloud-counts.txt', 'cloud-counts.txt'),
                 shipped('labs/cloud-zone/cloud-ps.txt', 'cloud-ps.txt'),

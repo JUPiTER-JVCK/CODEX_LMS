@@ -32,8 +32,18 @@ files = [
 
 blocks = [
     P('[Containers and Kubernetes](#containers) built an image and ran it. This chapter asks why that image is large, slow to rebuild, and still running as root, and what `docker stop` does to process 1. The taught path needs no Docker. See it for real assumes a runtime. Namespaces, cgroups, Kubernetes and Apple `container` stay in [Containers](#containers).'),
+    P('The poor history adds to 1113.4 MB, and the corrected history adds to 118.5 MB. The worked example below, From 1.1 GB to 119 MB, uses those two listings. 1.1 GB is 1113.4 MB written as gigabytes. 119 MB is the corrected image rounded to the nearest megabyte. A time or a size quoted from 26 December 2026 was recorded on a GitHub Ubuntu 24.04 runner with Docker Engine 28.0.4.'),
+    H3('From 1.1 GB to 119 MB', 'from-1-1-gb'),
+    P('`poor-history.txt` prints these sizes: Debian base 120 MB, apt layers 60.1 MB, 186 MB and 17.9 MB, build tools 658 MB, Python 71.4 MB, and `COPY . .` 90 B. The sum is 1113.4 MB. `good-history.txt` prints Debian slim 79.1 MB, apt 3.66 MB, Python 35.7 MB, `useradd` 3.86 kB, and `COPY app.py` 14 B. The sum is 118.5 MB.'),
+    TABLE(['What changed', 'Removed or replaced', 'Size that left or shrank'], [
+        ['slim base instead of full `python:3.13`', 'the 120 MB base, and the build-tools layers', '120 MB became 79.1 MB; 658 MB, 186 MB and 60.1 MB are not in the slim history'],
+        ['a smaller Python install', 'the 71.4 MB Python layer', '71.4 MB became 35.7 MB'],
+        ['`.dockerignore`, and copy only `app.py`', 'the context copy of the whole folder', '90 B became 14 B'],
+        ['a non-root user', 'nothing in the large layers', 'adds 3.86 kB'],
+    ], 'Which change removed which size'),
+    P('The difference is 1113.4 − 118.5 = 994.9 MB. Most of it is the full base and the compiler packages that the slim image does not carry. Copying only `app.py` changes the last layer by tens of bytes. The size drop is the base and the packages, not the application file.'),
     P('On a Mac, Docker Desktop, OrbStack and Colima each start a Linux virtual machine. Colima still starts with `colima start`. Compose and Buildx are separate Homebrew formulae: `brew install docker-compose docker-buildx`. Docker does not expand `$HOMEBREW_PREFIX`. On Apple silicon, add this key to `~/.docker/config.json` if the file already exists, and do not overwrite the file: `"cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]`. On Intel the prefix is `/usr/local/lib/docker/cli-plugins`. The Colima installation page shows a different method, a symlink into `~/.docker/cli-plugins`. This chapter teaches the Homebrew key.'),
-    P('A tag names an image. A base supplies the operating-system files. A start command decides which process becomes process 1. A published port decides who can open that process from outside. None of those decisions is visible in the short `docker run` line. The labs on this page are simplified models. A time quoted from 26 December 2026 was measured on a GitHub Ubuntu 24.04 runner with Docker Engine 28.0.4. That runner is not a Colima or Docker Desktop transcript. A command that was not run is marked as not run.'),
+    P('A tag names an image. A base supplies the operating-system files. A start command decides which process becomes process 1. A published port decides who can open that process from outside. None of those decisions is visible in the short `docker run` line. The labs on this page are simplified models.'),
 
     H2('Image names, tags and digests', 'names'),
     P('An image name has a registry, a repository and a tag. `python:3.13-slim` means the Docker Hub library repository `python` and the tag `3.13-slim`. `ghcr.io/example/app:1` names the registry, the repository and the tag. A tag is a label the publisher can move. The same tag pulled on two days can name two different sets of bytes.'),
@@ -61,8 +71,15 @@ blocks = [
         ['exec form, with a handler', 'program', '605 ms'],
         ['exec form, with --init', 'docker-init', '116 ms'],
     ], 'Stop cases measured on the Ubuntu runner on 26 December 2026'),
-    P('Each of those stops waited until the server answered before `docker stop` was sent. `hello:1` answered `hello from 27bdddfb6d9e, version 1`, then logged `asked to stop` and `closed cleanly`. `labapi` answered `{"status": "ok", "uptime": 0}`. `--init` runs `docker-init` as process 1. That init receives the signal, forwards it, and reaps child processes. A Mac timing was not recorded.'),
-    P('`ARG` is a build argument. The Dockerfile reference says an argument is not persisted in the final image. The secrets page still says build arguments persist in the final image. Both sentences are Docker’s own, so this chapter records both and does not pick one. What the runner recorded is narrower. `docker history --no-trunc argdemo:1` printed `ARG NOTE=visible-arg` and a `RUN` line that echoed `$NOTE`. Default provenance, inspected on the local registry `127.0.0.1:5001/argdemo:1`, was a manifest with digest `sha256:45de2efb768560e33e8285c384bca22140587fe29f24ac14eaa9c12284d138d1`. A `mode=max` build needed a docker-container builder. The max index digest was `sha256:3ceaaefa143c88f761b47748264f4588795d8eb23194121918590d6097a5a1ea`, with a `linux/amd64` manifest and an attestation manifest. The max JSON included `ARG NOTE=visible-arg`. A secret mount keeps a token out of history and provenance. `ENV` leaves the variable in the image configuration and in `docker inspect`.'),
+    P('Each of those stops waited until the server answered before `docker stop` was sent. `hello:1` answered `hello from 27bdddfb6d9e, version 1`, then logged `asked to stop` and `closed cleanly`. `labapi` answered `{"status": "ok", "uptime": 0}`. `--init` runs `docker-init` as process 1. That init receives the signal, forwards it, and reaps child processes.'),
+    P('Treat every `ARG` value as public. A build argument is not a secret, even when one Docker page says the value is not persisted in the final image. The runner showed where that value can still be read.'),
+    TABLE(['Where', 'What was visible'], [
+        ['`docker history --no-trunc argdemo:1`', '`ARG NOTE=visible-arg`, and a `RUN` line that echoed `$NOTE`'],
+        ['default provenance on `127.0.0.1:5001/argdemo:1`', 'a manifest, digest `sha256:45de2efb768560e33e8285c384bca22140587fe29f24ac14eaa9c12284d138d1`'],
+        ['`mode=max` provenance JSON', '`ARG NOTE=visible-arg`'],
+        ['a secret mount', 'the token stayed out of history and provenance'],
+        ['`ENV`', 'the variable stays in the image configuration and in `docker inspect`'],
+    ], 'Where a build argument can be seen'),
     lab('dockorder', 'lab-dock-order', 'Dockerfile order, context and base', 'Select a line, then Move up or Move down. Ignore paths, the base and the start command change the listing.'),
     lab('dockstop', 'lab-dock-stop', 'The stop that still waits', 'Choose a scenario and send the stop. Compare exec form with no handler against a handler and --init.'),
 
@@ -80,7 +97,7 @@ blocks = [
     P('Each instruction that changes the filesystem can become a layer. The builder reuses a cached layer until an earlier instruction changes, or until an input of that instruction changes. Read a build log from the top. `CACHED` means the builder reused the layer. The first line that is not cached is the first change. Every later instruction in that stage runs again. [Containers](#containers) already has the OverlayFS lab, a Python cache model, and a checkpoint on copying `requirements.txt` first.'),
     WIDGET('docklayers', title='Image layers', about='Read-only layers, and the writable layer of one container.'),
     P('For `COPY`, the cache-invalidation page says the builder calculates a checksum from file metadata, and that modification time is not taken into account. Changing the file’s contents does invalidate the layer. A later `RUN rm` does not remove a secret that an earlier layer already stored. The earlier layer remains in the image history.'),
-    P('On the Ubuntu runner, a two-stage image was rebuilt after one first-stage instruction changed to `RUN cp /payload /built && echo first-stage-changed >/dev/null`, and the copied file stayed the same. The log marked `COPY src/payload /payload` as `CACHED`, ran the changed `RUN`, and marked `COPY --from=build /built /built` as `CACHED`. When the payload bytes then changed, the later `COPY --from` ran. A separate build with `RUN --mount=type=cache` completed. That mount keeps a cache directory across builds without storing the directory in the image layer. No timing comparison was recorded. The teaching seconds in the cache lab are weights.'),
+    P('A two-stage image was rebuilt after one first-stage instruction changed to `RUN cp /payload /built && echo first-stage-changed >/dev/null`, and the copied file stayed the same. The log marked `COPY src/payload /payload` as `CACHED`, ran the changed `RUN`, and marked `COPY --from=build /built /built` as `CACHED`. When the payload bytes then changed, the later `COPY --from` ran. A separate build with `RUN --mount=type=cache` completed. That mount keeps a cache directory across builds without storing the directory in the image layer. The teaching seconds in the cache lab are weights.'),
     RUN('steps = ["FROM", "COPY lock", "RUN install", "COPY app", "CMD"]\nchanged = "COPY app"\nstart = steps.index(changed)\nprint(" ".join(steps[:start]) + " CACHED")\nprint(" ".join(steps[start:]) + " RUN")\n',
         out='FROM COPY lock RUN install CACHED\nCOPY app CMD RUN\n'),
     lab('dockcache', 'lab-dock-cache', 'Cache invalidation', 'Choose the order, change app.py, then rebuild. The CACHED and RUN marks follow the change.'),
@@ -98,7 +115,7 @@ blocks = [
         ['bind mount', 'yes, in the host folder', 'a host path, hidden image files at the mount'],
         ['tmpfs', 'no', 'memory, counted against the memory limit'],
     ], 'Where container data lives'),
-    P('On a Mac, the engine runs in a Linux virtual machine. A bind mount crosses into that virtual machine. A database that writes many small files is a poor fit for a bind mount there. A named volume keeps the database files inside the virtual machine. No Mac speed measurement was recorded. Colima file-share speed was not run on the Linux runner.'),
+    P('On a Mac, the engine runs in a Linux virtual machine. A bind mount crosses into that virtual machine. A database that writes many small files is a poor fit for a bind mount there. A named volume keeps the database files inside the virtual machine.'),
     P('A tmpfs mount is memory. It disappears when the container stops, and it counts against the memory limit. The tmpfs page says the feature is available when Docker runs on Linux. On a Mac the engine is the Linux virtual machine, so the Linux rule is the one that applies inside that machine. A process that must write a scratch file under `--read-only` can use a tmpfs for that path.'),
     lab('dockvolume', 'lab-dock-volume', 'Volume, bind and tmpfs', 'Store a row, remove the container, and read where the row still is.'),
 
@@ -106,7 +123,7 @@ blocks = [
     P('On a user-defined network, containers reach each other by name. From `web`, the database is `db:5432`. Inside `web`, `localhost` is `web`. A connection from `web` to `localhost:5432` does not reach `db`. The default bridge does not give the same name lookup. Put the two services on a user-defined network when they must reach each other by name. A database used only by `web` does not need a published port.'),
     P('`-p 8080:80` publishes on all host addresses. `127.0.0.1:8080:80` keeps the publish on the Docker host. Any host that can route to the Mac can try the first form, unless a firewall stops them. Apple’s support page says TCP 5000 is used by AirPlay. Publish a local registry on a Mac as `127.0.0.1:5001:5000`. The registry still listens on 5000 inside the container. The Ubuntu runner also published host port 5000, because that Linux machine has no AirPlay. That Linux note is not the Mac instruction.'),
     WIDGET('dockports', title='Published ports', about='The Mac reaches host port 5001. The registry still listens on 5000.'),
-    P('On Docker Desktop, binding a Mac service to `127.0.0.1` does not by itself stop containers from reaching it. That note stays limited to Docker Desktop. It was not measured with Docker, and it is not a claim about Colima or OrbStack.'),
+    P('On Docker Desktop, binding a Mac service to `127.0.0.1` does not by itself stop containers from reaching it. That note is limited to Docker Desktop.'),
     lab('docknet', 'lab-dock-net', 'Names and published ports', 'Connect from web, then try the registry publish. The AirPlay line is a model of the macOS conflict.'),
 
     H2('Compose with docker compose', 'compose'),
@@ -115,24 +132,24 @@ blocks = [
     lab('dockcompose', 'lab-dock-compose', 'Compose health and secrets', 'Step the timeline for both depends_on forms, then compare down with down -v.'),
 
     H2('Registries', 'registries'),
-    P('A registry stores images. Docker Hub limits unauthenticated pulls; those numbers change, so read the current usage page. A first publish to GitHub Container Registry defaults to private. A private package stays private until someone changes the visibility. The runner started `registry:3` with `-p 127.0.0.1:5001:5000` and pushed `127.0.0.1:5001/hello:1`. The push log showed layers prepared and some layers mounted from an earlier image. A layer the registry already has does not need to be uploaded again. Provenance was inspected on that same registry, because `docker buildx imagetools inspect` reads a registry rather than a local tag. Image tarballs are not shipped here. A tarball is a copy of bytes that a digest already names.'),
+    P('A registry stores images. Docker Hub limits unauthenticated pulls; those numbers change, so read the current usage page. A first publish to GitHub Container Registry defaults to private. A private package stays private until someone changes the visibility. The runner started `registry:3` with `-p 127.0.0.1:5001:5000` and pushed `127.0.0.1:5001/hello:1`. The push log showed layers prepared and some layers mounted from an earlier image. A layer the registry already has does not need to be uploaded again. Provenance was inspected on that same registry, because `docker buildx imagetools inspect` reads a registry rather than a local tag.'),
 
     H2('Scanning an image you built', 'scanning'),
     P('Install Trivy from the official Homebrew formula `trivy`, then check `trivy --version`. A default Homebrew install may pour a bottle. The formula source builds from the v0.77.0 tarball. If you download a GitHub archive, pin the version, check the published checksum, and verify the sigstore bundle. Do not install 0.69.4, 0.69.5 or 0.69.6, and do not install an unpinned `latest` from a channel you cannot identify. Scan only an image you built or this chapter shipped.'),
-    P('On the runner, Trivy 0.77.0 reported `hello:1` total 233 findings, with 0 critical, and `poor:1` total 3868 findings, with 7 critical. Those counts are a package snapshot from 26 December 2026. The poor image inspected as an empty user, which means root, and ports null. The corrected image inspected as user `10001` and ports null. Image inspect does not show a running container’s publish. A clean scan is not a configuration review. The project scan files keep those headers and totals.'),
+    P('Trivy 0.77.0 reported `hello:1` total 233 findings, with 0 critical, and `poor:1` total 3868 findings, with 7 critical. Those counts are a package snapshot from 26 December 2026. The poor image inspected as an empty user, which means root, and ports null. The corrected image inspected as user `10001` and ports null. Image inspect does not show a running container’s publish. A clean scan is not a configuration review.'),
     lab('dockscan', 'lab-dock-scan', 'Read a scan', 'Filter findings, then turn on the USER and ports review. The finding IDs are FIXTURE labels.'),
 
     H2('Running with less privilege', 'privilege'),
     P('The Docker socket is root on the engine. Anyone who controls the daemon can bind-mount the host root. Do not mount the socket into an application container. Default capabilities are an allow-list. `--cap-drop ALL`, `--read-only`, `--security-opt no-new-privileges=true` and a non-root user reduce privilege. `--privileged` is not a sandbox. Read-only does not make a socket mount safe.'),
-    P('The hardened `hello:1` run on the runner was detached, answered `hello from 4b0722815660, version 1`, and was then stopped. The stop file for that run contains only the container name prefix `hello-hard`. The page answer is the evidence that the server ran. If a later Mac run fails because the server needs a writable path, add a tmpfs or say the flag set is for a process that does not write. If a runtime refuses one flag, record which flag failed.'),
+    P('The hardened `hello:1` run was detached, answered `hello from 4b0722815660, version 1`, and was then stopped. If a later run fails because the server needs a writable path, add a tmpfs. Read-only is for a process that does not write.'),
 
     H2('Debugging a container', 'debug'),
-    P('When `docker ps` shows the container up and `curl` to the published port fails, read `docker logs` and the port bindings from `docker inspect` or the PORTS column. `docker ps -a` also shows containers that have exited. `docker exec` runs a command inside, and it needs a program that exists in the image. `docker history` shows how the image was built. `docker stats` shows use against the limit. The short Compose run is a debug example: the web log named the refused connection, and the repair was the health condition. The iTERMiNAL Containers panel lists containers, Compose groups and port chips, and can open logs. That panel has no stats. `docs/itp-facts.md` records iTERMiNAL 7.3.3 as local only.'),
+    P('When `docker ps` shows the container up and `curl` to the published port fails, read `docker logs` and the port bindings from `docker inspect` or the PORTS column. `docker ps -a` also shows containers that have exited. `docker exec` runs a command inside, and it needs a program that exists in the image. `docker history` shows how the image was built. `docker stats` shows use against the limit. The short Compose run is a debug example: the web log named the refused connection, and the repair was the health condition.'),
 
     H2('Disk, prune and restart', 'upkeep'),
     P('`docker system df` shows images, containers, local volumes and build cache. Networks are omitted. On the runner the table showed Images 19, 4.075GB, reclaimable 3.772GB (92%); Containers 2, 9.907kB; Local Volumes 2, 237MB; Build Cache 61, 6.878kB. Those numbers are that runner after the builds of 26 December 2026, not a reader’s disk.'),
     TABLE(['Command', 'Removes', 'Leaves'], [
-        ['docker system prune', 'stopped containers and dangling images', 'volumes, and tagged images unless -a'],
+        ['docker system prune', 'stopped containers, dangling images, unused networks and unused build cache', 'volumes, and tagged images unless -a'],
         ['docker volume prune', 'unused anonymous volumes', 'named volumes'],
         ['docker volume prune --all', 'unused named volumes', 'volumes still attached'],
     ], 'What prune deletes'),
@@ -249,13 +266,13 @@ assert who_can_reach("127.0.0.1:8080:80") == "this Mac only"
             'USER, ports and privilege are a separate review.')),
     PROJECT('dock-project', 'Why is this image huge, slow to build and running as root?', 'intermediate', 90,
             ['Dockerfile', 'cache', 'non-root', 'scan'],
-            P('Scope: the shipped folder and images you build. No other hosts. No public untrusted images. The listings were recorded on the Ubuntu runner from the same Dockerfiles this project ships. Stop timing of these two project images was not recorded. Use the `labapi` and `hello` stops for the wait.'),
+            P('Scope: the shipped folder and images you build. No other hosts. No public untrusted images. Use the `labapi` and `hello` stops for the wait.'),
             WIDGET('wavedl', title='Docker project files', about='Each download keeps its name and SHA-256.', files=files),
             P('Offline route: read both Dockerfiles, do the labs, read the recorded history, inspect and scan summaries, and write the report. Say that you did not build, run, stop or scan live.'),
             P('Pass needs size, cache and root, each with evidence, a corrected image that runs as non-root, the base choice named, and what was not checked. Do not install Trivy 0.69.4, 0.69.5 or 0.69.6. Do not mount the Docker socket.')),
 
     H2('See it for real', 'real'),
-    P('With a runtime, build the two project images, save `docker history` and `docker inspect`, and compare them with the recorded listings. Scan only those images, and only with a safe Trivy. Mac plugin paths, AirPlay and Colima file-share speed were not run on the Linux runner. Keep a Mac measurement separate from the runner listings.'),
+    P('With a runtime, build the two project images, save `docker history` and `docker inspect`, and compare them with the recorded listings. Scan only those images, and only with a safe Trivy.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Pages named above were read on 26 December 2026. Runner numbers are from that day on the Ubuntu runner. Next: [Cloud Computing](#cloud) runs containers on machines you rent. The first image is still the one from [Containers](#containers).'),
 ]

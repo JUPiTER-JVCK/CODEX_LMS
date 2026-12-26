@@ -5571,7 +5571,7 @@
    "title": "TV and HDMI",
    "sub": "Read the panel, the timing, the cable name and a constructed EDID, and say why 4K120 is not a TMDS mode.",
    "part": "found",
-   "time": 160,
+   "time": 130,
    "level": "core",
    "sections": [
     {
@@ -10217,7 +10217,7 @@
    "sub": "Drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 165,
+   "time": 180,
    "level": "core",
    "sections": [
     {

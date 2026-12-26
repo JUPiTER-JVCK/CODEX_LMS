@@ -4,7 +4,7 @@
  "sub": "Drive any page from the Console, read the Network waterfall, inspect storage, and debug JavaScript with breakpoints instead of guesses",
  "part": "web",
  "num": "",
- "time": 165,
+ "time": 180,
  "level": "core",
  "goals": [
   "Pick the panel of Web Inspector or DevTools that answers your question",
@@ -35,6 +35,20 @@
    "t": "p",
    "text": "Asynchronous JavaScript left you with `fetch`, promises and the event loop: a page can talk to a server without freezing. Browser DevTools is how you watch that page while it runs. Every browser ships a full development environment, hidden one shortcut away. In this chapter you will learn what each panel is for and use it the way professionals do: query and scrape a router's status page from the Console, find out which CSS rule paints a button, watch a retry against a flaky API in the Network pane, copy a request as a `curl` command for Terminal, pause a buggy script on the exact line that fails, and edit what a site stores about you. The skill underneath all of it is the same as in [Errors and debugging](#py-errors): stop guessing, observe the program while it runs, and change one thing at a time.",
    "line": 14
+  },
+  {
+   "t": "p",
+   "text": "Why does the summary stay at loading...? On 26 December 2026, Chrome 159 left the summary at `loading...` and printed `TypeError: Cannot read properties of undefined (reading 'online')` at `app.js:12:17`. The loop uses `i <= list.length`. The list has 4 devices, so when `i` is 4 there is no device, and the read of `online` throws before the summary is written. Changing the bound to `i < list.length` makes the summary `3 of 4 online`. Safari is NOT RUN."
+  },
+  {
+   "t": "h",
+   "level": 3,
+   "text": "Three of four, after the loop stops",
+   "id": "three-of-four"
+  },
+  {
+   "t": "p",
+   "text": "The devices in the shipped `app.js` are four. Three of them are online. The inclusive bound visits a fifth step that does not exist. The error line is the evidence. The loop bound is the cause."
   },
   {
    "t": "callout",
@@ -85,6 +99,14 @@
    "text": "The panels and the questions they answer",
    "id": "panels",
    "line": 40
+  },
+  {
+   "t": "widget",
+   "name": "devpanels",
+   "args": {
+    "title": "Chrome panel and Safari tab",
+    "about": "The same question has a Chrome panel and a Safari tab. Application matches Storage. Performance matches Timelines."
+   }
   },
   {
    "t": "table",
@@ -548,50 +570,11 @@
   },
   {
    "t": "widget",
-   "name": "wavelab",
+   "name": "devedit",
    "args": {
     "id": "lab-devtools-edit",
     "title": "The edit disappears",
-    "about": "The heading card is the evidence.",
-    "evidence": "Heading before the edit: Router status.\nHeading after the edit: Lab router.\nAfter Reload the heading is Router status again. The file on the server did not change.",
-    "fields": [
-     {
-      "id": "before-reload",
-      "label": "Before reload",
-      "kind": "text",
-      "accept": [
-       "lab router"
-      ],
-      "miss": "The before-reload box is wrong. The heading card still shows the edit.",
-      "wrong": [],
-      "empty": "The Before reload box is empty."
-     },
-     {
-      "id": "after-reload",
-      "label": "After reload",
-      "kind": "text",
-      "accept": [
-       "router status",
-       "gone",
-       "the original heading"
-      ],
-      "miss": "The after-reload box is wrong. Reload puts the original heading back.",
-      "wrong": [],
-      "empty": "The After reload box is empty."
-     },
-     {
-      "id": "the-file",
-      "label": "The file",
-      "kind": "text",
-      "accept": [
-       "the file did not change",
-       "unchanged"
-      ],
-      "miss": "The file box is wrong. The edit lived in the page, not in the file.",
-      "wrong": [],
-      "empty": "The file is empty."
-     }
-    ]
+    "about": "Use the controls, then check. This is a simplified model."
    },
    "line": 1
   },
@@ -838,131 +821,21 @@
   },
   {
    "t": "widget",
-   "name": "wavelab",
+   "name": "devcache",
    "args": {
     "id": "lab-devtools-cache",
     "title": "First load and revalidation",
-    "about": "The two rows are evidence.",
-    "evidence": "First row: 200 text/javascript 675\nSecond row: 304 0",
-    "fields": [
-     {
-      "id": "what-the-second-response-means",
-      "label": "What the second response means",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "reval",
-        "text": "A revalidation. The browser can use the copy it already has, and a 304 sends no body",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "fail",
-        "text": "The file failed, because the second size is 0",
-        "ok": false,
-        "msg": "A 304 is not a failed download. Read the second row."
-       },
-       {
-        "v": "again",
-        "text": "The server sent the whole file again",
-        "ok": false,
-        "msg": "The second row has no body. The browser already had the file."
-       }
-      ],
-      "empty": "The What the second response means box is empty. Choose an answer, then check again."
-     },
-     {
-      "id": "did-the-file-fail",
-      "label": "Did the file fail",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "no",
-        "text": "No",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "status",
-        "text": "Yes, because the status is not 200",
-        "ok": false,
-        "msg": "The status is 304. Say what that means for the download."
-       },
-       {
-        "v": "console",
-        "text": "Yes, because the Console is empty",
-        "ok": false,
-        "msg": "An empty Console does not mean the download failed."
-       }
-      ],
-      "empty": "The Did the file fail box is empty. Choose an answer, then check again."
-     }
-    ]
+    "about": "Use the controls, then check. This is a simplified model."
    },
    "line": 1
   },
   {
    "t": "widget",
-   "name": "wavelab",
+   "name": "devhar",
    "args": {
     "id": "lab-devtools-har",
     "title": "What the HAR leaves out",
-    "about": "A sanitised export note. Headed Chrome export was not run for this chapter.",
-    "evidence": "Chrome’s Network reference says a default sanitised HAR excludes Cookie, Set-Cookie and Authorization.\nThe export can still hold URLs and bodies.",
-    "fields": [
-     {
-      "id": "what-to-do-next",
-      "label": "What to do next",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "hold",
-        "text": "Do not publish the HAR until the URLs and bodies have been checked",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "publish",
-        "text": "Publish it, because Cookie, Set-Cookie and Authorization are already gone",
-        "ok": false,
-        "msg": "A sanitised HAR is still not safe to publish."
-       },
-       {
-        "v": "copy",
-        "text": "Copy the three header names and stop",
-        "ok": false,
-        "msg": "Copying the three header names does not say whether the file is safe to share."
-       }
-      ],
-      "empty": "The What to do next box is empty. Choose an answer, then check again."
-     },
-     {
-      "id": "why-the-header-list-is-not-enough",
-      "label": "Why the header list is not enough",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "bodies",
-        "text": "The export can still hold URLs, bodies and other secrets",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "empty",
-        "text": "The sanitised export holds no page data",
-        "ok": false,
-        "msg": "Leaving cookies and Authorization out is not a publish check."
-       },
-       {
-        "v": "status",
-        "text": "A HAR is only a status list",
-        "ok": false,
-        "msg": "The export can still hold bodies. Look at what the sanitised note leaves in."
-       }
-      ],
-      "empty": "The Why the header list is not enough box is empty. Choose an answer, then check again."
-     }
-    ]
+    "about": "Use the controls, then check. This is a simplified model."
    },
    "line": 1
   },
@@ -1089,130 +962,35 @@
    "line": 682
   },
   {
+   "t": "widget",
+   "name": "devloop",
+   "args": {
+    "title": "The summary stays loading",
+    "about": "Four devices. When i is 4, list[i] is undefined and the summary is still loading...."
+   }
+  },
+  {
    "t": "p",
    "text": "`console.log` debugging means guessing where to print, reloading, reading, and guessing again. A debugger pauses the program at a line you choose and shows you **everything**: every variable in scope, the chain of calls that led there, and the ability to run one line at a time. It is the same tool you used in PyCharm in [Errors and debugging](#py-errors/pycharm), built into the browser. This book's drawer has no debugger, so practise in a real browser with this two-file page. Create it in `~/lab/web/debug/` (PyCharm or `nano`):",
    "line": 684
   },
   {
    "t": "widget",
-   "name": "wavelab",
+   "name": "devconsoles",
    "args": {
     "id": "lab-devtools-consoles",
     "title": "The same broken page in both browsers",
-    "about": "The error lines are evidence. Safari’s own line stays NOT RUN until Gotti sends it.",
-    "evidence": "Summary on the page: loading...\nChrome 159, 26 December 2026: TypeError: Cannot read properties of undefined (reading 'online') at app.js:12:17.\nSafari: NOT RUN.",
-    "fields": [
-     {
-      "id": "the-cause",
-      "label": "The cause",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "loop",
-        "text": "The loop reads past the last device, so list[i] is undefined and the read of online throws before the summary is written",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "render",
-        "text": "render never runs because the summary starts as loading...",
-        "ok": false,
-        "msg": "The summary is written only after countOnline returns. Look at the loop bound."
-       },
-       {
-        "v": "line",
-        "text": "The Chrome error line is the cause, and nothing in the loop is wrong",
-        "ok": false,
-        "msg": "The error line is the evidence. The loop bound is the cause."
-       }
-      ],
-      "empty": "The cause is empty. Choose an answer, then check again."
-     },
-     {
-      "id": "the-change",
-      "label": "The change",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "bound",
-        "text": "Change i <= list.length to i < list.length",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "summary",
-        "text": "Change only the summary line",
-        "ok": false,
-        "msg": "Changing the summary line leaves the loop as it is."
-       },
-       {
-        "v": "copy",
-        "text": "Copy the error line into the change box",
-        "ok": false,
-        "msg": "Copying the error line does not say what to edit."
-       }
-      ],
-      "empty": "The change is empty. Choose an answer, then check again."
-     }
-    ]
+    "about": "Use the controls, then check. This is a simplified model."
    },
    "line": 1
   },
   {
    "t": "widget",
-   "name": "wavelab",
+   "name": "devsummary",
    "args": {
     "id": "lab-devtools-summary",
     "title": "Why the summary stays loading",
-    "about": "Count the devices. Do not copy a line that is already the answer you were asked to find.",
-    "evidence": "Devices in app.js: four.\nWhen i is 4, list[i] is undefined.\nThe summary stays loading... until the loop is exclusive.",
-    "fields": [
-     {
-      "id": "list-length",
-      "label": "List length",
-      "kind": "text",
-      "accept": [
-       "4"
-      ],
-      "miss": "The length box is wrong. Count the devices in app.js.",
-      "wrong": [],
-      "empty": "The List length box is empty."
-     },
-     {
-      "id": "list[i]-when-i-is-4",
-      "label": "list[i] when i is 4",
-      "kind": "text",
-      "accept": [
-       "undefined"
-      ],
-      "miss": "The list[i] box is wrong. When i is 4 the list has no item 4.",
-      "wrong": [],
-      "empty": "The list[i] when i is 4 box is empty."
-     },
-     {
-      "id": "summary-after-the-throw",
-      "label": "Summary after the throw",
-      "kind": "text",
-      "accept": [
-       "loading..."
-      ],
-      "miss": "The summary box is wrong. The throw happens before render writes the summary.",
-      "wrong": [],
-      "empty": "The Summary after the throw box is empty."
-     },
-     {
-      "id": "summary-after-the-exclusive-loop",
-      "label": "Summary after the exclusive loop",
-      "kind": "text",
-      "accept": [
-       "3 of 4 online",
-       "3 of 4"
-      ],
-      "miss": "Changing only the summary line leaves the loop as it is.",
-      "wrong": [],
-      "empty": "The Summary after the exclusive loop box is empty."
-     }
-    ]
+    "about": "Use the controls, then check. This is a simplified model."
    },
    "line": 1
   },
@@ -1494,111 +1272,26 @@
   },
   {
    "t": "p",
-   "text": "IndexedDB, cache storage and a service worker are inspected in Chrome’s Application panel and in Safari’s Storage tab. A leftover worker on 127.0.0.1 can keep serving an old file. After a check, unregister it. Chrome and Chromium on 26 December 2026 printed indexedDB pi | cache cached-app. Safari storage stays NOT RUN until Gotti sends it.",
+   "text": "IndexedDB, cache storage and a service worker are inspected in Chrome’s Application panel and in Safari’s Storage tab. A leftover worker on 127.0.0.1 can keep serving an old file. After a check, unregister it. Chrome and Chromium on 26 December 2026 printed indexedDB pi | cache cached-app. Safari storage stays NOT RUN.",
    "line": 1
   },
   {
    "t": "widget",
-   "name": "wavelab",
+   "name": "devcookie",
    "args": {
     "id": "lab-devtools-cookie",
     "title": "The cookie the script cannot read",
-    "about": "This lab uses the teaching rule already in the chapter. A live HttpOnly set was not newly captured.",
-    "evidence": "document.cookie shows session=lab.\nThe cookie list in Application or Storage also shows sid, marked HttpOnly.",
-    "fields": [
-     {
-      "id": "what-document.cookie-shows",
-      "label": "What document.cookie shows",
-      "kind": "text",
-      "accept": [
-       "session=lab",
-       "session",
-       "the readable cookie"
-      ],
-      "miss": "The document.cookie box is wrong. That string shows only cookies scripts can read.",
-      "wrong": [],
-      "empty": "The What document.cookie shows box is empty."
-     },
-     {
-      "id": "what-the-cookie-list-shows",
-      "label": "What the cookie list shows",
-      "kind": "text",
-      "accept": [
-       "both",
-       "session and sid",
-       "sid",
-       "httponly"
-      ],
-      "miss": "The cookie-list box is wrong. Application or Storage lists the HttpOnly cookie as well.",
-      "wrong": [],
-      "empty": "The What the cookie list shows box is empty."
-     }
-    ]
+    "about": "Use the controls, then check. This is a simplified model."
    },
    "line": 1
   },
   {
    "t": "widget",
-   "name": "wavelab",
+   "name": "devstores",
    "args": {
     "id": "lab-devtools-stores",
     "title": "Three stores, two browsers",
-    "about": "Chrome’s panel is Application. Safari’s tab is Storage. Safari storage stays NOT RUN.",
-    "evidence": "Page line: indexedDB pi | cache cached-app\nChrome registered scope http://127.0.0.1:8790/\nIndexedDB held pi under router. Cache lab-cache held cached-app.\nSafari: NOT RUN.",
-    "fields": [
-     {
-      "id": "where-pi-is-stored",
-      "label": "Where pi is stored",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "idb",
-        "text": "IndexedDB, not Local Storage",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "local",
-        "text": "Local Storage, because the page line mentions storage",
-        "ok": false,
-        "msg": "Open IndexedDB, not Local Storage."
-       },
-       {
-        "v": "cache",
-        "text": "Only in the cache named on the page line",
-        "ok": false,
-        "msg": "The cache holds cached-app. pi is the database value."
-       }
-      ],
-      "empty": "The Where pi is stored box is empty. Choose an answer, then check again."
-     },
-     {
-      "id": "what-to-do-next",
-      "label": "What to do next",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "unreg",
-        "text": "Unregister the worker, because a leftover worker can serve an old file",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "leave",
-        "text": "Leave the worker, because the check is finished",
-        "ok": false,
-        "msg": "Remove the test service worker after the check."
-       },
-       {
-        "v": "local",
-        "text": "Clear Local Storage and leave the worker",
-        "ok": false,
-        "msg": "The leftover worker is the thing that can serve an old file."
-       }
-      ],
-      "empty": "The What to do next box is empty. Choose an answer, then check again."
-     }
-    ]
+    "about": "Use the controls, then check. This is a simplified model."
    },
    "line": 1
   },
@@ -1786,58 +1479,16 @@
   },
   {
    "t": "p",
-   "text": "A task longer than 50 ms is a long task. Chrome’s Performance reference says the part over 50 milliseconds is shaded. On this planning pass Chrome 159 printed long tasks ms: 80. The Safari 26.6.2 brief recording said no long task reported. That line is not proof that Safari has no long tasks. The book Safari recheck stays NOT RUN.",
+   "text": "A task longer than 50 ms is a long task. Chrome’s Performance reference says the part over 50 milliseconds is shaded. Chrome 159 printed long tasks ms: 80. The Safari 26.6.2 brief recording said no long task reported. That line is not proof that Safari has no long tasks. Safari is NOT RUN.",
    "line": 1
   },
   {
    "t": "widget",
-   "name": "wavelab",
+   "name": "devlong",
    "args": {
     "id": "lab-devtools-longtask",
     "title": "Find the long task",
-    "about": "Chrome’s observer line is a capture. Safari’s brief recording is labelled and is not proof that Safari has no long tasks. Gotti’s Safari result stays NOT RUN.",
-    "evidence": "The page blocks for about 80 ms.\nChrome 159: long tasks ms: 80.\nSafari 26.6.2 brief recording, 25 December 2026: no long task reported.\nBook Safari recheck: NOT RUN.",
-    "fields": [
-     {
-      "id": "duration",
-      "label": "Duration",
-      "kind": "text",
-      "accept": [
-       "80",
-       "80 ms",
-       "long tasks ms: 80"
-      ],
-      "miss": "The duration box is wrong. The observer card shows 80.",
-      "wrong": [],
-      "empty": "The Duration box is empty."
-     },
-     {
-      "id": "is-80-over-the-long-task-line",
-      "label": "Is 80 over the long-task line",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "over",
-        "text": "Yes. 80 is over 50",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "under",
-        "text": "No. 80 ms is under the line",
-        "ok": false,
-        "msg": "The 50 ms box is wrong. 80 is over 50."
-       },
-       {
-        "v": "safari",
-        "text": "The labelled Safari line proves there was no long task",
-        "ok": false,
-        "msg": "The Safari box is wrong. Use the labelled Safari recording, and do not treat a missing observer report as a short loop."
-       }
-      ],
-      "empty": "The Is 80 over the long-task line box is empty. Choose an answer, then check again."
-     }
-    ]
+    "about": "Use the controls, then check. This is a simplified model."
    },
    "line": 1
   },
@@ -1985,6 +1636,14 @@
    "line": 1
   },
   {
+   "t": "widget",
+   "name": "devcorsfig",
+   "args": {
+    "title": "The other server answered",
+    "about": "The other origin returned 200 and a body. The browser hid the body because Access-Control-Allow-Origin was missing."
+   }
+  },
+  {
    "t": "p",
    "text": "CORS is the browser rule for reading another origin. The other server can answer 200, and the page still fails if the response has no Access-Control-Allow-Origin header naming this page’s origin. On 26 December 2026, curl of the other local server showed 200 and no such header. Chrome’s page catch was TypeError: Failed to fetch. Safari’s catch and console line stay NOT RUN.",
    "line": 1
@@ -1996,66 +1655,11 @@
   },
   {
    "t": "widget",
-   "name": "wavelab",
+   "name": "devcors",
    "args": {
     "id": "lab-devtools-cors",
     "title": "The other server answered",
-    "about": "Both URLs in this lab are HTTP. Safari’s line stays NOT RUN.",
-    "evidence": "Page origin http://127.0.0.1:8777.\nRequest http://127.0.0.1:8778/data.json.\nThe other server answered 200 and {\"ok\":true}.\ncurl showed no Access-Control-Allow-Origin.\nChrome: the page catch was TypeError: Failed to fetch.",
-    "fields": [
-     {
-      "id": "why-the-page-failed",
-      "label": "Why the page failed",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "header",
-        "text": "The browser hid the body because the other origin sent no Access-Control-Allow-Origin header",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "down",
-        "text": "The other server did not answer, because the page failed",
-        "ok": false,
-        "msg": "The other server’s card shows 200, and this page still failed. Look at the missing header."
-       },
-       {
-        "v": "status",
-        "text": "Status 200 means this page already read the JSON",
-        "ok": false,
-        "msg": "Status 200 is not permission for this page to read the body."
-       }
-      ],
-      "empty": "The Why the page failed box is empty. Choose an answer, then check again."
-     },
-     {
-      "id": "what-the-other-server-must-send",
-      "label": "What the other server must send",
-      "kind": "choice",
-      "options": [
-       {
-        "v": "acao",
-        "text": "Access-Control-Allow-Origin naming this page’s origin",
-        "ok": true,
-        "msg": ""
-       },
-       {
-        "v": "again",
-        "text": "The same 200 and {\"ok\":true} again",
-        "ok": false,
-        "msg": "The other server already sent that body. The page still could not read it."
-       },
-       {
-        "v": "mixed",
-        "text": "A mixed-content warning",
-        "ok": false,
-        "msg": "Both URLs in this lab are HTTP. Look at the missing CORS header."
-       }
-      ],
-      "empty": "The What the other server must send box is empty. Choose an answer, then check again."
-     }
-    ]
+    "about": "Use the controls, then check. This is a simplified model."
    },
    "line": 1
   },
@@ -2496,7 +2100,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Serve labs/devtools-project on 127.0.0.1. Open picker.html in Chrome and in Safari. Chrome 159 printed showOpenFilePicker type: function. Safari stays NOT RUN until Gotti sends the result. The fix is feature detection and a normal file input, as picker-fixed.html does. Temporal is not this bug. safari-only.html is labelled as an example an update can change. Do not claim a Safari line that was not sent.",
+     "text": "Serve labs/devtools-project on 127.0.0.1. Open picker.html in Chrome and in Safari. Chrome 159 printed showOpenFilePicker type: function. Safari stays NOT RUN. The fix is feature detection and a normal file input, as picker-fixed.html does. Temporal is not this bug. safari-only.html is labelled as an example an update can change. Do not claim a Safari line that was not sent.",
      "line": 1
     },
     {

@@ -1,16 +1,18 @@
 .wave-note { margin: 0.4rem 0; }
-.wave-evidence { max-height: 16rem; overflow: auto; white-space: pre-wrap; border: 1px solid var(--line, #888); padding: 0.6rem; }
-.wave-controls, .wave-form, .wave-row, .wave-dl { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; }
-.wave-row label { min-width: 8rem; max-width: 100%; }
-.wave-form, .wave-row, .wave-controls, .wave-dl { max-width: 100%; min-width: 0; }
-.wave-row select, .wave-row input { max-width: 100%; width: 100%; box-sizing: border-box; }
-.wave-row button, .wave-dl button { min-height: 44px; max-width: 100%; white-space: normal; }
+.wmount[data-w^="cloud"], .wmount[data-w^="hdmi"], .wmount[data-w^="dev"], .wmount[data-w="vpclab"], .wmount[data-w="iamsim"], .wmount[data-w="netwaterfall"] { scroll-margin-top: 5.5rem; }
+.wave-evidence { max-height: 16rem; overflow: auto; white-space: pre-wrap; border: 1px solid var(--line, #888); padding: 0.6rem; margin: 0.4rem 0; }
+.wave-controls, .wave-form, .wave-row, .wave-dl, .wave-cards { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; max-width: 100%; min-width: 0; }
+.wave-row label, .wave-controls label { min-width: 8rem; max-width: 100%; }
+.wave-row select, .wave-row input, .wave-controls select, .wave-controls input, .wave-form select, .wave-form input { max-width: 100%; width: 100%; box-sizing: border-box; min-height: 44px; }
+.wave-controls input[type="checkbox"], .wave-controls input[type="range"] { width: auto; min-height: 44px; }
+.wave-row button, .wave-controls button, .wave-dl button, .wave-cards button { min-height: 44px; max-width: 100%; white-space: normal; }
 .wave-dl { overflow-wrap: anywhere; max-width: 100%; }
 .wmount[data-w="wavedl"], .pj { max-width: 100%; overflow-wrap: anywhere; }
-.wave-result { margin: 0.5rem 0 0; }
-.wave-result.ok { font-weight: 650; }
-.wave-result.bad { font-weight: 650; }
+.wave-result { margin: 0.5rem 0 0; font-weight: 650; }
+.wave-fig { margin: 0.4rem 0; overflow-x: auto; }
+.wave-fig svg, .wave-fig.art svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.wave-card { border: 1px solid var(--line, #888); padding: 0.4rem 0.6rem; max-width: 100%; }
 @media (max-width: 420px) {
-  .wave-row, .wave-dl, .wave-controls { flex-direction: column; align-items: stretch; }
-  .wave-row label { min-width: 0; }
+  .wave-row, .wave-dl, .wave-controls, .wave-cards { flex-direction: column; align-items: stretch; }
+  .wave-row label, .wave-controls label { min-width: 0; }
 }
