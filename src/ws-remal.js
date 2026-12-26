@@ -290,7 +290,7 @@
         setResult(out, 'The nested call wrote X30. The saved copy restored the outer return.', true);
         captured.textContent = 'Model: nested call saved X30, then restored it.';
       } else {
-        setResult(out, 'The nested call overwrote X30. The return went to the wrong place.', false);
+        setResult(out, 'The nested call overwrote X30. The return went to the wrong place.', true);
         captured.textContent = 'Model: without a save, the nested call replaced X30 and the outer return missed its caller.';
       }
     }, true);
@@ -497,7 +497,8 @@
     const buttons = h('div', { class: 'remal-row' });
     V.button(buttons, 'Check', () => {
       const name = nameAns.value.trim();
-      const written = cond.value.replace(/\s+/g, '');
+      let written = cond.value.replace(/\s+/g, '').toLowerCase();
+      written = written.replace(/^if\(/, '').replace(/\).*$/, '').replace(/[{};]/g, '');
       if (!name || !written || !sameVal.value) { setResult(out, 'Answer all three questions before checking.', false); return; }
       const nameOk = name === 'count';
       const condOk = written === 'b<a';
@@ -536,7 +537,7 @@
     const source = h('pre', { class: 'remal-pre', text: a.addoneSource || '' });
     const out = resultBox('Search each build for the greeting. The changed source is on this card.');
     const captured = h('pre', { class: 'remal-out', hidden: true });
-    const reason = h('input', { type: 'text', 'aria-label': 'Why the greeting is missing from the changed build', spellcheck: 'false' });
+    const reason = h('input', { type: 'text', class: 'remal-answer', 'aria-label': 'Why the greeting is missing from the changed build', spellcheck: 'false' });
     function bytesOf(name) { return decodeB64(files[name] || ''); }
     function search() {
       const data = bytesOf(which);
@@ -559,7 +560,10 @@
       if (!opened) { setResult(out, 'Read the source of the changed build before you decide.', false); return; }
       const said = reason.value.toLowerCase();
       const citesStored = said.indexOf('0x69') !== -1 || said.indexOf('subtract') !== -1 || said.indexOf('stored') !== -1 || said.indexOf('array') !== -1 || said.indexOf('add-one') !== -1 || said.indexOf('add one') !== -1;
-      if (citesStored && plainHit && !changedHit) {
+      const citesIncrease = (said.indexOf('increas') !== -1 || said.indexOf('plus one') !== -1 || said.indexOf('+ 1') !== -1 || said.indexOf('+1') !== -1)
+        && (said.indexOf('byte') !== -1 || said.indexOf('greeting') !== -1);
+      const citesMissingPlain = said.indexOf('not in the file') !== -1 || said.indexOf('plain text is not') !== -1 || said.indexOf('plain string') !== -1;
+      if ((citesStored || (citesIncrease && citesMissingPlain)) && plainHit && !changedHit) {
         captured.hidden = false;
         captured.textContent = 'The source stores those bytes in a static const array, subtracts 1 from each byte in a loop, and prints the greeting. A missing plain string is explained by those stored bytes and that loop.';
         setResult(out, 'The plain build contains the greeting. The changed build does not. The source stores other bytes.', true);
@@ -587,7 +591,7 @@
     const a = args || {};
     const files = fileMap(a);
     const root = V.card(a.title || 'Build a YARA rule', a.about || 'Edit strings and the condition, then run the model matcher.');
-    const editor = h('textarea', { rows: '10', 'aria-label': 'Rule text', spellcheck: 'false' });
+    const editor = h('textarea', { class: 'remal-rule', rows: '10', 'aria-label': 'Rule text', spellcheck: 'false' });
     editor.value = a.starter || 'rule lab\n{\n    strings:\n        $a = "hello"\n    condition:\n        $a\n}';
     const cond = h('select', { 'aria-label': 'Condition' });
     [['keep', 'use the condition in the rule'], ['any of them', 'any of them'], ['all of them', 'all of them'], ['2 of them', '2 of them']].forEach(([v, t]) => cond.append(h('option', { value: v, text: t })));
@@ -623,7 +627,7 @@
     const a = args || {};
     const files = fileMap(a);
     const root = V.card(a.title || 'One rule, several versions', a.about || 'Loosen or tighten the rule, then run it on every version and both clean files.');
-    const editor = h('textarea', { rows: '12', 'aria-label': 'Version rule', spellcheck: 'false' });
+    const editor = h('textarea', { class: 'remal-rule', rows: '12', 'aria-label': 'Version rule', spellcheck: 'false' });
     editor.value = a.starter || 'rule versions\n{\n    strings:\n        $plain = "hello from the book"\n    condition:\n        $plain\n}';
     const grid = h('div', { class: 'remal-grid' });
     const out = resultBox('Run the rule. Version A is greet. Version B is greet_utf16.bin. Version C is greet_addone.');

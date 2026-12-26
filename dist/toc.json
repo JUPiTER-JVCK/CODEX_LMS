@@ -15365,7 +15365,7 @@
    "sub": "Read a small compiled program from its source, its listing and a decompiler, then write a YARA rule and test it on clean files.",
    "part": "sec",
    "section": "Systems and applications",
-   "time": 175,
+   "time": 170,
    "level": "intermediate",
    "sections": [
     {

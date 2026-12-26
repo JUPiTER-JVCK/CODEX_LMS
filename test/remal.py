@@ -153,7 +153,7 @@ def main():
         check('Not yet' in ghidra.locator('.remal-result').inner_text(), 'a comparison copied from the source is a mismatch')
         check('appears as count' not in page.inner_text('body'),
               'a failed Ghidra check does not open the lab answer')
-        ghidra.get_by_label('Comparison written in the decompiled larger pane').fill('b < a')
+        ghidra.get_by_label('Comparison written in the decompiled larger pane').fill('if (b < a)')
         ghidra.get_by_role('button', name='Check').click()
         check('same value' in ghidra.locator('.remal-result').inner_text() or 'same test' in ghidra.locator('.remal-result').inner_text(),
               'count in the decompiled text is the same value as the source count (%s)' % ghidra.locator('.remal-result').inner_text())
@@ -185,7 +185,8 @@ def main():
         check('the source stored different bytes' not in string.inner_text() and 'a packed section hid it' not in string.inner_text()
               and 'it is a different program with no source link' not in string.inner_text(),
               'the string lab menu does not write the reason before Check')
-        string.get_by_label('Why the greeting is missing from the changed build').fill('the changed source stores 0x69')
+        string.get_by_label('Why the greeting is missing from the changed build').fill(
+            'Each greeting byte was increased by one, so the plain text is not in the file.')
         string.get_by_role('button', name='Check').click()
         check('stored' in string.locator('.remal-result').inner_text().lower() or 'does not' in string.locator('.remal-result').inner_text(),
               'the lab accepts the source explanation (%s)' % string.locator('.remal-result').inner_text())
@@ -197,6 +198,12 @@ def main():
         yara = lab(page, 'lab-remal-yara')
         check(yara.count() == 1, 'lab-remal-yara is on the chapter')
         check('not YARA' in yara.inner_text(), 'the in-page matcher is labelled as a model, not YARA')
+        yara_box = yara.locator('textarea').bounding_box()
+        yara_card = yara.bounding_box()
+        check(yara_box and yara_card and yara_box['width'] >= yara_card['width'] * 0.85,
+              'the yara rule editor fills the lab card (%s in %s)' % (
+                  None if not yara_box else round(yara_box['width']),
+                  None if not yara_card else round(yara_card['width'])))
         yara.locator('textarea').fill('rule lab\n{\n    strings:\n        $a = "hello"\n    condition:\n        $a\n}')
         yara.get_by_role('button', name='Run model matcher').click()
         grid = yara.locator('.remal-grid').inner_text()
@@ -271,6 +278,7 @@ def main():
             'ghidra-addone.txt',
             'runner-SHA256SUMS', 'yara-greet.txt', 'yara-addone.txt', 'yara-utf16.txt',
             'yara-hello-only.txt', 'yara-notes.txt', 'yara-shipped.txt', 'yr-shipped.txt',
+            'file.txt', 'strings-greet.txt', 'strings-greet_addone.txt', 'greet_addone-run.txt',
         ]
         stored = {
             'greet.c': 'greet.c',
@@ -294,6 +302,10 @@ def main():
             'yara-notes.txt': 'captures/yara-notes.txt',
             'yara-shipped.txt': 'captures/yara-shipped.txt',
             'yr-shipped.txt': 'captures/yr-shipped.txt',
+            'file.txt': 'captures/file.txt',
+            'strings-greet.txt': 'captures/strings-greet.txt',
+            'strings-greet_addone.txt': 'captures/strings-greet_addone.txt',
+            'greet_addone-run.txt': 'captures/greet_addone-run.txt',
         }
         for name in shipped:
             button = downloads.get_by_role('button', name='Download ' + name, exact=True)
@@ -328,6 +340,10 @@ def main():
         check('stored[i] - 1' in body or 'subtracts 1' in body or 'subtract of 1' in body, 'the chapter describes the subtract loop')
         check('ELF 64-bit LSB pie executable' in body and 'ifmmp!gspn!uif!cppl' in body,
               'the chapter shows the saved file and strings transcripts')
+        check('Disassembly of section .fini' not in body,
+              'quoted function listings stop before the next section header')
+        check('return b + a' in body and 'same steps as the source' in body,
+              'the chapter says the add and main decompile rewrites are the same steps')
         sums = open(os.path.join(DATA, 'SHA256SUMS'), encoding='utf-8').read()
         for name in ['captures/yara-shipped.txt', 'captures/yr-shipped.txt', 'captures/yara-greet.txt',
                      'captures/greet_addone.objdump.txt', 'captures/ghidra-decompile.txt']:
