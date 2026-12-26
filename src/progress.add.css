@@ -1,0 +1,9 @@
+.pg-wrap{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line)}
+.pg-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pg-preview{margin-top:12px}
+.pg-sum{width:100%;border-collapse:collapse;font:14px var(--font-ui)}
+.pg-sum td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.pg-sum td:first-child{color:var(--mute);white-space:nowrap;width:40%}
+.pg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pg-bad{color:var(--bad)}
+.pg-ok{color:var(--ok)}
