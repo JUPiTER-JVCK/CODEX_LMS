@@ -9,6 +9,7 @@ import os
 import sys
 from playwright.sync_api import sync_playwright
 from outside_labs import hidden_outside_labs
+from check_visible import result_on_screen
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DATA = os.path.join(ROOT, 'data', 'forensics')
@@ -47,7 +48,7 @@ def capture_text(box):
 
 def files_on_disk():
     names = sorted(n for n in os.listdir(DATA) if not n.startswith('.'))
-    check('book.raw' in names, 'the disk image is among the project files')
+    check('book.raw' not in names, 'the repository keeps the gzip image and not the unpacked disk image')
     check('book.raw.gz' in names, 'the gzip image is among the project files')
     check('MEMORY.txt' in names, 'MEMORY.txt states that the memory image is not included')
     check(not any(n.endswith(('.lime', '.mem', '.dmp', '.vmem')) or n in ('memory.raw', 'linux.raw') for n in names),
@@ -71,13 +72,15 @@ def files_on_disk():
             digest, name = line.split()
             sums[name] = digest
     for name, digest in sums.items():
+        if name == 'book.raw':
+            check(digest == RAW_HASH, 'SHA256SUMS records the unpacked book.raw hash')
+            continue
         path = os.path.join(DATA, name)
         check(os.path.isfile(path) and sha256(path) == digest, 'SHA256SUMS matches %s' % name)
-    check(sha256(os.path.join(DATA, 'book.raw')) == RAW_HASH, 'book.raw matches the case-note hash')
-    check(os.path.getsize(os.path.join(DATA, 'book.raw')) == 67108864, 'book.raw is 67108864 bytes')
     check(sha256(os.path.join(DATA, 'book.raw.gz')) == GZ_HASH, 'book.raw.gz matches the recorded hash')
     unpacked = gzip.decompress(open(os.path.join(DATA, 'book.raw.gz'), 'rb').read())
     check(hashlib.sha256(unpacked).hexdigest() == RAW_HASH, 'gzip -dc of book.raw.gz hashes to the raw hash')
+    check(len(unpacked) == 67108864, 'the unpacked image is 67108864 bytes')
     note = open(os.path.join(DATA, 'case-note.txt'), encoding='utf-8').read()
     check('UTC' in note and RAW_HASH in note, 'the case note names the zone and the image hash')
     check('deletion clock' in note and 'change journal' in note, 'the case note takes deletion times from the journal')
@@ -93,7 +96,7 @@ def files_on_disk():
     journal = open(os.path.join(DATA, 'usnjls.txt'), encoding='utf-8').read()
     check('FILE_DELETE' in journal and 'partial.txt' in journal and 'recover.txt' in journal,
           'the journal listing holds the deletes of partial.txt and recover.txt')
-    image = open(os.path.join(DATA, 'book.raw'), 'rb').read()
+    image = gzip.decompress(open(os.path.join(DATA, 'book.raw.gz'), 'rb').read())
     check(b'recoverable deleted file' in image, 'the recoverable deleted text is still in the image')
     check(b'partial deleted file AAA' in image, 'leftover partial deleted text is still in the image')
     check(b'replacement overwrote some clusters BBB' in image, 'the replacement text is in the image')
@@ -105,7 +108,7 @@ def download_hash(page, box, name):
         box.get_by_role('button', name='Download ' + name, exact=True).click()
     download = pending.value
     path = download.path()
-    return sha256(path), path
+    return sha256(path), path, download.suggested_filename
 
 
 def main():
@@ -291,14 +294,62 @@ def main():
         check('07:55:12' in result(case) or '07:53:52' in result(case), 'the deletion time is the journal record')
 
         names = sorted(n for n in os.listdir(DATA) if not n.startswith('.') and os.path.isfile(os.path.join(DATA, n)))
+        if 'book.raw' not in names:
+            names.append('book.raw')
+            names.sort()
         for name in names:
-            digest, path = download_hash(page, case, name)
+            digest, path, saved = download_hash(page, case, name)
+            check(saved == name, 'file:// download of %s is saved as %s' % (name, saved))
             if name == 'book.raw':
                 check(digest == RAW_HASH, 'file:// download of book.raw unpacks to the raw hash %s' % digest)
                 check(os.path.getsize(path) == 67108864, 'file:// download of book.raw is 67108864 bytes')
             else:
                 want = sums.get(name) or sha256(os.path.join(DATA, name))
                 check(digest == want, 'file:// download of %s matches the recorded SHA-256' % name)
+        for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):
+            page.set_viewport_size({'width': width, 'height': height})
+            page.goto(PAGE)
+            page.wait_for_timeout(800)
+            for ident, button in (
+                ('lab-foren-mmls', 'Check'),
+                ('lab-foren-fsstat', 'Check'),
+                ('lab-foren-inode', 'Check'),
+                ('lab-foren-icat', 'Run icat'),
+                ('lab-foren-mactime', 'Check'),
+                ('lab-foren-memory', 'Check'),
+                ('lab-foren-reuse', 'Check'),
+                ('lab-foren-case', 'Check'),
+            ):
+                box = lab(page, ident)
+                check(result_on_screen(page, box, '.foren-result', button),
+                      '%s result is on screen after %s at %s width' % (ident, button, label))
+            fsstat = lab(page, 'lab-foren-fsstat')
+            stacked = fsstat.evaluate('''el => {
+              const label = [...el.querySelectorAll('label')].find(l => (l.innerText || '').indexOf('Root directory') >= 0);
+              if (!label) return false;
+              const span = label.querySelector('span');
+              const input = label.querySelector('input');
+              if (!span || !input) return false;
+              return span.getBoundingClientRect().bottom <= input.getBoundingClientRect().top + 1;
+            }''')
+            check(stacked, 'forensics puts the root-directory label above its box at %s width' % label)
+            capture = fsstat.locator('[data-capture]')
+            metrics = capture.evaluate('el => ({h: el.clientHeight, sh: el.scrollHeight, w: el.clientWidth, sw: el.scrollWidth})')
+            check(metrics['sh'] > metrics['h'] and metrics['h'] <= height,
+                  'the fsstat listing has its own scroll area at %s width' % label)
+            check(metrics['w'] <= width, 'the fsstat listing fits the %s width' % label)
+            capture.focus()
+            before = capture.evaluate('el => el.scrollTop')
+            capture.press('ArrowDown')
+            capture.press('ArrowDown')
+            capture.press('PageDown')
+            after = capture.evaluate('el => el.scrollTop')
+            check(after > before, 'the fsstat listing scrolls from the keyboard at %s width' % label)
+
+        page.set_viewport_size({'width': 1280, 'height': 800})
+        page.goto(PAGE)
+        page.wait_for_timeout(800)
+        case = lab(page, 'lab-foren-case')
         case.get_by_role('button', name='Copy case-note.txt as base64', exact=True).click()
         copied = ''
         for _ in range(20):

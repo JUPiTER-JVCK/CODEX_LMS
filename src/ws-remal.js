@@ -64,7 +64,7 @@
     return DL.then(function (dl) {
       if (!dl) {
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([bytes])); a.download = name; document.body.appendChild(a); a.click();
+        a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' })); a.download = name; document.body.appendChild(a); a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
         if (K && K.toast) K.toast('If nothing downloaded, use Copy as base64 instead');
         return;
@@ -570,8 +570,8 @@
       } else setResult(out, 'Not yet. Search both builds and read the stored bytes in the changed source.', false);
     });
     dump.textContent = 'Press Search to look in the selected build.';
-    root.append(modelNote('The search reads the shipped file bytes. No packer was run. No packed fixture is shipped.'), row, dump, buttons, source,
-      h('label', {}, [h('span', { text: 'Why the greeting is missing' }), reason]), out, captured);
+    root.append(modelNote('The search reads the shipped file bytes. No packer was run. No packed fixture is shipped.'), row, dump, buttons, out, source,
+      h('label', {}, [h('span', { text: 'Why the greeting is missing' }), reason]), captured);
     return root;
   };
 
@@ -619,7 +619,7 @@
       captured.hidden = false;
     });
     root.append(modelNote('The in-page matcher implements the taught subset: text strings, ascii and wide, a hex pattern with ??, and any of them, all of them or 2 of them. It is not YARA. Stored yara results stay hidden until you ask for them after running a rule.'),
-      editor, h('label', {}, [h('span', { text: 'Condition' }), cond]), buttons, grid, out, captured);
+      editor, h('label', {}, [h('span', { text: 'Condition' }), cond]), buttons, out, grid, captured);
     return root;
   };
 
@@ -663,7 +663,7 @@
       captured.hidden = false;
     });
     root.append(modelNote('Three versions and two clean files. The in-page matcher is a model, not YARA. Version B is the UTF-16LE file, not a clang wchar_t build.'),
-      editor, buttons, grid, report, out, captured);
+      editor, buttons, out, grid, report, captured);
     return root;
   };
 

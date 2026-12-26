@@ -151,7 +151,7 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
         setResult(out, 'Step the pipeline to the end, then check.', 'bad');
       }
     }));
-    root.append(row, trace, out);
+    root.append(row, out, trace);
     show();
     return root;
   };
@@ -206,7 +206,7 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
       if (elevated) { setResult(out, 'The SID is still ' + sid + '. Elevation is a separate step from the desktop token.', 'ok'); }
       else setResult(out, 'The SID is still ' + sid + '. The desktop token is filtered.', 'ok');
     }));
-    root.append(row, card, token, out);
+    root.append(row, out, card, token);
     draw();
     return root;
   };
@@ -284,7 +284,7 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
       else if (got.result === 'allowed') setResult(out, 'The first matching allow granted read.', 'ok');
       else setResult(out, 'The list ended before an entry granted read.', 'bad');
     }));
-    root.append(row, list, out);
+    root.append(row, out, list);
     draw();
     return root;
   };
@@ -364,7 +364,7 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
         setResult(out, 'A local logon does not show 4768.', 'ok');
       } else setResult(out, 'Read the machines in the shown list.', 'bad');
     }));
-    root.append(row, ask, tray, out);
+    root.append(row, ask, out, tray);
     showEvents();
     return root;
   };
@@ -377,7 +377,7 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
     const chosen = { 4624: true, 4625: true, 4720: true, 4728: true, 4740: true };
     let windowMin = 181;
     let shown = false;
-    const box = h('div', { class: 'winad-row' });
+    const box = h('div', { class: 'winad-ids' });
     ids.forEach(function (id) {
       const lab = h('label', {}, []);
       const cb = h('input', { type: 'checkbox' });
@@ -432,7 +432,7 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
       else if (chosen[4625] && fail.length && chosen[4728] && add.length) setResult(out, 'The 4625 rows are in view, and the 4728 group add is still in view.', 'ok');
       else setResult(out, rows.length + ' matching row(s).');
     }));
-    root.append(box, row, trace, out);
+    root.append(box, row, out, trace);
     showRows();
     return root;
   };
@@ -486,7 +486,7 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
       const got = policyWin(domain, ou || null, enforced, blocked);
       setResult(out, 'Winning value: ' + got.value + '. Link: ' + got.from + '.', 'ok');
     }));
-    root.append(row, links, out);
+    root.append(row, out, links);
     showLinks();
     return root;
   };
@@ -550,7 +550,7 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
       if (guess.value === got.kind) setResult(out, 'The window is a ' + got.kind + '.', 'ok');
       else setResult(out, 'That reading does not match this window and threshold.', 'bad');
     }));
-    root.append(row, trace, out);
+    root.append(row, out, trace);
     showFails();
     return root;
   };
@@ -624,7 +624,7 @@ window.__winadHashes={"SHA256SUMS":"287cc4ffaa501adb4b1581c4eeef3da0450d424e5409
         setResult(out, 'A 4732 into local Administrators is not a Domain Admins change.', 'ok');
       } else setResult(out, 'Order the path cards, then check.', 'bad');
     }));
-    root.append(row, reading, list, out);
+    root.append(row, out, reading, list);
     order = fixtures.path.slice().reverse();
     selected = 0;
     draw();

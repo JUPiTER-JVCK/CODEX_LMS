@@ -139,7 +139,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       DL.then(function (dlcap) {
         if (!dlcap) {
           var a = document.createElement('a');
-          a.href = URL.createObjectURL(new Blob([bytes]));
+          a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
           a.download = name;
           document.body.appendChild(a); a.click();
           setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -174,9 +174,23 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
   function resultBox() {
     return h('p', { class: 'foren-result', role: 'status', text: 'Answer first. The captured output is the evidence.' });
   }
+  function scrollKeys(pre) {
+    pre.addEventListener('keydown', event => {
+      const page = Math.max(40, pre.clientHeight - 24);
+      if (event.key === 'ArrowDown') pre.scrollTop += 24;
+      else if (event.key === 'ArrowUp') pre.scrollTop -= 24;
+      else if (event.key === 'PageDown') pre.scrollTop += page;
+      else if (event.key === 'PageUp') pre.scrollTop -= page;
+      else if (event.key === 'Home') pre.scrollTop = 0;
+      else if (event.key === 'End') pre.scrollTop = pre.scrollHeight;
+      else return;
+      event.preventDefault();
+    });
+  }
   function captureBox(text) {
-    const pre = h('pre', { class: 'foren-capture', 'data-capture': '1' });
+    const pre = h('pre', { class: 'foren-capture', 'data-capture': '1', tabindex: '0', role: 'region', 'aria-label': 'Captured listing' });
     pre.textContent = text;
+    scrollKeys(pre);
     return pre;
   }
   function setResult(el, text, kind) {
@@ -221,7 +235,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       }
       setResult(out, 'Use the start sector of the partition that holds the file system, not an unallocated range.', 'bad');
     }, true);
-    root.append(modelNote('Captured mmls rows of the book image.'), rows, capture, out);
+    root.append(out, modelNote('Captured mmls rows of the book image.'), rows, capture);
     return root;
   };
 
@@ -245,7 +259,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       }
       setResult(out, 'Read Cluster Size under CONTENT INFORMATION and Root Directory under METADATA INFORMATION.', 'bad');
     }, true);
-    root.append(modelNote('Captured fsstat listing of the book image.'), capture, out);
+    root.append(out, modelNote('Captured fsstat listing of the book image.'), capture);
     return root;
   };
 
@@ -290,7 +304,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       }
       setResult(out, 'The name, the inode and the bytes are three steps. Two names with the same inode are one file.', 'ok');
     }, true);
-    root.append(modelNote('Captured fls listing of the book image. This NTFS image has no POSIX hard-link pair. Compare the record numbers printed beside $BadClus and $BadClus:$Bad.'), steps, capture, out);
+    root.append(out, modelNote('Captured fls listing of the book image. This NTFS image has no POSIX hard-link pair. Compare the record numbers printed beside $BadClus and $BadClus:$Bad.'), steps, capture);
     draw();
     return root;
   };
@@ -301,8 +315,9 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     const out = resultBox();
     const capture = captureBox(FLS + '\nDeleted only:\n' + FLS_D + '\n' + ISTAT_RECOVER + '\n' + PARTIAL_CHECK);
     let deletedOnly = false;
-    const listing = h('pre', { class: 'foren-capture' });
+    const listing = h('pre', { class: 'foren-capture', tabindex: '0', role: 'region', 'aria-label': 'Captured listing' });
     listing.textContent = FLS;
+    scrollKeys(listing);
     const inode = field(root, 'Inode for icat', '');
     V.button(root, 'Show deleted names only', () => {
       deletedOnly = !deletedOnly;
@@ -330,7 +345,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       }
       setResult(out, 'No teaching file uses that inode in this lab.', 'bad');
     }, true);
-    root.append(modelNote('Captured fls, fls -d, istat of recover.txt, and the leftover-cluster note. recover.txt is non-resident. Read both name lists before you copy bytes.'), listing, capture, out);
+    root.append(out, modelNote('Captured fls, fls -d, istat of recover.txt, and the leftover-cluster note. recover.txt is non-resident. Read both name lists before you copy bytes.'), listing, capture);
     return root;
   };
 
@@ -385,7 +400,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       }
       setResult(out, 'Name two files from the UTC rows, earlier time first. A rename is a name change, not a content modify.', 'bad');
     }, true);
-    root.append(modelNote('Captured mactime rows for UTC and for America/New_York.'), line, capture, out);
+    root.append(out, modelNote('Captured mactime rows for UTC and for America/New_York.'), line, capture);
     if (reduceMotion()) line.textContent = 'The captured rows are shown. Use Step to read them one at a time.';
     return root;
   };
@@ -427,7 +442,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       setResult(out, 'Use the PPID column. If that PPID is not a PID in the list, mark the process as having no listed parent.', 'bad');
     }, true);
     const dl = downloadBox(['linux.pslist.txt', 'linux.pstree.txt']);
-    root.append(modelNote('Captured linux.pslist and linux.pstree text. Several processes share the name busybox. Windows plugins are NOT RUN. The memory image is not included.'), capture, out, h('p', { class: 'foren-model', text: 'Windows plugins: NOT RUN. No Windows process list is shown.' }), dl);
+    root.append(out, modelNote('Captured linux.pslist and linux.pstree text. Several processes share the name busybox. Windows plugins are NOT RUN. The memory image is not included.'), capture, h('p', { class: 'foren-model', text: 'Windows plugins: NOT RUN. No Windows process list is shown.' }), dl);
     return root;
   };
 
@@ -461,7 +476,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
       }
       setResult(out, 'Read the cluster numbers in istat and in the leftover-cluster note. recover.txt was left alone. partial.txt was partly overwritten.', 'bad');
     }, true);
-    root.append(modelNote('Book-image clusters named by the two istat listings and by the leftover-cluster note.'), evidence, row, out);
+    root.append(out, modelNote('Book-image clusters named by the two istat listings and by the leftover-cluster note.'), evidence, row);
     return root;
   };
 
@@ -514,7 +529,7 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     }, true);
 
     const dl = downloadBox(downloadNames());
-    root.append(modelNote('Captured mactime rows and the change-journal listing. The workflow body.txt from fls -m listed only the root. The shipped body.txt and both mactime files were written from this same book.raw with fls -o 128 -r -m / and mactime. The memory image is not included.'), capture, out, h('h5', { text: 'Project files' }), dl);
+    root.append(out, modelNote('Captured mactime rows and the change-journal listing. The workflow body.txt from fls -m listed only the root. The shipped body.txt and both mactime files were written from this same book.raw with fls -o 128 -r -m / and mactime. The memory image is not included.'), capture, h('h5', { text: 'Project files' }), dl);
     return root;
   };
 })();

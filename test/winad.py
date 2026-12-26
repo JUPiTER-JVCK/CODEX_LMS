@@ -8,6 +8,7 @@ import sys
 from playwright.sync_api import sync_playwright
 from served import BASE
 from outside_labs import hidden_outside_labs
+from check_visible import result_on_screen
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DATA = os.path.join(ROOT, 'data', 'win-ad')
@@ -248,9 +249,35 @@ def main():
             download = pending.value
             got = hashlib.sha256(open(download.path(), 'rb').read()).hexdigest()
             check(got == expect, 'download of %s matches SHA-256 %s' % (name, expect))
+            check(download.suggested_filename == name, 'download of %s is saved as %s' % (name, download.suggested_filename))
             page.wait_for_timeout(1100)
             check(files.get_by_role('button', name='Copy ' + name + ' as base64').count() == 1,
                   'copy fallback is offered for %s' % name)
+
+        filt = page.locator('#lab-winad-filter')
+        beside = filt.evaluate('''el => {
+          const lab = el.querySelector('.winad-ids label');
+          if (!lab) return false;
+          const box = lab.querySelector('input');
+          const r = box.getBoundingClientRect();
+          const text = [...lab.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+          if (!text) return false;
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          const t = range.getBoundingClientRect();
+          return Math.abs((r.top + r.bottom) / 2 - (t.top + t.bottom) / 2) < 8 && t.left >= r.right - 1;
+        }''')
+        check(beside, 'each filter checkbox sits beside its event number')
+
+        for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):
+            page.set_viewport_size({'width': width, 'height': height})
+            page.goto(BASE + 'win-ad')
+            page.wait_for_timeout(800)
+            for ident in ('lab-winad-pipeline', 'lab-winad-token', 'lab-winad-dacl', 'lab-winad-logon',
+                          'lab-winad-filter', 'lab-winad-policy', 'lab-winad-spray', 'lab-winad-admin'):
+                box = page.locator('#' + ident)
+                check(result_on_screen(page, box, '.winad-result'),
+                      '%s result is on screen after Check at %s width' % (ident, label))
 
         body = page.locator('#page').inner_text()
         check('constructed for this book, not exported from a real machine' in body,

@@ -14903,6 +14903,11 @@
      "level": 2
     },
     {
+     "id": "sources",
+     "text": "Sources",
+     "level": 2
+    },
+    {
      "id": "terms",
      "text": "Key terms and what comes next",
      "level": 2
@@ -15365,7 +15370,7 @@
    "sub": "Read a small compiled program from its source, its listing and a decompiler, then write a YARA rule and test it on clean files.",
    "part": "sec",
    "section": "Systems and applications",
-   "time": 170,
+   "time": 175,
    "level": "intermediate",
    "sections": [
     {
