@@ -9,6 +9,27 @@
   function modelNote(text) {
     return h('p', { class: 'remal-model', text: text });
   }
+  function labDone(id) {
+    document.dispatchEvent(new CustomEvent('remal-lab-done', { detail: { id: id } }));
+  }
+  function gateFollowing(root, id) {
+    const start = function () {
+      const mount = root.closest('.wmount') || root.parentElement;
+      if (!mount) return;
+      const hidden = [];
+      let node = mount.nextElementSibling;
+      while (node && node.tagName !== 'H2') {
+        node.hidden = true;
+        hidden.push(node);
+        node = node.nextElementSibling;
+      }
+      document.addEventListener('remal-lab-done', function (ev) {
+        if (!ev.detail || ev.detail.id !== id) return;
+        hidden.forEach(function (el) { el.hidden = false; });
+      });
+    };
+    setTimeout(start, 0);
+  }
   function resultBox(text) {
     return h('p', { class: 'remal-result', text: text || '', role: 'status' });
   }
@@ -489,10 +510,12 @@
       const nameOk = name === 'count';
       const condOk = cond.value === 'same';
       const valOk = sameVal.value === 'same';
-      captured.hidden = false;
-      captured.textContent = 'Captured Ghidra text for loop_total names the argument count. Captured larger uses if (b < a), which is the same test as a > b.';
-      if (nameOk && condOk && valOk) setResult(out, 'The decompiled count is the source count. The comparison is the same test, written the other way.', true);
-      else setResult(out, 'Not yet. Compare the names and the two comparisons with the shipped source.', false);
+      if (nameOk && condOk && valOk) {
+        captured.hidden = false;
+        captured.textContent = 'Captured Ghidra text for loop_total names the argument count. Captured larger uses if (b < a), which is the same test as a > b.';
+        setResult(out, 'The decompiled count is the source count. The comparison is the same test, written the other way.', true);
+        labDone('remal-ghidra');
+      } else setResult(out, 'Not yet. Compare the names and the two comparisons with the shipped source.', false);
     }, true);
     root.append(
       modelNote('Offline route: these three panes hold the shipped source, the captured objdump listing, and the captured Ghidra headless decompile of the Linux x86-64 build of greet. This capture kept debug names, so the decompiler used count rather than an invented name.'),
@@ -510,6 +533,7 @@
       ]),
       buttons, out, captured
     );
+    gateFollowing(root, 'remal-ghidra');
     return root;
   };
 
@@ -532,7 +556,7 @@
       dump.textContent = which + ': ' + (hit ? 'the search found the bytes' : 'the search did not find those bytes');
     }
     const row = h('div', { class: 'remal-row' });
-    V.select(row, 'Build', [['greet', 'plain greet'], ['greet_addone', 'changed greet_addone']], v => { which = v; search(); }, 'greet');
+    V.select(row, 'Build', [['greet', 'plain greet'], ['greet_addone', 'changed greet_addone']], v => { which = v; dump.textContent = 'Press Search to look in this build.'; }, 'greet');
     const q = h('input', { type: 'text', value: query, 'aria-label': 'Search bytes' });
     q.addEventListener('input', () => { query = q.value; });
     row.append(h('label', {}, [h('span', { text: 'Search' }), q]));
@@ -543,15 +567,18 @@
       answered = true;
       const plainHit = containsBytes(bytesOf('greet'), asciiBytes('hello from the book'));
       const changedHit = containsBytes(bytesOf('greet_addone'), asciiBytes('hello from the book'));
-      captured.hidden = false;
-      captured.textContent = 'Plain build contains the greeting: ' + plainHit + '. Changed build contains the greeting: ' + changedHit + '.';
       if (!opened) { setResult(out, 'Open the source of the changed build before you decide.', false); return; }
-      if (reason.value === 'bytes' && plainHit && !changedHit) setResult(out, 'The plain build contains the greeting. The changed build does not. The source stores other bytes.', true);
-      else setResult(out, 'Not yet. Search both builds and read the stored bytes in the changed source.', false);
+      if (reason.value === 'bytes' && plainHit && !changedHit) {
+        captured.hidden = false;
+        captured.textContent = 'Plain build contains the greeting: ' + plainHit + '. Changed build contains the greeting: ' + changedHit + '.';
+        setResult(out, 'The plain build contains the greeting. The changed build does not. The source stores other bytes.', true);
+        labDone('remal-string');
+      } else setResult(out, 'Not yet. Search both builds and read the stored bytes in the changed source.', false);
     });
-    search();
+    dump.textContent = 'Press Search to look in the selected build.';
     root.append(modelNote('The search reads the shipped file bytes. No packer was run. This chapter does not ship a packed fixture.'), row, dump, buttons, source,
       h('label', {}, [h('span', { text: 'Why the greeting is missing' }), reason]), out, captured);
+    gateFollowing(root, 'remal-string');
     return root;
   };
 
@@ -621,15 +648,26 @@
       const plainA = got.grid.greet;
       const missB = !got.grid['greet_utf16.bin'];
       const missC = !got.grid.greet_addone;
-      if (plainA && missB && missC) setResult(out, 'The plain ASCII greeting matched version A and missed the UTF-16LE file and the add-one build.', true);
-      else setResult(out, 'Read the grid. A rule that is too narrow misses a version. A rule that is too wide can match a clean file.');
+      setResult(out, 'Read the grid, then answer the check. A rule that is too narrow misses a version. A rule that is too wide can match a clean file.');
     }, true);
+    const plainAns = h('select', { 'aria-label': 'What the plain ASCII greeting did' });
+    [['', 'choose'], ['narrow', 'matched A and missed B and C'], ['all', 'matched every version'], ['clean', 'matched a clean file']].forEach(([v, t]) => plainAns.append(h('option', { value: v, text: t })));
+    V.button(buttons, 'Check', () => {
+      if (!ran) { setResult(out, 'Run the model matcher before you check.', false); return; }
+      if (plainAns.value === 'narrow') {
+        setResult(out, 'The plain ASCII greeting matched version A and missed the UTF-16LE file and the add-one build.', true);
+        labDone('remal-versions');
+      } else setResult(out, 'Not yet. Run the plain ASCII greeting and read every row of the grid.', false);
+    });
     V.button(buttons, 'Show stored yara results', () => {
       if (!ran) { setResult(out, 'Run the model matcher before you open the stored scanner results.', false); return; }
       captured.hidden = false;
     });
     root.append(modelNote('Three versions and two clean files. The in-page matcher is a model, not YARA. Version B is the UTF-16LE file, not a clang wchar_t build.'),
-      editor, buttons, grid, out, captured);
+      editor, buttons, grid,
+      h('label', {}, [h('span', { text: 'What the plain ASCII greeting did' }), plainAns]),
+      out, captured);
+    gateFollowing(root, 'remal-versions');
     return root;
   };
 

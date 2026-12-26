@@ -125,14 +125,22 @@ def main():
               'the Ghidra panes show the captured decompiler text')
         ghidra.get_by_label('Name the decompiled text gives the count argument').fill('count')
         ghidra.get_by_label('Source count and decompiled count').select_option('same')
+        check('The captured decompile of loop_total is' not in page.inner_text('body'),
+              'the loop_total decompile stays hidden until the Ghidra lab is checked')
         ghidra.get_by_label('Is the decompiled larger comparison reversed?').select_option('reversed')
         ghidra.get_by_role('button', name='Check').click()
         check('Not yet' in ghidra.locator('.remal-result').inner_text(), 'a reversed comparison is a mismatch')
+        check('count versus' not in page.inner_text('body') and 'The captured decompile of loop_total is' not in page.inner_text('body'),
+              'a failed Ghidra check does not open the commentary')
         ghidra.get_by_label('Is the decompiled larger comparison reversed?').select_option('same')
         ghidra.get_by_role('button', name='Check').click()
         check('same value' in ghidra.locator('.remal-result').inner_text() or 'same test' in ghidra.locator('.remal-result').inner_text(),
               'count in the decompiled text is the same value as the source count (%s)' % ghidra.locator('.remal-result').inner_text())
+        check('The captured decompile of loop_total is' in page.inner_text('body'),
+              'the Ghidra commentary opens after a correct check')
 
+        check('strings on the shipped greet printed' not in page.inner_text('body'),
+              'the strings result stays hidden until the string lab is checked')
         string = lab(page, 'lab-remal-string')
         check(string.count() == 1, 'lab-remal-string is on the chapter')
         string.locator('select').first.select_option('greet')
@@ -148,6 +156,8 @@ def main():
         string.get_by_role('button', name='Check').click()
         check('stored' in string.locator('.remal-result').inner_text().lower() or 'does not' in string.locator('.remal-result').inner_text(),
               'the lab accepts the source explanation (%s)' % string.locator('.remal-result').inner_text())
+        check('strings on the shipped greet printed' in page.inner_text('body') and 'ifmmp!gsH' in page.inner_text('body'),
+              'the strings commentary opens after a correct check')
 
         yara = lab(page, 'lab-remal-yara')
         check(yara.count() == 1, 'lab-remal-yara is on the chapter')
@@ -195,6 +205,12 @@ def main():
         # Captured yara of this Linux build did not match greet_addone: the add-one bytes are split.
         check('no match' in rows['greet_addone'],
               'the model matcher agrees with the stored yara miss on greet_addone (%s)' % rows['greet_addone'])
+        check('A rule that looks only for the plain ASCII greeting matches A' not in page.inner_text('body'),
+              'the version match grid stays hidden until the versions lab is checked')
+        versions.get_by_label('What the plain ASCII greeting did').select_option('narrow')
+        versions.get_by_role('button', name='Check').click()
+        check('A rule that looks only for the plain ASCII greeting matches A' in page.inner_text('body'),
+              'the version commentary opens after a correct check')
 
         notes = page.locator('.remal-model')
         check(notes.count() >= 8, 'each lab shows a simplified-model or capture note (%d)' % notes.count())
@@ -208,6 +224,8 @@ def main():
             'greet.c', 'greet_addone.c', 'greet', 'greet_addone', 'greet_utf16.bin',
             'hello-only.txt', 'notes.txt', 'book_greeting.yar', 'hello_only.yar',
             'greet.objdump.txt', 'greet_addone.objdump.txt', 'ghidra-decompile.txt',
+            'runner-SHA256SUMS', 'yara-greet.txt', 'yara-addone.txt', 'yara-utf16.txt',
+            'yara-hello-only.txt', 'yara-notes.txt', 'yara-shipped.txt', 'yr-shipped.txt',
         ]
         stored = {
             'greet.c': 'greet.c',
@@ -222,6 +240,14 @@ def main():
             'greet.objdump.txt': 'captures/greet.objdump.txt',
             'greet_addone.objdump.txt': 'captures/greet_addone.objdump.txt',
             'ghidra-decompile.txt': 'captures/ghidra-decompile.txt',
+            'runner-SHA256SUMS': 'captures/SHA256SUMS',
+            'yara-greet.txt': 'captures/yara-greet.txt',
+            'yara-addone.txt': 'captures/yara-addone.txt',
+            'yara-utf16.txt': 'captures/yara-utf16.txt',
+            'yara-hello-only.txt': 'captures/yara-hello-only.txt',
+            'yara-notes.txt': 'captures/yara-notes.txt',
+            'yara-shipped.txt': 'captures/yara-shipped.txt',
+            'yr-shipped.txt': 'captures/yr-shipped.txt',
         }
         for name in shipped:
             button = downloads.get_by_role('button', name='Download ' + name, exact=True)
@@ -251,6 +277,13 @@ def main():
         check('different hash' in body, 'the chapter says a reader compile has a different hash')
         check('malware' not in body.lower() or 'not malware' in body.lower() or 'None of them is malware' in body,
               'the samples are not called malware')
+        check('#HEX' not in body and 'Do not claim that a panel' not in body, 'the reader page has no author notes')
+        check('Ghidra shows param_1' not in body, 'the name exercise matches the shipped decompile')
+        check('not a runner capture' in body, 'the later greet_addone listing is not called a runner capture')
+        sums = open(os.path.join(DATA, 'SHA256SUMS'), encoding='utf-8').read()
+        for name in ['captures/yara-shipped.txt', 'captures/yr-shipped.txt', 'captures/yara-greet.txt',
+                     'captures/greet_addone.objdump.txt', 'captures/ghidra-decompile.txt']:
+            check(name in sums and sha256_file(name) in sums, 'SHA256SUMS records ' + name)
 
         browser.close()
     if bad:
