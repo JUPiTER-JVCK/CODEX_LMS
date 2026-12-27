@@ -7,7 +7,6 @@
   var MIN_SECTIONS = 3;
   var MIN_GAP = 24;
   var STEP = 10;
-  var OFFSET_LEFT = 20;
 
   var rail = null;
   var label = null;
@@ -130,13 +129,9 @@
       clearHover();
       return;
     }
-    var left = pr.left - OFFSET_LEFT;
-    var width = 44;
-    if (left + width > textLeft) {
-      left = Math.max(mr.left + 4, textLeft - width);
-      if (left + width > textLeft) width = Math.floor(textLeft - left);
-    }
-    if (left < mr.left + 2 || width < 28) {
+    var left = Math.max(mr.left + 4, (mr.left + textLeft) / 2 - 13);
+    var width = Math.min(44, Math.floor(textLeft - left));
+    if (width < WIDTHS[0]) {
       rail.classList.remove('on');
       clearHover();
       return;

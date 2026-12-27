@@ -58,8 +58,12 @@ def test_h1_and_rail(browser):
       const heads = [...document.querySelectorAll('#page h2.s[id]')];
       const rows = [...document.querySelectorAll('.rail-i')];
       const pageEl = document.getElementById('page');
+      const mainEl = document.getElementById('main');
       const pr = pageEl.getBoundingClientRect();
+      const mr = mainEl.getBoundingClientRect();
       const padL = parseFloat(getComputedStyle(pageEl).paddingLeft) || 0;
+      const textLeft = pr.left + padL;
+      const wantLeft = Math.round(Math.max(mr.left + 4, (mr.left + textLeft) / 2 - 13));
       const rr = rail ? rail.getBoundingClientRect() : null;
       const firstTitle = heads[0] ? (() => { const c = heads[0].cloneNode(true); c.querySelectorAll('.anc').forEach(a => a.remove()); return c.textContent.trim(); })() : '';
       return {
@@ -68,7 +72,9 @@ def test_h1_and_rail(browser):
         allNoTab: rows.every(r => r.getAttribute('tabindex') === '-1'),
         headCount: heads.length,
         rowCount: rows.length,
-        noOverlap: !!(rr && rr.right <= pr.left + padL + 0.5),
+        noOverlap: !!(rr && rr.right <= textLeft + 0.5 && rr.left >= mr.left + 4),
+        railLeft: rr ? Math.round(rr.left) : null,
+        wantLeft,
         firstTitle,
         thirdId: heads[2] ? heads[2].id : '',
         thirdTitle: heads[2] ? (() => { const c = heads[2].cloneNode(true); c.querySelectorAll('.anc').forEach(a => a.remove()); return c.textContent.trim(); })() : '',
@@ -78,7 +84,9 @@ def test_h1_and_rail(browser):
     check(info['ariaHidden'] == 'true' and info['allNoTab'], 'T5: rail is aria-hidden and out of Tab order')
     check(info['rowCount'] == info['headCount'] and info['headCount'] >= 3,
           'T5: rail has one line per level-2 heading (%d/%d)' % (info['rowCount'], info['headCount']))
-    check(info['noOverlap'], 'T5: rail never overlaps #page text')
+    check(info['noOverlap'], 'T5: rail never overlaps #page text or #main edge')
+    check(info['railLeft'] is not None and abs(info['railLeft'] - info['wantLeft']) <= 1,
+          'T5: rail is centred in empty space at 1440 px (left=%s want=%s)' % (info['railLeft'], info['wantLeft']))
 
     # Hover over 3rd line shows exact title without '#' and widens tick
     third = page.locator('.rail-i').nth(2)
@@ -418,9 +426,31 @@ def test_bar_signal(browser):
     check(bar_msgs() == [True, False, True, False, True, False, True, False],
           'T3: opening a new chapter sends quiet:false %s' % bar_msgs())
 
-    # Also verify app-mode rail and app-mode codexClipboard bridge
-    check(page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),
-          'T5: rail works in app mode at 1100 px')
+    # Verify app-mode rail centring at reader widths of 950, 1150 and 1438 px
+    for w in (950, 1150, 1438):
+        page.set_viewport_size({'width': w, 'height': 850})
+        page.wait_for_timeout(150)
+        pos = page.evaluate("""() => {
+          const rail = document.querySelector('.rail');
+          const pageEl = document.getElementById('page');
+          const mainEl = document.getElementById('main');
+          const pr = pageEl.getBoundingClientRect();
+          const mr = mainEl.getBoundingClientRect();
+          const textLeft = pr.left + (parseFloat(getComputedStyle(pageEl).paddingLeft) || 0);
+          const wantLeft = Math.round(Math.max(mr.left + 4, (mr.left + textLeft) / 2 - 13));
+          const rr = rail ? rail.getBoundingClientRect() : null;
+          return {
+            on: !!(rail && rail.classList.contains('on')),
+            left: rr ? Math.round(rr.left) : null,
+            right: rr ? Math.round(rr.right) : null,
+            minLeft: Math.round(mr.left + 4),
+            textLeft: Math.round(textLeft),
+            wantLeft,
+          };
+        }""")
+        check(pos['on'] and pos['left'] is not None and abs(pos['left'] - pos['wantLeft']) <= 1
+              and pos['left'] >= pos['minLeft'] and pos['right'] <= pos['textLeft'] + 1,
+              'T5: app-mode rail centred at %d px %s' % (w, pos))
 
     check(not errors, 'T3 (app): no page errors %s' % errors)
     ctx.close()
