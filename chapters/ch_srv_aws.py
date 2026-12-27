@@ -407,7 +407,7 @@ assert public_decision("policy-then-flag", False, True, True) == "private"
        '[CloudTrail Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)',
        '[CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)'),
     P('Commands in this chapter were run with AWS CLI 2.44.8 against Moto 5.2.7 on 127.0.0.1.'),
-    P('Next: [Terraform and OpenTofu: Infrastructure as Code](#terraform) describes resources in files. Review [IAM](#cloud/iam) and [Regions](#cloud/regions) for the provider-neutral homes.'),
+    P('Next: [Google Cloud](#gcp) uses the provider names for the project, the badge and the leftover build. Review [IAM](#cloud/iam) and [Regions](#cloud/regions) for the provider-neutral homes.'),
 ]
 
 terms = [

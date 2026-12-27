@@ -1,0 +1,20 @@
+name = "codex-stores"
+main = "cloudflare-stores.mjs"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "NOTES"
+id = "codex-lab-notes"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "codex-lab-db"
+database_id = "codex-lab-db"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "codex-lab-files"
+
+[dev]
+ip = "127.0.0.1"
+port = 8787

@@ -244,7 +244,7 @@ blocks = [
     P("The `web` container answers on a port of your Mac, appears in `docker ps` and can be entered and inspected; `--rm` removes it when stopped."),
     P('The tool [dive](https://github.com/wagoodman/dive) shows which file came with which layer. The official [Kubernetes tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/) walks through a cluster you start yourself, beginning with Minikube. And Kelsey Hightower’s [Kubernetes the Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) builds a cluster piece by piece. After that no part of it is magic any more.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('A cluster needs machines underneath, and few people own a room full of them. Next: [Docker in Depth](#docker) reads the image name, the Dockerfile and the stop signal. After it, [Cloud Computing](#cloud) rents machines by the minute, with a network and permissions around them. Then [AWS](#aws) uses the provider names, and [Terraform and OpenTofu](#terraform) describes those machines in the same way as a cluster describes its containers.'),
+    P('A cluster needs machines underneath, and few people own a room full of them. Next: [Docker in Depth](#docker) reads the image name, the Dockerfile and the stop signal. After it, [Cloud Computing](#cloud) rents machines by the minute, with a network and permissions around them. Then [AWS](#aws), [Google Cloud](#gcp) and [Cloudflare](#cloudflare) use the provider names, and [Terraform and OpenTofu](#terraform) describes those machines in the same way as a cluster describes its containers.'),
 ]
 
 CHAPTER = chapter('containers', 'Containers and Kubernetes from the Inside',

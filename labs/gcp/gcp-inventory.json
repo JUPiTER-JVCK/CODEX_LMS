@@ -1,0 +1,9 @@
+{
+  "service": "shop",
+  "revision": "shop-00001",
+  "image": "shop-image",
+  "repository": "cloud-run-source-deploy",
+  "bucket": "source-bucket",
+  "build": "source-build",
+  "logs": ["service-logs", "build-logs"]
+}

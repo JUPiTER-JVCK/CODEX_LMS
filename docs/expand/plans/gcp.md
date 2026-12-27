@@ -70,24 +70,24 @@ The reader controls the eight labs. The reader does not control the three drawin
 
 ## Labs
 
-Every lab control changes the evidence. Neither the lab nor the text just above it shows the answer. Before Check, the lab shows only the setup. After Check, the lab may show the outcome. Teach the rule before the lab. A wrong answer says where to look. Typed boxes are only for numbers, checksums and short names. Every other answer is a choice, and exactly one option is right.
+Every lab control changes the evidence and shows its result at once. The question asks what that result means in a new case. The text just above the lab does not give that answer away. Teach the rule before the lab. A wrong answer says where to look. Typed boxes are only for numbers, checksums and short names. Every other answer is a choice, and exactly one option is right. The right answer is not always in the same position.
 
-| Lab | Before Check | After Check | Question | Answer |
+| Lab | The control shows at once | Question in a new case | Right answer | Position |
 | --- | --- | --- | --- | --- |
-| 1 Folder role | Choose the folder that receives the Viewer role. Show the tree and the grant. Do not show which projects inherit. | Show which projects inherited the role. | Which project gains the role? | Choice of project. |
-| 2 Configuration | Show the configuration list. Choose which configuration is active. Do not name the project a later command will use. | Show the project that command used. | Which project does a command with no `--project` use? | Choice of project. |
-| 3 Identity | Show the person and the service account. Do not say which identity the job uses. | Show the identity the selected card used. | Which identity does the job use? | Choice. |
-| 4 Disk | Choose the instance. Show the disk zone and the instance zone. Do not show attach or refuse. | Show attach or refuse. | Can this disk attach to the selected instance? | Choice. |
-| 5 Tag | Turn immutability off or on, then push the same tag again. Show the two pushes. Do not show the digest the tag points at. | Show the digest, or the refusal. | What happens to the tag? | Choice: the tag moves, or the push is refused. |
-| 6 Deploy inventory | Choose a delete list. Show the inventory and the chosen list. Do not show the names that remain. | Show the names that remain. | Which names remain after this delete list? | Choice. The fullest list still leaves `source-build`. |
-| 7 Logs | Choose `_Default` or `_Required`. Show the bucket name. Do not show the retention or whether it can be changed. | Show the retention and whether the period can be changed. | Can this period be changed, and can this bucket be deleted? | Choice. |
-| 8 VM delete | Show the VM, the disks and the address. The reader deletes the VM. Do not list what remains. | Show the names that remain. | What remains, and what still charges? | Choice. |
+| 1 Folder role | Choose the folder that receives Viewer. Show which projects inherit the role. | A new project is created in a different folder. Does that project receive this Viewer role? | No. The grant is inherited only inside the folder that received it. | 2 |
+| 2 Configuration | Activate a configuration. Show which configuration is active and which project it names. | The next command names no `--project`. Which project does it use? | The project on the active configuration. | 1 |
+| 3 Identity | Choose the person or the service account. Show which identity the job used. | A scheduled job must run with no person signed in. Which identity fits? | The service account. | 3 |
+| 4 Disk | Choose an instance. Show whether the zonal disk attaches or is refused. | The disk is in one zone, and a new instance is in another zone of the same region. Can this disk attach? | No. A zonal disk attaches only in its own zone. | 2 |
+| 5 Tag | Turn immutability off or on, then push the same tag. Show whether the tag moves or the push is refused. | Immutability is on, and a later push uses a new tag name. What happens? | The new tag is accepted. Immutability refuses a reused tag. | 1 |
+| 6 Deploy inventory | Choose a delete list. Show which names remain. The fullest list still leaves `source-build`. | A later list deletes the service, the image and the repository, and has no command for the build record. Which name remains? | `source-build`. | 3 |
+| 7 Logs | Choose `_Default` or `_Required`. Show the retention and whether that bucket can be deleted. | A user-defined log bucket is unlocked and has no link. Can that bucket be deleted? | Yes. | 2 |
+| 8 VM delete | Delete the VM. Show the names that remain. | The disk was kept, and the reserved address is still listed. What still charges? | The preserved disk and the reserved address. | 1 |
 
 Lab 2 uses a recorded `gcloud` list. This planning Mac has no `gcloud`, so that list was not rerun. The brief recorded CLI 596.0.2 with no login. The install page on 26 December 2026 still names 596.0.2. The chapter recaptures the list if `gcloud` is installed on the writing machine. Until then the offline record is the brief’s 25 December list, labelled with that date.
 
 Lab 6 and the project use supplied inventory names. Those names are lab names. A project ID or bucket name the reader must create uses `YOURNAME`.
 
-Other labs were checked for the same fault. Labs 2, 3, 5 and 8 now keep the outcome off the screen until Check.
+Each lab shows the result as soon as the control changes. The question is a new case, not a copy of the result on screen.
 
 ## Exercises
 
@@ -169,7 +169,7 @@ Confirmed on 26 December 2026:
 8. Remove `delete-build`. The fullest delete list still leaves `source-build`.
 9. The local service reads `PORT`. The reader starts it on two ports and says why a fixed port would fail. Cloud Run listens on `0.0.0.0`. The local run stays on `127.0.0.1`.
 10. Lab 6, the project and the recorded output follow the corrected delete list.
-11. Before Check, each lab shows only the setup.
+11. Each lab shows its result at once. The question asks what that result means in a new case.
 12. The analogy and the three pictures are in the chapter. The opening picture is organisation, folder and project. The reader controls the labs, not the drawings.
 13. The reader’s text says "This needs an account". It does not say NOT RUN.
 

@@ -91,6 +91,8 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Servers and Cloud | `#docker` | `art`, `dockdigest`, `dockstopfig`, `dockorder`, `dockstop`, `docklayers`, `dockcache`, `dockstage`, `dockvolume`, `dockports`, `docknet`, `dockcompose`, `dockscan`, `wavedl` |
 | Servers and Cloud | `#cloud` | `art`, `cloudmodels`, `cloudpatch`, `cloudaddr`, `vpclab`, `iamsim`, `clouddesign`, `clouddeny`, `cloudzone`, `cloudzones`, `cloudrecoverfig`, `cloudrecover`, `cloudscale`, `cloudmatch`, `wavedl` |
 | Servers and Cloud | `#aws` | `art`, `awsregionsfig`, `awsregion`, `awskeysfig`, `awsprofile`, `awsrole`, `awssigned`, `awspolicyfig`, `awspublic`, `awsvpcfig`, `awsinstance`, `awsrecords`, `awsteardown`, `wavedl` |
+| Servers and Cloud | `#gcp` | `art`, `gcpfolder`, `gcpconfig`, `gcpbadgefig`, `gcpidentity`, `gcpdisk`, `gcpvm`, `gcptag`, `gcprunfig`, `wavedl`, `gcpleftover`, `gcplogs` |
+| Servers and Cloud | `#cloudflare` | `art`, `cfns`, `cfproxy`, `cfrecord`, `cfcachefig`, `cfcache`, `cftls`, `cfrate`, `cftunnelfig`, `cftunnel`, `wavedl`, `cfstore` |
 | Servers and Cloud | `#terraform` | `art`, `tfkeys`, `tfdag`, `tfplan`, `codestep`, `codetry` |
 | Servers and Cloud | `#distributed` | `art`, `apex` |
 | Servers and Cloud | `#reliability` | `art`, `apex` |
@@ -113,6 +115,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | AI Engineering | `#ai-mcp` | `art`, `seqview` |
 | AI Engineering | `#ai-systems` | `art`, `aiharness`, `aiorch` |
 | AI Engineering | `#ai-evals` | `art`, `statsim`, `aieval`, `codetry` |
+| AI Engineering | `#foundry` | `art`, `foundrycatalogue`, `foundrydeployfig`, `foundryload`, `foundrysystem`, `foundryretrieve`, `foundryagent`, `foundrysheetfig`, `wavedl`, `foundryscore`, `foundryrefusal`, `foundrycompare` |
 | AI Engineering | `#ai-security` | `art`, `injectlab` |
 | Cryptography | `#crypto` | `art`, `keylen`, `entropylab`, `cryptobench` |
 | Cryptography | `#crypto-classical` | `art`, `cipherlab`, `classic`, `xorlab`, `apex` |

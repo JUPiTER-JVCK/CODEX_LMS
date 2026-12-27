@@ -1,0 +1,45 @@
+Recorded 26 December 2026. Wrangler 4.177.0. Local cache. Origin on 127.0.0.1:8798.
+The Date header and the milliseconds change on a new run. The status, the body, CF-Cache-Status, Age and the origin log are the records to compare.
+
+== first /page
+HTTP/1.1 200 OK
+Content-Length: 9
+Content-Type: text/plain
+Cache-Control: max-age=60
+
+page body
+origin log: no request line
+
+== second /page
+HTTP/1.1 200 OK
+Content-Length: 9
+Content-Type: text/plain
+Age: 0
+Cache-Control: max-age=60
+CF-Cache-Status: HIT
+
+page body
+origin log: no request line
+
+== first /item
+HTTP/1.1 200 OK
+Content-Length: 11
+Content-Type: text/plain
+Cache-Control: max-age=60
+
+origin body
+origin saw /item
+
+== second /item
+HTTP/1.1 200 OK
+Content-Length: 11
+Content-Type: text/plain
+Age: 0
+Cache-Control: max-age=60
+CF-Cache-Status: HIT
+
+origin body
+origin log still one line: origin saw /item
+
+== after both processes stop
+curl to 8786 and to 8798: Failed to connect

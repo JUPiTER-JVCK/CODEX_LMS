@@ -1,0 +1,18 @@
+Recorded 26 December 2026. Local Python service on 127.0.0.1. Leftover script over the documented inventory.
+
+== gcp-local-service.py with PORT 18091
+listening on 127.0.0.1:18091
+shop ready on 18091
+
+== gcp-local-service.py with PORT 18092
+listening on 127.0.0.1:18092
+shop ready on 18092
+
+== after the service on 18091 stops
+curl: (7) Failed to connect to 127.0.0.1 port 18091 after 0 ms: Couldn't connect to server
+
+== gcp-leftovers.py delete-service delete-repository
+left: shop-image, source-bucket, source-build, service-logs, build-logs
+
+== gcp-leftovers.py delete-service delete-image delete-repository delete-bucket delete-logs
+left: source-build
