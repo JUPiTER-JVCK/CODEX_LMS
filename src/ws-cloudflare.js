@@ -135,8 +135,8 @@
     const form = h('div', { class: 'wave-form' });
     const opts = [
       { v: 'origin', text: 'The origin address.', ok: true },
-      { v: 'cf', text: 'Cloudflare first.', ok: false, msg: 'Look at the DNS-only card. It hands out the origin address.' },
-      { v: 'both', text: 'Both, because every name is proxied.', ok: false, msg: 'Look at the two cards. Only the proxied name sends the visitor to Cloudflare first.' },
+      { v: 'cf', text: 'Cloudflare first.', ok: false, msg: 'Choose DNS-only name and read the DNS answer lines in the evidence box.' },
+      { v: 'both', text: 'Both, because every name is proxied.', ok: false, msg: 'Compare the two options in the Name menu. Only the proxied name sends the visitor to Cloudflare first.' },
     ];
     shell.root.append(controls, ev);
     finish(shell.root, form, opts, 'A new name is DNS-only. Does the visitor reach the origin address, or Cloudflare first?', function () { return !!kind; }, 'The visitor reaches the origin address.', id);
@@ -251,8 +251,8 @@
     }
     const form = h('div', { class: 'wave-form' });
     const opts = [
-      { v: 'yes', text: 'Yes. A shut inbound port is enough.', ok: false, msg: 'Look at the outbound card. Tunnel needs the origin to open the connection.' },
-      { v: 'dns', text: 'Yes, if the name is proxied.', ok: false, msg: 'A proxied name does not replace the outbound connection. Look at the Tunnel card.' },
+      { v: 'yes', text: 'Yes. A shut inbound port is enough.', ok: false, msg: 'Choose outbound cloudflared in the Path menu and read the line that says which side starts the connection.' },
+      { v: 'dns', text: 'Yes, if the name is proxied.', ok: false, msg: 'A proxied name does not replace the outbound connection. Choose outbound cloudflared and read the evidence lines.' },
       { v: 'no', text: 'No. Tunnel needs the outbound connection.', ok: true },
     ];
     shell.root.append(controls, ev);
@@ -275,8 +275,8 @@
     const form = h('div', { class: 'wave-form' });
     const opts = [
       { v: 'd1', text: 'D1.', ok: true },
-      { v: 'kv', text: 'KV.', ok: false, msg: 'Look at the short-value card. SQL rows are a different need.' },
-      { v: 'r2', text: 'R2.', ok: false, msg: 'Look at the object card. A table of rows is a different need.' },
+      { v: 'kv', text: 'KV.', ok: false, msg: 'Choose a short value in the Need menu and read its evidence line. SQL rows are a different need.' },
+      { v: 'r2', text: 'R2.', ok: false, msg: 'Choose an object in the Need menu and read its evidence line. A table of rows is a different need.' },
     ];
     shell.root.append(controls, ev);
     finish(shell.root, form, opts, 'The need is a table of rows read with SQL. Which product fits?', function () { return !!need; }, 'D1 holds relational rows.', id);

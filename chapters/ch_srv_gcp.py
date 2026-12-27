@@ -64,7 +64,7 @@ Updated property [core/project].
 '''),
     P('Creating a project in Google Cloud needs an account. This needs an account.'),
     SH('gcloud projects create codex-lab-project'),
-    P('A role granted on a folder is inherited by the projects and folders in that folder. A project in another folder does not inherit that grant.'),
+    P('A role granted on a folder is inherited downward by the projects and folders under it.'),
     P('Choose the folder that receives Viewer. The projects that inherit the role appear at once. Then answer the question.'),
     lab('gcpfolder', 'lab-gcp-folder', 'A Viewer role on one folder', 'Choose the folder that receives Viewer. The projects appear at once. Then say whether a project in another folder receives the role.'),
 
@@ -97,7 +97,7 @@ codex-lab-project
     H2('Cloud Storage, Compute Engine and a zonal disk', 'compute'),
     P('Every Cloud Storage bucket belongs to a project. A bucket name that you create on a real account must be unique. This needs an account. Use `YOURNAME` in a name you would create.'),
     SH('gcloud storage buckets create gs://codex-YOURNAME'),
-    P('Each Compute Engine instance belongs to a project. Creating one specifies the zone, the operating system and the machine type. A VM is zonal. A zonal Persistent Disk is accessible only in one zone. An instance in another zone of the same region cannot attach that disk. Creating or deleting a VM needs an account. This needs an account.'),
+    P('Each Compute Engine instance belongs to a project. Creating one specifies the zone, the operating system and the machine type. Both a VM and a zonal Persistent Disk are scoped to one zone rather than to the whole region. Creating or deleting a VM needs an account. This needs an account.'),
     SH('gcloud compute instances create shop-vm --zone us-central1-a'),
     P('Choose an instance zone. Whether the zonal disk attaches appears at once. Then answer the question.'),
     lab('gcpdisk', 'lab-gcp-disk', 'A zonal disk and an instance', 'Choose an instance. The attach result appears at once. Then say whether a disk in one zone can attach in another zone of the same region.'),
@@ -106,7 +106,7 @@ codex-lab-project
     lab('gcpvm', 'lab-gcp-vm', 'What a VM delete leaves', 'Delete the VM. The names that remain appear at once. Then say what still charges.'),
 
     H2('Artifact Registry, Cloud Run and PORT', 'run'),
-    P('Artifact Registry stores container images. Reusing a tag moves the tag to the new image. Tag immutability refuses a reused tag. A push with a new tag name is accepted. A live push needs an account. This needs an account.'),
+    P('Artifact Registry stores container images. By default, pushing an existing tag again moves that tag to the new image; tag immutability locks existing tags so they cannot be overwritten. A live push needs an account. This needs an account.'),
     SH('gcloud artifacts docker tags add shop-image shop-image:shop'),
     P('Turn immutability off or on, then push the same tag. Whether the tag moves appears at once. Then answer the question.'),
     lab('gcptag', 'lab-gcp-tag', 'A tag pushed twice', 'Turn immutability off or on, then push the same tag. The result appears at once. Then say what a new tag name does.'),
@@ -144,7 +144,7 @@ left: source-build
     lab('gcpleftover', 'lab-gcp-leftover', 'What a delete list leaves', 'Choose a delete list. The names that remain appear at once. Then say which name a list with no build command leaves.'),
 
     H2('Logs, budgets and shutting down a project', 'logs'),
-    P('`projects.logs.delete` deletes the entries of one log in the global `_Default` bucket. The log reappears if it receives new entries. Entries written shortly before the delete might remain. The `_Required` bucket stores Admin Activity and System Event audit logs. Those writes cannot be turned off. `_Required` cannot be deleted, and its 400-day period cannot be changed. `_Default` cannot be deleted. It keeps other log entries for 30 days unless custom retention is set. An unlocked user-defined log bucket can be deleted. A locked log bucket cannot. A bucket with a link cannot be deleted until the link is removed.'),
+    P('`projects.logs.delete` deletes the entries of one log in the global `_Default` bucket. The log reappears if it receives new entries. Entries written shortly before the delete might remain. The `_Required` bucket stores Admin Activity and System Event audit logs. Those writes cannot be turned off. `_Required` cannot be deleted, and its 400-day period cannot be changed. `_Default` cannot be deleted. It keeps other log entries for 30 days unless custom retention is set. You can also create user-defined log buckets; locking one or attaching a link to it blocks deletion.'),
     P('The lab names `service-logs` and `build-logs` stand for service log entries. Clearing those entries is not the same as deleting the `_Required` or `_Default` bucket. Reading a real log bucket needs an account. This needs an account.'),
     P('Choose `_Default` or `_Required`. The retention and the delete rule appear at once. Then answer the question.'),
     lab('gcplogs', 'lab-gcp-logs', 'Two log buckets', 'Choose a log bucket. The retention appears at once. Then say whether an unlocked user-defined bucket can be deleted.'),

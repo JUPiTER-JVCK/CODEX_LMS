@@ -284,8 +284,8 @@
     function draw() {
       if (!model) { ev.textContent = 'Choose a model. Pass mark: 14.'; return; }
       ev.textContent = model === 'small'
-        ? 'qwen2.5-0.5b\nRun 1: 14\nRun 2: 14\nPass mark: 14'
-        : 'qwen2.5-1.5b\nRun 1: 16\nRun 2: 16\nPass mark: 14';
+        ? 'qwen2.5-0.5b\nRun 1: 14 (scorer print; 13 after first-eight hand check)\nRun 2: 14 (scorer print; 13 after first-eight hand check)\nPass mark: 14'
+        : 'qwen2.5-1.5b\nRun 1: 16 (scorer print and hand check)\nRun 2: 16 (scorer print and hand check)\nPass mark: 14';
     }
     const form = h('div', { class: 'wave-form' });
     const opts = [

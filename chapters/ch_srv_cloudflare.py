@@ -56,10 +56,10 @@ example.com.		172	IN	A	172.66.147.243
     lab('cfns', 'lab-cf-ns', 'Nameserver lookup and address lookup', 'Choose a lookup. The recorded answer appears at once. Then say whether those nameservers answer for a second zone.'),
 
     H2('Proxy status, record types and TTL', 'proxy'),
-    P('Only A, AAAA and CNAME records can be proxied. MX and TXT are always DNS-only. A proxied query is answered with anycast addresses. A DNS-only query is answered with the origin address. Proxied TTL Auto is 300 seconds. If several A or AAAA records share a name and at least one is proxied, all of them are treated as proxied.'),
+    P('Cloudflare proxies traffic only on A, AAAA and CNAME records; other DNS record types stay unproxied. A proxied query is answered with anycast addresses, and Proxied TTL Auto is 300 seconds. A DNS-only query is answered with the origin address.'),
     P('Choose the proxied name or the DNS-only name. The DNS answer appears at once. Then answer the question.'),
     lab('cfproxy', 'lab-cf-proxy', 'A proxied name and a DNS-only name', 'Choose a name. The DNS answer appears at once. Then say where a DNS-only visitor goes.'),
-    P('Choose a record type, or the mixed A-record name. Whether that record can be proxied appears at once. Then answer the question.'),
+    P('If several A or AAAA records share a name and at least one is proxied, all of those address records are treated as proxied. Choose a record type, or the mixed A-record name. Whether that record can be proxied appears at once. Then answer the question.'),
     lab('cfrecord', 'lab-cf-record', 'Which record types can be proxied', 'Choose a record. The proxy result appears at once. Then say whether an MX record on a proxied name is proxied.'),
     P('Changing a real DNS record needs an account. This needs an account.'),
 
@@ -247,7 +247,7 @@ CF-Cache-Status: HIT
 
 origin body
 '''),
-    P('After those four requests, the origin log held one line: `origin saw /item`.'),
+    P('After those four requests, the origin log held one line: `origin saw /item`. Starting local Wrangler can probe `/` first (`origin saw /`), while the two `/item` requests still add only one `origin saw /item` line.'),
     P('When you finish, press Control-C in the Worker window and in the origin window. The next request to each port fails.'),
 
     H2('Common mistakes', 'mistakes'),
@@ -380,11 +380,11 @@ if (originWasAsked([], "/item")) throw new Error("empty");
             H3('Collect'),
             P('Download the four files into an empty folder. Check each SHA-256 with `shasum -a 256`. Install Wrangler 4.177.0 in that folder. Start `python3 cloudflare-origin.py` in one window. It keeps running. Start `./node_modules/.bin/wrangler dev --local` in a second window. Request `/page` twice and `/item` twice. Read the status, the body, `CF-Cache-Status`, `Age` and the origin log. Offline route: read `cloudflare-project-recorded.txt` and say that the offline route was used.'),
             H3('Inspect'),
-            P('Change the response in `cloudflare-worker.mjs` so `/page` returns `page body changed`. The comment at the top is not the response. Stop the Worker. Delete the folder `.wrangler/state/v3/cache`. Start the Worker again and request `/page`. Show that the body is `page body changed`. Then request `/page` again and show the HIT.'),
+            P('Change the response in `cloudflare-worker.mjs` so `/page` returns `page body changed`. The comment at the top is not the response. Stop the Worker. Delete the folder `.wrangler/state/v3/cache`. Start the Worker again and request `/page`. Show that the body is `page body changed`. Then request `/page` again and show the HIT. Offline route: show the edited response line in `cloudflare-worker.mjs`, explain why `.wrangler/state/v3/cache` would have to be cleared before a live restart, and note that Wrangler was not run.'),
             H3('Explain'),
             P('Say where each of the four requests got its answer. Say why the second `/item` did not add an origin line. Say that the changed body proves the Worker file you edited is the one that answered.'),
             H3('Report'),
-            P('The report holds the question, the four requests, the changed `/page` body, and whether you ran Wrangler or used the offline route. Pass: the report names the cache on each second request, names the origin on the first `/item`, and shows the changed body.'),
+            P('The report holds the question, the four requests, the changed `/page` body (or the edited line on the offline route), and whether you ran Wrangler or used the offline route. Pass: the report names the cache on each second request, names the origin on the first `/item`, and shows the changed `/page` response.'),
             P('Stop both processes and check that ports 8786 and 8798 refuse the next request.')),
 
     H2('See it for real', 'real'),

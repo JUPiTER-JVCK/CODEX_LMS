@@ -155,7 +155,7 @@ def foundry(page):
 
     compare = mount(page, 'foundrycompare')
     choose(compare, 'Model', 'small')
-    check('Run 2: 14' in evidence(compare), 'compare lab shows both scores at once')
+    check('Run 2: 14 (scorer print; 13 after first-eight hand check)' in evidence(compare), 'compare lab shows both scores at once')
     pick(compare, 'lab-foundry-compare-answer', 'no')
     press(compare, 'Check')
     check('Both runs' in result(compare), 'compare lab accepts that both runs must meet the mark')
