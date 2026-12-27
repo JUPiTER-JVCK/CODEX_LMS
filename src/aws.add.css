@@ -1,0 +1,17 @@
+.aws-note { margin: 0.4rem 0; }
+.aws-evidence, .aws-fig { max-height: 18rem; overflow: auto; white-space: pre-wrap; border: 1px solid var(--line, #888); padding: 0.6rem; margin: 0.4rem 0; }
+.aws-controls, .aws-form, .aws-row, .aws-cards { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; max-width: 100%; min-width: 0; }
+.aws-row label, .aws-controls label { min-width: 8rem; max-width: 100%; }
+.wmount[data-w^="aws"] { scroll-margin-top: 5.5rem; }
+.aws-row select, .aws-row input, .aws-controls select, .aws-controls input, .aws-form select, .aws-form input { max-width: 100%; width: 100%; box-sizing: border-box; min-height: 44px; }
+.aws-controls select, .aws-form select { white-space: normal; }
+.aws-controls input[type="checkbox"] { width: auto; min-height: 44px; }
+.aws-row button, .aws-controls button, .aws-cards button { min-height: 44px; max-width: 100%; white-space: normal; }
+.aws-card { border: 1px solid var(--line, #888); padding: 0.4rem 0.6rem; max-width: 100%; }
+.aws-result { margin: 0.5rem 0 0; font-weight: 650; }
+.aws-fig { max-height: none; border: 0; padding: 0; overflow-x: auto; }
+.aws-fig svg { display: block; width: 100%; min-width: 640px; height: auto; }
+@media (max-width: 420px) {
+  .aws-row, .aws-controls, .aws-cards { flex-direction: column; align-items: stretch; }
+  .aws-row label, .aws-controls label { min-width: 0; }
+}

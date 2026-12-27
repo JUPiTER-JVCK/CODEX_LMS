@@ -321,7 +321,7 @@ Google Cloud usable on public-a: 4092
     happens. Read it every time, especially lines that say `must be replaced`, which means the old resource is destroyed and a new one is created. Terraform records what it manages in a **state** file; for
     anything shared, keep state in remote storage with locking, so two changes cannot write the state at once, never in Git, because it can contain secrets. OpenTofu installs with
     `brew install opentofu` and uses `tofu` in place of `terraform`. The chapter
-    [Terraform and OpenTofu](#terraform) continues from here: how the tool works out the order of things, what the state is for, and how to read a longer plan.'''),
+    [AWS](#aws) comes next and uses the provider names. [Terraform and OpenTofu](#terraform) then continues: how the tool works out the order of things, what the state is for, and how to read a longer plan.'''),
 
     H2('Cost and safety', 'cost'),
     P('''Cloud bills are usage-based, which is wonderful until something runs that you forgot about. New AWS accounts now start on a
@@ -540,7 +540,7 @@ blocks += [
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P("You can now explain IaaS, PaaS, SaaS and functions and where the shared-responsibility line falls for each; plan a VPC and predict reachability from routes, public IPs and security groups; read and write IAM policies; and describe infrastructure as code while keeping a learning account safe and cheap."),
-    P("The files in this chapter are short enough to read again when you need them. Next: [Terraform and OpenTofu: Infrastructure as Code](#terraform) takes the files you just read apart: state, the dependency graph and plan. For what a container is made of, go back to [Containers and Kubernetes](#containers). Later, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, [Privilege Escalation: Machines, Containers and Cloud](#hack-priv/iam) audits IAM and containers the way a tester would."),
+    P("The files in this chapter are short enough to read again when you need them. Next: [AWS](#aws) uses the provider names for the account, the Region, IAM and the bucket. After that, [Terraform and OpenTofu: Infrastructure as Code](#terraform) takes the files you just read apart: state, the dependency graph and plan. For what a container is made of, go back to [Containers and Kubernetes](#containers). Later, [Cryptography Foundations](#crypto) begins a closer look at tokens, signed webhooks, SSH keys and HTTPS. For how a cloud setup looks to an attacker, [Privilege Escalation: Machines, Containers and Cloud](#hack-priv/iam) audits IAM and containers the way a tester would."),
 ]
 
 terms = [
