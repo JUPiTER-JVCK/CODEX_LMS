@@ -178,6 +178,37 @@
     o += text(560, 78, 'eu-west-1', 'tb mid') + text(560, 104, 'its rooms stay here', 'tx mid', 'style="font-size:12px"') + text(560, 128, 'not on this visit', 'tx mid', 'style="font-size:12px"');
     return o + text(380, 180, 'a visit names one Region', 'tx mid', 'style="font-size:12px"');
   };
+  SC.gcp = function () {
+    // organisation, folder and project: the work and the bill sit in the project
+    var o = box(16, 16, 728, 150, 'smu w2', 12) + text(36, 40, 'organisation', 'tb');
+    o += box(36, 52, 420, 96, 'panel', 10) + box(36, 52, 420, 96, 'sa w2', 10) + text(56, 74, 'folder', 'tb');
+    o += box(56, 86, 180, 46, 'a', 8) + text(146, 114, 'project', 'tp mid');
+    o += box(252, 86, 180, 46, 'mu', 8) + text(342, 114, 'another project', 'tb mid');
+    o += box(480, 52, 240, 96, 'ok', 10) + text(600, 88, 'the bill sits', 'tp mid') + text(600, 116, 'in the project', 'tp mid');
+    return o + text(380, 186, 'the company, the department and the room', 'tx mid', 'style="font-size:12px"');
+  };
+  SC.cloudflare = function () {
+    // a proxied name reaches Cloudflare first; a DNS-only name hands out the origin address
+    var o = box(16, 14, 728, 78, 'sa w2', 10) + text(32, 36, 'proxied name', 'tb');
+    o += box(32, 46, 150, 34, 'a', 6) + text(107, 68, 'visitor', 'tp mid');
+    o += box(220, 46, 170, 34, 'ok', 6) + text(305, 68, 'Cloudflare', 'tp mid');
+    o += box(428, 46, 150, 34, 'panel', 6) + text(503, 68, 'origin', 'tb mid');
+    o += text(640, 68, 'Cloudflare first', 'ta mid', 'style="font-size:12px"');
+    o += box(16, 102, 728, 62, 'smu w2', 10) + text(32, 122, 'DNS-only name', 'tb');
+    o += box(32, 130, 150, 26, 'panel', 6) + text(107, 148, 'visitor', 'tb mid');
+    o += box(220, 130, 220, 26, 'mu', 6) + text(330, 148, 'origin address', 'tx mid');
+    o += text(560, 148, 'the origin address', 'tx mid', 'style="font-size:12px"');
+    return o + text(380, 182, 'two names, two paths', 'tx mid', 'style="font-size:12px"');
+  };
+  SC.foundry = function () {
+    // resource, project and catalogue: the shelf sits inside the project
+    var o = box(16, 16, 728, 150, 'smu w2', 12) + text(36, 40, 'Foundry resource', 'tb');
+    o += box(36, 52, 460, 96, 'panel', 10) + box(36, 52, 460, 96, 'sa w2', 10) + text(56, 74, 'project', 'tb');
+    o += box(56, 86, 200, 46, 'a', 8) + text(156, 114, 'catalogue shelf', 'tp mid');
+    o += box(272, 86, 200, 46, 'ok', 8) + text(372, 114, 'deployment', 'tp mid');
+    o += box(520, 52, 200, 96, 'mu', 10) + text(620, 90, 'formerly', 'tb mid') + text(620, 116, 'Azure AI Foundry', 'tx mid', 'style="font-size:12px"');
+    return o + text(380, 186, 'the shelf inside the project', 'tx mid', 'style="font-size:12px"');
+  };
   SC.terraform = function () {
     var o = doc(30, 22, 150, 140, 0, 'sa'), L = ['network "lab" {}', 'server "web" {', '  count = 3', '}', 'disk "data" {}'];
     L.forEach(function (l, i) { o += text(42, 52 + i * 22, l, i === 2 ? 'tb' : 'tx', 'xml:space="preserve" style="font-size:11.5px"'); });

@@ -70,24 +70,24 @@ The reader controls the eight labs. The reader does not control the three drawin
 
 ## Labs
 
-Every lab control changes the evidence. Neither the lab nor the text just above it shows the answer. Before Check, the lab shows only the setup. After Check, the lab may show the outcome. Teach before the lab. A wrong answer says where to look. Typed boxes are only for numbers, checksums and short names. Prefer a choice when the lookup is on screen.
+Every lab control changes the evidence and shows its result at once. The question asks what that result means in a new case. The text just above the lab does not give that answer away. Teach before the lab. A wrong answer says where to look. Typed boxes are only for numbers, checksums and short names. Prefer a choice when the lookup is on screen. The right answer is not always in the same position.
 
-| Lab | Before Check | After Check | Question | Answer |
+| Lab | The control shows at once | Question in a new case | Right answer | Position |
 | --- | --- | --- | --- | --- |
-| 1 Nameservers | Choose the NS lookup or the A lookup. Show the selected answer. Do not say which answer names the servers. | The selected answer stays the evidence. | Which selected answer names the servers for the zone? | Choice. Do not print the NS names in the text above the lab. |
-| 2 Proxy | Choose the proxied name or the DNS-only name. Show the DNS answer. Do not name the kind of address. | The address stays the evidence. | What kind of address does this query receive? | Choice: anycast, or the origin address. |
-| 3 Record type | Choose A, AAAA, CNAME, MX or TXT, and the mixed A-record name. Show the type. Do not say whether it can be proxied. | Show whether that type can be proxied, and what the mixed name does. | Can this record be proxied, and what happens when one A record on the name is proxied? | Choice. |
-| 4 TLS mode | Choose the mode and the origin certificate. Show the mode and the certificate. Do not show the documented result. Include Automatic SSL/TLS as a separate control. | Show what the cited page says happens. | What does this mode do with this certificate? | Choice. |
-| 5 Rate limit | Change the limit, then step through matching requests. Show the limit and the request numbers. Do not show allow or block. | Show allow or block for the requests already stepped. | Which request is the first one blocked? | Choice of request number. |
-| 6 Tunnel | Choose inbound port or outbound `cloudflared`. Show the choice. Do not say which side starts the connection. | Show which side started it. | Which side starts the connection? | Choice. |
-| 7 Storage | Choose the need. Show the need. Do not name the product. | Show the product after Check, or leave the reader to choose. | Which product fits this need? | Choice: KV, R2 or D1. |
-| 8 Cache record | Choose a supplied lab response. Show the path. Do not show the headers or the origin log. | Show the headers and the origin log. | Where did this response come from? | Choice: Worker, cache, or origin. |
+| 1 Nameservers | Choose the NS lookup or the A lookup. Show the selected answer. | A second zone has its own nameservers. Do the `example.com` nameservers answer for that second zone? | No. Nameservers answer for their own zone. | 2 |
+| 2 Proxy | Choose the proxied name or the DNS-only name. Show the DNS answer and the kind of address. | A new name is DNS-only. Does the visitor reach the origin address, or Cloudflare first? | The origin address. | 1 |
+| 3 Record type | Choose A, AAAA, CNAME, MX or TXT, and the mixed A-record name. Show whether that type can be proxied, and what the mixed name does. | A name has one A record and one MX record. The A record is proxied. Is the MX record proxied? | No. MX is always DNS-only. | 3 |
+| 4 TLS mode | Choose the mode and the origin certificate. Show what the cited page says happens. Include Automatic SSL/TLS as a separate control. | The mode is Full, and the origin certificate is expired. Does this mode refuse the origin? | No. Full does not validate the origin certificate. | 1 |
+| 5 Rate limit | Change the limit, then step the requests. Show allow or block for each request. | The limit is 3. Which request is the first one blocked? | Request 4. | 2 |
+| 6 Tunnel | Choose an inbound port or outbound `cloudflared`. Show which side starts the connection. | The origin opens no outbound connection, and the inbound port stays shut. Can a visitor reach the origin through Tunnel? | No. Tunnel needs the outbound connection. | 3 |
+| 7 Storage | Choose the need. Show which product fits. | The need is a table of rows read with SQL. Which product fits? | D1. | 1 |
+| 8 Cache record | Choose a supplied lab response. Show the headers and the origin log. | A later response has `CF-Cache-Status: HIT` and `Age`, and the origin log has no new line. Where did it come from? | The cache. | 2 |
 
 Do not label the live `example.com` lookup as proxied or DNS-only. The lookup returns addresses and no proxy field.
 
 This planning pass ran `dig` on 26 December 2026. NS `example.com` returned `hera.ns.cloudflare.com.` and `elliott.ns.cloudflare.com.`. A `example.com` returned `104.20.23.154` and `172.66.147.243`. NS `cloudflare.com` returned `ns3.cloudflare.com.` through `ns7.cloudflare.com.`. The two A addresses match the brief. Their order was swapped.
 
-Other labs were checked for the same fault. Labs 1, 2, 6, 7 and 8 keep the verdict off the screen until Check. Labs 3, 4 and 5 now hide the outcome until Check.
+Each lab shows the result as soon as the control changes. The question is a new case, not a copy of the result on screen.
 
 ## Exercises
 
@@ -166,7 +166,7 @@ Confirmed on 26 December 2026:
 5. A Worker-generated response is logged as `none/unknown`. Keep the local header record labelled as a local run.
 6. Tunnel. Mesh is the default for private access. Tunnel publishes a public application. The outbound-only `cloudflared` claim still holds.
 7. Needs. `#cloud`, `#http` and `#dns`. Link `#tls`.
-8. Labs. Before Check, show only the setup. Labs 3, 4 and 5 do not print the outcome first.
+8. Labs. Each lab shows its result at once. The question asks what that result means in a new case.
 9. The origin script logs the request path, sends `Content-Length` and answers 200. The four-request run works with Wrangler 4.177.0, with proxy variables set and unset. The proxy is not the cause of a failed origin.
 10. Time. Plan 120 to 180 minutes. Do not target 162 or 12,000 words.
 11. Do not label the live `example.com` addresses as proxied or DNS-only.

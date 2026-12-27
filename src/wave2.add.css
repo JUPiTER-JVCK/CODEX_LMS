@@ -1,0 +1,16 @@
+.wave-note { margin: 0.4rem 0; }
+.wave-evidence, .wave-fig { max-height: 18rem; overflow: auto; white-space: pre-wrap; border: 1px solid var(--line, #888); padding: 0.6rem; margin: 0.4rem 0; }
+.wave-controls, .wave-form, .wave-row, .wave-cards { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; max-width: 100%; min-width: 0; }
+.wave-row label, .wave-controls label { min-width: 8rem; max-width: 100%; }
+.wmount[data-w^="gcp"], .wmount[data-w^="cf"], .wmount[data-w^="foundry"] { scroll-margin-top: 5.5rem; }
+.wave-row select, .wave-row input, .wave-controls select, .wave-controls input, .wave-form select, .wave-form input { max-width: 100%; width: 100%; box-sizing: border-box; min-height: 44px; }
+.wave-controls select, .wave-form select { white-space: normal; }
+.wave-row button, .wave-controls button, .wave-cards button { min-height: 44px; max-width: 100%; white-space: normal; }
+.wave-result { margin: 0.5rem 0 0; font-weight: 650; }
+.wave-fig { max-height: none; border: 0; padding: 0; overflow-x: auto; }
+.wave-fig svg, .wave-fig.art svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.wave-fig.art { margin: 0.4rem 0; }
+@media (max-width: 420px) {
+  .wave-row, .wave-controls, .wave-cards { flex-direction: column; align-items: stretch; }
+  .wave-row label, .wave-controls label { min-width: 0; }
+}

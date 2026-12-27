@@ -12204,8 +12204,177 @@
    ]
   },
   {
-   "id": "terraform",
+   "id": "gcp",
    "num": 86,
+   "title": "Google Cloud",
+   "sub": "Name the project, the badge and the leftover build, then prove a service on two ports.",
+   "part": "srv",
+   "section": "Running services",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "project",
+     "text": "The project, and where a project sits",
+     "level": 2
+    },
+    {
+     "id": "hierarchy",
+     "text": "Organisations, folders and inherited roles",
+     "level": 2
+    },
+    {
+     "id": "identity",
+     "text": "Service accounts and the badge a program wears",
+     "level": 2
+    },
+    {
+     "id": "compute",
+     "text": "Cloud Storage, Compute Engine and a zonal disk",
+     "level": 2
+    },
+    {
+     "id": "run",
+     "text": "Artifact Registry, Cloud Run and PORT",
+     "level": 2
+    },
+    {
+     "id": "logs",
+     "text": "Logs, budgets and shutting down a project",
+     "level": 2
+    },
+    {
+     "id": "stop",
+     "text": "Stop the local service",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "gcp-ex-parent",
+    "gcp-ex-leftovers",
+    "gcp-ex-folder",
+    "gcp-ex-config",
+    "gcp-ex-budget",
+    "gcp-ex-image",
+    "gcp-check",
+    "gcp-project#0",
+    "gcp-project#1",
+    "gcp-project#2",
+    "gcp-project#3",
+    "gcp-project#4"
+   ]
+  },
+  {
+   "id": "cloudflare",
+   "num": 87,
+   "title": "Cloudflare",
+   "sub": "Follow a name to the edge, then say whether a local request came from the cache or the origin.",
+   "part": "srv",
+   "section": "Running services",
+   "time": 135,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "name",
+     "text": "The name and the request",
+     "level": 2
+    },
+    {
+     "id": "proxy",
+     "text": "Proxy status, record types and TTL",
+     "level": 2
+    },
+    {
+     "id": "cache",
+     "text": "Cache responses and the local cache",
+     "level": 2
+    },
+    {
+     "id": "tls",
+     "text": "TLS modes to the origin",
+     "level": 2
+    },
+    {
+     "id": "waf",
+     "text": "WAF, rate limits and DDoS protection",
+     "level": 2
+    },
+    {
+     "id": "tunnel",
+     "text": "Tunnel, Workers and Pages",
+     "level": 2
+    },
+    {
+     "id": "stores",
+     "text": "KV, R2 and D1",
+     "level": 2
+    },
+    {
+     "id": "local",
+     "text": "The local Worker and the origin log",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "cf-ex-cache",
+    "cf-ex-origin",
+    "cf-ex-dnsonly",
+    "cf-ex-full",
+    "cf-ex-local",
+    "cf-ex-workers",
+    "cf-check",
+    "cf-project#0",
+    "cf-project#1",
+    "cf-project#2",
+    "cf-project#3",
+    "cf-project#4"
+   ]
+  },
+  {
+   "id": "terraform",
+   "num": 88,
    "title": "Terraform and OpenTofu: Infrastructure as Code",
    "sub": "Model desired infrastructure, inspect the graph and read plans before applying.",
    "part": "srv",
@@ -12294,7 +12463,7 @@
   },
   {
    "id": "distributed",
-   "num": 87,
+   "num": 89,
    "title": "Distributed Systems: Agreeing Without a Clock",
    "sub": "Order, copies, majorities and gossip: dependable results from machines that fail.",
    "part": "srv",
@@ -12376,7 +12545,7 @@
   },
   {
    "id": "reliability",
-   "num": 88,
+   "num": 90,
    "title": "Reliability: Keep Small Problems Small",
    "sub": "Error budgets, percentiles, overload, retries, traces and planned accidents.",
    "part": "srv",
@@ -12458,7 +12627,7 @@
   },
   {
    "id": "ml",
-   "num": 89,
+   "num": 91,
    "title": "Machine Learning Fundamentals",
    "sub": "Train a small model and evaluate it on data it did not see.",
    "part": "mlearn",
@@ -12529,7 +12698,7 @@
   },
   {
    "id": "ml-maths",
-   "num": 90,
+   "num": 92,
    "title": "Maths for Machine Learning: Vectors, Matrices and Gradients",
    "sub": "Vectors, matrix products and gradients, with the shapes that NumPy will refuse.",
    "part": "mlearn",
@@ -12612,7 +12781,7 @@
   },
   {
    "id": "ml-linear",
-   "num": 91,
+   "num": 93,
    "title": "Linear Models from Scratch",
    "sub": "One idea, a weighted sum, from the first artificial neuron to the last layer of a language model.",
    "part": "mlearn",
@@ -12677,7 +12846,7 @@
   },
   {
    "id": "ml-trees",
-   "num": 92,
+   "num": 94,
    "title": "Trees, Forests and Boosting",
    "sub": "Learn a list of questions from examples, then let hundreds of such lists vote.",
    "part": "mlearn",
@@ -12739,7 +12908,7 @@
   },
   {
    "id": "ml-unsup",
-   "num": 93,
+   "num": 95,
    "title": "Clusters, Components and Links",
    "sub": "Find structure in data without labels, and learn how to doubt what you find.",
    "part": "mlearn",
@@ -12801,7 +12970,7 @@
   },
   {
    "id": "opencv",
-   "num": 94,
+   "num": 96,
    "title": "Computer Vision with OpenCV",
    "sub": "Follow an image from pixel values through masks and features.",
    "part": "mlearn",
@@ -12882,7 +13051,7 @@
   },
   {
    "id": "ml-neural",
-   "num": 95,
+   "num": 97,
    "title": "Neural Networks from Scratch",
    "sub": "Train a network live, write backpropagation yourself, and draw digits for one that runs in this page.",
    "part": "mlearn",
@@ -12947,7 +13116,7 @@
   },
   {
    "id": "ai-foundations",
-   "num": 96,
+   "num": 98,
    "title": "AI Foundations: Models, Tokens and Weights",
    "sub": "Train a tiny predictor, count tokens and sample the next one.",
    "part": "ai",
@@ -13005,7 +13174,7 @@
   },
   {
    "id": "ai-transformer",
-   "num": 97,
+   "num": 99,
    "title": "Inside a Transformer",
    "sub": "Open a working language model in this page: tokens, attention, layers, and how it learned.",
    "part": "ai",
@@ -13083,7 +13252,7 @@
   },
   {
    "id": "ai-train",
-   "num": 98,
+   "num": 100,
    "title": "Training and Fine-Tuning",
    "sub": "From raw text to an assistant, and a real fine-tuning run that fits on a laptop.",
    "part": "ai",
@@ -13158,7 +13327,7 @@
   },
   {
    "id": "ai-inference",
-   "num": 99,
+   "num": 101,
    "title": "Running Models: Memory, Speed and Cost",
    "sub": "Predict whether a model fits and how fast it can be, then measure it on your own machine.",
    "part": "ai",
@@ -13237,7 +13406,7 @@
   },
   {
    "id": "ai-images",
-   "num": 100,
+   "num": 102,
    "title": "Images from Noise: Diffusion and Vision",
    "sub": "Watch a diffusion model work in a world of two-pixel pictures, then scale the idea up.",
    "part": "ai",
@@ -13303,7 +13472,7 @@
   },
   {
    "id": "ai-apis",
-   "num": 101,
+   "num": 103,
    "title": "AI APIs: Requests, Streams and Gateways",
    "sub": "Put a controlled application boundary around model requests.",
    "part": "ai",
@@ -13375,7 +13544,7 @@
   },
   {
    "id": "ai-context",
-   "num": 102,
+   "num": 104,
    "title": "Prompts, Structured Output and Context",
    "sub": "Give a model what a new colleague would need, get output a program can use, and test it.",
    "part": "ai",
@@ -13441,7 +13610,7 @@
   },
   {
    "id": "ai-rag",
-   "num": 103,
+   "num": 105,
    "title": "Retrieval: Answer from Your Own Documents",
    "sub": "Find the passage that answers the question, prove that you found it, and know when there is none.",
    "part": "ai",
@@ -13518,7 +13687,7 @@
   },
   {
    "id": "ai-agents",
-   "num": 104,
+   "num": 106,
    "title": "AI Agents: Loops, Tools, Memory and Policy",
    "sub": "Run an agent loop with explicit capabilities and stopping rules.",
    "part": "ai",
@@ -13599,7 +13768,7 @@
   },
   {
    "id": "ai-mcp",
-   "num": 105,
+   "num": 107,
    "title": "MCP: Give a Model Your Tools",
    "sub": "Write a tool server by hand, then with the official package, and design tools a model can use.",
    "part": "ai",
@@ -13665,7 +13834,7 @@
   },
   {
    "id": "ai-systems",
-   "num": 106,
+   "num": 108,
    "title": "AI Systems: Runtimes, Harnesses and Traces",
    "sub": "Coordinate agents while preserving limits, authority and evidence.",
    "part": "ai",
@@ -13741,7 +13910,7 @@
   },
   {
    "id": "ai-evals",
-   "num": 107,
+   "num": 109,
    "title": "Evaluating AI: Is It Good, Is It Better?",
    "sub": "Turn “looks better” into a number, and know how far to trust that number.",
    "part": "ai",
@@ -13821,8 +13990,90 @@
    ]
   },
   {
+   "id": "foundry",
+   "num": 110,
+   "title": "Microsoft Foundry",
+   "sub": "formerly Azure AI Foundry. Name the shelf, the deployment and the pass mark, then score a run.",
+   "part": "ai",
+   "section": "Quality and safety",
+   "time": 120,
+   "level": "intermediate",
+   "sections": [
+    {
+     "id": "catalogue",
+     "text": "The resource, the project and the catalogue",
+     "level": 2
+    },
+    {
+     "id": "deploy",
+     "text": "Deployments, tokens and provisioned throughput",
+     "level": 2
+    },
+    {
+     "id": "system",
+     "text": "System messages",
+     "level": 2
+    },
+    {
+     "id": "grounding",
+     "text": "Grounding",
+     "level": 2
+    },
+    {
+     "id": "agents",
+     "text": "Prompt agents and tools",
+     "level": 2
+    },
+    {
+     "id": "evaluation",
+     "text": "Evaluation",
+     "level": 2
+    },
+    {
+     "id": "guardrails",
+     "text": "Guardrails, monitoring and Foundry Local",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "glossary-and-next-steps",
+     "text": "Key terms and what comes next",
+     "level": 2
+    }
+   ],
+   "cards": [],
+   "items": [
+    "foundry-ex-score",
+    "foundry-ex-higher",
+    "foundry-ex-provisioned",
+    "foundry-ex-three",
+    "foundry-ex-local",
+    "foundry-ex-safe",
+    "foundry-check",
+    "foundry-project#0",
+    "foundry-project#1",
+    "foundry-project#2",
+    "foundry-project#3",
+    "foundry-project#4"
+   ]
+  },
+  {
    "id": "ai-security",
-   "num": 108,
+   "num": 111,
    "title": "Attacking and Defending AI Systems",
    "sub": "Fool an assistant with one mail, then build it so that being fooled does no harm.",
    "part": "ai",
@@ -13897,7 +14148,7 @@
   },
   {
    "id": "crypto",
-   "num": 109,
+   "num": 112,
    "title": "Cryptography Foundations",
    "sub": "What plaintext, ciphertext and clear text mean, what key length and size really buy, where entropy comes from, why predictable \"random\" numbers break everything, and what cryptography costs",
    "part": "cry",
@@ -13962,7 +14213,7 @@
   },
   {
    "id": "crypto-classical",
-   "num": 110,
+   "num": 113,
    "title": "Classical Ciphers",
    "sub": "Break Caesar, substitution and Vigenère ciphers, then see what XOR really does: the XOR cipher, the one-time pad, the two-time pad and why every stream cipher needs authentication",
    "part": "cry",
@@ -14030,7 +14281,7 @@
   },
   {
    "id": "crypto-hashing",
-   "num": 111,
+   "num": 114,
    "title": "Hashing and MACs",
    "sub": "What a hash promises and how it fails (collisions, the birthday bound, length extension), why passwords need salted slow hashes, and how HMAC proves a message came from a key-holder",
    "part": "cry",
@@ -14096,7 +14347,7 @@
   },
   {
    "id": "crypto-collisions",
-   "num": 112,
+   "num": 115,
    "title": "Hash Collisions",
    "sub": "What \"MD5 and SHA-1 are broken\" means in bytes: verify a real collision, watch two hash states converge, and turn one changed byte into two PNGs or PDFs that show different things with one MD5",
    "part": "cry",
@@ -14161,7 +14412,7 @@
   },
   {
    "id": "crypto-symmetric",
-   "num": 113,
+   "num": 116,
    "title": "Symmetric Encryption",
    "sub": "DES to AES to ChaCha20, how AES works round by round, why the mode of operation matters (ECB, CBC, CTR, GCM, XTS), authenticated encryption, key derivation and what encryption costs",
    "part": "cry",
@@ -14230,7 +14481,7 @@
   },
   {
    "id": "crypto-asymmetric",
-   "num": 114,
+   "num": 117,
    "title": "Asymmetric Cryptography",
    "sub": "Key pairs and trapdoor functions, RSA built from scratch, Diffie-Hellman and its man-in-the-middle, elliptic curves and hybrid encryption",
    "part": "cry",
@@ -14306,7 +14557,7 @@
   },
   {
    "id": "crypto-signatures",
-   "num": 115,
+   "num": 118,
    "title": "Digital Signatures",
    "sub": "What a signature proves and does not prove, RSA-PSS, ECDSA and Ed25519, the repeated-nonce attack that leaks private keys, signatures on a Mac, and the pitfalls of trusting the wrong key",
    "part": "cry",
@@ -14377,7 +14628,7 @@
   },
   {
    "id": "crypto-pki",
-   "num": 116,
+   "num": 119,
    "title": "Digital Certificates and PKI",
    "sub": "Binding keys to names: the anatomy of an X.509 certificate, chains of trust, trust stores, issuing and revoking certificates, how the system has failed and how it is guarded, key storage in hardware, and a private CA of your own",
    "part": "cry",
@@ -14483,7 +14734,7 @@
   },
   {
    "id": "tls",
-   "num": 117,
+   "num": 120,
    "title": "TLS: Encryption in Transit",
    "sub": "The TLS 1.3 handshake message by message, how to read a cipher suite, forward secrecy, resumption and 0-RTT, the attacks that shaped the protocol, and how to inspect and configure TLS from your Mac",
    "part": "cry",
@@ -14558,7 +14809,7 @@
   },
   {
    "id": "ipsec",
-   "num": 118,
+   "num": 121,
    "title": "IPsec in Depth",
    "sub": "Transport and tunnel mode, the ESP packet and its overhead, security associations and the SPD, the IKEv2 exchange and key derivation, anti-replay, authentication, NAT traversal, configuration on strongSwan and Cisco, and troubleshooting",
    "part": "cry",
@@ -14648,7 +14899,7 @@
   },
   {
    "id": "sec-privacy",
-   "num": 119,
+   "num": 122,
    "title": "Private Messages and Hidden Paths",
    "sub": "From the ratchet in your messenger to Tor and mix networks: hiding what is said, and that it was said.",
    "part": "cry",
@@ -14719,7 +14970,7 @@
   },
   {
    "id": "crypto-modern",
-   "num": 120,
+   "num": 123,
    "title": "Modern Cryptography: Post-Quantum, Shares and Proofs",
    "sub": "Locks for a computer that does not exist yet, and protocols that calculate with secrets nobody sees.",
    "part": "cry",
@@ -14800,7 +15051,7 @@
   },
   {
    "id": "blockchain",
-   "num": 121,
+   "num": 124,
    "title": "Blockchain",
    "sub": "Build a hash chain, a Merkle tree and a miner; see how keys, addresses and signed transactions work; and learn how blockchains fail and when they are the right tool",
    "part": "cry",
@@ -14879,7 +15130,7 @@
   },
   {
    "id": "sec-threat",
-   "num": 122,
+   "num": 125,
    "title": "Threat Modelling: Think Before You Build",
    "sub": "Draw a system, walk round it with six nasty questions, and decide what to fix first.",
    "part": "sec",
@@ -14949,7 +15200,7 @@
   },
   {
    "id": "netsec",
-   "num": 123,
+   "num": 126,
    "title": "Network Security Fundamentals",
    "sub": "Which protection lives at which layer, how firewalls decide, why we segment, what intrusion detection sees, how Wi-Fi security evolved, and what zero trust changes",
    "part": "sec",
@@ -15022,7 +15273,7 @@
   },
   {
    "id": "sec-identity",
-   "num": 124,
+   "num": 127,
    "title": "Authentication: Passwords, Passkeys and Tickets",
    "sub": "Prove who you are without handing over a secret, and keep the way back in as strong as the front door.",
    "part": "sec",
@@ -15100,7 +15351,7 @@
   },
   {
    "id": "sec-access",
-   "num": 125,
+   "num": 128,
    "title": "Authorisation and Sessions",
    "sub": "Check what somebody may do every single time, and hand out access that you can take back.",
    "part": "sec",
@@ -15157,7 +15408,7 @@
   },
   {
    "id": "win-ad",
-   "num": 126,
+   "num": 129,
    "title": "Windows and Active Directory",
    "sub": "Read who signed in, which token they received, and how an account became an administrator.",
    "part": "sec",
@@ -15294,7 +15545,7 @@
   },
   {
    "id": "sec-web",
-   "num": 127,
+   "num": 130,
    "title": "The Browser’s Defences",
    "sub": "Headers, attributes and habits that make the classic web attacks fail, each tried out in a lab.",
    "part": "sec",
@@ -15387,7 +15638,7 @@
   },
   {
    "id": "sec-memory",
-   "num": 128,
+   "num": 131,
    "title": "Memory Safety: Thirty-Eight Years of One Bug",
    "sub": "Play every round of the arms race between overflows and defences, down to the processor.",
    "part": "sec",
@@ -15468,7 +15719,7 @@
   },
   {
    "id": "sec-sandbox",
-   "num": 129,
+   "num": 132,
    "title": "Sandboxes: Make a Break-In Boring",
    "sub": "Take away everything a program does not need, so that taking it over is worth little.",
    "part": "sec",
@@ -15543,7 +15794,7 @@
   },
   {
    "id": "sec-supply",
-   "num": 130,
+   "num": 133,
    "title": "The Software Supply Chain",
    "sub": "Most of your program was written by strangers. Take in less, check it, and prove what you ship.",
    "part": "sec",
@@ -15618,7 +15869,7 @@
   },
   {
    "id": "sec-files",
-   "num": 131,
+   "num": 134,
    "title": "Strange Files: Polyglots, Mocks and Bombs",
    "sub": "Build a file that is two files, let real parsers open it, and design a check it cannot pass.",
    "part": "sec",
@@ -15698,7 +15949,7 @@
   },
   {
    "id": "re-malware",
-   "num": 132,
+   "num": 135,
    "title": "Reverse Engineering and Malware Analysis",
    "sub": "Read a small compiled program from its source, its listing and a decompiler, then write a YARA rule and test it on clean files.",
    "part": "sec",
@@ -15818,7 +16069,7 @@
   },
   {
    "id": "sec-detect",
-   "num": 133,
+   "num": 136,
    "title": "Detection: Notice in Time",
    "sub": "Write rules that find three hidden attackers in an ordinary day without crying wolf.",
    "part": "sec",
@@ -15893,7 +16144,7 @@
   },
   {
    "id": "forensics",
-   "num": 134,
+   "num": 137,
    "title": "Memory and Disk Forensics",
    "sub": "Hash a disk image, read partitions, inodes and deleted names, and say what a timeline and a memory capture can still show.",
    "part": "sec",
@@ -16021,7 +16272,7 @@
   },
   {
    "id": "defend",
-   "num": 135,
+   "num": 138,
    "title": "Defending Your Mac and Servers",
    "sub": "Read an attack stage by stage, check every macOS protection from Terminal, audit and baseline your machine, harden Linux servers, triage logs and respond to incidents",
    "part": "sec",
@@ -16138,7 +16389,7 @@
   },
   {
    "id": "rf-physics",
-   "num": 136,
+   "num": 139,
    "title": "Radio from the Ground Up: Waves, Decibels and Link Budgets",
    "sub": "Work out whether a signal should be there: wavelength, dBm, antennas, path loss, noise, interference and the ways bits ride on a wave",
    "part": "rf",
@@ -16223,7 +16474,7 @@
   },
   {
    "id": "sdr-basics",
-   "num": 137,
+   "num": 140,
    "title": "SDR Fundamentals: RTL-SDR V3 and IQ Samples",
    "sub": "Turn raw receiver bytes into complex samples, find a tone, choose a sample rate, and recognise an alias",
    "part": "rf",
@@ -16341,7 +16592,7 @@
   },
   {
    "id": "sdr-signals",
-   "num": 138,
+   "num": 141,
    "title": "Signals and Line Codes: From Samples to Bits",
    "sub": "Demodulate OOK and FSK, find the timing, undo PWM, PPM and Manchester, and work out the frame format and checksum of an unknown sensor",
    "part": "rf",
@@ -16423,7 +16674,7 @@
   },
   {
    "id": "sdr-decode",
-   "num": 139,
+   "num": 142,
    "title": "RF Decoding and Spectrum Measurements",
    "sub": "Follow FM stereo, decode and check aircraft positions, clean sensor data, measure drift against receiver error, and report what the evidence supports",
    "part": "rf",
@@ -16519,7 +16770,7 @@
   },
   {
    "id": "wifi",
-   "num": 140,
+   "num": 143,
    "title": "Wi-Fi: 802.11 and Its Security",
    "sub": "Frames and Frame Control, joining a network, the WPA2 four-way handshake and CCMP, WPA3 (SAE, PMF, OWE), 802.1X, and a real capture to open in Wireshark and a hex viewer",
    "part": "rf",
@@ -16603,7 +16854,7 @@
   },
   {
    "id": "rfdev-alfa",
-   "num": 141,
+   "num": 144,
    "title": "Know Your Wi-Fi Adapter: Alfa AWUS036AXML",
    "sub": "Take a Wi-Fi 6E adapter apart: radio, link rates, channels, USB identity and declared modes, and tell a claim from a proven capability",
    "part": "rf",
@@ -16731,7 +16982,7 @@
   },
   {
    "id": "rfdev-stack",
-   "num": 142,
+   "num": 145,
    "title": "Firmware, Drivers and the Kernel: From USB Plug to Packet",
    "sub": "Follow a radio device through driver matching, firmware loading, mac80211, nl80211 and the programs on top, and find the first step that failed",
    "part": "rf",
@@ -16840,7 +17091,7 @@
   },
   {
    "id": "rfdev-wifimon",
-   "num": 143,
+   "num": 146,
    "title": "Capture, Monitor Mode and Injection: Capabilities and Limits",
    "sub": "Read a beacon capture as an instrument reading, test what an adapter really does on your kernel, and write claims that survive review",
    "part": "rf",
@@ -16949,7 +17200,7 @@
   },
   {
    "id": "ble",
-   "num": 144,
+   "num": 147,
    "title": "Bluetooth and Bluetooth Low Energy",
    "sub": "The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer",
    "part": "rf",
@@ -17044,7 +17295,7 @@
   },
   {
    "id": "lowpower",
-   "num": 145,
+   "num": 148,
    "title": "Zigbee, Thread and Matter",
    "sub": "The 802.15.4 radio and its mesh protocols, and Matter: frames, joining, keys, AES-CCM message protection and replay defence, with three captures to open in Wireshark and a script that decrypts, tampers and detects replay",
    "part": "rf",
@@ -17124,7 +17375,7 @@
   },
   {
    "id": "lora",
-   "num": 146,
+   "num": 149,
    "title": "LoRa and LoRaWAN",
    "sub": "Long-range low-power radio: what LoRa and LoRaWAN each provide, the join and its derived keys, MIC and payload encryption, frame counters and replay, with a capture to open in Wireshark and a script that verifies it",
    "part": "rf",
@@ -17197,7 +17448,7 @@
   },
   {
    "id": "rfdev-nrf",
-   "num": 147,
+   "num": 150,
    "title": "Firmware on the nRF52840 Dongle: Flash, Boot and Sniff",
    "sub": "See how a radio chip boots, read a firmware image, follow an update over USB, and use the dongle as a Bluetooth or 802.15.4 sniffer",
    "part": "rf",
@@ -17307,7 +17558,7 @@
   },
   {
    "id": "wltest",
-   "num": 148,
+   "num": 151,
    "title": "Testing Wireless Security",
    "sub": "A method for wireless security testing, the properties to check in every protocol, capture hardware and link types, Wireshark filters, hex and bit views, a Lua replay detector, and how to write up and judge findings",
    "part": "rf",
@@ -17385,7 +17636,7 @@
   },
   {
    "id": "rf-capstone",
-   "num": 149,
+   "num": 152,
    "title": "RF Capstone: Scope, Evidence and a Wireless Report",
    "sub": "Combine three instruments, keep to the asset list, separate findings from guesses, and write a report that can be repeated",
    "part": "rf",
@@ -17472,7 +17723,7 @@
   },
   {
    "id": "hack-rules",
-   "num": 150,
+   "num": 153,
    "title": "Rules, Law and Your Lab",
    "sub": "Authorisation, scope and rules of engagement, how attacks are modelled, and building a safe practice lab on your Mac",
    "part": "hack",
@@ -17542,7 +17793,7 @@
   },
   {
    "id": "hack-osint",
-   "num": 151,
+   "num": 154,
    "title": "OSINT and Passive Reconnaissance",
    "sub": "Registry and routing data, certificate transparency, search engines and scanners, leaked secrets and metadata, and what a stranger already knows about you",
    "part": "hack",
@@ -17618,7 +17869,7 @@
   },
   {
    "id": "hack-dns",
-   "num": 152,
+   "num": 155,
    "title": "DNS Through an Attacker's Eyes",
    "sub": "What records give away, zone transfers, subdomain enumeration and takeover, tunnelling, cache poisoning, DNSSEC, and the DNS records that stop spoofed email",
    "part": "hack",
@@ -17711,7 +17962,7 @@
   },
   {
    "id": "hack-enum",
-   "num": 153,
+   "num": 156,
    "title": "Active Reconnaissance",
    "sub": "Turning open ports into understanding: banners and why they mislead, web, SMB, SNMP and mail enumeration, and how every question shows up in the defender's logs",
    "part": "hack",
@@ -17792,7 +18043,7 @@
   },
   {
    "id": "hack-physical",
-   "num": 154,
+   "num": 157,
    "title": "Physical and Local Access",
    "sub": "Remote vectors vs. physical ones, unlocked sessions, USB mass storage and HID injection, what firmware passwords and Secure Boot do and do not stop, and why only full-disk encryption protects data once someone controls the boot process",
    "part": "hack",
@@ -17849,7 +18100,7 @@
   },
   {
    "id": "hack-ssh",
-   "num": 155,
+   "num": 158,
    "title": "SSH, Attack, Pivot, Defend",
    "sub": "Host keys and trust on first use, brute force versus spraying, key and agent risks, SSH certificates, port forwarding as a tunnel, and the sshd_config checklist",
    "part": "hack",
@@ -17916,7 +18167,7 @@
   },
   {
    "id": "hack-spoof",
-   "num": 156,
+   "num": 159,
    "title": "Spoofing and Man-in-the-Middle",
    "sub": "ARP spoofing read from a cache and from a time series, MAC flooding and rogue DHCP, what TLS does and does not hide from an on-path attacker, and forged source addresses",
    "part": "hack",
@@ -17972,7 +18223,7 @@
   },
   {
    "id": "hack-web",
-   "num": 157,
+   "num": 160,
    "title": "Web and API Attacks",
    "sub": "SQL injection as text, not magic, a short return to XSS and CSRF from the attacker's side, IDOR and BOLA, server-side request forgery and DNS rebinding, and mass assignment and other API weaknesses",
    "part": "hack",
@@ -18043,7 +18294,7 @@
   },
   {
    "id": "hack-priv",
-   "num": 158,
+   "num": 161,
    "title": "Privilege Escalation: Machines, Containers and Cloud",
    "sub": "A read-only Linux enumeration checklist, sudo and SUID/SGID audits, PATH hijacking, a brief look at Windows equivalents, risky container flags, over-broad cloud IAM policies, and local credential hunting, lateral movement and persistence on your own scope",
    "part": "hack",
@@ -18130,7 +18381,7 @@
   },
   {
    "id": "hack-blue",
-   "num": 159,
+   "num": 162,
    "title": "Defence and Reporting",
    "sub": "A detection inventory for everything this course built, a simple severity rubric, how to write a finding anyone can act on, and a capstone that runs the whole course once end to end",
    "part": "hack",
@@ -18187,7 +18438,7 @@
   },
   {
    "id": "itp-intro",
-   "num": 160,
+   "num": 163,
    "title": "Field Projects: How They Work",
    "sub": "Thirteen real questions, each with a safe lab you build yourself, worked with one loop (question, collect, inspect, explain, report) and handed over as a one-page report",
    "part": "field",
@@ -18237,7 +18488,7 @@
   },
   {
    "id": "httpclient",
-   "num": 161,
+   "num": 164,
    "title": "Web Studio: Requests",
    "sub": "Send and read requests, keep them in shareable collections with safe secrets, and read the connection and the certificate: the Requests mode of iTERMiNAL’s HTTP client, and the real work it is for",
    "part": "field",
@@ -18295,7 +18546,7 @@
   },
   {
    "id": "httpclient-explore",
-   "num": 162,
+   "num": 165,
    "title": "Web Studio: Extract, Site Explorer and Host Lookup",
    "sub": "Pull lists and tables out of a response, map a site from what it publishes, and look up what a name or an address is: the rest of iTERMiNAL’s HTTP client",
    "part": "field",
@@ -18363,7 +18614,7 @@
   },
   {
    "id": "itp-magic",
-   "num": 163,
+   "num": 166,
    "title": "P01: What Is Really on This USB Stick?",
    "sub": "Identify files by their bytes, not their names; find a file hidden inside another; read a file’s shape as a picture; repair a damaged PNG from its own CRC; and read the names a folder remembers after the files are gone",
    "part": "field",
@@ -18432,7 +18683,7 @@
   },
   {
    "id": "itp-cert",
-   "num": 164,
+   "num": 167,
    "title": "P02: Why Does This HTTPS Connection Fail?",
    "sub": "Build a private CA, serve one good and five broken certificates on localhost, read them as DER, and say exactly which check fails, why two tools word it differently, and what the fix on the server is; without ever turning a check off",
    "part": "field",
@@ -18494,7 +18745,7 @@
   },
   {
    "id": "itp-pcap",
-   "num": 165,
+   "num": 168,
    "title": "P03: What Happened on the Wire?",
    "sub": "Read a short capture field by field and byte by byte: the pcap and pcapng containers, Ethernet, IPv4, UDP, DNS and TCP, the timing of each phase, and the IPv4 checksum worked by hand",
    "part": "field",
@@ -18552,7 +18803,7 @@
   },
   {
    "id": "itp-binary",
-   "num": 166,
+   "num": 169,
    "title": "P04: What Will This Program Load and Do?",
    "sub": "Read ELF, Mach-O and PE files without running them: what each will load, which sections are code and which are data, where something is packed, what an ad-hoc signature proves, and what mangled names reveal; then find what a tampered copy changes",
    "part": "field",
@@ -18610,7 +18861,7 @@
   },
   {
    "id": "itp-decode",
-   "num": 167,
+   "num": 170,
    "title": "P05: What Does This Phishing Kit Hide?",
    "sub": "Read a phishing email as a mail server, its link as a browser, and its attachment as its author hoped nobody would: authentication results, a user-info and Punycode trick, four layers of encoding, a single-byte XOR, and a JWT signed with the kit’s own secret",
    "part": "field",
@@ -18672,7 +18923,7 @@
   },
   {
    "id": "itp-inventory",
-   "num": 168,
+   "num": 171,
    "title": "P06: What Is Listening, and Who Can Reach It?",
    "sub": "List every listening port on your own Mac, containers and lab hosts, read its bind address as a reach, compare what is with what should be, and fix the gaps; with an optional Proxmox layer",
    "part": "field",
@@ -18730,7 +18981,7 @@
   },
   {
    "id": "itp-tunnels",
-   "num": 169,
+   "num": 172,
    "title": "P07: How Do I Reach the Machine I Cannot Reach?",
    "sub": "Build a bastion lab, reach a web page and a desktop that listen only on internal loopback addresses through SSH forwards and ProxyJump, and account for every listener and every leg",
    "part": "field",
@@ -18798,7 +19049,7 @@
   },
   {
    "id": "itp-api",
-   "num": 170,
+   "num": 173,
    "title": "P08: Make the Terminal Do the Boring Part",
    "sub": "Drive iTERMiNAL from a dependency-free Python client over its local socket API, record its events, write a browser smoke test, and account for every lock that keeps the API safe",
    "part": "field",
@@ -18861,7 +19112,7 @@
   },
   {
    "id": "itp-extract",
-   "num": 171,
+   "num": 174,
    "title": "P09: Get the Data Out of the Page",
    "sub": "Extract a catalogue from a lab bookshop on your own Mac: read robots.txt and the sitemap, select fields with CSS and XPath, prefer structured data, crawl within stated bounds, and deliver a checked table",
    "part": "field",
@@ -18919,7 +19170,7 @@
   },
   {
    "id": "itp-triage",
-   "num": 172,
+   "num": 175,
    "title": "P10: Something Is Wrong on This Machine",
    "sub": "Work a two-part incident from start to finish: a password spray that succeeded, read from a synthetic sshd log, and a PATH hijack rebuilt safely in your own lab account; preserve, scope, contain, recover and report",
    "part": "field",
@@ -18982,7 +19233,7 @@
   },
   {
    "id": "itp-site",
-   "num": 173,
+   "num": 176,
    "title": "P11: Who Changed This Website, and What?",
    "sub": "A shop that works perfectly and steals cards: compare it with its release, find the time zone nobody remembers, and count exactly who has to be told",
    "part": "field",
@@ -19046,7 +19297,7 @@
   },
   {
    "id": "itp-phone",
-   "num": 174,
+   "num": 177,
    "title": "P12: What Does This Phone Still Remember?",
    "sub": "A message database from a drowned phone: the last evening that hides in a second file, times from three calendars, and a deleted message that is still there",
    "part": "field",
@@ -19104,7 +19355,7 @@
   },
   {
    "id": "itp-slow",
-   "num": 175,
+   "num": 178,
    "title": "P13: Why Is This Page So Slow?",
    "sub": "Six pages with the same symptom and six different illnesses: split each request into its phases, measure often enough, and find the treatment that fits",
    "part": "field",
@@ -19166,7 +19417,7 @@
   },
   {
    "id": "pr-map",
-   "num": 176,
+   "num": 179,
    "title": "Projects: Find Yours",
    "sub": "Every project in the book in one place, fourteen large ones, and how to bring one to the end.",
    "part": "proj",
@@ -19212,7 +19463,7 @@
   },
   {
    "id": "pr-backup",
-   "num": 177,
+   "num": 180,
    "title": "B01: A Backup You Have Tested",
    "sub": "Encrypted copies in two places, every day by themselves, with a restore test that proves they work.",
    "part": "proj",
@@ -19294,7 +19545,7 @@
   },
   {
    "id": "pr-game",
-   "num": 178,
+   "num": 181,
    "title": "B02: A Game in the Browser",
    "sub": "244 lines, no library: a ship, drifting rocks, sound from nothing, and tests that play by themselves.",
    "part": "proj",
@@ -19387,7 +19638,7 @@
   },
   {
    "id": "pr-dns",
-   "num": 179,
+   "num": 182,
    "title": "B03: A DNS Server That Says No",
    "sub": "Block advertising for the whole home, name your own devices and encrypt the rest, in two hundred lines.",
    "part": "proj",
@@ -19465,7 +19716,7 @@
   },
   {
    "id": "pr-search",
-   "num": 180,
+   "num": 183,
    "title": "B04: A Search Engine for Your Notes",
    "sub": "An index, a formula from 1994, and twenty questions that tell you whether it is any good.",
    "part": "proj",
@@ -19547,7 +19798,7 @@
   },
   {
    "id": "pr-climate",
-   "num": 181,
+   "num": 184,
    "title": "B05: One Question, Real Data",
    "sub": "Two hundred years of thermometer readings, one honest number, and a picture that needs no words.",
    "part": "proj",
@@ -19624,7 +19875,7 @@
   },
   {
    "id": "pr-kv",
-   "num": 182,
+   "num": 185,
    "title": "B06: A Database That Survives the Plug",
    "sub": "Log, tables, tombstones and merging: a small store that is tested with 121 power cuts.",
    "part": "proj",
@@ -19706,7 +19957,7 @@
   },
   {
    "id": "pr-digits",
-   "num": 183,
+   "num": 186,
    "title": "B07: Teach a Page to Read Digits",
    "sub": "Train a small network, pack it into one byte per number, and let it read what a finger draws.",
    "part": "proj",
@@ -19774,7 +20025,7 @@
   },
   {
    "id": "pr-agent",
-   "num": 184,
+   "num": 187,
    "title": "B08: An Assistant on a Leash",
    "sub": "A helper on your own computer that reads freely, asks before it changes anything, and cannot be talked into sending your data away.",
    "part": "proj",
@@ -19846,7 +20097,7 @@
   },
   {
    "id": "pr-watch",
-   "num": 185,
+   "num": 188,
    "title": "B09: Watch Your Own Systems",
    "sub": "Prometheus, Grafana, an exporter of your own, and alarms that are tested before they wake anybody.",
    "part": "proj",
@@ -19919,7 +20170,7 @@
   },
   {
    "id": "pr-ca",
-   "num": 186,
+   "num": 189,
    "title": "B10: Two Services That Trust Nobody",
    "sub": "Your own certificate authority, papers on both sides, and certificates that renew themselves every hour.",
    "part": "proj",
@@ -19992,7 +20243,7 @@
   },
   {
    "id": "pr-siem",
-   "num": 187,
+   "num": 190,
    "title": "B11: A Detective’s Desk",
    "sub": "Eight hours of traffic, three intruders: find them with SQL, then build the desk that finds the next ones.",
    "part": "proj",
@@ -20068,7 +20319,7 @@
   },
   {
    "id": "pr-poster",
-   "num": 188,
+   "num": 191,
    "title": "B12: Draw a File",
    "sub": "A program that turns any PNG, GIF, WAV, ZIP or ELF file into a poster, and finds what stands behind its end.",
    "part": "proj",
@@ -20135,7 +20386,7 @@
   },
   {
    "id": "pr-chat",
-   "num": 189,
+   "num": 192,
    "title": "B13: Chat from Scratch",
    "sub": "A chat for your home, with a WebSocket server written by hand and tested by a client that breaks the rules.",
    "part": "proj",
@@ -20208,7 +20459,7 @@
   },
   {
    "id": "pr-ship",
-   "num": 190,
+   "num": 193,
    "title": "B14: Ship It",
    "sub": "Build, check, open in a browser, publish: an assembly line that puts your projects on the internet and lets nothing broken through.",
    "part": "proj",
@@ -20281,7 +20532,7 @@
   },
   {
    "id": "capstone",
-   "num": 191,
+   "num": 194,
    "title": "Capstone: netkit",
    "sub": "Build one tested, installable command that combines subnet maths, ping, DNS, port scan and log analysis",
    "part": "proj",
@@ -20377,7 +20628,7 @@
   },
   {
    "id": "web-capstone",
-   "num": 192,
+   "num": 195,
    "title": "Capstone: a LAN Dashboard",
    "sub": "Build, test, debug and share a full-stack app: Express API, JSON file store, TCP port checks, XML and RSS feeds, and a plain-JavaScript dashboard",
    "part": "proj",
@@ -20459,7 +20710,7 @@
   },
   {
    "id": "next",
-   "num": 193,
+   "num": 196,
    "title": "Where to Go From Here",
    "sub": "A map of what you can do now, what to learn next, and a routine that gets you there",
    "part": "proj",
@@ -20546,7 +20797,7 @@
   },
   {
    "id": "cheats",
-   "num": 194,
+   "num": 197,
    "title": "Cheat Sheets",
    "sub": "One-page lookup tables: shell, networking, HTTP, Python, git, the web, SQL, containers, certificates, regular expressions and AI",
    "part": "ref",
@@ -20679,7 +20930,7 @@
   },
   {
    "id": "cisco",
-   "num": 195,
+   "num": 198,
    "title": "Cisco IOS Cheat Sheet",
    "sub": "Modes, help keys, output filters and every everyday IOS command, from first login to VLANs, routing, ACLs, NAT, DHCP and DNS, with examples",
    "part": "ref",
@@ -21199,7 +21450,7 @@
   },
   {
    "id": "wireshark-ref",
-   "num": 196,
+   "num": 199,
    "title": "Wireshark Cheat Sheet",
    "sub": "The window, both filter languages, the filters you will use most by protocol, shortcuts and tshark, with diagrams and corrections to common mistakes",
    "part": "ref",
@@ -21276,7 +21527,7 @@
   },
   {
    "id": "posters",
-   "num": 197,
+   "num": 200,
    "title": "Poster Gallery: File Formats",
    "sub": "126 file formats, drawn byte by byte by Ange Albertini.",
    "part": "ref",
@@ -21306,7 +21557,7 @@
   },
   {
    "id": "fixes",
-   "num": 198,
+   "num": 201,
    "title": "Common Mac Errors and Fixes",
    "sub": "A problem-to-fix index for the errors you will actually hit on a Mac",
    "part": "ref",

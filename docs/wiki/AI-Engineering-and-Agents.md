@@ -1,6 +1,6 @@
 # AI Engineering and Agents
 
-Follow the thirteen AI chapters in the [curriculum map](Curriculum-and-Book-Map.md). Use each chapter and its glossary section to review these concepts.
+Follow the fourteen AI chapters in the [curriculum map](Curriculum-and-Book-Map.md). Use each chapter and its glossary section to review these concepts.
 
 | Chapter | Concepts |
 | --- | --- |
@@ -16,6 +16,7 @@ Follow the thirteen AI chapters in the [curriculum map](Curriculum-and-Book-Map.
 | MCP | Tools, resources, prompts, JSON-RPC, stateless, elicitation |
 | AI Systems | SDK, agent harness, orchestration, workers, A2A, observability, telemetry, evaluation |
 | Evaluating AI | Held-out set, interval, paired comparison, repeated trials, judge, grader, contamination, cost |
+| Microsoft Foundry | Catalogue, deployment, token, system message, pass mark |
 | Attacking and Defending AI Systems | Prompt injection, lethal trifecta, exfiltration, least privilege, red team |
 
 ## Experiments to try offline
