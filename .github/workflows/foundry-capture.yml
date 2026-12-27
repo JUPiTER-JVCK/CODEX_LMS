@@ -1,0 +1,29 @@
+name: Foundry Local capture
+on:
+  push:
+    branches: [cursor/foundry-capture-fc86]
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Foundry Local CLI 0.14.0
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libatomic1
+          curl -fsSL -o /tmp/foundry.tgz https://github.com/microsoft/foundry-local/releases/download/cli-preview-0.14.0/foundry-0.14.0-linux-x64.tar.gz
+          tar -xzf /tmp/foundry.tgz -C /tmp
+          sudo bash /tmp/foundry-0.14.0-linux-x64/install.sh
+          foundry --version
+      - name: Capture filtered Foundry Local results
+        run: bash capture/foundry-linux.sh /tmp/foundry-capture
+      - name: Keep only the filtered capture
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundry-capture
+          path: /tmp/foundry-capture
+          if-no-files-found: error
