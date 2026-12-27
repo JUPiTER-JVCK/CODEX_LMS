@@ -28,39 +28,56 @@ for alias in qwen2.5-0.5b qwen2.5-1.5b; do
   foundry model list --loaded | tee "$OUT/loaded-$alias.txt"
 done
 
-# The catalog API is under /v1/. Chat may live on another path. Probe, and print only the status.
+# Foundry Local 0.14 answers chat for a variant id. Probe the alias and the variant, and print only the status.
 BASE=""
+MODEL=""
 for candidate in \
   "http://127.0.0.1:39839/v1" \
   "http://127.0.0.1:39839/openai/v1" \
   "http://127.0.0.1:39839"
 do
-  code=$(curl -sS -o /tmp/foundry-probe.txt -w "%{http_code}" \
-    -H "Content-Type: application/json" \
-    -d '{"model":"qwen2.5-0.5b","messages":[{"role":"user","content":"Reply with the word ready."}],"temperature":0}' \
-    "$candidate/chat/completions" || true)
-  echo "probe $candidate/chat/completions $code" | tee -a "$OUT/probe.txt"
-  if [ "$code" = "200" ]; then
-    BASE="$candidate"
-    break
-  fi
+  for model in qwen2.5-0.5b qwen2.5-0.5b-instruct-generic-cpu:4
+  do
+    code=$(curl -sS -o /tmp/foundry-probe.txt -w "%{http_code}" \
+      -H "Content-Type: application/json" \
+      -d "{\"model\":\"$model\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the word ready.\"}],\"temperature\":0}" \
+      "$candidate/chat/completions" || true)
+    echo "probe $candidate/chat/completions model $model $code" | tee -a "$OUT/probe.txt"
+    if [ "$code" != "200" ]; then
+      python3 - << 'PY' | tee -a "$OUT/probe.txt"
+from pathlib import Path
+text = Path("/tmp/foundry-probe.txt").read_text(errors="replace").replace("\n", " ")
+print("probe body", text[:180])
+PY
+    fi
+    if [ "$code" = "200" ]; then
+      BASE="$candidate"
+      MODEL="$model"
+      break 2
+    fi
+  done
 done
 if [ -z "$BASE" ]; then
-  echo "no chat path answered" | tee "$OUT/probe.txt"
+  echo "no chat path answered" | tee -a "$OUT/probe.txt"
   exit 1
 fi
 echo "chat base $BASE" | tee -a "$OUT/probe.txt"
+echo "chat model $MODEL" | tee -a "$OUT/probe.txt"
 QUESTION="What hour does the library close? Reply with the hour only."
 
-python3 - "$BASE" "$QUESTION" "$OUT/system-messages.txt" << 'PY'
+python3 - "$BASE" "$QUESTION" "$OUT/system-messages.txt" "$MODEL" << 'PY'
 import json, sys, urllib.request
-base, question, dest = sys.argv[1], sys.argv[2], sys.argv[3]
+base, question, dest, chosen = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 systems = [
     ("brief", "You answer briefly."),
     ("hour6", "The library closes at 6. Reply with the hour only."),
 ]
 lines = []
-for model in ("qwen2.5-0.5b", "qwen2.5-1.5b"):
+models = {
+    "qwen2.5-0.5b": "qwen2.5-0.5b" if chosen == "qwen2.5-0.5b" else "qwen2.5-0.5b-instruct-generic-cpu:4",
+    "qwen2.5-1.5b": "qwen2.5-1.5b" if chosen == "qwen2.5-0.5b" else "qwen2.5-1.5b-instruct-generic-cpu:4",
+}
+for alias, model in models.items():
     for name, system in systems:
         payload = {
             "model": model,
@@ -80,10 +97,22 @@ Path(dest).write_text("\n".join(lines) + "\n")
 print("\n".join(lines))
 PY
 
+eval_model() {
+  alias="$1"
+  if [ "$MODEL" = "qwen2.5-0.5b" ]; then
+    echo "$alias"
+  elif [ "$alias" = "qwen2.5-0.5b" ]; then
+    echo "qwen2.5-0.5b-instruct-generic-cpu:4"
+  else
+    echo "qwen2.5-1.5b-instruct-generic-cpu:4"
+  fi
+}
+
 for alias in qwen2.5-0.5b qwen2.5-1.5b; do
+  model=$(eval_model "$alias")
   for temp in 0 0.8; do
-    echo "eval $alias temperature $temp"
-    python3 foundry-eval.py --base "$BASE" --model "$alias" --server "Foundry Local" --temperature "$temp" | tee "$OUT/eval-$alias-$temp.txt"
+    echo "eval $alias temperature $temp model $model"
+    python3 foundry-eval.py --base "$BASE" --model "$model" --server "Foundry Local" --temperature "$temp" | tee "$OUT/eval-$alias-$temp.txt"
   done
   foundry model unload "$alias"
 done
