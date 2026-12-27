@@ -45,7 +45,17 @@
   }
   function add(svg, name, attrs) { svg.append(V.s(name, attrs)); }
   function label(svg, x, y, text, cls) { add(svg, 'text', { x: x, y: y, class: cls || 'tx', text: text }); }
-  function panel(svg, x, y, w, hgt, cls) { add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: cls || 'panel' }); }
+  function panel(svg, x, y, w, hgt, cls, border) {
+    add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: cls || 'panel' });
+    add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: (border || 'smu3 w2') });
+  }
+  function arrow(svg, x1, y1, x2, y2, cls) {
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 8, q = 0.45;
+    const p1x = (x2 - s * Math.cos(a - q)).toFixed(1), p1y = (y2 - s * Math.sin(a - q)).toFixed(1);
+    const p2x = (x2 - s * Math.cos(a + q)).toFixed(1), p2y = (y2 - s * Math.sin(a + q)).toFixed(1);
+    add(svg, 'path', { d: 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, class: (cls || 'sink') + ' w3' });
+    add(svg, 'path', { d: 'M' + p1x + ' ' + p1y + 'L' + x2 + ' ' + y2 + 'L' + p2x + ' ' + p2y, class: (cls || 'sink') + ' w3' });
+  }
   function labShell(args, title, about, intro) {
     const a = args || {};
     const root = V.card(a.title || title, a.about || about);
@@ -66,31 +76,52 @@
   }
 
   W.cfcachefig = function () {
-    return fig('A cache HIT beside a miss that reaches the origin', 'A HIT is answered from the copy. A miss asks the origin.',
-      'A cache HIT and a miss that reaches the origin', '0 0 760 200', function (svg) {
-        panel(svg, 24, 28, 340, 144, 'ok');
-        label(svg, 194, 64, 'HIT', 'tp mid');
-        label(svg, 194, 100, 'answered from the copy', 'tp mid');
-        label(svg, 194, 136, 'origin not asked', 'tp mid');
-        panel(svg, 396, 28, 340, 144, 'a');
-        label(svg, 566, 64, 'miss', 'tp mid');
-        label(svg, 566, 100, 'the origin is asked', 'tp mid');
-        label(svg, 566, 136, 'origin saw the path', 'tp mid');
+    return fig('A cache HIT beside a miss that reaches the origin', 'A HIT stops at the cache. A miss goes on to the origin.',
+      'A cache HIT stopping at the cache and a miss continuing to the origin', '0 0 760 230', function (svg) {
+        panel(svg, 16, 14, 728, 94, 'panel', 'sok w2');
+        label(svg, 32, 36, 'HIT: answered from the copy', 'tok');
+        panel(svg, 32, 48, 130, 44, 'a', 'sink w2');
+        label(svg, 97, 75, 'visitor', 'tp mid');
+        arrow(svg, 166, 70, 230, 70, 'sok');
+        panel(svg, 236, 48, 174, 44, 'ok', 'sink w2');
+        label(svg, 323, 75, 'cache (HIT)', 'tp mid');
+        label(svg, 485, 65, 'stops at cache', 'tok mid');
+        label(svg, 485, 85, 'origin not asked', 'tx mid');
+        panel(svg, 560, 48, 168, 44, 'mu', 'smu3 w2 dash');
+        label(svg, 644, 75, 'origin', 'tb mid');
+
+        panel(svg, 16, 122, 728, 94, 'panel', 'sa w2');
+        label(svg, 32, 144, 'miss: goes on to the origin', 'ta');
+        panel(svg, 32, 156, 130, 44, 'a', 'sink w2');
+        label(svg, 97, 183, 'visitor', 'tp mid');
+        arrow(svg, 166, 178, 230, 178, 'sa');
+        panel(svg, 236, 156, 174, 44, 'panel', 'smu3 w2');
+        label(svg, 323, 183, 'cache (miss)', 'tb mid');
+        arrow(svg, 414, 178, 554, 178, 'sa');
+        label(svg, 484, 168, 'asks origin', 'ta mid');
+        panel(svg, 560, 156, 168, 44, 'panel', 'sa w2');
+        label(svg, 644, 183, 'origin', 'tb mid');
       });
   };
   W.cftunnelfig = function () {
-    return fig('Tunnel is an outbound line', 'The origin opens the connection outward. The inbound door can stay shut.',
-      'An origin opening an outbound Tunnel connection', '0 0 760 200', function (svg) {
-        panel(svg, 24, 40, 200, 120, 'a');
-        label(svg, 124, 90, 'visitor', 'tp mid');
-        label(svg, 124, 122, 'reaches Cloudflare', 'tp mid');
-        panel(svg, 280, 40, 200, 120, 'ok');
-        label(svg, 380, 90, 'Cloudflare', 'tp mid');
-        label(svg, 380, 122, 'waits on the line', 'tp mid');
-        panel(svg, 536, 40, 200, 120, 'panel');
-        label(svg, 636, 78, 'origin', 'tb mid');
-        label(svg, 636, 110, 'opens outward', 'tx mid');
-        label(svg, 636, 140, 'inbound door shut', 'tx mid');
+    return fig('Tunnel is an outbound line', 'The origin opens the connection outward to Cloudflare, and the visitor comes in to Cloudflare.',
+      'A visitor coming in to Cloudflare and an origin opening an outbound Tunnel connection to Cloudflare', '0 0 760 210', function (svg) {
+        panel(svg, 20, 42, 184, 126, 'a', 'sink w2');
+        label(svg, 112, 84, 'visitor', 'tp mid');
+        label(svg, 112, 114, 'comes in to', 'tp mid');
+        label(svg, 112, 140, 'Cloudflare', 'tp mid');
+        arrow(svg, 208, 105, 280, 105, 'sa');
+        label(svg, 244, 92, 'in', 'ta mid');
+        panel(svg, 286, 42, 188, 126, 'ok', 'sink w2');
+        label(svg, 380, 84, 'Cloudflare', 'tp mid');
+        label(svg, 380, 114, 'waits on the', 'tp mid');
+        label(svg, 380, 140, 'outbound line', 'tp mid');
+        arrow(svg, 550, 105, 480, 105, 'sok');
+        label(svg, 515, 92, 'outward', 'tok mid');
+        panel(svg, 556, 42, 184, 126, 'panel', 'smu3 w2');
+        label(svg, 648, 84, 'origin', 'tb mid');
+        label(svg, 648, 114, 'opens outward', 'tx mid');
+        label(svg, 648, 140, 'inbound door shut', 'tx mid');
       });
   };
 

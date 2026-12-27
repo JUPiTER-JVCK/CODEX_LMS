@@ -45,7 +45,17 @@
   }
   function add(svg, name, attrs) { svg.append(V.s(name, attrs)); }
   function label(svg, x, y, text, cls) { add(svg, 'text', { x: x, y: y, class: cls || 'tx', text: text }); }
-  function panel(svg, x, y, w, hgt, cls) { add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: cls || 'panel' }); }
+  function panel(svg, x, y, w, hgt, cls, border) {
+    add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: cls || 'panel' });
+    add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: (border || 'smu3 w2') });
+  }
+  function arrow(svg, x1, y1, x2, y2, cls) {
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 8, q = 0.45;
+    const p1x = (x2 - s * Math.cos(a - q)).toFixed(1), p1y = (y2 - s * Math.sin(a - q)).toFixed(1);
+    const p2x = (x2 - s * Math.cos(a + q)).toFixed(1), p2y = (y2 - s * Math.sin(a + q)).toFixed(1);
+    add(svg, 'path', { d: 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, class: (cls || 'sink') + ' w3' });
+    add(svg, 'path', { d: 'M' + p1x + ' ' + p1y + 'L' + x2 + ' ' + y2 + 'L' + p2x + ' ' + p2y, class: (cls || 'sink') + ' w3' });
+  }
 
   function labShell(args, title, about, intro) {
     const a = args || {};
@@ -69,36 +79,44 @@
   W.gcpbadgefig = function () {
     return fig('A person beside a service account', 'A person signs in. A service account is the badge a program wears.',
       'A person card and a service account card', '0 0 760 200', function (svg) {
-        panel(svg, 24, 24, 340, 150, 'a');
+        panel(svg, 24, 24, 340, 150, 'a', 'sink w2');
         label(svg, 194, 58, 'person', 'tp mid');
         label(svg, 194, 92, 'signs in', 'tp mid');
         label(svg, 194, 126, 'a user account', 'tp mid');
-        panel(svg, 396, 24, 340, 150, 'ok');
+        panel(svg, 396, 24, 340, 150, 'ok', 'sink w2');
         label(svg, 566, 58, 'service account', 'tp mid');
         label(svg, 566, 92, 'worn by a program', 'tp mid');
         label(svg, 566, 126, 'an email address', 'tp mid');
       });
   };
   W.gcprunfig = function () {
-    return fig('A service, its revision, its image and a trigger', 'Deleting the service address does not empty the image shelf.',
-      'Cloud Run service, revision, Artifact Registry image and a trigger', '0 0 760 220', function (svg) {
-        panel(svg, 16, 20, 170, 170, 'a');
-        label(svg, 101, 56, 'service', 'tp mid');
-        label(svg, 101, 92, 'shop', 'tp mid');
-        label(svg, 101, 128, 'the address', 'tp mid');
-        panel(svg, 206, 20, 170, 170, 'panel');
-        label(svg, 291, 56, 'revision', 'tb mid');
-        label(svg, 291, 92, 'shop-00001', 'tb mid');
-        label(svg, 291, 128, 'goes with the service', 'tx mid');
-        panel(svg, 396, 20, 170, 170, 'ok');
-        label(svg, 481, 56, 'image', 'tp mid');
-        label(svg, 481, 92, 'shop-image', 'tp mid');
-        label(svg, 481, 128, 'stays on the shelf', 'tp mid');
-        panel(svg, 586, 20, 158, 170, 'mu');
-        add(svg, 'rect', { x: 586, y: 20, width: 158, height: 170, rx: 8, class: 'smu w2' });
-        label(svg, 665, 56, 'trigger', 'tb mid');
-        label(svg, 665, 92, 'not removed', 'tx mid');
-        label(svg, 665, 128, 'with the service', 'tx mid');
+    return fig('A service, its revision, its image and a trigger', 'Deleting the service removes its revisions and leaves the image and trigger behind.',
+      'Deleting a Cloud Run service removes its revision and leaves the Artifact Registry image and Eventarc trigger', '0 0 760 236', function (svg) {
+        panel(svg, 16, 14, 370, 208, 'panel', 'sbad w2 dash');
+        label(svg, 32, 38, 'removed when service is deleted', 'tbad');
+        panel(svg, 32, 54, 134, 122, 'a', 'sink w2');
+        label(svg, 99, 88, 'service', 'tp mid');
+        label(svg, 99, 118, 'shop', 'tp mid');
+        label(svg, 99, 148, 'deleted', 'tp mid');
+        arrow(svg, 170, 115, 226, 115, 'sbad');
+        label(svg, 198, 102, 'removes', 'tbad mid');
+        panel(svg, 232, 54, 138, 122, 'panel', 'sbad w2');
+        label(svg, 301, 88, 'revision', 'tb mid');
+        label(svg, 301, 118, 'shop-00001', 'tb mid');
+        label(svg, 301, 148, 'goes too', 'tbad mid');
+        label(svg, 201, 204, 'revisions go with the service', 'tx mid');
+
+        panel(svg, 404, 14, 340, 208, 'panel', 'sok w2');
+        label(svg, 420, 38, 'left behind after delete', 'tok');
+        panel(svg, 420, 54, 148, 122, 'ok', 'sink w2');
+        label(svg, 494, 88, 'image', 'tp mid');
+        label(svg, 494, 118, 'shop-image', 'tp mid');
+        label(svg, 494, 148, 'stays on shelf', 'tp mid');
+        panel(svg, 580, 54, 148, 122, 'mu', 'smu3 w2');
+        label(svg, 654, 88, 'trigger', 'tb mid');
+        label(svg, 654, 118, 'Eventarc', 'tx mid');
+        label(svg, 654, 148, 'stays in place', 'tx mid');
+        label(svg, 574, 204, 'not removed automatically', 'tx mid');
       });
   };
 

@@ -36,13 +36,13 @@ blocks = [
     ], 'Foundry names in this chapter'),
 
     H2('The resource, the project and the catalogue', 'catalogue'),
-    P('Microsoft Foundry unifies agents, models and tools. A Foundry resource contains projects. The catalogue gives access to more than 10,000 models. That count is the cloud catalogue. The local list on one machine is smaller. Opening the cloud catalogue needs an account. This needs an account.'),
+    P('Microsoft Foundry unifies agents, models and tools. A Foundry resource contains projects. The catalogue gives access to more than 10,000 models. That count is the cloud catalogue. The local list on one machine is smaller. Opening the cloud catalogue needs an account.'),
     P('Choose the cloud catalogue or the local alias list. The selected list appears at once. Then answer the question.'),
     lab('foundrycatalogue', 'lab-foundry-catalogue', 'The cloud catalogue and the local alias list', 'Choose a list. It appears at once. Then say whether two local aliases name the whole cloud catalogue.'),
 
     H2('Deployments, tokens and provisioned throughput', 'deploy'),
     P('A deployment makes a model available for inference. Instant access, in preview, calls a supported model by name with no deployment. Deployment is the usual path. Instant access is the preview path.'),
-    P('Serverless deployments are billed by token usage or by provisioned throughput. Pay-per-token billing typically uses separate meters for input tokens and output tokens. A token is the unit on that bill. A provisioned deployment is billed hourly for the PTUs deployed, whether or not requests arrive. Billing stops when the deployment is deleted. Creating a cloud deployment needs an account. This needs an account.'),
+    P('Serverless deployments are billed by token usage or by provisioned throughput. Pay-per-token billing typically uses separate meters for input tokens and output tokens. A token is the unit on that bill. A provisioned deployment is billed hourly for the PTUs deployed, whether or not requests arrive. Billing stops when the deployment is deleted. Creating a cloud deployment needs an account.'),
     WIDGET('foundrydeployfig', title='A deployment and an endpoint', about='A deployment is the copy taken down for use. The endpoint is where a request goes.'),
     P('Foundry Local downloads a model, loads it, and unloads it. A downloaded model that is not loaded does not answer a request. Choose downloaded, loaded or unloaded. What that state allows appears at once. Then answer the question.'),
     lab('foundryload', 'lab-foundry-load', 'Downloaded, loaded and unloaded', 'Choose a state. The result appears at once. Then say whether a downloaded model that is not loaded can answer.'),
@@ -67,12 +67,12 @@ Web URLs                 http://127.0.0.1:39839
     lab('foundrysystem', 'lab-foundry-system', 'A system message and the library hour', 'Choose a model and a system message. The recorded reply appears at once. Then say whether a reply that names the old hour followed a new message.'),
 
     H2('Grounding', 'grounding'),
-    P('[Retrieval](#ai-rag) is the home of retrieval. Grounding retrieves the reader’s own data before the answer is written. Foundry IQ is the Foundry name for that retrieval. This chapter does not call Foundry IQ. A cloud grounding setup needs an account. This needs an account.'),
+    P('[Retrieval](#ai-rag) is the home of retrieval. Grounding retrieves the reader’s own data before the answer is written. Foundry IQ is the Foundry name for that retrieval. This chapter does not call Foundry IQ. A cloud grounding setup needs an account.'),
     P('The note says `The annex closes at 4.` Search for `annex`. The retrieved sentence appears at once. Then answer the question.'),
     lab('foundryretrieve', 'lab-foundry-retrieve', 'Retrieve the annex hour', 'Search the note. The retrieved sentence appears at once. Then say whether a search that returns no sentence used the note.'),
 
     H2('Prompt agents and tools', 'agents'),
-    P('[Agents](#ai-agents) is the home of tools and agent loops. A prompt agent pairs a model with instructions and tools. Instructions are not a file-search tool. Creating a cloud agent needs an account. This needs an account.'),
+    P('[Agents](#ai-agents) is the home of tools and agent loops. A prompt agent pairs a model with instructions and tools. Instructions are not a file-search tool. Creating a cloud agent needs an account.'),
     P('Add or remove the file-search tool. The card appears at once. Then answer the question.'),
     lab('foundryagent', 'lab-foundry-agent', 'An agent card and a tool', 'Add or remove the tool. The card appears at once. Then say whether a card with no file-search tool can search a file.'),
 
@@ -132,7 +132,7 @@ met the mark: yes
     lab('foundrycompare', 'lab-foundry-compare', 'Two runs of one model', 'Choose a model. The two scores appear at once. Then say whether a model that misses the second run met the mark on both runs.'),
 
     H2('Guardrails, monitoring and Foundry Local', 'guardrails'),
-    P('Default guardrails apply except to transcription models. The default Medium level blocks medium and high core-harm content. Observability tracks token consumption, latency, error rates and quality scores. The overview marks the dashboards as preview. Cloud guardrails and cloud monitoring need an account. This needs an account.'),
+    P('Default guardrails apply except to transcription models. The default Medium level blocks medium and high core-harm content. Observability tracks token consumption, latency, error rates and quality scores. The overview marks the dashboards as preview. Cloud guardrails and cloud monitoring need an account.'),
     P('Foundry Local needs no Azure subscription. Unload a model when the run is finished.'),
     SH('foundry model unload qwen2.5-0.5b'),
     CODE('text', '''
