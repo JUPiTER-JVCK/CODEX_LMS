@@ -6,7 +6,17 @@ import AppKit
 
 struct ContentView: View {
     @Environment(BookStore.self) private var store
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @State private var query = ""
+
+    private var barQuiet: Bool {
+        #if os(macOS)
+        store.barQuiet && !voiceOverEnabled
+        #else
+        false
+        #endif
+    }
 
     var body: some View {
         NavigationSplitView {
@@ -22,12 +32,17 @@ struct ContentView: View {
                     if !store.pageReady { ProgressView().controlSize(.large) }
                 }
                 .animation(.easeOut(duration: 0.2), value: store.pageReady)
+                #if os(macOS)
+                .ignoresSafeArea(edges: [.top, .bottom])
+                .navigationTitle(store.currentTitle)
+                .navigationSubtitle(store.currentSubtitle)
+                .modifier(MacToolbarFade(quiet: barQuiet, reduceTransparency: reduceTransparency))
+                #else
                 .ignoresSafeArea(edges: .bottom)
                 .navigationTitle(store.currentTitle)
-                #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
                 #endif
-                .toolbar { ReaderToolbar(store: store) }
+                .toolbar { ReaderToolbar(store: store, quiet: barQuiet) }
         }
         .searchable(text: $query, placement: .sidebar, prompt: "Search commands and topics")
         #if os(macOS)
@@ -118,7 +133,15 @@ private struct Sidebar: View {
                         Label(p.title, systemImage: icon(for: p.id)).tag(p.id)
                     }
                 } header: {
-                    Text(part.title)
+                    Button {
+                        store.setPart(part.id, open: !isOpen.wrappedValue)
+                    } label: {
+                        Text(part.title)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityValue(isOpen.wrappedValue ? "Expanded" : "Collapsed")
                 }
             }
         }
@@ -234,45 +257,66 @@ private struct ProgressMark: View {
 /// Back/forward, the current chapter's sections, and appearance.
 private struct ReaderToolbar: ToolbarContent {
     let store: BookStore
+    let quiet: Bool
 
     var body: some ToolbarContent {
         ToolbarItemGroup(placement: .navigation) {
-            Button { store.web.goBack() } label: { Label("Back", systemImage: "chevron.backward") }
-                .disabled(!store.canGoBack)
-                .help("Back")
-            Button { store.web.goForward() } label: { Label("Forward", systemImage: "chevron.forward") }
-                .disabled(!store.canGoForward)
-                .help("Forward")
+            if !quiet {
+                Button { store.web.goBack() } label: { Label("Back", systemImage: "chevron.backward") }
+                    .disabled(!store.canGoBack)
+                    .help("Back")
+                Button { store.web.goForward() } label: { Label("Forward", systemImage: "chevron.forward") }
+                    .disabled(!store.canGoForward)
+                    .help("Forward")
+            }
         }
         ToolbarItemGroup(placement: .primaryAction) {
-            if let chapter = store.currentChapter, !chapter.sections.isEmpty {
+            if !quiet {
+                if let chapter = store.currentChapter, !chapter.sections.isEmpty {
+                    Menu {
+                        Button("Top of Chapter") { store.open(chapter.id) }
+                        Divider()
+                        ForEach(chapter.sections) { s in
+                            Button(s.plainText) { store.open("\(chapter.id)/\(s.id)") }
+                        }
+                    } label: {
+                        Label("Sections", systemImage: "list.bullet")
+                    }
+                    .help("Jump to a section")
+                }
                 Menu {
-                    Button("Top of Chapter") { store.open(chapter.id) }
-                    Divider()
-                    ForEach(chapter.sections) { s in
-                        Button(s.plainText) { store.open("\(chapter.id)/\(s.id)") }
+                    Picker("Appearance", selection: Binding(get: { store.appearance }, set: { store.appearance = $0 })) {
+                        ForEach(BookStore.Appearance.allCases) { Text($0.label).tag($0) }
+                    }
+                    SwiftUI.Section("Text Size (\(Int((store.textZoom * 100).rounded()))%)") {
+                        Button { store.zoomIn() } label: { Label("Larger", systemImage: "textformat.size.larger") }
+                            .disabled(!store.canZoomIn)
+                        Button { store.zoomOut() } label: { Label("Smaller", systemImage: "textformat.size.smaller") }
+                            .disabled(!store.canZoomOut)
+                        Button("Actual Size") { store.resetZoom() }
+                            .disabled(store.textZoom == 1)
                     }
                 } label: {
-                    Label("Sections", systemImage: "list.bullet")
+                    Label("Appearance", systemImage: "textformat.size")
                 }
-                .help("Jump to a section")
+                .help("Appearance and text size")
             }
-            Menu {
-                Picker("Appearance", selection: Binding(get: { store.appearance }, set: { store.appearance = $0 })) {
-                    ForEach(BookStore.Appearance.allCases) { Text($0.label).tag($0) }
-                }
-                SwiftUI.Section("Text Size (\(Int((store.textZoom * 100).rounded()))%)") {
-                    Button { store.zoomIn() } label: { Label("Larger", systemImage: "textformat.size.larger") }
-                        .disabled(!store.canZoomIn)
-                    Button { store.zoomOut() } label: { Label("Smaller", systemImage: "textformat.size.smaller") }
-                        .disabled(!store.canZoomOut)
-                    Button("Actual Size") { store.resetZoom() }
-                        .disabled(store.textZoom == 1)
-                }
-            } label: {
-                Label("Appearance", systemImage: "textformat.size")
-            }
-            .help("Appearance and text size")
         }
     }
 }
+
+#if os(macOS)
+private struct MacToolbarFade: ViewModifier {
+    let quiet: Bool
+    let reduceTransparency: Bool
+
+    func body(content: Content) -> some View {
+        let hideBackground = quiet && !reduceTransparency
+        if #available(macOS 15.0, *) {
+            content.toolbarBackgroundVisibility(hideBackground ? .hidden : .automatic, for: .windowToolbar)
+        } else {
+            content.toolbarBackground(hideBackground ? .hidden : .automatic, for: .windowToolbar)
+        }
+    }
+}
+#endif

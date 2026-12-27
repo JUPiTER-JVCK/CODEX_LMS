@@ -524,13 +524,15 @@
     var parts = hs.split('/'), id = parts[0] || 'contents', sec = parts.slice(1).join('/');
     var c = findChapterFor(id); if (!c) { id = CH[0] ? CH[0].id : 'atlas'; c = findChapterFor(id); }
     if (!c) return;
-    if (cur !== c.id) { showPage(c); cur = c.id; if (!c.special) S.last = c.id; if (!c.front) { openHome(c); save(); } showParts(); followNav(c); }
+    var changed = cur !== c.id;
+    if (changed) { showPage(c); cur = c.id; if (!c.special) S.last = c.id; if (!c.front) { openHome(c); save(); } showParts(); followNav(c); }
     if (sec) { setTimeout(function () { var t = document.getElementById(c.id + '/' + sec) || document.getElementById(sec); if (t) { holdAt(t); if (t.classList.contains('card') || t.classList.contains('ex') || t.classList.contains('cq')) { t.style.outline = '2px solid var(--accent)'; setTimeout(function () { t.style.outline = ''; }, 1600); } } }, 30); } else if (cur) window.scrollTo(0, 0);
     reloaded = false;
     setDrawer(false);
     $$('.navl').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === c.id); });
     /* Native Apple app (apple/): tell the host which page is showing so its sidebar follows. */
     if (window.__app) { try { window.webkit.messageHandlers.codex.postMessage({ type: 'route', id: c.id, sec: sec, title: c.title }); } catch (e) { } }
+    if (changed) document.dispatchEvent(new CustomEvent('codex:page', { detail: { id: c.id, title: c.title, num: c.idx, special: !!c.special } }));
   }
   /* The blocks of a chapter and what the reader adds to them: "In short" before the practice (or before the last heading),
      and the chapter's terms under the last heading. */
@@ -551,6 +553,22 @@
     var needs = (c.needs || []).filter(function (id) { return BYID[id]; });
     return needs.length ? '<p class="before"><b>Before this chapter</b> ' + needs.map(function (id) { return '<a href="#' + id + '">' + esc(BYID[id].title) + '</a>'; }).join('<span aria-hidden="true"> · </span>') + '</p>' : '';
   }
+  var RFC_BASE = 'https://www.rfc-editor.org/rfc/rfc';
+  function rfcLink(n) { return '<a class="rfc-id" href="' + RFC_BASE + n + '" target="_blank" rel="noopener">RFC ' + n + '</a>'; }
+  function rfcHTML(c) {
+    var nums = c.rfcs, cat = B.rfcs || {};
+    if (!nums || !nums.length) return '';
+    var rows = nums.map(function (n) {
+      var info = cat[String(n)] || {};
+      var rep = '';
+      if (info.replacedBy !== undefined) {
+        var list = Array.isArray(info.replacedBy) ? info.replacedBy : [info.replacedBy];
+        rep = '<span class="rfc-rep">replaced by ' + list.map(function (r) { return '<a href="' + RFC_BASE + r + '" target="_blank" rel="noopener">RFC ' + r + '</a>'; }).join(', ') + '</span>';
+      }
+      return '<div class="rfc-row">' + rfcLink(n) + '<span class="rfc-t">' + esc(info.title || '') + '</span>' + rep + '</div>';
+    }).join('');
+    return '<aside class="rfcs" aria-label="Standards in this chapter"><div class="rfcs-h">Standards in this chapter</div>' + rows + '</aside>';
+  }
   function showPage(c) {
     leavers.splice(0).forEach(function (cleanup) { cleanup(); });
     var pg = $('#page'), dom = c.part || 'found';
@@ -562,7 +580,7 @@
       var opens = opener(c.part) && CH.filter(function (x) { return x.part === c.part; })[0] === c;
       if (opens) head = '<aside class="opener"><h4>' + esc(PARTS[partIndex.get(c.part)][1]) + '</h4><p>' + esc(opener(c.part)) + '</p></aside>' + head;
       var prev = CH[c.idx - 1], next = CH[c.idx + 1];
-      html = head + renderBlocks(withAids(c), { ch: c.id }) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
+      html = head + renderBlocks(withAids(c), { ch: c.id }) + rfcHTML(c) + '<nav class="pnav">' + (prev ? '<a href="#' + prev.id + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#' + next.id + '"><small>Next</small>' + esc(next.title) + '</a>' : '<a class="nx" href="#atlas"><small>Keep going</small>Command Atlas</a>') + '</nav>';
     }
     pg.className = 'dom-' + dom; pg.innerHTML = html;
     hydrate(pg, c); if (c.id === 'contents') wireContents(pg);

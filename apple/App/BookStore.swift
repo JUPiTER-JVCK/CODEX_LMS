@@ -2,6 +2,9 @@ import Foundation
 import Observation
 import SwiftUI
 import CodexCore
+#if os(macOS)
+import AppKit
+#endif
 
 /// App state: the table of contents, the reader's saved progress and the page being shown.
 @MainActor
@@ -20,6 +23,12 @@ final class BookStore {
     private(set) var pageReady = false
     private(set) var canGoBack = false
     private(set) var canGoForward = false
+    /// Last quiet state reported by the page (`ws-0-bar.js`).
+    private var pageBarQuiet = false
+    /// True on macOS while a menu is open, so the toolbar never fades out under the reader's pointer.
+    private(set) var menuOpen = false
+    /// True on macOS while the reader has scrolled down and no menu is open.
+    var barQuiet: Bool { pageBarQuiet && !menuOpen }
     /// Parts that are open in the sidebar, saved between launches.
     private(set) var openParts: Set<String> {
         didSet { UserDefaults.standard.set(openParts.sorted(), forKey: Self.openPartsKey) }
@@ -40,6 +49,9 @@ final class BookStore {
 
     @ObservationIgnored private var rawState: String
     @ObservationIgnored private let stateURL: URL
+    #if os(macOS)
+    @ObservationIgnored private var menuObservers: [NSObjectProtocol] = []
+    #endif
 
     init() {
         guard let url = Bundle.main.url(forResource: "toc", withExtension: "json", subdirectory: "dist"),
@@ -72,6 +84,7 @@ final class BookStore {
         web.onSave = { [unowned self] json in self.savePageState(json) }
         web.onRoute = { [unowned self] id, sec, title in self.didRoute(id: id, section: sec, title: title) }
         web.onLoaded = { [unowned self] in
+            self.pageBarQuiet = false
             self.web.apply(theme: self.state.theme)
             self.pageReady = true
         }
@@ -79,6 +92,24 @@ final class BookStore {
             self.canGoBack = back
             self.canGoForward = forward
         }
+        #if os(macOS)
+        web.onBarQuiet = { [unowned self] quiet in
+            self.pageBarQuiet = quiet
+        }
+        let center = NotificationCenter.default
+        menuObservers = [
+            center.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    self?.menuOpen = true
+                }
+            },
+            center.addObserver(forName: NSMenu.didEndTrackingNotification, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    self?.menuOpen = false
+                }
+            },
+        ]
+        #endif
     }
 
     func start() {
@@ -117,6 +148,14 @@ final class BookStore {
     }
 
     var currentChapter: Chapter? { toc.chapter(id: currentPage) }
+
+    /// Subtitle for the Mac window title bar (e.g. "CODEX_LMS · Chapter 45").
+    var currentSubtitle: String {
+        if let chapter = currentChapter {
+            return "CODEX_LMS · Chapter \(chapter.num)"
+        }
+        return "CODEX_LMS"
+    }
 
     /// Sidebar row to highlight: the section when it is one of the chapter's headings
     /// (not a command card or exercise anchor), otherwise the chapter. The chapter's home row,

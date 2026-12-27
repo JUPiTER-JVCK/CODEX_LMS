@@ -1,0 +1,4 @@
+/* Shared Paste button (T6): reuses .cp styling and follows the focused field. */
+.paste-btn{position:fixed;z-index:55;display:none;align-items:center;background:var(--panel);border-radius:var(--r-sm);box-shadow:var(--shadow);line-height:1.2}
+.paste-btn.on{display:inline-flex}
+@media print{.paste-btn,.paste-btn.on{display:none!important}}
