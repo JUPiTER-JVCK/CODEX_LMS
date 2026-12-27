@@ -152,7 +152,7 @@ details.co>summary{cursor:pointer;font:700 12px var(--font-ui);letter-spacing:.1
 .eh label{margin-left:auto;font:13px var(--font-ui);display:flex;gap:6px;align-items:center;cursor:pointer;color:var(--mute)}
 .rv{margin:.5em 0}.rv summary{cursor:pointer;font:600 13px var(--font-ui);color:var(--accent)}
 .q{margin:1.1em 0;padding-top:.8em;border-top:1px dashed var(--line)}.q:first-of-type{border-top:0}
-.q .opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--line);background:var(--code-bg);cursor:pointer;}
+.q .opt{display:block;width:100%;max-width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--line);background:var(--code-bg);cursor:pointer;overflow-wrap:anywhere;white-space:normal;}
 .q .opt:hover:not(:disabled){border-color:var(--accent)}.q .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.q .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
 .q .why{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--panel2);}
 .q input[type=text]{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--code-bg);color:var(--fg);font:14px var(--font-mono);min-width:0;width:min(260px,100%)}

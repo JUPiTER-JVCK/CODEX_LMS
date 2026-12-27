@@ -90,6 +90,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Servers and Cloud | `#containers` | `art`, `apex` |
 | Servers and Cloud | `#docker` | `art`, `dockdigest`, `dockstopfig`, `dockorder`, `dockstop`, `docklayers`, `dockcache`, `dockstage`, `dockvolume`, `dockports`, `docknet`, `dockcompose`, `dockscan`, `wavedl` |
 | Servers and Cloud | `#cloud` | `art`, `cloudmodels`, `cloudpatch`, `cloudaddr`, `vpclab`, `iamsim`, `clouddesign`, `clouddeny`, `cloudzone`, `cloudzones`, `cloudrecoverfig`, `cloudrecover`, `cloudscale`, `cloudmatch`, `wavedl` |
+| Servers and Cloud | `#aws` | `art`, `awsregionsfig`, `awsregion`, `awskeysfig`, `awsprofile`, `awsrole`, `awssigned`, `awspolicyfig`, `awspublic`, `awsvpcfig`, `awsinstance`, `awsrecords`, `awsteardown`, `wavedl` |
 | Servers and Cloud | `#terraform` | `art`, `tfkeys`, `tfdag`, `tfplan`, `codestep`, `codetry` |
 | Servers and Cloud | `#distributed` | `art`, `apex` |
 | Servers and Cloud | `#reliability` | `art`, `apex` |

@@ -1,0 +1,23 @@
+Recorded 26 December 2026. Moto 5.2.7 and boto3 1.45.8.
+Moto results are local mock results. Checker results are the documented AWS rules.
+
+== aws-project.py
+owner read project report
+clerk refused AccessDenied 403
+blocked refused AccessDenied 403
+delete while object present: BucketNotEmpty 409
+buckets: none
+users: blocked, clerk, owner
+
+== aws-policy-check.py
+policy first, then Block Public Policy on, Restrict Public Buckets off: allowed
+Block Public Policy first, then the public policy: refused
+
+== aws-project.py with a clerk policy for report.txt only
+owner read project report
+clerk read project report
+blocked refused AccessDenied 403
+clerk refused notes.txt AccessDenied 403
+delete while object present: BucketNotEmpty 409
+buckets: none
+users: blocked, clerk, owner

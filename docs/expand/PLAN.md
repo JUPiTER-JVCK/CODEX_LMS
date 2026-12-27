@@ -145,7 +145,7 @@ GATE 4: show the draft pull request, the CI result, measured time per chapter, l
 These ten rules apply to every Wave 2 chapter. Where a Step 3 rule and a Wave 1 rule both speak, follow the Wave 1 rule.
 
 1. Every file a project names can be downloaded from the book. Before the chapter is reported, do each project from the built book, start to finish, using only those downloads.
-2. Every lab control changes the evidence. Neither the lab nor the text just above it shows the answer.
+2. Every lab control changes the evidence. A control shows its result at once. The question asks what that result means in a new case. The text just above the lab does not give that answer away. A prediction lab may keep its result until Check.
 3. Typed boxes are only for numbers, checksums and short names. Everything else is a choice. Check that exactly one option is right. Accept sensible rounding and common names.
 4. Wrong-answer messages are plain English. They say where to look, not the answer.
 5. Teach before you test.
@@ -154,6 +154,15 @@ These ten rules apply to every Wave 2 chapter. Where a Step 3 rule and a Wave 1 
 8. A name that must be unique uses `YOURNAME`.
 9. Use one fresh reader per chapter. Ask only where they got stuck, not for every unknown term.
 10. 120 to 180 minutes per chapter. The briefs say 162 minutes and 12,000 words. That is not a target. Never add text to reach a number.
+
+## Rules learned for Wave 2
+
+These rules apply to every Wave 2 chapter, together with the Wave 1 rules above.
+
+1. A lab control shows its result at once. The question asks what that result means in a new case.
+2. Vary the position of the right answer in the labs and in the checkpoint, in a fixed order.
+3. Every platform chapter shows real commands and their recorded output.
+4. Look at every picture in a screenshot, light and dark, before you report.
 
 ## Saved progress, Step 1
 

@@ -19,7 +19,8 @@
 .cx-l textarea{font:13px/1.45 var(--font-mono);resize:vertical}
 .cx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
 .cx-chips .chip{font-size:12.5px}
-.cx-out{margin:8px 0}
+.cx-out{margin:8px 0;max-width:100%;overflow-x:auto}
+.cx-tbl{max-width:100%}
 .cx-big{font-size:15px;margin:6px 0}
 .cx-note{color:var(--mute);font-size:13.5px;line-height:1.55;margin:8px 0}
 .cx-dim{color:var(--dim)}
