@@ -45,7 +45,17 @@
   }
   function add(svg, name, attrs) { svg.append(V.s(name, attrs)); }
   function label(svg, x, y, text, cls) { add(svg, 'text', { x: x, y: y, class: cls || 'tx', text: text }); }
-  function panel(svg, x, y, w, hgt, cls) { add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: cls || 'panel' }); }
+  function panel(svg, x, y, w, hgt, cls, border) {
+    add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: cls || 'panel' });
+    add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: (border || 'smu3 w2') });
+  }
+  function arrow(svg, x1, y1, x2, y2, cls) {
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 8, q = 0.45;
+    const p1x = (x2 - s * Math.cos(a - q)).toFixed(1), p1y = (y2 - s * Math.sin(a - q)).toFixed(1);
+    const p2x = (x2 - s * Math.cos(a + q)).toFixed(1), p2y = (y2 - s * Math.sin(a + q)).toFixed(1);
+    add(svg, 'path', { d: 'M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2, class: (cls || 'sink') + ' w3' });
+    add(svg, 'path', { d: 'M' + p1x + ' ' + p1y + 'L' + x2 + ' ' + y2 + 'L' + p2x + ' ' + p2y, class: (cls || 'sink') + ' w3' });
+  }
   function labShell(args, title, about, intro) {
     const a = args || {};
     const root = V.card(a.title || title, a.about || about);
@@ -66,14 +76,19 @@
   }
 
   W.foundrydeployfig = function () {
-    return fig('A deployment and an endpoint', 'A deployment is the copy taken down for use. The endpoint is where a request goes.',
-      'A deployment beside an endpoint', '0 0 760 190', function (svg) {
-        panel(svg, 40, 30, 300, 130, 'a');
-        label(svg, 190, 70, 'deployment', 'tp mid');
-        label(svg, 190, 106, 'the copy in use', 'tp mid');
-        panel(svg, 420, 30, 300, 130, 'ok');
-        label(svg, 570, 70, 'endpoint', 'tp mid');
-        label(svg, 570, 106, 'where a request goes', 'tp mid');
+    return fig('A deployment and an endpoint', 'A request goes to the endpoint, which reaches the deployment in use.',
+      'A request flowing to an endpoint and then to a deployment', '0 0 760 190', function (svg) {
+        panel(svg, 20, 36, 176, 118, 'panel', 'smu3 w2');
+        label(svg, 108, 84, 'request', 'tb mid');
+        label(svg, 108, 116, 'sent by caller', 'tx mid');
+        arrow(svg, 200, 95, 274, 95, 'sa');
+        panel(svg, 280, 36, 200, 118, 'ok', 'sink w2');
+        label(svg, 380, 84, 'endpoint', 'tp mid');
+        label(svg, 380, 116, 'where a request goes', 'tp mid');
+        arrow(svg, 484, 95, 558, 95, 'sok');
+        panel(svg, 564, 36, 176, 118, 'a', 'sink w2');
+        label(svg, 652, 84, 'deployment', 'tp mid');
+        label(svg, 652, 116, 'the copy in use', 'tp mid');
       });
   };
   W.foundrysheetfig = function () {

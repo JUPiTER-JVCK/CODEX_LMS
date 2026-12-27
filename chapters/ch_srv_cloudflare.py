@@ -61,7 +61,7 @@ example.com.		172	IN	A	172.66.147.243
     lab('cfproxy', 'lab-cf-proxy', 'A proxied name and a DNS-only name', 'Choose a name. The DNS answer appears at once. Then say where a DNS-only visitor goes.'),
     P('If several A or AAAA records share a name and at least one is proxied, all of those address records are treated as proxied. Choose a record type, or the mixed A-record name. Whether that record can be proxied appears at once. Then answer the question.'),
     lab('cfrecord', 'lab-cf-record', 'Which record types can be proxied', 'Choose a record. The proxy result appears at once. Then say whether an MX record on a proxied name is proxied.'),
-    P('Changing a real DNS record needs an account. This needs an account.'),
+    P('Changing a real DNS record needs an account.'),
 
     H2('Cache responses and the local cache', 'cache'),
     P('`HIT` means the resource was found in cache. `MISS` means it was eligible and served from the origin. Cloudflare sets `Age` on `HIT`, `STALE` and `UPDATING`. It does not set `Age` on `MISS`, on `EXPIRED` or `REVALIDATED` when the request revalidated, or on `DYNAMIC`, `BYPASS` and `NONE`/`UNKNOWN`. A Worker response generated without a subrequest is logged as cache status `none/unknown`. Cache API contents do not replicate outside the originating data centre. The local cache in this chapter is not the global network.'),
@@ -71,17 +71,17 @@ example.com.		172	IN	A	172.66.147.243
     lab('cfcache', 'lab-cf-cache', 'A supplied cache response', 'Choose a supplied response. The headers appear at once. Then say where a later HIT with no new origin line came from.'),
 
     H2('TLS modes to the origin', 'tls'),
-    P('[TLS](#tls) is the later home of certificates. Automatic SSL/TLS is the default. Custom SSL/TLS is how a named mode is chosen. The modes overview says Off uses no encryption and cleartext HTTP. The Off page says an HTTPS request is redirected to plaintext HTTP. Flexible encrypts the visitor hop and uses HTTP to the origin. Full does not validate the origin certificate. Full (strict) validates validity, a trusted CA and the hostname. Strict is Enterprise only. Checking a real origin certificate needs an account. This needs an account.'),
+    P('[TLS](#tls) is the later home of certificates. Automatic SSL/TLS is the default. Custom SSL/TLS is how a named mode is chosen. The modes overview says Off uses no encryption and cleartext HTTP. The Off page says an HTTPS request is redirected to plaintext HTTP. Flexible encrypts the visitor hop and uses HTTP to the origin. Full does not validate the origin certificate. Full (strict) validates validity, a trusted CA and the hostname. Strict is Enterprise only. Checking a real origin certificate needs an account.'),
     P('Choose the mode and the origin certificate. What the cited page says appears at once. Then answer the question.'),
     lab('cftls', 'lab-cf-tls', 'TLS mode and the origin certificate', 'Choose a mode and a certificate. The result appears at once. Then say whether Full refuses an expired origin certificate.'),
 
     H2('WAF, rate limits and DDoS protection', 'waf'),
-    P('The WAF checks requests with rulesets. DDoS protection is automatic. A rate limit counts requests. With a limit of 2, requests 1 and 2 are allowed and request 3 is blocked. Counting can lag by a few seconds. Creating a real WAF rule needs an account. This needs an account.'),
+    P('The WAF checks requests with rulesets. DDoS protection is automatic. A rate limit counts requests. With a limit of 2, requests 1 and 2 are allowed and request 3 is blocked. Counting can lag by a few seconds. Creating a real WAF rule needs an account.'),
     P('Set the limit, then step the requests. Allow or block appears at once. Then answer the question.'),
     lab('cfrate', 'lab-cf-rate', 'A request limit', 'Set the limit, then step the requests. Each request shows allow or block at once. Then say which request is first blocked when the limit is 3.'),
 
     H2('Tunnel, Workers and Pages', 'tunnel'),
-    P('`cloudflared` creates outbound-only connections. Mesh is the default for private access. Tunnel publishes a public application. New static and full-stack apps should start with Workers. Pages remains for existing projects, and Pages can still be deployed. Starting `cloudflared` against a real account needs an account. This needs an account.'),
+    P('`cloudflared` creates outbound-only connections. Mesh is the default for private access. Tunnel publishes a public application. New static and full-stack apps should start with Workers. Pages remains for existing projects, and Pages can still be deployed. Starting `cloudflared` against a real account needs an account.'),
     WIDGET('cftunnelfig', title='Tunnel is an outbound line', about='The origin opens the connection outward. The inbound door can stay shut.'),
     P('Choose an inbound port or outbound `cloudflared`. Which side starts the connection appears at once. Then answer the question.'),
     lab('cftunnel', 'lab-cf-tunnel', 'Which side starts the connection', 'Choose a path. The side that starts appears at once. Then say whether Tunnel works with no outbound connection.'),
@@ -197,7 +197,7 @@ kv hello from kv
 d1 hello from d1
 r2 hello from r2
 '''),
-    P('Press Control-C in the Worker window. Using KV, R2 or D1 on a real account needs an account. This needs an account.'),
+    P('Press Control-C in the Worker window. Using KV, R2 or D1 on a real account needs an account.'),
     P('Choose the need. The product that fits appears at once. Then answer the question.'),
     lab('cfstore', 'lab-cf-store', 'KV, R2 or D1', 'Choose a need. The product appears at once. Then say which product holds rows read with SQL.'),
 

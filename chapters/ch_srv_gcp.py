@@ -62,7 +62,7 @@ or to unset it, run:
   $ gcloud config unset project
 Updated property [core/project].
 '''),
-    P('Creating a project in Google Cloud needs an account. This needs an account.'),
+    P('Creating a project in Google Cloud needs an account.'),
     SH('gcloud projects create codex-lab-project'),
     P('A role granted on a folder is inherited downward by the projects and folders under it.'),
     P('Choose the folder that receives Viewer. The projects that inherit the role appear at once. Then answer the question.'),
@@ -97,7 +97,7 @@ codex-lab-project
     H2('Cloud Storage, Compute Engine and a zonal disk', 'compute'),
     P('Every Cloud Storage bucket belongs to a project. A bucket name that you create on a real account must be unique. This needs an account. Use `YOURNAME` in a name you would create.'),
     SH('gcloud storage buckets create gs://codex-YOURNAME'),
-    P('Each Compute Engine instance belongs to a project. Creating one specifies the zone, the operating system and the machine type. Both a VM and a zonal Persistent Disk are scoped to one zone rather than to the whole region. Creating or deleting a VM needs an account. This needs an account.'),
+    P('Each Compute Engine instance belongs to a project. Creating one specifies the zone, the operating system and the machine type. Both a VM and a zonal Persistent Disk are scoped to one zone rather than to the whole region. Creating or deleting a VM needs an account.'),
     SH('gcloud compute instances create shop-vm --zone us-central1-a'),
     P('Choose an instance zone. Whether the zonal disk attaches appears at once. Then answer the question.'),
     lab('gcpdisk', 'lab-gcp-disk', 'A zonal disk and an instance', 'Choose an instance. The attach result appears at once. Then say whether a disk in one zone can attach in another zone of the same region.'),
@@ -106,8 +106,8 @@ codex-lab-project
     lab('gcpvm', 'lab-gcp-vm', 'What a VM delete leaves', 'Delete the VM. The names that remain appear at once. Then say what still charges.'),
 
     H2('Artifact Registry, Cloud Run and PORT', 'run'),
-    P('Artifact Registry stores container images. By default, pushing an existing tag again moves that tag to the new image; tag immutability locks existing tags so they cannot be overwritten. A live push needs an account. This needs an account.'),
-    SH('gcloud artifacts docker tags add shop-image shop-image:shop'),
+    P('Artifact Registry stores container images. By default, pushing an existing tag again moves that tag to the new image; tag immutability locks existing tags so they cannot be overwritten. A live push needs an account.'),
+    SH('gcloud artifacts docker tags add \\\n  us-central1-docker.pkg.dev/codex-lab-project/shop-repo/shop-image:v1 \\\n  us-central1-docker.pkg.dev/codex-lab-project/shop-repo/shop-image:shop'),
     P('Turn immutability off or on, then push the same tag. Whether the tag moves appears at once. Then answer the question.'),
     lab('gcptag', 'lab-gcp-tag', 'A tag pushed twice', 'Turn immutability off or on, then push the same tag. The result appears at once. Then say what a new tag name does.'),
     P('A first Cloud Run deploy creates the service. A source deploy uses buildpacks and Cloud Build, and creates the repository `cloud-run-source-deploy` if that repository is missing. The build-worker-pools page says the source is stored in Cloud Storage. This chapter keeps the lab name `source-bucket` for that store.'),
@@ -131,7 +131,7 @@ listening on 127.0.0.1:18092
     CODE('text', '''
 shop ready on 18092
 '''),
-    P('A deploy needs an account. This needs an account.'),
+    P('A deploy needs an account.'),
     SH('gcloud run deploy shop --source .'),
     P('Deleting a service deletes its revisions. It does not automatically remove Artifact Registry images or Eventarc triggers. Cloud Build builds can be approved, cancelled, created, read, listed and retried. They cannot be deleted. The leftover script has no `delete-build`.'),
     P('Use the inventory and the leftover script you downloaded. Run the quickstart list, then the fullest list. The fullest list still leaves `source-build`.'),
@@ -145,10 +145,10 @@ left: source-build
 
     H2('Logs, budgets and shutting down a project', 'logs'),
     P('`projects.logs.delete` deletes the entries of one log in the global `_Default` bucket. The log reappears if it receives new entries. Entries written shortly before the delete might remain. The `_Required` bucket stores Admin Activity and System Event audit logs. Those writes cannot be turned off. `_Required` cannot be deleted, and its 400-day period cannot be changed. `_Default` cannot be deleted. It keeps other log entries for 30 days unless custom retention is set. You can also create user-defined log buckets; locking one or attaching a link to it blocks deletion.'),
-    P('The lab names `service-logs` and `build-logs` stand for service log entries. Clearing those entries is not the same as deleting the `_Required` or `_Default` bucket. Reading a real log bucket needs an account. This needs an account.'),
+    P('The lab names `service-logs` and `build-logs` stand for service log entries. Clearing those entries is not the same as deleting the `_Required` or `_Default` bucket. Reading a real log bucket needs an account.'),
     P('Choose `_Default` or `_Required`. The retention and the delete rule appear at once. Then answer the question.'),
     lab('gcplogs', 'lab-gcp-logs', 'Two log buckets', 'Choose a log bucket. The retention appears at once. Then say whether an unlocked user-defined bucket can be deleted.'),
-    P('An alerts-only budget sends mail. It does not, by itself, stop spend. Creating a budget needs an account. This needs an account.'),
+    P('An alerts-only budget sends mail. It does not, by itself, stop spend. Creating a budget needs an account.'),
     P('Shutting down a project makes it unusable at once and disconnects billing. The project stays `DELETE_REQUESTED` for 30 days. After 30 days the project and its resources are permanently deleted. Cloud Storage and Pub/Sub may delete resources sooner. A project ID cannot be reused after the project is fully deleted. The quickstart names deleting the repository and the service, and also offers deleting the whole project. Deleting the project is the cleanup that can remove a build record. The named resource cleanup cannot.'),
 
     H2('Stop the local service', 'stop'),

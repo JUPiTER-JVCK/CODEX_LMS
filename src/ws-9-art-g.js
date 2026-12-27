@@ -188,16 +188,19 @@
     return o + text(380, 186, 'the company, the department and the room', 'tx mid', 'style="font-size:12px"');
   };
   SC.cloudflare = function () {
-    // a proxied name reaches Cloudflare first; a DNS-only name hands out the origin address
-    var o = box(16, 14, 728, 78, 'sa w2', 10) + text(32, 36, 'proxied name', 'tb');
-    o += box(32, 46, 150, 34, 'a', 6) + text(107, 68, 'visitor', 'tp mid');
-    o += box(220, 46, 170, 34, 'ok', 6) + text(305, 68, 'Cloudflare', 'tp mid');
-    o += box(428, 46, 150, 34, 'panel', 6) + text(503, 68, 'origin', 'tb mid');
-    o += text(640, 68, 'Cloudflare first', 'ta mid', 'style="font-size:12px"');
-    o += box(16, 102, 728, 62, 'smu w2', 10) + text(32, 122, 'DNS-only name', 'tb');
-    o += box(32, 130, 150, 26, 'panel', 6) + text(107, 148, 'visitor', 'tb mid');
-    o += box(220, 130, 220, 26, 'mu', 6) + text(330, 148, 'origin address', 'tx mid');
-    o += text(560, 148, 'the origin address', 'tx mid', 'style="font-size:12px"');
+    // a proxied name reaches Cloudflare first; a DNS-only name goes straight to the origin
+    var o = box(16, 10, 728, 76, 'panel', 10) + box(16, 10, 728, 76, 'sa w2', 10) + text(32, 31, 'proxied name', 'tb');
+    o += box(32, 42, 120, 34, 'a', 6) + box(32, 42, 120, 34, 'sink w2', 6) + text(92, 64, 'visitor', 'tp mid');
+    o += arrow(156, 59, 212, 59, 'sa w3');
+    o += box(218, 42, 140, 34, 'ok', 6) + box(218, 42, 140, 34, 'sink w2', 6) + text(288, 64, 'Cloudflare', 'tp mid');
+    o += arrow(362, 59, 418, 59, 'sok w3');
+    o += box(424, 42, 120, 34, 'panel', 6) + box(424, 42, 120, 34, 'smu3 w2', 6) + text(484, 64, 'origin', 'tb mid');
+    o += text(646, 64, 'Cloudflare first', 'ta mid', 'style="font-size:12px"');
+    o += box(16, 96, 728, 68, 'panel', 10) + box(16, 96, 728, 68, 'smu3 w2', 10) + text(32, 117, 'DNS-only name', 'tb');
+    o += box(32, 126, 120, 28, 'panel', 6) + box(32, 126, 120, 28, 'smu3 w2', 6) + text(92, 145, 'visitor', 'tb mid');
+    o += arrow(156, 140, 418, 140, 'sink w3') + text(287, 132, 'straight to origin', 'tx mid', 'style="font-size:12px"');
+    o += box(424, 126, 120, 28, 'mu', 6) + box(424, 126, 120, 28, 'smu3 w2', 6) + text(484, 145, 'origin', 'tb mid');
+    o += text(646, 145, 'origin address', 'tx mid', 'style="font-size:12px"');
     return o + text(380, 182, 'two names, two paths', 'tx mid', 'style="font-size:12px"');
   };
   SC.foundry = function () {

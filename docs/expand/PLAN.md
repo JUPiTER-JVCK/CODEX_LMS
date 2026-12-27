@@ -2,7 +2,7 @@
 
 Work happens in four steps. Stop at every gate and wait for Gotti. A separate research agent writes the briefs.
 
-Steps 1 to 3 are released. Step 4 Wave 1 is released. `main` is the merge of pull request #107 at `8f56569`, published as v3.3.3. The book has 198 chapters. Step 4 Wave 2 works on `expand/v4`, recreated from `main` at `8f56569` after the previous `expand/v4` was deleted.
+Steps 1 to 4 are released, and the whole expansion plan is finished. Step 4 Wave 1 was released as v3.3.3 from `8f56569` (198 chapters). Step 4 Wave 2 was released as v3.4.5 from `main` at `b2e573d` (202 chapters).
 
 The restructure is finished. Ignore its phases and the `restructure/v2` branch. Its rules on permanent IDs, locked warning boxes, practice sites and independent review still apply. Those rules, the build and the tests are in `CLAUDE.md`. The text rules are in `docs/restructure/STYLE.md`. Ideas that were left for later are in `docs/restructure/later.md`.
 
@@ -119,9 +119,9 @@ A Step 4 chapter may measure 120 to 180 minutes with the formula in `tools/restr
 
 Wave 1 is released: `docker`, `cloud`, `devtools` and `hdmi`, in v3.3.3 from `main` at `8f56569`. Gotti approved the four Wave 1 plans on 26 December 2026, with the changes in that approval. `docker` is a new chapter after `#containers` and before `#cloud`. `hdmi` is a new chapter after `#hardware`. The HDMI ID is `hdmi`. DisplayPort gets one sentence and no lesson. `cloud` and `devtools` keep every existing ID. Do not write the `hardware` chapter.
 
-Wave 2 is built on `expand/v4`: `aws`, `gcp`, `cloudflare` and `foundry` (202 chapters). The base is `8f56569`. `expand/v4` was recreated from that commit. All four briefs are approved, in PRs #95 to #98. Do not merge those research pull requests, PRs #85 to #92, or any capture branch. Gotti approved the four plans on 26 December 2026, with the corrections in that approval. The plans are `docs/expand/plans/aws.md`, `gcp.md`, `foundry.md` and `cloudflare.md`.
+Wave 2 is released: `aws`, `gcp`, `cloudflare` and `foundry`, in v3.4.5 from `main` at `b2e573d` (202 chapters). Step 4 and the whole expansion plan are finished. All four briefs were approved, in PRs #95 to #98; those research pull requests, PRs #85 to #92, and the capture branches stay unmerged. Gotti approved the four plans on 26 December 2026, with the corrections in that approval. The plans are `docs/expand/plans/aws.md`, `gcp.md`, `foundry.md` and `cloudflare.md`.
 
-Approved reading order: `aws`, `gcp` and `cloudflare` after `#cloud` and before `#terraform`; `foundry` after `#ai-evals` and before `#ai-security`. With the four chapters built on `expand/v4`, the book has 202 chapters. The lead places them. Permanent IDs stay.
+Approved reading order: `aws`, `gcp` and `cloudflare` after `#cloud` and before `#terraform`; `foundry` after `#ai-evals` and before `#ai-security`. With the four chapters released on `main`, the book has 202 chapters. Permanent IDs stay.
 
 The rules below apply to every new chapter and to every expanded chapter in this step.
 
