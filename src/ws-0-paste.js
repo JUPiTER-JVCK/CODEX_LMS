@@ -9,8 +9,9 @@
   var btn = null;
   var target = null;
   var savedPad = null;
-  var savedWidth = null;
   var paddedEl = null;
+  var pointerDown = false;
+  var pendingRestore = false;
   var okTimer = 0;
   var posRaf = 0;
 
@@ -42,15 +43,22 @@
     return a;
   }
 
-  function restorePadding() {
+  function restorePaddingNow() {
+    pendingRestore = false;
     if (!paddedEl) return;
     if (savedPad === null || savedPad === '') paddedEl.style.removeProperty('padding-right');
     else paddedEl.style.paddingRight = savedPad;
-    if (savedWidth === null || savedWidth === '') paddedEl.style.removeProperty('width');
-    else paddedEl.style.width = savedWidth;
     paddedEl = null;
     savedPad = null;
-    savedWidth = null;
+  }
+
+  function restorePadding() {
+    if (!paddedEl) return;
+    if (pointerDown) {
+      pendingRestore = true;
+      return;
+    }
+    restorePaddingNow();
   }
 
   function ensureButton() {
@@ -91,13 +99,10 @@
     var top, left;
     if (inline) {
       if (paddedEl !== target) {
-        restorePadding();
+        restorePaddingNow();
         savedPad = target.style.paddingRight;
-        savedWidth = target.style.width;
         paddedEl = target;
-        var cs = getComputedStyle(target);
-        var basePad = parseFloat(cs.paddingRight) || 0;
-        if (cs.boxSizing === 'border-box') target.style.width = r.width + 'px';
+        var basePad = parseFloat(getComputedStyle(target).paddingRight) || 0;
         target.style.paddingRight = Math.max(basePad, bw + 12) + 'px';
       }
       r = target.getBoundingClientRect();
@@ -215,7 +220,7 @@
       if (target) hide();
       return;
     }
-    if (target !== el) restorePadding();
+    if (target !== el) restorePaddingNow();
     target = el;
     position();
   }
@@ -227,7 +232,7 @@
       if (active === btn) return;
       if (isEligible(active)) {
         if (target !== active) {
-          restorePadding();
+          restorePaddingNow();
           target = active;
         }
         position();
@@ -237,13 +242,22 @@
     }, 0);
   }
 
+  function onPointerUp() {
+    pointerDown = false;
+    if (pendingRestore) {
+      setTimeout(function () {
+        if (pendingRestore && !target) restorePaddingNow();
+      }, 0);
+    }
+  }
+
+  window.addEventListener('pointerdown', function () { pointerDown = true; }, true);
+  window.addEventListener('pointerup', onPointerUp, true);
+  window.addEventListener('pointercancel', onPointerUp, true);
   document.addEventListener('focusin', onFocusIn, true);
   document.addEventListener('focusout', onFocusOut, true);
   document.addEventListener('scroll', schedulePosition, true);
-  window.addEventListener('resize', function () {
-    if (paddedEl) restorePadding();
-    schedulePosition();
-  }, { passive: true });
+  window.addEventListener('resize', schedulePosition, { passive: true });
   document.addEventListener('codex:page', function () {
     if (target && !target.isConnected) hide();
   });
