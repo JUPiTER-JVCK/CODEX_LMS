@@ -857,7 +857,7 @@ Packet 5 (an ALARM from the freezer at -4.1 C) gets the warning. Packet 7, whose
           Q('A Lua dissector reads a length byte from the packet and then calls `buffer(10, n)`. What should it do first?', [('Nothing: Lua always clips the range to the packet', False), ('Compare n with the bytes that actually remain, and report a malformed packet if it is larger', True), ('Reload the plugins', False), ('Register the field a second time', False)],
             'The length came from whoever sent the packet, so it is a claim, not a fact. Without the check, a read past the end of the packet is an error and the packet is left half decoded.'),
           Q('Which display filter finds traffic on UDP port 9999 that the `labp` dissector declined, because it is not LABP?', [('`labp && udp.port == 9999`', False), ('`udp.port == 9999 && !labp`', True), ('`!udp.port == 9999`', False), ('`labp.magic != 0x4c42`', False)],
-            'A dissector that returns 0 leaves the packet as plain UDP, so it has no `labp` layer. `!labp` is true for it, and the port test keeps the filter to the one port. The last choice cannot match: a packet with no LABP layer has no `labp.magic` field, and a comparison on an absent field is false.'),
+            'A dissector that returns 0 leaves the packet as plain UDP, so it has no `labp` layer. `!labp` is true for it, and the port test keeps the filter to the one port. `labp.magic != 0x4c42` cannot match: a packet with no LABP layer has no `labp.magic` field, and a comparison on an absent field is false.'),
           *BLOCKS('wireshark-questions')),
 
     PROJECT('wireshark-pr-netwatch', 'netwatch: alerts from your own packets', 'intermediate', 60,

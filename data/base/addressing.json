@@ -1395,7 +1395,7 @@
       }
      ],
      "answers": [],
-     "why": "A /26 has block size 64, so blocks start at 0, 64, 128, 192. 130 falls in the block 128 to 191. The last choice lists the first and last usable hosts, not the network and broadcast.",
+     "why": "A /26 has block size 64, so blocks start at 0, 64, 128, 192. 130 falls in the block 128 to 191. 192.168.1.129 and 192.168.1.190 are the first and last usable hosts, not the network and broadcast.",
      "line": 973
     },
     {
