@@ -28,7 +28,28 @@ for alias in qwen2.5-0.5b qwen2.5-1.5b; do
   foundry model list --loaded | tee "$OUT/loaded-$alias.txt"
 done
 
-BASE="http://127.0.0.1:39839/v1"
+# The catalog API is under /v1/. Chat may live on another path. Probe, and print only the status.
+BASE=""
+for candidate in \
+  "http://127.0.0.1:39839/v1" \
+  "http://127.0.0.1:39839/openai/v1" \
+  "http://127.0.0.1:39839"
+do
+  code=$(curl -sS -o /tmp/foundry-probe.txt -w "%{http_code}" \
+    -H "Content-Type: application/json" \
+    -d '{"model":"qwen2.5-0.5b","messages":[{"role":"user","content":"Reply with the word ready."}],"temperature":0}' \
+    "$candidate/chat/completions" || true)
+  echo "probe $candidate/chat/completions $code" | tee -a "$OUT/probe.txt"
+  if [ "$code" = "200" ]; then
+    BASE="$candidate"
+    break
+  fi
+done
+if [ -z "$BASE" ]; then
+  echo "no chat path answered" | tee "$OUT/probe.txt"
+  exit 1
+fi
+echo "chat base $BASE" | tee -a "$OUT/probe.txt"
 QUESTION="What hour does the library close? Reply with the hour only."
 
 python3 - "$BASE" "$QUESTION" "$OUT/system-messages.txt" << 'PY'
