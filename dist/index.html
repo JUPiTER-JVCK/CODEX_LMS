@@ -11992,6 +11992,16 @@ window.__pcapCols = {"arp":[["Apple_4a:2e:17","Broadcast","ARP","Who has 192.168
     C.forEach(function (c, i) { var x = 128 + i * 156; L.forEach(function (l, r) { var mine = r < c[1]; o += box(x, 18 + r * 23, 138, 20, mine ? 'a' : 'b', 4, 'opacity="' + (mine ? 0.92 : 0.38) + '"') + (mine ? '' : text(x + 69, 32 + r * 23, 'provider', 'tb mid', 'style="font-size:11px"')); }); o += text(x + 69, 174, c[0], 'tb mid', 'style="font-size:12px"'); });
     return o + L.map(function (l, r) { return text(116, 32.5 + r * 23, l, 'tx end', 'style="font-size:12px"'); }).join('') + map(5, function (r) { return text(197, 32 + r * 23, r === 0 ? 'you' : '', 'tp mid', 'style="font-size:11px"'); }) + [1, 2, 3].map(function (i) { return text(197 + i * 156, 32, 'you', 'tp mid', 'style="font-size:11px"'); }).join('');
   };
+  SC.aws = function () {
+    // one account, two Regions: the visit names us-east-1, so the rooms of eu-west-1 stay off this visit
+    var o = box(16, 12, 728, 150, 'smu w2', 12) + text(32, 32, 'one account', 'tb');
+    o += box(36, 44, 328, 104, 'panel', 10) + box(36, 44, 328, 104, 'sa w3', 10) + box(36, 44, 328, 28, 'a', 10);
+    o += text(200, 64, 'us-east-1', 'tp mid') + box(52, 84, 140, 36, 'mu', 6) + text(122, 107, 'bucket', 'tb mid');
+    o += box(208, 84, 140, 36, 'mu', 6) + text(278, 107, 'instance', 'tb mid') + text(200, 138, 'this visit', 'ta mid', 'style="font-size:12px"');
+    o += box(396, 44, 328, 104, 'mu', 10) + box(396, 44, 328, 104, 'smu w2 dash', 10);
+    o += text(560, 78, 'eu-west-1', 'tb mid') + text(560, 104, 'its rooms stay here', 'tx mid', 'style="font-size:12px"') + text(560, 128, 'not on this visit', 'tx mid', 'style="font-size:12px"');
+    return o + text(380, 180, 'a visit names one Region', 'tx mid', 'style="font-size:12px"');
+  };
   SC.terraform = function () {
     var o = doc(30, 22, 150, 140, 0, 'sa'), L = ['network "lab" {}', 'server "web" {', '  count = 3', '}', 'disk "data" {}'];
     L.forEach(function (l, i) { o += text(42, 52 + i * 22, l, i === 2 ? 'tb' : 'tx', 'xml:space="preserve" style="font-size:11.5px"'); });
