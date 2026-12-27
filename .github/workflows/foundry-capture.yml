@@ -13,9 +13,9 @@ jobs:
           python-version: "3.12"
       - name: Install Foundry Local CLI 0.14.0
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libatomic1
-          curl -fsSL -o /tmp/foundry.tgz https://github.com/microsoft/foundry-local/releases/download/cli-preview-0.14.0/foundry-0.14.0-linux-x64.tar.gz
+          sudo timeout 120 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
+          sudo timeout 120 apt-get install -y libatomic1
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/foundry.tgz https://github.com/microsoft/foundry-local/releases/download/cli-preview-0.14.0/foundry-0.14.0-linux-x64.tar.gz
           tar -xzf /tmp/foundry.tgz -C /tmp
           sudo bash /tmp/foundry-0.14.0-linux-x64/install.sh
           foundry --version
