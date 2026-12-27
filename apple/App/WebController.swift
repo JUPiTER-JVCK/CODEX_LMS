@@ -22,6 +22,7 @@ final class WebController: NSObject {
     var onRoute: (_ id: String, _ section: String, _ title: String) -> Void = { _, _, _ in }
     var onLoaded: () -> Void = {}
     var onHistoryChange: (_ canGoBack: Bool, _ canGoForward: Bool) -> Void = { _, _ in }
+    var onBarQuiet: (Bool) -> Void = { _ in }
 
     private var started = false
     private var observations: [NSKeyValueObservation] = []
@@ -39,6 +40,7 @@ final class WebController: NSObject {
         webView = WKWebView(frame: .zero, configuration: config)
         super.init()
         config.userContentController.add(WeakMessageHandler(self), name: "codex")
+        config.userContentController.addScriptMessageHandler(WeakReplyHandler(self), contentWorld: .page, name: "codexClipboard")
         webView.navigationDelegate = self
         webView.uiDelegate = self
         #if os(iOS)
@@ -133,9 +135,24 @@ final class WebController: NSObject {
             if let state = msg["state"] as? String { onSave(state) }
         case "route":
             onRoute(msg["id"] as? String ?? "", msg["sec"] as? String ?? "", msg["title"] as? String ?? "")
+        case "bar":
+            if let quiet = msg["quiet"] as? Bool { onBarQuiet(quiet) }
         default:
             break
         }
+    }
+
+    fileprivate func readClipboard(from frame: WKFrameInfo) -> String? {
+        guard frame.isMainFrame,
+              frame.securityOrigin.`protocol` == BundleSchemeHandler.scheme,
+              frame.securityOrigin.host == "book" else {
+            return nil
+        }
+        #if os(macOS)
+        return NSPasteboard.general.string(forType: .string)
+        #else
+        return UIPasteboard.general.string
+        #endif
     }
 
     fileprivate static func openExternally(_ url: URL) {
@@ -271,5 +288,21 @@ private final class WeakMessageHandler: NSObject, WKScriptMessageHandler {
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         let body = message.body
         MainActor.assumeIsolated { target?.handle(body) }
+    }
+}
+
+/// Reply handler for `codexClipboard`, keeping WebController weakly referenced.
+private final class WeakReplyHandler: NSObject, WKScriptMessageHandlerWithReply {
+    weak var target: WebController?
+
+    init(_ target: WebController) {
+        self.target = target
+    }
+
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
+        let frame = message.frameInfo
+        MainActor.assumeIsolated {
+            replyHandler(target?.readClipboard(from: frame) ?? NSNull(), nil)
+        }
     }
 }

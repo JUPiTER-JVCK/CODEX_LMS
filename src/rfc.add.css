@@ -1,0 +1,9 @@
+/* Cited RFC standards box (T7): styled like .inshort, one line per RFC. */
+.rfcs{margin:24px 0 0;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);font-family:var(--font-ui)}
+.rfcs-h{margin:0 0 6px;font:700 11px var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.rfc-row{display:flex;align-items:baseline;gap:10px;padding:3px 0;font-size:13.5px;line-height:1.45;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.rfc-row:first-of-type{border-top:0}
+.rfc-id{flex:none;min-width:9ch;font:600 12.5px var(--font-mono);white-space:nowrap}
+.rfc-t{flex:1;min-width:0;color:var(--fg);overflow-wrap:anywhere}
+.rfc-rep{flex:none;font-size:12px;color:var(--mute);white-space:nowrap}
+@media (max-width:600px){.rfc-row{flex-wrap:wrap;gap:2px 8px}.rfc-id{min-width:0}.rfc-rep{flex-basis:100%}}

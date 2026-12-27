@@ -312,12 +312,47 @@ def order_checkpoints(book):
     return book
 
 
+_RFC_RE = re.compile(r'\bRFCs?[\s\u00a0-]*(\d{3,5})', re.I)
+
+
+def _chapter_strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for v in value.values():
+            yield from _chapter_strings(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from _chapter_strings(v)
+
+
+def _attach_rfcs(book):
+    catalogue = json.loads(rd('data/rfcs.json'))['rfcs']
+    missing = []
+    for c in book['chapters']:
+        found = set()
+        for s in _chapter_strings(c):
+            for m in _RFC_RE.finditer(s):
+                found.add(int(m.group(1)))
+        if not found:
+            continue
+        nums = sorted(found)
+        for n in nums:
+            if str(n) not in catalogue:
+                missing.append(f'RFC {n} (in {c["id"]})')
+        c['rfcs'] = nums
+    if missing:
+        raise SystemExit('data/rfcs.json is missing cited standards: ' + ', '.join(missing))
+    book['rfcs'] = catalogue
+
+
 def build():
     book = order_checkpoints(assemble())
     parts = json.loads(rd('data/parts.json'))
     new = [None] * book.pop('new')
     book['openers'] = json.loads(rd('data/part_openers.json'))
     book['redirects'] = checked_redirects(json.loads(rd('data/redirects.json')), book)
+    _attach_rfcs(book)
     css = font_css() + rd('src/style.css')
     for p in sorted(glob.glob(os.path.join(ROOT, 'src/*.add.css'))):
         with open(p, encoding='utf-8') as f:

@@ -1,0 +1,186 @@
+{
+  "rfcs": {
+    "791": {
+      "title": "Internet Protocol"
+    },
+    "792": {
+      "title": "Internet Control Message Protocol"
+    },
+    "793": {
+      "title": "Transmission Control Protocol",
+      "replacedBy": 9293
+    },
+    "822": {
+      "title": "STANDARD FOR THE FORMAT OF ARPA INTERNET TEXT MESSAGES",
+      "replacedBy": 2822
+    },
+    "1035": {
+      "title": "Domain names - implementation and specification"
+    },
+    "1323": {
+      "title": "TCP Extensions for High Performance",
+      "replacedBy": 7323
+    },
+    "1918": {
+      "title": "Address Allocation for Private Internets"
+    },
+    "2104": {
+      "title": "HMAC: Keyed-Hashing for Message Authentication"
+    },
+    "2324": {
+      "title": "Hyper Text Coffee Pot Control Protocol (HTCPCP/1.0)"
+    },
+    "2606": {
+      "title": "Reserved Top Level DNS Names"
+    },
+    "3021": {
+      "title": "Using 31-Bit Prefixes on IPv4 Point-to-Point Links"
+    },
+    "3161": {
+      "title": "Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP)"
+    },
+    "3339": {
+      "title": "Date and Time on the Internet: Timestamps"
+    },
+    "3526": {
+      "title": "More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)"
+    },
+    "3927": {
+      "title": "Dynamic Configuration of IPv4 Link-Local Addresses"
+    },
+    "4106": {
+      "title": "The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP)"
+    },
+    "4180": {
+      "title": "Common Format and MIME Type for Comma-Separated Values (CSV) Files"
+    },
+    "4231": {
+      "title": "Identifiers and Test Vectors for HMAC-SHA-224, HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512"
+    },
+    "4251": {
+      "title": "The Secure Shell (SSH) Protocol Architecture"
+    },
+    "4287": {
+      "title": "The Atom Syndication Format"
+    },
+    "5280": {
+      "title": "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile"
+    },
+    "5869": {
+      "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+    },
+    "6125": {
+      "title": "Representation and Verification of Domain-Based Application Service Identity within Internet Public Key Infrastructure Using X.509 (PKIX) Certificates in the Context of Transport Layer Security (TLS)",
+      "replacedBy": 9525
+    },
+    "6238": {
+      "title": "TOTP: Time-Based One-Time Password Algorithm"
+    },
+    "6298": {
+      "title": "Computing TCP's Retransmission Timer"
+    },
+    "6455": {
+      "title": "The WebSocket Protocol"
+    },
+    "6598": {
+      "title": "IANA-Reserved IPv4 Prefix for Shared Address Space"
+    },
+    "6979": {
+      "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)"
+    },
+    "7296": {
+      "title": "Internet Key Exchange Protocol Version 2 (IKEv2)"
+    },
+    "7465": {
+      "title": "Prohibiting RC4 Cipher Suites"
+    },
+    "7519": {
+      "title": "JSON Web Token (JWT)"
+    },
+    "7568": {
+      "title": "Deprecating Secure Sockets Layer Version 3.0"
+    },
+    "7748": {
+      "title": "Elliptic Curves for Security"
+    },
+    "7919": {
+      "title": "Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for Transport Layer Security (TLS)"
+    },
+    "8032": {
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)"
+    },
+    "8259": {
+      "title": "The JavaScript Object Notation (JSON) Data Interchange Format"
+    },
+    "8439": {
+      "title": "ChaCha20 and Poly1305 for IETF Protocols"
+    },
+    "8446": {
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "replacedBy": 9846
+    },
+    "8484": {
+      "title": "DNS Queries over HTTPS (DoH)"
+    },
+    "8555": {
+      "title": "Automatic Certificate Management Environment (ACME)"
+    },
+    "8996": {
+      "title": "Deprecating TLS 1.0 and TLS 1.1"
+    },
+    "9000": {
+      "title": "QUIC: A UDP-Based Multiplexed and Secure Transport"
+    },
+    "9106": {
+      "title": "Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications"
+    },
+    "9110": {
+      "title": "HTTP Semantics"
+    },
+    "9112": {
+      "title": "HTTP/1.1"
+    },
+    "9113": {
+      "title": "HTTP/2"
+    },
+    "9114": {
+      "title": "HTTP/3"
+    },
+    "9116": {
+      "title": "A File Format to Aid in Security Vulnerability Disclosure"
+    },
+    "9180": {
+      "title": "Hybrid Public Key Encryption"
+    },
+    "9293": {
+      "title": "Transmission Control Protocol (TCP)"
+    },
+    "9309": {
+      "title": "Robots Exclusion Protocol"
+    },
+    "9370": {
+      "title": "Multiple Key Exchanges in the Internet Key Exchange Protocol Version 2 (IKEv2)"
+    },
+    "9420": {
+      "title": "The Messaging Layer Security (MLS) Protocol"
+    },
+    "9457": {
+      "title": "Problem Details for HTTP APIs"
+    },
+    "9460": {
+      "title": "Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records)"
+    },
+    "9525": {
+      "title": "Service Identity in TLS"
+    },
+    "9846": {
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3"
+    },
+    "9849": {
+      "title": "TLS Encrypted Client Hello"
+    },
+    "10008": {
+      "title": "The HTTP QUERY Method"
+    }
+  }
+}
