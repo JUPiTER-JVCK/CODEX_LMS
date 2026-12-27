@@ -24,7 +24,6 @@ files = [
 blocks = [
     P('[Cloud Computing](#cloud) left you with a provider-neutral account, a Region, an IAM rule and a bucket. This chapter uses the AWS names for those ideas. You do not need an AWS account. You run the real AWS CLI against Moto 5.2.7 on your Mac. A real console, a real bucket and a real bill stay outside this path.'),
     P('An account is a building. A Region is one site of that building, and a visit to one site does not show the rooms at another site. An IAM user is a named badge. A role is a visitor badge that expires. A profile is the note that says which site and which badge a command uses. A security group is the door rule on one room. CloudTrail is the visitor book. CloudWatch is the meter on the wall.'),
-    WIDGET('awsregionsfig', title='An account with two Regions', about='A visit names one site. The other site is not on that visit.'),
     P('The commands need AWS CLI version 2. `aws --version` should print a line that starts with `aws-cli/2`. Install the local server, then start it in one Terminal window. Leave that window open. If pip says this environment is externally managed, create a virtual environment, activate it, and run the same install.'),
     SH('python3 -m pip install \'moto[server]==5.2.7\'\nmoto_server -H 127.0.0.1 -p 5555'),
     P('In a second Terminal window, point the CLI at that server. The endpoint is `127.0.0.1`, so every command stays on your Mac. The dummy keys are not real account keys. Unset `AWS_PROFILE` so a profile on your Mac does not send the command somewhere else.'),
@@ -69,6 +68,7 @@ i-7331597c580c96d20	pending	us-east-1a
 i-7331597c580c96d20	running	us-east-1a
 '''),
     P('An EC2 client lists the instances of the Region it names. S3 `ListBuckets` is different. That call returns the buckets owned by the authenticated sender. An optional `bucket-region` limits the list.'),
+    WIDGET('awsregionsfig', title='EC2 lists one Region. The bucket list covers the account.', about='Each EC2 list covers one Region. The S3 bucket list covers both.'),
     P('List one Region in the lab. The list appears at once. Then answer the question.'),
     lab('awsregion', 'lab-aws-region', 'An empty EC2 list in eu-west-1', 'List a Region. The list appears at once. Then say what you check before you call an instance gone.'),
 
@@ -162,7 +162,7 @@ aws: [ERROR]: An error occurred (AccessDenied) when calling the GetObject operat
 
     H2('EC2, a subnet and a security-group rule', 'ec2'),
     P('An instance is launched into a Region and a VPC, then into a subnet. A security group is the allow rule attached to the instance. [Cloud Computing](#cloud) already defines VPC and security group. Start the server again if you stopped it.'),
-    WIDGET('awsvpcfig', title='A VPC with one subnet and one rule', about='The instance sits in the subnet. The security group is the door rule.'),
+    WIDGET('awsvpcfig', title='A VPC with one subnet and one rule', about='Traffic from 203.0.113.10 passes the security group and reaches the instance.'),
     P('Find the default VPC and launch one instance. Then create the group in that VPC, allow TCP 443 from one address, terminate the instance, and describe the group. Look at the port and the CIDR after terminate. The rule is still there. The instance state becomes `terminated`. A new run prints different ids.'),
     SH('aws ec2 describe-vpcs --query \'Vpcs[?IsDefault].[VpcId,IsDefault]\' --output text\naws ec2 run-instances --image-id ami-12345678 --instance-type t2.micro --count 1 --query \'Instances[0].[InstanceId,VpcId]\' --output text'),
     CODE('text', '''
@@ -241,6 +241,7 @@ remove_bucket failed: s3://codex-aws-lab An error occurred (BucketNotEmpty) when
 delete: s3://codex-aws-lab/note.txt
 remove_bucket: codex-aws-lab
 '''),
+    P('When you finish, press Control-C in the server window, then close both windows, so the dummy settings do not stay behind.'),
 
     H2('Common mistakes', 'mistakes'),
     UL('Treating an empty EC2 list in one Region as proof that the instance is gone.',
@@ -392,7 +393,20 @@ assert public_decision("policy-then-flag", False, True, True) == "private"
     SH('python3 -m pip install -r requirements-aws.txt\npython3 aws-project.py\npython3 aws-policy-check.py'),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Sources and captures, 26 December 2026. Billing permissions: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html and https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html. Regions: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html. ListBuckets: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html. Bucket names: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html. Default bucket settings: https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-settings.html. Block Public Access: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html. IAM evaluation: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html. Roles: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html. CLI profiles: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html. CloudTrail Event history: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html. CloudWatch: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html. Commands in this chapter were run with AWS CLI 2.44.8 against Moto 5.2.7 on 127.0.0.1.'),
+    P('Sources and captures, 26 December 2026.'),
+    UL('[Billing permissions](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html)',
+       '[Control access to Billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/control-access-billing.html)',
+       '[Regions and Availability Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html)',
+       '[ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html)',
+       '[Bucket names](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html)',
+       '[Default bucket settings](https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-settings.html)',
+       '[Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html)',
+       '[IAM policy evaluation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html)',
+       '[IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)',
+       '[CLI profiles](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html)',
+       '[CloudTrail Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)',
+       '[CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)'),
+    P('Commands in this chapter were run with AWS CLI 2.44.8 against Moto 5.2.7 on 127.0.0.1.'),
     P('Next: [Terraform and OpenTofu: Infrastructure as Code](#terraform) describes resources in files. Review [IAM](#cloud/iam) and [Regions](#cloud/regions) for the provider-neutral homes.'),
 ]
 

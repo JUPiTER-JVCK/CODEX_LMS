@@ -50,6 +50,14 @@ def main():
         for name in ('awsregionsfig', 'awskeysfig', 'awspolicyfig', 'awsvpcfig'):
             fig = mount(page, name)
             check(fig.locator('.aws-fig.art').count() == 1, name + ' has the art class')
+        regions = mount(page, 'awsregionsfig').inner_text()
+        check('both Regions' in regions and 'empty' in regions, 'regions figure shows the EC2 lists and the bucket list')
+        vpc = mount(page, 'awsvpcfig').inner_text()
+        check('203.0.113.10' in vpc and 'instance' in vpc, 'VPC figure shows the incoming address and the instance')
+        sources = page.locator('main a', has_text='ListBuckets')
+        check(sources.count() == 1, 'Sources names the ListBuckets link')
+        check(page.locator('main').inner_text().find('https://docs.aws.amazon.com/') < 0, 'Sources does not print a raw AWS URL')
+        check('press Control-C in the server window' in page.locator('main').inner_text(), 'the chapter says how to stop the server')
 
         region = mount(page, 'awsregion')
         choose(region, 'Client Region', 'eu-west-1')

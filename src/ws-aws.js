@@ -54,25 +54,27 @@
   function head(svg, points, cls) { add(svg, 'polygon', { points: points, class: cls || 'a' }); }
 
   W.awsregionsfig = function () {
-    return fig('An account with two Regions', 'A visit names one site. The other site is not on that visit.',
-      'One account with a visit to us-east-1 and a separate eu-west-1 site', '0 0 760 230', function (svg) {
-        panel(svg, 16, 16, 728, 190, 'panel');
-        add(svg, 'rect', { x: 16, y: 16, width: 728, height: 190, rx: 8, class: 'smu w2' });
+    return fig('EC2 lists one Region. The bucket list covers the account.', 'Each EC2 list covers one Region. The S3 bucket list covers both.',
+      'An EC2 list for us-east-1, an empty EC2 list for eu-west-1, and one S3 bucket list for the account', '0 0 760 230', function (svg) {
+        panel(svg, 16, 16, 728, 198, 'panel');
+        add(svg, 'rect', { x: 16, y: 16, width: 728, height: 198, rx: 8, class: 'smu w2' });
         label(svg, 36, 42, 'one account', 'tb');
-        panel(svg, 40, 58, 320, 120, 'a');
-        label(svg, 200, 86, 'us-east-1', 'tp mid');
-        label(svg, 200, 114, 'bucket and instance', 'tp mid');
-        label(svg, 200, 142, 'this visit', 'tp mid');
-        panel(svg, 400, 58, 320, 120, 'mu');
-        add(svg, 'rect', { x: 400, y: 58, width: 320, height: 120, rx: 8, class: 'smu w2 dash' });
-        label(svg, 560, 96, 'eu-west-1', 'tb mid');
-        label(svg, 560, 126, 'not on this visit', 'tx mid');
-        arrow(svg, 'M200 178 V192', 'sa');
-        head(svg, '200,202 194,190 206,190', 'a');
-        label(svg, 200, 220, 'the client names this Region', 'ta mid');
-        arrow(svg, 'M360 118 H388', 'smu');
-        head(svg, '400,118 388,112 388,124', 'mu3');
-        label(svg, 560, 220, 'the other site stays apart', 'tx mid');
+        panel(svg, 36, 58, 220, 132, 'a');
+        label(svg, 146, 86, 'EC2 list', 'tp mid');
+        label(svg, 146, 112, 'us-east-1', 'tp mid');
+        label(svg, 146, 142, 'the instance', 'tp mid');
+        label(svg, 146, 168, 'this Region only', 'tp mid');
+        panel(svg, 270, 58, 220, 132, 'mu');
+        add(svg, 'rect', { x: 270, y: 58, width: 220, height: 132, rx: 8, class: 'smu w2' });
+        label(svg, 380, 86, 'EC2 list', 'tb mid');
+        label(svg, 380, 112, 'eu-west-1', 'tb mid');
+        label(svg, 380, 142, 'empty', 'tx mid');
+        label(svg, 380, 168, 'this Region only', 'tx mid');
+        panel(svg, 504, 58, 220, 132, 'ok');
+        label(svg, 614, 86, 'S3 bucket list', 'tp mid');
+        label(svg, 614, 112, 'the account', 'tp mid');
+        label(svg, 614, 142, 'the bucket', 'tp mid');
+        label(svg, 614, 168, 'both Regions', 'tp mid');
       });
   };
   W.awskeysfig = function () {
@@ -93,22 +95,26 @@
       });
   };
   W.awsvpcfig = function () {
-    return fig('A VPC with one subnet and one rule', 'The instance sits in the subnet. The security group is the door rule.',
-      'A VPC containing one subnet, one instance and one security-group rule', '0 0 760 248', function (svg) {
-        panel(svg, 16, 16, 728, 196, 'panel');
-        add(svg, 'rect', { x: 16, y: 16, width: 728, height: 196, rx: 8, class: 'sa w2' });
-        label(svg, 36, 44, 'VPC', 'tb');
-        panel(svg, 40, 60, 400, 128, 'mu');
-        label(svg, 240, 88, 'subnet', 'tb mid');
-        panel(svg, 120, 104, 240, 60, 'a');
-        label(svg, 240, 140, 'instance', 'tp mid');
-        panel(svg, 480, 70, 230, 110, 'ok');
-        label(svg, 595, 108, 'security group', 'tp mid');
-        label(svg, 595, 138, 'TCP 443', 'tp mid');
-        arrow(svg, 'M360 134 H468', 'sok');
-        head(svg, '480,134 468,128 468,140', 'ok');
-        label(svg, 420, 124, 'rule', 'tb mid');
-        label(svg, 36, 234, 'Terminate the instance. The rule stays on the group.', 'tx');
+    return fig('A VPC with one subnet and one rule', 'Traffic from 203.0.113.10 passes the security group and reaches the instance.',
+      'Incoming traffic from 203.0.113.10 through the security group to the instance in the subnet', '0 0 760 248', function (svg) {
+        panel(svg, 16, 78, 148, 72, 'b');
+        label(svg, 90, 108, '203.0.113.10', 'tp mid');
+        label(svg, 90, 132, 'TCP 443', 'tp mid');
+        arrow(svg, 'M164 114 H188', 'sb');
+        head(svg, '200,114 188,108 188,120', 'b');
+        panel(svg, 200, 62, 156, 104, 'ok');
+        label(svg, 278, 104, 'security group', 'tp mid');
+        label(svg, 278, 130, 'TCP 443', 'tp mid');
+        arrow(svg, 'M356 114 H380', 'sok');
+        head(svg, '392,114 380,108 380,120', 'ok');
+        panel(svg, 392, 16, 352, 196, 'panel');
+        add(svg, 'rect', { x: 392, y: 16, width: 352, height: 196, rx: 8, class: 'sa w2' });
+        label(svg, 410, 42, 'VPC', 'tb');
+        panel(svg, 412, 56, 312, 136, 'mu');
+        label(svg, 568, 82, 'subnet', 'tb mid');
+        panel(svg, 452, 100, 232, 68, 'a');
+        label(svg, 568, 140, 'instance', 'tp mid');
+        label(svg, 16, 234, 'The rule allows TCP 443 from 203.0.113.10.', 'tx');
       });
   };
   W.awspolicyfig = function () {
