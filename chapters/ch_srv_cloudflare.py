@@ -202,8 +202,10 @@ r2 hello from r2
     lab('cfstore', 'lab-cf-store', 'KV, R2 or D1', 'Choose a need. The product appears at once. Then say which product holds rows read with SQL.'),
 
     H2('The local Worker and the origin log', 'local'),
-    P('The project Worker answers `/page` with `page body` and fetches `/item` from `http://127.0.0.1:8798/item`. The origin logs `origin saw` and the path, sends `Content-Length`, and returns `origin body`. Make an empty folder. Download the project files into it. Install Wrangler 4.177.0 in that folder. Start the origin and the Worker with an empty cache. The Worker printed that it was ready on `http://127.0.0.1:8786`.'),
-    SH('python3 cloudflare-origin.py\n./node_modules/.bin/wrangler dev --local'),
+    P('The project Worker answers `/page` with `page body` and fetches `/item` from `http://127.0.0.1:8798/item`. The origin logs `origin saw` and the path, sends `Content-Length`, and returns `origin body`. Make an empty folder. Download `cloudflare-worker.mjs`, `cloudflare-origin.py`, `wrangler.toml` and `cloudflare-project-recorded.txt` into it. Install Wrangler 4.177.0 in that folder. A folder with no `.wrangler` starts with an empty cache. If `.wrangler` is already there, stop the Worker and delete `.wrangler/state/v3/cache` before you start it. Start the origin in one window. It keeps running. Start the Worker in a second window. The Worker printed that it was ready on `http://127.0.0.1:8786`.'),
+    WIDGET('wavedl', title='Cloudflare project files', about='Each download keeps its name and SHA-256.', files=files),
+    SH('python3 cloudflare-origin.py'),
+    SH('./node_modules/.bin/wrangler dev --local'),
     CODE('text', '''
 origin on 127.0.0.1:8798
 [wrangler:info] Ready on http://127.0.0.1:8786
@@ -302,7 +304,7 @@ if (originWasAsked([], "/item")) throw new Error("empty");
     EX('cf-ex-dnsonly', 'A DNS-only name', 'think',
        'A name is DNS-only. Does Cloudflare cache the response that the visitor fetches from the origin?',
        'No. A DNS-only name is not cached by Cloudflare. The visitor is handed the origin address.',
-       hints=['Look at the DNS-only card.'],
+       hints=['Read the proxy section.'],
        why='Caching sits on the proxied path.'),
     EX('cf-ex-full', 'Full and an expired certificate', 'think',
        'The TLS mode is Full. The origin certificate is expired. Does Full refuse the origin?',
@@ -376,9 +378,9 @@ if (originWasAsked([], "/item")) throw new Error("empty");
             H3('Question'),
             P('Write the question. Say that the local cache is not the global network.'),
             H3('Collect'),
-            P('Download the four files into an empty folder. Check each SHA-256 with `shasum -a 256`. Install Wrangler 4.177.0 in that folder. Start `python3 cloudflare-origin.py` and `./node_modules/.bin/wrangler dev --local`. Request `/page` twice and `/item` twice. Read the status, the body, `CF-Cache-Status`, `Age` and the origin log. Offline route: read `cloudflare-project-recorded.txt` and say that the offline route was used.'),
+            P('Download the four files into an empty folder. Check each SHA-256 with `shasum -a 256`. Install Wrangler 4.177.0 in that folder. Start `python3 cloudflare-origin.py` in one window. It keeps running. Start `./node_modules/.bin/wrangler dev --local` in a second window. Request `/page` twice and `/item` twice. Read the status, the body, `CF-Cache-Status`, `Age` and the origin log. Offline route: read `cloudflare-project-recorded.txt` and say that the offline route was used.'),
             H3('Inspect'),
-            P('Change the response in `cloudflare-worker.mjs` so `/page` returns `page body changed`. The comment at the top is not the response. Stop the Worker, start it again with an empty cache, and request `/page`. Show that the body is `page body changed`. Then request `/page` again and show the HIT.'),
+            P('Change the response in `cloudflare-worker.mjs` so `/page` returns `page body changed`. The comment at the top is not the response. Stop the Worker. Delete the folder `.wrangler/state/v3/cache`. Start the Worker again and request `/page`. Show that the body is `page body changed`. Then request `/page` again and show the HIT.'),
             H3('Explain'),
             P('Say where each of the four requests got its answer. Say why the second `/item` did not add an origin line. Say that the changed body proves the Worker file you edited is the one that answered.'),
             H3('Report'),
@@ -386,8 +388,9 @@ if (originWasAsked([], "/item")) throw new Error("empty");
             P('Stop both processes and check that ports 8786 and 8798 refuse the next request.')),
 
     H2('See it for real', 'real'),
-    P('Run `dig` and the local Worker from the downloads. You do not need a Cloudflare account. Changing a zone, deploying a Worker, or starting `cloudflared` needs an account. Do not create an account for this chapter.'),
-    SH('dig +noall +answer NS example.com\n./node_modules/.bin/wrangler dev --local'),
+    P('Run `dig` and the local Worker from the downloads. You do not need a Cloudflare account. Changing a zone, deploying a Worker, or starting `cloudflared` needs an account. Do not create an account for this chapter. The Worker keeps its window, so start it after `dig` returns.'),
+    SH('dig +noall +answer NS example.com'),
+    SH('./node_modules/.bin/wrangler dev --local'),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Sources and captures, 26 December 2026.'),
@@ -408,7 +411,7 @@ terms = [
 
 CHAPTER = chapter('cloudflare', 'Cloudflare',
                   'Follow a name to the edge, then say whether a local request came from the cache or the origin.',
-                  'gcp', 135,
+                  'gcp', 140,
                   ['Read an NS answer and say that nameservers answer for a zone',
                    'Tell a proxied record from a DNS-only record',
                    'Say what a cache HIT and Age mean on the local run',

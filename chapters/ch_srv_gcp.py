@@ -113,7 +113,8 @@ codex-lab-project
     P('A first Cloud Run deploy creates the service. A source deploy uses buildpacks and Cloud Build, and creates the repository `cloud-run-source-deploy` if that repository is missing. The build-worker-pools page says the source is stored in Cloud Storage. This chapter keeps the lab name `source-bucket` for that store.'),
     P('Cloud Run injects `PORT`. The default port is 8080. The ingress container must listen on `0.0.0.0` on the port requests are sent to. The local service in this chapter stays on `127.0.0.1`. It shows the `PORT` rule. It is not Cloud Run.'),
     WIDGET('gcprunfig', title='A service, its revision, its image and a trigger', about='Deleting the service address does not empty the image shelf.'),
-    P('Download `gcp-local-service.py`. Start it with `PORT` set to 18091, then ask it for a page. In another window, start it again with `PORT` set to 18092. Each reply names the port the process read.'),
+    P('Download `gcp-local-service.py`, `gcp-port-service.py`, `gcp-inventory.json`, `gcp-leftovers.py` and `gcp-project-recorded.txt`. Start the local service with `PORT` set to 18091, then ask it for a page. In another window, start it again with `PORT` set to 18092. Each reply names the port the process read.'),
+    WIDGET('wavedl', title='Google Cloud project files', about='Each download keeps its name and SHA-256.', files=files),
     SH('PORT=18091 python3 gcp-local-service.py'),
     CODE('text', '''
 listening on 127.0.0.1:18091
@@ -122,15 +123,18 @@ listening on 127.0.0.1:18091
     CODE('text', '''
 shop ready on 18091
 '''),
-    SH('PORT=18092 python3 gcp-local-service.py\ncurl -sS http://127.0.0.1:18092/'),
+    SH('PORT=18092 python3 gcp-local-service.py'),
     CODE('text', '''
 listening on 127.0.0.1:18092
+'''),
+    SH('curl -sS http://127.0.0.1:18092/'),
+    CODE('text', '''
 shop ready on 18092
 '''),
     P('A deploy needs an account. This needs an account.'),
     SH('gcloud run deploy shop --source .'),
     P('Deleting a service deletes its revisions. It does not automatically remove Artifact Registry images or Eventarc triggers. Cloud Build builds can be approved, cancelled, created, read, listed and retried. They cannot be deleted. The leftover script has no `delete-build`.'),
-    P('Download the inventory and the leftover script. Run the quickstart list, then the fullest list. The fullest list still leaves `source-build`.'),
+    P('Use the inventory and the leftover script you downloaded. Run the quickstart list, then the fullest list. The fullest list still leaves `source-build`.'),
     SH('python3 gcp-leftovers.py delete-service delete-repository\npython3 gcp-leftovers.py delete-service delete-image delete-repository delete-bucket delete-logs'),
     CODE('text', '''
 left: shop-image, source-bucket, source-build, service-logs, build-logs
@@ -195,7 +199,7 @@ def leftovers(inventory, commands):
        why='The fullest delete list still leaves a build record, because that record has no delete command.',
        starter='''
 def leftovers(inventory, commands):
-    return [name for name, command in inventory if command not in commands]
+    return [name for name, command in inventory if command not in commands and command is not None]
 ''',
        check='''
 inv = [("shop", "delete-service"), ("source-build", None), ("shop-image", "delete-image")]
@@ -289,8 +293,9 @@ assert leftovers(inv, []) == ["shop", "source-build", "shop-image"]
             P('Stop each service with Control-C and check that the port refuses the next request.')),
 
     H2('See it for real', 'real'),
-    P('Run the local service and the leftover script from the downloads. You do not need a Google Cloud account. Creating a project, deploying Cloud Run, or deleting a VM needs an account. Do not create an account for this chapter. If you already have an account, create no paid resource for this path.'),
-    SH('PORT=18091 python3 gcp-local-service.py\npython3 gcp-leftovers.py delete-service delete-image delete-repository delete-bucket delete-logs'),
+    P('Run the local service and the leftover script from the downloads. You do not need a Google Cloud account. Creating a project, deploying Cloud Run, or deleting a VM needs an account. Do not create an account for this chapter. If you already have an account, create no paid resource for this path. Start the service in one window. It keeps running, so run the leftover script in a second window. Then press Control-C in the service window.'),
+    SH('PORT=18091 python3 gcp-local-service.py'),
+    SH('python3 gcp-leftovers.py delete-service delete-image delete-repository delete-bucket delete-logs'),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Sources and captures, 26 December 2026.'),
@@ -312,7 +317,7 @@ terms = [
 
 CHAPTER = chapter('gcp', 'Google Cloud',
                   'Name the project, the badge and the leftover build, then prove a service on two ports.',
-                  'aws', 120,
+                  'aws', 125,
                   ['Say that a project is required, and that a folder role stays inside that folder',
                    'Read a configuration list and name the project the next command uses',
                    'Say that a zonal disk attaches only in its own zone',

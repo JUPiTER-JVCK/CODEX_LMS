@@ -12210,7 +12210,7 @@
    "sub": "Name the project, the badge and the leftover build, then prove a service on two ports.",
    "part": "srv",
    "section": "Running services",
-   "time": 120,
+   "time": 125,
    "level": "intermediate",
    "sections": [
     {
@@ -12292,7 +12292,7 @@
    "sub": "Follow a name to the edge, then say whether a local request came from the cache or the origin.",
    "part": "srv",
    "section": "Running services",
-   "time": 135,
+   "time": 140,
    "level": "intermediate",
    "sections": [
     {
@@ -13996,7 +13996,7 @@
    "sub": "formerly Azure AI Foundry. Name the shelf, the deployment and the pass mark, then score a run.",
    "part": "ai",
    "section": "Quality and safety",
-   "time": 120,
+   "time": 125,
    "level": "intermediate",
    "sections": [
     {
