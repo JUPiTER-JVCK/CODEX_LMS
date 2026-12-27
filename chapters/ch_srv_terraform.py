@@ -1,7 +1,7 @@
 from lib import *
 
 blocks = [
-    P("[Cloud Computing](#cloud) left you with one storage bucket described in a file, and with the commands `plan`, `apply` and `destroy`. Clicking through a web console is fine for learning and terrible for anything you need twice. This chapter shows how the tool decides what to do."),
+    P("[Cloudflare](#cloudflare) left you with a local Worker, a cache HIT and an origin log. [Cloud Computing](#cloud) described one storage bucket in a file, and named the commands `plan`, `apply` and `destroy`. Clicking through a web console is fine for learning and terrible for anything you need twice. This chapter shows how the tool decides what to do."),
     P("You need two configuration objects and one should refer to the other. An imperative script says which commands to run first. Terraform and OpenTofu describe the desired objects, compare them with recorded and observed state, and build a dependency graph for the work needed to reach that state. You only read the S3 file in [Cloud Computing](#cloud/iac), because it needs an account. The file in this chapter uses built-in objects and needs none."),
     CALLOUT('note', 'Read the plan before applying', 'The configuration states your intent. The plan includes effects of dependencies, provider rules and drift. A small text edit can still replace a resource.'),
     TABLE(['Input or output', 'What it records', 'Who owns it'], [
@@ -293,7 +293,7 @@ blocks = [
 
 CHAPTER = chapter('terraform', 'Terraform and OpenTofu: Infrastructure as Code',
                   'Model desired infrastructure, inspect the graph and read plans before applying.',
-                  'cloud', 90, ['Read HCL and infer dependencies', 'Recognise drift and protect state', 'Review a plan safely'],
+                  'cloudflare', 90, ['Read HCL and infer dependencies', 'Recognise drift and protect state', 'Review a plan safely'],
                   blocks, [('resource address', 'the path identifying a resource or instance in a configuration'),
                            ('moved block', 'a declaration mapping an earlier address to its new location'),
                            ('state lock', 'coordination that prevents concurrent writers from updating the same state'),

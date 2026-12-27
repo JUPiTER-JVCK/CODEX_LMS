@@ -17,7 +17,7 @@
 .hk .hk-out{font:600 12.5px var(--font-mono);color:var(--fg)}
 /* verdict and detail panels */
 .hk-v{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:10px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);font-size:14px;line-height:1.5}
-.hk-v b{font:700 13px var(--font-mono);padding:2px 9px;border-radius:6px;background:var(--panel2);white-space:nowrap}
+.hk-v b{font:700 13px var(--font-mono);padding:2px 9px;border-radius:6px;background:var(--panel2);white-space:normal;overflow-wrap:anywhere;max-width:100%}
 .hk-v>span{flex:1 1 260px}
 .hk-v-ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--ok) 9%,transparent)}.hk-v-ok b{color:var(--ok)}
 .hk-v-bad{border-color:color-mix(in srgb,var(--bad) 55%,var(--line));background:color-mix(in srgb,var(--bad) 9%,transparent)}.hk-v-bad b{color:var(--bad)}
@@ -293,7 +293,7 @@
 .hk-rm-medium{background:color-mix(in srgb,var(--accent) 16%,var(--panel2))}.hk-rm-medium b{color:var(--accent)}
 .hk-rm-low{background:var(--panel2)}.hk-rm-low b{color:var(--mute)}
 .hk-rf{width:26px;height:26px;border-radius:50%;border:2px solid var(--fg);background:var(--panel);color:var(--fg);font:700 12px var(--font-mono);cursor:pointer;margin:0 3px 3px 0}.hk-rf.sel{background:var(--fg);color:var(--panel)}
-.hk-rft{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}.hk-rft th,.hk-rft td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:middle}.hk-rft th{font:600 11px var(--font-ui);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.hk-rft{width:100%;max-width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}.hk-rft th,.hk-rft td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}.hk-rft th{font:600 11px var(--font-ui);color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 .hk-rft tr.sel td{background:color-mix(in srgb,var(--accent) 8%,transparent)}.hk-rft td:first-child b{font:700 12px var(--font-mono)}
 .hk-rft select{padding:3px 6px!important;font:12.5px var(--font-ui)!important}
 .hk-pill{display:inline-block;font:700 11px var(--font-mono);padding:2px 9px;border-radius:999px;text-transform:uppercase}

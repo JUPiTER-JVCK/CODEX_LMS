@@ -410,6 +410,21 @@
    "file": "0780",
    "section": ""
   },
+  "aws": {
+   "part": "srv",
+   "file": "0782",
+   "section": ""
+  },
+  "gcp": {
+   "part": "srv",
+   "file": "0784",
+   "section": ""
+  },
+  "cloudflare": {
+   "part": "srv",
+   "file": "0786",
+   "section": ""
+  },
   "terraform": {
    "part": "srv",
    "file": "0790",
@@ -518,6 +533,11 @@
   "ai-evals": {
    "part": "ai",
    "file": "0990",
+   "section": ""
+  },
+  "foundry": {
+   "part": "ai",
+   "file": "0995",
    "section": ""
   },
   "ai-security": {
@@ -1095,6 +1115,9 @@
    "containers",
    "docker",
    "cloud",
+   "aws",
+   "gcp",
+   "cloudflare",
    "terraform"
   ],
   "Systems at scale": [
@@ -1118,6 +1141,7 @@
   ],
   "Quality and safety": [
    "ai-evals",
+   "foundry",
    "ai-security"
   ],
   "Foundations": [
@@ -1380,6 +1404,9 @@
   "servers": "Only the first machine talks to strangers. The program and the database behind it answer nobody else.",
   "os-internals": "Programs ask, and the kernel decides. It lends each of them the processor for a few thousandths of a second, in turn.",
   "cloud": "The more you rent, the less you have to look after. In every column the data remain your own responsibility.",
+  "aws": "A visit names one Region. The other site of the account is not on that visit.",
+  "gcp": "The company, the department and the room. The work and the bill sit in the project.",
+  "cloudflare": "A proxied name sends the visitor to Cloudflare first. A DNS-only name hands out the origin address.",
   "containers": "Three containers, one kernel, shared layers. On the right a cluster replaces one that died, without asking anybody.",
   "docker": "A tag can move. The digest names the bytes, and process 1 still has to handle the stop.",
   "hdmi": "The narrowest limit on the path decides the mode. A range of 24 to 120 Hz is not a list of modes.",
@@ -1396,6 +1423,7 @@
   "ai-mcp": "Three programs and four tools need twelve connections, or seven plugs of one kind.",
   "ai-systems": "A model alone is not yet a system. A runtime executes it, a harness gives it tools and limits, and evaluation tells you whether it works.",
   "ai-evals": "Two more right answers out of thirty. The two ranges overlap almost completely, so nothing is proved yet.",
+  "foundry": "The catalogue is the shelf inside the project. A deployment is the copy taken down for use.",
   "ai-security": "Private data, text from strangers and a way out: all three together are dangerous. Take one away.",
   "ai-train": "The error falls, and noise turns into words and then into sentences. The gap between the two lines is what was learned by heart.",
   "ai-images": "The same dots in five steps, from pure noise to a kite. This is the way an image model learns to go.",

@@ -128,7 +128,7 @@
     var o = '', M = [[250, 95, 'c', 'gateway'], [360, 44, 'a', ''], [370, 144, 'a', ''], [480, 92, 'a', ''], [590, 46, 'a', ''], [600, 142, 'a', '']], L = [[0, 1], [0, 2], [1, 3], [2, 3], [1, 2], [3, 4], [3, 5], [4, 5], [1, 4], [2, 5]], S = [[420, 18, 1], [310, 172, 2], [540, 14, 4], [674, 40, 4], [684, 116, 5], [660, 174, 5], [440, 172, 2], [300, 26, 1]];
     L.forEach(function (l, i) { o += line(M[l[0]][0], M[l[0]][1], M[l[1]][0], M[l[1]][1], i === 0 || i === 8 ? 'sa w3 flow' : 'smu w2'); });
     S.forEach(function (s) { o += line(s[0], s[1], M[s[2]][0], M[s[2]][1], 'smu w1 dash') + dot(s[0], s[1], 7, 'mu3'); }); M.forEach(function (m) { o += dot(m[0], m[1], 15, 'panel') + dot(m[0], m[1], 12, m[2]); });
-    o += path('M646 22h9l-9 10h9M658 14h6l-6 7h6', 'smu w2') + person2(86, 100) + path('M112 95H232', 'sc w2 flow') + text(250, 128, 'gateway', 'tb mid') + path('M400 98h0', '');
+    o += path('M646 22h9l-9 10h9M658 14h6l-6 7h6', 'smu w2') + person2(86, 100) + path('M112 95H232', 'sc w2 flow') + text(250, 128, 'gateway', 'tb mid') + path('M400 98h0', 'smu');
     function person2(x, y) { return dot(x, y - 22, 10, 'ink') + path('M' + (x - 18) + ' ' + (y + 14) + 'a18 20 0 0 1 36 0z', 'ink'); }
     return o + text(86, 140, '“light on”', 'tb mid') + text(480, 122, 'always awake', 'ta mid', 'style="font-size:12px"') + text(736, 78, 'asleep', 'tx end', 'style="font-size:12px"');
   };
@@ -167,6 +167,47 @@
     var L = ['data', 'program', 'runtime', 'system', 'machine', 'building'], C = [['your own', 6], ['a rented machine', 4], ['a platform', 2], ['a finished service', 1]], o = '';
     C.forEach(function (c, i) { var x = 128 + i * 156; L.forEach(function (l, r) { var mine = r < c[1]; o += box(x, 18 + r * 23, 138, 20, mine ? 'a' : 'b', 4, 'opacity="' + (mine ? 0.92 : 0.38) + '"') + (mine ? '' : text(x + 69, 32 + r * 23, 'provider', 'tb mid', 'style="font-size:11px"')); }); o += text(x + 69, 174, c[0], 'tb mid', 'style="font-size:12px"'); });
     return o + L.map(function (l, r) { return text(116, 32.5 + r * 23, l, 'tx end', 'style="font-size:12px"'); }).join('') + map(5, function (r) { return text(197, 32 + r * 23, r === 0 ? 'you' : '', 'tp mid', 'style="font-size:11px"'); }) + [1, 2, 3].map(function (i) { return text(197 + i * 156, 32, 'you', 'tp mid', 'style="font-size:11px"'); }).join('');
+  };
+  SC.aws = function () {
+    // one account, two Regions: the visit names us-east-1, so the rooms of eu-west-1 stay off this visit
+    var o = box(16, 12, 728, 150, 'smu w2', 12) + text(32, 32, 'one account', 'tb');
+    o += box(36, 44, 328, 104, 'panel', 10) + box(36, 44, 328, 104, 'sa w3', 10) + box(36, 44, 328, 28, 'a', 10);
+    o += text(200, 64, 'us-east-1', 'tp mid') + box(52, 84, 140, 36, 'mu', 6) + text(122, 107, 'bucket', 'tb mid');
+    o += box(208, 84, 140, 36, 'mu', 6) + text(278, 107, 'instance', 'tb mid') + text(200, 138, 'this visit', 'ta mid', 'style="font-size:12px"');
+    o += box(396, 44, 328, 104, 'mu', 10) + box(396, 44, 328, 104, 'smu w2 dash', 10);
+    o += text(560, 78, 'eu-west-1', 'tb mid') + text(560, 104, 'its rooms stay here', 'tx mid', 'style="font-size:12px"') + text(560, 128, 'not on this visit', 'tx mid', 'style="font-size:12px"');
+    return o + text(380, 180, 'a visit names one Region', 'tx mid', 'style="font-size:12px"');
+  };
+  SC.gcp = function () {
+    // organisation, folder and project: the work and the bill sit in the project
+    var o = box(16, 16, 728, 150, 'smu w2', 12) + text(36, 40, 'organisation', 'tb');
+    o += box(36, 52, 420, 96, 'panel', 10) + box(36, 52, 420, 96, 'sa w2', 10) + text(56, 74, 'folder', 'tb');
+    o += box(56, 86, 180, 46, 'a', 8) + text(146, 114, 'project', 'tp mid');
+    o += box(252, 86, 180, 46, 'mu', 8) + text(342, 114, 'another project', 'tb mid');
+    o += box(480, 52, 240, 96, 'ok', 10) + text(600, 88, 'the bill sits', 'tp mid') + text(600, 116, 'in the project', 'tp mid');
+    return o + text(380, 186, 'the company, the department and the room', 'tx mid', 'style="font-size:12px"');
+  };
+  SC.cloudflare = function () {
+    // a proxied name reaches Cloudflare first; a DNS-only name hands out the origin address
+    var o = box(16, 14, 728, 78, 'sa w2', 10) + text(32, 36, 'proxied name', 'tb');
+    o += box(32, 46, 150, 34, 'a', 6) + text(107, 68, 'visitor', 'tp mid');
+    o += box(220, 46, 170, 34, 'ok', 6) + text(305, 68, 'Cloudflare', 'tp mid');
+    o += box(428, 46, 150, 34, 'panel', 6) + text(503, 68, 'origin', 'tb mid');
+    o += text(640, 68, 'Cloudflare first', 'ta mid', 'style="font-size:12px"');
+    o += box(16, 102, 728, 62, 'smu w2', 10) + text(32, 122, 'DNS-only name', 'tb');
+    o += box(32, 130, 150, 26, 'panel', 6) + text(107, 148, 'visitor', 'tb mid');
+    o += box(220, 130, 220, 26, 'mu', 6) + text(330, 148, 'origin address', 'tx mid');
+    o += text(560, 148, 'the origin address', 'tx mid', 'style="font-size:12px"');
+    return o + text(380, 182, 'two names, two paths', 'tx mid', 'style="font-size:12px"');
+  };
+  SC.foundry = function () {
+    // resource, project and catalogue: the shelf sits inside the project
+    var o = box(16, 16, 728, 150, 'smu w2', 12) + text(36, 40, 'Foundry resource', 'tb');
+    o += box(36, 52, 460, 96, 'panel', 10) + box(36, 52, 460, 96, 'sa w2', 10) + text(56, 74, 'project', 'tb');
+    o += box(56, 86, 200, 46, 'a', 8) + text(156, 114, 'catalogue shelf', 'tp mid');
+    o += box(272, 86, 200, 46, 'ok', 8) + text(372, 114, 'deployment', 'tp mid');
+    o += box(520, 52, 200, 96, 'mu', 10) + text(620, 90, 'formerly', 'tb mid') + text(620, 116, 'Azure AI Foundry', 'tx mid', 'style="font-size:12px"');
+    return o + text(380, 186, 'the shelf inside the project', 'tx mid', 'style="font-size:12px"');
   };
   SC.terraform = function () {
     var o = doc(30, 22, 150, 140, 0, 'sa'), L = ['network "lab" {}', 'server "web" {', '  count = 3', '}', 'disk "data" {}'];

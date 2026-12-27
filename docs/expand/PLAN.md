@@ -2,7 +2,7 @@
 
 Work happens in four steps. Stop at every gate and wait for Gotti. A separate research agent writes the briefs.
 
-Steps 1 to 3 are released. `main` is the merge of pull request #103 at `6ecac82`, published as prerelease v3.1.4. Step 4 works on `expand/v4`, which starts from that commit.
+Steps 1 to 3 are released. Step 4 Wave 1 is released. `main` is the merge of pull request #107 at `8f56569`, published as v3.3.3. The book has 198 chapters. Step 4 Wave 2 works on `expand/v4`, recreated from `main` at `8f56569` after the previous `expand/v4` was deleted.
 
 The restructure is finished. Ignore its phases and the `restructure/v2` branch. Its rules on permanent IDs, locked warning boxes, practice sites and independent review still apply. Those rules, the build and the tests are in `CLAUDE.md`. The text rules are in `docs/restructure/STYLE.md`. Ideas that were left for later are in `docs/restructure/later.md`.
 
@@ -48,6 +48,10 @@ Approved for Step 4 and copied onto `expand/v4`, without merging their pull requ
 - `docs/expand/research/cloud.md` and `cloud-checks.py` from `cursor/cloud-research-brief-1f56` (PR #90)
 - `docs/expand/research/devtools.md` and `devtools-checks.py` from `cursor/devtools-research-brief-1f56` (PR #91)
 - `docs/expand/research/hdmi.md` and `hdmi-checks.py` from `cursor/hdmi-research-brief-1f56` (PR #92)
+- `docs/expand/research/aws.md` and `aws-checks.py` from `cursor/aws-research-brief-1f56` (PR #95)
+- `docs/expand/research/gcp.md` and `gcp-checks.py` from `cursor/gcp-research-brief-1f56` (PR #96)
+- `docs/expand/research/foundry.md` and `foundry-checks.py` from `cursor/foundry-research-brief-1f56` (PR #97)
+- `docs/expand/research/cloudflare.md` and `cloudflare-checks.py` from `cursor/cloudflare-research-brief-1f56` (PR #98)
 
 Those pull requests stay unmerged. Before coding a Step 4 chapter, write `docs/expand/plans/NAME.md` and wait for Gotti.
 
@@ -113,11 +117,11 @@ GATE 3: show the pull request into `expand/v3`, the CI result, reader findings a
 
 A Step 4 chapter may measure 120 to 180 minutes with the formula in `tools/restructure.py`. Never add text to reach a number.
 
-Start only after Step 3 is released. Work on `expand/v4`, created from `main` at `6ecac82`.
+Wave 1 is released: `docker`, `cloud`, `devtools` and `hdmi`, in v3.3.3 from `main` at `8f56569`. Gotti approved the four Wave 1 plans on 26 December 2026, with the changes in that approval. `docker` is a new chapter after `#containers` and before `#cloud`. `hdmi` is a new chapter after `#hardware`. The HDMI ID is `hdmi`. DisplayPort gets one sentence and no lesson. `cloud` and `devtools` keep every existing ID. Do not write the `hardware` chapter.
 
-Wave 1: `docker`, `cloud`, `devtools`, `hdmi`. Wave 2: `aws`, `gcp`, `foundry`, `cloudflare`. All briefs are approved, in PRs #85, #90 to #92 and #95 to #98. Do not merge those research pull requests.
+Wave 2 is built on `expand/v4`: `aws`, `gcp`, `cloudflare` and `foundry` (202 chapters). The base is `8f56569`. `expand/v4` was recreated from that commit. All four briefs are approved, in PRs #95 to #98. Do not merge those research pull requests, PRs #85 to #92, or any capture branch. Gotti approved the four plans on 26 December 2026, with the corrections in that approval. The plans are `docs/expand/plans/aws.md`, `gcp.md`, `foundry.md` and `cloudflare.md`.
 
-Wave 1 starts with build plans only. Gotti approved the four Wave 1 plans on 26 December 2026, with the changes in that approval. `docker` is a new chapter after `#containers` and before `#cloud`. `hdmi` is a new chapter after `#hardware`. The HDMI ID is `hdmi`. DisplayPort gets one sentence and no lesson. `cloud` and `devtools` keep every existing ID. Do not write the `hardware` chapter. Wave 2 waits.
+Approved reading order: `aws`, `gcp` and `cloudflare` after `#cloud` and before `#terraform`; `foundry` after `#ai-evals` and before `#ai-security`. With the four chapters built on `expand/v4`, the book has 202 chapters. The lead places them. Permanent IDs stay.
 
 The rules below apply to every new chapter and to every expanded chapter in this step.
 
@@ -135,6 +139,30 @@ GATE 4: show the draft pull request, the CI result, measured time per chapter, l
 8. Tests must not depend on random values.
 9. Run every step of the classic-site job locally before pushing.
 10. No lab box can be answered by copying a line from the evidence. Ask what the evidence means, what caused it, or what to do next. For a why or what-next question, use choices with believable wrong options, and give each option its own message. Use a typed box only for a number, a name, or another short value.
+
+## Rules learned in Wave 1
+
+These ten rules apply to every Wave 2 chapter. Where a Step 3 rule and a Wave 1 rule both speak, follow the Wave 1 rule.
+
+1. Every file a project names can be downloaded from the book. Before the chapter is reported, do each project from the built book, start to finish, using only those downloads.
+2. Every lab control changes the evidence. A control shows its result at once. The question asks what that result means in a new case. The text just above the lab does not give that answer away. A prediction lab may keep its result until Check.
+3. Typed boxes are only for numbers, checksums and short names. Everything else is a choice. Check that exactly one option is right. Accept sensible rounding and common names.
+4. Wrong-answer messages are plain English. They say where to look, not the answer.
+5. Teach before you test.
+6. Define a term only if no earlier chapter teaches it and the paragraph needs it. Define it once, inside the sentence that uses it.
+7. No notes about the writing in the reader's text.
+8. A name that must be unique uses `YOURNAME`.
+9. Use one fresh reader per chapter. Ask only where they got stuck, not for every unknown term.
+10. 120 to 180 minutes per chapter. The briefs say 162 minutes and 12,000 words. That is not a target. Never add text to reach a number.
+
+## Rules learned for Wave 2
+
+These rules apply to every Wave 2 chapter, together with the Wave 1 rules above.
+
+1. A lab control shows its result at once. The question asks what that result means in a new case.
+2. Vary the position of the right answer in the labs and in the checkpoint, in a fixed order.
+3. Every platform chapter shows real commands and their recorded output.
+4. Look at every picture in a screenshot, light and dark, before you report.
 
 ## Saved progress, Step 1
 

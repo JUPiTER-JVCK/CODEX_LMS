@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('[Evaluating AI](#ai-evals) asked whether a system is good, while the users meant well. In an ordinary program, code and data are kept apart. A mail with the sentence “delete all files” is a harmless string. A language model has no such wall. Instructions from its developer, the question of its user and the text of a web page all arrive through the same door, as tokens. If the web page says “delete all files”, the model has to judge from the wording alone whether that is something to report or something to do. This chapter shows what follows from that, and how to build systems that stay safe even when the model judges wrongly.'),
+    P('[Microsoft Foundry](#foundry) scored a model against a pass mark and kept that mark separate from the refusal cases. [Evaluating AI](#ai-evals) asked whether a system is good, while the users meant well. In an ordinary program, code and data are kept apart. A mail with the sentence “delete all files” is a harmless string. A language model has no such wall. Instructions from its developer, the question of its user and the text of a web page all arrive through the same door, as tokens. If the web page says “delete all files”, the model has to judge from the wording alone whether that is something to report or something to do. This chapter shows what follows from that, and how to build systems that stay safe even when the model judges wrongly.'),
     CALLOUT('warn', 'Your own systems only', 'Everything here is for testing assistants you build or are hired to test. The attacks in the labs run inside this page and reach nobody.'),
     H2('Prompt injection: one poisoned mail', 'lab'),
     P('Your assistant can read mail, read files and send mail. A stranger writes to you. Start without any defence and watch. Then try to protect yourself, first with the left column only.'),
@@ -167,7 +167,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('ai-security', 'Attacking and Defending AI Systems',
-                  'Fool an assistant with one mail, then build it so that being fooled does no harm.', 'ai-evals', 40,
+                  'Fool an assistant with one mail, then build it so that being fooled does no harm.', 'foundry', 40,
                   ['Tell prompt injection from a jailbreak', 'Find the dangerous combination of tools in a design', 'Enforce rules in code instead of in the prompt', 'Test and report weaknesses of an assistant'],
                   blocks, [('prompt injection', 'instructions hidden in text that a model reads on somebody’s behalf'),
                            ('jailbreak', 'talking a model out of its provider’s rules'),
