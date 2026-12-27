@@ -174,11 +174,12 @@ def test_paste(browser):
       return {
         on: b.classList.contains('on'),
         inside: br.left >= qr.left && br.right <= qr.right + 1 && br.top >= qr.top - 1 && br.bottom <= qr.bottom + 1,
+        rightGap: Math.round((qr.right - br.right) * 10) / 10,
         padRight: parseFloat(q.style.paddingRight) || 0,
       };
     }""")
-    check(btn_info['on'] and btn_info['inside'] and btn_info['padRight'] >= 40,
-          'T6: Paste button appears inside wide single-line input with right padding %s' % btn_info)
+    check(btn_info['on'] and btn_info['inside'] and 2 <= btn_info['rightGap'] <= 10 and btn_info['padRight'] >= 40,
+          'T6: Paste button sits inside right edge of #q with right padding %s' % btn_info)
 
     page.evaluate("""() => {
       window.__qInputs = 0;
@@ -398,13 +399,23 @@ def test_bar_signal(browser):
     page.wait_for_timeout(150)
     check(bar_msgs() == [True, False, True, False], 'T3: pointer within 56px of top restores bar %s' % bar_msgs())
 
-    # Scroll down again -> quiet:true, then open new chapter -> quiet:false
+    # Scroll down -> jump to a section inside the same chapter -> scroll down again sends quiet:true again
     page.mouse.move(400, 400)
     page.evaluate('() => window.scrollTo(0, 1950)')
     page.wait_for_timeout(150)
+    page.evaluate('() => { location.hash = "#dns/resolution"; }')
+    page.wait_for_timeout(600)
+    check(bar_msgs() == [True, False, True, False, True, False],
+          'T3: jumping to a section resets bar and sends quiet:false %s' % bar_msgs())
+    page.mouse.wheel(0, 400)
+    page.wait_for_timeout(300)
+    check(bar_msgs() == [True, False, True, False, True, False, True],
+          'T3: scrolling down again after section jump sends quiet:true again %s' % bar_msgs())
+
+    # Opening a new chapter sends quiet:false
     page.evaluate('() => { location.hash = "#tcp"; }')
     page.wait_for_timeout(350)
-    check(bar_msgs() == [True, False, True, False, True, False],
+    check(bar_msgs() == [True, False, True, False, True, False, True, False],
           'T3: opening a new chapter sends quiet:false %s' % bar_msgs())
 
     # Also verify app-mode rail and app-mode codexClipboard bridge

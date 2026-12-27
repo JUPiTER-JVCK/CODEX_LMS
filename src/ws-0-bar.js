@@ -48,7 +48,7 @@
     }
   }
 
-  function onPageChange() {
+  function reset() {
     lastY = window.scrollY || 0;
     anchorY = lastY;
     dir = 0;
@@ -57,5 +57,6 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('pointermove', onPointerMove, { passive: true });
-  document.addEventListener('codex:page', onPageChange);
+  window.addEventListener('hashchange', reset);
+  document.addEventListener('codex:page', reset);
 })();

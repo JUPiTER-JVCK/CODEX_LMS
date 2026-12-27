@@ -9,6 +9,7 @@
   var btn = null;
   var target = null;
   var savedPad = null;
+  var savedWidth = null;
   var paddedEl = null;
   var okTimer = 0;
   var posRaf = 0;
@@ -45,8 +46,11 @@
     if (!paddedEl) return;
     if (savedPad === null || savedPad === '') paddedEl.style.removeProperty('padding-right');
     else paddedEl.style.paddingRight = savedPad;
+    if (savedWidth === null || savedWidth === '') paddedEl.style.removeProperty('width');
+    else paddedEl.style.width = savedWidth;
     paddedEl = null;
     savedPad = null;
+    savedWidth = null;
   }
 
   function ensureButton() {
@@ -89,10 +93,14 @@
       if (paddedEl !== target) {
         restorePadding();
         savedPad = target.style.paddingRight;
+        savedWidth = target.style.width;
         paddedEl = target;
-        var basePad = parseFloat(getComputedStyle(target).paddingRight) || 0;
+        var cs = getComputedStyle(target);
+        var basePad = parseFloat(cs.paddingRight) || 0;
+        if (cs.boxSizing === 'border-box') target.style.width = r.width + 'px';
         target.style.paddingRight = Math.max(basePad, bw + 12) + 'px';
       }
+      r = target.getBoundingClientRect();
       top = r.top + (r.height - bh) / 2;
       left = r.right - bw - 6;
     } else {
@@ -232,7 +240,10 @@
   document.addEventListener('focusin', onFocusIn, true);
   document.addEventListener('focusout', onFocusOut, true);
   document.addEventListener('scroll', schedulePosition, true);
-  window.addEventListener('resize', schedulePosition, { passive: true });
+  window.addEventListener('resize', function () {
+    if (paddedEl) restorePadding();
+    schedulePosition();
+  }, { passive: true });
   document.addEventListener('codex:page', function () {
     if (target && !target.isConnected) hide();
   });

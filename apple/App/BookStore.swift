@@ -23,10 +23,12 @@ final class BookStore {
     private(set) var pageReady = false
     private(set) var canGoBack = false
     private(set) var canGoForward = false
-    /// True on macOS while the reader has scrolled down and the title bar fades to quiet mode.
-    private(set) var barQuiet = false
+    /// Last quiet state reported by the page (`ws-0-bar.js`).
+    private var pageBarQuiet = false
     /// True on macOS while a menu is open, so the toolbar never fades out under the reader's pointer.
     private(set) var menuOpen = false
+    /// True on macOS while the reader has scrolled down and no menu is open.
+    var barQuiet: Bool { pageBarQuiet && !menuOpen }
     /// Parts that are open in the sidebar, saved between launches.
     private(set) var openParts: Set<String> {
         didSet { UserDefaults.standard.set(openParts.sorted(), forKey: Self.openPartsKey) }
@@ -82,6 +84,7 @@ final class BookStore {
         web.onSave = { [unowned self] json in self.savePageState(json) }
         web.onRoute = { [unowned self] id, sec, title in self.didRoute(id: id, section: sec, title: title) }
         web.onLoaded = { [unowned self] in
+            self.pageBarQuiet = false
             self.web.apply(theme: self.state.theme)
             self.pageReady = true
         }
@@ -91,14 +94,13 @@ final class BookStore {
         }
         #if os(macOS)
         web.onBarQuiet = { [unowned self] quiet in
-            self.barQuiet = quiet && !self.menuOpen
+            self.pageBarQuiet = quiet
         }
         let center = NotificationCenter.default
         menuObservers = [
             center.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated {
                     self?.menuOpen = true
-                    self?.barQuiet = false
                 }
             },
             center.addObserver(forName: NSMenu.didEndTrackingNotification, object: nil, queue: .main) { [weak self] _ in
@@ -127,7 +129,6 @@ final class BookStore {
         if id == currentPage && section.isEmpty && currentSection.isEmpty { return }
         currentPage = id
         currentSection = section
-        barQuiet = false
         web.navigate(to: route)
     }
 
@@ -176,7 +177,6 @@ final class BookStore {
         currentPage = id
         currentSection = section
         currentTitle = toc.title(of: id) ?? Inline.plain(title)
-        barQuiet = false
     }
 
     // MARK: text size

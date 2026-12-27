@@ -12,7 +12,7 @@ struct ContentView: View {
 
     private var barQuiet: Bool {
         #if os(macOS)
-        store.barQuiet && !voiceOverEnabled && !store.menuOpen
+        store.barQuiet && !voiceOverEnabled
         #else
         false
         #endif
