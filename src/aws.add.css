@@ -10,7 +10,8 @@
 .aws-card { border: 1px solid var(--line, #888); padding: 0.4rem 0.6rem; max-width: 100%; }
 .aws-result { margin: 0.5rem 0 0; font-weight: 650; }
 .aws-fig { max-height: none; border: 0; padding: 0; overflow-x: auto; }
-.aws-fig svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.aws-fig svg, .aws-fig.art svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.aws-fig.art { margin: 0.4rem 0; }
 @media (max-width: 420px) {
   .aws-row, .aws-controls, .aws-cards { flex-direction: column; align-items: stretch; }
   .aws-row label, .aws-controls label { min-width: 0; }

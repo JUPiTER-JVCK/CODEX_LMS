@@ -12128,7 +12128,7 @@
    "sub": "Name the account, the Region, the badge and the door rule, then say who can read one object.",
    "part": "srv",
    "section": "Running services",
-   "time": 125,
+   "time": 150,
    "level": "intermediate",
    "sections": [
     {

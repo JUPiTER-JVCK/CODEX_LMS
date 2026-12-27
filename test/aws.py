@@ -1,11 +1,8 @@
-"""AWS labs: controls change the evidence, the outcome stays hidden until Check, and project downloads keep their hashes.
-
-usage: python3 test/aws.py        (needs dist/ served, see test/served.py)
-"""
-import hashlib
-import re
+#!/usr/bin/env python3
+"""AWS chapter: labs show a control result at once, downloads match the shipped files.
+Needs dist/ served, see test/served.py."""
+import hashlib, os, re, sys
 from pathlib import Path
-
 from playwright.sync_api import sync_playwright
 from served import BASE
 
@@ -13,22 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 bad = []
 
 
-def check(cond, msg):
-    print('ok  ' if cond else 'FAIL', msg)
-    if not cond:
-        bad.append(msg)
+def check(ok, what):
+    if not ok:
+        bad.append(what)
+        print('FAIL', what)
 
 
-def mount(page, widget):
-    return page.locator('.wmount[data-w="%s"]' % widget).first
-
-
-def evidence(lab):
-    return lab.locator('.aws-evidence').first.inner_text()
-
-
-def result(lab):
-    return lab.locator('.aws-result').first.inner_text()
+def mount(page, name):
+    return page.locator('.wmount[data-w="%s"]' % name)
 
 
 def press(lab, name):
@@ -37,6 +26,14 @@ def press(lab, name):
 
 def choose(lab, label, value):
     lab.locator('label', has_text=label).locator('select').select_option(value)
+
+
+def evidence(lab):
+    return lab.locator('.aws-evidence').inner_text()
+
+
+def result(lab):
+    return lab.locator('.aws-result').inner_text()
 
 
 def pick(lab, field_id, value):
@@ -50,62 +47,56 @@ def main():
         page.goto(BASE + 'aws')
         page.wait_for_timeout(600)
 
+        for name in ('awsregionsfig', 'awskeysfig', 'awspolicyfig', 'awsvpcfig'):
+            fig = mount(page, name)
+            check(fig.locator('.aws-fig.art').count() == 1, name + ' has the art class')
+
         region = mount(page, 'awsregion')
-        check(region.count() == 1, 'region lab is on the page')
-        check('reservations' not in evidence(region), 'region lab hides the list before Check')
-        choose(region, 'Client Region', 'us-east-1')
-        choose(region, 'Service', 'ec2')
-        press(region, 'List')
         choose(region, 'Client Region', 'eu-west-1')
-        choose(region, 'Service', 'ec2')
         press(region, 'List')
-        choose(region, 'Service', 's3')
-        press(region, 'List')
-        check('codex-region-east' not in evidence(region), 'region lab still hides the S3 list before Check')
-        pick(region, 'lab-aws-region-what', 'both')
+        check('Reservations: none' in evidence(region), 'region lab shows the empty list at once')
+        pick(region, 'lab-aws-region-what', 'gone')
         press(region, 'Check')
-        check('wrong' in result(region).lower() or 'EC2' in result(region), 'region lab rejects the both-hide answer')
-        pick(region, 'lab-aws-region-what', 'follow')
+        check('wrong' in result(region).lower() or 'empty list' in result(region).lower(), 'region lab rejects the gone answer')
+        pick(region, 'lab-aws-region-what', 'region')
         press(region, 'Check')
-        check('codex-region-east' in evidence(region), 'region lab shows the list after Check')
-        check('0 reservations' in result(region) or 'codex-region-east' in result(region), 'region lab accepts the right choice')
+        check('launch Region' in result(region), 'region lab accepts the Region check')
 
         profile = mount(page, 'awsprofile')
-        check('[profile lab]' in evidence(profile), 'profile lab shows the config file')
-        check('Region used' not in evidence(profile), 'profile lab hides the Region before Check')
-        choose(profile, 'Profile', 'lab')
-        press(profile, 'Run a command that omits --region')
-        check('eu-west-1' not in evidence(profile).split('Command:')[-1], 'profile lab does not name the command Region before Check')
-        pick(profile, 'lab-aws-profile-region', 'us-east-1')
-        press(profile, 'Check')
-        check('wrong' in result(profile).lower(), 'profile lab rejects the default Region for lab')
+        press(profile, 'Run with this profile')
+        check('Region used: eu-west-1' in evidence(profile), 'profile lab shows the profile Region at once')
+        press(profile, 'Add --region us-east-1')
+        check('--region us-east-1' in evidence(profile) and 'Region used: us-east-1' in evidence(profile), 'profile lab shows the --region override at once')
         pick(profile, 'lab-aws-profile-region', 'eu-west-1')
         press(profile, 'Check')
-        check('Region used: eu-west-1' in evidence(profile), 'profile lab shows the Region after Check')
+        check('wrong' in result(profile).lower() or 'setting' in result(profile).lower(), 'profile lab rejects the profile Region for the flag')
+        pick(profile, 'lab-aws-profile-region', 'us-east-1')
+        press(profile, 'Check')
+        check('us-east-1' in result(profile), 'profile lab accepts the --region override')
 
         role = mount(page, 'awsrole')
-        check('ASIA' not in evidence(role), 'role lab hides the session before Check')
         press(role, 'Assume lab-reader')
-        check('ASIA' not in evidence(role), 'role lab still hides the prefix before Check')
-        pick(role, 'lab-aws-role-keeps', 'role')
+        check('ASIA' in evidence(role), 'role lab shows the session at once')
+        pick(role, 'lab-aws-role-keeps', 'reuse')
         press(role, 'Check')
-        check('wrong' in result(role).lower(), 'role lab rejects the role card')
-        pick(role, 'lab-aws-role-keeps', 'user')
+        check('expir' in result(role).lower(), 'role lab rejects reusing the expired session')
+        pick(role, 'lab-aws-role-keeps', 'again')
         press(role, 'Check')
-        check('ASIA' in evidence(role), 'role lab shows the prefix after Check')
-        check('temporary' in result(role), 'role lab accepts the user card')
+        check('Assume the role again' in result(role), 'role lab accepts a new session')
 
         signed = mount(page, 'awssigned')
         press(signed, 'Read note.txt')
+        check('read succeeded' in evidence(signed), 'signed lab shows the reader result at once')
         choose(signed, 'User', 'bare')
         press(signed, 'Read note.txt')
-        check('AccessDenied' not in evidence(signed), 'signed lab hides the read result before Check')
-        pick(signed, 'lab-aws-signed-who', 'reader')
+        check('AccessDenied' in evidence(signed), 'signed lab shows the bare refusal at once')
+        check('reader policy' in evidence(signed) and 'bare policy' in evidence(signed), 'signed lab shows both policies')
+        pick(signed, 'lab-aws-signed-who', 'star')
         press(signed, 'Check')
-        check('wrong' in result(signed).lower(), 'signed lab rejects reader as the refused user')
-        pick(signed, 'lab-aws-signed-who', 'bare')
+        check('every other object' in result(signed), 'signed lab rejects a bucket-wide grant')
+        pick(signed, 'lab-aws-signed-who', 'one')
         press(signed, 'Check')
-        check('AccessDenied' in evidence(signed), 'signed lab shows the result after Check')
+        check('one object' in result(signed), 'signed lab accepts the one-object grant')
 
         public = mount(page, 'awspublic')
         check('Checker:' not in evidence(public), 'public lab hides the checker result before Check')
@@ -120,17 +111,16 @@ def main():
         check('refused' in result(public) or 'documented' in result(public), 'public lab accepts refused when the flag comes first')
 
         instance = mount(page, 'awsinstance')
-        check('terminated' not in evidence(instance), 'instance lab hides the state after terminate before Check')
         press(instance, 'Launch')
         press(instance, 'Read the rule')
         press(instance, 'Terminate')
-        check('terminated' not in evidence(instance), 'instance lab still hides terminated before Check')
-        pick(instance, 'lab-aws-instance-after', 'rule')
+        check('terminated' in evidence(instance), 'instance lab shows terminated at once')
+        pick(instance, 'lab-aws-instance-after', 'none')
         press(instance, 'Check')
-        check('wrong' in result(instance).lower(), 'instance lab rejects the deleted-rule answer')
-        pick(instance, 'lab-aws-instance-after', 'gone')
+        check('group' in result(instance).lower(), 'instance lab rejects the deleted-rule answer')
+        pick(instance, 'lab-aws-instance-after', 'same')
         press(instance, 'Check')
-        check('terminated' in evidence(instance), 'instance lab shows terminated after Check')
+        check('same rule' in result(instance), 'instance lab accepts the same rule')
 
         records = mount(page, 'awsrecords')
         press(records, 'Write the log')
@@ -138,26 +128,22 @@ def main():
         press(records, 'Create the trail')
         press(records, 'Delete the trail')
         check('Trail list: empty' in evidence(records), 'records lab shows the empty trail list')
-        check('90 days' not in evidence(records), 'records lab does not print the Event history answer')
-        pick(records, 'lab-aws-records-still', 'gone')
+        pick(records, 'lab-aws-records-still', 'read')
         press(records, 'Check')
-        check('wrong' in result(records).lower(), 'records lab rejects the nothing-left answer')
-        pick(records, 'lab-aws-records-still', 'history')
+        check('data event' in result(records), 'records lab rejects the object read')
+        pick(records, 'lab-aws-records-still', 'stop')
         press(records, 'Check')
-        check('Event history' in result(records), 'records lab accepts Event history')
+        check('20 days' in result(records), 'records lab accepts the stop from 20 days ago')
 
         teardown = mount(page, 'awsteardown')
-        check('note.txt' in evidence(teardown), 'teardown lab shows the object still in the bucket')
         press(teardown, 'Try to delete the bucket')
-        check('BucketNotEmpty' not in evidence(teardown), 'teardown lab hides the error before Check')
+        check('BucketNotEmpty' in evidence(teardown), 'teardown lab shows BucketNotEmpty at once')
         pick(teardown, 'lab-aws-teardown-first', 'users')
         press(teardown, 'Check')
-        check('wrong' in result(teardown).lower(), 'teardown lab rejects deleting the users first')
+        check('users' in result(teardown).lower(), 'teardown lab rejects deleting the users first')
         pick(teardown, 'lab-aws-teardown-first', 'object')
         press(teardown, 'Check')
-        check('BucketNotEmpty' in evidence(teardown), 'teardown lab shows BucketNotEmpty after Check')
-        press(teardown, 'Delete the object, then the bucket')
-        check('Users: bare, denied, reader' in evidence(teardown), 'teardown lab lists the users after the bucket is gone')
+        check('Delete the object' in result(teardown), 'teardown lab accepts deleting the object next')
 
         downloads = page.locator('.wmount[data-w="wavedl"]').first
         check(downloads.count() == 1, 'project download widget is on the page')

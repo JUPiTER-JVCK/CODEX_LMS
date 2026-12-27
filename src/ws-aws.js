@@ -38,7 +38,7 @@
   }
   function fig(title, about, label, view, draw) {
     const root = V.card(title, about);
-    const box = h('div', { class: 'aws-fig' });
+    const box = h('div', { class: 'aws-fig art' });
     box.setAttribute('role', 'img');
     box.setAttribute('aria-label', label);
     const svg = V.s('svg', { viewBox: view, width: '760', height: view.split(' ')[3] });
@@ -48,109 +48,117 @@
     return root;
   }
   function add(svg, name, attrs) { svg.append(V.s(name, attrs)); }
-  function label(svg, x, y, text) { add(svg, 'text', { x: x, y: y, class: 'tx', text: text }); }
-  function panel(svg, x, y, w, hgt) { add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 6, class: 'panel' }); }
+  function label(svg, x, y, text, cls) { add(svg, 'text', { x: x, y: y, class: cls || 'tx', text: text }); }
+  function panel(svg, x, y, w, hgt, cls) { add(svg, 'rect', { x: x, y: y, width: w, height: hgt, rx: 8, class: cls || 'panel' }); }
+  function arrow(svg, d, cls) { add(svg, 'path', { d: d, class: (cls || 'sa') + ' w3' }); }
+  function head(svg, points, cls) { add(svg, 'polygon', { points: points, class: cls || 'a' }); }
 
   W.awsregionsfig = function () {
     return fig('An account with two Regions', 'A visit names one site. The other site is not on that visit.',
-      'One account drawn as a building with two Region sites', '0 0 760 220', function (svg) {
-        panel(svg, 20, 20, 720, 180);
-        label(svg, 40, 50, 'Account');
-        panel(svg, 50, 70, 300, 110);
-        panel(svg, 410, 70, 300, 110);
-        label(svg, 70, 100, 'Region us-east-1');
-        label(svg, 70, 130, 'bucket and instance live here');
-        label(svg, 430, 100, 'Region eu-west-1');
-        label(svg, 430, 130, 'a visit here does not list them');
+      'One account with a visit to us-east-1 and a separate eu-west-1 site', '0 0 760 230', function (svg) {
+        panel(svg, 16, 16, 728, 190, 'panel');
+        add(svg, 'rect', { x: 16, y: 16, width: 728, height: 190, rx: 8, class: 'smu w2' });
+        label(svg, 36, 42, 'one account', 'tb');
+        panel(svg, 40, 58, 320, 120, 'a');
+        label(svg, 200, 86, 'us-east-1', 'tp mid');
+        label(svg, 200, 114, 'bucket and instance', 'tp mid');
+        label(svg, 200, 142, 'this visit', 'tp mid');
+        panel(svg, 400, 58, 320, 120, 'mu');
+        add(svg, 'rect', { x: 400, y: 58, width: 320, height: 120, rx: 8, class: 'smu w2 dash' });
+        label(svg, 560, 96, 'eu-west-1', 'tb mid');
+        label(svg, 560, 126, 'not on this visit', 'tx mid');
+        arrow(svg, 'M200 178 V192', 'sa');
+        head(svg, '200,202 194,190 206,190', 'a');
+        label(svg, 200, 220, 'the client names this Region', 'ta mid');
+        arrow(svg, 'M360 118 H388', 'smu');
+        head(svg, '400,118 388,112 388,124', 'mu3');
+        label(svg, 560, 220, 'the other site stays apart', 'tx mid');
       });
   };
   W.awskeysfig = function () {
     return fig('A user key beside a role session', 'The user card can keep a long-term key. The role session expires.',
-      'A user key card beside a role session card', '0 0 760 200', function (svg) {
-        panel(svg, 30, 30, 330, 140);
-        panel(svg, 400, 30, 330, 140);
-        label(svg, 50, 70, 'IAM user');
-        label(svg, 50, 100, 'named badge');
-        label(svg, 50, 130, 'may keep a long-term key');
-        label(svg, 420, 70, 'Role session');
-        label(svg, 420, 100, 'visitor badge');
-        label(svg, 420, 130, 'temporary key and a token');
+      'A user key card, an assume arrow, and a role session card', '0 0 760 210', function (svg) {
+        panel(svg, 24, 36, 280, 130, 'a');
+        label(svg, 164, 72, 'IAM user', 'tp mid');
+        label(svg, 164, 102, 'named badge', 'tp mid');
+        label(svg, 164, 132, 'long-term key stays here', 'tp mid');
+        arrow(svg, 'M304 100 H444', 'sb');
+        head(svg, '456,100 444,94 444,106', 'b');
+        label(svg, 380, 88, 'assume', 'tb mid');
+        panel(svg, 456, 36, 280, 130, 'b');
+        label(svg, 596, 72, 'role session', 'tp mid');
+        label(svg, 596, 102, 'temporary key', 'tp mid');
+        label(svg, 596, 132, 'expires', 'tp mid');
+        label(svg, 24, 192, 'The role itself keeps no long-term key.', 'tx');
       });
   };
   W.awsvpcfig = function () {
     return fig('A VPC with one subnet and one rule', 'The instance sits in the subnet. The security group is the door rule.',
-      'A VPC box containing one subnet, one instance and one security-group rule', '0 0 760 220', function (svg) {
-        panel(svg, 20, 20, 720, 180);
-        label(svg, 40, 50, 'VPC 10.0.0.0/16');
-        panel(svg, 50, 70, 400, 110);
-        label(svg, 70, 100, 'Subnet 10.0.1.0/24');
-        label(svg, 70, 140, 'one instance');
-        panel(svg, 480, 70, 230, 110);
-        label(svg, 500, 110, 'Security group');
-        label(svg, 500, 145, 'door rule on the room');
+      'A VPC containing one subnet, one instance and one security-group rule', '0 0 760 248', function (svg) {
+        panel(svg, 16, 16, 728, 196, 'panel');
+        add(svg, 'rect', { x: 16, y: 16, width: 728, height: 196, rx: 8, class: 'sa w2' });
+        label(svg, 36, 44, 'VPC', 'tb');
+        panel(svg, 40, 60, 400, 128, 'mu');
+        label(svg, 240, 88, 'subnet', 'tb mid');
+        panel(svg, 120, 104, 240, 60, 'a');
+        label(svg, 240, 140, 'instance', 'tp mid');
+        panel(svg, 480, 70, 230, 110, 'ok');
+        label(svg, 595, 108, 'security group', 'tp mid');
+        label(svg, 595, 138, 'TCP 443', 'tp mid');
+        arrow(svg, 'M360 134 H468', 'sok');
+        head(svg, '480,134 468,128 468,140', 'ok');
+        label(svg, 420, 124, 'rule', 'tb mid');
+        label(svg, 36, 234, 'Terminate the instance. The rule stays on the group.', 'tx');
       });
   };
   W.awspolicyfig = function () {
     return fig('A public policy beside the block flags', 'Order decides whether a new public policy is refused. Restrict Public Buckets cuts anonymous access under a policy already attached.',
-      'A public policy card beside Block Public Policy and Restrict Public Buckets', '0 0 760 200', function (svg) {
-        panel(svg, 20, 30, 300, 140);
-        panel(svg, 360, 30, 380, 140);
-        label(svg, 40, 80, 'Public policy');
-        label(svg, 40, 120, 'allows anonymous read');
-        label(svg, 380, 70, 'Block Public Policy');
-        label(svg, 380, 105, 'refuses a new public policy');
-        label(svg, 380, 140, 'Restrict Public Buckets');
+      'A public policy card beside Block Public Policy and Restrict Public Buckets', '0 0 760 220', function (svg) {
+        panel(svg, 24, 28, 280, 120, 'warn');
+        label(svg, 164, 72, 'public policy', 'tp mid');
+        label(svg, 164, 104, 'anonymous read', 'tp mid');
+        arrow(svg, 'M304 88 H388', 'swarn');
+        head(svg, '400,88 388,82 388,94', 'warn');
+        panel(svg, 400, 20, 330, 64, 'bad');
+        label(svg, 565, 58, 'Block Public Policy', 'tp mid');
+        panel(svg, 400, 100, 330, 64, 'b');
+        label(svg, 565, 138, 'Restrict Public Buckets', 'tp mid');
+        label(svg, 24, 188, 'A flag that comes first can refuse a new public policy.', 'tx');
+        label(svg, 24, 208, 'A policy already attached stays until you remove it.', 'tx');
       });
   };
 
   W.awsregion = function (args) {
     const a = args || {};
     const id = a.id || 'lab-aws-region';
-    const root = V.card(a.title || 'Which Region this client names', a.about || 'Choose the client Region and the service. The list stays hidden until Check.');
-    root.append(note('Recorded Moto notes from 26 December 2026. A real AWS listing needs an account. List EC2 in us-east-1, list EC2 in eu-west-1, and list S3 in eu-west-1 before Check.'));
-    let region = 'us-east-1', service = 'ec2', listed = false, sawEastEc2 = false, sawWestEc2 = false, sawWestS3 = false, checked = false;
+    const root = V.card(a.title || 'An empty EC2 list in eu-west-1', a.about || 'List the instance, then say what you check before you call it gone.');
+    root.append(note('The list appears as soon as you press List.'));
+    let region = 'us-east-1', listed = false;
     const controls = h('div', { class: 'aws-controls' });
     V.select(controls, 'Client Region', [['us-east-1', 'us-east-1'], ['eu-west-1', 'eu-west-1']], function (v) { region = v; listed = false; draw(); }, 'us-east-1');
-    V.select(controls, 'Service', [['ec2', 'EC2'], ['s3', 'S3']], function (v) { service = v; listed = false; draw(); }, 'ec2');
-    V.button(controls, 'List', function () {
-      listed = true;
-      if (service === 'ec2' && region === 'us-east-1') sawEastEc2 = true;
-      if (service === 'ec2' && region === 'eu-west-1') sawWestEc2 = true;
-      if (service === 's3' && region === 'eu-west-1') sawWestS3 = true;
-      draw();
-    });
-    const ev = evidence('Client Region, service and list');
-    function listing() {
-      if (service === 'ec2' && region === 'us-east-1') return 'EC2 reservations: 1';
-      if (service === 'ec2') return 'EC2 reservations: 0';
-      return 'S3 buckets: codex-region-east';
-    }
+    V.button(controls, 'List', function () { listed = true; draw(); });
+    const ev = evidence('Client Region and EC2 list');
     function draw() {
-      const lines = ['Client Region: ' + region, 'Service: ' + service];
-      if (!listed) lines.push('Press List. The list stays hidden until Check.');
-      else if (!checked) lines.push('The list is ready. Check to read it.');
-      else lines.push(listing());
+      const lines = ['Client Region: ' + region, 'Command: aws ec2 describe-instances'];
+      if (!listed) lines.push('Press List to read this Region.');
+      else if (region === 'us-east-1') lines.push('Instance: i-7331597c580c96d20  running  us-east-1a');
+      else lines.push('Reservations: none');
       ev.textContent = lines.join('\n');
     }
     const opts = [
-      { v: 'follow', text: 'The EC2 list follows the client Region. The S3 list still names the bucket created in the other Region.', ok: true },
-      { v: 'both', text: 'Both services hide every resource that was created in the other Region.', ok: false, msg: 'That choice is wrong. After Check, compare the eu-west-1 EC2 list with the eu-west-1 S3 list.' },
-      { v: 's3only', text: 'Only the S3 client follows the Region. An EC2 client lists every Region.', ok: false, msg: 'That choice is wrong. Look at the EC2 list after you name eu-west-1.' },
+      { v: 'gone', text: 'Nothing. An empty list means the instance was deleted.', ok: false, msg: 'An empty list is only this Region. Look at the Region the client named.' },
+      { v: 'region', text: 'The Region named by the client, and the Region where the instance was launched.', ok: true },
+      { v: 'bucket', text: 'The bucket list, because S3 and EC2 use the same Region rule.', ok: false, msg: 'A bucket list does not say whether this instance still exists. Look at the EC2 list in the launch Region.' },
     ];
     const form = h('div', { class: 'aws-form' });
-    const ans = field(form, id, 'what', 'What this pair of clients shows', opts);
+    const ans = field(form, id, 'what', 'describe-instances shows nothing in eu-west-1. What do you check before saying the instance is gone?', opts);
     const out = resultBox();
     const row = h('div', { class: 'aws-row' });
     V.button(row, 'Check', function () {
-      if (!sawEastEc2 || !sawWestEc2 || !sawWestS3) {
-        setResult(out, 'List EC2 in us-east-1, list EC2 in eu-west-1, and list S3 in eu-west-1. Then check.', 'bad');
-        return;
-      }
+      if (!listed) { setResult(out, 'List one Region first, then check.', 'bad'); return; }
       const msg = gradeChoice(ans, opts, 'The answer is empty. Choose an answer, then check again.');
-      checked = true;
-      draw();
       if (msg) setResult(out, msg, 'bad');
-      else setResult(out, 'The eu-west-1 EC2 client listed 0 reservations. The eu-west-1 S3 client still named codex-region-east.', 'ok');
+      else setResult(out, 'Check the client Region and the launch Region before you say the instance is gone.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
     draw();
@@ -160,47 +168,39 @@
   W.awsprofile = function (args) {
     const a = args || {};
     const id = a.id || 'lab-aws-profile';
-    const root = V.card(a.title || 'A profile and a command with no --region', a.about || 'Read the config file. Choose a profile. The Region stays hidden until Check.');
-    root.append(note('The file has no access key. A real profile needs an account.'));
+    const root = V.card(a.title || 'A profile and a --region flag', a.about || 'Run the profile, then say which Region a --region flag uses.');
+    root.append(note('The file has no access key.'));
     const config = '[default]\nregion = us-east-1\noutput = json\n\n[profile lab]\nregion = eu-west-1\noutput = text';
-    let profile = 'default', ran = false, checked = false;
+    let profile = 'lab', ran = false, overridden = false;
     const controls = h('div', { class: 'aws-controls' });
-    V.select(controls, 'Profile', [['default', 'default'], ['lab', 'lab']], function (v) { profile = v; ran = false; checked = false; draw(); }, 'default');
-    V.button(controls, 'Run a command that omits --region', function () { ran = true; checked = false; draw(); });
-    const ev = evidence('Config file and the chosen profile');
+    V.select(controls, 'Profile', [['default', 'default'], ['lab', 'lab']], function (v) { profile = v; ran = false; overridden = false; draw(); }, 'lab');
+    V.button(controls, 'Run with this profile', function () { ran = true; overridden = false; draw(); });
+    V.button(controls, 'Add --region us-east-1', function () { ran = true; overridden = true; draw(); });
+    const ev = evidence('Config file, profile and Region used');
     function draw() {
-      const lines = [config, '', 'Profile: ' + profile, 'Command: aws ec2 describe-instances'];
-      if (!ran) lines.push('The command has not run.');
-      else if (!checked) lines.push('The command used the chosen profile. The Region stays hidden until Check.');
+      const command = overridden
+        ? 'aws ec2 describe-instances --profile ' + profile + ' --region us-east-1'
+        : 'aws ec2 describe-instances --profile ' + profile;
+      const lines = [config, '', 'Profile: ' + profile, 'Command: ' + command];
+      if (!ran) lines.push('Press Run to see the Region.');
+      else if (overridden) lines.push('Region used: us-east-1');
       else lines.push('Region used: ' + (profile === 'lab' ? 'eu-west-1' : 'us-east-1'));
       ev.textContent = lines.join('\n');
     }
-    function optsFor() {
-      const right = profile === 'lab' ? 'eu-west-1' : 'us-east-1';
-      return [
-        { v: 'us-east-1', text: 'us-east-1', ok: right === 'us-east-1', msg: 'That Region is wrong. Look at the region line of the profile you chose.' },
-        { v: 'eu-west-1', text: 'eu-west-1', ok: right === 'eu-west-1', msg: 'That Region is wrong. Look at the region line of the profile you chose.' },
-        { v: 'none', text: 'No Region, because --region was omitted', ok: false, msg: 'Omitting --region does not remove the Region. Look at the profile in the config file.' },
-      ];
-    }
+    const opts = [
+      { v: 'eu-west-1', text: 'eu-west-1, because the lab profile still wins', ok: false, msg: 'Look at which setting the command wrote on its own line.' },
+      { v: 'none', text: 'No Region, because the profile and the flag disagree', ok: false, msg: 'The command still names a Region. Look at the --region value.' },
+      { v: 'us-east-1', text: 'us-east-1, because --region overrides the profile', ok: true },
+    ];
     const form = h('div', { class: 'aws-form' });
-    const ans = field(form, id, 'region', 'Which Region that command uses', optsFor());
+    const ans = field(form, id, 'region', 'The next command adds --region us-east-1. Which Region does it use?', opts);
     const out = resultBox();
     const row = h('div', { class: 'aws-row' });
     V.button(row, 'Check', function () {
-      if (!ran) { setResult(out, 'Choose a profile and run the command that omits --region. Then check.', 'bad'); return; }
-      const opts = optsFor();
-      ans.querySelectorAll('option').forEach(function (node, i) {
-        if (i === 0) return;
-        const opt = opts[i - 1];
-        node.value = opt.v;
-      });
-      const chosen = opts.find(function (o) { return o.v === ans.value; });
-      checked = true;
-      draw();
-      if (!chosen) setResult(out, 'The Region choice is empty. Choose a Region, then check again.', 'bad');
-      else if (!chosen.ok) setResult(out, chosen.msg || 'That Region is wrong. Look at the region line of the profile you chose.', 'bad');
-      else setResult(out, 'The command used the Region named by the chosen profile.', 'ok');
+      if (!overridden) { setResult(out, 'Add --region us-east-1, then check.', 'bad'); return; }
+      const msg = gradeChoice(ans, opts, 'The Region choice is empty. Choose a Region, then check again.');
+      if (msg) setResult(out, msg, 'bad');
+      else setResult(out, 'The --region flag overrides the profile. This command uses us-east-1.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
     draw();
@@ -210,9 +210,9 @@
   W.awsrole = function (args) {
     const a = args || {};
     const id = a.id || 'lab-aws-role';
-    const root = V.card(a.title || 'User card and role card', a.about || 'Read both cards. Assume the role. The session result stays hidden until Check.');
-    root.append(note('Moto assume on 26 December 2026. The full key and the token are not shown.'));
-    let assumed = false, checked = false;
+    const root = V.card(a.title || 'User card and role card', a.about || 'Assume the role. The session appears at once. Then say what to do when it has expired.');
+    root.append(note('Assume the role. The session appears at once.'));
+    let assumed = false;
     const controls = h('div', { class: 'aws-controls' });
     V.button(controls, 'Assume lab-reader', function () { assumed = true; draw(); });
     const ev = evidence('User card, role card and session');
@@ -222,30 +222,27 @@
         'Role card: name lab-reader. The role itself holds no long-term key.',
       ];
       if (!assumed) lines.push('Assume lab-reader to request a session.');
-      else if (!checked) lines.push('The session was requested. Check to read the card.');
       else {
-        lines.push('Assumed-role ARN: arn:aws:sts::123456789012:assumed-role/lab-reader/lab-session');
-        lines.push('Key prefix: ASIA');
-        lines.push('Session token present: yes');
+        lines.push('Assumed-role ARN: arn:aws:sts::123456789012:assumed-role/lab-reader/lab');
+        lines.push('Temporary key prefix: ASIA');
+        lines.push('Expiration: 2026-12-27T02:10:57Z');
       }
       ev.textContent = lines.join('\n');
     }
     const opts = [
-      { v: 'user', text: 'The user card', ok: true },
-      { v: 'role', text: 'The role card', ok: false, msg: 'That card is wrong. Look at which card the roles page says has no long-term credentials.' },
-      { v: 'both', text: 'Both cards, because Assume copies the user key onto the role', ok: false, msg: 'Assume does not copy a user key onto the role. Look at the session prefix after Check.' },
+      { v: 'again', text: 'Assume the role again and use the new session.', ok: true },
+      { v: 'reuse', text: 'Keep using the expired key, because the role itself does not expire.', ok: false, msg: 'The session has an expiration time. Look at that time on the session card.' },
+      { v: 'userkey', text: 'Copy the user long-term key onto the role.', ok: false, msg: 'A role does not keep a long-term key. Look at what Assume returns.' },
     ];
     const form = h('div', { class: 'aws-form' });
-    const ans = field(form, id, 'keeps', 'Which card can keep a long-term key', opts);
+    const ans = field(form, id, 'keeps', 'The session has expired. What do you do next?', opts);
     const out = resultBox();
     const row = h('div', { class: 'aws-row' });
     V.button(row, 'Check', function () {
       if (!assumed) { setResult(out, 'Assume lab-reader, then check.', 'bad'); return; }
-      checked = true;
-      draw();
-      const msg = gradeChoice(ans, opts, 'The card choice is empty. Choose an answer, then check again.');
+      const msg = gradeChoice(ans, opts, 'The answer is empty. Choose an answer, then check again.');
       if (msg) setResult(out, msg, 'bad');
-      else setResult(out, 'The user card can keep a long-term key. The role session used a temporary key.', 'ok');
+      else setResult(out, 'Assume the role again. The new session has its own expiration.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
     draw();
@@ -255,39 +252,39 @@
   W.awssigned = function (args) {
     const a = args || {};
     const id = a.id || 'lab-aws-signed';
-    const root = V.card(a.title || 'Signed read of the lab note', a.about || 'Choose a user. The read result stays hidden until Check.');
-    root.append(note('Moto 5.2.7 with permission checks on, after setup. This is not the project bucket.'));
-    let user = 'reader', tried = {}, checked = false;
+    const root = V.card(a.title || 'Signed read of the lab note', a.about || 'Read the note as both users, then choose the policy change.');
+    root.append(note('Permission checks are on. Each read shows its result at once.'));
+    let user = 'reader', tried = {};
     const controls = h('div', { class: 'aws-controls' });
     V.select(controls, 'User', [['reader', 'reader'], ['bare', 'bare']], function (v) { user = v; draw(); }, 'reader');
     V.button(controls, 'Read note.txt', function () { tried[user] = true; draw(); });
-    const ev = evidence('Selected user, object and read');
-    function resultFor(name) {
-      return name === 'reader' ? 'reader read lab note' : 'bare refused AccessDenied 403';
-    }
+    const ev = evidence('Policies and read results');
     function draw() {
-      const lines = ['User: ' + user, 'Object: note.txt in codex-lab-auth'];
-      if (!tried[user]) lines.push('Press Read. The result stays hidden until Check.');
-      else if (!checked) lines.push('The read was sent. Check to read the result.');
-      else lines.push(resultFor(user));
+      const lines = [
+        'reader policy: Allow s3:GetObject on arn:aws:s3:::codex-aws-lab/note.txt',
+        'bare policy: none',
+        'User: ' + user,
+      ];
+      if (!tried[user]) lines.push('Press Read to see this user.');
+      else lines.push(user === 'reader' ? 'reader: read succeeded' : 'bare: AccessDenied');
+      if (tried.reader) lines.push('reader result: read succeeded');
+      if (tried.bare) lines.push('bare result: AccessDenied');
       ev.textContent = lines.join('\n');
     }
     const opts = [
-      { v: 'bare', text: 'bare is refused, because that user has no policy that allows the read', ok: true },
-      { v: 'reader', text: 'reader is refused, because the object name is note.txt', ok: false, msg: 'That user is wrong. After Check, compare the two read results.' },
-      { v: 'both', text: 'Both users are refused, because Moto never checks a policy', ok: false, msg: 'Permission checks were on for this read. Look at the result for each user after Check.' },
+      { v: 'star', text: 'Allow bare s3:GetObject on arn:aws:s3:::codex-aws-lab/*', ok: false, msg: 'That Resource also names every other object in the bucket. Look at the one object in the question.' },
+      { v: 'reader', text: 'Remove the policy from reader', ok: false, msg: 'That change takes access away from reader. The question is about bare.' },
+      { v: 'one', text: 'Allow bare s3:GetObject on arn:aws:s3:::codex-aws-lab/note.txt only', ok: true },
     ];
     const form = h('div', { class: 'aws-form' });
-    const ans = field(form, id, 'who', 'Which user is refused, and why', opts);
+    const ans = field(form, id, 'who', 'Which change lets bare read this object and nothing more?', opts);
     const out = resultBox();
     const row = h('div', { class: 'aws-row' });
     V.button(row, 'Check', function () {
       if (!tried.reader || !tried.bare) { setResult(out, 'Read note.txt as reader and as bare. Then check.', 'bad'); return; }
-      checked = true;
-      draw();
       const msg = gradeChoice(ans, opts, 'The answer is empty. Choose an answer, then check again.');
       if (msg) setResult(out, msg, 'bad');
-      else setResult(out, 'bare was refused. reader had a policy that allows the read. These lines are Moto results.', 'ok');
+      else setResult(out, 'Give bare GetObject on that one object ARN, and on nothing else.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
     draw();
@@ -304,7 +301,7 @@
   W.awspublic = function (args) {
     const a = args || {};
     const id = a.id || 'lab-aws-public';
-    const root = V.card(a.title || 'Public policy and the two flags', a.about || 'Choose the order and the flags. The checker result stays hidden until Check.');
+    const root = V.card(a.title || 'Public policy and the two flags', a.about || 'Choose the order and the two flags. The checker result appears after Check.');
     root.append(note('The checker applies the documented AWS rules. It is not a Moto read. A real PutBucketPolicy needs an account.'));
     let order = 'policy-then-flag', block = false, restrict = false, checked = false;
     const controls = h('div', { class: 'aws-controls' });
@@ -328,8 +325,7 @@
         'Restrict Public Buckets: ' + (restrict ? 'on' : 'off'),
         'Policy: public',
       ];
-      if (!checked) lines.push('The checker result stays hidden until Check.');
-      else lines.push('Checker: ' + publicDecision(order, true, block, restrict));
+      if (checked) lines.push('Checker: ' + publicDecision(order, true, block, restrict));
       ev.textContent = lines.join('\n');
     }
     const form = h('div', { class: 'aws-form' });
@@ -359,44 +355,36 @@
   W.awsinstance = function (args) {
     const a = args || {};
     const id = a.id || 'lab-aws-instance';
-    const root = V.card(a.title || 'Launch, read the rule, terminate', a.about || 'The subnet and the rule stay on screen. The state after terminate stays hidden until Check.');
-    root.append(note('Moto launch on 26 December 2026. No packet was sent. Instance IDs change between runs, so this lab keeps the state and the rule.'));
-    let launched = false, read = false, stopped = false, checked = false;
+    const root = V.card(a.title || 'A security group after terminate', a.about || 'Launch, read the rule and terminate. The state appears at once.');
+    root.append(note('No packet is sent. The rule stays on screen.'));
+    let launched = false, read = false, stopped = false;
     const controls = h('div', { class: 'aws-controls' });
     V.button(controls, 'Launch', function () { launched = true; draw(); });
     V.button(controls, 'Read the rule', function () { if (launched) read = true; draw(); });
     V.button(controls, 'Terminate', function () { if (launched) stopped = true; draw(); });
     const ev = evidence('Subnet, rule and instance state');
     function draw() {
-      const lines = ['Subnet: 10.0.1.0/24', 'Rule: TCP 443 from 10.0.0.0/16'];
+      const lines = ['Subnet: 10.0.1.0/24', 'Rule: TCP 443 from 203.0.113.10/32'];
       if (!launched) lines.push('Launch the instance.');
-      else if (!checked) {
-        lines.push('Launch requested.');
-        if (read) lines.push('The rule was read. The rule text stays with the setup.');
-        if (stopped) lines.push('Terminate was sent. The state after terminate stays hidden until Check.');
-      } else {
-        lines.push('Launch state: pending');
-        lines.push('Rule read: TCP 443 from 10.0.0.0/16');
-        lines.push('State after terminate: terminated');
-      }
+      else lines.push('Launch state: pending');
+      if (read) lines.push('Rule read: TCP 443 from 203.0.113.10/32');
+      if (stopped) lines.push('State after terminate: terminated');
       ev.textContent = lines.join('\n');
     }
     const opts = [
-      { v: 'gone', text: 'The instance is terminated. The security-group rule is still the rule that was read.', ok: true },
-      { v: 'rule', text: 'Terminate deletes the security-group rule with the instance.', ok: false, msg: 'That is wrong. Look at whether the rule was part of the instance or of the group.' },
-      { v: 'running', text: 'The instance stays pending, and the rule is removed.', ok: false, msg: 'That is wrong. After Check, read the state line and the rule line.' },
+      { v: 'same', text: 'The same rule: TCP 443 from 203.0.113.10/32', ok: true },
+      { v: 'any', text: 'Every address, because a new instance starts with no rule', ok: false, msg: 'The new instance joins the same group. Look at the rule you read.' },
+      { v: 'none', text: 'Nothing, because terminate deleted the rule', ok: false, msg: 'Terminate changes the instance. Look at whether the rule belongs to the group.' },
     ];
     const form = h('div', { class: 'aws-form' });
-    const ans = field(form, id, 'after', 'After terminate, what is true', opts);
+    const ans = field(form, id, 'after', 'A new instance joins the same security group. What can reach it?', opts);
     const out = resultBox();
     const row = h('div', { class: 'aws-row' });
     V.button(row, 'Check', function () {
       if (!launched || !read || !stopped) { setResult(out, 'Launch the instance, read the rule, and terminate it. Then check.', 'bad'); return; }
-      checked = true;
-      draw();
       const msg = gradeChoice(ans, opts, 'The answer is empty. Choose an answer, then check again.');
       if (msg) setResult(out, msg, 'bad');
-      else setResult(out, 'Terminate changed the instance state. The rule stayed on the security group.', 'ok');
+      else setResult(out, 'The new instance uses the same group, so the same rule can reach it.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
     draw();
@@ -407,7 +395,7 @@
     const a = args || {};
     const id = a.id || 'lab-aws-records';
     const root = V.card(a.title || 'Log, metric and trail', a.about || 'Write the records, then delete the trail. The question is what CloudTrail still shows.');
-    root.append(note('Moto records on 26 December 2026. A real trail delivery needs an account.'));
+    root.append(note('Create the trail, then delete it. The trail list updates at once.'));
     let logged = false, metric = false, trail = false, deleted = false, checked = false;
     const controls = h('div', { class: 'aws-controls' });
     V.button(controls, 'Write the log', function () { logged = true; draw(); });
@@ -426,12 +414,12 @@
       ev.textContent = lines.join('\n');
     }
     const opts = [
-      { v: 'history', text: 'Event history: the past 90 days of management events in that Region', ok: true },
-      { v: 'gone', text: 'Nothing. Deleting the trail deletes Event history with it.', ok: false, msg: 'That is wrong. Look at the section that separates a trail from Event history.' },
-      { v: 'data', text: 'Every data event from the trail, for as long as the account exists', ok: false, msg: 'That is wrong. Look at what Event history is limited to.' },
+      { v: 'read', text: 'An object read from yesterday', ok: false, msg: 'An object read is a data event. Look at which events Event history keeps.' },
+      { v: 'stop', text: 'A stop from 20 days ago', ok: true },
+      { v: 'launch', text: 'A launch from 120 days ago', ok: false, msg: 'Event history keeps 90 days. Look at the age of that launch.' },
     ];
     const form = h('div', { class: 'aws-form' });
-    const ans = field(form, id, 'still', 'After the trail is deleted, what CloudTrail still shows', opts);
+    const ans = field(form, id, 'still', 'The trail is deleted. Which event can Event history still show?', opts);
     const out = resultBox();
     const row = h('div', { class: 'aws-row' });
     V.button(row, 'Check', function () {
@@ -440,7 +428,7 @@
       draw();
       const msg = gradeChoice(ans, opts, 'The answer is empty. Choose an answer, then check again.');
       if (msg) setResult(out, msg, 'bad');
-      else setResult(out, 'The trail list is empty. Event history is a separate record.', 'ok');
+      else setResult(out, 'Event history can still show the stop from 20 days ago. The object read and the old launch are outside it.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
     draw();
@@ -450,44 +438,32 @@
   W.awsteardown = function (args) {
     const a = args || {};
     const id = a.id || 'lab-aws-teardown';
-    const root = V.card(a.title || 'Delete the bucket that still holds the object', a.about || 'Try the bucket delete while the object is still there. The error stays hidden until Check.');
-    root.append(note('Moto 5.2.7 on 26 December 2026. Users stay listed until the mock ends.'));
-    let tried = false, emptied = false, checked = false;
+    const root = V.card(a.title || 'Delete the bucket that still holds the object', a.about || 'Try the bucket delete. The error appears at once.');
+    root.append(note('The bucket still holds note.txt.'));
+    let tried = false;
+    const out = resultBox();
     const controls = h('div', { class: 'aws-controls' });
     V.button(controls, 'Try to delete the bucket', function () { tried = true; draw(); });
-    V.button(controls, 'Delete the object, then the bucket', function () {
-      if (!checked) { setResult(out, 'Check the first delete before you remove the object.', 'bad'); return; }
-      emptied = true;
-      draw();
-    });
     const ev = evidence('Bucket, object and lists');
     function draw() {
-      const lines = ['Bucket: codex-lab-auth', 'Object still in the bucket: note.txt'];
+      const lines = ['Bucket: codex-aws-lab', 'Object still in the bucket: note.txt'];
       if (!tried) lines.push('Try to delete the bucket.');
-      else if (!checked) lines.push('The delete was tried. The result stays hidden until Check.');
-      else lines.push('Delete result: BucketNotEmpty 409');
-      if (emptied) {
-        lines.push('Buckets: none');
-        lines.push('Users: bare, denied, reader');
-      }
+      else lines.push('remove_bucket failed: BucketNotEmpty');
       ev.textContent = lines.join('\n');
     }
     const opts = [
-      { v: 'object', text: 'Delete the object first', ok: true },
-      { v: 'users', text: 'Delete the IAM users first', ok: false, msg: 'That is wrong. Look at what the bucket still holds.' },
-      { v: 'again', text: 'Retry the same bucket delete, because the first try was a timeout', ok: false, msg: 'That is wrong. After Check, read the delete result.' },
+      { v: 'users', text: 'Delete the IAM users first', ok: false, msg: 'The error names the bucket, not the users. Look at what the bucket still holds.' },
+      { v: 'again', text: 'Retry the same bucket delete', ok: false, msg: 'The same delete fails while the object remains. Look at the error name.' },
+      { v: 'object', text: 'Delete the object, then delete the bucket', ok: true },
     ];
     const form = h('div', { class: 'aws-form' });
-    const ans = field(form, id, 'first', 'What must happen before the bucket can be deleted', opts);
-    const out = resultBox();
+    const ans = field(form, id, 'first', 'The delete returned BucketNotEmpty. What do you do next?', opts);
     const row = h('div', { class: 'aws-row' });
     V.button(row, 'Check', function () {
       if (!tried) { setResult(out, 'Try to delete the bucket while the object is still there. Then check.', 'bad'); return; }
-      checked = true;
-      draw();
       const msg = gradeChoice(ans, opts, 'The answer is empty. Choose an answer, then check again.');
       if (msg) setResult(out, msg, 'bad');
-      else setResult(out, 'The bucket still held the object. Delete the object, then the bucket.', 'ok');
+      else setResult(out, 'Delete the object, then delete the bucket.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
     draw();
