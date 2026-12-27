@@ -27,7 +27,7 @@ Outputs:
 
 Usage: python3 tools/build.py
 """
-import base64, glob, gzip, json, os, re, sys
+import base64, glob, gzip, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -258,8 +258,62 @@ def assemble(new=None):
     return book
 
 
+def _checkpoint_blocks(blocks):
+    for block in blocks or []:
+        if block.get('t') == 'checkpoint':
+            yield block
+        elif block.get('t') in ('callout', 'project'):
+            yield from _checkpoint_blocks(block.get('blocks'))
+
+
+def _shuffle_options(question, salt):
+    """A fixed order from the question text. The same question always gets the same order."""
+    options = question.get('options') or []
+    if len(options) < 2:
+        return
+    seed = hashlib.sha256((salt + '\n' + question.get('q', '')).encode()).digest()
+    order = list(range(len(options)))
+    stream, at = seed, 0
+    for i in range(len(order) - 1, 0, -1):
+        if at >= len(stream):
+            stream = hashlib.sha256(stream).digest()
+            at = 0
+        j = stream[at] % (i + 1)
+        at += 1
+        order[i], order[j] = order[j], order[i]
+    question['options'] = [options[i] for i in order]
+
+
+def _right_places(question):
+    options = question.get('options') or []
+    if not options:
+        return None
+    return tuple(i for i, option in enumerate(options) if option.get('ok'))
+
+
+def order_checkpoints(book):
+    """Reorder checkpoint options when the book is built. IDs and which option is right stay the same.
+    A checkpoint with three or more questions does not keep every right answer in one place."""
+    for chapter in book['chapters']:
+        for block in _checkpoint_blocks(chapter.get('blocks')):
+            questions = block.get('questions') or []
+            for index, question in enumerate(questions):
+                _shuffle_options(question, block['id'] + ':' + str(index))
+            if len(questions) < 3:
+                continue
+            places = [_right_places(question) for question in questions]
+            choice = [place for place in places if place]
+            if len(choice) < 2 or len(set(choice)) > 1:
+                continue
+            # The shuffle left every right answer in one place. Move the last choice one step, still fixed.
+            last = max(i for i, place in enumerate(places) if place)
+            options = questions[last]['options']
+            questions[last]['options'] = options[1:] + options[:1]
+    return book
+
+
 def build():
-    book = assemble()
+    book = order_checkpoints(assemble())
     parts = json.loads(rd('data/parts.json'))
     new = [None] * book.pop('new')
     book['openers'] = json.loads(rd('data/part_openers.json'))
