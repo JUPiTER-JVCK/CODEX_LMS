@@ -170,8 +170,9 @@ Approved briefs are built only after Gate 2.
 
 ### Phase 2: pilot, one chapter end to end
 
-- [ ] One `chapter-builder` builds `sound`.
-- [ ] Lead merges it and, in the same commit: adds it to `move` and to the "Representing data"
+- [x] One `chapter-builder` builds `sound`. A different agent compared it with the brief:
+      `docs/media/research/sound.build-review.md`; its one fix and the small points are in.
+- [x] Lead merges it and, in the same commit: adds it to `move` and to the "Representing data"
       group in `data/placements.json`, adds its picture caption, and repoints the closing link of
       `codes`.
 - **Accept:** chapter tests and `npm test` pass; light, dark and phone screenshots.
@@ -189,7 +190,12 @@ Approved briefs are built only after Gate 2.
 - [ ] Start a builder only for a topic Gotti has approved, and commit its brief first.
 - [ ] No empty stubs. A chapter links only to chapters already in the branch.
 - [ ] Lead merges one branch at a time into `expand/media`, applies lead-only changes and the
-      closing links, then rebuilds `dist/`.
+      closing links, then rebuilds `dist/`. In wave B, `video` is merged before `streaming`.
+- [ ] Each merge of a new chapter also changes: the row in `docs/restructure/BLUEPRINT.md`, the
+      chapter count in `apple/Tests/CodexCoreTests/CodexCoreTests.swift`, `ITEMS` in
+      `test/navviz.py`, the suite in `.github/workflows/ci.yml`, and `data/rfcs.json` for each
+      RFC it names (before the builder starts).
+- [ ] After each build, a different agent compares the chapter with its brief before the gate.
 - **Accept:** each report lists tests run and anything NOT RUN; length by the formula is in range;
   every 🟡 and 🔴 row for it is covered.
 - **⛔ Gate A, B, C:** pull request, CI result, screenshots.

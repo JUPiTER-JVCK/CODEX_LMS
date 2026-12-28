@@ -117,7 +117,7 @@ blocks = [
     P('''The dots draw the original 1000 Hz sound wave, recovered from the wheel’s changing speed with one multiplication for each sample. `rtl_fm` does the same thing with more care.'''),
 
     H2('Sample rate is the width of the window', 'rate'),
-    P('''With complex samples, the visible band is as wide as the sample rate. At 2.4 MS/s, tuned to 100 MHz, you see 98.8 to 101.2 MHz. A signal outside that window should be removed by filters. If it is not, it wraps round to the other side and becomes an **alias**: a real signal in a false place.'''),
+    P('''With complex samples, the visible band is as wide as the sample rate. At 2.4 MS/s, tuned to 100 MHz, you see 98.8 to 101.2 MHz. A signal outside that window should be removed by filters. If it is not, it wraps round to the other side and becomes an **alias**: a real signal in a false place. [Sound](#sound/aliasing) shows why this happens with one number per sample, where the limit is half the rate.'''),
     WIDGET('rfiq'),
     P('''Set 1.024 MS/s and drag the tone past 512 kHz. It disappears on the right and comes back on the left. Now choose 2.048 MS/s without moving the tone. It returns to its proper place. **Changing the sample rate is a practical test**: a real signal keeps its frequency and an alias moves.'''),
     H3('Which rates can you ask for?', 'rates'),
@@ -262,7 +262,7 @@ blocks = [
 
     H2('Setting the gain', 'gain'),
     P('''Gain is the control that beginners set worst. The tuner has three amplifiers in a row: a low-noise amplifier at the antenna, one at the mixer and one after the filter. You give one number in dB, and the driver divides it. The list of possible values is in the source, 29 steps from 0 to 49.6 dB [DS]. If you ask for something else, you get a neighbour.
-    The purpose is to use the 8 bits well. If the gain is too low, the signal disappears in the rounding between two whole numbers. If it is too high, the samples hit 0 and 255 and are cut off, and false signals appear everywhere. You can see both conditions in the bytes, without any decoder:'''),
+    The purpose is to use the 8 bits well. If the gain is too low, the signal disappears in the rounding between two whole numbers. If it is too high, the samples hit 0 and 255 and are cut off ([clipping](#sound/bits)), and false signals appear everywhere. You can see both conditions in the bytes, without any decoder:'''),
     RUN('''
     import math, random
 
@@ -290,7 +290,7 @@ blocks = [
     CALLOUT('gotcha', 'The 10 dB test', 'Not sure whether a signal is real? Lower the gain by about 10 dB. A real signal and the noise around it fall by about 10 dB. A product of overload falls by 20 or 30 dB, or disappears. The test takes five seconds and prevents embarrassing reports.'),
     P('''Automatic gain (AGC) is fine for listening. For anything you want to compare, it is poison: it changes the level *because* the level changed.'''),
     H3('More bits from more samples', 'decimation'),
-    P('''Eight bits give about 50 dB between the largest signal and the rounding noise. But the rounding noise is spread over the whole band, and your signal usually fills a small part of it. Filter the rest away, keep fewer samples (**decimation**), and most of the noise goes with it. The gain is `10 × log10(old rate / new bandwidth)`:'''),
+    P('''Eight bits give about 50 dB between the largest signal and the rounding noise ([why](#sound/bits)). But the rounding noise is spread over the whole band, and your signal usually fills a small part of it. Filter the rest away, keep fewer samples (**decimation**), and most of the noise goes with it. The gain is `10 × log10(old rate / new bandwidth)`:'''),
     RUN('''
     import math
 
@@ -303,7 +303,7 @@ blocks = [
     P('''That is why a cheap 8-bit receiver works so well for narrow signals. The improvement helps only against noise. It does not repair clipping, and it does not help if a strong station is *inside* your sampled band, because that station decides how much gain you can use.'''),
 
     H2('Shortwave and the fold at 14.4 MHz', 'direct'),
-    P('''The tuner does not reach shortwave. Below about 24 MHz the V3 connects the antenna path straight to the sampler, which runs at **28.8 MHz**. These samples are real numbers, one instead of two, so the direction of the wheel is lost. Everything above 14.4 MHz, half the rate, is mirrored below it [DS].'''),
+    P('''The tuner does not reach shortwave. Below about 24 MHz the V3 connects the antenna path straight to the sampler, which runs at **28.8 MHz**. These samples are real numbers, one instead of two, so the direction of the wheel is lost. Everything above 14.4 MHz, half the rate, is mirrored below it [DS]. This is [aliasing](#sound/aliasing) again.'''),
     WIDGET('rffold'),
     P('''20 MHz and 8.8 MHz give the same samples. No software can separate them afterwards. A filter before the receiver can. The V3 datasheet gives the upper limit as 24 MHz in one place and about 28.8 MHz in another, so treat 24 MHz as the switching point and check anything above it.'''),
 
@@ -510,9 +510,9 @@ CHAPTER = chapter('sdr-basics', 'SDR Fundamentals: RTL-SDR V3 and IQ Samples',
                   'rf-physics', 145,
                   ['Follow a signal through mixer, sampler, filter and USB', 'Explain I and Q, and convert 8-bit samples', 'Relate sample rate to the visible band and the bin width', 'Find a tone and state the uncertainty', 'Recognise aliases, including the 14.4 MHz fold', 'Set the gain from the samples, and test for overload', 'Use the bias tee and rtl_tcp safely'],
                   blocks, [('SDR', 'software-defined radio: a receiver that hands samples to a program'), ('I/Q', 'two values for each moment that give a signal’s position on a circle'), ('baseband', 'a signal shifted down so that the tuned frequency sits at zero'),
-                           ('alias (sampling)', 'a signal that appears at a false frequency because of sampling'), ('direct sampling', 'sampling the antenna signal without a tuner'), ('bias tee', 'a circuit that puts direct current on the antenna cable to power an amplifier'),
+                           ('direct sampling', 'sampling the antenna signal without a tuner'), ('bias tee', 'a circuit that puts direct current on the antenna cable to power an amplifier'),
                            ('TCXO', 'a temperature-compensated crystal oscillator, used as a stable clock'), ('ppm', 'parts per million; 1 ppm of 100 MHz is 100 Hz'), ('FFT bin', 'one frequency step in a spectrum: sample rate divided by number of samples'), ('mixer', 'a stage that multiplies a signal by a tone and so shifts its frequency'), ('intermediate frequency (IF)', 'the fixed frequency to which a tuner moves every station'),
-                           ('image', 'an unwanted frequency that the mixer moves to the same place as the wanted one'), ('decimation', 'filtering a signal and keeping fewer samples'), ('window', 'a smooth fade applied to samples before a Fourier transform'), ('waterfall (radio)', 'a picture of spectra over time'), ('clipping', 'samples cut off at the largest value the converter can write'), ('EEPROM', 'a small permanent memory; here it holds the receiver’s names and serial number')],
+                           ('image', 'an unwanted frequency that the mixer moves to the same place as the wanted one'), ('decimation', 'filtering a signal and keeping fewer samples'), ('window', 'a smooth fade applied to samples before a Fourier transform'), ('waterfall (radio)', 'a picture of spectra over time'), ('EEPROM', 'a small permanent memory; here it holds the receiver’s names and serial number')],
                   part='rf', file='92c-sdr-basics.gm',
                   needs=['rf-physics', 'py-basics', 'py-modules'],
                   summary=[

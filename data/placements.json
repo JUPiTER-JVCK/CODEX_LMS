@@ -165,6 +165,11 @@
    "file": "0330",
    "section": ""
   },
+  "sound": {
+   "part": "algo",
+   "file": "0332",
+   "section": ""
+  },
   "machine": {
    "part": "found",
    "file": "0340",
@@ -1044,7 +1049,8 @@
   ],
   "Representing data": [
    "formats",
-   "codes"
+   "codes",
+   "sound"
   ],
   "How networks work": [
    "networks",
@@ -1322,6 +1328,7 @@
   "machine": "From a switch to a gate, from gates to an adder, from adders to a processor. Every step is the one before it, many times over.",
   "formats": "The first 33 bytes of a PNG file, and the picture they announce. Once you know the pattern, you can read it without any program.",
   "codes": "One bit was damaged on the way. Its row and its column no longer add up, and the place where they cross is the culprit.",
+  "sound": "A smooth wave, the moments it was measured, and the list of numbers that is left. All a file knows about the sound is in that list.",
   "networks": "Your request travels inside TCP, inside IP, inside Ethernet. Each layer reads only its own envelope.",
   "addressing": "The address 192.168.1.77 with /26. The first 26 bits name one block of 64 addresses, and the last six name the seat in it.",
   "thinking": "Every look throws away half of what is left. Five looks found this card among 64, and a million cards would take twenty.",

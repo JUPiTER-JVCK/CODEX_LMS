@@ -45,6 +45,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#algorithms` | `art`, `apex` |
 | Data Representation and Algorithms | `#formats` | `art`, `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `jpegdct`, `jpegscans`, `exifmap`, `polyglot` |
 | Data Representation and Algorithms | `#codes` | `art`, `apex`, `poster` |
+| Data Representation and Algorithms | `#sound` | `art`, `soundwave`, `soundsample`, `soundbits`, `soundbuffer`, `soundcodec`, `wavedl` |
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
 | Hardware and Operating Systems | `#hdmi` | `art`, `hdmipanel`, `hdmirate`, `hdmitiming`, `hdmichroma`, `hdmifrl`, `hdmicable`, `hdmipath`, `hdmilimit`, `hdmiedid`, `hdmirange`, `hdmidumps`, `hdmireturn`, `hdmisettings`, `wavedl` |
 | Hardware and Operating Systems | `#hw-embedded` | `hwembvoltage`, `hwembuart`, `hwembi2c`, `hwembspi`, `hwembdebug`, `hwembsample`, `hwembchannels`, `hwembbus` |
