@@ -139,8 +139,8 @@ The repo's floor stays at 45 minutes. The 90-minute floor is for this round's ne
 - [x] Add `docs/media/PLAN.md`, `docs/media/coverage.md` and the three files in `.claude/agents/`.
 - [x] Point the first line of `CLAUDE.md` at `docs/media/PLAN.md` (it names `docs/ui/PLAN.md` today).
 - [x] List open pull requests and branches. Report any that touch the same files, including
-      unfinished batches of `docs/ui/PLAN.md`. **28 December 2026:** only #120 (`ui/style`, Batch D) is open. It shares no
-      file with this plan. Once it is merged, new CSS must pass `tools/ui_style.py --check`.
+      unfinished batches of `docs/ui/PLAN.md`. **28 December 2026:** only #120 (`ui/style`, Batch D) was open. It shares no
+      file with this plan. It is merged into `main` and into this branch, so new CSS must pass `tools/ui_style.py --check`.
 - [x] Run the build and tests from `CLAUDE.md` before changing content. **28 December 2026:** `main` at `66af28e` merged in,
       `dist/` identical, `npm test` and 59 of 60 suites pass. NOT RUN here: the WebKit half of `test/a11y.py` (no WebKit).
 - [x] Make the changes in section 5, except those for `hardware` (they land with R9).

@@ -9,7 +9,7 @@ isolation: worktree
 You build from docs/media/research/ID.md. If Gotti has not approved it, stop and say so.
 
 ## Read first
-CLAUDE.md, docs/restructure/STYLE.md, docs/media/PLAN.md, your rows in docs/media/coverage.md
+CLAUDE.md, docs/restructure/STYLE.md, docs/ui/STYLE.md, docs/media/PLAN.md, your rows in docs/media/coverage.md
 (including any one-line 🟢 edit for your chapter), your brief and its review,
 and one finished chapter of the same kind (chapters/ch_found_hdmi.py, src/ws-hdmi.js).
 
@@ -30,7 +30,8 @@ Never commit dist/.
    Leave out what stays UNVERIFIED.
 3. Build the labs. Every control changes the evidence.
 4. Build the project and do it from start to finish using only the book's downloads.
-5. Run: build, test/links.py, test/ID.py, test/blocks.py ID, npm test.
+5. Run: build, test/links.py, test/ID.py, test/blocks.py ID, npm test, tools/ui_style.py --check.
+   Fix off-style CSS. Never run `--update`.
 6. Look at every picture in light, dark and phone screenshots.
 7. Commit on your branch. Do not merge or push to main.
 
