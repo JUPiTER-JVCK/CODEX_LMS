@@ -10,13 +10,13 @@ Define all colours in `:root` (dark default, plus `@media (prefers-color-scheme:
 | --- | --- | --- | --- | --- |
 | Surfaces | `--bg`, `--panel`, `--panel2`, `--code-bg` | `#09090b`, `#111113`, `#18181b`, `#0c0c0e` | `#fafafa`, `#ffffff`, `#f4f4f5`, `#f6f6f7` | Page background, cards, raised headers, code/inputs |
 | Borders | `--line` | `#27272a` | `#e4e4e7` | 1 px dividers, card and input outlines |
-| Ink | `--fg`, `--mute`, `--dim`, `--code-fg` | `#ececee`, `#a1a1aa`, `#7c7c86`, `#e4e4e7` | `#18181b`, `#52525b`, `#6b6b74`, `#27272a` | Body text, secondary text, captions, code |
+| Ink | `--fg`, `--mute`, `--dim`, `--code-fg` | `#ececee`, `#a1a1aa`, `#888893`, `#e4e4e7` | `#18181b`, `#52525b`, `#6b6b74`, `#27272a` | Body text, secondary text, captions, code |
 | Action | `--accent`, `--accent-ink` | `#8da2ff`, `#09090b` | `#3a4fd7`, `#ffffff` | Links, primary buttons, focus rings, active nav |
-| Status | `--ok`, `--warn`, `--bad` | `#5fbf8a`, `#e0b05f`, `#ee7078` | `#1a7f4b`, `#9a6200`, `#c2362f` | Pass/fail feedback, callouts, security severity |
+| Status | `--ok`, `--warn`, `--bad` | `#5fbf8a`, `#e0b05f`, `#ee7078` | `#177444`, `#8f5b00`, `#b8302a` | Pass/fail feedback, callouts, security severity |
 | Placeholders | `--ph`, `--ph-bg` | `#e8c776`, `#2a2412` | `#7a5200`, `#fdf1cc` | Editable `{{var}}` chips and search highlights |
 | Part & syntax | `--c-*`, `--sh-*`, `--an1`..`--an8` | See `src/style.css` | See `src/style.css` | Part markers, syntax highlighting, anatomy tokens |
 
-**Contrast rule:** every readable text node must reach at least **4.5:1** against its effective background in both light and dark modes. Avoid placing `--ok`, `--warn`, or `--bad` text on a heavy `color-mix()` tint (above ~12%) of the same token, and avoid placing `--dim` text over `--panel2` in dark mode.
+**Contrast rule:** every readable text node must reach at least **4.5:1** against its effective background in both light and dark modes. Avoid placing `--ok`, `--warn`, or `--bad` text on a heavy `color-mix()` tint (above ~12%) of the same token: use `--fg` for the text there and let the tint carry the colour. `test/uipolish.py` measures the chapters of `docs/ui/REVIEW.md` in both themes.
 
 ## 2. Typography
 

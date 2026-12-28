@@ -1,7 +1,7 @@
 /* Reference part: Cisco IOS cheat sheet infographic (ws-9-cisco.js). Dark values first, light overrides below, like sec.add.css. */
 :root{--io-b:#7fa7ff;--io-g:#6fcf7f;--io-o:#f2a65a;--io-p:#b79bff;--io-navy:#c9d6ff;--io-sw:#2b3a63;--io-sw-hole:#0f1630}
-:root[data-theme="light"]{--io-b:#1f4fbf;--io-g:#2f8a3a;--io-o:#c8620f;--io-p:#6a3fc4;--io-navy:#14214d;--io-sw:#24345f;--io-sw-hole:#0d1533}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--io-b:#1f4fbf;--io-g:#2f8a3a;--io-o:#c8620f;--io-p:#6a3fc4;--io-navy:#14214d;--io-sw:#24345f;--io-sw-hole:#0d1533}}
+:root[data-theme="light"]{--io-b:#1f4fbf;--io-g:#2a7c34;--io-o:#b4560c;--io-p:#6a3fc4;--io-navy:#14214d;--io-sw:#24345f;--io-sw-hole:#0d1533}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--io-b:#1f4fbf;--io-g:#2a7c34;--io-o:#b4560c;--io-p:#6a3fc4;--io-navy:#14214d;--io-sw:#24345f;--io-sw-hole:#0d1533}}
 
 .wg.io{--dom:var(--io-b);padding:16px}
 .io .k-b{--k:var(--io-b)}.io .k-g{--k:var(--io-g)}.io .k-o{--k:var(--io-o)}.io .k-p{--k:var(--io-p)}

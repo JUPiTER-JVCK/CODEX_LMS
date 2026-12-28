@@ -26,7 +26,8 @@
 .lesson-mask span {display:grid; place-content:center; aspect-ratio:1; background:var(--panel2)}
 .lesson-mask .on {background:var(--accent); color:var(--accent-ink)}
 .lesson-masks figcaption {font:600 13px var(--font-ui); margin-top:6px}
-.lesson-axis {margin:46px 22px 25px; height:2px; background:var(--dim); position:relative}
+.lesson-axis {margin:46px 22px 25px; height:2px; position:relative}
+.lesson-axis::before {content:""; position:absolute; inset:0; background:var(--dim)}
 .lesson-axis span,.lesson-axis b {
   position:absolute; transform:translate(-50%,-50%); text-align:center; font:600 14px var(--font-mono);
 }

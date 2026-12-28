@@ -42,6 +42,7 @@
 .vp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:10px}
 .vp-card{border:1px solid var(--line);border-radius:10px;background:var(--code-bg);padding:10px 13px}
 .vp-card.best{border-color:color-mix(in srgb,var(--ok) 60%,var(--line));background:color-mix(in srgb,var(--ok) 7%,var(--code-bg))}
+.vp-card.best dd small{color:var(--mute)}
 .vp-card.avoid{opacity:.72}
 .vp-card h5{margin:0 0 6px;font:700 14px var(--font-ui);color:var(--fg)}
 .vp-card dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:12.5px;line-height:1.45}
@@ -59,7 +60,7 @@
 .vp-pk>div{display:flex;align-items:center;justify-content:center;text-align:center;border-right:1px solid var(--panel);overflow:hidden}
 .vp-pk small{font:600 10.5px/1.2 var(--font-mono);color:var(--fg);padding:0 2px}
 .vp-seg-ip{background:color-mix(in srgb,#4aa8ff 45%,var(--panel))}.vp-seg-udp{background:color-mix(in srgb,#4aa8ff 28%,var(--panel))}
-.vp-seg-hd{background:color-mix(in srgb,var(--vp-enc) 42%,var(--panel))}.vp-seg-tg{background:color-mix(in srgb,var(--vp-enc) 62%,var(--panel))}
+.vp-seg-hd{background:color-mix(in srgb,var(--vp-enc) 42%,var(--panel))}.vp-seg-tg{background:color-mix(in srgb,var(--vp-enc) 54%,var(--panel))}
 .vp-seg-pd{background:color-mix(in srgb,var(--dim) 40%,var(--panel))}
 .vp-seg-in{background:color-mix(in srgb,var(--ok) 38%,var(--panel))}
 .vp-room{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--dim) 18%,transparent) 6px 12px)}

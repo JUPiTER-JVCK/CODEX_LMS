@@ -588,7 +588,7 @@
     $$('.subnav').forEach(function (e) { e.remove(); });
     var hs = c.special ? [] : (c.blocks || []).filter(function (b) { return b.t === 'h' && b.level === 2; });
     var nav = homeEntry(c);
-    if (nav && hs.length) { var sn = h('div', { class: 'subnav', html: hs.map(function (x) { return '<a href="#' + c.id + '/' + x.id + '">' + esc(x.text) + '</a>'; }).join('') }); nav.after(sn); }
+    if (nav && hs.length) { var sn = h('div', { class: 'subnav', html: hs.map(function (x) { return '<a href="#' + c.id + '/' + x.id + '">' + esc(x.text.replace(/`/g, '')) + '</a>'; }).join('') }); nav.after(sn); }
   }
 
   /* ---------- special pages ---------- */
