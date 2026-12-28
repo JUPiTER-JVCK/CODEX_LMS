@@ -1,6 +1,6 @@
 // Turns a chapter's blocks into display lines for a given width. Pure: no terminal, no state of its own.
 
-import { anchorOf, itemIds, type Block, type Chapter } from "./book.ts";
+import { anchorOf, itemIds, type Block, type Chapter, type RfcEntry } from "./book.ts";
 import { highlight, inline, kindOf, type VarFn } from "./markup.ts";
 import { clipSpans, ellipsize, spansWidth, strWidth, wrapSpans, type Span, type Style } from "./text.ts";
 
@@ -43,6 +43,8 @@ export interface LayoutCtx {
   /** The chapters to read first, and the opening of the part above its first chapter (aidsOf() in book.ts). */
   needs?: { id: string; title: string }[];
   opener?: { title: string; text: string };
+  /** RFC catalogue keyed by RFC number string. */
+  rfcs?: Record<string, RfcEntry>;
 }
 
 export interface Doc {
@@ -519,6 +521,24 @@ export function layoutChapter(c: Chapter, ctx: LayoutCtx): Doc {
     B.push({ spans: [txt("▍", { fg: "accent", b: true }), txt(" Terms in this chapter", { fg: "fg", b: true })] });
     B.push({ spans: [txt("─".repeat(w), { fg: "line" })] });
     for (const t of c.terms) wrapSpans([txt(t.term, { fg: "accent", b: true }), txt("  "), ...inline(t.def, ctx.vars, { fg: "mute" })], w, 2).forEach((l) => B.push({ spans: l }));
+  }
+  if (c.rfcs?.length) {
+    B.gap();
+    B.mark("rfcs");
+    wrapSpans([txt("Standards in this chapter", { fg: "fg", b: true })], Math.max(4, w - 2)).forEach((l, j) =>
+      B.push({ spans: [txt(j === 0 ? "▍ " : "  ", { fg: "accent", b: true }), ...l] }));
+    B.push({ spans: [txt("─".repeat(w), { fg: "line" })] });
+    const cat = ctx.rfcs ?? {};
+    for (const n of c.rfcs) {
+      const info = cat[String(n)];
+      const row: Span[] = [txt(`RFC ${n}`, { fg: "accent", b: true })];
+      if (info?.title) row.push(txt("  "), txt(info.title, { fg: "fg" }));
+      if (info?.replacedBy !== undefined) {
+        const reps = Array.isArray(info.replacedBy) ? info.replacedBy : [info.replacedBy];
+        row.push(txt(`  (replaced by ${reps.map((r) => `RFC ${r}`).join(", ")})`, { fg: "dim" }));
+      }
+      wrapSpans(row, w, 2).forEach((l) => B.push({ spans: l }));
+    }
   }
   B.gap();
   const nav: Span[] = [];

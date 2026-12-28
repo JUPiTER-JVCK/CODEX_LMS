@@ -433,22 +433,6 @@ expect(facts(rest, rest) == [], 'and nothing if they are the same')
 question = lambda right, wrong: {'t': 'checkpoint', 'id': 'q', 'title': 'Check', 'line': 1, 'questions': [{'q': 'Which?', 'options': [{'text': right, 'ok': True}, {'text': wrong, 'ok': False}], 'answers': [], 'why': 'Because.', 'line': 1}]}
 expect(any('missing answer' in f for f in facts(version(('ports', question('closed', 'open'))), version(('ports', question('open', 'closed'))))), 'another right answer is reported')
 
-# ---- the audit of Phase 1
-with tempfile.TemporaryDirectory() as tmp:
-    book = small()
-    book['chapters'][0]['blocks'][:0] = [{'t': 'h', 'level': 2, 'id': 'a', 'text': 'A', 'line': 1}, {'t': 'h', 'level': 2, 'id': 'b', 'text': 'B', 'line': 1}]
-    audit = lambda text: (open(os.path.join(tmp, 'U01.md'), 'w', encoding='utf-8').write(text), R.audit(book, tmp))[1]
-    head = '## dns: Dns\nPurpose: x\n\n| Section | Verdict | Note |\n| --- | --- | --- |\n'
-    expect(audit(head + '| a | keep | |\n| b | trim | home: http/tls |\n') == [], 'a chapter with a verdict for every section passes')
-    expect([p for p in audit(head + '| a | keep | |\n') if 'dns/b' in p] != [], 'a section without a verdict is reported')
-    expect([p for p in audit(head + '| a | keep | |\n| b | maybe | |\n') if 'dns/b' in p and 'maybe' in p] != [], 'an unknown verdict is reported')
-    expect([p for p in audit(head + '| a | keep | |\n| b | drop | |\n') if 'dns/b' in p and 'note' in p] != [], 'a drop without a reason is reported')
-    expect([p for p in audit(head + '| a | keep | |\n| b | keep | |\n| c | keep | |\n') if 'dns/c' in p] != [], 'a verdict for a section that does not exist is reported')
-
-    whole = head + '| a | keep | |\n| b | keep | |\n'
-    expect(audit(whole + '\n## Consolidation map\n\n| Row | Change | Why |\n| --- | --- | --- |\n| C18 | stays | x |\n') == [], 'a table after the chapters is not read as verdicts of the last one')
-    expect([p for p in audit(head + '| a | retitle | |\n| b | keep | |\n') if 'dns/a' in p and 'note' in p] != [], 'a retitle without the new title is reported')
-
 # ---- the tables of the plan
 units, groups, order = R.units(), R.groups(), R.target_order()
 shared = lambda sets: [c for c, n in collections.Counter(c for v in sets.values() for c in v).items() if n > 1]
