@@ -160,6 +160,11 @@ The repo's floor stays at 45 minutes. The 90-minute floor is for this round's ne
 | Brief | Approved by Gotti | Answers |
 | --- | --- | --- |
 | `sound` | 28 December 2026 | `sound` is the home of sampling, aliasing and clipping, with the exception for `sdr-basics#direct`. Copies of the Intel documents may be cited. Six WAV files (about 278 KB) may go into the page. His Mac output is asked for once the chapter exists |
+| `circuits` | 28 December 2026 | The new `warn` box "Read and simulate; leave equipment closed." goes in with exactly the text of the brief (section 9), and is locked from then on. `circuits` is the home of resistance, Ohm's law and power |
+| `screens` | 28 December 2026 | The two changes to `hdmi` in section 8, item 3 of the brief may be made |
+| `images` | 28 December 2026 | A made-up raw file only. The edits in section 8, items 2 to 10 of the brief may be made. The builder must add the extra exercise checks in `images.review.md`, "For the builder", 1, 2 and 6. Mac output for step 6 is asked for once the chapter exists |
+
+Approved briefs are built only after Gate 2.
 
 ### Phase 2: pilot, one chapter end to end
 
