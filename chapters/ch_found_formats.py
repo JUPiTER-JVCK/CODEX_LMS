@@ -139,7 +139,7 @@ blocks = [
     ], 'How everyday formats are built'),
     UL('**WAV** is the simplest sound file there is: a header, then the samples, one number after another. Look at the waveform, then at the 40 dots under it: each dot is two bytes of the `data` chunk.',
        '**MP3** has no header for the whole file. It is a run of independent frames, each beginning with the sync word `FF Fx`, so a player (or a radio receiver) can start anywhere. The title is in an ID3 tag glued to the front, and an older one in the last 128 bytes.',
-       '**MP4** nests boxes: `moov` holds the index (how long each frame is and where it starts) and `mdat` only the encoded frames. A phone recording that stops before `moov` is written will not play, and "fast start" moves `moov` to the front so a browser can play while downloading.',
+       '**MP4** nests boxes: `moov` holds the index (how long each frame is and where it starts) and `mdat` only the encoded frames. A phone recording that stops before `moov` is written will not play, and "fast start" moves `moov` to the front so a browser can play while downloading. [Video](#video/timestamps) reads the times in its index.',
        '**tar** writes numbers as octal text, a choice from 1979 that let any machine read the archive. It has no index and no compression: `tar -czf` runs the whole stream through gzip.',
        '**.docx** is a ZIP. Unzip it and the text is in `word/document.xml`, and the author is in `docProps/core.xml`.'),
 

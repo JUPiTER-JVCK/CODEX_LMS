@@ -59,7 +59,7 @@ blocks = [
     lab('lab-hdmi-rate'),
     RUN('print(4400 * 2250 * 60)\nprint(round(4400 * 2250 * 60 * 30 / 1_000_000_000, 2))\nprint(round(4400 * 2250 * 30 * 30 / 1_000_000_000, 2))\nprint(round(3840 * 2160 * 60 * 24 / 1_000_000_000, 3))\n',
         out='594000000\n17.82\n8.91\n11.944\n'),
-    P('594000000 is the pixel clock at 60 Hz. 17.82 is the TMDS rate. 8.91 is the TMDS rate of the same totals at 30 Hz. The payload is the visible-pixel data alone, before blanking and encoding. 11.944 is that payload at 24 bits. The payload is not the cable rate. A clock built from 3840 × 2160 leaves the blanking out.'),
+    P('594000000 is the pixel clock at 60 Hz. 17.82 is the TMDS rate. 8.91 is the TMDS rate of the same totals at 30 Hz. The payload is the visible-pixel data alone, before blanking and encoding. 11.944 is that payload at 24 bits. The payload is not the cable rate. [Video](#video/raw) does this sum for any picture and frame rate. A clock built from 3840 × 2160 leaves the blanking out.'),
     WIDGET('hdmitiming', title='Visible frame, totals and the cable rate', about='3840 by 2160 sits inside 4400 by 2250. The TMDS rate uses the totals and 30 bits. 11.944 Gbit/s is the payload only.'),
     P('CTA-861 halves the pixel rate for YCbCr 4:2:0. Work out the 4:2:0 pixel clock and the TMDS rate from the 4K60 figures.'),
     lab('lab-hdmi-chroma'),

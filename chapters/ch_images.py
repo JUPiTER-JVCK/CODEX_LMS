@@ -474,7 +474,7 @@ blocks = [
        '[Library of Congress on DNG](https://www.loc.gov/preservation/digital/formats/fdd/fdd000188.shtml) and [ExifTool’s list of tags](https://exiftool.org/TagNames/EXIF.html)',
        '[Capture and process ProRAW images](https://developer.apple.com/videos/play/wwdc2021/10160/), Apple; [iPhone HDR settings](https://support.apple.com/guide/iphone/adjust-hdr-camera-settings-iph2cafe2ebc/ios), Apple; [Ultra HDR](https://developer.android.com/media/platform/hdr-image-format), Android: gain maps',
        '[Wyman, Sloan and Shirley](https://jcgt.org/published/0002/02/01/paper.pdf) (2013): the outline of the chromaticity diagram in the lab'),
-    P('Light became numbers, and the numbers became colours again. Video repeats this many times a second. All the while something did the arithmetic. Next: [Inside the Machine: From One Switch to a Program](#machine) builds it from one kind of switch.'),
+    P('Light became numbers, and the numbers became colours again. Video repeats this many times a second. Next: [Video: Frames and Codecs](#video) puts such pictures one after another and gives them a clock.'),
 ]
 
 terms = [

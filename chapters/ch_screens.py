@@ -60,7 +60,7 @@ blocks = [
         ['8K UHD', '7680 × 4320', 'progressive', 'ITU-R BT.2020'],
         ['Cinema 4K', '4096 × 2160', 'progressive', 'DCI, the specification for digital cinemas'],
     ]),
-    P('The p means **progressive**: every line in every picture. The i means **interlaced**: each 1920 × 1080 picture is carried as two half-pictures, one after the other, each holding every other line.'),
+    P('The p means **progressive**: every line in every picture. The i means **interlaced**: each 1920 × 1080 picture is carried as two half-pictures, one after the other, each holding every other line. [Video](#video/interlace) shows what that does to a moving edge.'),
     ASCII('''
      ┌───────────────┬───────┬───────────────────────┐
      │               │       │                       │
@@ -167,7 +167,7 @@ blocks = [
     for hz in (60, 120):
         print(hz, "Hz:", round(1000 / hz, 2), "ms,", round(960 / hz, 1), "px")
     ''', out='60 Hz: 16.67 ms, 16.0 px\n120 Hz: 8.33 ms, 8.0 px'),
-    P('That is why 120 Hz looks clearer, if the content also changes 120 times a second.'),
+    P('That is why 120 Hz looks clearer, if the content also changes 120 times a second. [Video](#video/frames) treats the content’s side.'),
     WIDGET('scrhold', id='screens-hold', title='Stairs under a straight line', about='Time runs downwards. Compare where the object stands with where your eye looks, at three refresh rates and three speeds.'),
     P('A panel can change its rate. Apple’s ProMotion adapts up to 120 Hz, or you pick a fixed rate in the Displays settings. Browsers [draw in step with the screen](#dom/ref-perf). [Variable refresh](#hdmi/control) is the same idea over an HDMI cable.'),
 
