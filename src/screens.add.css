@@ -1,0 +1,31 @@
+/* Labs of the chapter `screens` (src/ws-screens.js) */
+.v3-screens{--v3-accent:var(--c-found);--v3-alt:var(--c-py)}
+.v3-screens .v3-controls label:has(input[type=range]){flex:1 1 200px}
+.v3-screens .v3-controls label:has(input[type=checkbox]){gap:.45rem;cursor:pointer}
+.v3-screens .v3-controls input[type=range]{height:38px;margin:0;padding:0;border:0;background:transparent}
+.v3-screens .v3-controls output{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.v3-screens input[type=checkbox],.v3-screens input[type=radio]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--v3-accent)}
+.v3-screens .v3-canvas{height:210px;margin:.5rem 0}
+.v3-screens .scr-low{height:130px}
+.v3-screens .scr-tall{height:270px}
+.v3-screens .scr-point{cursor:crosshair}
+.v3-screens .v3-table{table-layout:auto}
+.v3-screens .v3-table td:not(:first-child){font-variant-numeric:tabular-nums}
+.v3-screens .scr-model{margin:.4rem 0;font-size:13.5px;color:var(--mute)}
+.scr-grid{display:grid;grid-template-columns:1.6rem repeat(8,minmax(0,46px));gap:4px;margin:.7rem 0 .4rem;font:12px var(--font-ui);color:var(--mute)}
+.scr-grid span{display:flex;align-items:center;justify-content:center;min-height:24px;border-radius:4px}
+.scr-grid span.hit{background:var(--v3-accent);color:var(--accent-ink);font-weight:700}
+.scr-grid button{height:40px;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--panel2);color:var(--fg);font:700 14px var(--font-mono);cursor:pointer}
+.scr-grid button.maybe{border:2px dashed var(--v3-accent)}
+.scr-grid button.fell{border:2px solid var(--v3-accent)}
+.scr-grid button[aria-pressed=true]{background:color-mix(in srgb,var(--v3-accent) 12%,var(--panel2))}
+.scr-now{min-height:1.5em;margin:.3rem 0;font-size:13.5px;color:var(--fg)}
+.scr-ask{min-width:0;margin:.8rem 0 0;padding:.8rem 0 0;border:0;border-top:1px solid var(--line)}
+.scr-ask legend{float:left;width:100%;margin-bottom:.4rem;padding:0;font-size:14.5px;font-weight:600;color:var(--fg)}
+.scr-ask label{clear:both;display:flex;align-items:center;gap:.6rem;min-height:34px;font-size:14px;color:var(--fg);cursor:pointer}
+.scr-ask button{min-height:38px;margin-top:.4rem}
+.scr-said{margin:.6rem 0 0;font-size:14px;color:var(--fg)}
+.scr-said:not(:empty){padding:.5rem .7rem;border-left:3px solid var(--warn);background:var(--panel2)}
+.scr-said.ok:not(:empty){border-left-color:var(--ok)}
+.scr-said.no:not(:empty){border-left-color:var(--bad)}
+@media (max-width:600px){.scr-ask button,.scr-ask label{min-height:44px}.v3-screens .v3-controls label:has(input[type=range]){flex-basis:100%}.scr-grid{gap:3px}.scr-grid button{height:44px}}
