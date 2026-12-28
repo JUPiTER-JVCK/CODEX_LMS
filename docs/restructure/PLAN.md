@@ -103,7 +103,7 @@ Change any of these at Gate 1. After that they are fixed.
 3. **One concept, one home.** The home explains it. Every other chapter gets at most two sentences and a link.
 4. **These are not duplicates:** the gentle version in the Bit chapters and the full version in the Python chapters; an attack and its defence, unless the mechanism itself is explained twice; an entry in Reference.
 5. **Moving and rewriting are separate commits.** Prefix commits with `[audit]`, `[move]`, `[merge]`, `[shape]`, `[edit]`, `[match]` or `[tool]`.
-6. **Chapters take 45 to 180 minutes**, measured with the one formula from Phase 1. Orientation, project and Reference chapters are exempt. If a merge would exceed that, propose a split at the gate.
+6. **Chapters take 45 to 200 minutes** (180 until Gotti raised it on 27 December 2026), measured with the one formula from Phase 1. Orientation, project and Reference chapters are exempt. If a merge would exceed that, propose a split at the gate.
 7. **Suspected factual errors go to `docs/restructure/errata.md`.** Do not correct them inside a move or merge.
 8. **Practice sites:** only `badssl.com` and `toscrape.com`, each with its local fallback.
 9. **One integration pull request at a time**, into `restructure/v2`, opened by the lead. Never commit to `main`.

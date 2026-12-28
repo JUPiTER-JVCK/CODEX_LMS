@@ -120,7 +120,7 @@ do not.
 
 | Change | Files | If missed |
 | --- | --- | --- |
-| Ceiling rises from 180 to 200 minutes | `tools/restructure.py` (`LONG`), rule 6 in `docs/restructure/BLUEPRINT.md` | long chapters are reported as outside the range |
+| Ceiling rises from 180 to 200 minutes | `tools/restructure.py` (`LONG`), rule 6 in `docs/restructure/PLAN.md`, its mention in `docs/restructure/BLUEPRINT.md` (Q2) | long chapters are reported as outside the range |
 | `hardware` is now written | the "Do not fill it" note in `chapters/ch_found_04_hardware.py`; `UNWRITTEN` in `tools/consistency.py`; `OUTSIDE` in `tools/restructure.py`; `SKIP` in `test/paths.py` | the new chapter is skipped by the checks |
 | `hardware` will have many sections | `test/uipolish.py` expects it to have one | that test fails; point it at another one-section page |
 | Older written decisions | "do not write `hardware`" and "one sentence of DisplayPort" in `docs/expand/PLAN.md`; the ‡ note in `BLUEPRINT.md`; the header of `tools/study_times.py` | a later agent follows the old rule |
@@ -137,11 +137,13 @@ The repo's floor stays at 45 minutes. The 90-minute floor is for this round's ne
 
 - [x] Branch `expand/media` from `main`.
 - [x] Add `docs/media/PLAN.md`, `docs/media/coverage.md` and the three files in `.claude/agents/`.
-- [ ] Point the first line of `CLAUDE.md` at `docs/media/PLAN.md` (it names `docs/ui/PLAN.md` today).
-- [ ] List open pull requests and branches. Report any that touch the same files, including
-      unfinished batches of `docs/ui/PLAN.md`.
-- [ ] Run the build and tests from `CLAUDE.md` before changing content.
-- [ ] Make the changes in section 5, except those for `hardware` (they land with R9).
+- [x] Point the first line of `CLAUDE.md` at `docs/media/PLAN.md` (it names `docs/ui/PLAN.md` today).
+- [x] List open pull requests and branches. Report any that touch the same files, including
+      unfinished batches of `docs/ui/PLAN.md`. **28 December 2026:** only #120 (`ui/style`, Batch D) is open. It shares no
+      file with this plan. Once it is merged, new CSS must pass `tools/ui_style.py --check`.
+- [x] Run the build and tests from `CLAUDE.md` before changing content. **28 December 2026:** `main` at `66af28e` merged in,
+      `dist/` identical, `npm test` and 59 of 60 suites pass. NOT RUN here: the WebKit half of `test/a11y.py` (no WebKit).
+- [x] Make the changes in section 5, except those for `hardware` (they land with R9).
 - **Accept:** tests pass, and `git diff -- dist` is empty after the baseline build.
 - **Continue** to Phase 1. Stop here only if something fails or an open branch collides.
 
