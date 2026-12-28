@@ -1,0 +1,27 @@
+/* Labs of the chapter `sound` (src/ws-sound.js) */
+.v3-sound{--v3-accent:var(--c-found);--v3-alt:var(--c-py)}
+.v3-sound .v3-controls label{flex:1 1 190px}
+.v3-sound .v3-controls label:has(select),.v3-sound .v3-controls label:has(input[type=checkbox]){flex:0 0 auto}
+.v3-sound .v3-controls label:has(input[type=checkbox]){gap:.45rem;cursor:pointer}
+.v3-sound .v3-controls input[type=range]{height:38px;margin:0;padding:0;border:0;background:transparent}
+.v3-sound .v3-controls output{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.v3-sound input[type=checkbox],.v3-sound input[type=radio]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--v3-accent)}
+.v3-sound .v3-canvas{height:210px;margin:.5rem 0}
+.v3-sound .sound-low{height:92px}
+.v3-sound .sound-mid{height:150px}
+.v3-sound .v3-table{table-layout:auto}
+.v3-sound .v3-table td:not(:first-child){font-variant-numeric:tabular-nums}
+.v3-sound .sound-model{margin:.4rem 0;font-size:13.5px;color:var(--mute)}
+.sound-out{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.sound-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.sound-row button,.sound-ask button{min-height:38px}
+.sound-now{margin:.5rem 0 0;font-size:13px;color:var(--mute)}
+.sound-ask{min-width:0;margin:.8rem 0 0;padding:.8rem 0 0;border:0;border-top:1px solid var(--line)}
+.sound-ask legend{float:left;width:100%;margin-bottom:.4rem;padding:0;font-size:14.5px;font-weight:600;color:var(--fg)}
+.sound-ask label{clear:both;display:flex;align-items:center;gap:.6rem;min-height:34px;font-size:14px;color:var(--fg);cursor:pointer}
+.sound-ask button{margin-top:.4rem}
+.sound-said{margin:.6rem 0 0;font-size:14px;color:var(--fg)}
+.sound-said:not(:empty){padding:.5rem .7rem;border-left:3px solid var(--warn);background:var(--panel2)}
+.sound-said.ok:not(:empty){border-left-color:var(--ok)}
+.sound-said.no:not(:empty){border-left-color:var(--bad)}
+@media (max-width:600px){.sound-row button,.sound-ask button,.sound-ask label{min-height:44px}.v3-sound .v3-controls label{flex-basis:100%}}
