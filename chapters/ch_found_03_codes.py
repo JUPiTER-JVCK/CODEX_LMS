@@ -99,7 +99,7 @@ blocks = [
     P('Random data do not get smaller, and packed data look nearly random. The packed log above still shrinks from 3,970 to 3,538 bytes on a second pass, because a zlib stream still has a header, a checksum and some leftover structure. A second pass is not a method you can count on, and encrypted data look random, so compress **before** encrypting. One caution: if an attacker can mix their own text into a secret and see how long the packed and encrypted result is, the length gives the secret away, letter by letter. That attack on the web was called CRIME, and it is why TLS, the encryption of a web connection, no longer compresses.'),
     LAB('bwt', 'A trick that looks like magic: sort all rotations of a text, keep only the last column, and still get the original back. The letters now stand in groups.'),
     H2('Lossy compression: leaving out what nobody will miss', 'lossy'),
-    P('Everything so far returns exactly what went in. For pictures, sound and video that is not necessary. You may drop what an eye or ear does not notice, and that brings another factor of ten.'),
+    P('Everything so far returns exactly what went in. For pictures, sound and video that is not necessary. You may drop what an eye or ear does not notice, and that brings another factor of ten. [Sound](#sound/smaller) shows what an ear does not notice.'),
     LAB('jpeg', 'Pull the quality down slowly. Find the point at which the numbers have mostly become zero and the picture still looks right, and then the point at which you see blocks.'),
     P('JPEG describes each block of 8 by 8 pixels as a mixture of patterns and rounds their weights, and what it rounds to zero is gone. Every save rounds again, so keep the original; [File Formats](#formats/jpeg) shows the steps.'),
     LAB('interframe', 'Move the camera and see how little has to be stored: “this block, but four pixels further left”. Then let a new object appear.'),
@@ -182,7 +182,7 @@ blocks = [
     '''),
     P('`$=t` splits the text into words, which zsh does not do by itself. The [Zstandard documentation](https://facebook.github.io/zstd/) has a chart of speed against size, and the site [Reed–Solomon codes for coders](https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders) builds a complete QR decoder in Python.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('You have seen what can be done with bits, but not what does it. Next: [Inside the Machine: From One Switch to a Program](#machine) builds a small computer that adds, subtracts and jumps, out of a single kind of switch. Later, in [How Networks Work](#networks), the codes of this chapter are at work in every packet.'),
+    P('You have seen what can be done with bytes that somebody else made. Next: [Sound: From Air to Numbers](#sound) shows how a wave in the air becomes such bytes. Later, in [How Networks Work](#networks), the codes of this chapter are at work in every packet.'),
 ]
 
 CHAPTER = chapter('codes', 'Codes: Shorter, Safer, Repairable',

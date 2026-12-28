@@ -71,7 +71,7 @@ blocks = [
     TABLE(['Unit', 'Relative to', 'Where you meet it'], [
         ['dBm', '1 milliwatt', 'transmit power, receive level, the antenna signal in Radiotap, the capture header a Wi-Fi radio adds'],
         ['dBi', 'an imaginary antenna that radiates equally in all directions', 'antenna gain'],
-        ['dBFS', 'the largest number a digital converter can write', 'SDR spectrum displays; always 0 or less'],
+        ['dBFS', 'the largest number a digital converter can write', 'SDR spectrum displays and sound files; always 0 or less'],
         ['dB', 'nothing: a plain ratio', 'loss, gain, signal-to-noise ratio'],
     ], 'The letters after dB say what is being compared'),
 
@@ -185,7 +185,7 @@ blocks = [
 
     H2('Overload and dynamic range: too strong is also a problem', 'overload'),
     P('''Weak signals are half the story. A receiver also has a largest signal it can handle. Above it, the amplifiers bend the waveform, and a bent waveform contains frequencies that were never transmitted. The spectrum fills with copies and mixtures of the real signals, called **intermodulation**. Everything looks alive, and most of it is false.
-    The gap between the weakest and the strongest signal that a receiver can handle *at the same time* is its **dynamic range**. For a digital receiver the number of bits sets an upper limit of about 6 dB per bit. The RTL-SDR’s 8 bits give about 50 dB before processing. If an FM station arrives 60 dB stronger than your sensor and both are inside the band, there is no gain setting that shows both properly. You need a filter in front of the receiver, or another place to stand.'''),
+    The gap between the weakest and the strongest signal that a receiver can handle *at the same time* is its **dynamic range**. For a digital receiver the number of bits sets an upper limit of about 6 dB per bit. ([Why](#sound/bits).) The RTL-SDR’s 8 bits give about 50 dB before processing. If an FM station arrives 60 dB stronger than your sensor and both are inside the band, there is no gain setting that shows both properly. You need a filter in front of the receiver, or another place to stand.'''),
     ASCII('''
        ⟪d:dBm⟫
        −20 ┤ ⟪r:▓▓▓▓▓▓ overload: false signals appear ▓▓▓▓▓▓⟫
