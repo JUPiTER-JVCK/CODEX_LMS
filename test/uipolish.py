@@ -63,8 +63,10 @@ def test_h1_and_rail(browser):
       const mr = mainEl.getBoundingClientRect();
       const padL = parseFloat(getComputedStyle(pageEl).paddingLeft) || 0;
       const textLeft = pr.left + padL;
-      const wantLeft = Math.round(Math.max(mr.left + 4, (mr.left + textLeft) / 2 - 13));
+      const wantRight = Math.round(textLeft - 12);
       const rr = rail ? rail.getBoundingClientRect() : null;
+      const ticks = [...document.querySelectorAll('.rail-t')];
+      const allEndAt12 = ticks.length > 0 && ticks.every(t => Math.abs((textLeft - t.getBoundingClientRect().right) - 12) <= 1.5);
       const firstTitle = heads[0] ? (() => { const c = heads[0].cloneNode(true); c.querySelectorAll('.anc').forEach(a => a.remove()); return c.textContent.trim(); })() : '';
       return {
         shown: !!(rail && rail.classList.contains('on') && rr.width > 0),
@@ -72,9 +74,10 @@ def test_h1_and_rail(browser):
         allNoTab: rows.every(r => r.getAttribute('tabindex') === '-1'),
         headCount: heads.length,
         rowCount: rows.length,
-        noOverlap: !!(rr && rr.right <= textLeft + 0.5 && rr.left >= mr.left + 4),
-        railLeft: rr ? Math.round(rr.left) : null,
-        wantLeft,
+        noOverlap: !!(rr && rr.right <= textLeft - 11 && rr.right - 26 >= mr.left + 4),
+        railRight: rr ? Math.round(rr.right) : null,
+        wantRight,
+        allEndAt12,
         firstTitle,
         thirdId: heads[2] ? heads[2].id : '',
         thirdTitle: heads[2] ? (() => { const c = heads[2].cloneNode(true); c.querySelectorAll('.anc').forEach(a => a.remove()); return c.textContent.trim(); })() : '',
@@ -85,13 +88,13 @@ def test_h1_and_rail(browser):
     check(info['rowCount'] == info['headCount'] and info['headCount'] >= 3,
           'T5: rail has one line per level-2 heading (%d/%d)' % (info['rowCount'], info['headCount']))
     check(info['noOverlap'], 'T5: rail never overlaps #page text or #main edge')
-    check(info['railLeft'] is not None and abs(info['railLeft'] - info['wantLeft']) <= 1,
-          'T5: rail is centred in empty space at 1440 px (left=%s want=%s)' % (info['railLeft'], info['wantLeft']))
+    check(info['allEndAt12'] and info['railRight'] is not None and abs(info['railRight'] - info['wantRight']) <= 1,
+          'T5: mirrored rail lines end 12 px before text at 1440 px (right=%s want=%s)' % (info['railRight'], info['wantRight']))
 
     # Hover over 3rd line shows exact title without '#' and widens tick
     third = page.locator('.rail-i').nth(2)
     box = third.bounding_box()
-    page.mouse.move(box['x'] + 10, box['y'] + box['height'] / 2)
+    page.mouse.move(box['x'] + box['width'] - 10, box['y'] + box['height'] / 2)
     page.wait_for_timeout(150)
     hov = page.evaluate("""() => {
       const lbl = document.querySelector('.rail-lbl');
@@ -677,59 +680,63 @@ def test_bar_signal(browser):
     check(bar_msgs() == [True, False, True, False, True, False, True, False],
           'T3: opening a new chapter sends quiet:false %s' % bar_msgs())
 
-    # Verify app-mode rail centring at reader widths of 950, 1150 and 1438 px
-    for w in (950, 1150, 1438):
-        page.set_viewport_size({'width': w, 'height': 850})
-        page.wait_for_timeout(150)
-        pos = page.evaluate("""() => {
-          const rail = document.querySelector('.rail');
-          const pageEl = document.getElementById('page');
-          const mainEl = document.getElementById('main');
-          const pr = pageEl.getBoundingClientRect();
-          const mr = mainEl.getBoundingClientRect();
-          const textLeft = pr.left + (parseFloat(getComputedStyle(pageEl).paddingLeft) || 0);
-          const wantLeft = Math.round(Math.max(mr.left + 4, (mr.left + textLeft) / 2 - 13));
-          const rr = rail ? rail.getBoundingClientRect() : null;
-          return {
-            on: !!(rail && rail.classList.contains('on')),
-            left: rr ? Math.round(rr.left) : null,
-            right: rr ? Math.round(rr.right) : null,
-            minLeft: Math.round(mr.left + 4),
-            textLeft: Math.round(textLeft),
-            wantLeft,
-          };
-        }""")
-        check(pos['on'] and pos['left'] is not None and abs(pos['left'] - pos['wantLeft']) <= 1
-              and pos['left'] >= pos['minLeft'] and pos['right'] <= pos['textLeft'] + 1,
-              'T5: app-mode rail centred at %d px %s' % (w, pos))
+    # Mirrored rail checks: app mode at 950, 1240, 1790 px and web mode at 1200, 1440 px
+    def check_mirrored_rail(pg, mode_label, widths):
+        for w in widths:
+            pg.set_viewport_size({'width': w, 'height': 900})
+            expect_left = not (mode_label == 'app' and w == 950)
+            for cid in ('scripting', 'crypto-modern'):
+                go(pg, cid)
+                pg.wait_for_timeout(120)
+                rc = pg.locator('.rail-i').count()
+                bad = []
+                for i in range(rc):
+                    rb = pg.locator('.rail-i').nth(i).bounding_box()
+                    pg.mouse.move(rb['x'] + rb['width'] - 10, rb['y'] + rb['height'] / 2)
+                    pg.wait_for_timeout(30)
+                    st = pg.evaluate("""([i, expectLeft]) => {
+                      const rail = document.querySelector('.rail');
+                      const lbl = document.querySelector('.rail-lbl');
+                      const pageEl = document.getElementById('page');
+                      const rows = [...document.querySelectorAll('.rail-i')];
+                      const ticks = [...document.querySelectorAll('.rail-t')];
+                      const pr = pageEl.getBoundingClientRect();
+                      const textLeft = pr.left + (parseFloat(getComputedStyle(pageEl).paddingLeft) || 0);
+                      const rr = rail.getBoundingClientRect();
+                      const lr = lbl.getBoundingClientRect();
+                      const cs = getComputedStyle(lbl);
+                      const h = document.getElementById(rows[i].getAttribute('href').slice(1));
+                      const c = h.cloneNode(true); c.querySelectorAll('.anc').forEach(a => a.remove());
+                      const want = c.textContent.trim();
+                      const ends12 = ticks.every(t => Math.abs((textLeft - t.getBoundingClientRect().right) - 12) <= 1.5);
+                      const minTickLeft = Math.min(...ticks.map(t => t.getBoundingClientRect().left));
+                      const maxTickRight = Math.max(...ticks.map(t => t.getBoundingClientRect().right));
+                      const notCut = lbl.textContent === want && cs.textOverflow !== 'ellipsis'
+                          && lbl.scrollWidth <= lbl.clientWidth + 1 && lbl.scrollHeight <= lbl.clientHeight + 1
+                          && lr.left >= 0 && lr.right <= innerWidth + 0.5 && lr.top >= 0 && lr.bottom <= innerHeight + 0.5;
+                      const opensLeft = !lbl.classList.contains('flip');
+                      const dirOk = opensLeft === expectLeft;
+                      const clearLines = opensLeft ? (lr.right <= minTickLeft - 6) : (lr.left >= maxTickRight + 10);
+                      const clearText = opensLeft ? (lr.right <= textLeft - 12) : true;
+                      return {
+                        ok: rail.classList.contains('on') && ends12 && notCut && dirOk && clearLines && clearText,
+                        ends12, notCut, dirOk, opensLeft, clearLines, clearText,
+                        lr: [Math.round(lr.left), Math.round(lr.right)],
+                        ticks: [Math.round(minTickLeft), Math.round(maxTickRight)],
+                        textLeft: Math.round(textLeft),
+                      };
+                    }""", [i, expect_left])
+                    if not st['ok']:
+                        bad.append((i, st))
+                check(rc >= 3 and not bad,
+                      'T5: mirrored rail %s %d px %s (expect_left=%s, %d checked, bad=%s)' % (mode_label, w, cid, expect_left, rc, bad[:2]))
 
-    # A3: longest title in the book (86 chars) is not cut in app mode at 950 px
-    page.set_viewport_size({'width': 950, 'height': 850})
-    go(page, 'crypto-modern')
-    app_long_idx = page.evaluate("""() => [...document.querySelectorAll('.rail-i')].findIndex(r => r.getAttribute('href') === '#crypto-modern/compute')""")
-    if app_long_idx >= 0:
-        rb = page.locator('.rail-i').nth(app_long_idx).bounding_box()
-        page.mouse.move(rb['x'] + 10, rb['y'] + rb['height'] / 2)
-        page.wait_for_timeout(120)
-        long_950 = page.evaluate("""() => {
-          const lbl = document.querySelector('.rail-lbl');
-          const lr = lbl.getBoundingClientRect();
-          const cs = getComputedStyle(lbl);
-          return {
-            len: lbl.textContent.length,
-            clip: cs.textOverflow === 'ellipsis' || lbl.scrollWidth > lbl.clientWidth + 1 || lbl.scrollHeight > lbl.clientHeight + 1,
-            inWin: lr.left >= 0 && lr.right <= innerWidth + 0.5 && lr.top >= 0 && lr.bottom <= innerHeight + 0.5,
-          };
-        }""")
-        check(long_950['len'] == 86 and not long_950['clip'] and long_950['inWin'],
-              'A3: 86-char longest title is not cut in app mode at 950 px %s' % long_950)
-    else:
-        check(False, 'A3: could not find crypto-modern/compute on rail in app mode at 950 px')
+    check_mirrored_rail(page, 'app', (950, 1240, 1790))
 
     check(not errors, 'T3 (app): no page errors %s' % errors)
     ctx.close()
 
-    # Web mode: nothing sent and #top is unchanged after scrolling
+    # Web mode: nothing sent, #top unchanged after scrolling, and mirrored rail at 1200 & 1440 px
     ctx2 = browser.new_context(viewport={'width': 1280, 'height': 850})
     page2 = ctx2.new_page()
     page2.add_init_script("""
@@ -744,6 +751,7 @@ def test_bar_signal(browser):
     web_msgs = page2.evaluate('() => window.__msgs')
     check(web_msgs == [] and before == after,
           'T3: web mode sends nothing and #top is unchanged after scroll (%s vs %s)' % (before, after))
+    check_mirrored_rail(page2, 'web', (1200, 1440))
     ctx2.close()
 
 
@@ -838,6 +846,49 @@ def test_pinned_section(browser):
     check(m_inset and m_inset[-1]['title'] == heads[0]['title'],
           'B2: heading at y=30 is below bar when WebKit already inset by 52pt (%s)' % (m_inset[-1] if m_inset else None))
 
+    # Jump check with __setBarMetrics(52, innerHeight, 1) across text, scripting, and dns:
+    # jumping to every reachable section never names another section, and +60 px scrolling names it
+    for cid in ('text', 'scripting', 'dns'):
+        go(page, cid)
+        page.evaluate('() => window.__setBarMetrics(52, window.innerHeight, 1)')
+        page.wait_for_timeout(100)
+        secs = page.evaluate("""() => [...document.querySelectorAll('#page h2.s[id]')].map(h => {
+          const c = h.cloneNode(true); c.querySelectorAll('.anc').forEach(a => a.remove());
+          return { id: h.id, title: c.textContent.trim() };
+        })""")
+        jump_bad = []
+        tested = 0
+        for s in secs:
+            # Scroll heading to its jump target (scrollPaddingTop) directly and wait for any lazy widget above it
+            for _ in range(2):
+                page.evaluate("""id => {
+                  const el = document.getElementById(id);
+                  if (el) el.scrollIntoView({ behavior: 'instant' });
+                }""", s['id'])
+                page.wait_for_timeout(100)
+            st = page.evaluate("""id => {
+              const el = document.getElementById(id);
+              const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+              const top = el ? el.getBoundingClientRect().top : 9999;
+              const rem = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+              return { top: Math.round(top), pad: Math.round(pad), rem: Math.round(rem) };
+            }""", s['id'])
+            # Leave out sections too close to the end of the page to reach the top (or without 60 px room below)
+            if st['top'] > st['pad'] + 4 or st['rem'] < 60:
+                continue
+            tested += 1
+            cur_after_jump = sec_msgs()[-1]['title'] if sec_msgs() else ''
+            if cur_after_jump != '' and cur_after_jump != s['title']:
+                jump_bad.append((s['id'], 'after_jump', cur_after_jump, st))
+                continue
+            page.evaluate('() => window.scrollTo({ top: window.scrollY + 60, behavior: "instant" })')
+            page.wait_for_timeout(100)
+            cur_after_60 = sec_msgs()[-1]['title'] if sec_msgs() else ''
+            if cur_after_60 != s['title']:
+                jump_bad.append((s['id'], 'after_60px', cur_after_60, s['title']))
+        check(tested >= 3 and not jump_bad,
+              'B2: jump in %s never names another section and +60 px names target (%d tested, bad=%s)' % (cid, tested, jump_bad[:3]))
+
     # None on #contents (special page)
     go(page, 'contents')
     m_contents = sec_msgs()
@@ -873,8 +924,9 @@ def test_pinned_section(browser):
     with open(os.path.join(ROOT, 'apple/App/WebController.swift'), encoding='utf-8') as f:
         wc = f.read()
     check('MacTitleBarOverlay' in cv and '.allowsHitTesting(false)' in cv and '.accessibilityHidden(true)' in cv
-          and 'reduceTransparency' in cv and 'voiceOverEnabled' in cv,
-          'B1/B2: ContentView.swift draws non-interactive, VoiceOver-hidden strip with accessibility guards')
+          and 'reduceTransparency' in cv and 'voiceOverEnabled' in cv
+          and cv.count('.ignoresSafeArea(edges: [.top, .bottom])') >= 2,
+          'B1/B2: ContentView.swift draws non-interactive, VoiceOver-hidden strip with full-height safe-area frame and accessibility guards')
     check('case "section":' in wc and 'setBarMetrics' in wc,
           'B2: WebController.swift handles section messages and sends bar metrics')
 

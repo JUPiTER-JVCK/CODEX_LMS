@@ -90,13 +90,20 @@
   function currentSectionTitle() {
     if (isSpecial || !heads.length) return '';
     if ((window.scrollY || 0) <= 2) return '';
-    var cut = coveredCSS() + 2;
-    var title = '';
+    var cov = coveredCSS();
+    var cut = cov + 2;
+    var lastIdx = -1;
     for (var i = 0; i < heads.length; i++) {
-      if (heads[i].el.getBoundingClientRect().top <= cut) title = heads[i].title;
+      if (heads[i].el.getBoundingClientRect().top <= cut) lastIdx = i;
       else break;
     }
-    return title;
+    var nextIdx = lastIdx + 1;
+    if (nextIdx < heads.length) {
+      var nextTop = heads[nextIdx].el.getBoundingClientRect().top;
+      var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (nextTop > cov && nextTop <= pad + 2) return '';
+    }
+    return lastIdx >= 0 ? heads[lastIdx].title : '';
   }
 
   function sendSection() {

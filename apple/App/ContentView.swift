@@ -59,6 +59,7 @@ struct ContentView: View {
                             store.updateBarMetrics(barHeight: barH, viewHeight: viewH)
                         }
                     )
+                    .ignoresSafeArea(edges: [.top, .bottom])
                 }
                 .navigationTitle(store.currentTitle)
                 .navigationSubtitle(store.currentSubtitle)

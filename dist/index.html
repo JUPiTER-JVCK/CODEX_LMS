@@ -2374,12 +2374,13 @@ button.lb-mb{cursor:pointer;color:var(--fg)}button.lb-mb:hover{border-color:var(
 .rg-doc .ans{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
 .rg-doc .rg-n{display:inline-block;background:var(--fg);color:var(--bg);border-radius:4px;font:600 11px/1.5 var(--font-ui);padding:0 5px;margin:0 4px 0 2px;vertical-align:2px}
 /* Quick-jump section rail (T5): fixed left of #page when there is room and a hover pointer. */
-.rail{position:fixed;top:50%;transform:translateY(-50%);width:44px;z-index:15;display:none;flex-direction:column;align-items:flex-start;user-select:none}
+.rail{position:fixed;top:50%;transform:translateY(-50%);width:44px;z-index:15;display:none;flex-direction:column;align-items:flex-end;user-select:none}
 .rail.on{display:flex}
-.rail-i{display:flex;align-items:center;width:100%;height:10px;padding:0;text-decoration:none;cursor:pointer}
+.rail-i{display:flex;align-items:center;justify-content:flex-end;width:100%;height:10px;padding:0;text-decoration:none;cursor:pointer}
 .rail-t{display:block;height:2px;width:var(--w,6px);border-radius:1px;background:var(--dim);transition:width .12s ease,background-color .12s ease;pointer-events:none}
 .rail-i.cur .rail-t,.rail-i.hot .rail-t{background:var(--fg)}
-.rail-lbl{position:absolute;left:34px;top:0;transform:translateY(-50%);width:max-content;max-width:740px;padding:3px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--fg);font:500 12px/1.3 var(--font-ui);white-space:normal;overflow-wrap:break-word;box-shadow:var(--shadow);pointer-events:none;opacity:0;transition:opacity .1s ease}
+.rail-lbl{position:absolute;right:34px;left:auto;top:0;transform:translateY(-50%);width:max-content;max-width:740px;padding:3px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--fg);font:500 12px/1.3 var(--font-ui);white-space:normal;overflow-wrap:break-word;box-shadow:var(--shadow);pointer-events:none;opacity:0;transition:opacity .1s ease}
+.rail-lbl.flip{right:auto;left:56px}
 .rail-lbl.show{opacity:1}
 @media (hover:none),print{.rail,.rail.on{display:none!important}}
 /* Labs of Reverse Engineering and Malware Analysis. Theme variables keep light and dark readable. State is never colour alone. */
@@ -6967,13 +6968,20 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
   function currentSectionTitle() {
     if (isSpecial || !heads.length) return '';
     if ((window.scrollY || 0) <= 2) return '';
-    var cut = coveredCSS() + 2;
-    var title = '';
+    var cov = coveredCSS();
+    var cut = cov + 2;
+    var lastIdx = -1;
     for (var i = 0; i < heads.length; i++) {
-      if (heads[i].el.getBoundingClientRect().top <= cut) title = heads[i].title;
+      if (heads[i].el.getBoundingClientRect().top <= cut) lastIdx = i;
       else break;
     }
-    return title;
+    var nextIdx = lastIdx + 1;
+    if (nextIdx < heads.length) {
+      var nextTop = heads[nextIdx].el.getBoundingClientRect().top;
+      var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (nextTop > cov && nextTop <= pad + 2) return '';
+    }
+    return lastIdx >= 0 ? heads[lastIdx].title : '';
   }
 
   function sendSection() {
@@ -8751,21 +8759,30 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
       clearHover();
       return;
     }
-    var left = Math.max(mr.left + 4, (mr.left + textLeft) / 2 - 13);
-    var width = Math.min(44, Math.floor(textLeft - left));
-    if (width < WIDTHS[0]) {
+    var railW = 44;
+    var railRight = Math.round(textLeft - 12);
+    var railLeft = railRight - railW;
+    if (railRight - WIDTHS[0] < mr.left + 4) {
       rail.classList.remove('on');
       clearHover();
       return;
     }
-    var railLeft = Math.round(left);
     rail.style.left = railLeft + 'px';
     rail.style.top = Math.round((barB + window.innerHeight) / 2) + 'px';
-    rail.style.width = width + 'px';
+    rail.style.width = railW + 'px';
     if (label) {
-      var colRight = Math.min(window.innerWidth - 8, pr.right - padRight);
-      var maxW = Math.max(180, Math.floor(colRight - (railLeft + 34)));
-      label.style.maxWidth = maxW + 'px';
+      var lblRight = railRight - WIDTHS[0] - 8;
+      var leftBound = window.__app ? (mr.left + 8) : 8;
+      var roomLeft = Math.floor(lblRight - leftBound);
+      if (roomLeft >= 160) {
+        label.classList.remove('flip');
+        label.style.maxWidth = roomLeft + 'px';
+      } else {
+        var colRight = Math.min(window.innerWidth - 8, pr.right - padRight);
+        var maxW = Math.max(160, Math.floor(colRight - (railLeft + railW + 12)));
+        label.classList.add('flip');
+        label.style.maxWidth = maxW + 'px';
+      }
     }
     rail.classList.add('on');
     updateActive();

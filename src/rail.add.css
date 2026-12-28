@@ -1,9 +1,10 @@
 /* Quick-jump section rail (T5): fixed left of #page when there is room and a hover pointer. */
-.rail{position:fixed;top:50%;transform:translateY(-50%);width:44px;z-index:15;display:none;flex-direction:column;align-items:flex-start;user-select:none}
+.rail{position:fixed;top:50%;transform:translateY(-50%);width:44px;z-index:15;display:none;flex-direction:column;align-items:flex-end;user-select:none}
 .rail.on{display:flex}
-.rail-i{display:flex;align-items:center;width:100%;height:10px;padding:0;text-decoration:none;cursor:pointer}
+.rail-i{display:flex;align-items:center;justify-content:flex-end;width:100%;height:10px;padding:0;text-decoration:none;cursor:pointer}
 .rail-t{display:block;height:2px;width:var(--w,6px);border-radius:1px;background:var(--dim);transition:width .12s ease,background-color .12s ease;pointer-events:none}
 .rail-i.cur .rail-t,.rail-i.hot .rail-t{background:var(--fg)}
-.rail-lbl{position:absolute;left:34px;top:0;transform:translateY(-50%);width:max-content;max-width:740px;padding:3px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--fg);font:500 12px/1.3 var(--font-ui);white-space:normal;overflow-wrap:break-word;box-shadow:var(--shadow);pointer-events:none;opacity:0;transition:opacity .1s ease}
+.rail-lbl{position:absolute;right:34px;left:auto;top:0;transform:translateY(-50%);width:max-content;max-width:740px;padding:3px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--fg);font:500 12px/1.3 var(--font-ui);white-space:normal;overflow-wrap:break-word;box-shadow:var(--shadow);pointer-events:none;opacity:0;transition:opacity .1s ease}
+.rail-lbl.flip{right:auto;left:56px}
 .rail-lbl.show{opacity:1}
 @media (hover:none),print{.rail,.rail.on{display:none!important}}
