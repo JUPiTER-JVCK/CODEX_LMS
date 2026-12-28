@@ -568,8 +568,11 @@ def test_paste(browser):
 
 def test_rfcs(browser):
     with open(os.path.join(ROOT, 'data/rfcs.json'), encoding='utf-8') as f:
-        cat = json.load(f)['rfcs']
-    check(len(cat) >= 59, 'T7: data/rfcs.json has all 59 cited RFCs (%d)' % len(cat))
+        rfcs_data = json.load(f)
+    cat = rfcs_data['rfcs']
+    extra = rfcs_data.get('extra', {})
+    check(len(cat) >= 87, 'T7/C3: data/rfcs.json has all 87 cited + core RFCs (%d)' % len(cat))
+    check(len(extra) == 15, 'C3: data/rfcs.json extra covers all 15 chapters (%d)' % len(extra))
     check(cat.get('822', {}).get('replacedBy') == 5322, 'A6: RFC 822 replacedBy points to 5322 (%s)' % cat.get('822'))
 
     for width, scheme in ((1440, 'light'), (390, 'dark')):
@@ -595,16 +598,24 @@ def test_rfcs(browser):
             }""")
 
         dns = rfc_nums('dns')
-        check(dns and [x['text'] for x in dns['nums']] == ['RFC 2606', 'RFC 9460'],
-              'T7: dns lists cited RFCs 2606, 9460 (%dpx %s)' % (width, scheme))
+        check(dns and [x['text'] for x in dns['nums']] == ['RFC 1034', 'RFC 1035', 'RFC 2606', 'RFC 7858', 'RFC 8484', 'RFC 9460'],
+              'T7/C3: dns lists cited + core RFCs (%s) (%dpx %s)' % ([x['text'] for x in dns['nums']] if dns else None, width, scheme))
         check(dns and dns['noListOrHeading'] and dns['beforePnav'] and dns['fits'],
               'T7: dns RFC box has no list/heading, precedes pnav, fits (%dpx %s)' % (width, scheme))
         check(dns and all(x['href'].startswith('https://www.rfc-editor.org/rfc/rfc') and x['target'] == '_blank' and x['rel'] == 'noopener' for x in dns['nums']),
               'T7: RFC links open rfc-editor.org in new tab (%dpx %s)' % (width, scheme))
 
         tcp = rfc_nums('tcp')
-        check(tcp and [x['text'] for x in tcp['nums']] == ['RFC 1323', 'RFC 6298', 'RFC 9293'] and 'replaced by RFC 7323' in tcp['text'],
-              'T7: tcp lists 1323 (replaced by 7323), 6298, 9293 (%dpx %s)' % (width, scheme))
+        check(tcp and [x['text'] for x in tcp['nums']] == ['RFC 1323', 'RFC 2018', 'RFC 5681', 'RFC 6298', 'RFC 7323', 'RFC 9293'] and 'replaced by RFC 7323' in tcp['text'],
+              'T7/C3: tcp lists cited + core RFCs with replacedBy note (%dpx %s)' % (width, scheme))
+
+        networks = rfc_nums('networks')
+        check(networks and [x['text'] for x in networks['nums']] == ['RFC 791', 'RFC 8200'],
+              'C3: networks lists cited RFC 791 + core RFC 8200 (%s) (%dpx %s)' % ([x['text'] for x in networks['nums']] if networks else None, width, scheme))
+
+        ports = rfc_nums('ports')
+        check(ports and [x['text'] for x in ports['nums']] == ['RFC 768', 'RFC 6335'],
+              'C3: ports lists core RFCs 768, 6335 (%dpx %s)' % (width, scheme))
 
         tls = rfc_nums('tls')
         tls_nums = [x['text'] for x in tls['nums']] if tls else []
@@ -620,6 +631,12 @@ def test_rfcs(browser):
 
         check(not errors, 'T7: no page errors (%dpx %s) %s' % (width, scheme, errors))
         ctx.close()
+
+    with open(os.path.join(DIST, 'index.html'), encoding='utf-8') as f:
+        built_html = f.read()
+    m = built_html.split('<script id="book-data" type="application/json">', 1)
+    total_with_rfcs = len([c for c in json.loads(m[1].split('</script>', 1)[0])['chapters'] if c.get('rfcs')]) if len(m) == 2 else 0
+    check(total_with_rfcs == 36, 'C3: 36 chapters have an RFC list (%d)' % total_with_rfcs)
 
 
 def test_bar_signal(browser):

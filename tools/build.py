@@ -327,10 +327,16 @@ def _chapter_strings(value):
 
 
 def _attach_rfcs(book):
-    catalogue = json.loads(rd('data/rfcs.json'))['rfcs']
+    data = json.loads(rd('data/rfcs.json'))
+    catalogue = data['rfcs']
+    extra = data.get('extra', {})
+    chapter_ids = {c['id'] for c in book['chapters']}
+    bad_chapters = sorted(set(extra) - chapter_ids)
+    if bad_chapters:
+        raise SystemExit('data/rfcs.json extra lists unknown chapters: ' + ', '.join(bad_chapters))
     missing = []
     for c in book['chapters']:
-        found = set()
+        found = set(extra.get(c['id'], []))
         for s in _chapter_strings(c):
             for m in _RFC_RE.finditer(s):
                 found.add(int(m.group(1)))

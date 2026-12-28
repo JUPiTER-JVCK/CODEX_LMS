@@ -167,6 +167,7 @@ export class App {
       prev: i > 0 ? nav(this.book.chapters[i - 1]) : undefined, next: i >= 0 ? nav(this.book.chapters[i + 1]) : undefined,
       partTitle: this.book.parts.find((p) => p.id === c.part)?.title,
       alsoTitle: this.book.parts.find((p) => p.id === c.also?.part)?.title,
+      rfcs: this.book.rfcs,
       ...aidsOf(this.book, c),
     });
     this.layoutW = this.contentW();
