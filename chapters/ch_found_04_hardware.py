@@ -4,7 +4,7 @@ from lib import *
 blocks = [
     P('This chapter is being written.'),
     H2('Key terms and what comes next', 'next'),
-    P('Next: [TV and HDMI](#hdmi), which reads the panel, the timing and the cable that decide the mode.'),
+    P('Next: [Screens and Touch](#screens), which takes apart the panel and the touch layer.'),
 ]
 
 CHAPTER = chapter('hardware', 'Hardware', 'The physical parts of a computer.', 'machine', 0, [], blocks, [],

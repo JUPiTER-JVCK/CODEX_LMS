@@ -48,6 +48,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#sound` | `art`, `soundwave`, `soundsample`, `soundbits`, `soundbuffer`, `soundcodec`, `wavedl` |
 | Data Representation and Algorithms | `#images` | `art`, `imgsensor`, `imgmosaic`, `imggamma`, `imggamut`, `imgprofile`, `imgdevelop`, `imghdr`, `wavedl` |
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
+| Hardware and Operating Systems | `#screens` | `art`, `scrdensity`, `scrfit`, `scrwear`, `scrmatrix`, `scrhold`, `scrresist`, `scrgrid`, `wavedl` |
 | Hardware and Operating Systems | `#hdmi` | `art`, `hdmipanel`, `hdmirate`, `hdmitiming`, `hdmichroma`, `hdmifrl`, `hdmicable`, `hdmipath`, `hdmilimit`, `hdmiedid`, `hdmirange`, `hdmidumps`, `hdmireturn`, `hdmisettings`, `wavedl` |
 | Hardware and Operating Systems | `#hw-embedded` | `hwembvoltage`, `hwembuart`, `hwembi2c`, `hwembspi`, `hwembdebug`, `hwembsample`, `hwembchannels`, `hwembbus` |
 | Hardware and Operating Systems | `#circuits` | `art`, `circloop`, `circdivider`, `circrc`, `circamp`, `circclock`, `circrelay`, `wavedl` |

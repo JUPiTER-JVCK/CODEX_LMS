@@ -38,11 +38,11 @@ files = [
 ]
 
 blocks = [
-    P("A television picture crosses one HDMI (High-Definition Multimedia Interface) cable from a source, such as a computer or a games console, to the screen. The narrowest limit on that path decides the mode. Why will the television in this chapter's project not promise 4K at 120 Hz with HDR, the wider span from dark to bright? The answer is in the display description and in the timing, not in the HDR names."),
+    P("[Screens and Touch](#screens) took the panel apart. This chapter asks how the picture reaches it. A television picture crosses one HDMI (High-Definition Multimedia Interface) cable from a source, such as a computer or a games console, to the screen. The narrowest limit on that path decides the mode. Why will the television in this chapter's project not promise 4K at 120 Hz with HDR, the wider span from dark to bright? The answer is in the display description and in the timing, not in the HDR names."),
     P('A mode is one picture size and one refresh rate, such as 4K at 60 Hz. This chapter writes that as 4K60, and writes 4K at 30 Hz as 4K30 and 4K at 120 Hz as 4K120. The television describes itself to the source in a block of bytes called EDID, which lists the pictures it can show. A dump is a saved copy of those bytes.'),
 
     H2('What is inside a television', 'panels'),
-    P('An LCD television lights the picture with a backlight. The liquid crystals pass or block that light. Most televisions sold as LED are LCD sets with an LED backlight. MiniLED is a denser LED backlight. The panel is still an LCD. An OLED pixel makes its own light, and a black pixel can be switched off. The panel type decides how the picture is lit. It does not decide which HDMI mode the cable can carry.'),
+    P('[Screens and Touch](#screens/lcd) opened up both panels. In short, in an LCD, liquid crystals pass or block the light of a backlight, and an OLED pixel makes its own light and can be switched off for black. Most televisions sold as LED are LCD sets with an LED backlight. MiniLED is a denser LED backlight. The panel is still an LCD. The panel type decides how the picture is lit. It does not decide which HDMI mode the cable can carry.'),
     lab('lab-hdmi-panel'),
 
     H2('The connector, and from plug to picture', 'connector'),
