@@ -1,0 +1,12 @@
+I2C data line released, 200 pF bus
+V1 vdd 0 DC 3.3
+R1 vdd sda 10k
+C1 sda 0 200p IC=0
+.control
+tran 1n 10u uic
+meas tran t30 when v(sda)=0.99 rise=1
+meas tran t70 when v(sda)=2.31 rise=1
+let rise = t70 - t30
+print rise
+.endc
+.end

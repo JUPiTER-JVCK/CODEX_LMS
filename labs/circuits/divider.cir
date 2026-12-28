@@ -1,0 +1,10 @@
+sensor output (5 V) into a 3.3 V input
+V1 sensor 0 DC 5
+R1 sensor pin 10k
+R2 pin 0 100k
+Rin pin 0 1meg
+.control
+op
+print v(pin)
+.endc
+.end
