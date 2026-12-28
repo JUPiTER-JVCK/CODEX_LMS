@@ -29,9 +29,8 @@ final class BookStore {
     private(set) var menuOpen = false
     /// True on macOS while the reader has scrolled down and no menu is open.
     var barQuiet: Bool { pageBarQuiet && !menuOpen }
-    /// Current section heading scrolled behind the Mac title bar, and the text column left edge in CSS px.
+    /// Current section heading shown on the second line of the Mac title bar.
     private(set) var pinnedSectionTitle: String = ""
-    private(set) var pageTextLeft: Double = 0
     /// Parts that are open in the sidebar, saved between launches.
     private(set) var openParts: Set<String> {
         didSet { UserDefaults.standard.set(openParts.sorted(), forKey: Self.openPartsKey) }
@@ -109,9 +108,8 @@ final class BookStore {
         web.onBarQuiet = { [unowned self] quiet in
             self.pageBarQuiet = quiet
         }
-        web.onSection = { [unowned self] title, left in
+        web.onSection = { [unowned self] title in
             self.pinnedSectionTitle = title
-            self.pageTextLeft = left
         }
         let center = NotificationCenter.default
         menuObservers = [
