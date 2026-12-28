@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Check every number written in images.md. Standard library only.
 
-dng() makes the supplied raw file of the project: labs/images/make_raw.py copies it. develop() is the reference solution.
+dng() makes the supplied raw file of the project: labs/images/make_raw.py copies it. Developer is the reference solution.
 Run:  python3.12 docs/media/research/images-checks.py
       python3.12 docs/media/research/images-checks.py --write-dng FILE     (also writes the raw file)
 """
 import contextlib
 import hashlib
 import io
+import json
 import math
 import re
+import shutil
 import struct
+import subprocess
 import sys
+import tempfile
 import zlib
 from pathlib import Path
 
@@ -221,8 +225,11 @@ def check_project():
     dev = Developer(data)
     centres = {"white": (8, 8), "grey": (24, 8), "red": (8, 24), "green": (24, 24), "blue": (40, 24), "yellow": (56, 24)}
     got = {name: dev.pixel(*at) for name, at in centres.items()}
-    text = ", ".join(f"{name} ({', '.join(map(str, got[name]))})" for name in centres)
-    require("Centres must be within 1 of: " + text + ".")
+    labels = {"white": "white", "grey": "grey", "red": "red", "green": "green", "blue": "blue", "yellow": "yellow"}
+    for name, (x, y) in centres.items():
+        require("%s (%d, %d) → (%d, %d, %d)" % ((labels[name], x, y) + got[name]))
+    for name, at in (("darker grey", (40, 8)), ("darkest", (56, 8))):
+        require("%s (%d, %d) → (%d, %d, %d)" % ((name,) + at + dev.pixel(*at)))
 
     grey, red = centres["grey"], centres["red"]
     require("Black level taken as 0 (divisor 1023): grey (%d, %d, %d)." % dev.pixel(*grey, black=False))
@@ -232,8 +239,11 @@ def check_project():
     require("red becomes (%d, %d, %d)." % dev.pixel(*red, matrix=False))
 
     stripes = [dev.pixel(*at) for at in ((20, 40), (21, 40), (20, 41))]
-    require("(20, 40), (21, 40), (20, 41) must be within 1 of (%d, %d, %d), (%d, %d, %d), (%d, %d, %d)."
+    require("(20, 40), (21, 40), (20, 41) read (%d, %d, %d), (%d, %d, %d), (%d, %d, %d)"
             % tuple(v for px in stripes for v in px))
+    same((tuple(scene(21, 40)), stripes[1]), ((0, 0, 0), (255, 0, 0)), "black in the scene, red in the picture")
+    inner = [dev.pixel(x, y) for x in range(1, W - 1) for y in range(33, H - 1)]
+    require("about (%d, %d, %d)" % tuple(round(sum(px[i] for px in inner) / len(inner)) for i in range(3)))
 
     image = [[dev.pixel(x, y) for x in range(W)] for y in range(H)]
     out = png(image)
@@ -295,6 +305,11 @@ def check_transfer():
     require("`mix(100, 200) == 160`")
     same((mix(200, 0), round(255 * decode(200 / 255) / 2)), (146, 74), "gamma lab")
     require("✓ 146.")
+    pairs = ((0, 255), (32, 224))
+    require("(0 and 255, or 32 and 224)")
+    shown = {mix(a, b) for a, b in pairs} | {(a + b) // 2 for a, b in pairs}
+    assert 146 not in shown, f"a lab setting shows the answer: {shown}"
+    same((mix(32, 224), (32 + 224) // 2), (166, 128), "second pair")
     require("`%.4f R + %.4f G + %.4f B`" % SRGB_TO_XYZ[1])
     same(round(100 * decode(128 / 255)), 22, "checkpoint 3")
 
@@ -327,8 +342,16 @@ def check_gamut():
     same(blue, (0, 0, 245), "sRGB blue in P3")
     require("stored as (0, 0, 245)")
 
-    linear = tuple(decode(v / 255) for v in (179, 48, 39))
-    require("predicts (%d, %d, %d) for (179, 48, 39)" % tuple(code(v) for v in apply(to_p3, linear)))
+    def inside(rgb):
+        return all(0 <= round(v, 3) <= 1 for v in rgb)
+
+    p3_blue = apply(to_srgb, (0, 0, 1))
+    require("is (0, 0, %.3f) in linear sRGB" % p3_blue[2])
+    same(tuple(round(v, 3) for v in xy(apply(P3_TO_XYZ, (0, 0, 1)))),
+         tuple(round(v, 3) for v in xy(apply(SRGB_TO_XYZ, (0, 0, 1)))), "same x, y for the two blues")
+    same([inside(v) for v in (p3_blue, apply(to_srgb, (1, 0, 0)), green, apply(to_srgb, (1, 1, 1)))],
+         [False, False, False, True], "P3 colours in sRGB")
+    same([inside(apply(to_p3, v)) for v in ((1, 0, 0), (0, 0, 1), (1, 1, 1))], [True] * 3, "sRGB colours in P3")
 
     gains = [(G / R, G / B) for R, G, B in [(150 - 64, 237 - 64, 172 - 64), (200 - 64, 240 - 64, 130 - 64)]]
     require("# %g 1 %g" % tuple(round(v, 2) for v in gains[0]))
@@ -364,6 +387,96 @@ def check_sizes():
     require("%d bytes at 8 × 8 and %d at 16 × 16" % (8 * 8 * 3, 16 * 16 * 3))
     n = 4032 * 3024
     require("*{:,} and {:,}:".format(n * 12 // 8, n * 3))
+
+
+def check_exercises():
+    """The stated checks pass a correct solution and fail the wrong ones the review described."""
+    stripes = [[255 if x % 2 == 0 else 0 for x in range(8)] for _ in range(8)]
+    line = next(x for x in BRIEF.split("\n") if x.startswith("- `images-ex-demosaic`"))
+    found = re.findall(r"\((\d), (\d)\) → \((\d+), ([0-9.]+), (\d+)\)", line)
+    cases = [((int(y), int(x)), (int(r), float(g), int(b))) for y, x, r, g, b in found]
+    same(len(cases), 4, "demosaic checks")
+    same({colour(x, y) for (y, x), _ in cases}, {0, 1, 2}, "all three colours of site")
+    same(sorted((y % 2, x % 2) for (y, x), _ in cases), [(0, 0), (0, 1), (1, 0), (1, 1)], "all four kinds of site")
+
+    def every_site_red(m, y, x):
+        edges = [m[y - 1][x], m[y + 1][x], m[y][x - 1], m[y][x + 1]]
+        corners = [m[y - 1][x - 1], m[y - 1][x + 1], m[y + 1][x - 1], m[y + 1][x + 1]]
+        return (m[y][x], sum(edges) / 4, sum(corners) / 4)
+
+    for (y, x), want in cases:
+        same(demosaic(stripes, y, x), want, f"correct solution at {(y, x)}")
+    same(every_site_red(stripes, 2, 2), cases[0][1], "the wrong solution passes the old, single check")
+    failed = [at for at, want in cases if every_site_red(stripes, *at) != want]
+    assert failed, "the wrong demosaic solution still passes"
+
+    def radiance(values, times, white=1023):
+        clear = [(t, v) for v, t in zip(values, times) if v < white]
+        if not clear:
+            return None
+        t, v = max(clear)
+        return v / white / t
+
+    def never_none(values, times, white=1023):
+        clear = [(t, v) for v, t in zip(values, times) if v < white] or [min(zip(times, values))]
+        t, v = max(clear)
+        return v / white / t
+
+    values, times = [1023, 512, 64], [1, 1 / 8, 1 / 64]
+    same(radiance(values, times), 512 / 1023 * 8, "correct merge")
+    require("`[1023, 1023, 1023]` → `None`")
+    same(radiance([1023] * 3, times), None, "correct merge when all clip")
+    same(never_none(values, times), radiance(values, times), "the wrong merge passes the first check")
+    assert never_none([1023] * 3, times) is not None, "the wrong merge still passes"
+
+
+def check_lead_changes():
+    block = BRIEF.split("1. `data/placements.json`, merge in:")[1].split("```json\n")[1].split("```")[0]
+    wanted = json.loads(block)
+    now = json.loads((ROOT / "data/placements.json").read_text(encoding="utf-8"))
+    same(set(wanted) <= set(now), True, "placements keys")
+    assert "Representing data" in now["sections"], "section name"
+    same(wanted["sections"]["Representing data"], ["formats", "codes", "sound", "images"], "reading order")
+    same(wanted["move"]["images"], {"part": "algo", "file": "0334", "section": ""}, "move entry")
+    locked = (ROOT / "tools/restructure.py").read_text(encoding="utf-8")
+    assert "LOCKED = ('danger', 'warn', 'gotcha')" in locked, "locked kinds have changed"
+    formats = (ROOT / "chapters/ch_found_formats.py").read_text(encoding="utf-8")
+    assert "CALLOUT('tip', 'Before you share a file'" in formats, "the box is no longer a tip"
+    assert "and `exiftool -all= photo.jpg` removes them." in formats, "tip sentence has changed"
+    for chapter, heading in (("system", "ref-desktop"), ("files", "find")):
+        body = (ROOT / f"data/base/{chapter}.json").read_text(encoding="utf-8")
+        assert f'"id": "{heading}"' in body, f"{chapter}#{heading}"
+
+
+def check_exiftool():
+    """Optional: what the two stripping commands do. Skipped where ExifTool is not installed."""
+    tool = shutil.which("exiftool")
+    if not tool:
+        return "ExifTool not installed, its check skipped"
+    head = bytearray(132)                                   # a minimal ICC profile: header and no tags
+    struct.pack_into(">I", head, 0, len(head))
+    head[8:12], head[12:24], head[36:40] = b"\x04\x30\0\0", b"mntrRGB XYZ ", b"acsp"
+    app2 = b"ICC_PROFILE\0\x01\x01" + bytes(head)
+    jpeg = b"\xff\xd8\xff\xe2" + struct.pack(">H", len(app2) + 2) + app2 + b"\xff\xda\x00\x02\x00\xff\xd9"
+
+    def run(*args):
+        done = subprocess.run([tool, *args], capture_output=True, text=True, check=True)
+        return done.stdout + done.stderr
+
+    with tempfile.TemporaryDirectory() as folder:
+        photo = Path(folder, "photo.jpg")
+        photo.write_bytes(jpeg)
+        run("-q", "-overwrite_original", "-Artist=someone", str(photo))
+        plain, kept = Path(folder, "plain.jpg"), Path(folder, "kept.jpg")
+        shutil.copy(photo, plain)
+        shutil.copy(photo, kept)
+        said = run("-overwrite_original", "-all=", str(plain))
+        require("`ICC_Profile deleted. Image colors may be affected`")
+        assert "ICC_Profile deleted. Image colors may be affected" in said, said
+        run("-overwrite_original", "-all=", "--icc_profile:all", "-tagsfromfile", "@", "-colorspacetags", str(kept))
+        same(b"ICC_PROFILE" in plain.read_bytes(), False, "-all= removes the profile")
+        same((b"ICC_PROFILE" in kept.read_bytes(), b"someone" in kept.read_bytes()), (True, False), "safe form")
+    return "ExifTool agrees"
 
 
 def check_blocks():
@@ -436,7 +549,7 @@ def check_repository():
                "data/base/css.json": ("in scripts and checks.",),
                "data/base/xml.json": ("stay sharp at any zoom.",),
                "chapters/ch_data_05_opencv.py": ("before a file appears on disk.",),
-               "chapters/ch_found_02_machine.py": ("The last chapter showed how bits",)}
+               "chapters/ch_hack_02_osint.py": ("ExifTool only reads those files.",)}
     for name, phrases in anchors.items():
         body = (ROOT / name).read_text(encoding="utf-8")
         for phrase in phrases:
@@ -453,6 +566,13 @@ def check_libraw(data):
         same(r.raw_image.tolist(), mosaic(), "LibRaw mosaic")
         same((list(r.black_level_per_channel), r.white_level), ([64] * 4, 1023), "LibRaw levels")
         same([round(v, 3) for v in r.camera_whitebalance[:3]], [2.0, 1.0, 1.6], "LibRaw balance")
+    with rawpy.imread(io.BytesIO(data)) as r:
+        out = r.postprocess(use_camera_wb=True, no_auto_bright=True, output_bps=8, gamma=(2.4, 12.92),
+                            adjust_maximum_thr=0.0)
+    dev = Developer(data)
+    for x, y in ((8, 8), (24, 8), (8, 24), (24, 24), (40, 24), (56, 24)):
+        theirs = [int(v) for v in out[y][x]]
+        assert all(abs(a - b) <= 2 for a, b in zip(theirs, dev.pixel(x, y))), ("LibRaw colour", (x, y), theirs)
     return "LibRaw agrees"
 
 
@@ -468,10 +588,12 @@ def main():
     check_gamut()
     check_hdr()
     check_sizes()
+    check_exercises()
+    check_lead_changes()
     check_blocks()
     check_time()
     check_repository()
-    print(f"images-checks: all passed ({words} words; {check_libraw(data)})")
+    print(f"images-checks: all passed ({words} words; {check_libraw(data)}; {check_exiftool()})")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Research brief: Digital Images: From Light to Numbers
 
-Job R2. Sources read **28 December 2026**. **[TESTED]** means `images-checks.py` computes it, or a run on the Linux research machine showed it. No Mac and no camera was used: every Mac step is **NOT RUN**.
+Job R2, sources read **28 December 2026**. **[TESTED]**: computed by `images-checks.py` or run on Linux. No Mac or camera was used; Mac steps are **NOT RUN**.
 
 ## 1. Identity
 
@@ -19,48 +19,42 @@ Subtitle: how light becomes numbers, and how to develop a raw file yourself.
 
 `words/200 + code lines/6 + 0.5 × runnables + 5 × labs + 12 × Python + 5 × thinking + 1 × question`, rounded to fives.
 
-Words: those drafted in section 4 (without Claims and Picture) plus named additions. Lines and run blocks: those printed in section 4.
+Drafted words, code lines and run blocks are counted from section 4, without Claims and Picture.
 
 | Section | Drafted | Still to write (words) | Words | Lines | Run | Labs | Minutes |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| Opening | 74 | how the chapter's steps join `formats` and `sound` (76) | 150 | 0 | 0 | 0 | 0.750 |
-| `sensor` | 219 | reading the program's output (60), lab lead-in and tries (70), bit depth as levels (40) | 389 | 4 | 1 | 1 | 8.112 |
-| `colour-filter` | 251 | one red site worked with numbers (90), lab (70) | 411 | 4 | 0 | 1 | 7.722 |
-| `transfer` | 231 | 0 and 255 averaged step by step (80), lab (70), shadow banding (40) | 421 | 6 | 1 | 1 | 8.605 |
-| `gamut` | 303 | sRGB red converted step by step (90), reading the diagram (80), white balance worked (50) | 523 | 7 | 2 | 1 | 9.782 |
-| `profiles` | 257 | header fields table (80), lab (70) | 407 | 0 | 0 | 1 | 7.035 |
-| `raw` | 188 | the five steps explained (120), lab (60), the supplied file's tags (60) | 428 | 6 | 1 | 1 | 8.640 |
-| `hdr-photo` | 251 | Reinhard worked for two values (70), lab (70) | 391 | 0 | 0 | 1 | 6.955 |
-| `raster-vector` | 99 | which to use, with examples (80), bytes of a 1920 × 1080 raster (40) | 219 | 4 | 1 | 0 | 2.262 |
-| Mistakes, real, terms | 138 | why each mistake happens (90), what each command shows (60) | 288 | 3 | 0 | 0 | 1.940 |
-| **Sections** | | | **3,627** | **34** | **6** | **7** | **61.8** |
+| Opening | 61 | none (0) | 61 | 0 | 0 | 0 | 0.305 |
+| `sensor` | 226 | program output (60), lab tries (70), bit depth (40) | 396 | 4 | 1 | 1 | 8.147 |
+| `colour-filter` | 239 | a red site worked (90), lab (70) | 399 | 4 | 0 | 1 | 7.662 |
+| `transfer` | 210 | averaging in steps (80), lab (70), banding (40) | 400 | 6 | 1 | 1 | 8.500 |
+| `gamut` | 351 | red converted in steps (90), diagram (60), white balance (50) | 551 | 7 | 2 | 1 | 9.922 |
+| `profiles` | 256 | header fields (80), lab (70) | 406 | 1 | 0 | 1 | 7.197 |
+| `raw` | 225 | five steps (120), lab (60), file's tags (60) | 465 | 6 | 1 | 1 | 8.825 |
+| `hdr-photo` | 239 | Reinhard worked (70), lab (70) | 379 | 0 | 0 | 1 | 6.895 |
+| `raster-vector` | 102 | which to use (80), a 1920 × 1080 raster (40) | 222 | 4 | 1 | 0 | 2.277 |
+| Mistakes, real, terms | 143 | why mistakes happen (90), command output (60) | 293 | 3 | 0 | 0 | 1.965 |
+| **Sections** | | | **3,572** | **35** | **6** | **7** | **61.7** |
 
-Practice: 3 Python (36) + 4 thinking (20) + 8 questions (8) = 64. Total 61.8 + 64 = 125.8, shown as **125**.
+Practice: 3 Python (36) + 4 thinking (20) + 8 questions (8) = 64. Total 61.7 + 64 = 125.7, shown as **125**.
 
 ## 2. Already in the book
 
 | Home | What it teaches | What `images` does |
 | --- | --- | --- |
-| [formats#numbers](#formats/numbers) | an image is a grid of numbers; PPM | links, starts from the grid |
-| [formats#jpeg](#formats/jpeg) | YCbCr, 4:2:0, DCT, lossy against PNG | one sentence at the end of the raw pipeline |
-| [formats#metadata](#formats/metadata) | Exif, XMP, GPS, thumbnails, tag directories (`IFD`) | links; adds the colour profile |
-| [formats#chunks](#formats/chunks) | PNG chunks | links for `cICP`, `iCCP`, `sRGB` |
+| [formats#numbers](#formats/numbers), [#anatomy](#formats/anatomy) | image as a grid, PPM, PNG and BMP bytes | links, starts from the grid |
+| [formats#jpeg](#formats/jpeg), [codes#lossy](#codes/lossy) | YCbCr, 4:2:0, DCT, lossy coding | one sentence |
+| [formats#metadata](#formats/metadata), [#chunks](#formats/chunks) | Exif, XMP, GPS, `IFD` tags, PNG chunks | links; adds the colour profile |
 | [hack-osint#leaks](#hack-osint/leaks) | `exiftool -all=` before sharing | lead adds a link |
-| [system#ref-desktop](#system/ref-desktop), [files#find](#files/find) | cards `cmd-sips`, `cmd-mdls` | links; no second card |
-| [formats#anatomy](#formats/anatomy), [codes#lossy](#codes/lossy) | PNG, BMP bytes; lossy coding | links |
-| [opencv#pixels](#opencv/pixels) onwards | coordinates, greyscale weights, filters | links; white balance and transfer get their home here |
-| [opencv#image-resampling](#opencv/image-resampling) | resampling, bilinear interpolation, aliasing of a shrunk picture | links, teaches none |
-| [hdmi#chroma](#hdmi/chroma) | chroma subsampling, HDR10, HDR10+, Dolby Vision, PQ, HLG | links; keeps out of HDR video |
-| [hdmi#panels](#hdmi/panels), [hdmi#edid](#hdmi/edid) | LCD, OLED, EDID | links |
-| [xml#svg](#xml/svg) | SVG syntax and scripting | links; adds only raster against vector |
-| [pr-poster#draw](#pr-poster/draw) | a program writes SVG | not linked: `xml#svg` is enough here |
-| [html#images](#html/images) | `<img>`, `alt`, `srcset` | nothing repeated |
-| [css#colours](#css/colours) | CSS colour syntax | explains the gamut it mentions |
-| `sound#bits`, `#aliasing`, `#pcm` | quantisation, clipping (its term), aliasing, G.711's uneven steps | applies them to a grid, links |
+| [system#ref-desktop](#system/ref-desktop), [files#find](#files/find) | cards `cmd-sips`, `cmd-mdls` | links, no second card |
+| [opencv#pixels](#opencv/pixels), [#image-resampling](#opencv/image-resampling) | greyscale weights; resampling, bilinear, aliasing | links; new home of white balance and transfer |
+| [hdmi#chroma](#hdmi/chroma), [#panels](#hdmi/panels), [#edid](#hdmi/edid) | subsampling, HDR video, PQ, HLG, panels, EDID | links only |
+| [xml#svg](#xml/svg), [pr-poster#draw](#pr-poster/draw) | SVG syntax; a program writes SVG | adds raster against vector; poster not linked |
+| [html#images](#html/images), [css#colours](#css/colours) | `<img>`, CSS colour syntax | explains the gamut CSS mentions |
+| `sound#bits`, `#aliasing`, `#pcm` | quantisation, clipping (its term), aliasing, G.711 | applies them to a grid, links |
 
-**`images` becomes the home of:** gamma and transfer functions (still pictures), gamut, white point and white balance, colour spaces and profiles, demosaicing, raw development, tone mapping and exposure bracketing, raster against vector. `hdmi` stays the home of PQ, HLG, HDR video, chroma subsampling and EDID; `formats` of JPEG and metadata.
+**`images` becomes the home of:** gamma and transfer functions (still pictures), gamut, white point and white balance, colour spaces and profiles, demosaicing, raw development, tone mapping, bracketing, raster against vector. `hdmi` keeps HDR video, chroma subsampling and EDID; `formats` keeps JPEG and metadata.
 
-**Neighbours, one sentence each, not linked:** video (frames, codecs), screens (how pixels make light and how dense they are; `hdmi#panels` may be linked), circuits (the photodiode). Add those links later.
+**Neighbours** get one unlinked sentence each, links added later: video, screens (`hdmi#panels` is linked), circuits (photodiode).
 
 ## 3. After this chapter the reader can
 
@@ -76,17 +70,17 @@ Practice: 3 Python (36) + 4 thinking (20) + 8 questions (8) = 64. Total 61.8 + 6
 
 ### Opening (no ID)
 
-**Draft.** [File Formats](#formats/numbers) ended with a picture as a grid of numbers, and [Sound](#sound) measured air into numbers. Two questions were left: where does a picture's grid come from, and what colour is `255 0 0`? A camera's raw file opened by a program that does nothing to it is dark, green and chequered. Nothing is broken. This chapter does, one step at a time, what a phone does before you see the photograph.
+**Draft.** [File Formats](#formats/numbers) ended with a picture as a grid of numbers, and [Sound](#sound) measured air into numbers. Where does a picture's grid come from, and what colour is `255 0 0`? A camera's raw file, shown untouched, is dark, green and chequered. Nothing is broken. This chapter does, step by step, what a phone does before you see the photograph.
 
 **Picture.** Lamp, object, lens, buckets, numbers, screen.
 
 ### `sensor`: From light to a grid: the sensor counts
 
-**Draft.** A camera sensor is a grid of photosites. While the shutter is open, photons arrive; some of them free an electron, and the photosite collects these. The share that succeeds is the **quantum efficiency**, and it depends on the wavelength. Afterwards the charge is read out, multiplied by a gain and rounded to a whole number. That is quantisation again, as in [Sound](#sound/bits).
+**Draft.** A camera sensor is a grid of photosites. While the shutter is open, some arriving photons free electrons, which the photosite collects. The share that succeeds is the **quantum efficiency**, and it depends on the wavelength. Afterwards the charge is read out, multiplied by a gain and rounded to a whole number. That is quantisation again, as in [Sound](#sound/bits).
 
 The stored number is close to proportional to the light: twice the light, twice the count above the floor. The floor is the **black level**, what the sensor reads in the dark, and it is not zero. The ceiling is the **white level**. A photosite that reaches it has [clipped](#sound/bits): 1023 means "this much or more", and no later step recovers how much more. A **blown highlight** is a bright part of a photograph, a white sky or dress, that clipped and so shows no detail.
 
-Light itself arrives at random moments. A patch that should give 100 electrons gives about 100, with a spread of √100 = 10; one that should give 10,000 spreads by 100. The second is ten times cleaner. This is **shot noise**, and why dark parts of a photograph are grainy.
+Light itself arrives at random moments. A patch that should give 100 electrons gives about 100, with a spread of √100 = 10; one that should give 10,000 spreads by 100. The second is ten times cleaner. This **shot noise** is why dark parts of a photograph are grainy.
 
 ```
 for light in (0.03, 0.18, 0.50, 0.90):
@@ -97,11 +91,11 @@ for light in (0.03, 0.18, 0.50, 0.90):
 
 A toy sensor. At exposure 4 the 0.50 and 0.90 patches both print 1023.
 
-**Analogy.** A tray of identical cups in the rain. You measure the water in each; a full cup tells you nothing about the rain after it filled.
+**Analogy.** Cups in the rain: a full one tells you nothing about the rain after it filled.
 
-**Picture.** Three cups seen from the side: nearly empty (black level line), half full, overflowing, each with its number.
+**Picture.** Three cups from the side (empty to black level, half, overflowing), numbered.
 
-**Claims.** Photons to electrons to digital number through a gain; wavelength-dependent efficiency; linear model [SOURCE 1]. Shot noise is Poisson, variance equals the mean [SOURCE 1]; the two spreads [TESTED]. Dark signal [SOURCE 1]; black and white levels [SOURCE 9]. Toy numbers [TESTED].
+**Claims.** Conversion chain, efficiency, linear model, shot noise, dark signal [SOURCE 1]; black and white levels [SOURCE 9]; spreads and toy numbers [TESTED].
 
 ### `colour-filter`: One colour per pixel, and the guess for the other two
 
@@ -116,13 +110,13 @@ G B G B
 
 Green is doubled because the eye takes most of its sense of detail from it. The raw file therefore holds one number per pixel. The other two are estimated from neighbours: **demosaicing**. The plainest method, [bilinear](#opencv/image-resampling), averages the nearest sites of the missing colour. At a red site, green is the mean of the four edge neighbours and blue the mean of the four corners.
 
-On smooth areas the guess is good. On detail as fine as the mosaic it fails. Give it vertical black and white stripes one pixel wide, white on the columns that hold the red filters. Every red site is on white and every blue site on black. The result: red 255, blue 0 everywhere, green between, on average 127.5. **A black and white scene comes out orange.** Shift the stripes by one pixel and it comes out azure blue (0, 127.5, 255). This is **false colour**, the cousin of the aliasing in [Sound](#sound/aliasing) and in [shrinking a picture](#opencv/image-resampling). Better algorithms guess along edges and fail differently; none can know what was not measured.
+On smooth areas the guess is good. On detail as fine as the mosaic it fails. Give it vertical black and white stripes one pixel wide, white on the columns that hold the red filters. Every red site is on white and every blue site on black. The result: red 255, blue 0 everywhere, green between, on average 127.5. **A black and white scene comes out orange.** Shift the stripes by one pixel and it comes out azure blue (0, 127.5, 255). This is **false colour**, the cousin of the aliasing in [Sound](#sound/aliasing) and in [shrinking a picture](#opencv/image-resampling). Better algorithms only fail differently: none knows what was not measured.
 
-**Analogy.** A choir where each singer knows only every second or fourth word and fills the rest from the neighbours. Fine for a slow hymn, nonsense for a tongue-twister.
+**Analogy.** Singers who know every second word and guess the rest from neighbours: fine for a hymn, not for a tongue-twister.
 
 **Picture.** The 4 × 4 mosaic with letters in each square, and one red site with arrows to its eight neighbours.
 
-**Claims.** Mosaic with luminance (green) elements at every other position [SOURCE 2]; twice as many green, for sharpness, and an industry standard [SOURCE 3]. Stripe results [TESTED].
+**Claims.** Green at every other position [SOURCE 2]; why, and its use as a standard [SOURCE 3]; stripes [TESTED].
 
 ### `transfer`: The stored number is not the amount of light
 
@@ -133,7 +127,7 @@ if c <= 0.04045:  light = c / 12.92
 else:             light = ((c + 0.055) / 1.055) ** 2.4
 ```
 
-Value 128 is not half the light: it is 21.6 %. Half the light is stored as 188. Why? Sight notices a step in the dark more readily than the same step in the light. With the curve, 26 of the 256 codes lie below 1 % light; stored linearly, 8 bits would have only 3 there, and shadows would band. The curve spends the codes where they are seen, which means less banding for the same bits. Telephone sound does the same with [G.711](#sound/pcm). People call it **gamma**, after the exponent in the simple form `light = c ** gamma`.
+Value 128 is not half the light: it is 21.6 %. Half the light is stored as 188. Why? The curve gives the shadows more codes. With it, 26 of the 256 codes lie below 1 % light; stored linearly, 8 bits would have only 3 there, and shadows would band. Telephone sound does the same with [G.711](#sound/pcm). People call it **gamma**, after the exponent in the simple form `light = c ** gamma`.
 
 Consequence: arithmetic on stored numbers is not arithmetic on light. Shrink a checkerboard of 0 and 255 by averaging the numbers and you get 128, visibly too dark. Average the light and you get 188. Blur, resize and blend should work on linear values. Brightness from linear red, green and blue is `0.2126 R + 0.7152 G + 0.0722 B`; [OpenCV's greyscale weights](#opencv/light-and-colour) are applied to stored values, a different and cheaper quantity.
 
@@ -146,19 +140,19 @@ def light(v):
 print(round(light(128), 3), round(light(188), 3))   # 0.216 0.503
 ```
 
-**Analogy.** A ruler with fine marks near zero and coarse marks further up. Read the label, not the distance.
+**Analogy.** A ruler with fine marks near zero, coarse ones further up: read the label, not the distance.
 
-**Picture.** A curve from (0, 0) to (255, 100 %), with dotted lines at 128 → 21.6 % and 188 → 50 %.
+**Picture.** The curve, dotted at 128 → 21.6 % and 188 → 50 %.
 
-**Claims.** sRGB curve [SOURCE 4]; the standard itself, IEC 61966-2-1, is sold and was not read. Figures [TESTED]. Encoding before rounding gives fewer banding artefacts at a given depth [SOURCE 8]; The weights for linear light are the second row of the sRGB-to-XYZ matrix [SOURCE 4] (BT.709 [SOURCE 5] uses the same figures on encoded values); OpenCV formula [SOURCE 24].
+**Claims.** sRGB curve and XYZ weights [SOURCE 4] (BT.709 [SOURCE 5] uses them on encoded values); IEC 61966-2-1 is sold, not read. Banding [SOURCE 8]; OpenCV [SOURCE 24]; figures [TESTED].
 
 ### `gamut`: Gamut and white point: which red is 255, 0, 0?
 
-**Draft.** Your eye has three kinds of colour receptor, so three numbers can describe a colour; two different mixtures of wavelengths can give the same three and look alike. The CIE's **XYZ** is the reference set of three numbers. Divide out brightness, `x = X/(X+Y+Z)`, `y = Y/(X+Y+Z)`, and every colour becomes a point on a flat **chromaticity diagram**.
+**Draft.** Your eye has three kinds of colour receptor, so three numbers can describe a colour, and different mixtures of wavelengths can look alike. The CIE's **XYZ** is the reference set of three numbers. Divide out brightness, `x = X/(X+Y+Z)`, `y = Y/(X+Y+Z)`, and every colour becomes a point on a flat **chromaticity diagram**.
 
 A screen mixes three **primaries**, each from nothing to full. All it can mix is its **gamut**: the colours whose three linear values lie from 0 to 1. So `255, 0, 0` means only "the most of this device's red".
 
-On the diagram, the mixtures fill the triangle with the primaries at its corners. It shows colour without brightness. The triangle and the numbers can disagree for that reason: P3's pure blue sits on sRGB's blue corner, the same x, y, but is (0, 0, 1.098) in linear sRGB, brighter than full, so outside.
+On the diagram the mixtures fill the triangle between the primaries, a view of colour without brightness. So triangle and numbers can disagree: P3's pure blue sits on sRGB's blue corner, the same x, y, but is (0, 0, 1.098) in linear sRGB, brighter than full, therefore outside.
 
 | Space | Red x, y | Green x, y | Blue x, y | White |
 | --- | --- | --- | --- | --- |
@@ -185,11 +179,11 @@ for name, rgb in ("red", (1, 0, 0)), ("green", (0, 1, 0)):
     print(name, [round(255 * encode(v)) for v in p3])
 ```
 
-**Analogy.** Three tins of paint. You can mix anything between them and nothing purer than a tin, and "one full spoon of red" depends on whose tin.
+**Analogy.** Three tins of paint: nothing you mix is purer than a tin, and "one spoon of red" depends on whose tin.
 
 **Picture.** The diagram with three nested labelled triangles (different line styles) and the D65 dot.
 
-**Claims.** Trichromacy and XYZ [SOURCE 17]. P3 blue in sRGB [TESTED]. Triangle gamut, additivity, white points, D65 about 6504 K [SOURCE 4]. Primaries [SOURCE 4, 5, 6, 18]. P3 by Apple [SOURCE 22]. D50 in ICC [SOURCE 7]. Conversions and gains [TESTED]. "Two mixtures look alike" follows from the integral in [SOURCE 17].
+**Claims.** Trichromacy, XYZ, look-alike mixtures [SOURCE 17]; gamut, white points [SOURCE 4]; primaries [SOURCE 4, 5, 6, 18]; P3 by Apple [SOURCE 22]; D50 in ICC [SOURCE 7]; conversions, gains, P3 blue [TESTED].
 
 ### `profiles`: Colour profiles: the label that travels with the numbers
 
@@ -205,13 +199,13 @@ No label at all? On the web, an untagged picture must be treated as sRGB. So a w
 exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags photo.jpg
 ```
 
-A page like this one draws its diagrams in sRGB. Your screen may show more, but a lab that wants to work everywhere states out-of-gamut colours in numbers.
+This page draws in sRGB, so its labs state out-of-gamut colours in numbers.
 
-**Analogy.** "Oven at 200" on a recipe. Relabel °C as °F and the digits stay while the cake changes; convert it and the digits change while the cake stays.
+**Analogy.** "Oven at 200": relabel °C as °F and the cake changes; convert the figure and the cake stays.
 
-**Picture.** One box of numbers with two price tags, "assign" swapping the tag, "convert" rewriting the box.
+**Picture.** A box of numbers with a tag: assign swaps the tag, convert rewrites the box.
 
-**Claims.** Header, `acsp`, tags, intents, embedding in TIFF and JPEG [SOURCE 7]; in PNG [SOURCE 8]. PNG priority [SOURCE 8]. Assign against match [SOURCE 25]; Preview's Assign [SOURCE 21]. Untagged is sRGB [SOURCE 4]. The `exiftool` form [SOURCE 28, 29]; run on Linux, GPS and artist went and the profile stayed [TESTED].
+**Claims.** ICC header, tags, intents, embedding [SOURCE 7]; PNG and its priority [SOURCE 8]; assign and match [SOURCE 25]; Preview's Assign [SOURCE 21]; untagged is sRGB [SOURCE 4]; `exiftool` [SOURCE 28, 29], run on Linux: GPS and artist went, the profile stayed [TESTED].
 
 ### `raw`: Raw files: the sensor's numbers and the instructions
 
@@ -250,11 +244,11 @@ print(balanced)
 print([round(255 * encode(v)) for v in balanced])     # matrix left out: a grey does not need it
 ```
 
-**Analogy.** Film negative and print: the negative holds what was caught, the print holds what somebody decided.
+**Analogy.** The negative holds what was caught, the print what somebody decided.
 
 **Picture.** Five boxes in a row, the grey card's numbers under each.
 
-**Claims.** DNG as a kind of TIFF 6.0, mosaic data, the two levels, a mapping to XYZ [SOURCE 9]. Tag names, numbers and CFA value 32803 [SOURCE 27]. LibRaw takes `AsShotNeutral` as the white balance and `ColorMatrix1` as XYZ to camera [TESTED]. The order of the steps is the chapter's own. ProRAW [SOURCE 10, 11]. Table and program [TESTED]. Merging, sharpening, tone [SOURCE 11]; other makers' raw formats [SOURCE 26]. DNG has further colour tags, such as a second and a forward matrix [SOURCE 27].
+**Claims.** DNG as a kind of TIFF 6.0, mosaic data, levels, mapping to XYZ [SOURCE 9]; tag names, numbers, 32803, further matrices [SOURCE 27]; LibRaw reads `AsShotNeutral` and `ColorMatrix1` as tabled [TESTED]. The step order is the chapter's own. ProRAW [SOURCE 10, 11]; merging, sharpening, tone [SOURCE 11]; other formats [SOURCE 26]; table and program [TESTED]. How converters treat real files [UNVERIFIED].
 
 ### `hdr-photo`: HDR photography: bracket, merge, tone map
 
@@ -266,17 +260,17 @@ print([round(255 * encode(v)) for v in balanced])     # matrix left out: a grey 
 | 1/8 | 1 | 6 | 77 | 512 | 1023 |
 | 1/64 | 0 | 1 | 10 | 64 | 639 |
 
-**Merging**: for each pixel take the longest exposure that did not clip, and divide by its time. Raw numbers allow this because they are linear; from JPEGs the camera's curve must first be recovered.
+**Merging**: for each pixel take the longest exposure that did not clip, and divide by its time. Raw numbers are linear, so this works; JPEGs need the camera's curve recovered first.
 
 The merged picture spans 10,000 to 1. An 8-bit sRGB file cannot: its smallest step above black is 1/3295 of full. **Tone mapping** squeezes it. Dividing by the maximum sends the shadow to 0. A curve such as Reinhard's `L / (1 + L)`, after scaling the scene's log average to 0.18, treats dark values almost linearly and compresses bright ones: the five become 5, 38, 122, 206, 248.
 
 "HDR" names two things. Here: capturing a wide range, often to show it on an ordinary screen. In [TV and HDMI](#hdmi/chroma): showing a wide range on a screen that can. Some phone JPEGs bridge them with a **gain map**, a second image saying how much to brighten each pixel on an HDR screen.
 
-**Analogy.** Three witnesses: one hears whispers, one normal speech, one stands next to the siren. Take each word from the witness who heard it without being deafened.
+**Analogy.** Three witnesses at different distances from a siren: take each word from the nearest one not deafened.
 
 **Picture.** Three exposure strips, arrows to one merged strip, then a squeezed scale.
 
-**Claims.** iPhone HDR blends several exposures [SOURCE 12]. Merging and response curve [SOURCE 13]. Reinhard equations [SOURCE 14]. Gain map [SOURCE 15]. Table and outputs [TESTED]; the toy scene has no noise.
+**Claims.** iPhone HDR [SOURCE 12]; merging [SOURCE 13]; Reinhard [SOURCE 14]; gain map [SOURCE 15]; table and outputs, noise-free [TESTED].
 
 ### `raster-vector`: Raster and vector: a grid or a set of instructions
 
@@ -289,11 +283,11 @@ for n in (8, 16):
         print("".join("#" if (x+.5-r)**2 + (y+.5-r)**2 <= r*r else "." for x in range(n)))
 ```
 
-**Analogy.** A photograph of a knitted scarf against the knitting pattern.
+**Analogy.** A scarf's photograph against its knitting pattern.
 
 **Picture.** The same circle as an 8 × 8 staircase and as a smooth outline.
 
-**Claims.** SVG describes shapes, images and text [SOURCE 16]; PNG stores raster images [SOURCE 8]. Sizes [TESTED].
+**Claims.** SVG [SOURCE 16]; PNG is raster [SOURCE 8]; sizes [TESTED].
 
 ### `mistakes`: Common mistakes
 
@@ -314,7 +308,7 @@ mdls -name kMDItemColorSpace -name kMDItemProfileName photo.jpg
 open -a "ColorSync Utility"
 ```
 
-In ColorSync Utility, Profiles and then *Hold for Comparison* overlays two gamuts. There are cards for [`sips`](#system/ref-desktop) and [`mdls`](#files/find); `mdls` answers from the Spotlight index.
+In ColorSync Utility, *Hold for Comparison* overlays two gamuts. See the cards for [`sips`](#system/ref-desktop) and [`mdls`](#files/find); `mdls` answers from the Spotlight index.
 
 **Claims.** `sips` key `all` [SOURCE 19]; ColorSync Utility [SOURCE 20]; the two keys [SOURCE 23, 30].
 
@@ -324,7 +318,7 @@ Summary: a sensor counts light and clips; filters give one colour per pixel; sto
 
 ## 5. Labs
 
-Offline, keyboard, 390 px, light and dark. Swatches carry numbers, triangles a name and line style. All are drawn in sRGB and say so; an out-of-sRGB colour is hatched, labelled and clipped.
+Offline, keyboard, 390 px, light and dark. Swatches carry numbers, triangles names and line styles. All say they are drawn in sRGB; other colours are clipped, hatched and labelled.
 
 | Lab ID (widget) | Evidence | Control changes |
 | --- | --- | --- |
@@ -383,7 +377,7 @@ The diagram outline: the fit in [SOURCE 17].
 
 90 minutes, core. Mac with `python3` (standard library only). No camera needed.
 
-**Supplied file.** `paper.dng`, a **synthetic** 64 × 48 raw from a made-up camera: RGGB, black 64, white 1023, 16-bit, uncompressed, neutral (0.5, 1, 0.625). Top: four greys and four colour patches, 16 × 16 each; bottom: one-pixel stripes. The builder's `labs/images/make_raw.py` copies `dng()` from `images-checks.py`, which gives 6,590 bytes, SHA-256 `c75e266eace8b4ab0efc7b6156e9a4b2f7e22b008c24473b487952067e0e4754`. Made by the repository's own script, so no third-party licence. [TESTED] LibRaw 0.22 (through rawpy) opens it and reads the same mosaic, levels, pattern and white balance.
+**Supplied file.** `paper.dng`, **synthetic**, from a made-up camera: 64 × 48, RGGB, 16-bit uncompressed, black 64, white 1023, neutral (0.5, 1, 0.625). Four greys and four colour patches, 16 × 16 each, over one-pixel stripes. `labs/images/make_raw.py` copies `dng()` from `images-checks.py`, which gives 6,590 bytes, SHA-256 `c75e266eace8b4ab0efc7b6156e9a4b2f7e22b008c24473b487952067e0e4754`. Our own script, so no third-party licence. LibRaw 0.22 reads the same mosaic, levels, pattern and balance [TESTED].
 
 **Steps** (the project's `H3`s):
 1. **Collect.** Check the hash.
@@ -392,10 +386,10 @@ The diagram outline: the fit in [SOURCE 17].
 4. **Check patches.** Pixels are (x, y) from the top left. Within 1 of: white (8, 8) → (244, 243, 243), grey (24, 8) → (117, 118, 118), darker grey (40, 8) → (63, 63, 63), darkest (56, 8) → (40, 38, 39), red (8, 24) → (179, 48, 39), green (24, 24) → (64, 160, 69), blue (40, 24) → (39, 64, 169), yellow (56, 24) → (225, 196, 49). Stripes: (20, 40), (21, 40), (20, 41) read (255, 180, 0), (255, 0, 0), (249, 255, 0): orange, red, yellow-green. (21, 40) is black in the scene and comes out pure red. Averaged over the inner stripes the colour is about (254, 154, 0), the orange. [TESTED]
 5. **Break it.** Change one step, print the grey and red patches, name the fault. Black level taken as 0 (divisor 1023): grey (151, 128, 144). No balance division: (74, 125, 85). No curve, `round(255 × value)`: (46, 46, 46). No matrix: grey is unchanged; red becomes (163, 75, 59). [TESTED]
 6. **On the Mac, not needed for a pass** (NOT RUN). `sips -g all developed.png`. Find the Display P3 profile's file name with `ls /System/Library/ColorSync/Profiles | grep P3`, put it for `NAME`, and convert a copy:
-   `sips --matchTo "/System/Library/ColorSync/Profiles/NAME" developed.png --out developed-p3.png` [SOURCE 25]. Without `--out`, `sips` overwrites the original. Open both in Preview: matching should keep the colours. Then try `paper.dng`; Preview may refuse the made-up camera. Record what you see.
+   `sips --matchTo "/System/Library/ColorSync/Profiles/NAME" developed.png --out developed-p3.png` [SOURCE 19, 25]. Without `--out`, `sips` overwrites the original. Open both in Preview: matching should keep the colours. Then try `paper.dng`; Preview may refuse the made-up camera. Record what you see.
 7. **Report.** The tags, the patches and stripes, one broken version with its cause.
 
-A ProRAW file is already demosaiced, so this developer does not fit it.
+This developer does not fit ProRAW.
 
 **Pass:** hash checked, patches and stripes within 1, one fault shown in numbers and explained.
 
@@ -428,7 +422,7 @@ A ProRAW file is already demosaiced, so this developer does not fit it.
 
 **New IDs:** sections `sensor`, `colour-filter`, `transfer`, `gamut`, `profiles`, `raw`, `hdr-photo`, `raster-vector`, `mistakes`, `practice`, `real`, `glossary-and-next-steps`; the seven labs; `images-ex-light`, `-demosaic`, `-merge`, `-clip`, `-label`, `-size`, `-logo`; `images-check`; `images-project`.
 
-**Links out:** `formats`, `codes`, `sound`, `hdmi`, `xml`, `opencv`, `css`, `machine`.
+**Links out:** `formats`, `codes`, `hack-osint`, `system`, `files`, `opencv`, `hdmi`, `xml`, `css`, `sound`, `machine`.
 
 **Lead changes** (same commit):
 1. `data/placements.json`, merge in:
@@ -448,47 +442,47 @@ A ProRAW file is already demosaiced, so this developer does not fit it.
 10. `opencv#light-and-colour`, after "…before a file appears on disk.": "[Digital Images](#images/raw) walks through those steps."
 11. Usual records: `dist/`, generated tables, counts, the Welcome map.
 
-The opening of `machine` is `sound`'s change (`sound.md`, section 8, item 3); `images` adds nothing there. No locked box changes. No chapter loses text.
+`machine`'s opening is `sound`'s change (`sound.md`, section 8, item 3); `images` adds nothing there. No locked box changes; no chapter loses text.
 
 ## 9. Open questions for Gotti
 
-1. Is the synthetic raw file enough, or also a real camera file (MBs, licence to check)? Recommendation: synthetic only.
+1. Synthetic raw file only (recommended), or also a real one (MBs, licence)?
 2. Approve the link and box sentences (section 8, items 3 to 10) and the neighbour fix (item 2)?
-3. `sips` and Preview may refuse the made-up camera's DNG. Will you run project step 6 once on your Mac before release?
+3. Will you run project step 6 on your Mac before release?
 
 ## 10. Sources
 
 All read 28 December 2026.
 
-1. EMVA 1288 Release 4.0 Linear: https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf
+1. EMVA 1288 4.0: https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf
 2. Bayer patent: https://patentimages.storage.googleapis.com/89/c6/87/c4fb7fbb6d0a0d/US3971065.pdf
-3. Palum (Kodak): https://www.imaging.org/common/uploaded%20files/pdfs/Papers/2001/PICS-0-251/4631.pdf
+3. Palum: https://www.imaging.org/common/uploaded%20files/pdfs/Papers/2001/PICS-0-251/4631.pdf
 4. CSS Color 4: https://www.w3.org/TR/css-color-4/
-5. ITU-R BT.709-6: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf
-6. ITU-R BT.2020-2: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2020-2-201510-I!!PDF-E.pdf
+5. BT.709-6: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf
+6. BT.2020-2: https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2020-2-201510-I!!PDF-E.pdf
 7. ICC.1:2022: https://archive.color.org/specification/ICC.1-2022-05.pdf
-8. PNG, 3rd ed.: https://www.w3.org/TR/png-3/
-9. Library of Congress, DNG format description: https://www.loc.gov/preservation/digital/formats/fdd/fdd000188.shtml
-10. Apple, About Apple ProRAW: https://support.apple.com/en-us/119916
-11. Apple WWDC21, session 10160: https://developer.apple.com/videos/play/wwdc2021/10160/
-12. Apple, iPhone HDR camera settings: https://support.apple.com/guide/iphone/adjust-hdr-camera-settings-iph2cafe2ebc/ios
-13. Debevec and Malik, 1997: https://www.pauldebevec.com/Research/HDR/debevec-siggraph97.pdf
-14. Reinhard et al., UUCS-02-001: https://www-old.cs.utah.edu/docs/techreports/2002/pdf/UUCS-02-001.pdf
-15. Android, Ultra HDR image format: https://developer.android.com/media/platform/hdr-image-format
-16. W3C SVG 2, Introduction: https://www.w3.org/TR/SVG2/intro.html
-17. Wyman, Sloan, Shirley, JCGT 2013: https://jcgt.org/published/0002/02/01/paper.pdf
-18. W3C Media Queries 5 (`color-gamut`): https://www.w3.org/TR/mediaqueries-5/
-19. `sips` man page (third-party copy): https://keith.github.io/xcode-man-pages/sips.1.html (check with `man sips`)
-20. ColorSync Utility guide: https://support.apple.com/guide/colorsync-utility/view-and-compare-color-profiles-csync004/mac
-21. Preview guide: https://support.apple.com/guide/preview/apply-a-color-profile-to-an-image-prvw41540291/mac
-22. Apple, `CGColorSpace.displayP3`: https://developer.apple.com/documentation/coregraphics/cgcolorspace/displayp3
-23. Apple, `kMDItemColorSpace`: https://developer.apple.com/documentation/coreservices/kmditemcolorspace
-24. OpenCV docs source: https://raw.githubusercontent.com/opencv/opencv/4.x/modules/imgproc/doc/colors.markdown
-25. Apple TN2313: https://developer.apple.com/library/archive/technotes/tn2313/_index.html
-26. Apple, camera RAW formats supported: https://support.apple.com/en-us/106350
-27. ExifTool, EXIF tag names: https://exiftool.org/TagNames/EXIF.html
-28. ExifTool FAQ, question 32: https://exiftool.org/faq.html
+8. PNG: https://www.w3.org/TR/png-3/
+9. Library of Congress, DNG: https://www.loc.gov/preservation/digital/formats/fdd/fdd000188.shtml
+10. Apple ProRAW: https://support.apple.com/en-us/119916
+11. WWDC21 10160: https://developer.apple.com/videos/play/wwdc2021/10160/
+12. iPhone HDR: https://support.apple.com/guide/iphone/adjust-hdr-camera-settings-iph2cafe2ebc/ios
+13. Debevec, Malik: https://www.pauldebevec.com/Research/HDR/debevec-siggraph97.pdf
+14. Reinhard: https://www-old.cs.utah.edu/docs/techreports/2002/pdf/UUCS-02-001.pdf
+15. Ultra HDR: https://developer.android.com/media/platform/hdr-image-format
+16. SVG 2: https://www.w3.org/TR/SVG2/intro.html
+17. Wyman et al.: https://jcgt.org/published/0002/02/01/paper.pdf
+18. Media Queries 5: https://www.w3.org/TR/mediaqueries-5/
+19. `sips` man page, third-party copy: https://keith.github.io/xcode-man-pages/sips.1.html
+20. ColorSync Utility: https://support.apple.com/guide/colorsync-utility/view-and-compare-color-profiles-csync004/mac
+21. Preview: https://support.apple.com/guide/preview/apply-a-color-profile-to-an-image-prvw41540291/mac
+22. Display P3: https://developer.apple.com/documentation/coregraphics/cgcolorspace/displayp3
+23. `kMDItemColorSpace`: https://developer.apple.com/documentation/coreservices/kmditemcolorspace
+24. OpenCV docs: https://raw.githubusercontent.com/opencv/opencv/4.x/modules/imgproc/doc/colors.markdown
+25. TN2313: https://developer.apple.com/library/archive/technotes/tn2313/_index.html
+26. Apple RAW formats: https://support.apple.com/en-us/106350
+27. ExifTool tags: https://exiftool.org/TagNames/EXIF.html
+28. ExifTool FAQ 32: https://exiftool.org/faq.html
 29. ExifTool manual: https://exiftool.org/exiftool_pod.html
-30. Apple, `kMDItemProfileName`: https://developer.apple.com/documentation/coreservices/kmditemprofilename
+30. `kMDItemProfileName`: https://developer.apple.com/documentation/coreservices/kmditemprofilename
 
 Not read: IEC 61966-2-1 (sold), CIE publications. Refused: `patents.google.com`, `docs.opencv.org`, `www.iso.org`, `www.freepatentsonline.com`, and `helpx.adobe.com` (403 to the reviewer): the DNG specification is not cited.
