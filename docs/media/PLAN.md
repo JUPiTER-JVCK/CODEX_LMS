@@ -1,0 +1,228 @@
+# CODEX_LMS: sound, pictures, screens and hardware
+
+> **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
+> Nothing merges into `main` without his explicit approval.
+
+**Goal:** teach every item on Gotti's list that the book does not already teach.
+**Based on:** `main` at `3179942` (27 December 2026). Item-by-item detail is in `coverage.md`.
+
+## Contents
+
+1. [Your decisions](#1-your-decisions)
+2. [Who does what](#2-who-does-what)
+3. [Findings](#3-findings)
+4. [Where everything goes](#4-where-everything-goes)
+5. [Repo rules that change](#5-repo-rules-that-change)
+6. [Phases and gates](#6-phases-and-gates)
+7. [Files and ownership](#7-files-and-ownership)
+8. [How to run it](#8-how-to-run-it)
+
+## 1. Your decisions
+
+Answered 27 December 2026. These override older plans in the repo.
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | May agents write the reserved `hardware` chapter? | ✅ Yes |
+| 2 | Give DisplayPort a real section? | ✅ Yes |
+| 3 | New part, or spread over existing parts? | ✅ Spread them where they belong. No new part |
+| 4 | Extend topics that are only mentioned? | ✅ Yes |
+| 5 | How long? | ✅ 90 to 200 minutes, set by how dense the topic is and how much there is to report |
+| 6 | One approval per topic (research and build spec together)? | ✅ Yes |
+
+## 2. Who does what
+
+**Research first, then build, with different agents.** A third agent checks the research.
+
+```
+                        ┌──────────────────────────┐
+                        │  LEAD  (your session)    │  owns shared files, merges, stops at gates
+                        └────────────┬─────────────┘
+              ┌──────────────────────┼──────────────────────┐
+              ▼                      ▼                      ▼
+      ┌──────────────┐      ┌────────────────┐     ┌──────────────────┐
+      │  researcher  │ ───▶ │ brief-checker  │ ──▶ │ chapter-builder  │
+      │  (parallel)  │ .md  │ PASS or FIX    │ ⛔  │ (own worktree)   │
+      └──────────────┘      └────────────────┘ you └──────────────────┘
+        facts, drafts,        sources, sums,         code, labs, tests,
+        lab specs             repeats, IDs           screenshots
+```
+
+| Why split | What it buys |
+| --- | --- |
+| Research fills an agent's context with web pages | The builder starts clean, with only the checked brief |
+| Each researcher writes its own two files | Many can run at once with no merge conflicts |
+| `CLAUDE.md` rule 4: a writer does not approve their own text | The checker is that second agent |
+| You approve facts before any code exists | A wrong idea costs a brief, not a chapter |
+| The brief is a file in the repo | A dead session loses little |
+
+**Exception:** a row that needs only a sentence or a link (for example naming E-EDID) gets no
+research agent. The builder of that chapter does it.
+
+## 3. Findings
+
+- **69 rows from your list:** 17 🟢 already taught, 22 🟡 partly there, 30 🔴 missing.
+- **Biggest gaps:** sound, video and streaming, image sensors and colour, touch and screen types.
+- **Already strong:** HDMI, HDR video formats, EDID, Wi-Fi adapters, radio, Bluetooth Low Energy.
+- **You have run this method before:** 12 briefs and 12 build plans in `docs/expand/`, about
+  144,000 words together. This round is lighter: one file per topic, with word limits.
+- **Worktrees are ready:** `.claude/settings.json` sets `worktree.baseRef` to `head`, so builders
+  start from the working branch. Uncommitted files still do not travel.
+
+## 4. Where everything goes
+
+`[new]` new chapter · `+` existing chapter, extended · `CAPS` your placeholder, to be written
+
+```
+Data Representation and Algorithms
+   structures · algorithms · formats · codes · [sound] · [images] · [video]
+
+Hardware and Operating Systems
+   machine · HARDWARE · [screens] · hdmi+ · hw-embedded · [circuits] · os-internals · c-memory
+
+Networking
+   … dns · http · webproto · [streaming] · capture …
+
+Wireless and Radio
+   … wifi … ble+ …
+```
+
+| Job | Chapter | Part (ID) | `file=` | `after=` | Why there |
+| --- | --- | --- | --- | --- | --- |
+| R1 | `sound` 🔴 *Sound: From Air to Numbers* | `algo` | `0332-sound.gm` | `codes` | how a signal becomes bytes, next to `formats` |
+| R2 | `images` 🔴 *Digital Images: From Light to Numbers* | `algo` | `0334-images.gm` | `sound` | the same, for light |
+| R3 | `video` 🔴 *Video: Frames and Codecs* | `algo` | `0336-video.gm` | `images` | needs both of the above |
+| R4 | `screens` 🔴 *Screens and Touch* | `found` | `0351-screens.gm` | `hardware` | a physical part, just before TV and HDMI |
+| R5 | `circuits` 🔴 *Circuits: What Moves the Current* | `found` | `0357-circuits.gm` | `hw-embedded` | that chapter teaches voltage, current and ground |
+| R6 | `streaming` 🔴 *Streaming and Live Video* | `net` | `0455-streaming.gm` | `webproto` | runs on HTTP, UDP and WebRTC |
+
+**Existing chapters:**
+
+| Job | Chapter | File | Today | Add |
+| --- | --- | --- | --- | --- |
+| R7 | `hdmi` | `chapters/ch_found_hdmi.py` | 135 min | A DisplayPort section, DisplayID, HDMI Ethernet Channel, AV.link |
+| R8 | `ble` | `chapters/ch_wl_02_ble.py` | 125 min | A section on Bluetooth Classic: protocols, A2DP, SBC, VDP, controller and host |
+| R9 | `hardware` | `chapters/ch_found_04_hardware.py` | empty | RAM, disks, SSD links, CPU, GPU, NIC, USB, plug and play, from `docs/expand/outlines/hardware.md` |
+
+**What goes in each new chapter** is listed row by row in `coverage.md`.
+
+**One concept, one home:** `hdmi` stays the home of HDR video, EDID and the LCD-against-OLED lab.
+`screens` links to them. The `sound` brief must settle how its sampling lesson relates to
+`sdr-basics#rate`.
+
+**Length:** the researcher sets each new chapter between 90 and 200 minutes. Never pad. If honest
+content falls under 90, or runs over 200, say so in the brief and propose a merge or a split.
+
+## 5. Repo rules that change
+
+Your decisions clash with four things the repo enforces or records. The lead changes them; builders
+do not.
+
+| Change | Files | If missed |
+| --- | --- | --- |
+| Ceiling rises from 180 to 200 minutes | `tools/restructure.py` (`LONG`), rule 6 in `docs/restructure/BLUEPRINT.md` | long chapters are reported as outside the range |
+| `hardware` is now written | the "Do not fill it" note in `chapters/ch_found_04_hardware.py`; `UNWRITTEN` in `tools/consistency.py`; `OUTSIDE` in `tools/restructure.py`; `SKIP` in `test/paths.py` | the new chapter is skipped by the checks |
+| `hardware` will have many sections | `test/uipolish.py` expects it to have one | that test fails; point it at another one-section page |
+| Older written decisions | "do not write `hardware`" and "one sentence of DisplayPort" in `docs/expand/PLAN.md`; the ‡ note in `BLUEPRINT.md`; the header of `tools/study_times.py` | a later agent follows the old rule |
+
+The repo's floor stays at 45 minutes. The 90-minute floor is for this round's new chapters.
+
+## 6. Phases and gates
+
+```
+ P0 setup ──▶ P1 research ─⛔─ P2 pilot ─⛔─ P3 waves A·B·C ─⛔─ P4 release ─⛔⛔
+```
+
+### Phase 0: setup (lead only)
+
+- [x] Branch `expand/media` from `main`.
+- [x] Add `docs/media/PLAN.md`, `docs/media/coverage.md` and the three files in `.claude/agents/`.
+- [ ] Point the first line of `CLAUDE.md` at `docs/media/PLAN.md` (it names `docs/ui/PLAN.md` today).
+- [ ] List open pull requests and branches. Report any that touch the same files, including
+      unfinished batches of `docs/ui/PLAN.md`.
+- [ ] Run the build and tests from `CLAUDE.md` before changing content.
+- [ ] Make the changes in section 5, except those for `hardware` (they land with R9).
+- **Accept:** tests pass, and `git diff -- dist` is empty after the baseline build.
+- **Continue** to Phase 1. Stop here only if something fails or an open branch collides.
+
+### Phase 1: research (parallel)
+
+- [ ] Start `researcher` for R1 (`sound`) first, then R2 to R9, at most four at a time.
+- [ ] After each, start a `brief-checker`. On FIX, send the findings back to that researcher once.
+      A second FIX goes to Gotti.
+- [ ] Commit each brief and its review.
+- **Accept:** ten headings, checks file exits 0, review says PASS, within the word limit.
+- **⛔ Gate 1, once per topic:** show one screen (minutes, sections and where each goes, labs,
+  project, open questions). Gotti approves research and build spec together. Other research carries on meanwhile.
+
+### Phase 2: pilot, one chapter end to end
+
+- [ ] One `chapter-builder` builds `sound`.
+- [ ] Lead merges it and, in the same commit: adds it to `move` and to the "Representing data"
+      group in `data/placements.json`, adds its picture caption, and repoints the closing link of
+      `codes`.
+- **Accept:** chapter tests and `npm test` pass; light, dark and phone screenshots.
+- **⛔ Gate 2:** Gotti reads the chapter. His corrections go into `chapter-builder.md`
+  before anyone else builds.
+
+### Phase 3: waves
+
+| Wave | Builders in parallel | Why this order |
+| --- | --- | --- |
+| A | `images`, `screens`, `circuits` | independent of each other |
+| B | `video`, `streaming` | build on images and screens |
+| C | `hdmi`, `ble`, `hardware` | edit existing files, so they go last |
+
+- [ ] Start a builder only for a topic Gotti has approved, and commit its brief first.
+- [ ] No empty stubs. A chapter links only to chapters already in the branch.
+- [ ] Lead merges one branch at a time into `expand/media`, applies lead-only changes and the
+      closing links, then rebuilds `dist/`.
+- **Accept:** each report lists tests run and anything NOT RUN; length by the formula is in range;
+  every 🟡 and 🔴 row for it is covered.
+- **⛔ Gate A, B, C:** pull request, CI result, screenshots.
+
+### Phase 4: integrate and release
+
+- [ ] Add the forward links that could not exist while chapters were being built.
+- [ ] `fresh-reader` reads each new chapter; fix what it trips on.
+- [ ] Update counts and records: Apple test chapter count (202 → 208), `test/navviz.py`,
+      `docs/restructure/BLUEPRINT.md`, the ledger, glossary homes.
+- [ ] `python3.12 tools/sync_docs.py`; full CI.
+- **⛔ Gate 4:** final pull request into `main`. Merging publishes a prerelease, so wait for a
+  second clear yes before merging.
+
+## 7. Files and ownership
+
+| Path | Written by |
+| --- | --- |
+| `docs/media/research/ID.md`, `ID-checks.py` | `researcher` |
+| `docs/media/research/ID.review.md` | `brief-checker` |
+| the chapter file, `src/ws-ID.js`, `src/ws-9-art-ID.js`, `src/ID.add.css`, `data/blocks/ID-*.json`, `labs/ID/`, `test/ID.py` | `chapter-builder` |
+| `data/parts.json`, `placements.json`, `redirects.json`, `part_openers.json`, `src/engine.js`, `src/style.css`, `CLAUDE.md`, `dist/`, generated tables, shared files in `tools/` and `test/` | lead only |
+
+## 8. How to run it
+
+**Tool:** Claude Code. **Where:** a cloud session on this repo, on the `expand/media` branch, so
+work carries on with the Mac closed.
+**Lead:** Opus, high effort. The agent files set the others: researcher Sonnet, checker and
+builder Opus, all high.
+
+**Network:** keep the environment on Limited access with package managers allowed, and add these
+to Allowed domains, so the browser tests can download their browser:
+
+```text
+cdn.playwright.dev
+playwright.download.prss.microsoft.com
+```
+
+If a research source is blocked, add its domain the same way.
+
+Start the session and paste:
+
+```text
+You are the lead. Work on the existing branch expand/media and commit there.
+Read CLAUDE.md, docs/media/PLAN.md and docs/media/coverage.md.
+The plan and agent files are already in place. Do the rest of Phase 0, then
+Phase 1 with sound first. Stop at Gate 1 for each topic. Build nothing before
+I approve its brief, and never merge into main without my yes.
+```
