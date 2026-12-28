@@ -458,7 +458,7 @@ blocks = [
        '[Understanding Data Converters](https://www.ti.com/lit/an/slaa013/slaa013.pdf), Texas Instruments: rounding, aliasing and the filter',
        '[Web Audio API](https://www.w3.org/TR/webaudio/), W3C',
        '[RFC 3551](https://www.rfc-editor.org/rfc/rfc3551), [RFC 9639](https://www.rfc-editor.org/rfc/rfc9639) and [RFC 6716](https://www.rfc-editor.org/rfc/rfc6716): telephone sound, FLAC and Opus'),
-    P('Sound became numbers and came back. All the while something did the arithmetic. Next: [Inside the Machine: From One Switch to a Program](#machine) builds it from one kind of switch.'),
+    P('Sound became numbers and came back. Next: [Digital Images: From Light to Numbers](#images) does the same for light.'),
 ]
 
 terms = [

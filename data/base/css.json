@@ -1001,7 +1001,7 @@
   },
   {
    "t": "p",
-   "text": "Whatever you write, `getComputedStyle()` reports sRGB colours as `rgb(r, g, b)` (or `rgba()` with alpha), which is the format to compare against in scripts and checks.",
+   "text": "Whatever you write, `getComputedStyle()` reports sRGB colours as `rgb(r, g, b)` (or `rgba()` with alpha), which is the format to compare against in scripts and checks. What a wider gamut means: [Digital Images](#images/gamut).",
    "line": 613
   },
   {

@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**18 parts** · **204 chapters** · **914 command cards**
+**18 parts** · **205 chapters** · **914 command cards**
 
 [Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
@@ -33,21 +33,21 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Start here | 000–001 | 2 | The practice loop, the map of the book, and a Mac set up as a lab |
 | Computers and the Command Line | 002–008 | 7 | How a computer stores and runs a command, then files, pipes, text tools, zsh scripts, and macOS processes |
 | Programming | 009–028 | 20 | Bit the robot in Python and JavaScript, problem solving, Git and GitHub, then Python from values to classes |
-| Data Representation and Algorithms | 029–033 | 5 | Data structures, eight recurring algorithms, file formats, and codes that shorten or repair data |
-| Hardware and Operating Systems | 034–040 | 7 | A processor built from one kind of switch, a Hardware chapter still being written, and the operating system that shares the machine |
-| Networking | 041–057 | 17 | Addresses, ports, TCP, DNS, HTTP and TLS, HTTP/2 and QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python sockets |
-| Databases and Data Analysis | 058–066 | 9 | CSV, SQL on SQLite in the page, pages and indexes, transactions, exploratory analysis, statistics, data mining, and streams |
-| Web Development | 067–082 | 16 | HTML, CSS, JavaScript including data and promises, browser tools, the DOM, cookies, XML, Node.js servers, web APIs, TypeScript, and React |
-| Servers and Cloud | 083–092 | 10 | A service on your Mac, containers and Kubernetes, cloud, Terraform and OpenTofu, distributed systems, and reliability |
-| Machine Learning | 093–099 | 7 | Honest scores, then linear models, trees, clustering, OpenCV, and a neural network written from scratch |
-| AI Engineering | 100–113 | 14 | A tiny predictor, a transformer, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, and attack and defence |
-| Cryptography | 114–126 | 13 | Classical ciphers, hashes, encryption, signatures, certificates, TLS, IPsec, private messages, post-quantum methods, and blockchain |
-| Defensive Security | 127–140 | 14 | Threat modelling, network protection, authentication, authorisation, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
-| Wireless and Radio | 141–154 | 14 | Radio physics, software-defined radio, Wi-Fi adapters and captures, Bluetooth, Zigbee, Thread, Matter, LoRa, the nRF dongle, testing, and a wireless report |
-| Ethical Hacking | 155–164 | 10 | Rules and a lab of your own, then OSINT, DNS, reconnaissance, physical access, SSH, spoofing, web attacks, privilege, and the report |
-| Field Projects (iTERMiNAL) | 165–180 | 16 | How the projects work, Web Studio in two chapters, and thirteen investigations that end in a one-page report |
-| Build Projects and Capstones | 181–198 | 18 | A project map, fourteen build projects with tested code, two capstones, and Where to Go From Here |
-| Reference | 199–203 | 5 | Cheat sheets, Cisco IOS, Wireshark filters, 126 file-format posters, and common Mac errors with their fixes |
+| Data Representation and Algorithms | 029–034 | 6 | Data structures, eight recurring algorithms, file formats, and codes that shorten or repair data |
+| Hardware and Operating Systems | 035–041 | 7 | A processor built from one kind of switch, a Hardware chapter still being written, and the operating system that shares the machine |
+| Networking | 042–058 | 17 | Addresses, ports, TCP, DNS, HTTP and TLS, HTTP/2 and QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python sockets |
+| Databases and Data Analysis | 059–067 | 9 | CSV, SQL on SQLite in the page, pages and indexes, transactions, exploratory analysis, statistics, data mining, and streams |
+| Web Development | 068–083 | 16 | HTML, CSS, JavaScript including data and promises, browser tools, the DOM, cookies, XML, Node.js servers, web APIs, TypeScript, and React |
+| Servers and Cloud | 084–093 | 10 | A service on your Mac, containers and Kubernetes, cloud, Terraform and OpenTofu, distributed systems, and reliability |
+| Machine Learning | 094–100 | 7 | Honest scores, then linear models, trees, clustering, OpenCV, and a neural network written from scratch |
+| AI Engineering | 101–114 | 14 | A tiny predictor, a transformer, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, and attack and defence |
+| Cryptography | 115–127 | 13 | Classical ciphers, hashes, encryption, signatures, certificates, TLS, IPsec, private messages, post-quantum methods, and blockchain |
+| Defensive Security | 128–141 | 14 | Threat modelling, network protection, authentication, authorisation, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
+| Wireless and Radio | 142–155 | 14 | Radio physics, software-defined radio, Wi-Fi adapters and captures, Bluetooth, Zigbee, Thread, Matter, LoRa, the nRF dongle, testing, and a wireless report |
+| Ethical Hacking | 156–165 | 10 | Rules and a lab of your own, then OSINT, DNS, reconnaissance, physical access, SSH, spoofing, web attacks, privilege, and the report |
+| Field Projects (iTERMiNAL) | 166–181 | 16 | How the projects work, Web Studio in two chapters, and thirteen investigations that end in a one-page report |
+| Build Projects and Capstones | 182–199 | 18 | A project map, fourteen build projects with tested code, two capstones, and Where to Go From Here |
+| Reference | 200–204 | 5 | Cheat sheets, Cisco IOS, Wireshark filters, 126 file-format posters, and common Mac errors with their fixes |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

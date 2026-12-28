@@ -21,7 +21,7 @@ blocks = [
     **an image is a grid of numbers, and the format says how to lay them out.** Edit the numbers below and watch the picture change.'''),
     WIDGET('ppmlab'),
     P('''The panel under the picture shows the same image in the binary variant, `P6`: the header stays text, but each number becomes one byte, so the file shrinks by about three quarters. Every real image format adds two things on top of this: **structure** (a header that says how big the grid is and how the numbers are stored) and usually **compression**.
-    Keep the grid in mind. When a PNG or a JPEG looks complicated, it is still delivering this grid in the end.'''),
+    Keep the grid in mind. When a PNG or a JPEG looks complicated, it is still delivering this grid in the end. [Digital Images](#images) shows where the numbers come from and which colour they mean.'''),
     TERM('''
     $ printf 'P3\\n2 1\\n255\\n255 0 0  0 0 255\\n' > two.ppm     # one red pixel, one blue
     $ file two.ppm
@@ -229,7 +229,7 @@ blocks = [
         ['any file on a Mac', 'extended attributes, outside the file\'s bytes', 'where it was downloaded from, the quarantine flag'],
     ], 'Where metadata hides'),
     CALLOUT('tip', 'Before you share a file',
-            '''Look first: `exiftool photo.jpg` (from Homebrew) lists every tag, and `exiftool -all= photo.jpg` removes them. On an iPhone, the share sheet's **Options** can turn off location for one photo. For documents, Word and Pages can remove personal information when saving, and exporting a PDF afresh drops old versions. Remember that stripping cannot remove what is *in* the picture: a street sign, a reflection, the view from a window.'''),
+            '''Look first: `exiftool photo.jpg` (from Homebrew) lists every tag, and `exiftool -all= photo.jpg` removes them, the [colour profile](#images/profiles) included. On an iPhone, the share sheet's **Options** can turn off location for one photo. For documents, Word and Pages can remove personal information when saving, and exporting a PDF afresh drops old versions. Remember that stripping cannot remove what is *in* the picture: a street sign, a reflection, the view from a window.'''),
 
     H2('Parse a PNG yourself', 'parse'),
     P('''A parser for a TLV format is a loop: read the length and type, take that many bytes, check the CRC, jump to the next chunk. Lengths and checksums are numbers stored as raw bytes, so first you need a way to turn bytes into numbers.'''),
@@ -382,7 +382,7 @@ blocks += [
            pos += 12 + length
        ''',
        hints=['Each chunk is 12 bytes of overhead (length, type, CRC) plus its data, so the next chunk starts at `pos + 12 + length`.', '`struct.unpack(">I4s", ...)` reads a big-endian 4-byte length and a 4-byte type in one call.'],
-       why='''Every image viewer skips `stEg` without complaint, because its lowercase first letter says it is optional. That is how metadata, colour profiles and, yes, hidden messages and whole other files travel inside valid PNGs. Real tools such as `pngcheck` list chunks exactly like this.''',
+       why='''Every image viewer skips `stEg` without complaint, because its lowercase first letter says it is optional. That is how metadata, [colour profiles](#images/profiles) and, yes, hidden messages and whole other files travel inside valid PNGs. Real tools such as `pngcheck` list chunks exactly like this.''',
        starter='''
        import struct, zlib
 
