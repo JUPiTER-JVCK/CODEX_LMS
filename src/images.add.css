@@ -1,0 +1,26 @@
+/* Labs of the chapter `images` (src/ws-images.js) */
+.v3-images{--v3-accent:var(--c-found);--v3-alt:var(--c-py)}
+.v3-images .v3-controls label{flex:1 1 150px}
+.v3-images .v3-controls label:has(select),.v3-images .v3-controls label:has(input[type=checkbox]){flex:0 0 auto}
+.v3-images .v3-controls label:has(input[type=checkbox]){gap:.45rem;cursor:pointer}
+.v3-images .v3-controls input[type=range]{height:38px;margin:0;padding:0;border:0;background:transparent}
+.v3-images .v3-controls output{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.v3-images input[type=checkbox],.v3-images input[type=radio]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--v3-accent)}
+.v3-images .v3-canvas{height:210px;margin:.5rem 0}
+.v3-images .images-low{height:92px}
+.v3-images .images-mid{height:150px}
+.v3-images .images-tall{height:300px}
+.v3-images .v3-table th{word-break:normal;overflow-wrap:normal}
+.v3-images .v3-table{table-layout:auto}
+.v3-images .v3-table td:not(:first-child){font-variant-numeric:tabular-nums}
+.images-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.images-row button,.images-ask button{min-height:38px}
+.images-ask{min-width:0;margin:.8rem 0 0;padding:.8rem 0 0;border:0;border-top:1px solid var(--line)}
+.images-ask legend{float:left;width:100%;margin-bottom:.4rem;padding:0;font-size:14.5px;font-weight:600;color:var(--fg)}
+.images-ask label{clear:both;display:flex;align-items:center;gap:.6rem;min-height:34px;font-size:14px;color:var(--fg);cursor:pointer}
+.images-ask button{margin-top:.4rem}
+.images-said{margin:.6rem 0 0;font-size:14px;color:var(--fg)}
+.images-said:not(:empty){padding:.5rem .7rem;border-left:3px solid var(--warn);background:var(--panel2)}
+.images-said.ok:not(:empty){border-left-color:var(--ok)}
+.images-said.no:not(:empty){border-left-color:var(--bad)}
+@media (max-width:600px){.v3-images .images-wide{height:160px}.images-row button,.images-ask button,.images-ask label{min-height:44px}.v3-images .v3-controls label{flex-basis:100%}}
