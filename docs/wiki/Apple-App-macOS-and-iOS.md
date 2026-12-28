@@ -2,6 +2,8 @@
 
 The Apple reader pairs a SwiftUI sidebar and native search with the same offline book in WKWebView. Parts in the sidebar open and close. It includes per-chapter progress, back and forward navigation, a section menu, text zoom, and light, dark, and system appearance.
 
+On macOS, the title bar fades its controls away as you scroll down a chapter to leave more room for reading, and brings them back when you scroll up or move the pointer near the top of the window. The title bar stays solid and visible when VoiceOver or Reduce Transparency is enabled.
+
 When you download a capture or project kit, macOS opens a Save panel. On iPhone and iPad, the reader saves files in its **Downloads** folder in Files. The Mac reader and terminal app use `~/Library/Application Support/CODEX_LMS/state.json` by default.
 
 ## Install or build

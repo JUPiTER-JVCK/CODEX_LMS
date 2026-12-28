@@ -7,11 +7,15 @@
   var MIN_SECTIONS = 3;
   var MIN_GAP = 24;
   var STEP = 10;
+  var VERT_PAD = 12;
 
   var rail = null;
   var label = null;
   var items = [];
   var activeIdx = -1;
+  var pinnedIdx = -1;
+  var pinTime = 0;
+  var pinElTop = null;
   var hoverIdx = -1;
   var scrollRaf = 0;
   var ro = null;
@@ -22,6 +26,11 @@
     var ancs = clone.querySelectorAll('.anc');
     for (var i = 0; i < ancs.length; i++) ancs[i].remove();
     return clone.textContent.trim();
+  }
+
+  function topBarBottom() {
+    var topBar = document.getElementById('top');
+    return (topBar && topBar.offsetHeight) ? Math.max(0, topBar.getBoundingClientRect().bottom) : 0;
   }
 
   function ensureRail() {
@@ -39,6 +48,37 @@
     return rail;
   }
 
+  function setActive(idx) {
+    if (idx === activeIdx) return;
+    if (activeIdx >= 0 && items[activeIdx]) items[activeIdx].row.classList.remove('cur');
+    activeIdx = idx;
+    if (activeIdx >= 0 && items[activeIdx]) items[activeIdx].row.classList.add('cur');
+  }
+
+  function pinActive(idx) {
+    if (idx < 0 || idx >= items.length) return;
+    pinnedIdx = idx;
+    pinTime = Date.now();
+    pinElTop = items[idx].el.getBoundingClientRect().top;
+    setActive(idx);
+  }
+
+  function unpin() {
+    if (pinnedIdx < 0) return;
+    pinnedIdx = -1;
+    pinElTop = null;
+    onScroll();
+  }
+
+  function findHashIdx() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!h) return -1;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === h) return i;
+    }
+    return -1;
+  }
+
   function setHover(idx) {
     if (idx === hoverIdx) return;
     hoverIdx = idx;
@@ -50,8 +90,20 @@
     }
     if (idx >= 0 && items[idx]) {
       label.textContent = items[idx].title;
-      label.style.top = (idx * STEP + STEP / 2) + 'px';
+      var idealY = idx * STEP + STEP / 2;
+      label.style.top = idealY + 'px';
       label.classList.add('show');
+      var rr = rail.getBoundingClientRect();
+      var lh = label.offsetHeight || 22;
+      var barB = topBarBottom();
+      var minCenter = barB + 8 + lh / 2;
+      var maxCenter = window.innerHeight - 8 - lh / 2;
+      var center = rr.top + idealY;
+      if (minCenter <= maxCenter) {
+        if (center < minCenter) idealY = minCenter - rr.top;
+        else if (center > maxCenter) idealY = maxCenter - rr.top;
+      }
+      label.style.top = Math.round(idealY) + 'px';
     } else if (label) {
       label.classList.remove('show');
     }
@@ -80,6 +132,7 @@
     if (idx < 0 || idx >= items.length) return;
     e.preventDefault();
     var item = items[idx];
+    pinActive(idx);
     var targetHash = '#' + item.id;
     if (location.hash === targetHash) {
       item.el.scrollIntoView();
@@ -91,22 +144,54 @@
   function updateActive() {
     scrollRaf = 0;
     if (!items.length || !rail || !rail.classList.contains('on')) return;
-    var topBar = document.getElementById('top');
-    var cut = (topBar && topBar.offsetHeight ? topBar.offsetHeight : 0) + 64;
-    var cur = 0;
-    for (var i = 0; i < items.length; i++) {
-      if (items[i].el.getBoundingClientRect().top <= cut) cur = i;
-      else break;
+    if (pinnedIdx >= 0 && items[pinnedIdx]) {
+      var curTop = items[pinnedIdx].el.getBoundingClientRect().top;
+      if (Date.now() - pinTime <= 250) {
+        pinElTop = curTop;
+        setActive(pinnedIdx);
+        return;
+      }
+      if (pinElTop === null || Math.abs(curTop - pinElTop) <= 8) {
+        setActive(pinnedIdx);
+        return;
+      }
+      pinnedIdx = -1;
+      pinElTop = null;
     }
-    if (cur === activeIdx) return;
-    if (activeIdx >= 0 && items[activeIdx]) items[activeIdx].row.classList.remove('cur');
-    activeIdx = cur;
-    if (items[activeIdx]) items[activeIdx].row.classList.add('cur');
+    var doc = document.documentElement;
+    var maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+    var cur = 0;
+    if (maxScroll > 0 && window.scrollY >= maxScroll - 4) {
+      cur = items.length - 1;
+    } else {
+      var cut = topBarBottom() + 64;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].el.getBoundingClientRect().top <= cut) cur = i;
+        else break;
+      }
+    }
+    setActive(cur);
   }
 
   function onScroll() {
     if (scrollRaf || !items.length) return;
     scrollRaf = requestAnimationFrame(updateActive);
+  }
+
+  function onHashChange() {
+    if (!items.length) return;
+    var idx = findHashIdx();
+    if (idx >= 0) pinActive(idx);
+  }
+
+  function onKeyDown(e) {
+    if (pinnedIdx < 0) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    var k = e.key;
+    if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'PageUp' || k === 'PageDown' || k === 'Home' || k === 'End' || k === ' ') {
+      unpin();
+    }
   }
 
   function layout() {
@@ -119,10 +204,19 @@
       clearHover();
       return;
     }
+    var barB = topBarBottom();
+    var railH = items.length * STEP;
+    if (railH + VERT_PAD * 2 > window.innerHeight - barB) {
+      rail.classList.remove('on');
+      clearHover();
+      return;
+    }
     var pr = page.getBoundingClientRect();
     var mr = main.getBoundingClientRect();
     var gap = pr.left - mr.left;
-    var padLeft = parseFloat(getComputedStyle(page).paddingLeft) || 0;
+    var cs = getComputedStyle(page);
+    var padLeft = parseFloat(cs.paddingLeft) || 0;
+    var padRight = parseFloat(cs.paddingRight) || 0;
     var textLeft = pr.left + padLeft;
     if (gap < MIN_GAP) {
       rail.classList.remove('on');
@@ -136,8 +230,15 @@
       clearHover();
       return;
     }
-    rail.style.left = Math.round(left) + 'px';
+    var railLeft = Math.round(left);
+    rail.style.left = railLeft + 'px';
+    rail.style.top = Math.round((barB + window.innerHeight) / 2) + 'px';
     rail.style.width = width + 'px';
+    if (label) {
+      var colRight = Math.min(window.innerWidth - 8, pr.right - padRight);
+      var maxW = Math.max(180, Math.floor(colRight - (railLeft + 34)));
+      label.style.maxWidth = maxW + 'px';
+    }
     rail.classList.add('on');
     updateActive();
   }
@@ -146,6 +247,8 @@
     ensureRail();
     clearHover();
     activeIdx = -1;
+    pinnedIdx = -1;
+    pinElTop = null;
     items = [];
     while (rail.firstChild) rail.removeChild(rail.firstChild);
     rail.appendChild(label);
@@ -176,11 +279,17 @@
       items.push({ id: h2.id, title: title, el: h2, row: row });
     }
     rail.insertBefore(frag, label);
+    var hIdx = findHashIdx();
+    if (hIdx >= 0) pinActive(hIdx);
     layout();
   }
 
   function watchLayout() {
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', unpin, { passive: true });
+    window.addEventListener('touchmove', unpin, { passive: true });
+    window.addEventListener('keydown', onKeyDown, { passive: true });
+    window.addEventListener('hashchange', onHashChange);
     window.addEventListener('resize', layout, { passive: true });
     if (window.visualViewport) window.visualViewport.addEventListener('resize', layout, { passive: true });
     if (hoverMql && hoverMql.addEventListener) hoverMql.addEventListener('change', layout);

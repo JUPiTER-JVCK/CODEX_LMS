@@ -2,11 +2,11 @@
 
 Work happens in four steps. Stop at every gate and wait for Gotti. A separate research agent writes the briefs.
 
-Steps 1 to 4 are released, and the whole expansion plan is finished. Step 4 Wave 1 was released as v3.3.3 from `8f56569` (198 chapters). Step 4 Wave 2 was released as v3.4.5 from `main` at `b2e573d` (202 chapters).
+Steps 1 to 4 are released, and the whole expansion plan is finished. Step 4 Wave 1 was released as v3.3.3 from `8f56569` (198 chapters). Step 4 Wave 2 was released as v3.4.5 from `main` at `b2e573d` (202 chapters). The first UI polish plan is also finished and released (v3.5.2).
 
-The restructure is finished. Ignore its phases and the `restructure/v2` branch. Its rules on permanent IDs, locked warning boxes, practice sites and independent review still apply. Those rules, the build and the tests are in `CLAUDE.md`. The text rules are in `docs/restructure/STYLE.md`. Ideas that were left for later are in `docs/restructure/later.md`.
+The restructure, the expansion and the first UI plan are finished, and `restructure/v2`, `expand/v3` and `expand/v4` no longer exist. Work now starts from `main` on a new branch; the current update plan is in `docs/ui/PLAN.md`. The rules on permanent IDs, locked warning boxes, practice sites and independent review still apply. Those rules, the build and the tests are in `CLAUDE.md`. The text rules are in `docs/restructure/STYLE.md`. Ideas that were left for later are in `docs/restructure/later.md`.
 
-Integration branches: `expand/v3` for Steps 1 to 3, `expand/v4` for Step 4. Both start from `main`. Nobody merges into `main` or publishes a release without Gotti's explicit approval.
+Nobody merges into `main` or publishes a release without Gotti's explicit approval.
 
 ## File ownership
 

@@ -82,11 +82,54 @@
     if (btn) btn.classList.remove('on');
   }
 
+  var CTRL_SEL = 'button, a, select, input, label';
+
+  function collectControls(el) {
+    var rects = [];
+    var seen = typeof Set === 'function' ? new Set() : null;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    function scan(root) {
+      if (!root || !root.querySelectorAll) return;
+      var list = root.querySelectorAll(CTRL_SEL);
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (seen) {
+          if (seen.has(c)) continue;
+          seen.add(c);
+        }
+        if (c === el || c === btn || c.contains(el) || el.contains(c) || (btn && btn.contains(c))) continue;
+        var cr = c.getBoundingClientRect();
+        if (cr.width <= 0 || cr.height <= 0) continue;
+        if (cr.bottom <= 0 || cr.top >= vh || cr.right <= 0 || cr.left >= vw) continue;
+        if (getComputedStyle(c).visibility === 'hidden') continue;
+        if (c.closest && c.closest('details:not([open])')) continue;
+        rects.push(cr);
+      }
+    }
+    var root = el.getRootNode ? el.getRootNode() : document;
+    if (root && root !== document) scan(root);
+    scan(document);
+    return rects;
+  }
+
+  function overlapsAny(left, top, bw, bh, rects) {
+    var right = left + bw, bottom = top + bh;
+    for (var i = 0; i < rects.length; i++) {
+      var cr = rects[i];
+      if (left < cr.right && right > cr.left && top < cr.bottom && bottom > cr.top) return true;
+    }
+    return false;
+  }
+
   function position() {
     posRaf = 0;
     if (!target || !target.isConnected || !isEligible(target)) { hide(); return; }
     var r = target.getBoundingClientRect();
-    if (r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var topBar = document.getElementById('top');
+    var inTopBar = !!(topBar && topBar.contains(target));
+    var barBottom = (!inTopBar && topBar && topBar.offsetHeight) ? Math.max(0, topBar.getBoundingClientRect().bottom) : 0;
+    if (r.width === 0 || r.height === 0 || r.bottom <= barBottom || r.top > vh || r.right < 0 || r.left > vw) {
       if (btn) btn.classList.remove('on');
       restorePadding();
       return;
@@ -98,6 +141,11 @@
     var inline = target.tagName === 'INPUT' && r.width >= INLINE_MIN_W && r.height >= INLINE_MIN_H;
     var top, left;
     if (inline) {
+      if (r.top + (r.height - bh) / 2 < barBottom + 2) {
+        btn.classList.remove('on');
+        restorePadding();
+        return;
+      }
       if (paddedEl !== target) {
         restorePaddingNow();
         savedPad = target.style.paddingRight;
@@ -108,15 +156,67 @@
       r = target.getBoundingClientRect();
       top = r.top + (r.height - bh) / 2;
       left = r.right - bw - 6;
+    } else if (target.tagName === 'TEXTAREA') {
+      restorePadding();
+      var visTop = Math.max(r.top, barBottom + 4);
+      var visBottom = Math.min(r.bottom, vh - 4);
+      var visLeft = Math.max(r.left, 4);
+      var visRight = Math.min(r.right, vw - 4);
+      var visH = visBottom - visTop;
+      if (visH < 8 || visRight - visLeft < 16) {
+        btn.classList.remove('on');
+        return;
+      }
+      var resizeVal = getComputedStyle(target).resize;
+      var hasHandle = resizeVal !== 'none' && visBottom >= r.bottom - 16 && visRight >= r.right - 16;
+      if (hasHandle) {
+        if (visH >= bh + 22) {
+          left = visRight - bw - 8;
+          top = visBottom - bh - 18;
+        } else {
+          left = visRight - bw - 20;
+          top = Math.max(visTop + 2, visBottom - bh - 4);
+        }
+      } else {
+        left = visRight - bw - 8;
+        top = visH <= bh + 12 ? visTop + (visH - bh) / 2 : visBottom - bh - 8;
+      }
+      if (left < visLeft + 2) left = visLeft + 2;
     } else {
       restorePadding();
-      top = r.top - bh - 4;
-      if (top < 4) top = r.top + 4;
-      left = r.right - bw;
+      var rects = collectControls(target);
+      var minTop = barBottom + 4;
+      var maxLeft = Math.max(4, vw - bw - 4);
+      var maxTop = Math.max(minTop, vh - bh - 4);
+      var midTop = Math.max(minTop, Math.min(r.top + (r.height - bh) / 2, maxTop));
+      var cands = [
+        { left: r.right + 4, top: midTop },
+        { left: Math.max(4, Math.min(r.left, maxLeft)), top: r.bottom + 4 },
+        { left: Math.max(4, Math.min(r.right - bw, maxLeft)), top: r.bottom + 4 },
+        { left: r.left - bw - 4, top: midTop },
+        { left: Math.max(4, Math.min(r.left, maxLeft)), top: r.top - bh - 4 },
+        { left: Math.max(4, Math.min(r.right - bw, maxLeft)), top: r.top - bh - 4 }
+      ];
+      var chosen = null;
+      for (var i = 0; i < cands.length; i++) {
+        var cl = Math.round(cands[i].left);
+        var ct = Math.round(cands[i].top);
+        if (cl < 4 || cl + bw > vw - 4 || ct < minTop || ct + bh > vh - 4) continue;
+        if (!overlapsAny(cl, ct, bw, bh, rects)) {
+          chosen = { left: cl, top: ct };
+          break;
+        }
+      }
+      if (!chosen) {
+        chosen = { left: Math.round(Math.max(4, Math.min(r.left, maxLeft))), top: Math.round(Math.min(r.bottom + 4, maxTop)) };
+      }
+      left = chosen.left;
+      top = chosen.top;
     }
     if (left < 4) left = 4;
-    if (left + bw > window.innerWidth - 4) left = Math.max(4, window.innerWidth - bw - 4);
-    if (top + bh > window.innerHeight - 4) top = Math.max(4, window.innerHeight - bh - 4);
+    if (left + bw > vw - 4) left = Math.max(4, vw - bw - 4);
+    if (top < 4) top = 4;
+    if (top + bh > vh - 4) top = Math.max(4, vh - bh - 4);
     btn.style.top = Math.round(top) + 'px';
     btn.style.left = Math.round(left) + 'px';
   }
@@ -146,7 +246,7 @@
 
   function insertInto(el, text) {
     if (!el || !el.isConnected || !isEligible(el)) return;
-    if (el.tagName === 'INPUT') text = text.replace(/[\r\n]+/g, '');
+    if (el.tagName === 'INPUT') text = text.replace(/[\r\n]+/g, ' ');
     if (!text) { hintToast(); return; }
     if (deepActive() !== el) el.focus();
 
@@ -212,10 +312,24 @@
     });
   }
 
+  var watchedRoots = typeof WeakSet === 'function' ? new WeakSet() : null;
+
+  function watchRoot(el) {
+    var root = el && el.getRootNode ? el.getRootNode() : null;
+    if (!root || root === document) return;
+    if (watchedRoots) {
+      if (watchedRoots.has(root)) return;
+      watchedRoots.add(root);
+    }
+    root.addEventListener('focusin', onFocusIn, true);
+    root.addEventListener('focusout', onFocusOut, true);
+  }
+
   function onFocusIn(e) {
     var path = e.composedPath ? e.composedPath() : [e.target];
     var el = path[0];
     if (el === btn) return;
+    watchRoot(el);
     if (!isEligible(el)) {
       if (target) hide();
       return;

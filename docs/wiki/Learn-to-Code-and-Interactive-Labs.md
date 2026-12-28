@@ -2,6 +2,12 @@
 
 The Programming part starts with Meet Bit: Your First Program (`#code-hello`), after Computers and the Command Line. Follow the stepped examples, edit the Python and JavaScript versions, then use the robot grid to test your own solution.
 
+## Reading and practice tools
+
+- **Quick-jump lines:** On wide desktop windows, a thin column of lines sits in the margin beside the chapter text, with one line per level-2 heading. Hover over a line to see the full section title and click to jump straight there.
+- **Paste button:** Focusing a text field, practice terminal, or code editor shows a shared **Paste** button nearby without covering Run, Reset, or other controls. It reads from the clipboard (including inside embedded shadow-DOM labs), keeps line breaks in multi-line editors, and joins lines with a space in one-line fields.
+- **Cited standards (RFCs):** Chapters that cite IETF RFCs include a **Standards in this chapter** box at the bottom of the page. Each entry links to `rfc-editor.org` and notes when an older standard has been replaced by a newer RFC.
+
 The index below lists embedded widgets in reading order. Chapter routes are listed in the [curriculum map](Curriculum-and-Book-Map.md). Widget names are the IDs used in the source. `art`, `hkhero` and `wsart` are the pictures at the start of a chapter; everything else can be operated.
 
 | Part | Chapter route | Widgets |
