@@ -87,7 +87,7 @@ def show(step, rows):
     for name in ("grey", "red"):
         x, y = PLACES[name]
         value = rows[y][x]
-        if not isinstance(value, tuple):
+        if not isinstance(value, (tuple, list)):
             value = rows[y][x], rows[y][x + 1], rows[y + 1][x + 1]
         line += f"  {name} " + " ".join(f"{v}" if isinstance(v, int) else f"{v:.3f}" for v in value)
     print(line)

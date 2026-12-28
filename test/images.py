@@ -531,6 +531,15 @@ def project(page):
         check(r.returncode == 0, 'the finished program runs %s' % r.stderr[-300:])
         for line in re.findall(r'^(?:raw|black level|balance|demosaic|matrix|curve) .*$', r.stdout, re.M):
             check(words(line) in text, 'the chapter prints the line: ' + words(line))
+        # pixels as lists are as good as pixels as tuples: show() must print both
+        with open(path, encoding='utf-8') as f:
+            finished = f.read()
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(re.sub(r'(?m)^(\s*)if not isinstance\(value, \(tuple, list\)\):', r'\1value = list(value) if isinstance(value, tuple) else value\n\g<0>', finished, count=1))
+        again = run(folder, 'develop.py', 'paper.dng')
+        check(again.returncode == 0 and again.stdout == r.stdout, 'a solution that returns lists prints the same %s' % again.stderr[-200:])
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(finished)
         patches = {name.strip(): tuple(map(int, value.split(', '))) for name, value in re.findall(r'^  ([a-z][\w ,]*?) +\(([\d, ]+)\)$', r.stdout, re.M)}
         check(len(patches) == 11, 'eleven places are printed %s' % patches)
         for name, value in patches.items():

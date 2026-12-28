@@ -16,7 +16,7 @@ blocks = [
     CALLOUT('warn', 'Read and simulate; leave equipment closed.', 'Nothing in this chapter asks you to open or probe anything. Do not open equipment that plugs into the mains: a capacitor inside can stay charged after the plug is out.'),
 
     H2('A loop, resistance and Ohm’s law', 'loop'),
-    P('Current flows only round a complete path: out of the source, through the parts, back again. Break it anywhere and it stops everywhere. [Voltage, current and ground](#hw-embedded/voltage) said what the first two are on a pin. The third quantity is **resistance**, how hard a part makes it for current to pass, in ohms (Ω). A part made to have a certain resistance is a **resistor**. For it the three quantities are tied by **Ohm’s law**: voltage = current × resistance, V = I × R. Put 5 V across 1 kΩ and 5 mA flows.'),
+    P('Current flows only round a complete path: out of the source, through the parts, back again. Break it anywhere and it stops everywhere. [Voltage, current and ground](#hw-embedded/voltage) said what the first two are on a pin. The third quantity is **resistance**, how hard a part makes it for current to pass, in ohms (Ω). A part made to have a certain resistance is a **resistor**. For it the three quantities are tied by **Ohm’s law**: voltage = current × resistance, V = I × R. Current is counted in amperes (A). Small letters in front of a unit make it smaller or larger: m is a thousandth, µ a millionth, n a billionth, p a millionth of a millionth, and k is a thousand. Put 5 V across 1 kΩ and 5 mA flows.'),
     ASCII('''
      +5 V ──→ [ ⟪m:R = 1 kΩ⟫ ] ───┐
        ↑        V = I × R     │
@@ -100,7 +100,7 @@ blocks = [
     UL('**Delay.** A reset pin is held low for a moment at power-on.',
        '**Smoothing.** A small capacitor beside each power pin of a chip is a local reserve for sudden gulps of current. As a rule, Raspberry Pi recommends 100 nF at each power pin of its RP2040 microcontroller.',
        '**Unwanted.** Wires and pins have capacitance too, so every line needs time to change.'),
-    P('The last one decides the size of a [pull-up](#hw-embedded/i2c). When a part lets an I²C line go, the line climbs along the curve above. The I²C manual measures the climb from 30 % to 70 % of the supply, which takes 0.8473 × R × C, and allows 1,000 ns at 100 kbit/s. On a 200 pF line a 10 kΩ pull-up needs 1,695 ns: too slow. 4.7 kΩ needs 796 ns.'),
+    P('The last one decides the size of a [pull-up](#hw-embedded/i2c). When a part lets an I²C line go, the line climbs along the curve above. The I²C manual measures the climb from 30 % to 70 % of the supply. That takes 0.8473 × R × C. At 100 kbit/s it may last 1,000 ns. On a 200 pF line a 10 kΩ pull-up needs 1,695 ns: too slow. 4.7 kΩ needs 796 ns.'),
     P('A very small resistor fails the other way: whoever pulls the line low must swallow the current. Take a part that sinks up to 3 mA and still holds the line at 0.4 V. On a 3.3 V supply, R must be at least (3.3 − 0.4) / 0.003 = 967 Ω.'),
     WIDGET('circrc', id='circ-rc', title='Find the pull-up', about='Look for a resistor that is quick enough and still gentle enough. Then ask for a faster bus.'),
 
@@ -113,7 +113,7 @@ blocks = [
     P('The sharp edge: switching off a live coil demands an instant change. The coil answers with whatever voltage it takes to keep the current going, far above the supply. Take a teaching coil of 0.1 H that carries 30 mA, and stop the current in one microsecond: that is about 3,000 V. The energy, half × L × I², is only 45 µJ, but the voltage can destroy a transistor. The cure comes with the [relay](#circuits/relay).'),
 
     H2('Passive and active parts', 'active'),
-    P('Resistors, capacitors and coils are **passive components**: they use up energy, or store it and give it back. An **active component** lets one electrical signal control the flow from a supply, so a little power can steer a lot. A transistor is the basic one. It is a tap: a light turn of the hand controls a flow that the hand could never push.'),
+    P('Resistors, capacitors and coils are **passive components**: they use up energy, or store it and give it back. An **active component** lets one electrical signal control the flow from a supply, so a little power can steer a lot. A transistor is the basic one. It works like a water tap: a light turn of the hand controls a flow that the hand could never push.'),
     P('[One switch](#machine/switch) used the transistor fully on or fully off. Between the two is a middle region where a small change at the control makes a larger change at the output. Digital circuits hurry through it; amplifiers live in it. Even a logic inverter, a NOT gate, amplifies when a resistor from its output to its input holds it there.'),
     P('In between sits the **diode**. It passes current one way and hardly at all the other, after a small forward voltage: about 0.7 V for silicon, more for an LED. It cannot amplify. Books differ on calling it passive or active.'),
     TABLE(['Part', 'A signal steers it', 'Can amplify'], [
@@ -123,7 +123,7 @@ blocks = [
     ]),
 
     H2('The amplifier: gain, and where it ends', 'amplifier'),
-    P('An amplifier makes a larger copy of a signal. Its **voltage gain** is output divided by input. A ready-made one, the **operational amplifier**, has two inputs and a very large gain of its own. Feed a share of the output back through a divider, and two resistors set the result: gain = 1 + R2 / R1. With 9 kΩ and 1 kΩ that is ten times. In decibels it is 20 dB: [Sound](#sound/level) uses the rule and [Decibels](#rf-physics/decibels) explains the scale.'),
+    P('An amplifier makes a larger copy of a signal. Its **voltage gain** is output divided by input. A ready-made one, the **operational amplifier**, has two inputs and a very large gain of its own. Feed a share of the output back through a divider, and two resistors set the result: gain = 1 + R2 / R1. (Here R2 is the resistor on the side of the output, so the numbers are the other way round from the divider above.) With 9 kΩ and 1 kΩ that is ten times. In decibels it is 20 dB: [Sound](#sound/level) uses the rule and [Decibels](#rf-physics/decibels) explains the scale.'),
     ASCII('''
      signal ────────────→│+⟪m:╲⟫
                          │  ⟪m:╲⟫
@@ -132,10 +132,10 @@ blocks = [
                  ├───[ ⟪y:R2⟫ ]─────┘
                [ ⟪y:R1⟫ ]
                  │
-                0 V
+           resting level
     '''),
     P('The output cannot pass the two supply voltages, the **supply rails**, because the amplifier has nothing beyond them to make a voltage from. A wanted peak outside them comes out flat ([clipping](#sound/bits)). It is like enlarging a drawing on a copier: past the edge of the paper, the rest is simply gone.'),
-    P('Take a 5 V supply and an output that rests in the middle, at 2.5 V. There are 2.5 V of room each way:'),
+    P('Take a 5 V supply. The signal, the foot of R1 and the output all rest in the middle, at 2.5 V, and the gain counts only the swing round that level. There are 2.5 V of room each way:'),
     RUN('''
     import math
     gain, room = 10, 2.5
@@ -170,7 +170,7 @@ blocks = [
         t = ring(n)
         print(n, "gates:", "settles" if t[-1] < 1000 else f"period {t[-1] - t[-3]} ns")
     ''', out='3 gates: period 60 ns\n4 gates: settles\n5 gates: period 100 ns'),
-    P('A period of 100 ns is 10 MHz. Four gates settle and stay, much like the [latch](#machine/remember). A ring costs almost nothing, but its delay moves with voltage, temperature and the individual chip. The ring oscillator inside the RP2040 runs at about 6.5 MHz when the chip starts, and the data sheet guarantees only 1.8 to 12 MHz. The small irregularity of its beat, called jitter, is welcome elsewhere, as a source of [randomness](#crypto/rng).'),
+    P('A period of 100 ns is 10 MHz. Four gates settle and stay, much like the [latch](#machine/remember). A ring costs almost nothing, but its delay moves with voltage, temperature and the individual chip. The ring oscillator inside the RP2040 runs at about 6.5 MHz when the chip starts, and the datasheet guarantees only 1.8 to 12 MHz. The small irregularity of its beat, called jitter, is welcome elsewhere, as a source of [randomness](#crypto/rng).'),
 
     H2('Crystal, clock and PLL', 'clock'),
     P('For an accurate beat, let a **quartz crystal** set the frequency. Quartz bends when you apply a voltage and makes a voltage when bent, so a cut slice rings at one mechanical frequency, like a tuning fork. An inverter inside the chip keeps it ringing.'),
@@ -209,8 +209,8 @@ blocks = [
     P('A Zener diode in series with the plain one lets the voltage rise further, so the current dies sooner. That is worth having: contacts that part slowly wear out sooner.'),
 
     H2('Motors, loudspeakers and other movers', 'motion'),
-    P('A wire carrying current in a magnetic field feels a force. In a **motor**, coils feel it and turn. In a brushed DC motor a **commutator** swaps the current over as they turn, so that the push continues. A turning motor is also a generator, one machine with two directions: it makes a **back EMF**, a voltage that opposes the supply.'),
-    P('Take a teaching motor of 2 Ω on 6 V. Spinning with 5 V of back EMF it takes 0.5 A. Held still, it is as at the first instant of starting: no back EMF, so 3 A flows and 18 W heats the winding. In a large motor such a current can damage brushes and windings.'),
+    P('A wire carrying current in a magnetic field feels a force. In a **motor**, coils feel it and turn. In a motor for direct current, a rotating switch called the **commutator** swaps the current over as the coils turn, so that the push continues. Sliding contacts, the brushes, feed it. A turning motor is also a generator, one machine with two directions: it makes a **back EMF**, a voltage that opposes the supply.'),
+    P('Take a teaching motor of 2 Ω on 6 V. Spinning with 5 V of back EMF it takes 0.5 A. Held still, it makes no back EMF, just as in the first instant of starting. Then 3 A flows, and 18 W heats the winding, the wire of its coils. In a large motor such a current can damage brushes and windings.'),
     ASCII('''
      [ magnet ⟪m:N⟫ ]
          ⟪y:[ coil ]⟫══╡ cone ⟪d:) ) ) )⟫     current in  ─→ the cone moves
@@ -388,8 +388,9 @@ blocks = [
     P('Sources, read on 28 December 2026:'),
     UL('US Department of Energy handbook, Electrical Science: [volume 1](https://www.energy.gov/documents/doe-hdbk-1011-92vol1) (networks), [volume 2](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL2.pdf) (capacitors, coils, motors)',
        '[UM10204, I²C-bus specification](https://www.nxp.com/docs/en/user-guide/UM10204.pdf), NXP: pull-ups and their limits',
-       '[RP2040 data sheet](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf) and [Hardware design with RP2040](https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf): ring, crystal, PLL, 100 nF',
-       '[G5V-1](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_1.pdf), Omron, and [Component options for relay coil surge suppression](https://forum.digikey.com/t/component-options-for-relay-coil-surge-suppression/7789), DigiKey'),
+       '[RP2040 datasheet](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf) and [Hardware design with RP2040](https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf): ring, crystal, PLL, 100 nF',
+       '[G5V-1](https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_1.pdf), Omron, and [Component options for relay coil surge suppression](https://forum.digikey.com/t/component-options-for-relay-coil-surge-suppression/7789), DigiKey',
+       '[AN2867, oscillator design guide](https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm8afals-and-stm32-microcontrollers-stmicroelectronics.pdf), ST, and [Op amp specifications](https://www.ti.com/lit/an/sloa011b/sloa011b.pdf), Texas Instruments'),
     P('You know what the parts round a chip are for, and where its beat comes from. Next: [Inside the Operating System](#os-internals), the program that runs on that clock.'),
 ]
 
@@ -430,4 +431,4 @@ CHAPTER = chapter('circuits', 'Circuits: What Moves the Current',
                            'The voltage of a capacitor and the current of a coil cannot jump. R × C sets the pace of the first, and a diode catches the kick of the second.',
                            'An active part lets a small signal steer a supply, so its output ends at the supply rails.',
                            'A crystal sets the beat, and a PLL multiplies it without making it more accurate.',
-                           'Relays, motors and loudspeakers need more current than a pin can give.'])
+                           'Relays, motors and loudspeakers usually need more current than a pin can give.'])

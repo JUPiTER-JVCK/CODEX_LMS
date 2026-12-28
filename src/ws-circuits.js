@@ -304,14 +304,14 @@
       const s = look();
       return 'Three scales. The fast oscillator at ' + num(s.fast / 1e6) + ' megahertz, ' + (s.fastOk ? 'inside' : 'outside') + ' its band from 750 to 1,600. The output at ' + num(s.out / 1e6) + ' megahertz, ' + (s.outOk ? 'at or below' : 'above') + ' its limit of 133. The clock is ' + num(Math.abs(s.day), 2) + ' seconds a day ' + (s.day < 0 ? 'slow.' : s.day ? 'fast.' : 'off.');
     }, true);
-    key(p, [['color-mix(in srgb,var(--ok) 35%,transparent)', 'what the data sheet allows']]);
+    key(p, [['color-mix(in srgb,var(--ok) 35%,transparent)', 'what the datasheet allows']]);
     function draw() {
       const s = look(), wrong = [s.fastOk ? '' : 'the fast oscillator is outside 750 to 1,600 MHz', s.outOk ? '' : 'the output is over 133 MHz'].filter(Boolean);
       p.show(L.table(['What', 'Here'], [
         ['Fast oscillator', num(s.fast) + ' Hz'],
         ['Output', num(s.out) + ' Hz'],
         ['A clock counting it', s.day ? (s.day > 0 ? 'gains ' : 'loses ') + num(Math.abs(s.day), 2) + ' s a day' : 'keeps time']]),
-      (wrong.length ? 'Not allowed: ' + wrong.join(', and ') + '. ' : 'The chip allows this setting. ') + (s.ppm ? 'Change the dividers as you like: the seconds a day stay the same.' : 'Give the crystal an error and look at the seconds a day.'));
+      (wrong.length ? 'Not allowed: ' + wrong.join(', and ') + '. ' : 'The chip allows this setting' + (s.ppm ? ', counted without the crystal\'s error. ' : '. ')) + (s.ppm ? 'Change the dividers as you like: the seconds a day stay the same.' : 'Give the crystal an error and look at the seconds a day.'));
       redraw();
     }
     question(p, 'A crystal is 20 ppm slow. A clock built on it has its PLL multiplier doubled. How much does it lose a day now?', [

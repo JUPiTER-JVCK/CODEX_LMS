@@ -50,13 +50,13 @@ blocks = [
     WIDGET('scrfit', id='screens-fit', title='Bars, cuts or a wrong shape', about='Put three pictures on two screens in three ways. Read what is drawn, what stays empty and what is lost.'),
 
     H2('From HD to 8K', 'tv-names'),
-    P('Television names a picture by its lines. High-definition television (HDTV) means the formats with 720 and 1080 lines.'),
+    P('Names such as 720p and 1080i count the lines, from top to bottom. 4K and 8K round the pixels across instead. High-definition television (HDTV) means the formats with 720 and 1080 lines.'),
     TABLE(['Label', 'Pixels', 'Scan', 'Defined in'], [
-        ['SD', '720 samples a line', 'interlaced', 'ITU-R BT.601'],
+        ['SD (standard definition)', '720 samples a line', 'interlaced', 'ITU-R BT.601'],
         ['720p', '1280 × 720', 'progressive', 'ITU-R BT.1543 (60 Hz), BT.1847 (50 Hz)'],
         ['1080i', '1920 × 1080', 'interlaced', 'ITU-R BT.709'],
         ['1080p', '1920 × 1080', 'progressive', 'ITU-R BT.709'],
-        ['UHD, “4K”', '3840 × 2160', 'progressive', 'ITU-R BT.2020'],
+        ['UHD (ultra-high definition), “4K”', '3840 × 2160', 'progressive', 'ITU-R BT.2020'],
         ['8K UHD', '7680 × 4320', 'progressive', 'ITU-R BT.2020'],
         ['Cinema 4K', '4096 × 2160', 'progressive', 'DCI, the specification for digital cinemas'],
     ]),
@@ -78,10 +78,10 @@ blocks = [
      │                                               │
      └───────────────────────────────────────────────┘
     '''),
-    P('A panel shows its own pixel count whatever arrives. On a 3840 × 2160 set, one 1920 × 1080 pixel covers exactly 2 × 2 panel pixels. From 720 to 1080 lines the factor is 1.5, so source pixels cannot land on whole ones and must be blended. Scaling spreads a picture out. It cannot put back detail that was never sent: a paper size names the sheet, not what is printed on it. Whether a cable can carry a format is [another matter](#hdmi/timing).'),
+    P('A panel shows its own pixel count whatever arrives. On a 3840 × 2160 set, one 1920 × 1080 pixel covers exactly 2 × 2 panel pixels. From 720 to 1080 lines the factor is 1.5, so source pixels cannot land on whole ones and are usually blended. Scaling spreads a picture out. It cannot put back detail that was never sent: a paper size names the sheet, not what is printed on it. Whether a cable can carry a format is [another matter](#hdmi/timing).'),
 
     H2('Kinds of screen', 'screen-types'),
-    P('A **display device** turns a signal into something you can see. To sort them, ask where the light comes from: from a torch, from a lamp behind a blind, or from the room, as on a printed page.'),
+    P('A **display device** turns a signal into something you can see. To sort them, ask where the light comes from. A screen can shine like a torch, hold back a lamp like a blind, or be lit by the room like a printed page.'),
     TABLE(['Type', 'Light', 'Examples'], [
         ['Emissive', 'made at the pixel', 'OLED, LED wall, plasma, the cathode-ray tube of old televisions'],
         ['Transmissive', 'a lamp behind, passed or held back', 'most laptop and television LCDs'],
@@ -97,8 +97,8 @@ blocks = [
     P('In electronic paper, coloured charged particles move in a liquid until the right colour lies on top. A projector throws its picture onto a separate surface.'),
 
     H2('Inside an LCD, a shutter in front of a lamp', 'lcd'),
-    P('LCD means liquid-crystal display. At the back is the **backlight**, today usually LEDs (light-emitting diodes). In front of it stands a **polariser**, a film that passes only light that swings in one direction ([radio waves](#rf-physics/polarisation) have such a direction too). Two sheets of glass then hold a thin layer of **liquid crystal**. Its molecules turn when a voltage is applied, and they turn the direction of the light on its way through. A second polariser in front lets more or less of that light out. So the voltage on a subpixel sets a brightness, not just on or off.'),
-    P('The liquid crystal makes no light and no colour. Colour comes from the **colour filter**, a red, green or blue patch over each subpixel, which takes its share of the white backlight. It works like the slats of a blind in front of a lamp, with a tinted film on each pane.'),
+    P('LCD means liquid-crystal display. At the back is the **backlight**, today usually LEDs (light-emitting diodes). In front of it stands a **polariser**, a film that passes only light that swings in one direction ([radio waves](#rf-physics/polarisation) have such a direction too). Two sheets of glass then hold a thin layer of **liquid crystal**. A voltage makes its molecules turn. The way they lie decides how far they twist the light’s direction as it passes. A second polariser in front lets more or less of that light out. So the voltage on a subpixel sets a brightness, not just on or off.'),
+    P('The liquid crystal makes no light and no colour. Colour comes from the **colour filter**, a red, green or blue patch over each subpixel, which takes its share of the white backlight. Think of a blind in front of a lamp: the liquid crystal is the slats, and the colour filter is a tinted film on each pane.'),
     ASCII('''
      ⟪d:back⟫                                               ⟪d:front⟫
      ┌─────┬───────┬───────┬─────────┬────────┬───────┬───────┐
@@ -111,7 +111,7 @@ blocks = [
      └─────┴───────┴───────┴─────────┴────────┴───────┴───────┘
     '''),
     P('A **thin-film transistor** (TFT) at each subpixel is the [switch](#machine/switch) that applies the voltage. TN, VA and IPS name ways of arranging the molecules. In IPS they turn parallel to the glass, to reduce the colour change you see from the side.'),
-    P('The lamp is on behind dark areas too, and some of its light escapes there. **Local dimming** turns the lamp down in zones. A zone is much larger than a pixel, so a halo can appear around bright shapes.'),
+    P('The lamp is on behind dark areas too, and some of its light can escape there. **Local dimming** turns the lamp down in zones. A zone is much larger than a pixel, so a halo can appear around bright shapes.'),
 
     H2('Inside an OLED, pixels that make light', 'oled'),
     P('OLED means organic light-emitting diode. Thin layers of carbon-based material lie between two **electrodes**, the conductors that bring the current. Electrons enter from one side and **holes**, places where an electron is missing, from the other. Where they meet, light comes out. A transistor sets the current, and so the light. With no backlight, the panel can be thin and can bend.'),
@@ -131,7 +131,7 @@ blocks = [
     '''),
     P('Subpixels need not be stripes. Samsung’s “Diamond Pixel” layout has twice as many green dots as red or blue ones, because eyes see green best. So two screens of the same resolution can have different numbers of subpixels.'),
     P('An emitter wears with use. If all of them worked equally, you would only lose a little brightness. A channel logo or a status bar stays put, though, and its shape then shows on an even background. This is **burn-in**, like the path that shows down the middle of a stair carpet. Apple separates it from **image persistence**, a faint leftover that goes after a few minutes of normal use.'),
-    P('Blue is the hardest colour to make long-lived, because blue light carries more energy per particle of light. Apple tracks how much each pixel has been used and adjusts its brightness. You help by not leaving a bright still image up for long. A **tandem** OLED stacks two emitting layers, which helps efficiency and life.'),
+    P('Blue is the hardest colour to make long-lived, because blue light carries more energy per particle of light. An iPhone tracks how much each pixel has been used and adjusts its brightness. You help by not leaving a bright still image up for long. A **tandem** OLED stacks two emitting layers, which helps efficiency and life.'),
     WIDGET('scrwear', id='screens-wear', title='The logo that stays', about='Let a logo stand still or move around, choose how long and how bright, and read how much light each place has left.'),
     P('The [LCD and OLED lab in the next chapter](#hdmi/panels) puts both panels side by side and turns one pixel black.'),
 
@@ -181,7 +181,7 @@ blocks = [
      ⟪c:═══════════════════════════════════════⟫  rigid sheet
      ⟪d:0 V⟫              ⟪w:1.65 V⟫           ⟪d:3.3 V⟫
     '''),
-    P('The controller puts a voltage across one sheet, so that it rises evenly from edge to edge. The other sheet picks up the voltage at the contact. With 3.3 V across, 1.65 V means half way: a ruler that reads its own length in volts. This is a **voltage divider**, because the contact splits the sheet in two parts that share the voltage. Then the sheets swap roles for the other direction.'),
+    P('A small chip, the touch controller, puts a voltage across one sheet, so that it rises evenly from edge to edge. The other sheet picks up the voltage at the contact. With 3.3 V across, 1.65 V means half way: a ruler that reads its own length in volts. This is a **voltage divider**, because the contact splits the sheet in two parts that share the voltage. Then the sheets swap roles for the other direction.'),
     P('The reading is a number from an [analogue-to-digital converter](#sound/sampling), so the system must be **calibrated**: touch known targets, then map raw numbers to pixels. Pressure does the work, so a nail, a glove or a plastic stylus will do. The top sheet flexes and wears. Five-wire panels drive only the bottom sheet, so wear on the top matters less than on four-wire ones.'),
     WIDGET('scrresist', id='screens-resistive', title='Find the press in two readings', about='Move the press point with the sliders, or press on the sheet. Drive one sheet, then the other, and read the voltage.'),
 
@@ -208,7 +208,7 @@ blocks = [
     H2('From one electrode to a grid', 'touch-grid'),
     P('A **projected capacitive** screen lays transparent rows and columns at right angles, insulated from each other. It can measure them in two ways. One round of measurements is called a scan; it has nothing to do with the scan of a television picture.'),
     P('**Self capacitance** measures each line against ground, the zero of the circuit. A finger raises it. Nine rows and twelve columns take 21 measurements. Now put two fingers on rows 2 and 5 and columns 3 and 7. Two rows and two columns have changed, and they cross in four places. Two of the places are real, and two are **ghosts**.'),
-    P('**Mutual capacitance** drives one row and listens on one column. A finger at the crossing draws some of the signal away, so the coupling between the two lines **falls**. Each crossing is measured by itself, 108 in all, and two fingers are two clear points. A controller can do a quick self scan first, then measure only the crossings where something happened.'),
+    P('**Mutual capacitance** drives one row and listens on one column. A finger at the crossing draws some of the signal away, so less of it arrives. The **coupling**, how strongly one line passes its signal to the other, **falls**. Each crossing is measured by itself, 108 in all, and two fingers are two clear points. A controller can do a quick self scan first, then measure only the crossings where something happened.'),
     P('It is the difference between hearing a cough in row 2 and one in column 3, and asking seat by seat.'),
     WIDGET('scrgrid', id='screens-grid', title='Real fingers and ghosts', about='Put down one or two fingers, then switch between the two ways of measuring. Press a held crossing to lift a finger.'),
 
@@ -253,6 +253,8 @@ blocks = [
        assert fit(16, 9, 3840, 2160) == (3840, 2160, 0, 0), "the same shape needs no bars"
        assert fit(3, 2, 1000, 1000) == (1000, 666, 0, 167), "666.67 lines are 666 whole ones"
        assert fit(2, 3, 1000, 1000) == (666, 1000, 167, 0), "a tall picture on a square screen"
+       assert fit(1, 1, 1003, 1000) == (1000, 1000, 1, 0), "half of 3 left-over pixels is 1 whole one"
+       assert fit(3, 4, 1080, 2400) == (1080, 1440, 0, 480), "a tall picture on a taller screen"
        ''',
        why='Comparing products instead of quotients keeps everything in whole numbers, so no rounding can tip the decision the wrong way.'),
     EX('screens-ex-contacts', 'Follow the fingers', 'py',
@@ -322,7 +324,7 @@ blocks = [
             P('How fine is this screen from where you sit, and what did each tool really tell you? You measure one screen, ask the browser about it, and read a recording of a touchscreen. A built-in screen will do. You need Python 3, a browser and a tape measure.'),
             WIDGET('wavedl', title='Files for the project', about='A calculator, a page that asks the browser, a touch recording and a shop card. Put them into one folder.', files=[shipped(n) for n in ('screen.py', 'probe.html', 'touch-log.csv', 'card.txt', 'NOTE.txt')]),
             H3('Collect'),
-            P('Note three things: the **native resolution** and the **diagonal in inches**, both from the maker’s specification of your model, and the **distance** from your eyes to the glass in centimetres. Without the specification, measure the diagonal of the lit area with the tape; 2.54 cm are an inch. If you cannot find a native resolution, use the resolution and the diagonal on `card.txt`, and call them “supplied” in your report.'),
+            P('Note three things: the **native resolution** and the **diagonal in inches**, both from the maker’s specification of your model, and the **distance** from your eyes to the glass in centimetres. Without the specification, measure the diagonal of the lit area with the tape; one inch is 2.54 cm. If you cannot find a native resolution, use the resolution and the diagonal on `card.txt`, and call them “supplied” in your report.'),
             P('On a Mac, [system_profiler](#system/cmd-system-profiler) also describes the displays. The command was not run while this chapter was written, so no output is shown. Read what yours prints, and ask of each line whether it is the panel’s own count or a chosen setting.'),
             SH('system_profiler SPDisplaysDataType'),
             H3('Compute'),
@@ -372,6 +374,7 @@ blocks = [
        '[Samsung](https://www.samsung.com/in/support/mobile-devices/what-is-the-difference-between-amoled-and-super-amoled/): AMOLED and Super AMOLED; [The Wall](https://www.samsung.com/levant/news/local/samsung-unveils-the-wall-the-worlds-first-modular-microled-146-inch-tv/), 2018',
        'Apple: [OLED and burn-in](https://support.apple.com/en-us/109039), [resolution](https://support.apple.com/guide/mac-help/change-your-displays-resolution-mchl86d72b76/mac) and [refresh rate](https://support.apple.com/en-us/102297)',
        'Texas Instruments: [resistive touchscreens](https://www.ti.com/lit/an/slyt209a/slyt209a.pdf) and [capacitive sensing](https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/CapTIvate_Design_Center/1_83_00_08/exports/docs/users_guide/html/CapTIvate_Technology_Guide_html/markdown/ch_basics.html)',
+       '[BT.1543](https://www.itu.int/rec/R-REC-BT.1543) and [BT.1847](https://www.itu.int/rec/R-REC-BT.1847): 720p; [Daktronics](https://www.daktronics.com/en-us/support/kb/000030569): pixel pitch; [LG](https://www.lg.com/uk/monitors/ultrawide/34wq75c-b/): a 21:9 screen; [Universal Display](https://oled.com/blog/unlocking-blue-a-deep-dive-into-phosphorescent-blue-oleds/): blue and tandem OLED; [Texas Instruments](https://www.ti.com/lit/an/snla185/snla185.pdf): response time',
        '[Linux multi-touch protocol](https://www.kernel.org/doc/html/latest/input/multi-touch-protocol.html) and [Pointer Events](https://www.w3.org/TR/pointerevents3/), W3C'),
     P('Next: [TV, HDMI and DisplayPort](#hdmi), which asks how the picture reaches the panel.'),
 ]

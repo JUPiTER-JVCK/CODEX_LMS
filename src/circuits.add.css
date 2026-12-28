@@ -16,4 +16,5 @@
 .circ-said:not(:empty){padding:.5rem .7rem;border-left:3px solid var(--warn);background:var(--panel2)}
 .circ-said.ok:not(:empty){border-left-color:var(--ok)}
 .circ-said.no:not(:empty){border-left-color:var(--bad)}
+#circ-project td:first-child{white-space:nowrap}
 @media (max-width:600px){.circ-ask button,.circ-ask label{min-height:44px}.v3-circuits .v3-controls label{flex-basis:100%}.v3-circuits .v3-table :is(td,th){padding:7px 5px}}

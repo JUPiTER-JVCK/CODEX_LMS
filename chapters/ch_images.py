@@ -13,7 +13,7 @@ def shipped(name):
 RAW = shipped('paper.dng')
 
 blocks = [
-    P('[File Formats](#formats/numbers) ended with a picture as a grid of numbers, and [Sound](#sound) measured air into numbers. Where does a picture’s grid come from, and what colour is `255 0 0`? The file that a camera’s sensor fills, shown untouched, is dark, green and chequered. Nothing is broken. This chapter does, step by step, what a phone does before you see the photograph.'),
+    P('[File Formats](#formats/numbers) began with a picture as a grid of numbers, and [Sound](#sound) measured air into numbers. Where does a picture’s grid come from, and what colour is `255 0 0`? The file that a camera’s sensor fills, shown untouched, is dark, green and chequered. Nothing is broken. This chapter does, step by step, what a phone does before you see the photograph.'),
 
     H2('From light to a grid: the sensor counts', 'sensor'),
     P('A camera’s sensor is a grid of light meters, one for each pixel, called **photosites**. Light arrives in tiny portions, photons. While the shutter is open, some of the arriving photons free electrons, and the photosite collects them. The part that does this is a photodiode, a small component that turns light into electric charge. The share of photons that succeed is the **quantum efficiency**, and it depends on the colour of the light. Afterwards the charge is read out, multiplied by a gain and rounded to a whole number. The rounding is quantisation again, as in [Sound](#sound/bits).'),
@@ -88,7 +88,7 @@ blocks = [
     P('Look at how much light one more number adds, near 10 and near 250. Then watch the flat patch. Averaged by the numbers it stands out dark, and averaged by the light it melts into the board. Stand a few steps back, because the board only mixes in your eye when its squares are too small to see. If your browser is zoomed, set it to 100 %.'),
 
     H2('Gamut and white point: which red is 255, 0, 0?', 'gamut'),
-    P('Your eye has three kinds of receptor for colour, so three numbers can describe a colour, and different mixtures of wavelengths can look alike. The international lighting commission (CIE) defined a reference set of three such numbers, **XYZ**. Divide the brightness out, `x = X/(X+Y+Z)` and `y = Y/(X+Y+Z)`, and every colour becomes a point on a flat map, the **chromaticity diagram**. The lab below draws it. Along its curved edge lie the colours of single wavelengths, and every mixture lies inside.'),
+    P('Your eye has three kinds of receptor for colour, so three numbers can describe a colour, and different mixtures of light can look alike. (Light is a wave, and each pure colour of the rainbow has its own wavelength.) The international lighting commission (CIE) defined a reference set of three such numbers, **XYZ**. Divide the brightness out, `x = X/(X+Y+Z)` and `y = Y/(X+Y+Z)`, and every colour becomes a point on a flat map, the **chromaticity diagram**. The lab below draws it. Along its curved edge lie the colours of single wavelengths, and every mixture lies inside.'),
     P('A screen mixes three **primaries**, its own red, green and blue, each from nothing to full. ([How a panel makes them](#hdmi/panels) is another story.) Everything it can mix is its **gamut**: the colours whose three linear values lie from 0 to 1. So `255, 0, 0` means only “the most of this device’s red”. Three tins of paint work the same way. Nothing you mix is purer than a tin, and “one spoon of red” depends on whose tin it is.'),
     TABLE(['Space', 'Red x, y', 'Green x, y', 'Blue x, y', 'White'], [
         ['sRGB (same as BT.709)', '0.640, 0.330', '0.300, 0.600', '0.150, 0.060', 'D65'],
@@ -98,7 +98,7 @@ blocks = [
     P('sRGB is the everyday space of the web, and BT.709 is high-definition television. Display P3 comes from Apple. BT.2020 belongs to ultra-high-definition television. On the diagram, the mixtures of three primaries fill the triangle between them. That is a view of colour without brightness, so triangle and numbers can disagree. The pure blue of P3 sits exactly on the blue corner of sRGB, the same x and y. In linear sRGB it is (0, 0, 1.098): more than full, and therefore outside the gamut.'),
     P('The **white point** is the colour of all three primaries at full. D65, at x 0.3127 and y 0.3290, is the white of daylight at about 6500 K. D50, used inside ICC profiles, is warmer. A **colour space** is three things together: primaries, white point and transfer function. Display P3 uses the curve of sRGB with other primaries.'),
     CALLOUT('note', 'Three kinds of white', 'The white *level* is the sensor’s ceiling. The white *point* is the colour that a space calls white. White *balance*, below, is the correction that turns a grey card grey.'),
-    P('To convert a colour from one space to another, undo the curve, multiply by a matrix into XYZ, multiply by the other space’s matrix backwards, and apply its curve. The two matrices can be multiplied beforehand into one. Follow the pure red of sRGB into P3. Its linear values are (1, 0, 0), so only the first column of the matrix counts, and the result is (0.8225, 0.0332, 0.0171). The curve turns that into (234, 51, 35). The same red needs less than full red in P3, and a little of the other two, because P3’s own red is purer.'),
+    P('To convert a colour from one space to another, undo the curve, go to XYZ with one matrix, go on to the other space with a second one, and apply its curve. A matrix is here a table of nine numbers: each new value is one row times the three old values, added up. The two matrices can be multiplied beforehand into one. Follow the pure red of sRGB into P3. Its linear values are (1, 0, 0), so only the first column of the matrix counts, and the result is (0.8225, 0.0332, 0.0171). The curve turns that into (234, 51, 35). The same red needs less than full red in P3, and a little of the other two, because P3’s own red is purer.'),
     RUN('''
     def encode(v): return 12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055
 
@@ -110,8 +110,8 @@ blocks = [
     ''', out='red [234, 51, 35]\ngreen [117, 251, 76]'),
     P('In the other direction it does not fit. P3’s pure red is `(1.225, -0.042, -0.020)` in linear sRGB: more than all the red and less than no green. It is **out of gamut**. A converter must clip it, or squeeze the whole picture a little to make room.'),
     WIDGET('imggamut', id='images-gamut', title='Does it fit into the other space?', about='A pure colour of one space, seen from another. The swatch is drawn in sRGB. Where the true colour lies outside, it is clipped and hatched.'),
-    P('Try red both ways, then blue both ways. With red the ring leaves the smaller triangle. With blue it stays on the common corner, and only the numbers show that the colour does not fit. White is the same point for both spaces.'),
-    P('**White balance** is the camera’s side of the same idea. Under a warm lamp a grey card sends out more red than blue, and the filters add their own differences. Your eye adapts, and a file does not. So photograph something grey, and multiply each channel by a gain that makes the three numbers of the card equal. Green stays as it is, and the other two follow it:'),
+    P('Try red both ways, then blue both ways. The red of P3 lies outside the smaller triangle. The blue of P3 lies on the common corner, and only the numbers show that it does not fit. White is the same point for both spaces.'),
+    P('**White balance** is the camera’s side of the same idea. Under a warm lamp a grey card, which reflects red, green and blue equally, sends out more red than blue, and the filters add their own differences. Your eye adapts, and a file does not. So photograph something grey, and multiply each channel by a gain that makes the three numbers of the card equal. Green stays as it is, and the other two follow it:'),
     RUN('''
     R, G, B = (v - 64 for v in (150, 237, 172))     # a grey card, black level 64
     print(round(G / R, 2), 1, round(G / B, 2))
@@ -123,7 +123,7 @@ blocks = [
     P('PNG also has short forms, as [chunks](#formats/chunks). If a file has several, the first of this list counts: `cICP`, `iCCP`, `sRGB`, then `cHRM` with `gAMA`.'),
     P('Two verbs look alike and do opposite things:'),
     UL('**Assign** changes the label and keeps the numbers. The colours change. It is right only when the old label was wrong or missing.',
-       '**Convert** (macOS says *match*) changes the numbers so that the colours stay, as far as the new gamut allows. The **rendering intent** decides what happens to the rest: perceptual, media-relative colorimetric, saturation or ICC-absolute colorimetric.'),
+       '**Convert** (macOS says *match*) changes the numbers so that the colours stay, as far as the new gamut allows. The **rendering intent** decides what happens to the rest. There are four. The two you meet most are *perceptual*, which squeezes the whole picture a little, and *media-relative colorimetric*, which keeps the colours that fit and moves only the rest. The others are saturation and ICC-absolute colorimetric.'),
     P('Think of a recipe that says “oven at 200”. Relabel °C as °F and the cake changes. Convert the figure to 392 °F and the cake stays.'),
     WIDGET('imgprofile', id='images-profile', title='Change the label, or change the numbers', about='A file with one colour and a label. Press the buttons in any order and watch what stays the same.'),
     P('Assign first: the numbers stay and the colour moves out to P3’s red. Start again and convert: now the numbers move and the colour stays. Then remove the profile. The converted numbers are read as sRGB, and the red turns dull. Assigning Display P3 brings it back, because the numbers were right all the time.'),
@@ -176,7 +176,7 @@ blocks = [
     P('Switch the steps on from left to right and watch the grey patch. Black level alone hardly changes the picture. White balance takes the green cast away, the matrix makes the colours stronger, and the curve makes everything brighter. Then leave out one step in the middle. Black level and white balance belong together: gains multiply the floor too, if it is still there. The fine black and white stripes at the bottom stay coloured whatever you do.'),
 
     H2('HDR photography: bracket, merge, tone map', 'hdr-photo'),
-    P('A room with a window can span more than one exposure holds. Either the shadow drowns at the floor, or the window clips. **Bracketing** takes several exposures of the same scene. Here are five patches of a room, measured without noise by a sensor that a light of 1 fills at exposure 1:'),
+    P('A room with a window can span more than one exposure holds. Either the shadow drowns at the floor, or the window clips. **Bracketing** takes several exposures of the same scene. Here are five patches of a room, measured without noise by a sensor that a light of 1 fills at exposure 1. The black level is already subtracted:'),
     TABLE(['Exposure', 'shadow 0.004', 'wall 0.05', 'face 0.6', 'paper 4', 'window 40'], [
         ['1', '4', '51', '614', '1023', '1023'],
         ['1/8', '1', '6', '77', '512', '1023'],
@@ -224,7 +224,7 @@ blocks = [
     .....######.....
     '''),
     P('The same circle, drawn twice from its description. The second grid is truly finer. Enlarging the first grid could only have invented values between its samples, which is [resampling](#opencv/image-resampling).'),
-    P('Which should you use? Vector suits whatever was drawn: logos, diagrams, maps and letters. Fonts are vector pictures too. A vector picture stays sharp at any size, and a program can change a single shape. A photograph has no short list of shapes, so it stays raster. When a drawing must become raster, as an icon or for a service that takes only PNG, keep the vector file as the original and export every size from it.'),
+    P('Which should you use? Vector suits whatever was drawn: logos, diagrams, maps and letters. Most fonts are vector pictures too. A vector picture stays sharp at any size, and a program can change a single shape. A photograph has no short list of shapes, so it stays raster. When a drawing must become raster, as an icon or for a service that takes only PNG, keep the vector file as the original and export every size from it.'),
 
     H2('Common mistakes', 'mistakes'),
     UL('Averaging stored values as if they were light. On most photographs the result is only slightly too dark, so nobody notices until fine detail disappears.',
@@ -326,7 +326,7 @@ blocks = [
        why='Returning a number for a pixel that clipped everywhere would be a lie that looks like a measurement. `None` lets the next step decide what to do about it.'),
     EX('images-ex-clip', 'The white dress', 'think',
        'In a JPEG a white dress is a flat area of 255. Somebody pulls a slider and lowers it to 200. Where are the folds?',
-       'They were never recorded.\nEvery photosite there reached the white level, so all have the same number.\nThe area is now flat grey.',
+       'They are not in this file.\nEvery pixel there has the same number, 255, so all of them become 200.\nThe area is now flat grey.',
        hints=['How many different numbers does the area hold before the slider moves, and how many after?'],
        why='A raw file of the same shot may still hold the folds, if only the JPEG’s curve and not the sensor clipped. That is worth a look before you give the photo up.'),
     EX('images-ex-label', 'Dull after the upload', 'think',
@@ -389,7 +389,7 @@ blocks = [
             UL('`black_level`: `(v - black) / (white - black)`, and nothing below 0.',
                '`balance`: divide by `neutral[filter_at(x, y)]`, and nothing above 1.',
                '`demosaic`: keep the measured colour. For each missing one take the mean of the sides that have it, or else of the corners. Use only neighbours inside the picture: at the border there are fewer.',
-               '`to_srgb`: multiply `color_matrix` by `SRGB_TO_XYZ`, divide each row by its neutral value, and invert. The result takes a pixel from the camera to linear sRGB: each new value is a row of the matrix times the pixel, added up.',
+               '`to_srgb`: `times(color_matrix, SRGB_TO_XYZ)` leads from linear sRGB to the camera. Divide each of its rows by the neutral value of that colour. `inverse()` then gives the way back. The result takes a pixel from the camera to linear sRGB: each new value is a row of the matrix times the pixel, added up.',
                '`curve`: limit to 0 and 1, apply the sRGB curve, multiply by 255 and round.'),
             TERM(sample=False, code='''
             raw           grey 150 237 172  red 239 132 90
