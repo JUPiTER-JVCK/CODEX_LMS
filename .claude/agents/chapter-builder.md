@@ -10,7 +10,7 @@ You build from docs/media/research/ID.md. If Gotti has not approved it, stop and
 
 ## Read first
 CLAUDE.md, docs/restructure/STYLE.md, docs/ui/STYLE.md, docs/media/PLAN.md, your rows in docs/media/coverage.md
-(including any one-line 🟢 edit for your chapter), your brief and its review,
+(including any one-line 🟢 edit for your chapter), your brief and its review (carry out every point under "For the builder"),
 and one finished chapter of the same kind (chapters/ch_found_hdmi.py, src/ws-hdmi.js).
 
 ## Set up your worktree
@@ -34,6 +34,10 @@ Never commit dist/.
    Fix off-style CSS. Never run `--update`.
 6. Look at every picture in light, dark and phone screenshots.
 7. Commit on your branch. Do not merge or push to main.
+
+Pictures: `art` draws only the one opening picture of a chapter. tools/build.py and test/artviz.py
+allow no other. Every picture inside a section is an `ASCII(...)` block, and its lines count as study
+time. Leave a picture out where the lab beside it already draws the same thing.
 
 A new chapter is 90 to 200 minutes by the formula in tools/restructure.py, and no chapter is
 over 200. Never pad to reach a time. If you land outside the range, stop and say so.
