@@ -1,8 +1,8 @@
 # CODEX_LMS
 
-The plan is in `docs/expand/PLAN.md`. Stop at every gate and wait for Gotti.
+The current update plan is in `docs/ui/PLAN.md` (the finished expansion plan is in `docs/expand/PLAN.md`). Stop at every gate and wait for Gotti.
 
-CODEX_LMS is one book with several readers: a web page (`dist/index.html`), a terminal reader (`apps/tui`) and a Mac and iOS app (`apple`). Expansion work happens on `expand/v3` for Steps 1 to 3 and on `expand/v4` for Step 4. The restructure is finished. Ignore its phases and the `restructure/v2` branch. `main` changes only with Gotti's explicit approval.
+CODEX_LMS is one book with several readers: a web page (`dist/index.html`), a terminal reader (`apps/tui`) and a Mac and iOS app (`apple`). The restructure, the expansion and the first UI polish plan are finished, and the `restructure/v2`, `expand/v3` and `expand/v4` branches no longer exist. Work now starts from `main` on a new branch. `main` changes only with Gotti's explicit approval.
 
 ## Rules that still apply
 

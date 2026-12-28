@@ -126,7 +126,124 @@ def test_h1_and_rail(browser):
     check(landed and landed['hash'] == '#' + info['thirdId'] and 0 <= landed['top'] <= 120,
           'T5: click jumps to heading %s' % landed)
 
+    # A3: in scripting, every label shows its whole title without ellipsis and stays inside the window
+    go(page, 'scripting')
+    page.set_viewport_size({'width': 1440, 'height': 900})
+    page.wait_for_timeout(200)
+    row_count = page.locator('.rail-i').count()
+    scripting_bad = []
+    for i in range(row_count):
+        rb = page.locator('.rail-i').nth(i).bounding_box()
+        page.mouse.move(rb['x'] + 10, rb['y'] + rb['height'] / 2)
+        page.wait_for_timeout(40)
+        chk = page.evaluate("""i => {
+          const lbl = document.querySelector('.rail-lbl');
+          const row = document.querySelectorAll('.rail-i')[i];
+          const h = document.getElementById(row.getAttribute('href').slice(1));
+          const c = h.cloneNode(true); c.querySelectorAll('.anc').forEach(a => a.remove());
+          const want = c.textContent.trim();
+          const lr = lbl.getBoundingClientRect();
+          const topBar = document.getElementById('top');
+          const barB = topBar && topBar.offsetHeight ? topBar.getBoundingClientRect().bottom : 0;
+          const cs = getComputedStyle(lbl);
+          return {
+            ok: lbl.textContent === want && cs.textOverflow !== 'ellipsis'
+                && lbl.scrollWidth <= lbl.clientWidth + 1 && lbl.scrollHeight <= lbl.clientHeight + 1
+                && lr.top >= barB && lr.bottom <= innerHeight + 0.5 && lr.right <= innerWidth + 0.5,
+            want, got: lbl.textContent, sw: lbl.scrollWidth, cw: lbl.clientWidth,
+          };
+        }""", i)
+        if not chk['ok']:
+            scripting_bad.append((i, chk))
+    check(row_count >= 5 and not scripting_bad,
+          'A3: every quick-jump label in scripting shows full title inside window (%d checked, bad=%s)' % (row_count, scripting_bad[:3]))
+
+    # A3: longest title in the book (86 chars, crypto-modern/compute) not cut at 1440 px desktop
+    go(page, 'crypto-modern')
+    long_idx = page.evaluate("""() => [...document.querySelectorAll('.rail-i')].findIndex(r => r.getAttribute('href') === '#crypto-modern/compute')""")
+    check(long_idx >= 0, 'A3: found longest heading crypto-modern/compute on rail (idx=%d)' % long_idx)
+    if long_idx >= 0:
+        rb = page.locator('.rail-i').nth(long_idx).bounding_box()
+        page.mouse.move(rb['x'] + 10, rb['y'] + rb['height'] / 2)
+        page.wait_for_timeout(120)
+        long_1440 = page.evaluate("""() => {
+          const lbl = document.querySelector('.rail-lbl');
+          const lr = lbl.getBoundingClientRect();
+          const cs = getComputedStyle(lbl);
+          return {
+            len: lbl.textContent.length,
+            clip: cs.textOverflow === 'ellipsis' || lbl.scrollWidth > lbl.clientWidth + 1 || lbl.scrollHeight > lbl.clientHeight + 1,
+            inWin: lr.left >= 0 && lr.right <= innerWidth + 0.5 && lr.top >= 0 && lr.bottom <= innerHeight + 0.5,
+          };
+        }""")
+        check(long_1440['len'] == 86 and not long_1440['clip'] and long_1440['inWin'],
+              'A3: 86-char longest title is not cut at 1440 px %s' % long_1440)
+
+    # A4: scroll sql and react to the end -> last line is lit
+    for cid in ('sql', 'react'):
+        go(page, cid)
+        page.evaluate('() => window.scrollTo(0, document.documentElement.scrollHeight)')
+        page.wait_for_timeout(200)
+        end_cur = page.evaluate("""() => {
+          const rows = [...document.querySelectorAll('.rail-i')];
+          return { total: rows.length, curIdx: rows.findIndex(r => r.classList.contains('cur')) };
+        }""")
+        check(end_cur['total'] >= 3 and end_cur['curIdx'] == end_cur['total'] - 1,
+              'A4: scrolling %s to the end lights last line %s' % (cid, end_cur))
+
+    # A4: click second-to-last line in react -> that line stays lit until reader scrolls
+    go(page, 'react')
+    react_count = page.locator('.rail-i').count()
+    second_last = page.locator('.rail-i').nth(react_count - 2)
+    sl_box = second_last.bounding_box()
+    page.mouse.click(sl_box['x'] + 10, sl_box['y'] + sl_box['height'] / 2)
+    page.wait_for_timeout(450)
+    sl_cur = page.evaluate("""() => {
+      const rows = [...document.querySelectorAll('.rail-i')];
+      return { total: rows.length, curIdx: rows.findIndex(r => r.classList.contains('cur')) };
+    }""")
+    check(sl_cur['curIdx'] == react_count - 2,
+          'A4: clicking second-to-last line in react keeps it lit %s' % sl_cur)
+    # Reader scrolling to top unpins and moves active line back to 0
+    page.mouse.wheel(0, -100)
+    page.evaluate('() => window.scrollTo(0, 0)')
+    page.wait_for_timeout(200)
+    after_scroll = page.evaluate("""() => [...document.querySelectorAll('.rail-i')].findIndex(r => r.classList.contains('cur'))""")
+    check(after_scroll == 0, 'A4: scrolling to top after click updates active line to 0 (got %s)' % after_scroll)
+
+    # A5: low windows — hide rail in cheats at 300 px height, show with >= 12 px clearance at 900 px
+    go(page, 'cheats')
+    page.set_viewport_size({'width': 1440, 'height': 900})
+    page.wait_for_timeout(200)
+    cheats_tall = page.evaluate("""() => {
+      const rail = document.querySelector('.rail');
+      const rr = rail.getBoundingClientRect();
+      const topBar = document.getElementById('top');
+      const barB = topBar && topBar.offsetHeight ? topBar.getBoundingClientRect().bottom : 0;
+      return { on: rail.classList.contains('on'), topGap: Math.round(rr.top - barB), botGap: Math.round(innerHeight - rr.bottom) };
+    }""")
+    check(cheats_tall['on'] and cheats_tall['topGap'] >= 12 and cheats_tall['botGap'] >= 12,
+          'A5: cheats rail fits with >= 12 px top/bottom clearance at 900 px %s' % cheats_tall)
+    page.set_viewport_size({'width': 1440, 'height': 300})
+    page.wait_for_timeout(200)
+    cheats_300 = page.evaluate("""() => {
+      const rail = document.querySelector('.rail');
+      const on = !!(rail && rail.classList.contains('on'));
+      if (!on) return { on: false };
+      const rr = rail.getBoundingClientRect();
+      const topBar = document.getElementById('top');
+      const barB = topBar && topBar.offsetHeight ? topBar.getBoundingClientRect().bottom : 0;
+      return { on: true, topGap: Math.round(rr.top - barB), botGap: Math.round(innerHeight - rr.bottom) };
+    }""")
+    check(not cheats_300['on'] or (cheats_300['topGap'] >= 12 and cheats_300['botGap'] >= 12),
+          'A5: cheats at 300 px never slides under top bar (%s)' % cheats_300)
+    page.set_viewport_size({'width': 1440, 'height': 280})
+    page.wait_for_timeout(200)
+    check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),
+          'A5: cheats rail hidden at 280 px when it cannot fit with 12 px to spare')
+
     # Hidden on hardware (1 section) and #contents (special page)
+    page.set_viewport_size({'width': 1440, 'height': 900})
     go(page, 'hardware')
     check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),
           'T5: rail hidden on hardware (1 section)')
@@ -196,8 +313,8 @@ def test_paste(browser):
     page.locator('.paste-btn').click()
     page.wait_for_timeout(120)
     q_res = page.evaluate('() => ({ val: document.getElementById("q").value, count: window.__qInputs })')
-    check(q_res['val'] == 'helloworld' and q_res['count'] == 1,
-          'T6: single-line paste drops line breaks and fires input once %s' % q_res)
+    check(q_res['val'] == 'hello world' and q_res['count'] == 1,
+          'A2: single-line paste joins line breaks with one space and fires input once %s' % q_res)
 
     # Blur hides Paste button and restores inline padding
     page.evaluate('() => document.getElementById("q").blur()')
@@ -205,7 +322,7 @@ def test_paste(browser):
     blur_info = page.evaluate('() => ({ on: !!document.querySelector(".paste-btn")?.classList.contains("on"), pad: document.getElementById("q").style.paddingRight })')
     check(not blur_info['on'] and blur_info['pad'] == '', 'T6: blur hides Paste button and restores padding %s' % blur_info)
 
-    # 2. Code editor textarea: paste over selection, input fires once, undo restores previous text
+    # 2. Code editor textarea: inside bottom-right corner clear of resize handle; Run & Reset remain clickable; paste keeps line breaks; undo works
     page.evaluate('() => { window.__clipVal = "REPLACED"; }')
     ta = page.locator('#page textarea.ed').first
     ta.scroll_into_view_if_needed()
@@ -213,6 +330,9 @@ def test_paste(browser):
     page.wait_for_timeout(120)
     ta_setup = page.evaluate("""() => {
       const el = document.querySelector('#page textarea.ed');
+      const box = el.closest('.runbox');
+      const runBtn = box ? box.querySelector('[data-act="run"], [data-jsact="run"]') : null;
+      const rstBtn = box ? box.querySelector('[data-act="reset"], [data-jsact="reset"]') : null;
       el.value = 'alpha beta gamma';
       el.focus();
       el.setSelectionRange(6, 10);
@@ -220,9 +340,28 @@ def test_paste(browser):
       el.addEventListener('input', () => { window.__taInputs++; });
       const b = document.querySelector('.paste-btn');
       const br = b.getBoundingClientRect(), tr = el.getBoundingClientRect();
-      return { on: b.classList.contains('on'), above: br.bottom <= tr.top + 4 };
+      const overlaps = ctrl => {
+        if (!ctrl) return false;
+        const cr = ctrl.getBoundingClientRect();
+        return br.left < cr.right && br.right > cr.left && br.top < cr.bottom && br.bottom > cr.top;
+      };
+      const hitAt = ctrl => {
+        if (!ctrl) return false;
+        const cr = ctrl.getBoundingClientRect();
+        const hit = document.elementFromPoint(cr.left + cr.width / 2, cr.top + cr.height / 2);
+        return hit === ctrl || ctrl.contains(hit);
+      };
+      return {
+        on: b.classList.contains('on'),
+        inside: br.left >= tr.left && br.right <= tr.right - 6 && br.top >= tr.top && br.bottom <= tr.bottom - 14,
+        rightGap: Math.round(tr.right - br.right),
+        botGap: Math.round(tr.bottom - br.bottom),
+        runClear: !!runBtn && !overlaps(runBtn) && hitAt(runBtn),
+        rstClear: !!rstBtn && !overlaps(rstBtn) && hitAt(rstBtn),
+      };
     }""")
-    check(ta_setup['on'], 'T6: Paste button appears on code editor textarea %s' % ta_setup)
+    check(ta_setup['on'] and ta_setup['inside'] and ta_setup['runClear'] and ta_setup['rstClear'],
+          'A1: Paste sits inside textarea bottom-right clear of resize handle, Run and Reset %s' % ta_setup)
     page.locator('.paste-btn').click()
     page.wait_for_timeout(120)
     ta_after = page.evaluate("""() => {
@@ -236,6 +375,42 @@ def test_paste(browser):
           'T6: paste over selection in textarea replaces selection and fires input once %s' % ta_after)
     check(ta_after['afterUndo'] == 'alpha beta gamma',
           'T6: undo restores previous textarea value %s' % ta_after)
+
+    # A2: pwd\nls -la in code editor stays on two lines; Reset can be clicked while editor has focus
+    page.evaluate("""() => {
+      window.__clipVal = 'pwd\\nls -la';
+      const el = document.querySelector('#page textarea.ed');
+      el.value = '';
+      el.focus();
+    }""")
+    page.wait_for_timeout(100)
+    page.locator('.paste-btn').click()
+    page.wait_for_timeout(120)
+    ed_lines = page.evaluate('() => document.querySelector("#page textarea.ed").value')
+    check(ed_lines == 'pwd\nls -la', 'A2: multi-line paste in code editor keeps line breaks (%r)' % ed_lines)
+    # Click Reset while editor still has focus
+    rst_btn = page.locator('#page .runbox').first.locator('[data-act="reset"], [data-jsact="reset"]').first
+    rst_btn.click()
+    page.wait_for_timeout(120)
+    after_rst = page.evaluate('() => document.querySelector("#page textarea.ed").value')
+    check(after_rst != 'pwd\nls -la' and len(after_rst) > 0,
+          'A1: Reset button is clickable while code editor has focus (%r)' % after_rst[:30])
+
+    # A2: pwd\nls -la in practice terminal becomes 'pwd ls -la'
+    go(page, 'zsh-basics')
+    sim_inp = page.locator('#page .term-ui .in input').first
+    sim_inp.scroll_into_view_if_needed()
+    sim_inp.click()
+    page.wait_for_timeout(120)
+    page.evaluate('() => { window.__clipVal = "pwd\\nls -la"; document.querySelector("#page .term-ui .in input").value = ""; }')
+    page.locator('.paste-btn').click()
+    page.wait_for_timeout(120)
+    sim_val = page.evaluate('() => document.querySelector("#page .term-ui .in input").value')
+    check(sim_val == 'pwd ls -la', 'A2: pwd\\nls -la in practice terminal gives "pwd ls -la" (%r)' % sim_val)
+
+    # Back to py-start for refused clipboard check
+    go(page, 'py-start')
+    page.locator('#page textarea.ed').first.scroll_into_view_if_needed()
 
     # 3. Refused clipboard shows toast and leaves field unchanged
     page.evaluate("""() => {
@@ -276,7 +451,7 @@ def test_paste(browser):
     go(page, 'text')
     page.evaluate("""() => {
       const m = document.querySelector('.wmount[data-w="apex"]');
-      if (m) m.scrollIntoView();
+      if (m) m.scrollIntoView({ behavior: 'instant' });
     }""")
     page.wait_for_timeout(1200)
     shadow_ok = page.evaluate("""() => {
@@ -291,6 +466,7 @@ def test_paste(browser):
       window.__shEl = inp;
       window.__shInputs = 0;
       inp.addEventListener('input', () => { window.__shInputs++; });
+      inp.scrollIntoView({ behavior: 'instant', block: 'center' });
       inp.focus();
       inp.select();
       return { found: true, btnOn: !!document.querySelector('.paste-btn')?.classList.contains('on') };
@@ -303,7 +479,81 @@ def test_paste(browser):
         check(sh_res['val'] == '10101' and sh_res['count'] == 1,
               'T6: paste into Apex shadow-root input works and fires input once %s' % sh_res)
 
-    # 6. Static check: Swift codexClipboard handler checks main frame and codex://book origin
+    # 6. A1 sweep: in every fourth chapter, focusing each eligible field overlaps no other control
+    with open(os.path.join(DIST, 'toc.json'), encoding='utf-8') as f:
+        sweep_chapters = [c['id'] for c in json.load(f)['chapters']][::4]
+    sweep_fields = 0
+    sweep_hits = []
+    for cid in sweep_chapters:
+        page.goto(BASE + cid)
+        page.wait_for_selector('#page h1')
+        page.wait_for_timeout(120)
+        res = page.evaluate("""() => {
+          const INPUT_TYPES = { '': 1, text: 1, search: 1, number: 1, password: 1, url: 1, email: 1 };
+          const CTRL_SEL = 'button, a, select, input, label';
+          const fields = [];
+          function isHidden(node) {
+            if (getComputedStyle(node).visibility === 'hidden') return true;
+            if (node.closest && node.closest('details:not([open])')) return true;
+            return false;
+          }
+          function deepActive() {
+            let a = document.activeElement;
+            while (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement;
+            return a;
+          }
+          function findFields(root) {
+            for (const el of root.querySelectorAll('input, textarea')) {
+              if (el.disabled || el.readOnly || isHidden(el)) continue;
+              if (el.tagName === 'INPUT') {
+                const t = (el.getAttribute('type') || '').trim().toLowerCase();
+                if (!INPUT_TYPES[t]) continue;
+              }
+              const r = el.getBoundingClientRect();
+              if (r.width === 0 || r.height === 0) continue;
+              fields.push(el);
+            }
+            for (const el of root.querySelectorAll('*')) {
+              if (el.shadowRoot && !isHidden(el)) findFields(el.shadowRoot);
+            }
+          }
+          findFields(document.getElementById('page'));
+          const hits = [];
+          for (let fi = 0; fi < fields.length; fi++) {
+            const el = fields[fi];
+            el.scrollIntoView({ behavior: 'instant', block: 'center' });
+            el.focus();
+            if (deepActive() !== el) continue;
+            const btn = document.querySelector('.paste-btn');
+            if (!btn || !btn.classList.contains('on')) continue;
+            const br = btn.getBoundingClientRect();
+            const roots = [document];
+            const rn = el.getRootNode ? el.getRootNode() : document;
+            if (rn && rn !== document) roots.push(rn);
+            const seen = new Set();
+            for (const root of roots) {
+              for (const c of root.querySelectorAll(CTRL_SEL)) {
+                if (seen.has(c)) continue;
+                seen.add(c);
+                if (c === el || c === btn || c.contains(el) || el.contains(c) || btn.contains(c)) continue;
+                if (isHidden(c)) continue;
+                const cr = c.getBoundingClientRect();
+                if (cr.width <= 0 || cr.height <= 0) continue;
+                if (br.left < cr.right && br.right > cr.left && br.top < cr.bottom && br.bottom > cr.top) {
+                  hits.push({ fi, field: el.tagName, ctrl: c.tagName, text: (c.textContent || '').trim().slice(0, 24) });
+                }
+              }
+            }
+          }
+          return { count: fields.length, hits };
+        }""")
+        sweep_fields += res['count']
+        if res['hits']:
+            sweep_hits.append((cid, res['hits'][:2]))
+    check(sweep_fields > 200 and not sweep_hits,
+          'A1: Paste overlaps no control across every 4th chapter (%d chapters, %d fields, hits=%s)' % (len(sweep_chapters), sweep_fields, sweep_hits[:3]))
+
+    # 7. Static check: Swift codexClipboard handler checks main frame and codex://book origin
     with open(os.path.join(ROOT, 'apple/App/WebController.swift'), encoding='utf-8') as f:
         swift = f.read()
     check('codexClipboard' in swift and 'frame.isMainFrame' in swift and 'BundleSchemeHandler.scheme' in swift and '"book"' in swift,
@@ -317,6 +567,7 @@ def test_rfcs(browser):
     with open(os.path.join(ROOT, 'data/rfcs.json'), encoding='utf-8') as f:
         cat = json.load(f)['rfcs']
     check(len(cat) >= 59, 'T7: data/rfcs.json has all 59 cited RFCs (%d)' % len(cat))
+    check(cat.get('822', {}).get('replacedBy') == 5322, 'A6: RFC 822 replacedBy points to 5322 (%s)' % cat.get('822'))
 
     for width, scheme in ((1440, 'light'), (390, 'dark')):
         ctx = browser.new_context(viewport={'width': width, 'height': 850}, color_scheme=scheme)
@@ -451,6 +702,29 @@ def test_bar_signal(browser):
         check(pos['on'] and pos['left'] is not None and abs(pos['left'] - pos['wantLeft']) <= 1
               and pos['left'] >= pos['minLeft'] and pos['right'] <= pos['textLeft'] + 1,
               'T5: app-mode rail centred at %d px %s' % (w, pos))
+
+    # A3: longest title in the book (86 chars) is not cut in app mode at 950 px
+    page.set_viewport_size({'width': 950, 'height': 850})
+    go(page, 'crypto-modern')
+    app_long_idx = page.evaluate("""() => [...document.querySelectorAll('.rail-i')].findIndex(r => r.getAttribute('href') === '#crypto-modern/compute')""")
+    if app_long_idx >= 0:
+        rb = page.locator('.rail-i').nth(app_long_idx).bounding_box()
+        page.mouse.move(rb['x'] + 10, rb['y'] + rb['height'] / 2)
+        page.wait_for_timeout(120)
+        long_950 = page.evaluate("""() => {
+          const lbl = document.querySelector('.rail-lbl');
+          const lr = lbl.getBoundingClientRect();
+          const cs = getComputedStyle(lbl);
+          return {
+            len: lbl.textContent.length,
+            clip: cs.textOverflow === 'ellipsis' || lbl.scrollWidth > lbl.clientWidth + 1 || lbl.scrollHeight > lbl.clientHeight + 1,
+            inWin: lr.left >= 0 && lr.right <= innerWidth + 0.5 && lr.top >= 0 && lr.bottom <= innerHeight + 0.5,
+          };
+        }""")
+        check(long_950['len'] == 86 and not long_950['clip'] and long_950['inWin'],
+              'A3: 86-char longest title is not cut in app mode at 950 px %s' % long_950)
+    else:
+        check(False, 'A3: could not find crypto-modern/compute on rail in app mode at 950 px')
 
     check(not errors, 'T3 (app): no page errors %s' % errors)
     ctx.close()
