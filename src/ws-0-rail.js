@@ -223,21 +223,30 @@
       clearHover();
       return;
     }
-    var left = Math.max(mr.left + 4, (mr.left + textLeft) / 2 - 13);
-    var width = Math.min(44, Math.floor(textLeft - left));
-    if (width < WIDTHS[0]) {
+    var railW = 44;
+    var railRight = Math.round(textLeft - 12);
+    var railLeft = railRight - railW;
+    if (railRight - WIDTHS[0] < mr.left + 4) {
       rail.classList.remove('on');
       clearHover();
       return;
     }
-    var railLeft = Math.round(left);
     rail.style.left = railLeft + 'px';
     rail.style.top = Math.round((barB + window.innerHeight) / 2) + 'px';
-    rail.style.width = width + 'px';
+    rail.style.width = railW + 'px';
     if (label) {
-      var colRight = Math.min(window.innerWidth - 8, pr.right - padRight);
-      var maxW = Math.max(180, Math.floor(colRight - (railLeft + 34)));
-      label.style.maxWidth = maxW + 'px';
+      var lblRight = railRight - WIDTHS[0] - 8;
+      var leftBound = window.__app ? (mr.left + 8) : 8;
+      var roomLeft = Math.floor(lblRight - leftBound);
+      if (roomLeft >= 160) {
+        label.classList.remove('flip');
+        label.style.maxWidth = roomLeft + 'px';
+      } else {
+        var colRight = Math.min(window.innerWidth - 8, pr.right - padRight);
+        var maxW = Math.max(160, Math.floor(colRight - (railLeft + railW + 12)));
+        label.classList.add('flip');
+        label.style.maxWidth = maxW + 'px';
+      }
     }
     rail.classList.add('on');
     updateActive();

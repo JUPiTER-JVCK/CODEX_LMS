@@ -9,6 +9,7 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @State private var query = ""
+    @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
 
     private var barQuiet: Bool {
         #if os(macOS)
@@ -18,8 +19,17 @@ struct ContentView: View {
         #endif
     }
 
+    private var hideToolbarBackground: Bool {
+        #if os(macOS)
+        if reduceTransparency || voiceOverEnabled { return false }
+        return barQuiet || !store.pinnedSectionTitle.isEmpty
+        #else
+        return false
+        #endif
+    }
+
     var body: some View {
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $columnVisibility) {
             Sidebar(query: query)
                 .navigationTitle("CODEX_LMS")
                 #if os(macOS)
@@ -34,11 +44,28 @@ struct ContentView: View {
                 .animation(.easeOut(duration: 0.2), value: store.pageReady)
                 #if os(macOS)
                 .ignoresSafeArea(edges: [.top, .bottom])
+                .overlay {
+                    MacTitleBarOverlay(
+                        showStrip: hideToolbarBackground,
+                        sectionTitle: (reduceTransparency || voiceOverEnabled) ? "" : store.pinnedSectionTitle,
+                        pageTextLeft: store.pageTextLeft,
+                        textZoom: store.textZoom,
+                        chapterTitle: store.currentTitle,
+                        chapterSubtitle: store.currentSubtitle,
+                        appearance: store.appearance,
+                        barQuiet: barQuiet,
+                        sidebarHidden: columnVisibility == .detailOnly,
+                        onMetrics: { barH, viewH in
+                            store.updateBarMetrics(barHeight: barH, viewHeight: viewH)
+                        }
+                    )
+                    .ignoresSafeArea(edges: [.top, .bottom])
+                }
                 .navigationTitle(store.currentTitle)
                 .navigationSubtitle(store.currentSubtitle)
-                .modifier(MacToolbarFade(quiet: barQuiet, reduceTransparency: reduceTransparency))
+                .modifier(MacToolbarFade(hideBackground: hideToolbarBackground))
                 #else
-                .ignoresSafeArea(edges: .bottom)
+                .ignoresSafeArea(edges: [.bottom])
                 .navigationTitle(store.currentTitle)
                 .navigationBarTitleDisplayMode(.inline)
                 #endif
@@ -307,15 +334,187 @@ private struct ReaderToolbar: ToolbarContent {
 
 #if os(macOS)
 private struct MacToolbarFade: ViewModifier {
-    let quiet: Bool
-    let reduceTransparency: Bool
+    let hideBackground: Bool
 
     func body(content: Content) -> some View {
-        let hideBackground = quiet && !reduceTransparency
         if #available(macOS 15.0, *) {
             content.toolbarBackgroundVisibility(hideBackground ? .hidden : .automatic, for: .windowToolbar)
         } else {
             content.toolbarBackground(hideBackground ? .hidden : .automatic, for: .windowToolbar)
+        }
+    }
+}
+
+/// Draws the page-coloured strip behind the transparent Mac title bar (B1) and the pinned section
+/// heading on that strip (B2). Never intercepts pointer input and is hidden from VoiceOver.
+private struct MacTitleBarOverlay: View {
+    let showStrip: Bool
+    let sectionTitle: String
+    let pageTextLeft: Double
+    let textZoom: Double
+    let chapterTitle: String
+    let chapterSubtitle: String
+    let appearance: BookStore.Appearance
+    let barQuiet: Bool
+    let sidebarHidden: Bool
+    let onMetrics: (_ barHeight: Double, _ viewHeight: Double) -> Void
+
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var barHeight: CGFloat = 52
+    @State private var detailOriginX: CGFloat = 290
+
+    private static let fadeHeight: CGFloat = 12
+    private static let minTitleWidth: CGFloat = 120
+    private static let titleGap: CGFloat = 24
+
+    private var isDark: Bool {
+        switch appearance {
+        case .light: return false
+        case .dark: return true
+        case .system: return colorScheme == .dark
+        }
+    }
+
+    private var pageBackground: Color {
+        isDark
+            ? Color(red: 9.0 / 255.0, green: 9.0 / 255.0, blue: 11.0 / 255.0)
+            : Color(red: 250.0 / 255.0, green: 250.0 / 255.0, blue: 250.0 / 255.0)
+    }
+
+    private var pageForeground: Color {
+        isDark
+            ? Color(red: 236.0 / 255.0, green: 236.0 / 255.0, blue: 238.0 / 255.0)
+            : Color(red: 24.0 / 255.0, green: 24.0 / 255.0, blue: 27.0 / 255.0)
+    }
+
+    private var effectiveSidebarHidden: Bool {
+        sidebarHidden || detailOriginX < 40
+    }
+
+    private func titleBarTextWidth() -> CGFloat {
+        let titleFont = NSFont.titleBarFont(ofSize: 0)
+        let subtitleFont = NSFont.systemFont(ofSize: max(11, titleFont.pointSize - 2), weight: .regular)
+        let titleW = (chapterTitle as NSString).size(withAttributes: [.font: titleFont]).width
+        let subW = (chapterSubtitle as NSString).size(withAttributes: [.font: subtitleFont]).width
+        return ceil(max(titleW, subW))
+    }
+
+    private func pinnedLayout(detailWidth: CGFloat) -> (left: CGFloat, width: CGFloat)? {
+        guard showStrip, !sectionTitle.isEmpty else { return nil }
+        let leadingChrome: CGFloat = effectiveSidebarHidden
+            ? (barQuiet ? 140 : 224)
+            : (barQuiet ? 20 : 104)
+        let chapterEnd = leadingChrome + titleBarTextWidth()
+        let alignedLeft = CGFloat(pageTextLeft) * CGFloat(textZoom)
+        let left = max(alignedLeft, chapterEnd + Self.titleGap)
+        let trailingReserve: CGFloat = barQuiet ? 20 : 140
+        let available = detailWidth - trailingReserve - left
+        guard available >= Self.minTitleWidth else { return nil }
+        return (left, available)
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .topLeading) {
+                MacTitleBarMetricsView { bh, originX, viewH in
+                    if abs(barHeight - bh) >= 0.5 { barHeight = bh }
+                    if abs(detailOriginX - originX) >= 0.5 { detailOriginX = originX }
+                    onMetrics(Double(bh), Double(viewH))
+                }
+                if showStrip {
+                    VStack(spacing: 0) {
+                        pageBackground
+                            .frame(height: barHeight)
+                        LinearGradient(
+                            colors: [pageBackground, pageBackground.opacity(0)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                        .frame(height: Self.fadeHeight)
+                    }
+                    .frame(width: proxy.size.width, alignment: .top)
+
+                    if let layout = pinnedLayout(detailWidth: proxy.size.width) {
+                        Text(sectionTitle)
+                            .font(.system(size: 21, weight: .semibold))
+                            .foregroundStyle(pageForeground)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                            .frame(width: layout.width, height: barHeight, alignment: .leading)
+                            .offset(x: layout.left)
+                    }
+                }
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Measures the live macOS title bar height, detail pane X origin in the window, and detail view height.
+private struct MacTitleBarMetricsView: NSViewRepresentable {
+    var onChange: (_ barHeight: CGFloat, _ detailOriginX: CGFloat, _ viewHeight: CGFloat) -> Void
+
+    func makeNSView(context: Context) -> MetricsNSView {
+        let view = MetricsNSView()
+        view.onChange = onChange
+        return view
+    }
+
+    func updateNSView(_ nsView: MetricsNSView, context: Context) {
+        nsView.onChange = onChange
+        nsView.report()
+    }
+
+    final class MetricsNSView: NSView {
+        var onChange: ((CGFloat, CGFloat, CGFloat) -> Void)?
+        private var last: (CGFloat, CGFloat, CGFloat) = (0, 0, 0)
+
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+        override func viewWillMove(toWindow newWindow: NSWindow?) {
+            super.viewWillMove(toWindow: newWindow)
+            if newWindow == nil {
+                NotificationCenter.default.removeObserver(self, name: NSWindow.didResizeNotification, object: nil)
+            }
+        }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            NotificationCenter.default.removeObserver(self, name: NSWindow.didResizeNotification, object: nil)
+            if let win = window {
+                NotificationCenter.default.addObserver(
+                    self,
+                    selector: #selector(windowDidResize(_:)),
+                    name: NSWindow.didResizeNotification,
+                    object: win
+                )
+            }
+            report()
+        }
+
+        override func layout() {
+            super.layout()
+            report()
+        }
+
+        @objc private func windowDidResize(_ note: Notification) {
+            report()
+        }
+
+        func report() {
+            guard let win = window else { return }
+            let barH = max(38, win.frame.height - win.contentLayoutRect.height)
+            let originX = convert(NSPoint.zero, to: nil).x
+            let viewH = bounds.height
+            let next = (barH.rounded(), originX.rounded(), viewH.rounded())
+            guard next != last else { return }
+            last = next
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                self.onChange?(next.0, next.1, next.2)
+            }
         }
     }
 }

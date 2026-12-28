@@ -2374,12 +2374,13 @@ button.lb-mb{cursor:pointer;color:var(--fg)}button.lb-mb:hover{border-color:var(
 .rg-doc .ans{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
 .rg-doc .rg-n{display:inline-block;background:var(--fg);color:var(--bg);border-radius:4px;font:600 11px/1.5 var(--font-ui);padding:0 5px;margin:0 4px 0 2px;vertical-align:2px}
 /* Quick-jump section rail (T5): fixed left of #page when there is room and a hover pointer. */
-.rail{position:fixed;top:50%;transform:translateY(-50%);width:44px;z-index:15;display:none;flex-direction:column;align-items:flex-start;user-select:none}
+.rail{position:fixed;top:50%;transform:translateY(-50%);width:44px;z-index:15;display:none;flex-direction:column;align-items:flex-end;user-select:none}
 .rail.on{display:flex}
-.rail-i{display:flex;align-items:center;width:100%;height:10px;padding:0;text-decoration:none;cursor:pointer}
+.rail-i{display:flex;align-items:center;justify-content:flex-end;width:100%;height:10px;padding:0;text-decoration:none;cursor:pointer}
 .rail-t{display:block;height:2px;width:var(--w,6px);border-radius:1px;background:var(--dim);transition:width .12s ease,background-color .12s ease;pointer-events:none}
 .rail-i.cur .rail-t,.rail-i.hot .rail-t{background:var(--fg)}
-.rail-lbl{position:absolute;left:34px;top:0;transform:translateY(-50%);width:max-content;max-width:740px;padding:3px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--fg);font:500 12px/1.3 var(--font-ui);white-space:normal;overflow-wrap:break-word;box-shadow:var(--shadow);pointer-events:none;opacity:0;transition:opacity .1s ease}
+.rail-lbl{position:absolute;right:34px;left:auto;top:0;transform:translateY(-50%);width:max-content;max-width:740px;padding:3px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--fg);font:500 12px/1.3 var(--font-ui);white-space:normal;overflow-wrap:break-word;box-shadow:var(--shadow);pointer-events:none;opacity:0;transition:opacity .1s ease}
+.rail-lbl.flip{right:auto;left:56px}
 .rail-lbl.show{opacity:1}
 @media (hover:none),print{.rail,.rail.on{display:none!important}}
 /* Labs of Reverse Engineering and Malware Analysis. Theme variables keep light and dark readable. State is never colour alone. */
@@ -6875,7 +6876,7 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
 
 </script>
 <script>
-/* bar   scroll signal for the Mac app's title bar fade (T3); does nothing on the web */
+/* bar   scroll and section signals for the Mac app's title bar (T3, B2); does nothing on the web */
 (function () {
   'use strict';
 
@@ -6884,18 +6885,112 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
   var TOP_ZONE = 120;
   var DELTA = 8;
   var POINTER_TOP = 56;
+  var FADE_PT = 12;
 
   var quiet = false;
   var lastY = window.scrollY || 0;
   var anchorY = lastY;
   var dir = 0;
 
-  function send(next) {
+  var barPt = 0;
+  var viewPt = 0;
+  var pageZoom = 1;
+  var isSpecial = false;
+  var heads = [];
+  var lastSecTitle = null;
+  var lastSecLeft = null;
+  var ro = null;
+
+  function post(msg) {
+    try {
+      window.webkit.messageHandlers.codex.postMessage(msg);
+    } catch (e) { }
+  }
+
+  function sendBar(next) {
     if (next === quiet) return;
     quiet = next;
-    try {
-      window.webkit.messageHandlers.codex.postMessage({ type: 'bar', quiet: quiet });
-    } catch (e) { }
+    post({ type: 'bar', quiet: quiet });
+  }
+
+  function headingTitle(el) {
+    var clone = el.cloneNode(true);
+    var ancs = clone.querySelectorAll('.anc');
+    for (var i = 0; i < ancs.length; i++) ancs[i].remove();
+    return clone.textContent.trim();
+  }
+
+  function textLeft() {
+    var page = document.getElementById('page');
+    if (!page) return 0;
+    var pr = page.getBoundingClientRect();
+    var padLeft = parseFloat(getComputedStyle(page).paddingLeft) || 0;
+    return Math.round(pr.left + padLeft);
+  }
+
+  function insetPt() {
+    var z = pageZoom > 0 ? pageZoom : 1;
+    if (barPt > 0 && viewPt > 0) {
+      return Math.max(0, viewPt - window.innerHeight * z);
+    }
+    return 0;
+  }
+
+  function coveredCSS() {
+    var z = pageZoom > 0 ? pageZoom : 1;
+    if (barPt > 0 && viewPt > 0) {
+      return Math.max(0, barPt - insetPt()) / z;
+    }
+    return 0;
+  }
+
+  function applyMetrics() {
+    if (!(barPt > 0 && viewPt > 0)) return;
+    var z = pageZoom > 0 ? pageZoom : 1;
+    var ins = insetPt();
+    var padPt = Math.max(0, barPt + FADE_PT - ins) + 12;
+    var padCSS = Math.ceil(Math.max(12, padPt / z));
+    document.documentElement.style.scrollPaddingTop = padCSS + 'px';
+  }
+
+  function refreshHeads(special) {
+    isSpecial = !!special;
+    heads = [];
+    if (isSpecial) return;
+    var page = document.getElementById('page');
+    if (!page) return;
+    var list = page.querySelectorAll('h2.s[id]');
+    for (var i = 0; i < list.length; i++) {
+      heads.push({ el: list[i], title: headingTitle(list[i]) });
+    }
+  }
+
+  function currentSectionTitle() {
+    if (isSpecial || !heads.length) return '';
+    if ((window.scrollY || 0) <= 2) return '';
+    var cov = coveredCSS();
+    var cut = cov + 2;
+    var lastIdx = -1;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].el.getBoundingClientRect().top <= cut) lastIdx = i;
+      else break;
+    }
+    var nextIdx = lastIdx + 1;
+    if (nextIdx < heads.length) {
+      var nextTop = heads[nextIdx].el.getBoundingClientRect().top;
+      var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (nextTop > cov && nextTop <= pad + 2) return '';
+    }
+    return lastIdx >= 0 ? heads[lastIdx].title : '';
+  }
+
+  function sendSection() {
+    var title = currentSectionTitle();
+    var left = textLeft();
+    if (title === lastSecTitle && left === lastSecLeft) return;
+    lastSecTitle = title;
+    lastSecLeft = left;
+    post({ type: 'section', title: title, left: left });
   }
 
   function onScroll() {
@@ -6904,38 +6999,85 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
       lastY = y;
       anchorY = y;
       dir = 0;
-      send(false);
-      return;
+      sendBar(false);
+    } else {
+      if (y > lastY) {
+        if (dir <= 0) { anchorY = lastY; dir = 1; }
+        if (y - anchorY >= DELTA) sendBar(true);
+      } else if (y < lastY) {
+        if (dir >= 0) { anchorY = lastY; dir = -1; }
+        if (anchorY - y >= DELTA) sendBar(false);
+      }
+      lastY = y;
     }
-    if (y > lastY) {
-      if (dir <= 0) { anchorY = lastY; dir = 1; }
-      if (y - anchorY >= DELTA) send(true);
-    } else if (y < lastY) {
-      if (dir >= 0) { anchorY = lastY; dir = -1; }
-      if (anchorY - y >= DELTA) send(false);
-    }
-    lastY = y;
+    sendSection();
   }
 
   function onPointerMove(e) {
     if (e.clientY <= POINTER_TOP) {
       anchorY = window.scrollY || 0;
       dir = 0;
-      send(false);
+      sendBar(false);
     }
   }
 
-  function reset() {
+  function resetBar() {
     lastY = window.scrollY || 0;
     anchorY = lastY;
     dir = 0;
-    send(false);
+    sendBar(false);
+  }
+
+  function onHashChange() {
+    resetBar();
+    sendSection();
+    setTimeout(sendSection, 60);
+  }
+
+  function onPage(e) {
+    resetBar();
+    refreshHeads(e && e.detail && e.detail.special);
+    applyMetrics();
+    sendSection();
+  }
+
+  function onLayout() {
+    applyMetrics();
+    sendSection();
+  }
+
+  window.__setBarMetrics = function (barHeight, viewHeight, zoom) {
+    barPt = Number(barHeight) || 0;
+    viewPt = Number(viewHeight) || 0;
+    pageZoom = Number(zoom) || 1;
+    applyMetrics();
+    sendSection();
+  };
+
+  function watchPage() {
+    if (window.ResizeObserver && !ro) {
+      var page = document.getElementById('page');
+      if (page) {
+        ro = new ResizeObserver(onLayout);
+        ro.observe(page);
+      }
+    }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onLayout, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', onLayout, { passive: true });
   document.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('hashchange', reset);
-  document.addEventListener('codex:page', reset);
+  window.addEventListener('hashchange', onHashChange);
+  document.addEventListener('codex:page', onPage);
+
+  var boot = window.__boot;
+  window.__boot = function () {
+    if (boot) boot();
+    watchPage();
+    applyMetrics();
+    sendSection();
+  };
 })();
 </script>
 <script>
@@ -8617,21 +8759,30 @@ window.__SBSRC="/* Node-compatible value formatting (a port of the parts of util
       clearHover();
       return;
     }
-    var left = Math.max(mr.left + 4, (mr.left + textLeft) / 2 - 13);
-    var width = Math.min(44, Math.floor(textLeft - left));
-    if (width < WIDTHS[0]) {
+    var railW = 44;
+    var railRight = Math.round(textLeft - 12);
+    var railLeft = railRight - railW;
+    if (railRight - WIDTHS[0] < mr.left + 4) {
       rail.classList.remove('on');
       clearHover();
       return;
     }
-    var railLeft = Math.round(left);
     rail.style.left = railLeft + 'px';
     rail.style.top = Math.round((barB + window.innerHeight) / 2) + 'px';
-    rail.style.width = width + 'px';
+    rail.style.width = railW + 'px';
     if (label) {
-      var colRight = Math.min(window.innerWidth - 8, pr.right - padRight);
-      var maxW = Math.max(180, Math.floor(colRight - (railLeft + 34)));
-      label.style.maxWidth = maxW + 'px';
+      var lblRight = railRight - WIDTHS[0] - 8;
+      var leftBound = window.__app ? (mr.left + 8) : 8;
+      var roomLeft = Math.floor(lblRight - leftBound);
+      if (roomLeft >= 160) {
+        label.classList.remove('flip');
+        label.style.maxWidth = roomLeft + 'px';
+      } else {
+        var colRight = Math.min(window.innerWidth - 8, pr.right - padRight);
+        var maxW = Math.max(160, Math.floor(colRight - (railLeft + railW + 12)));
+        label.classList.add('flip');
+        label.style.maxWidth = maxW + 'px';
+      }
     }
     rail.classList.add('on');
     updateActive();
