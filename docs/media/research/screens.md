@@ -7,30 +7,30 @@ Sources read **28 December 2026** (UTC). **[TESTED]** means run by `screens-chec
 - **ID:** `screens`. **Title:** Screens and Touch.
 - **Part:** `found`. `file='0351-screens.gm'`, `after='hardware'`, so directly before `hdmi`.
 - **Level:** core. **Needs:** `computers`, `machine`, `py-flow`.
-- **Estimated time:** **115 minutes** by the formula of Task 1.4 in `tools/restructure.py`. Project: 60 minutes, not counted.
+- **Estimated time:** **105 minutes** by the formula of Task 1.4 in `tools/restructure.py`. Project: 60 minutes, not counted.
 
-2,922 words / 200 = 14.6; 14 run-block code lines / 6 = 2.3; 5 run blocks = 2.5; 8 labs = 40; 2 Python exercises = 24; 4 thinking exercises = 20; 10 questions = 10; `art` pictures = 0. **113.4**, shown in fives as **115**.
+2,058 words / 200 = 10.3; 14 run-block code lines / 6 = 2.3; 5 run blocks = 2.5; 7 labs = 35; 2 Python exercises = 24; 4 thinking exercises = 20; 10 questions = 10; `art` pictures = 0. **104.1**, shown in fives as **105**.
 
-"Drafted" is counted from section 4. "To write" is 100 words around each lab and 30 before each run block, nothing else. Pictures must be `art` widgets.
+Words are section 4's drafts and analogies, with no allowance. Pictures must be `art` widgets.
 
-Per section, drafted+to write/code lines/run blocks/labs: `opening` 38+0/0/0/0; `pixels` 176+130/3/1/1; `shapes` 85+130/4/1/1; `tv-names` 155+0/0/0/0; `screen-types` 70+0/0/0/0; `lcd` 185+0/0/0/0; `oled` 191+100/0/0/1; `pixel-matrix` 147+130/2/1/1; `led-walls` 87+0/0/0/0; `refresh` 189+130/2/1/1; `resistive` 138+100/0/0/1; `capacitive` 140+30/3/1/0; `touch-grid` 119+100/0/0/1; `touch-events` 135+100/0/0/1; `mistakes` 117+0/0/0/0. **Sum** 1972+950/14/5/8.
+Per section, words/code lines/run blocks/labs: `opening` 52/0/0/0; `pixels` 185/3/1/1; `shapes` 99/4/1/1; `tv-names` 169/0/0/0; `screen-types` 80/0/0/0; `lcd` 188/0/0/0; `oled` 212/0/0/1; `pixel-matrix` 169/2/1/1; `led-walls` 92/0/0/0; `refresh` 187/2/1/1; `resistive` 147/0/0/1; `capacitive` 148/3/1/0; `touch-grid` 135/0/0/1; `touch-events` 148/0/0/0; `mistakes` 47/0/0/0. **Sum** 2058/14/5/7.
 
 ## 2. Already in the book
 
 Link, do not repeat:
 
 - `hdmi#panels`, `lab-hdmi-panel`: backlight against self-lit pixels, "LED TV", MiniLED.
-- `hdmi#timing`, `#chroma`, `#edid`, `#control`: cable rate, HDR, display description, variable refresh.
-- `formats#numbers` (pixel values); `machine#switch`, `#gpu`; `sound#sampling` (analogue-to-digital converter, built first).
-- Later in reading order: `hw-embedded#voltage`, `#i2c`; `html#document`, `#images`, `css#units`, `#responsive` (viewport, `devicePixelRatio`, CSS pixel, `pointer: coarse`).
-- `dom#events`, `devtools` device mode, `pr-game`: pointer events and touch in a page. `screens` adds only what a finger adds.
+- `hdmi#timing`, `#chroma`, `#edid`, `#control`: cable, HDR, EDID, variable refresh.
+- `formats#numbers` (pixel values); `opencv#image-resampling`; `machine#switch`, `#memory`, `#gpu`; `dom#ref-perf` (`requestAnimationFrame`); `sound#sampling` (analogue-to-digital converter, built first).
+- Later: `hw-embedded#voltage`, `#i2c`; `html#document`, `#images`, `css#units`, `#responsive` (viewport, `devicePixelRatio`, CSS pixel, `pointer: coarse`).
+- `dom#events`, `devtools` device mode, `pr-game` (`touch-action`): pointer events and touch in a page. `screens` adds only what a finger adds.
 - `rf-physics#polarisation`; planned `circuits#divider` and `#capacitor`, homes of those two.
 
 ### The line between `screens` and `hdmi`
 
-`screens` is the home of **how each panel works**. `hdmi` stays the home of the LCD-against-OLED lab, the "LED TV" name, MiniLED, HDR video, timing and EDID. To avoid reading it twice, the `hdmi` builder (R7) replaces the paragraph of `hdmi#panels` with this, keeping the lab, its ID and the checkpoint:
+`screens` is the home of **how each panel works**; `hdmi` keeps the lab, the "LED TV" name, MiniLED, HDR, timing and EDID. R7 replaces the paragraph of `hdmi#panels` with this:
 
-> [Screens and Touch](#screens/lcd) opened up both panels. In short, an LCD passes or blocks the light of a backlight, and an OLED pixel makes its own light and can be switched off for black. Most televisions sold as LED are LCD sets with an LED backlight. MiniLED is a denser LED backlight. The panel is still an LCD. The panel type decides how the picture is lit. It does not decide which HDMI mode the cable can carry.
+> [Screens and Touch](#screens/lcd) opened up both panels. In short, in an LCD, liquid crystals pass or block the light of a backlight, and an OLED pixel makes its own light and can be switched off for black. Most televisions sold as LED are LCD sets with an LED backlight. MiniLED is a denser LED backlight. The panel is still an LCD. The panel type decides how the picture is lit. It does not decide which HDMI mode the cable can carry.
 
 **Locked warning boxes touched: none** (neither chapter has one).
 
@@ -38,7 +38,7 @@ Link, do not repeat:
 
 `images`: gamut, white point, gamma, sensors. `video`: frame rate, motion, interlaced signals. `circuits`: the capacitor. `hardware`: USB, plug and play.
 
-**Links to add later:** `video` (from `tv-names`, `refresh`), `circuits#divider` (`resistive`), `circuits#capacitor` (`capacitive`), `images` (`pixels`) if not yet in the branch.
+**Links to add later:** `images` (from `pixels`; it may be built at the same time), `video` (`tv-names`, `refresh`), `circuits#divider` (`resistive`), `circuits#capacitor` (`capacitive`).
 
 ## 3. After this chapter the reader can
 
@@ -54,13 +54,13 @@ Link, do not repeat:
 
 ### Opening (no heading)
 
-You press a glass rectangle and a button moves under your finger. Two machines are stacked there: one puts light into millions of dots, the other notices where you are. This chapter takes them apart in that order.
+One part of the computer is left: the one you look at. On a phone you press its glass and a button moves under your finger. Two machines are stacked there: one puts light into millions of dots, the other notices where you are. This chapter takes them apart in that order.
 
-**Picture** (opening; caption in `data/placements.json`): finger, cover glass, touch electrodes, pixels, pulled apart.
+**Picture:** finger, glass, electrodes, pixels, pulled apart.
 
 ### `pixels`: Pixels, resolution and density
 
-A pixel is the smallest spot of a picture that the display sets on its own. In a typical colour panel it is split into red, green and blue subpixels. Resolution is the count across and down: 3840 × 2160 is 8,294,400 pixels, four times 1920 × 1080. The panel's own count, fixed in the glass, is its native resolution; a picture of another size is recalculated to fit, which can soften edges. The [graphics processor](#machine/gpu) does the computing.
+A pixel is the smallest spot of a picture that the display sets on its own. In a typical colour panel it is split into red, green and blue subpixels. Resolution is the count across and down: 3840 × 2160 is 8,294,400 pixels, four times 1920 × 1080. The panel's own count, fixed in the glass, is its native resolution; a picture of another size is [recalculated](#opencv/image-resampling) to fit, which can soften edges. The [graphics processor](#machine/gpu) does the computing.
 
 Density is pixels per inch: the diagonal in pixels over the diagonal in inches. Your eye works in angles, though. Pixels per degree counts the pixels in one degree of your view, and grows as you step back.
 
@@ -77,8 +77,8 @@ for name, w, h, inches in [("27-inch monitor", 3840, 2160, 27), ("55-inch televi
 ```
 
 **Analogy:** floor tiles seen from further off lose their joints.
-**Picture:** a pixel as three stripes; two eyes at two distances.
-**Claims:** subpixels [SOURCE 1]; points [SOURCE 22]; scaled sizes [SOURCE 23]; CSS pixel [SOURCE 21]; that monitor gives 67.3 pixels per degree at 60 cm and 134.6 at 120 cm [TESTED].
+**Picture:** three stripes; two viewing distances.
+**Claims:** [SOURCE 1, 21, 22, 23]; that monitor gives 67.3 pixels per degree at 60 cm and 134.6 at 120 cm [TESTED].
 **Lab:** `lab-screens-density`.
 
 ### `shapes`: Aspect ratio, the shape of the picture
@@ -100,7 +100,7 @@ for w, h in [(1920, 1080), (2560, 1080), (3440, 1440)]:
 ```
 
 **Analogy:** a print in the wrong frame: show the mount, trim it, or distort it.
-**Picture:** one 4:3 picture fitted, filled and stretched.
+**Picture:** 4:3 fitted, filled, stretched.
 **Claims:** television shapes [SOURCE 15]; a 3440 × 1440 product sold as 21:9 [SOURCE 20]; arithmetic [TESTED].
 **Lab:** `lab-screens-fit`.
 
@@ -109,7 +109,7 @@ for w, h in [(1920, 1080), (2560, 1080), (3440, 1440)]:
 | Label | Pixels | Scan | Defined in |
 | --- | --- | --- | --- |
 | SD | 720 samples a line | interlaced | ITU-R BT.601 |
-| 720p | 1280 × 720 | progressive | ITU-R BT.1543 |
+| 720p | 1280 × 720 | progressive | ITU-R BT.1543 (60 Hz), BT.1847 (50 Hz) |
 | 1080i | 1920 × 1080 | interlaced | ITU-R BT.709 |
 | 1080p | 1920 × 1080 | progressive | ITU-R BT.709 |
 | UHD, "4K" | 3840 × 2160 | progressive | ITU-R BT.2020 |
@@ -120,7 +120,7 @@ High-definition television (HDTV) means the 720 and 1080 line formats. p means p
 
 **Analogy:** paper sizes name the sheet, not what is printed.
 **Picture:** nested rectangles to scale.
-**Claims:** rows [SOURCE 15, 16, 17, 18, 19]; 1080i [SOURCE 17]; factors [TESTED].
+**Claims:** rows [SOURCE 15, 16, 17, 18, 19, 29]; 1080i [SOURCE 17]; factors [TESTED].
 
 ### `screen-types`: Kinds of screen
 
@@ -144,11 +144,11 @@ At the back is the **backlight**, today usually LEDs. A **polariser** is a film 
 
 The liquid crystal makes no light and no colour. A **colour filter**, a red, green or blue patch over each subpixel, takes its share of the white backlight. A thin-film transistor (TFT) at each subpixel is the [switch](#machine/switch) that applies the voltage. TN, VA and IPS name ways of arranging the molecules. In IPS they turn parallel to the glass, to reduce colour change seen from the side.
 
-The lamp is on behind dark areas too, and some light can escape there. **Local dimming** turns the lamp down in zones, which can leave a halo around bright shapes. Then try the [lab in the next chapter](#hdmi/panels).
+The lamp is on behind dark areas too, and some light can escape there. **Local dimming** turns the lamp down in zones, which can leave a halo around bright shapes.
 
 **Analogy:** blind slats before a lamp, with tinted film on each pane.
-**Picture:** the stack pulled apart; one subpixel open, one half, one shut.
-**Claims:** layers and voltage [SOURCE 1]; polarisers [SOURCE 39]; filter and TFT [SOURCE 2, 3]; IPS [SOURCE 7]; escaping light, dimming, halo [SOURCE 40].
+**Picture:** the stack; subpixels open, half, shut.
+**Claims:** [SOURCE 1, 2, 3, 7, 39, 40].
 
 ### `oled`: Inside an OLED, pixels that make light
 
@@ -156,18 +156,18 @@ OLED means organic light-emitting diode. Thin layers of carbon-based material li
 
 Subpixels need not be stripes. Samsung's "Diamond Pixel" layout has twice as many green dots as red or blue, because eyes see green best. So two screens of one resolution can differ in subpixels.
 
-An emitter wears with use. If all worked equally you would only lose a little brightness. A channel logo or a status bar stays put, though, and its shape then shows on an even background: **burn-in**. Apple separates it from **image persistence**, a faint leftover that goes after a few minutes of normal use. Blue is the hardest colour to make long-lived, because its photons carry more energy. Makers track how much each pixel has worked and adjust it; you help by not leaving a bright still image up for long. **Tandem** OLED stacks two emitting layers, which helps efficiency and life.
+An emitter wears with use. If all worked equally you would only lose a little brightness. A channel logo or a status bar stays put, though, and its shape then shows on an even background: **burn-in**. Apple separates it from **image persistence**, a faint leftover that goes after a few minutes of normal use. Blue is the hardest colour to make long-lived, because its photons carry more energy. Apple tracks how much each pixel has worked and adjusts for it; you help by not leaving a bright still image up for long. **Tandem** OLED stacks two emitting layers, which helps efficiency and life. Now try the [LCD and OLED lab in the next chapter](#hdmi/panels).
 
 **Analogy:** a stair carpet: a path down the middle shows.
-**Picture:** layers with electrons and holes meeting; a logo ghost on grey.
-**Claims:** layers [SOURCE 5]; TFT current [SOURCE 4]; subpixels [SOURCE 6]; persistence, burn-in, compensation [SOURCE 8]; blue and tandem [SOURCE 9].
+**Picture:** the layers; a logo ghost.
+**Claims:** [SOURCE 4, 5, 6, 8, 9].
 **Lab:** `lab-screens-wear`.
 
 ### `pixel-matrix`: Active and passive, how a pixel is told what to do
 
 Two million pixels cannot have two million wires to the edge. A panel has rows and columns: select one row, set all the columns, move on.
 
-In a **passive matrix** a pixel is driven only while its row is selected. With 100 rows it has a hundredth of the time, so an ideal OLED must shine about 100 times as hard to look as bright on average. That suits small, simple screens. In an **active matrix** each pixel has its own transistor, which takes the value during the row's turn and keeps it until the next. LCDs are made both ways too.
+In a **passive matrix** a pixel is driven only while its row is selected. With 100 rows it has a hundredth of the time, so an ideal OLED must shine about 100 times as hard to look as bright on average. That suits small, simple screens. In an **active matrix** each pixel has its own transistor, which takes the value during the row's turn and keeps it until the next, much as a [memory cell](#machine/memory) keeps a charge. LCDs are made both ways too.
 
 | Name | What it is |
 | --- | --- |
@@ -188,25 +188,25 @@ for rows in (8, 100, 1080):
 The model is ideal: an average of 100 units, one row at a time, no losses.
 
 **Analogy:** one hose watering pots in turn, with or without a tank on each pot.
-**Picture:** two 4 × 4 grids; the active one has a store at each crossing.
-**Claims:** passive and active [SOURCE 2]; rows hold [SOURCE 27]; Super AMOLED "integrates touch-sensors and the actual screen in a single layer" [SOURCE 10]; Samsung Display's on-cell touch dates from 2010 [SOURCE 11]. Print none of Samsung's percentages. Dated example: the MacBook Pro announced 28 October 2026 builds touch into its OLED panel [SOURCE 25].
+**Picture:** two grids, one with stores.
+**Claims:** [SOURCE 2, 27]; Super AMOLED "integrates touch-sensors and the actual screen in a single layer" [SOURCE 10]; on-cell touch dates from 2010 [SOURCE 11]. Print none of Samsung's percentages.
 **Lab:** `lab-screens-matrix`.
 
 ### `led-walls`: LED walls and MicroLED
 
-A stadium's giant screen has no liquid crystal. It is ordinary light-emitting diodes, such as one red, one green and one blue for each pixel, on modules mounted side by side. **Pixel pitch** is the distance between pixel centres: 1920 pixels at 1.25 mm make a wall 2.4 m wide, and the finer the pitch, the closer you can stand. **MicroLED** shrinks the diodes to micrometres, with no backlight or colour filter; Samsung showed a 146-inch modular one in 2018. A shop's "LED television" is [something else](#hdmi/panels).
+A stadium's giant screen has no liquid crystal. It is ordinary light-emitting diodes, such as one red, one green and one blue for each pixel. **Pixel pitch** is the distance between pixel centres: 1920 pixels at 1.25 mm make a wall 2.4 m wide, and the finer the pitch, the closer you can stand. **MicroLED** shrinks the diodes to micrometres, with no backlight or colour filter; Samsung showed a 146-inch modular one in 2018. A shop's "LED television" is usually an LCD with an LED backlight ([more](#hdmi/panels)).
 
 **Analogy:** a mosaic of small lamps.
-**Picture:** modules, pitch marked.
+**Picture:** lamps in a grid, pitch marked.
 **Claims:** LEDs per pixel [SOURCE 41]; pitch [SOURCE 14]; MicroLED [SOURCE 13]; 2.4 m [TESTED].
 
 ### `refresh`: Refresh rate, what the panel does between frames
 
 Refresh rate is how many times a second the panel is updated, in hertz: every 16.67 ms at 60 Hz, every 8.33 ms at 120 Hz. The panel does not wait in the dark. It works down the rows, and each active-matrix LCD pixel **holds** its value until its row comes round again. Liquid crystal needs time to move, so it may still be changing while held. That is **response time**, not refresh rate.
 
-Holding suits a spreadsheet better than movement. Your eye follows a moving object smoothly, but the screen shows it standing still for one refresh, so it smears. In the simplest model the smear is speed times hold time. That is why 120 Hz looks clearer when the content also changes 120 times a second. VESA measures the blur itself, not a quoted response time.
+Holding suits a spreadsheet better than movement. Your eye follows a moving object smoothly, but the screen shows it standing still for one refresh, so it smears. In the simplest model the smear is speed times hold time. That is why 120 Hz looks clearer when the content also changes 120 times a second.
 
-A panel can change its rate. Apple's ProMotion adapts up to 120 Hz, or you pick a fixed rate in Displays settings; a lower rate for a still page saves work. [Variable refresh](#hdmi/control) is the same idea over HDMI.
+A panel can change its rate. Apple's ProMotion adapts up to 120 Hz, or you pick a fixed rate in Displays settings. Browsers [draw in step with it](#dom/ref-perf). [Variable refresh](#hdmi/control) is the same idea over HDMI.
 
 ```python run:hold
 for hz in (60, 120):
@@ -220,8 +220,8 @@ for hz in (60, 120):
 The last column is the model's smear at 960 pixels a second.
 
 **Analogy:** a flip-book page that stays put while your finger slides on.
-**Picture:** true position a slope, shown position stairs.
-**Claims:** eye tracking [SOURCE 42]; hold [SOURCE 27, 28]; response [SOURCE 28]; ClearMR [SOURCE 29]; ProMotion [SOURCE 24]; browsers follow the refresh rate and may throttle [SOURCE 26]; smear model [TESTED arithmetic].
+**Picture:** slope against stairs.
+**Claims:** [SOURCE 24, 26, 27, 28, 42]; smear model [TESTED arithmetic].
 **Lab:** `lab-screens-hold`.
 
 ### `resistive`: Resistive touch, two sheets that meet
@@ -231,8 +231,8 @@ A resistive touchscreen is two transparent conducting sheets, a flexible one ove
 The reading is a number from an [analogue-to-digital converter](#sound/sampling), so the system must be **calibrated**: touch known targets and map raw numbers to pixels. Pressure does the work, so a nail, a glove or a plastic stylus will do. The top sheet flexes and wears. Five-wire panels drive only the bottom sheet, so wear on the top matters less than on four-wire ones.
 
 **Analogy:** a ruler that reads its own length in volts.
-**Picture:** side view with spacers; a voltage gradient and a probe.
-**Claims:** sheets, steps, five-wire, calibration [SOURCE 30]; divider [SOURCE 31]; pressure [SOURCE 12, 30].
+**Picture:** side view with spacers.
+**Claims:** [SOURCE 12, 30, 31].
 **Lab:** `lab-screens-resistive`.
 
 ### `capacitive`: Capacitive sensing, a finger in the circuit
@@ -254,8 +254,8 @@ for gap_mm in (1, 2):
 The 7, the 1 cm² and the gaps are teaching values. A fingertip is not a flat plate.
 
 **Analogy:** a scale zeroed with the bowl on it.
-**Picture:** electrode, glass, finger; a trace with baseline, threshold, bump.
-**Claims:** area, gap, insulator [SOURCE 32, 33]; 100 pF, 0.5 to 1.0 pF touch, baseline, thickness [SOURCE 33]; 1 to 10 pF, 25% and 5% [SOURCE 32].
+**Picture:** finger over glass; a signal trace.
+**Claims:** [SOURCE 32, 33].
 
 ### `touch-grid`: From one electrode to a grid
 
@@ -267,7 +267,7 @@ A **projected capacitive** screen lays transparent rows and columns at right ang
 
 **Analogy:** hearing a cough in row 2 and one in column 3, against asking seat by seat.
 **Picture:** two fingers, four crossings, two struck out.
-**Claims:** layers, self, mutual, combined, 9 by 12 [SOURCE 33]; rise and fall [SOURCE 32, 34]; counts [TESTED].
+**Claims:** [SOURCE 32, 33, 34]; counts [TESTED].
 **Lab:** `lab-screens-grid`.
 
 ### `touch-events`: What the software receives
@@ -278,8 +278,7 @@ In a web page the finger arrives as the **pointer events** that [the DOM chapter
 
 **Analogy:** a cloakroom ticket stays with the coat as it moves along the rail.
 **Picture:** snapshots, two slots, numbers appearing and going.
-**Claims:** slots [SOURCE 35]; pointer fields [SOURCE 36]; touch over I²C [SOURCE 38].
-**Lab:** `lab-screens-pointer`.
+**Claims:** [SOURCE 35, 36, 38].
 
 ### `mistakes`: Common mistakes
 
@@ -289,19 +288,21 @@ In a web page the finger arrives as the **pointer events** that [the DOM chapter
 - Treating refresh rate, response time and frame rate as one number.
 - Expecting a capacitive screen to respond to anything that presses.
 
-Then `practice`, `real` (your own resolution, scale and refresh rate) and `glossary-and-next-steps`, ending "Next: [TV and HDMI](#hdmi), which asks how the picture reaches the panel."
+**Then:** `practice`, `real` (your own resolution, scale and refresh rate) and `glossary-and-next-steps`, ending "Next: [TV and HDMI](#hdmi), which asks how the picture reaches the panel."
 
 **In short:** Pixels per degree decides how fine a screen looks. An LCD filters a backlight; an OLED makes light and wears where it works hardest. Active matrix gives each pixel a switch. A resistive screen reads a voltage; a capacitive one notices a change.
 
 ## 5. Labs
 
-All run offline with native controls and no animation: nothing flashes [SOURCE 37], and reduced motion needs no second version. Each says "simplified model, not a measured panel".
+All run offline, with native controls and no animation: nothing flashes [SOURCE 37], so reduced motion needs no second version. Buttons ignore `event.repeat`. Each says "simplified model, not a measured panel".
+
+No pointer lab: `probe.html` records the same events, which `dom#events` teaches.
 
 ### `lab-screens-density` (widget `scrdensity`)
 - **Evidence:** pixel count, pixels per inch, pitch, pixels per degree.
 - **Controls:** resolution (1920 × 1080, 3840 × 2160); diagonal (13, 27 inches); distance (30, 60, 120 cm).
 - **Question:** A 55-inch 4K television is watched from 250 cm, a 32-inch 4K monitor from 75 cm. Which shows more pixels per degree?
-- **Right:** The television.
+- **Right:** "The television: its greater distance outweighs its fewer pixels per inch."
 - **Wrong:** "The monitor": "It has more pixels per inch. Change only the distance and watch which line moves." / "The same, both are 4K": "Same count, but not the same angle for each pixel." / "The television, because it is bigger": "At one distance a bigger diagonal gives fewer pixels per degree."
 
 ### `lab-screens-fit` (`scrfit`)
@@ -312,7 +313,7 @@ All run offline with native controls and no animation: nothing flashes [SOURCE 3
 - **Wrong:** 96: "That is for a screen half as wide." / 384: "That is both bars together." / 480: "That is a 4:3 picture."
 
 ### `lab-screens-wear` (`scrwear`)
-- **Evidence:** grey test screen with each region's remaining light; black background costs nothing. Lab's rule: an hour at full level costs 0.01% of light. Not a real lifetime.
+- **Evidence:** grey test screen showing each region's remaining light; black costs nothing. Lab's rule, not a real lifetime: an hour at full level costs 0.01% of light, at half level half that. The moving logo spends a tenth of the hours in each of 10 separate places. Other regions keep 100%.
 - **Controls:** picture (still logo, moving logo); hours (500, 1000, 2000); logo level (50%, 100%).
 - **Question:** Panel A shows a still logo for 1,500 hours at 50%, panel B for 500 hours at 100%. Which has the stronger ghost under this rule?
 - **Right:** A.
@@ -333,38 +334,43 @@ All run offline with native controls and no animation: nothing flashes [SOURCE 3
 - **Wrong:** 11.1: "That is the hold time in milliseconds." / 30: "That is 60 Hz." / 90: "Smear is how far the object should have moved in one refresh."
 
 ### `lab-screens-resistive` (`scrresist`)
-- **Evidence:** two sheets with a press point, and only the two voltages (3.3 V supply), no percentages.
+- **Evidence:** two sheets, a press point and only the two voltages (3.3 V supply).
 - **Controls:** press position (click, touch or arrows, 10% steps); drive X or Y; pressed or lifted.
 - **Question:** X reads 2.475 V and Y reads 0.495 V. Where is the press, from the 0 V edges?
 - **Right:** 75% in X, 15% in Y.
-- **Wrong:** "15% and 75%": "The readings are swapped. Watch which moves as you press along X." / "25% and 85%": "That measures from the powered edges." / "One step gives both": "Only one sheet is driven at a time."
+- **Wrong:** "15% and 75%": "The readings are swapped. Watch which moves as you press along X." / "25% and 85%": "That measures from the powered edges." / "82.5% and 16.5%": "That divides by 3 V. The supply is 3.3 V."
 
 ### `lab-screens-grid` (`scrgrid`)
 - **Evidence:** self mode: changed rows, columns and candidate crossings; mutual mode: crossings whose coupling fell.
-- **Controls:** 6 × 8 grid of buttons (click, touch, or arrows and Space), at most two fingers; mode; clear.
+- **Controls:** 6 × 8 grid of buttons (click, touch, or arrows and Space), at most two fingers (pressing a held crossing lifts it; a third press only says "two fingers at most"); mode; clear.
 - **Question:** Three fingers rest in three different rows and columns. How many crossings can a self scan not rule out?
 - **Right:** 9.
 - **Wrong:** 3: "The scan reports rows and columns, not pairs." / 6: "That counts changed lines. Candidates are rows times columns." / 48: "Unchanged lines are ruled out."
 
-### `lab-screens-pointer` (`scrpointer`)
-- **Evidence:** log of real pointer events (type, ID, position, pressure, width, height) and a constructed two-finger sample.
-- **Controls:** pad with `touch-action: none`; keyboard virtual finger (arrows, Space), logged as "keyboard, not a pointer event"; show sample; clear.
-- **Question:** Another device logs pressure 0.5, width 1 and height 1 however you press. How hard and how wide was the contact?
-- **Right:** The log does not say; these are stand-ins.
-- **Wrong:** "Half force, one pixel wide": "A number that never changes is not a reading." / "Light force": "0.5 is a stand-in." / "The events are fake": "Real events carry these when nothing is measured."
-
 ## 6. Project
 
-`screens-project`, **What screen is in front of you?** core, 60 minutes. A Mac's built-in screen is enough. Files in `labs/screens/`, labelled as constructed: `screen.py`, `probe.html`, `touch-log.csv`, `cards.txt`, `NOTE.txt`.
+`screens-project`, **What screen is in front of you?** core, 60 minutes; a built-in screen will do. Files in `labs/screens/`: `screen.py`, `probe.html`, `touch-log.csv`, `card.txt`, `NOTE.txt`.
 
 1. **Question:** how fine is this screen from where you sit, and what did each tool tell you?
-2. **Collect:** `system_profiler SPDisplaysDataType` (**NOT RUN**; print no sample output, promise no field names); diagonal and native pixels from the maker's specification; your eye distance. Offline, measure the diagonal with a tape and, lacking a native count, say so and use card A.
+2. **Collect:** `system_profiler SPDisplaysDataType` (**NOT RUN**; print no sample output, promise no field names); diagonal and native pixels from the maker's specification; your eye distance. Offline, use a tape and, without a native count, `card.txt`.
 3. **Compute** with `screen.py`.
-4. **Probe** with `probe.html` (on a Mac: **NOT RUN**). CSS size times scale need not equal the native count; the frame figure is the browser's, not proof of the panel's rate.
-5. **Read the log** with your `contacts` function. A gesture runs from the first finger down until all are up. How many gestures, how many fingers, apart or together, which lifted first?
+4. **Probe:** reset the page zoom (⌘0), which changes the scale [SOURCE 25]. In `probe.html` press "Measure frames"; report CSS size, scale and frames per second. Click the pad; note pressure, width and height. (On a Mac: **NOT RUN**.) CSS size times scale need not equal the native count; the frame figure is the browser's, not the panel's rate.
+5. **Read the log:** save your `contacts` function, then these lines, as `read_log.py`, and run it.
 6. **Report** each figure with its source (measured, maker's claim, computed, supplied) and what was not tested.
 
-**Pass:** correct density and pixels per degree for the stated inputs; native and reported sizes kept apart; log read as a tap, then two fingers spreading, number 42 lifting first; limits stated. **Fail:** invented output, or a supplied figure presented as measured.
+```python step:read-log
+rows = [line.split(",") for line in open("touch-log.csv").read().split()[1:]]
+events = [(code, int(value)) for _, code, value in rows]
+times = [int(t) for t, code, _ in rows if code == "SYN"]
+for t, frame in zip(times, contacts(events)):
+    print(t, frame)
+```
+
+It prints six snapshots at 0, 90, 600, 800, 1000 and 1040 ms [TESTED].
+
+A gesture runs from the first finger down until all are up. The project's rule: a **tap** is one finger that does not move and lifts within 300 ms. For each: how many fingers, a tap or not, apart or together, which lifted first?
+
+**Pass:** correct density and pixels per degree for the stated inputs; native and reported sizes kept apart; the log read as a tap (90 ms), then two fingers spreading, number 42 lifting first; limits stated. **Fail:** invented output or a supplied figure called measured.
 
 ```python file:screen.py
 import sys
@@ -393,42 +399,51 @@ pixels per inch: 227.0
 pixels per degree: 78.0 at 50.0 cm
 ```
 
-`probe.html` (**to be written; NOT RUN**) shows `screen.width` × `height`, `devicePixelRatio`, frames per second from `requestAnimationFrame`, and the last pointer event on a pad.
+`probe.html` (**to be written; NOT RUN**): one offline page that sends and stores nothing.
 
-`touch-log.csv` (constructed, not recorded from a device):
+- **Screen:** `screen.width` × `screen.height` (CSS px), `devicePixelRatio` (device px per CSS px) and their products (device px), read at the button press.
+- **Frames:** "Measure frames" takes 121 `requestAnimationFrame` time stamps and shows the median of the 120 gaps (ms, one decimal) and 1000 ÷ that median (frames per second, whole). If the tab is hidden during the run: "tab was hidden: measure again". Nothing animates.
+- **Pad:** focusable, `touch-action: none`. Beside it a read-only text box of CSV with the header `time_ms,type,pointerType,pointerId,x,y,pressure,width,height`, and `no event yet` until the first row.
+- **Fields:** `time_ms` is `event.timeStamp`, rounded (ms since the page opened); `x`, `y` are `offsetX`, `offsetY`; `x`, `y`, `width`, `height` are CSS px; `pressure` runs from 0 to 1.
+- **Rows:** `pointerdown`, `pointerup`, `pointercancel`, and `pointermove` while pressed. A key press on the pad (not a repeat) adds `time_ms,keydown,keyboard,,,,,,` since a key is not a pointer. After 200 rows: "log full: reload".
+
+`touch-log.csv` (constructed):
 
 ```csv file:touch-log.csv
-SLOT,0
-ID,41
-X,540
-Y,960
-SYN,0
-ID,-1
-SYN,0
-ID,42
-X,400
-Y,900
-SLOT,1
-ID,43
-X,680
-Y,1020
-SYN,0
-SLOT,0
-X,300
-Y,840
-SLOT,1
-X,780
-Y,1080
-SYN,0
-SLOT,0
-ID,-1
-SYN,0
-SLOT,1
-ID,-1
-SYN,0
+time_ms,code,value
+0,SLOT,0
+0,ID,41
+0,X,540
+0,Y,960
+0,SYN,0
+90,ID,-1
+90,SYN,0
+600,ID,42
+600,X,400
+600,Y,900
+600,SLOT,1
+600,ID,43
+600,X,680
+600,Y,1020
+600,SYN,0
+800,SLOT,0
+800,X,300
+800,Y,840
+800,SLOT,1
+800,X,780
+800,Y,1080
+800,SYN,0
+1000,SLOT,0
+1000,ID,-1
+1000,SYN,0
+1040,SLOT,1
+1040,ID,-1
+1040,SYN,0
 ```
 
-`cards.txt`: A, "ZXQ MONITOR: 27 inch, 3840 × 2160, LCD with LED backlight, 60 Hz". B, "ZXQ PHONE: 6.1 inch, 2556 × 1179, AMOLED, up to 120 Hz". Invented.
+`card.txt` (invented): "ZXQ MONITOR: 27 inch, 3840 × 2160, LCD with LED backlight, 60 Hz".
+
+`NOTE.txt`: "Written for this book. The log and card are constructed. probe.html sends and stores nothing."
 
 ## 7. Practice
 
@@ -509,20 +524,17 @@ assert contacts(e) == [{7: (10, 20)}, {7: (10, 20), 8: (50, 60)}, {7: (10, 20), 
 
 **Changes outside this chapter:**
 1. `data/placements.json`: `move` gets `"screens": {"part": "found", "file": "0351", "section": ""}`; `art` gets `"screens": "A screen puts light into dots, and a second layer notices where your finger is."`
-2. `hardware#next` (the placeholder and R9's draft both point at `hdmi`): the last line becomes `Next: [Screens and Touch](#screens), which takes apart the panel and the touch layer.`
-3. `hdmi` (R7): the paragraph of section 2; and a first sentence for its opening, so that it follows on: "[Screens and Touch](#screens) took the panel apart. This chapter asks how the picture reaches it."
-4. `docs/restructure/BLUEPRINT.md`, table row 5: add `screens` after `hardware` (`tools/restructure.py` reads the order there).
-5. `data/part_openers.json`, `found`: after "words from an advertisement." add "It then takes a screen apart, to see how it makes light and notices a finger."
+2. `hardware#next` (replaces the placeholder's line and `hardware.md`'s draft; tell R9): `Next: [Screens and Touch](#screens), which takes apart the panel and the touch layer.`
+3. `hdmi` (R7): the paragraph of section 2; and a new first sentence for its opening: "[Screens and Touch](#screens) took the panel apart. This chapter asks how the picture reaches it."
+4. `docs/restructure/BLUEPRINT.md`, `found` row: add `screens` after `hardware` (`tools/restructure.py` reads the order there), make 6 chapters 7 and recompute the hours.
+5. `data/part_openers.json`, `found`: after "what a slow or stuck computer is telling you." add "It also takes a screen apart, to see how it makes light and notices a finger." So "one such machine" is still the computer.
+6. `src/ws-0-paths.js`: do not add `screens`: nothing on "Systems and hardware" needs it, and `hdmi` is not on that path.
 
 ## 9. Open questions for Gotti
 
 1. May R7 make the two `hdmi` changes of section 8, item 3?
-2. Name Apple's touchscreen Mac of 28 October 2026 once as a dated example (proposed), or keep product news out?
-3. Keep all eight labs, or drop `lab-screens-pointer` (5 minutes less), since `dom` teaches events?
 
 ## 10. Sources
-
-All vendor claims are the vendor's.
 
 1. Japan Display, Display Basics. https://www.j-display.com/en/product_tech/displaybasic.html
 2. Corning, Display glossary. https://www.corning.com/emea/en/products/display-glass/resources/glossary-page.html
@@ -530,7 +542,7 @@ All vendor claims are the vendor's.
 4. Samsung Display, Thin Film Transistor. https://global.samsungdisplay.com/29136/
 5. Samsung Display, Organic Layers. https://global.samsungdisplay.com/28687/
 6. Samsung Display, Diamond Pixel. https://global.samsungdisplay.com/29043/
-7. LG, IPS technology. https://www.lg.com/uk/business/information-display/technology-solution/ips-technology/
+7. LG, IPS technology. https://www.lg.com/uk/business/commercial-display/resources-guides/technology-solution/ips-technology/
 8. Apple, Super Retina display (OLED). https://support.apple.com/en-us/109039
 9. Universal Display, Phosphorescent blue OLEDs. https://oled.com/blog/unlocking-blue-a-deep-dive-into-phosphorescent-blue-oleds/
 10. Samsung India support, AMOLED and Super AMOLED (dated 15 November 2023). https://www.samsung.com/in/support/mobile-devices/what-is-the-difference-between-amoled-and-super-amoled/
@@ -538,21 +550,21 @@ All vendor claims are the vendor's.
 12. Samsung Display, Touch Screen Panel. https://global.samsungdisplay.com/29072/
 13. Samsung Levant, "The Wall" press release, 2018. https://www.samsung.com/levant/news/local/samsung-unveils-the-wall-the-worlds-first-modular-microled-146-inch-tv/
 14. Daktronics, pixel pitch. https://www.daktronics.com/en-us/support/kb/000030569
-15. ITU-R BT.601-7. https://www.itu.int/rec/R-REC-BT.601
-16. ITU-R BT.1543-1. https://www.itu.int/rec/R-REC-BT.1543
-17. ITU-R BT.709-6. https://www.itu.int/rec/R-REC-BT.709
-18. ITU-R BT.2020-2. https://www.itu.int/rec/R-REC-BT.2020
+15. ITU-R BT.601-7. https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf
+16. ITU-R BT.1543-1 (720p at 60 Hz). https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1543-1-201506-I!!PDF-E.pdf
+17. ITU-R BT.709-6. https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf
+18. ITU-R BT.2020-2. https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2020-2-201510-I!!PDF-E.pdf
 19. DCI, Digital Cinema System Specification. https://dcss.dcimovies.com/latest/dcss.html
 20. LG, 34-inch 21:9 monitor. https://www.lg.com/uk/monitors/ultrawide/34wq75c-b/
 21. W3C, CSS Values and Units 4. https://www.w3.org/TR/css-values-4/
 22. Apple (archive), High Resolution Explained. https://developer.apple.com/library/archive/documentation/GraphicsAnimation/Conceptual/HighResolutionOSX/Explained/Explained.html
 23. Apple, Change your Mac display's resolution. https://support.apple.com/guide/mac-help/change-your-displays-resolution-mchl86d72b76/mac
 24. Apple, Change the refresh rate. https://support.apple.com/en-us/102297
-25. Apple Newsroom, MacBook Pro announcement, 28 October 2026. https://www.apple.com/newsroom/2026/10/apple-unveils-groundbreaking-macbook-pro-with-proled-xdr-display/
+25. W3C, CSSOM View (editor's draft), devicePixelRatio. https://drafts.csswg.org/cssom-view/
 26. WHATWG HTML, event loop processing model. https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model
 27. TI SNLA191, row delays in an AMLCD. https://www.ti.com/lit/an/snla191/snla191.pdf
 28. TI SNLA185, LCD response time compensation. https://www.ti.com/lit/an/snla185/snla185.pdf
-29. VESA, ClearMR. https://vesa.org/featured-articles/vesa-brings-clarity-to-motion-blur-in-digital-displays-with-new-compliance-test-specification-and-logo-program/
+29. ITU-R BT.1847-1 (720p at 50 Hz). https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1847-1-201506-I!!PDF-E.pdf
 30. Microchip AVR341, resistive touch controller. https://ww1.microchip.com/downloads/en/Appnotes/doc8091.pdf
 31. TI SLYT209A, resistive touch screens. https://www.ti.com/lit/an/slyt209a/slyt209a.pdf
 32. TI CapTIvate guide, capacitive sensing basics. https://software-dl.ti.com/msp430/msp430_public_sw/mcu/msp430/CapTIvate_Design_Center/1_83_00_08/exports/docs/users_guide/html/CapTIvate_Technology_Guide_html/markdown/ch_basics.html

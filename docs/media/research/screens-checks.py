@@ -16,9 +16,6 @@ BRIEF = (HERE / "screens.md").read_text(encoding="utf-8")
 sys.path.insert(0, str(ROOT / "tools"))
 from restructure import EACH, PACE, in_fives  # noqa: E402  the one formula of Task 1.4
 
-LAB_WORDS, RUN_WORDS = 100, 30  # text still to write around each lab and run block
-
-
 def require(*phrases):
     for phrase in phrases:
         assert phrase in BRIEF, f"brief is missing: {phrase}"
@@ -42,7 +39,7 @@ def run(code, argv=None):
 
 
 def sections():
-    """One row per section of part 4: name, drafted words, words still to write, code lines, run blocks, labs."""
+    """One row per section of part 4: name, words (draft and analogy), code lines, run blocks, labs."""
     body = BRIEF.split("## 4. Sections")[1].split("## 5. Labs")[0]
     rows = []
     for chunk in re.split(r"^### ", body, flags=re.M)[1:]:
@@ -50,11 +47,12 @@ def sections():
         name = head.split("`")[1] if "`" in head else "opening"
         codes = re.findall(r"```python run:\w+\n(.*?)```", text, re.S)
         labs = len(re.findall(r"^\*\*Lab:\*\*", text, re.M))
-        draft = re.split(r"\*\*(?:Analogy:|Picture)", text)[0]
+        draft = re.split(r"\*\*(?:Analogy:|Picture|Then:)", text)[0]
         draft = re.sub(r"```.*?```", " ", draft, flags=re.S)
+        draft += " " + " ".join(re.findall(r"^\*\*Analogy:\*\*(.*)$", text, re.M))
         words = len([w for w in draft.split() if re.search(r"\w", w)])
         lines = sum(bool(x.strip()) for c in codes for x in c.splitlines())
-        rows.append((name, words, labs * LAB_WORDS + len(codes) * RUN_WORDS, lines, len(codes), labs))
+        rows.append((name, words, lines, len(codes), labs))
     return rows
 
 
@@ -90,7 +88,16 @@ def project():
 
     solved = {}
     exec(block("python", "solution:screens-ex-contacts"), solved)
-    events = [(c, int(v)) for c, v in (line.split(",") for line in block("csv", "file:touch-log.csv").split())]
+    log = block("csv", "file:touch-log.csv")
+    assert log.split()[0] == "time_ms,code,value"
+    reader = {"contacts": solved["contacts"], "open": lambda name: io.StringIO(log)}
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        exec(block("python", "step:read-log"), reader)
+    printed = out.getvalue().splitlines()
+    assert [int(line.split()[0]) for line in printed] == [0, 90, 600, 800, 1000, 1040], printed
+    require("six snapshots at 0, 90, 600, 800, 1000 and 1040 ms")
+    events, times = reader["events"], reader["times"]
     frames = solved["contacts"](events)
     assert frames == [
         {41: (540, 960)},
@@ -100,6 +107,7 @@ def project():
         {43: (780, 1080)},
         {},
     ], frames
+    assert times[1] - times[0] == 90 < 300, "the first gesture is a tap by the project's rule"
     assert math.dist(*frames[3].values()) > math.dist(*frames[2].values()), "the two fingers spread apart"
 
 
@@ -136,6 +144,7 @@ def numbers():
     assert 1800 / 90 == 20 and round(1000 / 90, 1) == 11.1 and 1800 / 60 == 30
 
     # resistive: the lab steps in 10 %, so neither answer can be produced on it
+    assert (round(2.475 / 3 * 100, 1), round(0.495 / 3 * 100, 1)) == (82.5, 16.5)  # the 3 V mistake
     x, y = round(2.475 / 3.3 * 100, 6), round(0.495 / 3.3 * 100, 6)
     assert (x, y) == (75, 15) and x % 10 and y % 10
     assert 1.65 / 3.3 == 0.5
@@ -148,27 +157,33 @@ def numbers():
     candidates = lambda touches: len({r for r, _ in touches}) * len({c for _, c in touches})
     assert candidates([(2, 3), (5, 7)]) == 4 and candidates([(0, 0), (1, 1), (2, 2)]) == 9
 
-    # the wear lab's own rule: 0.01 % of light for each hour at full level
-    a, b = 1500 * 0.5 * 0.01, 500 * 1.0 * 0.01
-    assert (a, b) == (7.5, 5.0)
+    # the wear lab's own rule: 0.01 % of light for each hour at full level;
+    # the moving logo shares the same hours over 10 places that do not overlap
+    left = lambda hours, level, places: round(100 - hours / places * level * 0.01, 6)
+    for hours in (500, 1000, 2000):
+        for level in (0.5, 1.0):
+            still, each = left(hours, level, 1), left(hours, level, 10)
+            assert round(10 * (100 - each), 6) == round(100 - still, 6), "moving the logo spreads the same wear"
+    assert (left(2000, 1.0, 1), left(2000, 1.0, 10)) == (80, 98)
+    assert (100 - left(1500, 0.5, 1), 100 - left(500, 1.0, 1)) == (7.5, 5.0)
 
 
 def study_time(runs, exercise_ids):
     rows = sections()
-    words = sum(r[1] + r[2] for r in rows)
-    lines = sum(r[3] for r in rows)
-    assert sum(r[4] for r in rows) == runs
+    words = sum(r[1] for r in rows)
+    lines = sum(r[2] for r in rows)
+    assert sum(r[3] for r in rows) == runs
     labs = len(re.findall(r"^### `lab-screens-", BRIEF, re.M))
-    assert sum(r[5] for r in rows) == labs
+    assert sum(r[4] for r in rows) == labs
     think = len(re.findall(r"^- `screens-ex-", BRIEF, re.M))
     questions = len(re.findall(r"^\d+\. ", BRIEF.split("**Checkpoint `screens-check`**")[1].split("**Glossary terms:**")[0], re.M))
     total = (words / PACE["words"] + lines / PACE["code"] + runs * EACH["run"] + labs * EACH["lab"]
              + len(exercise_ids) * EACH["py"] + think * EACH["think"] + questions * EACH["question"])
-    assert (runs, labs, len(exercise_ids), think, questions) == (5, 8, 2, 4, 10)
+    assert (runs, labs, len(exercise_ids), think, questions) == (5, 7, 2, 4, 10)
     assert 90 <= in_fives(total) <= 200
-    cells = [f"`{r[0]}` {r[1]}+{r[2]}/{r[3]}/{r[4]}/{r[5]}" for r in rows]
-    sums = "{}+{}/{}/{}/{}".format(*[sum(r[i] for r in rows) for i in range(1, 6)])
-    table = ["Per section, drafted+to write/code lines/run blocks/labs: " + "; ".join(cells) + f". **Sum** {sums}."]
+    cells = [f"`{r[0]}` {r[1]}/{r[2]}/{r[3]}/{r[4]}" for r in rows]
+    sums = "/".join(str(sum(r[i] for r in rows)) for i in range(1, 5))
+    table = ["Per section, words/code lines/run blocks/labs: " + "; ".join(cells) + f". **Sum** {sums}."]
     values = {"WORDTABLE": "\n".join(table), "WORDS": f"{words:,}", "WMIN": f"{words / PACE['words']:.1f}",
               "LINES": str(lines), "LMIN": f"{lines / PACE['code']:.1f}", "TOTAL": f"{total:.1f}", "STATED": str(in_fives(total))}
     return values
@@ -189,7 +204,8 @@ def shape():
     cited = {int(n) for group in re.findall(r"\[SOURCE ([\d, ]+)", BRIEF) for n in group.split(",") if n.strip()}
     listed = {int(n) for n in re.findall(r"^(\d+)\. ", BRIEF.split("## 10. Sources")[1], re.M)}
     assert cited <= listed, f"cited but not listed: {sorted(cited - listed)}"
-    assert "openstax" not in BRIEF.lower() and "UNVERIFIED" not in BRIEF
+    for barred in ("openstax", "ss64.com", "ccrma.stanford", "macbook", "UNVERIFIED"):
+        assert barred.lower() not in BRIEF.lower(), f"the brief holds: {barred}"
     return count
 
 

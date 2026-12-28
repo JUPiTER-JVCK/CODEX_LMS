@@ -1,140 +1,80 @@
-FIX
+PASS
 
-Review of `screens.md` (md5 `9cdffc8c…`) and `screens-checks.py` (`fe8ddd67…`), 28 December 2026, against `hardware.md`, `circuits.md`, `images.md` and `sound.md` as they stood that morning (all still changing). The checks file exits 0 and every number I recomputed is right. Findings 1 to 7 must be fixed before Gate 1. Findings 8 to 18 are smaller. The brief has 5,996 of 6,000 words, so each addition needs a cut.
+Second review of `screens.md`, md5 `57802b5043c2b18dc35b71909e1b30f6`, with `screens-checks.py`, md5 `87ac6b4cab672a725ab91b9b03e51f0f`, 28 December 2026. The checks file exits 0 (104.1 minutes, 5,992 of 6,000 words). All 18 findings of the first review are closed. Nothing new would make the chapter wrong, unsafe, unbuildable or outside the rules. Eight small points for the builder and three for the lead follow.
 
-## Must fix
+## The first 18 findings
 
-1. **Section 2, new paragraph for `hdmi#panels`: it drops the words "liquid crystals", which the `hdmi` checkpoint still uses.**
-   - Quoted: "an LCD passes or blocks the light of a backlight".
-   - Today's paragraph says "The liquid crystals pass or block that light." It is the only place in `hdmi` that says so before the practice. Checkpoint question 1 offers "From each liquid crystal" and explains "The liquid crystals pass or block the backlight."
-   - Write: "in an LCD, liquid crystals pass or block the light of a backlight". Everything else a reader of `hdmi` needs survives: backlight, LED sets, MiniLED, self-lit pixel, black switched off, panel type against HDMI mode. `lab-hdmi-panel` needs nothing more.
+| # | Finding | State |
+| --- | --- | --- |
+| 1 | `hdmi#panels` lost "liquid crystals" | closed: "in an LCD, liquid crystals pass or block the light of a backlight" |
+| 2 | log could not show a tap; no way to load it | closed: a time column, a stated rule (300 ms) and a loader that runs |
+| 3 | `probe.html` underspecified | closed: I built it from the text and it worked (below) |
+| 4 | density lab, two right choices | closed: the right choice now carries the reason |
+| 5 | wear lab, moving logo without a rule | closed: a tenth of the hours in each of 10 separate places |
+| 6 | OLED lab before OLED | closed: the link is at the end of `oled` |
+| 7 | `screens-ex-card` not answerable | closed: `led-walls` now says "usually an LCD with an LED backlight" |
+| 8 | missing homes | closed: `opencv#image-resampling`, `machine#memory`, `dom#ref-perf` and `pr-game` are named |
+| 9 | "one such machine" in the part opener | closed: the sentence now stands after "telling you." |
+| 10 | `BLUEPRINT.md` counts, study path | closed: both are decided, with a reason |
+| 11 | two last lines for `hardware#next` | closed in this brief; see "For the lead" |
+| 12 | opening did not follow on | closed: "One part of the computer is left: the one you look at." |
+| 13 | resistive lab, a choice that was no answer | closed: "82.5% and 16.5%", with the right message |
+| 14 | pointer lab answered by its own section | closed: the lab is gone |
+| 15 | held keys | closed: "Buttons ignore `event.repeat`", and the third finger has a rule |
+| 16 | 720p at 50 Hz; ITU pages with titles only | closed: BT.1847 added, PDFs cited |
+| 17 | unsupported claims | closed: VESA, "modules" and "saves work" are removed; "Apple tracks"; new LG address |
+| 18 | flat word allowance, unused card, empty note | closed |
 
-2. **Section 6, step 5 and Pass: the log cannot show "a tap", and the reader has no way to load it.**
-   - Quoted: "log read as a tap, then two fingers spreading".
-   - `touch-log.csv` has no times. Finger 41 goes down and up without moving, which fits a tap and a long press equally well. Step 5 does not ask for the word either. Ask for "one finger, no movement; the log has no times, so tap or long press is unknown", or add a constructed time column.
-   - `contacts(events)` takes a list of `(code, number)` pairs. The file holds lines of text. Neither the step nor `screen.py` turns one into the other. Give that line of code, or ask for it.
+## What I checked again
 
-3. **Section 6, `probe.html`: not specified well enough to build.**
-   - Quoted: "shows `screen.width` × `height`, `devicePixelRatio`, frames per second from `requestAnimationFrame`, and the last pointer event on a pad."
-   - Missing: how the frame figure is made (how many frames, mean or median, start button or continuous, what a hidden tab shows); which fields of the event; what stands there before the first event; how the pad works by keyboard; the unit beside each number; that nothing is sent or stored.
-   - The scale is wrong on a zoomed page. The CSSOM View draft computes `devicePixelRatio` "at document's current page zoom" (https://drafts.csswg.org/cssom-view/). Step 4 multiplies size by scale, so tell the reader to reset the zoom first (⌘0).
-   - Step 4 does not say what to write down. Name the three figures for the report.
+**Study time: 105 is right.** I turned the drafts, analogies, headings, tables, run blocks and labs into real blocks and gave them, with the practice items, to `minutes()`: 104.9, shown as 105. The brief says 104.1, because it leaves out the headings and counts words slightly differently. Nothing is padded.
 
-4. **Section 5, `lab-screens-density`: two choices give the right answer.**
-   - Quoted: right, "The television."; wrong, "The television, because it is bigger".
-   - The question is only "Which shows more pixels per degree?". Both name the television, and the one marked right gives no reason. Put a reason in the right choice, for example "The television: the greater distance outweighs its lower pixels per inch".
+**The pointer lab.** Nothing refers to it any more, except the line that says why there is none. Capacitive sensing is still taught in `capacitive` and `touch-grid`, and touchscreens in those two, `resistive` and `touch-events`. They are practised in `lab-screens-resistive`, `lab-screens-grid`, `screens-ex-contacts`, `screens-ex-glove`, checkpoint questions 9 and 10, and project steps 4 and 5. All twelve coverage rows still have a section.
 
-5. **Section 5, `lab-screens-wear`: the moving logo has no rule.**
-   - Quoted: "picture (still logo, moving logo)".
-   - The rule covers a still logo only. Nothing says how many places the moving logo visits, how its hours are shared out, or what the regions beside it do. The builder would have to invent the result. State it, for example "moves over 10 places, a tenth of the hours in each".
+**`probe.html`, built from the specification and run in headless Chromium on Linux.** NOT RUN on a Mac or in Safari.
+- Every part could be written from the text. The screen block, 121 time stamps, median (16.7 ms, 60 frames per second), header, `no event yet`, key row and the stop after 200 rows all worked.
+- A mouse press logged pressure 0.5, width 1 and height 1, as `touch-events` says. Two injected touches logged two `pointerId` values with their own widths.
+- It made no request except for itself and stored nothing. That page was my own, so test the real one again.
+- I did not test the "tab was hidden" message.
 
-6. **Section 4, `lcd`: the reader is sent to the OLED lab before OLED is taught.**
-   - Quoted: "Then try the [lab in the next chapter](#hdmi/panels)."
-   - `lab-hdmi-panel` refuses to check until both panel cards have been opened, and it asks what an OLED pixel does when black. `oled` is the next section. Move the sentence to the end of `oled`.
+**The CSV and `contacts()`.** The pairs come from `touch-log.csv`, not from the probe. The step's five lines turn it into `(code, number)` pairs, and `contacts()` takes them. The probe's CSV has other columns and is only read by eye. The brief does not claim otherwise.
 
-7. **Section 7, `screens-ex-card`: this chapter never gives the answer.**
-   - Quoted: "Most likely LCD with LED backlight", and in `led-walls`: "A shop's "LED television" is [something else](#hdmi/panels)."
-   - "Something else" is all this chapter says, and the explanation is in the chapter after it. Write "is usually an LCD with an LED backlight ([more](#hdmi/panels))". That is within the two sentences rule 5 allows.
+**The project, from the supplied files in an empty folder.** `screen.py` prints the four lines shown. `read_log.py`, made as step 5 says, prints snapshots at 0, 90, 600, 800, 1000 and 1040 ms. By the stated rule the first gesture is a tap (90 ms, no movement). In the second, two fingers move apart and 42 lifts first. No step needs an external screen. `system_profiler` stays NOT RUN and is marked so.
 
-## Smaller
-
-8. **Section 2: homes that are missing.**
-   - `opencv#image-resampling` teaches how a picture is recalculated for other pixels (interpolation). `pixels` ("recalculated to fit, which can soften edges") and `tv-names` ("Scaling spreads a picture out") touch it.
-   - `dom#reference` (card `cmd-requestanimationframe`) already says "usually 60 times a second (more on ProMotion displays)" and "not at all in background tabs". `refresh` and `probe.html` need that link.
-   - `pr-game` already uses `touch-action: none`. `machine#memory` shows one transistor and one store of charge per cell, the same idea as the active matrix.
-   - No concept called new has a full home today. `hdmi#timing` does not explain what a panel does between frames.
-
-9. **Section 8, item 5: the new sentence breaks the next one.**
-   - Quoted: "It then takes a screen apart, to see how it makes light and notices a finger."
-   - The opener goes on: "Then it asks how one such machine pretends to be hundreds". "One such machine" would now be the screen. Change that to "how one such computer", or put the new sentence after it.
-
-10. **Section 8, item 4 and one change not listed.**
-    - The `found` row of `BLUEPRINT.md` also states 6 chapters and 4 hours. Both change.
-    - `src/ws-0-paths.js:39` lists the "Systems and hardware" path. `hardware.md` and `circuits.md` each propose adding their chapter. Say whether `screens` joins it.
-
-11. **Section 8, item 2: two briefs give different last lines for `hardware#next`.**
-    - `hardware.md` drafts "Next: [TV and HDMI](#hdmi)…" and lists `#screens` only under "Links to add later". `hardware` is built after `screens`, so a builder who copies its draft would make "Next" false again. The line in this brief must win, and the lead has to tell R9.
-    - With that done, no "next" or "last chapter" is false: `machine` → `hardware` → `screens` → `hdmi` → `hw-embedded`. `hdmi` and `hw-embedded` do not say "last chapter".
-
-12. **Section 4, opening: it does not start from where the last chapter ended** (`STYLE.md`).
-    - Quoted: "You press a glass rectangle and a button moves under your finger."
-    - `hardware.md` ends with "One part has been left out on purpose, the one you look at." Half a sentence can pick that up.
-
-13. **Section 5, `lab-screens-resistive`: one choice does not answer the question.**
-    - Quoted: "Where is the press, from the 0 V edges?" with the choice "One step gives both".
-    - Replace it with a position, for example "82.5% in X, 16.5% in Y" for a reader who divides by 3 V instead of 3.3 V.
-
-14. **Section 5, `lab-screens-pointer`: the section already states the answer.**
-    - `touch-events` says "`pressure` is 0.5 while pressed; with no contact size, width and height are 1. These are stand-ins." The right choice is "these are stand-ins". No reader needs the lab for it. Move that explanation below the lab, or ask about the two-finger sample instead.
-    - "A number that never changes is not a reading" is too strong. Write "may not be a reading". This bears on open question 3.
-
-15. **Section 5, "no animation: nothing flashes": true only if held keys are ignored.**
-    - A held Enter key repeats the click on "Next row" in `lab-screens-matrix`, so the marked row could jump many times a second. Ask the builder to ignore `event.repeat`.
-    - The rest is right: all labs are still, so reduced motion needs no second version, and the touch labs name mouse and keyboard controls. Say what `lab-screens-grid` does when a third finger is placed.
-
-16. **Section 4, `tv-names`: 720p is defined in two places.**
-    - Quoted: "720p | 1280 × 720 | progressive | ITU-R BT.1543".
-    - BT.1543 is for "the 60 Hz environment". BT.1847 is the one for 50 Hz, which much of the world uses (https://www.itu.int/rec/R-REC-BT.1847). Add it.
-    - Sources 15 to 18 link to pages that show only titles. The figures and "interlace" are in the PDF of each. Cite the PDFs.
-
-17. **Sources and claims.**
-    - [SOURCE 29] (VESA): cannot open. The site answered 403. "VESA measures the blur itself, not a quoted response time" stays unconfirmed by me. No lab or practice item needs it.
-    - `led-walls`: "on modules mounted side by side" is on neither of the pages cited for LED walls (14, 41). Source 13 says "module-based", but of MicroLED.
-    - `refresh`: "a lower rate for a still page saves work" has no source.
-    - `oled`: "Makers track how much each pixel has worked" rests on Apple alone. Write "Apple tracks", or add a second maker.
-    - [SOURCE 7] redirects to https://www.lg.com/uk/business/commercial-display/resources-guides/technology-solution/ips-technology/.
-
-18. **Section 1 and section 6: loose ends.**
-    - 950 of the 2,922 words (a third) are a flat allowance, 100 for each lab and 30 for each run block. Say what they hold, or state 110 minutes. The range is not at risk (see below).
-    - Card B in `cards.txt` is used in no step, and `NOTE.txt` has no content.
-
-## Checked and right
-
-**Three numbers, recomputed my own way.** 27-inch 4K monitor, from the pixel pitch in millimetres: 67.28 pixels per degree at 60 cm, 134.55 at 120 cm. Density lab: 137.6 (television) against 71.0 (monitor). 16:10 on 3840 × 2160: 3,456 wide, 192 each side. Also right: 312 and 350 square inches; 6.2 pF; 20 px of smear; 75% and 15%; 9 crossings; wear 7.5% against 5%. The touch log, read with my own code: finger 41 alone, then 42 and 43 moving apart, 42 up first. An independent `fit` passes all four checks.
-
-**Study time.** With `PACE` and `EACH`: 113.4, shown as 115. My own count of the drafts is 1,990 words (the brief says 1,972), plus 138 in the analogies, which the brief leaves out. With no allowance at all the result is 109.5, with all of it 114.2. The chapter is inside 90 to 200 and is not padded.
-
-**Coverage.** All twelve rows have a section: Display device `screen-types`; OLED `oled`; LCD `lcd`; LED displays `led-walls`; AMOLED and Super AMOLED `pixel-matrix`; HDTV `tv-names`; Capacitive sensing `capacitive`; Touchscreens `resistive`, `touch-grid`, `touch-events`; Display resolution `pixels`; Aspect ratio `shapes`; Refresh rate `refresh`.
-
-**Super AMOLED.** The source is the maker's own: Samsung's support page for India on samsung.com, "Last Update date: Nov 15. 2023". It says "it integrates touch-sensors and the actual screen in a single layer". Samsung Display's own press release (source 11) supports the date 2010 for touch inside the panel.
-
-**Open question 2, the Mac with touch: verified at apple.com.** Apple Newsroom, 28 October 2026: "Apple unveils groundbreaking MacBook Pro with PROLED XDR Display and Touch for the first time on Mac", "tandem OLED", "the touch sensor is built directly into the display panel — not layered on top of it". If it is named, keep it apart from the Super AMOLED row. That name is Samsung's.
-
-**`hdmi`.** No locked box and no permanent ID is touched. `hdmi` has no `danger`, `warn` or `gotcha` box. No new lab repeats `lab-hdmi-panel`.
-
-**IDs.** `screens`, the eight `lab-screens-…`, the six `screens-ex-…`, `screens-check`, `screens-project` and the eight widget names occur nowhere else in the repository.
-
-**Labs.** No control setting or result shows the asked answer in any of the eight. Exactly one choice is right in all but the density lab (finding 4).
-
-**Project.** It works with no external screen, and every step can be done on a Mac with the supplied files. Pixels per inch and per degree show what they should. The frame figure is rightly called the browser's.
-
-**Links.** Every book link I followed exists: `machine#switch`, `#gpu`; `css#units`, `#responsive`; `html#images`; `dom#events` (it does teach `pointerdown`); `hw-embedded#i2c`, `#voltage`; `rf-physics#polarisation`; `hdmi#panels`, `#timing`, `#control`. `sound#sampling` is in the current `sound.md` and does explain the converter.
-
-## Sources, one by one
+**Sources.** Only 25 and 29 were given new pages, and 7 and 15 to 18 new addresses. Every other number still names the page it named before, and each `[SOURCE n]` fits its place. Opened now:
 
 | Source | Claim | Result |
 | --- | --- | --- |
-| 1 | subpixels; LCD layers and voltage | supported |
-| 2 | kinds of screen; colour filter; active and passive matrix | supported |
-| 3, 4 | colour filter; transistor sets the OLED current | supported |
-| 5, 6 | electrons and holes; twice as many green subpixels | supported |
-| 7 | IPS, parallel to the glass, less colour change | supported, address moved |
-| 8 | persistence goes after minutes; burn-in; per-pixel adjustment | supported, for Apple |
-| 9 | blue, photon energy, tandem | supported (vendor) |
-| 10, 11, 12 | Super AMOLED; touch in the panel 2010; resistive needs pressure | supported |
-| 13, 14 | MicroLED, 146 inches, no backlight or filter; pitch | supported |
-| 15, 16, 17, 18 | television formats | supported in the PDFs, not on the linked pages; 16 for 60 Hz only |
-| 19, 20 | cinema 4K; 3440 × 1440 sold as 21:9 | supported |
-| 21, 22, 23, 24 | CSS pixel; points; scaled sizes; ProMotion up to 120 Hz | supported |
-| 25 | MacBook Pro, 28 October 2026 | supported |
-| 26, 27, 28 | browser and refresh rate; rows hold; response time | supported |
-| 29 | ClearMR | cannot open (403) |
-| 30, 31 | resistive sheets, five-wire, calibration, divider | supported |
-| 32, 33, 34 | capacitance, 20 and 100 pF, baseline, self and mutual, 9 by 12 | supported |
-| 35, 36, 38 | slots and −1; 0.5 and 1 as defaults; touch over I²C | supported |
-| 37 | three flashes | supported |
-| 39, 40 | polariser; dimming and halo | supported |
-| 41 | one red, one green, one blue LED per pixel | supported; nothing on modules |
-| 42 | eye tracking and hold | supported |
+| 7 | IPS, parallel to the glass | supported, address correct |
+| 15, 16, 17, 18 | television formats | supported in the PDFs |
+| 25 | page zoom changes `devicePixelRatio` | supported: "at document's current page zoom" |
+| 29 | 720p at 50 Hz is BT.1847 | supported: "in the 50 Hz environment" |
 
-No page contained instructions aimed at an agent. openstax.org was not opened. The VESA refusal was not worked around.
+The other sources were opened for the first review and were supported there. vesa.org was not tried again. openstax.org, ss64.com and ccrma.stanford.edu were not opened. Nothing was refused this time.
+
+**`hdmi`.** The new paragraph keeps every claim of today's: backlight, liquid crystals, LED sets, MiniLED, self-lit pixel, black switched off, panel type against HDMI mode. Checkpoint question 1, its explanation, the lab, the goals and the summary all still fit. The new first sentence joins on to "A television picture crosses one HDMI … cable". No permanent ID and no locked box is touched.
+
+**Neighbours.** No contradiction with `sound.md` or `circuits.md`, which have passed. `sound#sampling` explains the converter that `resistive` links to. `circuits` stays the home of the divider and the capacitor, and both briefs define capacitance as charge per volt. `machine` → `hardware` → `screens` → `hdmi` → `hw-embedded` has no false "next".
+
+**IDs.** The seven labs, six exercises, checkpoint, project and seven widget names occur nowhere else in the book.
+
+**Labs.** In all seven, exactly one choice is right and no setting shows the asked answer.
+
+**Style guide.** Nothing in the brief needs a style that `docs/ui/STYLE.md` forbids. `tools/ui_style.py --check` passes today.
+
+## For the builder
+
+1. **Probe, release outside the pad.** With a mouse, a press that ends outside the pad logs no `pointerup`. My version showed this. Call `setPointerCapture` on `pointerdown`.
+2. **Probe, numbers.** Round `pressure` to two decimals. Chromium logged `0.4000000059604645`.
+3. **Probe, step 4.** Tell the reader to use the `pointerdown` row. The `pointerup` row shows pressure 0.
+4. **Probe, `NOTE.txt`.** Say that the probe's CSV and `touch-log.csv` have different columns, so `read_log.py` is only for the log.
+5. **Colours.** The pictures and labs need red, green, blue and grey patches. Use the tokens (`--bad`, `--ok`, `--accent`, `--an1` to `--an8`, `--mute`), also inside SVG written by JavaScript, which `ui_style.py` does not read. Label each patch R, G or B, so that colour is not the only sign.
+6. **Wear lab.** Print the remaining light as a number beside each region. 99.5% and 100% look the same as greys.
+7. **`real`.** The brief names only "your own resolution, scale and refresh rate". Take the paths from sources 23 and 24, and say that the refresh-rate menu is not on every Mac.
+8. **Wave order.** `images`, `video` and `circuits` may not be in the branch yet. Leave out the links listed in section 2 under "Links to add later".
+
+## For the lead
+
+1. **`hardware.md` line 331 still says "Next: [TV and HDMI](#hdmi)".** Tell R9 to use the line in section 8, item 2.
+2. **Until `hardware` is written,** the opening "One part of the computer is left" follows an empty chapter. It is true again once R9 lands.
+3. **`BLUEPRINT.md`:** "make 6 chapters 7" holds only if `screens` is merged before `circuits`. Count when you merge.
