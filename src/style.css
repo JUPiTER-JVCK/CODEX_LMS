@@ -430,6 +430,8 @@ table{font:13.5px/1.45 var(--font-ui)}th{font-size:11px}th,td{padding:6px 11px}
 .term-ui .scr{height:clamp(200px,45vh,340px);white-space:pre;word-break:normal;overflow:auto;overscroll-behavior:contain}
 .term-ui .scr>div{width:max-content;min-width:100%}
 .term-ui .in{align-items:baseline}.term-ui .in span{flex:none;white-space:nowrap}
+/* phone: the prompt has its own line, so the command and the Paste button have room */
+@media (max-width:600px){.term-ui .in{flex-wrap:wrap}.term-ui .in input{flex-basis:100%}}
 .term-ui:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}.term-ui:has(.in input:focus-visible){outline:2px solid var(--accent);outline-offset:-1px}
 /* touch screens: iOS zooms the page into any text field under 16px, so give them 16px */
 @media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button]),select,textarea{font-size:max(16px,1em)!important}}

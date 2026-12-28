@@ -1128,6 +1128,44 @@ def test_notes_buttons(browser):
         page.close()
 
 
+def test_paste_phone(browser):
+    """On a phone the Paste button covers neither the terminal's prompt nor the text beside any other narrow field."""
+    for width in (320, 390):
+        page = browser.new_page(viewport={'width': width, 'height': 844})
+        go(page, 'practice')
+        field = page.locator('.term-ui .in input').first
+        field.scroll_into_view_if_needed()
+        field.focus()
+        page.wait_for_timeout(200)
+        got = page.evaluate("""() => {
+          const term = document.querySelector('.term-ui'), inp = term.querySelector('.in input');
+          const r = e => e.getBoundingClientRect(), b = r(document.querySelector('.paste-btn.on')), i = r(inp);
+          const hit = (x, y) => x.left < y.right && x.right > y.left && x.top < y.bottom && x.bottom > y.top;
+          return { prompt: hit(b, r(term.querySelector('.in span'))), output: hit(b, r(term.querySelector('.scr'))),
+                   inside: b.left >= i.left && b.right <= i.right + 1,
+                   room: Math.round(i.width - (parseFloat(getComputedStyle(inp).paddingRight) || 0)),
+                   over: document.documentElement.scrollWidth - innerWidth };
+        }""")
+        check(not got['prompt'] and not got['output'] and got['inside'] and got['room'] >= 160 and got['over'] <= 1,
+              'Paste: at %d px the button is inside the terminal input and clear of the prompt %s' % (width, got))
+        page.close()
+    # a narrow field with a label on its left, no room on its right and a button below
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    go(page, 'practice')
+    got = page.evaluate("""async () => {
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:0;right:0;top:300px;display:flex;flex-wrap:wrap;z-index:50';
+      box.innerHTML = '<span style="flex:1">a label beside the field</span><input type="text" style="width:120px"><button style="flex:0 0 100%;height:40px">Reset</button>';
+      document.body.append(box);
+      box.children[1].focus({ preventScroll: true });
+      await new Promise(done => setTimeout(done, 200));
+      const b = document.querySelector('.paste-btn.on').getBoundingClientRect(), l = box.firstChild.getBoundingClientRect();
+      return b.left < l.right && b.right > l.left && b.top < l.bottom && b.bottom > l.top;
+    }""")
+    check(got is False, 'Paste: the button does not cover the text beside a narrow field')
+    page.close()
+
+
 def test_focus_rings(browser):
     page = browser.new_page(viewport={'width': 1440, 'height': 900})
     ring = """s => { const e = document.querySelector(s), c = getComputedStyle(e), p = document.createElement('i');
@@ -1156,6 +1194,7 @@ def main():
         test_subnav_plain(browser)
         test_notes_buttons(browser)
         test_focus_rings(browser)
+        test_paste_phone(browser)
         browser.close()
     print('problems:', len(problems))
     sys.exit(1 if problems else 0)
