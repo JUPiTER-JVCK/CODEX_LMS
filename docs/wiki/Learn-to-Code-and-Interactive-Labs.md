@@ -49,6 +49,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
 | Hardware and Operating Systems | `#hdmi` | `art`, `hdmipanel`, `hdmirate`, `hdmitiming`, `hdmichroma`, `hdmifrl`, `hdmicable`, `hdmipath`, `hdmilimit`, `hdmiedid`, `hdmirange`, `hdmidumps`, `hdmireturn`, `hdmisettings`, `wavedl` |
 | Hardware and Operating Systems | `#hw-embedded` | `hwembvoltage`, `hwembuart`, `hwembi2c`, `hwembspi`, `hwembdebug`, `hwembsample`, `hwembchannels`, `hwembbus` |
+| Hardware and Operating Systems | `#circuits` | `art`, `circloop`, `circdivider`, `circrc`, `circamp`, `circclock`, `circrelay`, `wavedl` |
 | Hardware and Operating Systems | `#os-internals` | `art`, `apex` |
 | Hardware and Operating Systems | `#c-memory` | `cmemcompile`, `cmempointers`, `cmemstack`, `cmembranch`, `cmemheap`, `cmemsanitizer`, `cmemdisasm` |
 | Networking | `#networks` | `art`, `layers`, `apex`, `hdrgrid`, `handshake`, `dns`, `http`, `sim` |

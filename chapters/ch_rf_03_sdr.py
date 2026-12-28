@@ -317,7 +317,7 @@ blocks = [
         notes=['This sends power, not a radio signal. The V3 cannot transmit.'], see=['rtl_test'], tags=['sdr', 'rtl-sdr', 'bias tee', 'rf']),
 
     H2('Checking the clock', 'ppm'),
-    P('''The V3’s oscillator is specified at 1 ppm [DS]. Older receivers with a plain crystal can be 50 ppm out or more, and all of them change while they warm up. Because everything derives from one clock, the error in hertz grows with the frequency:'''),
+    P('''The V3’s oscillator is specified at 1 ppm [DS]. [Circuits](#circuits/clock) explains the crystal behind that figure. Older receivers with a plain crystal can be 50 ppm out or more, and all of them change while they warm up. Because everything derives from one clock, the error in hertz grows with the frequency:'''),
     RUN('''
     for ppm in (1, 20, 60):
         print(f"{ppm:3} ppm:", ", ".join(f"{mhz} MHz -> {mhz * ppm / 1000:.1f} kHz" for mhz in (100, 433.92, 868.1, 1090)))

@@ -35,8 +35,8 @@
     {
       id: 'systems',
       name: 'Systems and hardware',
-      purpose: 'See the machine, the pins, the operating system, and the addresses a C program uses.',
-      chapters: ['machine', 'hw-embedded', 'os-internals', 'c-memory']
+      purpose: 'See the machine, the pins, the parts round the chip, the operating system, and the addresses a C program uses.',
+      chapters: ['machine', 'hw-embedded', 'circuits', 'os-internals', 'c-memory']
     },
     {
       id: 'servers',

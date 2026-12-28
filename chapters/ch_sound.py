@@ -30,7 +30,7 @@ blocks = [
      ⟪d:the air⟫  | || |||||| || |  |   |  |  | | ||||||| | | |  |
      '''),
     P('Two numbers describe the simplest wave, a pure tone. **Frequency** is how many times a second the pattern repeats, in hertz (Hz); we hear it as pitch. **Amplitude** is how far the pressure swings from rest; more swing sounds louder. The time for one repeat is the **period**, 1 divided by the frequency: 2.27 ms at 440 Hz. Hearing covers roughly 20 to 20,000 Hz, and the top usually falls with age.'),
-    P('In air at 20 °C sound travels at about 343 m/s, so it takes 2.9 ms to cross a metre. The **wavelength**, the length of one repeat in the air, is that speed divided by the frequency: about 17 m at 20 Hz, 34 cm at 1,000 Hz, 1.7 cm at 20,000 Hz. [Radio waves](#rf-physics/waves) follow the same rule at the speed of light. Real sounds are many tones added together. The sum is one wiggly line, and that line is all a microphone delivers.'),
+    P('In air at 20 °C sound travels at about 343 m/s, so it takes 2.9 ms to cross a metre. The **wavelength**, the length of one repeat in the air, is that speed divided by the frequency: about 17 m at 20 Hz, 34 cm at 1,000 Hz, 1.7 cm at 20,000 Hz. [Radio waves](#rf-physics/waves) follow the same rule at the speed of light. Real sounds are many tones added together. The sum is one wiggly line, and that line is all a microphone delivers. [Circuits](#circuits/motion) shows what is inside a microphone and a loudspeaker, and [how a signal is made larger](#circuits/amplifier).'),
     P('A stadium wave works the same way: the shape goes round while each person only stands and sits.'),
 
     H2('Loudness and full scale', 'level'),
