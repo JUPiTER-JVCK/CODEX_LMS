@@ -47,7 +47,7 @@
   }
 
   /** A picture with a text equivalent. paint(kit) draws in CSS pixels; describe() gives the words for a screen reader. */
-  function picture(p, paint, describe) {
+  function picture(p, paint, describe, tall) {
     const g = window.__v3lab.graph(p, 'Picture', (c, width, tall, color) => {
       const font = color('--font-ui') || 'sans-serif';
       paint({
@@ -63,6 +63,7 @@
         head(x, y, dx, dy, ink) { c.beginPath(); c.moveTo(x + 6 * dx, y + 6 * dy); c.lineTo(x - 4 * dx - 5 * dy, y - 4 * dy + 5 * dx); c.lineTo(x - 4 * dx + 5 * dy, y - 4 * dy - 5 * dx); c.closePath(); c.fillStyle = color(ink); c.fill(); },
       });
     });
+    if (tall) g.canvas.classList.add('circ-tall');
     return () => { g.canvas.setAttribute('aria-label', describe()); g.redraw(); };
   }
 
@@ -88,7 +89,7 @@
         const w = upright ? 22 : 60, t = upright ? 50 : 22;
         k.box(x - w / 2, y - t / 2, w, t, '--code-bg');
         k.line([[x - w / 2, y - t / 2], [x + w / 2, y - t / 2], [x + w / 2, y + t / 2], [x - w / 2, y + t / 2], [x - w / 2, y - t / 2], [x + w / 2, y - t / 2]], '--fg', 1.5);
-        if (upright) { k.text(x - 18, y - 9, name, '--fg', 'right'); k.text(x - 18, y + 9, ohms(r), '--mute', 'right'); k.text(x + 18, y, volts(v), '--fg'); }
+        if (upright) { k.text(x - 18, y - 9, name, '--fg', 'right'); k.text(x - 18, y + 9, ohms(r), '--mute', 'right'); k.text(k.phone ? x - 18 : x + 18, k.phone ? y + 27 : y, volts(v), '--fg', k.phone ? 'right' : 'left'); }
         else { k.text(x, y, name, '--fg', 'center'); k.text(x, y + 22, ohms(r), '--mute', 'center'); k.text(x, y + 38, volts(v), '--fg', 'center'); }
       };
       const gap = (x, y) => { k.box(x - 9, y - 9, 18, 18, '--code-bg'); k.line([[x - 6, y - 6], [x + 6, y + 6]], '--bad', 2.5); k.line([[x + 6, y - 6], [x - 6, y + 6]], '--bad', 2.5); };
@@ -149,7 +150,7 @@
     const micro = i => three(i * 1e6) + ' µA';
     const redraw = picture(p, k => {
       const s = look(), top = 20, bottom = k.tall - 16, left = 40, y = v => bottom - (bottom - top) * v / SUPPLY;
-      const most = Math.min(300, k.width - left - 118), wide = i => most * i / 460e-6, right = left + 18 + most;
+      const most = Math.min(460, k.width - left - 126), wide = i => most * i / 460e-6, right = left + 18 + most;
       for (let v = 0; v <= SUPPLY; v++) { k.line([[left, y(v)], [right, y(v)]], '--line', 1); k.text(left - 8, y(v), v + ' V', '--mute', 'right'); }
       const x = left + 14, whole = wide(s.i1), own = wide(s.i2);
       k.box(x, y(SUPPLY), whole, y(s.tap) - y(SUPPLY), '--v3-accent', 0.85);
@@ -158,7 +159,7 @@
       k.line([[x, y(s.tap)], [right + 4, y(s.tap)]], '--fg', 2);
       // the two labels never lie on each other: the lower one gives way
       const shifted = Math.abs(s.free - s.tap) > 0.005, here = y(s.tap), there = y(s.free);
-      if (shifted) { k.line([[x, there], [right + 4, there]], '--fg', 1, [4, 4]); k.text(right + 10, there - (here - there < 16 ? 8 : 0), 'no load: ' + num(s.free, 2)); }
+      if (shifted) { k.line([[x, there], [right + 4, there]], '--fg', 1, [4, 4]); k.text(right + 10, there - (here - there < 16 ? 8 : 0), 'no load: ' + volts(s.free)); }
       k.text(right + 10, here + (shifted && here - there < 16 ? 8 : 0), 'tap: ' + num(s.tap, 2) + ' V', '--fg');
     }, () => {
       const s = look();
@@ -209,10 +210,10 @@
     key(p, [['var(--v3-accent)', 'the line', 1], ['var(--ok)', 'the climb, in time'], ['var(--bad)', 'the climb, too slow'], ['var(--v3-alt)', 'the limit']]);
     function draw() {
       const s = look();
-      p.show(L.table(['What', 'Here', 'Allowed', 'Result'], [
-        ['Time constant R × C', num(s.tau) + ' ns', '', ''],
-        ['Climb from 30 % to 70 %', num(s.rise) + ' ns', 'up to ' + num(s.limit) + ' ns', s.quick ? 'pass' : 'fail'],
-        ['Current while the line is held low', milli(s.sink), 'up to 3.00 mA', s.light ? 'pass' : 'fail']]),
+      p.show(L.table(['What', 'Here', 'Allowed'], [
+        ['Time constant R × C', num(s.tau) + ' ns', ''],
+        ['Climb from 30 % to 70 %', num(s.rise) + ' ns', 'up to ' + num(s.limit) + ' ns: ' + (s.quick ? 'pass' : 'fail')],
+        ['Current while the line is held low', milli(s.sink), 'up to 3.00 mA: ' + (s.light ? 'pass' : 'fail')]]),
       s.quick && s.light ? 'This resistor satisfies both.' : s.quick ? 'Quick enough, but a part that holds the line low has to swallow too much current. Use a larger resistor.' : 'Too slow: the resistor lets the line fill up too gently. Use a smaller one.');
       redraw();
     }
@@ -239,14 +240,14 @@
       const wave = value => { const out = []; for (let i = 0; i <= 600; i++) out.push([x(i / 600), y(value(Math.sin(TURN * 2 * i / 600)))]); return out; };
       k.box(left, y(SUPPLY), right - left, y(0) - y(SUPPLY), '--v3-accent', 0.07);
       k.line([[left, y(REST)], [right, y(REST)]], '--line', 1);
+      k.line([[left, y(SUPPLY)], [right, y(SUPPLY)]], '--fg', 1);
+      k.line([[left, y(0)], [right, y(0)]], '--fg', 1);
       c.save(); c.beginPath(); c.rect(left, 0, right - left, k.tall); c.clip();
       if (s.flat) k.line(wave(v => REST + s.wanted * v), '--dim', 1.5, [4, 4]);
       k.line(wave(v => Math.max(0, Math.min(SUPPLY, REST + s.wanted * v))), '--v3-accent', 2.5);
       k.line(wave(v => REST + s.input * v), '--v3-alt', 2);
       c.restore();
       for (const [v, name] of [[SUPPLY, 'rail 5 V'], [REST, '2.5 V'], [0, 'rail 0 V']]) k.text(left - 6, y(v), name, '--mute', 'right');
-      k.line([[left, y(SUPPLY)], [right, y(SUPPLY)]], '--fg', 1);
-      k.line([[left, y(0)], [right, y(0)]], '--fg', 1);
     }, () => {
       const s = look();
       return 'Two waves around 2.5 volts: the input with a peak of ' + s.input + ' volts and the output with a peak of ' + num(s.out, 2) + ' volts. ' + (s.flat ? 'The output is cut flat at both rails.' : 'The output stays between the rails at 0 and 5 volts.');
@@ -288,21 +289,21 @@
       const s = look(), left = 14, right = k.width - 14;
       /** One scale: the allowed stretch as a band, the value as a pointer above it. */
       const scale = (row, name, from, to, low, high, marks, value, label, fine) => {
-        const line = 46 + row * (k.tall - 30) / 3, x = v => left + (right - left) * (v - from) / (to - from), at = x(value), half = 44;
-        k.text(left, line - 32, name);
+        const line = 56 + row * 90, x = v => left + (right - left) * (v - from) / (to - from), at = x(value), half = 44;
+        k.text(left, line - 42, name);
         k.box(x(low), line - 4, x(high) - x(low), 8, '--ok', 0.35);
         k.line([[left, line], [right, line]], '--dim', 1);
-        for (const m of marks) { k.line([[x(m), line - 4], [x(m), line + 4]], '--mute', 1); k.text(Math.max(left + 16, Math.min(right - 16, x(m))), line + 13, num(m), '--mute', 'center'); }
+        for (const m of marks) { k.line([[x(m), line - 4], [x(m), line + 4]], '--mute', 1); k.text(x(m), line + 14, num(m).replace('-', '−'), '--mute', x(m) < left + 8 ? 'left' : 'center'); }
         k.head(at, line - 11, 0, 1, fine ? '--fg' : '--bad');
-        k.text(Math.max(left + half, Math.min(right - half, at)), line - 22, label, fine ? '--fg' : '--bad', 'center');
+        k.text(Math.max(left + half, Math.min(right - half, at)), line - 23, label, fine ? '--fg' : '--bad', 'center');
       };
-      scale(0, 'MHz', 500, 1700, 750, 1600, [500, 750, 1600], s.fast / 1e6, 'fast oscillator', s.fastOk);
-      scale(1, 'MHz', 0, 170, 0, 133, [0, 48, 133], s.out / 1e6, 'output', s.outOk);
-      scale(2, 'seconds a day', -4, 4, 0, 0, [-3, 0, 3], s.day, sign(s.day) + ' s', true);
+      scale(0, 'Fast oscillator', 500, 1700, 750, 1600, [500, 750, 1600], s.fast / 1e6, num(s.fast / 1e6) + ' MHz', s.fastOk);
+      scale(1, 'Output', 0, 170, 0, 133, [0, 133], s.out / 1e6, num(s.out / 1e6) + ' MHz', s.outOk);
+      scale(2, 'Error of a clock, in seconds a day', -4, 4, 0, 0, [-3, 0, 3], s.day, sign(s.day) + ' s', true);
     }, () => {
       const s = look();
       return 'Three scales. The fast oscillator at ' + num(s.fast / 1e6) + ' megahertz, ' + (s.fastOk ? 'inside' : 'outside') + ' its band from 750 to 1,600. The output at ' + num(s.out / 1e6) + ' megahertz, ' + (s.outOk ? 'at or below' : 'above') + ' its limit of 133. The clock is ' + num(Math.abs(s.day), 2) + ' seconds a day ' + (s.day < 0 ? 'slow.' : s.day ? 'fast.' : 'off.');
-    });
+    }, true);
     key(p, [['color-mix(in srgb,var(--ok) 35%,transparent)', 'what the data sheet allows']]);
     function draw() {
       const s = look(), wrong = [s.fastOk ? '' : 'the fast oscillator is outside 750 to 1,600 MHz', s.outOk ? '' : 'the output is over 133 MHz'].filter(Boolean);
@@ -332,7 +333,7 @@
       const direct = drive.value === 'pin', supply = direct ? 3.3 : 5, amps = supply / COIL, drop = path.value === 'none' ? 0 : path.value === 'diode' ? DIODE : DIODE + 12;
       return { direct, supply, amps, drop, time: drop ? HENRY / COIL * Math.log(1 + amps * COIL / drop) : SNAP, peak: drop ? supply + drop : HENRY * amps / SNAP };
     }
-    const life = t => t < 1e-5 ? num(t * 1e6) + ' µs (assumed)' : num(t * 1000, 2) + ' ms';
+    const life = t => t < 1e-5 ? num(t * 1e6) + ' µs' : num(t * 1000, 2) + ' ms';
     const high = v => v >= 100 ? 'about ' + num(Math.round(v / 10) * 10) + ' V' : num(v, 1) + ' V';
     const redraw = picture(p, k => {
       const s = look(), left = 52, right = k.width - 14, top = 34, bottom = k.tall - 28, from = -0.3, to = 1.5, x = t => left + (right - left) * (t - from) / (to - from), y = i => bottom - (bottom - top) * i / 0.032;
@@ -355,7 +356,7 @@
         ['Voltage across the coil', num(s.supply, 1) + ' V', s.supply >= NEEDS ? 'enough: it is sure to work from 4 V' : 'too little: it is sure to work only from 4 V'],
         ['Current in the coil', num(s.amps * 1000, 1) + ' mA', s.direct ? 'too much for the pin: 16 mA' : 'the transistor carries it, not the pin'],
         ['Highest voltage across the open switch', high(s.peak), s.drop ? 'supply plus ' + num(s.drop, 1) + ' V' : 'far above the supply'],
-        ['Until the current is zero', life(s.time), '']]),
+        ['Until the current is zero', life(s.time), s.drop ? 'the lower the opposing voltage, the longer' : 'assumed: how fast a switch opens']]),
       s.drop === 0 ? 'With nowhere to go, the current forces its way across the open switch at a voltage that can destroy it.' : s.drop > 1 ? 'The current still has a path, but against more voltage, so it ends sooner. The switch has to stand that voltage.' : 'The current circles through the diode and dies gently.');
       redraw();
     }

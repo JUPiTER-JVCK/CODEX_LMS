@@ -1,7 +1,9 @@
 /* Labs of the chapter `circuits` (src/ws-circuits.js) */
-.v3-circuits{--v3-accent:var(--c-found);--v3-alt:var(--c-py);--v3-third:var(--c-net)}
+/* two classes, because dev.add.css comes later and sets the same colours for every .v3lab */
+.v3lab.v3-circuits{--v3-accent:var(--c-found);--v3-alt:var(--c-py);--v3-third:var(--c-net)}
 .v3-circuits .v3-controls label{flex:0 0 auto}
 .v3-circuits .v3-canvas{height:230px;margin:.5rem 0}
+.v3-circuits .circ-tall{height:280px}
 .v3-circuits .v3-table{table-layout:auto}
 .v3-circuits .v3-table td{font-variant-numeric:tabular-nums}
 .v3-circuits .circ-model{margin:.4rem 0;font-size:13.5px;color:var(--mute)}

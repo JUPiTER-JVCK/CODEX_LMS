@@ -20,7 +20,7 @@ blocks = [
     ASCII('''
      +5 V ──→ [ ⟪m:R = 1 kΩ⟫ ] ───┐
        ↑        V = I × R     │
-       └─────── ⟪y:5 mA⟫ ────────┘     ⟪d:one break anywhere: 0 mA everywhere⟫
+       └─────── ⟪y:5 mA⟫ ─────────┘     ⟪d:one break anywhere: 0 mA everywhere⟫
     '''),
     P('It is a narrow stretch of pipe: the same pump pushes less water through it. (The 50 ohms of an [antenna cable](#rf-physics/matching) is impedance, which concerns waves. It is not the value of a resistor.)'),
     P('The part also gets warm. **Power**, in watts, is voltage × current: here 25 mW. The same sum gives a [USB port’s budget](#rfdev-alfa/port). Every part has a power rating, and past it the part overheats.'),
@@ -44,7 +44,7 @@ blocks = [
     P('One use at once: a light-emitting diode (LED) on a pin needs a resistor in series. Take a teaching LED that always drops 2.0 V, a 3.3 V pin and a wanted 5 mA. The resistor gets the remaining 1.3 V, so R = 1.3 / 0.005 = 260 Ω. The next common size, 270 Ω, gives 4.8 mA.'),
     ASCII('''
      3.3 V pin ──[ ⟪m:270 Ω⟫ ]────[ ⟪y:LED⟫ ]─── 0 V
-                  1.3 V        2.0 V        ⟪d:1.3 + 2.0 = 3.3⟫
+                  1.3 V        2.0 V
     '''),
     WIDGET('circloop', id='circ-loop', title='Two resistors, two ways', about='Wire them in series and in parallel, change R2, then break its wire. Predict the current from the supply before you look.'),
 
@@ -82,12 +82,14 @@ blocks = [
     P('[Memory](#machine/memory) showed one already: the tiny bucket that holds a bit and leaks. A **capacitor** is two conductors held apart. Push current in and charge collects, and the voltage rises. Its **capacitance** C, in farads, is charge per volt. Because filling it takes time, its voltage cannot jump.'),
     P('Charge it through a resistor and it rises fast at first, then ever more slowly, like a bucket filled from a tank by a thin hose: the nearer the levels, the slower the flow. The **time constant** τ (tau) = R × C sets the pace.'),
     ASCII('''
-     V │          ⟪m:___-------⟫   5τ: over 99 %
-       │     ⟪m:_--´⟫
-       │   ⟪m:-´⟫  63 % at 1τ
-       │  ⟪m:/⟫
-       └──┴───┴───┴───┴───┴──→ t / τ
-          1   2   3   4   5
+     V │                    ⟪m:***********************⟫   ⟪d:over 99 % at 5τ⟫
+       │            ⟪m:********⟫
+       │        ⟪m:****⟫   ⟪d:63 % at 1τ⟫
+       │     ⟪m:***⟫
+       │   ⟪m:**⟫
+       │ ⟪m:**⟫
+       └───────┴───────┴───────┴───────┴───────┴──→ t / τ
+               1       2       3       4       5
     '''),
     RUN('''
     import math
@@ -149,8 +151,8 @@ blocks = [
     P('Feed an amplifier’s output back to its input so that each swing pushes the next, and it keeps swinging with no input but power: an **oscillator**. You need gain to replace what is lost, and feedback that arrives in step. A child on a swing works the same way: each push keeps it going, and the swing sets the pace.'),
     P('The simplest digital one is a ring of an odd number of NOT gates. Each inverts after a short delay, so no settled state exists.'),
     ASCII('''
-     ┌──⟪m:▷o⟫──⟪m:▷o⟫──⟪m:▷o⟫──⟪m:▷o⟫──⟪m:▷o⟫──┐
-     └──────────────────────────┘   ⟪d:odd count: never at rest⟫
+     ┌──⟪m:|>o⟫──⟪m:|>o⟫──⟪m:|>o⟫──⟪m:|>o⟫──⟪m:|>o⟫──┐
+     └───────────────────────────┘   ⟪d:odd count: never at rest⟫
     '''),
     P('This program starts with every output at 0 and lets one gate after the other look at its input, 10 ns each:'),
     RUN('''
@@ -181,8 +183,8 @@ blocks = [
                             └───────────── [ ÷ 125 ] ───────────┘
     '''),
     RUN('''
-    vco = 12_000_000 * 125
-    print(f"oscillator {vco / 1e6:g} MHz, output {vco / 6 / 2 / 1e6:g} MHz")
+    fast = 12_000_000 * 125
+    print(f"oscillator {fast / 1e6:g} MHz, output {fast / 6 / 2 / 1e6:g} MHz")
     for ppm in (1, 30, 100):
         print(f"{ppm} ppm: {ppm * 86_400 / 1e6:.2f} s a day")
     ''', out='oscillator 1500 MHz, output 125 MHz\n1 ppm: 0.09 s a day\n30 ppm: 2.59 s a day\n100 ppm: 8.64 s a day'),
@@ -360,15 +362,15 @@ blocks = [
             H3('Write the review'),
             P('For each file write down the requirement, the first result, your change, the second result, and one thing that the model leaves out. Then compare. Other values can be right too: look at the window.'),
             TABLE(['File', 'As supplied', 'Values that pass', 'One that does'], [
-                ['divider.cir', '4.50 V: fail', 'R2 from 8.7 to 19.7 kΩ', '15k gives 2.98 V, and 2.86 to 3.10 V with 5 % parts'],
-                ['pullup.cir', '1,695 ns and 0.29 mA: fail', 'R1 from 967 Ω to 5.9 kΩ', '4.7k gives 796 ns and 0.62 mA'],
-                ['reset.cir', '1.20 ms: fail', 'R1 from 42 to 166 kΩ', '47k gives 5.66 ms'],
+                ['divider', '4.50 V: fail', 'R2 from 8.7 to 19.7 kΩ', '15k gives 2.98 V, and 2.86 to 3.10 V with 5 % parts'],
+                ['pull-up', '1,695 ns and 0.29 mA: fail', 'R1 from 967 Ω to 5.9 kΩ', '4.7k gives 796 ns and 0.62 mA'],
+                ['reset', '1.20 ms: fail', 'R1 from 42 to 166 kΩ', '47k gives 5.66 ms'],
             ]),
             P('The relay needs at least 4 V and would draw 19.8 mA; it lacks a transistor and a diode. The 3 V version operates, but it would draw 55 mA from a pin that may give 16 mA.'),
             P('You are finished when all three circuits pass, the divider also with 5 % parts, and when your review would convince somebody who has not run the files.')),
 
     H2('See it for real: a circuit simulator', 'real'),
-    P('**ngspice** is a free circuit simulator, mostly under a BSD licence. It reads a **netlist**: a text file with one line per part, which names the part and the two points it joins. On a Mac with Homebrew you install it with the first line and run a file of the [project](#circuits/practice) with the second. These two commands were not run while this chapter was written.'),
+    P('**ngspice** is a free circuit simulator, mostly under a BSD licence. It reads a **netlist**: a text file with one line per part, which names the part and the two points it joins. On a Mac with Homebrew you install it with the first line and run a file of the [project](#circuits/circ-project) with the second. These two commands were not run while this chapter was written.'),
     SH('''
     brew install ngspice
     ngspice -b pullup.cir
@@ -424,7 +426,7 @@ CHAPTER = chapter('circuits', 'Circuits: What Moves the Current',
                    'Say how relay, motor and loudspeaker turn current into movement'],
                   blocks, terms, level='intermediate', part='found', file='0357-circuits.gm', needs=['machine', 'hw-embedded'],
                   summary=['Current needs a complete loop. In a resistor, voltage is current times resistance, and power is voltage times current.',
-                           'In series the current is shared by all parts, in parallel the voltage is. A load on a divider pulls it down.',
+                           'In series all parts carry the same current and divide the voltage. In parallel they have the same voltage and divide the current. A load on a divider pulls it down.',
                            'The voltage of a capacitor and the current of a coil cannot jump. R × C sets the pace of the first, and a diode catches the kick of the second.',
                            'An active part lets a small signal steer a supply, so its output ends at the supply rails.',
                            'A crystal sets the beat, and a PLL multiplies it without making it more accurate.',

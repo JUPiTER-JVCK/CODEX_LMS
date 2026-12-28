@@ -22,11 +22,15 @@
     o += line(309, 138, 309, 150, 'smu3 w2') + line(361, 138, 361, 150, 'smu3 w2') + box(300, 146, 70, 18, 'mu3', 9) + box(306, 150, 58, 4, 'panel', 2, 'opacity=".55"');
     o += map(2, function (i) { var x = 283 + i * 104; return line(x, 30, x, 21, 'smu3 w2') + line(x - 8, 21, x + 8, 21, 'sb w3') + line(x - 8, 14, x + 8, 14, 'sb w3') + line(x, 14, x, 7, 'smu3 w2'); });
     // the transistor
-    o += line(412, wire, 470, wire, 'sa w2') + dot(484, wire, 21, 'smu3 w2 ring') + line(476, wire - 12, 476, wire + 12, 'sa w3') + line(470, wire, 476, wire, 'sa w2') + path('M476 ' + (wire - 5) + 'L492 ' + (wire - 15) + 'V44H560', 'sb w2') + path('M476 ' + (wire + 5) + 'L492 ' + (wire + 15) + 'V' + ground, 'sb w2') + earth(492);
-    // the relay: a coil round its core, and an arm in the other circuit
-    o += box(556, 53, 13, 72, 'mu3', 2) + path('M560 44' + map(6, function (i) { return 'C590 ' + (44 + i * 13) + ' 590 ' + (58 + i * 13) + ' 562 ' + (57 + i * 13) + (i < 5 ? 'C540 ' + (57 + i * 13) + ' 540 ' + (57 + i * 13) + ' 560 ' + (57 + i * 13) : ''); }) + 'V136H604', 'sb w3 flow') + text(608, 141, '+5 V');
-    o += path('M598 90h18m-6 -4l6 4l-6 4', 'smu3 w1');
-    o += line(632, 122, 632, 104, 'sc w2') + dot(632, 104, 3.6, 'c') + line(632, 104, 640, 64, 'sc w3') + dot(641, 60, 3.6, 'c') + path('M641 56V34H704V64', 'sc w2') + path('M704 104V122H660', 'sc w2');
+    o += line(412, wire, 470, wire, 'sa w2') + dot(484, wire, 21, 'smu3 w2 ring') + line(476, wire - 12, 476, wire + 12, 'sa w3') + line(470, wire, 476, wire, 'sa w2') + path('M476 ' + (wire - 5) + 'L492 ' + (wire - 15) + 'V44H550', 'sb w2') + path('M476 ' + (wire + 5) + 'L492 ' + (wire + 15) + 'V' + ground, 'sb w2') + earth(492);
+    // the relay: a coil round its core, and an arm in the other circuit, which has a battery of its own
+    o += map(7, function (i) { return path('M582 ' + (52 + i * 12) + 'C582 ' + (45 + i * 12) + ' 550 ' + (49 + i * 12) + ' 550 ' + (56 + i * 12), 'sb w2', 'opacity=".45"'); });
+    o += box(560, 42, 12, 92, 'mu3', 2) + map(7, function (i) { return path('M550 ' + (44 + i * 12) + 'C550 ' + (53 + i * 12) + ' 582 ' + (49 + i * 12) + ' 582 ' + (i < 6 ? 64 + i * 12 - 12 : 128), 'sb w3'); });
+    o += path('M582 128V142H598', 'sb w2') + text(602, 146, '+5 V');
+    // the diode that catches the kick, pointing at +5 V
+    o += path('M526 44V142H582', 'sb w2') + path('M518 86H534L526 100Z', 'b') + line(517, 101, 535, 101, 'sb w3');
+    o += line(592, 86, 616, 86, 'smu3 w2 dash') + path('M612 82l5 4l-5 4', 'smu3 w2');
+    o += path('M664 122H634V104', 'sc w2') + dot(634, 104, 3.6, 'c') + line(634, 104, 641, 62, 'sc w3') + dot(642, 58, 3.6, 'c') + path('M642 54V32H704V64', 'sc w2') + path('M704 104V122H672', 'sc w2') + line(664, 113, 664, 131, 'sc w2') + line(672, 118, 672, 126, 'sc w3');
     // the lamp
     o += map(8, function (i) { var a = i * Math.PI / 4, x = 704, y = 84; return line(x + 27 * Math.cos(a), y + 27 * Math.sin(a), x + 35 * Math.cos(a), y + 35 * Math.sin(a), 'sb w2 pulse'); });
     o += dot(704, 84, 20, 'sb w2 ring') + dot(704, 84, 20, 'b', 'opacity=".4"') + line(690, 70, 718, 98, 'sb w2') + line(718, 70, 690, 98, 'sb w2');

@@ -131,8 +131,8 @@ def divider(pair, load):
 def rc(pull, bus, limit):
     tau = int(pull) * int(bus) * 1e-12
     rise, sink = math.log(0.7 / 0.3) * tau * 1e9, 2.9 / int(pull) * 1000
-    return [f'Time constant R × C {tau * 1e9:,.0f} ns', f'Climb from 30 % to 70 % {rise:,.0f} ns up to {int(limit):,} ns ' + ('pass' if rise <= int(limit) else 'fail'),
-            f'Current while the line is held low {sink:.2f} mA up to 3.00 mA ' + ('pass' if sink <= 3 else 'fail')]
+    return [f'Time constant R × C {tau * 1e9:,.0f} ns', f'Climb from 30 % to 70 % {rise:,.0f} ns up to {int(limit):,} ns: ' + ('pass' if rise <= int(limit) else 'fail'),
+            f'Current while the line is held low {sink:.2f} mA up to 3.00 mA: ' + ('pass' if sink <= 3 else 'fail')]
 
 
 def amp(peak, back):
@@ -161,7 +161,7 @@ def relay(drive, path):
             t += dt
         rows = [f'{supply + drop:.1f} V supply plus {drop:.1f} V', f'zero {t * 1000:.2f} ms']
     else:
-        rows = [f'about {round(0.1 * amps / 1e-6, -1):,.0f} V', 'zero 1 µs (assumed)']
+        rows = [f'about {round(0.1 * amps / 1e-6, -1):,.0f} V', 'zero 1 µs assumed']
     return rows + [f'across the coil {supply:.1f} V ' + ('too little' if supply < 4 else 'enough'), f'in the coil {amps * 1000:.1f} mA ' + ('too much for the pin: 16 mA' if drive == 'pin' else 'the transistor carries it')]
 
 
@@ -208,10 +208,10 @@ def labs(page):
 
 # ---------------------------------------------------------------------------------------------------------------- text and exercises
 def words(page):
-    box = page.locator('main .callout').first
-    said = re.sub(r'\s+', ' ', box.inner_text())
-    check(all(w in said for w in WARNING) and len(said) <= len(' '.join(WARNING)) + 12, 'the warning has exactly its approved words (%s)' % said)
-    check('warn' in box.get_attribute('class'), 'and it is a warning')
+    held = page.evaluate("(({ kind, title, blocks }) => [kind, title, ...blocks.map(b => b.text)])(window.__BOOK.chapters.find(c => c.id === 'circuits').blocks.find(b => b.t === 'callout'))")
+    check(held == ['warn', *WARNING], 'the first box is a warning with exactly its approved words')
+    said = re.sub(r'\s+', ' ', page.locator('main .co-warn').first.evaluate("e => [...e.children].map(c => c.textContent).join(' ')"))
+    check(said == 'Careful: ' + ' '.join(WARNING), 'and the reader sees them (%s)' % said)
     text = page.evaluate("JSON.stringify(window.__BOOK.chapters.find(c => c.id === 'circuits'))")
     for ident in ('images', 'screens', 'hardware', 'video', 'streaming'):
         check('(#%s' % ident not in text, 'no link to %s, which is not written yet' % ident)
