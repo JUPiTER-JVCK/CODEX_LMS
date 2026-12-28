@@ -108,7 +108,7 @@ blocks = [
 
     H2('Containers: tracks, formats and timing', 'containers'),
     P("A video file is a parcel. The **container** says what is inside and where: which tracks (picture, sound, subtitles), which coding format each uses, how large each sample is and when to show it. A **sample** here is one encoded frame or one block of sound. MP4 and QuickTime's `.mov` are containers built from boxes, which [Everyday files](#formats/everyday) takes apart. Matroska (`.mkv`) is another, and WebM is built on it."),
-    P('So `.mp4` does not say which codec is inside. An MP4 can hold H.264 (marked `avc1`), H.265 (`hvc1`) or AV1 (`av01`). Renaming a file changes neither. Moving the same samples into another container, **remuxing**, loses nothing. **Transcoding** decodes and encodes again, and a lossy encoder loses a little more each time. Sending such a file while it is being watched, called streaming, has problems of its own.'),
+    P('So `.mp4` does not say which codec is inside. An MP4 can hold H.264 (marked `avc1`), H.265 (`hvc1`) or AV1 (`av01`). Renaming a file changes neither. Moving the same samples into another container, **remuxing**, loses nothing. **Transcoding** decodes and encodes again, and a lossy encoder loses a little more each time. Sending such a file while it is being watched, called [streaming](#streaming), has problems of its own.'),
     ASCII('''
     clip.mp4
      ├─ moov   1: avc1, sizes, times, keys
@@ -142,7 +142,7 @@ blocks = [
     H2('Quality against size', 'quality'),
     P('Where is information lost? Mostly in one step: dividing by a step size and rounding. In H.264 the **quantisation parameter** sets that step. A small step keeps detail and costs bits. A large one leaves mostly zeros, and in the end you see blocks and smeared texture.'),
     P('An encoder is told what to hold steady.'),
-    UL('**Constant quality.** Keep the rounding about the same and let the size follow the scene. A still wall costs little; confetti costs a lot. The `x264` encoder calls its version **CRF**.',
+    UL('**Constant quality.** Keep the rounding about the same and let the size follow the scene. A still wall costs little. Confetti costs a lot. The `x264` encoder calls its version **CRF**.',
        '**Target bit rate.** Keep the size about the same and let the quality follow the scene. This suits a link with a fixed net rate.'),
     P('Size then follows from one multiplication: average bit rate × duration. A 90-minute film at 4 Mbit/s is 2.7 GB, whatever its width and height. More pixels or more frames at the same rate leave fewer bits for each.'),
     WIDGET('vidsize', id='video-quality', title='Spend bytes or lose detail', about='A toy codec, far simpler than H.264. Fix its rounding step or its bytes per frame, and compare size with error.'),

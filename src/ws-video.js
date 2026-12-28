@@ -364,7 +364,7 @@
     }
     draw();
     question(p, 'Snow starts to fall before a still house. The encoder holds quality constant. What happens?', [
-      ['The bit rate rises a lot; quality stays about the same.', 'Right. The flakes leave more changes to describe at the same fidelity.'],
+      ['The bit rate rises a lot. Quality stays about the same.', 'Right. The flakes leave more changes to describe at the same fidelity.'],
       ['Same bit rate, worse picture', 'That is what holding the bit rate does.'],
       ['Almost no change', 'Every moving flake is a new difference.'],
       ['The bit rate falls', 'The encoder has to store the flakes.'],

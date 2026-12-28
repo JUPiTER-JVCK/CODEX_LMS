@@ -23,7 +23,7 @@ ANSWERS = {
     'motion': ('12 px', ('24 px', '6 px', '0 px')),
     'fields': ('10 px', ('20 px', '0 px', '500 px')),
     'gop': ('71', ('251', '70', '161')),
-    'quality': ('The bit rate rises a lot; quality stays about the same.',
+    'quality': ('The bit rate rises a lot. Quality stays about the same.',
                 ('Same bit rate, worse picture', 'Almost no change', 'The bit rate falls')),
     'sync': ('240 ms late', ('240 ms early', '24 ms late', 'Still in step')),
 }
