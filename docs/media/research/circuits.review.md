@@ -1,107 +1,60 @@
-FIX
+PASS
 
-Review of `circuits.md` (md5 `f7dd5d18…`) and `circuits-checks.py`, 28 December 2026. The checks file exits 0, with ngspice 42. The arithmetic is right. Findings 1 to 10 must be fixed before Gate 1. Findings 11 to 19 are smaller. The brief has 5,982 of 6,000 words, so additions need cuts.
+Second review of `circuits.md` (md5 `b8c20a03…`, in full `b8c20a0346039f71117e9f5d952303d5`) and `circuits-checks.py` (`54f71958…`), 28 December 2026. The checks file exits 0 with ngspice 42. All 19 findings of the first review are closed. Nothing new blocks the chapter. Seven small points are under "For the builder". Every Mac command is still NOT RUN.
 
-## Must fix
+## The 19 findings
 
-1. **Sections 4 `relay`, 5 `circ-relay` and 6: the coil is compared with a pin that cannot drive it at 5 V.**
-   - Quoted: "30 mA … more current than the 16 mA pin of the earlier example" and "coil driven by the pin directly … 5 V, 167 Ω".
-   - The pin in `hw-embedded#voltage` is a 3.3 V pin. 3.3 V across 167 Ω is 19.8 mA, not 30 mA. Omron's sheet also says "Must operate 80% max." of 5 V, so the relay is only sure to operate from 4 V.
-   - Say that the pin fails twice (too little voltage, too much current), or give the lab a stated 5 V teaching pin. Name the voltage in the project's extra question too.
+| # | Subject | State |
+| --- | --- | --- |
+| 1 | Relay on the 3.3 V pin | Closed. Text, lab and project say 3.3 V, 19.8 mA against 16 mA, and 4 V needed |
+| 2 | `pullup.cir` accepted 100 Ω | Closed. The requirement now includes at most 3 mA |
+| 3 | Project steps, stretch figures, endless loop | Closed. See "The project" |
+| 4 | Study time | Closed. See "Study time" |
+| 5 | Labs that offered their answers | Closed. No question uses a complete lab setting. The Zener sentence stands after the lab |
+| 6 | `circ-rc` and the 6 mA parts | Closed. The question names parts that sink 3 mA. The 450 Ω case follows the answer |
+| 7 | Ring oscillator method | Closed. See "Ring oscillator" |
+| 8 | Missed homes | Closed. All are listed and linked. `circ-ex-noise` is replaced by `circ-ex-led` |
+| 9 | Sources | Closed. No OpenStax and no UNVERIFIED tag is left |
+| 10 | The lead's change list | Closed. See "Change list" |
+| 11 | Clipping | Closed. Two sentences and a link to `#sound/bits`, no definition in bold, no glossary term. The 57 %, the lab and the `run` block apply it to the rails, which the coverage row asks for |
+| 12 | Link to the converter | Closed. `#sound/sampling` |
+| 13 | Divider or level shifter | Closed. The text says when each one fits |
+| 14 | Lithium sentence | Closed. Removed |
+| 15 | Sources that did not open | Closed. Replaced by Digi-Key and the Debian copyright file |
+| 16 | "A stalled motor burns" | Closed. DOE-HDBK-1011/2-92 supports the new sentence: "severe damage to the brushes, commutator, or windings" |
+| 17 | Barkhausen model | Closed. Not carried over to `clock` |
+| 18 | `circ-clock` had no illegal fast oscillator | Closed. Divider 50 gives 600 MHz |
+| 19 | Glossary terms | Closed. "series circuit", "parallel circuit", "relay (electrical)" |
 
-2. **Section 6, `pullup.cir`: a repair that the chapter calls wrong passes.**
-   - Quoted requirement: "rise at most 1,000 ns". Nothing else is asked.
-   - Run: R1 = 100 Ω gives a rise of 17 ns and passes in both tools. The low-state current would be 29 mA, against the 3 mA that `capacitor` teaches (at least 967 Ω).
-   - Add the lower limit to the requirement and let the reader work out (3.3 − 0.4) / R. `bench.py` prints no current.
+## What was checked again
 
-3. **Section 6: the stretch figures are wrong for the supplied file, and there are no steps.**
-   - Quoted: "show that 10k/15k still passes with every resistor 5 % off (2.88 to 3.12 V)". That range is for a divider without a load. The file has `Rin` = 1 MΩ. Recomputed with all three resistors 5 % off: 2.86 to 3.10 V. It still passes.
-   - The section is a table and a list of report items. Write numbered steps: save the files, run each one unchanged, compare with the requirement, change one value, run again, report. Print both commands for every file, because the ngspice command appears only for `pullup.cir`.
-   - Give `reset.cir` an upper limit too. With R1 = 1 MΩ, `bench.py` reports 120 ms, which passes, while ngspice prints "out of interval … failed", because the file stops at 50 ms.
-   - `bench.py` never ends if a line cannot reach 70 % of the supply (tested: a second 10 kΩ from `rst` to 0). Add a limit and a message.
-   - In order: each supplied fault does show in its measurement (4.50 V, 1,695 ns, 1.20 ms), and the fallback needs only `python3`. Mac commands: NOT RUN.
+- **Study time.** I turned the outlined sections into blocks and ran the real `minutes()`: 113.6, so **115**. The brief's own sum is 112.9, also 115. The 80 code lines and 7 `run` blocks are itemised. The project counts nothing in the formula.
+- **The project.** I wrote the four files with `--write` and followed the steps on Linux.
+  - 39 variants in both tools, right and wrong. For every value that both can read, they agree on pass or fail, and the numbers agree within 0.5 %.
+  - The edges of the windows are right: 8.6k fails and 8.7k passes; 19.7k passes and 20k fails; 966 Ω draws 3.002 mA and fails; 5.9k passes and 5.91k fails; 41k fails and 42k passes; 166k passes and 167k fails.
+  - `bench.py` ended every time, also with a line that never reaches 70 %, with no R1 and with a supply of 0 V.
+  - The 3 V relay (60 Ω) draws 55 mA from the pin, as step 7 says.
+- **Ring oscillator.** By the brief's method: three gates 60 ns, four settle, five 100 ns. My own simulation, started with a single travelling edge, gives the same three results.
+- **Relay.** 30 mA and 150 mW at 5 V; 19.8 mA at 3.3 V; 1.26 ms and 5.7 V; 0.20 ms and 17.7 V; with the 24 V Zener 0.11 ms and 29.7 V.
+- **Labs.** Each of the six questions has exactly one right choice, and the numbers in the messages are right.
+- **Sources.** All 22 opened. The replacements (2 to 9, 18, 20, 22) support the claims they are cited for. Nothing was refused. I did not try the sites that you ruled out.
+- **Warning box, sentence by sentence.**
+  - "Read and simulate; leave equipment closed.": an instruction, in order.
+  - "Nothing in this chapter asks you to open or probe anything.": true of every section, lab, exercise and project step.
+  - "Do not open equipment that plugs into the mains: a capacitor inside can stay charged after the plug is out.": supported by DOE-HDBK-1092-2013, 13.5.1.1: "Capacitors may store and accumulate a dangerous residual charge after the equipment has been de-energized."
+  - No locked box says the same. The box still needs Gotti's yes (question 1).
+- **Change list.** Each text to replace or follow (changes 2 to 9) exists exactly once today. With the changes, no neighbour becomes false. "[Hardware](#hardware), before that" in `os-internals` stays true after the new sentence. Leaving the part opener alone is right.
+- **IDs, coverage, limits.** The new IDs are unused, also after the merge of #120. All five rows are covered. Ten headings, 6,000 words, exactly the limit: any addition needs a cut.
 
-4. **Section 1: 140 minutes is not supported by what is outlined.**
-   - Quoted: "5,000 words", "160 non-blank lines", "6 run blocks".
-   - Counted in section 4: 2,159 words of draft, plus 162 of analogies, is 2,321. 5,000 is 2.2 times that, and nothing says what the rest is.
-   - Seven `run` blocks are described, not six: `loop`, `divider`, `capacitor`, `amplifier`, `oscillator`, `clock`, `motion`.
-   - The ASCII pictures and the ngspice output have 40 lines. The other 120 lines are not itemised.
-   - By the same formula, with 2,500 words, 7 `run` blocks and 130 code lines: 121.7, so 120. If the four project files (93 lines) are printed in the chapter, it is about 137. The brief does not say whether they are.
-   - The chapter stays inside 90 to 200. State about 120, or itemise the rest. Writing up to 5,000 words would be padding. `study_time()` in the checks only adds up the brief's own table.
+## For the builder
 
-5. **Section 5: four questions offer settings or answers that the reader already has.**
-   - `circ-amp`: "Which is the largest of these gains…" offers 5, 10 and 20, which are the three gains of the control. The right answer is one of them. Example with none of them: input peak 0.22 V on 3.3 V, choices 4, **7**, 8, 15 (7 × 0.22 = 1.54 V, 8 × 0.22 = 1.76 V, room 1.65 V).
-   - `circ-loop`: the lab prints 2.5 mA for a 2 kΩ branch on 5 V, and its broken-wire control shows that the other branch does not change. Use a resistor that is not offered, such as 4 kΩ (stays 1.25 mA; wrong: 1.875 mA).
-   - `circ-clock`: "gains 2.6 s a day" is the +30 ppm setting, and each choice but one is a control to try. Ask about an error that is not offered, such as 20 ppm slow with a doubled feedback divider (loses 1.7 s a day either way).
-   - `circ-relay`: the text above the lab already says that a Zener "lets the voltage rise further, and the current dies sooner". Move that sentence below the lab.
-   - Smaller: `circ-rc` offers 4.7 kΩ, which is a control value. 3.3 kΩ (1,118 ns) works as well.
-   - Checked: each of the six questions has exactly one right choice.
-
-6. **Section 5, `circ-rc`: "No single resistor" holds only for the figure that the brief chose.**
-   - Quoted: "a 400 pF bus … at most 885 Ω and at least 967 Ω".
-   - UM10204, characteristics table, note 4: "In order to drive full bus load at 400 kHz, 6 mA IOL is required at 0.6 V VOL. Parts not meeting this specification can still function, but not at 400 kHz and 400 pF." With 6 mA at 0.6 V the lower limit is 450 Ω, and 885 Ω works.
-   - Either say in the question that these parts sink only 3 mA at 0.4 V, and mention the stronger parts after the answer, or use a case without this exception.
-
-7. **Section 4 `oscillator`: the `run` block can print the opposite of the text.**
-   - Quoted: "simulate 5 and 4 inverters". No method is given.
-   - Run: if all gates update at once from 0000, the ring of four flips for ever, and the ring of five has a period of 20 ns instead of 100. Only the gate-by-gate method in `ring()` of the checks file gives 100 ns and a settled ring of four.
-   - Put that method, and the starting state, in the brief.
-
-8. **Section 2: "No home today (text search of every chapter)" is not right for every item.** The search did not cover the labs.
-   - `machine#memory`: the labs `memorystory` and `dram` teach that a memory bit is one capacitor whose charge leaks away. The text calls it "one tiny bucket of charge". `circuits` can still be the home, but `capacitor` must start from it and link.
-   - `crypto#rng` names "ring-oscillator jitter" as a source of randomness.
-   - `sdr-decode#drift` and `rf-capstone#timeline` (terms `clock offset` and `clock drift`) already teach the effect of a clock error over time. `sdr-basics` has the term `TCXO`, and its exercise `sdr-basics-ex-ppm` says that the error in ppm stays the same when the frequency changes. That is the point of `circ-clock`.
-   - `rfdev-alfa#port` already uses volts × amperes ("900 mA = 4.5 W").
-   - `rf-physics#matching` uses ohms for impedance. One sentence should keep the two apart.
-   - `rf-physics#noise` opens with the question and the answer of `circ-ex-noise` ("Because it amplifies the noise with it"). Replace the exercise, or link and ask something new.
-   - `hdmi` does not mention a crystal or an oscillator. Its only "crystal" is the liquid crystal.
-   - Confirmed: `hw-embedded` does not state Ohm's law, a resistance formula or power. No chapter does. `circuits` can be their home.
-
-9. **Sections 3, 4, 9 and 10: claims without an openable source.** I did not open OpenStax. These pages were opened and support the claims:
-   - **Passive and active (required row, checkpoint question 6):** Kuphaldt, Lessons In Electric Circuits III, chapter 1, https://ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_1.html. "An active device is any type of circuit component with the ability to electrically control electron flow". It counts "even diodes" as passive. Panasonic, https://industrial.panasonic.com/ww/ss/technical/b15, says that passive parts consume, store or release energy, but counts diodes as active. Together they support the definition and "Books differ". Remove the UNVERIFIED tag.
-   - **Charge after unplugging:** DOE-HDBK-1092-2013, section 13.5.1.1: "Capacitors may store and accumulate a dangerous residual charge after the equipment has been de-energized." https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1092-2013.pdf
-   - **Sources 3 to 9:** DOE-HDBK-1011/1-92 (power, farad, series and parallel, both Kirchhoff laws), https://www.energy.gov/documents/doe-hdbk-1011-92vol1, and 1011/2-92 (induced voltage opposing the change, L/R and RC time constants, 63.2 %, five time constants), https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL2.pdf
-   - **Sources 10 and 11:** 1011/2-92 (force on a conductor, commutator, counter EMF, high starting current). It does not support "overheating".
-   - **Source 2:** 1011/1-92 for Ohm's law. For the diode: https://learn.sparkfun.com/tutorials/diodes/real-diode-characteristics (its curve is "entirely non-linear", unlike a resistor's) and Kuphaldt chapter 3, `SEMI_3.html` (0.7 V for silicon).
-   - No lab, exercise or project step needs an UNVERIFIED claim. The checkpoint needs one, the definition above. The 2.0 V LED is only in a draft and is called a teaching value there.
-
-10. **Section 8: the lead's change list is incomplete.**
-    - `os-internals` opens: "[Embedded Hardware](#hw-embedded) read the voltages and the buses on the pins." Still true, but the chapter before it is now `circuits`, which it does not name. Add for example: "[Circuits](#circuits) showed what drives the clock and the parts round the chip."
-    - The opener of part `found` (`data/part_openers.json`) lists what the reader can do afterwards and does not mention pins or circuits. Its "nothing about electronics" stays true as a requirement. Give one sentence to add, or say that none is needed.
-    - Change 8 ("Where `sound` names a microphone, loudspeaker or amplifier: one link to `#circuits/motion`") has no exact text. An amplifier belongs at `#circuits/amplifier`.
-    - Change 3 ("What limits a current is resistance") stands beside a pin's current limit and can be read as "the pin limits it". Write "How much current flows depends on the resistance in its path".
-    - Change 2 matches the source exactly once and is right. The opening of `hw-embedded` and the closing of `hdmi` stay true. No other neighbour becomes false.
-
-## Smaller
-
-11. **Clipping, sampling, ADC and DAC (sections 4, 5 and 9).** The brief teaches no sampling, ADC or DAC. Clipping is in both: `sound#bits` defines the word, and `circuits` defines it again in bold, with a formula, a `run` block, a lab and a checkpoint question. The split works only if `circuits` teaches why the output stops at the rail and links the word at first use, "([clipping](#sound/bits))", without bold. The coverage row asks for "Gain, noise, clipping", so do not remove it. This needs Gotti's answer to question 3.
-
-12. **Section 4 `divider`: wrong link.** "[sound](#sound/bits) and its converter": the converter is defined in `#sound/sampling`. Check all three `sound` links again after that brief is revised.
-
-13. **Section 4 `divider`: "one way to bring a slow 5 V signal down to a 3.3 V input"** has no tag, and the checkpoint of `hw-embedded` answers the same question with "Use a level shifter, or a signal that matches the pin". Say how the two fit together.
-
-14. **Section 4 `opening`, the warning box.**
-    - Sentence 1 is true. The mains sentence is now supported (finding 9).
-    - "Do not open, puncture or short a lithium cell" is only partly supported. CPSC warns about shorted loose cells, https://www.cpsc.gov/content/cpsc-issues-consumer-safety-warning-serious-injury-or-death-can-occur-if-lithium-ion-battery. I found nothing there on puncturing. No part of this chapter uses a cell, so the sentence can go.
-    - No locked box covers mains or capacitors, so nothing is duplicated. `hw-embedded` has only a `note`.
-
-15. **Section 10, sources that I could not open.**
-    - 20 (TE): HTTP 403. Replacement: https://forum.digikey.com/t/component-options-for-relay-coil-surge-suppression/7789 supports the slower release with a diode, the Zener in series, and the shorter relay life.
-    - 23 (SourceForge): HTTP 403 with the text "follow robots.txt please!". I did not retry. The `copyright` file of the Debian package names BSD-3-clause for `Files: *`, with exceptions.
-    - 25 (IEC): not tried, because the brief already reports a refusal. Not needed any more.
-
-16. **Section 4 `motion`: "A stalled motor burns"** is too absolute, and no opened source supports it. Write "can overheat". The loudspeaker needs its own source: https://hyperphysics.gsu.edu/hbase/Audio/spk.html. Source 12 is about microphones.
-
-17. **Section 4 `oscillator`, source 16:** the ST note says that the Barkhausen model "is not fully adequate" for negative-resistance oscillators, which is how it treats its own crystal circuits. Do not carry the model over to `clock`.
-
-18. **Section 5, `circ-clock`:** the evidence shows whether the fast oscillator is within 750 to 1,600 MHz, but every offered divider keeps it inside. That part never changes. Offer one illegal value, such as 50 (600 MHz).
-
-19. **Section 4 `glossary-and-next-steps`: "None clashes" is true for exact names only.** "series", "parallel" and "relay" have other meanings elsewhere (Tor, DHCP and Wi-Fi relays). Qualify them, as with "load (electrical)".
-
-## Checked and in order
-
-- **Numbers, recomputed with separate code:** rise time 1,694.5 ns by step-by-step integration; clipped share 57.0 %; coil decay 1.256 and 0.199 ms; divider 1.67 V with a 10 kΩ load; 2.88 to 3.12 V without a load; 2.59 s a day; 125 MHz.
-- **Sources that support their claims:** 1, 12 (microphone), 13, 14, 15, 16 (except finding 17), 17, 18, 19, 21, 22, 24 (version 47). The ngspice output in `real` was reproduced exactly.
-- **IDs:** `circuits`, the `circ-` IDs, the widget names and the file number `0357` are unused among the 202 chapters, the practice items, `data/` and `src/`.
-- **Coverage:** all five rows are covered: circuits, passive and active, electromechanics, amplifier, oscillator.
-- **Limits:** ten headings, 5,982 words by the checks file, under 6,000.
+1. **Tense of forward links.** `rfdev-alfa`, `sdr-basics` and `crypto` come later in the book. "The same sum gave a USB port's budget" and "Checking the clock used it on a tuner" read as if the reader had been there. Write "gives" and "uses it".
+2. **How to write a value.** Say in step 4: write `4.7k` or `15k`, and `1meg` for a million.
+   - `4k7`: ngspice silently reads 4k, and `bench.py` stops with a Python error.
+   - `15kohm` and `0`: only `bench.py` stops with an error.
+   - `1M`: both tools read a thousandth of an ohm.
+3. **Step 4 names only the reset measurement as one that can fail.** ngspice also prints "failed" for `pullup.cir` above about 41 kΩ, because that file stops at 10 µs. `bench.py` prints a number over the limit. Both are a fail; say so for both files.
+4. **Study time is close to an edge.** 113.6 is 1.1 minutes above the point where it becomes 110. State what the formula gives for the finished chapter.
+5. **Project files.** Keep them inside the project. Printed in a section, their 93 lines add about 15 minutes.
+6. **Links into `sound`.** `#sound/level`, `#sound/bits`, `#sound/sampling` and `#sound/waves` exist in the brief that passed. Check them, and the sentence that change 8 follows, against the built chapter.
+7. **`circ-relay`, 3.3 V pin without a switch-off path.** The formula gives about 1,980 V, not 3,000. Compute it from the setting.
