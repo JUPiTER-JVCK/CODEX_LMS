@@ -163,6 +163,8 @@ The repo's floor stays at 45 minutes. The 90-minute floor is for this round's ne
 | `circuits` | 28 December 2026 | The new `warn` box "Read and simulate; leave equipment closed." goes in with exactly the text of the brief (section 9), and is locked from then on. `circuits` is the home of resistance, Ohm's law and power |
 | `screens` | 28 December 2026 | The two changes to `hdmi` in section 8, item 3 of the brief may be made. Correction after approval: the brief wants its section pictures as `art` widgets, which the build does not allow. They become `ASCII(...)` blocks, so the chapter will take longer than 105 minutes |
 | `images` | 28 December 2026 | A made-up raw file only. The edits in section 8, items 2 to 10 of the brief may be made. The builder must add the extra exercise checks in `images.review.md`, "For the builder", 1, 2 and 6. Mac output for step 6 is asked for once the chapter exists |
+| `hardware` | 28 December 2026 | The brief as checked, 130 minutes. USB is split with `rfdev-alfa` as the brief says, and USB devices are shown with `ioreg`. The points in `hardware.review.md`, "For the builder", are carried out |
+| `hdmi` | 28 December 2026 | All additions, 175 minutes, with every extra in section 9 of the brief kept. The title becomes "TV, HDMI and DisplayPort"; the ID stays `hdmi`. The builder changes every place that section 9, question 2 lists, and new links from other chapters use the new title |
 
 Approved briefs are built only after Gate 2.
 
