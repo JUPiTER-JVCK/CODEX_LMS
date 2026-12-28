@@ -1,5 +1,10 @@
 {
  "move": {
+  "streaming": {
+   "part": "net",
+   "file": "0455",
+   "section": ""
+  },
   "video": {
    "part": "algo",
    "file": "0336",
@@ -1085,7 +1090,8 @@
    "tcp",
    "dns",
    "http",
-   "webproto"
+   "webproto",
+   "streaming"
   ],
   "Seeing traffic": [
    "capture",
@@ -1344,6 +1350,7 @@
   }
  },
  "art": {
+  "streaming": "A list of short pieces on a server, and a player that keeps a few seconds in hand. While there is something in hand, the picture moves.",
   "video": "One whole picture, then mostly notes about what moved.",
   "welcome": "The loop of this book. The error in the middle belongs to it: read the message, change one thing, run it again.",
   "setup": "Eight things for the workbench, in the order of this chapter. The last one is a folder full of files to practise on.",

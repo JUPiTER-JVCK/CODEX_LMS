@@ -23,7 +23,7 @@ Each one has a recommendation. "As recommended" is a complete answer.
 
 ## 2. Final order
 
-The restructure finished at 190 chapters, numbered 000 to 189. The expansion then added `c-memory`, `ml-maths`, `hw-embedded`, `win-ad`, `re-malware` and `forensics`. The media plan adds `sound`, `images`, `video`, `screens` and `circuits`. † is absorbed in Phase 3, ‡ is the empty chapter that Gotti writes, § is created by a split. Hours are study time by the formula in section 5; projects are extra. The live chapter count is the one in Contents.
+The restructure finished at 190 chapters, numbered 000 to 189. The expansion then added `c-memory`, `ml-maths`, `hw-embedded`, `win-ad`, `re-malware` and `forensics`. The media plan adds `sound`, `images`, `video`, `screens`, `circuits` and `streaming`. † is absorbed in Phase 3, ‡ is the empty chapter that Gotti writes, § is created by a split. Hours are study time by the formula in section 5; projects are extra. The live chapter count is the one in Contents.
 
 | Part | ID | Title | Chapters | Hours | Projects | Order |
 | ---: | --- | --- | ---: | ---: | ---: | --- |
@@ -32,7 +32,7 @@ The restructure finished at 190 chapters, numbered 000 to 189. The expansion the
 | 3 | `code` | Programming | 20 | 38 | 7 | **First programs:** `code-hello`, `code-vars`, `code-decide`, `code-loops`, `code-funcs`, `code-lists`, `code-dicts`, `code-debug`, `code-objects`, `code-capstone`<br>**Working like a programmer:** `thinking`, `github`<br>**Python:** `py-start`, `py-basics`, `py-flow`, `py-data`, `py-files`, `py-errors`, `py-modules`, `py-oop` |
 | 4 | `algo` | Data Representation and Algorithms | 7 | 14 | 7 | **Data structures and algorithms:** `structures`, `algorithms`<br>**Representing data:** `formats`, `codes`, `sound`, `images`, `video` |
 | 5 | `found` | Hardware and Operating Systems | 8 | 16 | 7 | `machine`, `hardware`‡, `screens`, `hdmi`, `hw-embedded`, `circuits`, `os-internals`, `c-memory` |
-| 6 | `net` | Networking | 17 | 32 | 12 | **How networks work:** `networks`, `addressing`, `net-local`, `net-reach`<br>**Transport, names and the web:** `ports`, `tcp`, `dns`, `http`, `webproto`<br>**Seeing traffic:** `capture`, `wireshark`, `nmap`<br>**Connecting networks:** `ssh`, `vpn`, `routing`<br>**Putting it to work:** `troubleshoot`, `py-net` |
+| 6 | `net` | Networking | 18 | 35 | 13 | **How networks work:** `networks`, `addressing`, `net-local`, `net-reach`<br>**Transport, names and the web:** `ports`, `tcp`, `dns`, `http`, `webproto`, `streaming`<br>**Seeing traffic:** `capture`, `wireshark`, `nmap`<br>**Connecting networks:** `ssh`, `vpn`, `routing`<br>**Putting it to work:** `troubleshoot`, `py-net` |
 | 7 | `data` | Databases and Data Analysis | 9 | 13 | 5 | **Tables and databases:** `csv`, `sql`, `sql-analytics`, `db-engine`, `db-tx`<br>**Analysis:** `datascience`, `stats`, `datamining`, `data-stream` |
 | 8 | `web` | Web Development | 16 | 35 | 4 | **The page:** `web-intro`, `html`, `css`<br>**JavaScript and the browser:** `js-basics`, `js-data`§, `js-deeper`, `js-async`§, `devtools`, `dom`, `cookies`<br>**Data and services:** `xml`, `node`, `node-servers`§, `apis`<br>**Larger front ends:** `typescript`, `react` |
 | 9 | `srv` | Servers and Cloud | 10 | 10 | 8 | **Running services:** `servers`, `containers`, `docker`, `cloud`, `aws`, `gcp`, `cloudflare`, `terraform`<br>**Systems at scale:** `distributed`, `reliability` |

@@ -64,6 +64,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Networking | `#dns` | `art`, `dns`, `apex`, `sim` |
 | Networking | `#http` | `art`, `http`, `apex`, `sim` |
 | Networking | `#webproto` | `art`, `apex`, `poster` |
+| Networking | `#streaming` | `art`, `strbuffer`, `strabr`, `strlive`, `strjitter`, `wavedl` |
 | Networking | `#capture` | `art`, `layers`, `handshake`, `dissect`, `hdrgrid`, `sim` |
 | Networking | `#wireshark` | `art`, `pktlab`, `fmtanat` |
 | Networking | `#nmap` | `art`, `nmexplain`, `nmdisc`, `nmscan`, `nmnse`, `nmmatrix`, `sim` |

@@ -2,7 +2,7 @@
 
 CODEX_LMS is an offline, hands-on course in computing, from the shell and your first program to networking, security, data, and AI engineering. Read it in a browser, work through it in a terminal, or use the native Apple app.
 
-**18 parts** · **207 chapters** · **914 command cards**
+**18 parts** · **208 chapters** · **914 command cards**
 
 [Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
@@ -35,19 +35,19 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Programming | 009–028 | 20 | Bit the robot in Python and JavaScript, problem solving, Git and GitHub, then Python from values to classes |
 | Data Representation and Algorithms | 029–035 | 7 | Data structures, eight recurring algorithms, file formats, and codes that shorten or repair data |
 | Hardware and Operating Systems | 036–043 | 8 | A processor built from one kind of switch, a Hardware chapter still being written, and the operating system that shares the machine |
-| Networking | 044–060 | 17 | Addresses, ports, TCP, DNS, HTTP and TLS, HTTP/2 and QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python sockets |
-| Databases and Data Analysis | 061–069 | 9 | CSV, SQL on SQLite in the page, pages and indexes, transactions, exploratory analysis, statistics, data mining, and streams |
-| Web Development | 070–085 | 16 | HTML, CSS, JavaScript including data and promises, browser tools, the DOM, cookies, XML, Node.js servers, web APIs, TypeScript, and React |
-| Servers and Cloud | 086–095 | 10 | A service on your Mac, containers and Kubernetes, cloud, Terraform and OpenTofu, distributed systems, and reliability |
-| Machine Learning | 096–102 | 7 | Honest scores, then linear models, trees, clustering, OpenCV, and a neural network written from scratch |
-| AI Engineering | 103–116 | 14 | A tiny predictor, a transformer, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, and attack and defence |
-| Cryptography | 117–129 | 13 | Classical ciphers, hashes, encryption, signatures, certificates, TLS, IPsec, private messages, post-quantum methods, and blockchain |
-| Defensive Security | 130–143 | 14 | Threat modelling, network protection, authentication, authorisation, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
-| Wireless and Radio | 144–157 | 14 | Radio physics, software-defined radio, Wi-Fi adapters and captures, Bluetooth, Zigbee, Thread, Matter, LoRa, the nRF dongle, testing, and a wireless report |
-| Ethical Hacking | 158–167 | 10 | Rules and a lab of your own, then OSINT, DNS, reconnaissance, physical access, SSH, spoofing, web attacks, privilege, and the report |
-| Field Projects (iTERMiNAL) | 168–183 | 16 | How the projects work, Web Studio in two chapters, and thirteen investigations that end in a one-page report |
-| Build Projects and Capstones | 184–201 | 18 | A project map, fourteen build projects with tested code, two capstones, and Where to Go From Here |
-| Reference | 202–206 | 5 | Cheat sheets, Cisco IOS, Wireshark filters, 126 file-format posters, and common Mac errors with their fixes |
+| Networking | 044–061 | 18 | Addresses, ports, TCP, DNS, HTTP and TLS, HTTP/2 and QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python sockets |
+| Databases and Data Analysis | 062–070 | 9 | CSV, SQL on SQLite in the page, pages and indexes, transactions, exploratory analysis, statistics, data mining, and streams |
+| Web Development | 071–086 | 16 | HTML, CSS, JavaScript including data and promises, browser tools, the DOM, cookies, XML, Node.js servers, web APIs, TypeScript, and React |
+| Servers and Cloud | 087–096 | 10 | A service on your Mac, containers and Kubernetes, cloud, Terraform and OpenTofu, distributed systems, and reliability |
+| Machine Learning | 097–103 | 7 | Honest scores, then linear models, trees, clustering, OpenCV, and a neural network written from scratch |
+| AI Engineering | 104–117 | 14 | A tiny predictor, a transformer, training, inference, images, APIs, context, retrieval, agents, MCP, evaluation, and attack and defence |
+| Cryptography | 118–130 | 13 | Classical ciphers, hashes, encryption, signatures, certificates, TLS, IPsec, private messages, post-quantum methods, and blockchain |
+| Defensive Security | 131–144 | 14 | Threat modelling, network protection, authentication, authorisation, browsers, memory, sandboxes, supply chains, strange files, detection, and hardening |
+| Wireless and Radio | 145–158 | 14 | Radio physics, software-defined radio, Wi-Fi adapters and captures, Bluetooth, Zigbee, Thread, Matter, LoRa, the nRF dongle, testing, and a wireless report |
+| Ethical Hacking | 159–168 | 10 | Rules and a lab of your own, then OSINT, DNS, reconnaissance, physical access, SSH, spoofing, web attacks, privilege, and the report |
+| Field Projects (iTERMiNAL) | 169–184 | 16 | How the projects work, Web Studio in two chapters, and thirteen investigations that end in a one-page report |
+| Build Projects and Capstones | 185–202 | 18 | A project map, fourteen build projects with tested code, two capstones, and Where to Go From Here |
+| Reference | 203–207 | 5 | Cheat sheets, Cisco IOS, Wireshark filters, 126 file-format posters, and common Mac errors with their fixes |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 

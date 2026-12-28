@@ -24,7 +24,7 @@
       id: 'networks',
       name: 'Networks',
       purpose: 'See how machines find each other, then capture traffic and repair a network.',
-      chapters: ['os-internals', 'networks', 'addressing', 'net-local', 'net-reach', 'ports', 'tcp', 'dns', 'http', 'webproto', 'capture', 'wireshark', 'nmap', 'ssh', 'vpn', 'routing', 'troubleshoot', 'py-net']
+      chapters: ['os-internals', 'networks', 'addressing', 'net-local', 'net-reach', 'ports', 'tcp', 'dns', 'http', 'webproto', 'streaming', 'capture', 'wireshark', 'nmap', 'ssh', 'vpn', 'routing', 'troubleshoot', 'py-net']
     },
     {
       id: 'data',

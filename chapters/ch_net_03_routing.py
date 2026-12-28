@@ -11,7 +11,7 @@ blocks = [
     LAB('vlan', 'Follow a frame through an access port and a trunk. Then try the trick with two tags, and stop it by changing the native VLAN.'),
     H3('One sender, many listeners'),
     LAB('multicast', 'Let two of six devices join the group. Then switch snooping off and see who else has to listen.'),
-    P('Your devices use this all the time to find printers and speakers (see [DNS](#dns) on mDNS). On the open internet multicast hardly exists. Television over the internet sends each viewer a copy of their own.'),
+    P('Your devices use this all the time to find printers and speakers (see [DNS](#dns) on mDNS). On the open internet multicast hardly exists. Television over the internet sends each viewer a copy of their own. [Why that matters](#streaming/scale).'),
     H3('Two exits'),
     P('Two routers can share one exit address. **VRRP**, the Virtual Router Redundancy Protocol, lets the second take that address when the first fails.'),
     LAB('vrrp', 'Switch the first router off. The devices notice nothing, because the address of the exit has moved.'),

@@ -110,7 +110,7 @@ jobs:
       fail-fast: false
       matrix:
         suites:
-          - studioviz ascii netviz navviz phonescroll uipolish sound circuits images screens video
+          - studioviz ascii netviz navviz phonescroll uipolish sound circuits images screens video streaming
           - codeviz formatsviz labs hwemb winad remal forensics wave1 aws wave2 figviz
           - cryptoviz itpviz dataviz aiviz devviz theme offline hacklab
           - hackviz httpclientviz cookieviz links rfviz artviz sqlviz reader progress upgrade review paths notes searchtypo a11y checkpoints

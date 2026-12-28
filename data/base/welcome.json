@@ -83,7 +83,7 @@
     ],
     [
      "Time",
-     "About 305 hours of reading and practice for the whole book, and another 70 for all the projects",
+     "About 310 hours of reading and practice for the whole book, and another 70 for all the projects",
      "Nobody has to do it all: the [map](#welcome/map) shows where to start. Each chapter lists its own estimate; work in sessions of 45 to 90 minutes"
     ]
    ],
@@ -458,7 +458,7 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  Start here                          000–001\n  ↓\n  Computers and the Command Line      002–008\n  ↓\n  Programming                         009–028\n  ↓\n  Data Representation and Algorithms  029–035\n  ↓\n  Hardware and Operating Systems      036–043\n  ↓\n  Networking                          044–060\n  ↓\n  Databases and Data Analysis         061–069\n  ↓\n  Web Development                     070–085\n  ↓\n  Servers and Cloud                   086–095\n  ↓\n  Machine Learning                    096–102\n  ↓\n  AI Engineering                      103–116\n  ↓\n  Cryptography                        117–129\n  ↓\n  Defensive Security                  130–143\n  ↓\n  Wireless and Radio                  144–157\n  ↓\n  Ethical Hacking                     158–167\n  ↓\n  Field Projects (iTERMiNAL)          168–183\n  ↓\n  Build Projects and Capstones        184–201\n  ↓\n  Reference                           202–206",
+   "code": "  Start here                          000–001\n  ↓\n  Computers and the Command Line      002–008\n  ↓\n  Programming                         009–028\n  ↓\n  Data Representation and Algorithms  029–035\n  ↓\n  Hardware and Operating Systems      036–043\n  ↓\n  Networking                          044–061\n  ↓\n  Databases and Data Analysis         062–070\n  ↓\n  Web Development                     071–086\n  ↓\n  Servers and Cloud                   087–096\n  ↓\n  Machine Learning                    097–103\n  ↓\n  AI Engineering                      104–117\n  ↓\n  Cryptography                        118–130\n  ↓\n  Defensive Security                  131–144\n  ↓\n  Wireless and Radio                  145–158\n  ↓\n  Ethical Hacking                     159–168\n  ↓\n  Field Projects (iTERMiNAL)          169–184\n  ↓\n  Build Projects and Capstones        185–202\n  ↓\n  Reference                           203–207",
    "line": 139
   },
   {
@@ -496,67 +496,67 @@
     ],
     [
      "Networking",
-     "044–060 · [Open Networking](#networks)",
+     "044–061 · [Open Networking](#networks)",
      "Follow a request through addresses, routing, TCP, DNS and HTTP, capture it, and find the layer that fails."
     ],
     [
      "Databases and Data Analysis",
-     "061–069 · [Open Databases and Data Analysis](#csv)",
+     "062–070 · [Open Databases and Data Analysis](#csv)",
      "Ask questions in SQL, look inside a database, and judge what the numbers really show."
     ],
     [
      "Web Development",
-     "070–085 · [Open Web Development](#web-intro)",
+     "071–086 · [Open Web Development](#web-intro)",
      "Create a browser application, typed components and Node services."
     ],
     [
      "Servers and Cloud",
-     "086–095 · [Open Servers and Cloud](#servers)",
+     "087–096 · [Open Servers and Cloud](#servers)",
      "Operate a service, look inside containers, describe a cloud as code, and keep many machines reliable."
     ],
     [
      "Machine Learning",
-     "096–102 · [Open Machine Learning](#ml)",
+     "097–103 · [Open Machine Learning](#ml)",
      "Build models from scratch, from a straight line to a neural network, and test them honestly."
     ],
     [
      "AI Engineering",
-     "103–116 · [Open AI Engineering](#ai-foundations)",
+     "104–117 · [Open AI Engineering](#ai-foundations)",
      "Open a transformer, give models documents and tools, and measure, defend and train them."
     ],
     [
      "Cryptography",
-     "117–129 · [Open Cryptography](#crypto)",
+     "118–130 · [Open Cryptography](#crypto)",
      "Explain ciphers, hashes, signatures and certificates, and how TLS and IPsec put them together."
     ],
     [
      "Defensive Security",
-     "130–143 · [Open Defensive Security](#sec-threat)",
+     "131–144 · [Open Defensive Security](#sec-threat)",
      "Plan, harden, watch and defend systems, and respond when something goes wrong."
     ],
     [
      "Wireless and Radio",
-     "144–157 · [Open Wireless and Radio](#rf-physics)",
+     "145–158 · [Open Wireless and Radio](#rf-physics)",
      "Explain radio from the antenna to the protocol, and report only what the evidence supports."
     ],
     [
      "Ethical Hacking",
-     "158–167 · [Open Ethical Hacking](#hack-rules)",
+     "159–168 · [Open Ethical Hacking](#hack-rules)",
      "Apply rules of engagement and learn to check defensive controls in a lab."
     ],
     [
      "Field Projects (iTERMiNAL)",
-     "168–183 · [Open Field Projects (iTERMiNAL)](#itp-intro)",
+     "169–184 · [Open Field Projects (iTERMiNAL)](#itp-intro)",
      "Answer real questions about files, networks and machines from your terminal, with evidence."
     ],
     [
      "Build Projects and Capstones",
-     "184–201 · [Open Build Projects and Capstones](#pr-map)",
+     "185–202 · [Open Build Projects and Capstones](#pr-map)",
      "Choose from fourteen build projects and two capstones, and finish one."
     ],
     [
      "Reference",
-     "202–206 · [Open Reference](#atlas)",
+     "203–207 · [Open Reference](#atlas)",
      "Look up commands, values and terms while practising."
     ]
    ],
