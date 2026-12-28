@@ -367,6 +367,23 @@ test("the page carries the opening of every part, and the reader knows which cha
   assert.equal(aidsOf(book, book.byId.get("files")!).opener, undefined);
 });
 
+test("standards list renders after a chapter's terms when present", () => {
+  const render = (id: string) => layoutChapter(book.byId.get(id)!, {
+    width: 100, vars: (k) => k, ui: newUi(), isDone: () => false, labRows: () => undefined, partTitle: "", rfcs: book.rfcs,
+  }).lines.map((l) => l.spans.map((s) => s.t).join(""));
+  const tcp = render("tcp");
+  const termsAt = tcp.findIndex((r) => /Terms in this chapter/.test(r));
+  const rfcsAt = tcp.findIndex((r) => /Standards in this chapter/.test(r));
+  assert.ok(termsAt >= 0 && rfcsAt > termsAt, "standards stand after the chapter's terms");
+  const tcpText = tcp.join("\n");
+  assert.match(tcpText, /RFC 1323.*replaced by RFC 7323/);
+  assert.match(tcpText, /RFC 7323\s+TCP Extensions for High Performance/);
+  assert.match(tcpText, /RFC 9293\s+Transmission Control Protocol \(TCP\)/);
+  const netText = render("networks").join("\n");
+  assert.match(netText, /RFC 8200\s+Internet Protocol, Version 6 \(IPv6\) Specification/);
+  assert.doesNotMatch(render("html").join("\n"), /Standards in this chapter/);
+});
+
 // ---------- chapters listed in a second part ----------
 
 const listed = book.chapters.filter((c) => c.also);

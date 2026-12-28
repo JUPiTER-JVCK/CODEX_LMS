@@ -2,6 +2,7 @@
 
 export interface Block { t: string; [k: string]: any }
 export interface Term { term: string; def: string }
+export interface RfcEntry { title: string; replacedBy?: number | number[] }
 export interface Chapter {
   id: string; title: string; sub: string; part: string; num: number; time: number; level: string;
   goals: string[]; blocks: Block[]; terms: Term[]; file: string; section?: string;
@@ -9,6 +10,8 @@ export interface Chapter {
   needs?: string[]; summary?: string[];
   /** A second part that lists the chapter too. Its home stays `part`: numbers, counts and previous/next follow that. */
   also?: { part: string; group: string };
+  /** RFC numbers cited or attached to this chapter. */
+  rfcs?: number[];
 }
 export interface VarDef { g?: string; label: string; default: string; desc?: string }
 export interface Book {
@@ -22,6 +25,8 @@ export interface Book {
   openers: Record<string, string>;
   /** Old places and where their content stands now (data/redirects.json), both written "chapter" or "chapter/section". */
   redirects: Record<string, string>;
+  /** RFC catalogue keyed by RFC number string. */
+  rfcs: Record<string, RfcEntry>;
 }
 
 const DEFAULT_PARTS: [string, string][] = [
@@ -86,7 +91,7 @@ export function parseBook(source: string): Book {
   return {
     chapters, byId: new Map(chapters.map((c) => [c.id, c])),
     parts: parts.map(([id, title]) => ({ id, title })), vars, groups: raw.vars?.groups || [], missions: raw.missions || [],
-    redirects: raw.redirects || {}, openers: raw.openers || {},
+    redirects: raw.redirects || {}, openers: raw.openers || {}, rfcs: raw.rfcs || {},
   };
 }
 

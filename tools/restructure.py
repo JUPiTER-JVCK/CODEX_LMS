@@ -11,7 +11,6 @@ usage: python3.12 tools/restructure.py COMMAND
                                          explained, in the target order
   brief UNIT                             print what a reviewer of this unit has to know: what the student has read, rows of the plan,
                                          terms, links and phrases that the new order makes early or false (run concepts first)
-  audit                                  exit 1 and list every main section without a verdict in docs/restructure/audit/
   check [--phase N] [--terms]            exit 1 and list everything that breaks a rule of that phase (default: all rules);
                                          --terms looks only for terms that are defined twice
   facts OLD NEW CHAPTER                  compare a chapter in two commits: numbers, code, commands, files, addresses, links and
@@ -44,8 +43,6 @@ from chapters import load_chapters  # noqa: E402
 
 DOCS = 'docs/restructure'
 LOCKED = ('danger', 'warn', 'gotcha')           # D13: the text of these boxes changes only with Gotti's approval
-VERDICTS = ('keep', 'retitle', 'trim', 'move', 'merge', 'split', 'drop')
-NEEDS_NOTE = ('retitle', 'trim', 'move', 'merge', 'split', 'drop')   # the new title, home, target, partner, parts or reason
 LIMITS = ('only', 'never', 'not', 'unless', 'except', 'must', 'before', 'after')
 REWRITTEN = ('paragraph', 'list', 'callout', 'anatomy')   # the edit of Phase 4 rewrites these; facts and the second reader take over
 NAMED = ('exercise', 'checkpoint', 'project', 'mission', 'puzzle', 'card')   # found again by their ID, not by their text
@@ -844,37 +841,7 @@ def unit_check(branch, base=None, root=ROOT, names=None, old=None):
     return out
 
 
-# ---------------------------------------------------------------------------------------------------------------- audit and concepts
-def audit(book, folder):
-    said, out = collections.defaultdict(dict), []
-    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-        if not name.endswith('.md'):
-            continue
-        with open(os.path.join(folder, name), encoding='utf-8') as f:
-            chapter = None
-            for line in f:
-                if line.startswith('## '):          # "## Consolidation map" ends the last chapter
-                    m = re.match(r'## ([\w-]+):', line)
-                    chapter = m and m[1]
-                elif chapter and line.startswith('|'):
-                    cells = [c.strip() for c in line.strip()[1:].split('|')]
-                    if len(cells) >= 3 and cells[0] != 'Section' and not cells[0].startswith('--'):
-                        said[chapter][cells[0].strip('`')] = (cells[1].strip('`').lower(), cells[2], name)
-    live = {c['id']: [s for s, _ in sections(c) if s] for c in book['chapters']}
-    for ident, idents in live.items():
-        for sec in idents:
-            verdict, note, name = said[ident].get(sec, (None, '', ''))
-            if verdict is None:
-                out.append(f'{ident}/{sec}: no verdict')
-            elif verdict not in VERDICTS:
-                out.append(f'{ident}/{sec}: unknown verdict {verdict!r} in {name}')
-            elif verdict in NEEDS_NOTE and not note:
-                out.append(f'{ident}/{sec}: {verdict} needs a note in {name}')
-    for ident, rows in said.items():
-        out += [f'{ident}/{sec}: {rows[sec][2]} has a verdict for a section that does not exist' for sec in rows if sec not in live.get(ident, [])]
-    return out
-
-
+# ---------------------------------------------------------------------------------------------------------------- concepts
 WORD = re.compile(r"[^\W_]+(?:[-'’./+#][^\W_]+)*[+#]*")
 
 
@@ -1053,7 +1020,6 @@ def main():
     p.add_argument('route', nargs='+')
     p.add_argument('--cards', action='store_true')
     sub.add_parser('concepts')
-    sub.add_parser('audit')
     p = sub.add_parser('brief')
     p.add_argument('unit')
     p = sub.add_parser('time')
@@ -1119,8 +1085,6 @@ def main():
     if args.command == 'brief':
         print(brief(args.unit))
         return 0
-    if args.command == 'audit':
-        return report(audit(load(), os.path.join(ROOT, DOCS, 'audit')), 'every main section has a verdict')
     if args.command == 'check':
         book = load()
         if args.terms:
