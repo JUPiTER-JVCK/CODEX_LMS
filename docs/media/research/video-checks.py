@@ -3,8 +3,8 @@
 
 Standard library only. It writes nothing in the repository: the project clips are made in a temporary folder, and only when
 ffmpeg with libx264 is installed (the exact byte counts are compared with ffmpeg 6.1.1, the version they were measured with).
-The builder copies make() into labs/video/make.py, boxes()/find()/table() into the project starter, and
-toy_frame()/toy_code() into the quality lab.
+The builder copies make() into labs/video/make.py, the code between "starter: begin" and "starter: end" into the project
+starter, solve() into the finished facts.py, and toy_frame()/toy_code() into the quality lab.
 """
 
 import contextlib
@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import wave
+import zipfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -47,44 +48,86 @@ def sections():
         name = ident.group(1) if ident else "opening"
         draft = body.split("**Draft.**", 1)[1] if "**Draft.**" in body else ""
         draft = re.split(r"\n\*\*(?:Picture|Claims)\.\*\*", draft)[0]
+        if "**Picture.**" in body:
+            picture = body.split("**Picture.**", 1)[1].split("**Claims.**", 1)[0]
+            draft += "".join("\n\n" + m.group(0) for m in re.finditer(r"```ascii\n.*?```", picture, flags=re.S))
         yield name, head, draft
 
 
-def measure(draft):
-    blocks = re.findall(r"```(\w+)\n(.*?)```", draft, flags=re.S)
-    code = sum(bool(x.strip()) for kind, text in blocks if kind in ("python", "ascii") for x in text.splitlines())
-    runs = sum(kind == "python" for kind, _ in blocks)
-    prose = re.sub(r"```\w+\n.*?```", " ", draft, flags=re.S).replace("**Analogy.**", " ")
-    prose = re.sub(r"\]\([^)]*\)", "]", prose)
-    words = len([w for w in prose.split() if re.search(r"\w", w)])
-    return words, code, runs
+def blocks_of(name, head, draft):
+    """The drafted part of a section as the blocks tools/restructure.py counts. Output blocks, the glossary terms and the
+    `summary` field are not blocks. The practice section's note to the builder is left out."""
+    out = []
+    if name != "opening":
+        out.append({"t": "h", "level": 2, "id": name, "text": head.split(" - ", 1)[1]})
+    if name == "practice":
+        return out
+    for i, piece in enumerate(re.split(r"(```\w+\n.*?```)", draft, flags=re.S)):
+        if i % 2:
+            kind, code = re.match(r"```(\w+)\n(.*?)```", piece, flags=re.S).groups()
+            if kind != "output":
+                out.append({"t": "code", "lang": "run" if kind == "python" else kind, "code": code})
+            continue
+        for para in re.split(r"\n\s*\n", piece):
+            para = para.replace("**Analogy.**", "").replace("**Before the lab.**", "").strip()
+            if not para or para.startswith(("**Terms.**", "In short:")):
+                continue
+            rows = para.split("\n")
+            if para.startswith("|"):
+                cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows if not set(r) <= set("|- :")]
+                out.append({"t": "table", "head": cells[0], "rows": cells[1:]})
+            elif para.startswith("- "):
+                out.append({"t": "ul", "items": [{"text": r[2:]} for r in rows]})
+            else:
+                out.append({"t": "p", "text": para})
+    return out
 
 
 def study_time():
-    source = (ROOT / "tools/restructure.py").read_text(encoding="utf-8")
-    assert "PACE = {'words': 200, 'code': 6}" in source
-    assert "'run': 0.5, 'py': 12, 'js': 12, 'terminal': 5, 'think': 5, 'question': 1, 'lab': 5" in source
-    words = code = runs = 0
-    for name, _, draft in sections():
-        w, c, r = measure(draft)
-        if name != "practice":
-            print(f"  {name:28} words {w:4}  code lines {c:3}  run blocks {r}")
-        words, code, runs = words + w, code + c, runs + r
-    labs = len(re.findall(r"^### `lab-video-", BRIEF, flags=re.M))
-    py = len(re.findall(r"^\*\*`video-ex-[a-z]+`\*\* \(py\)", BRIEF, flags=re.M))
-    think = len(re.findall(r"^\*\*`video-ex-[a-z]+`\*\* \(think\)", BRIEF, flags=re.M))
+    sys.path.insert(0, str(ROOT / "tools"))
+    import restructure
     check = BRIEF.split("### Checkpoint `video-check`", 1)[1].split("\n## 8.", 1)[0]
     questions = len(re.findall(r"^\d+\. ", check, flags=re.M))
-    drafted = words / 200 + code / 6 + 0.5 * runs + 5 * labs + 12 * py + 5 * think + questions
-    print(f"  total words {words}, code lines {code}, run {runs}, labs {labs}, py {py}, think {think}, questions {questions}")
-    print(f"  drafted {drafted:.1f} min; with 800 words still to write {drafted + 4:.1f} min")
-    assert (labs, py, think, questions) == (5, 3, 4, 10)
-    assert runs == 6, runs
-    assert abs(words - 2500) < 250, words
-    assert abs(code - 50) < 12, code
-    assert 90 <= 5 * round((drafted + 4) / 5) <= 200
-    assert 5 * round((drafted + 4) / 5) == 120, drafted
-    says("**120 minutes**", "**about 120**", f"gives {5 * round(drafted / 5)} minutes for what is drafted")
+    labs = dict.fromkeys(re.findall(r"^### `lab-video-[a-z]+` \(`[a-z]+`\), in `([a-z-]+)`", BRIEF, flags=re.M), {"t": "widget", "name": "lab", "args": {}})
+    py = len(re.findall(r"^\*\*`video-ex-[a-z]+`\*\* \(py\)", BRIEF, flags=re.M))
+    think = len(re.findall(r"^\*\*`video-ex-[a-z]+`\*\* \(think\)", BRIEF, flags=re.M))
+    assert (len(labs), py, think, questions) == (5, 3, 4, 10), (len(labs), py, think, questions)
+    for name, _, _ in sections():                         # every lab has a drafted introduction in its section
+        body = BRIEF.split(f"\n### `{name}` - ", 1)[-1].split("\n### ", 1)[0]
+        assert ("**Before the lab.**" in body) == (name in labs), name
+    assert "`art`" not in BRIEF.split("\n## 4. Sections", 1)[1].split("\n## 5. Labs", 1)[0]
+
+    rows, everything = [], []
+    for name, head, draft in sections():
+        blocks = blocks_of(name, head, draft)
+        extra = ""
+        if name in labs:
+            blocks.append(labs[name])
+            extra = "1 lab"
+        if name == "practice":
+            blocks += [{"t": "exercise", "type": "py"}] * py + [{"t": "exercise", "type": "think"}] * think
+            blocks.append({"t": "checkpoint", "questions": [None] * questions})
+            extra = f"{py} py, {think} think, {questions} questions"
+        words = sum(len(restructure.text_of([b]).split()) for b in blocks if b["t"] in ("h", "p", "table", "ul"))
+        code = sum(bool(x.strip()) for b in blocks if b["t"] == "code" for x in b["code"].splitlines())
+        runs = sum(b["t"] == "code" and b["lang"] == "run" for b in blocks)
+        rows.append((name, words, code, runs, extra, restructure.minutes(blocks)))
+        everything += blocks
+    total = restructure.minutes(everything)
+    words, code, runs = (sum(r[i] for r in rows) for i in (1, 2, 3))
+    short = {f"{py} py, {think} think, {questions} questions": "practice items", "1 lab": "lab", "": ""}
+    items = [f"{n} {w}/{c}/{r}{'+' + short[e] if e else ''} {m:.1f}" for n, w, c, r, e, m in rows]
+    table = ["Words/code lines/`run` blocks, then minutes: " + "; ".join(items) + ".",
+             f"**Total** {words}/{code}/{runs} + {len(labs)} labs, {py} py, {think} think, {questions} questions = **{total:.1f}**."]
+    shown = restructure.in_fives(total)
+    if "--table" in sys.argv:
+        print("\n".join(table))
+        print(total, shown)
+        return
+    assert 90 <= shown <= 200, shown
+    for row in table:
+        assert row in BRIEF, f"time table row is missing or stale: {row}"
+    says(f"**{shown} minutes**", f"{total:.1f}, shown in fives")
 
 
 def run_blocks():
@@ -127,7 +170,15 @@ def numbers():
     close(90 * 60 * 4e6 / 8 / 1e9, 2.7)
     close(1000 / 343, 3, 0.1)
     assert int(31.67 // 8) == 3
-    says("40 ms", "moves 40 pixels", "115.2 minutes", "3,110,400 bytes", "14.256", "11.944", "31.67 Mbit/s", "2.7 GB", "59.94", "29.97")
+    rates = "120, 120/1.001, 100, 60, 60/1.001, 50, 30, 30/1.001, 25, 24, 24/1.001".split(", ")   # BT.2020-2, table 2
+    whole = sorted(int(r) for r in rates if "/" not in r)
+    divided = sorted(int(r.split("/")[0]) for r in rates if "/" in r)
+    assert whole == [24, 25, 30, 50, 60, 100, 120] and divided == [24, 30, 60, 120]
+    says("list 24, 25, 30, 50, 60, 100 and 120 frames a second, and four of them divided by 1.001 (24, 30, 60 and 120)")
+    assert round(40 * 8 / (1920 * 1080 * 12 * 25 / 1e6) * 2) == 1          # the 8 Mbit/s bar is half a cell of 40
+    close(14.256 - 11.944, 2.312, 1e-9)
+    close(17.82 - 14.256, 3.564, 1e-9)
+    says("blanking 2.312", "code 3.564", "40 ms", "moves 40 pixels", "115.2 minutes", "3,110,400 bytes", "14.256", "11.944", "31.67 Mbit/s", "2.7 GB", "59.94", "29.97")
 
 
 # ------------------------------------------------------------------------------------------------ lab models
@@ -139,7 +190,8 @@ def lab_motion():
     close(600 / 2 * 0.02, 6)
     offered = {blur(s, f, o) for s in (240, 960) for f in (12, 24, 48) for o in (0.5, 1)}
     assert 600 not in (240, 960) and 25 not in (12, 24, 48)
-    assert len(offered) > 4
+    assert len(offered) > 4 and 12 not in offered
+    assert 12 not in {jump(v, f) for v in (240, 960) for f in (12, 24, 48)}
     says("**Right:** 12 px.", "**24 px:**", "**6 px:**")
 
 
@@ -151,29 +203,31 @@ def field_frame(speed, method):
     woven = [a[r] if r % 2 == 0 else b[r] for r in range(16)]
     if method == "weave":
         return woven
-    if method == "bob":
-        out = []
-        for r in range(16):
-            if r % 2 == 0:
-                out.append(a[r])
-            else:
-                below = a[r + 1] if r < 15 else a[r - 1]
-                out.append([(p + q) // 2 for p, q in zip(a[r - 1], below)])
-        return out
+    if method == "bob":                                    # two stills: one made from each field alone
+        def fill(field, parity):
+            out = []
+            for r in range(16):
+                if r % 2 == parity:
+                    out.append(field[r])
+                else:
+                    above = field[r - 1] if r > 0 else field[r + 1]
+                    below = field[r + 1] if r < 15 else field[r - 1]
+                    out.append([(p + q) // 2 for p, q in zip(above, below)])
+            return out
+        return fill(a, 0), fill(b, 1)
     return [[(p + q) / 2 for p, q in zip(woven[r], woven[min(r + 1, 15)])] for r in range(16)]
 
 
 def lab_fields():
     for speed in (0, 1, 2, 4):
-        pictures = [field_frame(speed, m) for m in ("weave", "bob", "blend")]
-        assert pictures[0] != pictures[1] != pictures[2] != pictures[0], speed
-        assert sum(field_frame(speed, "weave")[11]) == 32 and sum(field_frame(speed, "bob")[11]) < 32   # the thin line is lost
+        weave, bob, blend = (field_frame(speed, m) for m in ("weave", "bob", "blend"))
+        assert weave != blend and weave != bob[0] and (speed == 0 or weave != bob[1]), speed
+        assert sum(weave[11]) == 32 and sum(bob[0][11]) < 32 and sum(bob[1][11]) == 32    # the line is in one field only
     for method in ("weave", "bob", "blend"):
-        if method != "bob":                                                        # bob shows one field, which starts at 0 for any speed
-            assert field_frame(0, method) != field_frame(4, method)
-    assert field_frame(0, "bob") == field_frame(4, "bob")                          # see the note below
+        assert field_frame(0, method) != field_frame(4, method), method              # the speed control changes all three
     close(500 / 50, 10)
-    says("**Right:** 10 px.")
+    assert 10 not in (0, 1, 2, 4)                         # the offset on screen is the speed control, in columns
+    says("**Right:** 10 px.", "**20 px:**", "two stills side by side")
 
 
 def gop_types(interval, bframes):
@@ -213,8 +267,9 @@ def lab_gop():
             assert spoiled and all(i // interval == 5 // interval for i in spoiled)     # groups are closed
     assert len(set(totals.values())) == 6, totals                                       # every control changes the evidence
     assert len(gop_needed(gop_types(12, False), 23)) == 12 and len(gop_needed(gop_types(24, False), 23)) == 24
-    assert len(range(240, 251)) == 11 and 250 // 120 * 120 == 240 and 250 - 120 + 1 == 131
-    says("**Right:** 11.", "**131:**")
+    assert 250 // 90 * 90 == 180 and len(range(180, 251)) == 71 and 250 - 90 + 1 == 161
+    assert 90 not in (4, 12, 24) and 71 > 24              # the lab cannot show the case asked about
+    says("**Right:** 71.", "**251:**", "**70:**", "**161:**")
 
 
 def toy_frame(n):
@@ -271,11 +326,13 @@ def lab_quality():
     budget = toy_run("budget", 250)
     assert all(s <= 250 for s, _ in budget) and budget[8][1] == 31.2, budget
     assert budget[9][1] > budget[10][1] > budget[11][1]
-    runs = [toy_run("step", v) for v in (4, 16, 64)] + [toy_run("budget", v) for v in (100, 250, 500)]
+    runs = [toy_run("step", v) for v in (4, 16, 64)] + [toy_run("budget", v) for v in (150, 250, 500)]
     assert len({tuple(r) for r in runs}) == 6
-    for b in (100, 250, 500):
+    for b in (150, 250, 500):
         assert all(s <= b for s, _ in toy_run("budget", b))
-    says("still frames 6 bytes, the cut 628, error about 4", "jumps to 31.2")
+    low = toy_run("budget", 150)
+    assert all(30 <= e <= 32 for _, e in low), low       # at 150 bytes the picture never recovers
+    says("still frames never recover (error about 30 to 32)", "still frames take 6 bytes, the cut 628, error about 4", "jumps to 31.2", "at most 150, 250 or 500 bytes")
 
 
 def lab_sync():
@@ -283,33 +340,114 @@ def lab_sync():
     close(gap(0, 100, 40), 240, 1e-6)
     offered = [gap(s, p, m) for s in (-200, -100, 0, 40, 100) for p in (50, 200, 1000) for m in (1, 10, 60)]
     assert len(set(offered)) > 30
+    assert all(abs(abs(g) - 240) > 1 for g in offered), "a setting shows the answer"
     assert 100 not in (50, 200, 1000) and 40 not in (1, 10, 60)
     assert 1e-4 * 2400 == 0.24 or abs(1e-4 * 2400 - 0.24) < 1e-12
     says("**Right:** 240 ms late.", "45 ms when the sound came early and 125 ms when it came late", "about 90 ms and 185 ms", "no more than 40 ms early or 60 ms late")
 
 
 # ------------------------------------------------------------------------------------------------ exercises
+PREV = [0, 0, 9, 7, 5, 0, 0, 0, 0, 0, 0, 0]
+CUR = [0, 0, 0, 0, 9, 7, 5, 0, 0, 0, 0, 0]
+OFFSETS = [4096, 10240, 4096, 0, 2048, 4096, 4096, 4096]
+CASES = {
+    "bits_per_second": [((1920, 1080, 25, "4:2:0", 8), 622_080_000), ((1920, 1080, 30, "4:2:2", 10), 1_244_160_000),
+                        ((1280, 720, 50, "4:4:4", 8), 1_105_920_000), ((720, 480, 30000 / 1001, "4:2:2", 8), 165_722_278)],
+    "best_shift": [((PREV, CUR, 4, 4, 3), 2), ((PREV, PREV, 2, 4, 3), 0), ((CUR, PREV, 2, 4, 3), -2),
+                   (([5, 1, 9, 3, 0, 1, 0, 2], [7, 6, 2, 2, 8, 9, 2, 7], 0, 3, 1), -1),
+                   (([1, 2, 3, 0, 0, 0, 0, 0], [0, 1, 2, 3, 9, 9, 9, 9], 1, 3, 1), 1)],
+    "shown": [(([2048] * 8, OFFSETS, 4096, 16384), [0, 0.5, 0.25, 0.125, 0.375, 0.625, 0.75, 0.875]),
+              (([1024, 3072, 1024], [0, 1024, 0], 0, 1024), [0, 2, 4]),
+              (([1024] * 3, [2048, 3072, 1024], 1024, 1024), [1, 3, 2])],
+}
+
+
+def passes(function, name):
+    try:
+        return all(function(*args) == wanted for args, wanted in CASES[name])
+    except Exception:
+        return False
+
+
+def mutants():
+    """Wrong solutions. Each must fail at least one check of the brief."""
+    samples = {"4:4:4": 3, "4:2:2": 2, "4:2:0": 1.5}
+
+    def shift(miss=None, fits=None, pick=None):
+        def best(prev, cur, start, size, reach):
+            score = miss or (lambda p, c, v, s, n: sum(abs(c[i] - p[i - v]) for i in range(s, s + n)))
+            inside = fits or (lambda v, p, s, n: 0 <= s - v and s - v + n <= len(p))
+            shifts = [v for v in range(-reach, reach + 1) if inside(v, prev, start, size)]
+            key = lambda v: (score(prev, cur, v, start, size), abs(v))
+            return pick(shifts, key) if pick else min(shifts, key=key)
+        return best
+
+    def times(step):
+        def shown(durations, offsets, start, scale):
+            return step(durations, offsets, start, scale)
+        return shown
+
+    def before(d, o, start, scale):                        # adds the duration before using the time
+        t, out = 0, []
+        for dur, off in zip(d, o):
+            t += dur
+            out.append((t + off - start) / scale)
+        return out
+
+    def running(value, items):
+        total = 0
+        for x in items:
+            yield total
+            total += x
+
+    return {
+        "bits_per_second": {
+            "frame rate cut to a whole number": lambda w, h, f, c, d: round(w * h * samples[c] * d * int(f)),
+            "own: truncates instead of rounding": lambda w, h, f, c, d: int(w * h * samples[c] * d * f),
+            "own: always 8 bits": lambda w, h, f, c, d: round(w * h * samples[c] * 8 * f),
+        },
+        "best_shift": {
+            "first pixel only": shift(miss=lambda p, c, v, s, n: abs(c[s] - p[s - v])),
+            "compares the two peaks": lambda prev, cur, start, size, reach: cur.index(max(cur)) - prev.index(max(prev)),
+            "differences without abs": shift(miss=lambda p, c, v, s, n: sum(c[i] - p[i - v] for i in range(s, s + n))),
+            "ignores size": shift(miss=lambda p, c, v, s, n: sum(abs(c[i] - p[i - v]) for i in range(s, len(p)) if 0 <= i - v < len(p)),
+                                  fits=lambda v, p, s, n: True),
+            "ignores size, keeps the bounds": shift(miss=lambda p, c, v, s, n: sum(abs(c[i] - p[i - v]) for i in range(s, len(c))
+                                                                                  if 0 <= i - v < len(p))),
+            "ignores reach": lambda prev, cur, start, size, reach: shift()(prev, cur, start, size, len(prev)),
+            "no bounds check": shift(fits=lambda v, p, s, n: True),
+            "own: sign reversed": lambda *a: -shift()(*a),
+            "own: compares from position 0": lambda prev, cur, start, size, reach: shift()(prev, cur, 0, size, reach),
+        },
+        "shown": {
+            "offsets[0] instead of start": times(lambda d, o, s, c: [(t + x - o[0]) / c for t, x in zip(running(0, d), o)]),
+            "own: every duration like the first": times(lambda d, o, s, c: [(i * d[0] + x - s) / c for i, x in enumerate(o)]),
+            "own: adds the duration first": times(before),
+            "own: ignores the offsets": times(lambda d, o, s, c: [(t - s) / c for t in running(0, d)]),
+        },
+    }
+
+
 def exercises():
     space = {}
     for code in re.findall(r"```solution\n(.*?)```", BRIEF, flags=re.S):
         exec(code, space)
-    bps = space["bits_per_second"]
-    assert bps(1920, 1080, 25, "4:2:0", 8) == 622_080_000
-    assert bps(1920, 1080, 30, "4:2:2", 10) == 1_244_160_000
-    prev = [0, 0, 9, 7, 5, 0, 0, 0, 0, 0, 0, 0]
-    cur = [0, 0, 0, 0, 9, 7, 5, 0, 0, 0, 0, 0]
-    assert space["best_shift"](prev, cur, 4, 4, 3) == 2
-    assert space["best_shift"](prev, prev, 2, 4, 3) == 0
-    offsets = [4096, 10240, 4096, 0, 2048, 4096, 4096, 4096]
-    assert space["shown"]([2048] * 8, offsets, 4096, 16384) == [0, 0.5, 0.25, 0.125, 0.375, 0.625, 0.75, 0.875]
-    says("622,080,000", "1,244,160,000")
+    for name in CASES:
+        assert passes(space[name], name), f"the solution fails: {name}"
+        for label, wrong in mutants()[name].items():
+            assert not passes(wrong, name), f"{name}: a wrong solution passes ({label})"
+    says("622,080,000", "1,244,160,000", "1,105,920,000", "165,722,278", "rounded to whole bits", "gives -2", "gives -1",
+         "gives 0, 2 and 4", "gives 1, 3 and 2", "([5,1,9,3,0,1,0,2], [7,6,2,2,8,9,2,7], 0, 3, 1)",
+         "([1,2,3,0,0,0,0,0], [0,1,2,3,9,9,9,9], 1, 3, 1)", "earlier block would leave the list")
 
 
-# ------------------------------------------------------------------------------------------------ MP4 reading (project solution)
+# ------------------------------------------------------------------------------------------------ MP4 reading
+# starter: begin  (handed to the reader as facts.py)
 def boxes(data, start=0, end=None):
+    """Every box between start and end as (name, first byte of its contents, end)."""
     end = len(data) if end is None else end
     while start + 8 <= end:
-        size, kind = struct.unpack(">I4s", data[start:start + 8])
+        size, name = struct.unpack(">I4s", data[start:start + 8])
         head = 8
         if size == 1:
             size, head = struct.unpack(">Q", data[start + 8:start + 16])[0], 16
@@ -317,13 +455,14 @@ def boxes(data, start=0, end=None):
             size = end - start
         if size < head:
             raise ValueError("broken box size")
-        yield kind.decode("latin-1"), start + head, start + size
+        yield name.decode("latin-1"), start + head, start + size
         start += size
 
 
 def find(data, start, end, path):
-    for kind, a, b in boxes(data, start, end):
-        if kind == path[0]:
+    """Every box reached by the path of names, as (first byte of its contents, end)."""
+    for name, a, b in boxes(data, start, end):
+        if name == path[0]:
             if len(path) == 1:
                 yield a, b
             else:
@@ -335,111 +474,132 @@ def u32(data, at, n=1):
 
 
 def table(data, box, width):
+    """stts (width 2), stss (width 1), stco (width 1), stsc (width 3): rows of numbers."""
     a = box[0]
     return [u32(data, a + 8 + 4 * width * i, width) for i in range(u32(data, a + 4)[0])]
 
 
-def tracks(data):
+def kind(data, trak):
+    """'vide' or 'soun', from mdia/hdlr."""
+    a = next(find(data, *trak, ["mdia", "hdlr"]))[0]
+    return data[a + 8:a + 12].decode("latin-1")
+
+
+def scale(data, box):
+    """Ticks a second, from mvhd or mdhd (version 0)."""
+    return u32(data, box[0] + 12)[0]
+
+
+def sizes(data, box):
+    """stsz: the size of every sample."""
+    same, count = u32(data, box[0] + 4, 2)
+    return [same] * count if same else list(u32(data, box[0] + 12, count))
+
+
+def edits(data, box):
+    """elst: (duration, media time, rate) for each entry; entry i starts at byte 8 + 12 * i. Media time is signed."""
+    a = box[0]
+    return [struct.unpack(">IiI", data[a + 8 + 12 * i:a + 20 + 12 * i]) for i in range(u32(data, a + 4)[0])]
+
+
+def chunks(data, stco, stsc):
+    """(where each chunk starts, how many samples it holds)."""
+    rows = table(data, stsc, 3)
+    for number, (offset,) in enumerate(table(data, stco, 1), 1):
+        yield offset, [per for first, per, _ in rows if first <= number][-1]
+# starter: end
+
+
+def solve(data):
+    """The finished facts.py. It uses nothing but the starter."""
+    top = [name for name, _, _ in boxes(data)]
+    out = {"moov_first": top.index("moov") < top.index("mdat")}
     moov = next(find(data, 0, len(data), ["moov"]))
-    movie_scale = u32(data, next(find(data, *moov, ["mvhd"]))[0] + 12)[0]
+    movie = scale(data, next(find(data, *moov, ["mvhd"])))
     for trak in find(data, *moov, ["trak"]):
-        one = lambda *path: next(find(data, *trak, list(path)), None)
-        stbl = one("mdia", "minf", "stbl")
-        get = lambda name: next(find(data, *stbl, [name]), None)
-        track = {"type": data[one("mdia", "hdlr")[0] + 8:][:4].decode("latin-1"),
-                 "codec": data[get("stsd")[0] + 12:][:4].decode("latin-1"),
-                 "scale": u32(data, one("mdia", "mdhd")[0] + 12)[0], "movie_scale": movie_scale,
-                 "stts": table(data, get("stts"), 2),
-                 "ctts": table(data, get("ctts"), 2) if get("ctts") else [],
-                 "key": [r[0] for r in table(data, get("stss"), 1)] if get("stss") else None,
-                 "offsets": [r[0] for r in table(data, get("stco"), 1)], "stsc": table(data, get("stsc"), 3),
-                 "edits": [], "edit_at": []}
-        a = get("stsz")[0]
-        same, count = u32(data, a + 4, 2)
-        track["sizes"] = [same] * count if same else list(u32(data, a + 12, count))
-        elst = one("edts", "elst")
-        if elst:
-            for i in range(u32(data, elst[0] + 4)[0]):
-                at = elst[0] + 8 + 12 * i
-                track["edits"].append(struct.unpack(">IiI", data[at:at + 12]))
-                track["edit_at"].append(at)
-        yield track
-
-
-def chunks(track):
-    for number, offset in enumerate(track["offsets"], 1):
-        yield offset, [n for first, n, _ in track["stsc"] if first <= number][-1]
-
-
-def video_samples(data, track):
-    i = 0
-    for offset, per in chunks(track):
-        for _ in range(per):
-            yield data[offset:offset + track["sizes"][i]]
-            offset += track["sizes"][i]
-            i += 1
-
-
-def facts(data):
-    out = {"moov_first": data.find(b"moov") < data.find(b"mdat")}
-    for t in tracks(data):
-        ticks = sum(n * d for n, d in t["stts"])
-        count = sum(n for n, _ in t["stts"])
-        if t["type"] == "vide":
-            out.update(codec=t["codec"], frames=count, fps=count * t["scale"] / ticks, durations=sorted({d / t["scale"] for _, d in t["stts"]}),
-                       keys=len(t["key"]), video_bytes=sum(t["sizes"]), sha=hashlib.sha256(b"".join(video_samples(data, t))).hexdigest())
-        elif t["type"] == "soun":
-            pcm = b"".join(data[offset:offset + 2 * per] for offset, per in chunks(t))
-            values = struct.unpack(f"<{len(pcm) // 2}h", pcm)
-            delay = sum(d for d, media, _ in t["edits"] if media == -1) / t["movie_scale"]
-            onset = next(i for i, v in enumerate(values) if abs(v) > 1000)
-            out.update(delay=delay, beep=onset / t["scale"] + delay)
+        stbl = next(find(data, *trak, ["mdia", "minf", "stbl"]))
+        box = lambda name: next(find(data, *stbl, [name]), None)
+        ticks = scale(data, next(find(data, *trak, ["mdia", "mdhd"])))
+        each, stts = sizes(data, box("stsz")), table(data, box("stts"), 2)
+        where, i = [], 0
+        for offset, per in chunks(data, box("stco"), box("stsc")):
+            for _ in range(per):
+                where.append((offset, each[i]))
+                offset += each[i]
+                i += 1
+        bytes_ = b"".join(data[a:a + n] for a, n in where)
+        elst = next(find(data, *trak, ["edts", "elst"]), None)
+        delay = sum(d for d, media, _ in (edits(data, elst) if elst else []) if media == -1) / movie
+        if kind(data, trak) == "vide":
+            frames = sum(n for n, _ in stts)
+            seconds = sum(n * d for n, d in stts) / ticks
+            keys = [row[0] for row in table(data, box("stss"), 1)]
+            out.update(frames=frames, fps=frames / seconds, durations=sorted({d / ticks for _, d in stts}), keys=len(keys),
+                       to_last=frames - keys[-1] + 1, video_bytes=sum(each), sha=hashlib.sha256(bytes_).hexdigest())
+        else:
+            values = struct.unpack(f"<{len(bytes_) // 2}h", bytes_)
+            first = next(i for i, v in enumerate(values) if abs(v) > 1000)
+            out.update(delay=delay, beep=first / ticks + delay)
     return out
 
 
-def repair(data):
-    """Write zero over the duration of the sound track's empty edit."""
+def repair(data, one_entry=False):
+    """Project step 5: zero the empty edit's duration, or (one_entry) keep only the second entry."""
     fixed = bytearray(data)
-    for t in tracks(data):
-        if t["type"] == "soun":
-            for (duration, media, _), at in zip(t["edits"], t["edit_at"]):
-                if media == -1:
-                    fixed[at:at + 4] = bytes(4)
+    moov = next(find(data, 0, len(data), ["moov"]))
+    for trak in find(data, *moov, ["trak"]):
+        if kind(data, trak) != "soun":
+            continue
+        a = next(find(data, *trak, ["edts", "elst"]))[0]
+        assert edits(data, (a, None))[0][1] == -1 and len(edits(data, (a, None))) == 2
+        if one_entry:
+            fixed[a + 4:a + 8] = struct.pack(">I", 1)
+            fixed[a + 8:a + 20] = data[a + 20:a + 32]
+        else:
+            fixed[a + 8:a + 12] = bytes(4)
     return bytes(fixed)
 
 
 def sunrise():
     """The one-second clip of formats#everyday, read from the book's own sample."""
     import base64
+    import os
     cwd = Path.cwd()
     sys.path.insert(0, str(ROOT / "chapters"))
-    import os
     os.chdir(ROOT)
     try:
         import samples
         data = base64.b64decode(samples.samples("mp4")[0]["b64"])
     finally:
         os.chdir(cwd)
-    t = next(tracks(data))
-    assert t["type"] == "vide" and t["codec"] == "avc1" and t["scale"] == 16384
-    durations = [d for n, d in t["stts"] for _ in range(n)]
-    offsets = [o for n, o in t["ctts"] for _ in range(n)]
-    start = t["edits"][0][1]
+    moov = next(find(data, 0, len(data), ["moov"]))
+    trak = next(find(data, *moov, ["trak"]))
+    stbl = next(find(data, *trak, ["mdia", "minf", "stbl"]))
+    box = lambda name: next(find(data, *stbl, [name]))
+    assert kind(data, trak) == "vide" and data[box("stsd")[0] + 12:][:4] == b"avc1"
+    ticks = scale(data, next(find(data, *trak, ["mdia", "mdhd"])))
+    assert ticks == 16384
+    durations = [d for n, d in table(data, box("stts"), 2) for _ in range(n)]
+    offsets = [o for n, o in table(data, box("ctts"), 2) for _ in range(n)]
+    start = edits(data, next(find(data, *trak, ["edts", "elst"])))[0][1]
     at, shown = 0, []
     for d, o in zip(durations, offsets):
-        shown.append((at + o - start) * 1000 // t["scale"])
+        shown.append((at + o - start) * 1000 // ticks)
         at += d
     assert shown == [0, 500, 250, 125, 375, 625, 750, 875], shown
-    assert t["sizes"] == [1237, 57, 48, 38, 40, 41, 29, 37] and t["key"] == [1], t["sizes"]
-    first = next(video_samples(data, t))
+    each = sizes(data, box("stsz"))
+    assert each == [1237, 57, 48, 38, 40, 41, 29, 37] and table(data, box("stss"), 1) == [(1,)], each
+    offset = table(data, box("stco"), 1)[0][0]
+    first = data[offset:offset + each[0]]
     units, i = [], 0
     while i < len(first):
         n = int.from_bytes(first[i:i + 4], "big")
         units.append((first[i + 4] & 31, n + 4))
         i += n + 4
     assert units == [(6, 691), (5, 546)], units          # 6: the encoder's note (SEI), 5: the IDR picture
-    assert sum(t["sizes"]) == 1527 and 96 * 64 * 3 // 2 == 9216 and 9216 * 8 == 73728
-    says("691 of its 1,237 bytes", "546 bytes, against 9,216")
+    assert sum(each) == 1527 and 96 * 64 * 3 // 2 == 9216 and 9216 * 8 == 73728
+    assert (min(each[1:]), max(each[1:])) == (29, 57)
+    says("691 of its 1,237 bytes", "546 bytes, against 9,216", "29 to 57 bytes")
 
 
 # ------------------------------------------------------------------------------------------------ the project's clips
@@ -477,7 +637,7 @@ def beeps():
 
 
 def make(folder):
-    """Write original.mov and a.mov to e.mov into folder."""
+    """Write original.mov, a.mov to e.mov and clips.zip into folder."""
     folder = Path(folder)
     raw, sound = folder / "frames.rgb", folder / "beep.wav"
     raw.write_bytes(b"".join(picture(n) for n in range(FPS * SECONDS)))
@@ -503,6 +663,11 @@ def make(folder):
            "-map_metadata", "-1", folder / "e.mov")
     raw.unlink()
     sound.unlink()
+    with zipfile.ZipFile(folder / "clips.zip", "w") as archive:
+        for name in ("original", "a", "b", "c", "d", "e"):
+            entry = zipfile.ZipInfo(f"{name}.mov", date_time=(2026, 1, 1, 0, 0, 0))     # fixed, so a rerun is identical
+            entry.compress_type, entry.create_system, entry.external_attr = zipfile.ZIP_DEFLATED, 3, 0o100644 << 16
+            archive.writestr(entry, (folder / f"{name}.mov").read_bytes(), compresslevel=9)
 
 
 def project():
@@ -510,32 +675,45 @@ def project():
         print("  project clips: SKIPPED (ffmpeg not installed)")
         return
     version = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True).stdout.split()[2]
-    with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as again:
         make(folder)
-        data = {p.stem: p.read_bytes() for p in Path(folder).glob("*.mov")}
-    found = {name: facts(blob) for name, blob in data.items()}
+        make(again)
+        packed = (Path(folder) / "clips.zip").read_bytes()
+        assert packed == (Path(again) / "clips.zip").read_bytes(), "two runs differ"
+    with zipfile.ZipFile(io.BytesIO(packed)) as archive:
+        data = {name[:-4]: archive.read(name) for name in archive.namelist()}
+    assert sorted(data) == ["a", "b", "c", "d", "e", "original"]
+    found = {name: solve(blob) for name, blob in data.items()}       # all six, with the starter alone
     o = found["original"]
-    assert o["codec"] == "avc1" and o["frames"] == 72 and o["keys"] == 3 and o["fps"] == 24 and o["delay"] == 0
+    assert o["frames"] == 72 and o["keys"] == 3 and o["fps"] == 24 and o["delay"] == 0 and o["to_last"] == 24
     close(o["beep"], 1.0, 0.001)
     a, b, c, d, e = (found[k] for k in "abcde")
     assert a["frames"] == 63 and a["fps"] == 21 and a["durations"] == [1 / 24, 1 / 12]
-    assert b["keys"] == 1 and b["video_bytes"] < 0.75 * o["video_bytes"]
+    assert b["keys"] == 1 and b["to_last"] == 72 and b["video_bytes"] < 0.75 * o["video_bytes"]
     assert c["delay"] == 0.5 and c["sha"] == o["sha"]
     close(c["beep"], 1.5, 0.001)
     assert d["video_bytes"] < 0.3 * o["video_bytes"] and d["frames"] == 72
     assert e["moov_first"] and not o["moov_first"] and e["sha"] == o["sha"]
-    fixed = facts(repair(data["c"]))
-    assert fixed["delay"] == 0 and fixed["sha"] == o["sha"]
-    close(fixed["beep"], 1.0, 0.001)
+    for one_entry in (False, True):
+        mended = repair(data["c"], one_entry)
+        fixed = solve(mended)
+        assert fixed["delay"] == 0 and fixed["sha"] == o["sha"]
+        close(fixed["beep"], 1.0, 0.001)
+        with tempfile.NamedTemporaryFile(suffix=".mov") as clip:
+            clip.write(mended)
+            clip.flush()
+            start = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=start_time",
+                                    "-of", "csv=p=0", clip.name], capture_output=True, text=True, check=True).stdout.strip()
+        assert float(start) == 0, start
     total = sum(map(len, data.values()))
     if version.startswith("6.1.1"):
         assert (o["video_bytes"], a["video_bytes"], b["video_bytes"], d["video_bytes"]) == (17809, 17871, 11810, 3972), found
         assert total == 385549, total
-        says("17,809 video bytes", "11,810 bytes", "3,972 video bytes", "About 386 KB")
-        close(total * 4 / 3 / 1000, 515, 2)
+        says("17,809 video bytes", "11,810 bytes", "3,972 video bytes")
+        says(f"About {round(len(packed) / 1000)} KB, {round(len(packed) * 4 / 3 / 1000)} KB as base64")
     else:
         print(f"  project clips: ffmpeg {version}, exact byte counts not compared")
-    print(f"  project clips: made and measured with ffmpeg {version}, {total} bytes")
+    print(f"  project clips: ffmpeg {version}, clips {total} bytes, zip {len(packed)} bytes")
 
 
 # ------------------------------------------------------------------------------------------------ the book
@@ -553,17 +731,19 @@ def book():
     routes = set(chapters)
     for c in loaded["chapters"]:
         routes |= {f"{c['id']}/{b['id']}" for b in c["blocks"] if b["t"] == "h"}
-    coming = {"images", "sound", "video"}                 # earlier or own briefs
     own = {name for name, _, _ in sections()}
+    sibling = {name: HERE.with_name(f"{name}.md").read_text(encoding="utf-8") for name in ("sound", "images", "screens")}
     for link in re.findall(r"\]\(#([a-z0-9/-]+)\)", BRIEF):
         chapter, _, section = link.partition("/")
         if chapter == "video":
             assert not section or section in own, link
-        elif chapter in coming:
-            assert not section, f"section link into an unbuilt chapter: {link}"
+        elif chapter == "images" and chapter not in routes:
+            assert not section, f"section link into a brief still in check: {link}"
+        elif chapter in ("sound", "screens") and chapter not in routes:
+            assert not section or section in set(re.findall(r"^### `([a-z0-9-]+)`", sibling[chapter], flags=re.M)), link
         else:
             assert link in routes, link
-    for ident in ("streaming", "screens", "ble"):
+    for ident in ("streaming", "ble"):
         assert f"](#{ident}" not in BRIEF
     assert "video" not in chapters
     everything = restructure.text_of([b for c in loaded["chapters"] for b in c["blocks"]])
@@ -571,7 +751,26 @@ def book():
         assert new not in everything, new
     for quoted in ("The player has to go back to the last complete picture.", "The payload is not the cable rate.",
                    "**Goodput** is the useful part after overhead."):
-        assert quoted in everything, quoted
+        assert everything.count(quoted) == 1, quoted
+        says(quoted)
+    for name, quoted in (("images", "Something did all that arithmetic. [Inside the Machine](#machine) builds it from one kind of switch."),
+                         ("screens", "one after the other."), ("screens", "when the content also changes 120 times a second.")):
+        assert sibling[name].count(quoted) == 1, (name, quoted)
+        says(quoted)
+
+    lab = "packages/apex/vendor/src/web/MotionCompSection.tsx"
+    source = (ROOT / lab).read_text(encoding="utf-8")
+    lines = source.split("\n")
+    block = BRIEF.split("**Only if Gotti says yes.**", 1)[1].split("\n## 9.", 1)[0]
+    old = re.findall(r"^- Line (\d+),(?: old:)? `([^`]+)`", block, flags=re.M)
+    assert [n for n, _ in old] == ["89", "98", "90", "159"], old
+    for number, text in old:
+        assert text in lines[int(number) - 1] and source.count(text) == 1, (number, text)
+    says(lab)
+    for text in re.findall(r"new:? `([^`]+)`", block, flags=re.I):
+        assert "'" not in text and "{" not in text and "<" not in text, text      # safe inside the strings and JSX
+    for gone in ("says which pictures those are", "Possible erratum"):
+        assert gone not in BRIEF
 
 
 def limits():
