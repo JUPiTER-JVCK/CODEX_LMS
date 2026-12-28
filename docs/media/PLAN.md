@@ -157,6 +157,10 @@ The repo's floor stays at 45 minutes. The 90-minute floor is for this round's ne
 - **⛔ Gate 1, once per topic:** show one screen (minutes, sections and where each goes, labs,
   project, open questions). Gotti approves research and build spec together. Other research carries on meanwhile.
 
+| Brief | Approved by Gotti | Answers |
+| --- | --- | --- |
+| `sound` | 28 December 2026 | `sound` is the home of sampling, aliasing and clipping, with the exception for `sdr-basics#direct`. Copies of the Intel documents may be cited. Six WAV files (about 278 KB) may go into the page. His Mac output is asked for once the chapter exists |
+
 ### Phase 2: pilot, one chapter end to end
 
 - [ ] One `chapter-builder` builds `sound`.
