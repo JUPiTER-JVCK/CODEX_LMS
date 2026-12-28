@@ -194,7 +194,8 @@ Approved briefs are built only after Gate 2.
 - [ ] Each merge of a new chapter also changes: the row in `docs/restructure/BLUEPRINT.md`, the
       chapter count in `apple/Tests/CodexCoreTests/CodexCoreTests.swift`, `ITEMS` in
       `test/navviz.py`, the suite in `.github/workflows/ci.yml`, and `data/rfcs.json` for each
-      RFC it names (before the builder starts).
+      RFC it names (before the builder starts). A new chapter that names an RFC also raises the
+      chapter count in `test_rfcs` in `test/uipolish.py`.
 - [ ] After each build, a different agent compares the chapter with its brief before the gate.
 - **Accept:** each report lists tests run and anything NOT RUN; length by the formula is in range;
   every 🟡 and 🔴 row for it is covered.
