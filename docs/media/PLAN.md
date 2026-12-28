@@ -191,10 +191,13 @@ Gate 2: Gotti approved the `sound` pilot on 28 December 2026 as the model for th
 | C | `hdmi`, `ble`, `hardware` | edit existing files, so they go last |
 
 **Wave A** is merged: `images` (135 minutes), `screens` (120) and `circuits` (115). A different agent
-compared each with its brief (`*.build-review.md`), and the corrections are in. It waits at Gate A.
+compared each with its brief (`*.build-review.md`), and the corrections are in. Gate A: Gotti approved it
+on 28 December 2026, including the moved sentence about transfer functions in `hdmi#chroma`. This is no
+approval to merge into `main`.
 
 **Wave B** is built by another agent on `media/wave-b` (Gotti, 28 December 2026). When Gotti says it is
 ready, a different agent checks each chapter against its brief, and the lead makes the lead-only changes.
+RFC 3550 and RFC 8216 are already in `data/rfcs.json` for `streaming`.
 
 - [ ] Start a builder only for a topic Gotti has approved, and commit its brief first.
 - [ ] No empty stubs. A chapter links only to chapters already in the branch.
