@@ -20,7 +20,6 @@
   var isSpecial = false;
   var heads = [];
   var lastSecTitle = null;
-  var lastSecLeft = null;
   var ro = null;
 
   function post(msg) {
@@ -40,14 +39,6 @@
     var ancs = clone.querySelectorAll('.anc');
     for (var i = 0; i < ancs.length; i++) ancs[i].remove();
     return clone.textContent.trim();
-  }
-
-  function textLeft() {
-    var page = document.getElementById('page');
-    if (!page) return 0;
-    var pr = page.getBoundingClientRect();
-    var padLeft = parseFloat(getComputedStyle(page).paddingLeft) || 0;
-    return Math.round(pr.left + padLeft);
   }
 
   function insetPt() {
@@ -90,29 +81,21 @@
   function currentSectionTitle() {
     if (isSpecial || !heads.length) return '';
     if ((window.scrollY || 0) <= 2) return '';
-    var cov = coveredCSS();
-    var cut = cov + 2;
+    var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    var cut = Math.max(coveredCSS(), pad) + 2;
     var lastIdx = -1;
     for (var i = 0; i < heads.length; i++) {
       if (heads[i].el.getBoundingClientRect().top <= cut) lastIdx = i;
       else break;
-    }
-    var nextIdx = lastIdx + 1;
-    if (nextIdx < heads.length) {
-      var nextTop = heads[nextIdx].el.getBoundingClientRect().top;
-      var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      if (nextTop > cov && nextTop <= pad + 2) return '';
     }
     return lastIdx >= 0 ? heads[lastIdx].title : '';
   }
 
   function sendSection() {
     var title = currentSectionTitle();
-    var left = textLeft();
-    if (title === lastSecTitle && left === lastSecLeft) return;
+    if (title === lastSecTitle) return;
     lastSecTitle = title;
-    lastSecLeft = left;
-    post({ type: 'section', title: title, left: left });
+    post({ type: 'section', title: title });
   }
 
   function onScroll() {

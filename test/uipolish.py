@@ -801,7 +801,7 @@ def test_pinned_section(browser):
     # Small scroll inside the same section sends no duplicate
     page.evaluate('() => window.scrollTo({ top: window.scrollY + 15, behavior: "instant" })')
     page.wait_for_timeout(100)
-    check(len(sec_msgs()) == count_before_nudge, 'B2: unchanged section/left sends no duplicate message')
+    check(len(sec_msgs()) == count_before_nudge, 'B2: unchanged section sends no duplicate message')
 
     # Scroll into section 3 (index 2) -> right title
     scroll_past(2, 40)
@@ -815,13 +815,13 @@ def test_pinned_section(browser):
     check(m_back and m_back[-1]['title'] == heads[1]['title'],
           'B2: scrolling back sends earlier section title (%s vs %r)' % (m_back[-1] if m_back else None, heads[1]['title']))
 
-    # Resize sends a new left
-    left_before = m_back[-1]['left']
+    # Resize in the same section sends no duplicate now that "left" is gone
+    count_before_resize = len(m_back)
     page.set_viewport_size({'width': 1400, 'height': 850})
     page.wait_for_timeout(200)
     m_resized = sec_msgs()
-    check(m_resized and m_resized[-1]['left'] != left_before and m_resized[-1]['left'] > left_before,
-          'B2: resize sends a new left (%s -> %s)' % (left_before, m_resized[-1]['left'] if m_resized else None))
+    check(len(m_resized) == count_before_resize and all('left' not in m for m in m_resized),
+          'B2: resize in same section sends no duplicate message and omits left (%d -> %d)' % (count_before_resize, len(m_resized)))
 
     # Metrics with no WebKit inset (viewPt == innerHeight * zoom) vs WebKit inset (viewPt - innerHeight * zoom == barPt)
     page.evaluate('() => window.__setBarMetrics(52, 850, 1)')
@@ -847,7 +847,7 @@ def test_pinned_section(browser):
           'B2: heading at y=30 is below bar when WebKit already inset by 52pt (%s)' % (m_inset[-1] if m_inset else None))
 
     # Jump check with __setBarMetrics(52, innerHeight, 1) across text, scripting, and dns:
-    # jumping to every reachable section never names another section, and +60 px scrolling names it
+    # jumping to every reachable section names that section at once
     for cid in ('text', 'scripting', 'dns'):
         go(page, cid)
         page.evaluate('() => window.__setBarMetrics(52, window.innerHeight, 1)')
@@ -870,24 +870,82 @@ def test_pinned_section(browser):
               const el = document.getElementById(id);
               const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
               const top = el ? el.getBoundingClientRect().top : 9999;
-              const rem = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-              return { top: Math.round(top), pad: Math.round(pad), rem: Math.round(rem) };
+              return { top: Math.round(top), pad: Math.round(pad) };
             }""", s['id'])
-            # Leave out sections too close to the end of the page to reach the top (or without 60 px room below)
-            if st['top'] > st['pad'] + 4 or st['rem'] < 60:
+            # Leave out sections too close to the end of the page to reach the top
+            if st['top'] > st['pad'] + 4:
                 continue
             tested += 1
             cur_after_jump = sec_msgs()[-1]['title'] if sec_msgs() else ''
-            if cur_after_jump != '' and cur_after_jump != s['title']:
-                jump_bad.append((s['id'], 'after_jump', cur_after_jump, st))
-                continue
-            page.evaluate('() => window.scrollTo({ top: window.scrollY + 60, behavior: "instant" })')
-            page.wait_for_timeout(100)
-            cur_after_60 = sec_msgs()[-1]['title'] if sec_msgs() else ''
-            if cur_after_60 != s['title']:
-                jump_bad.append((s['id'], 'after_60px', cur_after_60, s['title']))
+            if cur_after_jump != s['title']:
+                jump_bad.append((s['id'], cur_after_jump, s['title'], st))
         check(tested >= 3 and not jump_bad,
-              'B2: jump in %s never names another section and +60 px names target (%d tested, bad=%s)' % (cid, tested, jump_bad[:3]))
+              'B2: jump in %s names target section at once (%d tested, bad=%s)' % (cid, tested, jump_bad[:3]))
+
+    # Scroll down through five sections and back up in 20 px steps: once past first heading, title is never empty
+    go(page, 'dns')
+    page.evaluate('() => window.__setBarMetrics(52, window.innerHeight, 1)')
+    page.wait_for_timeout(100)
+    sweep = page.evaluate("""async () => {
+      const heads = [...document.querySelectorAll('#page h2.s[id]')];
+      if (heads.length < 5) return { ok: false, reason: 'fewer than 5 headings' };
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const cut = Math.max(52, pad) + 2;
+      const lastTitle = () => {
+        for (let i = window.__msgs.length - 1; i >= 0; i--) {
+          if (window.__msgs[i].type === 'section') return window.__msgs[i].title;
+        }
+        return '';
+      };
+      const stepTo = y => new Promise(resolve => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        window.addEventListener('scroll', () => setTimeout(finish, 0), { once: true });
+        window.scrollTo({ top: y, behavior: 'instant' });
+        requestAnimationFrame(() => requestAnimationFrame(finish));
+      });
+      await stepTo(0);
+      const topTitle = lastTitle();
+      let seenFirst = false;
+      const seenDown = new Set();
+      const emptyDown = [];
+      let y = 0;
+      while (true) {
+        y += 20;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const clamped = Math.min(y, maxY);
+        await stepTo(clamped);
+        const t = lastTitle();
+        const h0Top = heads[0].getBoundingClientRect().top;
+        if (!seenFirst && h0Top <= cut && window.scrollY > 2) seenFirst = true;
+        if (seenFirst) {
+          if (!t) emptyDown.push({ y: window.scrollY, h0Top: Math.round(h0Top) });
+          else seenDown.add(t);
+        }
+        if ((heads[4].getBoundingClientRect().top <= cut - 100 && seenDown.size >= 5) || clamped >= maxY) break;
+      }
+      const seenUp = new Set();
+      const emptyUp = [];
+      for (let uy = Math.floor(window.scrollY / 20) * 20; uy >= 0; uy -= 20) {
+        await stepTo(uy);
+        const t = lastTitle();
+        const h0Top = heads[0].getBoundingClientRect().top;
+        if (h0Top <= cut && window.scrollY > 2) {
+          if (!t) emptyUp.push({ y: window.scrollY, h0Top: Math.round(h0Top) });
+          else seenUp.add(t);
+        }
+      }
+      await stepTo(0);
+      const endTitle = lastTitle();
+      return {
+        ok: topTitle === '' && endTitle === '' && seenDown.size >= 5 && seenUp.size >= 5
+            && emptyDown.length === 0 && emptyUp.length === 0,
+        topTitle, endTitle,
+        downCount: seenDown.size, upCount: seenUp.size,
+        emptyDown: emptyDown.slice(0, 3), emptyUp: emptyUp.slice(0, 3),
+      };
+    }""")
+    check(sweep['ok'], 'B2: 20 px scroll sweep down 5 sections and back up never leaves title empty %s' % sweep)
 
     # None on #contents (special page)
     go(page, 'contents')
@@ -918,17 +976,44 @@ def test_pinned_section(browser):
     check(web_msgs == [], 'B2: web mode sends no section messages (%s)' % web_msgs)
     ctx2.close()
 
-    # Static check on Swift files for B1/B2 requirements
+    # Static checks on Swift files for smooth title bar requirements
     with open(os.path.join(ROOT, 'apple/App/ContentView.swift'), encoding='utf-8') as f:
         cv = f.read()
+    with open(os.path.join(ROOT, 'apple/App/BookStore.swift'), encoding='utf-8') as f:
+        bs = f.read()
     with open(os.path.join(ROOT, 'apple/App/WebController.swift'), encoding='utf-8') as f:
         wc = f.read()
+    nav_start = cv.find('ToolbarItemGroup(placement: .navigation)')
+    prim_start = cv.find('ToolbarItemGroup(placement: .primaryAction)')
+    fade_start = cv.find('private struct MacToolbarFade')
+    nav_group = cv[nav_start:prim_start] if 0 <= nav_start < prim_start else ''
+    prim_group = cv[prim_start:fade_start] if 0 <= prim_start < fade_start else ''
+    check('Label("Back"' in nav_group and 'Label("Forward"' in nav_group
+          and 'if !quiet' not in nav_group and '.opacity(' not in nav_group,
+          'Title bar: Back and Forward stay visible and are not inside if !quiet')
+    check('if !quiet' in prim_group and 'Label("Sections"' in prim_group and 'Label("Appearance"' in prim_group,
+          'Title bar: Sections and Appearance keep if !quiet')
+    hide_start = cv.find('private var hideToolbarBackground')
+    body_start = cv.find('var body: some View', hide_start)
+    hide_prop = cv[hide_start:body_start] if 0 <= hide_start < body_start else ''
+    overlay_start = cv.find('private struct MacTitleBarOverlay')
+    metrics_start = cv.find('private struct MacTitleBarMetricsView')
+    overlay_struct = cv[overlay_start:metrics_start] if 0 <= overlay_start < metrics_start else ''
+    check('reduceTransparency' in hide_prop and 'voiceOverEnabled' in hide_prop
+          and 'barQuiet' not in hide_prop and 'pinnedSectionTitle' not in hide_prop
+          and 'barQuiet' not in overlay_struct and 'pinnedSectionTitle' not in overlay_struct,
+          'Title bar: strip and toolbar background do not depend on barQuiet or pinnedSectionTitle')
+    check('.navigationSubtitle(store.pinnedSectionTitle.isEmpty ? store.currentSubtitle : store.pinnedSectionTitle)' in cv
+          and all(dead not in cv for dead in ('pinnedLayout', 'titleBarTextWidth', 'detailOriginX', 'columnVisibility', 'pageTextLeft'))
+          and 'pageTextLeft' not in bs,
+          'Title bar: second line uses pinnedSectionTitle fallback and dead overlay layout code is removed')
     check('MacTitleBarOverlay' in cv and '.allowsHitTesting(false)' in cv and '.accessibilityHidden(true)' in cv
-          and 'reduceTransparency' in cv and 'voiceOverEnabled' in cv
           and cv.count('.ignoresSafeArea(edges: [.top, .bottom])') >= 2,
-          'B1/B2: ContentView.swift draws non-interactive, VoiceOver-hidden strip with full-height safe-area frame and accessibility guards')
-    check('case "section":' in wc and 'setBarMetrics' in wc,
-          'B2: WebController.swift handles section messages and sends bar metrics')
+          'B1/B2: ContentView.swift draws non-interactive, VoiceOver-hidden strip with full-height safe-area frame')
+    sec_case_start = wc.find('case "section":')
+    sec_case = wc[sec_case_start:wc.find('default:', sec_case_start)] if sec_case_start >= 0 else ''
+    check('case "section":' in wc and '"left"' not in sec_case and 'setBarMetrics' in wc,
+          'B2: WebController.swift handles section messages without left and sends bar metrics')
 
 
 def main():
