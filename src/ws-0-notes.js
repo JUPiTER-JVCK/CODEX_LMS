@@ -254,10 +254,10 @@
     var showChap = place.kind === 'section' && chap;
     return '<div class="notes-bar" data-notes="bar">' +
       '<div class="notes-bar-row">' +
-      '<span class="notes-where">' + esc(place.kind === 'section' ? 'Section' : 'Chapter') + ': ' + esc(place.title) + '</span>' +
+      '<span class="notes-where">' + esc(place.kind === 'section' ? 'Section' : 'Chapter') + ': ' + esc(place.title) + '</span><span class="notes-acts">' +
       '<button type="button" class="btn' + (marked ? '' : ' sec') + '" data-notes="mark">' + (marked ? 'Remove bookmark' : 'Bookmark ' + placeLabel(place)) + '</button>' +
       (showChap ? '<button type="button" class="btn sec" data-notes="mark-ch">' + (isMarked(chap.href) ? 'Remove chapter bookmark' : 'Bookmark this chapter') + '</button>' : '') +
-      '<button type="button" class="btn sec" data-notes="list">Notes and bookmarks</button>' +
+      '<button type="button" class="btn sec" data-notes="list">Notes and bookmarks</button></span>' +
       '</div>' +
       '<label class="notes-lab" for="notes-text">Note on ' + esc(placeLabel(place)) + '</label>' +
       '<textarea id="notes-text" class="notes-text" data-notes="text" rows="3" placeholder="Write a note for yourself">' + esc(note ? note.text : '') + '</textarea>' +

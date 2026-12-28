@@ -1,0 +1,569 @@
+{
+  "summary": {
+    "loose_color_occurrences": 116,
+    "distinct_loose_colors": 56,
+    "distinct_corner_sizes": 28,
+    "distinct_font_sizes": 38,
+    "distinct_breakpoints": 11
+  },
+  "files": {
+    "src/ai.add.css": {
+      "radii": {
+        "inherit": 1
+      }
+    },
+    "src/aid.add.css": {
+      "radii": {
+        "3px": 1
+      },
+      "breakpoints": {
+        "560px": 1,
+        "760px": 1
+      }
+    },
+    "src/art.add.css": {
+      "radii": {
+        "12px": 1
+      }
+    },
+    "src/aws.add.css": {
+      "colors": {
+        "#888": 2
+      },
+      "breakpoints": {
+        "420px": 1
+      }
+    },
+    "src/cisco.add.css": {
+      "radii": {
+        "10px": 2,
+        "8px": 2
+      },
+      "fonts": {
+        "clamp(22px,4.6vw,34px)": 1
+      },
+      "breakpoints": {
+        "640px": 1,
+        "820px": 1
+      }
+    },
+    "src/cmem.add.css": {
+      "colors": {
+        "#00a888": 3,
+        "#c44": 3
+      },
+      "breakpoints": {
+        "760px": 1
+      }
+    },
+    "src/code.add.css": {
+      "radii": {
+        "0 8px 8px 0": 1,
+        "10px": 1,
+        "12px": 1,
+        "14px": 1,
+        "3px": 1,
+        "6px": 2,
+        "7px": 6,
+        "8px": 8
+      },
+      "fonts": {
+        "10px": 1
+      },
+      "breakpoints": {
+        "760px": 3
+      }
+    },
+    "src/contents.add.css": {
+      "radii": {
+        "10px": 1,
+        "8px": 1
+      },
+      "fonts": {
+        "17px": 1
+      }
+    },
+    "src/cookies.add.css": {
+      "radii": {
+        "10px": 3,
+        "5px": 2,
+        "6px": 1,
+        "7px": 3,
+        "8px": 7
+      },
+      "fonts": {
+        "18px": 1
+      },
+      "breakpoints": {
+        "520px": 1
+      }
+    },
+    "src/crypto.add.css": {
+      "colors": {
+        "#fff": 1
+      },
+      "radii": {
+        "10px": 2,
+        "2px 2px 0 0": 1,
+        "3px": 1,
+        "3px 3px 0 0": 1,
+        "5px": 1,
+        "6px": 7,
+        "7px": 1,
+        "8px": 7
+      },
+      "fonts": {
+        "10px": 1,
+        "18px": 1,
+        "8.5px": 1,
+        "9px": 2
+      },
+      "breakpoints": {
+        "640px": 2
+      }
+    },
+    "src/dev.add.css": {
+      "radii": {
+        "inherit": 1
+      }
+    },
+    "src/docker.add.css": {
+      "colors": {
+        "#888": 2
+      },
+      "breakpoints": {
+        "420px": 1
+      }
+    },
+    "src/forensics.add.css": {
+      "colors": {
+        "#00a888": 1,
+        "#c44": 1
+      },
+      "radii": {
+        "6px": 1
+      },
+      "breakpoints": {
+        "420px": 1
+      }
+    },
+    "src/formats.add.css": {
+      "colors": {
+        "#000": 1,
+        "#222": 1,
+        "#fff": 2
+      },
+      "radii": {
+        "2px": 1,
+        "3px": 4,
+        "6px": 10,
+        "8px": 9,
+        "9px": 1
+      },
+      "fonts": {
+        "10px": 3,
+        "8.5px": 1
+      },
+      "breakpoints": {
+        "640px": 1
+      }
+    },
+    "src/gpt.add.css": {
+      "radii": {
+        "0 4px 4px 0": 1,
+        "0 var(--r-sm) var(--r-sm) 0": 1
+      }
+    },
+    "src/hack.add.css": {
+      "radii": {
+        "0 6px 6px 0": 1,
+        "10px": 6,
+        "11px": 2,
+        "12px": 2,
+        "14px": 1,
+        "2px": 2,
+        "3px": 3,
+        "3px 3px 0 0": 1,
+        "5px": 6,
+        "6px": 5,
+        "6px 0 0 6px": 1,
+        "7px": 2,
+        "8px": 13,
+        "9px": 12
+      },
+      "fonts": {
+        "18px": 1
+      },
+      "breakpoints": {
+        "560px": 3,
+        "640px": 3
+      }
+    },
+    "src/httpclient.add.css": {
+      "radii": {
+        "10px": 1,
+        "6px": 1,
+        "8px": 4
+      },
+      "breakpoints": {
+        "560px": 1
+      }
+    },
+    "src/hub.add.css": {
+      "radii": {
+        "7px": 1
+      }
+    },
+    "src/hwemb.add.css": {
+      "colors": {
+        "#00a888": 1,
+        "#c44": 1
+      },
+      "radii": {
+        "6px": 1
+      },
+      "fonts": {
+        "10px": 1
+      },
+      "breakpoints": {
+        "420px": 1
+      }
+    },
+    "src/itp.add.css": {
+      "colors": {
+        "#0ea5e9": 2,
+        "#10b981": 2,
+        "#8b5cf6": 2,
+        "#f59e0b": 2,
+        "hsl(0,80%,55%)": 1,
+        "hsl(120,80%,45%)": 1,
+        "hsl(240,80%,35%)": 1
+      },
+      "radii": {
+        "10px": 1,
+        "2px": 1,
+        "3px": 5,
+        "5px": 1,
+        "6px": 5,
+        "8px": 6,
+        "9px": 1
+      },
+      "fonts": {
+        "9.5px": 1,
+        "9px": 1
+      },
+      "breakpoints": {
+        "560px": 1
+      }
+    },
+    "src/labs.add.css": {
+      "radii": {
+        "1px": 1,
+        "2px": 1,
+        "3px": 1
+      },
+      "fonts": {
+        "17px": 1,
+        "18px": 1,
+        "20px": 1,
+        "24px": 1
+      },
+      "breakpoints": {
+        "640px": 4,
+        "760px": 1
+      }
+    },
+    "src/lessons.add.css": {
+      "breakpoints": {
+        "480px": 1
+      }
+    },
+    "src/mlmath.add.css": {
+      "breakpoints": {
+        "640px": 1
+      }
+    },
+    "src/nmap.add.css": {
+      "radii": {
+        "10px": 2,
+        "2px": 1,
+        "5px": 3,
+        "7px": 2,
+        "8px": 2,
+        "9px": 3
+      },
+      "fonts": {
+        "10px": 1,
+        "9.5px": 1
+      },
+      "breakpoints": {
+        "560px": 1
+      }
+    },
+    "src/nn.add.css": {
+      "colors": {
+        "#fff": 1
+      },
+      "radii": {
+        "0 4px 4px 0": 1,
+        "3px": 1
+      },
+      "breakpoints": {
+        "640px": 1,
+        "760px": 1
+      }
+    },
+    "src/notes.add.css": {
+      "breakpoints": {
+        "720px": 1
+      }
+    },
+    "src/paths.add.css": {
+      "radii": {
+        "8px": 1
+      },
+      "fonts": {
+        "20px": 1
+      }
+    },
+    "src/polybuild.add.css": {
+      "radii": {
+        "3px": 2
+      }
+    },
+    "src/poster.add.css": {
+      "colors": {
+        "#333": 1,
+        "#dfe5ee": 1,
+        "#eef2f8": 2
+      }
+    },
+    "src/projects.add.css": {
+      "fonts": {
+        "15.5px": 1
+      }
+    },
+    "src/rag.add.css": {
+      "radii": {
+        "2px": 1
+      },
+      "breakpoints": {
+        "760px": 1
+      }
+    },
+    "src/rail.add.css": {
+      "radii": {
+        "1px": 1
+      }
+    },
+    "src/remal.add.css": {
+      "colors": {
+        "#00a888": 2,
+        "#c44": 2
+      },
+      "radii": {
+        "6px": 1
+      },
+      "breakpoints": {
+        "420px": 1,
+        "760px": 1
+      }
+    },
+    "src/sec.add.css": {
+      "colors": {
+        "#0b45b5": 2,
+        "#4aa8ff": 1,
+        "#7cd94a": 1,
+        "#8ab4ff": 1,
+        "#8c87ff": 1,
+        "#8f1d1d": 1,
+        "#9a9a9a": 1,
+        "#a0a0a0": 2,
+        "#a40000": 2,
+        "#b00020": 2,
+        "#daeeff": 2,
+        "#e4ffc7": 2,
+        "#e7e6ff": 2,
+        "#e8c547": 1,
+        "#faf0d7": 2,
+        "#fce0ff": 2,
+        "#ff7ae6": 1,
+        "#ff8a8a": 1,
+        "#fff4a8": 2
+      },
+      "radii": {
+        "2px": 1,
+        "7px": 3,
+        "8px": 4
+      }
+    },
+    "src/secviz.add.css": {
+      "breakpoints": {
+        "760px": 1
+      }
+    },
+    "src/seq.add.css": {
+      "radii": {
+        "10px": 1,
+        "6px": 1,
+        "7px": 1,
+        "8px": 2
+      }
+    },
+    "src/srv.add.css": {
+      "radii": {
+        "10px": 7,
+        "12px": 1,
+        "2px": 1,
+        "2px 2px 0 0": 1,
+        "6px": 1,
+        "7px": 4,
+        "8px": 6,
+        "9px": 3
+      },
+      "fonts": {
+        "9.5px": 1
+      }
+    },
+    "src/style.css": {
+      "colors": {
+        "#0008": 1,
+        "#000a": 2,
+        "#1d2a32": 1,
+        "#4cc9e8": 2,
+        "#56707c": 1,
+        "#7bdc8c": 2,
+        "#cfd6da": 1,
+        "#d7dde1": 2,
+        "#eef1f3": 1,
+        "#f2c14e": 1,
+        "#f5a524": 2,
+        "#fff": 3
+      },
+      "radii": {
+        "10px": 4,
+        "12px": 2,
+        "3px": 1,
+        "5px": 5,
+        "6px": 10,
+        "7px": 3,
+        "7px 7px 0 0": 1,
+        "8px": 15
+      },
+      "fonts": {
+        "10px": 2,
+        "15.5px": 1,
+        "17px": 1,
+        "22px": 1,
+        "25px": 1,
+        "clamp(7px,1.9vw,13px)": 1
+      },
+      "breakpoints": {
+        "640px": 1
+      }
+    },
+    "src/viz.add.css": {
+      "radii": {
+        "2px": 1,
+        "3px": 1
+      },
+      "fonts": {
+        "18px": 1
+      }
+    },
+    "src/vpn.add.css": {
+      "colors": {
+        "#4aa8ff": 2
+      },
+      "radii": {
+        "10px": 3,
+        "5px": 1,
+        "8px": 1,
+        "9px": 1
+      },
+      "fonts": {
+        "18px": 1,
+        "9.5px": 1
+      },
+      "breakpoints": {
+        "520px": 1
+      }
+    },
+    "src/wave1.add.css": {
+      "colors": {
+        "#888": 2
+      },
+      "breakpoints": {
+        "420px": 1
+      }
+    },
+    "src/wave2.add.css": {
+      "colors": {
+        "#888": 1
+      },
+      "breakpoints": {
+        "420px": 1
+      }
+    },
+    "src/winad.add.css": {
+      "colors": {
+        "#00a888": 1,
+        "#c44": 1
+      },
+      "breakpoints": {
+        "420px": 1
+      }
+    },
+    "src/wireless.add.css": {
+      "radii": {
+        "2px": 1,
+        "7px": 1,
+        "8px": 5
+      },
+      "fonts": {
+        "9px": 1
+      },
+      "breakpoints": {
+        "820px": 1
+      }
+    },
+    "src/wsref.add.css": {
+      "colors": {
+        "#111": 1,
+        "#1f5fa8": 1,
+        "#28c840": 1,
+        "#3a7bd5": 1,
+        "#3fae5b": 1,
+        "#4aa8ff": 2,
+        "#7cd94a": 1,
+        "#8c87ff": 1,
+        "#8f1d1d": 1,
+        "#9a9a9a": 2,
+        "#b52a2a": 1,
+        "#d9463e": 1,
+        "#e0a46a": 1,
+        "#e8c547": 1,
+        "#febc2e": 1,
+        "#ff5f57": 1,
+        "#ff7ae6": 1,
+        "#fff": 1,
+        "#fff4a8": 2
+      },
+      "radii": {
+        "12px": 1,
+        "6px": 1,
+        "7px": 1,
+        "8px": 2
+      },
+      "fonts": {
+        "10px": 1,
+        "18px": 1,
+        "40px": 1,
+        "9.5px": 1
+      },
+      "breakpoints": {
+        "520px": 1
+      }
+    }
+  }
+}

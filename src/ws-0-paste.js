@@ -109,6 +109,13 @@
     var root = el.getRootNode ? el.getRootNode() : document;
     if (root && root !== document) scan(root);
     scan(document);
+    // text in the same row as the field, such as a prompt or a label
+    var er = el.getBoundingClientRect(), row = el.parentElement ? el.parentElement.children : [];
+    for (var k = 0; k < row.length; k++) {
+      if (row[k] === el || !row[k].textContent.trim()) continue;
+      var tr = row[k].getBoundingClientRect();
+      if (tr.width > 0 && tr.top < er.bottom && tr.bottom > er.top) rects.push(tr);
+    }
     return rects;
   }
 

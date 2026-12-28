@@ -1,5 +1,6 @@
 """Browser tests for UI polish features: H1 (codex:page), T5 (quick-jump rail),
-T6 (shared Paste button), T7 (cited RFC list), and T3 (Mac title bar scroll signal).
+T6 (shared Paste button), T7 (cited RFC list), T3 (Mac title bar scroll signal), and the rows of docs/ui/REVIEW.md
+(contrast, sidebar titles, notes buttons, focus rings).
 
 usage: python3 test/uipolish.py        (needs dist/ served, see test/served.py)
 """
@@ -1033,6 +1034,154 @@ def test_pinned_section(browser):
           'B2: WebController.swift handles section messages without left and sends bar metrics')
 
 
+# Every HTML text on the page whose contrast with its real background is below 4.5:1. SVG text, disabled controls and faded elements are left out.
+LOW_CONTRAST = r"""() => {
+  const cx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const memo = {};
+  // any CSS colour, color-mix() results included, as [r, g, b, alpha]
+  const col = s => {
+    if (memo[s]) return memo[s];
+    const rgb = s.match(/^rgba?\(([^)]+)\)$/), srgb = s.match(/^color\(srgb ([^)]+)\)$/);
+    const p = (rgb || srgb) && (rgb || srgb)[1].split(/[ ,\/]+/).map(Number), k = srgb ? 255 : 1;
+    if (p) return memo[s] = [p[0] * k, p[1] * k, p[2] * k, p[3] === undefined ? 1 : p[3]];
+    cx.clearRect(0, 0, 1, 1); cx.fillStyle = s; cx.fillRect(0, 0, 1, 1);
+    const d = cx.getImageData(0, 0, 1, 1).data;
+    return memo[s] = [d[0], d[1], d[2], d[3] / 255];
+  };
+  const over = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
+  const lum = c => {
+    const f = c.slice(0, 3).map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2];
+  };
+  const low = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const e = walk.currentNode.parentElement, text = walk.currentNode.data.trim();
+    if (!text || !e || e.closest('script,style,noscript,option,svg,.skip,:disabled,[aria-disabled=true]')) continue;
+    const range = document.createRange(); range.selectNodeContents(walk.currentNode);
+    const box = range.getBoundingClientRect(), cs = getComputedStyle(e);
+    if (box.width < 2 || box.height < 2 || cs.visibility !== 'visible') continue;
+    const layers = []; let faded = false;
+    for (let n = e; n; n = n.parentElement) {
+      const s = getComputedStyle(n), b = col(s.backgroundColor);
+      if (+s.opacity < 1) faded = true;
+      if (b[3] > 0) layers.push(b);
+      if (b[3] >= 1) break;
+    }
+    if (faded) continue;
+    const bg = layers.reverse().reduce((under, b) => over(b, under), [255, 255, 255, 1]);
+    const a = lum(over(col(cs.color), bg)), b = lum(bg);
+    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    if (ratio < 4.5) low.push(ratio.toFixed(2) + ' ' + e.tagName.toLowerCase() + '.' + e.className + ' "' + text.slice(0, 24) + '"');
+  }
+  return low;
+}"""
+
+# the chapters of docs/ui/REVIEW.md, rows 1 to 7 and 11
+CONTRAST_PAGES = ('formats itp-decode hack-blue hack-ssh sec-identity hack-spoof hack-web hack-priv hack-physical ml crypto-collisions cisco '
+                  'pipes text system nmap cookies hack-osint httpclient vpn itp-cert code-hello ai-agents xml devtools cloud itp-phone capture').split()
+
+
+def test_contrast(browser):
+    ctx = browser.new_context(viewport={'width': 1440, 'height': 900}, color_scheme='light')
+    page = ctx.new_page()
+    for ch in CONTRAST_PAGES:
+        go(page, ch)
+        for theme in ('light', 'dark'):
+            page.evaluate('t => document.documentElement.setAttribute("data-theme", t)', theme)
+            page.wait_for_timeout(250)  # colour transitions
+            low = page.evaluate(LOW_CONTRAST)
+            check(not low, 'Contrast: #%s %s has no text below 4.5:1 %s' % (ch, theme, low[:4] or ''))
+    ctx.close()
+    # with no theme chosen the page follows the system
+    ctx = browser.new_context(viewport={'width': 1440, 'height': 900}, color_scheme='dark')
+    page = ctx.new_page()
+    for ch in ('itp-decode', 'cisco', 'pipes'):
+        go(page, ch)
+        low = page.evaluate(LOW_CONTRAST)
+        check(not low, 'Contrast: #%s with a dark system has no text below 4.5:1 %s' % (ch, low[:4] or ''))
+    ctx.close()
+
+
+def test_subnav_plain(browser):
+    page = browser.new_page(viewport={'width': 1440, 'height': 900})
+    for ch in ('pipes', 'sdr-signals', 'sdr-decode', 'itp-magic', 'itp-api'):
+        go(page, ch)
+        text = page.evaluate("() => [...document.querySelectorAll('.subnav a')].map(a => a.textContent)")
+        check(text and not [t for t in text if '`' in t], 'Sidebar: #%s section titles have no backticks' % ch)
+    go(page, 'html')
+    check('data-*' in page.inner_text('.subnav'), 'Sidebar: only backticks are removed, the * of data-* stays')
+    page.close()
+
+
+def test_notes_buttons(browser):
+    for width in (390, 768, 1440):
+        page = browser.new_page(viewport={'width': width, 'height': 900})
+        go(page, 'rf-physics')
+        got = page.evaluate("""() => {
+          const b = s => document.querySelector('[data-notes="' + s + '"]');
+          return { group: b('mark').parentElement === b('list').parentElement && !b('mark').parentElement.querySelector('.notes-where'),
+                   top: Math.abs(b('mark').getBoundingClientRect().top - b('list').getBoundingClientRect().top),
+                   over: document.documentElement.scrollWidth - innerWidth };
+        }""")
+        check(got['group'] and got['over'] <= 1 and (width == 390 or got['top'] < 2),
+              'Notes: bookmark and list buttons stay together at %d px %s' % (width, got))
+        page.close()
+
+
+def test_paste_phone(browser):
+    """On a phone the Paste button covers neither the terminal's prompt nor the text beside any other narrow field."""
+    for width in (320, 390):
+        page = browser.new_page(viewport={'width': width, 'height': 844})
+        go(page, 'practice')
+        field = page.locator('.term-ui .in input').first
+        field.scroll_into_view_if_needed()
+        field.focus()
+        page.wait_for_timeout(200)
+        got = page.evaluate("""() => {
+          const term = document.querySelector('.term-ui'), inp = term.querySelector('.in input');
+          const r = e => e.getBoundingClientRect(), b = r(document.querySelector('.paste-btn.on')), i = r(inp);
+          const hit = (x, y) => x.left < y.right && x.right > y.left && x.top < y.bottom && x.bottom > y.top;
+          return { prompt: hit(b, r(term.querySelector('.in span'))), output: hit(b, r(term.querySelector('.scr'))),
+                   inside: b.left >= i.left && b.right <= i.right + 1,
+                   room: Math.round(i.width - (parseFloat(getComputedStyle(inp).paddingRight) || 0)),
+                   over: document.documentElement.scrollWidth - innerWidth };
+        }""")
+        check(not got['prompt'] and not got['output'] and got['inside'] and got['room'] >= 160 and got['over'] <= 1,
+              'Paste: at %d px the button is inside the terminal input and clear of the prompt %s' % (width, got))
+        page.close()
+    # a narrow field with a label on its left, no room on its right and a button below
+    page = browser.new_page(viewport={'width': 390, 'height': 844})
+    go(page, 'practice')
+    got = page.evaluate("""async () => {
+      const box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:0;right:0;top:300px;display:flex;flex-wrap:wrap;z-index:50';
+      box.innerHTML = '<span style="flex:1">a label beside the field</span><input type="text" style="width:120px"><button style="flex:0 0 100%;height:40px">Reset</button>';
+      document.body.append(box);
+      box.children[1].focus({ preventScroll: true });
+      await new Promise(done => setTimeout(done, 200));
+      const b = document.querySelector('.paste-btn.on').getBoundingClientRect(), l = box.firstChild.getBoundingClientRect();
+      return b.left < l.right && b.right > l.left && b.top < l.bottom && b.bottom > l.top;
+    }""")
+    check(got is False, 'Paste: the button does not cover the text beside a narrow field')
+    page.close()
+
+
+def test_focus_rings(browser):
+    page = browser.new_page(viewport={'width': 1440, 'height': 900})
+    ring = """s => { const e = document.querySelector(s), c = getComputedStyle(e), p = document.createElement('i');
+      p.style.color = 'var(--accent)'; document.body.append(p); const accent = getComputedStyle(p).color; p.remove();
+      return [c.outlineStyle, c.outlineWidth, c.outlineColor === accent].join(' '); }"""
+    for route, field, box in (('practice', '.term-ui .in input', '.term-ui'), ('devtools', '.wl-in textarea', '.wl-in'),
+                              ('c-memory', '.cmem-line[tabindex]', '.cmem-line[tabindex]')):
+        go(page, route)
+        page.locator(field).first.scroll_into_view_if_needed()
+        page.keyboard.press('Shift')  # the ring is for the keyboard, so the page has to see a key first
+        page.locator(field).first.focus()
+        got = page.evaluate(ring, box)
+        check(got == 'solid 2px true', 'Focus: #%s %s has the 2 px accent ring (%s)' % (route, box, got))
+    page.close()
+
+
 def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -1041,6 +1190,11 @@ def main():
         test_rfcs(browser)
         test_bar_signal(browser)
         test_pinned_section(browser)
+        test_contrast(browser)
+        test_subnav_plain(browser)
+        test_notes_buttons(browser)
+        test_focus_rings(browser)
+        test_paste_phone(browser)
         browser.close()
     print('problems:', len(problems))
     sys.exit(1 if problems else 0)

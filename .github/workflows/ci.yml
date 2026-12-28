@@ -83,6 +83,8 @@ jobs:
         run: python test/code_pairs.py
       - name: ASCII diagrams are aligned
         run: python tools/lint_ascii.py --quiet
+      - name: CSS stays within the style guide baseline
+        run: python tools/ui_style.py --check
       - name: Display filters match tshark
         run: |
           # A stuck Ubuntu mirror once left apt-get update waiting until the job was cancelled.
