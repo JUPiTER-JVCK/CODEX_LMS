@@ -11,7 +11,8 @@ You build from docs/media/research/ID.md. If Gotti has not approved it, stop and
 ## Read first
 CLAUDE.md, docs/restructure/STYLE.md, docs/ui/STYLE.md, docs/media/PLAN.md, your rows in docs/media/coverage.md
 (including any one-line 🟢 edit for your chapter), your brief and its review (carry out every point under "For the builder"),
-and one finished chapter of the same kind (chapters/ch_found_hdmi.py, src/ws-hdmi.js).
+and the pilot that Gotti approved as the model: chapters/ch_sound.py, src/ws-sound.js, test/sound.py, with
+docs/media/research/sound.build-review.md, which lists what the pilot got wrong.
 
 ## Set up your worktree
     npm ci
@@ -43,6 +44,18 @@ A new chapter is 90 to 200 minutes by the formula in tools/restructure.py, and n
 over 200. Never pad to reach a time. If you land outside the range, stop and say so.
 For hardware: Gotti has approved writing it. Start from docs/expand/outlines/hardware.md and
 list the changes in section 5 of the plan in your report.
+
+## What the pilot taught
+- Try at least three wrong solutions against the checks of every exercise, among them one that stops one
+  group too early and one that is off by one. A check that accepts a wrong answer is the worst fault.
+- Look at every extreme setting of every lab. No line may read "1 steps, which 0.0 bits can count".
+- One word with two meanings in the chapter ("frame", "codec") gets a short warning at the second one.
+- At most two or three figures in a sentence. Do not lean on a chapter that comes later in the book.
+- A project does not name a fault before the reader has had the chance to find it.
+- Printed figures have a named source. An RFC number must stand in data/rfcs.json before the build:
+  if it does not, leave it out and tell the lead.
+- Commit early on your own branch, so that a stopped session loses nothing.
+- Never run commands in, or write to, another checkout. Keep helper files in a folder of your own.
 
 ## Report back
 Branch and commit, minutes by the formula in tools/restructure.py, tests run with results,

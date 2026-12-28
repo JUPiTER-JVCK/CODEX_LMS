@@ -165,8 +165,11 @@ The repo's floor stays at 45 minutes. The 90-minute floor is for this round's ne
 | `images` | 28 December 2026 | A made-up raw file only. The edits in section 8, items 2 to 10 of the brief may be made. The builder must add the extra exercise checks in `images.review.md`, "For the builder", 1, 2 and 6. Mac output for step 6 is asked for once the chapter exists |
 | `hardware` | 28 December 2026 | The brief as checked, 130 minutes. USB is split with `rfdev-alfa` as the brief says, and USB devices are shown with `ioreg`. The points in `hardware.review.md`, "For the builder", are carried out |
 | `hdmi` | 28 December 2026 | All additions, 175 minutes, with every extra in section 9 of the brief kept. The title becomes "TV, HDMI and DisplayPort"; the ID stays `hdmi`. The builder changes every place that section 9, question 2 lists, and new links from other chapters use the new title |
+| `video` | 28 December 2026 | The brief as checked, 115 minutes. The motion lab `interframe` in `codes` is corrected as `video.review.md` says (in `packages/apex/build.mjs`) and may stay in `codes`. The link sentences in section 8, items 2 and 4 to 8 may be added, item 4 with the wording of the review. Mac output is asked for once the chapter exists |
+| `ble` | 28 December 2026 | Two sections and the project, 145 minutes. "Four PHYs" is corrected in the four places of section 8, one of them in `ch_rf_05_nrf.py`, which the lead edits |
+| `streaming` | 28 December 2026 | The brief as checked, 120 minutes. The changes in section 8 may be made. Mac output, Safari included, is asked for once the chapter exists |
 
-Approved briefs are built only after Gate 2.
+Gate 2: Gotti approved the `sound` pilot on 28 December 2026 as the model for the other chapters, without corrections. What the review of the pilot taught stands in `.claude/agents/chapter-builder.md`.
 
 ### Phase 2: pilot, one chapter end to end
 
