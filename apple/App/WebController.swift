@@ -23,6 +23,7 @@ final class WebController: NSObject {
     var onLoaded: () -> Void = {}
     var onHistoryChange: (_ canGoBack: Bool, _ canGoForward: Bool) -> Void = { _, _ in }
     var onBarQuiet: (Bool) -> Void = { _ in }
+    var onSection: (_ title: String, _ left: Double) -> Void = { _, _ in }
 
     private var started = false
     private var observations: [NSKeyValueObservation] = []
@@ -95,6 +96,11 @@ final class WebController: NSObject {
         evaluate("window.__setReaderTheme?.(\(Self.jsString(theme)));")
     }
 
+    /// Passes the Mac title bar height, web view height, and zoom so the page aligns its pinned section heading.
+    func setBarMetrics(barHeight: Double, viewHeight: Double, pageZoom: Double) {
+        evaluate("window.__setBarMetrics?.(\(barHeight), \(viewHeight), \(pageZoom));")
+    }
+
     private func evaluate(_ js: String) {
         webView.evaluateJavaScript(js) { _, error in
             if let error { NSLog("CODEX_LMS: script failed: %@", String(describing: error)) }
@@ -137,6 +143,10 @@ final class WebController: NSObject {
             onRoute(msg["id"] as? String ?? "", msg["sec"] as? String ?? "", msg["title"] as? String ?? "")
         case "bar":
             if let quiet = msg["quiet"] as? Bool { onBarQuiet(quiet) }
+        case "section":
+            let title = msg["title"] as? String ?? ""
+            let left = (msg["left"] as? NSNumber)?.doubleValue ?? 0
+            onSection(title, left)
         default:
             break
         }

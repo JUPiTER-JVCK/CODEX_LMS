@@ -747,6 +747,138 @@ def test_bar_signal(browser):
     ctx2.close()
 
 
+def test_pinned_section(browser):
+    ctx = browser.new_context(viewport={'width': 1100, 'height': 850})
+    page = ctx.new_page()
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.add_init_script("""
+      window.__app = 1;
+      window.__msgs = [];
+      window.webkit = {
+        messageHandlers: {
+          codex: { postMessage: m => window.__msgs.push(m) }
+        }
+      };
+    """)
+
+    go(page, 'dns')
+    sec_msgs = lambda: [m for m in page.evaluate('() => window.__msgs') if m.get('type') == 'section']
+    heads = page.evaluate("""() => [...document.querySelectorAll('#page h2.s[id]')].map(h => {
+      const c = h.cloneNode(true); c.querySelectorAll('.anc').forEach(a => a.remove());
+      return { id: h.id, title: c.textContent.trim(), top: Math.round(h.getBoundingClientRect().top + window.scrollY) };
+    })""")
+    check(len(heads) >= 4, 'B2: #dns has at least 4 sections (%d)' % len(heads))
+
+    def scroll_past(idx, offset=40):
+        # Scroll to the heading's live offset (re-checking once in case a lazy widget above it grew)
+        for _ in range(2):
+            page.evaluate("""([idx, off]) => {
+              const h2 = document.querySelectorAll('#page h2.s[id]')[idx];
+              const y = Math.round(h2.getBoundingClientRect().top + window.scrollY + off);
+              window.scrollTo({ top: y, behavior: 'instant' });
+            }""", [idx, offset])
+            page.wait_for_timeout(150)
+
+    # No section at the top of a chapter
+    m_top = sec_msgs()
+    check(not m_top or m_top[-1]['title'] == '', 'B2: no section at top of chapter (%s)' % m_top)
+
+    # Scroll into section 2 (index 1) -> right title without '#'
+    scroll_past(1, 40)
+    m_s2 = sec_msgs()
+    check(m_s2 and m_s2[-1]['title'] == heads[1]['title'] and '#' not in m_s2[-1]['title'],
+          'B2: scrolling into section 2 sends its title (%s vs %r)' % (m_s2[-1] if m_s2 else None, heads[1]['title']))
+    count_before_nudge = len(m_s2)
+    # Small scroll inside the same section sends no duplicate
+    page.evaluate('() => window.scrollTo({ top: window.scrollY + 15, behavior: "instant" })')
+    page.wait_for_timeout(100)
+    check(len(sec_msgs()) == count_before_nudge, 'B2: unchanged section/left sends no duplicate message')
+
+    # Scroll into section 3 (index 2) -> right title
+    scroll_past(2, 40)
+    m_s3 = sec_msgs()
+    check(m_s3 and m_s3[-1]['title'] == heads[2]['title'],
+          'B2: scrolling into section 3 sends its title (%s vs %r)' % (m_s3[-1] if m_s3 else None, heads[2]['title']))
+
+    # Scroll back into section 2 -> earlier title
+    scroll_past(1, 40)
+    m_back = sec_msgs()
+    check(m_back and m_back[-1]['title'] == heads[1]['title'],
+          'B2: scrolling back sends earlier section title (%s vs %r)' % (m_back[-1] if m_back else None, heads[1]['title']))
+
+    # Resize sends a new left
+    left_before = m_back[-1]['left']
+    page.set_viewport_size({'width': 1400, 'height': 850})
+    page.wait_for_timeout(200)
+    m_resized = sec_msgs()
+    check(m_resized and m_resized[-1]['left'] != left_before and m_resized[-1]['left'] > left_before,
+          'B2: resize sends a new left (%s -> %s)' % (left_before, m_resized[-1]['left'] if m_resized else None))
+
+    # Metrics with no WebKit inset (viewPt == innerHeight * zoom) vs WebKit inset (viewPt - innerHeight * zoom == barPt)
+    page.evaluate('() => window.__setBarMetrics(52, 850, 1)')
+    page.wait_for_timeout(100)
+    no_inset = page.evaluate("""() => ({
+      scrollPad: parseFloat(document.documentElement.style.scrollPaddingTop) || 0,
+      h2Top: Math.round(document.querySelectorAll('#page h2.s[id]')[1].getBoundingClientRect().top),
+    })""")
+    check(no_inset['scrollPad'] >= 70, 'B2: scroll-padding-top clears title bar + fade when WebKit does not inset (%s)' % no_inset)
+    # Position section 2 at y = 30 (behind a 52pt title bar when not inset, below it when inset)
+    page.evaluate("""() => {
+      const h2 = document.querySelectorAll('#page h2.s[id]')[1];
+      window.scrollTo({ top: window.scrollY + h2.getBoundingClientRect().top - 30, behavior: 'instant' });
+    }""")
+    page.wait_for_timeout(100)
+    m_behind = sec_msgs()
+    check(m_behind and m_behind[-1]['title'] == heads[1]['title'],
+          'B2: heading at y=30 is behind 52pt bar when not inset (%s)' % (m_behind[-1] if m_behind else None))
+    page.evaluate('() => window.__setBarMetrics(52, 902, 1)')
+    page.wait_for_timeout(100)
+    m_inset = sec_msgs()
+    check(m_inset and m_inset[-1]['title'] == heads[0]['title'],
+          'B2: heading at y=30 is below bar when WebKit already inset by 52pt (%s)' % (m_inset[-1] if m_inset else None))
+
+    # None on #contents (special page)
+    go(page, 'contents')
+    m_contents = sec_msgs()
+    check(m_contents and m_contents[-1]['title'] == '',
+          'B2: no section on #contents (%s)' % (m_contents[-1] if m_contents else None))
+
+    # Verify headings are NOT position:sticky
+    go(page, 'dns')
+    sticky = page.evaluate("""() => [...document.querySelectorAll('#page h2.s')].some(h => getComputedStyle(h).position === 'sticky')""")
+    check(not sticky, 'B2: h2.s headings are not position:sticky')
+
+    check(not errors, 'B2 (app): no page errors %s' % errors)
+    ctx.close()
+
+    # Web mode: nothing sent on scroll or resize
+    ctx2 = browser.new_context(viewport={'width': 1280, 'height': 850})
+    page2 = ctx2.new_page()
+    page2.add_init_script("""
+      window.__msgs = [];
+      window.webkit = { messageHandlers: { codex: { postMessage: m => window.__msgs.push(m) } } };
+    """)
+    go(page2, 'dns')
+    page2.evaluate('() => window.scrollTo(0, 1500)')
+    page2.set_viewport_size({'width': 1440, 'height': 850})
+    page2.wait_for_timeout(200)
+    web_msgs = page2.evaluate('() => window.__msgs')
+    check(web_msgs == [], 'B2: web mode sends no section messages (%s)' % web_msgs)
+    ctx2.close()
+
+    # Static check on Swift files for B1/B2 requirements
+    with open(os.path.join(ROOT, 'apple/App/ContentView.swift'), encoding='utf-8') as f:
+        cv = f.read()
+    with open(os.path.join(ROOT, 'apple/App/WebController.swift'), encoding='utf-8') as f:
+        wc = f.read()
+    check('MacTitleBarOverlay' in cv and '.allowsHitTesting(false)' in cv and '.accessibilityHidden(true)' in cv
+          and 'reduceTransparency' in cv and 'voiceOverEnabled' in cv,
+          'B1/B2: ContentView.swift draws non-interactive, VoiceOver-hidden strip with accessibility guards')
+    check('case "section":' in wc and 'setBarMetrics' in wc,
+          'B2: WebController.swift handles section messages and sends bar metrics')
+
+
 def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -754,6 +886,7 @@ def main():
         test_paste(browser)
         test_rfcs(browser)
         test_bar_signal(browser)
+        test_pinned_section(browser)
         browser.close()
     print('problems:', len(problems))
     sys.exit(1 if problems else 0)

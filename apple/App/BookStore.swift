@@ -29,6 +29,9 @@ final class BookStore {
     private(set) var menuOpen = false
     /// True on macOS while the reader has scrolled down and no menu is open.
     var barQuiet: Bool { pageBarQuiet && !menuOpen }
+    /// Current section heading scrolled behind the Mac title bar, and the text column left edge in CSS px.
+    private(set) var pinnedSectionTitle: String = ""
+    private(set) var pageTextLeft: Double = 0
     /// Parts that are open in the sidebar, saved between launches.
     private(set) var openParts: Set<String> {
         didSet { UserDefaults.standard.set(openParts.sorted(), forKey: Self.openPartsKey) }
@@ -41,6 +44,9 @@ final class BookStore {
         didSet {
             UserDefaults.standard.set(textZoom, forKey: Self.zoomKey)
             web.webView.pageZoom = textZoom
+            #if os(macOS)
+            pushBarMetrics(force: true)
+            #endif
         }
     }
     static let zoomRange = 0.7...2.0
@@ -51,6 +57,9 @@ final class BookStore {
     @ObservationIgnored private let stateURL: URL
     #if os(macOS)
     @ObservationIgnored private var menuObservers: [NSObjectProtocol] = []
+    @ObservationIgnored private var lastBarHeight: Double = 0
+    @ObservationIgnored private var lastViewHeight: Double = 0
+    @ObservationIgnored private var lastSentZoom: Double = 0
     #endif
 
     init() {
@@ -85,8 +94,12 @@ final class BookStore {
         web.onRoute = { [unowned self] id, sec, title in self.didRoute(id: id, section: sec, title: title) }
         web.onLoaded = { [unowned self] in
             self.pageBarQuiet = false
+            self.pinnedSectionTitle = ""
             self.web.apply(theme: self.state.theme)
             self.pageReady = true
+            #if os(macOS)
+            self.pushBarMetrics(force: true)
+            #endif
         }
         web.onHistoryChange = { [unowned self] back, forward in
             self.canGoBack = back
@@ -95,6 +108,10 @@ final class BookStore {
         #if os(macOS)
         web.onBarQuiet = { [unowned self] quiet in
             self.pageBarQuiet = quiet
+        }
+        web.onSection = { [unowned self] title, left in
+            self.pinnedSectionTitle = title
+            self.pageTextLeft = left
         }
         let center = NotificationCenter.default
         menuObservers = [
@@ -111,6 +128,23 @@ final class BookStore {
         ]
         #endif
     }
+
+    #if os(macOS)
+    func updateBarMetrics(barHeight: Double, viewHeight: Double) {
+        guard barHeight > 0, viewHeight > 0 else { return }
+        guard barHeight != lastBarHeight || viewHeight != lastViewHeight else { return }
+        lastBarHeight = barHeight
+        lastViewHeight = viewHeight
+        pushBarMetrics(force: true)
+    }
+
+    private func pushBarMetrics(force: Bool) {
+        guard pageReady, lastBarHeight > 0, lastViewHeight > 0 else { return }
+        guard force || lastSentZoom != textZoom else { return }
+        lastSentZoom = textZoom
+        web.setBarMetrics(barHeight: lastBarHeight, viewHeight: lastViewHeight, pageZoom: textZoom)
+    }
+    #endif
 
     func start() {
         web.start(route: currentPage)
@@ -172,6 +206,7 @@ final class BookStore {
         // A link, "Next" or Back led to another page. The same page is the echo of `open`.
         if id != currentPage {
             listedPage = nil
+            pinnedSectionTitle = ""
             openHomePart(of: id)
         }
         currentPage = id
