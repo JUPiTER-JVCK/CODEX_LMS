@@ -5,17 +5,17 @@ export type ColorMode = "truecolor" | "256" | "16" | "none";
 
 /** token -> "#rrggbb". Mirrors :root in src/style.css so the page, the Mac app and the terminal agree. */
 const DARK: Record<string, string> = {
-  bg: "#09090b", panel: "#111113", panel2: "#18181b", line: "#27272a", fg: "#ececee", mute: "#a1a1aa", dim: "#7c7c86",
+  bg: "#09090b", panel: "#111113", panel2: "#18181b", line: "#27272a", fg: "#ececee", mute: "#a1a1aa", dim: "#888893",
   accent: "#8da2ff", accentInk: "#09090b", ok: "#5fbf8a", bad: "#ee7078", warn: "#e0b05f", codeBg: "#0c0c0e", codeFg: "#e4e4e7",
-  shCmd: "#8fd1a8", shFlag: "#d6b37a", shStr: "#d99a73", shVar: "#86b3e6", shOp: "#d98aa8", shCom: "#7c7c86", shNum: "#b79ae6", shKw: "#d98aa8",
+  shCmd: "#8fd1a8", shFlag: "#d6b37a", shStr: "#d99a73", shVar: "#86b3e6", shOp: "#d98aa8", shCom: "#888893", shNum: "#b79ae6", shKw: "#d98aa8",
   ph: "#e8c776", phBg: "#2a2412",
   an1: "#7fb4d6", an2: "#d6b676", an3: "#86c9a0", an4: "#d596b0", an5: "#aa9be0", an6: "#d9a07a", an7: "#8da2ff", an8: "#b4c872",
   hover: "#1f1f24", sel: "#1d2340",
 };
 const LIGHT: Record<string, string> = {
   bg: "#fafafa", panel: "#ffffff", panel2: "#f4f4f5", line: "#e4e4e7", fg: "#18181b", mute: "#52525b", dim: "#6b6b74",
-  accent: "#3a4fd7", accentInk: "#ffffff", ok: "#1a7f4b", bad: "#c2362f", warn: "#9a6200", codeBg: "#f1f1f3", codeFg: "#27272a",
-  shCmd: "#1f7a4a", shFlag: "#8a5a00", shStr: "#a8481c", shVar: "#1d5fa8", shOp: "#a8285a", shCom: "#71717a", shNum: "#6a42b8", shKw: "#a8285a",
+  accent: "#3a4fd7", accentInk: "#ffffff", ok: "#177444", bad: "#b8302a", warn: "#8f5b00", codeBg: "#f1f1f3", codeFg: "#27272a",
+  shCmd: "#1f7a4a", shFlag: "#8a5a00", shStr: "#983f17", shVar: "#1d5fa8", shOp: "#a8285a", shCom: "#71717a", shNum: "#6a42b8", shKw: "#a8285a",
   ph: "#7a5200", phBg: "#fdf1cc",
   an1: "#1a6c9a", an2: "#8a5a00", an3: "#1f7a4a", an4: "#a8285a", an5: "#5b3fb5", an6: "#b04a14", an7: "#3a4fd7", an8: "#5c7a10",
   hover: "#ececef", sel: "#dfe3fb",

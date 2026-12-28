@@ -173,14 +173,15 @@
       for (i = 0; i < 8; i++) { s += '<tr>'; for (j = 0; j < 8; j++) { var k = i * 8 + j; s += fmt(vals[k], k); } s += '</tr>'; }
       return s + '</tbody></table>';
     }
-    function grey(v) { v = Math.max(0, Math.min(255, Math.round(v))); return 'background:rgb(' + v + ',' + v + ',' + v + ');color:' + (v > 140 ? '#000' : '#fff'); }
+    // from 119 up black text has the better contrast; both sides stay above 4.5:1
+    function grey(v) { v = Math.max(0, Math.min(255, Math.round(v))); return 'background:rgb(' + v + ',' + v + ',' + v + ');color:' + (v > 118 ? '#000' : '#fff'); }
     function block() {
       var I = out.y.info; if (!I) return;
       var mx = 1; I.co.forEach(function (c, k) { if (k) mx = Math.max(mx, Math.abs(c)); });
       var zz = ZZ.map(function (k) { return I.qz[k]; }), last = 63; while (last >= 0 && !zz[last]) last--;
       $('[data-blk]', b).innerHTML = '<p class="fm-note">Block ' + bx + ', ' + by + ' (orange square; click the picture to pick another). Brightness only; colour goes through the same steps.</p><div class="fm-q8s">' +
         '<figure>' + grid(I.px, 'px', function (v) { return '<td style="' + grey(v) + '">' + Math.round(v) + '</td>'; }) + '<figcaption>1. 64 brightness values</figcaption></figure>' +
-        '<figure>' + grid(I.co, 'co', function (v, k) { var a = Math.min(1, Math.abs(v) / mx), c = v >= 0 ? '134,201,160' : '230,120,120'; return '<td data-k="' + k + '" style="background:rgba(' + c + ',' + (k ? a : 0.35).toFixed(2) + ')">' + Math.round(v) + '</td>'; }) + '<figcaption>2. after the DCT: how much of each pattern</figcaption></figure>' +
+        '<figure>' + grid(I.co, 'co', function (v, k) { var a = Math.min(1, Math.abs(v) / mx), c = v >= 0 ? '134,201,160' : '230,120,120'; return '<td data-k="' + k + '" style="background:rgba(' + c + ',' + (0.45 * (k ? a : 0.35)).toFixed(3) + ')">' + Math.round(v) + '</td>'; }) + '<figcaption>2. after the DCT: how much of each pattern</figcaption></figure>' +
         '<figure>' + grid(out.ty, 'qt', function (v, k) { return '<td data-k="' + k + '">' + v + '</td>'; }) + '<figcaption>3. quality ' + q + ' quantisation table</figcaption></figure>' +
         '<figure>' + grid(I.qz, 'qz', function (v, k) { return '<td data-k="' + k + '" class="' + (v ? 'nz' : 'z') + '">' + v + '</td>'; }) + '<figcaption>4. divided and rounded: what is stored</figcaption></figure>' +
         '<figure>' + grid(I.rec, 'px', function (v, k) { return '<td style="' + grey(v) + '" title="was ' + Math.round(I.px[k]) + '">' + Math.round(v) + '</td>'; }) + '<figcaption>5. what the decoder rebuilds</figcaption></figure></div>' +
