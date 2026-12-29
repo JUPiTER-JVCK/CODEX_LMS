@@ -22,8 +22,8 @@ blocks = [
        ↑        V = I × R     │
        └─────── ⟪y:5 mA⟫ ─────────┘     ⟪d:one break anywhere: 0 mA everywhere⟫
     '''),
-    P('It is a narrow stretch of pipe: the same pump pushes less water through it. (The 50 ohms of an [antenna cable](#rf-physics/matching) is impedance, which concerns waves. It is not the value of a resistor.)'),
-    P('The part also gets warm. **Power**, in watts, is voltage × current: here 25 mW. The same sum gives a [USB port’s budget](#rfdev-alfa/port). Every part has a power rating, and past it the part overheats.'),
+    P('It is a narrow stretch of pipe: the same pump pushes less water through it.'),
+    P('The part also gets warm. **Power**, in watts, is voltage × current: here 25 mW. Every part has a power rating, and past it the part overheats. Later, the same calculation gives a [USB port’s budget](#rfdev-alfa/port), and the 50 ohms of an [antenna cable](#rf-physics/matching) describes its impedance to travelling waves.'),
     RUN('''
     volts = 5.0
     for ohms in (250, 1_000, 10_000):
@@ -55,7 +55,7 @@ blocks = [
                      │
                      └──→ V out        ⟪d:(a load sits here, beside R2)⟫
     '''),
-    P('The formula assumes that nothing else draws current from the tap. Anything that does is a **load**, and it stands in parallel with R2. With a 10 kΩ load the 2.5 V becomes 1.67 V; with 1 MΩ it is 2.49 V. So a divider carries information, not power.'),
+    P('The formula assumes that nothing else draws current from the tap. Anything that does is a **load**. A 10 kΩ load and the 10 kΩ lower resistor stand across the same tap and ground. Those parallel paths draw twice the current of one path, so together they act as 5 kΩ. The tap sits at 5 V × 5 / (10 + 5), or 1.67 V. A 1 MΩ load draws much less current and leaves the tap at 2.49 V.'),
     P('Real resistors also differ from their label. With nothing on the tap, 10 kΩ over 15 kΩ should give 3.00 V. Let each be up to 5 % off:'),
     RUN('''
     def tap(vin, r1, r2):
@@ -100,12 +100,12 @@ blocks = [
     UL('**Delay.** A reset pin is held low for a moment at power-on.',
        '**Smoothing.** A small capacitor beside each power pin of a chip is a local reserve for sudden gulps of current. As a rule, Raspberry Pi recommends 100 nF at each power pin of its RP2040 microcontroller.',
        '**Unwanted.** Wires and pins have capacitance too, so every line needs time to change.'),
-    P('The last one decides the size of a [pull-up](#hw-embedded/i2c). When a part lets an I²C line go, the line climbs along the curve above. The I²C manual measures the climb from 30 % to 70 % of the supply. That takes 0.8473 × R × C. At 100 kbit/s it may last 1,000 ns. On a 200 pF line a 10 kΩ pull-up needs 1,695 ns: too slow. 4.7 kΩ needs 796 ns.'),
+    P('The capacitance of the line sets how fast a [pull-up](#hw-embedded/i2c) can raise its voltage. When a part releases an I²C line, it follows the charging curve above. The I²C rise time is the interval between the curve’s 30 % and 70 % points, which is 0.8473 × R × C. At 100 kbit/s it may last 1,000 ns. On a 200 pF line a 10 kΩ pull-up needs 1,695 ns: too slow. 4.7 kΩ needs 796 ns.'),
     P('A very small resistor fails the other way: whoever pulls the line low must swallow the current. Take a part that sinks up to 3 mA and still holds the line at 0.4 V. On a 3.3 V supply, R must be at least (3.3 − 0.4) / 0.003 = 967 Ω.'),
     WIDGET('circrc', id='circ-rc', title='Find the pull-up', about='Look for a resistor that is quick enough and still gentle enough. Then ask for a faster bus.'),
 
     H2('The coil: a current that cannot jump', 'coil'),
-    P('A wire wound into a coil makes a magnetic field, and the field resists change. The part is an **inductor**, its size L is given in henries (H), and the voltage across it is L × (how fast the current changes). It is the capacitor’s mirror: here the current cannot jump. With resistance R the current grows and dies with τ = L / R. Think of a heavy flywheel: slow to start, and it will not stop because you would like it to.'),
+    P('A wire wound into a coil makes a magnetic field, and the field resists change. The part is an **inductor**, its **inductance** L is measured in henries (H), and the voltage across it is L × (how fast the current changes). It is the capacitor’s mirror: here the current cannot jump. For series resistance R in the current path, τ = L / R is the time constant for the current. Think of a heavy flywheel: slow to start, and it will not stop because you would like it to.'),
     ASCII('''
      switch closed:  the current rises gently                 ⟪m:__---⟫
      switch opens:   it wants to go on; the voltage shoots up  ⟪r:_/\\_⟫
@@ -114,7 +114,7 @@ blocks = [
 
     H2('Passive and active parts', 'active'),
     P('Resistors, capacitors and coils are **passive components**: they use up energy, or store it and give it back. An **active component** lets one electrical signal control the flow from a supply, so a little power can steer a lot. A transistor is the basic one. It works like a water tap: a light turn of the hand controls a flow that the hand could never push.'),
-    P('[One switch](#machine/switch) used the transistor fully on or fully off. Between the two is a middle region where a small change at the control makes a larger change at the output. Digital circuits hurry through it; amplifiers live in it. Even a logic inverter, a NOT gate, amplifies when a resistor from its output to its input holds it there.'),
+    P('[One switch](#machine/switch) used the transistor fully on or fully off. Between the two is a middle region where a small change at the control makes a larger change at the output. Digital circuits hurry through it; amplifiers live in it. A resistor can feed a rise at a NOT gate’s output back to its input. That rise makes the inverter pull its output down, which helps hold it near its switching point.'),
     P('In between sits the **diode**. It passes current one way and hardly at all the other, after a small forward voltage: about 0.7 V for silicon, more for an LED. It cannot amplify. Books differ on calling it passive or active.'),
     TABLE(['Part', 'A signal steers it', 'Can amplify'], [
         ['resistor, capacitor, coil', 'no', 'no'],
@@ -123,7 +123,7 @@ blocks = [
     ]),
 
     H2('The amplifier: gain, and where it ends', 'amplifier'),
-    P('An amplifier makes a larger copy of a signal. Its **voltage gain** is output divided by input. A ready-made one, the **operational amplifier**, has two inputs and a very large gain of its own. Feed a share of the output back through a divider, and two resistors set the result: gain = 1 + R2 / R1. (Here R2 is the resistor on the side of the output, so the numbers are the other way round from the divider above.) With 9 kΩ and 1 kΩ that is ten times. In decibels it is 20 dB: [Sound](#sound/level) uses the rule and [Decibels](#rf-physics/decibels) explains the scale.'),
+    P('An amplifier makes a larger copy of a signal. Its **voltage gain** is output divided by input. An **operational amplifier** greatly amplifies the difference between its + and − inputs. Raising + relative to − raises the output. A divider feeding the output back to the − input sets the overall gain to `1 + R2 / R1`. (Here R2 is the resistor on the side of the output, so the numbers are the other way round from the divider above.) With 9 kΩ and 1 kΩ that is ten times. In decibels it is 20 dB: [Sound](#sound/level) uses the rule and [Decibels](#rf-physics/decibels) explains the scale.'),
     ASCII('''
      signal ────────────→│+⟪m:╲⟫
                          │  ⟪m:╲⟫
@@ -175,8 +175,8 @@ blocks = [
     H2('Crystal, clock and PLL', 'clock'),
     P('For an accurate beat, let a **quartz crystal** set the frequency. Quartz bends when you apply a voltage and makes a voltage when bent, so a cut slice rings at one mechanical frequency, like a tuning fork. An inverter inside the chip keeps it ringing.'),
     P('The maker states the **load capacitance** that the crystal was tuned for. (It has nothing to do with the load on a divider; it is simply the capacitance that the crystal should see.) Two capacitors give it. For the crystal the pair counts in series, and capacitors in series give less than either: two equal ones give half. The stray capacitance of board and pins comes on top. Raspberry Pi’s 15 pF pair gives 7.5 pF. With 3 pF of assumed stray that is 10.5 pF, near the 10 pF asked for.'),
-    P('The error of a clock is stated in parts per million (**ppm**). [Checking the clock](#sdr-basics/ppm) uses it on a radio tuner, and [frequency drift](#sdr-decode/drift) shows what it does to a measurement. A crystal in a watch runs at 32,768 Hz, which is 2 to the power 15. Halve it fifteen times with [flip-flops](#machine/remember) and you have one tick a second.'),
-    P('A crystal gives a few megahertz, and the processor wants far more. A **phase-locked loop** (PLL) multiplies it. A second, adjustable oscillator runs fast. Its output is divided down, compared with the crystal, and steered until the two keep step. More dividers then bring the fast beat down to the clock that is wanted. (These dividers count ticks and pass on every n-th one. They have no resistors.)'),
+    P('The error of a clock is stated in parts per million (**ppm**). A clock that counts one extra tick per million expected ticks is 1 ppm fast. [Checking the clock](#sdr-basics/ppm) uses it on a radio tuner, and [frequency drift](#sdr-decode/drift) shows what it does to a measurement. A crystal in a watch runs at 32,768 Hz, which is 2 to the power 15. Halve it fifteen times with [flip-flops](#machine/remember) and you have one tick a second.'),
+    P('A crystal gives a few megahertz, and the processor wants far more. A **phase-locked loop** (PLL) multiplies it. A second, adjustable oscillator runs fast. The loop divides that output down and compares when its edges arrive relative to the crystal’s edges. It steers the oscillator to reduce that timing difference, the phase error. More dividers then bring the fast beat down to the clock that is wanted. (These dividers count ticks and pass on every n-th one. They have no resistors.)'),
     ASCII('''
      crystal 12 MHz ─→ [ compare ] ─→ [ ⟪m:oscillator 1,500 MHz⟫ ] ─┬─→ [ ÷ 6 ] ─→ [ ÷ 2 ] ─→ ⟪y:125 MHz⟫
                             ↑                                   │
@@ -188,7 +188,7 @@ blocks = [
     for ppm in (1, 30, 100):
         print(f"{ppm} ppm: {ppm * 86_400 / 1e6:.2f} s a day")
     ''', out='oscillator 1500 MHz, output 125 MHz\n1 ppm: 0.09 s a day\n30 ppm: 2.59 s a day\n100 ppm: 8.64 s a day'),
-    P('The result is as wrong, in ppm, as the crystal was. Think of a metronome and a gearbox: gears change the speed, never the metronome’s honesty.'),
+    P('Multiplying both the expected count and the error by the same factor leaves the error in ppm unchanged. Think of a metronome and a gearbox: gears change the speed, never the metronome’s honesty.'),
     WIDGET('circclock', id='circ-clock', title='Multiply a crystal', about='These are the dividers of an RP2040. The chip allows its fast oscillator 750 to 1,600 MHz and, at its normal core voltage, an output of up to 133 MHz.'),
 
     H2('The relay: one circuit moves another’s switch', 'relay'),
@@ -206,7 +206,7 @@ blocks = [
     '''),
     P('Across the coil goes a diode, pointing so that it does nothing while the relay is on. When the transistor opens, the coil’s current circles through the diode and dies gently, and the voltage stays near the supply plus 0.7 V. The price is time: the arm lets go later. Driver chips such as the ULN2003A have the diodes built in.'),
     WIDGET('circrelay', id='circ-relay', title='Switch a coil off', about='Take a teaching coil of 0.1 H with the 167 Ω of the relay. Choose who switches it and what stands across it. A Zener diode conducts backwards at a chosen voltage, here 12 V.'),
-    P('A Zener diode in series with the plain one lets the voltage rise further, so the current dies sooner. That is worth having: contacts that part slowly wear out sooner.'),
+    P('A **Zener diode** conducts in reverse when the voltage reaches its rated value. In series with the plain diode it lets the voltage rise further, so the current dies sooner. That is worth having: contacts that part slowly wear out sooner.'),
 
     H2('Motors, loudspeakers and other movers', 'motion'),
     P('A wire carrying current in a magnetic field feels a force. In a **motor**, coils feel it and turn. In a motor for direct current, a rotating switch called the **commutator** swaps the current over as the coils turn, so that the push continues. Sliding contacts, the brushes, feed it. A turning motor is also a generator, one machine with two directions: it makes a **back EMF**, a voltage that opposes the supply.'),
@@ -217,7 +217,7 @@ blocks = [
      [ magnet ⟪m:S⟫ ]                      cone pushed ─→ voltage out
     '''),
     P('A **loudspeaker** is a coil fixed to a cone, in a magnet’s field. Current one way pushes it out and the other way pulls it in, so a changing voltage becomes [sound](#sound/waves). Turned round, it is the **dynamic microphone**: sound moves the coil, and the coil makes a voltage.'),
-    P('No pin drives a loudspeaker directly. An amplifier limited to peaks of 2.5 V gives an 8 Ω one at most 0.39 W, and even that takes up to 312 mA:'),
+    P('A loudspeaker needs an amplifier. A sine wave with a peak of 2.5 V has an RMS voltage of 2.5 / √2. Across 8 Ω this gives 0.39 W on average, with a peak current of 312 mA.'),
     RUN('''
     for back_emf in (0, 5):
         amps = (6 - back_emf) / 2
@@ -358,7 +358,7 @@ blocks = [
             H3('Stretch the parts'),
             P('Real resistors are up to 5 % off. In your repaired `divider.cir`, change all three resistors by 5 % in the direction that lowers the tap, and run it. Then do the same in the direction that raises it. Does the input stay between 2.31 and 3.3 V both times? If not, choose a better R2.'),
             H3('Think about the relay on paper'),
-            P('The same colleague wants to switch the 5 V G5V-1 relay of this chapter straight from a pin that gives 3.3 V and 16 mA. Give both reasons why it fails, and name the two parts to add. Then look at the obvious way out: the 3 V version of the relay has a coil of 60 Ω. Does it cure the problem?'),
+            P('Recall why the [5 V relay](#circuits/relay) needs a transistor and diode. Now try the 3 V version with a 60 Ω coil. Can a 3.3 V pin rated for 16 mA drive it directly?'),
             H3('Write the review'),
             P('For each file write down the requirement, the first result, your change, the second result, and one thing that the model leaves out. Then compare. Other values can be right too: look at the window.'),
             TABLE(['File', 'As supplied', 'Values that pass', 'One that does'], [
