@@ -1,0 +1,385 @@
+Folder,Topic,State,Goes to,What happens,Files in the folder,Bytes,Files by source,ImHex pattern
+Shared resources,ImHex support,skip,,support files of the seven source projects,87,384201,ImHex-Patterns:87,
+Foundations,CRC,taught,codes#checks,the book explains it already,2,3272,ImHex-Patterns:2,
+Bytecode and runtimes,8051,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,19737,ImHex-Patterns:1,
+Bytecode and runtimes,CHIP-8,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,4336,ImHex-Patterns:1,
+Bytecode and runtimes,CIL,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,23603,ImHex-Patterns:1,
+Bytecode and runtimes,JVM,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,3,723542,ImHex-Patterns:1 pics:2,
+Bytecode and runtimes,Z80,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,18496,ImHex-Patterns:1,
+Encodings,Character tables,taught,formats#charsets,the book explains it already,273,1677640,ImHex-Patterns:271 pics:2,
+Game data,Pokemon,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,1677,ImHex-Patterns:2,
+Game data,Arma 3,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,13,53263,ImHex-Patterns:13,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/a3/a3_bmtr.hexpat
+Executables,NRO,poster,posters,in the gallery already: nro,4,864317,ImHex-Patterns:3 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/nro.hexpat
+Executables,PE,sheet,program-files,"sheet `pe`: 5 samples, 10 questions",591,97666583,ImHex-Patterns:3 fileanatomy:22 mitra:4 pics:62 pocs:500,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pe.hexpat
+3D models,3DS,sheet,model-files,"sheet `max3ds`: 4 samples, 7 questions",13,128390,ImHex-Patterns:2 fileanatomy:11,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/3ds.hexpat
+Archives,7-Zip,sheet,archive-files,"sheet `sevenzip`: 6 samples, 7 questions",19,585105,ImHex-Patterns:2 fileanatomy:12 mitra:2 pics:1 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/7z.hexpat
+Game data,Assassins Creed Unity,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,3,4441,ImHex-Patterns:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/AC%20Unity/acu_data_compressed.hexpat
+Game data,BroEngine,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,6,6915,ImHex-Patterns:6,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/BroEngine/anim.hexpat
+Game data,CGX,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,3264,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/CGX.hexpat
+Game data,CRASHLVL,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,14093,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/Crashlvl.hexpat
+Disk and file systems,Disk layouts,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,5,1518350,ImHex-Patterns:5,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/DFIR/DISK_PARSER.hexpat
+Disk and file systems,FAT32,later,disks,optional Phase 5: a short sheet with a sample made for the book,2,33830,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/DFIR/FAT32.hexpat
+Disk and file systems,NTFS,later,disks,optional Phase 5: a short sheet with a sample made for the book,2,91399,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/DFIR/NTFS.hexpat
+Disk and file systems,EXFAT,later,disks,optional Phase 5: a short sheet with a sample made for the book,2,33864,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/DFIR/exFAT.hexpat
+Game data,DMC3 HD MOD,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,6623,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/Devil%20May%20Cry%20HD%20Collection/dmc3_hd_mod.hexpat
+Game data,Gold Box,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,22,803897,ImHex-Patterns:22,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/GoldBox/GB_CHR.hexpat
+Images,SHR,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,41764,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/SHR.hexpat
+Game data,Spore,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,23415,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/Spore/spore-pdr.hexpat
+Measurements,ADTFDAT,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,37833,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/adtfdat.hexpat
+Audio,AAC,sheet,sound-files,"sheet `aac`: 4 samples, 9 questions",13,3057960,ImHex-Patterns:2 fileanatomy:11,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/adts.hexpat
+Forensics and OS,AFE2,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,2723,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/afe2.hexpat
+Firmware and hardware,AMD microcode,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,6629,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/amd_ucode_container.hexpat
+Images,ANI,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,3,66726,ImHex-Patterns:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ani.hexpat
+Audio,APE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,1145,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ape.hexpat
+Containers,AppleSingle and AppleDouble,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,940,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/apple_single_double.hexpat
+Archives,AR,sheet,program-files,"sheet `ar`: 6 samples, 7 questions",19,282456,ImHex-Patterns:2 fileanatomy:13 mitra:2 pics:1 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ar.hexpat
+Game data,ARC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,7962,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/arc.hexpat
+Forensics and OS,ARIA2,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,3529,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/aria2.hexpat
+Firmware and hardware,ARM CM VTOR,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,2170,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/arm_cm_vtor.hexpat
+Game data,Bastion,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,5,12058,ImHex-Patterns:5,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bastion/map.hexpat
+Forensics and OS,BCSS,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,3,6448,ImHex-Patterns:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bcss.hexpat
+Data and serialization,BENCODE,later,document-files,optional Phase 5: a short sheet with a sample made for the book,2,378380,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bencode.hexpat
+3D models,BGCODE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,151470,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bgcode.hexpat
+Video,BINK CONTAINER,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,2465538,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bink_container.hexpat
+Audio,BINKA,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,764,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/binka.hexpat
+3D models,Blender,sheet,model-files,"sheet `blend`: 4 samples, 7 questions",15,1310291,ImHex-Patterns:3 fileanatomy:12,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/blend.hexpat
+Measurements,BLF,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,17143,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/blf.hexpat
+Game data,BLOODBORNE SAVE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,5793,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bloodborne_save.hexpat
+Images,BMP,sheet,picture-files,"sheet `bmp`: 6 samples, 14 questions",21,808204,ImHex-Patterns:2 fileanatomy:13 mitra:2 pics:3 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bmp.hexpat
+Data and serialization,Binary plist,later,document-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: bplist,4,527251,ImHex-Patterns:2 mitra:1 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bplist.hexpat
+Data and serialization,BSON,later,document-files,optional Phase 5: a short sheet with a sample made for the book,2,3314,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bson.hexpat
+Game data,BSP GOLDSRC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,40030,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bsp_goldsrc.hexpat
+Disk and file systems,BTRFS SEND STREAM,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,3,14181,ImHex-Patterns:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/btrfs_send_stream.hexpat
+Compression,BZIP3,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,2528,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/bzip3.hexpat
+Archives,CAB,later,archive-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: cab,7,253323,ImHex-Patterns:2 mitra:2 pics:1 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/cab.hexpat
+Game data,CCHVA,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,544,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/cchva.hexpat
+Game data,CCPAL,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,194,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ccpal.hexpat
+Game data,CCVXL,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,2199,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ccvxl.hexpat
+Audio,CDA,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,604,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/cda.hexpat
+Disk and file systems,CHD,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,2616,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/chd.hexpat
+Documents,CHM,poster,posters,in the gallery already: chm,3,1883508,ImHex-Patterns:2 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/chm.hexpat
+Archives,CHROMIUM PAK,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,6,2281,ImHex-Patterns:6,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/chromium_pak.hexpat
+Executables,COFF,sheet,program-files,"sheet `coff`: 6 samples, 6 questions",2,7607,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/coff.hexpat
+Bytecode and runtimes,COMMODORE BASIC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,10506,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/commodore_basic.hexpat
+Archives,CPIO,later,archive-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: cpio-bin cpio-ascii,13,594080,ImHex-Patterns:6 mitra:3 pics:2 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/cpio.hexpat
+Forensics and OS,CREDHIST,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,6382,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/credhist.hexpat
+Forensics and OS,CSNAP,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,1636,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/csnap.hexpat
+Images,DDS,sheet,picture-files-special,"sheet `dds`: 5 samples, 9 questions",14,74198,ImHex-Patterns:2 fileanatomy:12,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dds.hexpat
+Executables,DEX,later,program-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: dex,6,1093476,ImHex-Patterns:2 pics:2 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dex.hexpat
+Images,DICOM,sheet,picture-files-special,"sheet `dicom`: 4 samples, 6 questions",22,825935,ImHex-Patterns:3 fileanatomy:11 formats:1 mitra:4 pics:1 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dicom.hexpat
+Disk and file systems,DMG,sheet,program-files,"sheet `dmg`: 4 samples, 4 questions",13,352464,ImHex-Patterns:2 fileanatomy:11,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dmg.hexpat
+Forensics and OS,DMP64,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,20907,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dmp64.hexpat
+Game data,DOD-SAVE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,130200,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dod-save.hexpat
+Executables,DOS MZ,poster,posters,in the gallery already: exe,4,500230,ImHex-Patterns:2 pics:1 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dos.hexpat
+Data and serialization,DOTNET BINARYFORMATTER,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,40739,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dotnet_binaryformatter.hexpat
+Forensics and OS,DPAPI,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,4,7516,ImHex-Patterns:4,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dpapiblob.hexpat
+Forensics and OS,DSSTORE,later,disks,optional Phase 5: a short sheet with a sample made for the book,2,12562,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dsstore.hexpat
+Geospatial,DTED,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,36730,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/dted.hexpat
+Video,EBU STL,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,6526,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ebu_stl.hexpat
+Executables,ELF,sheet,program-files,"sheet `elf`: 5 samples, 10 questions",45,4001735,ImHex-Patterns:2 fileanatomy:21 mitra:3 pics:16 pocs:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/elf.hexpat
+Firmware and hardware,ESP32,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,18045,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/esp32_image.hexpat
+Firmware and hardware,ESP8266,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,6139,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/esp8266.hexpat
+Forensics and OS,EVTX,later,disks,optional Phase 5: a short sheet with a sample made for the book,2,70888,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/evtx.hexpat
+Animation and media,DeskMates,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,4,37204,ImHex-Patterns:4,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/fas_oskasoftware.hexpat
+3D models,FBX,sheet,model-files,"sheet `fbx`: 6 samples, 9 questions",15,163743,ImHex-Patterns:2 fileanatomy:13,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/fbx.hexpat
+Firmware and hardware,FDT,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,31484,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/fdt.hexpat
+Game data,FEZ,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,45519,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/fez.hexpat
+Game data,Final Fantasy X,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,29,78893,ImHex-Patterns:29,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ffx/all/a_abilities.bin.hexpat
+Audio,FLAC,sheet,sound-files,"sheet `flac`: 4 samples, 11 questions",19,195668,ImHex-Patterns:2 fileanatomy:11 mitra:3 pocs:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/flac.hexpat
+Video,FLC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,14143,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/flc.hexpat
+Firmware and hardware,FLIPPER SETTINGS,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,7,9031,ImHex-Patterns:7,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/flipper_settings.hexpat
+Audio,FLP,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,48556,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/flp.hexpat
+Video,FLV,sheet,video-files,"sheet `flv`: 6 samples, 5 questions",6,8562555,ImHex-Patterns:2 mitra:2 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/flv.hexpat
+Disk and file systems,APFS,later,disks,optional Phase 5: a short sheet with a sample made for the book,1,41772,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/fs/apfs.hexpat
+Disk and file systems,EXT4,later,disks,optional Phase 5: a short sheet with a sample made for the book,2,131166,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/fs/ext4.hexpat
+Disk and file systems,MBR,later,disks,optional Phase 5: a short sheet with a sample made for the book; poster in the book: mbr,2,190767,ImHex-Patterns:1 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/fs/mbr.hexpat
+Disk and file systems,REFS,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,8957,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/fs/refs.hexpat
+Game data,GB,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,27275,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gb.hexpat
+Game data,GBA,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,7012,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gba.hexpat
+Game data,GBX,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,1237,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gbx.hexpat
+Game data,GEN,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,4,215964,ImHex-Patterns:1 pics:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gen.hexpat
+Data and serialization,GGUF,sheet,document-files,"sheet `gguf`: 5 samples, 7 questions",2,1726263,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gguf.hexpat
+Images,GIF,sheet,picture-files,"sheet `gif`: 5 samples, 8 questions",27,672074,ImHex-Patterns:2 fileanatomy:12 mitra:3 pics:3 pocs:7,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gif.hexpat
+3D models,glTF,sheet,model-files,"sheet `gltf`: 6 samples, 9 questions",15,115470,ImHex-Patterns:2 fileanatomy:13,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gltf.hexpat
+Game data,GMD,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,3,46387,ImHex-Patterns:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gmd.hexpat
+Game data,GMF,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,3,11234,ImHex-Patterns:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gmf.hexpat
+Game data,GTASA SAVE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,204676,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gtasa_save.hexpat
+Game data,GVAS,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,10,1896843,ImHex-Patterns:10,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gvas.hexpat
+Archives,GZIP,sheet,archive-files,"sheet `gzip`: 5 samples, 11 questions",19,285172,ImHex-Patterns:2 fileanatomy:12 mitra:2 pics:1 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/gzip.hexpat
+Game data,HINF LUAS,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,11312,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/hinf_luas.hexpat
+Game data,HINF MODULE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,41203,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/hinf_module.hexpat
+Game data,HINF TAG,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,5957,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/hinf_tag.hexpat
+Game data,HLDEM,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,1841348,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/hldem.hexpat
+Forensics and OS,HPROF,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,291395,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/hprof.hexpat
+Firmware and hardware,HSDT,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,14312,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/hsdt.hexpat
+Images,ICO,sheet,picture-files,"sheet `ico`: 4 samples, 11 questions",18,633156,ImHex-Patterns:2 fileanatomy:11 mitra:2 pics:2 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ico.hexpat
+Audio,MP3,sheet,sound-files,"sheet `mp3`: 4 samples, 8 questions",31,263924,ImHex-Patterns:2 fileanatomy:12 mitra:4 pocs:13,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/id3.hexpat
+Forensics and OS,IFILE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,942,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ifile.hexpat
+Firmware and hardware,IMAH,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,1823,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/imah.hexpat
+Firmware and hardware,INTEL HEX,later,program-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: hex,2,3594,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/intel_hex.hexpat
+Network,IP and Ethernet,taught,networks#layers,the book explains it already,4,416335,ImHex-Patterns:1 pics:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ip.hexpat
+Game data,IPS,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,620,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ips.hexpat
+Disk and file systems,ISO 9660,sheet,archive-files,"sheet `iso`: 3 samples, 10 questions",16,1081223,ImHex-Patterns:2 fileanatomy:10 mitra:2 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/iso.hexpat
+Executables,Java class,sheet,program-files,"sheet `class`: 5 samples, 11 questions",31,1202257,ImHex-Patterns:2 fileanatomy:15 mitra:2 pics:8 pocs:4,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/java_class.hexpat
+Forensics and OS,JOB,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,5628,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/job.hexpat
+Images,JPEG,sheet,picture-files,"sheet `jpeg`: 5 samples, 13 questions",45,2851131,ImHex-Patterns:2 fileanatomy:12 formats:7 mitra:2 pics:1 pocs:21,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/jpeg.hexpat
+Certificates and keys,KEYTAB,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,4,7606,ImHex-Patterns:4,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/keytab.hexpat
+Packages,KINDLE UPDATE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,17198,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/kindle_update.hexpat
+Images,KTX,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,23636,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ktx.hexpat
+Game data,LCESAVE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,3,8035618,ImHex-Patterns:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/lcesave.hexpat
+Forensics and OS,LNK,later,disks,optional Phase 5: a short sheet with a sample made for the book; poster in the book: lnk,4,612883,ImHex-Patterns:2 mitra:1 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/lnk.hexpat
+Game data,LOC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,734,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/loc.hexpat
+Bytecode and runtimes,Lua bytecode,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,11,16840,ImHex-Patterns:11,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/lua40.hexpat
+Compression,LZ4,later,archive-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: lz4,4,114152,ImHex-Patterns:2 mitra:1 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/lz4.hexpat
+Compression,LZNT1,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,18802,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/lznt1.hexpat
+Executables,Mach-O,sheet,program-files,"sheet `macho`: 6 samples, 11 questions",45,3136948,ImHex-Patterns:2 fileanatomy:20 pics:18 pocs:5,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/macho.hexpat
+Forensics and OS,MAGIC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,3267,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/magic.hexpat
+Game data,MAX V104,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,930553,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/max_v104.hexpat
+Audio,MIDI,later,sound-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: midi rmi,5,642010,ImHex-Patterns:2 pics:2 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/midi.hexpat
+Firmware and hardware,MIFARE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,4,18208,ImHex-Patterns:4,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/mifare/mifare-1k.hexpat
+Forensics and OS,MINIDUMP,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,23641,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/minidump.hexpat
+Databases,gettext MO,sheet,document-files,"sheet `mo`: 4 samples, 6 questions",13,57281,ImHex-Patterns:2 fileanatomy:11,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/mo.hexpat
+Forensics and OS,MODULEANALYSISCACHE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,31190,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/moduleanalysiscache.hexpat
+Video,MP4,sheet,video-files,"sheet `mp4`: 4 samples, 8 questions",18,601855,ImHex-Patterns:2 fileanatomy:11 formats:1 mitra:2 pics:1 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/mp4.hexpat
+Forensics and OS,MSF,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,15298,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/msf.hexpat
+Data and serialization,MSGPACK,later,document-files,optional Phase 5: a short sheet with a sample made for the book,2,3265,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/msgpack.hexpat
+Audio,MSSCMP,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,1771,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/msscmp.hexpat
+Game data,N64,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,92,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/n64.hexpat
+Game data,NACP,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,20306,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/nacp.hexpat
+Game data,Minecraft NBT,sheet,game-files,"sheet `nbt`: 5 samples, 9 questions",14,70022,ImHex-Patterns:2 fileanatomy:12,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/nbt.hexpat
+Game data,NDS,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,5704,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/nds.hexpat
+Executables,NE,poster,posters,in the gallery already: ne,4,696028,ImHex-Patterns:2 pics:1 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ne.hexpat
+Game data,NES,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,4,83894,ImHex-Patterns:2 mitra:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/nes.hexpat
+Forensics and OS,Windows Notepad,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,5,8477,ImHex-Patterns:5,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/notepad-cache.hexpat
+Audio,NSF,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,2545,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/nsf.hexpat
+Audio,NSFe,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,1281,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/nsfe.hexpat
+Executables,NSO,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,2024,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/nso.hexpat
+Firmware and hardware,NTAG,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,4628,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ntag.hexpat
+Audio,Ogg,sheet,sound-files,"sheet `ogg`: 4 samples, 9 questions",17,125883,ImHex-Patterns:2 fileanatomy:11 mitra:2 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ogg.hexpat
+Certificates and keys,OPENSSH,later,document-files,optional Phase 5: a short sheet with a sample made for the book,2,2226,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/openssh.hexpat
+Executables,OPTEE TA,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,10338,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/optee_ta.hexpat
+Forensics and OS,ORP,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,8998,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/orp.hexpat
+Game data,OSR,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,34879,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/osr.hexpat
+Databases,PARQUET,sheet,document-files,"sheet `parquet`: 5 samples, 8 questions",2,46559,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/parquet.hexpat
+Forensics and OS,PBZ,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,867,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pbz.hexpat
+Network,PCAP,sheet,document-files,"sheet `pcap`: 5 samples, 8 questions",5,6541,ImHex-Patterns:2 mitra:2 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pcap.hexpat
+Network,PCAPNG,later,document-files,optional Phase 5: a short sheet with a sample made for the book,5,33823,ImHex-Patterns:2 mitra:2 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pcapng.hexpat
+Game data,PCK,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,7030,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pck.hexpat
+Images,PCX,sheet,picture-files-special,"sheet `pcx`: 4 samples, 8 questions",15,484664,ImHex-Patterns:2 fileanatomy:11 pics:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pcx.hexpat
+Executables,PEF,poster,posters,in the gallery already: pef,3,728548,ImHex-Patterns:2 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pef.hexpat
+Game data,PEX,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,20519,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pex.hexpat
+Forensics and OS,PF,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,4926,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pf.hexpat
+Game data,PFS0,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,182161,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pfs0.hexpat
+Data and serialization,PICKLE,later,document-files,optional Phase 5: a short sheet with a sample made for the book,2,15551,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pickle.hexpat
+Images,PIF - Portable Image,sheet,picture-files-special,"sheet `pif`: 5 samples, 5 questions",15,211682,ImHex-Patterns:2 fileanatomy:12 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pif.hexpat
+Images,PKM,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,4846,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pkm.hexpat
+Images,PNG,sheet,picture-files,"sheet `png`: 5 samples, 11 questions",33,1739237,ImHex-Patterns:3 fileanatomy:11 formats:5 mitra:2 pics:2 pocs:10,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/png.hexpat
+Game data,POPCAP LUC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,4961,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/popcap_luc.hexpat
+Game data,PRODINFO,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,3538,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/prodinfo.hexpat
+Data and serialization,Protocol Buffers,later,document-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: protobuf,6,198773,ImHex-Patterns:2 mitra:3 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/protobuf.hexpat
+Certificates and keys,PSAFE3,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,1288,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/psafe3.hexpat
+Executables,PSP SELF,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,7219,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/psp_self.hexpat
+Bytecode and runtimes,PYC,later,program-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: pyc,3,460991,ImHex-Patterns:2 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pyc.hexpat
+Executables,PYINSTALLER,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,72741,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pyinstaller.hexpat
+Game data,Q3DEMO,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,35067,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/q3demo.hexpat
+3D models,QBCL,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,1228,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/qbcl.hexpat
+Images,QOI,later,picture-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: qoi,3,243927,ImHex-Patterns:2 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/qoi.hexpat
+Geospatial,QUANTIZED-MESH,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,3692,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/quantized-mesh.hexpat
+Archives,RAR,sheet,archive-files,"sheet `rar`: 4 samples, 5 questions",38,3488992,ImHex-Patterns:2 fileanatomy:11 formats:2 mitra:4 pics:4 pocs:15,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/rar.hexpat
+Images,RAS,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,66021,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ras.hexpat
+Game data,RCF V1 2,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,1080,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/rcf_v1_2.hexpat
+Executables,RGBDS,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,27468,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/rgbds.hexpat
+Firmware and hardware,RKVD,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,67768,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/rkvd.hexpat
+Game data,ROBLOX PACK,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,701,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/roblox_pack.hexpat
+Packages,RPM,later,program-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: rpm,2,581448,ImHex-Patterns:1 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/rpm.hexpat
+Game data,RSC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,6544,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/rsc.hexpat
+Forensics and OS,SDB,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,2050,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/sdb.hexpat
+Data and serialization,SELINUX,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,52916,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/selinux.hexpat
+Data and serialization,SELINUXPP,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,37145,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/selinuxpp.hexpat
+Game data,SFO,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,1959,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/sfo.hexpat
+Geospatial,ESRI Shapefile,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,4,5478,ImHex-Patterns:4,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/shp.hexpat
+Archives,SIT5,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,5957,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/sit5.hexpat
+Video,SMK,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,5612,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/smk.hexpat
+Game data,SNES,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,67945,ImHex-Patterns:1 mitra:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/snes.hexpat
+Audio,SPC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,3617,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/spc.hexpat
+Bytecode and runtimes,SPIRV,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,22205,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/spirv.hexpat
+Databases,SQLite,sheet,document-files,"sheet `sqlite`: 5 samples, 12 questions",14,134051,ImHex-Patterns:2 fileanatomy:12,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/sqlite3.hexpat
+Measurements,STDFV4,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,68127,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/stdfv4.hexpat
+3D models,STL,sheet,model-files,"sheet `stl`: 5 samples, 8 questions",2,1845,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/stl.hexpat
+Video,SUP,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,152961,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/sup.hexpat
+Video,SWF,sheet,video-files,"sheet `swf`: 6 samples, 6 questions",6,1750965,ImHex-Patterns:2 pics:3 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/swf.hexpat
+Archives,TAR,sheet,archive-files,"sheet `tar`: 4 samples, 8 questions",18,253590,ImHex-Patterns:2 fileanatomy:11 mitra:2 pics:1 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/tar.hexpat
+Game data,TARC,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,857,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/tarc.hexpat
+Data and serialization,TERMINFO,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,13105,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/terminfo.hexpat
+Images,TGA,sheet,picture-files-special,"sheet `tga`: 6 samples, 9 questions",16,449915,ImHex-Patterns:2 fileanatomy:13 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/tga.hexpat
+Forensics and OS,THUMBCACHE,later,disks,optional Phase 5: a short sheet with a sample made for the book,1,4328,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/thumbcache.hexpat
+Images,TIFF,sheet,picture-files,"sheet `tiff`: 5 samples, 6 questions",28,1197389,ImHex-Patterns:6 fileanatomy:12 mitra:3 pics:3 pocs:4,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/tiff.hexpat
+Game data,TMD,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,2415,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/tmd.hexpat
+Fonts,TTF,later,document-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: ttf-loca1 ttf-loca2,6,5176471,ImHex-Patterns:2 mitra:1 pics:3,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ttf.hexpat
+Firmware and hardware,UBIQUITI,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,2312,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/ubiquiti.hexpat
+Firmware and hardware,UEFI,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,5,549518,ImHex-Patterns:5,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/uefi.hexpat
+Firmware and hardware,UF2,later,program-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: uf2,3,783714,ImHex-Patterns:2 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/uf2.hexpat
+Game data,UNIF,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,489,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/unif.hexpat
+Game data,UNITY-ASSET-BUNDLE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,5422,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/unity-asset-bundle.hexpat
+Game data,UNITY WEB DATA,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,475,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/unity_web_data.hexpat
+Game data,UPK-UE3,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,3270,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/upk-ue3.hexpat
+Firmware and hardware,USB,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,8530,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/usb.hexpat
+Game data,VALVE VPK,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,8045,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/valve_vpk.hexpat
+Firmware and hardware,VBMETA,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,9488,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/vbmeta.hexpat
+Game data,VDF,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,26894,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/vdf.hexpat
+Animation and media,VEADO,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,8133,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/veado.hexpat
+Audio,VGM,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,5284,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/vgm.hexpat
+Disk and file systems,VHD,later,disks,optional Phase 5: a short sheet with a sample made for the book,2,3148371,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/vhd.hexpat
+Disk and file systems,VHDX,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,4366,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/vhdx.hexpat
+3D models,VOX,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,33581,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/vox.hexpat
+Game data,Doom WAD,sheet,game-files,"sheet `wad`: 4 samples, 8 questions",26,2391183,ImHex-Patterns:2 fileanatomy:11 mitra:2 pics:2 pocs:9,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/wad.hexpat
+Audio,WAV,sheet,sound-files,"sheet `wav`: 6 samples, 8 questions",36,1849607,ImHex-Patterns:2 fileanatomy:13 mitra:2 pics:15 pocs:4,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/wav.hexpat
+Images,WebP,sheet,picture-files,"sheet `webp`: 6 samples, 8 questions",19,74888,ImHex-Patterns:2 fileanatomy:13 mitra:2 pocs:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/webp.hexpat
+Measurements,WFM,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,321937,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/wfm.hexpat
+Geospatial,WINTEC TES,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,2725,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/wintec_tes.hexpat
+Executables,XBEH,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,15154,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/xbeh.hexpat
+Game data,XCI,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,2328,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/xci.hexpat
+Executables,XEX,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,1109,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/xex.hexpat
+Game data,XGSPAK,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,3877,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/xgspak.hexpat
+Game data,XGSTEXTURE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,6264,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/xgstexture.hexpat
+Firmware and hardware,XILINX BIT,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,1166,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/xilinx_bit.hexpat
+Firmware and hardware,XILINX BOOTGEN,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,2,19783,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/xilinx_bootgen.hexpat
+Archives,ZIM,later,archive-files,optional Phase 5: a short sheet with a sample made for the book,2,48255,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/zim.hexpat
+Archives,ZIP,sheet,archive-files,"sheet `zip`: 6 samples, 10 questions",66,1171155,ImHex-Patterns:2 fileanatomy:14 formats:1 mitra:2 pics:9 pocs:38,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/zip.hexpat
+Compression,ZLIB,covered,archive-files,the container is explained on the sheet `gzip`,2,1882,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/zlib.hexpat
+Game data,ZONE,link,file-anatomy,only an ImHex pattern (GPL-2.0): name it and link to it,1,4091,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/zone.hexpat
+Compression,ZSTD,later,archive-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: zstd zstd-skip,6,228964,ImHex-Patterns:2 mitra:2 pics:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/zstd.hexpat
+Shared resources,YARA rules,skip,,support files of the seven source projects,587,6480653,ImHex-Patterns:587,
+Source collections,Mixed technical material,skip,,"the makers' build files and research, no licence stated",540,84154071,collisions:417 mitra:84 pics:2 pocs:37,
+Shared resources,File Anatomy source,skip,,support files of the seven source projects,260,2423771,fileanatomy:260,
+Game data,Heroes of Might and Magic AGG,sheet,game-files,"sheet `agg`: 4 samples, 5 questions",11,37810,fileanatomy:11,
+Audio,AIFF,sheet,sound-files,"sheet `aiff`: 5 samples, 8 questions",14,557010,fileanatomy:12 pics:2,
+Game data,Allegro DAT,sheet,game-files,"sheet `allegro`: 4 samples, 5 questions",11,51043,fileanatomy:11,
+Packages,APK,sheet,program-files,"sheet `apk`: 4 samples, 4 questions",8,23114,fileanatomy:8,
+Video,AVI,sheet,video-files,"sheet `avi`: 4 samples, 5 questions",13,121872,fileanatomy:11 mitra:1 pocs:1,
+Images,AVIF,sheet,picture-files,"sheet `avif`: 5 samples, 5 questions",11,30007,fileanatomy:11,
+Audio,CAF,sheet,sound-files,"sheet `caf`: 6 samples, 8 questions",13,115019,fileanatomy:13,
+Databases,dBASE DBF,sheet,document-files,"sheet `dbf`: 4 samples, 5 questions",11,74733,fileanatomy:11,
+Images,DCX,sheet,picture-files-special,"sheet `dcx`: 4 samples, 5 questions",11,46791,fileanatomy:11,
+Packages,DEB,sheet,program-files,"sheet `deb`: 4 samples, 6 questions",11,51003,fileanatomy:11,
+Documents,DOCX,sheet,document-files,"sheet `docx`: 4 samples, 4 questions",9,168358,fileanatomy:8 pics:1,
+Game data,Dune II PAK,sheet,game-files,"sheet `dune2pak`: 3 samples, 5 questions",10,37169,fileanatomy:10,
+Game data,Fallout DAT,sheet,game-files,"sheet `fallout1dat`: 3 samples, 5 questions",10,53774,fileanatomy:10,
+Game data,Fallout 2 DAT,sheet,game-files,"sheet `fallout2dat`: 4 samples, 5 questions",11,43139,fileanatomy:11,
+Game data,FTL DAT,sheet,game-files,"sheet `ftldat`: 3 samples, 8 questions",10,43075,fileanatomy:10,
+Images,GIMP brush,sheet,picture-files-special,"sheet `gbr`: 4 samples, 5 questions",11,35993,fileanatomy:11,
+3D models,Granny 3D,sheet,model-files,"sheet `gr2`: 3 samples, 4 questions",10,46613,fileanatomy:10,
+Game data,Gran Turismo VOL,sheet,game-files,"sheet `gtvol`: 3 samples, 5 questions",10,63547,fileanatomy:10,
+Game data,Heaps PAK,sheet,game-files,"sheet `heapspak`: 4 samples, 5 questions",11,46196,fileanatomy:11,
+Images,HEIC,sheet,picture-files,"sheet `heic`: 6 samples, 7 questions",14,43367,fileanatomy:13 mitra:1,
+Game data,Heroes of Might and Magic BMP,sheet,game-files,"sheet `homm2bmp`: 3 samples, 5 questions",10,25769,fileanatomy:10,
+Images,ICC profile,sheet,picture-files-special,"sheet `icc`: 3 samples, 5 questions",13,78654,fileanatomy:10 mitra:2 pocs:1,
+Game data,Minecraft region,sheet,game-files,"sheet `mca`: 4 samples, 8 questions",11,148956,fileanatomy:11,
+Game data,Quake II MD2,sheet,game-files,"sheet `md2`: 3 samples, 6 questions",10,56672,fileanatomy:10,
+Game data,Quake MDL,sheet,game-files,"sheet `mdl`: 3 samples, 5 questions",10,58393,fileanatomy:10,
+Video,MKV - Matroska,sheet,video-files,"sheet `mkv`: 4 samples, 5 questions",15,380664,fileanatomy:11 mitra:1 pics:1 pocs:2,
+Video,MOV - QuickTime,sheet,video-files,"sheet `mov`: 4 samples, 4 questions",11,15544,fileanatomy:9 mitra:1 pocs:1,
+Packages,MSI,sheet,program-files,"sheet `msi`: 3 samples, 5 questions",10,110532,fileanatomy:10,
+Images,NITF,sheet,picture-files-special,"sheet `nitf`: 4 samples, 5 questions",11,88293,fileanatomy:11,
+3D models,OBJ,sheet,model-files,"sheet `obj`: 5 samples, 7 questions",12,48940,fileanatomy:12,
+Documents,PDF,sheet,document-files,"sheet `pdf`: 5 samples, 8 questions",175,2803243,fileanatomy:12 mitra:3 pics:6 pocs:154,
+Documents,PPTX,sheet,document-files,"sheet `pptx`: 3 samples, 4 questions",7,60598,fileanatomy:7,
+Game data,Warcraft II PUD,sheet,game-files,"sheet `pud`: 3 samples, 5 questions",10,61814,fileanatomy:10,
+Game data,Quake PAK,sheet,game-files,"sheet `quakepak`: 3 samples, 8 questions",10,43727,fileanatomy:10,
+Audio,RF64 and BW64,sheet,sound-files,"sheet `rf64`: 5 samples, 8 questions",11,51822,fileanatomy:11,
+Game data,RenderWare binary stream,sheet,game-files,"sheet `rws`: 3 samples, 5 questions",10,74698,fileanatomy:10,
+Images,SVG,sheet,picture-files,"sheet `svg`: 4 samples, 5 questions",15,69107,fileanatomy:11 mitra:2 pocs:2,
+Images,PSX TIM,sheet,picture-files-special,"sheet `tim`: 4 samples, 5 questions",11,45037,fileanatomy:11,
+Databases,InfluxDB TSM,sheet,document-files,"sheet `tsm`: 3 samples, 5 questions",10,51673,fileanatomy:10,
+Disk and file systems,UDF,sheet,archive-files,"sheet `udf`: 5 samples, 7 questions",12,807008,fileanatomy:12,
+Game data,Saints Row 2 VPP_PC,sheet,game-files,"sheet `vpp`: 3 samples, 5 questions",10,88856,fileanatomy:10,
+Executables,WebAssembly,sheet,program-files,"sheet `wasm`: 5 samples, 8 questions",23,470211,fileanatomy:18 mitra:2 pics:1 pocs:2,
+Video,WebM,sheet,video-files,"sheet `webm`: 4 samples, 4 questions",12,15543,fileanatomy:9 mitra:1 pocs:2,
+Images,WMF,sheet,picture-files-special,"sheet `wmf`: 4 samples, 6 questions",13,445358,fileanatomy:11 pics:2,
+Certificates and keys,X.509 and PEM,sheet,document-files,"sheet `x509`: 5 samples, 7 questions",16,143901,fileanatomy:16,
+Documents,XLSX,sheet,document-files,"sheet `xlsx`: 4 samples, 4 questions",8,32980,fileanatomy:8,
+Images,XWD,sheet,picture-files-special,"sheet `xwd`: 4 samples, 6 questions",11,57589,fileanatomy:11,
+Archives,XZ,sheet,archive-files,"sheet `xz`: 7 samples, 7 questions",17,305250,fileanatomy:13 mitra:2 pics:1 pocs:1,
+Foundations,Architecture,taught,formats#direction,the book explains it already,2,727,fileanatomy:2,
+Shared resources,Collection notes,skip,,support files of the seven source projects,20,74190,formats:1 mitra:14 pics:2 pocs:3,
+Encodings,UTF-8,taught,"computers, formats#charsets",the book explains it already,1,1496,formats:1,
+Foundations,File format guides,taught,formats,the book explains it already,9,64968,mitra:1 pics:4 pocs:4,
+Archives,ARJ,poster,posters,in the gallery already: arj,6,576471,mitra:2 pics:1 pocs:3,
+Images,BPG,poster,posters,in the gallery already: bpg,4,115313,mitra:2 pics:1 pocs:1,
+Compression,BZIP2,later,archive-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: bz2,5,318642,mitra:2 pics:1 pocs:2,
+Archives,XAR,taught,formats#mac-formats,the book explains it already,3,248634,mitra:2 pics:1,
+Documents,HTML,taught,html,the book explains it already,2,509,mitra:1 pocs:1,
+Images,ILDA,skip,,"proof-of-concept or mock files only, no licence stated",2,4103,mitra:2,
+Images,JPEG 2000,later,picture-files-special,optional Phase 5: a short sheet with a sample made for the book,5,1839,mitra:2 pocs:3,
+Fonts,OTF,later,document-files,optional Phase 5: a short sheet with a sample made for the book,2,2847966,mitra:1 pics:1,
+Data and serialization,XML plist,taught,"formats#mac-formats, xml",the book explains it already,1,55,mitra:1,
+Fonts,WOFF,later,document-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: woff,2,1092504,mitra:1 pics:1,
+Fonts,WOFF2,later,document-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: woff2,2,384731,mitra:1 pics:1,
+Images,PSD,sheet,picture-files,"sheet `psd`: 6 samples, 8 questions",6,1317135,mitra:2 pics:2 pocs:2,
+Bytecode and runtimes,PHP,skip,,"proof-of-concept or mock files only, no licence stated",2,104,mitra:1 pocs:1,
+Documents,POSTSCRIPT,skip,,"proof-of-concept or mock files only, no licence stated",4,2710,mitra:2 pocs:2,
+Documents,RTF,later,document-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: rtf,5,248098,mitra:2 pics:1 pocs:2,
+Video,YUV4MPEG2,poster,posters,in the gallery already: y4m-mono y4m-yuv,4,326194,mitra:1 pics:2 pocs:1,
+Containers,EBML,covered,video-files,the container is explained on the sheet `mkv`,2,3165,mitra:1 pocs:1,
+Containers,RIFF,covered,sound-files,the container is explained on the sheet `wav`,3,1092,mitra:1 pocs:2,
+Images,1BA,poster,posters,in the gallery already: 1ba,1,164972,pics:1,
+Audio,8SVX,poster,posters,in the gallery already: 8svx,1,238189,pics:1,
+Executables,COM,poster,posters,in the gallery already: com101,9,772738,pics:9,
+Related subjects,Cryptography posters,skip,,"art and history posters, not formats",4,2480198,pics:4,
+Bytecode and runtimes,Dalvik VM,skip,,"proof-of-concept or mock files only, no licence stated",2,576267,pics:2,
+Executables,DOTNET,skip,,"proof-of-concept or mock files only, no licence stated",2,856566,pics:2,
+Images,PGM,poster,posters,in the gallery already: pgm,1,124272,pics:1,
+Images,PPM,poster,posters,in the gallery already: ppm,9,697980,pics:9,
+Images,XBM,poster,posters,in the gallery already: xbm,1,185750,pics:1,
+Documents,ACTIVEMIME,poster,posters,in the gallery already: activemime,1,155709,pics:1,
+Data and serialization,ASN1,later,document-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: asn1,1,279696,pics:1,
+Foundations,Color,taught,images#gamut,the book explains it already,2,345307,pics:2,
+Foundations,Hexadecimal,taught,computers,the book explains it already,3,1079737,pics:3,
+Foundations,Digital images,taught,"images, formats#numbers",the book explains it already,2,297514,pics:2,
+Documents,BIFF,poster,posters,in the gallery already: biff2 biff8,2,510803,pics:2,
+Forensics and OS,CDIX,poster,posters,in the gallery already: cdix,1,279756,pics:1,
+Containers,CFB,poster,posters,in the gallery already: cfb,1,352671,pics:1,
+Encodings,ASCII,taught,"computers, formats#charsets",the book explains it already,3,1063457,pics:3,
+Encodings,EBCDIC,taught,formats#charsets,the book explains it already,2,690560,pics:2,
+Encodings,PETSCII,taught,formats#charsets (idea only),the book explains it already,1,254000,pics:1,
+Packages,CRX,poster,posters,in the gallery already: crx,2,341373,pics:1 pocs:1,
+Executables,DOL,poster,posters,in the gallery already: dol dolhdr,2,692228,pics:2,
+Images,EMF,poster,posters,in the gallery already: emf,1,642726,pics:1,
+Documents,EPS,later,document-files,optional Phase 5: a short sheet with a sample made for the book; poster in the book: eps,1,88027,pics:1,
+Foundations,Executable comparisons,taught,formats#executables,the book explains it already,6,2438146,pics:6,
+Executables,HUNK,poster,posters,in the gallery already: hunk,1,789757,pics:1,
+Images,ILBM,poster,posters,in the gallery already: lbm,1,433151,pics:1,
+Executables,LE,poster,posters,in the gallery already: le,1,843820,pics:1,
+Compression,LZMA,sheet,archive-files,"sheet `lzma`: 6 samples, 6 questions",2,181035,pics:2,
+Compression,MSCOMPRESS,poster,posters,in the gallery already: mscompress,1,227714,pics:1,
+Executables,OFF,poster,posters,in the gallery already: off,1,763208,pics:1,
+Documents,ONE,poster,posters,in the gallery already: one,1,620909,pics:1,
+Bytecode and runtimes,x86,poster,posters,in the gallery already: x86,3,583670,pics:3,
+Executables,PIF - Windows,poster,posters,in the gallery already: pifdos,1,245689,pics:1,
+Containers,Mac resource fork,taught,formats#mac-formats,the book explains it already,1,352182,pics:1,
+Documents,SYLK,poster,posters,in the gallery already: sylk,1,251055,pics:1,
+Executables,TE,poster,posters,in the gallery already: te,1,230423,pics:1,
+Executables,TOS,poster,posters,in the gallery already: tos,1,481670,pics:1,
+Foundations,Multiple formats,taught,"formats#polyglots, sec-files",the book explains it already,46,7910814,pics:12 pocs:34,
+Documents,WINHELP,poster,posters,in the gallery already: winhelp,1,304639,pics:1,
+Documents,WORDML,poster,posters,in the gallery already: wordml,1,63279,pics:1,
+Bytecode and runtimes,x64,poster,posters,in the gallery already: x64,1,337697,pics:1,
+Data and serialization,XMP,poster,posters,in the gallery already: xmp,1,168031,pics:1,
+Related subjects,Retro hardware and games,skip,,"art and history posters, not formats",21,6187344,pics:21,
+Related subjects,Comics and memes,skip,,"art and history posters, not formats",11,1050836,pics:11,
+Related subjects,General posters,skip,,"art and history posters, not formats",17,3966785,pics:17,
+Related subjects,Security posters,skip,,"art and history posters, not formats",8,1580596,pics:8,
+Related subjects,Peace flags,skip,,"art and history posters, not formats",15,2048944,pics:15,
+Firmware and hardware,STM32,skip,,"proof-of-concept or mock files only, no licence stated",2,1042691,pics:2,
+Related subjects,Hash history,skip,,"art and history posters, not formats",2,740374,pics:2,
+Related subjects,Illustrations,skip,,"art and history posters, not formats",111,9854717,pics:111,
+Related subjects,Floppy disk artwork,skip,,"art and history posters, not formats",28,585934,pics:28,
+Images,FLIF,skip,,"proof-of-concept or mock files only, no licence stated",3,156,pocs:3,
+Bytecode and runtimes,JavaScript,skip,,"proof-of-concept or mock files only, no licence stated",1,363,pocs:1,
+Images,Lepton,skip,,"proof-of-concept or mock files only, no licence stated",1,497,pocs:1,
+Foundations,File signatures,taught,formats#magic,the book explains it already,1,3429,pocs:1,
+Archives,ACE,skip,,"proof-of-concept or mock files only, no licence stated",1,14,pocs:1,
+Bytecode and runtimes,Java Card CAP,skip,,"proof-of-concept or mock files only, no licence stated",1,8,pocs:1,
+Containers,ISOBMFF,covered,video-files,the container is explained on the sheet `mp4`,1,8,pocs:1,
+Archives,PAR2,skip,,"proof-of-concept or mock files only, no licence stated",1,4,pocs:1,
+Data and serialization,safetensors,sheet,document-files,sheet `safetensors`: not in the folder; newer than the snapshot in it,0,0,,

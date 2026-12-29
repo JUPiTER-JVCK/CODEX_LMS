@@ -1,6 +1,6 @@
 # CODEX_LMS
 
-The current plan is in `docs/media/PLAN.md`: sound, pictures, screens and hardware, on the branch `expand/media`. The UI plan is in `docs/ui/PLAN.md`, and the finished expansion plan is in `docs/expand/PLAN.md`. Stop at every gate and wait for Gotti.
+The current plan is in `docs/anatomy/PLAN.md`: file-anatomy sheets for 96 formats, on the branch `expand/anatomy`. The UI plan is in `docs/ui/PLAN.md`, and the finished plans are in `docs/media/PLAN.md` and `docs/expand/PLAN.md`. Stop at every gate and wait for Gotti.
 
 CODEX_LMS is one book with several readers: a web page (`dist/index.html`), a terminal reader (`apps/tui`) and a Mac and iOS app (`apple`). The restructure, the expansion and the first UI polish plan are finished, and the `restructure/v2`, `expand/v3` and `expand/v4` branches no longer exist. Work now starts from `main` on a new branch. `main` changes only with Gotti's explicit approval.
 
@@ -26,6 +26,7 @@ python3.12 tools/chapters.py && python3.12 tools/build.py
 - CI compares `dist/index.html` byte for byte. Only the lead commits `dist/`.
 - After a build, `python3.12 tools/sync_docs.py` writes the generated tables in `README.md` and `docs/wiki/`.
 - `data/base/CHAPTER.json` holds an older chapter, `chapters/ch_*.py` a newer one. `BLOCKS('NAME')` in a Python chapter reads `data/blocks/NAME.json`.
+- `packages/anatomy/vendor/` is an unchanged copy of another project. Never edit it: `node packages/anatomy/vendor.mjs --check` fails.
 - Lab files, including `access.log` and `ips.txt`, live in `data/book.json`.
 
 ## Test

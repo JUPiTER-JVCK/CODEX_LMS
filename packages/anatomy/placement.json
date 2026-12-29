@@ -1,0 +1,12 @@
+{
+  "file-anatomy": [],
+  "sound-files": ["wav", "rf64", "aiff", "caf", "flac", "mp3", "aac", "ogg"],
+  "picture-files": ["png", "jpeg", "gif", "webp", "bmp", "ico", "svg", "tiff", "psd", "heic", "avif"],
+  "picture-files-special": ["icc", "dicom", "nitf", "dds", "tga", "pcx", "dcx", "pif", "tim", "wmf", "xwd", "gbr"],
+  "video-files": ["mp4", "mov", "mkv", "webm", "avi", "flv", "swf"],
+  "archive-files": ["zip", "gzip", "tar", "lzma", "xz", "sevenzip", "rar", "iso", "udf"],
+  "document-files": ["pdf", "docx", "xlsx", "pptx", "sqlite", "dbf", "parquet", "tsm", "mo", "pcap", "x509", "gguf", "safetensors"],
+  "program-files": ["elf", "macho", "pe", "coff", "ar", "wasm", "class", "apk", "deb", "msi", "dmg"],
+  "model-files": ["obj", "stl", "gltf", "fbx", "blend", "max3ds", "gr2"],
+  "game-files": ["wad", "quakepak", "mdl", "md2", "nbt", "mca", "pud", "homm2bmp", "agg", "dune2pak", "fallout1dat", "fallout2dat", "ftldat", "gtvol", "vpp", "rws", "allegro", "heapspak"]
+}

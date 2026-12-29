@@ -1,0 +1,14 @@
+{
+  "name": "@codex/anatomy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "File-format sheets adapted from CycleChain/fileanatomy (Apache-2.0): 96 parsers, their sample files, texts and questions. Bundled into src/packs, which tools/build.py inlines into the book.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node vendor.mjs --check && node catalogue.mjs --check && node --test \"test/*.test.mjs\"",
+    "test:parsers": "node --test test/parsers.mjs"
+  },
+  "dependencies": { "fflate": "0.7.5" },
+  "devDependencies": { "esbuild": "^0.28.0", "typescript": "^5.6.0" }
+}

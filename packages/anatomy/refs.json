@@ -1,0 +1,2055 @@
+{
+ "png": {
+  "topic": "Images/PNG",
+  "links": [
+   [
+    "File Anatomy · PNG",
+    "https://fileanatomy.com/png/"
+   ],
+   [
+    "PNG specification (W3C, 3rd edition)",
+    "https://www.w3.org/TR/png-3/"
+   ],
+   [
+    "png.hexpat",
+    "https://www.w3.org/TR/png-3"
+   ],
+   [
+    "png.md",
+    "https://en.wikipedia.org/wiki/Portable_Network_Graphics"
+   ],
+   [
+    "png.md",
+    "http://www.libpng.org/pub/png/spec"
+   ],
+   [
+    "png.md",
+    "http://www.libpng.org/pub/png/spec/register/pngreg-1.4.6-pdg.html"
+   ],
+   [
+    "png.md",
+    "https://www.sno.phy.queensu.ca/~phil/exiftool/TagNames/PNG.htm"
+   ],
+   [
+    "png.md",
+    "http://entropymine.com/jason/tweakpng"
+   ],
+   [
+    "png.md",
+    "http://optipng.sourceforge.net"
+   ],
+   [
+    "png.md",
+    "http://www.advancemame.it/download"
+   ],
+   [
+    "png.md",
+    "https://en.wikipedia.org/wiki/Substitute_character"
+   ],
+   [
+    "png.md",
+    "http://www.libpng.org/pub/png/spec/register/pngext-1.4.0-pdg.html"
+   ],
+   [
+    "png.md",
+    "https://wiki.mozilla.org/APNG_Specification"
+   ],
+   [
+    "png.md",
+    "https://github.com/ImageMagick/ImageMagick/blob/master/coders/png.c#L533"
+   ],
+   [
+    "png.md",
+    "https://www.idontplaydarts.com/2012/06/encoding-web-shells-in-png-idat-chunks"
+   ],
+   [
+    "README.md",
+    "http://web.archive.org/web/20070905115613/http://www.jonof.id.au/forum/index.php?topic=934.15#msg5809"
+   ]
+  ]
+ },
+ "docx": {
+  "topic": "Documents/DOCX",
+  "links": [
+   [
+    "File Anatomy · DOCX",
+    "https://fileanatomy.com/docx/"
+   ],
+   [
+    "ECMA-376 Office Open XML",
+    "https://ecma-international.org/publications-and-standards/standards/ecma-376/"
+   ],
+   [
+    "ZIP APPNOTE",
+    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+   ]
+  ]
+ },
+ "xlsx": {
+  "topic": "Documents/XLSX",
+  "links": [
+   [
+    "File Anatomy · XLSX",
+    "https://fileanatomy.com/xlsx/"
+   ],
+   [
+    "ECMA-376 Office Open XML",
+    "https://ecma-international.org/publications-and-standards/standards/ecma-376/"
+   ],
+   [
+    "xlsx.hexpat",
+    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+   ]
+  ]
+ },
+ "pptx": {
+  "topic": "Documents/PPTX",
+  "links": [
+   [
+    "File Anatomy · PPTX",
+    "https://fileanatomy.com/pptx/"
+   ],
+   [
+    "ECMA-376 Office Open XML",
+    "https://ecma-international.org/publications-and-standards/standards/ecma-376/"
+   ],
+   [
+    "pptx.hexpat",
+    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+   ]
+  ]
+ },
+ "apk": {
+  "topic": "Packages/APK",
+  "links": [
+   [
+    "File Anatomy · APK",
+    "https://fileanatomy.com/apk/"
+   ],
+   [
+    "APK Signature Scheme v2",
+    "https://source.android.com/docs/security/features/apksigning/v2"
+   ],
+   [
+    "v3",
+    "https://source.android.com/docs/security/features/apksigning/v3"
+   ]
+  ]
+ },
+ "zip": {
+  "topic": "Archives/ZIP",
+  "links": [
+   [
+    "File Anatomy · ZIP",
+    "https://fileanatomy.com/zip/"
+   ],
+   [
+    "PKWARE APPNOTE.TXT",
+    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+   ],
+   [
+    "ZIP.md",
+    "https://github.com/kornelski/7z/blob/master/CPP/7zip/Archive/Zip/ZipIn.h#L125"
+   ],
+   [
+    "ZIP.md",
+    "https://github.com/madler/zlib/blob/master/contrib/minizip/zip.c#L646"
+   ],
+   [
+    "ZIP.md",
+    "https://github.com/SpiderOak/ZipStream"
+   ],
+   [
+    "ZIP.md",
+    "http://developer.classpath.org/doc/java/util/zip/ZipFile-source.html"
+   ],
+   [
+    "ZIP.md",
+    "https://landave.io/2018/05/7-zip-from-uninitialized-memory-to-remote-code-execution"
+   ],
+   [
+    "README.md",
+    "https://github.com/google/zopfli"
+   ],
+   [
+    "README.md",
+    "https://www.advancemame.it/comp-readme.html"
+   ]
+  ]
+ },
+ "elf": {
+  "topic": "Executables/ELF",
+  "links": [
+   [
+    "File Anatomy · ELF",
+    "https://fileanatomy.com/elf/"
+   ],
+   [
+    "System V ABI / ELF specification",
+    "https://refspecs.linuxfoundation.org/elf/gabi4+/contents.html"
+   ],
+   [
+    "elf101.txt",
+    "http://corkami.com"
+   ]
+  ]
+ },
+ "jpeg": {
+  "topic": "Images/JPEG",
+  "links": [
+   [
+    "File Anatomy · JPEG",
+    "https://fileanatomy.com/jpeg/"
+   ],
+   [
+    "ITU-T T.81",
+    "https://www.w3.org/Graphics/JPEG/itu-t81.pdf"
+   ],
+   [
+    "JFIF 1.02",
+    "https://www.w3.org/Graphics/JPEG/jfif3.pdf"
+   ],
+   [
+    "ITU-T T.872 (the Adobe APP14 segment)",
+    "https://www.itu.int/rec/T-REC-T.872-201206-I/en"
+   ],
+   [
+    "Exif 2.32 (CIPA DC-008)",
+    "https://www.cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf"
+   ],
+   [
+    "jpeg.md",
+    "https://en.wikipedia.org/wiki/JPEG"
+   ],
+   [
+    "jpeg.md",
+    "http://libjpeg.sourceforge.net"
+   ],
+   [
+    "jpeg.md",
+    "https://github.com/libjpeg-turbo/libjpeg-turbo"
+   ],
+   [
+    "jpeg.md",
+    "https://svn.xiph.org/experimental/giles/jpegdump.c"
+   ],
+   [
+    "jpeg.md",
+    "https://github.com/uclouvain/openjpeg.git"
+   ],
+   [
+    "jpeg.md",
+    "https://www.sno.phy.queensu.ca/~phil/exiftool/TagNames/JPEG.html"
+   ],
+   [
+    "jpeg.md",
+    "https://github.com/lixingcong/JPEG-encoder-python"
+   ],
+   [
+    "jpeg.md",
+    "https://github.com/sullerandras/nanojpeg-python"
+   ],
+   [
+    "jpeg.md",
+    "https://github.com/aguaviva/micro-jpeg-visualizer"
+   ],
+   [
+    "jpeg.md",
+    "https://github.com/ImpulseAdventure/JPEGsnoop"
+   ],
+   [
+    "jpeg.md",
+    "https://github.com/jerem/JPEGsnoop/blob/master/JfifDecode.h#L21"
+   ],
+   [
+    "jpeg.md",
+    "https://en.wikipedia.org/wiki/Lossless_JPEG"
+   ],
+   [
+    "jpeg.md",
+    "https://en.wikipedia.org/wiki/JPEG_2000"
+   ],
+   [
+    "jpeg.md",
+    "https://en.wikipedia.org/wiki/JPEG_XL"
+   ],
+   [
+    "jpeg.md",
+    "https://developer.apple.com/standards/qtff-2001.pdf#page=98"
+   ],
+   [
+    "jpeg.md",
+    "https://github.com/cloudflare/jpegtran/blob/master/wizard.txt#L113"
+   ]
+  ]
+ },
+ "gif": {
+  "topic": "Images/GIF",
+  "links": [
+   [
+    "File Anatomy · GIF",
+    "https://fileanatomy.com/gif/"
+   ],
+   [
+    "GIF89a specification (W3C copy)",
+    "https://www.w3.org/Graphics/GIF/spec-gif89a.txt"
+   ]
+  ]
+ },
+ "webp": {
+  "topic": "Images/WebP",
+  "links": [
+   [
+    "File Anatomy · WebP",
+    "https://fileanatomy.com/webp/"
+   ],
+   [
+    "WebP Container Specification",
+    "https://developers.google.com/speed/webp/docs/riff_container"
+   ],
+   [
+    "webp.ksy",
+    "https://www.rfc-editor.org/rfc/rfc9649"
+   ]
+  ]
+ },
+ "bmp": {
+  "topic": "Images/BMP",
+  "links": [
+   [
+    "File Anatomy · BMP",
+    "https://fileanatomy.com/bmp/"
+   ],
+   [
+    "Microsoft BITMAPINFOHEADER / BITMAPV5HEADER",
+    "https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-structures"
+   ],
+   [
+    "Windows CE BITMAPINFOHEADER (BI_ALPHABITFIELDS)",
+    "https://learn.microsoft.com/en-us/previous-versions/windows/embedded/aa452885(v=msdn.10)"
+   ],
+   [
+    "Mozilla BMPHeaders.h (52 and 56-byte headers)",
+    "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/image/BMPHeaders.h"
+   ]
+  ]
+ },
+ "wav": {
+  "topic": "Audio/WAV",
+  "links": [
+   [
+    "File Anatomy · WAV",
+    "https://fileanatomy.com/wav/"
+   ],
+   [
+    "Microsoft RIFF / WAVE (Multimedia Programming Interface and Data Specifications 1.0)",
+    "https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/WAVE/Docs/riffmci.pdf"
+   ],
+   [
+    "WAVE_FORMAT_EXTENSIBLE",
+    "https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatextensible"
+   ],
+   [
+    "EBU Tech 3285 (Broadcast Wave Format, bext)",
+    "https://tech.ebu.ch/docs/tech/tech3285.pdf"
+   ]
+  ]
+ },
+ "rf64": {
+  "topic": "Audio/RF64 and BW64",
+  "links": [
+   [
+    "File Anatomy · RF64 and BW64",
+    "https://fileanatomy.com/rf64/"
+   ],
+   [
+    "EBU Tech 3306 (RF64)",
+    "https://tech.ebu.ch/docs/tech/tech3306v1_1.pdf"
+   ],
+   [
+    "ITU-R BS.2088 (BW64)",
+    "https://www.itu.int/rec/R-REC-BS.2088"
+   ],
+   [
+    "EBU Tech 3285 (Broadcast Wave Format, bext)",
+    "https://tech.ebu.ch/docs/tech/tech3285.pdf"
+   ]
+  ]
+ },
+ "aiff": {
+  "topic": "Audio/AIFF",
+  "links": [
+   [
+    "File Anatomy · AIFF",
+    "https://fileanatomy.com/aiff/"
+   ],
+   [
+    "Audio Interchange File Format 1.3",
+    "https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-1.3.pdf"
+   ],
+   [
+    "AIFF-C draft, 26 September 1991",
+    "https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-C.9.26.91.pdf"
+   ]
+  ]
+ },
+ "caf": {
+  "topic": "Audio/CAF",
+  "links": [
+   [
+    "File Anatomy · CAF",
+    "https://fileanatomy.com/caf/"
+   ],
+   [
+    "Apple Core Audio Format Specification 1.0",
+    "https://developer.apple.com/library/archive/documentation/MusicAudio/Reference/CAFSpec/CAF_spec/CAF_spec.html"
+   ]
+  ]
+ },
+ "flac": {
+  "topic": "Audio/FLAC",
+  "links": [
+   [
+    "File Anatomy · FLAC",
+    "https://fileanatomy.com/flac/"
+   ],
+   [
+    "RFC 9639 – Free Lossless Audio Codec (FLAC)",
+    "https://www.rfc-editor.org/rfc/rfc9639"
+   ]
+  ]
+ },
+ "ogg": {
+  "topic": "Audio/Ogg",
+  "links": [
+   [
+    "File Anatomy · Ogg",
+    "https://fileanatomy.com/ogg/"
+   ],
+   [
+    "RFC 3533 (Ogg encapsulation)",
+    "https://www.rfc-editor.org/rfc/rfc3533"
+   ],
+   [
+    "RFC 7845 (Ogg Opus)",
+    "https://www.rfc-editor.org/rfc/rfc7845"
+   ],
+   [
+    "RFC 6716 §3.1 (Opus TOC)",
+    "https://www.rfc-editor.org/rfc/rfc6716"
+   ],
+   [
+    "Vorbis I spec",
+    "https://xiph.org/vorbis/doc/Vorbis_I_spec.html"
+   ],
+   [
+    "ogg.ksy",
+    "https://www.rfc-editor.org/rfc/rfc7845#section-5.1"
+   ],
+   [
+    "ogg.ksy",
+    "https://www.rfc-editor.org/rfc/rfc7845#section-5.2"
+   ]
+  ]
+ },
+ "gzip": {
+  "topic": "Archives/GZIP",
+  "links": [
+   [
+    "File Anatomy · GZIP",
+    "https://fileanatomy.com/gzip/"
+   ],
+   [
+    "RFC 1952 – GZIP file format",
+    "https://www.rfc-editor.org/rfc/rfc1952"
+   ]
+  ]
+ },
+ "wasm": {
+  "topic": "Executables/WebAssembly",
+  "links": [
+   [
+    "File Anatomy · WebAssembly",
+    "https://fileanatomy.com/wasm/"
+   ],
+   [
+    "WebAssembly Core Specification, Binary Format",
+    "https://webassembly.github.io/spec/core/binary/index.html"
+   ]
+  ]
+ },
+ "class": {
+  "topic": "Executables/Java class",
+  "links": [
+   [
+    "File Anatomy · Java class",
+    "https://fileanatomy.com/class/"
+   ],
+   [
+    "JVM Specification, Chapter 4: The class File Format",
+    "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html"
+   ]
+  ]
+ },
+ "sqlite": {
+  "topic": "Databases/SQLite",
+  "links": [
+   [
+    "File Anatomy · SQLite",
+    "https://fileanatomy.com/sqlite/"
+   ],
+   [
+    "Database File Format",
+    "https://www.sqlite.org/fileformat.html"
+   ]
+  ]
+ },
+ "mo": {
+  "topic": "Databases/gettext MO",
+  "links": [
+   [
+    "File Anatomy · gettext MO",
+    "https://fileanatomy.com/mo/"
+   ],
+   [
+    "The Format of GNU MO Files",
+    "https://www.gnu.org/software/gettext/manual/html_node/MO-Files.html"
+   ],
+   [
+    "msgfmt Invocation",
+    "https://www.gnu.org/software/gettext/manual/html_node/msgfmt-Invocation.html"
+   ]
+  ]
+ },
+ "tsm": {
+  "topic": "Databases/InfluxDB TSM",
+  "links": [
+   [
+    "File Anatomy · InfluxDB TSM",
+    "https://fileanatomy.com/tsm/"
+   ],
+   [
+    "InfluxDB storage engine and the Time-Structured Merge Tree",
+    "https://docs.influxdata.com/influxdb/v1/concepts/storage_engine/"
+   ],
+   [
+    "tsm1 source (writer.go, encoding.go)",
+    "https://github.com/influxdata/influxdb/tree/1.8/tsdb/engine/tsm1"
+   ],
+   [
+    "tsm.hexpat",
+    "https://docs.influxdata.com/influxdb/v1/concepts/storage_engine"
+   ]
+  ]
+ },
+ "parquet": {
+  "topic": "Databases/PARQUET",
+  "links": [
+   [
+    "parquet.hexpat",
+    "https://parquet.apache.org/docs/file-format/ß"
+   ],
+   [
+    "parquet.hexpat",
+    "https://issues.apache.org/jira/secure/attachment/12399869/compact-proto-spec-2.txt"
+   ],
+   [
+    "parquet.hexpat",
+    "https://issues.apache.org/jira/secure/attachment/12399879/thrift-110-v12.patch"
+   ],
+   [
+    "parquet.hexpat",
+    "https://raw.githubusercontent.com/apache/parquet-format/refs/heads/master/src/main/thrift/parquet.thrift"
+   ]
+  ]
+ },
+ "gguf": {
+  "topic": "Data and serialization/GGUF",
+  "links": [
+   [
+    "gguf.hexpat",
+    "https://github.com/ggerganov/ggml/blob/master/docs/gguf.md"
+   ],
+   [
+    "gguf.hexpat",
+    "https://github.com/openxla/iree/blob/main/runtime/src/iree/io/formats/gguf/gguf_parser.c"
+   ]
+  ]
+ },
+ "pcap": {
+  "topic": "Network/PCAP",
+  "links": []
+ },
+ "pdf": {
+  "topic": "Documents/PDF",
+  "links": [
+   [
+    "File Anatomy · PDF",
+    "https://fileanatomy.com/pdf/"
+   ],
+   [
+    "ISO 32000-2 (PDF 2.0)",
+    "https://pdfa.org/resource/iso-32000-pdf/"
+   ],
+   [
+    "ISO 32000-1 (PDF 1.7)",
+    "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf"
+   ],
+   [
+    "pdf.hexpat",
+    "https://pdfa.org/resource/iso-32000-pdf"
+   ],
+   [
+    "README.md",
+    "http://www.corkami.com"
+   ]
+  ]
+ },
+ "pe": {
+  "topic": "Executables/PE",
+  "links": [
+   [
+    "File Anatomy · PE",
+    "https://fileanatomy.com/pe/"
+   ],
+   [
+    "Microsoft PE Format",
+    "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format"
+   ],
+   [
+    "pe.hexpat",
+    "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#delay-load-import-tables-image-only"
+   ],
+   [
+    "jpg.txt",
+    "http://corkami.com"
+   ],
+   [
+    "readme.txt",
+    "http://pe.corkami.com"
+   ]
+  ]
+ },
+ "macho": {
+  "topic": "Executables/Mach-O",
+  "links": [
+   [
+    "File Anatomy · Mach-O",
+    "https://fileanatomy.com/macho/"
+   ],
+   [
+    "Apple `mach-o/loader.h`",
+    "https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h"
+   ],
+   [
+    "macho.hexpat",
+    "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h"
+   ]
+  ]
+ },
+ "avif": {
+  "topic": "Images/AVIF",
+  "links": [
+   [
+    "File Anatomy · AVIF",
+    "https://fileanatomy.com/avif/"
+   ],
+   [
+    "AVIF",
+    "https://aomediacodec.github.io/av1-avif/"
+   ],
+   [
+    "avif.ksy",
+    "https://aomediacodec.github.io/av1-avif"
+   ]
+  ]
+ },
+ "heic": {
+  "topic": "Images/HEIC",
+  "links": [
+   [
+    "File Anatomy · HEIC",
+    "https://fileanatomy.com/heic/"
+   ],
+   [
+    "ITU-T H.265",
+    "https://www.itu.int/rec/T-REC-H.265"
+   ],
+   [
+    "HEIF technical information",
+    "https://nokiatech.github.io/heif/technical.html"
+   ],
+   [
+    "image/heic registration",
+    "https://www.iana.org/assignments/media-types/image/heic"
+   ],
+   [
+    "heic.ksy",
+    "https://www.iso.org/standard/83650.html"
+   ]
+  ]
+ },
+ "mov": {
+  "topic": "Video/MOV - QuickTime",
+  "links": [
+   [
+    "File Anatomy · MOV - QuickTime",
+    "https://fileanatomy.com/mov/"
+   ],
+   [
+    "QuickTime File Format",
+    "https://developer.apple.com/documentation/quicktime-file-format"
+   ]
+  ]
+ },
+ "mp4": {
+  "topic": "Video/MP4",
+  "links": [
+   [
+    "File Anatomy · MP4",
+    "https://fileanatomy.com/mp4/"
+   ],
+   [
+    "ISO/IEC 14496-12 (ISO base media file format)",
+    "https://www.iso.org/standard/83102.html"
+   ],
+   [
+    "mp4.hexpat",
+    "https://developer.apple.com/documentation/quicktime-file-format"
+   ],
+   [
+    "mp4.md",
+    "http://standards.iso.org/ittf/PubliclyAvailableStandards/c061988_ISO_IEC_14496-12_2012.zip"
+   ],
+   [
+    "mp4.md",
+    "https://dvcs.w3.org/hg/html-media/raw-file/ff10d356cc07/encrypted-media/cenc-format.html"
+   ],
+   [
+    "mp4.md",
+    "http://mp4ra.org/#/atoms"
+   ],
+   [
+    "mp4.md",
+    "https://developer.apple.com/library/archive/documentation/QuickTime/QTFF/QTFFChap1/qtff1.html"
+   ],
+   [
+    "mp4.md",
+    "https://sourceforge.net/projects/atomicparsley"
+   ],
+   [
+    "mp4.md",
+    "http://atomicparsley.sourceforge.net/mpeg-4files.html"
+   ],
+   [
+    "mp4.md",
+    "https://www.bento4.com"
+   ],
+   [
+    "mp4.md",
+    "https://github.com/axiomatic-systems/Bento4"
+   ]
+  ]
+ },
+ "tar": {
+  "topic": "Archives/TAR",
+  "links": [
+   [
+    "File Anatomy · TAR",
+    "https://fileanatomy.com/tar/"
+   ],
+   [
+    "POSIX.1-2017 pax – ustar Interchange Format",
+    "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html#tag_20_92_13_06"
+   ],
+   [
+    "GNU tar header format",
+    "https://www.gnu.org/software/tar/manual/html_node/Standard.html"
+   ]
+  ]
+ },
+ "ico": {
+  "topic": "Images/ICO",
+  "links": [
+   [
+    "File Anatomy · ICO",
+    "https://fileanatomy.com/ico/"
+   ],
+   [
+    "Microsoft Icons (ICONDIR / ICONDIRENTRY)",
+    "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10)"
+   ],
+   [
+    "Mozilla ICOFileHeaders.h (cursor hotspot fields)",
+    "https://github.com/mozilla-firefox/firefox/blob/main/image/ICOFileHeaders.h"
+   ],
+   [
+    "ico.hexpat",
+    "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10"
+   ]
+  ]
+ },
+ "aac": {
+  "topic": "Audio/AAC",
+  "links": [
+   [
+    "File Anatomy · AAC",
+    "https://fileanatomy.com/aac/"
+   ],
+   [
+    "ADTS header layout",
+    "https://wiki.multimedia.cx/index.php/ADTS"
+   ],
+   [
+    "adts.hexpat",
+    "https://wiki.multimedia.cx/index.php?title=ADTS"
+   ],
+   [
+    "adts.hexpat",
+    "https://en.wikipedia.org/wiki/Advanced_Audio_Coding"
+   ],
+   [
+    "adts.hexpat",
+    "https://en.wikipedia.org/wiki/AAC"
+   ],
+   [
+    "adts.hexpat",
+    "https://juejin.cn/post/7032170229732442148"
+   ]
+  ]
+ },
+ "mp3": {
+  "topic": "Audio/MP3",
+  "links": [
+   [
+    "File Anatomy · MP3",
+    "https://fileanatomy.com/mp3/"
+   ],
+   [
+    "ISO/IEC 11172-3 and 13818-3 (MPEG audio)",
+    "https://www.iso.org/standard/22412.html"
+   ],
+   [
+    "ID3v2.3",
+    "https://id3.org/id3v2.3.0"
+   ],
+   [
+    "ID3v2.4",
+    "https://id3.org/id3v2.4.0-structure"
+   ],
+   [
+    "ID3v1",
+    "https://id3.org/ID3v1"
+   ]
+  ]
+ },
+ "x509": {
+  "topic": "Certificates and keys/X.509 and PEM",
+  "links": [
+   [
+    "File Anatomy · X.509 and PEM",
+    "https://fileanatomy.com/x509/"
+   ],
+   [
+    "RFC 5280 – X.509 certificate profile",
+    "https://www.rfc-editor.org/rfc/rfc5280"
+   ],
+   [
+    "RFC 7468 – PEM textual encodings",
+    "https://www.rfc-editor.org/rfc/rfc7468"
+   ],
+   [
+    "ITU-T X.690 – DER",
+    "https://www.itu.int/rec/T-REC-X.690"
+   ],
+   [
+    "RFC 5958 – PKCS#8 private keys",
+    "https://www.rfc-editor.org/rfc/rfc5958"
+   ],
+   [
+    "RFC 8017 – PKCS#1 RSAPrivateKey",
+    "https://www.rfc-editor.org/rfc/rfc8017"
+   ],
+   [
+    "RFC 5915 – ECPrivateKey",
+    "https://www.rfc-editor.org/rfc/rfc5915"
+   ],
+   [
+    "RFC 8410 – Ed25519, Ed448, X25519 and X448 keys",
+    "https://www.rfc-editor.org/rfc/rfc8410"
+   ],
+   [
+    "RFC 8018 – PKCS#5 / PBES2",
+    "https://www.rfc-editor.org/rfc/rfc8018"
+   ],
+   [
+    "RFC 1421 – Proc-Type / DEK-Info headers",
+    "https://www.rfc-editor.org/rfc/rfc1421"
+   ],
+   [
+    "x509.hexpat",
+    "https://www.rfc-editor.org/rfc/rfc5280#section-4.1"
+   ]
+  ]
+ },
+ "deb": {
+  "topic": "Packages/DEB",
+  "links": [
+   [
+    "File Anatomy · DEB",
+    "https://fileanatomy.com/deb/"
+   ],
+   [
+    "deb(5)",
+    "https://manpages.debian.org/deb.5"
+   ],
+   [
+    "ar(5) on FreeBSD",
+    "https://man.freebsd.org/cgi/man.cgi?query=ar&sektion=5"
+   ]
+  ]
+ },
+ "ar": {
+  "topic": "Archives/AR",
+  "links": [
+   [
+    "File Anatomy · AR",
+    "https://fileanatomy.com/ar/"
+   ],
+   [
+    "ar(5) on FreeBSD",
+    "https://man.freebsd.org/cgi/man.cgi?query=ar&sektion=5"
+   ],
+   [
+    "Archive (Library) File Format in the PE specification",
+    "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#archive-library-file-format"
+   ],
+   [
+    "llvm-ar",
+    "https://llvm.org/docs/CommandGuide/llvm-ar.html"
+   ]
+  ]
+ },
+ "coff": {
+  "topic": "Executables/COFF",
+  "links": []
+ },
+ "svg": {
+  "topic": "Images/SVG",
+  "links": [
+   [
+    "File Anatomy · SVG",
+    "https://fileanatomy.com/svg/"
+   ],
+   [
+    "SVG 2, Document structure",
+    "https://www.w3.org/TR/SVG2/struct.html"
+   ],
+   [
+    "XML 1.0",
+    "https://www.w3.org/TR/xml/"
+   ]
+  ]
+ },
+ "safetensors": {
+  "topic": null,
+  "links": []
+ },
+ "tga": {
+  "topic": "Images/TGA",
+  "links": [
+   [
+    "File Anatomy · TGA",
+    "https://fileanatomy.com/tga/"
+   ],
+   [
+    "Truevision TGA File Format Specification, version 2.0 (1989)",
+    "https://www.opennet.ru/docs/formats/targa.pdf"
+   ],
+   [
+    "tga.ksy",
+    "https://www.dca.fee.unicamp.br/~martino/disciplinas/ea978/tgaffs.pdf"
+   ]
+  ]
+ },
+ "dds": {
+  "topic": "Images/DDS",
+  "links": [
+   [
+    "File Anatomy · DDS",
+    "https://fileanatomy.com/dds/"
+   ],
+   [
+    "DDS_HEADER",
+    "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header"
+   ],
+   [
+    "DDS_PIXELFORMAT",
+    "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-pixelformat"
+   ],
+   [
+    "DDS_HEADER_DXT10",
+    "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header-dxt10"
+   ],
+   [
+    "Textures with alpha channels (DXT2 to DXT5)",
+    "https://learn.microsoft.com/en-us/windows/win32/direct3d9/textures-with-alpha-channels"
+   ]
+  ]
+ },
+ "dicom": {
+  "topic": "Images/DICOM",
+  "links": [
+   [
+    "File Anatomy · DICOM",
+    "https://fileanatomy.com/dicom/"
+   ],
+   [
+    "DICOM PS3.10 Media Storage and File Format, chapter 7",
+    "https://dicom.nema.org/medical/dicom/current/output/html/part10.html#chapter_7"
+   ],
+   [
+    "PS3.5 Data Structures and Encoding, sections 7 and A.4",
+    "https://dicom.nema.org/medical/dicom/current/output/html/part05.html#chapter_7"
+   ],
+   [
+    "PS3.6 Data Dictionary",
+    "https://dicom.nema.org/medical/dicom/current/output/html/part06.html"
+   ],
+   [
+    "PS3.5 section 6.1.2.5",
+    "https://dicom.nema.org/medical/dicom/current/output/html/part05.html#sect_6.1.2.5"
+   ],
+   [
+    "PS3.3 section C.12.1.1.2",
+    "https://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_C.12.1.1.2)"
+   ],
+   [
+    "dicom.md",
+    "https://www.dicomstandard.org/current"
+   ],
+   [
+    "dicom.md",
+    "http://dicom.nema.org/medical/dicom/current/output/html/part10.html#chapter_7"
+   ],
+   [
+    "dicom.md",
+    "http://dicom.nema.org/medical/dicom/current/output/html/part05.html#chapter_7"
+   ],
+   [
+    "dicom.md",
+    "https://dicomlibrary.com/dicom/transfer-syntax"
+   ],
+   [
+    "dicom.md",
+    "http://www.microdicom.com"
+   ],
+   [
+    "dicom.md",
+    "https://sno.phy.queensu.ca/~phil/exiftool/TagNames/DICOM.html"
+   ],
+   [
+    "dicom.md",
+    "https://github.com/DCMTK/dcmtk"
+   ]
+  ]
+ },
+ "tiff": {
+  "topic": "Images/TIFF",
+  "links": [
+   [
+    "File Anatomy · TIFF",
+    "https://fileanatomy.com/tiff/"
+   ],
+   [
+    "TIFF Revision 6.0",
+    "https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.pdf"
+   ],
+   [
+    "Exif 2.32 (CIPA DC-008)",
+    "https://www.cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf"
+   ],
+   [
+    "TIFF at the Library of Congress",
+    "https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml"
+   ]
+  ]
+ },
+ "psd": {
+  "topic": "Images/PSD",
+  "links": []
+ },
+ "gbr": {
+  "topic": "Images/GIMP brush",
+  "links": [
+   [
+    "File Anatomy · GIMP brush",
+    "https://fileanatomy.com/gbr/"
+   ],
+   [
+    "GIMP brush file format (devel-docs/gbr.txt)",
+    "https://gitlab.gnome.org/GNOME/gimp/-/blob/master/devel-docs/gbr.txt"
+   ],
+   [
+    "GIMP manual: Brushes",
+    "https://docs.gimp.org/en/gimp-concepts-brushes.html"
+   ]
+  ]
+ },
+ "icc": {
+  "topic": "Images/ICC profile",
+  "links": [
+   [
+    "File Anatomy · ICC profile",
+    "https://fileanatomy.com/icc/"
+   ],
+   [
+    "ICC.1:2022, Image technology colour management, profile version 4.4",
+    "https://www.color.org/specification/ICC.1-2022-05.pdf"
+   ],
+   [
+    "ICC.1:2001-04, profile version 2.4",
+    "https://www.color.org/ICC_Minor_Revision_for_Web.pdf"
+   ],
+   [
+    "ICC specifications index",
+    "https://www.color.org/icc_specs2.xalter"
+   ]
+  ]
+ },
+ "nitf": {
+  "topic": "Images/NITF",
+  "links": [
+   [
+    "File Anatomy · NITF",
+    "https://fileanatomy.com/nitf/"
+   ],
+   [
+    "Joint BIIF Profile JBP-2024.1 (NSG Standards Registry), the current definition of NITF 2.1",
+    "https://nsgreg.nga.mil/doc/view?i=5582"
+   ],
+   [
+    "MIL-STD-2500C, NITF version 2.1 (EverySpec copy)",
+    "https://everyspec.com/MIL-STD/MIL-STD-2000-2999/MIL-STD-2500C_2997/"
+   ],
+   [
+    "STANAG 4545 Edition 1, NSIF 1.0 (EverySpec copy)",
+    "https://everyspec.com/NATO/NATO-STANAG/STANAG-4545%28EDITION1%29_6294/"
+   ],
+   [
+    "NITF Extensions compendium STDI-0002",
+    "https://nsgreg.nga.mil/doc/view?i=5584"
+   ],
+   [
+    "MIL-STD-2500A, NITF version 2.0 (EverySpec copy)",
+    "https://everyspec.com/MIL-STD/MIL-STD-2000-2999/MIL-STD-2500A_2996/"
+   ]
+  ]
+ },
+ "pcx": {
+  "topic": "Images/PCX",
+  "links": [
+   [
+    "File Anatomy · PCX",
+    "https://fileanatomy.com/pcx/"
+   ],
+   [
+    "ZSoft PCX File Format Technical Reference Manual",
+    "https://web.archive.org/web/20100206055706/http://www.qzx.com/pc-gpe/pcx.txt"
+   ],
+   [
+    "Encyclopedia of Graphics File Formats: PCX",
+    "https://www.fileformat.info/format/pcx/egff.htm"
+   ]
+  ]
+ },
+ "dcx": {
+  "topic": "Images/DCX",
+  "links": [
+   [
+    "File Anatomy · DCX",
+    "https://fileanatomy.com/dcx/"
+   ],
+   [
+    "ZSoft PCX technical reference (DCX section, Encyclopedia of Graphics File Formats copy)",
+    "https://www.fileformat.info/format/pcx/egff.htm"
+   ],
+   [
+    "Library of Congress: PCX format description",
+    "https://www.loc.gov/preservation/digital/formats/fdd/fdd000585.shtml"
+   ]
+  ]
+ },
+ "pif": {
+  "topic": "Images/PIF - Portable Image",
+  "links": [
+   [
+    "File Anatomy · PIF - Portable Image",
+    "https://fileanatomy.com/pif/"
+   ],
+   [
+    "PIF Format Specification",
+    "https://github.com/gfcwfzkm/PIF-Image-Format/tree/main/Specification"
+   ],
+   [
+    "PIF-Image-Format repository",
+    "https://github.com/gfcwfzkm/PIF-Image-Format"
+   ]
+  ]
+ },
+ "tim": {
+  "topic": "Images/PSX TIM",
+  "links": [
+   [
+    "File Anatomy · PSX TIM",
+    "https://fileanatomy.com/tim/"
+   ],
+   [
+    "psx-spx: CDROM File Formats, TIM",
+    "https://psx-spx.consoledev.net/cdromfileformats/"
+   ],
+   [
+    "tim.ksy",
+    "https://psx-spx.consoledev.net/cdromfileformats"
+   ]
+  ]
+ },
+ "wmf": {
+  "topic": "Images/WMF",
+  "links": [
+   [
+    "File Anatomy · WMF",
+    "https://fileanatomy.com/wmf/"
+   ],
+   [
+    "Microsoft KB Q66949, Aldus Placeable Metafiles (archived copy)",
+    "https://jeffpar.github.io/kbarchive/kb/066/Q66949/"
+   ],
+   [
+    "wmf.ksy",
+    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-wmf/4813e7fd-52d0-4f42-965f-228c8b7488d2"
+   ]
+  ]
+ },
+ "xwd": {
+  "topic": "Images/XWD",
+  "links": [
+   [
+    "File Anatomy · XWD",
+    "https://fileanatomy.com/xwd/"
+   ],
+   [
+    "X11 XWDFile.h (XWD_FILE_VERSION 7)",
+    "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/blob/master/include/X11/XWDFile.h"
+   ],
+   [
+    "Xlib image formats (XImage)",
+    "https://www.x.org/releases/current/doc/libX11/libX11/libX11.html#Transferring_Images_between_Client_and_Server"
+   ]
+  ]
+ },
+ "avi": {
+  "topic": "Video/AVI",
+  "links": [
+   [
+    "File Anatomy · AVI",
+    "https://fileanatomy.com/avi/"
+   ],
+   [
+    "AVI RIFF File Reference",
+    "https://learn.microsoft.com/en-us/windows/win32/directshow/avi-riff-file-reference"
+   ]
+  ]
+ },
+ "mkv": {
+  "topic": "Video/MKV - Matroska",
+  "links": [
+   [
+    "File Anatomy · MKV - Matroska",
+    "https://fileanatomy.com/mkv/"
+   ],
+   [
+    "RFC 9559 Matroska",
+    "https://www.rfc-editor.org/rfc/rfc9559"
+   ],
+   [
+    "RFC 8794 EBML",
+    "https://www.rfc-editor.org/rfc/rfc8794"
+   ]
+  ]
+ },
+ "webm": {
+  "topic": "Video/WebM",
+  "links": [
+   [
+    "File Anatomy · WebM",
+    "https://fileanatomy.com/webm/"
+   ],
+   [
+    "WebM container guidelines",
+    "https://www.webmproject.org/docs/container/"
+   ],
+   [
+    "RFC 9559",
+    "https://www.rfc-editor.org/rfc/rfc9559"
+   ]
+  ]
+ },
+ "flv": {
+  "topic": "Video/FLV",
+  "links": [
+   [
+    "flv.hexpat",
+    "https://veovera.org/docs/enhanced/enhanced-rtmp-v2#flv-file-format-overview"
+   ]
+  ]
+ },
+ "swf": {
+  "topic": "Video/SWF",
+  "links": []
+ },
+ "sevenzip": {
+  "topic": "Archives/7-Zip",
+  "links": [
+   [
+    "File Anatomy · 7-Zip",
+    "https://fileanatomy.com/sevenzip/"
+   ],
+   [
+    "7zFormat.txt",
+    "https://github.com/ip7z/7zip/blob/main/DOC/7zFormat.txt"
+   ],
+   [
+    "sevenzip.ksy",
+    "https://py7zr.readthedocs.io/en/latest/archive_format.html"
+   ]
+  ]
+ },
+ "rar": {
+  "topic": "Archives/RAR",
+  "links": [
+   [
+    "File Anatomy · RAR",
+    "https://fileanatomy.com/rar/"
+   ],
+   [
+    "RAR 5.0 archive format",
+    "https://www.rarlab.com/technote.htm"
+   ],
+   [
+    "RAR.md",
+    "https://www.virustotal.com/#/file/6e09a221115efd7f2a9a468fb41f1f014b08472ca854ef615f838b84d8eefec5"
+   ],
+   [
+    "RAR.md",
+    "http://old-dos.ru/files/file_696.html"
+   ],
+   [
+    "RAR.md",
+    "https://github.com/adamhathcock/sharpcompress/blob/master/reference/unrar/archive.cpp#L97"
+   ],
+   [
+    "RAR.md",
+    "http://jasonblanks.com/wp-includes/images/papers/KnowyourarchiveRAR.pdf"
+   ],
+   [
+    "RAR.md",
+    "https://github.com/file/file/blob/master/magic/Magdir/archive#L1001"
+   ],
+   [
+    "RAR.md",
+    "https://github.com/markokr/rarfile"
+   ]
+  ]
+ },
+ "iso": {
+  "topic": "Disk and file systems/ISO 9660",
+  "links": [
+   [
+    "File Anatomy · ISO 9660",
+    "https://fileanatomy.com/iso/"
+   ],
+   [
+    "ECMA-119",
+    "https://ecma-international.org/publications-and-standards/standards/ecma-119/"
+   ],
+   [
+    "IEEE P1281 draft (SUSP)",
+    "https://web.archive.org/web/20170404132301/http://www.ymi.com/ymi/sites/default/files/pdf/Systems%20Use%20P1281.pdf"
+   ],
+   [
+    "IEEE P1282 draft (Rock Ridge)",
+    "https://web.archive.org/web/20160303170142/http://www.ymi.com/ymi/sites/default/files/pdf/Rockridge.pdf"
+   ],
+   [
+    "hybrid images",
+    "https://wiki.syslinux.org/wiki/index.php?title=Isohybrid)"
+   ],
+   [
+    "iso.ksy",
+    "https://wiki.osdev.org/ISO_9660"
+   ]
+  ]
+ },
+ "dmg": {
+  "topic": "Disk and file systems/DMG",
+  "links": [
+   [
+    "File Anatomy · DMG",
+    "https://fileanatomy.com/dmg/"
+   ],
+   [
+    "UDIF format notes",
+    "https://newosxbook.com/DMG.html"
+   ],
+   [
+    "Keramics UDIF notes",
+    "https://keramics.github.io/udif.html"
+   ],
+   [
+    "dmg.hexpat",
+    "http://newosxbook.com/DMG.html"
+   ]
+  ]
+ },
+ "xz": {
+  "topic": "Archives/XZ",
+  "links": [
+   [
+    "File Anatomy · XZ",
+    "https://fileanatomy.com/xz/"
+   ],
+   [
+    "The .xz File Format 1.2.1",
+    "https://tukaani.org/xz/xz-file-format.txt"
+   ]
+  ]
+ },
+ "udf": {
+  "topic": "Disk and file systems/UDF",
+  "links": [
+   [
+    "File Anatomy · UDF",
+    "https://fileanatomy.com/udf/"
+   ],
+   [
+    "ECMA-167",
+    "https://ecma-international.org/publications-and-standards/standards/ecma-167/"
+   ],
+   [
+    "UDF 2.01",
+    "https://ecma-international.org/wp-content/uploads/ECMA_TR-112-4_1st_edition_december_2023.pdf"
+   ],
+   [
+    "udf.ksy",
+    "https://ecma-international.org/publications-and-standards/standards/ecma-167"
+   ]
+  ]
+ },
+ "msi": {
+  "topic": "Packages/MSI",
+  "links": [
+   [
+    "File Anatomy · MSI",
+    "https://fileanatomy.com/msi/"
+   ],
+   [
+    "MS-CFB Compound File Binary",
+    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb/"
+   ],
+   [
+    "Windows Installer database",
+    "https://learn.microsoft.com/en-us/windows/win32/msi/installer-database"
+   ],
+   [
+    "Summary Information Stream Property Set",
+    "https://learn.microsoft.com/en-us/windows/win32/msi/summary-information-stream-property-set"
+   ],
+   [
+    "Wine dlls/msi/table.c",
+    "https://github.com/wine-mirror/wine/blob/master/dlls/msi/table.c"
+   ],
+   [
+    "msi.hexpat",
+    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb"
+   ]
+  ]
+ },
+ "obj": {
+  "topic": "3D models/OBJ",
+  "links": [
+   [
+    "File Anatomy · OBJ",
+    "https://fileanatomy.com/obj/"
+   ],
+   [
+    "Wavefront OBJ",
+    "https://paulbourke.net/dataformats/obj/"
+   ],
+   [
+    "obj.hexpat",
+    "https://paulbourke.net/dataformats/obj"
+   ]
+  ]
+ },
+ "gltf": {
+  "topic": "3D models/glTF",
+  "links": [
+   [
+    "File Anatomy · glTF",
+    "https://fileanatomy.com/gltf/"
+   ],
+   [
+    "glTF 2.0",
+    "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html"
+   ],
+   [
+    "glTF 1.0",
+    "https://github.com/KhronosGroup/glTF/tree/main/specification/1.0"
+   ],
+   [
+    "KHR_binary_glTF",
+    "https://github.com/KhronosGroup/glTF/tree/main/extensions/1.0/Khronos/KHR_binary_glTF"
+   ],
+   [
+    "gltf.ksy",
+    "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#glb-file-format-specification"
+   ]
+  ]
+ },
+ "fbx": {
+  "topic": "3D models/FBX",
+  "links": [
+   [
+    "File Anatomy · FBX",
+    "https://fileanatomy.com/fbx/"
+   ],
+   [
+    "ufbx",
+    "https://github.com/ufbx/ufbx"
+   ],
+   [
+    "fbx.hexpat",
+    "https://code.blender.org/2013/08/fbx-binary-file-format-specification"
+   ],
+   [
+    "fbx.hexpat",
+    "https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_fbx/parse_fbx.py"
+   ],
+   [
+    "fbx.hexpat",
+    "https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_fbx/encode_bin.py"
+   ]
+  ]
+ },
+ "blend": {
+  "topic": "3D models/Blender",
+  "links": [
+   [
+    "File Anatomy · Blender",
+    "https://fileanatomy.com/blend/"
+   ],
+   [
+    "Blender developer docs: blend file",
+    "https://developer.blender.org/docs/features/core/blend_file/"
+   ],
+   [
+    "blend.hexpat",
+    "https://projects.blender.org/blender/blender"
+   ],
+   [
+    "blend.hexpat",
+    "https://github.com/facebook/zstd/blob/master/contrib/seekable_format/zstd_seekable_compression_format.md"
+   ],
+   [
+    "blend.hexpat",
+    "https://developer.blender.org/docs/features/core/blend_file"
+   ]
+  ]
+ },
+ "max3ds": {
+  "topic": "3D models/3DS",
+  "links": [
+   [
+    "File Anatomy · 3DS",
+    "https://fileanatomy.com/max3ds/"
+   ],
+   [
+    "3DS chunk reference",
+    "https://en.wikipedia.org/wiki/.3ds"
+   ],
+   [
+    "3D Studio File Format Information",
+    "https://files.scene.org/view/resources/code/docs/3dsinfo.txt"
+   ],
+   [
+    "3D-Studio File Format",
+    "https://www.cis.temple.edu/~latecki/Courses/CIS601-03/Lectures/Matlab/3d/DOC/3ds-fileformat.rtf"
+   ]
+  ]
+ },
+ "gr2": {
+  "topic": "3D models/Granny 3D",
+  "links": [
+   [
+    "File Anatomy · Granny 3D",
+    "https://fileanatomy.com/gr2/"
+   ],
+   [
+    "LSLib",
+    "https://github.com/Norbyte/lslib/blob/master/LSLib/Granny/GR2/Format.cs"
+   ],
+   [
+    "opengr2",
+    "https://github.com/arves100/opengr2/blob/HEAD/libopengrn/compression.h"
+   ],
+   [
+    "gr2.hexpat",
+    "https://github.com/Norbyte/lslib"
+   ]
+  ]
+ },
+ "stl": {
+  "topic": "3D models/STL",
+  "links": []
+ },
+ "wad": {
+  "topic": "Game data/Doom WAD",
+  "links": [
+   [
+    "File Anatomy · Doom WAD",
+    "https://fileanatomy.com/wad/"
+   ],
+   [
+    "The Unofficial Doom Specs, v1.666 (Matthew S Fell)",
+    "https://www.gamers.org/dhs/helpdocs/dmsp1666.html"
+   ],
+   [
+    "WAD",
+    "https://doomwiki.org/wiki/WAD"
+   ],
+   [
+    "Thing",
+    "https://doomwiki.org/wiki/Thing"
+   ],
+   [
+    "Linedef",
+    "https://doomwiki.org/wiki/Linedef"
+   ],
+   [
+    "PLAYPAL",
+    "https://doomwiki.org/wiki/PLAYPAL"
+   ],
+   [
+    "README.md",
+    "http://slade.mancubus.net"
+   ],
+   [
+    "README.md",
+    "https://zdoom.org/downloads"
+   ]
+  ]
+ },
+ "quakepak": {
+  "topic": "Game data/Quake PAK",
+  "links": [
+   [
+    "File Anatomy · Quake PAK",
+    "https://fileanatomy.com/quakepak/"
+   ],
+   [
+    "Quake `common.c`",
+    "https://github.com/id-Software/Quake/blob/master/WinQuake/common.c"
+   ],
+   [
+    "Quake II `qcommon/files.c`",
+    "https://github.com/id-Software/Quake-2/blob/master/qcommon/files.c"
+   ],
+   [
+    "`qfiles.h`",
+    "https://github.com/id-Software/Quake-2/blob/master/qcommon/qfiles.h"
+   ]
+  ]
+ },
+ "heapspak": {
+  "topic": "Game data/Heaps PAK",
+  "links": [
+   [
+    "File Anatomy · Heaps PAK",
+    "https://fileanatomy.com/heapspak/"
+   ],
+   [
+    "hxd/fmt/pak/Reader.hx",
+    "https://github.com/HeapsIO/heaps/blob/master/hxd/fmt/pak/Reader.hx"
+   ],
+   [
+    "hxd/fmt/pak/Writer.hx",
+    "https://github.com/HeapsIO/heaps/blob/master/hxd/fmt/pak/Writer.hx"
+   ],
+   [
+    "hxd/fmt/pak/Build.hx",
+    "https://github.com/HeapsIO/heaps/blob/master/hxd/fmt/pak/Build.hx"
+   ]
+  ]
+ },
+ "gtvol": {
+  "topic": "Game data/Gran Turismo VOL",
+  "links": [
+   [
+    "File Anatomy · Gran Turismo VOL",
+    "https://fileanatomy.com/gtvol/"
+   ],
+   [
+    "Kaitai Struct format gallery description of the GTFS volume",
+    "https://formats.kaitai.io/gran_turismo_vol/"
+   ],
+   [
+    "GTVolTools",
+    "https://github.com/adeyblue/GTVolTools"
+   ],
+   [
+    "Wikidata Q32096599",
+    "https://www.wikidata.org/wiki/Q32096599"
+   ]
+  ]
+ },
+ "vpp": {
+  "topic": "Game data/Saints Row 2 VPP_PC",
+  "links": [
+   [
+    "File Anatomy · Saints Row 2 VPP_PC",
+    "https://fileanatomy.com/vpp/"
+   ],
+   [
+    "ASM and VPP file formats",
+    "https://saintsrowmods.com/forum/threads/asm-and-vpp-file-formats.8448"
+   ],
+   [
+    "Saints Row 2 VPP_PC",
+    "https://formats.kaitai.io/saints_row_2_vpp_pc/"
+   ],
+   [
+    "Gibbed.Volition PackageFileV4.cs",
+    "https://github.com/gibbed/Gibbed.Volition/blob/HEAD/projects/Gibbed.Volition.FileFormats/PackageFileV4.cs"
+   ],
+   [
+    "Volition VPP notes",
+    "https://saintsrowmods2.github.io/volition-docs/SRTT/formats/vpp"
+   ],
+   [
+    "vpp.ksy",
+    "https://formats.kaitai.io/saints_row_2_vpp_pc"
+   ]
+  ]
+ },
+ "allegro": {
+  "topic": "Game data/Allegro DAT",
+  "links": [
+   [
+    "File Anatomy · Allegro DAT",
+    "https://fileanatomy.com/allegro/"
+   ],
+   [
+    "Allegro 4 documentation, \"Datafile format\"",
+    "https://liballeg.org/stabledocs/en/datafile.html"
+   ],
+   [
+    "Allegro 4 datafile API",
+    "https://liballeg.org/stabledocs/en/alleg012.html"
+   ],
+   [
+    "Allegro 4.4 source: src/datafile.c and src/lzss.c",
+    "https://github.com/liballeg/allegro5/tree/4.4/src"
+   ],
+   [
+    "allegro.ksy",
+    "https://liballeg.org/stabledocs/en/grabber.html"
+   ]
+  ]
+ },
+ "md2": {
+  "topic": "Game data/Quake II MD2",
+  "links": [
+   [
+    "File Anatomy · Quake II MD2",
+    "https://fileanatomy.com/md2/"
+   ],
+   [
+    "qcommon/qfiles.h",
+    "https://github.com/id-Software/Quake-2/blob/master/qcommon/qfiles.h"
+   ],
+   [
+    "ref_gl/gl_model.c",
+    "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_model.c"
+   ],
+   [
+    "ref_gl/gl_mesh.c",
+    "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_mesh.c"
+   ]
+  ]
+ },
+ "mdl": {
+  "topic": "Game data/Quake MDL",
+  "links": [
+   [
+    "File Anatomy · Quake MDL",
+    "https://fileanatomy.com/mdl/"
+   ],
+   [
+    "Quake `modelgen.h`",
+    "https://github.com/id-Software/Quake/blob/master/WinQuake/modelgen.h"
+   ],
+   [
+    "`model.c`",
+    "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c"
+   ],
+   [
+    "`model.h`",
+    "https://github.com/id-Software/Quake/blob/master/WinQuake/model.h"
+   ],
+   [
+    "MD2/MDL file format specifications",
+    "http://tfc.duke.free.fr/coding/mdl-specs-en.html"
+   ],
+   [
+    "IDST",
+    "https://github.com/ValveSoftware/halflife/blob/master/utils/studiomdl/studiomdl.h)"
+   ]
+  ]
+ },
+ "pud": {
+  "topic": "Game data/Warcraft II PUD",
+  "links": [
+   [
+    "File Anatomy · Warcraft II PUD",
+    "https://fileanatomy.com/pud/"
+   ],
+   [
+    "PUD file format description",
+    "http://web.archive.org/web/20191231002028/http://cade.datamax.bg/war2x/pudspec.html"
+   ],
+   [
+    "Wargus `pud.cpp`",
+    "https://github.com/Wargus/wargus/blob/master/pud.cpp"
+   ]
+  ]
+ },
+ "lzma": {
+  "topic": "Compression/LZMA",
+  "links": []
+ },
+ "nbt": {
+  "topic": "Game data/Minecraft NBT",
+  "links": [
+   [
+    "File Anatomy · Minecraft NBT",
+    "https://fileanatomy.com/nbt/"
+   ],
+   [
+    "NBT format on the Minecraft Wiki",
+    "https://minecraft.wiki/w/NBT_format"
+   ],
+   [
+    "NBT specification",
+    "https://web.archive.org/web/20110723210920/http://www.minecraft.net/docs/NBT.txt"
+   ]
+  ]
+ },
+ "homm2bmp": {
+  "topic": "Game data/Heroes of Might and Magic BMP",
+  "links": [
+   [
+    "File Anatomy · Heroes of Might and Magic BMP",
+    "https://fileanatomy.com/homm2bmp/"
+   ],
+   [
+    "fheroes2",
+    "https://github.com/ihhub/fheroes2"
+   ],
+   [
+    "Kaitai Struct format gallery entry",
+    "https://formats.kaitai.io/heroes_of_might_and_magic_bmp/"
+   ]
+  ]
+ },
+ "dbf": {
+  "topic": "Databases/dBASE DBF",
+  "links": [
+   [
+    "File Anatomy · dBASE DBF",
+    "https://fileanatomy.com/dbf/"
+   ],
+   [
+    "dBASE III PLUS / dBASE IV table file structure (Xbase file format description)",
+    "https://www.clicketyclick.dk/databases/xbase/format/dbf.html"
+   ],
+   [
+    "Microsoft Visual FoxPro: Table File Structure (.dbc, .dbf, .frx, .lbx, .mnx, .pjx, .scx, .vcx)",
+    "https://learn.microsoft.com/en-us/previous-versions/visualstudio/foxpro/st4a0s68(v=vs.80)"
+   ],
+   [
+    "Microsoft Visual FoxPro: RECCOUNT( ) Function",
+    "https://learn.microsoft.com/en-us/previous-versions/ctf3dt6d(v=vs.90)"
+   ]
+  ]
+ },
+ "mca": {
+  "topic": "Game data/Minecraft region",
+  "links": [
+   [
+    "File Anatomy · Minecraft region",
+    "https://fileanatomy.com/mca/"
+   ],
+   [
+    "Region file format",
+    "https://minecraft.wiki/w/Region_file_format"
+   ],
+   [
+    "Anvil file format",
+    "https://minecraft.wiki/w/Anvil_file_format"
+   ]
+  ]
+ },
+ "dune2pak": {
+  "topic": "Game data/Dune II PAK",
+  "links": [
+   [
+    "File Anatomy · Dune II PAK",
+    "https://fileanatomy.com/dune2pak/"
+   ],
+   [
+    "ModdingWiki: PAK Format (Westwood)",
+    "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood)"
+   ],
+   [
+    "OpenDUNE `src/file.c`",
+    "https://github.com/OpenDUNE/OpenDUNE/blob/master/src/file.c"
+   ],
+   [
+    "dune2pak.ksy",
+    "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood"
+   ]
+  ]
+ },
+ "agg": {
+  "topic": "Game data/Heroes of Might and Magic AGG",
+  "links": [
+   [
+    "File Anatomy · Heroes of Might and Magic AGG",
+    "https://fileanatomy.com/agg/"
+   ],
+   [
+    "fheroes2 engine source: AGG reader and name hash (agg_file.cpp)",
+    "https://github.com/ihhub/fheroes2/blob/master/src/engine/agg_file.cpp"
+   ],
+   [
+    "fheroes2 engine source: 15-byte name entry (agg_file.h)",
+    "https://github.com/ihhub/fheroes2/blob/master/src/engine/agg_file.h"
+   ],
+   [
+    "fheroes2 notes on the Heroes II and Heroes I data files",
+    "https://thaddeus002.github.io/fheroes2-WoT/infos/informations.html"
+   ]
+  ]
+ },
+ "fallout1dat": {
+  "topic": "Game data/Fallout DAT",
+  "links": [
+   [
+    "File Anatomy · Fallout DAT",
+    "https://fileanatomy.com/fallout1dat/"
+   ],
+   [
+    "DAT file formats (fodev.net, after Shadowbird's notes)",
+    "https://fodev.net/files/fo2/dat.html"
+   ],
+   [
+    "DAT file (The Vault, Fallout Wiki)",
+    "https://fallout.fandom.com/wiki/DAT_file"
+   ]
+  ]
+ },
+ "fallout2dat": {
+  "topic": "Game data/Fallout 2 DAT",
+  "links": [
+   [
+    "File Anatomy · Fallout 2 DAT",
+    "https://fileanatomy.com/fallout2dat/"
+   ],
+   [
+    "DAT file formats (fodev.net, after Shadowbird's notes)",
+    "https://fodev.net/files/fo2/dat.html"
+   ],
+   [
+    "Falltergeist DAT2 reader",
+    "https://github.com/falltergeist/falltergeist/tree/develop/src/Format/Dat"
+   ],
+   [
+    "DAT file format",
+    "https://falloutmods.fandom.com/wiki/DAT_file_format"
+   ]
+  ]
+ },
+ "ftldat": {
+  "topic": "Game data/FTL DAT",
+  "links": [
+   [
+    "File Anatomy · FTL DAT",
+    "https://fileanatomy.com/ftldat/"
+   ],
+   [
+    "Slipstream Mod Manager",
+    "https://github.com/Vhati/Slipstream-Mod-Manager"
+   ],
+   [
+    "ftl_dat in the Kaitai Struct format gallery",
+    "https://formats.kaitai.io/ftl_dat/"
+   ]
+  ]
+ },
+ "rws": {
+  "topic": "Game data/RenderWare binary stream",
+  "links": [
+   [
+    "File Anatomy · RenderWare binary stream",
+    "https://fileanatomy.com/rws/"
+   ],
+   [
+    "RenderWare binary stream file",
+    "https://gtamods.com/wiki/RenderWare_binary_stream_file"
+   ],
+   [
+    "List of RW sections",
+    "https://gtamods.com/wiki/List_of_RW_section_IDs"
+   ],
+   [
+    "Library ID stamp",
+    "https://gtamods.com/wiki/RenderWare#Version_Numbers"
+   ],
+   [
+    "Clump",
+    "https://gtamods.com/wiki/RpClump"
+   ],
+   [
+    "Frame List",
+    "https://gtamods.com/wiki/Frame_List_(RW_Section)"
+   ],
+   [
+    "Geometry",
+    "https://gtamods.com/wiki/RpGeometry"
+   ],
+   [
+    "Material",
+    "https://gtamods.com/wiki/RpMaterial"
+   ],
+   [
+    "Atomic",
+    "https://gtamods.com/wiki/Atomic_(RW_Section)"
+   ],
+   [
+    "librw",
+    "https://github.com/aap/librw"
+   ]
+  ]
+ }
+}
