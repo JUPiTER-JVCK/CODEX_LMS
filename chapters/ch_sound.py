@@ -17,7 +17,7 @@ blocks = [
     P('You record a voice message. It plays back sounding like a robot in a tin. Nothing is broken: the file opens and the numbers are all there. Somewhere between the air and the file, something was thrown away that should have been kept. This chapter follows the sound through every step, so that you can say which one it was.'),
 
     H2('Sound is a wave of pressure', 'waves'),
-    P('Clap once. Your hands squeeze the air between them, that air squeezes its neighbour, and the squeeze travels outwards. No air crosses the room; the push does. A **microphone** turns the changing pressure at one spot into a changing [voltage](#hw-embedded/voltage). Draw it against time and you get a **waveform**.'),
+    P('Clap once. Your hands squeeze the air between them, that air squeezes its neighbour, and the squeeze travels outwards. No air crosses the room; the push does. A **microphone** produces a [voltage](#hw-embedded/voltage), an electrical difference between two points, that follows the changing pressure. Draw the voltage against time and you get a **waveform**.'),
     ASCII('''
                  ⟪m:*****⟫                       ⟪m:*****⟫
      ⟪d:peak⟫      ⟪m:**     **⟫                   ⟪m:**     **⟫
@@ -34,8 +34,8 @@ blocks = [
     P('A stadium wave works the same way: the shape goes round while each person only stands and sits.'),
 
     H2('Loudness and full scale', 'level'),
-    P('The ear covers an enormous range, so levels are written as ratios in decibels (dB). [Decibels](#rf-physics/decibels) explains the scale and **dBFS**, decibels relative to full scale. In a file, 0 dBFS is **full scale**, the largest number the format holds, and every other sample is below it, so its level is negative.'),
-    P('Decibels usually compare powers. For the height of a wave the rule is 20 × log10 of the ratio, where log10 asks which power of ten a number is: log10 of 100 is 2. So twice the swing is about +6 dB and ten times is +20 dB. Half of full scale is -6.0 dBFS, a tenth is -20 dBFS. This chapter measures the peak, the largest swing. Some meters average instead (RMS, root mean square), which reads a pure tone about 3 dB lower.'),
+    P('The ear covers an enormous range, so levels are written as ratios in decibels (dB). [Decibels](#rf-physics/decibels) explains the scale and **dBFS**, decibels relative to full scale. The format sets a reference swing called **full scale**. A swing of that magnitude is 0 dBFS. Smaller swings give negative readings, and silence has no finite dBFS reading.'),
+    P('Decibels usually compare powers. For the height of a wave the rule is 20 × log10 of the ratio, where log10 asks which power of ten a number is: log10 of 100 is 2. So twice the swing is about +6 dB and ten times is +20 dB. Half of full scale is -6.0 dBFS, a tenth is -20 dBFS. This chapter measures the peak, the largest swing. Some meters square the samples, average them and take the square root. This is **root mean square** (RMS). A sine wave reads about 3 dB below its peak on an RMS meter.'),
     ASCII('''
        ⟪w:0 dBFS⟫  ⟪r:████████████████████⟫  full scale: no larger number exists
       ⟪w:-6 dBFS⟫  ⟪m:██████████⟫            half the swing
@@ -59,7 +59,7 @@ blocks = [
      ⟪d:in the file⟫   0  11585  16384  11585  0  -11585  -16384  -11585  0
     '''),
     P('It seems that the wave between two samples must be lost. It is not, on one condition. If every frequency in a signal is below a limit W, samples taken every 1/(2W) seconds determine it completely. For W = 4,000 Hz that is one sample every 1/8,000 of a second. This is the **sampling theorem**, stated by [Claude Shannon in 1949](https://fab.cba.mit.edu/classes/S62.12/docs/Shannon_noise.pdf), who credits earlier work including Harry Nyquist’s. Turned round: a sample rate keeps frequencies below half of it. Half the rate is the **Nyquist frequency**.'),
-    P('“Below” matters. A tone at exactly half the rate can be sampled just as it crosses zero, and the list is all zeros:'),
+    P('Each sample comes `k / rate` seconds after the start. The sine goes round 2π radians per cycle. Multiplying by 16,384 sets the tone’s amplitude. At exactly half the rate, the samples can all land on zero crossings.'),
     RUN('''
     import math
 
@@ -91,7 +91,7 @@ blocks = [
     '''),
     P('To find where a tone lands, subtract the nearest whole multiple of the sample rate and drop the sign. At 8,000 Hz, both 7,000 and 9,000 Hz land on 1,000. At 11,025 Hz, 8,000 Hz lands on 3,025 Hz.'),
     P('The damage is done at the moment of sampling, so it must be prevented before. An **anti-alias filter** removes everything above half the rate first. A real filter cannot jump from “pass” to “block” at one exact frequency, so it needs a gap below half the rate.'),
-    P('The same trap waits inside the computer. To turn 48,000 samples a second into 8,000, it is tempting to keep every sixth. Anything above 4,000 Hz then folds down at full strength. Averaging each group of six helps less than you hope: a 10,000 Hz tone comes through only 14 dB quieter. A proper **resampler**, a program that changes the sample rate, filters hard first. Pictures suffer the same way when you [keep every second pixel](#opencv/image-resampling).'),
+    P('The same trap waits inside the computer. To turn 48,000 samples a second into 8,000, it is tempting to keep every sixth. Anything above 4,000 Hz then folds down at full strength. Averaging each group of six still leaves an alias from a 10,000 Hz tone at about a fifth of its original amplitude, 14 dB down. A proper **resampler**, a program that changes the sample rate, filters hard first.'),
     CALLOUT('gotcha', 'Do not thin samples', 'Keeping every n-th sample is sampling again, at a lower rate. Filter first.'),
     P('You have seen aliasing in films: a wagon wheel seems to turn backwards, because the camera looked too seldom.'),
     WIDGET('soundsample', id='sound-sampling', title='Where does the tone land?', about='Drag the tone past half the sample rate and watch the slow wave that passes through the same samples. Then switch the filter on.'),
@@ -111,7 +111,7 @@ blocks = [
     '''),
     P('Each extra bit halves the step and lowers the hiss by about 6 dB. For a full-scale sine in an ideal converter, the signal is 6.02 × N + 1.76 dB above this noise, where N is the number of bits: about 50 dB at 8 bits, 98 at 16. Real converters do worse. Radio receivers win some of these decibels back by [decimation](#sdr-basics/decimation), filtering and thinning a signal that was sampled much faster than it needed.'),
     P('The noise stays where it is when the signal gets quieter. Record at a quarter of full scale (-12 dBFS) and you have given away about 2 bits. Go past full scale and there is no number for the value: it is cut off at the largest one. That is **clipping**. It flattens the tops and adds frequencies that were never there, and turning the volume down afterwards does not restore them. A radio has its own version, [overload](#rf-physics/overload). The room left below full scale is **headroom**.'),
-    P('A tone smaller than half a step rounds to zero every time and vanishes. Add a tiny random noise before rounding, called **dither**, and the tone survives under a slight hiss.'),
+    P('A tone smaller than half a step rounds to zero every time and vanishes. Add a tiny random noise before rounding, called **dither**, and the tone survives under a slight hiss. The example squares the samples and errors to compare their powers. Power ratios use 10 × log10 because squaring doubles the logarithm.'),
     RUN('''
     import math, random
 
@@ -137,7 +137,7 @@ blocks = [
     WIDGET('soundbits', id='sound-bits', title='Round it and look at what is left', about='Take bits away or lower the level, and measure the noise that rounding adds. Then make a tone vanish and bring it back.'),
 
     H2('From samples to a file: PCM, channels and size', 'pcm'),
-    P('Writing the samples one after another as plain numbers is **pulse-code modulation** (PCM). Stereo has two **channels**, and in a WAV file their samples take turns: left, right, left, right. One pair is a **frame**. A WAV file is these numbers behind a short header. [Everyday files](#formats/everyday) takes one apart byte by byte.'),
+    P('Writing the samples one after another as plain numbers is **pulse-code modulation** (PCM). Stereo has two **channels**. A PCM WAV file interleaves their samples in left, right order. Each **frame** has one sample per channel. [Everyday files](#formats/everyday) takes a WAV file apart byte by byte.'),
     ASCII('''
      ⟪y:[ header: rate, channels, bits ]⟫⟪m:[ L0 R0 ]⟫⟪c:[ L1 R1 ]⟫⟪m:[ L2 R2 ]⟫⟪c:[ L3 R3 ]⟫ ...
                                        ⟪d:frame 0  frame 1⟫
@@ -162,14 +162,14 @@ blocks = [
     P('It is join-the-dots, where the rules allow only one smooth line through them. The whole journey: filter, sample, round, store, convert, filter.'),
 
     H2('The path through a computer: buffers, drivers and delay', 'path'),
-    P('A processor cannot be stopped for each of 48,000 samples a second, so sound travels in blocks. The hardware fills one while the program works on another. These blocks are the **audio buffer**. The hardware copies them to and from memory without the processor’s help ([DMA](#machine/bus)) and uses them as a ring: after the last block comes the first again.'),
+    P('A processor cannot be stopped for each of 48,000 samples a second, so sound travels in blocks. The hardware fills one while the program works on another. These blocks are the **audio buffer**. The hardware uses [direct memory access](#machine/bus) (DMA) to copy them to and from memory without the processor’s help and uses them as a ring: after the last block comes the first again.'),
     ASCII('''
      ⟪d:in⟫    air → microphone → filter → ⟪m:ADC⟫ → ⟪y:buffer⟫ → driver → mixer ──────┐
                                                                           ⟪w:program⟫
      ⟪d:out⟫   air ← loudspeaker ← amplifier ← ⟪m:DAC⟫ ← ⟪y:buffer⟫ ← driver ← mixer ──┘
     '''),
     P('The **driver** is the part of the operating system that speaks to the sound chip. Above it the system mixes the sounds of all programs into one, and a program’s sample rate or number format may have to be converted on the way.'),
-    P('A block takes time to fill: 512 frames at 48,000 Hz are 10.7 ms. One block in and one out make 21.3 ms between speaking and hearing yourself, before converters and system add theirs. That delay is **latency**. Smaller blocks mean less delay and more deadlines. Miss one and the hardware has nothing new to play: a click or stutter, an **underrun**. On the way in, a miss loses samples. A bucket chain has the same trade: bigger buckets mean fewer hurried hand-overs and a longer wait for the first water.'),
+    P('Divide the frames in a block by the number played per second. At 48,000 frames a second, a block of 512 frames takes 10.7 ms to fill. One block in and one out make 21.3 ms between speaking and hearing yourself, before converters and system add theirs. That delay is **latency**. Smaller blocks mean less delay and more deadlines. Miss one and the hardware has nothing new to play: a click or stutter, an **underrun**. On the way in, a miss loses samples. A bucket chain has the same trade: bigger buckets mean fewer hurried hand-overs and a longer wait for the first water.'),
     P('The browser has such a path too. Its Web Audio interface runs these labs and [makes a game’s noises](#pr-game/sound), and it may stay silent until you click.'),
     WIDGET('soundbuffer', id='sound-buffer', title='Small blocks, big blocks', about='Let the program pause for a moment and see whether the block that is waiting covers it. Then look at what a larger block costs.'),
 
@@ -185,7 +185,7 @@ blocks = [
             └── DMA ── memory
     '''),
     P('**Audio Codec ’97** (AC’97) defines the codec and the five-wire **AC-link** to the controller. The codec drives a 12.288 MHz clock, and 48,000 times a second the link carries a frame of 256 bits (here a frame is one round of the link, not one pair of samples): a 16-bit tag saying which parts are valid, then twelve 20-bit slots. 12,288,000 / 256 = 48,000. Sound at 44,100 Hz must share that beat: a variable-rate codec takes 441 samples for every 480 frames.'),
-    P('**Intel High Definition Audio** (HD Audio) is its successor. The controller drives a 24 MHz clock, still in 48 kHz frames. A frame has 1,000 bits outwards and 500 inwards: 48 and 24 Mbit/s. A stream has 8 to 32 bits, at rates built from 48 or 44.1 kHz, up to four times that.'),
+    P('**Intel High Definition Audio** (HD Audio) is its successor. The controller’s 24 MHz clock gives 500 cycles per frame at 48,000 frames a second. The link sends two bits per cycle outwards and one inwards, giving 1,000 and 500 bits per frame. The rates are 48 and 24 Mbit/s. A stream has 8 to 32 bits, at rates built from 48 or 44.1 kHz, up to four times that.'),
     P('The larger change is discovery. An HD Audio codec describes itself as a tree of small blocks called **widgets** (converters, mixers, pins for sockets), and the driver asks each what it can do with short commands called **verbs**. So one general driver can run many codecs. Linux has one controller driver, plus codec-specific code for real boards’ quirks.'),
     TABLE(['', 'AC’97 link', 'HD Audio link'], [
         ['Clock', '12.288 MHz', '24 MHz'],
@@ -196,7 +196,7 @@ blocks = [
     P('One Intel chipset manual of 2005 ([ICH6](https://people.freebsd.org/~chuckr/audiotech/hdarefman-ich6.pdf)) describes both controllers. Do not assume your computer has either: USB and [Bluetooth](#ble/a2dp) sound devices carry their own converters, and [HDMI carries sound too](#hdmi/control). AC’97 is a fixed timetable with numbered seats. HD Audio is a bigger train that first asks each station what it has.'),
 
     H2('Smaller sound: lossless and lossy', 'smaller'),
-    P('General compressors do poorly on sound, because it rarely repeats byte for byte. But each sample is usually close to the last few. **FLAC** predicts each sample from those before, stores only the miss, and gives small misses short codes (Rice coding, a cousin of [Huffman’s](#codes/huffman)). Decoding returns every sample exactly: lossless. It is like saying “same as yesterday, plus one sock”.'),
+    P('General compressors do poorly on sound, because it rarely repeats byte for byte. But each sample is usually close to the last few. **FLAC** predicts each sample from those before, stores only the miss, and gives small misses [short codes](#codes/huffman). Decoding returns every sample exactly: lossless. It is like saying “same as yesterday, plus one sock”.'),
     P('To get much smaller, something must go. A [lossy](#codes/lossy) audio codec cuts sound into short pieces, looks at which frequencies each holds, and spends its bits where an ear would notice. A loud tone hides quiet ones near it in pitch: **masking**. What is hidden can be stored roughly or not at all. [MP3](https://www.loc.gov/preservation/digital/formats/fdd/fdd000012.shtml) belongs to this family; **Opus** is an openly published example, from 6 to 510 kbit/s.'),
     ASCII('''
      ⟪d:level⟫
@@ -236,7 +236,7 @@ blocks = [
            noise = sum((q / half - v) ** 2 for q, v in zip(out, samples))
            return 10 * math.log10(sum(v * v for v in samples) / noise)
        ''',
-       hints=['`max(low, min(high, v))` keeps `v` between two limits.', 'The factor is 10 here and not 20, because squares are powers.'],
+       hints=['`max(low, min(high, v))` keeps `v` between two limits.', 'Use the power ratio from the rounding example.'],
        starter='''
        import math
 
@@ -381,7 +381,7 @@ blocks = [
             H3('Read the headers'),
             P('Put all seven files into a folder of their own and open a terminal there. On a Mac, `afinfo` prints what a header says. It was not run while this chapter was written, so no output is shown.'),
             SH('afinfo original.wav copy-a.wav copy-b.wav copy-c.wav copy-d.wav copy-e.wav'),
-            P('The starter does the same job everywhere. This is what it printed on Linux for the first file:'),
+            P('The starter reads the header and estimates the level of each listed tone. The unfinished peak calculation measures the largest sample magnitude across the whole recording. Here is the Linux run for the first file.'),
             TERM(sample=False, code='''
             $ python3 measure.py original.wav
             original.wav: 48000 Hz, 24000 samples, 0.500 s
