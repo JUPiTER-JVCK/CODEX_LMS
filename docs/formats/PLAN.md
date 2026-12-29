@@ -1,7 +1,7 @@
 # CODEX_LMS: file formats from `reading material.zip`
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
-> Nothing merges into `main` without his explicit approval. **Status: proposed. Gate 1 is open.**
+> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved by Gotti on 29 December 2026. Next: Phase 0.**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
@@ -10,18 +10,18 @@
 new or longer sections in chapters that exist. Its viewer becomes more formats in the lab the book already has. Its samples are made
 again by our own script. Each piece passes through a brief, an independent check and Gotti before it is built.
 
-## 1. Your decisions
+## 1. Decisions
 
-| # | Question | Recommendation |
+Gotti accepted all six as recommended on 29 December 2026.
+
+| # | Question | Decision |
 | --- | --- | --- |
 | 1 | One viewer or two? | **One.** Extend the lab `fmtanat`. Do not ship File Anatomy's own interface |
 | 2 | Where do formats go that no chapter teaches? | A new section, `explorer`, in the chapter `posters`. It is already the reference place for formats, so no new chapter is needed |
 | 3 | How many formats? | The ones in section 4 first. Then the explorer in groups of at most 12, each with its own gate. Game data and 3D models last, or never |
 | 4 | Missing Corkami posters? | Yes, but only those with a CC BY notice, and you pick from the list |
-| 5 | Branch? | `expand/formats` from `main`. `expand/media` is merged |
+| 5 | Branch? | `expand/formats` from `main`. Until pull request 122 is merged, start it from `expand/media`, which is `main` plus these two documents |
 | 6 | The exclusions of the artefact? | Confirm all. Also ship no `.ksy`, no `.hexpat` and no preset file |
-
-"As recommended" is a complete answer.
 
 ## 2. Rules for this round
 
@@ -144,7 +144,7 @@ A parser there is `parser(b: Uint8Array, B: Builder)`, and `builder(translator('
 
 ### Phase 0: inventory (lead; changes no chapter)
 
-- [ ] Branch `expand/formats` from `main`. Build, and check that `git diff --exit-code -- dist` is empty.
+- [ ] Create the branch `expand/formats` as decision 5 says. Build, and check that `git diff --exit-code -- dist` is empty.
 - [ ] Point `AGENTS.md` and the first line of `CLAUDE.md` at this plan. Add fflate to `NOTICE.md`.
 - [ ] Write `docs/formats/coverage.md`: all 86 formats, with state, home and job. Section 4 already has the 32 articles; check its rows and
       report any you disagree with.
@@ -226,11 +226,14 @@ section there too: the text must be complete without the lab.
 ## 9. Message for Antigravity
 
 ```text
-Gate 1 is not approved in its first form. Read docs/formats/gate1-review.md, then
-docs/formats/PLAN.md, which replaces Options A, B and C. Read CLAUDE.md, docs/restructure/STYLE.md
+Gate 1 is approved with a new plan. Your Options A, B and C are replaced.
+Run git fetch origin. If docs/formats/PLAN.md is in origin/main, create the branch expand/formats from
+origin/main. If not, create it from origin/expand/media, which is main plus the two documents.
+
+Read docs/formats/gate1-review.md, then docs/formats/PLAN.md. Read CLAUDE.md, docs/restructure/STYLE.md
 and docs/ui/STYLE.md as well. The current plan is not the one AGENTS.md names.
 
-Do Phase 0 only, on the branch expand/formats from main. Change no chapter and add no code.
+Do Phase 0 only, on the branch expand/formats. Change no chapter and add no code.
 Keep the archive outside the repository. Run nothing from it and do not open the 36 files in Safety-Labels.csv.
 Use only folders named "File Anatomy" as a source.
 Then stop and show me coverage.md and sources.md.
