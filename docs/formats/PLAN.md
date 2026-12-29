@@ -27,7 +27,7 @@ Gotti accepted all six as recommended on 29 December 2026.
 
 1. The rules in `CLAUDE.md`, `docs/restructure/STYLE.md` and `docs/ui/STYLE.md` apply unchanged.
 2. **The archive stays outside the repo.** No file in it is executed. The 36 files in `Safety-Labels.csv` are not opened, not even in a
-   preview: 31 of them are already unpacked.
+   preview: all of them are already unpacked, five without the warning in their name.
 3. **GPL material is not a source.** Do not translate, port or paraphrase an ImHex pattern. Write a parser from the specification, or from
    a File Anatomy source file. The folders are mixed: **only folders named `File Anatomy` are a source**, never `ImHex` or `Corkami` beside them.
 4. **An article is a claim, not a fact.** Every number, offset and field name is confirmed at the specification or by reading a real file.
@@ -132,7 +132,7 @@ A parser there is `parser(b: Uint8Array, B: Builder)`, and `builder(translator('
 - **Start with FLAC and Matroska.** If either cannot be built this way, stop and report. Do not fall back to embedding the interface.
 - **Every name and description is prose.** It is checked for style, British spelling and truth like a chapter. Corrections go into a list in
   `packages/fileanatomy/`, not into the copied source.
-- The first eight formats are about 356 KB of source with both languages. Measure the pack after two formats, before the other six.
+- The first eight formats need about 560 KB of source with their helpers, both groups about 940 KB, in both languages. Measure the pack after two formats, before the other six.
 - `NOTICE.md` names CycleChain and Apache-2.0. The `LICENSE` and `NOTICE` files stay in the package, and changed files say that they were
   changed. `pe-traits.ts` is not used; it would also need the MIT notice of `pefile`.
 
