@@ -13,7 +13,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = fs.mkdtempSync(path.join(os.tmpdir(), "anatomy-"));
 execFileSync(process.execPath, ["build.mjs"], { cwd: root, env: { ...process.env, ANATOMY_ALL: "1", ANATOMY_OUT: out } });
 const unzip = (f) => gunzipSync(fs.readFileSync(path.join(out, f))).toString("utf8");
-const data = JSON.parse(unzip("anatomy-data.json.gz"));
+const data = JSON.parse(unzip("anatomy-data.json.gz")).formats;
 new Function(unzip("anatomy.js.gz"))();
 const { open } = globalThis.__anatomy;
 

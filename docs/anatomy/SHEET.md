@@ -17,6 +17,7 @@ A **shelf** is one widget in one reference section. It lists formats in groups; 
 │ [←] 0x0 – 0xFF [→]  Go to [0x20]   │ bits · as a number    │
 │ ● signature ● header ● size …      │ [Find a field…] list  │
 ├────────────────────────────────────┴───────────────────────┤
+│ ▸ Reading: Inside an AAC file, byte by byte                │
 │ ▸ Structure, specification and limits                      │
 │ ▸ Questions and answers · 9                                │
 │ ▸ Samples to download · 4                                  │
@@ -39,7 +40,7 @@ A **shelf** is one widget in one reference section. It lists formats in groups; 
 
 - `args`: `{id, title, about, groups: [[group, [{id, name, exts}]]]}` from `SHELF()` in `chapters/anatomy.py`. The list of formats needs no pack.
 - `await __pack('anatomy')`: a script. Put it into a `<script>` element once, as `src/ws-apex.js` does with its pack. It sets `window.__anatomy`: `open(bytes)`, `fieldAt`, `findFields`, `mapSvg`, `bitfield`, `hasBits`, `readings`. The types stand in `packages/anatomy/src/index.ts`.
-- `JSON.parse(await __pack('anatomy-data'))[id]`: `name, exts, mime, summary, sampleNote, samples[{id, file, label, note, bytes, b64}], spec{intro, mapped, limits, links}, faq[{q, a}], articles, links[[text, url]], patterns[[name, text]], imhex[path]`.
+- `JSON.parse(await __pack('anatomy-data'))` is `{formats, articles}`. `formats[id]`: `name, exts, mime, summary, sampleNote, samples[{id, file, label, note, bytes, b64}], spec{intro, mapped, limits, links}, faq[{q, a}], articles[{slug, title}], links[[text, url]], patterns[[name, text]], imhex[path]`. `articles[slug]` is Markdown (headings, lists, tables, code, links); a link to `anatomy:KEY` opens a sheet, one to `anatomy-article:SLUG` an article.
 - `JSON.parse(await __pack('anatomy-imhex'))`: `{licence, topics{topic: [path]}, files{path: text}}`. Unpacked only when somebody opens a pattern.
 - `window.__anatomyOpen(id)` goes to the shelf that holds the format and opens its sheet. The index and links from posters use it.
 - `open()` returns `{model, bytes, faults}`. `model.fields[{o, n, k, name, val, desc, gi, bad, bits}]`, `model.groups[{name, o, n, fs}]`, `model.tour[{o, n, say}]`. Fields are sorted and leave no hole.
@@ -52,7 +53,7 @@ A **shelf** is one widget in one reference section. It lists formats in groups; 
 4. Bytes: 16 columns, 8 below 600 px, in pages of 256 bytes. The offset box takes decimal and `0x`.
 5. Colour is never the only sign. The seven kinds (`sig hdr len dat chk str gap`) map to `--an1` to `--an7` and are named in the legend and in the inspector.
 6. A field that the parser marks as wrong (`bad`) says so in words.
-7. `[text](url)` in `spec` becomes a link. Everything else from the pack is text: use `textContent`, except for the strings from `mapSvg` and `bitfield`, which escape their values themselves (`esc` in `vendor/src/core/bytes.ts`).
+7. `[text](url)` in `spec` becomes a link, and an article is rendered from its Markdown by building elements. Everything else from the pack is text: use `textContent`, except for the strings from `mapSvg` and `bitfield`, which escape their values themselves (`esc` in `vendor/src/core/bytes.ts`).
 8. **Open a file…** reads up to 16 MiB in the page. A file of another placed format switches to its fields and says so; an unknown one shows raw bytes and the best guess.
 9. A sample downloads under its own name through a blob. Samples of programs carry the words "read it, do not run it".
 10. An ImHex pattern is shown unchanged, with its path, a link to its source, its licence line, and a button for the full licence text. It downloads as a file of its own.
@@ -62,7 +63,7 @@ A **shelf** is one widget in one reference section. It lists formats in groups; 
 
 ## The index (`anatomyindex`)
 
-A search box over name, extension and shelf, filtered by **Images · Video · Codecs · Sound · File formats**. One row per placed format opens its sheet through `__anatomyOpen`. The formats marked `pattern` in `coverage.csv` have a row too: it opens the ImHex pattern as text. The rows are an argument made at build time from `placement.json`, `formats.json` and `imhex.json`.
+A search box over name, extension and shelf, filtered by **Images · Video · Codecs · Sound · File formats**. Codecs are the group "Codecs" of `sound#sound-files` and all of `codes#codec-files`; FLAC, MP3, AAC and Ogg answer to Sound as well. File formats are the shelves of `file-reference`. One row per placed format opens its sheet through `__anatomyOpen`. The formats marked `pattern` in `coverage.csv` have a row too: it opens the ImHex pattern as text. The rows are an argument made at build time from `placement.json`, `formats.json` and `imhex.json`.
 
 ## Sheets of our own
 
@@ -71,7 +72,7 @@ The 40 formats marked `write` in `coverage.csv` have no parser. Each is one prog
 ## Tests that must exist
 
 - Every format of every placed shelf opens, in light at 1180 px and dark at 390 px; no wider than its card; no request leaves the page; no button without a name.
-- AAC: 5 regions, 20 fields, tour of 6 steps; selecting byte `0x2` selects "Profile and sample rate" with the value "AAC LC, 22050 Hz"; the 9 questions are there.
+- AAC: 5 regions, 20 fields, tour of 6 steps; selecting byte `0x2` selects "Profile and sample rate" with the value "AAC LC, 22050 Hz"; the 9 questions and the article are there.
 - A file made of a PNG with bytes added at its end names the added bytes.
 - A damaged file (one byte cut from the end of `sample.zip`) says what is wrong and does not throw.
 - An empty file, a file of one byte and a file of 16 MiB + 1 each give a sentence, not an error.

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { english, here } from "../english.mjs";
+import { article, english, here } from "../english.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
@@ -37,6 +37,18 @@ test("no Turkish and no website is left in what the reader sees", () => {
   const seen = JSON.stringify(Object.values(formats).map(({ samples, summary, sampleNote, spec, faq }) => [summary, sampleNote, spec.intro, spec.mapped, spec.limits, faq, samples.map((s) => [s.label, s.note])]));
   assert.doesNotMatch(seen.replaceAll("ş.txt", ""), /[ığşĞŞİ]/);      // a file name in one sample, chosen for its letter
   assert.doesNotMatch(seen, /\b[Tt]his (web)?site\b|\bthis project\b/);
+});
+
+test("articles read without the website", () => {
+  const blog = path.join(root, "vendor/content/blog"), slugs = fs.readdirSync(blog);
+  for (const s of slugs) {
+    const text = article(fs.readFileSync(path.join(blog, s, "en.md"), "utf8"), formats);
+    assert.doesNotMatch(text, /\]\(\/|^---/, s + " has no link into the website");
+    assert.doesNotMatch(text, /\b[Tt]his site\b/, s);
+    for (const [, k] of text.matchAll(/\(anatomy:([\w-]+)\)/g)) assert.ok(formats[k], s + " links to " + k);
+    for (const [, k] of text.matchAll(/\(anatomy-article:([\w-]+)\)/g)) assert.ok(slugs.includes(k), s + " links to " + k);
+  }
+  assert.equal(article("---\na: b\n---\n\nSee [ZIP](/zip/) and [padding](/glossary/padding/).", formats), "See [ZIP](anatomy:zip) and padding.");
 });
 
 test("t(en, tr) becomes its English half, nested templates included", () => {

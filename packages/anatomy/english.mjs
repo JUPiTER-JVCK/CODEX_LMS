@@ -10,6 +10,17 @@ export const here = (s) => s
   .replace(/\bThe site\b/g, "The lab").replace(/\bThis site\b/g, "This lab").replace(/\bthis site\b/g, "this lab")
   .replace(/\bthis project\b/g, "File Anatomy");
 
+/** One article as Markdown: without its front matter, and with links that work in the book. A link to a format becomes anatomy:KEY,
+ *  one to another article anatomy-article:SLUG. Links to the website's glossary and tools keep only their words. */
+export function article(text, formats) {
+  const words = (label, to) => {
+    const [, one, two] = /^\/([\w-]+)\/?(?:([\w-]+)\/?)?(?:[#?].*)?$/.exec(to) ?? [];
+    if (one === "blog" && two) return `[${label}](anatomy-article:${two})`;
+    return one && !two && formats[one] ? `[${label}](anatomy:${one})` : label;
+  };
+  return here(text.replace(/^---\n[\s\S]*?\n---\n+/, "")).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_, label, to) => words(label, to));
+}
+
 const isT = (n) => ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === "t" && n.arguments.length === 2;
 export const parse = (name, text) => ts.createSourceFile(name, text, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS);
 

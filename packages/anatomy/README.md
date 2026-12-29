@@ -5,7 +5,7 @@ File-format sheets for the book: 96 formats, 429 sample files, 672 questions and
 | File | What it is | Changed by |
 | --- | --- | --- |
 | `vendor/` | an unchanged copy, with sizes and SHA-256 in `MANIFEST.json` | `node vendor.mjs CHECKOUT` only |
-| `imhex/` | 322 ImHex patterns and their includes, an unchanged copy under their own licences (GPL-2.0 unless a file says otherwise). Read as text only | `node vendor.mjs CHECKOUT imhex` only |
+| `imhex/` | 312 ImHex patterns, their 10 helper files and the includes, an unchanged copy under their own licences (GPL-2.0 unless a file says otherwise). Read as text only | `node vendor.mjs CHECKOUT imhex` only |
 | `imhex.json` | which patterns belong to which topic of the folder | made once from the folder's index |
 | `placement.json` | the shelves: which chapter and section shows which formats, in which groups, and which are still to be written (`later`) | the lead |
 | `extra.json` | posters the book already has, and where it already teaches a format | the lead |

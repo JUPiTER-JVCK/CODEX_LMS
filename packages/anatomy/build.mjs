@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { english } from "./english.mjs";
+import { article, english } from "./english.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const json = (f) => JSON.parse(fs.readFileSync(path.join(here, f), "utf8"));
@@ -37,13 +37,15 @@ const js = NOTE + (await build({ entryPoints: [path.join(here, "src/index.ts")],
 
 const data = {};
 for (const id of used) {
-  const { parser, topic, home, posters, shelf, patterns, articles, ...f } = formats[id];
+  const { parser, topic, home, posters, shelf, patterns, ...f } = formats[id];
   data[id] = {
     ...f,
     samples: f.samples.map(({ sha256, ...s }) => ({ ...s, b64: fs.readFileSync(path.join(here, "vendor/samples", id, s.file)).toString("base64") })),
     patterns: patterns.map((p) => [path.basename(p), fs.readFileSync(path.join(here, "vendor", p), "utf8")]),
   };
 }
+const slugs = [...new Set(used.flatMap((id) => formats[id].articles.map((a) => a.slug)))].sort();
+const articles = Object.fromEntries(slugs.map((s) => [s, article(fs.readFileSync(path.join(here, "vendor/content/blog", s, "en.md"), "utf8"), formats)]));
 // ImHex patterns are other people's files under their own licences (GPL-2.0 unless a file says otherwise). They travel as text in a
 // pack of their own, unchanged and with the licence, and no code of the book uses them.
 const topics = process.env.ANATOMY_ALL || used.length ? json("imhex.json") : {};
@@ -51,7 +53,7 @@ const imhex = { licence: fs.readFileSync(path.join(here, "imhex/LICENSE"), "utf8
 const out = process.env.ANATOMY_OUT ?? path.join(here, "../../src/packs");
 fs.mkdirSync(out, { recursive: true });
 // Compressed bytes differ between zlib versions, so a pack is rewritten only when what is inside it changed.
-for (const [name, text] of [["anatomy.js.gz", js], ["anatomy-data.json.gz", JSON.stringify(data)], ["anatomy-imhex.json.gz", JSON.stringify(imhex)]]) {
+for (const [name, text] of [["anatomy.js.gz", js], ["anatomy-data.json.gz", JSON.stringify({ formats: data, articles })], ["anatomy-imhex.json.gz", JSON.stringify(imhex)]]) {
   const file = path.join(out, name);
   const same = fs.existsSync(file) && gunzipSync(fs.readFileSync(file)).toString("utf8") === text;
   if (!same) fs.writeFileSync(file, gzipSync(text, { level: 9 }));

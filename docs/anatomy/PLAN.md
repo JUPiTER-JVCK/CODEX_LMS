@@ -3,7 +3,7 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 
-**Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, patterns and web references, all offline.
+**Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
 **Based on:** `main` at `223c728` (29 December 2026, 208 chapters). **Branch:** `expand/anatomy`.
 **Read with it:** [SHEET.md](SHEET.md) (the widget), [coverage.csv](coverage.csv) (all 384 topics), [briefs/](briefs) (one per chapter), [packages/anatomy](../../packages/anatomy/README.md) (the staged source).
@@ -44,9 +44,11 @@ Answered 29 December 2026.
 | J6: an explorer of up to 24 formats in `posters` | shelves with 96 | **drop J6** |
 | Decision 1: only the lab `fmtanat` | the shelf is a second viewer | `fmtanat` stays the lab inside lessons; the shelf serves only reference sections. Same colours, same byte grid |
 | Decision 3: games and 3D models last or never | all | decision 4 above |
-| Decisions 5 and 6, rule 5: 500 KB, no patterns, no samples of others | about 2.6 MB, patterns and samples included | decisions 2 and 3 above |
+| Decisions 5 and 6, rule 5: 500 KB, no patterns, no samples of others | about 2.8 MB, patterns and samples included | decisions 2 and 3 above |
 
-**⛔ Nothing in this section holds until Gotti confirms it at Gate 1.** Until then J6 must not start on either side.
+**⛔ Nothing in this section holds until Gotti confirms it.** Until then J6 must not start on either side.
+
+**The branches stay apart.** Neither is merged into the other, so that each can be released without waiting. The one that is released second first takes in the new `main`, then rebuilds `dist/` and the counts.
 
 ## 3. Where everything goes
 
@@ -56,7 +58,7 @@ Data Representation and Algorithms
 │  ├─ structures
 │  └─ algorithms
 └─ Representing data
-   ├─ formats                         (J1 to J3 of the other plan)
+   ├─ formats                         (unchanged here; J1 to J3 of the other plan)
    ├─ file-reference        NEW       find · archives · documents · data · programs · fonts · disks · models · games
    ├─ codes                 + section codec-files
    ├─ sound                 + section sound-files
@@ -75,6 +77,7 @@ Data Representation and Algorithms
 
 - `file-reference`: part `algo`, `file='0321-file-reference.gm'`, `after='formats'`, in the group "Representing data", needs `formats`. No exercises; one checkpoint. If it falls under the floor of 45 minutes, add it to `OUTSIDE` in `tools/restructure.py` rather than padding it.
 - Each new section stands before `glossary-and-next-steps`: an `H2`, one paragraph, one small table that compares the formats, the shelf.
+- **No empty stubs:** `fonts` and `disks` get their headings only in Phase 3, when their sheets exist.
 - Every section that teaches a format stays its home. The brief lists them; the sheet links there.
 
 ## 4. What is staged
@@ -82,10 +85,10 @@ Data Representation and Algorithms
 | Staged | Where | State |
 | --- | --- | --- |
 | 96 parsers, 429 samples, texts, 41 articles, upstream tests | `packages/anatomy/vendor/` | unchanged copy, each file with its SHA-256 |
-| 322 ImHex patterns and their includes | `packages/anatomy/imhex/`, by topic in `imhex.json` | unchanged copy, equal to the folder's |
+| 312 ImHex patterns, their helper files and includes | `packages/anatomy/imhex/`, by topic in `imhex.json` | unchanged copy, equal to the folder's |
 | Catalogue with 672 questions and 395 web links | `packages/anatomy/formats.json` | generated in English |
-| The shelves | `packages/anatomy/placement.json` | 5 tests pass |
-| Bundler | `packages/anatomy/build.mjs` | everything: 653 + 705 + 568 KB packed, 2.6 MB in the page. `pub.html` is 12.0 MB and may be 16.8 MB |
+| The shelves | `packages/anatomy/placement.json` | 6 tests pass |
+| Bundler | `packages/anatomy/build.mjs` | everything: 653 + 844 + 568 KB packed, 2.8 MB in the page. `pub.html` would grow from 12.0 to about 14.9 MB; the build stops at 16.8 MB |
 | `SHELF()` and the list of placed formats | `chapters/anatomy.py`, `tools/anatomy_formats.py` | tried with no shelf placed |
 | Test that opens every sample | `packages/anatomy/test/parsers.mjs` | **NOT RUN**, see Phase 0 |
 | Briefs, coverage, agent files | `docs/anatomy/`, `.claude/agents/anatomy-*.md` | ready |
@@ -126,10 +129,9 @@ Only the lead changes these.
 
 ### Phase 0: setup (lead only)
 
-- [ ] Merge `origin/expand/formats` into this branch and keep this plan as the first line of `CLAUDE.md` and `AGENTS.md`. Do not write to that branch.
-- [ ] `npm ci`, build, `npm test`. A difference in `dist/` inside a `"z":"…"` string is your Python's zlib, not the book. It was seen here with zlib-ng, together with 16 "is gone" lines from `restructure.py check --phase 4` on an untouched `main`. Compare with CI.
-- [ ] `npm run test:parsers -w @codex/anatomy`. Expected: 96 pass. It runs third-party code for the first time: if your session asks for permission, show Gotti this line and wait. Report a failure; never edit `vendor/`. After it passes, add it to `test`.
-- **⛔ Gate 1:** the results, and section 2 for his yes or no.
+- [ ] `npm ci`, `tools/chapters.py`, `tools/build.py`, `npm test`, `tools/anatomy_formats.py --check`. A difference in `dist/` inside a `"z":"…"` string is your Python's zlib, not the book. It was seen here with zlib-ng, together with 16 "is gone" lines from `restructure.py check --phase 4` on an untouched `main`. Compare with CI.
+- [ ] `npm run test:parsers -w @codex/anatomy`. It has 96 cases, one per format. It runs third-party code for the first time: if your session asks for permission, show Gotti this line and wait. The test was written without being run, so read a failure before you blame the parser: a sample may rightly be recognised as a neighbouring format, or say "NaN" on purpose. Correct the test in that case, and never `vendor/`. After it passes, add it to `test`.
+- **⛔ Gate 1:** the results, and section 2 if it is still open.
 
 ### Phase 1: the widget and the pilot
 
@@ -159,6 +161,7 @@ Only the lead changes these.
 
 ### Phase 4: release
 
+- [ ] Take in the new `main`, `docs/formats` included if it was released first.
 - [ ] Links between the poster gallery and the sheets; at most one sentence in each home.
 - [ ] `fresh-reader` on the five chapters, counts, wiki, `tools/sync_docs.py`, full CI.
 - **⛔ Gate 5:** pull request into `main`. Merging publishes a prerelease, so wait for a second clear yes.
@@ -174,13 +177,13 @@ Only the lead changes these.
 
 ## 9. How to run it
 
-**Tool:** Claude Code, a cloud session on this repository, branch `expand/anatomy`. It needs neither the Mac nor the folder.
-**Lead:** Opus, high effort. The agent files set the others.
+**Tool:** Claude Code or Codex, a cloud session on this repository, branch `expand/anatomy`. It needs neither the Mac nor the folder.
+**Lead:** in Claude Code, Opus with high effort; the agent files set the others. Codex does not load `.claude/agents/`: whoever takes a role there reads its file first, and the checker is a new session that did not write the work.
 **Network:** package managers, `cdn.playwright.dev`, `playwright.download.prss.microsoft.com`, and web access for the specifications in Phase 3.
 
 ```text
 You are the lead. Work on the existing branch expand/anatomy and commit there.
-Read CLAUDE.md, docs/anatomy/PLAN.md, docs/anatomy/SHEET.md and packages/anatomy/README.md.
+Read AGENTS.md, CLAUDE.md, docs/anatomy/PLAN.md, docs/anatomy/SHEET.md and packages/anatomy/README.md.
 Everything is staged. Do Phase 0, report the results and stop at Gate 1.
 Never write to expand/formats or expand/media, and never merge into main without my yes.
 ```
