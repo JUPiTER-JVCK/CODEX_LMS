@@ -2,7 +2,7 @@
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved and Phase 0 checked on 29 December 2026.
-> Gotti approved the brief for J1 at Gate 2 the same day. J1 is built and passed its check ([research/J1.build-review.md](research/J1.build-review.md)). Next: Gate 3, which is Gotti's decision.**
+> J1 is built, and Gotti approved it at Gate 3 the same day. It is the model for the other jobs. Next: the briefs for J2, J3 and J5 (Phase 1), then Gate 2 for each.**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
@@ -52,6 +52,21 @@ Gotti accepted all six as recommended on 29 December 2026. After Phase 0 he deci
 | Commands and their output | `TERM` or a command card | Run it. A Mac command that was not run is marked NOT RUN, and Gotti is asked for its output |
 | Quiz or question | `Q` or `EX` with a new, permanent ID | Try at least three wrong solutions against the check |
 | Corkami poster | AVIF through `tools/posters.py` | Only with a CC BY notice; new row in `data/posters/list.txt` |
+
+### What J1 taught
+
+Gotti approved J1 at Gate 3 without changes. Its section `formats#packages` is the model: text, table, picture, then the lab. These points were found while checking it,
+and they apply to every later brief and build:
+
+1. **A link promises only what its target teaches.** Open the target section and read it before writing "shows how". J1 promised something `c-memory` does not contain.
+2. **"Earlier" and "later" follow the order of the book.** Check the place of both chapters. A term from a later chapter is explained in the sentence that first uses it.
+3. **Goals, summary, questions and glossary say the same as the section.** Compare them line by line. J1's summary gave a DMG something the section denies.
+4. **At most two or three figures in a sentence,** and only figures that the reader can see in the lab or in a command. The rest is left out.
+5. **"May" stays "may".** Limiting words come from the source. A claim about privileges or danger names the default first.
+6. **The brief holds every text a reader will see:** section, table title, lab subtitle, notes, messages, questions, glossary definitions, and additions to "See it for real". What a reader needs, such as a file, must be within the reader's reach.
+7. **A check must be able to fail.** It compares the text with real bytes, or with bytes built from the fields in the source, never a constant with itself.
+8. **No long dash** in text a reader sees. Messages from a parser go through `esc()` and appear in the page, because `fmtanat` does not show `err`.
+9. **Two commits for each build:** the sources first, then `dist/` and the generated tables by the lead.
 
 ## 4. Where everything goes
 
@@ -228,4 +243,38 @@ section there too: the text must be complete without the lab.
 
 ## 9. Message for Antigravity
 
-None. J1 waits at Gate 3. The message for the next briefs goes here once Gotti has read the section and approved it.
+```text
+Gotti has approved J1 at Gate 3. It is the model for the other jobs. Now write three briefs: J2, J3 and J5.
+Build nothing yet, and do not start J6.
+
+1. On the branch expand/formats, run git fetch origin, then git merge origin/expand/media.
+2. Read docs/formats/PLAN.md again, above all "What J1 taught" in section 3, the rows of the three jobs in
+   section 4, and Phase 1. Use docs/formats/research/J1.md as the form and formats#packages as the model.
+3. For each job write docs/formats/research/JOB.md and JOB-checks.py, following .claude/agents/researcher.md
+   with docs/formats/ where it says docs/media/. Make one commit for each brief, in this order:
+   - J2, formats#carving, after polyglots. One Python exercise, no lab. First read itp-magic, forensics,
+     sec-files and formats#polyglots, and list what they already say about carving. Teach only what is
+     missing, and link the rest. Try at least three wrong solutions against the check of the exercise.
+     Also write the one table for codes#lz (raw DEFLATE, zlib, gzip) and the one sentence on BMP. Read
+     Raymond Chen's article for that sentence. If it does not support the reason, leave the sentence out.
+   - J3, formats#heic, after jpeg, with the lab "avif". The section is about a HEIC photo, the lab shows an
+     AVIF, so say plainly what the two share and where they differ. The sample is our own, small, and made by
+     tools/make_samples.py. If it cannot be made, stop and tell me.
+   - J5, subsection page-bytes in db-engine#pages, with the lab "sqlite": one table page that is not page 1,
+     because page 1 begins with the file header. Its header, the cell pointers and one row. Link
+     itp-phone#practice and itp-phone#deleted. Also write the text, at most two sentences and a link, that
+     takes the reader from crypto-pki#x509 to itp-cert#der.
+4. Confirm every fact at a primary source. For J3 the ISO standards are not free: name the public page you used
+   instead, and leave out what you cannot confirm.
+5. Give the minutes by the formula. formats has 160 now. J2 and J3 together may add at most 40, and no chapter
+   goes over 200. db-engine has 155 now.
+6. Run the three checks files until each exits 0, and python3.12 tools/consistency.py. J1-checks.py is a
+   pre-build check and now fails on purpose. Leave it as it is.
+
+Change no chapter and add no code to the book. Run nothing from the archive and do not open the 36 files in
+Safety-Labels.csv. Use only folders named "File Anatomy" as a source.
+
+Commit and push expand/formats. Do not push to main and do not merge into it. Then stop and report for each
+brief: the commit, the result of its checks, the minutes, every claim left UNVERIFIED and your open questions.
+Another agent checks the briefs before Gate 2.
+```
