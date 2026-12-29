@@ -2,7 +2,7 @@
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved and Phase 0 checked on 29 December 2026.
-> Next: the three fixes in [phase0-review.md](phase0-review.md), then Phase 1, beginning with the brief for J1.**
+> The brief for J1 was checked the same day: FIX. Next: the eight findings in [research/J1.review.md](research/J1.review.md), then Gate 2 for J1.**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
@@ -229,22 +229,22 @@ section there too: the text must be complete without the lab.
 ## 9. Message for Antigravity
 
 ```text
-Phase 0 is checked. sources.md passes, coverage.md needs three fixes, and Gotti has dropped J4 and made J5 smaller.
+The brief for J1 is checked: FIX, with eight findings. The structure, the lab, the sample and the minutes stay.
+The three Phase 0 fixes are right.
 
 1. On the branch expand/formats, run git fetch origin, then git merge origin/expand/media.
-2. Read docs/formats/phase0-review.md and read docs/formats/PLAN.md again. The plan has changed.
-3. Fix the three rows in docs/formats/coverage.md that the review names. X.509 becomes taught, with the home
-   itp-cert#der and no job. Correct the counts and the notes at the end to match. In sources.md, move the
-   X.509 article, parser and guide from used to excluded, and correct the totals.
-4. Write the brief for J1 only: docs/formats/research/J1.md and J1-checks.py, as Phase 1 of the plan says.
-   Follow .claude/agents/researcher.md, but use docs/formats/ where it says docs/media/.
-   Confirm every fact at a primary source. Run the checks file until it exits 0.
-5. Run python3.12 tools/consistency.py. If it cannot list the terminal reader's chapters, run npm ci in
-   apps/tui first.
+2. Read docs/formats/research/J1.review.md. Fix all eight findings in docs/formats/research/J1.md and
+   J1-checks.py. If you disagree with one, leave the text as it is and give me the source.
+3. Plan with these answers to the open questions: no PROJECT block; the inspection commands go into
+   formats#real, without output and with a file of the reader's own; the J1 builder makes the edit in
+   sec-supply#lock in the same commit. Gotti confirms them at Gate 2.
+4. Write the exact text for formats#real and the definitions of the seven glossary terms into the brief.
+5. Recompute the words and minutes. Run J1-checks.py until it exits 0, and python3.12 tools/consistency.py.
+6. Report one line for each finding: what you changed and where.
 
-Change no chapter and add no code to the book. Run nothing from the archive and do not open the 36 files in
-Safety-Labels.csv. Use only folders named "File Anatomy" as a source.
+Change only J1.md and J1-checks.py. Change no chapter and add no code to the book. Run nothing from the
+archive and do not open the 36 files in Safety-Labels.csv.
 
-Commit and push expand/formats. Do not push to main and do not merge into it. Then stop, show me J1.md, and
-wait. Another agent checks the brief before you write the next one.
+Commit and push expand/formats. Do not push to main and do not merge into it. Then stop and wait. Do not
+start another brief or the build.
 ```
