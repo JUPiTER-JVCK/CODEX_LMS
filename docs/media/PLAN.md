@@ -198,8 +198,11 @@ approval to merge into `main`.
 **Wave B** is built by another agent on `media/wave-b` (Gotti, 28 December 2026). When Gotti says it is
 ready, a different agent checks each chapter against its brief, and the lead makes the lead-only changes.
 Gotti said so the same day. `video` (115 minutes) is merged first and `streaming` (120) second. A
-different agent compared each with its brief (`*.build-review.md`), and the corrections are in. It waits
-at Gate B. The builder's own report is `docs/media/research/wave-b-report.md`.
+different agent compared each with its brief (`*.build-review.md`), and the corrections are in. The
+builder's own report is `docs/media/research/wave-b-report.md`. Gate B: Gotti approved it on
+29 December 2026 and asked for a stricter `test/video.py`. This is no approval to merge into `main`.
+
+**Wave C** has started: `hdmi`, `ble` and `hardware`, one builder each.
 
 - [ ] Start a builder only for a topic Gotti has approved, and commit its brief first.
 - [ ] No empty stubs. A chapter links only to chapters already in the branch.
@@ -221,6 +224,7 @@ at Gate B. The builder's own report is `docs/media/research/wave-b-report.md`.
 - [ ] `fresh-reader` reads each new chapter; fix what it trips on.
 - [ ] Update counts and records: Apple test chapter count (202 → 208), `test/navviz.py`,
       `docs/restructure/BLUEPRINT.md`, the ledger, glossary homes.
+- [ ] `test/forensics.py` sometimes stops while it waits for a download. Fix the cause (Gotti, 29 December 2026).
 - [ ] `python3.12 tools/sync_docs.py`; full CI.
 - **⛔ Gate 4:** final pull request into `main`. Merging publishes a prerelease, so wait for a
   second clear yes before merging.
