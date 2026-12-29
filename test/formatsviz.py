@@ -519,7 +519,7 @@ def sqlite(pg):
         emptyOk: empty.fields.length === 0 && check(empty, 0, true),
         emptyText: renderText(empty, new Uint8Array(0)),
         emptyKind: empty.kind,
-        badTypeOk: badType.fields.length === 0 && check(badType, badTypeU.length, true),
+        badTypeOk: badType.fields.length === 0 && check(badType, badTypeU.length, false),
         badTypeText: renderText(badType, badTypeU),
         badTypeKind: badType.kind,
         halfOk: half.fields.length > 0 && check(half, halfU.length, false),

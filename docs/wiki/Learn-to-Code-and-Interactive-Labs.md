@@ -77,7 +77,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Databases and Data Analysis | `#csv` | `art`, `csvtrace`, `csvparse`, `codestep` |
 | Databases and Data Analysis | `#sql` | `art`, `sqlplay`, `sqljoin`, `codestep`, `sqlframe`, `sqlbench` |
 | Databases and Data Analysis | `#sql-analytics` | `art`, `sqlplay` |
-| Databases and Data Analysis | `#db-engine` | `art`, `apex`, `sqlplay` |
+| Databases and Data Analysis | `#db-engine` | `art`, `fmtanat`, `apex`, `sqlplay` |
 | Databases and Data Analysis | `#db-tx` | `art`, `sqlplay`, `apex` |
 | Databases and Data Analysis | `#datascience` | `art`, `dsstats`, `codetry`, `dsmix` |
 | Databases and Data Analysis | `#stats` | `art`, `statsim`, `apex` |

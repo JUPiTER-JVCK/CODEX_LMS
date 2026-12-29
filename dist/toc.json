@@ -9157,10 +9157,10 @@
    "id": "db-engine",
    "num": 65,
    "title": "Inside a Database: Pages, Indexes and Plans",
-   "sub": "Open the engine and see why one query takes a millisecond and another nine seconds.",
+   "sub": "Open the engine, see why one query takes a millisecond and another nine seconds, and read one SQLite table page byte by byte.",
    "part": "data",
    "section": "Tables and databases",
-   "time": 155,
+   "time": 165,
    "level": "intermediate",
    "sections": [
     {
@@ -9225,7 +9225,8 @@
     "dbeng-ex-lsm",
     "dbeng-ex-lru",
     "dbeng-ex-depth",
-    "dbeng-check"
+    "dbeng-check",
+    "dbeng-page-check"
    ]
   },
   {

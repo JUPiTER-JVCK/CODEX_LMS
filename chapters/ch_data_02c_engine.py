@@ -279,7 +279,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('db-engine', 'Inside a Database: Pages, Indexes and Plans',
-                  'Open the engine, see why one query takes a millisecond and another nine seconds, and read one SQLite table page byte by byte.', 'sql-analytics', 155,
+                  'Open the engine, see why one query takes a millisecond and another nine seconds, and read one SQLite table page byte by byte.', 'sql-analytics', 165,
                   ['Estimate the cost of a query from the pages it reads',
                    'Read a query plan and choose an index',
                    'Explain B-trees, LSM trees and column stores',
