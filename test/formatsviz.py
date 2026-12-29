@@ -400,6 +400,14 @@ def avif(pg):
       const smallU = new Uint8Array(u);
       smallU.set([0x00, 0x00, 0x00, 0x04], 32);
       const small = P(smallU);
+      const bigBadU = new Uint8Array(u);
+      bigBadU.set([0x00, 0x00, 0x00, 0x01], 32);
+      bigBadU.set([0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08], 40);
+      const bigBad = P(bigBadU);
+      const infeBadU = new Uint8Array(u);
+      infeBadU.set([0x00, 0x00, 0x00, 0x0c], 135);
+      const infeBad = P(infeBadU);
+      const imgEl = document.querySelectorAll('.wmount[data-w="fmtanat"]')[5].querySelector('img');
       const ilocOff = good.fields.find(f => f.name === 'item 1 offset');
       const ilocLen = good.fields.find(f => f.name === 'item 1 length');
       const mdatData = good.fields.find(f => f.name === 'AV1 coded image');
@@ -410,6 +418,7 @@ def avif(pg):
         ilocOk: ilocOff && ilocLen && mdatData && Number(ilocOff.val) === mdatData.o && Number(ilocLen.val) === mdatData.n && Number(ilocOff.val) + Number(ilocLen.val) === u.length,
         ispeOk: ispe && ispe.val === '48 x 32 px',
         av01Ok: av01 && av01.val === 'av01',
+        imgOk: !!(imgEl && imgEl.classList.contains('fm-pix') && imgEl.complete && imgEl.naturalWidth === 48 && imgEl.naturalHeight === 32),
         emptyOk: empty.fields.length === 0 && check(empty, 0, true),
         emptyText: renderText(empty, new Uint8Array(0)),
         emptyKind: empty.kind,
@@ -422,11 +431,18 @@ def avif(pg):
         smallOk: small.fields.length > 0 && check(small, smallU.length, false),
         smallText: renderText(small, smallU),
         smallKind: small.kind,
+        bigBadOk: bigBad.fields.length > 0 && check(bigBad, bigBadU.length, false),
+        bigBadText: renderText(bigBad, bigBadU),
+        bigBadKind: bigBad.kind,
+        infeBadOk: infeBad.fields.length > 0 && check(infeBad, infeBadU.length, false),
+        infeBadText: renderText(infeBad, infeBadU),
+        infeBadKind: infeBad.kind,
       };
     }""")
     expect(res['goodOk'], 'avif: all 35 fields lie in bounds, non-overlapping, covering all 632 bytes')
     expect(res['ilocOk'], 'avif: iloc offset and length point cleanly inside mdat')
     expect(res['ispeOk'] and res['av01Ok'], 'avif: ispe is 48 x 32 px and item type is av01')
+    expect(res['imgOk'], 'avif: preview uses .fm-pix and decodes 48x32')
     expect(res['emptyOk'] and '8 bytes' in res['emptyText'] and 'invalid' in res['emptyKind'],
            'avif: empty file returns 0 fields and visible error (%r)' % res['emptyText'])
     expect(res['halfOk'] and 'truncated' in res['halfText'] and 'truncated' in res['halfKind'],
@@ -435,6 +451,10 @@ def avif(pg):
            'avif: FF FF FF FF box size stops safely with visible error (%r)' % res['ffText'])
     expect(res['smallOk'] and 'Invalid box size' in res['smallText'] and 'invalid' in res['smallKind'],
            'avif: box size < 8 stops safely with visible error (%r)' % res['smallText'])
+    expect(res['bigBadOk'] and 'Invalid box size' in res['bigBadText'] and 'invalid' in res['bigBadKind'],
+           'avif: 64-bit box size < 16 stops safely with visible error (%r)' % res['bigBadText'])
+    expect(res['infeBadOk'] and 'Invalid infe box size' in res['infeBadText'] and 'invalid' in res['infeBadKind'],
+           'avif: infe box size < 20 stops safely with visible error (%r)' % res['infeBadText'])
     l.locator('tr[data-row="2"]').focus()
     pg.keyboard.press('Enter')
     expect('avif' in txt(l.locator('[data-det]')), 'avif: Enter on table row 2 shows major brand avif')
@@ -511,6 +531,10 @@ def sqlite(pg):
       const half = P(halfU);
       const ffU = new Uint8Array(u); ffU.set([0xff, 0xff], 3);
       const ff = P(ffU);
+      const resStU = new Uint8Array(u); resStU[483] = 10;
+      const resSt = P(resStU);
+      const ovlU = new Uint8Array(u); ovlU[497] = 2;
+      const ovl = P(ovlU);
       const ptrs = good.fields.filter(f => f.name.startsWith('cell pointer ')).map(f => Number(f.val));
       return {
         goodOk: good.fields.length === 24 && check(good, u.length, true),
@@ -528,6 +552,12 @@ def sqlite(pg):
         ffOk: ff.fields.length > 0 && check(ff, ffU.length, false),
         ffText: renderText(ff, ffU),
         ffKind: ff.kind,
+        resStOk: resSt.fields.length > 0 && check(resSt, resStU.length, false),
+        resStText: renderText(resSt, resStU),
+        resStKind: resSt.kind,
+        ovlOk: ovl.fields.length > 0 && check(ovl, ovlU.length, false),
+        ovlText: renderText(ovl, ovlU),
+        ovlKind: ovl.kind,
       };
     }""")
     expect(res['goodOk'], 'sqlite: all 24 fields lie in bounds, non-overlapping, covering all 512 bytes')
@@ -542,6 +572,10 @@ def sqlite(pg):
            'sqlite: half file stops safely with visible error (%r)' % res['halfText'])
     expect(res['ffOk'] and 'truncated' in res['ffText'] and 'truncated' in res['ffKind'],
            'sqlite: FF FF cell count clamps safely with visible error (%r)' % res['ffText'])
+    expect(res['resStOk'] and 'reserved serial type 10' in res['resStText'] and 'invalid' in res['resStKind'],
+           'sqlite: reserved serial type 10 stops safely without overlap (%r)' % res['resStText'])
+    expect(res['ovlOk'] and 'overlaps' in res['ovlText'] and 'invalid' in res['ovlKind'],
+           'sqlite: column extending past next cell stops safely without overlap (%r)' % res['ovlText'])
     l.locator('tr[data-row="5"]').focus()
     pg.keyboard.press('Enter')
     expect('502' in txt(l.locator('[data-det]')), 'sqlite: Enter on table row 5 shows pointer 502')
