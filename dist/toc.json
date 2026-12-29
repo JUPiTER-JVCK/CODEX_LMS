@@ -5287,10 +5287,10 @@
    "id": "formats",
    "num": 31,
    "title": "File Formats",
-   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once",
+   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once",
    "part": "algo",
    "section": "Representing data",
-   "time": 145,
+   "time": 160,
    "level": "intermediate",
    "sections": [
     {
@@ -5336,6 +5336,11 @@
     {
      "id": "mac-formats",
      "text": "What macOS files are made of",
+     "level": 2
+    },
+    {
+     "id": "packages",
+     "text": "Packages and installers",
      "level": 2
     },
     {
@@ -5392,7 +5397,8 @@
     "fmt-ex-sniff",
     "fmt-ex-png-chunks",
     "fmt-ex-wav",
-    "fmt-checkpoint"
+    "fmt-checkpoint",
+    "fmt-pkg-check"
    ]
   },
   {
