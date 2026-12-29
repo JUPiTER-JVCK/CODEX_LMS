@@ -483,13 +483,37 @@ def avif(pg):
 
 
 def sqlite(pg):
+    pg.goto('about:blank')
     pg.goto(BASE + 'db-engine')
-    pg.wait_for_timeout(500)
+    pg.wait_for_timeout(600)
+    win_y0 = pg.evaluate("() => window.scrollY")
     has_widget = pg.locator('.wmount[data-w="fmtanat"]').count() >= 1
     has_parser = pg.evaluate("() => !!(window.__fmt && typeof window.__fmt.P.sqlite === 'function')")
     expect(has_widget and has_parser, 'sqlite: fmtanat lab in db-engine and P.sqlite parser exist')
     if not (has_widget and has_parser):
         return
+    init = pg.evaluate("""() => {
+      const el = document.querySelectorAll('.wmount[data-w="fmtanat"]')[0];
+      const det = el.querySelector('[data-det]').innerText;
+      const hb = el.querySelector('.fm-hex');
+      const on = hb && hb.querySelector('.fm-hx i.on');
+      if (!hb || !on) return { det, scrollY: window.scrollY, hasOn: false };
+      const hr = hb.getBoundingClientRect();
+      const or = on.getBoundingClientRect();
+      return {
+        det,
+        scrollY: window.scrollY,
+        hasOn: true,
+        hexTop: hb.scrollTop,
+        visible: or.top >= hr.top && or.bottom <= hr.bottom,
+        off: on.getAttribute('data-o'),
+      };
+    }""")
+    expect(win_y0 == 0 and init['scrollY'] == 0, 'sqlite: initial selection does not scroll the page (%s -> %s)' % (win_y0, init['scrollY']))
+    expect('row 3: payload size' in init['det'] and '480' in init['det'],
+           'sqlite: opens with row 3: payload size selected (%r)' % init['det'])
+    expect(init.get('hasOn') and init.get('off') == '480' and init.get('hexTop', 0) > 0 and init.get('visible'),
+           'sqlite: hex panel scrolls to show offset 480 (%s)' % init)
     l = pg.locator('.wmount[data-w="fmtanat"]').nth(0)
     l.scroll_into_view_if_needed()
     pg.wait_for_timeout(500)
