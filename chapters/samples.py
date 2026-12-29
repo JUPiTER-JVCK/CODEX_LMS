@@ -15,6 +15,7 @@ FILES = {
     'webp': ('desk.webp', 'webp', 'WebP'), 'tar': ('notes.tar', 'tar', 'tar'), 'docx': ('report.docx', 'docx', '.docx'),
     'bplist': ('lab.api.plist', 'bplist', 'binary plist'), 'fat': ('universal', 'fat', 'universal binary'),
     'xar': ('hello.xar', 'xar', 'xar (.pkg)'), 'icns': ('app.icns', 'icns', '.icns'),
+    'deb': ('hello.deb', 'deb', 'DEB (.deb)'),
 }
 
 

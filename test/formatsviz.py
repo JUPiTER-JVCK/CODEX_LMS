@@ -91,6 +91,22 @@ def sample_files():
            'universal: a fat header with 2 slices, each a Mach-O')
     x = samples.raw('hello.xar')
     expect(x[:4] == b'xar!', 'hello.xar: starts with xar!')
+    deb_raw = samples.raw('hello.deb')
+    expect(deb_raw[:8] == b'!<arch>\n' and len(deb_raw) == 576, 'hello.deb: starts with !<arch>\\n and is 576 bytes')
+    pos, deb_members = 8, []
+    while pos + 60 <= len(deb_raw):
+        name = deb_raw[pos:pos + 16].decode('ascii').rstrip()
+        sz = int(deb_raw[pos + 48:pos + 58].decode('ascii').strip())
+        assert deb_raw[pos + 58:pos + 60] == b'`\n'
+        deb_members.append((name, pos, deb_raw[pos + 60:pos + 60 + sz]))
+        pos += 60 + sz + (sz & 1)
+    expect([m[0] for m in deb_members] == ['debian-binary', 'control.tar.gz', 'data.tar.gz'], 'hello.deb: three ar members in deb(5) order')
+    expect(deb_members[0][2] == b'2.0\n' and deb_raw[353:354] == b'\n', 'hello.deb: debian-binary is 2.0\\n and offset 353 holds the 0x0A pad byte')
+    with tarfile.open(fileobj=io.BytesIO(deb_members[1][2]), mode='r:gz') as t:
+        expect('./control' in t.getnames() and b'Package: hello-codex' in t.extractfile('./control').read(), 'hello.deb: control.tar.gz holds ./control')
+    with tarfile.open(fileobj=io.BytesIO(deb_members[2][2]), mode='r:gz') as t:
+        expect('./usr/share/doc/hello-codex/README.txt' in t.getnames() and t.extractfile('./usr/share/doc/hello-codex/README.txt').read() == b'Hello from inside a Debian package.\n',
+               'hello.deb: data.tar.gz holds README.txt')
     ic = samples.raw('app.icns')
     expect(ic[:4] == b'icns' and struct.unpack('>I', ic[4:8])[0] == len(ic), 'app.icns: the length field is the file size')
     ph = samples.raw('photo.jpg')
@@ -206,6 +222,125 @@ def macos(pg):
     pg.wait_for_timeout(200)
     wh = p.locator('img').evaluate_all("a => a.map(i => i.naturalWidth)")
     expect(wh == [16, 32], 'macos: the .icns holds 16 and 32 pixel PNGs (%s)' % wh)
+
+
+def deb(pg):
+    pg.goto(BASE + 'formats')
+    pg.wait_for_timeout(500)
+    has_widget = pg.locator('.wmount[data-w="fmtanat"]').count() >= 5
+    has_parser = pg.evaluate("() => !!(window.__fmt && typeof window.__fmt.P.deb === 'function')")
+    expect(has_widget and has_parser, 'deb: fifth fmtanat lab and P.deb parser exist')
+    if not (has_widget and has_parser):
+        return
+    l = pg.locator('.wmount[data-w="fmtanat"]').nth(4)
+    l.scroll_into_view_if_needed()
+    pg.wait_for_timeout(500)
+    expect('576 bytes' in txt(l.locator('[data-kind]')) and '31 fields' in txt(l.locator('[data-kind]')),
+           'deb: kind banner shows 576 bytes and 31 fields (%s)' % txt(l.locator('[data-kind]')))
+    l.get_by_text('All fields as a table').click()
+    tbl_text = txt(l.locator('[data-tbl]'))
+    expect('!<arch>\\n' in tbl_text and 'debian-binary' in tbl_text and 'control.tar.gz' in tbl_text and 'data.tar.gz' in tbl_text and '2.0\\n' in tbl_text,
+           'deb: table shows !<arch>\\n, all three members and 2.0\\n')
+    res = pg.evaluate("""() => {
+      const ch = window.__BOOK.chapters.find(c => c.id === 'formats');
+      const ws = ch.blocks.filter(b => b.t === 'widget' && b.name === 'fmtanat');
+      const bin = atob(ws[4].args.samples[0].b64);
+      const u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      const P = window.__fmt.P.deb;
+      const check = (parsed, len, full) => {
+        let prev = 0;
+        for (const f of parsed.fields) {
+          if (f.o < 0 || f.n < 0 || f.o + f.n > len || f.o < prev) return false;
+          if (full && f.o !== prev) return false;
+          prev = f.o + f.n;
+        }
+        return !full || prev === len;
+      };
+      const renderText = (parsed, data) => {
+        const el = document.createElement('div');
+        document.body.appendChild(el);
+        parsed.render(el, data);
+        const t = el.innerText;
+        el.remove();
+        return t;
+      };
+      const good = P(u);
+      const empty = P(new Uint8Array(0));
+      const halfU = u.subarray(0, 288);
+      const half = P(halfU);
+      const ffU = new Uint8Array(u);
+      ffU.set([0xff, 0xff, 0xff, 0xff], 120);
+      const ff = P(ffU);
+      const bigU = new Uint8Array(u);
+      '9999999999'.split('').forEach((c, i) => { bigU[120 + i] = c.charCodeAt(0); });
+      const big = P(bigU);
+      return {
+        len: u.length,
+        sig: good.fields[0],
+        names: good.fields.filter(f => f.name.endsWith(': name')).map(f => [f.o, f.val]),
+        ver: good.fields[7],
+        pad: good.fields[19],
+        crcs: good.fields.filter(f => f.name.endsWith('CRC-32')).map(f => f.val),
+        isizes: good.fields.filter(f => f.name.endsWith('uncompressed size')).map(f => f.val),
+        goodOk: good.fields.length === 31 && check(good, u.length, true),
+        emptyOk: empty.fields.length === 0 && check(empty, 0, true),
+        emptyText: renderText(empty, new Uint8Array(0)),
+        emptyKind: empty.kind,
+        halfOk: half.fields.length === 15 && check(half, halfU.length, false),
+        halfText: renderText(half, halfU),
+        halfKind: half.kind,
+        ffOk: ff.fields.length < 31 && check(ff, ffU.length, false),
+        ffText: renderText(ff, ffU),
+        ffKind: ff.kind,
+        bigOk: big.fields.length < 31 && check(big, bigU.length, false),
+        bigText: renderText(big, bigU),
+        bigKind: big.kind,
+      };
+    }""")
+    expect(res['sig']['o'] == 0 and res['sig']['n'] == 8 and res['sig']['val'] == '!<arch>\\n', 'deb: signature is !<arch> and newline in 8 bytes at offset 0')
+    expect(res['names'] == [[8, 'debian-binary'], [72, 'control.tar.gz'], [354, 'data.tar.gz']], 'deb: members appear in order at offsets 8, 72 and 354 (%s)' % res['names'])
+    expect(res['ver']['o'] == 68 and '2.0' in res['ver']['val'], 'deb: debian-binary holds 2.0 at offset 68')
+    expect(res['pad']['o'] == 353 and res['pad']['n'] == 1 and '0x0A' in res['pad']['val'], 'deb: odd control.tar.gz gets 0x0A pad byte at offset 353')
+    expect(res['crcs'] == ['87d34f8b', '984fe57c'] and res['isizes'] == ['2048 bytes', '2048 bytes'], 'deb: gzip CRC-32 and ISIZE values match (%s)' % res['crcs'])
+    expect(res['goodOk'], 'deb: all 31 fields lie in bounds, non-overlapping, covering all 576 bytes')
+    expect(res['emptyOk'] and '!<arch>' in res['emptyText'] and 'invalid' in res['emptyKind'],
+           'deb: empty file returns 0 fields and visible !<arch> error (%r)' % res['emptyText'])
+    expect(res['halfOk'] and 'truncated' in res['halfText'] and '156 of 221' in res['halfText'] and 'truncated' in res['halfKind'],
+           'deb: half file returns 15 safe fields and visible truncation error (%r)' % res['halfText'])
+    expect(res['ffOk'] and 'Invalid size' in res['ffText'] and 'invalid' in res['ffKind'],
+           'deb: FF FF FF FF size field stops safely with visible error (%r)' % res['ffText'])
+    expect(res['bigOk'] and 'truncated' in res['bigText'] and 'truncated' in res['bigKind'],
+           'deb: 9999999999 ASCII size field clamps safely with visible error (%r)' % res['bigText'])
+    prev = txt(l.locator('[data-prev]'))
+    for want in ('ar tv hello.deb', 'debian-binary', 'control.tar.gz', 'data.tar.gz',
+                 'Package: hello-codex', './usr/share/doc/hello-codex/README.txt', 'Hello from inside a Debian package.'):
+        expect(want in prev, 'deb: preview shows %r' % want)
+    l.locator('tr[data-row="7"]').focus()
+    pg.keyboard.press('Enter')
+    expect('2.0\\n' in txt(l.locator('[data-det]')), 'deb: Enter on table row 7 shows 2.0\\n')
+    l.locator('tr[data-row="19"]').focus()
+    pg.keyboard.press(' ')
+    expect('353' in txt(l.locator('[data-det]')) and '0x0A' in txt(l.locator('[data-det]')), 'deb: Space on table row 19 shows offset 353 and 0x0A')
+    pg.set_viewport_size({'width': 390, 'height': 800})
+    pg.wait_for_timeout(200)
+    wide = pg.evaluate("""() => {
+      const w = document.documentElement.clientWidth;
+      const el = document.querySelectorAll('.wmount[data-w="fmtanat"]')[4];
+      return [el.getBoundingClientRect().right - w, document.documentElement.scrollWidth - w];
+    }""")
+    expect(wide[0] <= 1 and wide[1] <= 1, 'deb: fits in 390 px without horizontal scroll (%s)' % wide)
+    pg.set_viewport_size({'width': 1100, 'height': 900})
+    ctx2 = pg.context.browser.new_context()
+    p2 = ctx2.new_page()
+    ext = []
+    p2.on('request', lambda r: ext.append(r.url) if r.url.startswith(('http://', 'https://')) else None)
+    p2.goto('file://' + os.path.join(ROOT, 'dist', 'index.html') + '#formats')
+    p2.wait_for_timeout(600)
+    l2 = p2.locator('.wmount[data-w="fmtanat"]').nth(4)
+    expect(not ext and '576 bytes' in txt(l2.locator('[data-kind]')) and 'Package: hello-codex' in txt(l2.locator('[data-prev]')),
+           'deb: works offline from file:// with zero network requests (%s)' % ext)
+    ctx2.close()
 
 
 def exifmap(pg):
@@ -342,7 +477,7 @@ def gcmtwokeys(pg):
     expect(l.locator('[data-res]').get_attribute('data-res') == 'fail', 'gcmtwokeys: any other key fails the tag check')
 
 
-CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
+CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
 
 
 def main():

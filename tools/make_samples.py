@@ -9,7 +9,7 @@ and committed, so building the book needs neither Pillow nor ffmpeg. Run this ag
 Every value that could vary between runs (times, names, ids) is fixed, so the output only changes when this script does,
 except for the MP3 and MP4, whose encoders may differ slightly between ffmpeg versions.
 """
-import hashlib, io, os, plistlib, struct, subprocess, sys, tarfile, tempfile, wave, zipfile, zlib, math
+import gzip, hashlib, io, os, plistlib, struct, subprocess, sys, tarfile, tempfile, wave, zipfile, zlib, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'samples')
@@ -371,6 +371,57 @@ def icns():
     return b'icns' + struct.pack('>I', 8 + len(body)) + body
 
 
+def deb():
+    """A minimal 576-byte Debian binary package (.deb): Unix ar archive with debian-binary, control.tar.gz (odd size, pad byte at 353) and data.tar.gz."""
+    mtime = 1773480413  # 2026-03-14 09:26:53 UTC, same as notes.tar
+    control = (
+        b'Package: hello-codex\n'
+        b'Version: 1.0\n'
+        b'Architecture: all\n'
+        b'Maintainer: Codex Lab <lab@example.com>\n'
+        b'Description: Minimal Debian package\n'
+        b' Installs one text file.\n'
+    )
+    readme = b'Hello from inside a Debian package.\n'
+
+    def targz(entries):
+        raw = io.BytesIO()
+        old = tarfile.RECORDSIZE
+        tarfile.RECORDSIZE = tarfile.BLOCKSIZE
+        try:
+            with tarfile.open(fileobj=raw, mode='w', format=tarfile.USTAR_FORMAT) as t:
+                for name, data, mode in entries:
+                    ti = tarfile.TarInfo(name)
+                    ti.size, ti.mtime, ti.mode, ti.uid, ti.gid, ti.uname, ti.gname = len(data), mtime, mode, 0, 0, 'root', 'root'
+                    t.addfile(ti, io.BytesIO(data))
+        finally:
+            tarfile.RECORDSIZE = old
+        gz = io.BytesIO()
+        with gzip.GzipFile(filename='', mode='wb', fileobj=gz, compresslevel=9, mtime=0) as g:
+            g.write(raw.getvalue())
+        return gz.getvalue()
+
+    def member(name, data, mode=0o100644):
+        hdr = (
+            f'{name:<16}'
+            + f'{mtime:<12}'
+            + f'{"0":<6}'
+            + f'{"0":<6}'
+            + f'{mode:o}'.ljust(8)
+            + f'{len(data):<10}'
+            + '`\n'
+        ).encode('ascii')
+        assert len(hdr) == 60
+        return hdr + data + (b'\n' if len(data) & 1 else b'')
+
+    return (
+        b'!<arch>\n'
+        + member('debian-binary', b'2.0\n')
+        + member('control.tar.gz', targz([('./control', control, 0o644)]))
+        + member('data.tar.gz', targz([('./usr/share/doc/hello-codex/README.txt', readme, 0o644)]))
+    )
+
+
 def main():
     p, full = photo()
     put('photo.jpg', p)
@@ -387,6 +438,7 @@ def main():
     put('universal', fat())
     put('hello.xar', xar())
     put('app.icns', icns())
+    put('hello.deb', deb())
 
 
 if __name__ == '__main__':

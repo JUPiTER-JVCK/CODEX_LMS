@@ -187,6 +187,35 @@ blocks = [
 
     *BLOCKS('formats-mac'),
 
+    H2('Packages and installers', 'packages'),
+    P('''The [macOS formats above](#formats/mac-formats) included `.pkg`, a `xar` archive that wraps files alongside an installer script, and a table row for `.dmg` disk images. Android's [APK](#formats/everyday) is a ZIP archive. Linux and Windows solve the same delivery problem with containers of their own.'''),
+    P('''A **Debian package** (`.deb`) is a Unix **`ar` archive**, one of the oldest binary wrappers still in daily use. At offset 0 sit eight fixed ASCII bytes: `!<arch>\\n`. After them come the members, each led by a 60-byte header written in space-padded ASCII text. That header holds the name, timestamp, owner and group IDs, octal mode and a 10-digit decimal size (up to 9,999,999,999 bytes, about 9,536.74 MiB), ending with `` `\\n `` (`60 0A`). The lab below shows the exact width of every field. Because every header must start on an even byte offset, an odd-sized member is followed by one newline pad byte (`0x0A`).'''),
+    P('''The `deb(5)` specification fixes the order of the three members. First comes `debian-binary`, holding the format version as plain text (`2.0\\n`). Second is `control.tar` (uncompressed, or `.gz`, `.xz` or `.zst`), a [tar archive](#formats/everyday) holding the required `control` metadata file and optional **maintainer scripts** (`preinst`, `postinst`, `prerm`, `postrm`). Third is `data.tar` (uncompressed, or `.gz`, `.xz`, `.zst`, `.bz2` or `.lzma`), another tar archive whose files are unpacked onto the system. The lab below uses [gzip](#formats/anatomy) so you can inspect the compressed wrappers directly.'''),
+    P('''A Unix **static library** (`.a`) uses the same `ar` container as a `.deb`, packing compiled **object files** (`.o`, machine code not yet joined into a finished program) alongside a symbol table (`/` in GNU and SVR4 `ar`, `__.SYMDEF` in the BSD variant). A later chapter, [C and Memory](#c-memory/compile), shows how the **linker**, the tool that stitches object files into an executable, reads that table to pull in only the pieces a program calls.'''),
+    P('''A Windows **MSI** installer takes a different path: it is a Microsoft **Compound File Binary** (**CFB**) file, starting with `D0 CF 11 E0 A1 B1 1A E1` from the [signature lab](#formats/magic). Its 512-byte header describes a tiny file system inside one file, complete with a file allocation table (FAT) and 128-byte UTF-16LE directory entries. Version 3 uses 512-byte sectors (four directory entries per sector), while version 4 uses 4,096-byte sectors with the rest of the 4,096-byte header zero-padded; streams smaller than 4,096 bytes live in 64-byte mini-sectors. Special FAT values mark the end of a chain (`0xFFFFFFFE`) and free sectors (`0xFFFFFFFF`). Inside those streams, Windows Installer stores a relational database of installation tables alongside optional custom actions.'''),
+    P('''The `.dmg` row in the [macOS table above](#formats/mac-formats) names Apple's **UDIF** disk image format, which you created earlier with `hdiutil` in [System, Processes & macOS Tools](#system/disks) (and will encrypt later in [Symmetric Encryption](#crypto-symmetric/mac)). Like [ZIP and PDF](#formats/direction), a compressed DMG is read **from the end**. Its final 512 bytes are the big-endian **`koly` trailer**, carrying version `4` and trailer size `512`. From there it points to the data fork (offset 24, 8-byte size at 32), points to an XML property list (offset 216, 8-byte size at 224), and records the sector count (offset 492). That XML list holds a `blkx` array of base64 `mish` chunk tables mapping compressed runs (zlib, bzip2, LZFSE or LZMA) back to disk sectors. Apple publishes no public binary specification for UDIF; the binary fields come from community documentation (`libyal/libmodi`) alongside Apple's Disk Utility guide.'''),
+    P('''Containers decide *where* code hides, not just files. Mounting a read-only DMG lets you copy an app across without running installer scripts. By contrast, `dpkg` runs a `.deb`'s maintainer scripts with root privileges during system installation. On Windows, MSI custom actions run with the user's own privileges by default, but Windows Installer may run deferred custom actions with elevated system privileges when `msidbCustomActionTypeNoImpersonate` is set on a managed install with administrator permission. That is the same risk as package install scripts, which [The Software Supply Chain](#sec-supply/lock) examines later.'''),
+    P('''A software package is a flat-pack parcel with three envelopes inside: a version slip (`debian-binary`), an instruction sheet (`control.tar.gz`), and the parts (`data.tar.gz`). With an installer, the instruction sheet can swing the hammer itself while you open the box.'''),
+    TABLE(['Format', 'Container', 'Starts reading at', 'Inspect safely with'], [
+        ['DEB (`.deb`)', '`ar` archive with `debian-binary`, `control.tar.*`, `data.tar.*`', 'Offset 0 (`!<arch>\\n`)', '`file`, `ar tv`, `ar p ... | tar -tzvf -` (macOS), `dpkg-deb --info` / `--contents` (Linux)'],
+        ['MSI (`.msi`)', 'Compound File Binary (FAT, storages, streams)', 'Offset 0 (`D0 CF 11 E0 A1 B1 1A E1`)', '`file` (header signature)'],
+        ['DMG (`.dmg`)', 'UDIF disk image with XML `blkx`/`mish` chunk table', 'End of file (512-byte `koly` trailer)', '`hdiutil imageinfo`, `tail -c 512 ... | xxd` (macOS)'],
+        ['`.pkg` (macOS)', '`xar` archive (XML TOC + heap)', 'Offset 0 (`xar!`)', '`xar -tf`, `pkgutil --expand` (macOS)'],
+        ['APK (Android)', 'ZIP archive ([Everyday formats](#formats/everyday))', 'End of file (`PK 05 06` end record)', '`unzip -l`'],
+    ], 'Five package and installer formats'),
+    ASCII('''
+      DEB (.deb)  from byte 0:
+      [!<arch>\\n][60B|debian-binary][60B|control.tar.gz][pad][data..]
+
+      MSI (.msi)  from byte 0:
+      [512B CFB header] -> [FAT sectors] -> [128B directory] -> data
+
+      DMG (.dmg)  from the end:
+      [data fork (compressed chunks)][XML plist (blkx)] <- [512B koly]
+    '''),
+    WIDGET('fmtanat', samples=samples.samples('deb'), title='Inside a Debian package',
+           sub='A real 576-byte .deb package built by tools/make_samples.py: an 8-byte ar signature followed by three members, debian-binary, control.tar.gz (note its odd length and the pad byte after it) and data.tar.gz. Click a byte or a row to inspect it.'),
+
     H2('Inside a JPEG', 'jpeg'),
     P('''The JPEG segments above are only the wrapper. The picture itself is not stored as pixels at all. JPEG (1992) is built on two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves. Two of them can throw data away: shrinking the colour, and rounding after the division:'''),
     ASCII('''
@@ -464,6 +493,13 @@ blocks += [
             'The Exif block can carry its own small JPEG. An editor that changes the picture but copies the old metadata leaves the old thumbnail behind. Strip metadata, or re-export, before sharing.'),
           Q('An MP4 recording stopped when the phone\'s battery died. Why will it not play, although most of its bytes are there?', [('MP4 is encrypted', False), ('The `moov` box, the index of where each frame is, was going to be written at the end', True), ('The last frame is a key frame', False), ('MP4 needs a trailer like ZIP', False)],
             '`mdat` is just frames back to back; only `moov` says where each starts and how long it is. Recovery tools rebuild `moov` from a healthy file made by the same device.')),
+    CHECK('fmt-pkg-check', 'Packages and installers check',
+          Q('In a `.deb` package, `control.tar.gz`\'s 60-byte header begins at offset 72 and its size field says `305`. At what byte offset does `data.tar.gz`\'s header start?', [('438', True), ('437', False), ('377', False), ('440', False)],
+            '72 + 60 + 305 = 437, which is odd, so `ar` adds 1 newline pad byte before the next header: 438. (437 forgets the 1-byte `0x0A` pad; 377 omits the 60-byte `ar` header; 440 aligns to 4-byte offsets instead of 2-byte even offsets.)'),
+          Q('Where does macOS look first when opening a compressed `.dmg` disk image?', [('The 512-byte `koly` trailer at the end of the file', True), ('A `koly` header at offset 0', False), ('A 60-byte `ar` member header at offset 512', False), ('The `CD001` signature at offset 32,769', False)],
+            'Like ZIP and PDF, a UDIF `.dmg` puts its index pointer at the end; `koly` points to the data fork and the XML property list holding the chunk table. The `ar` header belongs to Unix `ar` archives such as `.deb` and `.a`, and `CD001` at 32,769 identifies ISO 9660.'),
+          Q('Why is installing an untrusted `.deb` or `.msi` dangerous even before you open the program it installs?', [('Maintainer scripts in a `.deb` run as root during installation, and an MSI may run deferred custom actions with elevated privileges', True), ('The `ar` format executes `debian-binary` automatically when listed with `ar tv`', False), ('Decompressing gzip runs shell commands embedded in its header', False), ('`dpkg-deb --contents` unpacks and runs every file in `data.tar.gz`', False)],
+            'Both formats can carry install-time code: `dpkg` runs maintainer scripts as root during system installation, and Windows Installer, though custom actions default to user privileges, may elevate deferred custom actions on a managed install, before you ever run the installed program. `ar tv`, gzip and `dpkg-deb --contents` execute nothing.')),
 
     H2('See it for real', 'real'),
     P('''Every tool here is on a Mac already. Look at the first bytes of a few files you own, and see what `file` thinks of them:'''),
@@ -472,9 +508,14 @@ blocks += [
     SH("unzip -l ~/Downloads/*.docx 2>/dev/null | head"),
     SH("tail -c 200 some.pdf"),
     P('''A `.docx` is a ZIP of XML files, so `unzip -l` lists its parts. The end of a PDF shows `startxref` and `%%EOF`. Try `xxd` on a `.jpg`: the first bytes are `ffd8 ffe0` or `ffd8 ffe1` (an `APP1` segment, which holds the camera's EXIF data, often including where the photo was taken).'''),
+    SH("ar tv some.deb"),
+    SH("ar p some.deb control.tar.gz | tar -tzvf -"),
+    SH("hdiutil imageinfo some.dmg | head -20"),
+    SH("tail -c 512 some.dmg | xxd -l 32"),
+    P('''On a Mac, `tar` is built in and `ar` comes with the Command Line Tools from [the Setup chapter](#setup/clt), so you can inspect a `.deb` package of your own without `dpkg-deb`, and without installing it (substitute `control.tar.xz` if `ar tv` lists an xz-compressed archive). On Linux, `dpkg-deb --info some.deb` and `dpkg-deb --contents some.deb` read the same archives directly. For a `.dmg`, `hdiutil imageinfo` reads the trailer and `tail -c 512` piped to `xxd` shows `koly` at the end.'''),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, explain what a JPEG encoder throws away and where a photo keeps its location, and build and explain a polyglot.'''),
+    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, inspect package containers, explain what a JPEG encoder throws away and where a photo keeps its location, and build and explain a polyglot.'''),
     P('''To identify files for real, see [P01: What Is Really on This USB Stick?](#itp-magic). It sorts a USB stick’s worth of misnamed, truncated and disguised files by their bytes, and repairs one of them on a copy.'''),
     P('''A format says what the bytes mean. It does not say how to make them fewer, or how to notice that one is wrong. Next: [Codes: Shorter, Safer, Repairable](#codes) does both, with compression, check digits and QR codes. Later, [How Networks Work](#networks) moves the same bytes between machines, where every protocol header is another format. [Hash Collisions](#crypto-collisions) combines this chapter with a broken hash function to make two different files share one MD5, and [Wireshark](#wireshark) reads the pcap format you saw here. For much more, Ange Albertini's
     [corkami/formats](https://github.com/corkami/formats) and his posters in [corkami/pics](https://github.com/corkami/pics) (CC BY 4.0) draw dozens of formats byte by byte. Two later chapters come back to files: [OpenCV](#opencv) works on the pixels of a picture, and [Running Models](#ai-inference/gguf) opens the file of a language model (GGUF).'''),
@@ -509,10 +550,17 @@ terms = [
     ('Exif', 'camera metadata in a photo (camera, settings, time, GPS, thumbnail), stored as a small TIFF structure in a JPEG\'s APP1 segment'),
     ('IFD', 'image file directory: a list of 12-byte tag entries in TIFF and Exif, linked to other IFDs by offsets'),
     ('XMP', 'Adobe\'s Extensible Metadata Platform: metadata as XML text, embedded in images, PDFs and other files'),
+    ('ar archive', 'a Unix archive starting with !<arch>\\n whose members each carry a 60-byte ASCII header and even-offset alignment; used for .deb packages and .a static libraries'),
+    ('Debian package', 'a .deb software package built as an ar archive holding debian-binary, a control.tar.* metadata archive and a data.tar.* file archive in that order'),
+    ('maintainer script', 'an executable script (preinst, postinst, prerm or postrm) inside a .deb package\'s control archive that dpkg runs during installation, upgrade or removal'),
+    ('Compound File Binary', 'Microsoft\'s container format (signature D0 CF 11 E0 A1 B1 1A E1) that stores a sector-based file system of storages and streams inside one file; used by .msi installers and older Office files'),
+    ('UDIF', 'Apple\'s Universal Disk Image Format for .dmg files, storing compressed disk chunks mapped by an XML property list referenced from a trailer at the end'),
+    ('koly trailer', 'the 512-byte big-endian record at the very end of a compressed .dmg image that points to its data fork and XML property list'),
+    ('static library', 'an ar archive (.a) bundling compiled object files (.o) and a symbol table so the linker can copy only the code a program uses'),
 ]
 
 CHAPTER = chapter('formats', 'File Formats',
-                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
+                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
                   'computers', 145,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
@@ -521,6 +569,8 @@ CHAPTER = chapter('formats', 'File Formats',
                    'Explain how JPEG stores a photo (YCbCr, 8 × 8 blocks, DCT, quantisation) and how WAV, MP3, MP4, tar and .docx are built',
                    'Find the metadata in a photo (Exif tags, GPS, thumbnail) and in other formats, and remove it before sharing',
                    'Recognise the file formats macOS is made of and look inside each with the right tool',
+                   'Explain how DEB (ar plus two tar archives), MSI (Compound File Binary) and DMG (UDIF with a koly trailer at the end) bundle files, metadata and installer actions, and compare them with xar (.pkg) and APK',
+                   'Read a .deb package\'s ar headers, alignment pad byte and gzip-compressed control and data archives by hand, and explain why an installer\'s scripts can run with elevated privileges',
                    'Build and explain a polyglot'],
                   blocks, terms, level='intermediate', part='found', file='02a-formats.gm',
                   needs=['computers', 'py-basics', 'py-modules'],
@@ -528,4 +578,5 @@ CHAPTER = chapter('formats', 'File Formats',
                            'A text file does not name its character set. The wrong table turns UTF-8 café into mojibake.',
                            'Readers look at the signature, not the file name. Most binary formats then use type, length and value, so a reader can skip a piece it does not know.',
                            'ZIP and PDF are read from the end. JPEG throws data away when it shrinks the colour and when it rounds after dividing the DCT weights.',
+                           'DEB, MSI and DMG bundle metadata and install-time actions with the payload; read a package safely before running it.',
                            'One file can be a PNG, a PDF and a ZIP at once, because those readers start in different places and skip what they do not understand.'])
