@@ -5,7 +5,7 @@
   var K = window.__core, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};
 
   /* Unwritten chapters stay out of every route, even if a later book lists them. */
-  var SKIP = { hardware: 1 };
+  var SKIP = {};
 
   var PATHS = [
     {
@@ -36,7 +36,7 @@
       id: 'systems',
       name: 'Systems and hardware',
       purpose: 'See the machine, the pins, the parts round the chip, the operating system, and the addresses a C program uses.',
-      chapters: ['machine', 'hw-embedded', 'circuits', 'os-internals', 'c-memory']
+      chapters: ['machine', 'hardware', 'hw-embedded', 'circuits', 'os-internals', 'c-memory']
     },
     {
       id: 'servers',

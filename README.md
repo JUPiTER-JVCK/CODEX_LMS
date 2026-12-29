@@ -34,7 +34,7 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Computers and the Command Line | 002–008 | 7 | How a computer stores and runs a command, then files, pipes, text tools, zsh scripts, and macOS processes |
 | Programming | 009–028 | 20 | Bit the robot in Python and JavaScript, problem solving, Git and GitHub, then Python from values to classes |
 | Data Representation and Algorithms | 029–035 | 7 | Data structures, eight recurring algorithms, file formats, and codes that shorten or repair data |
-| Hardware and Operating Systems | 036–043 | 8 | A processor built from one kind of switch, a Hardware chapter still being written, and the operating system that shares the machine |
+| Hardware and Operating Systems | 036–043 | 8 | A processor built from one kind of switch, the physical parts of a computer, and the operating system that shares the machine |
 | Networking | 044–061 | 18 | Addresses, ports, TCP, DNS, HTTP and TLS, HTTP/2 and QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python sockets |
 | Databases and Data Analysis | 062–070 | 9 | CSV, SQL on SQLite in the page, pages and indexes, transactions, exploratory analysis, statistics, data mining, and streams |
 | Web Development | 071–086 | 16 | HTML, CSS, JavaScript including data and promises, browser tools, the DOM, cookies, XML, Node.js servers, web APIs, TypeScript, and React |

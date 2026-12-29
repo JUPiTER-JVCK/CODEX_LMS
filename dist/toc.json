@@ -5867,9 +5867,84 @@
    "title": "Hardware",
    "sub": "The physical parts of a computer.",
    "part": "found",
-   "time": 0,
+   "time": 135,
    "level": "core",
    "sections": [
+    {
+     "id": "opening",
+     "text": "From drawing to parts",
+     "level": 2
+    },
+    {
+     "id": "board",
+     "text": "The board everything plugs into",
+     "level": 2
+    },
+    {
+     "id": "package",
+     "text": "The processor as a part",
+     "level": 2
+    },
+    {
+     "id": "modules",
+     "text": "Memory on the board",
+     "level": 2
+    },
+    {
+     "id": "disk",
+     "text": "Hard disks",
+     "level": 2
+    },
+    {
+     "id": "drives",
+     "text": "Solid-state drives and their links",
+     "level": 2
+    },
+    {
+     "id": "graphics",
+     "text": "Graphics, inside or on a card",
+     "level": 2
+    },
+    {
+     "id": "adapter",
+     "text": "The network card",
+     "level": 2
+    },
+    {
+     "id": "usb",
+     "text": "USB: plugs, speeds and jobs",
+     "level": 2
+    },
+    {
+     "id": "usb-power",
+     "text": "USB-C and Power Delivery",
+     "level": 2
+    },
+    {
+     "id": "plug",
+     "text": "Plug and play",
+     "level": 2
+    },
+    {
+     "id": "specs",
+     "text": "Read a specification",
+     "level": 2
+    },
+    {
+     "id": "mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
+     "id": "practice",
+     "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
+     "level": 2
+    },
     {
      "id": "next",
      "text": "Key terms and what comes next",
@@ -5877,7 +5952,22 @@
     }
    ],
    "cards": [],
-   "items": []
+   "items": [
+    "hw-ex-access",
+    "hw-ex-driver",
+    "hw-ex-spec",
+    "hw-ex-bottleneck",
+    "hw-ex-capture",
+    "hw-ex-cable",
+    "hw-ex-inventory",
+    "hw-check",
+    "hw-project#0",
+    "hw-project#1",
+    "hw-project#2",
+    "hw-project#3",
+    "hw-project#4",
+    "hw-project#5"
+   ]
   },
   {
    "id": "screens",

@@ -49,6 +49,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#images` | `art`, `imgsensor`, `imgmosaic`, `imggamma`, `imggamut`, `imgprofile`, `imgdevelop`, `imghdr`, `wavedl` |
 | Data Representation and Algorithms | `#video` | `art`, `vidmotion`, `vidfields`, `vidgop`, `vidsize`, `vidsync`, `wavedl` |
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
+| Hardware and Operating Systems | `#hardware` | `art`, `hwchannels`, `hwecc`, `hwdisk`, `hwlink`, `hwgraphics`, `hwnic`, `hwusb`, `hwpower`, `hwplug`, `wavedl` |
 | Hardware and Operating Systems | `#screens` | `art`, `scrdensity`, `scrfit`, `scrwear`, `scrmatrix`, `scrhold`, `scrresist`, `scrgrid`, `wavedl` |
 | Hardware and Operating Systems | `#hdmi` | `art`, `hdmipanel`, `hdmirate`, `hdmitiming`, `hdmichroma`, `hdmifrl`, `hdmicable`, `hdmipath`, `hdmilimit`, `hdmiedid`, `hdmirange`, `hdmidumps`, `hdmireturn`, `hdmisettings`, `hdmidplink`, `wavedl` |
 | Hardware and Operating Systems | `#hw-embedded` | `hwembvoltage`, `hwembuart`, `hwembi2c`, `hwembspi`, `hwembdebug`, `hwembsample`, `hwembchannels`, `hwembbus` |

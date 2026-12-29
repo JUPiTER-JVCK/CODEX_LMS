@@ -200,7 +200,7 @@ for rate in (5.4, 8.1):
     HDMI ⟪g:--HDMI-->⟫ active converter ⟪m:-->⟫ DP
     '''),
     P('USB-C can carry DisplayPort in **Alternate Mode**. (Here “mode” is a second use for the socket, not a picture size.) The port hands some or all of its four fast lane pairs to DisplayPort, and other pins carry AUX and hot plug. With four lanes for the picture, USB data falls back to USB 2.0. With two, fast USB data runs alongside, and the picture has half the link; a dock, one box with many sockets, may choose that.'),
-    P('A USB-C socket need not offer the mode at all. An adapter from USB-C to HDMI is a converter, so look at the modes it promises. The connector and its power belong to Hardware. Thunderbolt and USB4 carry DisplayPort too, wrapped inside their own link.'),
+    P('A USB-C socket need not offer the mode at all. An adapter from USB-C to HDMI is a converter, so look at the modes it promises. The connector and its power belong to [Hardware](#hardware/usb). Thunderbolt and USB4 carry DisplayPort too, wrapped inside their own link.'),
 
     H2('Common mistakes', 'mistakes'),
     UL('Treating 11.944 Gbit/s as the cable rate.',

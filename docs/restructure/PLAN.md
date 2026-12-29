@@ -73,6 +73,8 @@ The main problem is order and repetition, not the number of chapters. Only three
 
 Change any of these at Gate 1. After that they are fixed.
 
+Note, 28 December 2026: D7 is replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
+
 | # | Decision | Reason |
 | --- | --- | --- |
 | D1 | The book ends with **189 chapters in 18 parts**. Three chapters are absorbed, four are split, one empty chapter is added (D7), and 30 merges move or trim sections. | Many short chapters are lab-heavy and already take 85 to 120 minutes. Merging them would create three-hour chapters. |
@@ -461,6 +463,7 @@ Data only. The lead does this alone.
 - [ ] Change `py` to `code` in the sources that name it: nine chapters in `data/base/`, and `ch_py_01_structures.py` and `ch_py_02_algorithms.py`. The build checks the part in the source before it applies `placements.json` and stops at "unknown part 'py'".
 - [ ] Give `code-hello` and `fixes` their new titles (D11), and run `consistency.py --fix` for the links that use the old ones.
 - [ ] `data/placements.json`: give **every** chapter an entry in `move` with `part`, a `file` key that sorts correctly (`0010`, `0020`, ...) and `section: ""`. Rewrite `sections` to match. Leave `art` and `add` alone.
+- Note, 28 December 2026: replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
 - [ ] Create the placeholder `chapters/ch_found_04_hardware.py` exactly like this:
 
   ```python

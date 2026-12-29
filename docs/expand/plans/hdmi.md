@@ -6,6 +6,8 @@ Brief: `docs/expand/research/hdmi.md`. Checks: `docs/expand/research/hdmi-checks
 
 `#hardware` stays the placeholder. Do not edit it, fill it, merge it or remove it. Do not edit `data/base/computers.json` or `chapters/ch_found_04_hardware.py`.
 
+Note, 28 December 2026: replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
+
 ## Identity
 
 | Item | Value |

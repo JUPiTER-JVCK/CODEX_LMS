@@ -1,5 +1,7 @@
 # CODEX_LMS expansion plan
 
+Note, 28 December 2026: replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
+
 Work happens in four steps. Stop at every gate and wait for Gotti. A separate research agent writes the briefs.
 
 Steps 1 to 4 are released, and the whole expansion plan is finished. Step 4 Wave 1 was released as v3.3.3 from `8f56569` (198 chapters). Step 4 Wave 2 was released as v3.4.5 from `main` at `b2e573d` (202 chapters). The first UI polish plan is also finished and released (v3.5.2).

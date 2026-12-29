@@ -246,11 +246,12 @@ def test_h1_and_rail(browser):
     check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),
           'A5: cheats rail hidden at 280 px when it cannot fit with 12 px to spare')
 
-    # Hidden on hardware (1 section) and #contents (special page)
+    # Hidden below three sections, and on #contents (special page)
     page.set_viewport_size({'width': 1440, 'height': 900})
-    go(page, 'hardware')
-    check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),
-          'T5: rail hidden on hardware (1 section)')
+    go(page, 'posters')
+    check(page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'), 'T5: rail on at three sections')
+    page.evaluate("() => { document.querySelector('#page h2.s[id]').remove(); document.dispatchEvent(new CustomEvent('codex:page', {detail: {}})); }")
+    check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'), 'T5: rail hidden below three sections')
     go(page, 'contents')
     check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),
           'T5: rail hidden on #contents')
@@ -641,7 +642,7 @@ def test_rfcs(browser):
         built_html = f.read()
     m = built_html.split('<script id="book-data" type="application/json">', 1)
     total_with_rfcs = len([c for c in json.loads(m[1].split('</script>', 1)[0])['chapters'] if c.get('rfcs')]) if len(m) == 2 else 0
-    check(total_with_rfcs == 39, 'C3: 39 chapters have an RFC list (%d)' % total_with_rfcs)
+    check(total_with_rfcs == 40, 'C3: 40 chapters have an RFC list (%d)' % total_with_rfcs)
 
 
 def test_bar_signal(browser):

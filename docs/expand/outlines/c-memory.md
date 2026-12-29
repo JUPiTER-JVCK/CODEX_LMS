@@ -67,6 +67,8 @@ Proposed `needs` (at most three):
 | `#py-modules` | `ctypes` optional mention only | Not a second ctypes tutorial. |
 | `#itp-binary` | Static analysis of binaries | Link forward: symbols and sections make more sense once you have written C. |
 
+Note, 28 December 2026: replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
+
 ---
 
 ## What this chapter is not

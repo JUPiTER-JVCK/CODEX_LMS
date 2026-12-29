@@ -1,5 +1,7 @@
 # Research brief: TV and HDMI
 
+Note, 28 December 2026: replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
+
 This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. The arithmetic and the EDID decode marked **TESTED** were run on the research machine. No HDMI cable, television or logic analyser was connected. The HDMI specification itself was not downloaded; it is available to adopters. The public overview pages are cited instead.
 
 Access date for sources fetched for this brief: **25 December 2026** (America/New_York).

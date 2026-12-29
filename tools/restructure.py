@@ -957,7 +957,7 @@ PACE = {'words': 200, 'code': 6}
 EACH = {'run': 0.5, 'py': 12, 'js': 12, 'terminal': 5, 'think': 5, 'question': 1, 'lab': 5, 'poster': 1}
 SHORT, LONG = 45, 200                           # rule 6
 FREE = ('start', 'field', 'proj', 'ref')        # parts whose chapters may be shorter or longer
-OUTSIDE = ('hardware',)                         # the placeholder
+OUTSIDE = ()
 
 
 def minutes(blocks):
