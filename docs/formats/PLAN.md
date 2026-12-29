@@ -1,0 +1,205 @@
+# CODEX_LMS: file formats from `reading material.zip`
+
+> **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
+> Nothing merges into `main` without his explicit approval. **Status: proposed. Gate 1 is open.**
+
+**Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
+**Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
+
+**In one paragraph.** The archive is a source, not a delivery. Nothing is copied from it into the book as it is. Its articles become
+new or longer sections in chapters that exist. Its viewer becomes more formats in the lab the book already has. Its samples are made
+again by our own script. Each piece passes through a brief, an independent check and Gotti before it is built.
+
+## 1. Your decisions
+
+| # | Question | Recommendation |
+| --- | --- | --- |
+| 1 | One viewer or two? | **One.** Extend the lab `fmtanat`. Do not ship File Anatomy's own interface |
+| 2 | Where do formats go that no chapter teaches? | A new section, `explorer`, in the chapter `posters`. It is already the reference place for formats, so no new chapter is needed |
+| 3 | How many formats? | The ones in section 4 first. Then the explorer in groups of at most 12, each with its own gate. Game data and 3D models last, or never |
+| 4 | Missing Corkami posters? | Yes, but only those with a CC BY notice, and you pick from the list |
+| 5 | Branch? | `expand/formats` from `main`. `expand/media` is merged |
+| 6 | The exclusions of the artefact? | Confirm all. Also ship no `.ksy`, no `.hexpat` and no preset file |
+
+"As recommended" is a complete answer.
+
+## 2. Rules for this round
+
+1. The rules in `CLAUDE.md`, `docs/restructure/STYLE.md` and `docs/ui/STYLE.md` apply unchanged.
+2. **The archive stays outside the repo**, unpacked in a separate folder. No file in it is executed. The 36 flagged files are not unpacked.
+3. **GPL material is not a source.** Do not translate, port or paraphrase an ImHex pattern. Write a parser from the specification, or from
+   a File Anatomy source file whose header you have checked.
+4. **An article is a claim, not a fact.** Every number, offset and field name is confirmed at the specification or by reading a real file.
+   What cannot be confirmed is left out.
+5. **Budget:** `pub.html` grows by at most 500,000 bytes in the whole round (today 12,008,577; the build stops at 16,777,216).
+6. **Existing chapters stay at or under 200 minutes** by the formula. A lab counts 5, a Python exercise 12.
+7. New warning boxes are locked text. Propose the exact words in the brief and wait. Otherwise use a `tip`.
+
+## 3. How each kind of material is converted
+
+| In the archive | In the book | How it is corrected or made again |
+| --- | --- | --- |
+| Markdown article | `P`, `TABLE`, `UL` in a chapter that exists | Written anew in the book's voice, British spelling, terms explained where they first appear. It opens from the section before it. No sentence is copied |
+| HTML study page | Nothing | It repeats the article and the viewer. Never embed a page or a frame |
+| Interactive viewer | `WIDGET('fmtanat', ...)` with a new parser | The book's own colours, light and dark, keyboard and phone. The text of every field is written and checked like prose |
+| Diagram or picture | `ASCII(...)`, on the grid that `tools/lint_ascii.py` checks | Redrawn. Left out where the lab beside it shows the same |
+| Sample file or preset | A file in `data/samples/`, made by `tools/make_samples.py` | Made again, as small as possible, with invented names and fixed dates. If it cannot be made, the format gets text and no lab |
+| `.ksy`, `.hexpat` | Nothing | May confirm a field after its licence header is read. GPL files are not opened |
+| Table of web links | Sources in the brief, and links under "See it for real" | Each link opened and read. Only those that a claim needs |
+| Commands and their output | `TERM` or a command card | Run it. A Mac command that was not run is marked NOT RUN, and Gotti is asked for its output |
+| Quiz or question | `Q` or `EX` with a new, permanent ID | Try at least three wrong solutions against the check |
+| Corkami poster | AVIF through `tools/posters.py` | Only with a CC BY notice; new row in `data/posters/list.txt` |
+
+## 4. Where everything goes
+
+🟢 taught, skip · 🟡 partly there, extend · 🔴 missing
+
+### The 16 articles the artefact names
+
+| Article | State | In the book today | What to do |
+| --- | --- | --- | --- |
+| Why ZIP is read from the end | 🟢 | `formats#direction` | Skip |
+| PE, ELF, Mach-O compared | 🟢 | `formats#executables` | Skip |
+| Office files and APKs are ZIP packages | 🟢 | `formats#everyday`, `xml` | Skip |
+| File metadata and privacy | 🟢 | `formats#metadata` | Skip |
+| Magic numbers | 🟢 | `formats#magic` | Skip |
+| Smallest valid files | 🟢 | `formats#anatomy` | Skip |
+| Container formats: chunks, boxes, atoms | 🟢 | `formats#chunks` | Skip |
+| Inside TIFF, EXIF and ICC profiles | 🟢 | `formats#metadata`, `images#profiles` | Skip |
+| File forensics: overlays, polyglots, carving | 🟡 | Polyglots: `formats#polyglots`, `sec-files`. Carving: one sentence, although `forensics` names `formats` as its home | **J2** |
+| Inside a HEIC photo | 🟡 | Two table rows and one sentence | **J3** |
+| Inside an X.509 certificate | 🟡 | `crypto-pki#x509` names DER, but no byte is shown | **J4** |
+| Inside an AAC file | 🟡 | `sound#smaller`, `ble` name the codec | **J6**, explorer |
+| Compression inside files | 🟡 | `codes#lz` names DEFLATE in ZIP, gzip and PNG | One table row or sentence in `codes`; no job |
+| Why BMP images are stored upside down | 🟡 | `formats#anatomy` says that, not why | One sentence, if a source proves the reason |
+| Inside a DEB package | 🔴 | – | **J1** |
+| Inside DMG and MSI installers | 🔴 | `system` makes a disk image; no layout is taught | **J1** |
+
+**The other 16 articles are not named.** The first task of Phase 0 is to list them in the same way. "Not found in the book" counts only
+after a search of `chapters/`, `data/base/` and `data/blocks/`.
+
+### The jobs
+
+| Job | Chapter (minutes today) | New section, after | Adds | Lab |
+| --- | --- | --- | --- | --- |
+| J1, pilot | `formats` (145) | `packages`, after `mac-formats` | Programs that arrive in a package: DEB is an `ar` archive with two tar files, MSI a compound file, DMG a disk image with its description at the end. Links to `xar` and APK | `deb` |
+| J2 | `formats` | `carving`, after `polyglots` | Find a file by its signature alone; why carving fails on scattered pieces; data after the end of a file | One Python exercise, no lab |
+| J3 | `formats` | `heic`, after `jpeg` | A photo as items in ISO boxes: which box says where the picture is | `avif`: the same boxes, and more browsers can show it |
+| J4 | `crypto-pki` (95) | `der`, after `x509` | The certificate as bytes: type, length, value again | `der` |
+| J5 | `db-engine` (155) | Subsection `page-bytes` in `pages` | The first 100 bytes of an SQLite file and one page of rows | `sqlite` |
+| J6 | `posters` (5) | `explorer`, before `read` | Formats no chapter needs, beginning with FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class, TIFF | Up to 12 |
+
+J1 to J3 together may add at most 55 minutes to `formats`. `sec-supply` gets at most two sentences and a link to `formats#packages`:
+installer scripts run with the rights of the installer. `sound`, `video` and `forensics` get at most one link each.
+
+## 5. The viewer
+
+A parser is a function `P.ID(bytes)` that returns `{kind, fields}`. A field is made with `F(list)(offset, size, name, value, group, note)`.
+`src/ws-9-fmt-c.js` is the model.
+
+- **J1 to J5** use parsers written by hand in the new file `src/ws-9-fmt-e.js`.
+- **J6** starts with a trial of two formats, FLAC and Matroska: can File Anatomy's parsers be separated from its interface and their results
+  turned into `fields`?
+  - **Yes:** `packages/fileanatomy/` builds `src/packs/anatomy.js.gz`, on the pattern of `packages/apex/`, with only the parsers that a page
+    uses. CI rebuilds it and compares. `NOTICE.md` names CycleChain and Apache-2.0, and the full licence and any `NOTICE` file are kept.
+  - **No:** the explorer gets only formats with a hand-written parser. Do not fall back to embedding the interface.
+
+## 6. Phases and gates
+
+```
+ Gate 1 (this plan) ─⛔─ P0 inventory ─▶ P1 briefs ─⛔ 2─ P2 pilot J1 ─⛔ 3─ P3 J2–J6 ─⛔ 4─ P4 release ─⛔ 5
+```
+
+### Phase 0: inventory (lead; changes no chapter)
+
+- [ ] Branch `expand/formats` from `main`. Build, and check that `git diff --exit-code -- dist` is empty.
+- [ ] Point `AGENTS.md` and the first line of `CLAUDE.md` at this plan. Add fflate to `NOTICE.md`.
+- [ ] Write `docs/formats/coverage.md`: all 32 articles and all 86 formats, with state, home and job, as in section 4.
+- [ ] Write `docs/formats/sources.md`: for each File Anatomy file that will be used, its path, version or commit, licence header and
+      checksum. Name every excluded file.
+- [ ] Put the 32 articles, the CSV files, the licence files and the parser sources, without samples, into one ZIP under 10 MB on Drive, so
+      that the checker can read them.
+- **Accept:** 32 and 86 rows, none without a state. Every 🟢 names a section that `test/links.py` finds.
+
+### Phase 1: briefs
+
+- [ ] One agent writes `docs/formats/research/JOB.md` and `JOB-checks.py`, following `.claude/agents/researcher.md`.
+- [ ] Another agent checks it, following `brief-checker.md`: `JOB.review.md`, first line PASS or FIX.
+- **Accept:** each printed offset, size and number stands in the checks file, which exits 0. Each brief has the minutes by the formula, the new
+  IDs, the exact text of every field, the changes for the lead and its sources.
+- **⛔ Gate 2:** one screen for each job. Gotti approves each separately.
+
+### Phase 2: the pilot, J1
+
+- [ ] `tools/make_samples.py` makes `hello.deb` with the Python standard library; it installs one text file. Register it in `chapters/samples.py`.
+- [ ] Write the test `deb` in `test/formatsviz.py` first and see it fail. It expects the signature `!<arch>` and a line feed in 8 bytes at offset 0,
+      the members `debian-binary`, `control.tar.gz` and `data.tar.gz` in this order, and the content `2.0`.
+- [ ] Add the parser to `src/ws-9-fmt-e.js` and the section to `chapters/ch_found_formats.py`.
+- [ ] A different agent compares the result with the brief: `docs/formats/research/J1.build-review.md`.
+- **Accept:** section 7, and screenshots in light, dark and at 390 px.
+- **⛔ Gate 3:** Gotti reads the section. His corrections go into section 3 before anyone builds more.
+
+### Phase 3: the other jobs
+
+- [ ] J2, then J3, one after the other, because they edit the same chapter. J4 and J5 can run beside them.
+- [ ] J6 last: the trial, then groups of at most 12 formats.
+- [ ] Each job repeats the steps of the pilot.
+- **⛔ Gate 4:** one for J2 to J5, and one for each group of J6.
+
+### Phase 4: release
+
+- [ ] The poster list, if Gotti wants it. Then study times, `dist/`, generated tables, `NOTICE.md` and the glossary.
+- [ ] An agent that has seen neither brief nor code reads each new section as a learner.
+- **⛔ Gate 5:** pull request into `main` with green CI. Merging publishes a prerelease, so wait for a second clear yes.
+
+## 7. Tests
+
+Every new parser gets a case in `test/formatsviz.py` that checks:
+
+1. The fields named in the brief have the right offset, size and value.
+2. No field lies outside the file, and no two fields overlap.
+3. **A file cut in half, an empty file and a length field of `FF FF FF FF`** give a message or fewer fields. The page neither stops nor hangs.
+4. The table of fields works with the keyboard, and nothing scrolls sideways at 390 px.
+5. The lab works from `file://` and without a network.
+
+Before each gate, with the page served as `CLAUDE.md` describes:
+
+```bash
+python3.12 tools/chapters.py && python3.12 tools/build.py
+```
+
+```bash
+python3.12 test/sources.py && python3.12 tools/consistency.py && python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
+```
+
+```bash
+for t in links formatsviz a11y offline navviz uipolish studioviz; do python3.12 test/$t.py || break; done
+```
+
+```bash
+python3.12 test/blocks.py formats && npm test
+```
+
+New exercises and questions raise `ITEMS` in `test/navviz.py`; the lead changes it. The terminal reader has no `fmtanat`, so read each new
+section there too: the text must be complete without the lab.
+
+## 8. Files and ownership
+
+| Path | Written by |
+| --- | --- |
+| `docs/formats/research/` | researcher, checker |
+| `src/ws-9-fmt-e.js`, the sections in `chapters/`, `data/samples/`, `chapters/samples.py`, `tools/make_samples.py`, the new cases in `test/formatsviz.py` | builder of the job |
+| `packages/fileanatomy/`, `src/packs/anatomy.js.gz` | builder of J6 |
+| `src/ws-9-fmt-a.js`, `NOTICE.md`, `AGENTS.md`, `docs/formats/coverage.md`, `sources.md`, and everything `CLAUDE.md` reserves | lead only |
+
+## 9. Message for Antigravity
+
+```text
+Gate 1 is not approved in its first form. Read docs/formats/gate1-review.md, then
+docs/formats/PLAN.md, which replaces Options A, B and C. Read CLAUDE.md, docs/restructure/STYLE.md
+and docs/ui/STYLE.md as well. The current plan is not the one AGENTS.md names.
+
+Do Phase 0 only, on the branch expand/formats from main. Change no chapter and add no code.
+Keep the archive outside the repository. Run nothing from it and do not unpack the 36 flagged files.
+Then stop and show me coverage.md and sources.md.
+```
