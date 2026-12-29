@@ -5,7 +5,7 @@ usage: python3 make_a2dp.py        writes a2dp-hex.txt beside this file
 
 A phone finds the sound service of a pair of headphones, sets up a stream and sends four media packets. No device took part:
 the packets are put together here, and the address is invented. The sound in them is real SBC, a tone of 1,000 Hz from
-    ffmpeg -f lavfi -i sine=frequency=1000:sample_rate=44100 -ac 2 -c:a sbc -b:a 128k -f sbc tone.sbc
+    ffmpeg -f lavfi -i sine=frequency=1000:sample_rate=44100:duration=1 -ac 2 -c:a sbc -b:a 128k -f sbc tone.sbc
 The capture holds HCI packets as they cross a serial line, with their direction in front (pcap link type 201).
 """
 import struct

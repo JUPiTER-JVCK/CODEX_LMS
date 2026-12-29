@@ -46,7 +46,7 @@ The restructure finished at 190 chapters, numbered 000 to 189. The expansion the
 | 17 | `proj` | Build Projects and Capstones | 18 | 13 | 44 | **Build projects:** `pr-map`, `pr-backup`, `pr-game`, `pr-dns`, `pr-search`, `pr-climate`, `pr-kv`, `pr-digits`, `pr-agent`, `pr-watch`, `pr-ca`, `pr-siem`, `pr-poster`, `pr-chat`, `pr-ship`<br>**Capstones and next steps:** `capstone`, `web-capstone`, `next` |
 | 18 | `ref` | Reference | 5 | 5 | – | `cheats`, `cisco`, `wireshark-ref`, `posters`, `fixes` |
 
-**Together about 278 hours of study and 159 hours of projects.**
+**Together about 303 hours of study and 170 hours of projects.**
 
 **The one change to the plan's order:** `datascience` stays before `stats`, as today. `stats` uses the standard deviation, quartiles and the bootstrap, and `datascience` explains all three.
 

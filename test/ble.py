@@ -53,6 +53,24 @@ assert [sbc(44.1, m, 16, 8, 31)[1] for m in ('dual', 'stereo', 'joint')] == [136
 
 
 # ---- the lab ---------------------------------------------------------------------------------------------------------------------
+# every text that is painted is noted at its canvas, so that the words in the picture can be read back
+LISTEN = """(() => {
+    const paint = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y) {
+        (this.canvas.said ||= []).push([text, x, y]);
+        return paint.apply(this, arguments);
+    };
+})()"""
+
+
+def painted(box):
+    """The seven texts of the last drawing, each with the colour of the small box in front of it."""
+    return box.locator('canvas').evaluate("""canvas => {
+        const dpi = canvas.width / canvas.clientWidth, c = canvas.getContext('2d');
+        return canvas.said.slice(-7).map(([text, x, y]) => [text, [...c.getImageData(Math.round((x - 9) * dpi), Math.round(y * dpi), 1, 1).data.slice(0, 3)].join()]);
+    }""")
+
+
 def runs(box, y):
     """The colours along one line of the picture, as [colour, first pixel, width], in CSS pixels."""
     return box.locator('canvas').evaluate("""(canvas, y) => {
@@ -99,6 +117,8 @@ def lab(page):
         return results.inner_text(), box.locator('canvas').evaluate('c => c.toDataURL()'), box.get_by_role('img').get_attribute('aria-label')
 
     assert [box.get_by_label(label, exact=True).input_value() for label in CONTROLS] == ['44.1', 'joint', '16', '8', '53'], 'the setting of the text comes first'
+    names = ('Header', 'Join flags', 'Scale factors', 'Samples')
+    legend = [list(pair) for pair in zip(names, tokens(box, '--mute', '--fg', '--v3-alt', '--v3-accent'))]
     seen = {}
     for setting in itertools.product(*CONTROLS.values()):
         text, picture, words = seen[setting] = choose(setting)
@@ -109,7 +129,11 @@ def lab(page):
         for said in (f'One frame: {length} bytes for {ms:.2f} ms of sound.', f'Bit rate: {kbit:,.0f} kbit/s.',
                      'A2DP’s limit: 320 kbit/s for mono, 512 for two channels.', f'This setting is {verdict} the limit.'):
             assert said in text, (setting, said, text)
-        assert f'{length} bytes' in words and f'{kbit:,.0f} kbit/s, {verdict} the limit of {limit}' in words, (setting, words)
+        assert words == (f'One frame of {length} bytes: ' + ', '.join(f'{name.lower()} {parts[name]} bits' for name in names)
+                         + f'. The bit rate is {kbit:,.0f} kbit/s, {verdict} the limit of {limit}.'), (setting, words)
+        said = painted(box)
+        assert [said[i][0] for i in (0, 5, 6)] == [f'One frame: {length} bytes', f'Bit rate: {kbit:,.0f} kbit/s, {verdict} the limit', f'limit {limit}'], (setting, said)
+        assert said[1:5] == legend, (setting, said, legend)
         assert not re.search(r'\b136\b', text + words), ('the answer is shown', setting)
         drawn, good, bad, mark, slack = bars(box)
         for name, share in zip(parts, drawn):
@@ -125,6 +149,9 @@ def lab(page):
     assert sum('is over the limit' in text for text, _, _ in seen.values()) == 34
 
     group = box.get_by_role('group')
+    asked = re.fullmatch(r'Dual channel, ([\d.]+) kHz, (\d+) blocks, (\d+) bands, bitpool (\d+)\. How many bytes is one frame\?', group.locator('legend').inner_text())
+    rate, *rest = asked.groups()
+    assert sbc(float(rate), 'dual', *map(int, rest))[1] == 136, 'the right answer belongs to the question'
     expect(group.get_by_role('radio')).to_have_count(4)
     group.get_by_role('button', name='Check').click()
     expect(group.get_by_role('status')).to_have_text('Choose an answer first.')
@@ -223,6 +250,14 @@ def project(page):
             got = subprocess.run([sys.executable, 'frames.py', packet.hex()], cwd=folder, capture_output=True, text=True, check=True).stdout
             assert got.strip() == '\n'.join(printed.splitlines()[1:]).strip(), got
         assert f'{sbc(44.1, "joint", 16, 8, 17)[3]:.1f} kbit/s' in printed and '129.5 kbit/s' in printed
+        # the findings of the last step, and the rate that an earlier step gives away
+        table = {row[0]: row[1] for b in steps['blocks'] if b['t'] == 'table' for row in b['rows']}
+        assert table['PSMs'].startswith(f'`0x{recipe["SDP"]:04x}` for SDP, then `0x{recipe["AVDTP"]:04x}` for AVDTP twice'), table
+        assert table['A media packet'] == '22 bytes up to and including the count byte, then 235 bytes: five frames of 47, each with bitpool 17', table
+        assert [x.hex() for x in re.findall(b'\x07\x06\x00\x00(.{4})', pcap, re.S)] == ['3fff0235', '21150235'], 'what is offered and what is set'
+        assert table['The sink offers'] == '44.1 and 48 kHz, all four modes, 4 to 16 blocks, 4 or 8 bands, bitpool 2 to 53', table
+        assert table['The source sets'] == '44.1 kHz, joint stereo, 16 blocks, 8 bands, bitpool 2 to 53', table
+        assert any('You should get 129.5 kbit/s.' in b.get('text', '') for b in steps['blocks'])
         # a packet that lost a byte is not called whole
         got = subprocess.run([sys.executable, 'frames.py', packets[0][:-1].hex()], cwd=folder, capture_output=True, text=True)
         assert got.returncode and not got.stdout and 'do not fill' in got.stderr, got
@@ -244,6 +279,19 @@ def printed(page):
     blocks = page.evaluate("window.__BOOK.chapters.find(c => c.id === 'ble').blocks")
     ids = [b.get('id') for b in blocks if b['t'] == 'h']
     assert ids[ids.index('sc'):ids.index('weak') + 1] == ['sc', 'bredr', 'a2dp', 'weak'], ids
+    place = [b.get('id') for b in blocks]
+    section = blocks[place.index('a2dp'):place.index('weak')]
+    prose = ' '.join(b['text'] for b in section if b['t'] == 'p')
+    _, length, _, kbit, _ = sbc(44.1, 'joint', 16, 8, 53)
+    for text in (f'a bitpool of 53 for high quality. That makes a frame of {length} bytes and a rate of {kbit:.0f} kbit/s, under a quarter of',
+                 f'{44.1 * 16 * 2:,.0f}. A2DP allows at most {sbc(44.1, "mono", 16, 8, 53)[4]} kbit/s for mono and {sbc(44.1, "dual", 16, 8, 53)[4]} for two channels.'):
+        assert text in prose, text
+    # the two sums of the picture, worked out as they are printed
+    picture = next(b['code'] for b in section if b['t'] == 'code' and 'round_up' in b['code'])
+    one, two = (' '.join(x.split()).replace(' x ', ' * ') for x in re.search(r'mono, dual:(.+?)stereo, joint:(.+?)J = 1', picture, re.S).groups())
+    for mode, blocks_, bands, pool in itertools.product(MODES, (4, 8, 12, 16), (4, 8), (17, 53)):
+        names = {'blocks': blocks_, 'bands': bands, 'bitpool': pool, 'channels': 1 if mode == 'mono' else 2, 'J': int(mode == 'joint'), 'round_up': math.ceil}
+        assert eval(one if mode in ('mono', 'dual') else two, names) == sbc(44.1, mode, blocks_, bands, pool)[1], (mode, blocks_, bands, pool)
     block = next(b for b in blocks if b['t'] == 'code' and b['lang'] == 'run' and 'def sbc(' in b['code'])
     out = io.StringIO()
     with redirect_stdout(out):
@@ -302,6 +350,7 @@ def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(accept_downloads=True)
+        page.add_init_script(LISTEN)
         errors = []
         page.on('pageerror', lambda err: errors.append(str(err)))
         page.goto(BASE + 'ble')

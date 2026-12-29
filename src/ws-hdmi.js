@@ -607,7 +607,7 @@
       ev.textContent = [
         'Pixel clock: ' + clock + ' MHz',
         'Bits per pixel: 3 x ' + bits + ' = ' + bpp,
-        'Needed: ' + clock + ' x ' + bpp + ' = ' + (clock * bpp / 1000).toFixed(3) + ' Gbit/s',
+        'Needed: ' + clock + ' MHz x ' + bpp + ' bits = ' + (clock * bpp / 1000).toFixed(3) + ' Gbit/s',
         'Lanes: ' + lanes + ' at ' + rates[rate] + ' Gbit/s',
         'Coding: ' + (wide ? '128b/132b with error correction, 96.7% is data' : '8b/10b, 80% is data'),
         'Carried: ' + lanes + ' x ' + rates[rate] + ' x ' + share + ' = ' + (lanes * rates[rate] * share).toFixed(2) + ' Gbit/s',
@@ -637,7 +637,7 @@
       if (touched.size < 2) { setResult(out, 'Change two controls and read the sums, then check.', 'bad'); return; }
       const msg = gradeChoice(link, links, 'The link is empty. Choose an answer, then check again.');
       if (msg) setResult(out, msg, 'bad');
-      else setResult(out, 'Right. 594 × 36 is 21.384 Gbit/s, and four lanes of HBR3 carry 25.92.', 'ok');
+      else setResult(out, 'Right. 594 MHz × 36 bits is 21.384 Gbit/s, and four lanes of HBR3 carry 25.92.', 'ok');
     }, true);
     root.append(controls, ev, ask, form, row, out);
     draw();

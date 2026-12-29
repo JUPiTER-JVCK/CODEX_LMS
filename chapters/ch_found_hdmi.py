@@ -97,7 +97,7 @@ blocks = [
     WIDGET('hdmidumps', title='Two constructed dumps', about='Panel A prefers 4K30 and lists VIC 97 only as 4:2:0. Panel B prefers 4K60 and lists VIC 118.'),
 
     H3('DisplayID: the newer description', 'displayid'),
-    P('A detailed timing in the base block keeps the pixel clock in two bytes, counted in units of 10 kHz. Two bytes reach 65,535, so the clock stops at 655.35 MHz. The 4K120 clock is 1188 MHz: it does not fit. The CTA extension can still name that mode by number, VIC 118, as panel B does. A fast timing with no number needs another place.'),
+    P('A detailed timing in the base block keeps the pixel clock in two bytes, counted in units of 10 kHz. Two bytes reach 65,535, so the clock stops at 655.35 MHz. The 4K120 clock is 1188 MHz: it does not fit. The CTA extension can still name that mode by number, VIC 118, as panel B does. A fast mode without such a number needs another place for its clock.'),
     P('VESA’s DisplayID is one. It is a newer description of a display, built from data blocks. Each block says what it is and how long it is, and carries one subject: the product’s name, the panel’s size and own pixel count, or a timing. The old timing is like a printed form with a box two digits wide. DisplayID is like a folder of labelled cards.'),
     P('Version 2.0 appeared in November 2017. EDID has not gone away. DisplayID can travel inside it, as an extension block tagged 70 in hexadecimal, so a source reads it the same way.'),
     RUN('print(65535 * 10 / 1000)\n', out='655.35\n'),
@@ -111,7 +111,7 @@ blocks = [
     H2('Control, return audio, variable refresh and link protection', 'control'),
     P('CEC was named with the connector. ARC sends television audio upstream, so a soundbar can play the television’s sound without a second audio cable. eARC supports higher-rate audio. Both Ultra cables are designed for eARC. A Standard or High Speed cable with Ethernet is not certified for eARC. eARC is not defined to be backwards compatible with ARC. VRR lets a gaming source deliver frames as fast as it can. CEC is optional, and manufacturers use their own names.'),
     P('The idea behind CEC is older than HDMI. CEC is based on AV.link, the control protocol of SCART, a connector of older televisions. HDMI gives it one pin. It carries short commands, such as turn on or play, and it is very slow: the [Linux documentation](https://docs.kernel.org/userspace-api/media/cec/cec-intro.html) puts it at no more than 36 bytes a second.'),
-    P('Some cable names end in “with Ethernet”. That is HDMI Ethernet Channel (HEC): a network link of up to 100 Mb/s inside the HDMI cable, added in HDMI 1.4 along with those cable names. Both devices must support it; a cable cannot give it to devices that lack it. An empty conduit between two houses is no use if neither has a telephone.'),
+    P('Some cable names end in “with Ethernet”. That is HDMI Ethernet Channel (HEC): a network link of up to 100 Mb/s inside the HDMI cable, added in HDMI 1.4 along with those cable names. Both devices must support it; a cable cannot give it to devices that lack it. A telephone wire between two houses is no use if neither has a telephone.'),
     P('HDMI Licensing’s [cable page](https://www.hdmi.org/resource/cables) still listed it on 28 December 2026, for Standard, High Speed and Premium High Speed cables. Its entries for the two Ultra cables do not mention it. Check both devices’ specifications before you count on it. eARC, above, uses the two pins that HEC and ARC were given.'),
     P('HDCP protects digital pictures, programmes and audio against unauthorised interception and copying on the link to the display. Digital Content Protection says HDCP is not DRM: DRM is about the right to view the content, and HDCP secures the interface. The keys and the handshake are outside this chapter.'),
     lab('lab-hdmi-return'),
@@ -144,7 +144,7 @@ blocks = [
         ['UHBR10', '10', '128b/132b', '38.68', '2.0, 2019'],
         ['UHBR13.5', '13.5', '128b/132b', '52.22', '2.0, 2019'],
         ['UHBR20', '20', '128b/132b', '77.37', '2.0, 2019'],
-    ], 'The DisplayPort link rates'),
+    ], 'The DisplayPort link rates (BR is bit rate: reduced, high, ultra-high)'),
     P('Coding costs something, as it does in TMDS. With 8b/10b, 80% of the bits carry data. The ultra-high rates, UHBR, use 128b/132b and lose far less: the last three rows include error correction, so 96.7% of the bits are data.'),
     P('To see whether a mode fits, multiply the pixel clock by the bits per pixel, and compare that with the data the lanes carry. The clocks are the ones in [the timing section](#hdmi/timing).'),
     RUN('''
@@ -155,7 +155,7 @@ for rate in (5.4, 8.1):
     print(rate, "on 4 lanes:", round(4 * rate * 8 / 10, 2))
 ''',
         out='4K60 8 bits: 14.256\n4K60 10 bits: 17.82\n4K120 8 bits: 28.512\n5.4 on 4 lanes: 17.28\n8.1 on 4 lanes: 25.92\n'),
-    P('4K60 in 10-bit colour needs 17.82, a little more than four lanes of HBR2 give. Four lanes of HBR3 carry it. (The TMDS rate of 8-bit 4K60 is 17.82 too, but there 30 bits were 24 after coding. Here they are 30 before it.)'),
+    P('4K60 in 10-bit colour needs 17.82, a little more than four lanes of HBR2 give. Four lanes of HBR3 carry it. (The TMDS rate of 8-bit 4K60 was 17.82 too. That figure already included the coding. This one does not.)'),
     lab('lab-hdmi-dp-link'),
     P('Those clocks come from the television list. A computer monitor may ask for **reduced blanking**, which spends less time outside the picture: one such 4K60 timing has a clock of 522.614 MHz instead of 594.'),
     P('A mode can also fit with fewer colour samples ([4:2:0](#hdmi/chroma)), or with **Display Stream Compression** (DSC). DSC squeezes the picture before sending it, by up to about 3 to 1. VESA calls the result visually lossless: a typical viewer would in most cases see no difference. DisplayPort 1.4 added it in 2016.'),
@@ -163,7 +163,7 @@ for rate in (5.4, 8.1):
     P('Because the link carries packets, one connector can carry more than one picture: with **Multi-Stream Transport** (MST), added in 1.2, several screens share the one link, through a hub or through a monitor that passes streams on. **Adaptive-Sync**, in DisplayPort since 1.2a, does the job of [VRR](#hdmi/control) by stretching the blanking, within limits, until the next frame is ready. [HDCP](#hdmi/control) protects this link as it protects HDMI.'),
 
     H3('AUX, hot plug and link training', 'dp-aux'),
-    P('Beside the main link runs one more pair, the **AUX channel**. It is slow, about 1 Mbit/s, and it works in both directions, one at a time. The source starts every exchange, and a message carries at most 16 bytes of data. HDMI has a display data channel for EDID; DisplayPort reads the same EDID with messages on AUX.'),
+    P('Beside the main link runs one more pair, the **AUX** (auxiliary) **channel**. It is slow, about 1 Mbit/s, and it works in both directions, one at a time. The source starts every exchange, and a message carries at most 16 bytes of data. HDMI has a display data channel for EDID; DisplayPort reads the same EDID with messages on AUX.'),
     P('AUX also reads the **DPCD** (DisplayPort Configuration Data), a table of numbered registers (one byte each) in the display, where it states what its receiver can do. Address 0 holds the table’s revision, address 1 the highest link rate and address 2 the highest lane count. In the lane byte, the low five bits are the count; the others are flags.'),
     TABLE(['Byte at address 1', 'Gbit/s per lane'], [
         ['06', '1.62'],
@@ -176,7 +176,7 @@ for rate in (5.4, 8.1):
     OL('The source reads the EDID and the DPCD.',
        'It picks a lane count and a rate that both ends have and that are enough for the mode.',
        'It sends known patterns down the lanes.',
-       'The display reports on each lane over AUX: has it recovered the timing, and can it undo what the cable did to the signal? It can ask for a stronger or differently shaped signal.',
+       'The display reports on each lane over AUX: has it found the clock inside the data, and can it read the bits after the cable? It can ask for a stronger or differently shaped signal.',
        'If a lane still fails, the source can try a lower rate or fewer lanes, and train again.'),
     ASCII('''
     ⟪c:SOURCE⟫                           ⟪c:DISPLAY⟫
@@ -190,9 +190,9 @@ for rate in (5.4, 8.1):
     H3('Adapters and USB-C', 'dp-adapters'),
     P('A DisplayPort source often has to drive an HDMI screen. Two kinds of adapter do it.'),
     P('Many DisplayPort sockets are **dual-mode**, written DP++. Such a socket detects an HDMI adapter and stops speaking DisplayPort. It sends TMDS instead, three lanes as data and one as the clock, and its AUX pins act as the display data channel. The adapter has little to do but change voltage levels. It is called **passive**, although it has electronics, powered from the socket.'),
-    P('Its limits are TMDS limits. The first kind, type 1, stops at a 165 MHz TMDS clock: enough for 1080p60, at 148.5 MHz. A type 2 adapter states its own limit in a register. The packaging should name the largest mode.'),
-    P('An **active** adapter receives real DisplayPort and builds a new HDMI signal with its own chip. It does not rely on DP++. Think of a bilingual clerk. With one, a visitor needs only a signpost. Without one, the visitor needs an interpreter.'),
-    P('The trick lives in the DisplayPort socket, so a passive adapter works one way: from a DP++ source to an HDMI screen. An HDMI output has no second language to switch to. To feed a DisplayPort monitor from it you need an active converter that takes HDMI in and sends DisplayPort out. A converter is usually built for one direction, and may need power of its own.'),
+    P('Its limits are TMDS limits. The first kind, type 1, stops at a 165 MHz TMDS clock: enough for 1080p60, at 148.5 MHz. A type 2 adapter states its own limit in a register. On any adapter, look for the largest mode on the packaging.'),
+    P('An **active** adapter receives real DisplayPort and builds a new HDMI signal with its own chip. It does not rely on DP++. A DP++ socket is like a clerk who speaks two languages. An active adapter is like an interpreter.'),
+    P('The DisplayPort socket does the switching, so a passive adapter works one way: from a DP++ source to an HDMI screen. An HDMI output cannot switch to DisplayPort. To feed a DisplayPort monitor from it you need an active converter that takes HDMI in and sends DisplayPort out. A converter is usually built for one direction, and may need power of its own.'),
     ASCII('''
     ⟪d:SOCKET⟫                              ⟪d:SCREEN⟫
     DP++ ⟪g:--TMDS-->⟫ passive adapter  ⟪g:-->⟫ HDMI
@@ -340,7 +340,7 @@ def _link(data, rate, lanes):
 
 def _fits(data, clock, bpp, expected, about):
     got = dp_fits(bytes(data), clock, bpp)
-    assert got is expected, f"{about}: {got} instead of {expected}"
+    assert got is expected, f"{about}: {got!r} instead of {expected}"
 
 _new, _old = [0x14, 0x1E, 0xC4], [0x12, 0x14, 0xC4]
 _link(_new, 8.1, 4)
@@ -356,6 +356,7 @@ _fits([0x14, 0x1E, 0xC2], 594, 24, False, "14.256 on two lanes of 8.1")
 _fits(_old, 569, 30, True, "17.07 on four lanes of 5.4")
 _fits(_old, 580, 30, False, "17.4 on four lanes of 5.4")
 _fits([0x11, 0x0A, 0x84], 360, 24, True, "8.64 on four lanes of 2.7, an exact fit")
+_fits(_new, 1188, 20, True, "23.76 on four lanes of 8.1 (the TMDS limits of HDMI do not count here)")
 '''),
     EX('hdmi-ex-dp-aux', 'The name arrived, the picture did not', 'think',
        'A Mac shows the monitor’s name, but the screen stays black. Does the name prove that the main link trained?',

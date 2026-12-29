@@ -11,7 +11,7 @@ from itertools import product
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
-from served import BASE
+from served import BASE, ORIGIN
 
 ROOT = Path(__file__).resolve().parents[1]
 LAB = 'lab-hdmi-dp-link'
@@ -40,7 +40,7 @@ def wanted(mode, bits, lanes, rate):
     return [
         f'Pixel clock: {clock:g} MHz',
         f'Bits per pixel: 3 x {bits} = {3 * bits}',
-        f'Needed: {clock:g} x {3 * bits} = {clock * 3 * bits / 1000:.3f} Gbit/s',
+        f'Needed: {clock:g} MHz x {3 * bits} bits = {clock * 3 * bits / 1000:.3f} Gbit/s',
         f'Lanes: {lanes} at {speed:g} Gbit/s',
         f'Coding: {coding(rate)}',
         f'Carried: {lanes} x {speed:g} x {share:g} = {carried(rate, lanes):.2f} Gbit/s',
@@ -78,9 +78,15 @@ def check_lab(page):
     box.get_by_role('combobox', name='Lanes', exact=True).select_option('2')
     assert 'change two controls' in press(box).lower(), 'one control, changed twice, is not two controls'
 
+    now = dict(zip(CONTROLS, START))
+    now['Lanes'] = 2
     for setting in product(*CONTROLS.values()):
         for label, option in zip(CONTROLS, setting):
+            if now[label] == option:
+                continue
             box.get_by_role('combobox', name=label, exact=True).select_option(str(option))
+            now[label] = option
+            assert shown(box) == wanted(*now.values()), (label, now, shown(box))
         assert shown(box) == wanted(*setting), (setting, shown(box))
         assert f'{QUESTION:g}' not in '\n'.join(shown(box)), 'the lab shows the answer'
 
@@ -96,6 +102,21 @@ def check_lab(page):
     right = replies.pop(fits[0])
     assert f'{QUESTION:g}' in right and f'{carried(*CHOICES[fits[0]]):g}' in right, right
     assert not any(f'{QUESTION:g}' in reply for reply in replies.values()), 'a wrong answer gives the solution away'
+    for name, clue in (('Four lanes of HBR2', 'three colours of 12 bits'), ('Two lanes of HBR3', 'Halving the lanes'), ('Two lanes of UHBR10', 'coding loss')):
+        assert clue in replies[name], (name, replies[name])
+
+    assert answer.get_attribute('aria-describedby') == f'{LAB}-question'
+    expect(box.locator(f'#{LAB}-question')).to_contain_text('4K60 at 12 bits per colour')
+    expect(box.get_by_label('What the mode needs and what the lanes carry')).to_have_count(1)
+    expect(box.get_by_role('status')).to_have_count(1)
+    box.get_by_role('combobox', name='Rate', exact=True).focus()
+    before = shown(box)
+    page.keyboard.press('ArrowUp')
+    assert shown(box) != before, 'the rate does not follow the arrow keys'
+    answer.select_option(label=fits[0])
+    box.get_by_role('button', name='Check', exact=True).focus()
+    page.keyboard.press('Enter')
+    assert box.locator('.wave-result').inner_text() == right, 'Check does not work from the keyboard'
 
 
 # ------------------------------------------------------------------ exercise: right in other words, and wrong
@@ -172,6 +193,8 @@ WRONG = {
     'the comparison turned round': ('<= ' + FIT, '>= ' + FIT),
     'always 24 bits': ('* bpp', '* 24'),
     'three colours counted twice': ('* bpp', '* bpp * 3'),
+    'the 600 MHz limit of TMDS': ('return clock_mhz', 'return clock_mhz <= 600 and clock_mhz'),
+    'the 18 Gbit/s limit of TMDS': (FIT, 'min(18 / 0.8, rate * lanes) * 8 / 10'),
     'the clock without blanking': ('clock_mhz * bpp', 'clock_mhz * bpp * (3840 * 2160) / (4400 * 2250)'),
 }
 
@@ -209,6 +232,17 @@ def check_chapter(chapter):
     for name, speed, code, data, _ in rates['rows']:
         share = {'8b/10b': 0.8, '128b/132b': 0.9671}[code]
         assert data == f'{4 * float(speed) * share:.2f}', (name, data)
+    codes = next(b for b in chapter['blocks'] if b['t'] == 'table' and b['head'][0] == 'Byte at address 1')
+    assert codes['rows'] == [['06', '1.62'], ['0A', '2.7'], ['14', '5.4'], ['1E', '8.1']], codes['rows']
+    adapters = next(b['code'] for b in chapter['blocks'] if b['t'] == 'code' and b['lang'] == 'ascii' and 'passive' in b['code'])
+    for sender, link, adapter, screen in (('DP++', 'TMDS', 'passive adapter', 'HDMI'), ('DP', 'DP', 'active adapter', 'HDMI'), ('HDMI', 'HDMI', 'active converter', 'DP')):
+        assert re.search(rf'^{re.escape(sender)} +\S*--{link}-+>\S* {adapter} +\S*-->\S* {screen}$', adapters, re.M), (sender, adapters)
+    wires = next(b['code'] for b in chapter['blocks'] if b['t'] == 'code' and b['lang'] == 'ascii' and 'hot plug' in b['code'])
+    assert re.search(r'lanes =+>', wires) and re.search(r'<-+ AUX: both ways -+>', wires) and re.search(r'<-+ hot plug: one wire -+⟫', wires), wires
+    check = next(b for b in chapter['blocks'] if b.get('id') == 'hdmi-check-dp')
+    right = [[o['text'] for o in q['options'] if o['ok']] for q in check['questions']]
+    assert right == [['Reads of EDID and DPCD'], ['25.92 Gbit/s'], ['From a DP++ source to an HDMI screen'],
+                     ['Its clock field stops at 655.35 MHz'], ['None'], ['AV.link']], right
 
 
 def check_panel_c(chapter):
@@ -265,6 +299,7 @@ def main():
         page = browser.new_page()
         errors = []
         page.on('pageerror', lambda err: errors.append(str(err)))
+        page.on('request', lambda call: call.url.startswith((ORIGIN, 'data:', 'blob:')) or errors.append('asks for ' + call.url))
         page.goto(BASE + 'hdmi')
         chapter = page.evaluate("() => window.__BOOK.chapters.find(c => c.id === 'hdmi')")
         check_chapter(chapter)
