@@ -1,0 +1,19 @@
+/* Labs of the chapter `hardware` (src/ws-hardware.js) */
+/* two classes, because dev.add.css comes later and sets the same colours for every .v3lab */
+.v3lab.v3-hardware{--v3-accent:var(--c-found);--v3-alt:var(--c-py);--v3-third:var(--c-net)}
+.v3-hardware .v3-controls label{flex:0 0 auto}
+.v3-hardware .v3-table{table-layout:auto}
+.v3-hardware .v3-table td{font-variant-numeric:tabular-nums}
+.v3-hardware .hardware-model{margin:.4rem 0;font-size:13.5px;color:var(--mute)}
+.v3-hardware input[type=radio]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--v3-accent)}
+.hardware-picture{display:block;width:100%;margin:.5rem 0;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--code-bg)}
+.hardware-picture text{font:500 12px var(--font-ui)}
+.hardware-ask{min-width:0;margin:.8rem 0 0;padding:.8rem 0 0;border:0;border-top:1px solid var(--line)}
+.hardware-ask legend{float:left;width:100%;margin-bottom:.4rem;padding:0;font-size:14.5px;font-weight:600;color:var(--fg)}
+.hardware-ask label{clear:both;display:flex;align-items:center;gap:.6rem;min-height:34px;font-size:14px;color:var(--fg);cursor:pointer}
+.hardware-ask button{min-height:38px;margin-top:.4rem}
+.hardware-said{margin:.6rem 0 0;font-size:14px;color:var(--fg)}
+.hardware-said:not(:empty){padding:.5rem .7rem;border-left:3px solid var(--warn);background:var(--panel2)}
+.hardware-said.ok:not(:empty){border-left-color:var(--ok)}
+.hardware-said.no:not(:empty){border-left-color:var(--bad)}
+@media (max-width:600px){.hardware-ask button,.hardware-ask label{min-height:44px}.v3-hardware .v3-controls label{flex-basis:100%}.v3-hardware .v3-table :is(td,th){padding:7px 5px}}

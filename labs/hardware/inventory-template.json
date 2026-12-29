@@ -1,0 +1,5 @@
+{"memory_gb": {"value": null, "command": ""},
+ "cores": {"value": null, "command": ""},
+ "storage": {"value": null, "command": ""},
+ "offloads": {"value": null, "command": ""},
+ "usb_speed": {"value": null, "command": ""}}
