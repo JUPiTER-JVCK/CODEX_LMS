@@ -16,9 +16,9 @@ blocks = [
 
     H2('Frames and frame rate: motion from still pictures', 'frames'),
     P('**Video** is a series of still pictures, shown one after another. Each picture is a **frame**, and the number of frames a second is the **frame rate**. At 25 frames a second each one lasts 40 ms. Think of a flip book: flip slowly and you see drawings, flip fast and you see a runner.'),
-    P('The international rules for ultra-high definition list 24, 25, 30, 50, 60, 100 and 120 frames a second, and four of them divided by 1.001 (24, 30, 60 and 120). Film production commonly uses 24 frames a second. Broadcasting grew up as two families, around 50 and around 60.'),
-    P('A large area visibly blinking is **flicker**. When a moving thing jumps from place to place, you see **jerkiness**. **Motion blur** is the smear left when the subject moves during the time the camera shutter is open. An object at 960 pixels a second jumps 40 pixels between frames at 24 frames a second. Doubling the frame rate cuts that jump to 20 pixels. With the shutter open for half of each frame, the smear is half the jump. More frames shrink both. A shorter shutter shrinks the smear and leaves the jump. A screen can add [a smear of its own](#screens/refresh). A video frame here means one picture. In [PCM sound](#sound/pcm), a frame holds one sample from each channel.'),
-    P('Old rates have to be fitted to new ones. Some television systems send 60 half-pictures a second, called fields (the next section explains them). There, the first picture of a 24-frame film fills three fields, the next one two, then three again. This is **3:2 pull-down**. A system that shows 25 frames a second can play it 4% fast. A two-hour film then ends after 115.2 minutes.'),
+    P('The international rules for ultra-high definition list 24, 25, 30, 50, 60, 100 and 120 frames a second, and four of them divided by 1.001 (24, 30, 60 and 120). 60 ÷ 1.001 is the 59.94 of [Analogue video](#video/analog). Film production commonly uses 24 frames a second. Broadcasting has two families of rates, around 50 and around 60 a second.'),
+    P('A large area visibly blinking is **flicker**. When a moving thing jumps from place to place, you see **jerkiness**. **Motion blur** is the smear left when the subject moves during the time the camera shutter is open. An object at 960 pixels a second jumps 40 pixels between frames at 24 frames a second. Doubling the frame rate cuts that jump to 20 pixels. With the shutter open for half of each frame, the smear is half the jump. More frames shrink both. A shorter shutter shrinks the smear and leaves the jump. A screen can add [a smear of its own](#screens/refresh). In [PCM sound](#sound/pcm), a frame is something else: one sample from each channel.'),
+    P('Old rates have to be fitted to new ones. Some television systems send 60 half-pictures a second, called fields (the next section explains them). There, the first picture of a 24-frame film fills three fields, the next one two, then three again. This is **3:2 pull-down**. A system that shows 25 frames a second can play it at 25, about 4% fast. A two-hour film then ends after 115.2 minutes.'),
     RUN('''
     film = "ABCD"                      # four film frames
     fields = "".join(f * (3 if i % 2 == 0 else 2) for i, f in enumerate(film))
@@ -30,19 +30,19 @@ blocks = [
     P('The motion terms come from [ITU-R BT.2246](https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2246-7-2020-PDF-E.pdf), the UHD rates from [BT.2020](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2020-2-201510-I!!PDF-E.pdf), and the conversion example from [BT.709](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf).'),
 
     H2('Interlacing: half a picture at a time', 'interlace'),
-    P('A picture tube flickered unless it was redrawn 50 or 60 times a second. **Interlacing** reaches that rate with half the data: send the even lines, then the odd lines. Each half is a **field**, and two fields make one frame, so 50 fields carry 25 frames a second. Sending whole pictures is **progressive** scanning.'),
-    P('The two fields were captured at different moments. The lab below shows what happens to the edge of a moving bar. Put them together as they are, called **weave**, and a moving edge turns into a comb. Fill each missing line from the lines above and below instead, called **bob**, and the comb goes, but fine horizontal detail goes with it. Converting interlaced video for a progressive screen is **deinterlacing**. A third way, **blend**, averages neighbouring lines and leaves a double image. [Television formats](#screens/tv-names) names the 1080i and 1080p pictures.'),
+    P('A picture tube (an old television screen) flickered unless it was redrawn 50 or 60 times a second. **Interlacing** reaches that rate with half the data: send the even lines, then the odd lines. Each half is a **field**, and two fields make one frame, so 50 fields carry 25 frames a second. Sending whole pictures is **progressive** scanning.'),
+    P('The two fields were captured at different moments. The lab below shows what happens to the edge of a moving bar. Put them together as they are, called **weave**, and a moving edge turns into a comb. Fill each missing line from the lines above and below instead, called **bob**, and the comb disappears, but detail one line high is lost too. Converting interlaced video for a progressive screen is **deinterlacing**. A third way, **blend**, averages neighbouring lines and leaves a double image. [Television formats](#screens/tv-names) names the 1080i and 1080p pictures.'),
     WIDGET('vidfields', id='video-fields', title='Two fields of a moving bar', about='It builds a picture from two fields of a moving bar. Change the speed and the method.'),
     P('Imagine painting alternate fence boards from two photographs of a walking cat, taken a moment apart. The cat’s outline will step sideways at every board.'),
     P('Microsoft documents [weave and bob](https://learn.microsoft.com/en-us/windows/win32/api/strmif/ne-strmif-vmrdeinterlaceprefs) and the [blend method](https://learn.microsoft.com/en-us/windows/win32/api/d3d11/ne-d3d11-d3d11_video_processor_processor_caps).'),
 
     H2('Analogue video: before the numbers', 'analog'),
     P('Before video was numbers, a camera scanned the scene line by line and sent a voltage that followed the brightness. Pulses in the same signal told the receiver where each line and each field began. **Blanking**, the pause between lines and between frames, survives in [HDMI timing](#hdmi/timing).'),
-    P('**Composite video** puts everything in one signal: brightness, two colour-difference signals carried on a higher frequency, and the sync pulses. In the United States system colour had to fit a signal designed for black and white. The rules tied the line and field rates to the colour frequency, and the field rate came out at 59.94 instead of 60. That is where 29.97 frames a second comes from.'),
+    P('**Composite video** puts everything in one signal: brightness, two colour-difference signals (like Cb and Cr in [JPEG](#formats/jpeg)) carried on a higher frequency, and the sync pulses. In the United States, colour had to fit a signal designed for black and white. The rules tied the line and field rates to the colour frequency, and the field rate came out at 59.94 instead of 60. That is where 29.97 frames a second comes from.'),
     RUN('''
     colour = 63 / 88 * 5_000_000       # colour frequency, Hz
-    line = colour * 2 / 455            # lines a second
-    field = line * 2 / 525             # fields a second
+    line = colour * 2 / 455            # lines a second (227.5 waves each)
+    field = line * 2 / 525             # fields a second (262.5 lines each)
     print(round(line, 3), round(field, 4), round(field / 2, 5))
     ''', out='15734.266 59.9401 29.97003'),
     P('**Component video** keeps brightness and the two colour differences as three separate signals. **VGA**, the old computer monitor connector, sends red, green and blue as three analogue voltages, with two more wires for horizontal and vertical sync. Composite is a soup: everything arrives together, and you must strain it apart. Component is the same food on three plates.'),
@@ -72,12 +72,14 @@ blocks = [
 
     H2('Gross and net: what a link sends and what it delivers', 'bit-rate'),
     P('A **bit rate** is bits per second. For anything sent over a cable or a radio there are two. The **gross bit rate** counts every bit on the link. Some of those bits are there to keep the receiver in step or to repair errors. What is left for your data is the **net bit rate**. In the same way, a lorry’s gross weight includes the lorry and the packing. You paid for the net.'),
-    P('Take 4K at 60 Hz over [HDMI](#hdmi/timing), a later chapter. The wire carries 17.82 Gbit/s. The line code sends 10 bits for every 8, leaving 14.256 Gbit/s. After blanking, the visible picture takes 11.944 Gbit/s.'),
+    P('Take 4K (3840 × 2160) at 60 Hz over [HDMI](#hdmi/timing), a later chapter. The wire carries 17.82 Gbit/s. The line code, which keeps the receiver in step, sends 10 bits for every 8, leaving 14.256 Gbit/s. After blanking, the visible picture takes 11.944 Gbit/s.'),
     P('Terrestrial digital television (DVB-T) spends more on repair, because radio is noisy. It uses two [error-correcting codes](#codes/repair), one inside the other. The fastest setting of an 8 MHz channel:'),
     RUN('''
-    carriers, bits, symbol = 6048, 6, 896e-6 * (1 + 1 / 32)   # data carriers, bits each, seconds
+    # 6,048 radio waves side by side (carriers), 6 bits on each, every 924 µs
+    carriers, bits, symbol = 6048, 6, 896e-6 * (1 + 1 / 32)
     gross = carriers * bits / symbol
-    net = gross * 7 / 8 * 188 / 204                            # inner code, then Reed-Solomon
+    # inner code: 7 of 8 bits are data. Reed-Solomon: 188 of 204 bytes
+    net = gross * 7 / 8 * 188 / 204
     print(round(gross / 1e6, 2), round(net / 1e6, 2))
     ''', out='39.27 31.67'),
     P("The standard's own table says 31.67. [Wi-Fi link rates](#rfdev-alfa/phy) follow the same formula. Uncompressed 1920 × 1080 at 25 frames needs 622 Mbit/s, about twenty times as much."),
@@ -92,7 +94,7 @@ blocks = [
 
     H2('Coding formats, encoders and decoders', 'codecs'),
     P('A **video coding format** is a written agreement about what the compressed bits mean. H.264 (first published 2003), H.265, also called HEVC (2013), and AV1 are three.'),
-    P('An **encoder** turns pictures into such bits. A **decoder** turns the bits back into pictures. A **codec** is the pair, or the program or circuit that does the job. The same word also names the [analogue interface chip](#sound/pc-audio) in a computer’s sound hardware.'),
+    P('An **encoder** turns pictures into such bits. A **decoder** turns the bits back into pictures. A **codec** is the pair, or the program or circuit that does the job. ([Sound](#sound/pc-audio) has a chip of that name.)'),
     P("The surprise is what the agreement leaves out. The H.264 text says how to decode. It does not say how to encode: which earlier block to copy, or how coarsely to round, is the encoder's choice. So two encoders can both write correct H.264 and give very different pictures at the same size. Sheet music works like that too: it fixes what the notes mean, not how well a tune is arranged."),
     TABLE(['Format', 'Largest starting block'], [['H.264', '16 × 16'], ['H.265', '64 × 64'], ['AV1', '128 × 128']]),
     P('Later formats let a block be larger, which suits flat sky.'),
@@ -108,7 +110,7 @@ blocks = [
 
     H2('Containers: tracks, formats and timing', 'containers'),
     P("A video file is a parcel. The **container** says what is inside and where: which tracks (picture, sound, subtitles), which coding format each uses, how large each sample is and when to show it. A **sample** here is one encoded frame or one block of sound. MP4 and QuickTime's `.mov` are containers built from boxes, which [Everyday files](#formats/everyday) takes apart. Matroska (`.mkv`) is another, and WebM is built on it."),
-    P('So `.mp4` does not say which codec is inside. A lunch box does not tell you the recipe. An MP4 can hold H.264 (marked `avc1`), H.265 (`hvc1`) or AV1 (`av01`). Renaming a file changes neither. Moving the same samples into another container, **remuxing**, loses nothing. **Transcoding** decodes and encodes again, and a lossy encoder loses a little more each time. Sending such a file while it is being watched, called [streaming](#streaming), has problems of its own.'),
+    P('So `.mp4` does not say which codec is inside. A lunch box does not tell you the recipe. An MP4 can hold H.264 (marked `avc1`), H.265 (`hvc1`) or AV1 (`av01`). Renaming a file changes neither codec nor container. Moving the same samples into another container, **remuxing**, loses nothing. **Transcoding** decodes and encodes again, and a lossy encoder loses a little more each time. Sending such a file while it is being watched, called [streaming](#streaming), has problems of its own.'),
     ASCII('''
     clip.mp4
      ├─ moov   1: avc1, sizes, times, keys
@@ -118,12 +120,12 @@ blocks = [
     P('Apple describes the [QuickTime File Format](https://developer.apple.com/documentation/quicktime-file-format). The [MP4 Registration Authority](https://mp4ra.org/registered-types/codecs) lists the codec marks, and the [WebM Project](https://www.webmproject.org/about/) describes its use of Matroska, which is specified in [RFC 9559](https://www.rfc-editor.org/rfc/rfc9559).'),
 
     H2('Key frames and prediction', 'key-frames'),
-    P('Neighbouring frames are nearly the same, so an encoder predicts and stores only the miss. [Lossy compression](#codes/lossy) has a lab that shows the search: cut the frame into blocks, find where each block was before, store that offset (a **motion vector**) and the small leftover (the **residual**). The residual is transformed and rounded as in [JPEG](#formats/jpeg).'),
+    P('Neighbouring frames are nearly the same, so an encoder predicts and stores only the miss (its error). [Lossy compression](#codes/lossy) has a lab that shows the search: cut the frame into blocks, find where each block was before, store that offset (a **motion vector**) and the small leftover (the **residual**). The residual is transformed and rounded as in [JPEG](#formats/jpeg).'),
     P('An **intra** block is coded on its own. An **inter** block is predicted from another picture.'),
     UL('An **I-frame** uses only itself.',
        'A **P-frame** can predict from pictures decoded before it, and may still code a difficult block on its own.',
        'A **B-frame** may predict from two pictures, often one before and one after it in time.'),
-    P('A **key frame** is one where a decoder can start. A **group of pictures** runs from one key frame up to the next. In a closed group, no picture needs one from outside the group. The lab below uses closed groups. To show a frame you must decode the chain that leads to it. The encoder chooses where a key frame goes, at a fixed spacing or at a cut. “Same as yesterday, but the chair moved left” works until you lose yesterday. Frequent key frames mean quick jumps and quick recovery from damage, and a bigger file.'),
+    P('A **key frame** is one where a decoder can start. A **group of pictures** runs from one key frame up to the next. In a closed group, no picture needs one from outside the group. The lab below uses closed groups, so its I-frames are key frames. To show a frame you must decode the chain that leads to it. The encoder chooses where a key frame goes, at a fixed spacing or at a cut. “Same as yesterday, but the chair moved left” works until you lose yesterday. Frequent key frames mean quick jumps and quick recovery from damage, and a bigger file.'),
     ASCII('''
     show order    I   B   B   P   B   B   P
                   ▲___┘   └___▲___┘   └___▲
@@ -141,7 +143,7 @@ blocks = [
 
     H2('Quality against size', 'quality'),
     P('Where is information lost? Mostly in one step: dividing by a step size and rounding. In H.264 the **quantisation parameter** sets that step. A small step keeps detail and costs bits. A large one leaves mostly zeros, and in the end you see blocks and smeared texture.'),
-    P('An encoder is told what to hold steady. It is like a removal van. Fix the care taken, and the number of trips varies. Fix the trips, and the care varies.'),
+    P('An encoder is told what to hold steady. It is like moving house with a van. Always pack with the same care, and the number of trips varies. Allow only three trips, and the care varies.'),
     UL('**Constant quality.** Keep the rounding about the same and let the size follow the scene. A still wall costs little. Confetti costs a lot. The `x264` encoder calls its version **CRF**.',
        '**Target bit rate.** Keep the size about the same and let the quality follow the scene. This suits a link with a fixed net rate.'),
     P('Size then follows from one multiplication: average bit rate × duration. A 90-minute film at 4 Mbit/s is 2.7 GB, whatever its width and height. More pixels or more frames at the same rate leave fewer bits for each.'),
@@ -149,7 +151,7 @@ blocks = [
     P('See the [H.264 specification](https://www.itu.int/rec/T-REC-H.264) for quantisation and the [FFmpeg documentation](https://ffmpeg.org/ffmpeg-codecs.html) for the libx264 quality and rate settings.'),
 
     H2('Time in a file: stamps and decode order', 'timestamps'),
-    P('A file counts time in ticks, a **time scale** of so many to the second, and gives each sample a duration. Add the durations and you have when each sample is decoded. If B-frames make the stored order differ from the show order, a second table says how much later each one is shown. That time is the **presentation timestamp**. Think of a recipe printed in the order you shop, with the serving time written beside each dish. An **edit list** can hold a whole track back. It also names the media time at which showing begins, and that is subtracted.'),
+    P('A file counts time in ticks. Its **time scale** says how many make a second. Each sample has a duration in ticks. Add up the durations before a sample to know when it is decoded. If B-frames make the stored order differ from the show order, a second table says how much later each one is shown. That time is the **presentation timestamp**. Think of a recipe printed in the order you shop, with the serving time written beside each dish. An **edit list** can hold a whole track back. It also names the time inside the track at which showing begins. Subtract that from every show time.'),
     P('The one-second clip in [Everyday files](#formats/everyday) has eight frames. Numbered as stored, this is the order they are shown in:'),
     RUN('''
     shown = [0, 500, 250, 125, 375, 625, 750, 875]      # show times in ms, in stored order
@@ -162,7 +164,7 @@ blocks = [
 
     H2('Keeping sound and picture together', 'sync'),
     P("Picture and sound travel as separate tracks, often on separate hardware. They stay together only because both carry times on one timeline. A player usually follows the sound's clock and shows each frame when its time comes."),
-    P('Two things break **lip sync**. A fixed delay: one path takes longer, such as heavy picture processing or a long [audio buffer](#sound/path). Or drift: two devices record with clocks that do not quite agree, and the gap grows all the time. Of two clocks set at noon, one may be set wrong (an offset) and one may run fast (drift). [One timeline from three clocks](#rf-capstone/timeline) measures both.'),
+    P('Two things break **lip sync**. A fixed delay: one path takes longer, such as heavy picture processing or a long [audio buffer](#sound/path). Or drift: two devices record with clocks that do not quite agree, and the gap grows all the time. Of two clocks set at noon, one may be set wrong (an offset) and one may run fast (drift). The lab gives drift in parts per million (ppm). A fast sound clock takes extra samples, and the sound comes late. [One timeline from three clocks](#rf-capstone/timeline) measures both.'),
     P('Viewers are not equally strict in both directions. In ITU tests an error was noticed at about 45 ms when the sound came early and 125 ms when it came late. It stopped being acceptable at about 90 ms early or 185 ms late. Sound naturally arrives later over distance. At [343 m/s](#sound/waves) it takes about 3 ms for every metre. Broadcasters aim tighter: the European Broadcasting Union recommends, end to end, no more than 40 ms early or 60 ms late.'),
     P('Cure a fixed delay by delaying whichever arrives first. Drift needs one track stretched or resampled.'),
     WIDGET('vidsync', id='video-sync', title='Compare the two clocks', about='Set a starting offset and a fast sound clock, then move along the recording.'),
@@ -183,7 +185,7 @@ blocks = [
 
     H2('Practice', 'practice'),
     EX('video-ex-raw', 'Count the bits', 'py',
-       'Write `bits_per_second(w, h, fps, sampling, depth)`. Return the uncompressed bit rate rounded to the nearest whole bit per second. Support 4:4:4, 4:2:2 and 4:2:0.',
+       'Write `bits_per_second(w, h, fps, sampling, depth)`. Return the uncompressed bit rate rounded to the nearest whole bit per second. `sampling` is `"4:4:4"`, `"4:2:2"` or `"4:2:0"`, and `depth` is the bits per value.',
        '''
        def bits_per_second(w, h, fps, sampling, depth):
            components = {"4:4:4": 3, "4:2:2": 2, "4:2:0": 1.5}
@@ -200,7 +202,7 @@ blocks = [
        assert bits_per_second(640, 480, 30000 / 1001, "4:2:0", 8) == 110_481_518, "the nearest whole bit is below this one"
        '''),
     EX('video-ex-search', 'Find where it went', 'py',
-       'Write `best_shift(prev, cur, start, size, reach)`. Compare the block starting at `start` in the current row against the prior row at each shift from −reach through +reach. Skip shifts where the earlier block would leave the list. Minimise the sum of absolute differences, then the magnitude of the shift. If those still tie, take the smaller signed shift. A positive shift means the block moved right.',
+       'Write `best_shift(prev, cur, start, size, reach)`. Compare the block starting at `start` in the current row against the prior row at each shift from −reach through +reach. Skip shifts where the earlier block would leave the list. Return the shift with the smallest sum of absolute differences. On a tie take the shorter move, then the negative one. A positive shift means the block moved right.',
        '''
        def best_shift(prev, cur, start, size, reach):
            def miss(v):
@@ -249,7 +251,7 @@ blocks = [
        'The first encoding may have key frames further apart. The decoder starts at the previous key frame and follows its references up to the target.'),
     EX('video-ex-rename', 'Rename or convert?', 'think',
        'A player refuses clip.mov. A friend renames it clip.mp4. Will that help?',
-       'The codec inside is the same. If the player needs a different codec, transcode the file. Changing the wrapper requires remuxing.'),
+       'No. The codec inside is the same. If the player needs a different codec, transcode the file. Changing the wrapper requires remuxing.'),
     EX('video-ex-channel', 'Fill the channel', 'think',
        'How many 8 Mbit/s programmes fit in 31.67 Mbit/s? Why does the 39.27 Mbit/s gross rate give the wrong answer?',
        'Three, before any additional overhead. Error correction consumes the difference between gross and net in this example.'),
@@ -311,7 +313,7 @@ blocks = [
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The sources linked in this chapter were read on 28 December 2026.'),
-    P('Sound and pictures are numbers, and a clock keeps them together. Next, [Inside the Machine](#machine) builds the hardware that does the arithmetic from one kind of switch.'),
+    P('Sound and pictures are numbers, and a clock keeps them together. Next, [Inside the Machine](#machine) takes one kind of switch and builds the hardware that does the arithmetic.'),
 ]
 
 terms = [

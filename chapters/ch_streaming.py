@@ -18,7 +18,7 @@ blocks = [
     P('With an ordinary **download**, playback waits for the whole file. **Streaming** plays the start while the rest is still coming. (In [HTTP/2](#webproto) a stream is something else: one of several conversations on a connection.)'),
     P('A player asks for one file over [HTTP](#http) and starts once it has the index and a little data, which is why [fast start](#formats/everyday) matters. This is **progressive download**. To skip ahead, it asks for a later part with a [range request](#http/caching-and-conditional-requests).'),
     P('What has arrived and not yet been shown waits in the **playback buffer**. The network fills it, unevenly. Watching empties it, one second of film per second. If it runs dry the picture stops: **rebuffering**. A 3 Mbit/s film on a 6 Mbit/s link receives two seconds of film each second and plays one, so the buffer grows by one. On a 2 Mbit/s link it receives two thirds of a second and loses one third.'),
-    P('So a player collects a few seconds before it starts. That costs a wait and buys safety against a slow patch, but cannot save a link that stays too slow. Think of a water tank with the tap on: you can draw steadily as long as the tank is not empty.'),
+    P('So a player collects a few seconds before it starts. That costs a wait and helps through a short slow period, but cannot save a link that stays too slow. Think of a water tank with the tap on: you can draw steadily as long as the tank is not empty.'),
     ASCII('''
     Network → [playback buffer] → screen
     Arrivals vary. Playback takes 1 s of film
@@ -48,9 +48,9 @@ blocks = [
 
     H2('Segments and playlists: HLS', 'segments'),
     P("One big file is awkward: it has one quality, and a live event has no end yet. So streaming systems cut the programme into pieces of a few seconds, called **media segments** (TCP uses the word segment for its own units), and publish a list of them, the **playlist**. **HLS**, HTTP Live Streaming, is Apple's design. [RFC 8216](https://www.rfc-editor.org/rfc/rfc8216) describes it. A [second edition](https://datatracker.ietf.org/doc/draft-pantos-hls-rfc8216bis/) is to replace it. On 28 December 2026 it was in its final review and had no RFC number yet."),
-    P('The player fetches the playlist, then one segment after another, with ordinary GET requests. Any web server can serve them and any cache can keep them.'),
-    P("A player may start at any segment, or arrive there from another quality, on one condition. The segment should begin with a [key frame](#video/key-frames), and Apple's rules require it. Otherwise its first pictures are predicted from frames the player never received. It is like a serial in weekly parts with a contents page: you can begin at any part that does not open in mid-sentence."),
-    P('HLS segments commonly use **MPEG transport stream** (`.ts`) or fragmented MP4 (`.m4s`). **CMAF**, the Common Media Application Format, specifies a common way to package fragmented MP4 so HLS and DASH can share the same media files. Segments may hold sound alone, for internet radio or music.'),
+    P('The player fetches the playlist, then one segment after another, with ordinary GET requests. Any web server can serve them and any cache can keep them. Below, `#EXTINF` gives the length of a segment in seconds. Rounded, it may not exceed the **target duration**.'),
+    P("A player may start at any segment, or arrive there from another quality, on one condition. The segment should begin with a [key frame](#video/key-frames), and Apple's rules require it. Otherwise its first pictures are predicted from frames the player never received. It is like a novel in weekly parts with a contents page: you can begin at any part that does not open in mid-sentence."),
+    P('HLS segments commonly use **MPEG transport stream** (`.ts`), the packet format of digital television, or fragmented MP4 (`.m4s`), made of boxes. **CMAF**, the Common Media Application Format, specifies a common way to package fragmented MP4 so HLS and [DASH](#streaming/dash) can share the same media files. Segments may hold sound alone, for internet radio or music.'),
     ASCII('''
     #EXTM3U
     #EXT-X-TARGETDURATION:6
@@ -98,15 +98,15 @@ blocks = [
 
     H2('The player chooses: adaptive bit rate', 'adapt'),
     P('**Adaptive bit rate** streaming chooses the rendition again and again, at segment boundaries. The choice belongs to the player. The server only hands out files.'),
-    P('A simple player measures how fast the last segment arrived, its [throughput](#networks/performance), and asks for the highest rendition whose `BANDWIDTH` fits under a share of that figure, say 80%. The margin covers bad luck. Real players also watch the buffer: with much in hand they can risk more, and nearly empty they drop at once. HLS does not fix the rule, so players differ.'),
+    P('A simple player measures how fast the last segment arrived, its [throughput](#networks/performance), and asks for the highest rendition whose `BANDWIDTH` fits under a share of that figure, say 80%. The margin covers bad luck. Real players also watch the buffer: with much film stored they can risk more, and with little they choose a lower rendition at once. HLS does not fix the rule, so players differ.'),
     P('Each choice is a bet about the next few seconds. The player is like a driver who chooses a speed from the road just covered: the next bend is unknown. Bet high and the picture is sharp until the network dips and stops. Bet low and it never stops and never looks its best. Switching at every small change is a fault too: the viewer sees the picture turn sharp and soft again and again.'),
     WIDGET('strabr', id='streaming-abr', title='Choose a rendition under changing conditions', about='The lab plays six segments over a link that changes speed. It uses the simple rule above. Change how much of the measured speed the player dares to use, or pin one rendition.'),
 
     H2('DASH, and the browser', 'dash'),
     P('**DASH**, Dynamic Adaptive Streaming over HTTP, is the ISO standard for this kind of delivery. HLS and DASH are like two timetables, laid out differently, for the same trains. Its sixth edition appeared in July 2026. Its list is an XML file called the **MPD** (media presentation description). A **Period** is a stretch of time. Inside it an **Adaptation Set** is one kind of thing, such as the video, and each **Representation** is one rendition of it.'),
-    P('`$Number%05d$` in the picture is a pattern. The player builds the file names itself, so the list stays short.'),
+    P('`$Number%05d$` in the example below is a pattern: segment 7 becomes `00007`. The player builds the file names itself, so the list stays short.'),
     P('Safari plays HLS by itself. A web page can also do the whole job: JavaScript fetches segments and hands them to the video element through **Media Source Extensions**, a W3C interface made with adaptive streaming in mind.'),
-    P('Segments can be encrypted, with keys given only to approved players. This is **DRM**, and the book goes no further into it.'),
+    P('Segments can be encrypted, with keys given only to approved players. This is **DRM** (digital rights management), and the book goes no further into it.'),
     ASCII('''
      <MPD type="static" mediaPresentationDuration="PT4.0S">
        <Period>
@@ -121,11 +121,11 @@ blocks = [
     H2('Live streams, and where the delay comes from', 'live'),
     P('A live playlist is never finished. The encoder completes a segment, the server adds it at the bottom and, usually, removes one at the top. There is no `#EXT-X-ENDLIST` line, so the player fetches the playlist again and again, about once a segment. `#EXT-X-MEDIA-SEQUENCE` numbers the first segment still listed, so the player can tell what is new.'),
     P('Now count the delay, from the camera onwards.'),
-    OL('A segment cannot be sent before it is complete.',
+    OL('A segment cannot be sent before it is complete. That costs up to one segment.',
        'The player does not start at the newest one. RFC 8216 says not to pick a segment that starts less than three target durations from the end of the playlist, or playback is likely to stall.',
        'Encoding, caches and the network add their share.'),
-    P('With 6-second segments, rule 2 alone is 18 seconds.'),
-    P('Shorter segments help. But they need more requests and more key frames, and the player has less in hand. **Low-Latency HLS** is a way between the two. It cuts each segment into **partial segments**, up to about a second long, and publishes each as soon as it exists. The player may leave its playlist request open until the next part is listed, a **blocking reload**. The distance kept from the end is then counted in parts: at least two part target durations, with three recommended. Apple says this brings delay into the range of broadcast television. DASH has low-latency tools of its own. Whole segments are a bakery that sells whole batches only. Parts hand out each loaf as it is ready.'),
+    P('With 6-second segments, point 2 alone is 18 seconds.'),
+    P('Shorter segments help. But they need more requests and more key frames, and the player has less in hand. **Low-Latency HLS** is a way between the two. It cuts each segment into **partial segments**, up to about a second long, and publishes each as soon as it exists. The player may leave its playlist request open until the next part is listed, a **blocking reload**. The distance kept from the end is then counted in parts: at least two, with three recommended. Apple says this brings delay into the range of broadcast television. DASH has low-latency tools of its own. Whole segments are a bakery that sells whole batches only. Parts hand out each loaf as it is ready.'),
     ASCII('''
     Now                     One segment later
     sequence 40             sequence 41
@@ -147,7 +147,7 @@ blocks = [
     P('Apple explains the parts and blocking reload in its [Low-Latency HLS guide](https://developer.apple.com/documentation/http-live-streaming/enabling-low-latency-http-live-streaming-hls).'),
 
     H2('One sender, a great many screens', 'scale'),
-    P('A finished segment never changes, so it is ideal for caching. A [CDN](#reliability/cache) keeps copies near the viewers, and [caching headers](#http/caching-and-conditional-requests) say for how long. A live playlist is the opposite: it changes every few seconds and must expire quickly. The second edition of HLS suggests half a target duration for an ordinary playlist request. Give it the lifetime of a segment and the broadcast freezes.'),
+    P('A finished segment never changes, so it is ideal for caching. A [CDN](#reliability/cache) keeps copies near the viewers, and [caching headers](#http/caching-and-conditional-requests) say for how long. A live playlist is the opposite: it changes every few seconds and must expire quickly. The second edition of HLS suggests half a target duration for an ordinary playlist request. Give it the lifetime of a segment and the live stream freezes.'),
     P('Still, each viewer receives a copy of their own. This is **unicast**. A hundred thousand viewers at 5 Mbit/s need 500 Gbit/s from the caches.'),
     P('A network can instead copy packets where paths divide, with [multicast](#routing/one-sender-many-listeners). It is rare on the open internet. A provider can run it inside its own network, as in the DVB standard for live television over IP. A radio transmitter goes further: it sends once, and one more receiver costs it nothing. Unicast posts every reader a photocopy. A transmitter pins up one notice where all can see it.'),
     ASCII('''
@@ -158,9 +158,9 @@ blocks = [
     P('The DVB specification for television over IP is [ETSI TS 102 034](https://www.etsi.org/deliver/etsi_ts/102000_102099/102034/01.05.01_60/ts_102034v010501p.pdf).'),
 
     H2('Broadcast television', 'broadcast'),
-    P('**Broadcasting** sends one signal that any receiver in range can pick up, and nothing need come back. It is like a town crier: everyone in earshot hears it at once, and nobody can ask for a sentence again. ITU-R describes two generations of digital television over the air. First, as Systems A to D: ATSC, DVB-T, ISDB-T and DTMB. Second: ATSC 3.0, DVB-T2, DTMB-A and ISDB-T3. Satellite and cable are broadcast too.'),
+    P('**Broadcasting** sends one signal that any receiver in range can pick up, and nothing has to come back. It is like news called out in a square: everyone near hears it at once, and nobody can ask for a sentence again. ITU-R describes two generations of digital television over the air. The first, Systems A to D, is ATSC, DVB-T, ISDB-T and DTMB. The second is ATSC 3.0, DVB-T2, DTMB-A and ISDB-T3. Satellite and cable are broadcast too.'),
     P('Many of these carry an **MPEG transport stream**: packets of 188 bytes, each labelled with a number, the PID, that says which picture, sound or table it belongs to. ATSC 3.0 sends internet-style IP packets instead, and there is a DASH profile written for it.'),
-    P('A live programme travels the same road either way until the last step: cameras, mixing, encoding, then a transmitter or a CDN. Broadcast takes time too, to encode and to protect against errors, but a receiver of a transport stream need not wait for whole segments and keep three in hand. That is why the aerial next door is usually ahead of a stream with ordinary segments: the BBC [reported 3 to 6 seconds for its broadcasts in 2017](https://dashif.org/docs/Report%20on%20Low%20Latency%20DASH.pdf), measured from the encoder input. Our model gives 20 to 26 seconds for segmented streaming from the camera. Low-latency streams can draw level. [Gross and net](#video/bit-rate) worked out what one DVB-T channel can carry, and [Listening to FM](#sdr-decode/fm) receives a sound broadcast.'),
+    P('A live programme travels the same road either way until the last step: cameras, mixing, encoding, then a transmitter or a CDN. Broadcast takes time too, to encode and to protect against errors, but a receiver of a transport stream need not wait for whole segments and keep three in hand. That is why the aerial next door is usually ahead of a stream with ordinary segments: the BBC [reported 3 to 6 seconds for its broadcasts in 2017](https://dashif.org/docs/Report%20on%20Low%20Latency%20DASH.pdf), measured from the encoder input. Our model gives 20 to 26 seconds for segmented streaming from the camera. Low-latency streams can catch up. [Gross and net](#video/bit-rate) worked out what one DVB-T channel can carry, and [Listening to FM](#sdr-decode/fm) receives a sound broadcast.'),
     ASCII('''
     camera → encoder
              ├─ packets → transmitter )))
@@ -201,7 +201,7 @@ blocks = [
 
     H2('The jitter buffer, and what was lost', 'jitter-buffer'),
     P('Packets leave every 20 ms and arrive unevenly: that is [jitter](#networks/performance). Played as they come, speech would crackle. The receiver holds them in a **jitter buffer** and plays each at a set time after it was sent. A packet that misses its turn is as good as lost. A deeper buffer loses fewer and makes the talk later. Good receivers change the depth as the network changes. It is like a dinner for guests told to arrive by eight: serve later and fewer miss it, and everyone waits.'),
-    P('RFC 3550 fixes how RTCP measures jitter. Take the change in travel time from one packet to the next, drop the sign, and move the estimate a sixteenth of the way towards it. One freak packet therefore nudges the figure and does not take it over.'),
+    P('RFC 3550 fixes how RTCP measures jitter. Take the change in travel time from one packet to the next, drop the sign, and move the estimate a sixteenth of the way towards it. From 0, a change of 16 ms moves it to 1 ms. One late packet changes it only a little.'),
     P('For a packet that is missing, a receiver can hide the gap by guessing the sound (**concealment**), ask for it again (worth it only if the answer can return in time), use spare data sent beforehand, or, for video, ask for a fresh key frame. Spare data is [error correction](#codes/repair). A full router queue, [bufferbloat](#tcp/congestion), adds delay and unevenness.'),
     WIDGET('strjitter', id='streaming-jitter', title='Choose when to play each packet', about='Twelve packets with fixed travel times. Choose how long after sending each one is played.'),
     P('A browser exposes real jitter, buffer delay and concealed samples through the [WebRTC statistics](https://www.w3.org/TR/webrtc-stats/) interface. [Network Quality](#net-reach/nq) measures the effects of load, and [network metrics](#net-reach/metrics) shows a simpler jitter calculation.'),
@@ -210,8 +210,8 @@ blocks = [
     P('**WebRTC** lets browsers send live sound and pictures to each other. The W3C defines the JavaScript interface. The IETF defines the protocols that carry the data. RTP is the parcel. WebRTC is the courier firm that finds the door, seals the box and agrees what may be sent.'),
     P('The media are RTP, always encrypted (**SRTP**), with keys agreed by DTLS, a relative of [TLS](#tls) for datagrams. Every WebRTC browser must support Opus and G.711 for sound, and VP8 and H.264 for video.'),
     P('Behind [NAT](#networks/nat), two browsers cannot simply call each other. **ICE** gathers addresses that might work and tries them: the local one, the one a **STUN** server sees from outside and, if nothing direct works, a **TURN** server that relays the packets. [VPNs](#vpn/handshakes) has the lab, and [leaks](#vpn/leaks) shows what a web page can learn from those addresses.'),
-    P('One thing is left out on purpose: **signalling**, how the two sides find each other and exchange their offers, written in a format called SDP. Each application does it its own way, often over [HTTPS or a WebSocket](#webproto/websocket).'),
-    P('In a meeting of ten, sending nine copies of yourself would swamp an uplink. A **selective forwarding unit** takes a stream from each participant and forwards what the others need without encoding the pictures again. To do so, the server has to open the encryption. So whoever runs the meeting could see and hear it, unless the application adds a second layer of encryption, such as SFrame.'),
+    P('One thing is left out on purpose: **signalling**, how the two sides find each other and exchange their offers (formats and addresses), written in a format called SDP. Each application does it its own way, often over [HTTPS or a WebSocket](#webproto/websocket).'),
+    P('In a meeting of ten, sending nine copies of yourself could overload your connection. A **selective forwarding unit** is a server that takes a stream from each participant and forwards what the others need without encoding the pictures again. To do so, the server has to open the encryption. So whoever runs the meeting could see and hear it, unless the application adds a second layer of encryption, such as SFrame.'),
     P('To send a stream from a studio into such a service, **WHIP** offers a small HTTP exchange.'),
     ASCII('''
     Signalling    application exchanges SDP
@@ -224,7 +224,7 @@ blocks = [
 
     H2('Which one do I take?', 'choosing'),
     TABLE(['You want', 'Take', 'What sets the delay'], [['a film or a recording', 'HLS or DASH', 'hardly matters'], ['a match, to very many, over the internet', 'low-latency HLS or DASH', 'the part length and what is held back'], ['the same, over the air', 'broadcast', 'encoding and error protection'], ['a conversation', 'WebRTC', 'distance and the jitter buffer']]),
-    P('Work on doing both jobs over [QUIC](#webproto/quic), called [Media over QUIC](https://datatracker.ietf.org/doc/draft-ietf-moq-transport/), was still a draft in December 2026.'),
+    P('Work on one protocol for match and conversation, over [QUIC](#webproto/quic) and called [Media over QUIC](https://datatracker.ietf.org/doc/draft-ietf-moq-transport/), was still a draft in December 2026.'),
 
     H2('Common mistakes', 'mistakes'),
     UL('Declaring the average as `BANDWIDTH`.',
@@ -279,7 +279,7 @@ blocks = [
        assert choose([(4, "only")], 1, .8) == "only", "a list with one rendition"
        '''),
     EX('streaming-ex-rtp', 'Loss and jitter', "py",
-       'Write `lost(numbers)` to count missing RTP sequence numbers from the first received number to the highest received. Numbers wrap at 65,536 and may come out of order or repeat. A long call wraps more than once. Neither list is empty, and no gap is above 1,000. Also write `jitter(transits)` to smooth travel-time changes in milliseconds using RFC 3550’s rule, starting from zero.',
+       'Write `lost(numbers)` to count missing RTP sequence numbers from the first received number to the highest received. After 65,535 comes 0 (numbers wrap). They may come out of order or repeat. A long call wraps more than once. Neither list is empty, and no gap is above 1,000. Also write `jitter(transits)` to smooth travel-time changes in milliseconds using RFC 3550’s rule, starting from zero.',
        '''
        def lost(numbers):
            first, seen, highest = numbers[0], {0}, 0
@@ -337,7 +337,7 @@ blocks = [
             H3('Unpack and start the server'),
             WIDGET('wavedl', title='Local HLS project', about='The archive contains the stream folder, the starter and the live server.',
                    files=[shipped('stream.zip')]),
-            P('The three renditions are recordings of a synthetic moving square with a burst of visual noise. The supplied clips and tools run on your computer without internet access. Unzip it, then serve only this folder, and only to your own computer: `127.0.0.1` is the address of the machine itself. Leave this Terminal running and open another one for the requests.'),
+            P('The three renditions are recordings of a synthetic moving square with a burst of visual noise. The supplied clips and tools run on your computer without internet access. Unzip it, then serve only this folder, and only to your own computer: `127.0.0.1` is the address of the machine itself. Leave this Terminal running and open another one in the same folder for the requests.'),
             SH('cd stream\npython3 -m http.server 8000 --bind 127.0.0.1'),
             H3('Read the playlists by hand'),
             SH('''
@@ -350,7 +350,7 @@ blocks = [
             P('The segment’s Content-Type comes from your computer’s type table. This Linux run reported `text/vnd.trolltech.linguist` for `.ts`. On a Mac, all commands of this project are **NOT RUN**. The bytes give you stronger evidence than the media type.'),
             H3('Measure the rate and HTTP status'),
             P('Finish check_stream.py. For each rendition, read the multivariant playlist’s declared peak and average. Read each `#EXTINF` duration and its following media file. Fetch each file and show its HTTP status and size. Use size in bits divided by duration for the segment rate. For the measured average, divide total received bits by total received media duration. Treat unavailable pieces separately.'),
-            P('Python raises `HTTPError` for a 404. Catch it and record its status, as in [HTTP clients](#py-net/clients). Read each file name relative to the playlist that names it.'),
+            P('Fetch with `urllib.request.urlopen`. For a 404 it raises `urllib.error.HTTPError`: catch it and record its `code`. ([HTTP clients](#py-net/clients) comes later.) Each file name is relative to the playlist that names it: `urllib.parse.urljoin(playlist_url, name)`.'),
             SH('python3 check_stream.py http://127.0.0.1:8000/master.m3u8'),
             H3('Check the first picture'),
             P('Call the starter’s `first_video(data)` for every retrieved segment. It walks the 188-byte transport packets and returns the flags of the first packet beginning a video PES unit. PES means packetised elementary stream. In the supplied files each video PES unit starts a picture. Test the random-access bit with `flags & 0x40`: it says that a decoder can start here. The playlist line `#EXT-X-INDEPENDENT-SEGMENTS` promises that for every segment. Compare the two.'),
@@ -413,7 +413,7 @@ terms = [
 CHAPTER = chapter('streaming', 'Streaming and Live Video',
                   'Play what has not all arrived, and account for every second of delay.', 'webproto', 120,
                   ['Predict when a playback buffer grows or runs dry',
-                   'Read HLS playlists and a DASH manifest, and fetch an HLS stream by hand',
+                   'Read HLS playlists and a DASH description (MPD), and fetch an HLS stream by hand',
                    'Explain player choices and diagnose faults in a stream’s playlists and segments',
                    'Account for live delay and compare broadcast, HTTP streaming and WebRTC',
                    'Read an RTP header and explain what a jitter buffer buys'],
