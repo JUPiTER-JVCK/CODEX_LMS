@@ -197,7 +197,9 @@ approval to merge into `main`.
 
 **Wave B** is built by another agent on `media/wave-b` (Gotti, 28 December 2026). When Gotti says it is
 ready, a different agent checks each chapter against its brief, and the lead makes the lead-only changes.
-RFC 3550 and RFC 8216 are already in `data/rfcs.json` for `streaming`.
+Gotti said so the same day. `video` (115 minutes) is merged first and `streaming` (120) second. A
+different agent compared each with its brief (`*.build-review.md`), and the corrections are in. It waits
+at Gate B. The builder's own report is `docs/media/research/wave-b-report.md`.
 
 - [ ] Start a builder only for a topic Gotti has approved, and commit its brief first.
 - [ ] No empty stubs. A chapter links only to chapters already in the branch.

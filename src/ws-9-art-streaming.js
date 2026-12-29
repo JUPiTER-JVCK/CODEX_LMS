@@ -16,7 +16,7 @@
     drawing += A.map(4, i => {
       const x = 47 + 52 * i;
       return A.box(x, 66, 42, 36, 'a', 3, 'opacity=".28"')
-        + A.text(x + 21, 84, i + 1, 'tx mid');
+        + A.text(x + 21, 84, i + 1, 'tb mid');
     });
     drawing += A.map(8, i => A.box(372 + 22 * i, 67, 17, 34, i < 5 ? 'a' : 'mu', 2, 'opacity=".65"'));
     return drawing;

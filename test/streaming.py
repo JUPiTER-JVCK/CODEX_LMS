@@ -3,6 +3,7 @@ import argparse
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from itertools import product
 from pathlib import Path
 import runpy
 import tempfile
@@ -20,6 +21,29 @@ LABS = {
     'abr': ('strabr', '3', ('6', '1', '5.6')),
     'live': ('strlive', '32 s', ('12 s', '10 s', '42 s')),
     'jitter': ('strjitter', '80 ms', ('50 ms', '55 ms', '110 ms')),
+}
+
+
+# wrong answers of the build review, besides those of the brief: each replaces a function of the solution
+WRONG = {
+    'summary': ("""def summary(text):
+    seconds = [float(x[8:].split(",")[0]) for x in text.splitlines() if x.startswith("#EXTINF:")]
+    return len(seconds), sum(seconds), all(int(d + 0.5) <= 6 for d in seconds), "#EXT-X-ENDLIST" not in text
+""",),
+    'choose': ("""def choose(variants, throughput, share):
+    fitting = [v for v in variants if v[0] <= 0.8 * throughput]
+    return (max(fitting) if fitting else min(variants))[1]
+""",),
+    'lost': ("""def lost(n):
+    at = {(x - n[0] + 32768) % 65536 - 32768 for x in n}
+    return max(at) + 1 - sum(1 for a in at if a >= 0)
+""", """def lost(n):
+    at, last = {0}, 0
+    for a, b in zip(n, n[1:]):
+        last += (b - a + 32768) % 65536 - 32768
+        at.add(last)
+    return last + 1 - sum(1 for a in at if 0 <= a <= last)
+"""),
 }
 
 
@@ -56,15 +80,16 @@ def models(page, spec):
         answer(lab(page, name), right, wrong)
 
     buffer = lab(page, 'buffer')
-    for label, options in (
-        ('Film rate', (3, 6, 2)), ('Link rate', (4, 8, 2)),
-        ('Play after storing', (5, 10, 2)), ('Ten-second dip', ('on', 'off')),
-    ):
-        for choice in options:
-            select(buffer, label, choice)
-    begun, stalls, stopped, _ = spec['buffer_lab'](2, 2, 2, False)
-    expect(evidence(buffer)).to_contain_text(f'Playback starts after {begun + 1} s')
-    expect(evidence(buffer)).to_contain_text(f'Stalls: {stalls}. Seconds stopped: {stopped}.')
+    labels = ('Film rate', 'Link rate', 'Play after storing', 'Ten-second dip')
+    for setting in product((2, 3, 6), (2, 4, 8), (2, 5, 10), ('on', 'off')):
+        for label, option in zip(labels, setting):
+            buffer.get_by_label(label, exact=True).select_option(str(option))
+        begun, stalls, stopped, trace = spec['buffer_lab'](*setting[:3], setting[3] == 'on')
+        shown = evidence(buffer).inner_text()
+        assert f'Playback starts in second {begun + 1}.' in shown, (setting, shown)
+        assert f'Stalls: {stalls}. Seconds without a picture: {stopped}.' in shown, (setting, shown)
+        rows = evidence(buffer).get_by_role('row').all_inner_texts()[1:]
+        assert [abs(float(row.split()[1]) - trace[10 * i + 9]) < 0.011 for i, row in enumerate(rows)] == [True] * 6, (setting, rows)
 
     abr = lab(page, 'abr')
     for rule in ('share:80', 'share:150', 'pin:1', 'pin:3', 'pin:6', 'share:50'):
@@ -80,11 +105,11 @@ def models(page, spec):
     live = lab(page, 'live')
     for segment in (4, 6, 2):
         select(live, 'Segment length', segment)
-    select(live, 'Partial segments', 'on')
-    low, high, fetches, keyframes = spec['live_lab'](2, True)
-    for phrase in (f'{low} to {high} s', f'{fetches:g} fetches', f'at least {keyframes:g} key frames'):
-        expect(evidence(live)).to_contain_text(phrase)
-    select(live, 'Partial segments', 'off')
+        for parts in ('on', 'off'):
+            select(live, 'Partial segments', parts)
+            low, high, fetches, keyframes = spec['live_lab'](segment, parts == 'on')
+            for phrase in (f'{low} to {high} s behind', f'{fetches:g} fetches', f'at least {keyframes:g} key frames'):
+                expect(evidence(live)).to_contain_text(phrase)
 
     jitter = lab(page, 'jitter')
     for wait in (75, 100, 130, 50):
@@ -113,7 +138,7 @@ def exercises(page, spec):
         for name, variants in spec['WRONG'].items():
             if f'def {name}(' not in solution:
                 continue
-            for variant in variants:
+            for variant in (*variants, *WRONG.get(name, ())):
                 try:
                     exec(solution + '\n' + variant + '\n' + checks, {})
                 except (AssertionError, ValueError, IndexError):

@@ -2,6 +2,7 @@
 import functools
 import http.server
 import time
+from pathlib import Path
 
 PIECES, SECONDS, WINDOW = 6, 2, 3
 START = time.monotonic() - WINDOW * SECONDS          # as if we went on air a moment ago
@@ -34,4 +35,9 @@ class Live(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     print("live playlist: http://127.0.0.1:8001/live.m3u8   (Ctrl+C to stop)")
-    http.server.ThreadingHTTPServer(("127.0.0.1", 8001), functools.partial(Live, directory=".")).serve_forever()
+    here = str(Path(__file__).resolve().parent)     # serve this folder only, wherever you start it from
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 8001), functools.partial(Live, directory=here)) as server:
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print("\nstopped")

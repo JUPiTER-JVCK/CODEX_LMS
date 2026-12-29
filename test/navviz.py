@@ -204,7 +204,7 @@ def listings(browser):
         expect(count.split()[0] == str(own), '%s: "%s" counts the own chapters only' % (part, count))
     top = p.locator('.csub').inner_text()
     expect(top.startswith('%d chapters in %d parts' % (len(CHAPTERS), len(TOC['parts']))), 'Contents reports the real number of chapters: ' + top)
-    hours = round(sum(c.get('time') or 0 for c in CHAPTERS) / 60)
+    hours = int(sum(c.get('time') or 0 for c in CHAPTERS) / 60 + 0.5)  # as the page rounds: a half goes up
     expect('About %d hours' % hours in p.locator('.toc-foot').inner_text(), 'and the real study time, %d hours' % hours)
     expect(p.locator('#plabel').inner_text() == '0 of %d practice items done' % ITEMS, 'the number of practice items: ' + p.locator('#plabel').inner_text())
     go(p, 'practice')

@@ -5680,7 +5680,7 @@
    "id": "video",
    "num": 35,
    "title": "Video: Frames and Codecs",
-   "sub": "Still pictures, a clock, and the art of storing less.",
+   "sub": "Still pictures, a clock, and the art of not storing them.",
    "part": "algo",
    "section": "Representing data",
    "time": 115,
@@ -7568,7 +7568,7 @@
    "sub": "Play what has not all arrived, and account for every second of delay.",
    "part": "net",
    "section": "Transport, names and the web",
-   "time": 115,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {

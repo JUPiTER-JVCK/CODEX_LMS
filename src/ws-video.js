@@ -175,6 +175,7 @@
     const p = panel(args);
     const offset = choice(p, 'Movement', [0, 1, 2, 4].map(n => [n, count(n, 'column') + ' per field']), draw);
     const method = choice(p, 'Method', [['weave', 'Weave'], ['bob', 'Bob'], ['blend', 'Blend']], draw);
+    offset.value = '2';
     const paint = graph(p, kit => {
       const pictures = fields(+offset.value, method.value);
       const cell = Math.min(9, (kit.width - 28) / (32 * pictures.length), (kit.height - 38) / 16);
@@ -185,7 +186,7 @@
         kit.text(pictures.length === 2 ? ['Even field', 'Odd field'][n] : method.selectedOptions[0].text, left, 15);
         rows.forEach((row, y) => row.forEach((v, x) => {
           kit.box(left + x * cell, top + y * cell, cell - 0.5, cell - 0.5,
-            v ? (y === 11 ? '--warn' : '--accent') : '--line', v || 1);
+            v ? (y === 11 && (n === 1 || pictures.length === 1) ? '--warn' : '--accent') : '--line', v || 1);
         }));
       });
     });
@@ -195,7 +196,8 @@
         bob: 'Only the odd field captured row 11. The even still loses the line.',
         blend: 'Blend averages neighbouring rows, spreading row 11 and softening the moving edge.',
       }[method.value];
-      const position = 'Even field starts at column 4, odd field at column ' + (4 + +offset.value) + '.';
+      const position = 'Even field starts at column 4, odd field at column ' + (4 + +offset.value) + '.' +
+        (+offset.value ? '' : ' Nothing moves, so no edge is torn.');
       paint(position + ' ' + evidence);
       p.show(position, evidence);
     }
@@ -328,14 +330,14 @@
     const originals = integers(12).map(greyFrame);
     let frames;
     const paint = graph(p, kit => {
-      const i = +selection.value, cell = Math.min(6, (kit.width - 32) / 64, (kit.height - 34) / 24);
+      const i = +selection.value, cell = Math.max(1, Math.floor(Math.min(6, (kit.width - 32) / 64, (kit.height - 34) / 24)));
       [originals[i], frames[i].decoded].forEach((pixels, n) => {
-        const left = (kit.width - 64 * cell - 12) / 2 + n * (32 * cell + 12);
+        const left = Math.floor((kit.width - 64 * cell - 12) / 2) + n * (32 * cell + 12);
         kit.text(n ? 'Decoded' : 'Original', left, 16);
         pixels.forEach((value, index) => {
           const x = left + index % 32 * cell, y = 30 + Math.floor(index / 32) * cell;
-          kit.box(x, y, cell + 0.2, cell + 0.2, '--video-pixel-black');
-          kit.box(x, y, cell + 0.2, cell + 0.2, '--video-pixel-white', value / 255);
+          kit.box(x, y, cell, cell, '--video-pixel-black');
+          kit.box(x, y, cell, cell, '--video-pixel-white', value / 255);
         });
       });
     });
@@ -400,12 +402,12 @@
     function draw() {
       const value = gap(), magnitude = Math.abs(value);
       const noticed = value < 0 ? 45 : 125, limit = value < 0 ? 90 : 185;
-      const verdict = magnitude >= limit ? 'at or above the acceptability threshold'
-        : magnitude >= noticed ? 'at or above the detection threshold' : 'below the detection threshold';
+      const verdict = magnitude >= limit ? 'too much. Viewers no longer accept it'
+        : magnitude >= noticed ? 'viewers notice it, but still accept it' : 'viewers do not notice it';
       paint('Two track ticks on a shared timeline. Sound: ' + describeGap() + '.');
       p.show(describeGap() + ' (' + number(magnitude / 40) + ' frames at 25 fps).',
-        'After ' + count(+minutes.value, 'minute') + ' the clock adds ' + number(value - +start.value) + ' ms to the starting gap.',
-        'ITU-R BT.1359 model: ' + verdict + '.');
+        'After ' + count(+minutes.value, 'minute') + ' the fast clock has moved the sound ' + number(value - +start.value) + ' ms later than at the start.',
+        'By the average limits in ITU-R BT.1359: ' + verdict + '.');
     }
     draw();
     question(p, 'A recorder’s sound clock runs 100 parts in a million fast. It starts in step, and playback uses the nominal rate. After 40 minutes, where is the sound?', [

@@ -112,13 +112,17 @@
     function draw() {
       result = bufferModel(+film.value, +link.value, +threshold.value, dip.value === 'on');
       const start = result.began === null ? 'Playback never starts in the modelled minute.'
-        : 'Playback starts after ' + result.began + ' s.';
-      const stopped = 'Stalls: ' + result.stalls + '. Seconds stopped: ' + result.stopped + '.';
+        : 'Playback starts in second ' + result.began + '.';
+      const stopped = 'Stalls: ' + result.stalls + '. Seconds without a picture: ' + result.stopped + '.';
       const snapshots = [10, 20, 30, 40, 50, 60].map(second => [second, text(result.trace[second])]);
       picture('Playback buffer over 60 seconds. ' + start + ' ' + stopped +
         ' Store at each ten-second mark: ' + snapshots.map(row => row[1] + ' s').join(', ') + '.');
       p.show(start, stopped, table(['Elapsed (s)', 'Film stored (s)'], snapshots));
     }
+    film.value = 3;
+    link.value = 4;
+    threshold.value = 5;
+    dip.value = 'on';
     draw();
     question(p, 'A 5 Mbit/s film plays over a steady 4 Mbit/s link. It starts with 10 s stored. After about how many seconds of play is the store empty?', [
       ['50 s', 'Right. The store loses 0.2 s per second, so 10 ÷ 0.2 = 50.'],
@@ -159,7 +163,7 @@
         const x = left + i * stride, rate = rows[i][0], bar = Math.min(16, stride / 3);
         kit.box(x + 3, bottom - barHeight(speed), bar, barHeight(speed), '--mute', 0.65);
         kit.box(x + 5 + bar, bottom - barHeight(rate), bar, barHeight(rate), '--accent');
-        kit.label('' + (i + 1), x + stride / 2, bottom + 14, 'center');
+        kit.label('' + (i + 1), x + 4 + bar, bottom + 14, 'center');
       });
     });
     function draw() {
@@ -168,7 +172,7 @@
       picture('For segments one to six, link rates are ' + throughputs.join(', ') +
         ' and chosen rates are ' + rows.map(row => row[0]).join(', ') + ' Mbit/s.');
       p.show('Grey bars show the speed while each segment downloads. The highlighted bars show the chosen rates.',
-        table(['Piece', 'Rate (Mbit/s)', 'Get (s)', 'Store (s)', 'Stall (s)'],
+        table(['Piece', 'Rate (Mbit/s)', 'Fetch (s)', 'Stored (s)', 'Stall (s)'],
           rows.map((row, i) => [i + 1, ...row.map(text)])));
     }
     draw();
@@ -204,7 +208,11 @@
           }
         });
       }
-      kit.label('Encoding · age · held back · network', left, 158);
+      ['Encoding', 'Age', 'Held back', 'Network'].forEach((name, i) => {
+        const x = left + [0, 0.25, 0.45, 0.75][i] * (kit.width - 2 * left);
+        kit.box(x, 152, 10, 10, ink[i], 0.8);
+        kit.label(name, x + 15, 158);
+      });
     });
     function draw() {
       const { piece, min, max } = model();

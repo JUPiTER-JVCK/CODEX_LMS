@@ -1,4 +1,7 @@
-"""Make the synthetic clips. Requires FFmpeg with libx264."""
+"""Make the synthetic clips. Requires FFmpeg with libx264.
+
+Another FFmpeg version may arrange the bytes inside a file differently, so the file hashes can differ from clips.zip.
+"""
 import io
 import math
 from pathlib import Path

@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import subprocess
 import sys
@@ -37,10 +38,25 @@ def results(box):
     return box.locator('.v3-results')
 
 
+def drawing(box):
+    return box.locator('canvas').evaluate('canvas => canvas.toDataURL()')
+
+
+def cells(box, cell, top, columns, rows, pictures=1):
+    """The colour in the middle of every cell of the pictures drawn side by side, 12 px apart."""
+    return box.locator('canvas').evaluate("""(canvas, [cell, top, columns, rows, pictures]) => {
+        const ctx = canvas.getContext('2d'), scale = canvas.width / canvas.clientWidth;
+        const stride = columns * cell + 12, left = Math.floor((canvas.clientWidth - (stride * pictures - 12)) / 2);
+        return Array.from({ length: pictures }, (_, n) => Array.from({ length: rows }, (_, y) => Array.from({ length: columns }, (_, x) =>
+            [...ctx.getImageData(Math.floor((left + n * stride + (x + .5) * cell) * scale), Math.floor((top + (y + .5) * cell) * scale), 1, 1).data])));
+    }""", [cell, top, columns, rows, pictures])
+
+
 def select(box, label, option):
-    before = results(box).inner_text()
+    before, picture = results(box).inner_text(), drawing(box)
     box.get_by_label(label, exact=True).select_option(str(option))
     assert results(box).inner_text() != before, (label, option, before)
+    assert drawing(box) != picture, (label, option, 'the picture did not change')
 
 
 def answer(box, right, wrong):
@@ -70,8 +86,11 @@ def check_labs(page):
     select(motion, 'Shutter', 1)
     expect(results(motion)).to_contain_text('Jump 80 px')
     expect(results(motion)).to_contain_text('Smear 80 px')
+    select(motion, 'Shutter', .5)
+    expect(results(motion)).to_contain_text('Smear 40 px')
     motion.get_by_role('button', name='Play').focus()
     page.keyboard.press('Enter')
+    expect(motion.get_by_role('img')).to_have_attribute('aria-label', re.compile(r'^Frame [1-9]'))
     expect(motion.get_by_role('button', name='Stop')).to_be_visible()
     motion.get_by_role('button', name='Stop').click()
 
@@ -82,8 +101,15 @@ def check_labs(page):
     expect(results(fields)).to_contain_text('Only the odd field captured row 11')
     select(fields, 'Method', 'blend')
     select(fields, 'Method', 'weave')
-
     models = runpy.run_path(str(RESEARCH))
+    select(fields, 'Movement', 4)
+    for method in ('bob', 'blend', 'weave'):
+        select(fields, 'Method', method)
+        wanted = models['field_frame'](4, method)
+        wanted = wanted if method == 'bob' else (wanted,)
+        for drawn, rows in zip(cells(fields, 9, 28, 32, 16, len(wanted)), wanted, strict=True):
+            assert [[colour != drawn[0][31] for colour in row] for row in drawn] == [[value > 0 for value in row] for row in rows], method
+
     gop = lab(page, 'gop')
     for interval in (12, 24, 4):
         select(gop, 'Key frame spacing', interval)
@@ -94,6 +120,8 @@ def check_labs(page):
     needed = len(models['gop_needed'](kinds, 23))
     expect(results(gop)).to_contain_text(f'Decode {needed} frames')
     expect(results(gop)).to_contain_text('Spoiled frames: 21, 22, 23')
+    expect(results(gop)).to_contain_text(f"Total {sum({'I': 100, 'P': 30, 'B': 15}[kind] for kind in kinds)} bytes")
+    expect(results(gop)).to_contain_text('Stored order: 0, 3, 1, 2, 4, 7, 5, 6, 8')
 
     quality = lab(page, 'quality')
     for mode in ('step:16', 'step:64', 'budget:150', 'budget:250', 'budget:500', 'step:4'):
@@ -104,6 +132,12 @@ def check_labs(page):
         assert [tuple(map(float, row.get_by_role('cell').all_inner_texts()[1:3])) for row in rows] == models['toy_run'](rule, int(value))
     select(quality, 'Frame shown', 8)
     expect(results(quality)).to_contain_text('Frame 8')
+    select(quality, 'Encoding rule', 'step:64')
+    decoded = [128] * 768
+    for number in range(9):
+        _, decoded, _ = models['toy_code'](models['toy_frame'](number), decoded, 64)
+    for drawn, pixels in zip(cells(quality, 6, 30, 32, 24, 2), (models['toy_frame'](8), decoded), strict=True):
+        assert all(abs(colour[0] - value) <= 2 for colour, value in zip(sum(drawn, []), pixels, strict=True))
 
     sync = lab(page, 'sync')
     for start in (-100, 0, 40, 100, -200):
@@ -113,6 +147,11 @@ def check_labs(page):
     for duration in (10, 60, 1):
         select(sync, 'Elapsed time', duration)
     expect(results(sync)).to_contain_text('197 ms early')
+    for start, ppm, duration, verdict in ((-200, 50, 1, 'no longer accept'), (-200, 200, 10, 'still accept'), (0, 50, 60, 'still accept'),
+                                          (0, 200, 10, 'do not notice'), (-100, 50, 10, 'still accept'), (40, 50, 60, 'no longer accept')):
+        for label, option in (('Sound at start', start), ('Sound clock fast by', ppm), ('Elapsed time', duration)):
+            sync.get_by_label(label, exact=True).select_option(str(option))
+        expect(results(sync)).to_contain_text(verdict)
 
 
 def exercises(page):

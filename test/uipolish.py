@@ -615,7 +615,7 @@ def test_rfcs(browser):
               'C3: networks lists cited RFC 791 + core RFC 8200 (%s) (%dpx %s)' % ([x['text'] for x in networks['nums']] if networks else None, width, scheme))
 
         streaming = rfc_nums('streaming')
-        check(streaming and [x['text'] for x in streaming['nums']] == ['RFC 3550', 'RFC 3551', 'RFC 8216'],
+        check(streaming and [x['text'] for x in streaming['nums']] == ['RFC %d' % n for n in (3550, 3551, 7667, 7742, 7874, 8216, 8445, 8825, 8827, 9605, 9725)],
               'C3: streaming lists its RFCs (%dpx %s)' % (width, scheme))
 
         ports = rfc_nums('ports')
@@ -641,7 +641,7 @@ def test_rfcs(browser):
         built_html = f.read()
     m = built_html.split('<script id="book-data" type="application/json">', 1)
     total_with_rfcs = len([c for c in json.loads(m[1].split('</script>', 1)[0])['chapters'] if c.get('rfcs')]) if len(m) == 2 else 0
-    check(total_with_rfcs == 38, 'C3: 38 chapters have an RFC list (%d)' % total_with_rfcs)
+    check(total_with_rfcs == 39, 'C3: 39 chapters have an RFC list (%d)' % total_with_rfcs)
 
 
 def test_bar_signal(browser):
