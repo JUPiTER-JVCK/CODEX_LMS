@@ -1,8 +1,8 @@
 # CODEX_LMS: file formats from `reading material.zip`
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
-> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved and Phase 0 checked on 29 December 2026.
-> J1 is built, and Gotti approved it at Gate 3 the same day. It is the model for the other jobs. Next: the briefs for J2, J3 and J5 (Phase 1), then Gate 2 for each.**
+> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved, Phase 0 checked, and J1 approved at Gate 3 on 29 December 2026.
+> Gate 2 is approved for J2, J3 and J5. All three are built, independently reviewed (PASS), and wait at Gate 4. J6 has not started.**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
