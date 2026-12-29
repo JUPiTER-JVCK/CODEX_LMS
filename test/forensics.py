@@ -111,6 +111,33 @@ def download_hash(page, box, name):
     return sha256(path), path, download.suggested_filename
 
 
+def check_downloads(context, sums):
+    names = sorted(n for n in os.listdir(DATA) if not n.startswith('.') and os.path.isfile(os.path.join(DATA, n)))
+    if 'book.raw' not in names:
+        names.append('book.raw')
+        names.sort()
+
+    # Chromium silently drops requests after ten downloads in a one-second
+    # burst in the same frame. Give each batch its own page.
+    batch_size = 10
+    for start in range(0, len(names), batch_size):
+        page = context.new_page()
+        try:
+            page.goto(PAGE)
+            case = lab(page, 'lab-foren-case')
+            for name in names[start:start + batch_size]:
+                digest, path, saved = download_hash(page, case, name)
+                check(saved == name, 'file:// download of %s is saved as %s' % (name, saved))
+                if name == 'book.raw':
+                    check(digest == RAW_HASH, 'file:// download of book.raw unpacks to the raw hash %s' % digest)
+                    check(os.path.getsize(path) == 67108864, 'file:// download of book.raw is 67108864 bytes')
+                else:
+                    want = sums.get(name) or sha256(os.path.join(DATA, name))
+                    check(digest == want, 'file:// download of %s matches the recorded SHA-256' % name)
+        finally:
+            page.close()
+
+
 def main():
     sums = files_on_disk()
     check(os.path.isfile(os.path.join(DIST, 'index.html')), 'dist/index.html is the built page')
@@ -303,19 +330,7 @@ def main():
         check(len(listing_names) == 9 and len(set(listing_names)) == 9 and 'Captured listing' not in listing_names,
               'each of the nine forensics listings has its own accessible name (%s)' % listing_names)
 
-        names = sorted(n for n in os.listdir(DATA) if not n.startswith('.') and os.path.isfile(os.path.join(DATA, n)))
-        if 'book.raw' not in names:
-            names.append('book.raw')
-            names.sort()
-        for name in names:
-            digest, path, saved = download_hash(page, case, name)
-            check(saved == name, 'file:// download of %s is saved as %s' % (name, saved))
-            if name == 'book.raw':
-                check(digest == RAW_HASH, 'file:// download of book.raw unpacks to the raw hash %s' % digest)
-                check(os.path.getsize(path) == 67108864, 'file:// download of book.raw is 67108864 bytes')
-            else:
-                want = sums.get(name) or sha256(os.path.join(DATA, name))
-                check(digest == want, 'file:// download of %s matches the recorded SHA-256' % name)
+        check_downloads(context, sums)
         for motion in ('no-preference', 'reduce'):
             page.emulate_media(reduced_motion=motion)
             for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):
