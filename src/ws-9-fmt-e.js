@@ -222,4 +222,187 @@
       }
     };
   };
+
+  /* ================= AVIF image (HEIF / ISOBMFF boxes) ================= */
+  NAMES.avif = 'AVIF (.avif)';
+  function u64be(u, o) {
+    return X.u32be(u, o) * 4294967296 + X.u32be(u, o + 4);
+  }
+  P.avif = function (u) {
+    var fs = [], f = F(fs), err = null, errKind = '', baseKind = 'AVIF image (HEIF/ISOBMFF boxes)';
+    var u16be = X.u16be, u32be = X.u32be, imgW = 0, imgH = 0, brand = '', itemType = '';
+    if (!u || u.length < 8) {
+      err = 'File is too short to contain an ISO box header (expected at least 8 bytes).';
+      errKind = 'invalid';
+      return {
+        kind: baseKind + ' (' + errKind + ')',
+        fields: fs,
+        render: function (el) { el.innerHTML = '<p class="fm-bad">' + esc(err) + '</p>'; }
+      };
+    }
+
+    function boxHdr(o, limit) {
+      if (o + 8 > limit) return null;
+      var sz = u32be(u, o), ty = ascii(u, o + 4, 4);
+      if (sz === 1) {
+        if (o + 16 > limit) return { o: o, sz: limit - o, hdr: 8, ty: ty, st: 'truncated' };
+        var big = u64be(u, o + 8);
+        return { o: o, sz: big, hdr: 16, ty: ty, st: o + big <= limit ? 'ok' : 'truncated' };
+      }
+      if (sz === 0) return { o: o, sz: limit - o, hdr: 8, ty: ty, st: 'ok' };
+      if (sz < 8) return { o: o, sz: sz, hdr: 8, ty: ty, st: 'invalid' };
+      return { o: o, sz: sz, hdr: 8, ty: ty, st: o + sz <= limit ? 'ok' : 'truncated' };
+    }
+
+    var o = 0, k = 0;
+    while (o < u.length && k < 64) {
+      k++;
+      var h = boxHdr(o, u.length);
+      if (!h) {
+        f(o, u.length - o, 'truncated box header', (u.length - o) + ' of 8 bytes', 'me',
+          'The file ended inside an 8-byte ISO box header.');
+        err = 'Truncated ISO box header.';
+        errKind = 'truncated';
+        break;
+      }
+      var bo = h.o, sz = h.sz, hdr = h.hdr, ty = h.ty;
+      if (h.st === 'invalid') {
+        f(bo, 4, ty + ' box size', sz + ' (invalid, less than 8)', 'ln',
+          'An ISO box size must be at least 8 bytes (or 0 for end of file, or 1 for a 64-bit size).');
+        f(bo + 4, 4, ty + ' box type', ty, 'ty', '');
+        err = 'Invalid box size (' + sz + ') in box ' + ty + '.';
+        errKind = 'invalid';
+        break;
+      }
+      if (h.st === 'truncated') {
+        f(bo, 4, ty + ' box size', sz + ' bytes (exceeds file)', 'ln',
+          'The box size reaches past the end of the file.');
+        f(bo + 4, 4, ty + ' box type', ty, 'ty', '');
+        if (bo + 8 < u.length) {
+          f(bo + 8, u.length - (bo + 8), ty + ' body (truncated)',
+            (u.length - (bo + 8)) + ' of ' + (sz - hdr) + ' bytes', 'da',
+            'The file ended before this box finished.');
+        }
+        err = 'Box ' + ty + ' is truncated (' + (u.length - bo) + ' of ' + sz + ' bytes).';
+        errKind = 'truncated';
+        break;
+      }
+      if (ty === 'ftyp') {
+        brand = ascii(u, bo + 8, 4);
+        var minor = u32be(u, bo + 12), compat = [], p;
+        for (p = bo + 16; p + 4 <= bo + sz; p += 4) compat.push(ascii(u, p, 4));
+        f(bo, 4, 'ftyp size', sz, 'ln', 'Big-endian 4-byte box size, counting this 8-byte header.');
+        f(bo + 4, 4, 'ftyp type', 'ftyp', 'ty', 'File Type box: declares which ISO Base Media File Format brands the file follows.');
+        f(bo + 8, 4, 'major brand', brand, 'mg', 'Primary format brand. HEIC photos use heic or heix here; AVIF uses avif.');
+        f(bo + 12, 4, 'minor version', minor, 'me', 'Informative version number for the major brand (0 here).');
+        f(bo + 16, sz - 16, 'compatible brands', compat.join(', '), 'ty', 'List of 4-character brands this file also satisfies (mif1 marks HEIF still images).');
+      } else if (ty === 'meta') {
+        f(bo, 4, 'meta size', sz, 'ln', 'Container box holding all image item metadata.');
+        f(bo + 4, 4, 'meta type', 'meta', 'ty', 'Meta box: a FullBox (adds 4 bytes of version and flags before its child boxes).');
+        f(bo + 8, 4, 'meta version and flags', 'v' + u[bo + 8] + ', flags 0x' + hx(u[bo + 9], 2) + hx(u[bo + 10], 2) + hx(u[bo + 11], 2), 'me',
+          'FullBox header before the nested boxes begin.');
+        var mo = bo + 12, mend = bo + sz, mc = 0;
+        while (mo < mend && mc < 64) {
+          mc++;
+          var mh = boxHdr(mo, mend);
+          if (!mh || mh.st !== 'ok') { err = 'Invalid child box inside meta.'; errKind = 'invalid'; break; }
+          var co = mh.o, csz = mh.sz, cty = mh.ty;
+          if (cty === 'hdlr') {
+            var htype = ascii(u, co + 16, 4);
+            f(co, 8, 'hdlr header', csz + ' bytes, hdlr', 'ty', 'Handler Reference box: names the kind of content inside meta.');
+            f(co + 8, csz - 8, 'hdlr handler type', htype + ' (still picture)', 'me', 'pict identifies a HEIF/AVIF still-image collection rather than a video track.');
+          } else if (cty === 'pitm') {
+            var pid = u16be(u, co + 12);
+            f(co, 8, 'pitm header', csz + ' bytes, pitm', 'ty', 'Primary Item box: names which item ID is the main photo to display.');
+            f(co + 8, 4, 'pitm version and flags', 'v' + u[co + 8] + ', flags 0x' + hx(u[co + 9], 2) + hx(u[co + 10], 2) + hx(u[co + 11], 2), 'me', 'Version 0 uses a 16-bit item ID.');
+            f(co + 12, 2, 'primary item ID', pid, 'pt', 'Display item 1 first. Other items in a real photo may be thumbnails or Exif metadata.');
+          } else if (cty === 'iloc') {
+            var offSz = u[co + 12] >> 4, lenSz = u[co + 12] & 15, baseSz = u[co + 13] >> 4;
+            var icnt = u16be(u, co + 14), iid = u16be(u, co + 16), dref = u16be(u, co + 18), ecnt = u16be(u, co + 20);
+            var eoff = u32be(u, co + 22), elen = u32be(u, co + 26);
+            f(co, 8, 'iloc header', csz + ' bytes, iloc', 'ty', 'Item Location box: maps each item ID to its byte offset and length inside the file.');
+            f(co + 8, 8, 'iloc layout', 'v' + u[co + 8] + ', offset ' + offSz + 'B, length ' + lenSz + 'B, base ' + baseSz + 'B, ' + icnt + ' item', 'me', 'Field sizes for the item location table that follows.');
+            f(co + 16, 6, 'item 1 header', 'item ' + iid + ', dref ' + dref + ', ' + ecnt + ' extent', 'me', 'Data reference 0 means the bytes live in this same file (inside mdat).');
+            f(co + 22, 4, 'item 1 offset', eoff, 'pt', "Absolute byte offset where item 1's coded AV1 frame begins inside mdat.");
+            f(co + 26, 4, 'item 1 length', elen, 'ln', 'Byte length of item 1 (' + eoff + ' + ' + elen + ' = ' + (eoff + elen) + ', end of mdat).');
+          } else if (cty === 'iinf') {
+            var ecnt2 = u16be(u, co + 12);
+            f(co, 8, 'iinf header', csz + ' bytes, iinf', 'ty', 'Item Information box: lists the type and name of each item.');
+            f(co + 8, 6, 'iinf header data', 'v' + u[co + 8] + ', ' + ecnt2 + ' entry', 'me', 'Version 0 stores a 16-bit entry count.');
+            var ioOff = co + 14, ih = boxHdr(ioOff, co + csz);
+            if (ih && ih.st === 'ok' && ih.ty === 'infe') {
+              itemType = ascii(u, ioOff + 16, 4);
+              var iname = ascii(u, ioOff + 20, ih.sz - 20).replace(/\0+$/, '');
+              f(ioOff, 8, 'infe header', ih.sz + ' bytes, infe', 'ty', 'Item Info Entry box describing one item.');
+              f(ioOff + 8, 8, 'infe item ID and flags', 'v' + u[ioOff + 8] + ', item ' + u16be(u, ioOff + 12) + ', prot ' + u16be(u, ioOff + 14), 'me', 'Links this entry to item 1 (matching pitm and iloc).');
+              f(ioOff + 16, 4, 'item type', itemType, 'ty', 'av01 means AV1 coded image data. Our sample has only one item; a tiled HEIC photo usually puts a grid item as primary, linked via iref (dimg) to hvc1 tile items.');
+              f(ioOff + 20, ih.sz - 20, 'item name', iname, 'me', 'Null-terminated human-readable label for the item.');
+            }
+          } else if (cty === 'iprp') {
+            f(co, 8, 'iprp header', csz + ' bytes, iprp', 'ty', 'Item Properties box: holds shared properties (ipco) and links them to items (ipma).');
+            var po = co + 8, pc = 0;
+            while (po < co + csz && pc < 64) {
+              pc++;
+              var ph = boxHdr(po, co + csz);
+              if (!ph || ph.st !== 'ok') break;
+              var qo = ph.o, qsz = ph.sz, qty = ph.ty;
+              if (qty === 'ipco') {
+                f(qo, 8, 'ipco header', qsz + ' bytes, ipco', 'ty', 'Item Property Container box: numbered list of properties (1, 2, 3, 4).');
+                var xo = qo + 8, idx = 0;
+                while (xo < qo + qsz && idx < 64) {
+                  idx++;
+                  var xh = boxHdr(xo, qo + qsz);
+                  if (!xh || xh.st !== 'ok') break;
+                  var ro = xh.o, rsz = xh.sz, rty = xh.ty;
+                  if (rty === 'ispe') {
+                    imgW = u32be(u, ro + 12); imgH = u32be(u, ro + 16);
+                    f(ro, rsz, 'prop ' + idx + ': ispe', imgW + ' x ' + imgH + ' px', 'me', 'Image Spatial Extents: pixel width and height of the decoded picture.');
+                  } else if (rty === 'pixi') {
+                    var nc = u[ro + 12], bits = [], bi;
+                    for (bi = 0; bi < nc; bi++) bits.push(u[ro + 13 + bi]);
+                    f(ro, rsz, 'prop ' + idx + ': pixi', nc + ' channels, ' + bits.join(', ') + ' bit', 'me', 'Pixel Information: bit depth per colour channel (here 8-bit Y, Cb, Cr).');
+                  } else if (rty === 'av1C') {
+                    var b1 = u[ro + 9], b2 = u[ro + 10];
+                    var prof = b1 >> 5, lvl = b1 & 31, sub = ((b2 >> 3) & 1) && ((b2 >> 2) & 1) ? '4:2:0' : 'other';
+                    f(ro, rsz, 'prop ' + idx + ': av1C', 'profile ' + prof + ', level ' + lvl + ', ' + sub, 'me', 'AV1 codec configuration box. A HEIC photo stores hvcC here instead.');
+                  } else if (rty === 'colr') {
+                    var colType = ascii(u, ro + 8, 4), prim = u16be(u, ro + 12), xfer = u16be(u, ro + 14), mat = u16be(u, ro + 16), full = (u[ro + 18] >> 7) & 1;
+                    f(ro, rsz, 'prop ' + idx + ': colr', colType + ' (' + prim + '/' + xfer + '/' + mat + ', full ' + full + ')', 'me', 'Colour Information box: nclx codes for primaries, transfer curve, matrix and range.');
+                  }
+                  if (rsz <= 0) break;
+                  xo += rsz;
+                }
+              } else if (qty === 'ipma') {
+                f(qo, 8, 'ipma header', qsz + ' bytes, ipma', 'ty', 'Item Property Association box: attaches ipco properties to each item ID.');
+                f(qo + 8, qsz - 8, 'ipma links', 'item 1 -> 1, 2, 3 (essential), 4', 'pt', 'High bit 0x80 on 3 (av1C) marks it essential: a reader must understand it to decode.');
+              }
+              if (qsz <= 0) break;
+              po += qsz;
+            }
+          }
+          if (csz <= 0) break;
+          mo += csz;
+        }
+      } else if (ty === 'mdat') {
+        f(bo, 4, 'mdat size', sz, 'ln', 'Media Data box size, including this 8-byte header.');
+        f(bo + 4, 4, 'mdat type', 'mdat', 'ty', 'Media Data box: raw compressed image bytes pointed to by iloc.');
+        f(bo + 8, sz - 8, 'AV1 coded image', (sz - 8) + ' bytes', 'da', 'Compressed AV1 bitstream for item 1, referenced by iloc offset 275 and length 357.');
+      }
+      if (sz <= 0) { err = 'Parser stopped to avoid an infinite loop.'; errKind = 'invalid'; break; }
+      o += sz;
+    }
+
+    return {
+      kind: baseKind + (errKind ? ' (' + errKind + ')' : ''),
+      fields: fs,
+      render: function (el, data) {
+        if (err) {
+          el.innerHTML = '<p class="fm-bad">' + esc(err) + '</p>';
+          return;
+        }
+        el.innerHTML = '<img class="fm-img" alt="Decoded AVIF preview" src="data:image/avif;base64,' + X.toB64(data) + '">' +
+          '<p class="fm-note">' + esc(brand + ' / ' + itemType + ', ' + imgW + ' x ' + imgH + ' px, single item in mdat') + '</p>';
+      }
+    };
+  };
 })();

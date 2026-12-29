@@ -243,6 +243,34 @@ blocks = [
     P('''A **baseline** JPEG stores each block completely, left to right, top to bottom. A **progressive** JPEG stores the picture in several **scans**: first the average colour of every block (the DC coefficient), then the coarsest patterns, then finer ones, then extra bits of precision. On a slow connection it appears blurry at once and sharpens, instead of arriving one strip at a time. Here your browser decodes both files after receiving only part of them:'''),
     WIDGET('jpegscans', prog=samples.jpegs()['prog'], base=samples.jpegs()['base']),
 
+    H2('HEIC and AVIF: a photo as items in boxes', 'heic'),
+    P('''Unlike [JPEG](#formats/jpeg), which streams its tables and compressed image from start to finish, a modern phone photo is often a **container of items**. **HEIF** (High Efficiency Image File Format) reuses the same [ISO Base Media File Format boxes](#formats/chunks) as MP4: a 4-byte big-endian size, a 4-letter type, and bytes inside. That lets one file hold a main picture, a thumbnail, a depth map, an alpha layer or a grid of tiles side by side, plus an Exif metadata item as described in the [metadata section below](#formats/metadata).'''),
+    P('''The file starts with an `ftyp` box declaring its **brands**, 4-letter codes saying which rules the file follows. A photo encoded with **HEVC** (H.265) uses `heic` (8-bit, 4:2:0) or `heix` (10-bit or wider chroma) and is called **HEIC**. Apple describes HEIC as the default image format for Apple devices, and introduced HEIF/HEVC capture in iOS 11 under **High Efficiency** (choosing **Most Compatible** saves JPEG). A photo encoded with **AV1** uses `avif` and is called **AVIF**. Both list `mif1` among their compatible brands to mark a still-image HEIF container.'''),
+    P('''Next comes `meta`, a container box with 4 extra version-and-flags bytes before its children. Inside `meta`, `hdlr` declares handler type `pict` (still picture), not a video track. Then five boxes organise the items: `pitm` names the **primary item** ID to show first; `iinf` (holding `infe` entries) says each item's type and name; `iprp` attaches **item properties** (`ipco` lists size `ispe`, bit depth `pixi`, codec setup and colour `colr`, while `ipma` links them to item IDs); `iref` links derived items to their sources; and `iloc` gives each item's byte offset and length inside `mdat` (or, for a small derived item such as a `grid`, inside `idat`).'''),
+    P('''A typical iPhone HEIC photo uses those links for tiling: the primary item is normally a **`grid`** item, its separate tiles are **`hvc1`** items, and **`iref`** (`dimg`) links the grid to the tiles. The lab below opens a much simpler single-item **AVIF** file: it has only one coded item (`av01`), so there is no `grid`, `iref` or `idat` box. Where HEIC and AVIF differ is the codec layer, licensing and browser support. HEIC stores HEVC video coding (`hvc1`, configuration box `hvcC`), which involves several patent holders and pools; Safari has displayed HEIC since version 17 (WWDC 2023), while Chrome, Edge and Firefox still do not render it natively as of December 2026. AVIF stores AV1 video coding (`av01`, configuration box `av1C`), published under a royalty-free patent licence by the Alliance for Open Media and supported across Chrome, Edge, Firefox and Safari. A later chapter, [Video](#video/codecs), introduces HEVC and AV1 alongside patent licensing and container codes (`hvc1` and `av01`).'''),
+    TABLE(['Feature', 'HEIC', 'AVIF'], [
+        ['Container and boxes', 'HEIF / ISOBMFF (`ftyp`, `meta`, `mdat`, optional `idat`)', 'Same HEIF / ISOBMFF (`ftyp`, `meta`, `mdat`, optional `idat`)'],
+        ['Primary image pointer', '`pitm`, `iinf`/`infe`, `iprp`, `iref` (`dimg` for grids), `iloc`', 'Same (`pitm`, `iinf`/`infe`, `iprp`, `iref`, `iloc`)'],
+        ['Common extensions and brands', '`.heic` / `.hif` (`heic`, `heix`, `mif1`)', '`.avif` (`avif`, `mif1`)'],
+        ['Image codec and item type', 'HEVC / H.265 (`hvc1`); typical iPhone primary is `grid` of `hvc1` tiles', 'AV1 (`av01`); our sample has one `av01` item'],
+        ['Codec configuration box', '`hvcC`', '`av1C`'],
+        ['Extra items (tiles, Exif)', 'Supported (`grid`, `iref`, Exif item)', 'Supported (`grid`, `iref`, Exif item)'],
+        ['Patent and browser note', 'Several patent holders and pools; Safari 17+ only (not Chrome, Edge or Firefox as of Dec 2026)', 'Royalty-free AOM patent licence; Chrome, Edge, Firefox and Safari'],
+    ], 'HEIC and AVIF: what they share and where they differ'),
+    P('''A JPEG is a single postcard with the picture on the front and a note on the back. A HEIC or AVIF file is a ring binder: the front cover (`ftyp`) names the edition, the contents pages (`meta`) point to each numbered sheet (and note which tiles belong together), and the plastic sleeves (`mdat`) hold the actual pictures.'''),
+    ASCII('''
+      [ftyp: avif | heic, mif1]
+      [meta: hdlr(pict)]
+         |- pitm -> primary item (1 av01 in lab; grid in iPhone HEIC)
+         |- iinf -> infe (av01 | grid + hvc1 tiles)
+         |- iprp -> ipco(ispe, pixi, av1C|hvcC, colr) + ipma
+         |- iref -> dimg (links a grid item to its tile items)
+         `- iloc -> offset, length (mdat, or idat for grid data)
+      [mdat: compressed frame bytes]
+    '''),
+    WIDGET('fmtanat', samples=samples.samples('avif'), title='Inside an AVIF image (HEIF boxes)',
+           sub='A real 632-byte single-item 48 × 32 AVIF built by tools/make_samples.py with Pillow. It shares the HEIF/ISOBMFF box family with HEIC photos (without a tile grid, iref or idat): follow pitm, iinf, iprp and iloc into mdat. Click a byte or a row to inspect it.'),
+
     H2('Metadata: what a file says about itself', 'metadata'),
     P('''Most formats carry data **about** their contents: who made the file, when, with what, and sometimes where. In a phone photo it is the **Exif** block: a complete little TIFF file inside the JPEG's `APP1` segment, with its own byte order, its own directories of tags (**IFDs**) and its own offsets. The location is in a separate GPS directory, found through a pointer in the first one; a second, smaller JPEG, the **thumbnail**, hangs off the end of the chain. Next to it, an XMP segment holds the same kind of data as plain XML.'''),
     WIDGET('exifmap', b64=samples.jpegs()['photo']),
@@ -618,6 +646,16 @@ blocks += [
             'Like ZIP and PDF, a UDIF `.dmg` puts its index pointer at the end; `koly` points to the data fork and the XML property list holding the chunk table. The `ar` header belongs to Unix `ar` archives such as `.deb` and `.a`, and `CD001` at 32,769 identifies ISO 9660.'),
           Q('Why is installing an untrusted `.deb` or `.msi` dangerous even before you open the program it installs?', [('Maintainer scripts in a `.deb` run as root during installation, and an MSI may run deferred custom actions with elevated privileges', True), ('The `ar` format executes `debian-binary` automatically when listed with `ar tv`', False), ('Decompressing gzip runs shell commands embedded in its header', False), ('`dpkg-deb --contents` unpacks and runs every file in `data.tar.gz`', False)],
             'Both formats can carry install-time code: `dpkg` runs maintainer scripts as root during system installation, and Windows Installer, though custom actions default to user privileges, may elevate deferred custom actions on a managed install, before you ever run the installed program. `ar tv`, gzip and `dpkg-deb --contents` execute nothing.')),
+    CHECK('fmt-heic-check', 'HEIC and AVIF check',
+          Q('In a HEIF or AVIF file, which box tells a decoder the exact byte offset and length of an item\'s data (inside `mdat`, or `idat` for a small derived item)?',
+            [('`iloc` (Item Location)', True), ('`pitm` (Primary Item)', False), ('`ispe` (Image Spatial Extents)', False), ('`ftyp` (File Type)', False)],
+            '`iloc` holds the byte offset and length of each item\'s extents inside the file. `pitm` only names which item ID to display first, `ispe` stores pixel width and height, and `ftyp` declares format brands.'),
+          Q('If you compare a typical iPhone HEIC photo and our single-item AVIF sample inside a box viewer, what differs?',
+            [('The brands, codec item type, config box and image bytes', True), ('AVIF uses PNG chunks while HEIC uses ISO boxes', False), ('Only HEIC can store an `Exif` item or tile grid', False), ('HEIC stores pixels uncompressed inside `ipco`', False)],
+            'Both use the same HEIF/ISOBMFF box family (`ftyp`, `meta`, `pitm`, `iinf`, `iprp`, `iloc`, `mdat`). The codec layer and tiling differ: a typical iPhone HEIC photo links `hvc1` tiles to a `grid` primary via `iref` (`dimg`) with `hvcC`, while our AVIF sample has one `av01` item with `av1C`.'),
+          Q('In `ipma`, an item property link can set its high bit (`0x80`) to mark a property as essential. What does that mean for a reader?',
+            [('The reader must understand that property (such as `av1C`) to decode the item safely', True), ('The item is a hidden thumbnail', False), ('The file contains unencrypted camera GPS tags', False), ('The bytes in `mdat` are stored little-endian', False)],
+            'Marking a property essential tells decoders not to ignore it, unlike an optional descriptive property. Hidden items are flagged elsewhere, GPS metadata lives in an Exif item, and ISO box sizes are big-endian.')),
 
     H2('See it for real', 'real'),
     P('''Every tool here is on a Mac already. Look at the first bytes of a few files you own, and see what `file` thinks of them:'''),
@@ -633,7 +671,7 @@ blocks += [
     P('''On a Mac, `tar` is built in and `ar` comes with the Command Line Tools from [the Setup chapter](#setup/clt), so you can inspect a `.deb` package of your own without `dpkg-deb`, and without installing it (substitute `control.tar.xz` if `ar tv` lists an xz-compressed archive). On Linux, `dpkg-deb --info some.deb` and `dpkg-deb --contents some.deb` read the same archives directly. For a `.dmg`, `hdiutil imageinfo` reads the trailer and `tail -c 512` piped to `xxd` shows `koly` at the end.'''),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, inspect package containers, explain what a JPEG encoder throws away and where a photo keeps its location, build and explain a polyglot, and carve valid PNGs from raw bytes.'''),
+    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, inspect package containers, trace a HEIC or AVIF image box tree, explain what a JPEG encoder throws away and where a photo keeps its location, build and explain a polyglot, and carve valid PNGs from raw bytes.'''),
     P('''To identify files for real, see [P01: What Is Really on This USB Stick?](#itp-magic). It sorts a USB stick’s worth of misnamed, truncated and disguised files by their bytes, and repairs one of them on a copy.'''),
     P('''A format says what the bytes mean. It does not say how to make them fewer, or how to notice that one is wrong. Next: [Codes: Shorter, Safer, Repairable](#codes) does both, with compression, check digits and QR codes. Later, [How Networks Work](#networks) moves the same bytes between machines, where every protocol header is another format. [Hash Collisions](#crypto-collisions) combines this chapter with a broken hash function to make two different files share one MD5, and [Wireshark](#wireshark) reads the pcap format you saw here. For much more, Ange Albertini's
     [corkami/formats](https://github.com/corkami/formats) and his posters in [corkami/pics](https://github.com/corkami/pics) (CC BY 4.0) draw dozens of formats byte by byte. Two later chapters come back to files: [OpenCV](#opencv) works on the pixels of a picture, and [Running Models](#ai-inference/gguf) opens the file of a language model (GGUF).'''),
@@ -679,16 +717,24 @@ terms = [
     ('header-footer carving', 'recovering a file by copying from a start signature to a matching end signature without checking the internal structure'),
     ('object validation', 'parsing a carved candidate\'s structure and verifying checksums to separate real files from chance signature matches'),
     ('fragmentation', 'storing one file across separated blocks on disk, which breaks contiguous file carving'),
+    ('HEIF', 'High Efficiency Image File Format: a still-image container built on ISO Base Media File Format boxes, holding items such as photos, thumbnails, grids and Exif metadata'),
+    ('HEIC', 'a HEIF image encoded with HEVC (H.265), using brands such as heic or heix; Apple calls it the default image format for Apple devices'),
+    ('AVIF', 'a HEIF image encoded with AV1, using the avif brand and av01 item type'),
+    ('ISOBMFF', 'ISO Base Media File Format: the box-based container shared by MP4, MOV, HEIF and AVIF'),
+    ('primary item', 'the item ID named in a HEIF or AVIF file\'s pitm box as the main image to display'),
+    ('item location', 'the iloc table entry giving each item\'s byte offset and length inside a HEIF or AVIF file'),
 ]
 
 CHAPTER = chapter('formats', 'File Formats',
-                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo and what metadata travels with it, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving',
+                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo, HEIC and AVIF image boxes, what metadata travels with a photo, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving',
                   'computers', 175,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
                    'Walk a chunked (type-length-value) format such as PNG by hand and in Python, and say why ZIP and PDF are read from the end',
                    'Find the signature, CPU and entry point in ELF, Mach-O and PE headers',
                    'Explain how JPEG stores a photo (YCbCr, 8 × 8 blocks, DCT, quantisation) and how WAV, MP3, MP4, tar and .docx are built',
+                   'Trace how a HEIF/ISOBMFF photo finds its main picture through pitm, iinf/infe, iprp, iref (for tiled grid photos) and iloc, instead of reading straight from a scan header like JPEG',
+                   'Explain what HEIC and AVIF share (the ISO box container and item layout) and where they differ (brands, item type, codec configuration box, patent licensing and browser support)',
                    'Find the metadata in a photo (Exif tags, GPS, thumbnail) and in other formats, and remove it before sharing',
                    'Recognise the file formats macOS is made of and look inside each with the right tool',
                    'Explain how DEB (ar plus two tar archives) and MSI (Compound File Binary) bundle files, metadata and installer actions, how a DMG (UDIF with a koly trailer at the end) wraps a compressed disk image, and compare them with xar (.pkg) and APK',
@@ -702,6 +748,7 @@ CHAPTER = chapter('formats', 'File Formats',
                            'A text file does not name its character set. The wrong table turns UTF-8 café into mojibake.',
                            'Readers look at the signature, not the file name. Most binary formats then use type, length and value, so a reader can skip a piece it does not know.',
                            'ZIP and PDF are read from the end. JPEG throws data away when it shrinks the colour and when it rounds after dividing the DCT weights.',
+                           'HEIC and AVIF wrap compressed photos as items inside ISO boxes; meta points to the picture through pitm, iinf, iprp, iref (for grids) and iloc.',
                            'DEB and MSI bundle metadata and install-time actions with the payload, while a DMG wraps a compressed disk image; read a package safely before running it.',
                            'One file can be a PNG, a PDF and a ZIP at once, because those readers start in different places and skip what they do not understand.',
                            'Carving searches raw bytes by signature when metadata is missing; walk the format and check CRCs to avoid false matches, and remember that fragmentation defeats contiguous carving.'])

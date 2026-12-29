@@ -422,6 +422,13 @@ def deb():
     )
 
 
+def avif():
+    im = scene().resize((48, 32), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format='AVIF', quality=50, speed=10)
+    return buf.getvalue()
+
+
 def main():
     p, full = photo()
     put('photo.jpg', p)
@@ -432,6 +439,7 @@ def main():
     put('chord.mp3', mp3())
     put('sunrise.mp4', mp4(full))
     put('desk.webp', webp(full))
+    put('desk.avif', avif())
     put('notes.tar', tar())
     put('report.docx', docx())
     put('lab.api.plist', bplist())

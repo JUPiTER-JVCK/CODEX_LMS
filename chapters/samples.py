@@ -16,6 +16,7 @@ FILES = {
     'bplist': ('lab.api.plist', 'bplist', 'binary plist'), 'fat': ('universal', 'fat', 'universal binary'),
     'xar': ('hello.xar', 'xar', 'xar (.pkg)'), 'icns': ('app.icns', 'icns', '.icns'),
     'deb': ('hello.deb', 'deb', 'DEB (.deb)'),
+    'avif': ('desk.avif', 'avif', 'AVIF (.avif)'),
 }
 
 

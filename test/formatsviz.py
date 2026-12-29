@@ -107,6 +107,9 @@ def sample_files():
     with tarfile.open(fileobj=io.BytesIO(deb_members[2][2]), mode='r:gz') as t:
         expect('./usr/share/doc/hello-codex/README.txt' in t.getnames() and t.extractfile('./usr/share/doc/hello-codex/README.txt').read() == b'Hello from inside a Debian package.\n',
                'hello.deb: data.tar.gz holds README.txt')
+    avif_raw = samples.raw('desk.avif')
+    expect(len(avif_raw) >= 32 and avif_raw[4:8] == b'ftyp' and avif_raw[8:12] == b'avif' and b'mif1' in avif_raw[16:struct.unpack('>I', avif_raw[:4])[0]],
+           'desk.avif: ftyp at offset 4, brand avif at offset 8 and mif1 in compatible brands')
     ic = samples.raw('app.icns')
     expect(ic[:4] == b'icns' and struct.unpack('>I', ic[4:8])[0] == len(ic), 'app.icns: the length field is the file size')
     ph = samples.raw('photo.jpg')
@@ -343,6 +346,119 @@ def deb(pg):
     ctx2.close()
 
 
+def avif(pg):
+    pg.goto(BASE + 'formats')
+    pg.wait_for_timeout(500)
+    has_widget = pg.locator('.wmount[data-w="fmtanat"]').count() >= 6
+    has_parser = pg.evaluate("() => !!(window.__fmt && typeof window.__fmt.P.avif === 'function')")
+    expect(has_widget and has_parser, 'avif: sixth fmtanat lab and P.avif parser exist')
+    if not (has_widget and has_parser):
+        return
+    l = pg.locator('.wmount[data-w="fmtanat"]').nth(5)
+    l.scroll_into_view_if_needed()
+    pg.wait_for_timeout(500)
+    expect('632 bytes' in txt(l.locator('[data-kind]')) and '35 fields' in txt(l.locator('[data-kind]')),
+           'avif: kind banner shows 632 bytes and 35 fields (%s)' % txt(l.locator('[data-kind]')))
+    l.get_by_text('All fields as a table').click()
+    tbl_text = txt(l.locator('[data-tbl]'))
+    for want in ('ftyp', 'avif', 'meta', 'pitm', 'iloc', 'iinf', 'av01', '48 x 32 px', 'mdat'):
+        expect(want in tbl_text, 'avif: table shows %r' % want)
+    res = pg.evaluate("""() => {
+      const ch = window.__BOOK.chapters.find(c => c.id === 'formats');
+      const ws = ch.blocks.filter(b => b.t === 'widget' && b.name === 'fmtanat');
+      const bin = atob(ws[5].args.samples[0].b64);
+      const u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      const P = window.__fmt.P.avif;
+      const check = (parsed, len, full) => {
+        let prev = 0;
+        for (const f of parsed.fields) {
+          if (f.o < 0 || f.n < 0 || f.o + f.n > len || f.o < prev) return false;
+          if (full && f.o !== prev) return false;
+          prev = f.o + f.n;
+        }
+        return !full || prev === len;
+      };
+      const renderText = (parsed, data) => {
+        const el = document.createElement('div');
+        document.body.appendChild(el);
+        parsed.render(el, data);
+        const t = el.innerText;
+        el.remove();
+        return t;
+      };
+      const good = P(u);
+      const empty = P(new Uint8Array(0));
+      const halfU = u.subarray(0, 316);
+      const half = P(halfU);
+      const ffU = new Uint8Array(u);
+      ffU.set([0xff, 0xff, 0xff, 0xff], 32);
+      const ff = P(ffU);
+      const smallU = new Uint8Array(u);
+      smallU.set([0x00, 0x00, 0x00, 0x04], 32);
+      const small = P(smallU);
+      const ilocOff = good.fields.find(f => f.name === 'item 1 offset');
+      const ilocLen = good.fields.find(f => f.name === 'item 1 length');
+      const mdatData = good.fields.find(f => f.name === 'AV1 coded image');
+      const ispe = good.fields.find(f => f.name === 'prop 1: ispe');
+      const av01 = good.fields.find(f => f.name === 'item type');
+      return {
+        goodOk: good.fields.length === 35 && check(good, u.length, true),
+        ilocOk: ilocOff && ilocLen && mdatData && Number(ilocOff.val) === mdatData.o && Number(ilocLen.val) === mdatData.n && Number(ilocOff.val) + Number(ilocLen.val) === u.length,
+        ispeOk: ispe && ispe.val === '48 x 32 px',
+        av01Ok: av01 && av01.val === 'av01',
+        emptyOk: empty.fields.length === 0 && check(empty, 0, true),
+        emptyText: renderText(empty, new Uint8Array(0)),
+        emptyKind: empty.kind,
+        halfOk: half.fields.length > 0 && check(half, halfU.length, false),
+        halfText: renderText(half, halfU),
+        halfKind: half.kind,
+        ffOk: ff.fields.length > 0 && check(ff, ffU.length, false),
+        ffText: renderText(ff, ffU),
+        ffKind: ff.kind,
+        smallOk: small.fields.length > 0 && check(small, smallU.length, false),
+        smallText: renderText(small, smallU),
+        smallKind: small.kind,
+      };
+    }""")
+    expect(res['goodOk'], 'avif: all 35 fields lie in bounds, non-overlapping, covering all 632 bytes')
+    expect(res['ilocOk'], 'avif: iloc offset and length point cleanly inside mdat')
+    expect(res['ispeOk'] and res['av01Ok'], 'avif: ispe is 48 x 32 px and item type is av01')
+    expect(res['emptyOk'] and '8 bytes' in res['emptyText'] and 'invalid' in res['emptyKind'],
+           'avif: empty file returns 0 fields and visible error (%r)' % res['emptyText'])
+    expect(res['halfOk'] and 'truncated' in res['halfText'] and 'truncated' in res['halfKind'],
+           'avif: half file returns safe fields and visible truncation error (%r)' % res['halfText'])
+    expect(res['ffOk'] and 'truncated' in res['ffText'] and 'truncated' in res['ffKind'],
+           'avif: FF FF FF FF box size stops safely with visible error (%r)' % res['ffText'])
+    expect(res['smallOk'] and 'Invalid box size' in res['smallText'] and 'invalid' in res['smallKind'],
+           'avif: box size < 8 stops safely with visible error (%r)' % res['smallText'])
+    l.locator('tr[data-row="2"]').focus()
+    pg.keyboard.press('Enter')
+    expect('avif' in txt(l.locator('[data-det]')), 'avif: Enter on table row 2 shows major brand avif')
+    l.locator('tr[data-row="22"]').focus()
+    pg.keyboard.press(' ')
+    expect('av01' in txt(l.locator('[data-det]')), 'avif: Space on table row 22 shows item type av01')
+    pg.set_viewport_size({'width': 390, 'height': 800})
+    pg.wait_for_timeout(200)
+    wide = pg.evaluate("""() => {
+      const w = document.documentElement.clientWidth;
+      const el = document.querySelectorAll('.wmount[data-w="fmtanat"]')[5];
+      return [el.getBoundingClientRect().right - w, document.documentElement.scrollWidth - w];
+    }""")
+    expect(wide[0] <= 1 and wide[1] <= 1, 'avif: fits in 390 px without horizontal scroll (%s)' % wide)
+    pg.set_viewport_size({'width': 1100, 'height': 900})
+    ctx2 = pg.context.browser.new_context()
+    p2 = ctx2.new_page()
+    ext = []
+    p2.on('request', lambda r: ext.append(r.url) if r.url.startswith(('http://', 'https://')) else None)
+    p2.goto('file://' + os.path.join(ROOT, 'dist', 'index.html') + '#formats')
+    p2.wait_for_timeout(600)
+    l2 = p2.locator('.wmount[data-w="fmtanat"]').nth(5)
+    expect(not ext and '632 bytes' in txt(l2.locator('[data-kind]')),
+           'avif: works offline from file:// with zero network requests (%s)' % ext)
+    ctx2.close()
+
+
 def exifmap(pg):
     for chapter in ('formats', 'hack-osint'):
         l = lab(pg, chapter, 'exifmap')
@@ -477,7 +593,7 @@ def gcmtwokeys(pg):
     expect(l.locator('[data-res]').get_attribute('data-res') == 'fail', 'gcmtwokeys: any other key fails the tag check')
 
 
-CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
+CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, avif, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
 
 
 def main():
