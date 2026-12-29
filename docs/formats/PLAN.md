@@ -26,9 +26,10 @@ again by our own script. Each piece passes through a brief, an independent check
 ## 2. Rules for this round
 
 1. The rules in `CLAUDE.md`, `docs/restructure/STYLE.md` and `docs/ui/STYLE.md` apply unchanged.
-2. **The archive stays outside the repo**, unpacked in a separate folder. No file in it is executed. The 36 flagged files are not unpacked.
+2. **The archive stays outside the repo.** No file in it is executed. The 36 files in `Safety-Labels.csv` are not opened, not even in a
+   preview: 31 of them are already unpacked.
 3. **GPL material is not a source.** Do not translate, port or paraphrase an ImHex pattern. Write a parser from the specification, or from
-   a File Anatomy source file whose header you have checked.
+   a File Anatomy source file. The folders are mixed: **only folders named `File Anatomy` are a source**, never `ImHex` or `Corkami` beside them.
 4. **An article is a claim, not a fact.** Every number, offset and field name is confirmed at the specification or by reading a real file.
    What cannot be confirmed is left out.
 5. **Budget:** `pub.html` grows by at most 500,000 bytes in the whole round (today 12,008,577; the build stops at 16,777,216).
@@ -39,11 +40,11 @@ again by our own script. Each piece passes through a brief, an independent check
 
 | In the archive | In the book | How it is corrected or made again |
 | --- | --- | --- |
-| Markdown article | `P`, `TABLE`, `UL` in a chapter that exists | Written anew in the book's voice, British spelling, terms explained where they first appear. It opens from the section before it. No sentence is copied |
+| Markdown article | `P`, `TABLE`, `UL` in a chapter that exists | Written anew in the book's voice, British spelling, terms explained where they first appear. It opens from the section before it. No sentence is copied, and nothing says "this site". Every offset is read again in our own sample |
 | HTML study page | Nothing | It repeats the article and the viewer. Never embed a page or a frame |
 | Interactive viewer | `WIDGET('fmtanat', ...)` with a new parser | The book's own colours, light and dark, keyboard and phone. The text of every field is written and checked like prose |
 | Diagram or picture | `ASCII(...)`, on the grid that `tools/lint_ascii.py` checks | Redrawn. Left out where the lab beside it shows the same |
-| Sample file or preset | A file in `data/samples/`, made by `tools/make_samples.py` | Made again, as small as possible, with invented names and fixed dates. If it cannot be made, the format gets text and no lab |
+| Sample file or preset | A file in `data/samples/`, made by `tools/make_samples.py` | Made again, as small as possible, with invented names and fixed dates. If it cannot be made, the format gets text and no lab. A certificate has a new signature on every run, so its file is made once and its checksum recorded |
 | `.ksy`, `.hexpat` | Nothing | May confirm a field after its licence header is read. GPL files are not opened |
 | Table of web links | Sources in the brief, and links under "See it for real" | Each link opened and read. Only those that a claim needs |
 | Commands and their output | `TERM` or a command card | Run it. A Mac command that was not run is marked NOT RUN, and Gotti is asked for its output |
@@ -54,7 +55,7 @@ again by our own script. Each piece passes through a brief, an independent check
 
 🟢 taught, skip · 🟡 partly there, extend · 🔴 missing
 
-### The 16 articles the artefact names
+### All 32 articles
 
 | Article | State | In the book today | What to do |
 | --- | --- | --- | --- |
@@ -70,13 +71,29 @@ again by our own script. Each piece passes through a brief, an independent check
 | Inside a HEIC photo | 🟡 | Two table rows and one sentence | **J3** |
 | Inside an X.509 certificate | 🟡 | `crypto-pki#x509` names DER, but no byte is shown | **J4** |
 | Inside an AAC file | 🟡 | `sound#smaller`, `ble` name the codec | **J6**, explorer |
-| Compression inside files | 🟡 | `codes#lz` names DEFLATE in ZIP, gzip and PNG | One table row or sentence in `codes`; no job |
-| Why BMP images are stored upside down | 🟡 | `formats#anatomy` says that, not why | One sentence, if a source proves the reason |
+| Compression inside files | 🟡 | `codes#lz` names DEFLATE in ZIP, gzip and PNG. zlib is mentioned, its two header bytes are not | One table in `codes#lz`: raw DEFLATE, zlib and gzip side by side. The lead places it with J2; no lab |
+| Why BMP images are stored upside down | 🟡 | `formats#anatomy` says that, not why | One sentence. The article cites Raymond Chen of Microsoft: compatibility with OS/2, where y counts from the bottom. Read that source first |
 | Inside a DEB package | 🔴 | – | **J1** |
 | Inside DMG and MSI installers | 🔴 | `system` makes a disk image; no layout is taught | **J1** |
+| File signatures guide | 🟢 | `formats#magic`, `itp-magic` | Skip |
+| Inside a static library | 🔴 | `c-memory` says that the linker joins libraries, not what one is | **J1**: at most two sentences. It is the same `ar` container as a DEB |
+| Inside an XZ file | 🔴 | Named as a tool only | **J6**, first group |
+| AIFF, CAF and RF64 | 🔴 | WAV is taught | **J6**, second group |
+| How UDF disk images work | 🔴 | `formats#magic` names `CD001` | **J6**, second group, with ISO 9660 |
+| DICOM and NITF | 🔴 | – | **J6**, second group, DICOM only, with an invented patient |
+| DBF, MO and TSM | 🔴 | – | Leave out: three rare formats, and `db-engine` teaches lookup better |
+| PCX, DCX, TIM and XWD | 🔴 | – | Leave out |
+| WMF, GIMP brush and PIF | 🔴 | – | Leave out |
+| Binary 3D models | 🔴 | – | Leave out |
+| Quake and RenderWare models | 🔴 | – | Leave out |
+| Doom WAD and other game archives | 🔴 | – | Leave out. If you want one game format, take this one |
+| Heaps, Allegro and Gran Turismo | 🔴 | – | Leave out |
+| Fallout, FTL and Saints Row | 🔴 | – | Leave out |
+| Minecraft region file | 🔴 | – | Leave out |
+| Minecraft NBT, Warcraft PUD, Heroes BMP | 🔴 | – | Leave out |
 
-**The other 16 articles are not named.** The first task of Phase 0 is to list them in the same way. "Not found in the book" counts only
-after a search of `chapters/`, `data/base/` and `data/blocks/`.
+**The count:** 9 taught, 6 partly there, 17 missing. Of the 17, 7 are used and 10 are left out. "Missing" means that a search of `chapters/`,
+`data/base/` and `data/blocks/` found no explanation.
 
 ### The jobs
 
@@ -87,7 +104,7 @@ after a search of `chapters/`, `data/base/` and `data/blocks/`.
 | J3 | `formats` | `heic`, after `jpeg` | A photo as items in ISO boxes: which box says where the picture is | `avif`: the same boxes, and more browsers can show it |
 | J4 | `crypto-pki` (95) | `der`, after `x509` | The certificate as bytes: type, length, value again | `der` |
 | J5 | `db-engine` (155) | Subsection `page-bytes` in `pages` | The first 100 bytes of an SQLite file and one page of rows | `sqlite` |
-| J6 | `posters` (5) | `explorer`, before `read` | Formats no chapter needs, beginning with FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class, TIFF | Up to 12 |
+| J6 | `posters` (5) | `explorer`, before `read` | Formats no chapter needs, beginning with FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class, TIFF. Second group: AIFF, CAF, RF64, ISO 9660, UDF, DICOM | Up to 12 in each group |
 
 J1 to J3 together may add at most 55 minutes to `formats`. `sec-supply` gets at most two sentences and a link to `formats#packages`:
 installer scripts run with the rights of the installer. `sound`, `video` and `forensics` get at most one link each.
@@ -97,12 +114,27 @@ installer scripts run with the rights of the installer. `sound`, `video` and `fo
 A parser is a function `P.ID(bytes)` that returns `{kind, fields}`. A field is made with `F(list)(offset, size, name, value, group, note)`.
 `src/ws-9-fmt-c.js` is the model.
 
-- **J1 to J5** use parsers written by hand in the new file `src/ws-9-fmt-e.js`.
-- **J6** starts with a trial of two formats, FLAC and Matroska: can File Anatomy's parsers be separated from its interface and their results
-  turned into `fields`?
-  - **Yes:** `packages/fileanatomy/` builds `src/packs/anatomy.js.gz`, on the pattern of `packages/apex/`, with only the parsers that a page
-    uses. CI rebuilds it and compares. `NOTICE.md` names CycleChain and Apache-2.0, and the full licence and any `NOTICE` file are kept.
-  - **No:** the explorer gets only formats with a hand-written parser. Do not fall back to embedding the interface.
+- **J1 to J5** use short parsers written by hand in the new file `src/ws-9-fmt-e.js`. They belong to the lesson, so they show only the fields
+  that the text explains.
+- **J6** uses File Anatomy's parsers through an adapter. `packages/fileanatomy/` builds `src/packs/anatomy.js.gz`, on the pattern of
+  `packages/apex/`, with only the parsers that a page uses. CI rebuilds it and compares.
+
+A parser there is `parser(b: Uint8Array, B: Builder)`, and `builder(translator('en')).done(b)` returns its fields. The adapter maps them:
+
+| File Anatomy | `fmtanat` |
+| --- | --- |
+| `o`, `n`, `name`, `val`, `desc` | `o`, `n`, `name`, `val`, `note` |
+| kind `sig`, `len`, `dat`, `chk`, `gap` | group `mg`, `ln`, `da`, `ck`, `pd` |
+| kind `hdr`, `str` | group `me` |
+| `bad` | a note in words: the stored checksum does not match |
+| `tour`, Turkish text | dropped in the build |
+
+- **Start with FLAC and Matroska.** If either cannot be built this way, stop and report. Do not fall back to embedding the interface.
+- **Every name and description is prose.** It is checked for style, British spelling and truth like a chapter. Corrections go into a list in
+  `packages/fileanatomy/`, not into the copied source.
+- The first eight formats are about 356 KB of source with both languages. Measure the pack after two formats, before the other six.
+- `NOTICE.md` names CycleChain and Apache-2.0. The `LICENSE` and `NOTICE` files stay in the package, and changed files say that they were
+  changed. `pe-traits.ts` is not used; it would also need the MIT notice of `pefile`.
 
 ## 6. Phases and gates
 
@@ -114,12 +146,11 @@ A parser is a function `P.ID(bytes)` that returns `{kind, fields}`. A field is m
 
 - [ ] Branch `expand/formats` from `main`. Build, and check that `git diff --exit-code -- dist` is empty.
 - [ ] Point `AGENTS.md` and the first line of `CLAUDE.md` at this plan. Add fflate to `NOTICE.md`.
-- [ ] Write `docs/formats/coverage.md`: all 32 articles and all 86 formats, with state, home and job, as in section 4.
+- [ ] Write `docs/formats/coverage.md`: all 86 formats, with state, home and job. Section 4 already has the 32 articles; check its rows and
+      report any you disagree with.
 - [ ] Write `docs/formats/sources.md`: for each File Anatomy file that will be used, its path, version or commit, licence header and
       checksum. Name every excluded file.
-- [ ] Put the 32 articles, the CSV files, the licence files and the parser sources, without samples, into one ZIP under 10 MB on Drive, so
-      that the checker can read them.
-- **Accept:** 32 and 86 rows, none without a state. Every 🟢 names a section that `test/links.py` finds.
+- **Accept:** 86 rows, none without a state. Every 🟢 names a section that `test/links.py` finds.
 
 ### Phase 1: briefs
 
@@ -142,13 +173,13 @@ A parser is a function `P.ID(bytes)` that returns `{kind, fields}`. A field is m
 ### Phase 3: the other jobs
 
 - [ ] J2, then J3, one after the other, because they edit the same chapter. J4 and J5 can run beside them.
-- [ ] J6 last: the trial, then groups of at most 12 formats.
+- [ ] J6 last: FLAC and Matroska first, then groups of at most 12 formats.
 - [ ] Each job repeats the steps of the pilot.
 - **⛔ Gate 4:** one for J2 to J5, and one for each group of J6.
 
 ### Phase 4: release
 
-- [ ] The poster list, if Gotti wants it. Then study times, `dist/`, generated tables, `NOTICE.md` and the glossary.
+- [ ] The poster list, if Gotti wants it: 46 poster names in the archive are not in `data/posters/list.txt`. Look for the CC BY notice in each. Then study times, `dist/`, generated tables, `NOTICE.md` and the glossary.
 - [ ] An agent that has seen neither brief nor code reads each new section as a learner.
 - **⛔ Gate 5:** pull request into `main` with green CI. Merging publishes a prerelease, so wait for a second clear yes.
 
@@ -200,6 +231,7 @@ docs/formats/PLAN.md, which replaces Options A, B and C. Read CLAUDE.md, docs/re
 and docs/ui/STYLE.md as well. The current plan is not the one AGENTS.md names.
 
 Do Phase 0 only, on the branch expand/formats from main. Change no chapter and add no code.
-Keep the archive outside the repository. Run nothing from it and do not unpack the 36 flagged files.
+Keep the archive outside the repository. Run nothing from it and do not open the 36 files in Safety-Labels.csv.
+Use only folders named "File Anatomy" as a source.
 Then stop and show me coverage.md and sources.md.
 ```
