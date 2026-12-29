@@ -97,7 +97,7 @@ blocks = [
     TABLE(['Format', 'Largest starting block'], [['H.264', '16 × 16'], ['H.265', '64 × 64'], ['AV1', '128 × 128']]),
     P('Later formats let a block be larger, which suits flat sky.'),
     P('Formats can be covered by patents. The H.264 text warns that implementing it may require them. Via LA says it licenses a pool of H.264 patents. The Alliance for Open Media publishes a royalty-free patent licence for AV1, with conditions. These are their own statements in December 2026, not legal advice.'),
-    P('Bluetooth has its own [Video Distribution Profile](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/vdp_v1-1_1767010666/VDP_v1.0/out/en/index-en.html) for sending video.'),
+    P('[Bluetooth](#ble/a2dp) has its own [Video Distribution Profile](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/vdp_v1-1_1767010666/VDP_v1.0/out/en/index-en.html) for sending video.'),
     ASCII('''
     pictures → encoder → coded bits
                makes choices

@@ -193,7 +193,7 @@ blocks = [
         ['Frames a second', '48,000', '48,000'],
         ['How the driver learns the codec', 'fixed registers, the same numbered cells in every codec', 'a tree of widgets'],
     ]),
-    P('One Intel chipset manual of 2005 ([ICH6](https://people.freebsd.org/~chuckr/audiotech/hdarefman-ich6.pdf)) describes both controllers. Do not assume your computer has either: USB and Bluetooth sound devices carry their own converters, and [HDMI carries sound too](#hdmi/control). AC’97 is a fixed timetable with numbered seats. HD Audio is a bigger train that first asks each station what it has.'),
+    P('One Intel chipset manual of 2005 ([ICH6](https://people.freebsd.org/~chuckr/audiotech/hdarefman-ich6.pdf)) describes both controllers. Do not assume your computer has either: USB and [Bluetooth](#ble/a2dp) sound devices carry their own converters, and [HDMI carries sound too](#hdmi/control). AC’97 is a fixed timetable with numbered seats. HD Audio is a bigger train that first asks each station what it has.'),
 
     H2('Smaller sound: lossless and lossy', 'smaller'),
     P('General compressors do poorly on sound, because it rarely repeats byte for byte. But each sample is usually close to the last few. **FLAC** predicts each sample from those before, stores only the miss, and gives small misses short codes (Rice coding, a cousin of [Huffman’s](#codes/huffman)). Decoding returns every sample exactly: lossless. It is like saying “same as yesterday, plus one sock”.'),

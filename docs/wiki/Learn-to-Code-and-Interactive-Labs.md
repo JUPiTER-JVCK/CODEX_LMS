@@ -164,7 +164,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Wireless and Radio | `#rfdev-alfa` | `art`, `rfadapter` |
 | Wireless and Radio | `#rfdev-stack` | `art`, `rfstack` |
 | Wireless and Radio | `#rfdev-wifimon` | `art`, `wcap` |
-| Wireless and Radio | `#ble` | `art`, `wcap` |
+| Wireless and Radio | `#ble` | `art`, `wcap`, `blesbc`, `wavedl` |
 | Wireless and Radio | `#lowpower` | `art`, `rflayers`, `wcap` |
 | Wireless and Radio | `#lora` | `art`, `wcap` |
 | Wireless and Radio | `#rfdev-nrf` | `art`, `rfpins`, `poster`, `wcap`, `rfchannel` |

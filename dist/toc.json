@@ -17851,14 +17851,14 @@
    "id": "ble",
    "num": 153,
    "title": "Bluetooth and Bluetooth Low Energy",
-   "sub": "The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer",
+   "sub": "The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer; and Bluetooth Classic, A2DP and the SBC codec",
    "part": "rf",
    "section": "Low-power networks",
    "also": {
     "part": "net",
     "group": "Wireless (after Cryptography)"
    },
-   "time": 125,
+   "time": 145,
    "level": "intermediate",
    "sections": [
     {
@@ -17912,6 +17912,16 @@
      "level": 2
     },
     {
+     "id": "bredr",
+     "text": "Bluetooth Classic: taking turns",
+     "level": 2
+    },
+    {
+     "id": "a2dp",
+     "text": "Music over Classic: A2DP and SBC",
+     "level": 2
+    },
+    {
      "id": "weak",
      "text": "Bluetooth Classic, Mesh, and what has gone wrong",
      "level": 2
@@ -17939,7 +17949,15 @@
     "rfdev-layers-ex-resend",
     "ble-ex-method",
     "rfdev-layers-ex-shape",
-    "ble-checkpoint"
+    "ble-ex-route",
+    "ble-checkpoint",
+    "ble-classic-checkpoint",
+    "ble-project-a2dp#0",
+    "ble-project-a2dp#1",
+    "ble-project-a2dp#2",
+    "ble-project-a2dp#3",
+    "ble-project-a2dp#4",
+    "ble-project-a2dp#5"
    ]
   },
   {
