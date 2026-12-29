@@ -237,6 +237,30 @@ r_cnt = parse_sqlite_page(bytes(bad_cnt))
 check_layout(r_cnt['fields'], len(bad_cnt))
 check(r_cnt['err'] is not None and '65535 cells claimed, only 504 bytes left' in r_cnt['err'], 'FF FF cell count clamps safely')
 
+# ---- 2b. Real DELETE of middle row (rowid 2, 'nut' at 493, 9 bytes) with secure_delete OFF and ON --------------------
+for mode, expect_tail, expect_nut in (
+    ('OFF', bytes.fromhex('01 6e 75 74 18'), True),
+    ('ON', b'\x00\x00\x00\x00\x00', False),
+):
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, 'd.sqlite')
+        con = sqlite3.connect(p)
+        con.execute('PRAGMA page_size=512')
+        con.execute('PRAGMA journal_mode=DELETE')
+        con.execute(f'PRAGMA secure_delete={mode}')
+        con.execute('CREATE TABLE items (name TEXT, qty INTEGER)')
+        con.executemany('INSERT INTO items VALUES (?, ?)', [('bolt', 12), ('nut', 24), ('washer', 300)])
+        con.commit()
+        con.execute('DELETE FROM items WHERE rowid = 2')
+        con.commit()
+        after = open(p, 'rb').read()[512:1024]
+        con.close()
+    check(struct.unpack_from('>HH', after, 1) == (493, 2), f'DELETE secure_delete={mode}: freeblk=493, cell_count=2')
+    check(struct.unpack_from('>2H', after, 8) == (502, 480), f'DELETE secure_delete={mode}: pointers=(502, 480)')
+    check(after[493:497] == bytes.fromhex('00 00 00 09'), f'DELETE secure_delete={mode}: first 4B become freeblock header 00 00 00 09')
+    check(after[497:502] == expect_tail, f'DELETE secure_delete={mode}: remaining 5B match expected')
+    check((b'nut' in after) is expect_nut, f'DELETE secure_delete={mode}: nut present is {expect_nut}')
+
 # ---- 3. ASCII diagram width & lint_ascii.py --------------------------------------------------------------------------
 pic = re.search(r'\*\*Picture\*\* \(`ASCII`\):\n\n```\n(.*?)\n```', BRIEF, re.S).group(1)
 for line in pic.splitlines():
@@ -246,6 +270,9 @@ check(not lint_ascii.check(pic), 'ASCII picture passes tools/lint_ascii.py')
 # ---- 4. Zero long dashes, no VM paths, crypto-pki <= 2 sentences, links, IDs, terms, anchors, sources ---------------
 check('—' not in BRIEF, 'no long dash (—) anywhere in J5.md')
 check('file:///home' not in BRIEF and '/home/antigravity' not in BRIEF, 'no absolute VM paths in J5.md')
+check('512-byte' in BRIEF and '4 KB' in BRIEF and 'fits on screen' in BRIEF, 'J5.md explains 512B sample vs 4 KB')
+check('secure_delete' in BRIEF.split('## 4. Sections')[0] and 'secure_delete' in BRIEF.split('## 4. Sections')[1].split('## 5.')[0]
+      and 'secure_delete' in BRIEF.split('## 8. Build spec')[1], 'secure_delete condition appears in goal, section, and summary')
 
 pki_add = re.search(r'### Two-sentence addition for `crypto-pki#x509`[^\n]*\n\n> ([^\n]+)', BRIEF).group(1)
 pki_sents = re.findall(r'[.!?](?:\s|$)', pki_add)
@@ -289,7 +316,7 @@ listed_sources = {int(n) for n in re.findall(r'^(\d+)\. ', sources_sec, re.M)}
 cited_sources = set()
 for grp in re.findall(r'\[SOURCE ([0-9, ]+)\]', BRIEF.split('## 10. Sources')[0]):
     cited_sources |= {int(x.strip()) for x in grp.split(',')}
-check(listed_sources == {1, 2}, f'Section 10 lists sources 1..2 (got {sorted(listed_sources)})')
+check(listed_sources == {1, 2, 3}, f'Section 10 lists sources 1..3 (got {sorted(listed_sources)})')
 check(cited_sources == listed_sources, f'every listed source is cited and vice versa (cited={sorted(cited_sources)})')
 
 # ---- 5. Draft word count and exact restructure.py minutes ------------------------------------------------------------
