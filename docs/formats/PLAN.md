@@ -2,7 +2,7 @@
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved and Phase 0 checked on 29 December 2026.
-> Gotti approved the brief for J1 at Gate 2 the same day, and J1 is built. Next: the five findings in [research/J1.build-review.md](research/J1.build-review.md), then Gate 3.**
+> Gotti approved the brief for J1 at Gate 2 the same day. J1 is built and passed its check ([research/J1.build-review.md](research/J1.build-review.md)). Next: Gate 3, which is Gotti's decision.**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
@@ -228,25 +228,4 @@ section there too: the text must be complete without the lab.
 
 ## 9. Message for Antigravity
 
-```text
-The build of J1 is checked: it follows the brief and works. Five corrections are left. Four of them are faults
-of the brief that you copied correctly.
-
-1. On the branch expand/formats, run git fetch origin, then git merge origin/expand/media.
-2. Read docs/formats/research/J1.build-review.md and carry out all five findings, as it says under "Needed":
-   - The sentence on the linker and C and Memory promises something that chapter does not teach.
-   - The chapter summary and the first new goal say that a DMG has install-time actions. It has none.
-   - Make the MSI and DMG paragraphs simpler, with at most two or three figures in a sentence.
-   - The DEB line of the picture leaves out the 60-byte header of data.tar.gz.
-   - Remove the dead function tarHint() and its call.
-   If you disagree with one, leave the text as it is and give me the source.
-3. Change nothing else in the section. Use no long dash. Leave docs/formats/research/ as it is.
-4. Commit the sources. Then, as the lead, run study_times.py --write, chapters.py, build.py, add_v3_updates.py
-   and sync_docs.py, and commit dist/ and whatever these changed.
-5. Run every command in section 7 of the plan with the page served. Also run tools/add_v3_updates.py --check
-   and tools/study_times.py --check. Never skip or loosen a test to make it pass.
-
-Commit and push expand/formats. Do not push to main and do not merge into it. Then stop and report: the
-commits, the old and the new wording for each finding, the result of every command, the minutes of formats and
-the size of pub.html. J1 then waits at Gate 3. Do not start J2, J3, J5 or J6.
-```
+None. J1 waits at Gate 3. The message for the next briefs goes here once Gotti has read the section and approved it.
