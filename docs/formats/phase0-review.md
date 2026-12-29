@@ -3,7 +3,7 @@ FIX
 # Review of Phase 0
 
 Checked 29 December 2026: `expand/formats` at `854d379`, against a fresh build of the book and the unpacked archive on Gotti's Mac.
-`sources.md` passes. `coverage.md` needs three small corrections. **One finding changes the plan, and Gotti decides it.**
+`sources.md` passes. `coverage.md` needs three small corrections. **One finding changed the plan. Gotti decided it on the same day, as recommended.**
 
 ## What holds
 
@@ -27,7 +27,7 @@ length and value, and its lab `itpder` shows every item of four real certificate
 
 ## To fix in `coverage.md`
 
-1. **X.509 / PEM:** replace "no DER bytes shown". Name `itp-cert#der` and its lab. State and job follow Gotti's decision on J4.
+1. **X.509 / PEM:** replace "no DER bytes shown". Name `itp-cert#der` and its lab. It is taught (🟢), with no job.
 2. **DMG:** the `koly` trailer is not unknown to the book. `formats#mac-formats` has a table row for it: 512 bytes, at the end. J1 builds on that row.
 3. **SQLite:** the header is read in the exercise in `itp-phone#practice`, not in `itp-phone#deleted`.
 
