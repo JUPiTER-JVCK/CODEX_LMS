@@ -5,6 +5,8 @@ CODEX_LMS is under the [MIT License](LICENSE). It contains or builds on the foll
 | Work | By | Licence | Where |
 | --- | --- | --- | --- |
 | [Apex](https://github.com/penpalabs/apex), 313 interactive protocol and system labs | pen-pal and the Apex contributors | MIT, [full text](packages/apex/vendor/LICENSE) | `packages/apex/`, `src/ws-apex.js`, `src/packs/apex.js.gz` |
+| [File Anatomy](https://github.com/CycleChain/fileanatomy), 96 file-format parsers with their samples, texts, patterns and articles. The copy is unchanged; the build takes the English texts only and lets them speak of this book's lab | Copyright 2026 CycleChain. This product includes software developed at CycleChain (https://github.com/CycleChain) | Apache-2.0, [full text](packages/anatomy/vendor/LICENSE), [NOTICE](packages/anatomy/vendor/NOTICE) | `packages/anatomy/` |
+| [fflate](https://github.com/101arrowz/fflate) 0.7.5, used by those parsers | Arjun Barrett | MIT | installed by npm for `packages/anatomy/` |
 | [corkami/pics](https://github.com/corkami/pics), posters of file formats, reduced in size and converted to AVIF. Every card in the book names the author and links to the original | Ange Albertini | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `data/posters/` |
 | The idea of the poster generator, and the method of the polyglot builder, which follows [mitra](https://github.com/corkami/mitra). The code was written for this book | Ange Albertini | mitra: MIT | `labs/projects/poster/`, `src/ws-9-polybuild.js` |
 | [sql.js](https://github.com/sql-js/sql.js), SQLite compiled to WebAssembly | the sql.js authors. [SQLite](https://www.sqlite.org/copyright.html) itself is in the public domain | MIT | `src/packs/sqljs.js.gz`, `src/packs/sqlite.wasm.gz` |
