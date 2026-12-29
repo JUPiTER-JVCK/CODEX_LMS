@@ -52,6 +52,18 @@ def cells(box, cell, top, columns, rows, pictures=1):
     }""", [cell, top, columns, rows, pictures])
 
 
+def bars(box, y):
+    """The inked stretches of one line of the canvas as (start, end) in CSS pixels, and the canvas width."""
+    ink, scale, width = box.locator('canvas').evaluate("""(canvas, y) => {
+        const scale = canvas.width / canvas.clientWidth;
+        const line = canvas.getContext('2d').getImageData(0, Math.floor(y * scale), canvas.width, 1).data;
+        const differs = i => [0, 1, 2, 3].some(c => Math.abs(line[4 * i + c] - line[c]) > 3);
+        return [Array.from({ length: canvas.width }, (_, i) => differs(i)), scale, canvas.clientWidth];
+    }""", y)
+    edges = [i for i in range(1, len(ink)) if ink[i] != ink[i - 1]]
+    return [(a / scale, b / scale) for a, b in zip(edges[::2], edges[1::2], strict=True)], width
+
+
 def select(box, label, option):
     before, picture = results(box).inner_text(), drawing(box)
     box.get_by_label(label, exact=True).select_option(str(option))
@@ -88,6 +100,17 @@ def check_labs(page):
     expect(results(motion)).to_contain_text('Smear 80 px')
     select(motion, 'Shutter', .5)
     expect(results(motion)).to_contain_text('Smear 40 px')
+    for fps, speed in ((12, 240), (24, 240), (12, 960), (24, 960), (48, 960)):
+        motion.get_by_label('Frame rate', exact=True).select_option(str(fps))
+        motion.get_by_label('Speed', exact=True).select_option(str(speed))
+        jump = speed / fps
+        for y, shown in ((55, fps), (156, 2)):    # the strip of one second, then the first two exposures, enlarged
+            drawn, width = bars(motion, y)
+            scale = (width - 32) / 960 if shown == fps else min(1.5, (width - 32) / (2 * jump))
+            wanted = [(16 + i * jump * scale, 16 + (i + .5) * jump * scale) for i in range(shown)]
+            assert len(drawn) == shown, (fps, speed, y, len(drawn))
+            assert all(abs(a - b) <= 1.5 for d, w in zip(drawn, wanted) for a, b in zip(d, w)), (fps, speed, y, drawn[:3], wanted[:3])
+    motion.get_by_label('Frame rate', exact=True).select_option('12')
     motion.get_by_role('button', name='Play').focus()
     page.keyboard.press('Enter')
     expect(motion.get_by_role('img')).to_have_attribute('aria-label', re.compile(r'^Frame [1-9]'))
