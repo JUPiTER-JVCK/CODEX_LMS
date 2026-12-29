@@ -5,7 +5,7 @@ usage: python3.12 tools/study_times.py           print stated and formula times 
        python3.12 tools/study_times.py --check   exit 1 if any stated time differs
        python3.12 tools/study_times.py --write   write the formula time into the chapter sources
 
-Field projects, build projects, Welcome, the reference part and the placeholder chapter hardware state their own time and are left alone.
+Field projects, build projects, Welcome and the reference part state their own time and are left alone.
 After --write, run tools/chapters.py, tools/build.py, tools/add_v3_updates.py and tools/sync_docs.py so Welcome and the generated tables repeat the new times.
 """
 import argparse
@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import restructure as R  # noqa: E402
 
 def follows_formula(chapter):
-    """Field projects, build projects, Welcome and the reference chapters state their own time. Hardware is still a placeholder."""
+    """Field projects, build projects, Welcome and the reference chapters state their own time."""
     return chapter['id'] not in R.OUTSIDE and chapter.get('part') not in R.FREE
 
 

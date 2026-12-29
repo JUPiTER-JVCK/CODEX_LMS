@@ -101,7 +101,7 @@ blocks = [
     P('And one more jam: a popular entry in the cache expires, and in the same instant a thousand requests compute it again.'),
     LAB('singleflight', 'Let a hundred requests arrive at the same moment. One works, ninety-nine wait for the result.'),
     H2('Caches and CDNs: keep the work away', 'cache'),
-    P('The fastest request is the one that never reaches you. A **CDN** keeps copies of your files close to the visitors, in hundreds of cities.'),
+    P('The fastest request is the one that never reaches you. A **CDN** keeps copies of your files close to the visitors, in hundreds of cities. [Streaming video](#streaming/scale) depends on it.'),
     LAB('cdn', 'Make the first request and the second. Wait until the copy is too old and see that only a short question goes to the origin.'),
     P('Which copies may be kept where is decided by the header `Cache-Control`. The mistake that hurts most: a page with personal data that is cached publicly, so that the next visitor sees somebody else’s account. For such pages use `private, no-store`.'),
     H2('Metrics and tracing: where does the time go?', 'tracing'),

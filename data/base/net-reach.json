@@ -447,7 +447,7 @@
   },
   {
    "t": "p",
-   "text": "Jitter has several definitions. A simple one for scripts is the **mean absolute difference between consecutive RTTs**, which you can compute from a ping log with `awk` in a few lines.",
+   "text": "Jitter has several definitions. A simple one for scripts is the **mean absolute difference between consecutive RTTs**, which you can compute from a ping log with `awk` in a few lines. A call uses a [smoothed one](#streaming/jitter-buffer).",
    "line": 157
   },
   {

@@ -5,7 +5,7 @@
   var K = window.__core, esc = K.esc, h = K.h, W = window.__widgets = window.__widgets || {};
 
   /* Unwritten chapters stay out of every route, even if a later book lists them. */
-  var SKIP = { hardware: 1 };
+  var SKIP = {};
 
   var PATHS = [
     {
@@ -24,7 +24,7 @@
       id: 'networks',
       name: 'Networks',
       purpose: 'See how machines find each other, then capture traffic and repair a network.',
-      chapters: ['os-internals', 'networks', 'addressing', 'net-local', 'net-reach', 'ports', 'tcp', 'dns', 'http', 'webproto', 'capture', 'wireshark', 'nmap', 'ssh', 'vpn', 'routing', 'troubleshoot', 'py-net']
+      chapters: ['os-internals', 'networks', 'addressing', 'net-local', 'net-reach', 'ports', 'tcp', 'dns', 'http', 'webproto', 'streaming', 'capture', 'wireshark', 'nmap', 'ssh', 'vpn', 'routing', 'troubleshoot', 'py-net']
     },
     {
       id: 'data',
@@ -35,8 +35,8 @@
     {
       id: 'systems',
       name: 'Systems and hardware',
-      purpose: 'See the machine, the pins, the operating system, and the addresses a C program uses.',
-      chapters: ['machine', 'hw-embedded', 'os-internals', 'c-memory']
+      purpose: 'See the machine, the pins, the parts round the chip, the operating system, and the addresses a C program uses.',
+      chapters: ['machine', 'hardware', 'hw-embedded', 'circuits', 'os-internals', 'c-memory']
     },
     {
       id: 'servers',

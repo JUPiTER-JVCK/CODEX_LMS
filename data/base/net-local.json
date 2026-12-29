@@ -276,7 +276,7 @@
     ],
     [
      "`options=...`",
-     "Offload features the hardware performs for the kernel (checksums, segmentation). You can ignore these."
+     "Offloads switched on: work the [network card](#hardware/adapter) does for the kernel, such as checksums and segmentation."
     ],
     [
      "`ether`",

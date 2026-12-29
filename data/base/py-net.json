@@ -396,7 +396,7 @@
    "blocks": [
     {
      "t": "p",
-     "text": "Ones' complement addition makes the checksum self-verifying: if the stored checksum is included in the sum, the final complement is 0 for an intact header. Routers decrement TTL, so they recompute the checksum at every hop. Modern hardware offloads checksums to the NIC, which is why packets captured on the sending host often show an incorrect checksum.",
+     "text": "Ones' complement addition makes the checksum self-verifying: if the stored checksum is included in the sum, the final complement is 0 for an intact header. Routers decrement TTL, so they recompute the checksum at every hop. A capture on the sending host often shows it unfinished, because the [network card](#hardware/adapter) fills it in later.",
      "line": 1
     }
    ],

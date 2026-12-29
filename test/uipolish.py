@@ -246,11 +246,12 @@ def test_h1_and_rail(browser):
     check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),
           'A5: cheats rail hidden at 280 px when it cannot fit with 12 px to spare')
 
-    # Hidden on hardware (1 section) and #contents (special page)
+    # Hidden below three sections, and on #contents (special page)
     page.set_viewport_size({'width': 1440, 'height': 900})
-    go(page, 'hardware')
-    check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),
-          'T5: rail hidden on hardware (1 section)')
+    go(page, 'posters')
+    check(page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'), 'T5: rail on at three sections')
+    page.evaluate("() => { document.querySelector('#page h2.s[id]').remove(); document.dispatchEvent(new CustomEvent('codex:page', {detail: {}})); }")
+    check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'), 'T5: rail hidden below three sections')
     go(page, 'contents')
     check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),
           'T5: rail hidden on #contents')
@@ -614,6 +615,10 @@ def test_rfcs(browser):
         check(networks and [x['text'] for x in networks['nums']] == ['RFC 791', 'RFC 8200'],
               'C3: networks lists cited RFC 791 + core RFC 8200 (%s) (%dpx %s)' % ([x['text'] for x in networks['nums']] if networks else None, width, scheme))
 
+        streaming = rfc_nums('streaming')
+        check(streaming and [x['text'] for x in streaming['nums']] == ['RFC %d' % n for n in (3550, 3551, 7667, 7742, 7874, 8216, 8445, 8825, 8827, 9605, 9725)],
+              'C3: streaming lists its RFCs (%dpx %s)' % (width, scheme))
+
         ports = rfc_nums('ports')
         check(ports and [x['text'] for x in ports['nums']] == ['RFC 768', 'RFC 6335'],
               'C3: ports lists core RFCs 768, 6335 (%dpx %s)' % (width, scheme))
@@ -637,7 +642,7 @@ def test_rfcs(browser):
         built_html = f.read()
     m = built_html.split('<script id="book-data" type="application/json">', 1)
     total_with_rfcs = len([c for c in json.loads(m[1].split('</script>', 1)[0])['chapters'] if c.get('rfcs')]) if len(m) == 2 else 0
-    check(total_with_rfcs == 36, 'C3: 36 chapters have an RFC list (%d)' % total_with_rfcs)
+    check(total_with_rfcs == 40, 'C3: 40 chapters have an RFC list (%d)' % total_with_rfcs)
 
 
 def test_bar_signal(browser):
@@ -1081,6 +1086,13 @@ CONTRAST_PAGES = ('formats itp-decode hack-blue hack-ssh sec-identity hack-spoof
                   'pipes text system nmap cookies hack-osint httpclient vpn itp-cert code-hello ai-agents xml devtools cloud itp-phone capture').split()
 
 
+# waits until the colour transitions have ended, at most five seconds
+SETTLED = """() => Promise.race([
+  Promise.allSettled(document.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished)),
+  new Promise(done => setTimeout(done, 5000)),
+])"""
+
+
 def test_contrast(browser):
     ctx = browser.new_context(viewport={'width': 1440, 'height': 900}, color_scheme='light')
     page = ctx.new_page()
@@ -1088,7 +1100,7 @@ def test_contrast(browser):
         go(page, ch)
         for theme in ('light', 'dark'):
             page.evaluate('t => document.documentElement.setAttribute("data-theme", t)', theme)
-            page.wait_for_timeout(250)  # colour transitions
+            page.evaluate(SETTLED)  # a fixed wait is too short on a busy machine
             low = page.evaluate(LOW_CONTRAST)
             check(not low, 'Contrast: #%s %s has no text below 4.5:1 %s' % (ch, theme, low[:4] or ''))
     ctx.close()

@@ -6,7 +6,9 @@
 .wave-row select, .wave-row input, .wave-controls select, .wave-controls input, .wave-form select, .wave-form input { max-width: 100%; width: 100%; box-sizing: border-box; min-height: 44px; }
 .wave-controls input[type="checkbox"], .wave-controls input[type="range"] { width: auto; min-height: 44px; }
 .wave-row button, .wave-controls button, .wave-dl button, .wave-cards button { min-height: 44px; max-width: 100%; white-space: normal; }
-.wave-dl { overflow-wrap: anywhere; max-width: 100%; }
+.wave-dl { overflow-wrap: anywhere; max-width: 100%; gap: 0.4rem 0.6rem; }
+.wave-dl + .wave-dl { border-top: 1px solid var(--line); padding-top: 0.6rem; margin-top: 0.6rem; }
+.wave-sha { flex: 1 1 100%; color: var(--mute); font: 12px/1.5 var(--font-mono); }
 .wmount[data-w="wavedl"], .pj { max-width: 100%; overflow-wrap: anywhere; }
 .wave-result { margin: 0.5rem 0 0; font-weight: 650; }
 .wave-fig { margin: 0.4rem 0; overflow-x: auto; }

@@ -226,6 +226,7 @@ blocks = [
     # /:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/4p, 5000M
     #     |__ Port 1: Dev 3, If 3, Class=Vendor Specific Class, Driver=mt7921u, 5000M
     '''),
+    P('The connector shapes and names such as “USB 5Gbps” are explained in [Hardware](#hardware/usb).'),
     CALLOUT('gotcha', 'USB 3 can deafen a 2.4 GHz radio', 'USB 3 signals at 5 Gb/s, and the noise of that signalling is spread around 2.5 GHz, next to the band you are trying to hear. Intel published measurements of this effect. If your 2.4 GHz captures are poor and 5 GHz is fine, move the adapter away from the computer with a good USB extension cable. You may also force it on to a USB 2 cable as an experiment: slower, but quieter.'),
 
     H2('Managed, AP, monitor: what the kernel says it can do', 'modes'),

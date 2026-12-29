@@ -30,7 +30,7 @@ from build import toc  # noqa: E402
 DOCS = 'docs/restructure'
 REPO = r'github(?:usercontent)?\.com/JUPiTER-JVCK/CODEX_LMS/(?:(?:blob|tree|raw)/)?main/'
 LEVELS = ('basics', 'core', 'intermediate', 'advanced')
-UNWRITTEN = ('hardware',)      # D7: stays empty until Gotti writes it
+UNWRITTEN = ()
 
 
 # ---------------------------------------------------------------------------------------------------------------- what is compared

@@ -1,5 +1,7 @@
 # Research brief: Embedded hardware
 
+Note, 28 December 2026: the rule not to write `hardware` is replaced. `docs/media/PLAN.md`, decision 1, lets agents write it.
+
 This file is a research brief for a later coding agent. It is not the finished chapter. The prose uses British spelling. Most commands are **UNTESTED**. The research machine ran `sigrok-cli --version` and decoded one temporary synthetic UART capture; section 8 records that run. The project captures do not exist yet. Any other output shape is a sketch, not a captured run.
 
 Access date for every source fetched for this brief: **25 December 2026** (America/New_York).

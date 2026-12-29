@@ -45,9 +45,15 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#algorithms` | `art`, `apex` |
 | Data Representation and Algorithms | `#formats` | `art`, `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `jpegdct`, `jpegscans`, `exifmap`, `polyglot` |
 | Data Representation and Algorithms | `#codes` | `art`, `apex`, `poster` |
+| Data Representation and Algorithms | `#sound` | `art`, `soundwave`, `soundsample`, `soundbits`, `soundbuffer`, `soundcodec`, `wavedl` |
+| Data Representation and Algorithms | `#images` | `art`, `imgsensor`, `imgmosaic`, `imggamma`, `imggamut`, `imgprofile`, `imgdevelop`, `imghdr`, `wavedl` |
+| Data Representation and Algorithms | `#video` | `art`, `vidmotion`, `vidfields`, `vidgop`, `vidsize`, `vidsync`, `wavedl` |
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
-| Hardware and Operating Systems | `#hdmi` | `art`, `hdmipanel`, `hdmirate`, `hdmitiming`, `hdmichroma`, `hdmifrl`, `hdmicable`, `hdmipath`, `hdmilimit`, `hdmiedid`, `hdmirange`, `hdmidumps`, `hdmireturn`, `hdmisettings`, `wavedl` |
+| Hardware and Operating Systems | `#hardware` | `art`, `hwchannels`, `hwecc`, `hwdisk`, `hwlink`, `hwgraphics`, `hwnic`, `hwusb`, `hwpower`, `hwplug`, `wavedl` |
+| Hardware and Operating Systems | `#screens` | `art`, `scrdensity`, `scrfit`, `scrwear`, `scrmatrix`, `scrhold`, `scrresist`, `scrgrid`, `wavedl` |
+| Hardware and Operating Systems | `#hdmi` | `art`, `hdmipanel`, `hdmirate`, `hdmitiming`, `hdmichroma`, `hdmifrl`, `hdmicable`, `hdmipath`, `hdmilimit`, `hdmiedid`, `hdmirange`, `hdmidumps`, `hdmireturn`, `hdmisettings`, `hdmidplink`, `wavedl` |
 | Hardware and Operating Systems | `#hw-embedded` | `hwembvoltage`, `hwembuart`, `hwembi2c`, `hwembspi`, `hwembdebug`, `hwembsample`, `hwembchannels`, `hwembbus` |
+| Hardware and Operating Systems | `#circuits` | `art`, `circloop`, `circdivider`, `circrc`, `circamp`, `circclock`, `circrelay`, `wavedl` |
 | Hardware and Operating Systems | `#os-internals` | `art`, `apex` |
 | Hardware and Operating Systems | `#c-memory` | `cmemcompile`, `cmempointers`, `cmemstack`, `cmembranch`, `cmemheap`, `cmemsanitizer`, `cmemdisasm` |
 | Networking | `#networks` | `art`, `layers`, `apex`, `hdrgrid`, `handshake`, `dns`, `http`, `sim` |
@@ -59,6 +65,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Networking | `#dns` | `art`, `dns`, `apex`, `sim` |
 | Networking | `#http` | `art`, `http`, `apex`, `sim` |
 | Networking | `#webproto` | `art`, `apex`, `poster` |
+| Networking | `#streaming` | `art`, `strbuffer`, `strabr`, `strlive`, `strjitter`, `wavedl` |
 | Networking | `#capture` | `art`, `layers`, `handshake`, `dissect`, `hdrgrid`, `sim` |
 | Networking | `#wireshark` | `art`, `pktlab`, `fmtanat` |
 | Networking | `#nmap` | `art`, `nmexplain`, `nmdisc`, `nmscan`, `nmnse`, `nmmatrix`, `sim` |
@@ -158,7 +165,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Wireless and Radio | `#rfdev-alfa` | `art`, `rfadapter` |
 | Wireless and Radio | `#rfdev-stack` | `art`, `rfstack` |
 | Wireless and Radio | `#rfdev-wifimon` | `art`, `wcap` |
-| Wireless and Radio | `#ble` | `art`, `wcap` |
+| Wireless and Radio | `#ble` | `art`, `wcap`, `blesbc`, `wavedl` |
 | Wireless and Radio | `#lowpower` | `art`, `rflayers`, `wcap` |
 | Wireless and Radio | `#lora` | `art`, `wcap` |
 | Wireless and Radio | `#rfdev-nrf` | `art`, `rfpins`, `poster`, `wcap`, `rfchannel` |

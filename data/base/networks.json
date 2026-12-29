@@ -975,7 +975,7 @@
      "children": []
     },
     {
-     "text": "**Throughput** is what you actually get, after protocol overhead, loss and slow starts. **Goodput** is the useful part after overhead.",
+     "text": "**Throughput** is what you actually get, after protocol overhead, loss and slow starts. **Goodput** is the useful part after overhead. One layer down, a link has a [gross and a net bit rate](#video/bit-rate).",
      "children": []
     },
     {

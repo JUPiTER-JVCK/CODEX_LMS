@@ -1,4 +1,6 @@
 from lib import *
+import base64
+import hashlib
 import os
 from wl import *
 
@@ -7,10 +9,19 @@ from wl import *
 # the second hopping rule against its sample values in test/rf.py.
 C = 'ble-pairing'
 HDRS = ', '.join('(%d, 0x%02x, %d)' % (n, frame(C, n)[14], frame(C, n)[15]) for n in range(5, 13))
+CLASSIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'labs', 'ble')
+SPEC = 'https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/'
+
+
+def shipped(name):
+    with open(os.path.join(CLASSIC, name), 'rb') as f:
+        data = f.read()
+    return {'name': name, 'sha': hashlib.sha256(data).hexdigest(), 'b64': base64.b64encode(data).decode()}
+
 
 blocks = [
     P('''[Capture, Monitor Mode and Injection](#rfdev-wifimon) ended with a hopping Wi-Fi adapter that could miss a single frame. Next come radios that a phone uses for watches, locks and sensors.
-    **Bluetooth** is the wireless link between a phone and its watch, headphones, car, lock, thermostat and a hundred smaller things. Two quite different radios share the name. **Bluetooth Classic (BR/EDR)**, Basic Rate and Enhanced Data Rate, streams audio and files over a continuous connection. **Bluetooth Low Energy (BLE)**, added in 2010 as part of Bluetooth 4.0, is built for devices that send a few bytes now and then and must run for years on a coin cell. Most new devices, and nearly everything in the smart-home and wearable world, speak BLE, so this chapter follows BLE from the first advertisement to an encrypted command, using a capture of a made-up smart lock.
+    **Bluetooth** is the wireless link between a phone and its watch, headphones, car, lock, thermostat and a hundred smaller things. Two quite different radios share the name. **Bluetooth Classic (BR/EDR)**, Basic Rate and Enhanced Data Rate, streams audio and files over a continuous connection. **Bluetooth Low Energy (BLE)**, added in 2010 as part of Bluetooth 4.0, is built for devices that send a few bytes now and then and must run for years on a coin cell. Most new devices, and nearly everything in the smart-home and wearable world, speak BLE, so this chapter follows BLE from the first advertisement to an encrypted command, using a capture of a made-up smart lock. [Bluetooth Classic](#ble/bredr) follows the pairing story.
     The security questions are the ones from [Wi-Fi](#wifi), in a harder setting: how does a device with **no screen and no keyboard** agree a secret with a phone, how do keys survive between visits, and how does the link detect tampering and replay?'''),
     CALLOUT('warn', 'Only test what is yours',
             'The capture in this chapter is made up. If you later look at real Bluetooth devices, use your own, in your own space. Interfering with, tracking or connecting to other people\'s devices is illegal in most places. Real BLE sniffing needs special hardware (a Bluetooth LE sniffer dongle) and, for connections, catching the connection request on air, which is why captures of other people\'s sessions are rare and are not what this chapter is about.'),
@@ -23,7 +34,7 @@ blocks = [
         ['Key agreement', 'Secure Simple Pairing (elliptic-curve Diffie-Hellman)', 'LE legacy pairing, or **LE Secure Connections** (elliptic-curve Diffie-Hellman, P-256)'],
         ['Link encryption', 'E0 stream cipher (old) or AES-CCM (Secure Connections)', 'AES-128 CCM'],
     ], 'The two Bluetooth radios'),
-    P('''A phone contains both. The rest of this chapter is about BLE; the Classic security story is similar in shape (pair, derive a link key, encrypt the link) and appears in the weaknesses table at the end.'''),
+    P('''A phone contains both. Inquiry asks which devices are near, and paging calls one of them. Most of this chapter is about BLE. [Classic](#ble/bredr) follows LE pairing, and its weaknesses are in [the table](#ble/weak).'''),
 
     H2('The BLE stack', 'stack'),
     P('''You press “unlock” on a phone. The word is six letters long. What crosses the air is more than four times as many bytes, on a channel that nobody chose by hand, inside a packet that was numbered, checked, encrypted and acknowledged. Each of these jobs belongs to a **layer**, and each layer is a place where something can be measured, can fail, or can be attacked.'''),
@@ -38,11 +49,11 @@ blocks = [
       ⟪g:LL⟫     Link Layer                  advertising, connections, channel hopping, CRC, encryption
       ⟪d:PHY⟫    Physical layer              2.4 GHz radio: LE 1M, 2M or Coded
     '''),
-    P('''**LE Coded** is a slower way to send, with error correction and longer range. The next section compares the four PHYs.'''),
+    P('''**LE Coded** is a slower way to send, with error correction and longer range. The next section compares the PHYs.'''),
     P('''The capture below is taken **at the link layer** (Wireshark link type 256, "Bluetooth LE Link Layer with a pseudo-header"), the way a sniffer dongle records what is on the air. The **pseudo-header** (10 bytes before the link-layer packet) is capture metadata, like Radiotap in [the Wi-Fi chapter](#wifi): the radio channel, signal strength, the access address the sniffer followed, and flags saying the packet was **dewhitened** (unscrambled: whitening mixes the bits so the radio does not see long runs of 0 or 1) and its CRC checked.'''),
 
     H2('The radio: four ways to send', 'ble-phy'),
-    P('''BLE sends its bits as [GFSK](#sdr-signals/demod): a little above the centre of the channel for a 1, a little below for a 0. There are four ways to do it, called **PHYs**. They use the same 40 channels and differ in speed and reach:'''),
+    P('''BLE sends its bits as [GFSK](#sdr-signals/demod): a little above the centre of the channel for a 1, a little below for a 0. A way of doing it is a **PHY**. Bluetooth 5 and the nRF52840 have three: LE 1M, LE 2M and LE Coded (two codings). Version 7.0 of the specification has two more, one without GFSK. The three use the same 40 channels and differ in speed and reach:'''),
     TABLE(['PHY', 'Symbols per second', 'Data', 'Idea'], [
         ['LE 1M', '1 million', '1 Mb/s', 'the original; every device has it'],
         ['LE 2M', '2 million', '2 Mb/s', 'half the time on air, slightly less range'],
@@ -71,7 +82,7 @@ blocks = [
         print(f"{payload:7}" + "".join(f"{airtime_us(payload, p):8}" for p in ("1M", "2M", "coded S=2", "coded S=8")))
     '''),
     P('''The largest packet needs 2.1 ms at 1M and 17 ms with S=8. **Range is paid for with airtime.** During those 17 ms nobody else can use the channel, and the battery feeds the transmitter eight times as long.
-    In a coded packet the receiver learns from a small field near the beginning whether S=2 or S=8 follows. A sniffer that does not support the coded PHY sees nothing at all, not even an error. When your capture is silent, ask which PHYs your firmware knows.'''),
+    A coded packet begins with a part that always takes the same time: 80 µs of preamble, 256 of access address, 16 for a small field that says whether S=2 or S=8 follows, and 24 to close this part. A sniffer that does not support the coded PHY sees nothing at all, not even an error. When your capture is silent, ask which PHYs your firmware knows.'''),
 
     H2('Advertising: how a device says "I am here"', 'adv'),
     P('''A BLE peripheral that wants to be found sends **advertising packets** on three fixed channels (37, 38 and 39, at 2402, 2426 and 2480 MHz, chosen to sit between [the busiest Wi-Fi channels](#rf-physics/sharing)). Every advertising packet uses the same **access address**, `0x8e89bed6`, and starts with a two-byte header: the packet type, a flag for whether the sender\'s address is random, and a length. The types that matter here:'''),
@@ -96,11 +107,11 @@ blocks = [
         ['**00**', 'non-resolvable private', 'random and unlinkable; used for broadcasters'],
         ['(public)', 'public address', 'a fixed, registered address with the manufacturer\'s prefix; the easiest to track'],
     ], 'BLE address types'),
-    P('''A resolvable address is a 24-bit random number *prand* followed by a 24-bit hash computed from *prand* with the IRK using AES. A bonded phone recomputes the hash for every address it sees and recognises its own lock; nobody else can link two sightings. Advertising data is **always unencrypted**, so anything a device puts in its name or manufacturer data is public. Designs that put a serial number or a state ("door unlocked") in the advertisement leak it to every phone in range.'''),
+    P('''A resolvable address is a 24-bit random number *prand* followed by a 24-bit hash computed from *prand* with the IRK using AES. A **bonded** phone, one that stored the lock\'s keys when they paired, recomputes the hash for every address it sees and recognises its own lock; nobody else can link two sightings. Advertising data is **always unencrypted**, so anything a device puts in its name or manufacturer data is public. Designs that put a serial number or a state ("door unlocked") in the advertisement leak it to every phone in range.'''),
 
     H3('Advertising data is a list', 'ble-ad'),
     P('''The chain of length, type and value may look familiar from the elements of a [Wi-Fi beacon](#rfdev-wifimon/tags). Beware of the difference, though. Here the length **includes the type byte**. The lock sends flags, a name and a service. Other types that you will meet are `0x0a` (transmit power), `0x16` (service data) and `0xff` (manufacturer data). [An exercise at the end](#ble/ble-ex-ad) has you write the parser.'''),
-    P('''The old advertising packet has room for only 31 bytes of such data. Therefore a device may offer a second helping: a scanner sends a **scan request**, and the device answers with a **scan response**. Note what this means for you. Asking is a transmission. A *passive* scanner never asks and may miss the name that a phone shows. Since Bluetooth 5, **extended advertising** puts a short pointer on channels 37 to 39 and the full data on one of the other channels. A simple sniffer sees the pointer and not the data.'''),
+    P('''The old advertising packet has room for only 31 bytes of such data. Therefore a device may offer 31 bytes more: a scanner sends a **scan request**, and the device answers with a **scan response**. Note what this means for you. Asking is a transmission. A *passive* scanner never asks and may miss the name that a phone shows. Since Bluetooth 5, **extended advertising** puts a short pointer on channels 37 to 39 and the full data on one of the other channels. A simple sniffer sees the pointer and not the data.'''),
 
     H2('Connecting: one packet carries the whole link', 'connect'),
     P('''The **link layer** finds partners, keeps two devices in step, repeats lost packets and encrypts. It is the layer that a sniffer shows best. Packet 4 is the `CONNECT_IND` the phone sends in answer to the advertisement. After it, the two devices leave the advertising channels and follow a pre-agreed schedule on the data channels, which is why **catching this one packet is essential for sniffing a connection**: it carries everything needed to follow along.'''),
@@ -133,7 +144,7 @@ blocks = [
     ''' % frame(C, 4)[38:44].hex()),
     P('''An interval is a compromise between reaction time and battery life, and it is a decision of the product’s firmware. If a device “feels slow” or empties its battery in a week, look here first.'''),
     H3('Sequence numbers with two bits', 'ble-seq'),
-    P('''In a connection, the **central** (here the phone) speaks at every event, and the **peripheral** (the lock) answers after exactly 150 µs. How do both know that nothing was lost? Each data packet begins with a 2-byte header: the LLID, two sequence bits, a “more data” bit and a length. **SN** is the number of this packet, 0 or 1. **NESN** is the number that the sender expects *next* from the other side. One bit is enough, because there is never more than one packet under way in each direction. Read the real headers of the capture:'''),
+    P('''In a connection, the **central** (here the phone) speaks at every event, and the **peripheral** (the lock) answers after exactly 150 µs, on the same channel. (The made-up capture is simpler: it has one data packet for each event, so they stand 30 ms apart, each on a new channel.) How do both know that nothing was lost? Each data packet begins with a 2-byte header: the LLID, two sequence bits, a “more data” bit and a length. **SN** is the number of this packet, 0 or 1. **NESN** is the number that the sender expects *next* from the other side. One bit is enough, because there is never more than one packet under way in each direction. Read the real headers of the capture:'''),
     RUN('''
     packets = [%s]          # number, first header byte, length
 
@@ -215,7 +226,7 @@ blocks = [
         {'q': 'What I/O capability do both devices declare in their pairing messages (a name or a number)?', 'ok': ['3', 'NoInputNoOutput', 'no input no output', 'noinputnooutput'], 'hint': 'Packets 5 and 6, "IO capability".'},
         {'q': 'The phone writes a command in packet 16. How many bytes of encrypted payload does it carry, not counting the 4-byte MIC?', 'ok': ['14'], 'hint': 'Packet 16, the Encrypted payload field; the length is in the field label list.'},
     ]),
-    P('''The tshark output printed in this chapter was produced with tshark 4.2. A current install is Wireshark 5.0. On 5.0 the same list adds a second time, prints `Central` and `Peripheral` where this list prints `Master` and `Slave`, and prints packet 14 as `LL_CS_CAPABILITIES_REQ[Malformed Packet]`. Packet 15 stays `Unknown`. The packet numbers are the same. The paragraph after the list reads the printed 4.2 names.'''),
+    P('''The tshark output printed in this chapter was produced with tshark 4.2. A current install is Wireshark 5.0. On 5.0 the same list has a second column of times, prints `Central` and `Peripheral` where the list below prints `Master` and `Slave`, and prints packet 14 as `LL_CS_CAPABILITIES_REQ[Malformed Packet]`. Packet 15 stays `Unknown`. The packet numbers are the same. The paragraph after the list reads the printed 4.2 names.'''),
     TERM('''
     $ tshark -r ble-pairing.pcap
         1   0.000000 c2:5e:10:00:00:01 → Broadcast    LE LL 41 ADV_IND
@@ -240,7 +251,7 @@ blocks = [
 
     H2('GATT and ATT: what the devices actually say', 'gatt'),
     P('''Once connected, a peripheral exposes its data as **attributes**: numbered entries (a 16-bit **handle**) with a type (a **UUID**) and a value. The **Attribute Protocol (ATT)** reads and writes them; **GATT** organises them into **services** (a group, such as *Battery Service*, UUID `0x180f`) containing **characteristics** (a value, such as *Battery Level*) with optional **descriptors**. Standard services have 16-bit UUIDs assigned by the Bluetooth SIG; anything custom (a lock\'s "command" characteristic) uses a random 128-bit UUID.
-    A characteristic\'s **properties** say what may be done to it (read, write, write without response, notify, indicate), and a separate **permission** says what security the link must have first: *no security*, *encrypted*, or *authenticated encryption*. That permission is the point where GATT and the security manager meet, and a very common design error is to make a "lock" or "settings" characteristic writable at the lowest level. In the capture the phone writes the value `01 "UNLOCK"` to handle `0x0012` in an ATT **Write Request** (opcode `0x12`), and the lock answers with a **Write Response** (`0x13`). On an unencrypted link, anyone in range who followed the connection could have read it; here both are encrypted.'''),
+    A characteristic\'s **properties** say what may be done to it (read, write, write without response, **notify**: the device sends a new value unasked, **indicate**: the same, but the phone confirms it), and a separate **permission** says what security the link must have first: *no security*, *encrypted*, or *authenticated encryption*. That permission is the point where GATT and the security manager meet, and a very common design error is to make a "lock" or "settings" characteristic writable at the lowest level. In the capture the phone writes the value `01 "UNLOCK"` to handle `0x0012` in an ATT **Write Request** (opcode `0x12`), and the lock answers with a **Write Response** (`0x13`). On an unencrypted link, anyone in range who followed the connection could have read it; here both are encrypted.'''),
 
     H3('ATT: a table with numbered rows', 'ble-att'),
     P('''Above the link layer, a tiny header of 4 bytes, **L2CAP**, says how long the message is and who should get it. Channel 4 is the attribute protocol **ATT**, 5 is signalling, and 6 is the security manager that does the pairing. If a message is longer than one packet, L2CAP continues it in the next, marked with LLID 1.
@@ -281,7 +292,7 @@ blocks = [
     P('''Pairing is the **Security Manager Protocol (SMP)** exchange on L2CAP channel 6. It has three phases:'''),
     OL('**Feature exchange** (packets 5 and 6): the two sides state their **I/O capabilities** (display, keyboard, yes/no buttons, or none), whether **out-of-band (OOB)** data is available, and the security they want in the **AuthReq** bits (bonding, **MITM** protection, **Secure Connections**, keypress). The result decides the *method*.',
        '**Key generation** (packets 7 to 10 here): the devices produce a key to encrypt the link. How depends on LE legacy pairing or LE Secure Connections, below.',
-       '**Key distribution**: the devices, now encrypted, hand each other the keys they will use later (a **long-term key** to re-encrypt on reconnection, an **IRK** for private addresses, a **CSRK** for signing).'),
+       '**Key distribution**: the devices, now encrypted, hand each other the keys they will use later (a **long-term key (LTK)** to re-encrypt on reconnection, an **IRK** for private addresses, a **CSRK** for signing).'),
     DUMP(C, 5, 14, 13, '''
     02 0b                          LL header: LLID 2 (start of an L2CAP message), length 11
     07 00 06 00                   L2CAP length 7, channel 6 (Security Manager)
@@ -299,7 +310,7 @@ blocks = [
         ['both have a display and a yes/no button, and both support Secure Connections', '**Numeric Comparison**', 'confirms that two 6-digit numbers match', 'yes'],
         ['both have a way to exchange data by touch or camera', '**Out of Band** (NFC, QR code, ...)', 'taps or scans', 'yes, if the OOB channel is secure'],
     ], 'Association models (a simplification of the table in the Bluetooth Core Specification, Vol 3 Part H)'),
-    P('''Our lock declares **NoInputNoOutput**, so the pairing is **Just Works**. That is a design decision, not a bug: a lock with no screen cannot do better, and the capture shows exactly what that costs. Mark it in your head now and see below what *Secure Connections* adds.'''),
+    P('''Our lock declares **NoInputNoOutput**, so the pairing is **Just Works**. That is a design decision, not a bug: a lock with no screen cannot do better, and the capture shows exactly what that costs. Remember it: [a later section](#ble/sc) shows what *Secure Connections* adds.'''),
     CALLOUT('deep', 'LE legacy pairing, step by step',
             'Legacy pairing (Bluetooth 4.0 and 4.1) derives a 128-bit **temporary key (TK)** that depends on the method: all zeros for Just Works, the 6-digit passkey (padded) for Passkey Entry, the OOB value for OOB. Each side picks a random 128-bit number (**Mrand** from the phone, **Srand** from the lock) and first sends a **confirm value** that commits to it, `c1(TK, rand, PairingRequest, PairingResponse, address types, addresses)`, an AES-based function of the random number, the TK and the *whole feature exchange*. Only after both commitments are exchanged does each side reveal its random number (the "Pairing Random" messages), and the receiver checks that it matches the commitment. Then both compute the **short-term key (STK)** as `s1(TK, Srand, Mrand)` and encrypt the link with it. The commit-then-reveal order stops either side choosing its random number after seeing the other\'s.'),
     P('''Notice what is *in* those values: the confirm value is a function of the TK and of the pairing request and response, and the packets say so. You can test it. This script (it needs `pip3 install cryptography`) recomputes `c1` for both devices from what is in the capture and checks it against the confirm values that were sent, then uses a **key you give it** to check and decrypt the encrypted packets:'''),
@@ -339,7 +350,7 @@ blocks = [
     ''' + hexs(frame(C, 11)[35:39]) + '''              IVm: the phone's 4 random bytes (half of the nonce IV)
     '''),
     OL('`LL_ENC_REQ` (central): its half of the **session key diversifier (SKDm)** and of the **IV (IVm)**.',
-       '`LL_ENC_RSP` (peripheral): its halves, **SKDs** and **IVs**. Both sides can now compute the **session key** `SK = AES-128(LTK or STK, SKD)`, where `SKD = SKDs || SKDm`, and the 8-byte IV `IVm || IVs`.',
+       '`LL_ENC_RSP` (peripheral): its halves, **SKDs** and **IVs** (m and s are for master and slave). Both sides can now compute the **session key** `SK = AES-128(LTK or STK, SKD)`, where `SKD = SKDs || SKDm`, and the 8-byte IV `IVm || IVs`.',
        '`LL_START_ENC_REQ` (peripheral), then `LL_START_ENC_RSP` from each side, both already encrypted: this proves both sides derived the same key. From then on every data packet (including the empty keep-alive packets) is encrypted.'),
     P('''Each encrypted packet uses **AES-128 in CCM mode** with a **13-byte nonce** made of a 39-bit **packet counter**, a **direction bit** (1 for central to peripheral, 0 the other way) and the 8-byte **IV**; the authenticated header is the first header byte with the changing bits (NESN, SN, MD) masked to zero; and the **MIC is 4 bytes**. Two consequences: the same key never meets the same nonce twice, because the counter increases and the IVs are fresh for each encryption start; and a captured packet cannot be replayed into the link, because the receiver\'s counter has moved on. The **session key is new every connection** even when the long-term key is reused, because of the fresh SKD.
     The 4-byte MIC is a deliberate trade-off for small packets: it gives an attacker who can guess blindly a 1 in 4 billion chance per forged packet, which is tolerable for a link that drops after a failed MIC, and not for a bulk data protocol.'''),
@@ -357,6 +368,64 @@ blocks = [
         ['Mode 1 Level 4', 'authenticated LE Secure Connections encryption, 128-bit key', 'the level for locks and payments'],
     ], 'LE security levels (each GATT permission names the level it requires)'),
 
+    H2('Bluetooth Classic: taking turns', 'bredr'),
+    P('''Since the [first table](#ble/family), everything has been about Low Energy. Stereo music over A2DP, the subject of [the next section](#ble/a2dp), uses the other radio, Classic.'''),
+    P('''A Classic network is a **piconet**: a central and the peripherals that follow its clock and hopping pattern, at most seven of them active. Time is cut into slots of 625 µs, and a packet fills up to five. For data, a peripheral sends only just after the central addresses it, so the central **polls** them: it keeps asking whether they have something to send. Think of a class where only the pupil just named may speak. The central may ask a busy device more often than a quiet one. If every device simply had its turn, that would be [round robin](#os-internals/scheduling).'''),
+    P('''The data link, **ACL** (asynchronous connection-oriented), resends packets that were not acknowledged. A voice link, **SCO** (synchronous connection-oriented) or its extended form **eSCO**, has slots reserved at fixed intervals in both directions, because late speech is useless.'''),
+    P('''On a [serial line](#hw-embedded/uart) a byte before each [HCI](#ble/stack) packet gives its type: `01` command (to the controller), `02` data, `03` voice, `04` event (from it). [Over USB](#hardware/usb) they normally use separate [endpoints](#rfdev-alfa/endpoints).'''),
+    P('''The [pairing methods](#ble/pairing) are the same, but the controller\'s link manager runs them, not SMP in the host. It then hands the host the **link key** over HCI to store, and asks for it next time. The controller does the link encryption too. This book leaves out Apple\'s PacketLogger, a tool that records what crosses HCI, since such logs can hold Classic link keys, Low Energy long-term keys and readable data. If you ever make such a log, guard it like a password file.'''),
+    P('''In L2CAP, BLE used fixed channels. A Classic program opens a channel when it needs one. It names the service it wants by a **PSM** (protocol/service multiplexer), a number much like a port number. **SDP**, the Service Discovery Protocol, is the directory of what a device offers and how to reach it. (The SDP of [WebRTC](#streaming/webrtc) is something else.) **RFCOMM** imitates serial cables, for the Serial Port Profile and hands-free commands. In Bluetooth a **profile** is the rulebook for one job: which protocols and settings both ends must use.'''),
+    ASCII('''
+      serial port, call commands      music (A2DP)
+               ⟪b:RFCOMM⟫                    ⟪b:AVDTP⟫           ⟪b:SDP⟫
+      ──────────────── ⟪b:L2CAP⟫, one channel per PSM ────────────────
+      ─────────────────────────── ⟪y:HCI⟫ ────────────────────────────
+      ⟪g:controller⟫: link manager (pairing), slots, hopping, radio
+    '''),
+    P(f'''Sources: the Bluetooth Core Specification 7.0 on the [baseband]({SPEC}Core_v7.0/out/en/br-edr-controller/baseband--bb--specification.html) (slots and links), [HCI]({SPEC}Core_v7.0/out/en/host-controller-interface/host-controller-interface--hci--functional-specification.html) (link keys), [HCI over a serial line]({SPEC}Core_v7.0/out/en/host-controller-interface/uarttransport-layer-hci-uart--specification.html) and [L2CAP]({SPEC}Core_v7.0/out/en/host/logicallinkcontrol-andadaptationprotocol-l2cap--specification.html).'''),
+
+    H2('Music over Classic: A2DP and SBC', 'a2dp'),
+    P('''**A2DP**, the Advanced Audio Distribution Profile, sends music from a source (a phone) to a sink (headphones). It uses **AVDTP**, the Audio/Video Distribution Transport Protocol, to set up a stream: discover what the other end has, ask what it can do, set one configuration, open, start. Those messages use one L2CAP channel, and the sound uses another. The sound travels on the data link, so a lost packet can be sent again. Meanwhile the sink plays the sound that it has already stored in a buffer.'''),
+    P('''Every A2DP device supports **SBC**, Low Complexity Subband Coding, a [lossy codec](#sound/smaller). (Here a codec is a way to code sound, not the [chip](#sound/pc-audio) of a PC.) Other codecs, such as AAC, are optional.'''),
+    P('''SBC splits the sound into 4 or 8 frequency bands, from low tones to high ones. A **block** holds one sample for each band. A **frame**, here a short piece of coded sound, holds 4 to 16 blocks. The **bitpool** is a budget of bits per block, shared so that louder bands tend to get more, and quiet ones perhaps none.'''),
+    P('''Stereo has two channels, left and right. (These are neither radio channels nor L2CAP channels.) Stereo and joint stereo **share** the bitpool between the two. In dual channel **each channel gets the whole of it**. Think of two children and their pocket money: either they share one sum, or (dual channel) each child gets the full sum. In joint stereo, a band can be stored in another way: as the sum of left and right, and their difference. One flag for each band says whether this was done. (The flag of the last band is always 0.)'''),
+    P('''A frame is 4 bytes of header, a 4-bit **scale factor** (the band\'s size) for each band of each channel, any join flags, and the samples. The settings alone fix its length, and so the bit rate:'''),
+    ASCII('''
+      frame = header + scale factors + flags and samples
+
+      mono, dual:     4 + 4 x bands x channels / 8
+                        + round_up(blocks x channels x bitpool / 8)
+
+      stereo, joint:  4 + 4 x bands x 2 / 8
+                        + round_up((J x bands + blocks x bitpool) / 8)
+                      J = 1 for joint stereo, 0 for stereo
+
+      bit rate = 8 x frame x sample rate / (bands x blocks)
+    '''),
+    P('''For joint stereo at 44.1 kHz the specification recommends a bitpool of 53 for high quality. That makes a frame of 119 bytes and a rate of 328 kbit/s, under a quarter of [CD sound](#sound/pcm)\'s 1,411. A2DP allows at most 320 kbit/s for mono and 512 for two channels. Here are four of the recommended settings:'''),
+    RUN('''
+    def sbc(rate_khz, bitpool, channels, joint, blocks=16, bands=8):
+        # mono, stereo and joint only: stereo shares the bitpool, dual channel does not
+        bits = joint * bands + blocks * bitpool
+        frame = 4 + 4 * bands * channels // 8 + (bits + 7) // 8
+        return frame, 8 * frame * rate_khz / (bands * blocks)
+
+    settings = ((44.1, 35, 2, 1), (44.1, 53, 2, 1), (48, 51, 2, 1), (44.1, 31, 1, 0))
+    for rate, pool, channels, joint in settings:
+        frame, kbps = sbc(rate, pool, channels, joint)
+        mode = "joint" if joint else "mono"
+        print(f"{rate:4} kHz  bitpool {pool}  {mode:5}  {frame:3} bytes  {kbps:.1f} kbit/s")
+    ''', out='''
+    44.1 kHz  bitpool 35  joint   83 bytes  228.8 kbit/s
+    44.1 kHz  bitpool 53  joint  119 bytes  328.0 kbit/s
+      48 kHz  bitpool 51  joint  115 bytes  345.0 kbit/s
+    44.1 kHz  bitpool 31  mono    70 bytes  192.9 kbit/s
+    '''),
+    WIDGET('blesbc', id='ble-sbc', title='Build an SBC frame', about='Change one setting at a time. The upper bar shows what the frame is made of, the lower one the bit rate and A2DP’s limit.'),
+    P('''Several frames share one packet, and the sink can report its delay, so video can be [kept in step](#video/sync).'''),
+    P('''**A call is different.** The microphone needs a voice link and a speech codec, such as mSBC, a relative of SBC, sampled at 16 kHz. [Apple warns](https://support.apple.com/en-us/102217) that sound gets worse while the microphone is in use.'''),
+    P(f'''The **Video Distribution Profile** (VDP) sends video over AVDTP, with H.263 as its required codec. **LE Audio** is a separate design on the Low Energy radio, with its own codec, **LC3**, and no A2DP or SBC. In December 2026 A2DP 1.4.1, VDP 1.1 and LE Audio\'s basic profile are all [listed as adopted](https://www.bluetooth.com/specifications/specs/). The frame formula, the recommended settings and the limits are in the [A2DP specification]({SPEC}a2dp_v1-4-1_1752513648/A2DP_v1.4.1/out/en/index-en.html); mSBC is in the [Hands-Free Profile]({SPEC}hfp_v1-10_1777579152/HFP_v1.10/out/en/index-en.html), H.263 in the [VDP specification]({SPEC}vdp_v1-1_1767010666/VDP_v1.0/out/en/index-en.html), and LC3 in the [Basic Audio Profile]({SPEC}bap_v1-0-3_1782503972/BAP_v1.0.3/out/en/index-en.html).'''),
+
     H2('Bluetooth Classic, Mesh, and what has gone wrong', 'weak'),
     P('''Bluetooth security has had a steady stream of published weaknesses. They teach the same lessons as the sections above, so it is worth knowing their *classes*, not just the names (all of these were found by researchers, disclosed to the vendors and fixed or mitigated in updates, and no exploit steps are given here):'''),
     TABLE(['Class of problem', 'Example (public research)', 'Lesson'], [
@@ -369,7 +438,7 @@ blocks = [
         ['Shortcuts on top of pairing', '**WhisperPair**, 2026: many headphones with Google Fast Pair answered a pairing request although nobody had put them into pairing mode, so a stranger nearby could connect', 'a convenient second way in must obey the same rule as the first; update the firmware of headphones too'],
         ['Privacy and tracking', 'fixed addresses and identifying advertising data', 'use resolvable private addresses; put nothing identifying in advertisements'],
     ], 'Published weaknesses by class'),
-    P('''Two other pieces belong on the map. **Bluetooth Mesh** (a different thing from Zigbee and Thread, though used in similar lighting installations) layers a many-to-many network over BLE advertising, with separate **network keys**, **application keys** and per-device **device keys**, and replay protection by sequence number. **Bluetooth Classic** pairing uses **Secure Simple Pairing**, with the same association models as above, and in **Secure Connections** mode it uses AES-CCM like BLE.'''),
+    P('''Two other pieces belong on the map. **Bluetooth Mesh** (a different thing from Zigbee and Thread, though used in similar lighting installations) layers a many-to-many network over BLE advertising, with separate **network keys**, **application keys** and per-device **device keys**, and replay protection by sequence number. **Bluetooth Classic** pairing uses **Secure Simple Pairing**, with the same pairing methods as above, and in **Secure Connections** mode it uses AES-CCM like BLE.'''),
 
     H2('What to check on a Bluetooth device', 'check'),
     UL('**Pairing method and level:** does the device require authenticated pairing, Secure Connections, and a minimum key size, or does it accept Just Works for everything?',
@@ -378,7 +447,7 @@ blocks = [
        '**Bonding and reconnection:** can a bonded phone be removed? Does reconnecting re-authenticate? Is there a factory-reset path that exposes the device?',
        '**Firmware:** are updates signed and checked, over a link that needs authentication?',
        '**Behaviour on error:** does a failed pairing or an oversize packet crash the device?'),
-    P('''[Testing Wireless Security](#wltest) turns these into a checklist and a method. Next: the low-power mesh protocols that sit in smart homes, [Zigbee, Thread and Matter](#lowpower), which solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
+    P('''[Testing Wireless Security](#wltest) turns these into a checklist and a method.'''),
 
     H2('Practice', 'practice'),
     EX('ble-ex-ad', 'Parse the advertising data', 'py',
@@ -476,6 +545,15 @@ Not known: whether it was “lock” or “unlock”, which characteristic was w
        hints=['Subtract 8 from each length first.', 'Which ATT messages have only one byte?'],
        why='This is honest traffic analysis: a likely story, its basis and its limits.'),
 
+    EX('ble-ex-route', 'Which way does the sound go?', 'think',
+       '''Name the link, the protocol and the codec for each: (a) music to headphones; (b) a call on that headset; (c) a GPS receiver seen as a serial port; (d) LE Audio hearing aids.''',
+       '''(a) The data link (ACL); AVDTP, as A2DP lays down; a codec that both ends support: SBC, or an optional one such as AAC.
+(b) A voice link (SCO or eSCO) for the speech; RFCOMM for the hands-free commands; a speech codec, such as mSBC.
+(c) The data link (ACL); RFCOMM, with the Serial Port Profile; no codec, because positions are data and not sound.
+(d) The Low Energy radio; LE Audio\'s own profiles, not A2DP; LC3.''',
+       hints=['Ask first whether late data is still useful. That decides between the data link and the voice link.', 'One of the four carries no sound, and one does not use Classic at all.'],
+       why='''“Bluetooth sound” is three different paths. If music is fine and a call sounds dull, the headphones are not broken: the call takes another link and another codec.'''),
+
     CHECK('ble-checkpoint', 'Bluetooth checkpoint',
           Q('Why must advertising data be treated as public?', [('It is encrypted with a shared key', False), ('It is sent in clear on fixed channels to anyone who listens, before any pairing', True), ('It only reaches paired devices', False), ('It is hashed', False)],
             'Advertising happens before any connection or key exists, so every scanner in range reads it.'),
@@ -490,10 +568,65 @@ Not known: whether it was “lock” or “unlock”, which characteristic was w
           Q('What does LE Secure Connections add over legacy pairing?', [('A longer advertising packet', False), ('Elliptic-curve Diffie-Hellman, so a recording of the pairing no longer gives the key', True), ('A bigger MTU', False), ('Frequency hopping', False)],
             'The Diffie-Hellman private values never cross the air, so a passive recording is not enough to derive the long-term key.')),
 
+    CHECK('ble-classic-checkpoint', 'Classic checkpoint',
+          Q('Why can a Classic HCI log expose a link key?', [('Inquiry broadcasts it', False), ('SDP publishes it', False), ('The controller hands it to the host', True), ('HCI is a radio link that anyone can hear', False)],
+            'The link manager in the controller makes the key and passes it over HCI to the host, which stores it. A log of HCI records that message.'),
+          Q('An SBC source keeps its settings as a song falls silent. What happens to the bit rate?', [('It falls', False), ('It stays the same', True), ('It drops to zero', False), ('It rises', False)],
+            'The settings alone fix the length of a frame, and a frame always stands for the same stretch of sound. Silence takes as many bits as noise.'),
+          Q('Why does music turn dull when a headset microphone opens?', [('A two-way voice mode takes over', True), ('LE Audio takes over', False), ('SDP closes the channel', False), ('The hopping stops', False)],
+            'A2DP sends sound one way. For the microphone the headset changes to a voice link with a speech codec.')),
+
+    PROJECT('ble-project-a2dp', 'Follow a music stream', 'intermediate', 60, ['Wireshark', 'HCI', 'AVDTP', 'Python'],
+            P('''A phone finds a pair of headphones, agrees on a codec and starts to play. The supplied capture holds everything that crossed HCI meanwhile. It is made up: no device took part, and the address is invented. Never capture other people\'s devices.'''),
+            H3('Save the capture'),
+            WIDGET('wavedl', title='The capture as hex', about='A text file. One line of Python turns it into a capture file.', files=[shipped('a2dp-hex.txt')]),
+            P('''In the folder with the download, save it as `a2dp.pcap`. The command prints nothing. Then open the file in Wireshark.'''),
+            SH('''python3 -c "open('a2dp.pcap', 'wb').write(bytes.fromhex(open('a2dp-hex.txt').read()))"'''),
+            P('''The names in this project are those of tshark 4.2. Wireshark 5.0 was **NOT RUN** and may word some of them differently.'''),
+            H3('Channels and commands'),
+            P('''List the PSMs that the phone opens, in order: they stand in the L2CAP connection requests. One of them appears twice. Say why. Then type `btavdtp` into the filter bar and list the AVDTP commands.'''),
+            H3('What the sink offers, what the source sets'),
+            P('''Compare the answer to *GetCapabilities* with the command *SetConfiguration*. For each, write down the sample rates, modes, blocks, bands (Wireshark says *subbands*) and bitpool. Both give the bitpool as a range, 2 to 53. So which bitpool does the music use? The next step finds out.'''),
+            H3('Cut a media packet into frames'),
+            P('''Clear the filter and choose one of the *SBC* packets at the end. In its details, find *Number of Frames*. Click it, and Wireshark marks one byte in the hex view: its lower four bits hold the 5. Everything after that byte is SBC frames. (Wireshark also calls each packet a frame; here the word means a piece of coded sound.)'''),
+            P('''Right-click the packet in the list, copy it *as a Hex Stream*, and paste it into Python as `bytes.fromhex("...")`. Cut off everything up to and including the count byte. A frame begins `9c`, then a settings byte, then the bitpool. With the settings of the last step and this bitpool, compute the length of one frame. Check that five such frames fill the data exactly, and that each begins with `9c`.'''),
+            H3('Work out the bit rate'),
+            P('''Use the length you found and the formula of [the section on SBC](#ble/a2dp). You should get 129.5 kbit/s. Do not use the times of the packets: in this made-up file they only keep the packets in order. Why is the rate far below 328?'''),
+            H3('Compare your findings'),
+            TABLE(['Step', 'What the capture shows'], [
+                ['PSMs', '`0x0001` for SDP, then `0x0019` for AVDTP twice: one channel for the commands, a second for the sound'],
+                ['AVDTP commands', '*Discover*, *GetCapabilities*, *SetConfiguration*, *Open*, *Start*'],
+                ['The sink offers', '44.1 and 48 kHz, all four modes, 4 to 16 blocks, 4 or 8 bands, bitpool 2 to 53'],
+                ['The source sets', '44.1 kHz, joint stereo, 16 blocks, 8 bands, bitpool 2 to 53'],
+                ['A media packet', '22 bytes up to and including the count byte, then 235 bytes: five frames of 47, each with bitpool 17'],
+            ]),
+            P('''The configuration allows a range, and each frame says which bitpool it uses. This source chose 17, not 53, so its frames are short and the rate is low. The program below does the last two steps. Save it as `frames.py`, and type the hex stream you copied in place of `HEXSTREAM`:'''),
+            FILE('frames.py', '''
+            import sys
+
+            packet = bytes.fromhex(sys.argv[1])
+            # 1 byte for the HCI type, 4 of HCI header, 4 of L2CAP, 12 of RTP, then the count byte
+            count, data = packet[21] & 15, packet[22:]
+            bitpool = data[2]
+            # joint stereo, 16 blocks, 8 bands
+            length = 4 + 4 * 8 * 2 // 8 + (8 + 16 * bitpool + 7) // 8
+            if count * length != len(data) or any(data[i * length] != 0x9C for i in range(count)):
+                sys.exit(f"{count} frames of {length} bytes do not fill {len(data)} bytes")
+            print(f"{count} frames of {length} bytes fill {len(data)} bytes, bitpool {bitpool}")
+            print(f"{8 * length * 44.1 / (8 * 16):.1f} kbit/s")
+            '''),
+            TERM('''
+            $ python3 frames.py HEXSTREAM
+            5 frames of 47 bytes fill 235 bytes, bitpool 17
+            129.5 kbit/s
+            ''', sample=False),
+            WIDGET('wavedl', title='How the capture was made', about='This program puts the packets together and writes a2dp-hex.txt again.', files=[shipped('make_a2dp.py')]),
+            P('''Optional, on your own Mac: `system_profiler SPBluetoothDataType` lists your Bluetooth devices. This command was **NOT RUN** while writing. Delete addresses, serial numbers and names before you share its output.''')),
+
     CALLOUT('tip', 'With a real sniffer', '[BLE and 802.15.4 with an nRF52840 Dongle](#rfdev-nrf) covers the boards, the firmware and the limits of a sniffer with one radio.'),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You can now calculate how long a BLE packet occupies the air, read an advertisement and a `CONNECT_IND`, follow the hops, the sequence bits and the ATT messages of a connection, follow a pairing exchange and its confirm values, explain how the link is encrypted and how replay and tampering are caught, choose and judge a pairing method, and name the classes of Bluetooth weaknesses and what each teaches. Next: [Zigbee, Thread and Matter](#lowpower).'''),
+    P('''You can now calculate how long a BLE packet occupies the air, read an advertisement and a `CONNECT_IND`, follow the hops, the sequence bits and the ATT messages of a connection, follow a pairing exchange and its confirm values, explain how the link is encrypted and how replay and tampering are caught, choose and judge a pairing method, say how Classic streams music, and name the classes of Bluetooth weaknesses and what each teaches. Next: [Zigbee, Thread and Matter](#lowpower), the low-power mesh protocols that sit in smart homes. They solve the same problems with a different radio, IP networking, and a commissioning step that is even more important, because the devices are meant to stay in a house for ten years.'''),
 ]
 
 terms = [
@@ -516,22 +649,34 @@ terms = [
     ('channel map', 'the list of channels that a BLE connection may use'),
     ('supervision timeout', 'how long a BLE link may be silent before it counts as lost'),
     ('handle', 'the number of a row in a device’s attribute table'),
+    ('piconet', 'a Bluetooth Classic network: one central and up to seven active peripherals that follow its clock and hopping pattern'),
+    ('ACL link and SCO link', 'the data link of Bluetooth Classic, which repeats lost packets, and its voice link, which has slots reserved at fixed intervals (eSCO is the extended form)'),
+    ('PSM', 'protocol/service multiplexer: the number that names the service when an L2CAP channel is opened, much like a port number'),
+    ('SDP (Bluetooth)', 'Service Discovery Protocol: the directory of what a Bluetooth Classic device offers and how to reach it'),
+    ('RFCOMM', 'the Bluetooth Classic protocol that imitates serial cables'),
+    ('profile (Bluetooth)', 'the rulebook for one job: which protocols and settings both ends must use'),
+    ('A2DP', 'Advanced Audio Distribution Profile: sends music from a source to a sink over Bluetooth Classic'),
+    ('AVDTP', 'Audio/Video Distribution Transport Protocol: sets up the stream for A2DP and carries it'),
+    ('SBC', 'Low Complexity Subband Coding: the lossy codec that every A2DP device supports'),
+    ('bitpool', 'the number of bits that SBC may spend on each block; louder bands tend to get more of them'),
 ]
 
 CHAPTER = chapter('ble', 'Bluetooth and Bluetooth Low Energy',
-                  'The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer',
-                  'rfdev-wifimon', 125,
-                  ['Calculate the airtime of the four BLE PHYs',
+                  'The BLE radio and stack, advertising, connections and hopping, GATT and ATT, pairing methods and the confirm values, link-layer AES-CCM, LE Secure Connections, and a captured pairing and encrypted command to open in Wireshark and a hex viewer; and Bluetooth Classic, A2DP and the SBC codec',
+                  'rfdev-wifimon', 145,
+                  ['Calculate BLE airtime on LE 1M, LE 2M and both LE Coded codings',
                    'Read a BLE advertisement and a CONNECT_IND, check a CRC, and compute both hopping rules',
                    'Decode ATT messages, and say what stays visible after encryption',
                    'Explain pairing phases and methods, and why Just Works gives no protection against a man in the middle',
                    'Verify pairing confirm values and decrypt and authenticate link-layer packets with a given key',
                    'Explain how replay and tampering are detected, why rewriting the pairing exchange can still force Just Works, and what LE Secure Connections changes',
+                   'Say how Classic shares a piconet, and what crosses HCI',
+                   'Compute an SBC frame length and bit rate, and say why a call sounds different from music',
                    'Name the classes of Bluetooth weaknesses and write a checklist for a BLE device'],
                   blocks, terms, part='net', file='19b-ble.gm', section='Wireless',
                   needs=['wifi', 'crypto-symmetric', 'crypto-asymmetric'],
                   summary=[
-                      'Two radios share the Bluetooth name. BLE advertises on three fixed channels, connects, and encrypts the link with AES-CCM.',
+                      'Two radios share the Bluetooth name. Classic carries music with A2DP and SBC. BLE advertises on three fixed channels, connects, and encrypts the link with AES-CCM.',
                       'Advertising data is always unencrypted. A resolvable private address changes; only a device that holds the identity resolving key can tell who it belongs to.',
                       'CONNECT_IND carries the parameters needed to follow a connection. Frequency hopping protects against interference, not against listeners.',
                       'The pairing method follows from the I/O capabilities of both sides. Just Works does not authenticate the other end, so it cannot detect a man in the middle.',

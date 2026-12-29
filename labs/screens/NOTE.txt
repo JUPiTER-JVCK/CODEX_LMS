@@ -1,0 +1,3 @@
+Written for this book. The log and the card are constructed: no screen was measured for them, and the maker ZXQ is invented.
+probe.html sends and stores nothing.
+The table in probe.html and the file touch-log.csv have different columns. read_log.py reads touch-log.csv only.

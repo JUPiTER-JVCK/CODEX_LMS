@@ -1,0 +1,5 @@
+{"label": "PRACTICE PC (made up for practice)",
+ "memory": {"mt_s": 3200, "board_channels": 2, "module_channels": ["A", "A"]},
+ "drive": {"rated_mb_s": 7450, "slot_pcie_gen": 3, "slot_lanes": 4},
+ "external_drive": {"rated_gbit_s": 10, "port_gbit_s": 0.48, "other_port_gbit_s": 10, "job_gb": 100},
+ "graphics_memory_gb": null}

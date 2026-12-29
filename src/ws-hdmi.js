@@ -1,4 +1,4 @@
-/* TV and HDMI labs and diagrams. Each lab owns its controls. Constructed dumps, not a measured television. */
+/* TV, HDMI and DisplayPort labs and diagrams. Each lab owns its controls. Constructed dumps, not a measured television. */
 (function () {
   'use strict';
   const V = window.__viz, h = V.h, W = window.__widgets;
@@ -587,6 +587,59 @@
       else setResult(out, 'Input Signal Plus is an input setting. A missing mode can be the setting or the software. The dumps do not prove that setting.', 'ok');
     }, true);
     root.append(controls, ev, form, row, out);
+    draw();
+    return root;
+  };
+
+  W.hdmidplink = function (args) {
+    const a = args || {};
+    const id = a.id || 'lab-hdmi-dp-link';
+    const root = V.card(a.title || 'Which lanes carry this picture?', a.about || 'Compare what the mode needs with what the lanes carry.');
+    root.append(note('Simplified model. The clocks are those of the timing section. Sound and other packets are left out. No link was measured.'));
+    const clocks = { '4K30': 297, '4K60': 594, '4K120': 1188 };
+    const rates = { HBR: 2.7, HBR2: 5.4, HBR3: 8.1, UHBR10: 10 };
+    let mode = '4K30', bits = '8', lanes = '1', rate = 'HBR';
+    const touched = new Set();
+    const controls = h('div', { class: 'wave-controls' });
+    const ev = evidence('What the mode needs and what the lanes carry');
+    function draw() {
+      const clock = clocks[mode], bpp = 3 * bits, wide = rate === 'UHBR10', share = wide ? 0.967 : 0.8;
+      ev.textContent = [
+        'Pixel clock: ' + clock + ' MHz',
+        'Bits per pixel: 3 x ' + bits + ' = ' + bpp,
+        'Needed: ' + clock + ' MHz x ' + bpp + ' bits = ' + (clock * bpp / 1000).toFixed(3) + ' Gbit/s',
+        'Lanes: ' + lanes + ' at ' + rates[rate] + ' Gbit/s',
+        'Coding: ' + (wide ? '128b/132b with error correction, 96.7% is data' : '8b/10b, 80% is data'),
+        'Carried: ' + lanes + ' x ' + rates[rate] + ' x ' + share + ' = ' + (lanes * rates[rate] * share).toFixed(2) + ' Gbit/s',
+      ].join('\n');
+    }
+    function control(name, options, set, value) {
+      V.select(controls, name, options, function (v) { set(v); touched.add(name); draw(); }, value);
+    }
+    control('Mode', Object.keys(clocks), function (v) { mode = v; }, mode);
+    control('Bits per colour', ['8', '10'], function (v) { bits = v; }, bits);
+    control('Lanes', ['1', '2', '4'], function (v) { lanes = v; }, lanes);
+    control('Rate', Object.keys(rates), function (v) { rate = v; }, rate);
+    const links = [
+      { v: 'two3', text: 'Two lanes of HBR3', ok: false, msg: 'Halving the lanes halves what is carried. Compare that with 594 × 36.' },
+      { v: 'four2', text: 'Four lanes of HBR2', ok: false, msg: 'Set four lanes of HBR2 and read what they carry. Then work out three colours of 12 bits.' },
+      { v: 'four3', text: 'Four lanes of HBR3', ok: true },
+      { v: 'two10', text: 'Two lanes of UHBR10', ok: false, msg: 'The smaller coding loss helps, but not enough. Work out both figures.' },
+    ];
+    const ask = note('A monitor asks for 4K60 at 12 bits per colour, with full colour samples and the clock used here. Which link carries it uncompressed? The controls do not offer 12 bits: work that part out.');
+    ask.id = id + '-question';
+    const form = h('div', { class: 'wave-form' });
+    const link = field(form, id, 'link', 'Link that carries it', 'choice', links);
+    link.setAttribute('aria-describedby', ask.id);
+    const out = resultBox();
+    const row = h('div', { class: 'wave-row' });
+    V.button(row, 'Check', function () {
+      if (touched.size < 2) { setResult(out, 'Change two controls and read the sums, then check.', 'bad'); return; }
+      const msg = gradeChoice(link, links, 'The link is empty. Choose an answer, then check again.');
+      if (msg) setResult(out, msg, 'bad');
+      else setResult(out, 'Right. 594 MHz × 36 bits is 21.384 Gbit/s, and four lanes of HBR3 carry 25.92.', 'ok');
+    }, true);
+    root.append(controls, ev, ask, form, row, out);
     draw();
     return root;
   };

@@ -13,7 +13,7 @@ Each one has a recommendation. "As recommended" is a complete answer.
 | # | Question | Recommendation |
 | --- | --- | --- |
 | Q1 | **One more split?** `js-deeper` takes 240 minutes, the longest chapter in the book. Its second half becomes `js-async`, "Asynchronous JavaScript: Promises and fetch". The book then has 190 chapters. | Yes. Exercises and questions divide evenly. |
-| Q2 | **Three chapters stay above 180 minutes:** `css` (205), `dom` (205), `xml` (190). A cut would tear their exercises or a warning box apart. | Leave them whole, as exceptions to rule 6. |
+| Q2 | **Three chapters stay above 180 minutes:** `css` (205), `dom` (205), `xml` (190). A cut would tear their exercises or a warning box apart. | Leave them whole, as exceptions to rule 6. Since 27 December 2026 the ceiling is 200 minutes, so `xml` is inside it. |
 | Q3 | **Six chapters stay below 45 minutes:** `ai-train`, `ai-context`, `ai-security`, `ai-images`, `sec-threat`, `sec-files` (32 to 42). Five of them have a project of 60 to 120 minutes on top. | Leave them, as exceptions. No neighbour shares their subject. |
 | Q4 | **`sec-identity` and `sec-access` (S3):** the plan says they must be two because of their length. By the formula one chapter would take about 170 minutes, so the split is a choice. | Split. "Who are you" and "what may you do" are two subjects. |
 | Q5 | **New titles for sections.** The reviewers propose 369, because the title hides the topic, for example "One step back" for the saga pattern. | Yes, in Phase 4. The lead strikes out what is only a matter of taste. The friendly half stays after a colon. |
@@ -23,16 +23,16 @@ Each one has a recommendation. "As recommended" is a complete answer.
 
 ## 2. Final order
 
-The restructure finished at 190 chapters, numbered 000 to 189. The expansion then added `c-memory`, `ml-maths`, `hw-embedded`, `win-ad`, `re-malware` and `forensics`. † is absorbed in Phase 3, ‡ is the empty chapter that Gotti writes, § is created by a split. Hours are study time by the formula in section 5; projects are extra. The live chapter count is the one in Contents.
+The restructure finished at 190 chapters, numbered 000 to 189. The expansion then added `c-memory`, `ml-maths`, `hw-embedded`, `win-ad`, `re-malware` and `forensics`. The media plan adds `sound`, `images`, `video`, `screens`, `circuits` and `streaming`. † is absorbed in Phase 3, § is created by a split. Hours are study time by the formula in section 5; projects are extra. The live chapter count is the one in Contents.
 
 | Part | ID | Title | Chapters | Hours | Projects | Order |
 | ---: | --- | --- | ---: | ---: | ---: | --- |
 | 1 | `start` | Start here | 2 | 3 | – | `welcome`, `setup` |
 | 2 | `zsh` | Computers and the Command Line | 7 | 11 | 3 | `computers`, `zsh-basics`, `files`, `pipes`, `text`, `scripting`, `system` |
 | 3 | `code` | Programming | 20 | 38 | 7 | **First programs:** `code-hello`, `code-vars`, `code-decide`, `code-loops`, `code-funcs`, `code-lists`, `code-dicts`, `code-debug`, `code-objects`, `code-capstone`<br>**Working like a programmer:** `thinking`, `github`<br>**Python:** `py-start`, `py-basics`, `py-flow`, `py-data`, `py-files`, `py-errors`, `py-modules`, `py-oop` |
-| 4 | `algo` | Data Representation and Algorithms | 4 | 7 | 4 | **Data structures and algorithms:** `structures`, `algorithms`<br>**Representing data:** `formats`, `codes` |
-| 5 | `found` | Hardware and Operating Systems | 6 | 4 | 2 | `machine`, `hardware`‡, `hdmi`, `hw-embedded`, `os-internals`, `c-memory` |
-| 6 | `net` | Networking | 17 | 32 | 12 | **How networks work:** `networks`, `addressing`, `net-local`, `net-reach`<br>**Transport, names and the web:** `ports`, `tcp`, `dns`, `http`, `webproto`<br>**Seeing traffic:** `capture`, `wireshark`, `nmap`<br>**Connecting networks:** `ssh`, `vpn`, `routing`<br>**Putting it to work:** `troubleshoot`, `py-net` |
+| 4 | `algo` | Data Representation and Algorithms | 7 | 14 | 7 | **Data structures and algorithms:** `structures`, `algorithms`<br>**Representing data:** `formats`, `codes`, `sound`, `images`, `video` |
+| 5 | `found` | Hardware and Operating Systems | 8 | 19 | 8 | `machine`, `hardware`, `screens`, `hdmi`, `hw-embedded`, `circuits`, `os-internals`, `c-memory` |
+| 6 | `net` | Networking | 18 | 35 | 13 | **How networks work:** `networks`, `addressing`, `net-local`, `net-reach`<br>**Transport, names and the web:** `ports`, `tcp`, `dns`, `http`, `webproto`, `streaming`<br>**Seeing traffic:** `capture`, `wireshark`, `nmap`<br>**Connecting networks:** `ssh`, `vpn`, `routing`<br>**Putting it to work:** `troubleshoot`, `py-net` |
 | 7 | `data` | Databases and Data Analysis | 9 | 13 | 5 | **Tables and databases:** `csv`, `sql`, `sql-analytics`, `db-engine`, `db-tx`<br>**Analysis:** `datascience`, `stats`, `datamining`, `data-stream` |
 | 8 | `web` | Web Development | 16 | 35 | 4 | **The page:** `web-intro`, `html`, `css`<br>**JavaScript and the browser:** `js-basics`, `js-data`§, `js-deeper`, `js-async`§, `devtools`, `dom`, `cookies`<br>**Data and services:** `xml`, `node`, `node-servers`§, `apis`<br>**Larger front ends:** `typescript`, `react` |
 | 9 | `srv` | Servers and Cloud | 10 | 10 | 8 | **Running services:** `servers`, `containers`, `docker`, `cloud`, `aws`, `gcp`, `cloudflare`, `terraform`<br>**Systems at scale:** `distributed`, `reliability` |
@@ -40,13 +40,13 @@ The restructure finished at 190 chapters, numbered 000 to 189. The expansion the
 | 11 | `ai` | AI Engineering | 14 | 13 | 14 | **Large models:** `ai-foundations`, `ai-transformer`, `ai-train`, `ai-inference`, `ai-images`<br>**Building with models:** `ai-apis`, `ai-context`, `ai-rag`, `ai-agents`, `ai-mcp`, `ai-systems`<br>**Quality and safety:** `ai-evals`, `foundry`, `ai-security` |
 | 12 | `cry` | Cryptography | 13 | 22 | 3 | **Foundations:** `crypto`, `crypto-classical`<br>**Algorithms:** `crypto-hashing`, `crypto-collisions`, `crypto-symmetric`, `crypto-asymmetric`, `crypto-signatures`<br>**Protocols:** `crypto-pki`, `tls`, `ipsec`, `sec-privacy`<br>**Further topics:** `crypto-modern`, `blockchain` |
 | 13 | `sec` | Defensive Security | 14 | 12 | 9 | **Planning:** `sec-threat`, `netsec`, `sec-identity`, `sec-access`§, `win-ad`<br>**Systems and applications:** `sec-web`, `sec-memory`, `sec-sandbox`, `sec-supply`, `sec-files`, `re-malware`<br>**Watching and responding:** `sec-detect`, `forensics`, `defend` |
-| 14 | `rf` | Wireless and Radio | 14 | 25 | 2 | **Radio:** `rf-physics`, `sdr-basics`, `sdr-signals`, `sdr-decode`<br>**Wi-Fi:** `wifi`, `rfdev-alfa`, `rfdev-stack`, `rfdev-wifimon`<br>**Low-power networks:** `ble`, `lowpower`, `rfdev-layers`†, `lora`, `rfdev-nrf`<br>**Testing and reporting:** `wltest`, `rf-capstone` |
+| 14 | `rf` | Wireless and Radio | 14 | 25 | 3 | **Radio:** `rf-physics`, `sdr-basics`, `sdr-signals`, `sdr-decode`<br>**Wi-Fi:** `wifi`, `rfdev-alfa`, `rfdev-stack`, `rfdev-wifimon`<br>**Low-power networks:** `ble`, `lowpower`, `rfdev-layers`†, `lora`, `rfdev-nrf`<br>**Testing and reporting:** `wltest`, `rf-capstone` |
 | 15 | `hack` | Ethical Hacking | 10 | 15 | 16 | `hack-rules`, `hack-osint`, `hack-dns`, `hack-enum`, `hack-physical`, `hack-identity`†, `hack-ssh`, `hack-spoof`, `hack-web`, `hack-priv`, `hack-modern`†, `hack-blue` |
 | 16 | `field` | Field Projects (iTERMiNAL) | 16 | 13 | 23 | `itp-intro`, `httpclient`, `httpclient-explore`§, `itp-magic`, `itp-cert`, `itp-pcap`, `itp-binary`, `itp-decode`, `itp-inventory`, `itp-tunnels`, `itp-api`, `itp-extract`, `itp-triage`, `itp-site`, `itp-phone`, `itp-slow` |
 | 17 | `proj` | Build Projects and Capstones | 18 | 13 | 44 | **Build projects:** `pr-map`, `pr-backup`, `pr-game`, `pr-dns`, `pr-search`, `pr-climate`, `pr-kv`, `pr-digits`, `pr-agent`, `pr-watch`, `pr-ca`, `pr-siem`, `pr-poster`, `pr-chat`, `pr-ship`<br>**Capstones and next steps:** `capstone`, `web-capstone`, `next` |
 | 18 | `ref` | Reference | 5 | 5 | – | `cheats`, `cisco`, `wireshark-ref`, `posters`, `fixes` |
 
-**Together about 278 hours of study and 159 hours of projects.**
+**Together about 303 hours of study and 170 hours of projects.**
 
 **The one change to the plan's order:** `datascience` stays before `stats`, as today. `stats` uses the standard deviation, quartiles and the bootstrap, and `datascience` explains all three.
 

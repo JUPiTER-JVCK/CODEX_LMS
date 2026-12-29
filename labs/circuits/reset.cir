@@ -1,0 +1,9 @@
+reset line held low by a capacitor at power-on
+V1 vdd 0 DC 3.3
+R1 vdd rst 10k
+C1 rst 0 100n IC=0
+.control
+tran 1u 50m uic
+meas tran t70 when v(rst)=2.31 rise=1
+.endc
+.end

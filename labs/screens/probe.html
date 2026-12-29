@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen probe</title>
+<!-- One page for one screen. It sends nothing and stores nothing: read the script, it is short. -->
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+  button { font: inherit; min-height: 44px; padding: 0 1rem; }
+  #pad { height: 10rem; border: 2px solid; border-radius: 8px; padding: .5rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #pad:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  textarea { box-sizing: border-box; width: 100%; height: 14rem; font: 13px/1.4 ui-monospace, monospace; white-space: pre; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>Screen probe</h1>
+<p>Reset the page zoom first (⌘0 on a Mac, Control-0 elsewhere). The zoom changes the scale.</p>
+
+<h2>Screen and frames</h2>
+<button type="button" id="measure">Measure frames</button>
+<p id="screen">Not measured yet.</p>
+<p id="frames" role="status"></p>
+
+<h2>Pad</h2>
+<div id="pad" tabindex="0" role="group" aria-label="Pad for pointer and key presses">Press here with a mouse, a trackpad, a pen or a finger. With the keyboard, move here with Tab and press a letter.</div>
+<p><label for="log">What the page received, as CSV. x, y, width and height are CSS pixels; pressure runs from 0 to 1; time_ms counts from the moment the page opened.</label></p>
+<textarea id="log" readonly spellcheck="false"></textarea>
+
+<script>
+'use strict';
+const at = id => document.getElementById(id);
+
+// ---- screen and frames ----
+const GAPS = 120;
+let busy = false;
+at('measure').addEventListener('click', () => {
+  if (busy) return;
+  const dpr = window.devicePixelRatio, w = screen.width, h = screen.height;
+  at('screen').textContent = 'Screen: ' + w + ' × ' + h + ' CSS pixels. Scale (devicePixelRatio): ' + round(dpr) +
+    ' device pixels for one CSS pixel. Multiplied: ' + Math.round(w * dpr) + ' × ' + Math.round(h * dpr) + ' device pixels.';
+  busy = true;
+  at('frames').textContent = 'Measuring ' + GAPS + ' frames ...';
+  const stamps = [];
+  let hidden = document.hidden, finished = false;
+  const watch = () => { hidden = true; done(); };          // a hidden tab gets no frames, so do not wait for them
+  document.addEventListener('visibilitychange', watch);
+  function done() {
+    if (finished) return;
+    finished = true;
+    document.removeEventListener('visibilitychange', watch);
+    busy = false;
+    if (hidden) { at('frames').textContent = 'tab was hidden: measure again'; return; }
+    const gaps = stamps.slice(1).map((t, i) => t - stamps[i]).sort((a, b) => a - b);
+    const median = (gaps[GAPS / 2 - 1] + gaps[GAPS / 2]) / 2;
+    at('frames').textContent = 'Middle of ' + GAPS + ' gaps: ' + median.toFixed(1) + ' ms. That is ' + Math.round(1000 / median) + ' frames per second.';
+  }
+  function tick(t) {
+    if (finished) return;
+    stamps.push(t);
+    if (hidden || stamps.length > GAPS) done(); else requestAnimationFrame(tick);
+  }
+  if (hidden) done(); else requestAnimationFrame(tick);
+});
+
+// ---- pad ----
+const HEAD = 'time_ms,type,pointerType,pointerId,x,y,pressure,width,height', MOST = 200;
+const rows = [], down = new Set();
+const round = v => Math.round(v * 100) / 100;              // two decimals are plenty
+function show() {
+  const log = at('log');
+  log.value = [HEAD, ...(rows.length ? rows : ['no event yet']), ...(rows.length === MOST ? ['log full: reload'] : [])].join('\n');
+  log.scrollTop = log.scrollHeight;
+}
+function add(row) { if (rows.length < MOST) { rows.push(row); show(); } }
+function pointer(e) {
+  add([Math.round(e.timeStamp), e.type, e.pointerType, e.pointerId, ...[e.offsetX, e.offsetY, e.pressure, e.width, e.height].map(round)].join(','));
+}
+const pad = at('pad');
+pad.addEventListener('pointerdown', e => { down.add(e.pointerId); pad.setPointerCapture(e.pointerId); pointer(e); });   // captured: a release outside the pad is seen too
+pad.addEventListener('pointermove', e => { if (down.has(e.pointerId)) pointer(e); });
+for (const type of ['pointerup', 'pointercancel']) pad.addEventListener(type, e => { if (down.delete(e.pointerId)) pointer(e); });
+pad.addEventListener('keydown', e => {
+  if (e.repeat || e.key === 'Tab') return;                 // Tab only passes through
+  add(Math.round(e.timeStamp) + ',keydown,keyboard,,,,,,');
+  if (e.key === ' ') e.preventDefault();
+});
+show();
+</script>
+</body>
+</html>

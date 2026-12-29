@@ -1,10 +1,12 @@
 # CODEX_LMS expansion plan
 
+Note, 28 December 2026: the rule not to write `hardware` is replaced. `docs/media/PLAN.md`, decision 1, lets agents write it.
+
 Work happens in four steps. Stop at every gate and wait for Gotti. A separate research agent writes the briefs.
 
 Steps 1 to 4 are released, and the whole expansion plan is finished. Step 4 Wave 1 was released as v3.3.3 from `8f56569` (198 chapters). Step 4 Wave 2 was released as v3.4.5 from `main` at `b2e573d` (202 chapters). The first UI polish plan is also finished and released (v3.5.2).
 
-The restructure, the expansion and the first UI plan are finished, and `restructure/v2`, `expand/v3` and `expand/v4` no longer exist. Work now starts from `main` on a new branch; the current update plan is in `docs/ui/PLAN.md`. The rules on permanent IDs, locked warning boxes, practice sites and independent review still apply. Those rules, the build and the tests are in `CLAUDE.md`. The text rules are in `docs/restructure/STYLE.md`. Ideas that were left for later are in `docs/restructure/later.md`.
+The restructure, the expansion and the first UI plan are finished, and `restructure/v2`, `expand/v3` and `expand/v4` no longer exist. Work now starts from `main` on a new branch; the current plan is in `docs/media/PLAN.md`, and the UI plan is in `docs/ui/PLAN.md`. Where this file and `docs/media/PLAN.md` disagree, `docs/media/PLAN.md` wins. The rules on permanent IDs, locked warning boxes, practice sites and independent review still apply. Those rules, the build and the tests are in `CLAUDE.md`. The text rules are in `docs/restructure/STYLE.md`. Ideas that were left for later are in `docs/restructure/later.md`.
 
 Nobody merges into `main` or publishes a release without Gotti's explicit approval.
 
@@ -117,7 +119,7 @@ GATE 3: show the pull request into `expand/v3`, the CI result, reader findings a
 
 A Step 4 chapter may measure 120 to 180 minutes with the formula in `tools/restructure.py`. Never add text to reach a number.
 
-Wave 1 is released: `docker`, `cloud`, `devtools` and `hdmi`, in v3.3.3 from `main` at `8f56569`. Gotti approved the four Wave 1 plans on 26 December 2026, with the changes in that approval. `docker` is a new chapter after `#containers` and before `#cloud`. `hdmi` is a new chapter after `#hardware`. The HDMI ID is `hdmi`. DisplayPort gets one sentence and no lesson. `cloud` and `devtools` keep every existing ID. Do not write the `hardware` chapter.
+Wave 1 is released: `docker`, `cloud`, `devtools` and `hdmi`, in v3.3.3 from `main` at `8f56569`. Gotti approved the four Wave 1 plans on 26 December 2026, with the changes in that approval. `docker` is a new chapter after `#containers` and before `#cloud`. `hdmi` is a new chapter after `#hardware`. The HDMI ID is `hdmi`. DisplayPort gets one sentence and no lesson (replaced on 27 December 2026: `docs/media/PLAN.md` gives it a section). `cloud` and `devtools` keep every existing ID. Do not write the `hardware` chapter.
 
 Wave 2 is released: `aws`, `gcp`, `cloudflare` and `foundry`, in v3.4.5 from `main` at `b2e573d` (202 chapters). Step 4 and the whole expansion plan are finished. All four briefs were approved, in PRs #95 to #98; those research pull requests, PRs #85 to #92, and the capture branches stay unmerged. Gotti approved the four plans on 26 December 2026, with the corrections in that approval. The plans are `docs/expand/plans/aws.md`, `gcp.md`, `foundry.md` and `cloudflare.md`.
 

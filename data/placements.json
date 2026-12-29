@@ -1,5 +1,15 @@
 {
  "move": {
+  "streaming": {
+   "part": "net",
+   "file": "0455",
+   "section": ""
+  },
+  "video": {
+   "part": "algo",
+   "file": "0336",
+   "section": ""
+  },
   "welcome": {
    "part": "start",
    "file": "0010",
@@ -165,6 +175,16 @@
    "file": "0330",
    "section": ""
   },
+  "sound": {
+   "part": "algo",
+   "file": "0332",
+   "section": ""
+  },
+  "images": {
+   "part": "algo",
+   "file": "0334",
+   "section": ""
+  },
   "machine": {
    "part": "found",
    "file": "0340",
@@ -175,6 +195,11 @@
    "file": "0350",
    "section": ""
   },
+  "screens": {
+   "part": "found",
+   "file": "0351",
+   "section": ""
+  },
   "hdmi": {
    "part": "found",
    "file": "0352",
@@ -183,6 +208,11 @@
   "hw-embedded": {
    "part": "found",
    "file": "0355",
+   "section": ""
+  },
+  "circuits": {
+   "part": "found",
+   "file": "0357",
    "section": ""
   },
   "os-internals": {
@@ -1044,7 +1074,10 @@
   ],
   "Representing data": [
    "formats",
-   "codes"
+   "codes",
+   "sound",
+   "images",
+   "video"
   ],
   "How networks work": [
    "networks",
@@ -1057,7 +1090,8 @@
    "tcp",
    "dns",
    "http",
-   "webproto"
+   "webproto",
+   "streaming"
   ],
   "Seeing traffic": [
    "capture",
@@ -1316,12 +1350,18 @@
   }
  },
  "art": {
+  "streaming": "A list of short pieces on a server, and a player that keeps a few seconds in hand. While there is something in hand, the picture moves.",
+  "video": "One whole picture, then mostly notes about what moved.",
   "welcome": "The loop of this book. The error in the middle belongs to it: read the message, change one thing, run it again.",
   "setup": "Eight things for the workbench, in the order of this chapter. The last one is a folder full of files to practise on.",
   "computers": "Eight switches. Read as a number they are 65, read as text a capital A, read as brightness a dark grey. The switches do not know which.",
   "machine": "From a switch to a gate, from gates to an adder, from adders to a processor. Every step is the one before it, many times over.",
+  "hardware": "A computer is a board with parts on it. The thicker a line is drawn, the more data it can carry. The slowest part on a path sets the speed.",
+  "circuits": "A button press reaches the chip as a slope, because a capacitor cannot jump. A crystal gives the chip its beat. On the way out, a transistor switches the coil of a relay, and the relay switches a lamp.",
   "formats": "The first 33 bytes of a PNG file, and the picture they announce. Once you know the pattern, you can read it without any program.",
   "codes": "One bit was damaged on the way. Its row and its column no longer add up, and the place where they cross is the culprit.",
+  "sound": "A smooth wave, the moments it was measured, and the list of numbers that is left. All a file knows about the sound is in that list.",
+  "images": "Every pixel here measured one colour. The other two are a good guess.",
   "networks": "Your request travels inside TCP, inside IP, inside Ethernet. Each layer reads only its own envelope.",
   "addressing": "The address 192.168.1.77 with /26. The first 26 bits name one block of 64 addresses, and the last six name the seat in it.",
   "thinking": "Every look throws away half of what is left. Five looks found this card among 64, and a million cards would take twenty.",
@@ -1409,6 +1449,7 @@
   "cloudflare": "A proxied name sends the visitor to Cloudflare first. A DNS-only name hands out the origin address.",
   "containers": "Three containers, one kernel, shared layers. On the right a cluster replaces one that died, without asking anybody.",
   "docker": "A tag can move. The digest names the bytes, and process 1 still has to handle the stop.",
+  "screens": "A screen puts light into dots, and a second layer notices where your finger is.",
   "hdmi": "The narrowest limit on the path decides the mode. A range of 24 to 120 Hz is not a list of modes.",
   "terraform": "Write down what should be there, read what would change, and only then let it happen.",
   "distributed": "A cable is cut, and five machines become three and two. Only the larger group may decide, so there are never two truths.",

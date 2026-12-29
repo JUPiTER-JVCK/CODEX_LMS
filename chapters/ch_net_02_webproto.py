@@ -146,7 +146,7 @@ blocks = [
         ['news from the server to the page', 'server-sent events'],
         ['both directions, many small messages', 'WebSocket'],
         ['services among themselves, a strict interface', 'gRPC'],
-        ['sound and pictures with the least delay', 'WebRTC, a browser protocol for live sound and pictures that goes directly between the devices'],
+        ['sound and pictures with the least delay', '[WebRTC](#streaming/webrtc), a set of browser protocols for live sound and pictures, sent directly between devices where the network allows'],
     ]),
     H2('Practice', 'practice'),
     EX('webp-ex-varint', 'Read a varint', 'py',
@@ -253,7 +253,7 @@ blocks = [
     P('The `curl` that comes with macOS may not know `--http3`. The one from Homebrew does. The `dig` that ships with macOS is 9.10.6. `dig +short HTTPS cloudflare.com` looks up a host named HTTPS and prints addresses, because that `dig` does not know the type HTTPS. `TYPE65` asks for the same record. On this version `dig +short TYPE65` prints the record as raw data, not as `alpn="h3,h2"`. In the browser’s Network pane, right-click the column heads and switch on **Protocol**. In Wireshark, QUIC appears with its own name, and [with the session keys](#wireshark) you can read inside.'),
     P('The standards are short enough to read in parts: [RFC 9113](https://www.rfc-editor.org/rfc/rfc9113) for HTTP/2, [RFC 9000](https://www.rfc-editor.org/rfc/rfc9000) for QUIC. The free book [HTTP/3 explained](https://http3-explained.haxx.se/) is by the author of curl.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Next: [Packet Capture with tcpdump](#capture), to see all of this on your own wire.'),
+    P('Next: [Streaming and Live Video](#streaming) puts these protocols to work on sound and pictures.'),
 ]
 
 CHAPTER = chapter('webproto', 'HTTP/2, QUIC and HTTP/3',

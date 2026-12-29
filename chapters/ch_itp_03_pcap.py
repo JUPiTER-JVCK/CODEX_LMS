@@ -41,7 +41,7 @@ blocks = [
             'If the handshake takes 29 ms and the first byte of the reply comes 29 ms after the request, the server answered instantly and the wait was distance. If the handshake takes 29 ms and the reply takes 900 ms, the time is inside the server. One capture settles the argument “is it the network or the app?” in a minute.'),
 
     H2('The IPv4 checksum', 'csum'),
-    P('''Every IPv4 header carries a 16-bit checksum of itself. It is simple enough to work out by hand, and worth doing once: you will understand why every router must recompute it (it lowers the TTL), and why captured outgoing packets often show a “wrong” checksum (the network card fills it in after the capture point: **checksum offload**).'''),
+    P('''Every IPv4 header carries a 16-bit checksum of itself. It is simple enough to work out by hand, and worth doing once: you will understand why every router must recompute it (it lowers the TTL), and why captured outgoing packets often show a “wrong” checksum (the network card fills it in after the capture point: **checksum offload**, more in [Hardware](#hardware/adapter)).'''),
     WIDGET('itpcsum', project=PJ),
     CALLOUT('note', 'Neither #HEX nor Wireshark checks it by default',
             'iTERMiNAL’s packet dissector shows the checksum field but does not validate it. Wireshark turned IP, TCP and UDP checksum validation off by default because offloading made so many good packets look bad. When you need it, `tshark -o ip.check_checksum:TRUE -o tcp.check_checksum:TRUE` turns it on.'),

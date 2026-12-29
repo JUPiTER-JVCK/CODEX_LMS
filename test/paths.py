@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 from served import BASE, DIST, ORIGIN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = {'hardware'}
+SKIP = set()
 bad = []
 
 

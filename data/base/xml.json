@@ -1546,7 +1546,7 @@
   },
   {
    "t": "p",
-   "text": "**SVG** (Scalable Vector Graphics) is an XML vocabulary for 2-D drawings, rendered natively by every browser. Inside an HTML page you can write `<svg>` inline, and the HTML parser puts it and its children in the SVG namespace automatically. The `viewBox=\"0 0 360 150\"` attribute defines the drawing's own coordinate system (x to the right, y **down**), which the browser scales to whatever size the element gets, so charts stay sharp at any zoom.",
+   "text": "**SVG** (Scalable Vector Graphics) is an XML vocabulary for 2-D drawings, rendered natively by every browser. Inside an HTML page you can write `<svg>` inline, and the HTML parser puts it and its children in the SVG namespace automatically. The `viewBox=\"0 0 360 150\"` attribute defines the drawing's own coordinate system (x to the right, y **down**), which the browser scales to whatever size the element gets, so charts stay sharp at any zoom. [Raster and vector](#images/raster-vector) compares this with a grid of pixels.",
    "line": 977
   },
   {

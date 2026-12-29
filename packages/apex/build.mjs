@@ -48,6 +48,7 @@ function css() {
 }
 
 const kept = [];
+const NEW_OBJECT = "A new object has no match, so a real encoder stores those blocks on their own inside the P-frame. At a cut it usually writes a fresh I-frame.";
 const plugin = {
   name: "book",
   setup(b) {
@@ -59,7 +60,12 @@ const plugin = {
       .replace(new RegExp(`(</${tag}>)[ \\t]*\\n(?=[ \\t]*[A-Za-z(“‘])`, "g"), "$1{' '}\n")
       .replace(new RegExp(`([a-z0-9.])[ \\t]*\\n(?=[ \\t]*<${tag}>)`, "g"), "$1{' '}\n")
       // three colour swatches are buttons with nothing in them; a screen reader needs the colour's name
-      .replace("<button key={c} style={{ background: c }}", "<button key={c} aria-label={c} style={{ background: c }}") }));
+      .replace("<button key={c} style={{ background: c }}", "<button key={c} aria-label={c} style={{ background: c }}")
+      // the motion lab: a real encoder does not write a new I-frame for every new object
+      .replace("It breaks on scene cuts and new objects: no block matches, the residual explodes, and the encoder codes a fresh full I-frame instead.", NEW_OBJECT)
+      .replace("It breaks at scene cuts and new objects: no block matches, the residual explodes, and the encoder gives up and codes a fresh I-frame.", NEW_OBJECT)
+      .replace("That spike is when the encoder reaches for an I-frame.", "A real encoder stores such blocks on their own, inside the P-frame.")
+      .replace("a block with no good match (new object or cut) → the encoder codes a fresh I-frame", "no good match: a real encoder stores this block on its own, inside the P-frame") }));
     b.onLoad({ filter: /labs$/, namespace: "v" }, () => ({ loader: "ts", resolveDir: web,
       contents: used.map((id, i) => `import { ${labs[id].name} as L${i} } from "./${labs[id].file}";`).join("\n") + `\nexport default { ${used.map((id, i) => `${JSON.stringify(id)}: L${i}`).join(", ")} };` }));
     b.onLoad({ filter: /ids$/, namespace: "v" }, () => ({ contents: JSON.stringify(used), loader: "json" }));

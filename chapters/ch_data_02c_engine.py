@@ -3,7 +3,7 @@ from more import *
 blocks = [
     P('A shop’s order page took 40 milliseconds when it opened and takes nine seconds now. The code has not changed. The table has: it grew from two thousand rows to four million. Somebody adds one line of SQL, `CREATE INDEX`, and the page is back at 40 milliseconds. [SQL for Analysis](#sql-analytics) asked harder questions of the same language; this chapter is about what that line did, what it costs, and how to find out which line your own database needs.'),
     H2('A table is a stack of pages', 'pages'),
-    P('A database does not read rows from disk. It reads **pages**, blocks of a fixed size: 4 KB in SQLite, 8 KB in PostgreSQL, 16 KB in MySQL’s InnoDB. To see one row it loads the whole page the row lives in. So the cost of a query is, to a first approximation, the number of pages it touches.'),
+    P('A database does not read rows from disk. It reads **pages**, blocks of a fixed size: 4 KB in SQLite, 8 KB in PostgreSQL, 16 KB in MySQL’s InnoDB. To see one row it loads the whole page the row lives in. So the cost of a query is, to a first approximation, the number of pages it touches. [Hardware](#hardware/disk) works out why one page from a hard disk costs what it does.'),
     RUN('''
     rows, row_bytes, page = 4_000_000, 120, 8192
     per_page = page // row_bytes
