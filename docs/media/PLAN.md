@@ -221,10 +221,12 @@ builder's own report is `docs/media/research/wave-b-report.md`. Gate B: Gotti ap
 ### Phase 4: integrate and release
 
 - [ ] Add the forward links that could not exist while chapters were being built.
-- [ ] `fresh-reader` reads each new chapter; fix what it trips on.
+- [ ] `fresh-reader` reads each new chapter; fix what it trips on. For `sound`, `images`, `screens` and `circuits`
+      Codex has done the reading: `docs/media/research/fresh-read-codex.md` on `media/wrapup-codex`. Review and use it.
 - [ ] Update counts and records: Apple test chapter count (202 → 208), `test/navviz.py`,
       `docs/restructure/BLUEPRINT.md`, the ledger, glossary homes.
-- [ ] `test/forensics.py` sometimes stops while it waits for a download. Fix the cause (Gotti, 29 December 2026).
+- [ ] `test/forensics.py` sometimes stops while it waits for a download. Codex has a fix on `media/wrapup-codex`
+      (`92e7f52`): review it and use it, do not redo it (Gotti, 29 December 2026).
 - [ ] `python3.12 tools/sync_docs.py`; full CI.
 - **⛔ Gate 4:** final pull request into `main`. Merging publishes a prerelease, so wait for a
   second clear yes before merging.
