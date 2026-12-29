@@ -203,31 +203,38 @@ builder's own report is `docs/media/research/wave-b-report.md`. Gate B: Gotti ap
 29 December 2026 and asked for a stricter `test/video.py`. This is no approval to merge into `main`.
 
 **Wave C** is merged: `hdmi` (175 minutes), `ble` (145, project 60) and `hardware` (135, project 60). A
-different agent compared each with its brief (`*.build-review.md`), and the corrections are in. It waits at Gate C.
+different agent compared each with its brief (`*.build-review.md`), and the corrections are in. Gate C: Gotti approved it on
+29 December 2026. This is no approval to merge into `main`.
 
-- [ ] Start a builder only for a topic Gotti has approved, and commit its brief first.
-- [ ] No empty stubs. A chapter links only to chapters already in the branch.
-- [ ] Lead merges one branch at a time into `expand/media`, applies lead-only changes and the
+- [x] Start a builder only for a topic Gotti has approved, and commit its brief first.
+- [x] No empty stubs. A chapter links only to chapters already in the branch.
+- [x] Lead merges one branch at a time into `expand/media`, applies lead-only changes and the
       closing links, then rebuilds `dist/`. In wave B, `video` is merged before `streaming`.
-- [ ] Each merge of a new chapter also changes: the row in `docs/restructure/BLUEPRINT.md`, the
+- [x] Each merge of a new chapter also changes: the row in `docs/restructure/BLUEPRINT.md`, the
       chapter count in `apple/Tests/CodexCoreTests/CodexCoreTests.swift`, `ITEMS` in
       `test/navviz.py`, the suite in `.github/workflows/ci.yml`, and `data/rfcs.json` for each
       RFC it names (before the builder starts). A new chapter that names an RFC also raises the
       chapter count in `test_rfcs` in `test/uipolish.py`.
-- [ ] After each build, a different agent compares the chapter with its brief before the gate.
+- [x] After each build, a different agent compares the chapter with its brief before the gate.
 - **Accept:** each report lists tests run and anything NOT RUN; length by the formula is in range;
   every 🟡 and 🔴 row for it is covered.
 - **⛔ Gate A, B, C:** pull request, CI result, screenshots.
 
 ### Phase 4: integrate and release
 
-- [ ] Add the forward links that could not exist while chapters were being built.
+- [x] Add the forward links that could not exist while chapters were being built. The last one missing was from the
+      touchscreen in `screens` to the voltage divider in `circuits`.
 - [ ] `fresh-reader` reads each new chapter; fix what it trips on. For `sound`, `images`, `screens` and `circuits`
-      Codex has done the reading: `docs/media/research/fresh-read-codex.md` on `media/wrapup-codex`. Review and use it.
-- [ ] Update counts and records: Apple test chapter count (202 → 208), `test/navviz.py`,
+      Codex did the reading (`docs/media/research/fresh-read-codex.md`) and the fixes (`fresh-fix-codex.md`). A
+      different agent checked them (`fresh-fix-codex.review.md`), and its corrections are in. For `video`,
+      `streaming`, `hdmi` and `ble` see `fresh-read-video-streaming.md` and `fresh-read-hdmi-ble.md`; the
+      corrections are in. Still open: `hardware`, which Codex reads on `media/wrapup-codex-3`.
+- [x] Update counts and records: Apple test chapter count (202 → 208), `test/navviz.py`,
       `docs/restructure/BLUEPRINT.md`, the ledger, glossary homes.
-- [ ] `test/forensics.py` sometimes stops while it waits for a download. Codex has a fix on `media/wrapup-codex`
-      (`92e7f52`): review it and use it, do not redo it (Gotti, 29 December 2026).
+- [x] `test/forensics.py` sometimes stopped while it waited for a download. Codex's fix (`92e7f52`) is merged after a
+      check by a different agent (`docs/media/research/forensics-fix.review.md`). Seen there and left for later: on a very
+      busy machine the smooth scroll to a result is sometimes lost in the labs of `winad` and `forensics`.
+- [x] Style the plain download buttons (Gotti, 29 December 2026). One change in `src/ws-wavedl.js` covers 16 chapters.
 - [ ] `python3.12 tools/sync_docs.py`; full CI.
 - **⛔ Gate 4:** final pull request into `main`. Merging publishes a prerelease, so wait for a
   second clear yes before merging.
