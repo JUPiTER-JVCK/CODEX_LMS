@@ -167,7 +167,7 @@
     const show = bits => bits.slice(0, 4).join('') + ' ' + bits.slice(4).join('');
     const ROWS = s => [['written', WORD], ['in the chip', s.held], ['sent', s.sent], ['arriving', s.arriving]];
     const redraw = picture(p, 170, k => {
-      const s = look(), left = 88, extra = kind.value === 'module' ? 1 : 0, cell = Math.min(40, (k.width - left - 12 - 62) / 8);
+      const s = look(), left = 88, extra = kind.value === 'module' ? 1 : 0, cell = Math.min(62, (k.width - left - 12 - 62) / 8);
       ROWS(s).forEach(([name, bits], r) => {
         const y = 14 + r * 38;
         k.text(12, y + 17, name, '--fg');
@@ -361,11 +361,11 @@
       };
       const at = s.here ? 0 : 118;
       k.box(4, 4 + at, k.width - 8, 58, '--v3-alt', { n: 'capture', v: s.here ? 'here' : 'cable', alpha: 0.2, edge: '--v3-alt', weight: 1.5 });
-      k.text(12, 22, 'the system hands over ' + num(s.packets), '--fg');
+      k.text(12, 22, 'the system hands over: ' + plural(s.packets, 'packet'), '--fg');
       row(32, s.packets, s.helps, 'packet');
       k.box(12, 76, wide, 30, '--code-bg', { edge: '--dim', weight: 1.5 });
       k.text(k.width / 2, 96, k.phone ? 'card: ' + (s.cuts && s.frames > 1 ? 'cuts, fills in checksums' : s.helps ? 'fills in checksums' : 'passes them on') : 'the network card ' + (s.cuts && s.frames > 1 ? 'cuts, numbers and fills in the checksums' : s.helps ? 'fills in the checksums' : 'passes them on'), '--fg', 'middle', { n: 'card' });
-      k.text(12, 140, 'on the cable: ' + num(s.frames), '--fg');
+      k.text(12, 140, 'on the cable: ' + plural(s.frames, 'frame'), '--fg');
       row(150, s.frames, false, 'frame');
     }, () => {
       const s = look();
@@ -418,7 +418,7 @@
     }
     question(p, 'Port and cable manage 40 Gb/s. The drive is sold as USB 20Gbps. What is the least time for 25 GB?', [
       ['5 seconds', 'The drive is slower than port and cable.'],
-      ['10 seconds', 'Right. 25 GB is 200 gigabits, and 200 / 20 is 10. It may take longer: a port need not support the drive’s way of reaching 20 Gb/s, and then both fall back to a lower speed.'],
+      ['10 seconds', 'Right. 25 GB is 200 gigabits, and 200 / 20 is 10. It may take longer: a port with a larger number need not support the drive’s own way of reaching 20 Gb/s.'],
       ['1.25 seconds', '25 GB is 200 gigabits.'],
       ['40 seconds', 'That is 5 Gb/s.']]);
     draw();
@@ -473,6 +473,7 @@
       p.show(L.table(['What', 'Here'], [
         ['The charger offers', (s.delivery ? s.offers : s.offers.slice(0, 1)).map(([v, a]) => v + ' V ' + a + ' A').join(', ')],
         ['The cable allows', s.limit[0] + ' A, up to ' + s.limit[1] + ' V'],
+        ['The device wants', s.wants + ' W'],
         ['Agreed by', s.delivery ? 'Power Delivery' : 'the plain USB-C levels'],
         ['Contract', neat(s.volts) + ' V × ' + neat(s.amps) + ' A = ' + neat(s.watts) + ' W'],
         ['What holds it back', s.why]]));
@@ -491,11 +492,11 @@
   W.hwplug = function (args) {
     const L = window.__v3lab, STEPS = ['detect', 'identify', 'match', 'load', 'usable'];
     const THINGS = {
-      keyboard: { id: 'aaaa:0001', says: '03 (keyboard and mouse)', general: 'the system’s keyboard driver', use: 'It types.' },
-      flash: { id: 'bbbb:0002', says: '08 (mass storage)', general: 'the system’s storage driver', use: 'Its files appear.' },
-      webcam: { id: 'cccc:0003', says: '0E (video) and 01 (audio)', general: 'the system’s video driver and its audio driver', use: 'One device, two jobs: picture and sound.' },
-      board: { id: 'dddd:0004', says: 'FF (vendor’s own)', general: '', use: 'Its maker’s program can talk to it.' },
-      nvme: { id: 'eeee:0005', says: 'NVMe storage (a PCIe class)', general: 'the system’s NVMe driver', use: 'It is a disk like any other.', inside: true },
+      keyboard: { name: 'keyboard', id: 'aaaa:0001', says: '03 (keyboard and mouse)', general: 'the system’s keyboard driver', use: 'It types.' },
+      flash: { name: 'flash drive', id: 'bbbb:0002', says: '08 (mass storage)', general: 'the system’s storage driver', use: 'Its files appear.' },
+      webcam: { name: 'webcam', id: 'cccc:0003', says: '0E (video) and 01 (audio)', general: 'the system’s video driver and its audio driver', use: 'One device, two jobs: picture and sound.' },
+      board: { name: 'board', id: 'dddd:0004', says: 'FF (vendor’s own)', general: '', use: 'Its maker’s program can talk to it.' },
+      nvme: { name: 'drive', id: 'eeee:0005', says: 'NVMe storage (a PCIe class)', general: 'the system’s NVMe driver', use: 'It is a disk like any other.', inside: true },
     };
     const p = start(args, 'The numbers are invented, and the order is the book’s simplification. Real systems overlap the steps and may ask at another moment.');
     const thing = choose(p, 'Device', [['keyboard', 'keyboard'], ['flash', 'flash drive'], ['webcam', 'webcam with microphone'], ['board', 'measuring board, class FF'], ['nvme', 'NVMe drive inside the computer']], 'board', draw);
@@ -534,12 +535,12 @@
         ['Identify', s.open ? 'vendor and product ' + t.id + ', class ' + t.says : 'not reached'],
         ['Match', s.open ? rule : 'not reached'],
         ['Load', !s.open ? 'not reached' : s.driver || 'nothing to load']]),
-        !s.open ? 'The device has power and nothing else.' : s.driver ? 'Usable. ' + t.use : 'The device is listed with its numbers and does nothing. That is what a missing driver looks like.');
+        !s.open ? 'The ' + t.name + ' has power and nothing else. The computer has not learnt what it is.' : s.driver ? 'Usable. ' + t.use : 'The device is listed with its numbers and does nothing. That is what a missing driver looks like.');
       redraw();
     }
     question(p, 'Something shaped like a flash drive declares class 07. Once you have allowed it, how does the computer treat it?', [
       ['As storage, from its shape', 'The computer sees answers, not shape.'],
-      ['As a printer', 'Right. 07 is the class of printers, and the class is all the computer goes by.'],
+      ['As a printer', 'Right. 07 is the class of printers. The computer goes by the class that the device declares, not by its shape.'],
       ['As a keyboard', 'That is class 03.'],
       ['Not at all: the lie is detected', 'There is nothing to compare it with.']]);
     draw();

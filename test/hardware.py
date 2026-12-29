@@ -36,7 +36,7 @@ def num(v, digits=0):
 
 def near(text, value, digits, unit):
     """`text` is value with the unit, up to one step in the last place (halves may fall either way)."""
-    m = re.fullmatch(r'([\d,]+(?:\.\d+)?) ' + re.escape(unit), text)
+    m = re.fullmatch(r'([\d,]+(?:\.\d+)?) ' + re.escape(unit), text or '')
     return bool(m) and abs(float(m[1].replace(',', '')) - value) <= 0.5000001 * 10 ** -digits and len((m[1].split('.') + [''])[1]) == digits
 
 
@@ -161,7 +161,7 @@ def power(charger, cable, device, delivery):
     watts, volts = agree(limits[cable], delivery == 'yes')
     why = 'nothing: the device gets all it wants' if watts == wants else 'no Power Delivery, so it stays at 5 V' if delivery == 'no' and agree(limits[cable], True)[0] > watts else 'the cable' if agree(limits['240'], delivery == 'yes')[0] > watts else 'the charger'
     neat = lambda v: f'{Decimal(num(v, 2)).normalize():f}'
-    rows = {'The charger offers': ', '.join(f'{v} V {a} A' for v, a in offers if delivery == 'yes' or v == 5), 'The cable allows': '%d A, up to %d V' % limits[cable], 'Agreed by': 'Power Delivery' if delivery == 'yes' else 'the plain USB-C levels',
+    rows = {'The charger offers': ', '.join(f'{v} V {a} A' for v, a in offers if delivery == 'yes' or v == 5), 'The cable allows': '%d A, up to %d V' % limits[cable], 'The device wants': f'{wants} W', 'Agreed by': 'Power Delivery' if delivery == 'yes' else 'the plain USB-C levels',
             'Contract': f'{volts} V × {neat(watts / volts)} A = {neat(watts)} W', 'What holds it back': why}
     return rows, {'contract': (volts / 50, watts / volts / 5.5), 'offer': [f'{v}×{a}' for v, a in offers], 'beyond': str(limits[cable][1])}, [], set()
 
@@ -180,7 +180,7 @@ def plug(thing, maker, gate):
             'Match': 'not reached' if not may else 'vendor and product fit exactly, which beats the class' if exact else 'no exact driver, so the class decides' if driver else 'no driver for this exact device, and class FF has no common driver',
             'Load': 'not reached' if not may else driver or 'nothing to load'}
     shapes = {'step-' + s: 'done' if i < done else 'stopped' if i == done else 'waiting' for i, s in enumerate(('detect', 'identify', 'match', 'load', 'usable'))} | {'gate': 'none' if inside else 'open' if may else 'closed'}
-    return rows, shapes, [use if done == 5 else 'power and nothing else' if not may else 'missing driver'], {'Accessory question'} if inside else set()
+    return rows, shapes, [use if done == 5 else {'keyboard': 'keyboard', 'flash': 'flash drive', 'webcam': 'webcam', 'board': 'board'}[thing] + ' has power and nothing else' if not may else 'missing driver'], {'Accessory question'} if inside else set()
 
 
 # name: widget, controls in the order of the model's arguments, model, right answer, wrong answers with a piece of their reply
@@ -305,7 +305,7 @@ def labs(page, name):
             for i, (control, options) in enumerate(controls.items()):
                 for other in options:
                     twin = setting[:i] + (other,) + setting[i + 1:]
-                    if other != setting[i] and control not in off and states[twin][0] == text:
+                    if other != setting[i] and control not in off and states[twin][:2] == (text, drawing):
                         faults.append(f'{setting}: {control} to {other} changes nothing')
         check(not faults, f'{name}: lab-{ident} agrees with the model in all {len(states)} settings' + (f'; {len(faults)} fault(s): {faults[:4]}' if faults else ''))
 
@@ -336,11 +336,12 @@ def keyboard(page):
     for ident in LABS:
         box = lab(page, ident)
         select = box.locator('.v3-controls select').first
-        before = box.locator('.v3-results').inner_text()
+        seen = lambda: box.locator('.v3-results').inner_text() + box.locator('svg.hardware-picture').get_attribute('aria-label')
+        before = seen()
         select.focus()
         page.keyboard.press('ArrowDown' if select.evaluate('s => s.selectedIndex') == 0 else 'ArrowUp')
         page.wait_for_timeout(40)
-        check(box.locator('.v3-results').inner_text() != before, ident + ': an arrow key moves the first control', quiet=True)
+        check(seen() != before, ident + ': an arrow key moves the first control', quiet=True)
         radio = box.locator('.hardware-ask input')
         radio.first.focus()
         page.keyboard.press('ArrowDown')
