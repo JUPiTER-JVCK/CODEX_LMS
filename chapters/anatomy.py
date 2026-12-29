@@ -2,7 +2,7 @@
 
 One widget block for each reference section: the reader picks a format and its sheet opens in the same place. The formats, their
 groups and their section stand in packages/anatomy/placement.json. The parsers, texts, samples and patterns travel in
-src/packs/anatomy*.gz; tools/anatomy_formats.py collects the placed shelves into packages/anatomy/used.json, which decides what
+src/packs/sheets*.gz; tools/anatomy_formats.py collects the placed shelves into packages/anatomy/used.json, which decides what
 goes into the packs. Not a chapter module: tools/chapters.py only loads chapters/ch_*.py.
 """
 import json

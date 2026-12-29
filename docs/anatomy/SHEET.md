@@ -34,14 +34,14 @@ A **shelf** is one widget in one reference section. It lists formats in groups; 
 | `src/ws-anatomy.js` | the shelf: `window.__widgets.anatomy(args)`, and the index: `window.__widgets.anatomyindex(args)` |
 | `src/anatomy.add.css` | its styles, only tokens and sizes from `docs/ui/STYLE.md` |
 | `test/anatomyviz.py` | the browser test, modelled on `test/apexviz.py` |
-| `src/packs/anatomy.js.gz`, `anatomy-data.json.gz`, `anatomy-imhex.json.gz` | built by `npm run anatomy`, never by hand |
+| `src/packs/sheets.js.gz`, `sheets-data.json.gz`, `sheets-imhex.json.gz` | built by `npm run anatomy`, never by hand |
 
 ## Data it gets
 
 - `args`: `{id, title, about, groups: [[group, [{id, name, exts}]]]}` from `SHELF()` in `chapters/anatomy.py`. The list of formats needs no pack.
-- `await __pack('anatomy')`: a script. Put it into a `<script>` element once, as `src/ws-apex.js` does with its pack. It sets `window.__anatomy`: `open(bytes)`, `fieldAt`, `findFields`, `mapSvg`, `bitfield`, `hasBits`, `readings`. The types stand in `packages/anatomy/src/index.ts`.
-- `JSON.parse(await __pack('anatomy-data'))` is `{formats, articles}`. `formats[id]`: `name, exts, mime, summary, sampleNote, samples[{id, file, label, note, bytes, b64}], spec{intro, mapped, limits, links}, faq[{q, a}], articles[{slug, title}], links[[text, url]], patterns[[name, text]], imhex[path]`. `articles[slug]` is Markdown (headings, lists, tables, code, links); a link to `anatomy:KEY` opens a sheet, one to `anatomy-article:SLUG` an article.
-- `JSON.parse(await __pack('anatomy-imhex'))`: `{licence, topics{topic: [path]}, files{path: text}}`. Unpacked only when somebody opens a pattern.
+- `await __pack('sheets')`: a script. Put it into a `<script>` element once, as `src/ws-apex.js` does with its pack. It sets `window.__anatomy`: `open(bytes)`, `fieldAt`, `findFields`, `mapSvg`, `bitfield`, `hasBits`, `readings`. The types stand in `packages/anatomy/src/index.ts`.
+- `JSON.parse(await __pack('sheets-data'))` is `{formats, articles}`. `formats[id]`: `name, exts, mime, summary, sampleNote, samples[{id, file, label, note, bytes, b64}], spec{intro, mapped, limits, links}, faq[{q, a}], articles[{slug, title}], links[[text, url]], patterns[[name, text]], imhex[path]`. `articles[slug]` is Markdown (headings, lists, tables, code, links); a link to `anatomy:KEY` opens a sheet, one to `anatomy-article:SLUG` an article.
+- `JSON.parse(await __pack('sheets-imhex'))`: `{licence, topics{topic: [path]}, files{path: text}}`. Unpacked only when somebody opens a pattern.
 - `window.__anatomyOpen(id)` goes to the shelf that holds the format and opens its sheet. The index and links from posters use it.
 - `open()` returns `{model, bytes, faults}`. `model.fields[{o, n, k, name, val, desc, gi, bad, bits}]`, `model.groups[{name, o, n, fs}]`, `model.tour[{o, n, say}]`. Fields are sorted and leave no hole.
 
@@ -68,7 +68,7 @@ A search box over name, extension and shelf, filtered by **Images · Video · Co
 
 ## Sheets of our own
 
-The 40 formats marked `write` in `coverage.csv` have no parser. Each is one program in `tools/anatomy_own/KEY.py` that writes the sample and its fields **in the same step**, so that they cannot disagree, into `packages/anatomy/own/KEY.json`: the same keys as an entry of `anatomy-data.json`, and in each sample a `model` with `fields`, `groups` and `tour`. `build.mjs` merges them; the sheet uses `sample.model` instead of `open()`. A file that the reader opens is then shown as raw bytes, and the sheet says so. A test checks that the fields cover each sample without a hole and that `--check` reproduces every file.
+The 40 formats marked `write` in `coverage.csv` have no parser. Each is one program in `tools/anatomy_own/KEY.py` that writes the sample and its fields **in the same step**, so that they cannot disagree, into `packages/anatomy/own/KEY.json`: the same keys as an entry of `sheets-data.json`, and in each sample a `model` with `fields`, `groups` and `tour`. `build.mjs` merges them; the sheet uses `sample.model` instead of `open()`. A file that the reader opens is then shown as raw bytes, and the sheet says so. A test checks that the fields cover each sample without a hole and that `--check` reproduces every file.
 
 ## Tests that must exist
 

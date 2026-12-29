@@ -35,7 +35,7 @@ Answered 29 December 2026.
 | 5 | How much text? | Little. It is a **quick reference** to the categories, not a set of lessons |
 | 6 | Sheets of our own for 40 more formats? | Yes |
 | – | Categories | Images, video, **codecs** (not "codes"), sound, file formats |
-| 7 | Drop J6 of the other plan? | Yes |
+| 7 | Drop J6 of the other plan? | **No. J6 is finished as planned there**, by Antigravity (he first said yes, then decided otherwise the same day) |
 | 8 | Who builds? | Codex starts. Antigravity may join later, see section 9 |
 | 9 | Show readers the parser source and its tests? | Left to the plan: no. They stay in `packages/anatomy/vendor/`; a reference needs the format, not our code |
 | 10 | How many stops? | Left to the plan: a gate for each wave, because a small review finds more. The next wave may start while he reads |
@@ -48,12 +48,14 @@ Answered 29 December 2026.
 
 | `docs/formats` | Here | Settled |
 | --- | --- | --- |
-| J6: an explorer of up to 24 formats in `posters` | shelves with 96 | **J6 is dropped** |
+| J6: an explorer of up to 24 formats in `posters` | shelves with 96 | **both are built.** J6 keeps its place, its lab `fmtanat`, its samples and its gates. FLAC, Ogg, AAC and the others then stand in both places on purpose, and link to each other |
 | Decision 1: only the lab `fmtanat` | the shelf is a second viewer | `fmtanat` stays the lab inside lessons; the shelf serves only reference sections. Same colours, same byte grid |
 | Decision 3: games and 3D models last or never | all | decision 4 above |
 | Decisions 5 and 6, rule 5: 500 KB, no patterns, no samples of others | about 2.8 MB, patterns and samples included | decisions 2 and 3 above |
 
-**The branches stay apart.** Neither is merged into the other, so that each can be released without waiting. The one that is released second first takes in the new `main`, then rebuilds `dist/` and the counts.
+**Names:** J6 owns `packages/fileanatomy/` and `src/packs/anatomy.js.gz`. This plan owns `packages/anatomy/` and `src/packs/sheets*.gz`. Neither writes the other's files. Together they need about 3.4 MB of the 4.7 MB that `pub.html` has left.
+
+**The branches stay apart.** Neither is merged into the other, so that each can be released without waiting. The settlements above are for this branch only: `docs/formats` keeps its own rules for J1 to J6, its budget of 500 KB included. The one that is released second first takes in the new `main`, then rebuilds `dist/` and the counts.
 
 ## 3. Where everything goes
 
@@ -111,7 +113,7 @@ The book and `dist/` are unchanged.
 | the rest of corkami/pocs and formats, mixed research | none found in the folder | not copied |
 | YARA rules | GPL-2.0 | not copied: rules that detect malware, not file formats |
 
-Whoever wants a release without GPL files deletes `src/packs/anatomy-imhex.json.gz`; the sheet must work without it.
+Whoever wants a release without GPL files deletes `src/packs/sheets-imhex.json.gz`; the sheet must work without it.
 
 ## 6. Shared files that change
 
@@ -167,7 +169,7 @@ Only the lead changes these.
 ### Phase 4: release
 
 - [ ] Take in the new `main`, `docs/formats` included if it was released first.
-- [ ] Links between the poster gallery and the sheets; at most one sentence in each home.
+- [ ] Links between the poster gallery, J6's explorer and the sheets; at most one sentence in each home.
 - [ ] `fresh-reader` on the five chapters, counts, wiki, `tools/sync_docs.py`, full CI.
 - **⛔ Gate 5:** pull request into `main`. Merging publishes a prerelease, so wait for a second clear yes.
 

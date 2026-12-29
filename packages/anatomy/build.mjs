@@ -1,5 +1,5 @@
-// Bundle the sheets the book uses: src/packs/anatomy.js.gz (the parsers), anatomy-data.json.gz (texts and sample files) and
-// anatomy-imhex.json.gz (ImHex patterns, separate because of their licence).
+// Bundle the sheets the book uses: src/packs/sheets.js.gz (the parsers), sheets-data.json.gz (texts and sample files) and
+// sheets-imhex.json.gz (ImHex patterns, separate because of their licence).
 // Which formats: used.json, written by tools/anatomy_formats.py from the chapters. A format nobody placed costs the page nothing.
 //
 // usage: node build.mjs                 writes into src/packs
@@ -53,7 +53,7 @@ const imhex = { licence: fs.readFileSync(path.join(here, "imhex/LICENSE"), "utf8
 const out = process.env.ANATOMY_OUT ?? path.join(here, "../../src/packs");
 fs.mkdirSync(out, { recursive: true });
 // Compressed bytes differ between zlib versions, so a pack is rewritten only when what is inside it changed.
-for (const [name, text] of [["anatomy.js.gz", js], ["anatomy-data.json.gz", JSON.stringify({ formats: data, articles })], ["anatomy-imhex.json.gz", JSON.stringify(imhex)]]) {
+for (const [name, text] of [["sheets.js.gz", js], ["sheets-data.json.gz", JSON.stringify({ formats: data, articles })], ["sheets-imhex.json.gz", JSON.stringify(imhex)]]) {
   const file = path.join(out, name);
   const same = fs.existsSync(file) && gunzipSync(fs.readFileSync(file)).toString("utf8") === text;
   if (!same) fs.writeFileSync(file, gzipSync(text, { level: 9 }));
