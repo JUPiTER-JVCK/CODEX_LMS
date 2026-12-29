@@ -3,7 +3,7 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 >
-> **Status:** design final, 29 December 2026. Nothing is built. Next: Phase 0, by Codex.
+> **Status:** Phase 0 complete. At Gate 1, awaiting Gotti's approval for Phase 1.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
@@ -97,7 +97,7 @@ Data Representation and Algorithms
 | The shelves | `packages/anatomy/placement.json` | 6 tests pass |
 | Bundler | `packages/anatomy/build.mjs` | everything: 653 + 844 + 568 KB packed, 2.8 MB in the page. `pub.html` would grow from 12.0 to about 14.9 MB; the build stops at 16.8 MB |
 | `SHELF()` and the list of placed formats | `chapters/anatomy.py`, `tools/anatomy_formats.py` | tried with no shelf placed |
-| Test that opens every sample | `packages/anatomy/test/parsers.mjs` | **NOT RUN**, see Phase 0 |
+| Test that opens every sample | `packages/anatomy/test/parsers.mjs` | 96 cases covering 429 samples pass and run in `npm test` |
 | Briefs, coverage, agent files | `docs/anatomy/`, `.claude/agents/anatomy-*.md` | ready |
 
 The book and `dist/` are unchanged.
@@ -136,8 +136,9 @@ Only the lead changes these.
 
 ### Phase 0: setup (lead only)
 
-- [ ] `npm ci`, `tools/chapters.py`, `tools/build.py`, `npm test`, `tools/anatomy_formats.py --check`. A difference in `dist/` inside a `"z":"…"` string is your Python's zlib, not the book. It was seen here with zlib-ng, together with 16 "is gone" lines from `restructure.py check --phase 4` on an untouched `main`. Compare with CI.
-- [ ] `npm run test:parsers -w @codex/anatomy`. It has 96 cases, one per format. It runs third-party code for the first time: if your session asks for permission, show Gotti this line and wait. The test was written without being run, so read a failure before you blame the parser: a sample may rightly be recognised as a neighbouring format, or say "NaN" on purpose. Correct the test in that case, and never `vendor/`. After it passes, add it to `test`.
+- [x] `npm ci`, `tools/chapters.py`, `tools/build.py` and `tools/anatomy_formats.py --check`. The build reproduced `dist/index.html` and `dist/toc.json` byte for byte with Python 3.12.14 and zlib 1.3.2. The shelf check found zero placed formats, as expected for setup. An earlier run with zlib-ng saw differences in `"z":"…"` strings and 16 "is gone" lines from `restructure.py check --phase 4` on an untouched `main`. Compare any repeat with CI.
+- [x] `npm run test:parsers -w @codex/anatomy`. All 96 cases passed, covering 429 samples. The text assertion now accepts the count of undefined Mach-O symbols and the DICOM undefined-length marker. The parser suite runs as part of `npm test`. Correct test expectations when a sample is legitimately recognised as a neighbouring format or displays "NaN" on purpose. Keep `vendor/` untouched.
+- [x] `npm test` with the parser suite included. All 2,640 tests passed locally with Node 24.22.3. The vendor and ImHex integrity checks passed.
 - **⛔ Gate 1:** the results.
 
 ### Phase 1: the widget and the pilot

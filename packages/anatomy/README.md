@@ -17,7 +17,7 @@ File-format sheets for the book: 96 formats, 429 sample files, 672 questions and
 | `build.mjs` | writes three packs into `src/packs`: parsers, texts with samples, and ImHex patterns | |
 
 ```bash
-npm test -w @codex/anatomy                 # vendored files unchanged, catalogue complete
+npm test -w @codex/anatomy                 # vendor integrity, catalogue and all sample parsers
 npm run test:parsers -w @codex/anatomy     # every sample opens and every byte is covered
 ANATOMY_ALL=1 ANATOMY_OUT=/tmp/anatomy npm run build -w @codex/anatomy     # all formats, outside the repository
 ```
