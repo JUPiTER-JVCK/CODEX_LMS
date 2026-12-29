@@ -2,7 +2,7 @@
 
 Checked against `main` at `223c728` (29 December 2026, 208 chapters) and `File Anatomy` (`fileanatomy` 0.1.0, 86 formats in `reading material.zip`).
 
-**86 formats:** 22 🟢 already taught (skip) · 14 🟡 partly there (extend or explorer) · 50 🔴 missing
+**86 formats:** 23 🟢 already taught (skip) · 13 🟡 partly there (extend or explorer) · 50 🔴 missing
 
 - 🟢 **skip**: the book explains the format. Link to the named `chapter#section`; do not write it again.
 - 🟡 **extend / explorer**: part of the format is taught, or it is named in a table or passing sentence without its byte layout. Add only what is missing.
@@ -85,7 +85,7 @@ Every 🟢 row names an existing `chapter#section` anchor verified against `test
 | Java class | `class` | 🔴 | `posters#explorer` (new) | J6 (group 1) | `class`/`class101` posters only; no prose |
 | Debian package | `deb` | 🔴 | `formats#packages` (new) | J1 (pilot, `deb` lab) | Not in book |
 | APK | `apk` | 🟢 | `formats#everyday` | — (linked from J1) | Taught as a ZIP package in `formats#everyday` and `formats#magic` (APK Signing Block not taught; J1 links here) |
-| DMG | `dmg` | 🟡 | `formats#packages` (new) | J1 | `system#disks` and `crypto-symmetric` create and mount `.dmg` images with `hdiutil`; `koly` trailer and internal layout not taught |
+| DMG | `dmg` | 🟡 | `formats#packages` (new) | J1 | `formats#mac-formats` has a table row naming `.dmg`'s 512-byte `koly` trailer at the end (`hdiutil imageinfo`, `hdiutil attach`), and `system#disks` and `crypto-symmetric` create and mount `.dmg` images with `hdiutil`; J1 builds on that row to explain the internal layout |
 | MSI | `msi` | 🔴 | `formats#packages` (new) | J1 | Single `AlwaysInstallElevated` registry mention in `hack-priv` and `cfb` poster; compound file layout not taught |
 
 ## Documents (4)
@@ -101,7 +101,7 @@ Every 🟢 row names an existing `chapter#section` anchor verified against `test
 
 | Format | Key | State | Home | Job | In the book today |
 | --- | --- | --- | --- | --- | --- |
-| SQLite | `sqlite` | 🟡 | `db-engine#pages` (subsection `page-bytes`) | J5 (`sqlite` lab) | `formats#magic` gives signature, `db-engine#pages` teaches 4 KB pages, `itp-phone#deleted` explains pages, cell pointers and free space and reads header offsets 16, 28 and 36 in Python; no byte-by-byte walkthrough of the 100-byte header and one leaf page |
+| SQLite | `sqlite` | 🟡 | `db-engine#pages` (subsection `page-bytes`) | J5 (`sqlite` lab) | `formats#magic` gives the signature, `db-engine#pages` teaches 4 KB pages, `itp-phone#practice` (`itp-phone-ex2`) reads the first 100 bytes (page size, page count, free pages, WAL byte) in Python, and `itp-phone#deleted` explains pages, cell pointers and deleted rows; J5 links both and walks one table leaf page of rows byte by byte |
 | dBASE DBF | `dbf` | 🔴 | — | Leave out | Not in book |
 | gettext MO | `mo` | 🔴 | — | Leave out | Not in book |
 | InfluxDB TSM | `tsm` | 🔴 | — | Leave out | Not in book |
@@ -110,7 +110,7 @@ Every 🟢 row names an existing `chapter#section` anchor verified against `test
 
 | Format | Key | State | Home | Job | In the book today |
 | --- | --- | --- | --- | --- | --- |
-| X.509 / PEM | `x509` | 🟡 | `crypto-pki#der` (new) | J4 (`der` lab) | `crypto-pki#x509` and `crypto-pki#real` teach fields, PEM and DER, and `itp-cert` builds a CA (`asn1` poster in `posters`); no DER bytes shown |
+| X.509 / PEM | `x509` | 🟢 | `itp-cert#der` | — | `itp-cert#der` ("Read a certificate as bytes") and its `itpder` lab show every byte of four real certificates; `crypto-pki#x509` and `crypto-pki#real` teach fields, PEM and DER (`crypto-pki#x509` gets at most two sentences and a link to `itp-cert#der`, placed by the lead with J5) |
 
 ## 3D models (6)
 
@@ -152,13 +152,14 @@ Decision 3 and Section 4 of `PLAN.md` leave all game data formats out (last, or 
 
 ## Check of the 32 articles in PLAN.md
 
-Every row in Section 4 of `docs/formats/PLAN.md` was checked against `chapters/`, `data/base/`, `data/blocks/` and `dist/toc.json` on `main` (`223c728`). The overall split (**9 🟢 taught, 6 🟡 partly there, 17 🔴 missing** — 7 used and 10 left out) and every job assignment (`J1`–`J6` and the 10 leave-out rows) hold. The specific disagreements and clarifications below are flagged for the Phase 1 briefs:
+Every row in Section 4 of `docs/formats/PLAN.md` was checked against `chapters/`, `data/base/`, `data/blocks/` and `dist/toc.json` on `main` (`223c728`) and updated after `phase0-review.md` (29 December 2026). The overall split is now **10 🟢 taught, 5 🟡 partly there, 17 🔴 missing** (7 used and 10 left out), and every job assignment (`J1`–`J3`, `J5` and `J6`; **J4 was dropped**) holds. The specific disagreements and clarifications below are flagged for the Phase 1 briefs:
 
 1. **Inside an AAC file (`🟡`, J6):** Section 4 cites `sound#smaller, ble`. `sound#smaller` actually names FLAC, MP3 and Opus, not AAC; AAC is named in `sound#reference` (`afconvert` card) and `ble#practice` (optional A2DP codec). State and job still hold.
 2. **DICOM and NITF (`🔴`, J6 group 2, DICOM only):** Section 4 prints `–` under "In the book today". `sec-files#layouts` and `sec-files#wild` already show the `dicom` poster and explain DICOM's 128-byte free preamble, the `DICM` signature at offset 128, and the 2019 DICOM/PE polyglot. At the format level, DICOM is 🟡 (preamble and signature taught; data elements, VR and tags missing) while NITF is 🔴. The job (`J6`, group 2, DICOM only) still holds.
-3. **Inside DMG and MSI installers (`🔴`, J1):** Neither layout is taught, so the job holds. For completeness, `crypto-symmetric` also creates encrypted `.dmg` images with `hdiutil` alongside `system#disks` (making DMG 🟡 at the format level), and `hack-priv` mentions `.msi` once (`AlwaysInstallElevated`) alongside the `cfb` poster.
+3. **Inside DMG and MSI installers (`🔴`, J1):** `formats#mac-formats` already has a table row naming `.dmg`'s 512-byte `koly` trailer at the end (`hdiutil imageinfo`, `hdiutil attach`), alongside `system#disks` and `crypto-symmetric` (making DMG 🟡 at the format level), and `hack-priv` mentions `.msi` once (`AlwaysInstallElevated`) alongside the `cfb` poster. Neither internal binary layout is taught, so J1 builds on that row.
 4. **Inside TIFF, EXIF and ICC profiles (`🟢`, skip):** `images#practice` also parses a little-endian TIFF/DNG `II*\0` header and IFD entries. Standalone multi-IFD TIFF is scheduled under `J6` (group 1), and the binary 128-byte ICC header is intentionally left out.
 5. **Office files and APKs are ZIP packages (`🟢`, skip):** `xml#what` names `.docx` and `.xlsx` alongside `formats#everyday` and `formats#metadata`. Android's `AndroidManifest.xml`, `classes.dex` and APK Signing Block are not taught; leaving them out is reasonable (`J1` links to `formats#everyday`).
 6. **AIFF, CAF and RF64 (`🔴`, J6 group 2) and How UDF disk images work (`🔴`, J6 group 2):** Minor additions to "In the book today": `sound#reference` names `-f caff`, `system` mentions `.aiff` twice, and `posters` holds `aiff`/`aiffc`; `sec-files#layouts` also notes ISO 9660's 32 KB cavity alongside `formats#magic`.
-7. **SQLite note for J5 (not one of the 32 articles, but relevant to J5):** `itp-phone#deleted` already explains SQLite pages, cell pointers and free space, and reads header offsets 16, 28 and 36 in Python. J5 (`db-engine#pages`, subsection `page-bytes`) should link `itp-phone#deleted` and focus on the 100-byte header and one table leaf page byte by byte.
-8. **Remaining 25 rows:** Verified accurate against `main` at `223c728` (including all 10 leave-out articles: DBF/MO/TSM, PCX/DCX/TIM/XWD, WMF/GBR/PIF, binary 3D models, Quake/RenderWare models, Doom WAD/game archives, Heaps/Allegro/Gran Turismo, Fallout/FTL/Saints Row, Minecraft region, and Minecraft NBT/Warcraft PUD/Heroes BMP).
+7. **Inside an X.509 certificate (`🟢`, skip; J4 dropped):** Phase 0 review caught that `itp-cert#der` ("Read a certificate as bytes") and its `itpder` lab already show every byte of four real certificates. `J4` was dropped (number retired); `crypto-pki#x509` gets at most two sentences and a link to `itp-cert#der`, placed by the lead with `J5`.
+8. **SQLite note for J5 (not one of the 32 articles, but relevant to J5):** `itp-phone#practice` (`itp-phone-ex2`) already reads the page size, page count, free pages and WAL byte from the first 100 bytes in Python, while `itp-phone#deleted` explains pages, cell pointers and deleted rows. `J5` (`db-engine#pages`, subsection `page-bytes`) is smaller as a result: it links both and walks only one table leaf page of rows, byte by byte.
+9. **Remaining 24 rows:** Verified accurate against `main` at `223c728` (including all 10 leave-out articles: DBF/MO/TSM, PCX/DCX/TIM/XWD, WMF/GBR/PIF, binary 3D models, Quake/RenderWare models, Doom WAD/game archives, Heaps/Allegro/Gran Turismo, Fallout/FTL/Saints Row, Minecraft region, and Minecraft NBT/Warcraft PUD/Heroes BMP).
