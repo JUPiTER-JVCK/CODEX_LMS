@@ -1,6 +1,6 @@
-# Reference section for "Codecs and Codes" (ID `codes`)
+# Reference sections for `codes`
 
-Chapter: Codecs and Codes: Shorter, Safer, Repairable, until now "Codes: …" (exists: it gets the new title and the section below). Generated from `packages/anatomy` on 29 December 2026.
+Chapter: Codes: Shorter, Safer, Repairable (exists: only the section below is added). Generated from `packages/anatomy` on 29 December 2026.
 
 ## Compression codecs · `#codes/codec-files`
 

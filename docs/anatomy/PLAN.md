@@ -33,7 +33,7 @@ Answered 29 December 2026.
 | 5 | How much text? | Little. It is a **quick reference** to the categories, not a set of lessons |
 | 6 | Sheets of our own for 40 more formats? | Yes |
 | – | Categories | Images, video, **codecs** (not "codes"), sound, file formats |
-| – | The chapter "Codes" | Its title becomes **"Codecs and Codes: Shorter, Safer, Repairable"**. "Codecs" alone would not cover its check digits, CRC, error correction and QR codes, which are codes and not codecs. **The ID stays `codes`** (rule 1 of `CLAUDE.md`), so links and progress keep working |
+| – | The chapter "Codes: Shorter, Safer, Repairable" | Keeps its title and ID. "Codes" in his first message was a slip for "codecs", the category |
 
 ## 2. The other plan for the same material
 
@@ -58,7 +58,7 @@ Data Representation and Algorithms
 └─ Representing data
    ├─ formats                         (J1 to J3 of the other plan)
    ├─ file-reference        NEW       find · archives · documents · data · programs · fonts · disks · models · games
-   ├─ Codecs and Codes      + section codec-files      (ID stays codes, only the title changes)
+   ├─ codes                 + section codec-files
    ├─ sound                 + section sound-files
    ├─ images                + section picture-files
    └─ video                 + section video-files
@@ -116,7 +116,6 @@ Only the lead changes these.
 | `data/placements.json` | `move`, `sections` and `art` for `file-reference` |
 | `docs/restructure/BLUEPRINT.md`, `apple/Tests/CodexCoreTests/CodexCoreTests.swift` (208 → 209), `test/navviz.py` (`ITEMS`) | counts |
 | `.github/workflows/ci.yml` | `npm run anatomy` with `git diff --exit-code` beside the Apex step, `anatomy_formats.py --check`, a job for `test/anatomyviz.py` |
-| Title of `codes`, in one commit | `chapters/ch_found_03_codes.py`, and the 13 links that print the old title: `ch_found_02_machine`, `ch_found_04_hardware`, `ch_found_formats`, `ch_hack_02_osint`, `ch_itp_01_magic`, `ch_net_02_webproto`, `ch_ref_posters`, `ch_rf_00_physics`, `ch_rf_03b_signals` (two), `ch_sec_01_foundations`, `ch_sec_13_identity`, `data/base/networks.json`. "Codes" as a short label becomes "Codecs and Codes". The wiki follows from `tools/sync_docs.py`; `tools/consistency.py` finds what is missed |
 | `data/rfcs.json` | only for an RFC that the text of a chapter names |
 
 ## 7. Phases and gates
@@ -140,7 +139,6 @@ Only the lead changes these.
 
 ### Phase 2: the other shelves
 
-- [ ] The lead renames the chapter `codes` first (section 6).
 - [ ] In parallel: `images`, `video`, `codes`. Then `file-reference` with its index.
 - [ ] The lead alone runs `npm run anatomy` and commits packs, `used.json` and `dist/`.
 - **⛔ Gate 3:** one screen per shelf.
