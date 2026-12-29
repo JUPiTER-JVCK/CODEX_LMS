@@ -106,7 +106,7 @@ blocks = [
     H2('Lossy compression: leaving out what nobody will miss', 'lossy'),
     P('Everything so far returns exactly what went in. For pictures, sound and video that is not necessary. You may drop what an eye or ear does not notice, and that brings another factor of ten. [Sound](#sound/smaller) shows what an ear does not notice.'),
     LAB('jpeg', 'Pull the quality down slowly. Find the point at which the numbers have mostly become zero and the picture still looks right, and then the point at which you see blocks.'),
-    P('JPEG describes each block of 8 by 8 pixels as a mixture of patterns and rounds their weights, and what it rounds to zero is gone. Every save rounds again, so keep the original; [File Formats](#formats/jpeg) shows the steps.'),
+    P('JPEG describes each block of 8 by 8 pixels as a mixture of patterns and rounds their weights, and what it rounds to zero is gone. Every save rounds again, so keep the original; [Digital Images](#images/jpeg) shows the steps.'),
     LAB('interframe', 'Move the camera and see how little has to be stored: “this block, but four pixels further left”. Then let a new object appear.'),
     P('That is why a video call of a person sitting still needs little data, why it breaks into blocks when somebody throws confetti, and why jumping to an arbitrary place in a film takes a moment. The player has to go back to the last complete picture. A real encoder usually stores a new object as a few blocks coded on their own inside a predicted frame (a P-frame), and starts a fresh complete picture at a cut or at a regular spacing. [Video](#video/key-frames) says which pictures a player can start from.'),
     H2('Check digits and checksums: noticing damage', 'checks'),

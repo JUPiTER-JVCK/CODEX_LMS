@@ -15,7 +15,7 @@ Every 🟢 row names an existing `chapter#section` anchor verified against `test
 | Format | Key | State | Home | Job | In the book today |
 | --- | --- | --- | --- | --- | --- |
 | PNG | `png` | 🟢 | `formats#anatomy` | — | `fmtanat` parser, `formats#chunks`, `formats#parse`, `itp-magic#crc`, `png`/`pngplus` posters |
-| JPEG | `jpeg` | 🟢 | `formats#jpeg` | — | `fmtanat` parser, `formats#anatomy`, `formats#metadata`, DCT/progressive/Exif labs, `jpg` poster |
+| JPEG | `jpeg` | 🟢 | `images#jpeg` | — | `fmtanat` parser (`formats#anatomy`), `formats#metadata`, DCT/progressive labs in `images#jpeg`, Exif lab, `jpg` poster |
 | GIF | `gif` | 🟢 | `formats#anatomy` | — | `fmtanat` parser, `formats#chunks`, `gif`/`gif87`/`gif89` posters |
 | WebP | `webp` | 🟢 | `formats#everyday` | — | `fmtanat` parser, `formats#chunks` (RIFF) |
 | BMP | `bmp` | 🟡 | `formats#anatomy` | J2 (one sentence) | `fmtanat` parser and `bmp1`/`bmp3`/`bmp5` posters; `formats#anatomy` states bottom-up rows without explaining why (OS/2 compatibility; verify Raymond Chen source) |
@@ -23,8 +23,8 @@ Every 🟢 row names an existing `chapter#section` anchor verified against `test
 | SVG | `svg` | 🟢 | `xml#svg` | — | Dedicated section in `xml#svg` plus `images#raster-vector` |
 | TGA | `tga` | 🔴 | — | — (later explorer or leave out) | Not in book |
 | DDS | `dds` | 🔴 | — | — (later explorer or leave out) | Not in book |
-| AVIF | `avif` | 🟡 | `formats#heic` (new) | J3 (`avif` lab) | One table row in `formats#jpeg`, `Accept` header in `web-intro`; ISO box layout not taught |
-| HEIC | `heic` | 🟡 | `formats#heic` (new) | J3 | Table rows in `formats#chunks`, `formats#everyday`, `formats#metadata` and one sentence in `images#raw`; ISO item/box layout not taught |
+| AVIF | `avif` | 🟡 | `images#heic` | J3 (`avif` lab) | `avif` lab and ISO box layout in `images#heic`, `Accept` header in `web-intro` |
+| HEIC | `heic` | 🟡 | `images#heic` | J3 | ISO item/box layout in `images#heic`; table rows in `formats#chunks`, `formats#everyday`, `formats#metadata`, link in `images#raw` |
 | DICOM | `dicom` | 🟡 | `posters#explorer` (new) | J6 (group 2) | `sec-files#layouts` and `sec-files#wild` show the `dicom` poster and explain the 128-byte free preamble and `DICM` signature; data elements, VR and tags not taught (use an invented patient in J6) |
 | TIFF | `tiff` | 🟡 | `posters#explorer` (new) | J6 (group 1) | Exif IFDs in `formats#metadata`, little-endian TIFF/DNG `II*\0` header and IFD parsing in `images#practice`, `tiff-be`/`tiff-le` posters; no standalone `fmtanat` viewer |
 | GIMP brush | `gbr` | 🔴 | — | Leave out | Not in book |

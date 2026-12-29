@@ -118,7 +118,7 @@ and they apply to every later brief and build:
 | --- | --- | --- | --- | --- |
 | J1, pilot | `formats` (145) | `packages`, after `mac-formats` | Programs that arrive in a package: DEB is an `ar` archive with two tar files, MSI a compound file, DMG a disk image with its description at the end. Links to `xar` and APK | `deb` |
 | J2 | `formats` | `carving`, after `polyglots` | Find a file by its signature alone; why carving fails on scattered pieces; data after the end of a file | One Python exercise, no lab |
-| J3 | `formats` | `heic`, after `jpeg` | A photo as items in ISO boxes: which box says where the picture is | `avif`: the same boxes, and more browsers can show it |
+| J3 | `images` | `heic`, after `jpeg` | A photo as items in ISO boxes: which box says where the picture is (moved from `formats` after Gate 4) | `avif`: the same boxes, and more browsers can show it |
 | J5 | `db-engine` (155) | Subsection `page-bytes` in `pages` | One table page, byte by byte: its header, the list of cell pointers and one row. The file header is not repeated: link to `itp-phone#practice`, and to `itp-phone#deleted` for deleted rows | `sqlite` |
 | J6 | `posters` (5) | `explorer`, before `read` | Formats no chapter needs, beginning with FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class, TIFF. Second group: AIFF, CAF, RF64, ISO 9660, UDF, DICOM | Up to 12 in each group |
 

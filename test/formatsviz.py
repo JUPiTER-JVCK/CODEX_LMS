@@ -20,7 +20,7 @@ import corkami  # noqa: E402
 import samples  # noqa: E402
 
 problems = []
-CHAPTERS = ('formats', 'db-engine', 'crypto-collisions', 'crypto-symmetric', 'wireshark', 'networks', 'capture', 'system', 'hack-osint')
+CHAPTERS = ('formats', 'images', 'db-engine', 'crypto-collisions', 'crypto-symmetric', 'wireshark', 'networks', 'capture', 'system', 'hack-osint')
 
 
 def expect(cond, msg):
@@ -350,14 +350,15 @@ def deb(pg):
 
 
 def avif(pg):
-    pg.goto(BASE + 'formats')
+    pg.goto(BASE + 'images')
     pg.wait_for_timeout(500)
-    has_widget = pg.locator('.wmount[data-w="fmtanat"]').count() >= 6
+    has_widget = pg.locator('.wmount[data-w="fmtanat"]').count() >= 1
     has_parser = pg.evaluate("() => !!(window.__fmt && typeof window.__fmt.P.avif === 'function')")
-    expect(has_widget and has_parser, 'avif: sixth fmtanat lab and P.avif parser exist')
+    expect(has_widget and has_parser, 'avif: fmtanat lab in images and P.avif parser exist')
     if not (has_widget and has_parser):
         return
-    l = pg.locator('.wmount[data-w="fmtanat"]').nth(5)
+    l = pg.locator('.wmount[data-w="fmtanat"]').nth(0)
+    expect('Click any byte.' in txt(l.locator('[data-det]')), 'avif: opens unselected (unlike SQLite)')
     l.scroll_into_view_if_needed()
     pg.wait_for_timeout(500)
     expect('632 bytes' in txt(l.locator('[data-kind]')) and '35 fields' in txt(l.locator('[data-kind]')),
@@ -367,9 +368,9 @@ def avif(pg):
     for want in ('ftyp', 'avif', 'meta', 'pitm', 'iloc', 'iinf', 'av01', '48 x 32 px', 'mdat'):
         expect(want in tbl_text, 'avif: table shows %r' % want)
     res = pg.evaluate("""() => {
-      const ch = window.__BOOK.chapters.find(c => c.id === 'formats');
+      const ch = window.__BOOK.chapters.find(c => c.id === 'images');
       const ws = ch.blocks.filter(b => b.t === 'widget' && b.name === 'fmtanat');
-      const bin = atob(ws[5].args.samples[0].b64);
+      const bin = atob(ws[0].args.samples[0].b64);
       const u = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
       const P = window.__fmt.P.avif;
@@ -407,7 +408,7 @@ def avif(pg):
       const infeBadU = new Uint8Array(u);
       infeBadU.set([0x00, 0x00, 0x00, 0x0c], 135);
       const infeBad = P(infeBadU);
-      const imgEl = document.querySelectorAll('.wmount[data-w="fmtanat"]')[5].querySelector('img');
+      const imgEl = document.querySelectorAll('.wmount[data-w="fmtanat"]')[0].querySelector('img');
       const ilocOff = good.fields.find(f => f.name === 'item 1 offset');
       const ilocLen = good.fields.find(f => f.name === 'item 1 length');
       const mdatData = good.fields.find(f => f.name === 'AV1 coded image');
@@ -465,7 +466,7 @@ def avif(pg):
     pg.wait_for_timeout(200)
     wide = pg.evaluate("""() => {
       const w = document.documentElement.clientWidth;
-      const el = document.querySelectorAll('.wmount[data-w="fmtanat"]')[5];
+      const el = document.querySelectorAll('.wmount[data-w="fmtanat"]')[0];
       return [el.getBoundingClientRect().right - w, document.documentElement.scrollWidth - w];
     }""")
     expect(wide[0] <= 1 and wide[1] <= 1, 'avif: fits in 390 px without horizontal scroll (%s)' % wide)
@@ -474,9 +475,9 @@ def avif(pg):
     p2 = ctx2.new_page()
     ext = []
     p2.on('request', lambda r: ext.append(r.url) if r.url.startswith(('http://', 'https://')) else None)
-    p2.goto('file://' + os.path.join(ROOT, 'dist', 'index.html') + '#formats')
+    p2.goto('file://' + os.path.join(ROOT, 'dist', 'index.html') + '#images')
     p2.wait_for_timeout(600)
-    l2 = p2.locator('.wmount[data-w="fmtanat"]').nth(5)
+    l2 = p2.locator('.wmount[data-w="fmtanat"]').nth(0)
     expect(not ext and '632 bytes' in txt(l2.locator('[data-kind]')),
            'avif: works offline from file:// with zero network requests (%s)' % ext)
     ctx2.close()
@@ -642,7 +643,7 @@ def exifmap(pg):
 
 
 def jpegdct(pg):
-    l = lab(pg, 'formats', 'jpegdct')
+    l = lab(pg, 'images', 'jpegdct')
     pg.wait_for_timeout(300)
     nz = lambda: int(l.locator('[data-stat] b').first.inner_text().replace(',', ''))
     a = nz()
@@ -658,7 +659,7 @@ def jpegdct(pg):
 
 
 def jpegscans(pg):
-    l = lab(pg, 'formats', 'jpegscans')
+    l = lab(pg, 'images', 'jpegscans')
     pg.wait_for_timeout(300)
     n = l.locator('tr[data-row]').count()
     expect(n >= 6, 'jpegscans: the progressive file has %d scans' % n)

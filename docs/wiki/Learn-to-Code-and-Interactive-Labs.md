@@ -43,10 +43,10 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Programming | `#py-oop` | `art`, `playground` |
 | Data Representation and Algorithms | `#structures` | `art`, `apex` |
 | Data Representation and Algorithms | `#algorithms` | `art`, `apex` |
-| Data Representation and Algorithms | `#formats` | `art`, `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `jpegdct`, `jpegscans`, `exifmap`, `polyglot` |
+| Data Representation and Algorithms | `#formats` | `art`, `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `exifmap`, `polyglot` |
 | Data Representation and Algorithms | `#codes` | `art`, `apex`, `poster` |
 | Data Representation and Algorithms | `#sound` | `art`, `soundwave`, `soundsample`, `soundbits`, `soundbuffer`, `soundcodec`, `wavedl` |
-| Data Representation and Algorithms | `#images` | `art`, `imgsensor`, `imgmosaic`, `imggamma`, `imggamut`, `imgprofile`, `imgdevelop`, `imghdr`, `wavedl` |
+| Data Representation and Algorithms | `#images` | `art`, `imgsensor`, `imgmosaic`, `imggamma`, `imggamut`, `imgprofile`, `imgdevelop`, `imghdr`, `jpegdct`, `jpegscans`, `poster`, `fmtanat`, `wavedl` |
 | Data Representation and Algorithms | `#video` | `art`, `vidmotion`, `vidfields`, `vidgop`, `vidsize`, `vidsync`, `wavedl` |
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
 | Hardware and Operating Systems | `#hardware` | `art`, `hwchannels`, `hwecc`, `hwdisk`, `hwlink`, `hwgraphics`, `hwnic`, `hwusb`, `hwpower`, `hwplug`, `wavedl` |

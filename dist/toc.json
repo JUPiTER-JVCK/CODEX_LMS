@@ -5287,10 +5287,10 @@
    "id": "formats",
    "num": 31,
    "title": "File Formats",
-   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo, HEIC and AVIF image boxes, what metadata travels with a photo, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving",
+   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, what metadata travels with a photo, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving",
    "part": "algo",
    "section": "Representing data",
-   "time": 190,
+   "time": 160,
    "level": "intermediate",
    "sections": [
     {
@@ -5341,16 +5341,6 @@
     {
      "id": "packages",
      "text": "Packages and installers",
-     "level": 2
-    },
-    {
-     "id": "jpeg",
-     "text": "Inside a JPEG",
-     "level": 2
-    },
-    {
-     "id": "heic",
-     "text": "HEIC and AVIF: a photo as items in boxes",
      "level": 2
     },
     {
@@ -5409,8 +5399,7 @@
     "fmt-ex-wav",
     "fmt-ex-carve",
     "fmt-checkpoint",
-    "fmt-pkg-check",
-    "fmt-heic-check"
+    "fmt-pkg-check"
    ]
   },
   {
@@ -5607,10 +5596,10 @@
    "id": "images",
    "num": 34,
    "title": "Digital Images: From Light to Numbers",
-   "sub": "How light becomes numbers, and how to develop a raw file yourself.",
+   "sub": "How light becomes numbers, how JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.",
    "part": "algo",
    "section": "Representing data",
-   "time": 135,
+   "time": 160,
    "level": "intermediate",
    "sections": [
     {
@@ -5654,6 +5643,21 @@
      "level": 2
     },
     {
+     "id": "jpeg",
+     "text": "Inside a JPEG",
+     "level": 2
+    },
+    {
+     "id": "heic",
+     "text": "HEIC and AVIF: a photo as items in boxes",
+     "level": 2
+    },
+    {
+     "id": "which-format",
+     "text": "Which image format, and why",
+     "level": 2
+    },
+    {
      "id": "mistakes",
      "text": "Common mistakes",
      "level": 2
@@ -5684,6 +5688,7 @@
     "images-ex-size",
     "images-ex-logo",
     "images-check",
+    "fmt-heic-check",
     "images-project#0",
     "images-project#1",
     "images-project#2",
@@ -22790,6 +22795,10 @@
   "devtools/cmd-console-log": "js-basics/cmd-console-log",
   "hack-osint/cmd-whois": "dns/cmd-whois",
   "hack-physical/cmd-pmset": "system/cmd-pmset",
-  "hack-ssh/cmd-ssh-add": "ssh/cmd-ssh-add"
+  "hack-ssh/cmd-ssh-add": "ssh/cmd-ssh-add",
+  "formats/jpeg": "images/jpeg",
+  "formats/baseline-and-progressive": "images/baseline-and-progressive",
+  "formats/heic": "images/heic",
+  "formats/lab-jpeg-image": "images/lab-jpeg-image"
  }
 }

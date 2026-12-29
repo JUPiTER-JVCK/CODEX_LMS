@@ -1,6 +1,7 @@
 from lib import *
 import base64, hashlib
 from pathlib import Path
+import samples
 
 LABS = Path(__file__).resolve().parents[1] / 'labs/images'
 
@@ -171,7 +172,7 @@ blocks = [
     print([round(255 * encode(v)) for v in balanced])
     ''', out='[0.179, 0.18, 0.18]\n[117, 118, 118]'),
     P('The program leaves the matrix out. For this grey patch the matrix changes the linear values by less than a thousandth, and the rounded sRGB values stay the same. Coloured patches need it. The matrix step is a shortcut here: it takes the balanced numbers to be in D65 already, and the file of this chapter is made that way. A real camera’s file can carry further matrices, which this program ignores.'),
-    P('A phone does much more. It can merge several exposures, remove noise, sharpen and set a tone, and it writes the result as HEIF or [JPEG](#formats/jpeg). Not every `.dng` is a mosaic, either. Apple’s **ProRAW** is a DNG that has already been demosaiced: it holds three channels for each pixel, stored through a curve that saves bits.'),
+    P('A phone does much more. It can merge several exposures, remove noise, sharpen and set a tone, and it writes the result as [HEIF](#images/heic) or [JPEG](#images/jpeg). Not every `.dng` is a mosaic, either. Apple’s **ProRAW** is a DNG that has already been demosaiced: it holds three channels for each pixel, stored through a curve that saves bits.'),
     WIDGET('imgdevelop', id='images-develop', title='Develop it, one switch at a time', about='The raw file of this chapter’s project: 64 by 48 pixels from a made-up camera. White and grey stand at the top left, and red stands below white.', raw=RAW['b64']),
     P('Switch the steps on from left to right and watch the grey patch. Black level alone hardly changes the picture. White balance takes the green cast away, the matrix makes the colours stronger, and the curve makes everything brighter. Then leave out one step in the middle. Black level and white balance belong together: gains multiply the floor too, if it is still there. The fine black and white stripes at the bottom stay coloured whatever you do.'),
 
@@ -225,6 +226,65 @@ blocks = [
     '''),
     P('The same circle, drawn twice from its description. The second grid is truly finer. Enlarging the first grid could only have invented values between its samples, which is [resampling](#opencv/image-resampling).'),
     P('Which should you use? Vector suits whatever was drawn: logos, diagrams, maps and letters. Most fonts are vector pictures too. A vector picture stays sharp at any size, and a program can change a single shape. A photograph has no short list of shapes, so it stays raster. When a drawing must become raster, as an icon or for a service that takes only PNG, keep the vector file as the original and export every size from it.'),
+
+    H2('Inside a JPEG', 'jpeg'),
+    P('''At 6,220,800 bytes for one uncompressed 1920 × 1080 picture, storing raw pixels fills a disk quickly. JPEG (1992) shrinks that file by using two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves. Two of them can throw data away: shrinking the colour, and rounding after the division:'''),
+    ASCII('''
+      RGB pixels
+      ──▶ ⟪c:YCbCr⟫                 split brightness (Y) from colour (Cb, Cr)
+      ──▶ ⟪c:4:2:0⟫                 keep colour at half width and half height: a quarter of it
+      ──▶ ⟪c:8 × 8 blocks⟫          cut each plane into blocks of 64 numbers
+      ──▶ ⟪y:DCT⟫                   rewrite each block as 64 pattern weights: nothing lost yet
+      ──▶ ⟪r:÷ table, round⟫        divide by the quantisation table and round: the lossy step
+      ──▶ ⟪g:zigzag + Huffman⟫      order coarse to fine, code the run of zeros in a few bits
+      ──▶ .jpg
+    '''),
+    P('''The DCT describes each block as a mixture of 64 patterns, from flat to finely chequered, and each weight says how much of one pattern the block holds. The last step in the diagram is [Huffman coding](#codes/huffman): short bit strings for frequent values, which an earlier chapter builds.'''),
+    WIDGET('jpegdct', b64=samples.jpegs()['base']),
+    P('''Things to try: drag the quality to 5 and the picture breaks into its 8 × 8 blocks; click a block on the edge of the monitor and see how many coefficients survive. Switch to **what was lost**: the errors sit on edges and text, never on flat areas. Switch to **Cb** or **Cr**, then compare 4:2:0 with 4:4:4: halving the colour removes three quarters of the colour numbers, and you can hardly see it.
+    That is also why JPEG is the wrong format for screenshots, diagrams and text: sharp edges are exactly what it discards, and PNG keeps every pixel.'''),
+    H3('Baseline and progressive', 'baseline-and-progressive'),
+    P('''A **baseline** JPEG stores each block completely, left to right, top to bottom. A **progressive** JPEG stores the picture in several **scans**: first the average colour of every block (the DC coefficient), then the coarsest patterns, then finer ones, then extra bits of precision. On a slow connection it appears blurry at once and sharpens, instead of arriving one strip at a time. Here your browser decodes both files after receiving only part of them:'''),
+    WIDGET('jpegscans', prog=samples.jpegs()['prog'], base=samples.jpegs()['base']),
+
+    H2('HEIC and AVIF: a photo as items in boxes', 'heic'),
+    P('''Unlike [JPEG](#images/jpeg), which streams its tables and compressed image from start to finish, a modern phone photo is often a **container of items**. **HEIF** (High Efficiency Image File Format) reuses the same [ISO Base Media File Format boxes](#formats/chunks) as MP4: a 4-byte big-endian size, a 4-letter type, and bytes inside. That lets one file hold a main picture, a thumbnail, a depth map, an alpha layer or a grid of tiles side by side, plus an Exif metadata item as described in an earlier chapter's [metadata section](#formats/metadata).'''),
+    P('''The file starts with an `ftyp` box declaring its **brands**, 4-letter codes saying which rules the file follows. A photo encoded with **HEVC** (H.265) uses `heic` (8-bit, 4:2:0) or `heix` (10-bit or wider chroma) and is called **HEIC**. Apple describes HEIC as the default image format for Apple devices, and introduced HEIF/HEVC capture in iOS 11 under **High Efficiency** (choosing **Most Compatible** saves JPEG). A photo encoded with **AV1** uses `avif` and is called **AVIF**. Both list `mif1` among their compatible brands to mark a still-image HEIF container.'''),
+    P('''Next comes `meta`, a container box with 4 extra version-and-flags bytes before its children. Inside `meta`, `hdlr` declares handler type `pict` (still picture), not a video track. Then `pitm` names the **primary item** ID to show first, and `iinf` (holding `infe` entries) gives each item's type and name. Properties live in `iprp`: `ipco` lists size (`ispe`), bit depth (`pixi`), codec setup and colour (`colr`), while `ipma` links those properties to item IDs. Finally, `iref` links derived items to their sources, and `iloc` gives each item's byte offset and length inside `mdat` (or, for a small derived item such as a `grid`, inside `idat`).'''),
+    P('''A typical iPhone HEIC photo uses those links for tiling: the primary item is normally a **`grid`** item, its separate tiles are **`hvc1`** items, and **`iref`** (`dimg`) links the grid to the tiles. The lab below opens a much simpler single-item **AVIF** file: it has only one coded item (`av01`), so there is no `grid`, `iref` or `idat` box.'''),
+    P('''Where HEIC and AVIF differ is the codec layer, licensing and browser support. HEIC stores HEVC video coding (`hvc1`, configuration box `hvcC`), which involves several patent holders and pools. Safari has displayed HEIC since version 17 (WWDC 2023), while Chrome, Edge and Firefox still do not render it natively as of December 2026. AVIF stores AV1 video coding (`av01`, configuration box `av1C`), published under a royalty-free patent licence by the Alliance for Open Media (with conditions) and supported across Chrome, Edge, Firefox and Safari.'''),
+    P('''The next chapter introduces the codecs themselves: [Video](#video/codecs) covers H.265/HEVC and AV1, plus patent licensing statements for H.264 and AV1, while [containers](#video/containers) shows how MP4 marks tracks with codes such as `hvc1` and `av01`.'''),
+    TABLE(['Feature', 'HEIC', 'AVIF'], [
+        ['Container and boxes', 'HEIF / ISOBMFF (`ftyp`, `meta`, `mdat`, optional `idat`)', 'Same HEIF / ISOBMFF (`ftyp`, `meta`, `mdat`, optional `idat`)'],
+        ['Primary image pointer', '`pitm`, `iinf`/`infe`, `iprp`, `iref` (`dimg` for grids), `iloc`', 'Same (`pitm`, `iinf`/`infe`, `iprp`, `iref`, `iloc`)'],
+        ['Common extensions and brands', '`.heic` / `.hif` (`heic`, `heix`, `mif1`)', '`.avif` (`avif`, `mif1`)'],
+        ['Image codec and item type', 'HEVC / H.265 (`hvc1`); typical iPhone primary is `grid` of `hvc1` tiles', 'AV1 (`av01`); our sample has one `av01` item'],
+        ['Codec configuration box', '`hvcC`', '`av1C`'],
+        ['Extra items (tiles, Exif)', 'Supported (`grid`, `iref`, Exif item)', 'Supported (`grid`, `iref`, Exif item)'],
+        ['Patent and browser note', 'Several patent holders and pools; Safari 17+ only (not Chrome, Edge or Firefox as of Dec 2026)', 'Royalty-free AOM patent licence (with conditions); Chrome, Edge, Firefox and Safari'],
+    ], 'HEIC and AVIF: what they share and where they differ'),
+    P('''A JPEG is a single postcard with the picture on the front and a note on the back. A HEIC or AVIF file is a ring binder: the front cover (`ftyp`) names the edition, the contents pages (`meta`) point to each numbered sheet (and note which tiles belong together), and the plastic sleeves (`mdat`) hold the actual pictures.'''),
+    ASCII('''
+      [ftyp: avif | heic, mif1]
+      [meta: hdlr(pict)]
+         |- pitm -> primary item (1 av01 in lab; grid in iPhone HEIC)
+         |- iinf -> infe (av01 | grid + hvc1 tiles)
+         |- iprp -> ipco(ispe, pixi, av1C|hvcC, colr) + ipma
+         |- iref -> dimg (links a grid item to its tile items)
+         `- iloc -> offset, length (mdat, or idat for grid data)
+      [mdat: compressed frame bytes]
+    '''),
+    WIDGET('fmtanat', samples=samples.samples('avif'), title='Inside an AVIF image (HEIF boxes)',
+           sub='A real 632-byte single-item 48 × 32 AVIF built by tools/make_samples.py with Pillow. It shares the HEIF/ISOBMFF box family with HEIC photos (without a tile grid, iref or idat): follow pitm, iinf, iprp and iloc into mdat. Click a byte or a row to inspect it.'),
+
+    H2('Which image format, and why', 'which-format'),
+    P('''Between uncompressed pixels, lossless PNG, and lossy JPEG, HEIC and AVIF, the right choice depends on what the picture shows and what you plan to do with it next. Use this table to match each kind of image to the format that keeps what matters without wasting space.'''),
+    TABLE(['Picture', 'Use', 'Why'], [
+        ['a photograph', 'JPEG, HEIC (iPhone), WebP or AVIF', 'lossy coding hides its losses in natural texture; files are 10 to 20 times smaller than lossless'],
+        ['a screenshot, diagram, logo or text', 'PNG (or lossless WebP); SVG for drawings kept as vector', 'lossless: sharp edges and flat colours stay exact; SVG scales cleanly at any size'],
+        ['something you will edit again', 'a lossless format', 'every JPEG save rounds again, so the damage builds up'],
+        ['an animation', 'a video format, animated WebP or APNG', 'GIF is limited to 256 colours per frame'],
+    ], 'Which image format, and why'),
 
     H2('Common mistakes', 'mistakes'),
     UL('Averaging stored values as if they were light. On most photographs the result is only slightly too dark, so nobody notices until fine detail disappears.',
@@ -353,6 +413,19 @@ blocks = [
           Q('How must a browser treat a picture without a profile?', [('As Display P3', False), ('As the space of the screen', False), ('As sRGB', True)], 'That is why a wide-gamut picture looks dull once its label is gone.'),
           Q('What does bracketing add?', [('Measurements outside the range of one exposure', True), ('A nicer curve', False), ('More pixels', False)], 'The curve comes later and only rearranges what was measured.'),
           Q('What happens when an SVG is enlarged tenfold?', [('Pixels are interpolated', False), ('The file becomes ten times larger', False), ('The shapes are drawn again', True)], 'The file holds instructions, not samples.')),
+    CHECK('fmt-heic-check', 'JPEG, HEIC and AVIF check',
+          Q('In a HEIF or AVIF file, which box tells a decoder the exact byte offset and length of an item\'s data (inside `mdat`, or `idat` for a small derived item)?',
+            [('`iloc` (Item Location)', True), ('`pitm` (Primary Item)', False), ('`ispe` (Image Spatial Extents)', False), ('`ftyp` (File Type)', False)],
+            '`iloc` holds the byte offset and length of each item\'s extents inside the file. `pitm` only names which item ID to display first, `ispe` stores pixel width and height, and `ftyp` declares format brands.'),
+          Q('If you compare a typical iPhone HEIC photo and our single-item AVIF sample inside a box viewer, what differs?',
+            [('The brands, codec item type, config box and image bytes', True), ('AVIF uses PNG chunks while HEIC uses ISO boxes', False), ('Only HEIC can store an `Exif` item or tile grid', False), ('HEIC stores pixels uncompressed inside `ipco`', False)],
+            'Both use the same HEIF/ISOBMFF box family (`ftyp`, `meta`, `pitm`, `iinf`, `iprp`, `iloc`, `mdat`). The codec layer and tiling differ: a typical iPhone HEIC photo links `hvc1` tiles to a `grid` primary via `iref` (`dimg`) with `hvcC`, while our AVIF sample has one `av01` item with `av1C`.'),
+          Q('In `ipma`, an item property link can set its high bit (`0x80`) to mark a property as essential. What does that mean for a reader?',
+            [('The reader must understand that property (such as `av1C`) to decode the item safely', True), ('The item is a hidden thumbnail', False), ('The file contains unencrypted camera GPS tags', False), ('The bytes in `mdat` are stored little-endian', False)],
+            'Marking a property essential tells decoders not to ignore it, unlike an optional descriptive property. Hidden items are flagged elsewhere, GPS metadata lives in an Exif item, and ISO box sizes are big-endian.'),
+          Q('Which step of JPEG compression actually loses information?',
+            [('Converting RGB to YCbCr', False), ('The DCT', False), ('Dividing the DCT coefficients by the quantisation table and rounding', True), ('Huffman coding', False)],
+            'The DCT only re-expresses 64 pixels as 64 pattern weights, and Huffman coding is lossless. Rounding after division is where detail goes, most of all for the fine patterns, which have the biggest divisors. (Shrinking the colour planes to 4:2:0 also discards data, but it is optional.)')),
     PROJECT('images-project', 'Develop a raw photograph yourself', 'core', 90, ['struct', 'DNG', 'demosaicing', 'PNG'],
             P('You get a raw file, and you write the program that turns it into a picture. You need Python 3 and nothing else: no camera and no image library. The file comes from a made-up camera, 64 pixels wide and 48 high. It shows four grey patches, four coloured ones and a strip of one-pixel stripes. Because the scene is known, you can check every number.'),
             WIDGET('wavedl', title='Files for the project', about='The raw file and the frame of your program. Do not open the picture in another program yet.', files=[RAW, shipped('develop.py')]),
@@ -474,7 +547,7 @@ blocks = [
        '[Library of Congress on DNG](https://www.loc.gov/preservation/digital/formats/fdd/fdd000188.shtml) and [ExifTool’s list of tags](https://exiftool.org/TagNames/EXIF.html)',
        '[Capture and process ProRAW images](https://developer.apple.com/videos/play/wwdc2021/10160/), Apple; [iPhone HDR settings](https://support.apple.com/guide/iphone/adjust-hdr-camera-settings-iph2cafe2ebc/ios), Apple; [Ultra HDR](https://developer.android.com/media/platform/hdr-image-format), Android: gain maps',
        '[Wyman, Sloan and Shirley](https://jcgt.org/published/0002/02/01/paper.pdf) (2013): the outline of the chromaticity diagram in the lab'),
-    P('Light became numbers, and the numbers became colours again. Next: [Video: Frames and Codecs](#video) puts such pictures one after another and gives them a clock.'),
+    P('Light became numbers, the numbers became colours and compressed files, and now you can pick the right image format. Next: [Video: Frames and Codecs](#video) puts such pictures one after another and gives them a clock.'),
 ]
 
 terms = [
@@ -499,20 +572,37 @@ terms = [
     ('tone mapping', 'squeezing a wide range of light into the range that a file or screen can show'),
     ('raster graphics', 'a picture stored as a grid of samples'),
     ('vector graphics', 'a picture stored as shapes, which are drawn into a grid when it is shown'),
+    ('YCbCr', 'brightness (Y) plus two colour differences (Cb, Cr): how JPEG and video store colour, so the colour can be kept at lower resolution'),
+    ('chroma subsampling', 'storing colour at lower resolution than brightness; 4:2:0 keeps one colour sample per 2 × 2 pixels'),
+    ('DCT', 'discrete cosine transform: rewrites an 8 × 8 block of pixels as the weights of 64 standard patterns'),
+    ('quantisation (JPEG)', 'dividing each DCT weight by a number from a table and rounding: the lossy step of JPEG, set by the quality'),
+    ('progressive JPEG', 'a JPEG stored in several scans, coarse to fine, so a partial download shows the whole picture blurred'),
+    ('HEIF', 'High Efficiency Image File Format: a still-image container built on ISO Base Media File Format boxes, holding items such as photos, thumbnails, grids and Exif metadata'),
+    ('HEIC', 'a HEIF image encoded with HEVC (H.265), using brands such as heic or heix; Apple calls it the default image format for Apple devices'),
+    ('AVIF', 'a HEIF image encoded with AV1, using the avif brand and av01 item type'),
+    ('ISOBMFF', 'ISO Base Media File Format: the box-based container shared by MP4, MOV, HEIF and AVIF'),
+    ('primary item', 'the item ID named in a HEIF or AVIF file\'s pitm box as the main image to display'),
+    ('item location', 'the iloc table entry giving each item\'s byte offset and length inside a HEIF or AVIF file'),
 ]
 
 CHAPTER = chapter('images', 'Digital Images: From Light to Numbers',
-                  'How light becomes numbers, and how to develop a raw file yourself.', 'sound', 135,
+                  'How light becomes numbers, how JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.', 'sound', 160,
                   ['Follow a pixel from photons to number, and say what clipping loses',
                    'Demosaic a Bayer grid, and explain false colour',
                    'Convert between sRGB values and light',
                    'Name a colour space, spot a colour outside its gamut, and tell assign from convert',
                    'Develop a small DNG in Python',
                    'Say what bracketing adds and what tone mapping only rearranges',
-                   'Choose between raster and vector'],
+                   'Choose between raster and vector',
+                   'Explain how JPEG stores a photo (YCbCr, 8 × 8 blocks, DCT, quantisation)',
+                   'Trace how a HEIF/ISOBMFF photo finds its main picture through pitm, iinf/infe, iprp, iref (for tiled grid photos) and iloc, instead of reading straight from a scan header like JPEG',
+                   'Explain what HEIC and AVIF share (the ISO box container and item layout) and where they differ (brands, item type, codec configuration box, patent licensing and browser support)',
+                   'Choose between lossy and lossless image formats for photos, drawings, editing and animation'],
                   blocks, terms, level='intermediate', part='algo', file='0334-images.gm', needs=['formats', 'sound', 'py-data'],
                   summary=['A sensor counts light between a floor and a ceiling. What reaches the ceiling is lost.',
                            'Filters let each photosite measure one colour. The other two are guessed from its neighbours.',
                            'Stored values have passed through a curve, so averages belong on the light, not on the numbers.',
                            'Three numbers mean a colour only together with a colour space, and a profile names it.',
-                           'Developing a raw file is a chain of five steps that you can write yourself.'])
+                           'Developing a raw file is a chain of five steps that you can write yourself.',
+                           'JPEG throws data away when it shrinks the colour and when it rounds after dividing the DCT weights.',
+                           'HEIC and AVIF wrap compressed photos as items inside ISO boxes; meta points to the picture through pitm, iinf, iprp, iref (for grids) and iloc.'])

@@ -38,7 +38,7 @@ blocks = [
 
     H2('Analogue video: before the numbers', 'analog'),
     P('Before video was numbers, a camera scanned the scene line by line and sent a voltage that followed the brightness. Pulses in the same signal told the receiver where each line and each field began. **Blanking**, the pause between lines and between frames, survives in [HDMI timing](#hdmi/timing).'),
-    P('**Composite video** puts everything in one signal: brightness, two colour-difference signals (like Cb and Cr in [JPEG](#formats/jpeg)) carried on a higher frequency, and the sync pulses. In the United States, colour had to fit a signal designed for black and white. The rules tied the line and field rates to the colour frequency, and the field rate came out at 59.94 instead of 60. That is where 29.97 frames a second comes from.'),
+    P('**Composite video** puts everything in one signal: brightness, two colour-difference signals (like Cb and Cr in [JPEG](#images/jpeg)) carried on a higher frequency, and the sync pulses. In the United States, colour had to fit a signal designed for black and white. The rules tied the line and field rates to the colour frequency, and the field rate came out at 59.94 instead of 60. That is where 29.97 frames a second comes from.'),
     RUN('''
     colour = 63 / 88 * 5_000_000       # colour frequency, Hz
     line = colour * 2 / 455            # lines a second (227.5 waves each)
@@ -57,7 +57,7 @@ blocks = [
     P('The historical timing is from [47 CFR 73.682, January 2024](https://www.ecfr.gov/api/renderer/v1/content/enhanced/2024-01-01/title-47?part=73&section=73.682). [ITU-R BT.601](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf) specifies digital sampling. The [RP2040 hardware guide](https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf) shows wiring for VGA.'),
 
     H2('Uncompressed video: count the bytes', 'raw'),
-    P('**Uncompressed video** stores every sample of every frame, like posting a film as one photograph per envelope. The sum is a multiplication: width × height × bits per pixel × frames a second. Bits per pixel depend on how much colour is kept, as in [JPEG](#formats/jpeg). With 8-bit values, full colour sampling (4:4:4) needs 24 bits per pixel. Sampling colour every second pixel across (4:2:2) needs 16. One pair of colour values per two-by-two block (4:2:0) needs 12. [HDMI chroma](#hdmi/chroma) explains the names. So a 1920 × 1080 frame in 4:2:0 is 3,110,400 bytes.'),
+    P('**Uncompressed video** stores every sample of every frame, like posting a film as one photograph per envelope. The sum is a multiplication: width × height × bits per pixel × frames a second. Bits per pixel depend on how much colour is kept, as in [JPEG](#images/jpeg). With 8-bit values, full colour sampling (4:4:4) needs 24 bits per pixel. Sampling colour every second pixel across (4:2:2) needs 16. One pair of colour values per two-by-two block (4:2:0) needs 12. [HDMI chroma](#hdmi/chroma) explains the names. So a 1920 × 1080 frame in 4:2:0 is 3,110,400 bytes.'),
     RUN('''
     for w, h, fps in (1920, 1080, 25), (3840, 2160, 60):
         bps = w * h * 12 * fps          # 8-bit 4:2:0
@@ -120,7 +120,7 @@ blocks = [
     P('Apple describes the [QuickTime File Format](https://developer.apple.com/documentation/quicktime-file-format). The [MP4 Registration Authority](https://mp4ra.org/registered-types/codecs) lists the codec marks, and the [WebM Project](https://www.webmproject.org/about/) describes its use of Matroska, which is specified in [RFC 9559](https://www.rfc-editor.org/rfc/rfc9559).'),
 
     H2('Key frames and prediction', 'key-frames'),
-    P('Neighbouring frames are nearly the same, so an encoder predicts and stores only the miss (its error). [Lossy compression](#codes/lossy) has a lab that shows the search: cut the frame into blocks, find where each block was before, store that offset (a **motion vector**) and the small leftover (the **residual**). The residual is transformed and rounded as in [JPEG](#formats/jpeg).'),
+    P('Neighbouring frames are nearly the same, so an encoder predicts and stores only the miss (its error). [Lossy compression](#codes/lossy) has a lab that shows the search: cut the frame into blocks, find where each block was before, store that offset (a **motion vector**) and the small leftover (the **residual**). The residual is transformed and rounded as in [JPEG](#images/jpeg).'),
     P('An **intra** block is coded on its own. An **inter** block is predicted from another picture.'),
     UL('An **I-frame** uses only itself.',
        'A **P-frame** can predict from pictures decoded before it, and may still code a difficult block on its own.',

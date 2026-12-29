@@ -2084,12 +2084,6 @@
      "about": "And for macOS: a header, then a list of load commands that say what goes where."
     }
    ],
-   "jpeg": [
-    {
-     "poster": "jpg",
-     "about": "Every segment begins with ff and a letter. Follow them from the start marker to the point where the compressed picture begins."
-    }
-   ],
    "metadata": [
     {
      "poster": "exif",
@@ -2117,6 +2111,14 @@
     {
      "poster": "bplist",
      "about": "A binary property list, the form in which most settings of your Mac are stored. The table of places at the end tells the reader where every object is."
+    }
+   ]
+  },
+  "images": {
+   "jpeg": [
+    {
+     "poster": "jpg",
+     "about": "Every segment begins with ff and a letter. Follow them from the start marker to the point where the compressed picture begins."
     }
    ]
   },
