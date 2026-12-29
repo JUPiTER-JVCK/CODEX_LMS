@@ -20,8 +20,8 @@ The archive itself was read on the same day, unpacked on Gotti's Mac. Nothing in
   (CycleChain, 2026). One helper, `pe-traits.ts`, also credits `pefile` (Ero Carrera, MIT).
 - **The folders are mixed.** GPL patterns and Corkami files lie beside the File Anatomy files of the same format, for example in
   `Audio/FLAC/Patterns/ImHex`. Only folders named `File Anatomy` are a source.
-- **Flagged files are unpacked.** 31 of the 36 lie at the path that `Safety-Labels.csv` gives. The other five were not found there: the two
-  EICAR tests, the CVE sample, the antivirus alert and the PDF that launches a program.
+- **Flagged files are unpacked.** All 36 files of `Safety-Labels.csv` lie in the folder. Five have lost the warning in their name, for example
+  `[AV TEST] eicar14.rar`, which is there as `eicar14.rar`. (Corrected after Phase 0: an earlier version said that these five were not found.)
 
 **Not checked:** the claims in the articles' prose, the 526 web links, whether each poster carries a CC BY notice, and the parsers in a build.
 

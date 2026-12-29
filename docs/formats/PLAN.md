@@ -1,7 +1,8 @@
 # CODEX_LMS: file formats from `reading material.zip`
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
-> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved by Gotti on 29 December 2026. Next: Phase 0.**
+> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved and Phase 0 checked on 29 December 2026.
+> Next: the three fixes in [phase0-review.md](phase0-review.md), then Phase 1, beginning with the brief for J1.**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
@@ -12,7 +13,7 @@ again by our own script. Each piece passes through a brief, an independent check
 
 ## 1. Decisions
 
-Gotti accepted all six as recommended on 29 December 2026.
+Gotti accepted all six as recommended on 29 December 2026. After Phase 0 he decided a seventh on the same day.
 
 | # | Question | Decision |
 | --- | --- | --- |
@@ -22,12 +23,13 @@ Gotti accepted all six as recommended on 29 December 2026.
 | 4 | Missing Corkami posters? | Yes, but only those with a CC BY notice, and you pick from the list |
 | 5 | Branch? | `expand/formats` from `main`. Until pull request 122 is merged, start it from `expand/media`, which is `main` plus these two documents |
 | 6 | The exclusions of the artefact? | Confirm all. Also ship no `.ksy`, no `.hexpat` and no preset file |
+| 7 | Do J4 and J5 repeat the book? | **J4 is dropped**, because `itp-cert#der` already teaches it. **J5 is smaller:** one page of rows, without the file header |
 
 ## 2. Rules for this round
 
 1. The rules in `CLAUDE.md`, `docs/restructure/STYLE.md` and `docs/ui/STYLE.md` apply unchanged.
 2. **The archive stays outside the repo.** No file in it is executed. The 36 files in `Safety-Labels.csv` are not opened, not even in a
-   preview: 31 of them are already unpacked.
+   preview: all of them are already unpacked, five without the warning in their name.
 3. **GPL material is not a source.** Do not translate, port or paraphrase an ImHex pattern. Write a parser from the specification, or from
    a File Anatomy source file. The folders are mixed: **only folders named `File Anatomy` are a source**, never `ImHex` or `Corkami` beside them.
 4. **An article is a claim, not a fact.** Every number, offset and field name is confirmed at the specification or by reading a real file.
@@ -44,7 +46,7 @@ Gotti accepted all six as recommended on 29 December 2026.
 | HTML study page | Nothing | It repeats the article and the viewer. Never embed a page or a frame |
 | Interactive viewer | `WIDGET('fmtanat', ...)` with a new parser | The book's own colours, light and dark, keyboard and phone. The text of every field is written and checked like prose |
 | Diagram or picture | `ASCII(...)`, on the grid that `tools/lint_ascii.py` checks | Redrawn. Left out where the lab beside it shows the same |
-| Sample file or preset | A file in `data/samples/`, made by `tools/make_samples.py` | Made again, as small as possible, with invented names and fixed dates. If it cannot be made, the format gets text and no lab. A certificate has a new signature on every run, so its file is made once and its checksum recorded |
+| Sample file or preset | A file in `data/samples/`, made by `tools/make_samples.py` | Made again, as small as possible, with invented names and fixed dates. If it cannot be made, the format gets text and no lab. |
 | `.ksy`, `.hexpat` | Nothing | May confirm a field after its licence header is read. GPL files are not opened |
 | Table of web links | Sources in the brief, and links under "See it for real" | Each link opened and read. Only those that a claim needs |
 | Commands and their output | `TERM` or a command card | Run it. A Mac command that was not run is marked NOT RUN, and Gotti is asked for its output |
@@ -69,7 +71,7 @@ Gotti accepted all six as recommended on 29 December 2026.
 | Inside TIFF, EXIF and ICC profiles | 🟢 | `formats#metadata`, `images#profiles` | Skip |
 | File forensics: overlays, polyglots, carving | 🟡 | Polyglots: `formats#polyglots`, `sec-files`. Carving: one sentence, although `forensics` names `formats` as its home | **J2** |
 | Inside a HEIC photo | 🟡 | Two table rows and one sentence | **J3** |
-| Inside an X.509 certificate | 🟡 | `crypto-pki#x509` names DER, but no byte is shown | **J4** |
+| Inside an X.509 certificate | 🟢 | `itp-cert#der`, with a lab that shows every byte of four certificates | Skip. `crypto-pki#x509` gets at most two sentences and a link to it; the lead places them with J5 |
 | Inside an AAC file | 🟡 | `sound#smaller`, `ble` name the codec | **J6**, explorer |
 | Compression inside files | 🟡 | `codes#lz` names DEFLATE in ZIP, gzip and PNG. zlib is mentioned, its two header bytes are not | One table in `codes#lz`: raw DEFLATE, zlib and gzip side by side. The lead places it with J2; no lab |
 | Why BMP images are stored upside down | 🟡 | `formats#anatomy` says that, not why | One sentence. The article cites Raymond Chen of Microsoft: compatibility with OS/2, where y counts from the bottom. Read that source first |
@@ -92,7 +94,7 @@ Gotti accepted all six as recommended on 29 December 2026.
 | Minecraft region file | 🔴 | – | Leave out |
 | Minecraft NBT, Warcraft PUD, Heroes BMP | 🔴 | – | Leave out |
 
-**The count:** 9 taught, 6 partly there, 17 missing. Of the 17, 7 are used and 10 are left out. "Missing" means that a search of `chapters/`,
+**The count:** 10 taught, 5 partly there, 17 missing. Of the 17, 7 are used and 10 are left out. "Missing" means that a search of `chapters/`,
 `data/base/` and `data/blocks/` found no explanation.
 
 ### The jobs
@@ -102,11 +104,10 @@ Gotti accepted all six as recommended on 29 December 2026.
 | J1, pilot | `formats` (145) | `packages`, after `mac-formats` | Programs that arrive in a package: DEB is an `ar` archive with two tar files, MSI a compound file, DMG a disk image with its description at the end. Links to `xar` and APK | `deb` |
 | J2 | `formats` | `carving`, after `polyglots` | Find a file by its signature alone; why carving fails on scattered pieces; data after the end of a file | One Python exercise, no lab |
 | J3 | `formats` | `heic`, after `jpeg` | A photo as items in ISO boxes: which box says where the picture is | `avif`: the same boxes, and more browsers can show it |
-| J4 | `crypto-pki` (95) | `der`, after `x509` | The certificate as bytes: type, length, value again | `der` |
-| J5 | `db-engine` (155) | Subsection `page-bytes` in `pages` | The first 100 bytes of an SQLite file and one page of rows | `sqlite` |
+| J5 | `db-engine` (155) | Subsection `page-bytes` in `pages` | One table page, byte by byte: its header, the list of cell pointers and one row. The file header is not repeated: link to `itp-phone#practice`, and to `itp-phone#deleted` for deleted rows | `sqlite` |
 | J6 | `posters` (5) | `explorer`, before `read` | Formats no chapter needs, beginning with FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class, TIFF. Second group: AIFF, CAF, RF64, ISO 9660, UDF, DICOM | Up to 12 in each group |
 
-J1 to J3 together may add at most 55 minutes to `formats`. `sec-supply` gets at most two sentences and a link to `formats#packages`:
+J4 was dropped, and its number is not used again. J1 to J3 together may add at most 55 minutes to `formats`. `sec-supply` gets at most two sentences and a link to `formats#packages`:
 installer scripts run with the rights of the installer. `sound`, `video` and `forensics` get at most one link each.
 
 ## 5. The viewer
@@ -114,7 +115,7 @@ installer scripts run with the rights of the installer. `sound`, `video` and `fo
 A parser is a function `P.ID(bytes)` that returns `{kind, fields}`. A field is made with `F(list)(offset, size, name, value, group, note)`.
 `src/ws-9-fmt-c.js` is the model.
 
-- **J1 to J5** use short parsers written by hand in the new file `src/ws-9-fmt-e.js`. They belong to the lesson, so they show only the fields
+- **J1, J3 and J5** use short parsers written by hand in the new file `src/ws-9-fmt-e.js`. They belong to the lesson, so they show only the fields
   that the text explains.
 - **J6** uses File Anatomy's parsers through an adapter. `packages/fileanatomy/` builds `src/packs/anatomy.js.gz`, on the pattern of
   `packages/apex/`, with only the parsers that a page uses. CI rebuilds it and compares.
@@ -132,7 +133,7 @@ A parser there is `parser(b: Uint8Array, B: Builder)`, and `builder(translator('
 - **Start with FLAC and Matroska.** If either cannot be built this way, stop and report. Do not fall back to embedding the interface.
 - **Every name and description is prose.** It is checked for style, British spelling and truth like a chapter. Corrections go into a list in
   `packages/fileanatomy/`, not into the copied source.
-- The first eight formats are about 356 KB of source with both languages. Measure the pack after two formats, before the other six.
+- The first eight formats need about 560 KB of source with their helpers, both groups about 940 KB, in both languages. Measure the pack after two formats, before the other six.
 - `NOTICE.md` names CycleChain and Apache-2.0. The `LICENSE` and `NOTICE` files stay in the package, and changed files say that they were
   changed. `pe-traits.ts` is not used; it would also need the MIT notice of `pefile`.
 
@@ -154,7 +155,9 @@ A parser there is `parser(b: Uint8Array, B: Builder)`, and `builder(translator('
 
 ### Phase 1: briefs
 
-- [ ] One agent writes `docs/formats/research/JOB.md` and `JOB-checks.py`, following `.claude/agents/researcher.md`.
+- [ ] J1 first. The other briefs follow once its check says PASS, so that they copy a form that works. J6 gets one brief for each group.
+- [ ] One agent writes `docs/formats/research/JOB.md` and `JOB-checks.py`, following `.claude/agents/researcher.md`. Where that file
+      or `brief-checker.md` says `docs/media/`, read `docs/formats/`.
 - [ ] Another agent checks it, following `brief-checker.md`: `JOB.review.md`, first line PASS or FIX.
 - **Accept:** each printed offset, size and number stands in the checks file, which exits 0. Each brief has the minutes by the formula, the new
   IDs, the exact text of every field, the changes for the lead and its sources.
@@ -172,10 +175,10 @@ A parser there is `parser(b: Uint8Array, B: Builder)`, and `builder(translator('
 
 ### Phase 3: the other jobs
 
-- [ ] J2, then J3, one after the other, because they edit the same chapter. J4 and J5 can run beside them.
+- [ ] J2, then J3, one after the other, because they edit the same chapter. J5 can run beside them.
 - [ ] J6 last: FLAC and Matroska first, then groups of at most 12 formats.
 - [ ] Each job repeats the steps of the pilot.
-- **⛔ Gate 4:** one for J2 to J5, and one for each group of J6.
+- **⛔ Gate 4:** one for J2, J3 and J5, and one for each group of J6.
 
 ### Phase 4: release
 
@@ -226,15 +229,22 @@ section there too: the text must be complete without the lab.
 ## 9. Message for Antigravity
 
 ```text
-Gate 1 is approved with a new plan. Your Options A, B and C are replaced.
-Run git fetch origin. If docs/formats/PLAN.md is in origin/main, create the branch expand/formats from
-origin/main. If not, create it from origin/expand/media, which is main plus the two documents.
+Phase 0 is checked. sources.md passes, coverage.md needs three fixes, and Gotti has dropped J4 and made J5 smaller.
 
-Read docs/formats/gate1-review.md, then docs/formats/PLAN.md. Read CLAUDE.md, docs/restructure/STYLE.md
-and docs/ui/STYLE.md as well. The current plan is not the one AGENTS.md names.
+1. On the branch expand/formats, run git fetch origin, then git merge origin/expand/media.
+2. Read docs/formats/phase0-review.md and read docs/formats/PLAN.md again. The plan has changed.
+3. Fix the three rows in docs/formats/coverage.md that the review names. X.509 becomes taught, with the home
+   itp-cert#der and no job. Correct the counts and the notes at the end to match. In sources.md, move the
+   X.509 article, parser and guide from used to excluded, and correct the totals.
+4. Write the brief for J1 only: docs/formats/research/J1.md and J1-checks.py, as Phase 1 of the plan says.
+   Follow .claude/agents/researcher.md, but use docs/formats/ where it says docs/media/.
+   Confirm every fact at a primary source. Run the checks file until it exits 0.
+5. Run python3.12 tools/consistency.py. If it cannot list the terminal reader's chapters, run npm ci in
+   apps/tui first.
 
-Do Phase 0 only, on the branch expand/formats. Change no chapter and add no code.
-Keep the archive outside the repository. Run nothing from it and do not open the 36 files in Safety-Labels.csv.
-Use only folders named "File Anatomy" as a source.
-Then stop and show me coverage.md and sources.md.
+Change no chapter and add no code to the book. Run nothing from the archive and do not open the 36 files in
+Safety-Labels.csv. Use only folders named "File Anatomy" as a source.
+
+Commit and push expand/formats. Do not push to main and do not merge into it. Then stop, show me J1.md, and
+wait. Another agent checks the brief before you write the next one.
 ```
