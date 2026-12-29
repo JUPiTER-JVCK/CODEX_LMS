@@ -131,8 +131,7 @@ blocks = [
     P('DisplayPort is the other common link to a screen. VESA, which also wrote E-EDID, publishes it. It comes as its own socket, as the smaller Mini DisplayPort, and inside USB-C. A version of it, embedded DisplayPort, connects the panel inside most laptops. Much of this chapter still applies: the screen describes itself with EDID or DisplayID, a hot plug wire announces it, and the link must be fast enough for the mode.'),
     P('The difference is in how the picture travels. HDMI’s TMDS mode sends a clock on its own pair, and pixels in step with it. DisplayPort has no clock pair. The clock is folded into the data, and everything goes in **packets**, small pieces that each say what they hold: pixels, sound, or a description of the frame’s size and blanking. The pairs that carry them are the **main link**. It runs one way, from source to display, on one, two or four **lanes**. A lane is one differential pair.'),
     ASCII('''
-             main link: 1, 2 or 4 lanes
-    ⟪c:SOURCE⟫ ⟪m:============================>⟫ ⟪c:DISPLAY⟫
+    ⟪c:SOURCE⟫ ⟪m:= main link, 1/2/4 lanes ==>⟫ ⟪c:DISPLAY⟫
            ⟪y:<----- AUX: both ways ------>⟫
            ⟪w:<----- hot plug: one wire ---⟫
     '''),
@@ -149,13 +148,14 @@ blocks = [
     P('Coding costs something, as it does in TMDS. With 8b/10b, 80% of the bits carry data. The ultra-high rates, UHBR, use 128b/132b and lose far less: the last three rows include error correction, so 96.7% of the bits are data.'),
     P('To see whether a mode fits, multiply the pixel clock by the bits per pixel, and compare that with the data the lanes carry. The clocks are the ones in [the timing section](#hdmi/timing).'),
     RUN('''
-for name, clock, bpp in [("4K60 8-bit", 594, 24), ("4K60 10-bit", 594, 30), ("4K120 8-bit", 1188, 24)]:
-    print(name, round(clock * bpp / 1000, 3))
+modes = [("4K60", 594, 8), ("4K60", 594, 10), ("4K120", 1188, 8)]
+for mode, clock, bits in modes:
+    print(mode, bits, "bits:", round(clock * 3 * bits / 1000, 3))
 for rate in (5.4, 8.1):
     print(rate, "on 4 lanes:", round(4 * rate * 8 / 10, 2))
 ''',
-        out='4K60 8-bit 14.256\n4K60 10-bit 17.82\n4K120 8-bit 28.512\n5.4 on 4 lanes: 17.28\n8.1 on 4 lanes: 25.92\n'),
-    P('4K60 in 10-bit colour needs 17.82, a little more than four lanes of HBR2 give. Four lanes of HBR3 carry it.'),
+        out='4K60 8 bits: 14.256\n4K60 10 bits: 17.82\n4K120 8 bits: 28.512\n5.4 on 4 lanes: 17.28\n8.1 on 4 lanes: 25.92\n'),
+    P('4K60 in 10-bit colour needs 17.82, a little more than four lanes of HBR2 give. Four lanes of HBR3 carry it. (The TMDS rate of 8-bit 4K60 is 17.82 too, but there 30 bits were 24 after coding. Here they are 30 before it.)'),
     lab('lab-hdmi-dp-link'),
     P('Those clocks come from the television list. A computer monitor may ask for **reduced blanking**, which spends less time outside the picture: one such 4K60 timing has a clock of 522.614 MHz instead of 594.'),
     P('A mode can also fit with fewer colour samples ([4:2:0](#hdmi/chroma)), or with **Display Stream Compression** (DSC). DSC squeezes the picture before sending it, by up to about 3 to 1. VESA calls the result visually lossless: a typical viewer would in most cases see no difference. DisplayPort 1.4 added it in 2016.'),
@@ -164,13 +164,13 @@ for rate in (5.4, 8.1):
 
     H3('AUX, hot plug and link training', 'dp-aux'),
     P('Beside the main link runs one more pair, the **AUX channel**. It is slow, about 1 Mbit/s, and it works in both directions, one at a time. The source starts every exchange, and a message carries at most 16 bytes of data. HDMI has a display data channel for EDID; DisplayPort reads the same EDID with messages on AUX.'),
-    P('AUX also reads the **DPCD** (DisplayPort Configuration Data), a table of numbered registers in the display, where it states what its receiver can do. A register here is one byte with an address. Address 0 holds the table’s revision, address 1 the highest link rate and address 2 the highest lane count. In the lane byte, the low five bits are the count and the others are flags.'),
-    TABLE(['Byte at address 1', 'Highest rate, Gbit/s per lane'], [
+    P('AUX also reads the **DPCD** (DisplayPort Configuration Data), a table of numbered registers (one byte each) in the display, where it states what its receiver can do. Address 0 holds the table’s revision, address 1 the highest link rate and address 2 the highest lane count. In the lane byte, the low five bits are the count; the others are flags.'),
+    TABLE(['Byte at address 1', 'Gbit/s per lane'], [
         ['06', '1.62'],
         ['0A', '2.7'],
         ['14', '5.4'],
         ['1E', '8.1'],
-    ], 'The rate byte, in hexadecimal. UHBR rates are listed elsewhere in the DPCD.'),
+    ], 'The rate byte, in hexadecimal. UHBR rates stand elsewhere.'),
     P('The hot plug wire has two messages. It rises when the display is ready to answer. Later, a short pulse on it means: something changed, read me again.'),
     P('Before a picture can be shown, the two ends **train** the link.'),
     OL('The source reads the EDID and the DPCD.',
@@ -191,7 +191,7 @@ for rate in (5.4, 8.1):
     P('A DisplayPort source often has to drive an HDMI screen. Two kinds of adapter do it.'),
     P('Many DisplayPort sockets are **dual-mode**, written DP++. Such a socket detects an HDMI adapter and stops speaking DisplayPort. It sends TMDS instead, three lanes as data and one as the clock, and its AUX pins act as the display data channel. The adapter has little to do but change voltage levels. It is called **passive**, although it has electronics, powered from the socket.'),
     P('Its limits are TMDS limits. The first kind, type 1, stops at a 165 MHz TMDS clock: enough for 1080p60, at 148.5 MHz. A type 2 adapter states its own limit in a register. The packaging should name the largest mode.'),
-    P('An **active** adapter receives real DisplayPort and builds a new HDMI signal with its own chip. It does not rely on DP++. Think of a bilingual clerk. With one, a visitor needs only a signpost; without, an interpreter.'),
+    P('An **active** adapter receives real DisplayPort and builds a new HDMI signal with its own chip. It does not rely on DP++. Think of a bilingual clerk. With one, a visitor needs only a signpost. Without one, the visitor needs an interpreter.'),
     P('The trick lives in the DisplayPort socket, so a passive adapter works one way: from a DP++ source to an HDMI screen. An HDMI output has no second language to switch to. To feed a DisplayPort monitor from it you need an active converter that takes HDMI in and sends DisplayPort out. A converter is usually built for one direction, and may need power of its own.'),
     ASCII('''
     ⟪d:SOCKET⟫                              ⟪d:SCREEN⟫
@@ -334,28 +334,28 @@ def dp_fits(dpcd, clock_mhz, bpp):
     return True
 ''',
        check='''
-def link(data, rate, lanes):
+def _link(data, rate, lanes):
     got = dp_link(bytes(data))
     assert (round(got[0], 3), got[1]) == (rate, lanes), f"bytes {bytes(data).hex(' ')}: {got} instead of {(rate, lanes)}"
 
-def fits(data, clock, bpp, expected, about):
+def _fits(data, clock, bpp, expected, about):
     got = dp_fits(bytes(data), clock, bpp)
     assert got is expected, f"{about}: {got} instead of {expected}"
 
-a, b = [0x14, 0x1E, 0xC4], [0x12, 0x14, 0xC4]
-link(a, 8.1, 4)
-link(b, 5.4, 4)
-link([0x11, 0x0A, 0x82], 2.7, 2)
-link([0x11, 0x06, 0x81], 1.62, 1)
-link([0x14, 0x1E, 0xE4], 8.1, 4)
-fits(a, 594, 30, True, "17.82 on four lanes of 8.1")
-fits(b, 594, 30, False, "17.82 on four lanes of 5.4")
-fits(b, 594, 24, True, "14.256 on four lanes of 5.4")
-fits(a, 1188, 24, False, "28.512 on four lanes of 8.1")
-fits([0x14, 0x1E, 0xC2], 594, 24, False, "14.256 on two lanes of 8.1")
-fits(b, 569, 30, True, "17.07 on four lanes of 5.4")
-fits(b, 580, 30, False, "17.4 on four lanes of 5.4")
-fits([0x11, 0x0A, 0x84], 360, 24, True, "8.64 on four lanes of 2.7, an exact fit")
+_new, _old = [0x14, 0x1E, 0xC4], [0x12, 0x14, 0xC4]
+_link(_new, 8.1, 4)
+_link(_old, 5.4, 4)
+_link([0x11, 0x0A, 0x82], 2.7, 2)
+_link([0x11, 0x06, 0x81], 1.62, 1)
+_link([0x14, 0x1E, 0xE4], 8.1, 4)
+_fits(_new, 594, 30, True, "17.82 on four lanes of 8.1")
+_fits(_old, 594, 30, False, "17.82 on four lanes of 5.4")
+_fits(_old, 594, 24, True, "14.256 on four lanes of 5.4")
+_fits(_new, 1188, 24, False, "28.512 on four lanes of 8.1")
+_fits([0x14, 0x1E, 0xC2], 594, 24, False, "14.256 on two lanes of 8.1")
+_fits(_old, 569, 30, True, "17.07 on four lanes of 5.4")
+_fits(_old, 580, 30, False, "17.4 on four lanes of 5.4")
+_fits([0x11, 0x0A, 0x84], 360, 24, True, "8.64 on four lanes of 2.7, an exact fit")
 '''),
     EX('hdmi-ex-dp-aux', 'The name arrived, the picture did not', 'think',
        'A Mac shows the monitor’s name, but the screen stays black. Does the name prove that the main link trained?',
@@ -411,7 +411,7 @@ fits([0x11, 0x0A, 0x84], 360, 24, True, "8.64 on four lanes of 2.7, an exact fit
     H2('See it for real', 'real'),
     P('On your Mac, open the display resolution in System Settings. If a television is connected, read the resolution the Mac chose and the cable name if the cable is marked.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('Sources for DisplayPort, DisplayID and the cable channels, read on 28 December 2026:'),
+    P('Sources for the DisplayPort and DisplayID parts, HEC and eARC, read on 28 December 2026:'),
     UL('VESA: [E-EDID](https://vesa.org/vesa-standards/), [DisplayID 2.0](https://vesa.org/featured-articles/vesa-rolls-out-displayid-version-2-0-standard-to-optimize-plug-and-play-connectivity-for-leading-edge-displays/), DisplayPort [1.2](https://www.vesa.org/wp-content/uploads/2010/12/DisplayPort-DevCon-Presentation-DP-1.2-Dec-2010-rev-2b.pdf), [1.3](https://vesa.org/uncategorized/vesa-releases-displayport-1-3-standard/), [1.4](https://www.displayport.org/pr/vesa-publishes-displayport-standard-version-1-4/), [2.0](https://vesa.org/press/vesa-publishes-displayport-2-0-video-standard-enabling-support-for-beyond-8k-resolutions-higher-refresh-rates-for-4k-hdr-and-virtual-reality-applications/) and [2.1](https://vesa.org/press/vesa-releases-displayport-2-1-specification/), its [FAQ](https://www.displayport.org/faq/) and [USB-C](https://vesa.org/featured-articles/vesa-brings-displayport-to-new-usb-type-c-connector/)',
        'Linux: [EDID and DisplayID](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/drm_edid.c), [DPCD](https://github.com/torvalds/linux/blob/master/include/drm/display/drm_dp.h), [coding](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/display/drm_dp_helper.c), [training](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/i915/display/intel_dp_link_training.c), [DP++](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/display/drm_dp_dual_mode_helper.c)',
        'Adapters: [Texas Instruments](https://www.ti.com/lit/ds/symlink/sn75dp139.pdf), [StarTech](https://www.startech.com/en-us/products/hdmi2dp); HEC: [HDMI.org](https://www.hdmi.org/download/savefile?bucket=hdmi-web-public&fileKey=Specifications%2F1dot4_feature_archive.pdf); eARC: [Lattice](https://www.latticesemi.com/en/Solutions/Solutions/Standards/HDMI21eARC)'),

@@ -139,6 +139,18 @@ def dp_fits(dpcd, clock_mhz, bpp):
     return round(clock_mhz * bpp / 1000, 3) <= round(dict(RATES)[dpcd[1]] * (dpcd[2] & 0x1F) * 0.8, 3)
 ''',
 }
+RIGHT['helpers with short names'] = '''
+a, b = 8, 10
+def link(code):
+    return {6: 1.62, 10: 2.7, 20: 5.4, 30: 8.1}[code]
+def fits(need, have):
+    return need <= have
+def dp_link(dpcd):
+    return link(dpcd[1]), dpcd[2] & 0x1F
+def dp_fits(dpcd, clock_mhz, bpp):
+    rate, lanes = dp_link(dpcd)
+    return fits(clock_mhz * bpp / 1000, rate * lanes * a / b)
+'''
 FIT = 'rate * lanes * 8 / 10'
 WRONG = {
     'no mask': ('dpcd[2] & 0x1F', 'dpcd[2]'),
@@ -235,10 +247,10 @@ def layout(browser, shots):
                 picture.screenshot(path=shots / f'hdmi-{scheme}-{width}-picture{number + 1}.png')
         if shots:
             lab(page).screenshot(path=shots / f'hdmi-{scheme}-{width}-lab.png')
-            for ident in ('displayid', 'control', 'displayport', 'dp-aux', 'dp-adapters'):
-                page.goto(BASE + 'hdmi/' + ident)
+            for link in ('hdmi/displayid', 'hdmi/control', 'hdmi/displayport', 'hdmi/dp-aux', 'hdmi/dp-adapters'):
+                page.goto(BASE + link)
                 page.wait_for_timeout(300)
-                page.screenshot(path=shots / f'hdmi-{scheme}-{width}-{ident}.png')
+                page.screenshot(path=shots / f'hdmi-{scheme}-{width}-{link[5:]}.png')
         page.close()
 
 
