@@ -78,11 +78,11 @@ def tokens(box, *names):
 
 def bars(box):
     """Width of each part of the frame, then the rate bar and its limit, in shares of the full bar."""
-    head, flags, scale, samples, good, bad, mark = tokens(box, '--mute', '--warn', '--v3-alt', '--v3-accent', '--ok', '--bad', '--fg')
+    head, flags, scale, samples, good, bad, mark = tokens(box, '--mute', '--fg', '--v3-alt', '--v3-accent', '--ok', '--bad', '--fg')
     wide, tall = box.locator('canvas').evaluate('c => [c.clientWidth, c.clientHeight]')
     left, right, unit = 12, wide - 12, tall / 140
     size = lambda line, colour: sum(w for c, _, w in line if c == colour) / (right - left)
-    frame, rate = runs(box, 33 * unit), runs(box, 101 * unit)
+    frame, rate = runs(box, 29 * unit), runs(box, 101 * unit)
     limit = next(((x + w / 2 - left) / (right - left) for c, x, w in runs(box, 116 * unit) if c == mark), None)
     reach = lambda colour: max(((x + w - left) / (right - left) for c, x, w in rate if c == colour), default=0)      # the mark of the limit stands in the bar
     return [size(frame, c) for c in (head, flags, scale, samples)], reach(good), reach(bad), limit, 1.6 / (right - left)
@@ -247,10 +247,14 @@ def printed(page):
     block = next(b for b in blocks if b['t'] == 'code' and b['lang'] == 'run' and 'def sbc(' in b['code'])
     out = io.StringIO()
     with redirect_stdout(out):
-        exec(block['code'], {})
+        exec(block['code'], names := {})
+    for rate, (mode, joint), blocks, bands, pool in itertools.product((44.1, 48), (('mono', 0), ('stereo', 0), ('joint', 1)), (4, 8, 12, 16), (4, 8), (17, 53)):
+        length, kbit = names['sbc'](rate, pool, 1 if mode == 'mono' else 2, joint, blocks, bands)
+        want = sbc(rate, mode, blocks, bands, pool)
+        assert length == want[1] and abs(kbit - want[3]) < 1e-9, (rate, mode, blocks, bands, pool)
     assert out.getvalue().rstrip('\n') == block['out'], out.getvalue()
     for text in out.getvalue().splitlines():
-        rate, pool, mode, length, kbit = re.fullmatch(r'([\d.]+) kHz +bitpool (\d+) +(\w+) +(\d+) bytes +([\d.]+) kbit/s', text).groups()
+        rate, pool, mode, length, kbit = re.fullmatch(r' *([\d.]+) kHz +bitpool (\d+) +(\w+) +(\d+) bytes +([\d.]+) kbit/s', text).groups()
         want = sbc(float(rate), mode, 16, 8, int(pool))
         assert (want[1], f'{want[3]:.1f}') == (int(length), kbit) and want[3] <= want[4], text
 
@@ -269,11 +273,13 @@ def layout(browser, shots):
         # the four names under the frame do not run over the edge or into each other
         names = box.locator('canvas').evaluate("""canvas => {
             const c = canvas.getContext('2d'), dpi = canvas.width / canvas.clientWidth, back = [...c.getImageData(1, 1, 1, 1).data].join();
-            const row = c.getImageData(Math.round((canvas.clientWidth - 8) * dpi), Math.round((56 * canvas.clientHeight / 140 - 8) * dpi), Math.round(8 * dpi), Math.round(16 * dpi)).data;
+            const row = c.getImageData(Math.round((canvas.clientWidth - 8) * dpi), Math.round(41 * canvas.clientHeight / 140 * dpi), Math.round(8 * dpi), Math.round(28 * canvas.clientHeight / 140 * dpi)).data;
             for (let i = 0; i < row.length; i += 4) if ([...row.slice(i, i + 4)].join() !== back) return false;
             return true;
         }""")
         assert names, (theme, width, 'the names under the frame reach the edge')
+        inks = [[int(n) for n in ink.split(',')] for ink in tokens(box, '--mute', '--fg', '--v3-alt', '--v3-accent')]
+        assert all(math.dist(a, b) > 60 for a, b in itertools.combinations(inks, 2)), (theme, 'two parts of the frame look alike', inks)
         if shots:
             for step in page.locator('#ble-project-a2dp details.step').all():
                 step.evaluate('step => { step.open = true; }')

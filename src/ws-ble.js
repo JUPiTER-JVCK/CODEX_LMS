@@ -5,7 +5,7 @@
   const { h } = window.__core, L = window.__v3lab;
   const WIDEST = 1792;                                      // bits of the longest frame these controls can make
   const FASTEST = 1400;                                     // kbit/s at the right end of the second bar
-  const PARTS = [['Header', '--mute'], ['Join flags', '--warn'], ['Scale factors', '--v3-alt'], ['Samples', '--v3-accent']];
+  const PARTS = [['Header', '--mute'], ['Join flags', '--fg'], ['Scale factors', '--v3-alt'], ['Samples', '--v3-accent']];
   const whole = value => Math.round(value).toLocaleString('en-GB');
 
   /** rate in kHz; mode is mono, dual, stereo or joint. */
@@ -60,23 +60,27 @@
         c.textBaseline = 'middle';
         c.fillText(words, x, y(row));
       };
-      text('One frame: ' + now.length + ' bytes', left, 13);
+      text('One frame: ' + now.length + ' bytes', left, 12);
       let sum = 0, x = left;
       now.parts.forEach((bits, i) => {
         const from = Math.round(full * sum / WIDEST), to = Math.round(full * (sum += bits) / WIDEST);
-        box(left + from, 24, to - from, 18, PARTS[i][1]);
+        box(left + from, 22, to - from, 15, PARTS[i][1]);
       });
-      for (const [name, ink] of PARTS) {
+      const wides = PARTS.map(([name]) => 13 + c.measureText(name).width + 14);
+      const pairs = wides.reduce((all, one) => all + one) > full;                              // a phone: two names on each line
+      PARTS.forEach(([name, ink], i) => {
+        const row = pairs ? 47 + 14 * (i >> 1) : 51;
+        if (pairs && i === 2) x = left;
         c.fillStyle = color(ink);
-        c.fillRect(x, y(56) - 5, 9, 9);
-        text(name, x + 13, 56);
-        x += 13 + c.measureText(name).width + 12;
-      }
-      text('Bit rate: ' + whole(now.kbit) + ' kbit/s, ' + now.verdict + ' the limit', left, 81);
+        c.fillRect(x, y(row) - 5, 9, 9);
+        text(name, x + 13, row);
+        x += pairs ? full / 2 : wides[i];
+      });
+      text('Bit rate: ' + whole(now.kbit) + ' kbit/s, ' + now.verdict + ' the limit', left, 80);
       box(left, 92, Math.round(full * now.kbit / FASTEST), 18, now.verdict === 'over' ? '--bad' : '--ok');
       const mark = left + Math.round(full * now.limit / FASTEST);
       c.fillStyle = color('--fg');
-      c.fillRect(mark - 1, y(88), 2, y(33));
+      c.fillRect(mark - 1, y(90), 2, y(31));
       text('limit ' + now.limit, mark, 130, 'center');
     });
 
@@ -88,9 +92,9 @@
         '. The bit rate is ' + whole(now.kbit) + ' kbit/s, ' + now.verdict + ' the limit of ' + now.limit + '.');
       picture.redraw();
       p.show(
-        L.table(['Part of the frame', 'Bits'], [...names.map((name, i) => [name, whole(now.parts[i])]), ['Filling up the last byte', now.fill]]),
         'One frame: ' + now.length + ' bytes for ' + now.ms.toFixed(2) + ' ms of sound. Bit rate: ' + whole(now.kbit) + ' kbit/s.',
-        'A2DP’s limit: 320 kbit/s for mono, 512 for two channels. This setting is ' + now.verdict + ' the limit.');
+        'A2DP’s limit: 320 kbit/s for mono, 512 for two channels. This setting is ' + now.verdict + ' the limit.',
+        L.table(['Part of the frame', 'Bits'], [...names.map((name, i) => [name, whole(now.parts[i])]), ['Filling up the last byte', now.fill]]));
     }
 
     draw();

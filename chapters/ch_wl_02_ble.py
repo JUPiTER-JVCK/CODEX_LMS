@@ -369,7 +369,7 @@ blocks = [
     ], 'LE security levels (each GATT permission names the level it requires)'),
 
     H2('Bluetooth Classic: taking turns', 'bredr'),
-    P('''Since the [first table](#ble/family), everything was Low Energy. Stereo music over A2DP, the subject of [the next section](#ble/a2dp), uses the other radio, Classic.'''),
+    P('''Since the [first table](#ble/family), everything has been about Low Energy. Stereo music over A2DP, the subject of [the next section](#ble/a2dp), uses the other radio, Classic.'''),
     P('''A Classic network is a **piconet**: a central and the peripherals that follow its clock and hopping pattern, at most seven of them active. Time is cut into slots of 625 µs, and a packet fills up to five. For data, a peripheral sends only just after the central addresses it, so the central **polls** them: it keeps asking whether they have something to send. Think of a class where only the pupil just named may speak. The central chooses by demand; strict turns would be [round robin](#os-internals/scheduling).'''),
     P('''The data link, **ACL** (asynchronous connection-oriented), resends packets that were not acknowledged. A voice link, **SCO** (synchronous connection-oriented) or its extended form **eSCO**, has slots reserved at fixed intervals in both directions, because late speech is useless.'''),
     P('''On a [serial line](#hw-embedded/uart) a byte before each [HCI](#ble/stack) packet gives its type: `01` command (to the controller), `02` data, `03` voice, `04` event (from it). Over USB they normally use separate [endpoints](#rfdev-alfa/endpoints).'''),
@@ -386,7 +386,7 @@ blocks = [
 
     H2('Music over Classic: A2DP and SBC', 'a2dp'),
     P('''**A2DP**, the Advanced Audio Distribution Profile, sends music from a source (a phone) to a sink (headphones). It uses **AVDTP**, the Audio/Video Distribution Transport Protocol, to set up a stream: discover what the other end has, ask what it can do, set one configuration, open, start. Those messages use one L2CAP channel and the sound a second. It runs on the data link, so a lost packet can be sent again while the sink plays from a buffer.'''),
-    P('''Every A2DP device supports **SBC**, Low Complexity Subband Coding, a [lossy codec](#sound/smaller). (Here a codec is a way to code sound, not the [chip](#sound/pc-audio) of a PC.) Others, such as AAC, are optional.'''),
+    P('''Every A2DP device supports **SBC**, Low Complexity Subband Coding, a [lossy codec](#sound/smaller). (Here a codec is a way to code sound, not the [chip](#sound/pc-audio) of a PC.) Other codecs, such as AAC, are optional.'''),
     P('''SBC splits a short stretch of sound into 4 or 8 frequency bands, giving one sample per band in each **block**. A **frame**, here a short piece of coded sound, holds 4 to 16 blocks. The **bitpool** is a budget of bits per block, shared so that louder bands tend to get more, and quiet ones perhaps none.'''),
     P('''Stereo has two channels, left and right. (These are neither radio channels nor L2CAP channels.) Stereo and joint stereo **share** the bitpool between the two. In dual channel **each channel gets the whole of it**. Think of a fixed pocket money: two children share it, or (dual channel) each gets the full sum. Joint stereo can store a band as the sum and difference of left and right, with a flag per band (the last is always 0).'''),
     P('''A frame is 4 bytes of header, a 4-bit **scale factor** (the band\'s size) for each band of each channel, any join flags, and the samples. The settings alone fix its length, and so the bit rate:'''),
@@ -404,18 +404,21 @@ blocks = [
     '''),
     P('''For joint stereo at 44.1 kHz the specification recommends a bitpool of 53 for high quality. That makes a frame of 119 bytes and a rate of 328 kbit/s, under a quarter of [CD sound](#sound/pcm)\'s 1,411. A2DP allows at most 320 kbit/s for mono and 512 for two channels. Here are four of the recommended settings:'''),
     RUN('''
-    def sbc(rate_khz, bitpool, channels, joint, blocks=16, bands=8):   # mono, stereo and joint only
-        bits = joint * bands + blocks * bitpool if channels == 2 else blocks * bitpool
-        frame = 4 + 4 * bands * channels // 8 + (bits + 7) // 8      # stereo shares the bitpool
+    def sbc(rate_khz, bitpool, channels, joint, blocks=16, bands=8):
+        # mono, stereo and joint only: stereo shares the bitpool, dual channel does not
+        bits = joint * bands + blocks * bitpool
+        frame = 4 + 4 * bands * channels // 8 + (bits + 7) // 8
         return frame, 8 * frame * rate_khz / (bands * blocks)
 
-    for rate, pool, channels, joint in ((44.1, 35, 2, 1), (44.1, 53, 2, 1), (48, 51, 2, 1), (44.1, 31, 1, 0)):
+    settings = ((44.1, 35, 2, 1), (44.1, 53, 2, 1), (48, 51, 2, 1), (44.1, 31, 1, 0))
+    for rate, pool, channels, joint in settings:
         frame, kbps = sbc(rate, pool, channels, joint)
-        print(f"{rate} kHz  bitpool {pool}  {'joint' if joint else 'mono '}  {frame:3} bytes  {kbps:5.1f} kbit/s")
+        mode = "joint" if joint else "mono"
+        print(f"{rate:4} kHz  bitpool {pool}  {mode:5}  {frame:3} bytes  {kbps:.1f} kbit/s")
     ''', out='''
     44.1 kHz  bitpool 35  joint   83 bytes  228.8 kbit/s
     44.1 kHz  bitpool 53  joint  119 bytes  328.0 kbit/s
-    48 kHz  bitpool 51  joint  115 bytes  345.0 kbit/s
+      48 kHz  bitpool 51  joint  115 bytes  345.0 kbit/s
     44.1 kHz  bitpool 31  mono    70 bytes  192.9 kbit/s
     '''),
     WIDGET('blesbc', id='ble-sbc', title='Build an SBC frame', about='Change one setting at a time. The upper bar shows what the frame is made of, the lower one the bit rate and A2DP’s limit.'),
@@ -602,9 +605,11 @@ Not known: whether it was “lock” or “unlock”, which characteristic was w
             import sys
 
             packet = bytes.fromhex(sys.argv[1])
-            count, data = packet[21] & 15, packet[22:]       # 1 HCI type, 4 HCI header, 4 L2CAP, 12 RTP, then the count byte
+            # 1 byte for the HCI type, 4 of HCI header, 4 of L2CAP, 12 of RTP, then the count byte
+            count, data = packet[21] & 15, packet[22:]
             bitpool = data[2]
-            length = 4 + 4 * 8 * 2 // 8 + (8 + 16 * bitpool + 7) // 8        # joint stereo, 16 blocks, 8 bands
+            # joint stereo, 16 blocks, 8 bands
+            length = 4 + 4 * 8 * 2 // 8 + (8 + 16 * bitpool + 7) // 8
             if count * length != len(data) or any(data[i * length] != 0x9C for i in range(count)):
                 sys.exit(f"{count} frames of {length} bytes do not fill {len(data)} bytes")
             print(f"{count} frames of {length} bytes fill {len(data)} bytes, bitpool {bitpool}")
