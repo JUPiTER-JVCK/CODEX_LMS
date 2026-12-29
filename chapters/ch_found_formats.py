@@ -727,7 +727,7 @@ terms = [
 
 CHAPTER = chapter('formats', 'File Formats',
                   'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo, HEIC and AVIF image boxes, what metadata travels with a photo, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving',
-                  'computers', 175,
+                  'computers', 190,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
                    'Walk a chunked (type-length-value) format such as PNG by hand and in Python, and say why ZIP and PDF are read from the end',

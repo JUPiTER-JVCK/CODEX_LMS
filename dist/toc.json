@@ -5287,10 +5287,10 @@
    "id": "formats",
    "num": 31,
    "title": "File Formats",
-   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo and what metadata travels with it, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving",
+   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo, HEIC and AVIF image boxes, what metadata travels with a photo, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving",
    "part": "algo",
    "section": "Representing data",
-   "time": 175,
+   "time": 190,
    "level": "intermediate",
    "sections": [
     {
@@ -5349,6 +5349,11 @@
      "level": 2
     },
     {
+     "id": "heic",
+     "text": "HEIC and AVIF: a photo as items in boxes",
+     "level": 2
+    },
+    {
      "id": "metadata",
      "text": "Metadata: what a file says about itself",
      "level": 2
@@ -5404,7 +5409,8 @@
     "fmt-ex-wav",
     "fmt-ex-carve",
     "fmt-checkpoint",
-    "fmt-pkg-check"
+    "fmt-pkg-check",
+    "fmt-heic-check"
    ]
   },
   {
