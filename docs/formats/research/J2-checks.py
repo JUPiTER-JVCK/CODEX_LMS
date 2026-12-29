@@ -111,7 +111,7 @@ def _make_variant(check_crc=True, check_ihdr=True, check_ihdr_len=True, check_ie
                 if first:
                     if check_ihdr and ct != b'IHDR':
                         break
-                    if check_ihdr_len and ct == b'IHDR' and ln != 13:
+                    if check_ihdr_len and ln != 13:
                         break
                     first = False
                 if check_crc:
@@ -147,9 +147,10 @@ for name, wfn in (
     ('first valid match only', wrong_first_only),
     ('accept truncated at EOF', _make_variant(accept_eof=True)),
     ('IEND + 8 instead of + 12', wrong_iend_plus8),
-    ('no IHDR first-chunk check', _make_variant(check_ihdr=False)),
+    ('no IHDR first-chunk check', _make_variant(check_ihdr=False, check_ihdr_len=False)),
     ('IHDR without length 13', _make_variant(check_ihdr_len=False)),
     ('IEND without length 0', _make_variant(check_iend_len=False)),
+    ('first chunk length 13 without checking IHDR name', _make_variant(check_ihdr=False, check_ihdr_len=True)),
 ):
     failed = False
     try:
