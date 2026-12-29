@@ -59,7 +59,8 @@ A **shelf** is one widget in one reference section. It lists formats in groups; 
 10. An ImHex pattern is shown unchanged, with its path, a link to its source, its licence line, and a button for the full licence text. It downloads as a file of its own.
 11. Printing opens the details and prints the text, not the bytes.
 12. Everything works from the keyboard, every button has a name, and nothing moves with `prefers-reduced-motion`.
-13. The terminal reader shows its usual "only in the page" line. Nothing to do there.
+13. The parser source and its tests are not offered to readers.
+14. The terminal reader shows its usual "only in the page" line. Nothing to do there.
 
 ## The index (`anatomyindex`)
 

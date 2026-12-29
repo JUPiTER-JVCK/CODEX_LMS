@@ -2,6 +2,8 @@
 
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
+>
+> **Status:** design final, 29 December 2026. Nothing is built. Next: Phase 0, by Codex.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
@@ -33,20 +35,23 @@ Answered 29 December 2026.
 | 5 | How much text? | Little. It is a **quick reference** to the categories, not a set of lessons |
 | 6 | Sheets of our own for 40 more formats? | Yes |
 | – | Categories | Images, video, **codecs** (not "codes"), sound, file formats |
+| 7 | Drop J6 of the other plan? | Yes |
+| 8 | Who builds? | Codex starts. Antigravity may join later, see section 9 |
+| 9 | Show readers the parser source and its tests? | Left to the plan: no. They stay in `packages/anatomy/vendor/`; a reference needs the format, not our code |
+| 10 | How many stops? | Left to the plan: a gate for each wave, because a small review finds more. The next wave may start while he reads |
+| 11 | The five briefs that Codex wrote for the media plan (`68860c2` to `9f5c7e9`)? | Not used. They were never pushed, and all nine topics are finished in `main` |
 | – | The chapter "Codes: Shorter, Safer, Repairable" | Keeps its title and ID. "Codes" in his first message was a slip for "codecs", the category |
 
 ## 2. The other plan for the same material
 
-`docs/formats/PLAN.md` on `expand/media` and `expand/formats` was approved earlier the same day and is being built by Antigravity. It teaches; this one looks things up. Its jobs J1, J2, J3 and J5 add lessons to `formats` and `db-engine` and do not collide. Four of its decisions do:
+`docs/formats/PLAN.md` on `expand/media` and `expand/formats` was approved earlier the same day and is being built by Antigravity. It teaches; this one looks things up. Its jobs J1, J2, J3 and J5 add lessons to `formats` and `db-engine` and do not collide. Four of its decisions did, and **Gotti settled them on 29 December 2026**:
 
-| `docs/formats` | Here | Proposal |
+| `docs/formats` | Here | Settled |
 | --- | --- | --- |
-| J6: an explorer of up to 24 formats in `posters` | shelves with 96 | **drop J6** |
+| J6: an explorer of up to 24 formats in `posters` | shelves with 96 | **J6 is dropped** |
 | Decision 1: only the lab `fmtanat` | the shelf is a second viewer | `fmtanat` stays the lab inside lessons; the shelf serves only reference sections. Same colours, same byte grid |
 | Decision 3: games and 3D models last or never | all | decision 4 above |
 | Decisions 5 and 6, rule 5: 500 KB, no patterns, no samples of others | about 2.8 MB, patterns and samples included | decisions 2 and 3 above |
-
-**⛔ Nothing in this section holds until Gotti confirms it.** Until then J6 must not start on either side.
 
 **The branches stay apart.** Neither is merged into the other, so that each can be released without waiting. The one that is released second first takes in the new `main`, then rebuilds `dist/` and the counts.
 
@@ -131,7 +136,7 @@ Only the lead changes these.
 
 - [ ] `npm ci`, `tools/chapters.py`, `tools/build.py`, `npm test`, `tools/anatomy_formats.py --check`. A difference in `dist/` inside a `"z":"…"` string is your Python's zlib, not the book. It was seen here with zlib-ng, together with 16 "is gone" lines from `restructure.py check --phase 4` on an untouched `main`. Compare with CI.
 - [ ] `npm run test:parsers -w @codex/anatomy`. It has 96 cases, one per format. It runs third-party code for the first time: if your session asks for permission, show Gotti this line and wait. The test was written without being run, so read a failure before you blame the parser: a sample may rightly be recognised as a neighbouring format, or say "NaN" on purpose. Correct the test in that case, and never `vendor/`. After it passes, add it to `test`.
-- **⛔ Gate 1:** the results, and section 2 if it is still open.
+- **⛔ Gate 1:** the results.
 
 ### Phase 1: the widget and the pilot
 
@@ -157,7 +162,7 @@ Only the lead changes these.
 - [ ] Method: "Sheets of our own" in `SHEET.md`. Facts from the public specification, never from an ImHex pattern. Where a format has no public specification (.DS_Store, thumbcache, parts of NTFS), the sheet says so and names the research it follows.
 - [ ] Try one of wave A first. If its sample cannot be made small and honest, the format gets text and its ImHex pattern, without a map.
 - [ ] When a wave is ready, its keys move from `later` to `groups` in `placement.json`, and `build.mjs`, `SHELF()` and the tests learn the folder `own/`.
-- **⛔ Gate 4:** one per wave.
+- **⛔ Gate 4:** one per wave. Research for the next wave may go on meanwhile; nothing of a later wave is merged before the earlier one is approved.
 
 ### Phase 4: release
 
@@ -177,9 +182,19 @@ Only the lead changes these.
 
 ## 9. How to run it
 
-**Tool:** Claude Code or Codex, a cloud session on this repository, branch `expand/anatomy`. It needs neither the Mac nor the folder.
-**Lead:** in Claude Code, Opus with high effort; the agent files set the others. Codex does not load `.claude/agents/`: whoever takes a role there reads its file first, and the checker is a new session that did not write the work.
-**Network:** package managers, `cdn.playwright.dev`, `playwright.download.prss.microsoft.com`, and web access for the specifications in Phase 3.
+**Codex starts as the lead.** Everything it needs is on the branch; neither the Mac nor the reading folder is used.
+
+Setup script for the Codex environment, which runs with internet access before the agent starts:
+
+```bash
+npm ci
+python3.12 -m pip install playwright==1.63.0 cryptography
+python3.12 -m playwright install --with-deps chromium webkit
+```
+
+The agent itself has no internet access unless the environment allows it. Phases 0, 1, 2 and 4 do not need it. **Phase 3 does**, for the specifications: turn it on for that phase, or let another agent do the research and commit it to `docs/anatomy/research/`.
+
+Start with:
 
 ```text
 You are the lead. Work on the existing branch expand/anatomy and commit there.
@@ -187,3 +202,9 @@ Read AGENTS.md, CLAUDE.md, docs/anatomy/PLAN.md, docs/anatomy/SHEET.md and packa
 Everything is staged. Do Phase 0, report the results and stop at Gate 1.
 Never write to expand/formats or expand/media, and never merge into main without my yes.
 ```
+
+**Handing over, to Antigravity or anybody else:**
+
+- One lead at a time. The lead alone writes to `expand/anatomy` and to the files in section 6.
+- A second tool takes a whole job on a branch of its own: a wave of Phase 3 (`anatomy/wave-c`), or the check of something the lead built. A check by a different tool is the best form of rule 4 in `CLAUDE.md`.
+- Before a session ends, it commits, pushes, ticks its boxes and rewrites the line **Status** at the top. What is not pushed does not exist for the next one.
