@@ -45,10 +45,6 @@
     }
     return out;
   }
-  function tarHint(u, d, size) {
-    if (size < 10) return 'a tar archive';
-    return '';
-  }
 
   /* ================= Debian package (.deb, Unix ar archive) ================= */
   P.deb = function (u) {
@@ -161,9 +157,8 @@
           'method ' + u[d + 2] + ' (deflate), flags 0x' + hx(u[d + 3], 2) + ', mtime ' + u32le(u, d + 4),
           'me', k === 2 ? 'Standard 10-byte gzip header with mtime 0 for deterministic bytes.' : '');
         var tarDesc = rawName.indexOf('control') === 0 ? './control' : './usr/share/doc/hello-codex/README.txt';
-        var inner = tarHint(u, d, size);
         f(d + 10, size - 18, rawName + ': compressed tar', (size - 18) + ' bytes of DEFLATE data', 'da',
-          'DEFLATE-compressed USTAR tar archive containing ' + (inner || tarDesc) + '.');
+          'DEFLATE-compressed USTAR tar archive containing ' + tarDesc + '.');
         var crc = u32le(u, d + size - 8);
         var isz = u32le(u, d + size - 4);
         f(d + size - 8, 4, rawName + ': gzip CRC-32', hx(crc, 8), 'ck',
