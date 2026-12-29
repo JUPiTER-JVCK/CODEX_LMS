@@ -1,199 +1,185 @@
-# CODEX_LMS: file anatomy
+# CODEX_LMS: file anatomy, a quick reference inside the chapters
 
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 
-**Goal:** bring the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms*: 96 formats, each with an interactive map of its bytes, a reading tour, sample files, specification, questions and answers, patterns and web references.
-**How:** one widget (the *sheet*) fed by two compressed packs, in ten new chapters that teach around it.
+**Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, patterns and web references, all offline.
+**How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
 **Based on:** `main` at `223c728` (29 December 2026, 208 chapters). **Branch:** `expand/anatomy`.
-**Read with it:** [SHEET.md](SHEET.md) (the widget), [coverage.csv](coverage.csv) (every topic of the folder), [briefs/](briefs) (one per chapter), [packages/anatomy](../../packages/anatomy/README.md) (the staged source).
+**Read with it:** [SHEET.md](SHEET.md) (the widget), [coverage.csv](coverage.csv) (all 384 topics), [briefs/](briefs) (one per chapter), [packages/anatomy](../../packages/anatomy/README.md) (the staged source).
 
 ## Contents
 
-1. [What is staged](#1-what-is-staged)
-2. [Findings](#2-findings)
-3. [Decisions](#3-decisions)
-4. [Where everything goes](#4-where-everything-goes)
-5. [Shared files that change](#5-shared-files-that-change)
-6. [Phases and gates](#6-phases-and-gates)
-7. [Checklist for every chapter](#7-checklist-for-every-chapter)
-8. [How to run it](#8-how-to-run-it)
+1. [Gotti's decisions](#1-gottis-decisions)
+2. [The other plan for the same material](#2-the-other-plan-for-the-same-material)
+3. [Where everything goes](#3-where-everything-goes)
+4. [What is staged](#4-what-is-staged)
+5. [Licences](#5-licences)
+6. [Shared files that change](#6-shared-files-that-change)
+7. [Phases and gates](#7-phases-and-gates)
+8. [Checklist for every shelf](#8-checklist-for-every-shelf)
+9. [How to run it](#9-how-to-run-it)
 
-## 1. What is staged
+## 1. Gotti's decisions
 
-| Staged | Where | State |
+Answered 29 December 2026.
+
+| # | Question | Decision |
 | --- | --- | --- |
-| Parsers, samples, texts, patterns, articles, upstream tests (1,165 files, 9 MB) | `packages/anatomy/vendor/` | unchanged copy, SHA-256 of each file in `MANIFEST.json` |
-| Catalogue: 96 formats, 429 samples, 672 questions, 395 web links | `packages/anatomy/formats.json` | generated in English; 4 tests pass |
-| Bundler for the two packs | `packages/anatomy/build.mjs` | builds all 96: 653 KB + 705 KB packed |
-| `SHEET()` for chapters, and the list of placed sheets | `chapters/anatomy.py`, `tools/anatomy_formats.py` | run with no sheet placed |
-| Test that opens all samples | `packages/anatomy/test/parsers.mjs` | **NOT RUN**, see Phase 0 |
-| Ten briefs | `docs/anatomy/briefs/` | formats, homes, posters and samples are filled in; the prose is a first proposal |
-| Agent files | `.claude/agents/anatomy-*.md` | ready |
+| 1 | New chapters or existing ones? | Additions are fine. He asked whether they go into existing sections: so the shelves stand in the existing chapters, and only what fits none gets one new chapter |
+| 2 | Which version of the source? | The best one: 96 formats |
+| 3 | ImHex files offline? | Yes, unless there is a problem. Patterns: copied. Their test files: a problem, see section 5 |
+| 4 | Game data and special pictures? | Yes, all |
+| 5 | How much text? | Little. It is a **quick reference** to the categories, not a set of lessons |
+| 6 | Sheets of our own for 40 more formats? | Yes |
+| – | Categories | Images, video, **codecs** (not "codes"), sound, file formats |
 
-`dist/` and the book are unchanged. No sheet is placed, so no pack is built into the page yet.
+## 2. The other plan for the same material
 
-## 2. Findings
+`docs/formats/PLAN.md` on `expand/media` and `expand/formats` was approved earlier the same day and is being built by Antigravity. It teaches; this one looks things up. Its jobs J1, J2, J3 and J5 add lessons to `formats` and `db-engine` and do not collide. Four of its decisions do:
 
-- **The folder is seven open projects, sorted by topic.** The interactive pages come from one of them, File Anatomy. The folder's copy equals its commit `19c07e8` in all 1,259 files.
-- **A newer version has ten more formats** (`a501cd2`, 29 December 2026): FLV, SWF, STL, PSD, GGUF, safetensors, Parquet, PCAP, LZMA and COFF. Nine of them are topics in the folder without an interactive page.
-- **Licences decide what may be copied.** The book is MIT.
-
-| Source | Licence | What happens |
+| `docs/formats` | Here | Proposal |
 | --- | --- | --- |
-| File Anatomy | Apache-2.0 | used, with its licence and NOTICE |
-| corkami/pics | CC BY 4.0 | 126 posters are in the book already |
-| corkami/mitra; `mini/` of corkami/pocs | MIT | may be used |
-| ImHex-Patterns | GPL-2.0 | not copied, linked |
-| the rest of corkami/pocs, formats, and the mixed research | none found in the folder | not copied |
-| YARA rules | GPL-2.0 | not copied: detection rules, not formats |
+| J6: an explorer of up to 24 formats in `posters` | shelves with 96 | **drop J6** |
+| Decision 1: only the lab `fmtanat` | the shelf is a second viewer | `fmtanat` stays the lab inside lessons; the shelf serves only reference sections. Same colours, same byte grid |
+| Decision 3: games and 3D models last or never | all | decision 4 above |
+| Decisions 5 and 6, rule 5: 500 KB, no patterns, no samples of others | about 2.6 MB, patterns and samples included | decisions 2 and 3 above |
 
-  For AAC that means: 11 of the 13 listed source files come from File Anatomy and are on the branch. `adts.hexpat` and its 3 MB test file come from ImHex-Patterns and are linked.
-- **Coverage of the 384 topics:** 96 sheet, 4 covered by a sheet, 19 taught already, 36 in the poster gallery, 163 linked, 40 for later, 26 skipped.
-- **Ten new chapters, not longer old ones.** `formats` stands at 145 minutes and `images` at 135; the ceiling is 200 and a sheet counts 5.
-- **Size:** the packs add about 1.8 MB to the page. `pub.html` is 12.0 MB and may be 16.8 MB.
+**⛔ Nothing in this section holds until Gotti confirms it at Gate 1.** Until then J6 must not start on either side.
 
-## 3. Decisions
-
-Defaults that hold unless Gotti says otherwise. He answers by number at Gate 1.
-
-| # | Question | Default |
-| --- | --- | --- |
-| 1 | Ten new chapters in a new sidebar group "File anatomy", after `video`? | yes; the teaching chapters stay as they are |
-| 2 | Use the newer version with 96 formats instead of the folder's 86? | yes |
-| 3 | Leave the ImHex patterns and their test files out and link to them? | yes, because of the GPL |
-| 4 | Include all 18 game formats and the 12 special picture formats? | yes |
-| 5 | Shorter chapters allowed (the repo's floor of 45 minutes, not 90)? | yes; `model-files` is about 75 |
-| 6 | Short sheets of our own for the 40 topics marked `later` (MIDI, fonts, BZIP2, NTFS …)? | not now: Phase 5 |
-
-## 4. Where everything goes
+## 3. Where everything goes
 
 ```
 Data Representation and Algorithms
-   Data structures and algorithms   structures · algorithms
-   Representing data                formats · codes · sound · images · video
-   File anatomy  [new group]        file-anatomy
-                                    sound-files · picture-files · picture-files-special · video-files
-                                    archive-files · document-files · program-files
-                                    model-files · game-files
+├─ Data structures and algorithms
+│  ├─ structures
+│  └─ algorithms
+└─ Representing data
+   ├─ formats                         (J1 to J3 of the other plan)
+   ├─ file-reference        NEW       find · archives · documents · data · programs · fonts · disks · models · games
+   ├─ codes                 + section codec-files
+   ├─ sound                 + section sound-files
+   ├─ images                + section picture-files
+   └─ video                 + section video-files
 ```
 
-| Chapter | `file=` | `after=` | Sheets | Minutes (estimate) |
-| --- | --- | --- | ---: | ---: |
-| `file-anatomy` | `0340-file-anatomy.gm` | `video` | index | 75 |
-| `sound-files` | `0341-sound-files.gm` | `file-anatomy` | 8 | 90 |
-| `picture-files` | `0342-picture-files.gm` | `sound-files` | 11 | 110 |
-| `picture-files-special` | `0343-picture-files-special.gm` | `picture-files` | 12 | 110 |
-| `video-files` | `0344-video-files.gm` | `picture-files-special` | 7 | 80 |
-| `archive-files` | `0345-archive-files.gm` | `video-files` | 9 | 100 |
-| `document-files` | `0346-document-files.gm` | `archive-files` | 13 | 125 |
-| `program-files` | `0347-program-files.gm` | `document-files` | 11 | 110 |
-| `model-files` | `0348-model-files.gm` | `program-files` | 7 | 75 |
-| `game-files` | `0349-game-files.gm` | `model-files` | 18 | 140 |
+| Section | Staged | To write | Minutes today → about |
+| --- | ---: | ---: | --- |
+| `sound#sound-files` | 8 | 1 | 120 → 125 |
+| `images#picture-files` | 23 | 2 | 135 → 140 |
+| `video#video-files` | 7 | 0 | 115 → 120 |
+| `codes#codec-files` | 3 | 3 | 120 → 125 |
+| `file-reference` (new) | 55 | 34 | 50 |
+| **Together** | **96** | **40** | |
 
-`after=` names a chapter that must exist when the build runs. A builder whose predecessor is not merged yet uses the last merged one; the lead sets the final value.
+- `file-reference`: part `algo`, `file='0321-file-reference.gm'`, `after='formats'`, in the group "Representing data", needs `formats`. No exercises; one checkpoint. If it falls under the floor of 45 minutes, add it to `OUTSIDE` in `tools/restructure.py` rather than padding it.
+- Each new section stands before `glossary-and-next-steps`: an `H2`, one paragraph, one small table that compares the formats, the shelf.
+- Every section that teaches a format stays its home. The brief lists them; the sheet links there.
 
-**One concept, one home:** `formats`, `codes`, `sound`, `images`, `video` and `sec-files` stay the homes of the ideas. The new chapters explain only how bytes are laid out. The column "Already in the book" in each brief says where to link.
+## 4. What is staged
 
-## 5. Shared files that change
+| Staged | Where | State |
+| --- | --- | --- |
+| 96 parsers, 429 samples, texts, 41 articles, upstream tests | `packages/anatomy/vendor/` | unchanged copy, each file with its SHA-256 |
+| 322 ImHex patterns and their includes | `packages/anatomy/imhex/`, by topic in `imhex.json` | unchanged copy, equal to the folder's |
+| Catalogue with 672 questions and 395 web links | `packages/anatomy/formats.json` | generated in English |
+| The shelves | `packages/anatomy/placement.json` | 5 tests pass |
+| Bundler | `packages/anatomy/build.mjs` | everything: 653 + 705 + 568 KB packed, 2.6 MB in the page. `pub.html` is 12.0 MB and may be 16.8 MB |
+| `SHELF()` and the list of placed formats | `chapters/anatomy.py`, `tools/anatomy_formats.py` | tried with no shelf placed |
+| Test that opens every sample | `packages/anatomy/test/parsers.mjs` | **NOT RUN**, see Phase 0 |
+| Briefs, coverage, agent files | `docs/anatomy/`, `.claude/agents/anatomy-*.md` | ready |
+
+The book and `dist/` are unchanged.
+
+## 5. Licences
+
+| Source | Licence | What happens |
+| --- | --- | --- |
+| File Anatomy (CycleChain) | Apache-2.0 | used, with licence and NOTICE |
+| ImHex patterns | GPL-2.0 unless a file names another | copied as text, unchanged, in a folder and a pack of their own with the full licence. No code of the book uses them. `NOTICE.md` says that the MIT licence does not cover them |
+| **ImHex test files** (43 MB) | not stated file by file | **not copied.** Many come from games and programs (saves, maps, executables), and they are larger than the whole book may be. Every sheet has its own samples |
+| corkami/pics | CC BY 4.0 | in the poster gallery already |
+| the rest of corkami/pocs and formats, mixed research | none found in the folder | not copied |
+| YARA rules | GPL-2.0 | not copied: rules that detect malware, not file formats |
+
+Whoever wants a release without GPL files deletes `src/packs/anatomy-imhex.json.gz`; the sheet must work without it.
+
+## 6. Shared files that change
 
 Only the lead changes these.
 
-| File | Change | When |
-| --- | --- | --- |
-| `tools/restructure.py`, line 81 | the `git archive` of an old commit must also take `packages/anatomy`, **but only if that commit has it** | before the first chapter; otherwise `restructure.py` cannot load any newer snapshot |
-| `chapters/more.py` | re-export `SHEET` beside `LAB` | Phase 2 |
-| `data/placements.json` | `move`, the group "File anatomy" in `sections`, a caption in `art` | each chapter |
-| `data/rfcs.json` | RFC 1421, 1950, 1951, 1952, 3533, 5334, 5915, 5958, 6713, 7468, 7845, 8017, 8018, 8410, 8794, 9649: the sheets name them and the file lacks them. Add the ones the chapter text names | before that builder starts |
-| `test/uipolish.py`, `test_rfcs` | the chapter count, if a new chapter names an RFC | each such chapter |
-| `docs/restructure/BLUEPRINT.md`, `test/navviz.py` (`ITEMS`), `apple/Tests/CodexCoreTests/CodexCoreTests.swift` (208, plus one per chapter) | counts | each merge |
-| `.github/workflows/ci.yml` | `npm run anatomy` with `git diff --exit-code` beside the Apex step; `anatomy_formats.py --check`; a job for `test/anatomyviz.py`; the chapter suites | Phase 2, then each chapter |
-| `data/part_openers.json` (`algo`), `README.md`, `docs/wiki/` | what the part now holds | Phase 4 |
+| File | Change |
+| --- | --- |
+| `tools/restructure.py`, line 81 | the `git archive` of an old commit must also take `packages/anatomy`, **but only if that commit has it**. Do this before the first shelf |
+| `chapters/more.py` | re-export `SHELF` beside `LAB` |
+| `data/placements.json` | `move`, `sections` and `art` for `file-reference` |
+| `docs/restructure/BLUEPRINT.md`, `apple/Tests/CodexCoreTests/CodexCoreTests.swift` (208 → 209), `test/navviz.py` (`ITEMS`) | counts |
+| `.github/workflows/ci.yml` | `npm run anatomy` with `git diff --exit-code` beside the Apex step, `anatomy_formats.py --check`, a job for `test/anatomyviz.py` |
+| `data/rfcs.json` | only for an RFC that the text of a chapter names |
 
-## 6. Phases and gates
+## 7. Phases and gates
 
 ```
- P0 setup ─▶ ⛔ Gate 1 ─▶ P1 sheet ─▶ P2 pilot ─⛔─ P3 waves A·B·C ─⛔─ P4 release ─⛔⛔   (P5 optional)
+ P0 setup ─⛔1─▶ P1 widget + sound ─⛔2─▶ P2 other shelves ─⛔3─▶ P3 forty own sheets ─⛔4─▶ P4 release ─⛔⛔
 ```
 
 ### Phase 0: setup (lead only)
 
-- [ ] `npm ci`, then the build from `CLAUDE.md`. `git diff -- dist` must be empty in CI. **A difference inside a `"z":"…"` string is your Python's zlib, not the book:** it was seen here with zlib-ng 1.3.1, together with 16 "is gone" lines from `restructure.py check --phase 4` on an untouched `main`. Compare with CI before you believe either.
-- [ ] `npm test`. Expected for this package: 1,165 files unchanged, 4 tests pass.
-- [ ] `npm run test:parsers -w @codex/anatomy`. Expected: 96 pass. This runs third-party code for the first time. If your session asks for permission, show Gotti this line and wait. A failure is a finding: report the format, do not edit `vendor/`.
-- [ ] After it passes, add it to `test` in `packages/anatomy/package.json`.
-- [ ] Look for open pull requests that touch the files in section 5.
-- **⛔ Gate 1:** report the results and ask the six questions of section 3.
+- [ ] Merge `origin/expand/formats` into this branch and keep this plan as the first line of `CLAUDE.md` and `AGENTS.md`. Do not write to that branch.
+- [ ] `npm ci`, build, `npm test`. A difference in `dist/` inside a `"z":"…"` string is your Python's zlib, not the book. It was seen here with zlib-ng, together with 16 "is gone" lines from `restructure.py check --phase 4` on an untouched `main`. Compare with CI.
+- [ ] `npm run test:parsers -w @codex/anatomy`. Expected: 96 pass. It runs third-party code for the first time: if your session asks for permission, show Gotti this line and wait. Report a failure; never edit `vendor/`. After it passes, add it to `test`.
+- **⛔ Gate 1:** the results, and section 2 for his yes or no.
 
-### Phase 1: the sheet (one builder)
+### Phase 1: the widget and the pilot
 
-Owns `src/ws-anatomy.js`, `src/anatomy.add.css`, `test/anatomyviz.py`.
+- [ ] Write `test/anatomyviz.py` from `SHEET.md`, see it fail, then build `src/ws-anatomy.js` and `src/anatomy.add.css`.
+- [ ] Add `sound#sound-files`. A different agent compares it with the brief and with the AAC page.
+- **⛔ Gate 2:** Gotti tries the AAC sheet. Screenshots in light, dark and phone; size of `pub.html`.
 
-- [ ] Write `test/anatomyviz.py` from "Tests that must exist" in `SHEET.md`. See it fail.
-- [ ] Build the sheet against a page with the AAC sheet only, then `anatomyindex`.
-- [ ] `python3.12 tools/ui_style.py --check` passes without `--update`.
-- [ ] Screenshots: light, dark, phone, one flags field with its bits, one damaged file.
-- **Accept:** the tests pass; every part of the AAC page named in `SHEET.md` is there. No gate: it is shown with the pilot.
+### Phase 2: the other shelves
 
-### Phase 2: the pilot
+- [ ] In parallel: `images`, `video`, `codes`. Then `file-reference` with its index.
+- [ ] The lead alone runs `npm run anatomy` and commits packs, `used.json` and `dist/`.
+- **⛔ Gate 3:** one screen per shelf.
 
-- [ ] `anatomy-researcher` completes `briefs/file-anatomy.md` and `briefs/sound-files.md`; `anatomy-checker` reviews them.
-- [ ] `anatomy-builder` builds `file-anatomy`, then `sound-files`. `npm run anatomy` writes the packs.
-- [ ] A different agent compares both with their briefs. The lead makes the changes of section 5 and rebuilds `dist/`.
-- **Accept:** `test/links.py`, `test/blocks.py` for both, `test/anatomyviz.py`, `npm test`, `tools/consistency.py`; the size of `pub.html` is reported.
-- **⛔ Gate 2:** Gotti reads both chapters and tries the AAC sheet. His corrections go into `anatomy-builder.md` before anybody else builds.
+### Phase 3: forty sheets of our own
 
-### Phase 3: waves
+| Wave | Formats |
+| --- | --- |
+| A | MIDI, QOI, JPEG 2000, BZIP2, LZ4, Zstandard, CAB, CPIO, ZIM |
+| B | RTF, EPS, TrueType, OpenType, WOFF, WOFF2, PYC, DEX, RPM, Intel HEX, UF2 |
+| C | PCAPNG, ASN.1, Protocol Buffers, BSON, MessagePack, Bencode, binary property list, Pickle, OpenSSH key |
+| D | MBR, FAT32, exFAT, ext4, NTFS, APFS, VHD, EVTX, LNK, .DS_Store, thumbcache |
 
-Research for a wave may start while the wave before it is built. Three builders at most, each in its own worktree with its own `CODEX_PORT`.
+- [ ] Method: "Sheets of our own" in `SHEET.md`. Facts from the public specification, never from an ImHex pattern. Where a format has no public specification (.DS_Store, thumbcache, parts of NTFS), the sheet says so and names the research it follows.
+- [ ] Try one of wave A first. If its sample cannot be made small and honest, the format gets text and its ImHex pattern, without a map.
+- [ ] When a wave is ready, its keys move from `later` to `groups` in `placement.json`, and `build.mjs`, `SHELF()` and the tests learn the folder `own/`.
+- **⛔ Gate 4:** one per wave.
 
-| Wave | Builders in parallel | Sheets |
-| --- | --- | ---: |
-| A | `picture-files` · `picture-files-special` · `video-files` | 30 |
-| B | `archive-files` · `document-files` · `program-files` | 33 |
-| C | `model-files` · `game-files` | 25 |
+### Phase 4: release
 
-- [ ] **Brief approval, once per chapter:** one screen with minutes, sections, exercises and open questions. The builder starts after his yes.
-- [ ] The lead merges one branch at a time in the order of section 4, runs `npm run anatomy`, and commits packs and `dist/`. **Builders do not commit packs or `used.json`:** two branches would always collide there.
-- **⛔ Gates A, B, C:** pull request, CI result, screenshots, size of the page.
+- [ ] Links between the poster gallery and the sheets; at most one sentence in each home.
+- [ ] `fresh-reader` on the five chapters, counts, wiki, `tools/sync_docs.py`, full CI.
+- **⛔ Gate 5:** pull request into `main`. Merging publishes a prerelease, so wait for a second clear yes.
 
-### Phase 4: integrate and release
+## 8. Checklist for every shelf
 
-- [ ] Forward links from the homes: at most one sentence each in `formats`, `codes`, `sound`, `images`, `video`, `sec-files`, `xml`, `db-engine`, `crypto-pki`, `ai-inference`, `itp-binary`.
-- [ ] The poster gallery and the sheets link to each other through the column "Posters".
-- [ ] `fresh-reader` reads each new chapter; fix what it trips on.
-- [ ] Counts, part opener, wiki, `python3.12 tools/sync_docs.py`, full CI.
-- **⛔ Gate 4:** final pull request into `main`. Merging publishes a prerelease, so wait for a second clear yes.
+- [ ] It stands once, through `SHELF()`, in the section that `placement.json` names.
+- [ ] The text around it is short, and complete without the shelf: the terminal reader shows only the text.
+- [ ] Three facts per format are recomputed from its sample and checked against the specification. A mistake upstream goes into the report, and its correction into a list in `packages/anatomy/`, never into `vendor/`.
+- [ ] Words of the sheets that the reader sees are read once as prose.
+- [ ] Samples of programs say "read it, do not run it". A new `warn` box waits for Gotti.
+- [ ] `test/links.py`, `test/anatomyviz.py`, `test/a11y.py`, `test/offline.py`, `npm test`, `tools/consistency.py`, `tools/ui_style.py --check`.
 
-### Phase 5: short sheets (only if Gotti asks)
+## 9. How to run it
 
-The 40 topics marked `later` in `coverage.csv`: text from the public specification, a sample made by a program in `tools/`, no copied pattern. A chapter about disks (MBR, FAT32, exFAT, ext4, NTFS, APFS) would be the largest gain.
-
-## 7. Checklist for every chapter
-
-- [ ] Every sheet of the brief is placed once, through `SHEET()`, under an `H3` whose ID is the format key.
-- [ ] The paragraph before a sheet says what to look for. It does not repeat the sheet.
-- [ ] Three facts per format are recomputed from the sample's bytes, and each claim in the text is checked against the specification, not against File Anatomy. A mistake found upstream is corrected in the text and noted in the report.
-- [ ] Every exercise rejects at least three wrong solutions. Its answer is not on the sheet.
-- [ ] Words adapted from an article in `vendor/content/blog` are credited in the closing section.
-- [ ] No new sample file without its program, and no file of a real game, patient, person or company.
-- [ ] A new `warn` box waits for Gotti.
-- [ ] Minutes by the formula lie between 45 and 200.
-- [ ] Light, dark and phone screenshots.
-
-## 8. How to run it
-
-**Tool:** Claude Code, a cloud session on this repository, branch `expand/anatomy`. It does not need the Mac or the reading folder: everything used is on the branch.
+**Tool:** Claude Code, a cloud session on this repository, branch `expand/anatomy`. It needs neither the Mac nor the folder.
 **Lead:** Opus, high effort. The agent files set the others.
-**Network:** as in the last round: package managers, plus `cdn.playwright.dev` and `playwright.download.prss.microsoft.com`. Researchers need web access for the specifications.
-**Length:** the media round with nine chapters ran from 27 to 29 December 2026. This one has ten chapters and one new widget.
-
-Paste:
+**Network:** package managers, `cdn.playwright.dev`, `playwright.download.prss.microsoft.com`, and web access for the specifications in Phase 3.
 
 ```text
 You are the lead. Work on the existing branch expand/anatomy and commit there.
 Read CLAUDE.md, docs/anatomy/PLAN.md, docs/anatomy/SHEET.md and packages/anatomy/README.md.
-The source, the catalogue, the briefs and the agent files are staged. Do Phase 0,
-report the results, ask me the six questions of section 3, and stop at Gate 1.
-Never merge into main without my yes.
+Everything is staged. Do Phase 0, report the results and stop at Gate 1.
+Never write to expand/formats or expand/media, and never merge into main without my yes.
 ```

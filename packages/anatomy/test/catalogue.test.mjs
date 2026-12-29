@@ -22,11 +22,15 @@ test("96 formats, each with samples, questions, a specification and an article",
   }
 });
 
-test("every format stands in exactly one chapter", () => {
-  const all = Object.values(placement).flat();
+test("every format stands on exactly one shelf", () => {
+  const all = Object.values(placement).flatMap((s) => Object.values(s.groups).flat());
   assert.deepEqual([...all].sort(), Object.keys(formats).sort());
   assert.equal(new Set(all).size, all.length);
   for (const id of used) assert.ok(formats[id], id);
+});
+
+test("every ImHex pattern named for a topic is there", () => {
+  for (const list of Object.values(json("imhex.json"))) for (const f of list) assert.ok(fs.existsSync(path.join(root, "imhex", f)), f);
 });
 
 test("no Turkish and no website is left in what the reader sees", () => {

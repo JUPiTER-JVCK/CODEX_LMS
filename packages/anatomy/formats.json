@@ -2,7 +2,7 @@
  "png": {
   "name": "PNG",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/PNG",
   "exts": [
    "png",
@@ -158,6 +158,10 @@
    "samples/png/png.ksy",
    "samples/png/png.hexpat"
   ],
+  "imhex": [
+   "patterns/png.hexpat",
+   "patterns/png2.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · PNG",
@@ -237,7 +241,7 @@
  "docx": {
   "name": "DOCX",
   "category": "documents",
-  "chapter": "document-files",
+  "shelf": "file-reference#documents",
   "topic": "Documents/DOCX",
   "exts": [
    "docx",
@@ -343,6 +347,7 @@
    "samples/docx/docx.ksy",
    "samples/docx/docx.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · DOCX",
@@ -369,7 +374,7 @@
  "xlsx": {
   "name": "XLSX",
   "category": "documents",
-  "chapter": "document-files",
+  "shelf": "file-reference#documents",
   "topic": "Documents/XLSX",
   "exts": [
    "xlsx",
@@ -460,6 +465,7 @@
    "samples/xlsx/xlsx.ksy",
    "samples/xlsx/xlsx.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · XLSX",
@@ -480,7 +486,7 @@
  "pptx": {
   "name": "PPTX",
   "category": "documents",
-  "chapter": "document-files",
+  "shelf": "file-reference#documents",
   "topic": "Documents/PPTX",
   "exts": [
    "pptx",
@@ -563,6 +569,7 @@
    "samples/pptx/pptx.ksy",
    "samples/pptx/pptx.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · PPTX",
@@ -583,7 +590,7 @@
  "apk": {
   "name": "APK",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Packages/APK",
   "exts": [
    "apk"
@@ -681,6 +688,7 @@
    "samples/apk/apk.ksy",
    "samples/apk/apk.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · APK",
@@ -701,7 +709,7 @@
  "zip": {
   "name": "ZIP",
   "category": "archives",
-  "chapter": "archive-files",
+  "shelf": "file-reference#archives",
   "topic": "Archives/ZIP",
   "exts": [
    "zip",
@@ -872,6 +880,9 @@
    "samples/zip/zip.ksy",
    "samples/zip/zip.hexpat"
   ],
+  "imhex": [
+   "patterns/zip.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · ZIP",
@@ -923,7 +934,7 @@
  "elf": {
   "name": "ELF",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Executables/ELF",
   "exts": [
    "elf",
@@ -1073,6 +1084,9 @@
    "samples/elf/elf.ksy",
    "samples/elf/elf.hexpat"
   ],
+  "imhex": [
+   "patterns/elf.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · ELF",
@@ -1099,7 +1113,7 @@
  "jpeg": {
   "name": "JPEG",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/JPEG",
   "exts": [
    "jpg",
@@ -1263,6 +1277,9 @@
    "samples/jpeg/jpeg.ksy",
    "samples/jpeg/jpeg.hexpat"
   ],
+  "imhex": [
+   "patterns/jpeg.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · JPEG",
@@ -1364,7 +1381,7 @@
  "gif": {
   "name": "GIF",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/GIF",
   "exts": [
    "gif"
@@ -1491,6 +1508,9 @@
    "samples/gif/gif.ksy",
    "samples/gif/gif.hexpat"
   ],
+  "imhex": [
+   "patterns/gif.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · GIF",
@@ -1513,7 +1533,7 @@
  "webp": {
   "name": "WebP",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/WebP",
   "exts": [
    "webp"
@@ -1648,6 +1668,9 @@
    "samples/webp/webp.ksy",
    "samples/webp/webp.hexpat"
   ],
+  "imhex": [
+   "patterns/webp.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · WebP",
@@ -1670,7 +1693,7 @@
  "bmp": {
   "name": "BMP",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/BMP",
   "exts": [
    "bmp",
@@ -1841,6 +1864,9 @@
    "samples/bmp/bmp.ksy",
    "samples/bmp/bmp.hexpat"
   ],
+  "imhex": [
+   "patterns/bmp.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · BMP",
@@ -1871,7 +1897,7 @@
  "wav": {
   "name": "WAV",
   "category": "audio",
-  "chapter": "sound-files",
+  "shelf": "sound#sound-files",
   "topic": "Audio/WAV",
   "exts": [
    "wav",
@@ -2029,6 +2055,9 @@
    "samples/wav/wav.ksy",
    "samples/wav/wav.hexpat"
   ],
+  "imhex": [
+   "patterns/wav.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · WAV",
@@ -2060,7 +2089,7 @@
  "rf64": {
   "name": "RF64 / BW64",
   "category": "audio",
-  "chapter": "sound-files",
+  "shelf": "sound#sound-files",
   "topic": "Audio/RF64 and BW64",
   "exts": [
    "wav",
@@ -2200,6 +2229,7 @@
    "samples/rf64/rf64.ksy",
    "samples/rf64/rf64.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · RF64 and BW64",
@@ -2224,7 +2254,7 @@
  "aiff": {
   "name": "AIFF",
   "category": "audio",
-  "chapter": "sound-files",
+  "shelf": "sound#sound-files",
   "topic": "Audio/AIFF",
   "exts": [
    "aif",
@@ -2364,6 +2394,7 @@
    "samples/aiff/aiff.ksy",
    "samples/aiff/aiff.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · AIFF",
@@ -2387,7 +2418,7 @@
  "caf": {
   "name": "CAF",
   "category": "audio",
-  "chapter": "sound-files",
+  "shelf": "sound#sound-files",
   "topic": "Audio/CAF",
   "exts": [
    "caf",
@@ -2527,6 +2558,7 @@
    "samples/caf/caf.ksy",
    "samples/caf/caf.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · CAF",
@@ -2543,7 +2575,7 @@
  "flac": {
   "name": "FLAC",
   "category": "audio",
-  "chapter": "sound-files",
+  "shelf": "sound#sound-files",
   "topic": "Audio/FLAC",
   "exts": [
    "flac"
@@ -2679,6 +2711,9 @@
    "samples/flac/flac.ksy",
    "samples/flac/flac.hexpat"
   ],
+  "imhex": [
+   "patterns/flac.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · FLAC",
@@ -2697,7 +2732,7 @@
  "ogg": {
   "name": "Ogg",
   "category": "audio",
-  "chapter": "sound-files",
+  "shelf": "sound#sound-files",
   "topic": "Audio/Ogg",
   "exts": [
    "ogg",
@@ -2832,6 +2867,9 @@
    "samples/ogg/ogg.ksy",
    "samples/ogg/ogg.hexpat"
   ],
+  "imhex": [
+   "patterns/ogg.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · Ogg",
@@ -2870,7 +2908,7 @@
  "gzip": {
   "name": "gzip",
   "category": "archives",
-  "chapter": "archive-files",
+  "shelf": "codes#codec-files",
   "topic": "Archives/GZIP",
   "exts": [
    "gz",
@@ -3016,6 +3054,9 @@
    "samples/gzip/gzip.ksy",
    "samples/gzip/gzip.hexpat"
   ],
+  "imhex": [
+   "patterns/gzip.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · GZIP",
@@ -3037,7 +3078,7 @@
  "wasm": {
   "name": "WebAssembly",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Executables/WebAssembly",
   "exts": [
    "wasm"
@@ -3170,6 +3211,7 @@
    "samples/wasm/wasm.ksy",
    "samples/wasm/wasm.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · WebAssembly",
@@ -3191,7 +3233,7 @@
  "class": {
   "name": "Java class",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Executables/Java class",
   "exts": [
    "class"
@@ -3330,6 +3372,9 @@
    "samples/class/class.ksy",
    "samples/class/class.hexpat"
   ],
+  "imhex": [
+   "patterns/java_class.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · Java class",
@@ -3349,7 +3394,7 @@
  "sqlite": {
   "name": "SQLite",
   "category": "databases",
-  "chapter": "document-files",
+  "shelf": "file-reference#data",
   "topic": "Databases/SQLite",
   "exts": [
    "sqlite",
@@ -3496,6 +3541,9 @@
    "samples/sqlite/sqlite.ksy",
    "samples/sqlite/sqlite.hexpat"
   ],
+  "imhex": [
+   "patterns/sqlite3.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · SQLite",
@@ -3515,7 +3563,7 @@
  "mo": {
   "name": "gettext MO",
   "category": "databases",
-  "chapter": "document-files",
+  "shelf": "file-reference#data",
   "topic": "Databases/gettext MO",
   "exts": [
    "mo",
@@ -3625,6 +3673,9 @@
    "samples/mo/mo.ksy",
    "samples/mo/mo.hexpat"
   ],
+  "imhex": [
+   "patterns/mo.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · gettext MO",
@@ -3645,7 +3696,7 @@
  "tsm": {
   "name": "InfluxDB TSM",
   "category": "databases",
-  "chapter": "document-files",
+  "shelf": "file-reference#data",
   "topic": "Databases/InfluxDB TSM",
   "exts": [
    "tsm"
@@ -3742,6 +3793,7 @@
    "samples/tsm/tsm.ksy",
    "samples/tsm/tsm.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · InfluxDB TSM",
@@ -3766,7 +3818,7 @@
  "parquet": {
   "name": "Parquet",
   "category": "databases",
-  "chapter": "document-files",
+  "shelf": "file-reference#data",
   "topic": "Databases/PARQUET",
   "exts": [
    "parquet"
@@ -3902,6 +3954,9 @@
    "samples/parquet/parquet.ksy",
    "samples/parquet/parquet.hexpat"
   ],
+  "imhex": [
+   "patterns/parquet.hexpat"
+  ],
   "links": [
    [
     "parquet.hexpat",
@@ -3928,7 +3983,7 @@
  "gguf": {
   "name": "GGUF",
   "category": "databases",
-  "chapter": "document-files",
+  "shelf": "file-reference#data",
   "topic": "Data and serialization/GGUF",
   "exts": [
    "gguf"
@@ -4059,6 +4114,9 @@
    "samples/gguf/gguf.ksy",
    "samples/gguf/gguf.hexpat"
   ],
+  "imhex": [
+   "patterns/gguf.hexpat"
+  ],
   "links": [
    [
     "gguf.hexpat",
@@ -4077,7 +4135,7 @@
  "pcap": {
   "name": "PCAP / pcapng",
   "category": "databases",
-  "chapter": "document-files",
+  "shelf": "file-reference#data",
   "topic": "Network/PCAP",
   "exts": [
    "pcap",
@@ -4209,6 +4267,9 @@
    "samples/pcap/pcap.ksy",
    "samples/pcap/pcap.hexpat"
   ],
+  "imhex": [
+   "patterns/pcap.hexpat"
+  ],
   "links": [],
   "posters": [],
   "home": [
@@ -4219,7 +4280,7 @@
  "pdf": {
   "name": "PDF",
   "category": "documents",
-  "chapter": "document-files",
+  "shelf": "file-reference#documents",
   "topic": "Documents/PDF",
   "exts": [
    "pdf"
@@ -4362,6 +4423,7 @@
    "samples/pdf/pdf.ksy",
    "samples/pdf/pdf.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · PDF",
@@ -4395,7 +4457,7 @@
  "pe": {
   "name": "PE / EXE",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Executables/PE",
   "exts": [
    "exe",
@@ -4550,6 +4612,9 @@
    "samples/pe/pe.ksy",
    "samples/pe/pe.hexpat"
   ],
+  "imhex": [
+   "patterns/pe.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · PE",
@@ -4587,7 +4652,7 @@
  "macho": {
   "name": "Mach-O",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Executables/Mach-O",
   "exts": [
    "dylib",
@@ -4751,6 +4816,9 @@
    "samples/macho/macho.ksy",
    "samples/macho/macho.hexpat"
   ],
+  "imhex": [
+   "patterns/macho.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · Mach-O",
@@ -4782,7 +4850,7 @@
  "avif": {
   "name": "AVIF",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/AVIF",
   "exts": [
    "avif",
@@ -4892,6 +4960,7 @@
    "samples/avif/avif.ksy",
    "samples/avif/avif.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · AVIF",
@@ -4912,7 +4981,7 @@
  "heic": {
   "name": "HEIC",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/HEIC",
   "exts": [
    "heic",
@@ -5059,6 +5128,7 @@
    "samples/heic/heic.ksy",
    "samples/heic/heic.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · HEIC",
@@ -5089,7 +5159,7 @@
  "mov": {
   "name": "QuickTime",
   "category": "video",
-  "chapter": "video-files",
+  "shelf": "video#video-files",
   "topic": "Video/MOV - QuickTime",
   "exts": [
    "mov",
@@ -5179,6 +5249,7 @@
    "samples/mov/mov.ksy",
    "samples/mov/mov.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · MOV - QuickTime",
@@ -5197,7 +5268,7 @@
  "mp4": {
   "name": "MP4",
   "category": "video",
-  "chapter": "video-files",
+  "shelf": "video#video-files",
   "topic": "Video/MP4",
   "exts": [
    "mp4",
@@ -5328,6 +5399,9 @@
    "samples/mp4/mp4.ksy",
    "samples/mp4/mp4.hexpat"
   ],
+  "imhex": [
+   "patterns/mp4.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · MP4",
@@ -5387,7 +5461,7 @@
  "tar": {
   "name": "tar",
   "category": "archives",
-  "chapter": "archive-files",
+  "shelf": "file-reference#archives",
   "topic": "Archives/TAR",
   "exts": [
    "tar"
@@ -5528,6 +5602,9 @@
    "samples/tar/tar.ksy",
    "samples/tar/tar.hexpat"
   ],
+  "imhex": [
+   "patterns/tar.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · TAR",
@@ -5553,7 +5630,7 @@
  "ico": {
   "name": "ICO",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/ICO",
   "exts": [
    "ico",
@@ -5685,6 +5762,9 @@
    "samples/ico/ico.ksy",
    "samples/ico/ico.hexpat"
   ],
+  "imhex": [
+   "patterns/ico.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · ICO",
@@ -5712,7 +5792,7 @@
  "aac": {
   "name": "AAC",
   "category": "audio",
-  "chapter": "sound-files",
+  "shelf": "sound#sound-files",
   "topic": "Audio/AAC",
   "exts": [
    "aac",
@@ -5827,6 +5907,9 @@
    "samples/aac/aac.ksy",
    "samples/aac/aac.hexpat"
   ],
+  "imhex": [
+   "patterns/adts.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · AAC",
@@ -5859,7 +5942,7 @@
  "mp3": {
   "name": "MP3",
   "category": "audio",
-  "chapter": "sound-files",
+  "shelf": "sound#sound-files",
   "topic": "Audio/MP3",
   "exts": [
    "mp3"
@@ -5992,6 +6075,9 @@
    "samples/mp3/mp3.ksy",
    "samples/mp3/mp3.hexpat"
   ],
+  "imhex": [
+   "patterns/id3.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · MP3",
@@ -6023,7 +6109,7 @@
  "x509": {
   "name": "X.509 / PEM",
   "category": "security",
-  "chapter": "document-files",
+  "shelf": "file-reference#data",
   "topic": "Certificates and keys/X.509 and PEM",
   "exts": [
    "crt",
@@ -6186,6 +6272,7 @@
    "samples/x509/x509.ksy",
    "samples/x509/x509.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · X.509 and PEM",
@@ -6242,7 +6329,7 @@
  "deb": {
   "name": "Debian package",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Packages/DEB",
   "exts": [
    "deb",
@@ -6352,6 +6439,7 @@
    "samples/deb/deb.ksy",
    "samples/deb/deb.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · DEB",
@@ -6372,7 +6460,7 @@
  "ar": {
   "name": "ar archive",
   "category": "archives",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Archives/AR",
   "exts": [
    "a",
@@ -6511,6 +6599,9 @@
    "samples/ar/ar.ksy",
    "samples/ar/ar.hexpat"
   ],
+  "imhex": [
+   "patterns/ar.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · AR",
@@ -6537,7 +6628,7 @@
  "coff": {
   "name": "COFF object",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Executables/COFF",
   "exts": [
    "obj",
@@ -6671,6 +6762,9 @@
    "samples/coff/coff.ksy",
    "samples/coff/coff.hexpat"
   ],
+  "imhex": [
+   "patterns/coff.hexpat"
+  ],
   "links": [],
   "posters": [],
   "home": []
@@ -6678,7 +6772,7 @@
  "svg": {
   "name": "SVG",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/SVG",
   "exts": [
    "svg"
@@ -6782,6 +6876,7 @@
    "samples/svg/svg.ksy",
    "samples/svg/svg.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · SVG",
@@ -6805,7 +6900,7 @@
  "safetensors": {
   "name": "Safetensors",
   "category": "databases",
-  "chapter": "document-files",
+  "shelf": "file-reference#data",
   "topic": null,
   "exts": [
    "safetensors"
@@ -6922,6 +7017,7 @@
    "samples/safetensors/safetensors.ksy",
    "samples/safetensors/safetensors.hexpat"
   ],
+  "imhex": [],
   "links": [],
   "posters": [],
   "home": [
@@ -6932,7 +7028,7 @@
  "tga": {
   "name": "TGA",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/TGA",
   "exts": [
    "tga",
@@ -7074,6 +7170,9 @@
    "samples/tga/tga.ksy",
    "samples/tga/tga.hexpat"
   ],
+  "imhex": [
+   "patterns/tga.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · TGA",
@@ -7094,7 +7193,7 @@
  "dds": {
   "name": "DDS",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/DDS",
   "exts": [
    "dds"
@@ -7230,6 +7329,9 @@
    "samples/dds/dds.ksy",
    "samples/dds/dds.hexpat"
   ],
+  "imhex": [
+   "patterns/dds.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · DDS",
@@ -7258,7 +7360,7 @@
  "dicom": {
   "name": "DICOM",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/DICOM",
   "exts": [
    "dcm",
@@ -7382,6 +7484,9 @@
    "samples/dicom/dicom.ksy",
    "samples/dicom/dicom.hexpat"
   ],
+  "imhex": [
+   "patterns/dicom.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · DICOM",
@@ -7446,7 +7551,7 @@
  "tiff": {
   "name": "TIFF",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/TIFF",
   "exts": [
    "tif",
@@ -7573,6 +7678,9 @@
    "samples/tiff/tiff.ksy",
    "samples/tiff/tiff.hexpat"
   ],
+  "imhex": [
+   "patterns/tiff.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · TIFF",
@@ -7603,7 +7711,7 @@
  "psd": {
   "name": "PSD",
   "category": "images",
-  "chapter": "picture-files",
+  "shelf": "images#picture-files",
   "topic": "Images/PSD",
   "exts": [
    "psd",
@@ -7737,6 +7845,7 @@
    "samples/psd/psd.ksy",
    "samples/psd/psd.hexpat"
   ],
+  "imhex": [],
   "links": [],
   "posters": [
    "psd"
@@ -7746,7 +7855,7 @@
  "gbr": {
   "name": "GIMP brush",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/GIMP brush",
   "exts": [
    "gbr"
@@ -7850,6 +7959,7 @@
    "samples/gbr/gbr.ksy",
    "samples/gbr/gbr.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · GIMP brush",
@@ -7870,7 +7980,7 @@
  "icc": {
   "name": "ICC profile",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/ICC profile",
   "exts": [
    "icc",
@@ -7971,6 +8081,7 @@
    "samples/icc/icc.ksy",
    "samples/icc/icc.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · ICC profile",
@@ -7997,7 +8108,7 @@
  "nitf": {
   "name": "NITF",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/NITF",
   "exts": [
    "ntf",
@@ -8119,6 +8230,7 @@
    "samples/nitf/nitf.ksy",
    "samples/nitf/nitf.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · NITF",
@@ -8151,7 +8263,7 @@
  "pcx": {
   "name": "PCX",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/PCX",
   "exts": [
    "pcx",
@@ -8269,6 +8381,9 @@
    "samples/pcx/pcx.ksy",
    "samples/pcx/pcx.hexpat"
   ],
+  "imhex": [
+   "patterns/pcx.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · PCX",
@@ -8292,7 +8407,7 @@
  "dcx": {
   "name": "DCX",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/DCX",
   "exts": [
    "dcx"
@@ -8395,6 +8510,7 @@
    "samples/dcx/dcx.ksy",
    "samples/dcx/dcx.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · DCX",
@@ -8415,7 +8531,7 @@
  "pif": {
   "name": "PIF",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/PIF - Portable Image",
   "exts": [
    "pif"
@@ -8527,6 +8643,9 @@
    "samples/pif/pif.ksy",
    "samples/pif/pif.hexpat"
   ],
+  "imhex": [
+   "patterns/pif.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · PIF - Portable Image",
@@ -8549,7 +8668,7 @@
  "tim": {
   "name": "PSX TIM",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/PSX TIM",
   "exts": [
    "tim"
@@ -8647,6 +8766,7 @@
    "samples/tim/tim.ksy",
    "samples/tim/tim.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · PSX TIM",
@@ -8667,7 +8787,7 @@
  "wmf": {
   "name": "WMF",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/WMF",
   "exts": [
    "wmf"
@@ -8773,6 +8893,7 @@
    "samples/wmf/wmf.ksy",
    "samples/wmf/wmf.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · WMF",
@@ -8797,7 +8918,7 @@
  "xwd": {
   "name": "XWD",
   "category": "images",
-  "chapter": "picture-files-special",
+  "shelf": "images#picture-files",
   "topic": "Images/XWD",
   "exts": [
    "xwd"
@@ -8910,6 +9031,7 @@
    "samples/xwd/xwd.ksy",
    "samples/xwd/xwd.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · XWD",
@@ -8930,7 +9052,7 @@
  "avi": {
   "name": "AVI",
   "category": "video",
-  "chapter": "video-files",
+  "shelf": "video#video-files",
   "topic": "Video/AVI",
   "exts": [
    "avi"
@@ -9031,6 +9153,7 @@
    "samples/avi/avi.ksy",
    "samples/avi/avi.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · AVI",
@@ -9047,7 +9170,7 @@
  "mkv": {
   "name": "Matroska",
   "category": "video",
-  "chapter": "video-files",
+  "shelf": "video#video-files",
   "topic": "Video/MKV - Matroska",
   "exts": [
    "mkv",
@@ -9155,6 +9278,7 @@
    "samples/mkv/mkv.ksy",
    "samples/mkv/mkv.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · MKV - Matroska",
@@ -9179,7 +9303,7 @@
  "webm": {
   "name": "WebM",
   "category": "video",
-  "chapter": "video-files",
+  "shelf": "video#video-files",
   "topic": "Video/WebM",
   "exts": [
    "webm"
@@ -9272,6 +9396,7 @@
    "samples/webm/webm.ksy",
    "samples/webm/webm.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · WebM",
@@ -9294,7 +9419,7 @@
  "flv": {
   "name": "FLV",
   "category": "video",
-  "chapter": "video-files",
+  "shelf": "video#video-files",
   "topic": "Video/FLV",
   "exts": [
    "flv"
@@ -9419,6 +9544,9 @@
    "samples/flv/flv.ksy",
    "samples/flv/flv.hexpat"
   ],
+  "imhex": [
+   "patterns/flv.hexpat"
+  ],
   "links": [
    [
     "flv.hexpat",
@@ -9431,7 +9559,7 @@
  "swf": {
   "name": "SWF",
   "category": "video",
-  "chapter": "video-files",
+  "shelf": "video#video-files",
   "topic": "Video/SWF",
   "exts": [
    "swf"
@@ -9554,6 +9682,9 @@
    "samples/swf/swf.ksy",
    "samples/swf/swf.hexpat"
   ],
+  "imhex": [
+   "patterns/swf.hexpat"
+  ],
   "links": [],
   "posters": [
    "swf",
@@ -9564,7 +9695,7 @@
  "sevenzip": {
   "name": "7-Zip",
   "category": "archives",
-  "chapter": "archive-files",
+  "shelf": "file-reference#archives",
   "topic": "Archives/7-Zip",
   "exts": [
    "7z"
@@ -9699,6 +9830,9 @@
    "samples/sevenzip/sevenzip.ksy",
    "samples/sevenzip/sevenzip.hexpat"
   ],
+  "imhex": [
+   "patterns/7z.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · 7-Zip",
@@ -9721,7 +9855,7 @@
  "rar": {
   "name": "RAR",
   "category": "archives",
-  "chapter": "archive-files",
+  "shelf": "file-reference#archives",
   "topic": "Archives/RAR",
   "exts": [
    "rar"
@@ -9822,6 +9956,9 @@
    "samples/rar/rar.ksy",
    "samples/rar/rar.hexpat"
   ],
+  "imhex": [
+   "patterns/rar.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · RAR",
@@ -9867,7 +10004,7 @@
  "iso": {
   "name": "ISO 9660",
   "category": "archives",
-  "chapter": "archive-files",
+  "shelf": "file-reference#archives",
   "topic": "Disk and file systems/ISO 9660",
   "exts": [
    "iso",
@@ -10005,6 +10142,9 @@
    "samples/iso/iso.ksy",
    "samples/iso/iso.hexpat"
   ],
+  "imhex": [
+   "patterns/iso.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · ISO 9660",
@@ -10039,7 +10179,7 @@
  "dmg": {
   "name": "DMG",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Disk and file systems/DMG",
   "exts": [
    "dmg"
@@ -10138,6 +10278,9 @@
    "samples/dmg/dmg.ksy",
    "samples/dmg/dmg.hexpat"
   ],
+  "imhex": [
+   "patterns/dmg.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · DMG",
@@ -10165,7 +10308,7 @@
  "xz": {
   "name": "XZ",
   "category": "archives",
-  "chapter": "archive-files",
+  "shelf": "codes#codec-files",
   "topic": "Archives/XZ",
   "exts": [
    "xz",
@@ -10305,6 +10448,7 @@
    "samples/xz/xz.ksy",
    "samples/xz/xz.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · XZ",
@@ -10325,7 +10469,7 @@
  "udf": {
   "name": "UDF",
   "category": "archives",
-  "chapter": "archive-files",
+  "shelf": "file-reference#archives",
   "topic": "Disk and file systems/UDF",
   "exts": [
    "udf",
@@ -10451,6 +10595,7 @@
    "samples/udf/udf.ksy",
    "samples/udf/udf.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · UDF",
@@ -10475,7 +10620,7 @@
  "msi": {
   "name": "MSI",
   "category": "executables",
-  "chapter": "program-files",
+  "shelf": "file-reference#programs",
   "topic": "Packages/MSI",
   "exts": [
    "msi",
@@ -10583,6 +10728,7 @@
    "samples/msi/msi.ksy",
    "samples/msi/msi.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · MSI",
@@ -10617,7 +10763,7 @@
  "obj": {
   "name": "OBJ",
   "category": "models",
-  "chapter": "model-files",
+  "shelf": "file-reference#models",
   "topic": "3D models/OBJ",
   "exts": [
    "obj"
@@ -10733,6 +10879,7 @@
    "samples/obj/obj.ksy",
    "samples/obj/obj.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · OBJ",
@@ -10753,7 +10900,7 @@
  "gltf": {
   "name": "glTF",
   "category": "models",
-  "chapter": "model-files",
+  "shelf": "file-reference#models",
   "topic": "3D models/glTF",
   "exts": [
    "glb",
@@ -10907,6 +11054,9 @@
    "samples/gltf/gltf.ksy",
    "samples/gltf/gltf.hexpat"
   ],
+  "imhex": [
+   "patterns/gltf.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · glTF",
@@ -10935,7 +11085,7 @@
  "fbx": {
   "name": "FBX",
   "category": "models",
-  "chapter": "model-files",
+  "shelf": "file-reference#models",
   "topic": "3D models/FBX",
   "exts": [
    "fbx"
@@ -11075,6 +11225,9 @@
    "samples/fbx/fbx.ksy",
    "samples/fbx/fbx.hexpat"
   ],
+  "imhex": [
+   "patterns/fbx.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · FBX",
@@ -11103,7 +11256,7 @@
  "blend": {
   "name": "Blender",
   "category": "models",
-  "chapter": "model-files",
+  "shelf": "file-reference#models",
   "topic": "3D models/Blender",
   "exts": [
    "blend"
@@ -11209,6 +11362,9 @@
    "samples/blend/blend.ksy",
    "samples/blend/blend.hexpat"
   ],
+  "imhex": [
+   "patterns/blend.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · Blender",
@@ -11237,7 +11393,7 @@
  "max3ds": {
   "name": "3DS",
   "category": "models",
-  "chapter": "model-files",
+  "shelf": "file-reference#models",
   "topic": "3D models/3DS",
   "exts": [
    "3ds"
@@ -11353,6 +11509,9 @@
    "samples/max3ds/max3ds.ksy",
    "samples/max3ds/max3ds.hexpat"
   ],
+  "imhex": [
+   "patterns/3ds.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · 3DS",
@@ -11377,7 +11536,7 @@
  "gr2": {
   "name": "Granny 3D",
   "category": "models",
-  "chapter": "model-files",
+  "shelf": "file-reference#models",
   "topic": "3D models/Granny 3D",
   "exts": [
    "gr2"
@@ -11466,6 +11625,7 @@
    "samples/gr2/gr2.ksy",
    "samples/gr2/gr2.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Granny 3D",
@@ -11490,7 +11650,7 @@
  "stl": {
   "name": "STL",
   "category": "models",
-  "chapter": "model-files",
+  "shelf": "file-reference#models",
   "topic": "3D models/STL",
   "exts": [
    "stl"
@@ -11618,6 +11778,9 @@
    "samples/stl/stl.ksy",
    "samples/stl/stl.hexpat"
   ],
+  "imhex": [
+   "patterns/stl.hexpat"
+  ],
   "links": [],
   "posters": [],
   "home": []
@@ -11625,7 +11788,7 @@
  "wad": {
   "name": "Doom WAD",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Doom WAD",
   "exts": [
    "wad"
@@ -11756,6 +11919,9 @@
    "samples/wad/wad.ksy",
    "samples/wad/wad.hexpat"
   ],
+  "imhex": [
+   "patterns/wad.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · Doom WAD",
@@ -11796,7 +11962,7 @@
  "quakepak": {
   "name": "Quake PAK",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Quake PAK",
   "exts": [
    "pak"
@@ -11909,6 +12075,7 @@
    "samples/quakepak/quakepak.ksy",
    "samples/quakepak/quakepak.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Quake PAK",
@@ -11933,7 +12100,7 @@
  "heapspak": {
   "name": "Heaps PAK",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Heaps PAK",
   "exts": [
    "pak"
@@ -12040,6 +12207,7 @@
    "samples/heapspak/heapspak.ksy",
    "samples/heapspak/heapspak.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Heaps PAK",
@@ -12064,7 +12232,7 @@
  "gtvol": {
   "name": "Gran Turismo VOL",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Gran Turismo VOL",
   "exts": [
    "vol"
@@ -12163,6 +12331,7 @@
    "samples/gtvol/gtvol.ksy",
    "samples/gtvol/gtvol.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Gran Turismo VOL",
@@ -12187,7 +12356,7 @@
  "vpp": {
   "name": "Saints Row 2 VPP_PC",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Saints Row 2 VPP_PC",
   "exts": [
    "vpp_pc"
@@ -12291,6 +12460,7 @@
    "samples/vpp/vpp.ksy",
    "samples/vpp/vpp.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Saints Row 2 VPP_PC",
@@ -12323,7 +12493,7 @@
  "allegro": {
   "name": "Allegro DAT",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Allegro DAT",
   "exts": [
    "dat"
@@ -12434,6 +12604,7 @@
    "samples/allegro/allegro.ksy",
    "samples/allegro/allegro.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Allegro DAT",
@@ -12462,7 +12633,7 @@
  "md2": {
   "name": "Quake II MD2",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Quake II MD2",
   "exts": [
    "md2"
@@ -12569,6 +12740,7 @@
    "samples/md2/md2.ksy",
    "samples/md2/md2.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Quake II MD2",
@@ -12593,7 +12765,7 @@
  "mdl": {
   "name": "Quake MDL",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Quake MDL",
   "exts": [
    "mdl"
@@ -12703,6 +12875,7 @@
    "samples/mdl/mdl.ksy",
    "samples/mdl/mdl.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Quake MDL",
@@ -12735,7 +12908,7 @@
  "pud": {
   "name": "Warcraft II PUD",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Warcraft II PUD",
   "exts": [
    "pud"
@@ -12834,6 +13007,7 @@
    "samples/pud/pud.ksy",
    "samples/pud/pud.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Warcraft II PUD",
@@ -12854,7 +13028,7 @@
  "lzma": {
   "name": "LZMA",
   "category": "archives",
-  "chapter": "archive-files",
+  "shelf": "codes#codec-files",
   "topic": "Compression/LZMA",
   "exts": [
    "lzma",
@@ -12983,6 +13157,7 @@
    "samples/lzma/lzma.ksy",
    "samples/lzma/lzma.hexpat"
   ],
+  "imhex": [],
   "links": [],
   "posters": [
    "lzma",
@@ -12993,7 +13168,7 @@
  "nbt": {
   "name": "Minecraft NBT",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Minecraft NBT",
   "exts": [
    "nbt",
@@ -13132,6 +13307,9 @@
    "samples/nbt/nbt.ksy",
    "samples/nbt/nbt.hexpat"
   ],
+  "imhex": [
+   "patterns/nbt.hexpat"
+  ],
   "links": [
    [
     "File Anatomy · Minecraft NBT",
@@ -13152,7 +13330,7 @@
  "homm2bmp": {
   "name": "Heroes of Might and Magic BMP",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Heroes of Might and Magic BMP",
   "exts": [
    "bmp"
@@ -13246,6 +13424,7 @@
    "samples/homm2bmp/homm2bmp.ksy",
    "samples/homm2bmp/homm2bmp.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Heroes of Might and Magic BMP",
@@ -13266,7 +13445,7 @@
  "dbf": {
   "name": "dBASE DBF",
   "category": "databases",
-  "chapter": "document-files",
+  "shelf": "file-reference#data",
   "topic": "Databases/dBASE DBF",
   "exts": [
    "dbf"
@@ -13376,6 +13555,7 @@
    "samples/dbf/dbf.ksy",
    "samples/dbf/dbf.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · dBASE DBF",
@@ -13400,7 +13580,7 @@
  "mca": {
   "name": "Minecraft region",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Minecraft region",
   "exts": [
    "mca",
@@ -13521,6 +13701,7 @@
    "samples/mca/mca.ksy",
    "samples/mca/mca.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Minecraft region",
@@ -13541,7 +13722,7 @@
  "dune2pak": {
   "name": "Dune II PAK",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Dune II PAK",
   "exts": [
    "pak"
@@ -13634,6 +13815,7 @@
    "samples/dune2pak/dune2pak.ksy",
    "samples/dune2pak/dune2pak.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Dune II PAK",
@@ -13658,7 +13840,7 @@
  "agg": {
   "name": "Heroes of Might and Magic AGG",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Heroes of Might and Magic AGG",
   "exts": [
    "agg"
@@ -13767,6 +13949,7 @@
    "samples/agg/agg.ksy",
    "samples/agg/agg.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Heroes of Might and Magic AGG",
@@ -13791,7 +13974,7 @@
  "fallout1dat": {
   "name": "Fallout DAT",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Fallout DAT",
   "exts": [
    "dat"
@@ -13885,6 +14068,7 @@
    "samples/fallout1dat/fallout1dat.ksy",
    "samples/fallout1dat/fallout1dat.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Fallout DAT",
@@ -13905,7 +14089,7 @@
  "fallout2dat": {
   "name": "Fallout 2 DAT",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/Fallout 2 DAT",
   "exts": [
    "dat"
@@ -14016,6 +14200,7 @@
    "samples/fallout2dat/fallout2dat.ksy",
    "samples/fallout2dat/fallout2dat.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · Fallout 2 DAT",
@@ -14040,7 +14225,7 @@
  "ftldat": {
   "name": "FTL DAT",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/FTL DAT",
   "exts": [
    "dat"
@@ -14147,6 +14332,7 @@
    "samples/ftldat/ftldat.ksy",
    "samples/ftldat/ftldat.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · FTL DAT",
@@ -14167,7 +14353,7 @@
  "rws": {
   "name": "RenderWare binary stream",
   "category": "games",
-  "chapter": "game-files",
+  "shelf": "file-reference#games",
   "topic": "Game data/RenderWare binary stream",
   "exts": [
    "dff",
@@ -14297,6 +14483,7 @@
    "samples/rws/rws.ksy",
    "samples/rws/rws.hexpat"
   ],
+  "imhex": [],
   "links": [
    [
     "File Anatomy · RenderWare binary stream",
