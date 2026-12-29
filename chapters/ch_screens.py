@@ -34,7 +34,7 @@ blocks = [
 
                             ⟪d:4 pixels       8 pixels at twice the distance⟫
     '''),
-    P('Dense screens would make text tiny, so systems draw in units that are not panel pixels. On a Mac they are **points**. At scale 2 the system draws each point as 2 × 2 pixels in a buffer. It can rescale that buffer to fit the panel’s native resolution. The web has the [CSS pixel](#css/units), defined by the angle under which you see 1/96 inch at arm’s length.'),
+    P('Dense screens would make text tiny, so systems draw in units that are not panel pixels. On a Mac they are **points**. At a scale of 2 the system draws each point as 2 × 2 pixels, in a picture held in memory. If that picture has another size than the panel, it is rescaled to fit. So other scaled sizes give more or less room without changing the panel. The web has the [CSS pixel](#css/units), defined by the angle under which you see 1/96 inch at arm’s length.'),
     WIDGET('scrdensity', id='screens-density', title='How fine does it look?', about='Change the resolution, the size and your distance. The picture shows a small piece of your view through a magnifying glass.'),
 
     H2('Aspect ratio, the shape of the picture', 'shapes'),
@@ -60,7 +60,7 @@ blocks = [
         ['8K UHD', '7680 × 4320', 'progressive', 'ITU-R BT.2020'],
         ['Cinema 4K', '4096 × 2160', 'progressive', 'DCI, the specification for digital cinemas'],
     ]),
-    P('The p means **progressive**, with whole pictures. The i means **interlaced**, with alternating fields of lines. [Video](#video/interlace) shows what that does to a moving edge.'),
+    P('The p means **progressive**: each picture comes whole. The i means **interlaced**: each picture comes as two fields, one with the even lines and one with the odd ones. [Video](#video/interlace) shows what that does to a moving edge.'),
     ASCII('''
      ┌───────────────┬───────┬───────────────────────┐
      │               │       │                       │
@@ -78,7 +78,7 @@ blocks = [
      │                                               │
      └───────────────────────────────────────────────┘
     '''),
-    P('Scaling lines the picture up with the panel’s native resolution. On a 3840 × 2160 set, one 1920 × 1080 pixel covers exactly 2 × 2 panel pixels. From 720 to 1080 lines the factor is 1.5, so source pixels cannot land on whole ones and are usually blended. The [resampling step](#opencv/image-resampling) can soften edges because the extra pixels are estimates. Whether a cable can carry a format is [another matter](#hdmi/timing).'),
+    P('A panel always shows its native resolution, whatever arrives. On a 3840 × 2160 set, one 1920 × 1080 pixel covers exactly 2 × 2 panel pixels. From 720 to 1080 lines the factor is 1.5, so source pixels cannot land on whole ones and are usually blended. This [resampling](#opencv/image-resampling) can soften edges. It cannot put back detail that was never sent: a paper size names the sheet, not what is printed on it. Whether a cable can carry a format is [another matter](#hdmi/timing).'),
 
     H2('Kinds of screen', 'screen-types'),
     P('A **display device** turns a signal into something you can see. To sort them, ask where the light comes from. A screen can shine like a torch, hold back a lamp like a blind, or be lit by the room like a printed page.'),
@@ -97,7 +97,7 @@ blocks = [
     P('In electronic paper, coloured charged particles move in a liquid until the right colour lies on top. A projector throws its picture onto a separate surface.'),
 
     H2('Inside an LCD, a shutter in front of a lamp', 'lcd'),
-    P('LCD means liquid-crystal display. At the back is the **backlight**, today usually LEDs (light-emitting diodes). In front of it stands a **polariser**, a film that passes the component of a light wave vibrating along one direction. Two sheets of glass then hold a thin layer of **liquid crystal**. A voltage makes its molecules turn. The way they lie decides how far they twist the light’s direction as it passes. A second polariser in front lets more or less of that light out. So the voltage on a subpixel sets a brightness, not just on or off.'),
+    P('LCD means liquid-crystal display. At the back is the **backlight**, today usually LEDs (light-emitting diodes). In front of it stands a **polariser**. Light is a wave that vibrates across its path, and this film passes only the part that vibrates in one direction ([radio waves](#rf-physics/polarisation) have such a direction too). Two sheets of glass then hold a thin layer of **liquid crystal**. A voltage makes its molecules turn. The way they lie decides how far they twist the light’s direction as it passes. A second polariser in front lets more or less of that light out. So the voltage on a subpixel sets a brightness, not just on or off.'),
     P('The liquid crystal makes no light and no colour. Colour comes from the **colour filter**, a red, green or blue patch over each subpixel, which takes its share of the white backlight. Think of a blind in front of a lamp: the liquid crystal is the slats, and the colour filter is a tinted film on each pane.'),
     ASCII('''
      ⟪d:back⟫                                               ⟪d:front⟫
@@ -110,7 +110,7 @@ blocks = [
      │⟪y:█████│████⟫   │ ⟪y:████⟫  │ shut    │ ⟪b:B⟫      │ ⟪b:████⟫  │       │    no blue
      └─────┴───────┴───────┴─────────┴────────┴───────┴───────┘
     '''),
-    P('A **thin-film transistor** (TFT) at each subpixel is the [switch](#machine/switch) that applies the voltage. Twisted nematic (TN) twists the molecules through the layer. Vertical alignment (VA) starts them upright. In-plane switching (IPS) turns them parallel to the glass to reduce colour changes seen from the side.'),
+    P('A **thin-film transistor** (TFT) at each subpixel is the [switch](#machine/switch) that applies the voltage. Three names say how the molecules are arranged. With TN (twisted nematic) they form a twist from one sheet of glass to the other. With VA (vertical alignment) they stand upright on the glass until a voltage is applied. With IPS (in-plane switching) they turn parallel to the glass, to reduce the colour change you see from the side.'),
     P('The lamp is on behind dark areas too, and some of its light can escape there. **Local dimming** turns the lamp down in zones. A zone is much larger than a pixel, so a halo can appear around bright shapes.'),
 
     H2('Inside an OLED, pixels that make light', 'oled'),
@@ -137,7 +137,7 @@ blocks = [
 
     H2('Active and passive: how a pixel is told what to do', 'pixel-matrix'),
     P('Two million pixels cannot have two million wires to the edge. A panel has rows and columns instead: select one row, set all the columns, move on to the next row.'),
-    P('In a **passive matrix** a pixel is driven only while its row is selected. With 100 rows it has a hundredth of the time, so an ideal OLED must shine 100 times as hard to look as bright on average. That suits small, simple screens. In an **active matrix** a transistor lets the selected row set the pixel. A small capacitor holds that setting between visits, much as a [memory cell](#machine/memory) keeps a charge. Think of one hose watering many pots in turn: a small tank on each pot keeps the water running while the hose is elsewhere. LCDs are made both ways too.'),
+    P('In a **passive matrix** a pixel is driven only while its row is selected. With 100 rows it has a hundredth of the time, so an ideal OLED must shine 100 times as hard to look as bright on average. That suits small, simple screens. In an **active matrix** each pixel has its own transistor, a switch that lets the value in during the row’s turn. A small capacitor holds the value until the next turn, much as a [memory cell](#machine/memory) keeps a charge. Think of one hose watering many pots in turn: a small tank on each pot keeps the water running while the hose is elsewhere. LCDs are made both ways too.'),
     RUN('''
     for rows in (8, 100, 1080):
         print(rows, "rows need", rows * 100, "during each turn")
@@ -162,7 +162,7 @@ blocks = [
     H2('Refresh rate: what the panel does between frames', 'refresh'),
     P('**Refresh rate** is how many times a second the panel is updated, in hertz (Hz): every 16.67 ms at 60 Hz, every 8.33 ms at 120 Hz. **Frame rate** is how many new pictures a second the content brings, which can be fewer.'),
     P('The panel does not go dark between two updates. It works down the rows, and each pixel of an active-matrix LCD **holds** its value until its row comes round again. Liquid crystal also needs time to move, so it may still be changing while it is held. That is **response time**, not refresh rate.'),
-    P('Holding suits a spreadsheet better than movement. Your eye follows a moving object smoothly, but the screen shows it standing still for one whole refresh, so it smears. It is like a flip-book page that stays put while your finger slides on. The model starts with sharp video frames and assumes instant pixel response. The smear is speed times hold time. Here it is for an object that moves 960 pixels a second; the last column is the smear:'),
+    P('Holding suits a spreadsheet better than movement. Your eye follows a moving object smoothly, but the screen shows it standing still for one whole refresh, so it smears. It is like a flip-book page that stays put while your finger slides on. In the simplest model the video frames are sharp and the pixels change at once. Then the smear is speed times hold time. Here it is for an object that moves 960 pixels a second; the last column is the smear:'),
     RUN('''
     for hz in (60, 120):
         print(hz, "Hz:", round(1000 / hz, 2), "ms,", round(960 / hz, 1), "px")
@@ -181,7 +181,7 @@ blocks = [
      ⟪c:═══════════════════════════════════════⟫  rigid sheet
      ⟪d:0 V⟫              ⟪w:1.65 V⟫           ⟪d:3.3 V⟫
     '''),
-    P('A small chip, the touch controller, puts a voltage across one sheet, so that it rises evenly from edge to edge. The other sheet picks up the voltage at the contact. With 3.3 V across, 1.65 V means half way: a ruler that reads its own length in volts. This is a **voltage divider**, because the contact splits the sheet in two parts that share the voltage. Then the sheets swap roles for the other direction.'),
+    P('A small chip, the touch controller, puts a voltage across one sheet, so that it rises evenly from edge to edge. The other sheet picks up the voltage at the contact. With 3.3 V across, 1.65 V means half way: a ruler that reads its own length in volts. This is a **[voltage divider](#circuits/divider)**, because the contact splits the sheet in two parts that share the voltage. Then the sheets swap roles for the other direction.'),
     P('The reading is a number from an [analogue-to-digital converter](#sound/sampling), so the system must be **calibrated**: touch known targets, then map raw numbers to pixels. Pressure does the work, so a nail, a glove or a plastic stylus will do. The top sheet flexes and wears. Five-wire panels drive only the bottom sheet, so wear on the top matters less than on four-wire ones.'),
     WIDGET('scrresist', id='screens-resistive', title='Find the press in two readings', about='Move the press point with the sliders, or press on the sheet. Drive one sheet, then the other, and read the voltage.'),
 
@@ -213,13 +213,13 @@ blocks = [
     WIDGET('scrgrid', id='screens-grid', title='Real fingers and ghosts', about='Put down one or two fingers, then switch between the two ways of measuring. Press a held crossing to lift a finger.'),
 
     H2('What the software receives', 'touch-events'),
-    P('A **touch controller** beside the panel does the measuring. It sends positions, not capacitances, over a bus, a few shared wires for messages, such as [I²C](#hw-embedded/i2c) or USB. Each finger needs an identity, as a cloakroom ticket stays with the coat while it moves along the rail. Linux uses **slots**. Each slot holds the tracking number and the position of one contact, and only changes are sent. The number `-1` means that the finger has gone. Each row below ends with a sync mark (`SYN`), which tells the program to emit a snapshot.'),
+    P('A **touch controller** beside the panel does the measuring. It sends positions, not capacitances, over a bus, a few shared wires for messages, such as [I²C](#hw-embedded/i2c) or USB. Each finger needs an identity, as a cloakroom ticket stays with the coat while it moves along the rail. Linux uses **slots**. Each slot holds the tracking number and the position of one contact, and only changes are sent. The number `-1` means that the finger has gone. A sync mark (`SYN`) ends a snapshot: now the program can read where every finger is.'),
     ASCII('''
-     ⟪d:what happens⟫        ⟪d:sent⟫                       ⟪d:slot 0⟫      ⟪d:slot 1⟫
-     finger down         slot 0, number 7, 10, 20   ⟪m:7⟫ at 10,20  empty
-     second finger down  slot 1, number 8, 50, 60   ⟪m:7⟫ at 10,20  ⟪c:8⟫ at 50,60
-     second one moves    x 55                       ⟪m:7⟫ at 10,20  ⟪c:8⟫ at 55,60
-     first one lifts     slot 0, number -1          empty       ⟪c:8⟫ at 55,60
+     ⟪d:what happens⟫        ⟪d:sent⟫                            ⟪d:slot 0⟫      ⟪d:slot 1⟫
+     finger down         slot 0, number 7, 10, 20, ⟪w:SYN⟫   ⟪m:7⟫ at 10,20  empty
+     second finger down  slot 1, number 8, 50, 60, ⟪w:SYN⟫   ⟪m:7⟫ at 10,20  ⟪c:8⟫ at 50,60
+     second one moves    x 55, ⟪w:SYN⟫                       ⟪m:7⟫ at 10,20  ⟪c:8⟫ at 55,60
+     first one lifts     slot 0, number -1, ⟪w:SYN⟫          empty       ⟪c:8⟫ at 55,60
     '''),
     P('In a web page the finger arrives as the **pointer events** that [the DOM chapter](#dom/events) handles for a mouse. A finger adds a few things. Several pointers can be down at once, each with its own `pointerId`. Each has the width and height of its contact, and `pointerType` is `touch`. Some of these values are stand-ins: without pressure sensing, `pressure` is 0.5 while pressed, and without a contact size, width and height are 1. The browser may also take a finger over to scroll the page, and then it sends `pointercancel`. The CSS property `touch-action` says which gestures the page keeps for itself.'),
 

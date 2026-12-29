@@ -1086,6 +1086,13 @@ CONTRAST_PAGES = ('formats itp-decode hack-blue hack-ssh sec-identity hack-spoof
                   'pipes text system nmap cookies hack-osint httpclient vpn itp-cert code-hello ai-agents xml devtools cloud itp-phone capture').split()
 
 
+# waits until the colour transitions have ended, at most five seconds
+SETTLED = """() => Promise.race([
+  Promise.allSettled(document.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished)),
+  new Promise(done => setTimeout(done, 5000)),
+])"""
+
+
 def test_contrast(browser):
     ctx = browser.new_context(viewport={'width': 1440, 'height': 900}, color_scheme='light')
     page = ctx.new_page()
@@ -1093,7 +1100,7 @@ def test_contrast(browser):
         go(page, ch)
         for theme in ('light', 'dark'):
             page.evaluate('t => document.documentElement.setAttribute("data-theme", t)', theme)
-            page.wait_for_timeout(250)  # colour transitions
+            page.evaluate(SETTLED)  # a fixed wait is too short on a busy machine
             low = page.evaluate(LOW_CONTRAST)
             check(not low, 'Contrast: #%s %s has no text below 4.5:1 %s' % (ch, theme, low[:4] or ''))
     ctx.close()

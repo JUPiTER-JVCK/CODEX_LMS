@@ -23,7 +23,7 @@ blocks = [
        └─────── ⟪y:5 mA⟫ ─────────┘     ⟪d:one break anywhere: 0 mA everywhere⟫
     '''),
     P('It is a narrow stretch of pipe: the same pump pushes less water through it.'),
-    P('The part also gets warm. **Power**, in watts, is voltage × current: here 25 mW. Every part has a power rating, and past it the part overheats. Later, the same calculation gives a [USB port’s budget](#rfdev-alfa/port), and the 50 ohms of an [antenna cable](#rf-physics/matching) describes its impedance to travelling waves.'),
+    P('The part also gets warm. **Power**, in watts, is voltage × current: here 25 mW. Every part has a power rating, and past it the part overheats. The same calculation gives a [USB port’s budget](#rfdev-alfa/port). (The 50 ohms of an [antenna cable](#rf-physics/matching) is impedance, which concerns waves. It is not the value of a resistor.)'),
     RUN('''
     volts = 5.0
     for ohms in (250, 1_000, 10_000):
@@ -55,7 +55,7 @@ blocks = [
                      │
                      └──→ V out        ⟪d:(a load sits here, beside R2)⟫
     '''),
-    P('The formula assumes that nothing else draws current from the tap. Anything that does is a **load**. A 10 kΩ load and the 10 kΩ lower resistor stand across the same tap and ground. Those parallel paths draw twice the current of one path, so together they act as 5 kΩ. The tap sits at 5 V × 5 / (10 + 5), or 1.67 V. A 1 MΩ load draws much less current and leaves the tap at 2.49 V.'),
+    P('The formula assumes that nothing else draws current from the tap. Anything that does is a **load**, and it stands in parallel with R2. A 10 kΩ load takes the same current as a 10 kΩ R2, so the two together act as 5 kΩ. The tap then sits at 5 V × 5 / (10 + 5) = 1.67 V. With a 1 MΩ load it is 2.49 V. So a divider carries information, not power.'),
     P('Real resistors also differ from their label. With nothing on the tap, 10 kΩ over 15 kΩ should give 3.00 V. Let each be up to 5 % off:'),
     RUN('''
     def tap(vin, r1, r2):
@@ -100,12 +100,12 @@ blocks = [
     UL('**Delay.** A reset pin is held low for a moment at power-on.',
        '**Smoothing.** A small capacitor beside each power pin of a chip is a local reserve for sudden gulps of current. As a rule, Raspberry Pi recommends 100 nF at each power pin of its RP2040 microcontroller.',
        '**Unwanted.** Wires and pins have capacitance too, so every line needs time to change.'),
-    P('The capacitance of the line sets how fast a [pull-up](#hw-embedded/i2c) can raise its voltage. When a part releases an I²C line, it follows the charging curve above. The I²C rise time is the interval between the curve’s 30 % and 70 % points, which is 0.8473 × R × C. At 100 kbit/s it may last 1,000 ns. On a 200 pF line a 10 kΩ pull-up needs 1,695 ns: too slow. 4.7 kΩ needs 796 ns.'),
+    P('The capacitance of the line sets how fast a [pull-up](#hw-embedded/i2c) can raise its voltage. When a part releases an I²C line, the line follows the charging curve above. The I²C rise time is the interval between the curve’s 30 % and 70 % points, which is 0.8473 × R × C. At 100 kbit/s it may last 1,000 ns. On a 200 pF line a 10 kΩ pull-up needs 1,695 ns: too slow. 4.7 kΩ needs 796 ns.'),
     P('A very small resistor fails the other way: whoever pulls the line low must swallow the current. Take a part that sinks up to 3 mA and still holds the line at 0.4 V. On a 3.3 V supply, R must be at least (3.3 − 0.4) / 0.003 = 967 Ω.'),
     WIDGET('circrc', id='circ-rc', title='Find the pull-up', about='Look for a resistor that is quick enough and still gentle enough. Then ask for a faster bus.'),
 
     H2('The coil: a current that cannot jump', 'coil'),
-    P('A wire wound into a coil makes a magnetic field, and the field resists change. The part is an **inductor**, its **inductance** L is measured in henries (H), and the voltage across it is L × (how fast the current changes). It is the capacitor’s mirror: here the current cannot jump. For series resistance R in the current path, τ = L / R is the time constant for the current. Think of a heavy flywheel: slow to start, and it will not stop because you would like it to.'),
+    P('A wire wound into a coil makes a magnetic field, and the field resists change. The part is an **inductor**, its **inductance** L is measured in henries (H), and the voltage across it is L × (how fast the current changes). It is the capacitor’s mirror: here the current cannot jump. With a resistance R in the same loop, the current grows and dies with the time constant τ = L / R. Think of a heavy flywheel: slow to start, and it will not stop because you would like it to.'),
     ASCII('''
      switch closed:  the current rises gently                 ⟪m:__---⟫
      switch opens:   it wants to go on; the voltage shoots up  ⟪r:_/\\_⟫
@@ -114,7 +114,7 @@ blocks = [
 
     H2('Passive and active parts', 'active'),
     P('Resistors, capacitors and coils are **passive components**: they use up energy, or store it and give it back. An **active component** lets one electrical signal control the flow from a supply, so a little power can steer a lot. A transistor is the basic one. It works like a water tap: a light turn of the hand controls a flow that the hand could never push.'),
-    P('[One switch](#machine/switch) used the transistor fully on or fully off. Between the two is a middle region where a small change at the control makes a larger change at the output. Digital circuits hurry through it; amplifiers live in it. A resistor can feed a rise at a NOT gate’s output back to its input. That rise makes the inverter pull its output down, which helps hold it near its switching point.'),
+    P('[One switch](#machine/switch) used the transistor fully on or fully off. Between the two is a middle region where a small change at the control makes a larger change at the output. Digital circuits hurry through it; amplifiers live in it. Even a logic inverter, a NOT gate, amplifies there. A resistor from its output to its input holds it there: when the output rises, the input rises too, and that pulls the output down again.'),
     P('In between sits the **diode**. It passes current one way and hardly at all the other, after a small forward voltage: about 0.7 V for silicon, more for an LED. It cannot amplify. Books differ on calling it passive or active.'),
     TABLE(['Part', 'A signal steers it', 'Can amplify'], [
         ['resistor, capacitor, coil', 'no', 'no'],
@@ -188,7 +188,7 @@ blocks = [
     for ppm in (1, 30, 100):
         print(f"{ppm} ppm: {ppm * 86_400 / 1e6:.2f} s a day")
     ''', out='oscillator 1500 MHz, output 125 MHz\n1 ppm: 0.09 s a day\n30 ppm: 2.59 s a day\n100 ppm: 8.64 s a day'),
-    P('Multiplying both the expected count and the error by the same factor leaves the error in ppm unchanged. Think of a metronome and a gearbox: gears change the speed, never the metronome’s honesty.'),
+    P('The result is as wrong, in ppm, as the crystal was: the PLL multiplies the right count and the error alike. Think of a metronome and a gearbox: gears change the speed, never the metronome’s honesty.'),
     WIDGET('circclock', id='circ-clock', title='Multiply a crystal', about='These are the dividers of an RP2040. The chip allows its fast oscillator 750 to 1,600 MHz and, at its normal core voltage, an output of up to 133 MHz.'),
 
     H2('The relay: one circuit moves another’s switch', 'relay'),
@@ -217,7 +217,7 @@ blocks = [
      [ magnet ⟪m:S⟫ ]                      cone pushed ─→ voltage out
     '''),
     P('A **loudspeaker** is a coil fixed to a cone, in a magnet’s field. Current one way pushes it out and the other way pulls it in, so a changing voltage becomes [sound](#sound/waves). Turned round, it is the **dynamic microphone**: sound moves the coil, and the coil makes a voltage.'),
-    P('A loudspeaker needs an amplifier. A sine wave with a peak of 2.5 V has an RMS voltage of 2.5 / √2. Across 8 Ω this gives 0.39 W on average, with a peak current of 312 mA.'),
+    P('No pin drives a loudspeaker directly. A sine wave with a peak of 2.5 V has an [RMS](#sound/level) voltage of 2.5 / √2 = 1.77 V. Across 8 Ω that is 1.77² / 8 = 0.39 W on average, and the current peaks at 312 mA.'),
     RUN('''
     for back_emf in (0, 5):
         amps = (6 - back_emf) / 2

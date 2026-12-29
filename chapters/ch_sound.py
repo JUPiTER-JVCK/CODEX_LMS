@@ -34,7 +34,7 @@ blocks = [
     P('A stadium wave works the same way: the shape goes round while each person only stands and sits.'),
 
     H2('Loudness and full scale', 'level'),
-    P('The ear covers an enormous range, so levels are written as ratios in decibels (dB). [Decibels](#rf-physics/decibels) explains the scale and **dBFS**, decibels relative to full scale. The format sets a reference swing called **full scale**. A swing of that magnitude is 0 dBFS. Smaller swings give negative readings, and silence has no finite dBFS reading.'),
+    P('The ear covers an enormous range, so levels are written as ratios in decibels (dB). [Decibels](#rf-physics/decibels) explains the scale and **dBFS**, decibels relative to full scale. In a file, 0 dBFS is **full scale**, the largest swing the format can hold. A swing is counted from zero, upwards or downwards. Every smaller one has a negative level, and silence has no level at all.'),
     P('Decibels usually compare powers. For the height of a wave the rule is 20 × log10 of the ratio, where log10 asks which power of ten a number is: log10 of 100 is 2. So twice the swing is about +6 dB and ten times is +20 dB. Half of full scale is -6.0 dBFS, a tenth is -20 dBFS. This chapter measures the peak, the largest swing. Some meters square the samples, average them and take the square root. This is **root mean square** (RMS). A sine wave reads about 3 dB below its peak on an RMS meter.'),
     ASCII('''
        ⟪w:0 dBFS⟫  ⟪r:████████████████████⟫  full scale: no larger number exists
@@ -59,7 +59,7 @@ blocks = [
      ⟪d:in the file⟫   0  11585  16384  11585  0  -11585  -16384  -11585  0
     '''),
     P('It seems that the wave between two samples must be lost. It is not, on one condition. If every frequency in a signal is below a limit W, samples taken every 1/(2W) seconds determine it completely. For W = 4,000 Hz that is one sample every 1/8,000 of a second. This is the **sampling theorem**, stated by [Claude Shannon in 1949](https://fab.cba.mit.edu/classes/S62.12/docs/Shannon_noise.pdf), who credits earlier work including Harry Nyquist’s. Turned round: a sample rate keeps frequencies below half of it. Half the rate is the **Nyquist frequency**.'),
-    P('Each sample comes `k / rate` seconds after the start. The sine goes round 2π radians per cycle. Multiplying by 16,384 sets the tone’s amplitude. At exactly half the rate, the samples can all land on zero crossings.'),
+    P('In the program, sample number `k` comes `k / rate` seconds after the start. `2 * math.pi` is one full turn of the sine, so one repeat of the tone. 16,384 is the amplitude, half of full scale in 16 bits. The second line shows why “below” matters. A tone at exactly half the rate can be sampled just as it crosses zero, and the list is all zeros.'),
     RUN('''
     import math
 
@@ -91,7 +91,7 @@ blocks = [
     '''),
     P('To find where a tone lands, subtract the nearest whole multiple of the sample rate and drop the sign. At 8,000 Hz, both 7,000 and 9,000 Hz land on 1,000. At 11,025 Hz, 8,000 Hz lands on 3,025 Hz.'),
     P('The damage is done at the moment of sampling, so it must be prevented before. An **anti-alias filter** removes everything above half the rate first. A real filter cannot jump from “pass” to “block” at one exact frequency, so it needs a gap below half the rate.'),
-    P('The same trap waits inside the computer. To turn 48,000 samples a second into 8,000, it is tempting to keep every sixth. Anything above 4,000 Hz then folds down at full strength. Averaging each group of six still leaves an alias from a 10,000 Hz tone at about a fifth of its original amplitude, 14 dB down. A proper **resampler**, a program that changes the sample rate, filters hard first.'),
+    P('The same trap waits inside the computer. To turn 48,000 samples a second into 8,000, it is tempting to keep every sixth. Anything above 4,000 Hz then folds down at full strength. Averaging each group of six still leaves an alias from a 10,000 Hz tone at about a fifth of its original amplitude, 14 dB down. A proper **resampler**, a program that changes the sample rate, filters hard first. Pictures suffer the same way when you [keep every second pixel](#opencv/image-resampling).'),
     CALLOUT('gotcha', 'Do not thin samples', 'Keeping every n-th sample is sampling again, at a lower rate. Filter first.'),
     P('You have seen aliasing in films: a wagon wheel seems to turn backwards, because the camera looked too seldom.'),
     WIDGET('soundsample', id='sound-sampling', title='Where does the tone land?', about='Drag the tone past half the sample rate and watch the slow wave that passes through the same samples. Then switch the filter on.'),
@@ -111,7 +111,7 @@ blocks = [
     '''),
     P('Each extra bit halves the step and lowers the hiss by about 6 dB. For a full-scale sine in an ideal converter, the signal is 6.02 × N + 1.76 dB above this noise, where N is the number of bits: about 50 dB at 8 bits, 98 at 16. Real converters do worse. Radio receivers win some of these decibels back by [decimation](#sdr-basics/decimation), filtering and thinning a signal that was sampled much faster than it needed.'),
     P('The noise stays where it is when the signal gets quieter. Record at a quarter of full scale (-12 dBFS) and you have given away about 2 bits. Go past full scale and there is no number for the value: it is cut off at the largest one. That is **clipping**. It flattens the tops and adds frequencies that were never there, and turning the volume down afterwards does not restore them. A radio has its own version, [overload](#rf-physics/overload). The room left below full scale is **headroom**.'),
-    P('A tone smaller than half a step rounds to zero every time and vanishes. Add a tiny random noise before rounding, called **dither**, and the tone survives under a slight hiss. The example squares the samples and errors to compare their powers. Power ratios use 10 × log10 because squaring doubles the logarithm.'),
+    P('A tone smaller than half a step rounds to zero every time and vanishes. Add a tiny random noise before rounding, called **dither**, and the tone survives under a slight hiss. The example compares powers, so it adds up the squares of the samples and of the errors. For squares the rule is 10 × log10 and not 20, because squaring has already doubled the logarithm.'),
     RUN('''
     import math, random
 
@@ -137,7 +137,7 @@ blocks = [
     WIDGET('soundbits', id='sound-bits', title='Round it and look at what is left', about='Take bits away or lower the level, and measure the noise that rounding adds. Then make a tone vanish and bring it back.'),
 
     H2('From samples to a file: PCM, channels and size', 'pcm'),
-    P('Writing the samples one after another as plain numbers is **pulse-code modulation** (PCM). Stereo has two **channels**. A PCM WAV file interleaves their samples in left, right order. Each **frame** has one sample per channel. [Everyday files](#formats/everyday) takes a WAV file apart byte by byte.'),
+    P('Writing the samples one after another as plain numbers is **pulse-code modulation** (PCM). Stereo has two **channels**. In a WAV file their samples take turns: left, right, left, right. A **frame** is one sample from each channel, so in mono it is a single sample. [Everyday files](#formats/everyday) takes a WAV file apart byte by byte.'),
     ASCII('''
      ⟪y:[ header: rate, channels, bits ]⟫⟪m:[ L0 R0 ]⟫⟪c:[ L1 R1 ]⟫⟪m:[ L2 R2 ]⟫⟪c:[ L3 R3 ]⟫ ...
                                        ⟪d:frame 0  frame 1⟫
@@ -169,7 +169,7 @@ blocks = [
      ⟪d:out⟫   air ← loudspeaker ← amplifier ← ⟪m:DAC⟫ ← ⟪y:buffer⟫ ← driver ← mixer ──┘
     '''),
     P('The **driver** is the part of the operating system that speaks to the sound chip. Above it the system mixes the sounds of all programs into one, and a program’s sample rate or number format may have to be converted on the way.'),
-    P('Divide the frames in a block by the number played per second. At 48,000 frames a second, a block of 512 frames takes 10.7 ms to fill. One block in and one out make 21.3 ms between speaking and hearing yourself, before converters and system add theirs. That delay is **latency**. Smaller blocks mean less delay and more deadlines. Miss one and the hardware has nothing new to play: a click or stutter, an **underrun**. On the way in, a miss loses samples. A bucket chain has the same trade: bigger buckets mean fewer hurried hand-overs and a longer wait for the first water.'),
+    P('A block takes time to fill: its frames divided by the frames per second. 512 / 48,000 is 10.7 ms. One block in and one out make 21.3 ms between speaking and hearing yourself, before converters and system add theirs. That delay is **latency**. Smaller blocks mean less delay and more deadlines. Miss one and the hardware has nothing new to play: a click or stutter, an **underrun**. On the way in, a miss loses samples. A bucket chain has the same trade: bigger buckets mean fewer hurried hand-overs and a longer wait for the first water.'),
     P('The browser has such a path too. Its Web Audio interface runs these labs and [makes a game’s noises](#pr-game/sound), and it may stay silent until you click.'),
     WIDGET('soundbuffer', id='sound-buffer', title='Small blocks, big blocks', about='Let the program pause for a moment and see whether the block that is waiting covers it. Then look at what a larger block costs.'),
 
@@ -381,7 +381,7 @@ blocks = [
             H3('Read the headers'),
             P('Put all seven files into a folder of their own and open a terminal there. On a Mac, `afinfo` prints what a header says. It was not run while this chapter was written, so no output is shown.'),
             SH('afinfo original.wav copy-a.wav copy-b.wav copy-c.wav copy-d.wav copy-e.wav'),
-            P('The starter reads the header and estimates the level of each listed tone. The unfinished peak calculation measures the largest sample magnitude across the whole recording. Here is the Linux run for the first file.'),
+            P('The starter reads the header on any system, and it measures the level of each listed tone. The peak is still to be written: it is the largest swing in the whole recording, whatever the tones in it. This is what the starter printed on Linux for the first file:'),
             TERM(sample=False, code='''
             $ python3 measure.py original.wav
             original.wav: 48000 Hz, 24000 samples, 0.500 s
