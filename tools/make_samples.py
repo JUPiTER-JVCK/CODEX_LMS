@@ -9,7 +9,7 @@ and committed, so building the book needs neither Pillow nor ffmpeg. Run this ag
 Every value that could vary between runs (times, names, ids) is fixed, so the output only changes when this script does,
 except for the MP3 and MP4, whose encoders may differ slightly between ffmpeg versions.
 """
-import gzip, hashlib, io, os, plistlib, struct, subprocess, sys, tarfile, tempfile, wave, zipfile, zlib, math
+import gzip, hashlib, io, os, plistlib, sqlite3, struct, subprocess, sys, tarfile, tempfile, wave, zipfile, zlib, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'samples')
@@ -429,6 +429,19 @@ def avif():
     return buf.getvalue()
 
 
+def sqlite_page():
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, 't.sqlite')
+        con = sqlite3.connect(p)
+        con.execute('PRAGMA page_size=512')
+        con.execute('PRAGMA journal_mode=DELETE')
+        con.execute('CREATE TABLE items (name TEXT, qty INTEGER)')
+        con.executemany('INSERT INTO items VALUES (?, ?)', [('bolt', 12), ('nut', 24), ('washer', 300)])
+        con.commit()
+        con.close()
+        return open(p, 'rb').read()[512:1024]
+
+
 def main():
     p, full = photo()
     put('photo.jpg', p)
@@ -447,6 +460,7 @@ def main():
     put('hello.xar', xar())
     put('app.icns', icns())
     put('hello.deb', deb())
+    put('table-page.sqlite', sqlite_page())
 
 
 if __name__ == '__main__':

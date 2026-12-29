@@ -17,6 +17,7 @@ FILES = {
     'xar': ('hello.xar', 'xar', 'xar (.pkg)'), 'icns': ('app.icns', 'icns', '.icns'),
     'deb': ('hello.deb', 'deb', 'DEB (.deb)'),
     'avif': ('desk.avif', 'avif', 'AVIF (.avif)'),
+    'sqlite': ('table-page.sqlite', 'sqlite', 'SQLite page (0x0d)'),
 }
 
 

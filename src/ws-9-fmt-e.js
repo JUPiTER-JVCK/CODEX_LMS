@@ -405,4 +405,157 @@
       }
     };
   };
+
+  /* ================= SQLite table leaf page (0x0d, 512 bytes) ================= */
+  NAMES.sqlite = 'SQLite page (0x0d)';
+  function readVarint(u, o) {
+    if (o >= u.length) return null;
+    var v = 0, i, b;
+    for (i = 0; i < 8; i++) {
+      if (o + i >= u.length) return null;
+      b = u[o + i];
+      v = v * 128 + (b & 0x7f);
+      if (!(b & 0x80)) return { v: v, n: i + 1 };
+    }
+    if (o + 8 >= u.length) return null;
+    return { v: v * 256 + u[o + 8], n: 9 };
+  }
+  function serialInfo(st) {
+    if (st === 0) return { name: 'NULL', n: 0 };
+    if (st >= 1 && st <= 4) return { name: 'int' + (st * 8), n: st };
+    if (st === 5) return { name: 'int48', n: 6 };
+    if (st === 6) return { name: 'int64', n: 8 };
+    if (st === 7) return { name: 'float64', n: 8 };
+    if (st === 8) return { name: 'const 0', n: 0 };
+    if (st === 9) return { name: 'const 1', n: 0 };
+    if (st >= 12 && st % 2 === 0) return { name: 'BLOB (' + ((st - 12) / 2) + ' B)', n: (st - 12) / 2 };
+    return { name: 'TEXT (' + ((st - 13) / 2) + ' B)', n: (st - 13) / 2 };
+  }
+  function intBE(u, o, n) {
+    var v = 0, i;
+    for (i = 0; i < n; i++) v = v * 256 + u[o + i];
+    if (n > 0 && (u[o] & 0x80)) v -= Math.pow(2, n * 8);
+    return v;
+  }
+  P.sqlite = function (u) {
+    var fs = [], f = F(fs), err = null, errKind = '', rows = [];
+    var baseKind = 'SQLite table leaf page (0x0d)';
+    var u16be = X.u16be;
+    if (!u || u.length < 8) {
+      err = 'Page is too short to hold an 8-byte SQLite B-tree leaf page header.';
+      errKind = 'invalid';
+      return {
+        kind: baseKind + ' (' + errKind + ')',
+        fields: fs,
+        render: function (el) { el.innerHTML = '<p class="fm-bad">' + esc(err) + '</p>'; }
+      };
+    }
+    var ptype = u[0];
+    if (ptype !== 0x0d) {
+      err = 'Expected table B-tree leaf page type 0x0d, got 0x' + hx(ptype, 2) + '.';
+      errKind = 'invalid';
+      return {
+        kind: baseKind + ' (' + errKind + ')',
+        fields: fs,
+        render: function (el) { el.innerHTML = '<p class="fm-bad">' + esc(err) + '</p>'; }
+      };
+    }
+    var freeblk = u16be(u, 1), ncells = u16be(u, 3), cstart = u16be(u, 5) || 65536, frag = u[7];
+    f(0, 1, 'page type', '0x0d (table leaf)', 'mg', 'Marks a B-tree leaf page storing table rows. Other values mean interior or index pages.');
+    f(1, 2, 'first freeblock', freeblk, 'pt', 'Offset of the first freeblock on this page, or 0 if no gaps from deleted rows exist.');
+    f(3, 2, 'cell count', ncells, 'ln', 'Number of live row pointers in the cell pointer array that starts at offset 8.');
+    f(5, 2, 'cell content start', cstart, 'pt', 'Offset where the cell content area begins (cells are added backward toward offset 0).');
+    f(7, 1, 'fragmented free bytes', frag, 'me', 'Loose free bytes inside the cell content area too small to form a freeblock.');
+
+    if (8 + ncells * 2 > u.length) {
+      f(8, u.length - 8, 'cell pointers (truncated)', (u.length - 8) + ' of ' + (ncells * 2) + ' bytes', 'pt',
+        'The page ended inside the cell pointer array.');
+      err = 'Cell pointer array truncated (' + ncells + ' cells claimed, only ' + (u.length - 8) + ' bytes left).';
+      errKind = 'truncated';
+      return {
+        kind: baseKind + ' (' + errKind + ')',
+        fields: fs,
+        render: function (el) { el.innerHTML = '<p class="fm-bad">' + esc(err) + '</p>'; }
+      };
+    }
+
+    var ptrs = [], i, limit = Math.min(ncells, 256);
+    for (i = 0; i < limit; i++) {
+      var po = u16be(u, 8 + i * 2);
+      ptrs.push(po);
+      f(8 + i * 2, 2, 'cell pointer ' + (i + 1), po, 'pt', 'Byte offset on this page to row ' + (i + 1) + ' (sorted in rowid order).');
+    }
+    var ptrEnd = 8 + ptrs.length * 2;
+    var gapEnd = u.length;
+    for (i = 0; i < ptrs.length; i++) if (ptrs[i] >= ptrEnd && ptrs[i] < gapEnd) gapEnd = ptrs[i];
+    if (gapEnd > ptrEnd) {
+      f(ptrEnd, gapEnd - ptrEnd, 'unallocated space', (gapEnd - ptrEnd) + ' zero bytes', 'pd',
+        'Empty middle of the slotted page: cell pointers grow toward higher offsets, cells grow toward lower offsets.');
+    }
+
+    var uniq = ptrs.slice().sort(function (a, b) { return a - b; }).filter(function (v, idx, arr) { return idx === 0 || v !== arr[idx - 1]; });
+    for (i = 0; i < uniq.length; i++) {
+      var off = uniq[i];
+      if (off < ptrEnd || off >= u.length) {
+        err = 'Cell pointer ' + off + ' is outside valid page bounds (' + ptrEnd + '..' + (u.length - 1) + ').';
+        errKind = 'truncated';
+        break;
+      }
+      var o = off;
+      var v1 = readVarint(u, o); if (!v1) { err = 'Truncated varint at offset ' + o + '.'; errKind = 'truncated'; break; } o += v1.n;
+      var v2 = readVarint(u, o); if (!v2) { err = 'Truncated varint at offset ' + o + '.'; errKind = 'truncated'; break; } o += v2.n;
+      var hdrStart = o;
+      var v3 = readVarint(u, o); if (!v3) { err = 'Truncated varint at offset ' + o + '.'; errKind = 'truncated'; break; } o += v3.n;
+      if (hdrStart + v3.v > u.length) { err = 'Row ' + v2.v + ' record header exceeds page bounds.'; errKind = 'truncated'; break; }
+      var stTypes = [];
+      while (o < hdrStart + v3.v) {
+        var vs = readVarint(u, o);
+        if (!vs) { err = 'Truncated serial type varint at offset ' + o + '.'; errKind = 'truncated'; break; }
+        o += vs.n;
+        stTypes.push(vs.v);
+      }
+      if (err) break;
+      f(off, v1.n, 'row ' + v2.v + ': payload size', v1.v + ' bytes', 'ln', 'Varint byte length of the record (header plus column values).');
+      f(off + v1.n, v2.n, 'row ' + v2.v + ': rowid', v2.v, 'ty', 'Varint integer key for this table row.');
+      var stDesc = stTypes.map(function (st) { return st + ' (' + serialInfo(st).name + ')'; }).join(', ');
+      f(hdrStart, v3.v, 'row ' + v2.v + ': record header', v3.v + ' B: ' + stDesc, 'me', 'Header length varint followed by one serial type varint per column.');
+      var vo = hdrStart + v3.v, cols = [], ci;
+      for (ci = 0; ci < stTypes.length; ci++) {
+        var st = stTypes[ci], info = serialInfo(st);
+        if (vo + info.n > u.length) { err = 'Row ' + v2.v + ' column ' + (ci + 1) + ' exceeds page bounds.'; errKind = 'truncated'; break; }
+        var disp;
+        if (st >= 13 && st % 2 === 1) {
+          var txtVal = utf8(u, vo, info.n);
+          disp = "'" + txtVal + "'";
+          cols.push(txtVal);
+        } else if (st >= 1 && st <= 6) {
+          var numVal = intBE(u, vo, info.n);
+          disp = String(numVal);
+          cols.push(String(numVal));
+        } else {
+          disp = ascii(u, vo, info.n);
+          cols.push(disp);
+        }
+        f(vo, info.n, 'row ' + v2.v + ': col ' + (ci + 1), disp, 'da', 'Decoded using serial type ' + st + ' (' + info.name + ').');
+        vo += info.n;
+      }
+      if (err) break;
+      rows.push({ rowid: v2.v, cols: cols });
+    }
+
+    rows.sort(function (a, b) { return a.rowid - b.rowid; });
+    return {
+      kind: baseKind + (errKind ? ' (' + errKind + ')' : ''),
+      fields: fs,
+      render: function (el) {
+        var html = '';
+        if (err) html += '<p class="fm-bad">' + esc(err) + '</p>';
+        if (rows.length) {
+          html += term('SELECT rowid, name, qty FROM items;',
+            rows.map(function (r) { return r.rowid + '|' + r.cols.join('|'); }).join('\n'));
+        }
+        el.innerHTML = html;
+      }
+    };
+  };
 })();
