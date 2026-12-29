@@ -23,7 +23,8 @@ with open("practice-pc.json") as f:
 
 m = pc["memory"]
 one = m["mt_s"] * 8 / 1000                       # GB/s for one channel
-print(f"memory: {one * len(set(m['module_channels'])):.1f} of {one * m['board_channels']:.1f} GB/s")
+used = len(set(m["module_channels"]))
+print(f"memory: {one * used:.1f} of {one * m['board_channels']:.1f} GB/s")
 
 d = pc["drive"]
 slot = LANE[d["slot_pcie_gen"]] * d["slot_lanes"]
@@ -33,14 +34,15 @@ x = pc["external_drive"]
 bits = x["job_gb"] * 8                           # gigabits
 here = bits / min(x["rated_gbit_s"], x["port_gbit_s"])
 there = bits / min(x["rated_gbit_s"], x["other_port_gbit_s"])
-print(f"external drive: {x['job_gb']} GB in {here:.0f} s here, {there:.0f} s at {x['other_port_gbit_s']} Gb/s")
+print(f"external drive: {x['job_gb']} GB in {here:.0f} s here, "
+      f"{there:.0f} s at {x['other_port_gbit_s']} Gb/s")
 
 print("graphics memory:", shown(pc["graphics_memory_gb"]))
 '''
 
 blocks = [
     H2('From drawing to parts', 'opening'),
-    P('The last chapter built a computer as an idea: gates, a cycle, a cache, a model of an SSD. None of that can be bought. What you can buy, or already own, is parts with shapes, sockets and labels. Each label promises a speed, and the slowest part on a path wins.'),
+    P('The last chapter built a computer as an idea: gates, a cycle, a cache, a model of an SSD. None of that can be bought. What you can buy, or already own, is parts with shapes, sockets and labels. Each label promises a speed, and the slowest part on a path decides.'),
     P('A desktop PC is built from parts that can be replaced. In a Mac with Apple silicon, Apple’s own chips since the [M1 of 2020](https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/), the processor, the graphics and the memory arrive as one piece. You need not open either: labels, sums and what the system reports are enough for this chapter. Until now you had the recipe. This is the kitchen.'),
     ASCII('''
     ⟪d:idea in the last chapter        part in this one⟫
@@ -271,8 +273,9 @@ blocks = [
        'Write `choose(device, drivers)`. The device is a dictionary with the numbers `vendor`, `product` and `class`. `drivers` is a list such as `[{"name": "any-keyboard", "class": 3}, {"name": "maker", "vendor": 1, "product": 2}]`: a driver names either a class, or a vendor and a product. Return the `name` of the driver that fits vendor **and** product. If there is none, return the name of a driver for the class. If there is none of those either, return `None`. The order of the list must not matter.',
        '''
        def choose(device, drivers):
+           wanted = (device["vendor"], device["product"])
            for d in drivers:
-               if "vendor" in d and d["vendor"] == device["vendor"] and d["product"] == device["product"]:
+               if "vendor" in d and (d["vendor"], d["product"]) == wanted:
                    return d["name"]
            for d in drivers:
                if "class" in d and d["class"] == device["class"]:
@@ -283,7 +286,7 @@ blocks = [
        starter='''
        def choose(device, drivers):
            for d in drivers:
-               if d.get("class") == device["class"]:    # the first class driver, even when an exact one follows
+               if d.get("class") == device["class"]:    # the first class driver wins
                    return d["name"]
        ''',
        check='''
@@ -388,12 +391,13 @@ blocks = [
     P('The output can name serial numbers, addresses and, from `diskutil`, volume identifiers. The option `-detailLevel mini` trims what [system_profiler](#system/cmd-system-profiler) tells about you, but read everything before you share it. `grep options` also shows a line that begins with `nd6 options`, which belongs to the network address and not to the card. `ioreg` gives the names of USB devices here, not their speed, so a USB speed stays `null` in the project.'),
 
     H2('Key terms and what comes next', 'next'),
-    P('Sources, read on 28 December 2026. The PCI-SIG and JEDEC, which publish the standards for PCIe and memory, did not let us read them, so the makers’ own pages and Linux stand in.'),
-    UL('Memory: [DDR5 overview](https://media.kingston.com/kingston/articles/MKF_954-DDR5-Collateral_us.pdf), Kingston, and [EDAC](https://docs.kernel.org/driver-api/edac.html), Linux, for channels and logged errors',
-       'Disks: the manual named above, and the [data sheet of a server disk of 2025](https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/exos-m-v1-2/exos-v1-2-DS2045-4-2511-en_US.pdf), both Seagate',
-       'Drives: [Serial ATA Revision 3.0](https://sata-io.org/system/files/specifications/SerialATA_Revision_3_0_Gold.pdf), [NVMe overview](https://nvmexpress.org/wp-content/uploads/NVMe_Overview.pdf), and [Linux](https://raw.githubusercontent.com/torvalds/linux/master/drivers/pci/pci.h) for the rate of a PCIe lane',
+    P('Sources, read on 28 December 2026, besides those linked in the text. The standards for PCIe and for memory were not read, because their publishers refused access. Makers’ pages and Linux stand in.'),
+    UL('Processor: [Core Ultra 200S](https://download.intel.com/newsroom/2024/client-computing/Intel-Core-Ultra-200S-Series-Presentation.pdf) and a [data sheet](https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/10th-gen-core-families-datasheet-vol-1-datasheet.pdf) on heat and clock, Intel',
+       'Memory: [DDR5 overview](https://media.kingston.com/kingston/articles/MKF_954-DDR5-Collateral_us.pdf), Kingston, [DDR4 in 2013](https://news.samsung.com/global/samsung-now-mass-producing-industrys-most-advanced-ddr4-using-20-nanometer-class-process-technology), Samsung, and [EDAC](https://docs.kernel.org/driver-api/edac.html), Linux, for channels and logged errors',
+       'Disks: the manual named above, and the [data sheet of a server disk of 2025](https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/exos-m-v1-2/exos-v1-2-DS2045-4-2511-en_US.pdf), both Seagate; [Advanced Format](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/white-paper/white-paper-advanced-format.pdf), Western Digital',
+       'Drives: [Serial ATA Revision 3.0](https://sata-io.org/system/files/specifications/SerialATA_Revision_3_0_Gold.pdf), [M.2](https://sata-io.org/sites/default/files/documents/M2_Webcast_Slides.pdf), [NVMe overview](https://nvmexpress.org/wp-content/uploads/NVMe_Overview.pdf), [Linux](https://raw.githubusercontent.com/torvalds/linux/master/drivers/pci/pci.h) for the rate of a PCIe lane, and [Keysight](https://www.keysight.com/blogs/en/inds/2020/03/30/pcie-standards-what-you-need-to-know) for the years',
        'Network: [segmentation offloads](https://docs.kernel.org/networking/segmentation-offloads.html) and [checksum offloads](https://raw.githubusercontent.com/torvalds/linux/master/Documentation/networking/checksum-offloads.rst), Linux',
-       'USB: [class codes](https://usb.org/defined-class-codes), USB-IF, and [Thunderbolt 5](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2023-09/thunderbolt-5-technology-brief.pdf), Intel',
+       'USB: [class codes](https://usb.org/defined-class-codes) and the [USB-C specification](https://www.usb.org/usb-type-cr-cable-and-connector-specification), USB-IF, and [Thunderbolt 5](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2023-09/thunderbolt-5-technology-brief.pdf), Intel',
        'Drivers: [how Windows identifies a new device](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/step-1--the-new-device-is-identified), Microsoft'),
     P('You can now name the parts and the ceiling that each one sets. Next: [Screens and Touch](#screens), which takes apart the panel and the touch layer.'),
 ]
@@ -421,7 +425,7 @@ terms = [
     ('plug and play', 'a new device is detected, identified, matched with a driver and made usable without settings by hand'),
 ]
 
-CHAPTER = chapter('hardware', 'Hardware', 'The physical parts of a computer.', 'machine', 130,
+CHAPTER = chapter('hardware', 'Hardware', 'The physical parts of a computer.', 'machine', 135,
                   ['Name the parts of a computer, and say how a Mac with Apple silicon differs from a desktop PC',
                    'Work out the peak bandwidth of memory, and say what ECC catches',
                    'Estimate a disk read from seek, rotation and transfer',

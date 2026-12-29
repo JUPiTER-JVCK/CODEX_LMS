@@ -13,15 +13,15 @@
     // the board
     o += box(168, 8, 500, 156, 'a', 8, 'opacity=".13"') + box(168, 8, 500, 156, 'smu w2', 8) + map(4, function (i) { return dot(178 + (i % 2) * 480, 18 + (i > 1 ? 136 : 0), 3.5, 'panel') + dot(178 + (i % 2) * 480, 18 + (i > 1 ? 136 : 0), 3.5, 'smu w1'); });
     // the lines between the parts
-    o += trace('memory', 'M374 60H452', 0) + trace('graphics', 'M326 92V124', 0.2) + trace('m2', 'M374 78H410V132H466', 0.4) + trace('sata', 'M278 70H196V88H134', 0.6);
-    o += trace('usb', 'M374 90H424V108H606V94H624', 0.8) + trace('network', 'M374 84H432V100H584V44H624', 1);
+    o += trace('memory', 'M374 60H452', 0) + trace('graphics', 'M326 92V124', 0.2) + trace('m2', 'M374 87H416V132H466', 0.4) + trace('sata', 'M278 70H196V88H134', 0.6);
+    o += trace('usb', 'M374 80H425V108H606V94H624', 0.8) + trace('network', 'M374 73H434V100H584V44H624', 1);
     // the processor under its heat sink
     o += box(278, 24, 96, 68, 'panel', 4) + box(278, 24, 96, 68, 'a', 4, 'opacity=".45"') + map(8, function (i) { return box(284 + i * 11, 30, 5, 56, 'a', 1.5); });
     // two memory modules, one on each channel
     o += map(2, function (i) { var y = 22 + i * 44; return box(452, y, 128, 26, 'panel', 3) + box(452, y, 128, 26, 'c', 3, 'opacity=".4"') + map(6, function (k) { return box(460 + k * 20, y + 5, 14, 12, 'mu3', 1.5); }) + map(14, function (k) { return line(458 + k * 8.8, y + 21, 458 + k * 8.8, y + 25, 'sb w1'); }); });
     // a graphics card in the long slot, with its own memory and a fan
-    o += box(226, 122, 200, 34, 'panel', 4) + box(226, 122, 200, 34, 'mu3', 4, 'opacity=".55"') + dot(262, 139, 13, 'panel') + map(6, function (i) { var q = i * Math.PI / 3; return line(262, 139, 262 + 11 * Math.cos(q), 139 + 11 * Math.sin(q), 'smu3 w2'); });
-    o += box(296, 129, 26, 20, 'a', 2) + map(4, function (i) { return box(336 + i * 21, 131, 14, 16, 'c', 1.5, 'opacity=".75"'); });
+    o += box(226, 122, 180, 34, 'panel', 4) + box(226, 122, 180, 34, 'mu3', 4, 'opacity=".55"') + dot(262, 139, 13, 'panel') + map(6, function (i) { var q = i * Math.PI / 3; return line(262, 139, 262 + 11 * Math.cos(q), 139 + 11 * Math.sin(q), 'smu3 w2'); });
+    o += box(296, 129, 26, 20, 'a', 2) + map(4, function (i) { return box(332 + i * 18, 131, 14, 16, 'c', 1.5, 'opacity=".75"'); });
     // the M.2 stick, held by one screw
     o += box(466, 122, 112, 22, 'panel', 2) + box(466, 122, 112, 22, 'b', 2, 'opacity=".45"') + map(3, function (i) { return box(478 + i * 30, 126, 22, 14, 'mu3', 1.5); }) + dot(578, 133, 4, 'mu3');
     // the ports on the edge
