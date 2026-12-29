@@ -175,7 +175,7 @@ def parse_avif(u):
                         iname = u[io_off + 20:io_off + ih[1]].rstrip(b'\0').decode('ascii', 'replace')
                         add(io_off, 8, 'infe header', f'{ih[1]} bytes, infe', 'ty', 'Item Info Entry box describing one item.')
                         add(io_off + 8, 8, 'infe item ID and flags', f'v{u[io_off + 8]}, item {u16(io_off + 12)}, prot {u16(io_off + 14)}', 'me', 'Links this entry to item 1 (matching pitm and iloc).')
-                        add(io_off + 16, 4, 'item type', itype, 'ty', 'av01 means AV1 coded image data. A HEIC photo uses hvc1 here instead.')
+                        add(io_off + 16, 4, 'item type', itype, 'ty', 'av01 means AV1 coded image data. Our sample has only one item; a tiled HEIC photo usually puts a grid item as primary, linked via iref (dimg) to hvc1 tile items.')
                         add(io_off + 20, ih[1] - 20, 'item name', iname, 'me', 'Null-terminated human-readable label for the item.')
                 elif cty == 'iprp':
                     add(co, 8, 'iprp header', f'{csz} bytes, iprp', 'ty', 'Item Properties box: holds shared properties (ipco) and links them to items (ipma).')
@@ -328,8 +328,13 @@ listed_sources = {int(n) for n in re.findall(r'^(\d+)\. ', sources_sec, re.M)}
 cited_sources = set()
 for grp in re.findall(r'\[SOURCE ([0-9, ]+)\]', BRIEF.split('## 10. Sources')[0]):
     cited_sources |= {int(x.strip()) for x in grp.split(',')}
-check(listed_sources == set(range(1, 6)), f'Section 10 lists sources 1..5 (got {sorted(listed_sources)})')
+check(listed_sources == set(range(1, 10)), f'Section 10 lists sources 1..9 (got {sorted(listed_sources)})')
 check(cited_sources == listed_sources, f'every listed source is cited and vice versa (cited={sorted(cited_sources)})')
+check('Three HEVC patent pools' not in BRIEF and 'several patent holders and pools' in BRIEF, 'J3.md removes outdated 3-pool count')
+check('Safari 17' in BRIEF and 'WWDC 2023' in BRIEF and 'December 2026' in BRIEF, 'J3.md updates browser support')
+check('iref' in BRIEF and 'dimg' in BRIEF and 'idat' in BRIEF and 'only one coded item' in BRIEF, 'J3.md covers HEIC grid/iref/idat and single-item AVIF sample')
+check('default image format for Apple devices' in BRIEF and 'pht6e157c5f' in BRIEF, 'J3.md cites Apple Photos User Guide for default claim')
+check('five boxes organise' in BRIEF and 'four boxes' not in BRIEF, 'J3.md says five boxes, not four')
 
 # ---- 5. Draft word count and exact restructure.py minutes (including J2 + J3 combined) -------------------------------
 sec_body = BRIEF.split('### `heic` (follows `jpeg`, before `metadata`): HEIC and AVIF: a photo as items in boxes\n\n**Draft.** ')[1]
