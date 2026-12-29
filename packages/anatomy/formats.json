@@ -1904,7 +1904,7 @@
    "wave"
   ],
   "mime": "audio/wav",
-  "summary": "Uncompressed audio in a RIFF container: a fmt chunk describing the samples, then a data chunk, plus optional metadata chunks.",
+  "summary": "Audio in a RIFF container. The fmt chunk describes the encoding, such as PCM or IMA ADPCM, and the data chunk holds the audio. Optional chunks hold metadata.",
   "sampleNote": "Sample: 50 ms 440 Hz tone, 8 kHz mono 16-bit PCM, with a LIST INFO title (made for File Anatomy).",
   "parser": [
    "wav",
@@ -5948,7 +5948,7 @@
    "mp3"
   ],
   "mime": "audio/mpeg",
-  "summary": "MPEG audio: an ID3v2 tag with text frames, then self-contained frames, each starting with a 4-byte sync header, and an optional ID3v1 tag at the end.",
+  "summary": "MPEG Layer III audio frames start with a four-byte header. A frame can use audio data from earlier frames through the bit reservoir. An optional ID3v2 tag can come first and an ID3v1 tag can come last.",
   "sampleNote": "Sample: 0.25 s 440 Hz tone, MPEG-2.5 Layer III 8 kbps mono, with ID3v2.3 and ID3v1 titles and a LAME Info frame (made for File Anatomy).",
   "parser": [
    "mp3",

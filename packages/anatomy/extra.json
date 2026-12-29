@@ -1,5 +1,9 @@
 {
-  "note": "What the vendored source does not say: the topic folder in Gotti's reading material, the posters the book already has, and where the book already teaches the format. Written by hand; catalogue.mjs merges it into formats.json.",
+  "note": "The book's corrections and cross-references: summary corrections from the sound review, the topic folder in Gotti's reading material, the posters the book already has, and where the book teaches the format. Written by hand; catalogue.mjs merges it into formats.json.",
+  "summary": {
+    "wav": "Audio in a RIFF container. The fmt chunk describes the encoding, such as PCM or IMA ADPCM, and the data chunk holds the audio. Optional chunks hold metadata.",
+    "mp3": "MPEG Layer III audio frames start with a four-byte header. A frame can use audio data from earlier frames through the bit reservoir. An optional ID3v2 tag can come first and an ID3v1 tag can come last."
+  },
   "topic": {"flv": "Video/FLV", "swf": "Video/SWF", "stl": "3D models/STL", "psd": "Images/PSD", "gguf": "Data and serialization/GGUF", "parquet": "Databases/PARQUET", "pcap": "Network/PCAP", "lzma": "Compression/LZMA", "coff": "Executables/COFF", "safetensors": null},
   "posters": {
     "png": ["png", "pngplus"], "jpeg": ["jpg", "exif", "iptc", "xmp"], "gif": ["gif", "gif87", "gif89"], "bmp": ["bmp1", "bmp3", "bmp5"], "ico": ["ico-bmp", "ico-png"], "tiff": ["tiff-le", "tiff-be"], "psd": ["psd"],

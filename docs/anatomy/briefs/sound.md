@@ -21,7 +21,7 @@ Chapter: Sound: From Air to Numbers (exists: only the section below is added). G
 
 <details><summary>What each sheet shows, and where to check it</summary>
 
-**WAV** · .wav, .wave. Uncompressed audio in a RIFF container: a fmt chunk describing the samples, then a data chunk, plus optional metadata chunks.
+**WAV** · .wav, .wave. Audio in a RIFF container. The fmt chunk describes the encoding, such as PCM or IMA ADPCM, and the data chunk holds the audio. Optional chunks hold metadata.
 
 - Specification: [Microsoft RIFF / WAVE (Multimedia Programming Interface and Data Specifications 1.0)](https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/WAVE/Docs/riffmci.pdf), [WAVE_FORMAT_EXTENSIBLE](https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatextensible), [EBU Tech 3285 (Broadcast Wave Format, bext)](https://tech.ebu.ch/docs/tech/tech3285.pdf)
 - Samples: 16-bit PCM + INFO (900 bytes); 8-bit mono (204 bytes); 32-bit float stereo (1,338 bytes); 24-bit 5.1 (EXTENSIBLE) (1,508 bytes); IMA ADPCM (1,084 bytes); Broadcast WAV (bext) (1,490 bytes)
@@ -46,7 +46,7 @@ Chapter: Sound: From Air to Numbers (exists: only the section below is added). G
 - Specification: [RFC 9639 – Free Lossless Audio Codec (FLAC)](https://www.rfc-editor.org/rfc/rfc9639)
 - Samples: Mono with seek table (1,623 bytes); Stereo (left/side) (778 bytes); 24-bit 96 kHz (434 bytes); Tags + cover picture (1,057 bytes)
 
-**MP3** · .mp3. MPEG audio: an ID3v2 tag with text frames, then self-contained frames, each starting with a 4-byte sync header, and an optional ID3v1 tag at the end.
+**MP3** · .mp3. MPEG Layer III audio frames start with a four-byte header. A frame can use audio data from earlier frames through the bit reservoir. An optional ID3v2 tag can come first and an ID3v1 tag can come last.
 
 - Specification: [ISO/IEC 11172-3 and 13818-3 (MPEG audio)](https://www.iso.org/standard/22412.html), [ID3v2.3](https://id3.org/id3v2.3.0), [ID3v2.4](https://id3.org/id3v2.4.0-structure), [ID3v1](https://id3.org/ID3v1)
 - Samples: ID3v2 + Xing + ID3v1 (825 bytes); CBR, bare frames (504 bytes); VBR with Xing (1,584 bytes); MPEG-1 with CRC (576 bytes)

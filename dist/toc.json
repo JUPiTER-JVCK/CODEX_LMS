@@ -5474,7 +5474,7 @@
    "sub": "Sample a wave, round it, store it, play it back, and know what was lost.",
    "part": "algo",
    "section": "Representing data",
-   "time": 120,
+   "time": 125,
    "level": "intermediate",
    "sections": [
     {
@@ -5540,6 +5540,11 @@
     {
      "id": "reference",
      "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "sound-files",
+     "text": "Sound files",
      "level": 2
     },
     {

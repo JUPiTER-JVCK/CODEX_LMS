@@ -149,6 +149,24 @@ jobs:
           sleep 2
           python test/blocks.py --all --jobs 4
 
+  anatomy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: python -m pip install playwright==1.63.0 && python -m playwright install --with-deps chromium
+      - run: |
+          (cd dist && python -m http.server 8765 >/dev/null 2>&1 &)
+          curl --retry 5 --retry-connrefused --fail --silent --show-error --output /dev/null http://127.0.0.1:8765/toc.json
+          python test/anatomyviz.py
+
   apex:
     # every protocol and system lab starts and fits, in both themes, on a desktop and on a phone
     runs-on: ubuntu-24.04
@@ -211,6 +229,11 @@ jobs:
           npm run apex
           git diff --exit-code -- src/ws-apex.js src/packs/apex.js.gz packages/apex/used.json
           python3 tools/sqllab.py --check
+      - name: File anatomy packs and placement are up to date
+        run: |
+          python3 tools/anatomy_formats.py --check
+          npm run anatomy
+          git diff --exit-code -- packages/anatomy/used.json src/packs/sheets.js.gz src/packs/sheets-data.json.gz src/packs/sheets-imhex.json.gz
       - name: Type-check the Apex labs
         run: npx tsc --noEmit -p packages/apex
 
@@ -348,7 +371,7 @@ jobs:
     # A build of main that passed everything becomes a prerelease under its number. It stays one until somebody makes it
     # a release: Releases > pencil > untick "Set as a pre-release", tick "Set as the latest release" > Update release.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [version, classic-site, browser, examples, apex, projects, labs, tui, apple-app, bundle, package]
+    needs: [version, classic-site, browser, examples, anatomy, apex, projects, labs, tui, apple-app, bundle, package]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -380,7 +403,7 @@ jobs:
     # The GitHub wiki is a copy of docs/wiki. A build of main that passed everything publishes it. Edit docs/wiki, not the
     # wiki itself: the next build writes over changes made there (they stay in the wiki's history).
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [version, classic-site, browser, examples, apex, projects, labs, tui, apple-app, bundle, package]
+    needs: [version, classic-site, browser, examples, anatomy, apex, projects, labs, tui, apple-app, bundle, package]
     runs-on: ubuntu-latest
     permissions:
       contents: write

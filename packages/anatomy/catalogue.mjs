@@ -80,7 +80,8 @@ export function catalogue() {
     const a = about[key], samples = json(`vendor/samples/${key}/presets.json`);
     const faqFile = from["faq/" + faqs[key].ref];
     out[key] = {
-      name, category, shelf: shelf[key] ?? null, topic: links[key].topic, exts: a.exts, mime: a.mime, summary: a.summary, sampleNote: a.sampleNote,
+      name, category, shelf: shelf[key] ?? null, topic: links[key].topic, exts: a.exts, mime: a.mime,
+      summary: extra.summary[key] ?? a.summary, sampleNote: a.sampleNote,
       parser: from[a.parser.ref],
       samples: samples.map((s) => { const b = fs.readFileSync(path.join(root, "vendor/samples", key, s.file)); return { id: s.id, file: s.file, label: here(s.en), ...(s.note_en ? { note: here(s.note_en) } : {}), bytes: b.length, sha256: createHash("sha256").update(b).digest("hex") }; }),
       spec: spec(name === "MP4" ? "MP4 / ISO base media" : name),
