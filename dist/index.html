@@ -3114,7 +3114,9 @@ details.vp-t ol{margin:0;padding:0 12px 10px 34px;font-size:13px;line-height:1.5
 .wave-row select, .wave-row input, .wave-controls select, .wave-controls input, .wave-form select, .wave-form input { max-width: 100%; width: 100%; box-sizing: border-box; min-height: 44px; }
 .wave-controls input[type="checkbox"], .wave-controls input[type="range"] { width: auto; min-height: 44px; }
 .wave-row button, .wave-controls button, .wave-dl button, .wave-cards button { min-height: 44px; max-width: 100%; white-space: normal; }
-.wave-dl { overflow-wrap: anywhere; max-width: 100%; }
+.wave-dl { overflow-wrap: anywhere; max-width: 100%; gap: 0.4rem 0.6rem; }
+.wave-dl + .wave-dl { border-top: 1px solid var(--line); padding-top: 0.6rem; margin-top: 0.6rem; }
+.wave-sha { flex: 1 1 100%; color: var(--mute); font: 12px/1.5 var(--font-mono); }
 .wmount[data-w="wavedl"], .pj { max-width: 100%; overflow-wrap: anywhere; }
 .wave-result { margin: 0.5rem 0 0; font-weight: 650; }
 .wave-fig { margin: 0.4rem 0; overflow-x: auto; }
@@ -37910,7 +37912,7 @@ time_total      ${i(l)}`}function je(e){let r=/^v?(\d+)\.(\d+)\.(\d+)$/.exec(e.t
     const root = V.card(a.title || 'Project files', a.about || 'Each download keeps its name. The hash is recorded beside the file.');
     (a.files || []).forEach(function (file) {
       const line = h('p', { class: 'wave-dl' });
-      const btn = h('button', { type: 'button', text: 'Download ' + file.name });
+      const btn = h('button', { type: 'button', class: 'btn', text: 'Download ' + file.name });
       btn.addEventListener('click', function () {
         const bytes = Uint8Array.from(atob(file.b64), function (c) { return c.charCodeAt(0); });
         const blob = new Blob([bytes], { type: 'application/octet-stream' });
@@ -37921,11 +37923,11 @@ time_total      ${i(l)}`}function je(e){let r=/^v?(\d+)\.(\d+)\.(\d+)$/.exec(e.t
         link.click();
         setTimeout(function () { URL.revokeObjectURL(link.href); link.remove(); }, 1000);
       });
-      const copy = h('button', { type: 'button', text: 'Copy ' + file.name + ' as base64' });
+      const copy = h('button', { type: 'button', class: 'btn sec', text: 'Copy ' + file.name + ' as base64' });
       copy.addEventListener('click', function () {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(file.b64);
       });
-      line.append(btn, document.createTextNode(' SHA-256 ' + file.sha + ' '), copy);
+      line.append(btn, copy, h('span', { class: 'wave-sha', text: ' SHA-256 ' + file.sha }));
       root.append(line);
     });
     return root;
