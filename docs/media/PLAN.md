@@ -92,7 +92,7 @@ Wireless and Radio
 | R1 | `sound` 🔴 *Sound: From Air to Numbers* | `algo` | `0332-sound.gm` | `codes` | how a signal becomes bytes, next to `formats` |
 | R2 | `images` 🔴 *Digital Images: From Light to Numbers* | `algo` | `0334-images.gm` | `sound` | the same, for light |
 | R3 | `video` 🔴 *Video: Frames and Codecs* | `algo` | `0336-video.gm` | `images` | needs both of the above |
-| R4 | `screens` 🔴 *Screens and Touch* | `found` | `0351-screens.gm` | `hardware` | a physical part, just before TV and HDMI |
+| R4 | `screens` 🔴 *Screens and Touch* | `found` | `0351-screens.gm` | `hardware` | a physical part, just before TV, HDMI and DisplayPort |
 | R5 | `circuits` 🔴 *Circuits: What Moves the Current* | `found` | `0357-circuits.gm` | `hw-embedded` | that chapter teaches voltage, current and ground |
 | R6 | `streaming` 🔴 *Streaming and Live Video* | `net` | `0455-streaming.gm` | `webproto` | runs on HTTP, UDP and WebRTC |
 

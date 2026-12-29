@@ -5994,10 +5994,10 @@
   {
    "id": "hdmi",
    "num": 39,
-   "title": "TV and HDMI",
-   "sub": "Read how the television makes light, how fast the HDMI connection must run, what the cable name limits, and what the saved display description says.",
+   "title": "TV, HDMI and DisplayPort",
+   "sub": "Read how the television makes light, how fast the HDMI connection must run, what the cable name limits, what the saved display description says, and how DisplayPort does the same job in packets.",
    "part": "found",
-   "time": 135,
+   "time": 175,
    "level": "core",
    "sections": [
     {
@@ -6041,6 +6041,11 @@
      "level": 2
     },
     {
+     "id": "displayport",
+     "text": "DisplayPort: the picture in packets",
+     "level": 2
+    },
+    {
      "id": "mistakes",
      "text": "Common mistakes",
      "level": 2
@@ -6070,7 +6075,10 @@
     "hdmi-ex-hdr",
     "hdmi-ex-earc",
     "hdmi-ex-mac",
+    "hdmi-ex-dp-link",
+    "hdmi-ex-dp-aux",
     "hdmi-check",
+    "hdmi-check-dp",
     "hdmi-project#0",
     "hdmi-project#1",
     "hdmi-project#2",

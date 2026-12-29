@@ -81,7 +81,7 @@ Also listed here, Projects: P01: What Is Really on This USB Stick? (`#itp-magic`
 | 036 | Inside the Machine: From One Switch to a Program | `#machine` |
 | 037 | Hardware | `#hardware` |
 | 038 | Screens and Touch | `#screens` |
-| 039 | TV and HDMI | `#hdmi` |
+| 039 | TV, HDMI and DisplayPort | `#hdmi` |
 | 040 | Embedded Hardware: What the Pins Say | `#hw-embedded` |
 | 041 | Circuits: What Moves the Current | `#circuits` |
 | 042 | Inside the Operating System | `#os-internals` |
