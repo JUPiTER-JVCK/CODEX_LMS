@@ -463,7 +463,7 @@ Data only. The lead does this alone.
 - [ ] Change `py` to `code` in the sources that name it: nine chapters in `data/base/`, and `ch_py_01_structures.py` and `ch_py_02_algorithms.py`. The build checks the part in the source before it applies `placements.json` and stops at "unknown part 'py'".
 - [ ] Give `code-hello` and `fixes` their new titles (D11), and run `consistency.py --fix` for the links that use the old ones.
 - [ ] `data/placements.json`: give **every** chapter an entry in `move` with `part`, a `file` key that sorts correctly (`0010`, `0020`, ...) and `section: ""`. Rewrite `sections` to match. Leave `art` and `add` alone.
-- Note, 28 December 2026: replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
+- Note, 28 December 2026: the rule not to write `hardware` is replaced. `docs/media/PLAN.md`, decision 1, lets agents write it.
 - [ ] Create the placeholder `chapters/ch_found_04_hardware.py` exactly like this:
 
   ```python
@@ -778,6 +778,8 @@ By rule 11 most of this is already right. This phase proves it, and repairs what
 ## After the release
 
 ### When Gotti fills the Hardware chapter
+
+Note, 28 December 2026: the rule not to write `hardware` is replaced. `docs/media/PLAN.md`, decision 1, lets agents write it.
 
 He may write it at any time, also during the freeze, in `chapters/ch_found_04_hardware.py` or as notes in any form. Then:
 

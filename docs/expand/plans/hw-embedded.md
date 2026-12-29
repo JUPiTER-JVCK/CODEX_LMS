@@ -18,7 +18,7 @@ Brief: `docs/expand/research/hw-embedded.md`. Checks: `docs/expand/research/hw-e
 
 `#hardware` stays the placeholder. Do not edit it, fill it, or list it as a prerequisite.
 
-Note, 28 December 2026: replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
+Note, 28 December 2026: the rule not to write `hardware` is replaced. `docs/media/PLAN.md`, decision 1, lets agents write it.
 
 Proposed `needs`, at most three: `#machine`, `#files`, `#formats`.
 

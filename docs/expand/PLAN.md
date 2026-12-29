@@ -1,6 +1,6 @@
 # CODEX_LMS expansion plan
 
-Note, 28 December 2026: replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
+Note, 28 December 2026: the rule not to write `hardware` is replaced. `docs/media/PLAN.md`, decision 1, lets agents write it.
 
 Work happens in four steps. Stop at every gate and wait for Gotti. A separate research agent writes the briefs.
 

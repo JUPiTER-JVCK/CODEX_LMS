@@ -1,6 +1,6 @@
 # Outline: Hardware (for Gotti)
 
-Note, 28 December 2026: replaced. `docs/media/PLAN.md`, decision 1, lets agents write `hardware`.
+Note, 28 December 2026: the rule not to write `hardware` is replaced. `docs/media/PLAN.md`, decision 1, lets agents write it.
 
 This file is an **outline only**. Gotti writes the chapter text in `chapters/ch_found_04_hardware.py`. Agents must not fill, merge or remove that placeholder. British spelling throughout.
 

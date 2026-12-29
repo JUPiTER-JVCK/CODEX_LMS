@@ -102,7 +102,7 @@ Wireless and Radio
 | --- | --- | --- | --- | --- |
 | R7 | `hdmi` | `chapters/ch_found_hdmi.py` | 135 min | A DisplayPort section, DisplayID, HDMI Ethernet Channel, AV.link |
 | R8 | `ble` | `chapters/ch_wl_02_ble.py` | 125 min | A section on Bluetooth Classic: protocols, A2DP, SBC, VDP, controller and host |
-| R9 | `hardware` | `chapters/ch_found_04_hardware.py` | empty | RAM, disks, SSD links, CPU, GPU, NIC, USB, plug and play, from `docs/expand/outlines/hardware.md` |
+| R9 | `hardware` | `chapters/ch_found_04_hardware.py` | empty (written in wave C) | RAM, disks, SSD links, CPU, GPU, NIC, USB, plug and play, from `docs/expand/outlines/hardware.md` |
 
 **What goes in each new chapter** is listed row by row in `coverage.md`.
 
@@ -202,7 +202,8 @@ different agent compared each with its brief (`*.build-review.md`), and the corr
 builder's own report is `docs/media/research/wave-b-report.md`. Gate B: Gotti approved it on
 29 December 2026 and asked for a stricter `test/video.py`. This is no approval to merge into `main`.
 
-**Wave C** has started: `hdmi`, `ble` and `hardware`, one builder each.
+**Wave C** is merged: `hdmi` (175 minutes), `ble` (145, project 60) and `hardware` (135, project 60). A
+different agent compared each with its brief (`*.build-review.md`), and the corrections are in. It waits at Gate C.
 
 - [ ] Start a builder only for a topic Gotti has approved, and commit its brief first.
 - [ ] No empty stubs. A chapter links only to chapters already in the branch.

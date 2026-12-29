@@ -7,13 +7,13 @@
   A.SC.hardware = function () {
     // ceilings in GB/s: two channels of DDR5-4800, PCIe 4.0 with 16 and with 4 lanes, SATA, USB 10Gbps, Ethernet at 1 Gb/s
     var CEILING = { memory: 76.8, graphics: 31.5, m2: 7.9, sata: 0.6, usb: 1.25, network: 0.125 };
-    /** A trace on the board; its area of copper follows the ceiling, so the width follows the root, and the thinnest stays visible. */
-    var trace = function (name, d, wait) { return path(d, 'sb draw', 'style="stroke-width:' + Math.max(1.2, Math.sqrt(CEILING[name]) * 1.15).toFixed(1) + 'px;--d:' + wait + 's"'); };
+    /** A trace on the board; the widths follow the ceilings in order, but not in proportion, so that the thinnest stays visible. */
+    var trace = function (name, d, wait) { return path(d, 'sb draw', 'style="stroke-width:' + (1.9 * Math.pow(CEILING[name], 0.4)).toFixed(1) + 'px;--d:' + wait + 's"'); };
     var o = '', label = 182;
     // the board
     o += box(168, 8, 500, 156, 'a', 8, 'opacity=".13"') + box(168, 8, 500, 156, 'smu w2', 8) + map(4, function (i) { return dot(178 + (i % 2) * 480, 18 + (i > 1 ? 136 : 0), 3.5, 'panel') + dot(178 + (i % 2) * 480, 18 + (i > 1 ? 136 : 0), 3.5, 'smu w1'); });
     // the lines between the parts
-    o += trace('memory', 'M374 60H452', 0) + trace('graphics', 'M326 92V124', 0.2) + trace('m2', 'M374 87H416V132H466', 0.4) + trace('sata', 'M278 70H196V88H134', 0.6);
+    o += trace('memory', 'M374 60H444M444 36V78', 0) + trace('graphics', 'M326 92V124', 0.2) + trace('m2', 'M374 87H416V132H466', 0.4) + trace('sata', 'M278 70H196V88H134', 0.6);
     o += trace('usb', 'M374 80H425V108H606V94H624', 0.8) + trace('network', 'M374 73H434V100H584V44H624', 1);
     // the processor under its heat sink
     o += box(278, 24, 96, 68, 'panel', 4) + box(278, 24, 96, 68, 'a', 4, 'opacity=".45"') + map(8, function (i) { return box(284 + i * 11, 30, 5, 56, 'a', 1.5); });

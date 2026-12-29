@@ -111,8 +111,8 @@ def link(drive, socket, gen, lanes):
     works = (drive, socket) in {('box', 'port'), ('stick', 'm2sata'), ('nvme', 'm2pcie')}
     most = min(own, ceiling) if works else 0
     mb = lambda v: Near(v, 0, 'MB/s')
-    rows = {'Does it fit?': 'yes' if fits else 'no', 'Does the computer find it?': 'yes' if works else 'no', 'Ceiling of the drive': mb(own), 'Ceiling of the slot or port': mb(round(ceiling, 1)),
-            'Together at most': mb(round(most, 1)) if works else 'nothing', '100 GB take at least': time(100_000 / most) if works else 'not possible'}
+    rows = {'Does it fit?': 'yes' if fits else 'no', 'Does the computer find it?': 'yes' if works else 'no', 'Ceiling of the drive': mb(own), 'Ceiling of the slot or port': mb(ceiling),
+            'Together at most': mb(most) if works else 'nothing', '100 GB take at least': time(100_000 / most) if works else 'not possible'}
     says = 'shapes do not match' if not fits else 'it does not work' if not works else 'The drive itself is the limit' if own <= ceiling else 'The slot is the limit'
     return rows, {'own': own / (4 * LANE['5']), 'link': ceiling / (4 * LANE['5']), 'most': most / (4 * LANE['5']), 'joint': 'found' if works else 'fits' if fits else 'no'}, [says], set() if pcie else {'PCIe generation', 'Lanes'}
 
@@ -186,7 +186,7 @@ def plug(thing, maker, gate):
 # name: widget, controls in the order of the model's arguments, model, right answer, wrong answers with a piece of their reply
 LABS = {
     'hw-channels': ('hwchannels', {'Memory': ('3200', '4800', '6400'), '16 GB modules': ('1', '2'), 'The two sit': ('same', 'each')}, channels,
-                    '307.2 GB/s', {'38.4 GB/s': 'one channel of eight', '153.6 GB/s': 'already counts both clock edges', '2,457.6 GB/s': 'That is gigabits'}),
+                    '307.2 GB/s', {'38.4 GB/s': 'one channel of eight', '153.6 GB/s': 'already counts both transfers', '2,457.6 GB/s': 'That is gigabits'}),
     'hw-ecc': ('hwecc', {'Memory': ('none', 'die', 'module'), 'The fault is': ('chip', 'wires'), 'Bits that flip': ('1', '2')}, ecc,
                'Plan to replace the module', {'Nothing, every error was repaired': 'may next fail by two bits', 'Turn ECC off': 'you stop seeing them', 'Reinstall the system': 'points at a part, not software'}),
     'hw-disk': ('hwdisk', {'Turns a minute': ('5400', '7200'), 'Average seek': ('4', '6', '8.5', '10', '12'), 'Read': ('random', 'row'), 'Amount': ('1', '10', '100', '1000')}, disk,
@@ -213,9 +213,9 @@ SET = '''(root, [values, wide]) => {
   for (const [k, v] of Object.entries(values)) { selects[k].value = v; if (selects[k].value !== v) throw Error(k + ' has no ' + v); selects[k].dispatchEvent(new Event('change', { bubbles: true })); }
   const svg = root.querySelector('svg.hardware-picture'), frame = svg.getBoundingClientRect(), shapes = {}, drawn = {}, hit = [];
   for (const e of svg.querySelectorAll('[data-n]')) {
-    const b = e.getBBox(), n = e.dataset.n;
+    const b = e.getBBox(), n = e.dataset.n, points = (e.getAttribute('points') || '').split(' ').filter(Boolean).map(q => q.split(',').map(Number));
     (shapes[n] = shapes[n] || []).push(e.dataset.v);
-    (drawn[n] = drawn[n] || []).push({ x: b.x, y: b.y, w: b.width, t: b.height, fill: e.style.fill, stroke: e.style.stroke, dash: e.getAttribute('stroke-dasharray'), alpha: e.getAttribute('opacity') });
+    (drawn[n] = drawn[n] || []).push({ x: b.x, y: b.y, w: b.width, t: b.height, fill: e.style.fill, stroke: e.style.stroke, dash: e.getAttribute('stroke-dasharray'), alpha: e.getAttribute('opacity'), points, weight: +e.getAttribute('stroke-width') });
   }
   const texts = [...svg.querySelectorAll('text')].map(t => [t.textContent, t.getBoundingClientRect()]);
   texts.forEach(([t, r], i) => {
@@ -227,6 +227,8 @@ SET = '''(root, [values, wide]) => {
     rows: Object.fromEntries([...out.querySelectorAll('tbody tr')].map(r => [...r.children].map(c => c.textContent))),
     words: [...out.querySelectorAll('p')].map(q => q.textContent).join(' '), text: out.innerText, picture: svg.innerHTML, name: svg.getAttribute('aria-label'),
     off: Object.entries(selects).filter(([, s]) => s.disabled).map(([k]) => k), shapes, drawn, hit, width: svg.clientWidth,
+    written: [...svg.querySelectorAll('text')].map(t => { const b = t.getBBox(); return [t.textContent, b.x + b.width / 2, b.y + b.height / 2, t.style.fill]; }),
+    legend: Object.fromEntries([...root.querySelectorAll('.vz-legend li')].map(q => [q.textContent, q.querySelector('i').style.getPropertyValue('--k')])),
   };
 }'''
 
@@ -284,6 +286,145 @@ def geometry(ident, got, shapes, width):
     return out
 
 
+LEGEND = {
+    'hw-channels': {'a slot with a module': 'accent', 'a channel that carries data': 'alt'},
+    'hw-ecc': {'a bit as it was written': 'accent', 'a flipped bit': 'bad', 'the check bits of an ECC module': 'alt'},
+    'hw-disk': {'seek: the arm moves': 'accent', 'wait: half a turn': 'alt', 'transfer: the sectors pass': 'third'},
+    'hw-link': {},
+    'hw-graphics': {'copying over the slot': 'alt', 'arithmetic': 'accent'},
+    'hw-nic': {'checksum finished': 'accent', 'checksum not finished yet': 'third', 'the capture looks here': 'alt'},
+    'hw-usb': {'the slowest part, which sets the speed': 'warn', 'a part that could do as much or more': 'accent'},
+    'hw-power': {'an offer of the charger': 'alt', 'more than the cable is rated for': 'dim', 'the contract: its area is the power': 'accent'},
+    'hw-plug': {'reached': 'ok', 'it stops here': 'bad', 'power': 'alt'},
+}
+
+
+def ink(name):
+    return f"var(--{'v3-' if name in ('accent', 'alt', 'third') else ''}{name})"
+
+
+def pictured(ident, setting, got, shapes):
+    """The picture as a reader sees it: the words beside the right shapes, and every shape in its place and colour. The table (`rows`) has
+    been compared with the model before, so the picture may be compared with the table."""
+    out, width, rows, says = [], got['width'], got['rows'], got['name']
+    d = {n: list(parts) for n, parts in got['drawn'].items()}
+
+    def want(fine, words):
+        if not fine:
+            out.append('picture: ' + words)
+
+    def one(n):
+        want(len(d.get(n, [])) == 1, f'{len(d.get(n, []))} times {n}')
+        return d[n][0]
+
+    def close(a, b):
+        return abs(a - b) <= 1
+
+    def within(s):                                        # the words inside a shape, from the top down
+        return [t for t, x, y, _ in sorted(got['written'], key=lambda q: q[2]) if s['x'] <= x <= s['x'] + s['w'] and s['y'] <= y <= s['y'] + s['t']]
+
+    def above(s):                                         # the words in the line over a bar, from left to right
+        return [t for t, x, y, _ in sorted(got['written'], key=lambda q: q[1]) if s['y'] - 20 <= y < s['y']]
+    want(got['legend'] == {k: ink(v) for k, v in LEGEND[ident].items()}, f'the legend is {got["legend"]}')
+    if ident == 'hw-channels':
+        for c in 'AB':
+            path, near_, far = one('channel-' + c), one(f'slot-{c}1'), one(f'slot-{c}2')
+            on = shapes['channel-' + c] == '1'
+            for s, name in ((near_, c + '1'), (far, c + '2')):
+                want(within(s) == ['slot ' + name, '16 GB' if shapes['slot-' + name] == '1' else 'empty'], f'in slot {name} stands {within(s)}')
+            want(close(path['x'] + path['w'], near_['x']) and near_['y'] < path['y'] < near_['y'] + near_['t'], f'channel {c} does not end at its slots')
+            want(path['stroke'] == ink('alt' if on else 'dim') and (path['weight'] > 4) == on, f'channel {c} looks wrong')
+            want(any(t.endswith(c) and near_['y'] - 10 < y < path['y'] for t, _, y, _ in got['written']), f'channel {c} has no name')
+        want('sit in A1 and ' in says if setting[1] == '2' else 'One module sits in A1' in says, says)
+        want('Both channels are' in says if rows['Channels in use'][0] == '2' else 'Only channel A is' in says, says)
+    if ident == 'hw-ecc':
+        for r, name in enumerate(('written', 'in the chip', 'sent', 'arriving')):
+            cells = [one(f'bit-{r}-{i}') for i in range(8)]
+            want([within(s) for s in cells] == [[shapes[f'bit-{r}-{i}']] for i in range(8)], f'the digits of row {r}')
+            want([t for t, x, y, _ in got['written'] if x < cells[0]['x'] and cells[0]['y'] < y < cells[0]['y'] + 26] == [name], f'row {r} is not called {name}')
+            want([len(within(s)) for s in d.get(f'check-{r}', [])] == [1] * (setting[0] == 'module'), 'the check bits belong to the ECC module only')
+            bits = ''.join(shapes[f'bit-{r}-{i}'] for i in range(8))
+            want(f'{name}: {bits[:4]} {bits[4:]}' in says, f'{name} in words: {says}')
+        want(says.endswith(f"The program gets {rows['The program gets']}."), says)
+    if ident == 'hw-disk':
+        at = 12
+        for n, colour in (('seek', 'accent'), ('wait', 'alt'), ('transfer', 'third')):
+            want(close(one(n)['x'], at) and one(n)['fill'] == ink(colour), f'{n} is in the wrong place or colour')
+            at += one(n)['w']
+        whole = short(float(setting[1]) / shapes['seek'])
+        said = above(one('seek'))
+        want(len(said) == 2 and said[0] == (f"one of {rows['Trips of the arm']} trips" if setting[2] == 'random' else 'the only trip') and whole == said[1], f'over the bar stands {said}')
+        track, sector, (pivot, tip) = one('track'), one('sector'), one('arm')['points']
+        middle = [track['x'] + track['w'] / 2, track['y'] + track['t'] / 2]
+        want(all(close(math.dist(q, middle), track['w'] / 2) for q in [tip, *sector['points']]), 'arm and sectors are not on the track')
+        want(close(one('head')['x'] + one('head')['w'] / 2, tip[0]), 'the head is not at the end of the arm')
+        want((max(sector['w'], sector['t']) < 20) == (setting[2] == 'random'), 'the sectors do not suit the kind of reading')
+        want(('one small sector' in says) == (setting[2] == 'random'), says)
+        times = [v for k, v in rows.items() if k == 'Seek' or k.startswith(('Average wait', 'Transfer at'))]
+        want('takes {}, waiting {} and the transfer {}.'.format(*times) in says, says)
+    if ident == 'hw-link':
+        state = shapes['joint']
+        want(one('joint')['stroke'] == ink({'found': 'ok', 'fits': 'warn', 'no': 'bad'}[state]) and (one('joint')['dash'] is None) == (state == 'found') and ('cross' in d) == (state != 'found'), 'the joint looks wrong')
+        want([t for t, x, y, _ in sorted(got['written'], key=lambda q: q[1]) if y < 56] == [{'box': '2.5-inch'}.get(setting[0], 'M.2 stick'), {'port': 'SATA port', 'm2sata': 'slot: SATA', 'm2pcie': 'slot: PCIe'}[setting[1]]], 'the two parts have the wrong names')
+        for n, name, row in (('own', 'the drive alone', 'Ceiling of the drive'), ('link', 'the slot or port', 'Ceiling of the slot or port'), ('most', 'together', 'Together at most')):
+            want(close(one(n)['x'], 12) and above(one(n)) == [name, rows[row]], f'over {n} stands {above(one(n))}')
+        want(f"reach {rows['Ceiling of the drive']} and the slot or port {rows['Ceiling of the slot or port']}" in says, says)
+        want({'found': f"Together they reach {rows['Together at most']}", 'fits': 'fits, but', 'no': 'does not fit'}[state] in says, says)
+    if ident == 'hw-graphics':
+        data = int(setting[1]) * 1e9
+        inside = data * int(setting[2]) * int(setting[3]) / 1e12
+        for n, name, copy_, sums in (('inside', 'integrated graphics', 0, inside), ('card', 'graphics card', data / (16 * LANE['4'] * 1e6), inside / 10)):
+            first, second = one('copy-' + n), one('sums-' + n)
+            want(close(first['x'], 12) and close(second['x'], 12 + first['w']) and first['fill'] == ink('alt') and second['fill'] == ink('accent'), f'the bar of the {name}')
+            said = above(first)
+            want(len(said) == 2 and said[0] == name + (', chosen' if setting[0] == n else '') and time(copy_ + sums) == said[1], f'over the {name} stands {said}')
+            want(f'need{"" if n == "inside" else "s"} {said[-1]}, ' in says, says)
+    if ident == 'hw-nic':
+        frames, built = rows['On the cable'].split(' of ')[0], rows['The system builds']
+        for n, words in (('packet', 'the system hands over: ' + built), ('frame', 'on the cable: ' + frames)):
+            want(above(d[n][0]) == [words], f'over the {n}s stands {above(d[n][0])}')
+            starts = [s['x'] for s in d[n]]
+            want(close(starts[0], 12) and all(a + s['w'] < b for a, s, b in zip(starts, d[n], starts[1:])), f'the {n}s lie on one another')
+        words = one('card')
+        words = next((t for t, x, y, _ in got['written'] if words['y'] <= y <= words['y'] + words['t']), '')
+        want(('cuts' in words) == (rows['Cutting is done by'] == 'the card') and ('fills in' in words) == (rows['Checksums are filled in by'] == 'the card'), f'the card says: {words}')
+        want(f'hands {built} to the network card' in says and f'{frames} cross' in says and ('before the card' if setting[3] == 'here' else 'at the cable') in says, says)
+        want(('not finished' in says) == (setting[1] == 'on'), says)
+    if ident == 'hw-usb':
+        for n, value in zip(('port', 'cable', 'device'), setting):
+            rate = {'0.48': '480 Mb/s', '5': '5 Gb/s', '10': '10 Gb/s', '40': '40 Gb/s'}[value]
+            slow = shapes[n] == min(shapes.values())
+            want(close(one(n)['x'], 12) and above(one(n)) == [f'the {n}' + (': slowest' if slow else ''), rate], f'over the {n} stands {above(one(n))}')
+            want(f'The {n} manages {rate}' in says and (n in says.split('Slowest')[1]) == slow, says)
+    if ident == 'hw-power':
+        x, y = lambda v: 44 + (width - 60) * v / 50, lambda a: 178 - 160 * a / 5.5
+        area, limit = one('contract'), {'3': (3, 20), '5': (5, 20), '240': (5, 48)}[setting[1]]
+        want(close(area['x'], 44) and close(area['y'] + area['t'], 178) and area['fill'] == ink('accent'), 'the contract does not stand in the corner')
+        for s, offer in zip(d['offer'], shapes['offer']):
+            v, a = map(float, offer.split('×'))
+            want(close(s['x'] + s['w'] / 2, x(v)) and close(s['y'] + s['t'] / 2, y(a)), f'the offer {offer} is drawn in the wrong place')
+            want(s['fill'] == ink('alt' if setting[3] == 'yes' or v == 5 else 'dim'), f'the offer {offer} has the wrong colour')
+            want(any(t in (f'{v:g}', f'{v:g} V') and close(tx, x(v)) for t, tx, ty, _ in got['written'] if ty > 178), f'no {v:g} V under its offer')
+        want(all(any(t == f'{a} A' and abs(ty - y(a)) < 4 for t, _, ty, _ in got['written']) for a in range(6)), 'the scale of the amps')
+        beyond = one('beyond')
+        want(close(beyond['x'], x(limit[1]) + 3) and close(beyond['x'] + beyond['w'], width - 16) and beyond['y'] < y(5) and beyond['y'] + beyond['t'] > 177, 'the grey area beyond the volts of the cable')
+        want(('above' in d) == (limit[0] == 3) and all(close(s['x'], 44) and close(s['y'] + s['t'], y(3) - 3) and close(s['x'] + s['w'], beyond['x']) for s in d.get('above', [])), 'the grey area above the amps of the cable')
+        volts, amps = re.match(r'(\S+) V × (\S+) A', rows['Contract']).groups()
+        want(f'the contract, {volts} volts times {amps} amps' in says and f'The cable allows {limit[0]} amps, up to {limit[1]} volts.' in says, says)
+    if ident == 'hw-plug':
+        for n in ('detect', 'identify', 'match', 'load', 'usable'):
+            want(within(one('step-' + n)) == [n], f'in the box of {n} stands {within(one("step-" + n))}')
+            if n != 'detect':
+                want(one('arrow-' + n)['stroke'] == ink('ok' if shapes['step-' + n] == 'done' else 'dim') and close(one('arrow-' + n)['x'] + one('arrow-' + n)['w'], one('step-' + n)['x']), f'the line to {n}')
+        gate = next(q for q in got['written'] if q[0].startswith('gate'))
+        want(gate[0] == {'none': 'gate: not asked, it is inside the case', 'open': 'gate: may it connect? yes', 'closed': 'gate: may it connect? no'}[shapes['gate']] and gate[3] == ink('bad' if shapes['gate'] == 'closed' else 'fg'), f'the gate says: {gate}')
+        want(close(one('power')['x'], 12) and close(one('power')['w'], width - 24), 'the line of the power')
+        stopped = next((n for n in ('detect', 'identify', 'match', 'load', 'usable') if shapes['step-' + n] == 'stopped'), '')
+        want(f'stops before "{stopped}"' in says if stopped else 'All are reached.' in says, says)
+        want({'none': 'no accessory question', 'open': 'answered with yes', 'closed': 'answered with no'}[shapes['gate']] in says, says)
+    return out
+
+
 def labs(page, name):
     for ident, (widget, controls, model, right, wrong) in LABS.items():
         box, faults, states = lab(page, ident), [], {}
@@ -296,7 +437,7 @@ def labs(page, name):
                     faults.append(f'{setting} {k}: {got["rows"].get(k)!r} instead of {rows.get(k)!r}')
             faults += [f'{setting}: no word of "{s}" in "{got["words"]}"' for s in says if s not in got['words']]
             faults += [f'{setting}: disabled are {got["off"]}'] if set(got['off']) != off else []
-            faults += [f'{setting}: {f}' for f in geometry(ident, got, shapes, got['width']) + got['hit']]
+            faults += [f'{setting}: {f}' for f in geometry(ident, got, shapes, got['width']) + pictured(ident, setting, got, shapes) + got['hit']]
             faults += [f'{setting}: {w}' for w in re.findall(r'NaN|undefined|Infinity|\b1 (?:frames|packets)\b|-0\b|(?<![\d.,])0\.0 \w+', got['text'] + got['name'])]
             answer = ANSWERS.get(ident, right)
             faults += [f'{setting}: the evidence prints the answer {answer}'] if re.search(r'(?<![\d.,])%s(?![\d.,])' % re.escape(answer), got['text']) else []
@@ -388,6 +529,8 @@ WRONG = {
         'megabits': ACCESS + 'return round(seek_ms + 30000 / rpm + size_bytes * 8 / mb_per_s / 1000, 2)',
         'one place': ACCESS + 'return round(seek_ms + 30000 / rpm + size_bytes / mb_per_s / 1000, 1)',
         'whole milliseconds of transfer': ACCESS + 'return round(seek_ms + 30000 / rpm + size_bytes // (mb_per_s * 1000), 0)',
+        'rounds up': 'import math\n' + ACCESS + 'return math.ceil((seek_ms + 30000 / rpm + size_bytes / mb_per_s / 1000) * 100) / 100',
+        'rounds each part': ACCESS + 'return round(round(seek_ms, 2) + round(30000 / rpm, 2) + round(size_bytes / mb_per_s / 1000, 2), 2)',
         'prints only': ACCESS + 'print(round(seek_ms + 30000 / rpm + size_bytes / mb_per_s / 1000, 2))',
     },
     'hw-ex-driver': {
@@ -397,6 +540,7 @@ WRONG = {
         'exact only': 'def choose(v, ds):\n    return next((d["name"] for d in ds if d.get("vendor") == v["vendor"] and d.get("product") == v["product"]), None)',
         'vendor alone': 'def choose(v, ds):\n    return next((d["name"] for d in ds if d.get("vendor") == v["vendor"]), None) or next((d["name"] for d in ds if d.get("class") == v["class"]), None)',
         'product alone': 'def choose(v, ds):\n    return next((d["name"] for d in ds if d.get("product") == v["product"]), None) or next((d["name"] for d in ds if d.get("class") == v["class"]), None)',
+        'numbers in any order': 'def choose(v, ds):\n    return next((d["name"] for d in ds if {d.get("vendor"), d.get("product")} == {v["vendor"], v["product"]}), None) or next((d["name"] for d in ds if d.get("class") == v["class"]), None)',
         'returns the driver': 'def choose(v, ds):\n    return next((d for d in ds if d.get("vendor") == v["vendor"] and d.get("product") == v["product"]), None) or next((d for d in ds if d.get("class") == v["class"]), None)',
         'names from the example': 'def choose(v, ds):\n    if v["vendor"] == 1 and v["product"] == 2: return "maker"\n    return "any-keyboard" if v["class"] == 3 and ds else None',
         'never None': 'def choose(v, ds):\n    e = [d["name"] for d in ds if d.get("vendor") == v["vendor"] and d.get("product") == v["product"]]\n    c = [d["name"] for d in ds if d.get("class") == v["class"]]\n    return (e + c + ["none"])[0]',

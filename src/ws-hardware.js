@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const { h } = window.__core, V = window.__viz, W = window.__widgets;
-  const LANE = { 3: 984.6, 4: 1969.2, 5: 3938.5 };          // MB/s for one PCIe lane, after the line code
+  const LANE = { 3: 8000 * 128 / 130 / 8, 4: 16000 * 128 / 130 / 8, 5: 32000 * 128 / 130 / 8 };   // MB/s for one PCIe lane: 128 of 130 bits are data
 
   const num = (v, digits) => v.toLocaleString('en-GB', { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 });
   /** A time given in seconds, in the unit that suits it. */
@@ -139,7 +139,7 @@
     }
     question(p, 'A server board has eight channels of DDR5-4800, with one module on each. What is its peak?', [
       ['38.4 GB/s', 'That is one channel of eight.'],
-      ['153.6 GB/s', '4800 already counts both clock edges.'],
+      ['153.6 GB/s', '4,800 already counts both transfers of a clock tick.'],
       ['307.2 GB/s', 'Right. 4,800 million transfers × 8 bytes is 38.4 GB/s for each channel, and there are eight.'],
       ['2,457.6 GB/s', 'That is gigabits. A channel moves 8 bytes a transfer.']]);
     draw();
@@ -228,7 +228,7 @@
       k.line([pivot, head], '--fg', { n: 'arm', weight: 4 });
       k.dot(head[0], head[1], 5, '--v3-accent', { n: 'head' });
       k.dot(pivot[0], pivot[1], 8, '--fg');
-      k.text(pivot[0] - 2, pivot[1] - 46, 'arm', '--mute');
+      k.text((head[0] + pivot[0]) / 2 + 10, (head[1] + pivot[1]) / 2 - 6, 'arm', '--mute');
       // where the time of one trip goes
       const wide = k.width - 24;
       let at = 12;
@@ -259,7 +259,7 @@
   W.hwlink = function (args) {
     const L = window.__v3lab, SATA = 600, MOST = LANE[5] * 4;
     const DRIVES = { box: ['a 2.5-inch SATA drive', 560], stick: ['an M.2 SATA stick', 560], nvme: ['an M.2 NVMe stick', 7450] };
-    const p = start(args, 'Every M.2 stick fits every M.2 slot here, and each slot is wired for one link only. Ceilings are after the line code and before other overhead, so real copies are slower.');
+    const p = start(args, 'Every M.2 stick fits every M.2 slot here, and each slot is wired for one link only. Ceilings count only the bits that are data. Commands and files take some of them, so real copies are slower.');
     const drive = choose(p, 'Drive', [['box', '2.5-inch SATA, 560 MB/s'], ['stick', 'M.2 SATA, 560 MB/s'], ['nvme', 'M.2 NVMe, 7,450 MB/s']], 'nvme', draw);
     const socket = choose(p, 'Goes into', [['port', 'a SATA port, by cable'], ['m2sata', 'an M.2 slot wired for SATA'], ['m2pcie', 'an M.2 slot wired for PCIe']], 'm2pcie', draw);
     const gen = choose(p, 'PCIe generation', [['3', '3'], ['4', '4'], ['5', '5']], '3', draw);
@@ -277,7 +277,7 @@
       k.box(right, y - (s.pcie || socket.value === 'm2sata' ? 11 : 22), k.phone ? 100 : 130, s.pcie || socket.value === 'm2sata' ? 22 : 44, '--v3-alt', { alpha: 0.3, edge: '--v3-alt', weight: 1.5 });
       k.text(right + (k.phone ? 50 : 65), y + 4, s.pcie ? 'slot: PCIe' : socket.value === 'm2sata' ? 'slot: SATA' : 'SATA port', '--fg', 'middle');
       k.line([[left + a + 6, y], [right - 6, y]], s.found ? '--ok' : s.fits ? '--warn' : '--bad', { n: 'joint', v: s.found ? 'found' : s.fits ? 'fits' : 'no', weight: s.found ? 4 : 2, dash: s.found ? undefined : '5 5' });
-      if (!s.found) k.cross((left + a + right) / 2, y, 7, s.fits ? '--warn' : '--bad');
+      if (!s.found) k.cross((left + a + right) / 2, y, 7, s.fits ? '--warn' : '--bad', { n: 'cross' });
       bars(k, 74, [['the drive alone', s.own, mb(s.own), '--v3-accent', 'own'], ['the slot or port', s.link, mb(s.link), '--v3-alt', 'link'], ['together', s.most, s.found ? mb(s.most) : 'nothing', '--v3-third', 'most']], MOST);
     }, () => {
       const s = look();
@@ -369,7 +369,7 @@
       row(150, s.frames, false, 'frame');
     }, () => {
       const s = look();
-      return 'The system hands ' + plural(s.packets, 'packet') + ' to the network card, and ' + plural(s.frames, 'frame') + (s.frames === 1 ? ' crosses' : ' cross') + ' the cable. The capture looks ' + (s.here ? 'before the card' : 'at the cable') + '.';
+      return 'The system hands ' + plural(s.packets, 'packet') + ' to the network card, ' + (s.helps ? 'with checksums not finished yet' : 'with finished checksums') + ', and ' + plural(s.frames, 'frame') + (s.frames === 1 ? ' crosses' : ' cross') + ' the cable. The capture looks ' + (s.here ? 'before the card' : 'at the cable') + '.';
     });
     key(p, [['var(--v3-accent)', 'checksum finished'], ['var(--v3-third)', 'checksum not finished yet'], ['var(--v3-alt)', 'the capture looks here']]);
     function draw() {
@@ -466,7 +466,7 @@
       s.offers.forEach(([v, a]) => { const on = s.delivery || v === 5; k.line([[X(v), bottom], [X(v), Y(a)]], on ? '--v3-alt' : '--dim', { weight: 2, dash: on ? undefined : '3 4' }); k.dot(X(v), Y(a), 5, on ? '--v3-alt' : '--dim', { n: 'offer', v: v + '×' + a }); });
       s.offers.forEach(([v]) => k.text(X(v), bottom + 16, v + (k.phone ? '' : ' V'), '--fg', 'middle'));
       k.text(right, bottom + 34, 'volts', '--mute', 'end');
-    }, () => { const s = look(); return 'Offers of the charger, drawn as volts across and amps upwards: ' + s.offers.map(([v, a]) => v + ' volts at ' + a + ' amps').join(', ') + '. The filled area is the contract, ' + neat(s.volts) + ' volts times ' + neat(s.amps) + ' amps.'; });
+    }, () => { const s = look(); return 'Offers of the charger, drawn as volts across and amps upwards: ' + s.offers.map(([v, a]) => v + ' volts at ' + a + ' amps').join(', ') + '. The cable allows ' + s.limit[0] + ' amps, up to ' + s.limit[1] + ' volts. The filled area is the contract, ' + neat(s.volts) + ' volts times ' + neat(s.amps) + ' amps.'; });
     key(p, [['var(--v3-alt)', 'an offer of the charger'], ['var(--dim)', 'more than the cable is rated for'], ['var(--v3-accent)', 'the contract: its area is the power']]);
     function draw() {
       const s = look();
@@ -512,7 +512,7 @@
         const x = 12 + i * (w + gap), state = i < s.reached ? 'done' : i === s.reached ? 'stopped' : 'waiting';
         k.box(x, 24, w, 40, state === 'done' ? '--ok' : state === 'stopped' ? '--bad' : '--code-bg', { n: 'step-' + name, v: state, alpha: state === 'waiting' ? 1 : 0.22, edge: state === 'done' ? '--ok' : state === 'stopped' ? '--bad' : '--dim', weight: 1.5, dash: state === 'waiting' ? '4 4' : undefined });
         k.text(x + w / 2, 48, name, '--fg', 'middle');
-        if (i) k.line([[x - gap, 44], [x, 44]], i <= s.reached && i < 5 && !(i === s.reached) ? '--ok' : '--dim', { weight: 2 });
+        if (i) k.line([[x - gap, 44], [x, 44]], i < s.reached ? '--ok' : '--dim', { n: 'arrow-' + name, weight: 2 });
       });
       // the gate stands beside the steps, and power goes past it
       const gx = 12 + w + gap / 2;
@@ -524,6 +524,7 @@
       const s = look();
       return 'Five boxes in a row: detect, identify, match, load, usable. ' + (s.reached === 5 ? 'All are reached.' : 'The device stops before "' + STEPS[s.reached] + '".') + ' ' + (s.t.inside ? 'There is no accessory question for a part inside the case.' : s.open ? 'The accessory question was answered with yes.' : 'The accessory question was answered with no. Power still flows.');
     });
+    key(p, [['var(--ok)', 'reached'], ['var(--bad)', 'it stops here'], ['var(--v3-alt)', 'power', 1]]);
     function draw() {
       const s = look(), t = s.t;
       gate.disabled = !!t.inside;

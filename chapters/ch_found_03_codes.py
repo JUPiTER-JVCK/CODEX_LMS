@@ -145,7 +145,7 @@ blocks = [
     H2('Error correction: repairing damage', 'repair'),
     P('If you notice an error, you can ask again. A space probe four hours away cannot. Richard Hamming was annoyed in the 1940s that the computer stopped at every weekend error while he was away, and invented a code that finds the error by itself.'),
     LAB('hamming', 'Flip any one of the seven bits. The three checks, read as a binary number, name its position. Then flip two and see the code “repair” the wrong one.'),
-    P('The memory in servers works like this: one flipped bit is repaired, two are at least noticed. [Hardware](#hardware/modules) shows where such memory sits and what it cannot catch.'),
+    P('The memory in servers works like this: one flipped bit is repaired, two are at least noticed. [Hardware](#hardware/modules) shows where such memory sits.'),
     P('For scratches and holes, where many neighbours are lost at once, there is **Reed–Solomon**. Put your numbers on a curve and send a few more points of it than you need. Any sufficient number of points brings the curve back, no matter which ones are missing.'),
     LAB('reedsolomon', 'Scratch away as many symbols as were added. All fine. Then one more.'),
     LAB('qrcode', 'See all of this together in one picture: data, correction, and a mask that keeps the pattern even. Type your own digits.'),

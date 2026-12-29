@@ -13,7 +13,7 @@ def shipped(name):
 INVENTORY = '''
 import json
 
-LANE = {3: 984.6}      # MB/s for one PCIe lane, by generation
+LANE = {3: 984.6, 4: 1969.2, 5: 3938.5}      # MB/s for one PCIe lane, by generation
 
 def shown(value):
     return "not shown" if value is None else value
@@ -51,10 +51,10 @@ blocks = [
     flash model              ─→     ⟪m:solid-state drive⟫
     devices on a bus         ─→     ⟪m:slots, ports and cards⟫
     '''),
-    P('Watch one letter on every label. A small b is a bit, a capital B is a byte, and a byte has 8 bits. Links are mostly sold in gigabits a second (Gb/s), memory and drives in gigabytes or megabytes a second (GB/s, MB/s). Here giga is a billion and mega a million.'),
+    P('Watch one letter on every label. A small b is a bit, a capital B is a byte, and a byte has 8 bits. Links are mostly sold in gigabits a second (Gb/s), memory and drives in gigabytes or megabytes a second (GB/s, MB/s). Here giga is a billion and mega a million. The highest speed that a part can reach is called its **ceiling** in this chapter: like the ceiling of a room, nothing gets above it.'),
 
     H2('The board everything plugs into', 'board'),
-    P('The **motherboard**, also called main board or logic board, joins the parts. On a desktop PC it has a socket for the processor, slots for memory, connectors for drives, long slots for cards, and ports at the back. The long slots speak **PCI Express** (PCIe), the fast point-to-point link between the processor and whatever is plugged in. A laptop’s board has fewer parts that come off. A board is like a town’s streets, and the parts are the houses that plug into them.'),
+    P('The **motherboard**, also called main board or logic board, joins the parts. On a desktop PC it has a socket for the processor, slots for memory, connectors for drives, long slots for cards, and ports at the back. The long slots speak **PCI Express** (PCIe), the fast point-to-point link to whatever is plugged in. A laptop’s board has fewer parts that come off. A board is like a town’s streets, and the parts are the houses that plug into them.'),
     ASCII('''
      ⟪y:[ power ]⟫──▶┌──────────────────────────────────┐
                  │  ⟪m:[processor socket]⟫  [mem][mem]  │
@@ -79,7 +79,7 @@ blocks = [
     '''),
     P('A **CPU socket** accepts only its own family: Intel’s Core Ultra 200S desktop processors of 2024 need the socket LGA1851. In a Mac with Apple silicon there is nothing to swap. The chip and its memory are part of the machine you bought.'),
     P('Inside are several **cores**. Each runs its own program, which is what [scheduling](#os-internals/scheduling) shares out. They need not be alike: the M1 has four fast cores and four economical ones. Some processors also show each core to the system twice. This is **simultaneous multithreading**, which Intel calls Hyper-Threading, and each of the two is a **thread**. They share the parts of one core, so two threads are not two cores. Two workers at one bench get in each other’s way.'),
-    P('Speed is also limited by heat. When a processor reaches its temperature limit, it lowers its own clock and voltage. A short test can therefore flatter a thin machine.'),
+    P('Speed is also limited by heat. When a processor reaches its temperature limit, it lowers its own clock and voltage. So a thin computer can do well in a short test and slow down in long work.'),
 
     H2('Memory on the board', 'modules'),
     P('On a desktop PC memory is bought as **memory modules**: small boards full of chips, usually called **DIMMs**. A laptop that has slots usually takes the shorter **SO-DIMM**. The generation is cut into the shape. DDR4 was in production by 2013, and DDR5 has been on sale since 2021. A notch in the edge stops a module from going into the wrong slot.'),
@@ -141,7 +141,7 @@ blocks = [
      M.2 stick ──▶ M.2 slot wired for PCIe  ⟪m:gen 3 ×4 ≈ 3.9 GB/s⟫
                                             ⟪m:gen 4 ×4 ≈ 7.9 GB/s⟫
     '''),
-    P('The trap is M.2. It is a shape, and it can carry SATA or PCIe. A stick that fits is not yet a stick that works, just as a wall socket can have the wrong service behind it.'),
+    P('The trap is M.2. It is a shape, and it can carry SATA or PCIe. A stick can fit and still not work, just as a network socket in the wall can look right and be connected to nothing.'),
     WIDGET('hwlink', id='hw-link', title='It fits. Does it work, and how fast?', about='Pair three drives with three places to put them. Where both speak the same link, change generation and lanes and find out which side is the limit.'),
     P('On a desktop PC a drive is added by plugging it in. In a Mac, treat the internal storage as chosen at purchase. Some desktop Macs (Mac mini 2024, Mac Studio, Mac Pro 2023) hold Apple’s own storage modules. Apple’s repair pages show how to replace them and then restore the machine from a second Mac. Apple calls its SSD modules [specific to the Mac model](https://support.apple.com/en-us/121989).'),
 
@@ -152,12 +152,12 @@ blocks = [
      discrete:    [ ⟪m:CPU⟫ ] ══ memory        [ ⟪y:GPU⟫ ] ══ its own memory
                      └────────── PCIe slot ──┘
     '''),
-    P('The card is faster at arithmetic, but the data must cross the slot to reach it. Work that is large for each byte sent repays the trip. Small jobs do not. It is a colleague beside you against a specialist across town. The graphics of Apple silicon are integrated, with unified memory: one pool that all parts of the chip use. Apple supports external graphics cards [only with Intel Macs](https://support.apple.com/en-us/102363).'),
+    P('The card is faster at arithmetic, but the data must cross the slot to reach it. The trip is worth it if there is a lot of work to do on each byte. For a small job it is not. Integrated graphics is like a colleague beside you, and the card is like a specialist on the other side of town. The graphics of Apple silicon are integrated, with unified memory: one pool that all parts of the chip use. Apple supports external graphics cards [only with Intel Macs](https://support.apple.com/en-us/102363).'),
     WIDGET('hwgraphics', id='hw-graphics', title='Is the trip to the card worth it?', about='Give each byte more or less work and compare the two bars. Find a job that the card loses, and one where the copying no longer matters.'),
 
     H2('The network card', 'adapter'),
     P('The **network interface controller** (**NIC**), or network card, puts frames on the wire or into the air and takes them off again. A **frame** here is one packet with its address label, up to 1,518 bytes long. (In [Video](#video/frames) a frame was a picture.) The card may be a real card, a USB stick or part of the main chip. It has a [MAC address](#networks/mac-addresses), and the system can tell it to use another one, as [private Wi-Fi addresses](#net-local/privatemac) do.'),
-    P('A busy link is real work. A full link of 1 Gb/s carries 81,274 frames of the largest size every second, or 1,488,095 of the smallest. The sum counts 20 bytes of preamble and gap round each frame, as [RFC 2544](https://www.rfc-editor.org/rfc/rfc2544) does in its appendix B.'),
+    P('A busy link is real work. A full link of 1 Gb/s carries 81,274 frames of the largest size every second, or 1,488,095 of the smallest. The sum adds 20 bytes to each frame, 8 that announce it (the preamble) and a gap as long as 12, as [RFC 2544](https://www.rfc-editor.org/rfc/rfc2544) does in its appendix B.'),
     RUN('''
     for frame in (64, 1518):
         per_second = 1e9 / ((frame + 20) * 8)          # 8 bytes of preamble, 12 of gap
@@ -221,7 +221,7 @@ blocks = [
     P('Think of a visitor who is noticed, asked for a badge, matched to a host and taken in. A device that is listed with its numbers but does nothing usually has no driver.'),
     P('The interview itself is [enumeration](#rfdev-alfa/enumeration), and [Firmware, Drivers and the Kernel](#rfdev-stack/modalias) shows how Linux matches drivers. A [Bluetooth](#ble) device introduces itself too, by radio instead of through a plug.'),
     P('The answers are claims, not proof ([USB: a port that trusts whatever it is told](#hack-physical/usb)). So there is also a gate. By default, a Mac laptop with Apple silicon [asks before a new accessory may connect](https://support.apple.com/en-us/102282). Refuse, and the accessory can still charge but gets no access to your data.'),
-    WIDGET('hwplug', id='hw-plug', title='How far does the new device get?', about='Plug in five devices, with and without the maker’s driver. Find the one that stops for want of a driver, then refuse an accessory and compare.'),
+    WIDGET('hwplug', id='hw-plug', title='How far does the new device get?', about='Plug in five devices, with and without the maker’s driver. Find the one that stops because it has no driver. Then refuse an accessory and compare.'),
 
     H2('Read a specification', 'specs'),
     P('Read a specification as you read a food label, as a list of parts and ceilings. For each line ask three things: which part is it, can it be changed, and what does it limit?'),
@@ -236,12 +236,12 @@ blocks = [
     '''),
 
     H2('Common mistakes', 'mistakes'),
-    UL('Taking memory for storage. Memory forgets when the power goes, and storage does not.',
+    UL('Mixing up memory and storage. Memory forgets when the power goes, and storage does not.',
        'Counting a thread as a core.',
        'Reading speed or power from the shape of a USB-C plug.',
        'Thinking that what fits also works.',
        'Buying one fast part. The lowest ceiling on the path decides.',
-       'Taking ECC inside the chip for ECC on the whole path.',
+       'Thinking that ECC inside the memory chip protects the whole path to the processor.',
        'Believing that a capture on your own computer shows what crossed the cable.'),
 
     H2('Practice', 'practice'),
@@ -267,6 +267,7 @@ blocks = [
        test((4, 5400, 1_000_000, 200), 14.56, "a slower platter and a longer read")
        test((0, 10000, 50_000_000, 250), 203.0, "50 MB, where the transfer decides")
        test((10, 7200, 4096, 125), 14.2, "a longer seek")
+       test((9, 5400, 4096, 150), 14.58, "rounded once, at the end, and to the nearest hundredth")
        ''',
        why='For small reads the first two terms are nearly everything, and a faster transfer rate changes nothing. For 50 MB it is the other way round.'),
     EX('hw-ex-driver', 'Choose the driver', 'py',
@@ -301,6 +302,7 @@ blocks = [
        test(1, 5, 3, table, "any-keyboard", "the vendor alone is not enough")
        test(7, 2, 3, table, "any-keyboard", "the product alone is not enough")
        test(1, 2, 255, table, "maker", "an exact driver needs no class")
+       test(2, 1, 3, table, "any-keyboard", "vendor and product the wrong way round")
        more = [{"name": "any-storage", "class": 8}, {"name": "other", "vendor": 4, "product": 4}, *table]
        test(9, 9, 8, more, "any-storage", "a class that is not 3")
        test(4, 4, 3, more, "other", "another exact driver")
@@ -358,9 +360,9 @@ blocks = [
             external drive: 100 GB in 1667 s here, 80 s at 10 Gb/s
             graphics memory: not shown
             '''),
-            P('One lane carries 984.6 MB/s in generation 3: 8 billion transfers a second, and 128 of every 130 bits are data. For the external drive, use the lowest of the two rates each time.'),
+            P('One lane carries 984.6 MB/s in generation 3: 8 billion transfers a second, and 128 of every 130 bits are data. Each later generation up to 5 doubles that. For the external drive, use the lowest of the two rates each time.'),
             SH('python3 inventory.py'),
-            P('Then change a value in a copy of the file, for instance the letter of one module, and see whether the right line follows.'),
+            P('Then change a value in the file, for instance the letter of one module, and see whether the right line follows. Put the old value back afterwards.'),
             H3('Find the limits'),
             P('Three of the four lines show a part that is held back. For each, name what holds it back and give the figure that proves it.'),
             H3('Judge'),
@@ -395,7 +397,7 @@ blocks = [
     UL('Processor: [Core Ultra 200S](https://download.intel.com/newsroom/2024/client-computing/Intel-Core-Ultra-200S-Series-Presentation.pdf) and a [data sheet](https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/10th-gen-core-families-datasheet-vol-1-datasheet.pdf) on heat and clock, Intel',
        'Memory: [DDR5 overview](https://media.kingston.com/kingston/articles/MKF_954-DDR5-Collateral_us.pdf), Kingston, [DDR4 in 2013](https://news.samsung.com/global/samsung-now-mass-producing-industrys-most-advanced-ddr4-using-20-nanometer-class-process-technology), Samsung, and [EDAC](https://docs.kernel.org/driver-api/edac.html), Linux, for channels and logged errors',
        'Disks: the manual named above, and the [data sheet of a server disk of 2025](https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/exos-m-v1-2/exos-v1-2-DS2045-4-2511-en_US.pdf), both Seagate; [Advanced Format](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/collateral/white-paper/white-paper-advanced-format.pdf), Western Digital',
-       'Drives: [Serial ATA Revision 3.0](https://sata-io.org/system/files/specifications/SerialATA_Revision_3_0_Gold.pdf), [M.2](https://sata-io.org/sites/default/files/documents/M2_Webcast_Slides.pdf), [NVMe overview](https://nvmexpress.org/wp-content/uploads/NVMe_Overview.pdf), [Linux](https://raw.githubusercontent.com/torvalds/linux/master/drivers/pci/pci.h) for the rate of a PCIe lane, and [Keysight](https://www.keysight.com/blogs/en/inds/2020/03/30/pcie-standards-what-you-need-to-know) for the years',
+       'Drives: [Serial ATA Revision 3.0](https://sata-io.org/system/files/specifications/SerialATA_Revision_3_0_Gold.pdf), [M.2](https://sata-io.org/sites/default/files/documents/M2_Webcast_Slides.pdf), [NVMe overview](https://nvmexpress.org/wp-content/uploads/NVMe_Overview.pdf), [Linux](https://raw.githubusercontent.com/torvalds/linux/master/drivers/pci/pci.h) for the rate of a PCIe lane, two data sheets from Samsung for the 560 and the 7,450 MB/s in the lab ([870 EVO](https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf), [990 PRO](https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_datasheet_rev.2.0.pdf)), and [Keysight](https://www.keysight.com/blogs/en/inds/2020/03/30/pcie-standards-what-you-need-to-know) for the years',
        'Network: [segmentation offloads](https://docs.kernel.org/networking/segmentation-offloads.html) and [checksum offloads](https://raw.githubusercontent.com/torvalds/linux/master/Documentation/networking/checksum-offloads.rst), Linux',
        'USB: [class codes](https://usb.org/defined-class-codes) and the [USB-C specification](https://www.usb.org/usb-type-cr-cable-and-connector-specification), USB-IF, and [Thunderbolt 5](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2023-09/thunderbolt-5-technology-brief.pdf), Intel',
        'Drivers: [how Windows identifies a new device](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/step-1--the-new-device-is-identified), Microsoft'),
