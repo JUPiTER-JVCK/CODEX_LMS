@@ -120,7 +120,7 @@ blocks = [
     WIDGET('fmtanat', samples=corkami.samples()),
     P('''Things to look for as you click through:'''),
     UL('**PNG**: signature, then three chunks (`IHDR`, `IDAT`, `IEND`), each with its length before it and its CRC after it. `IEND` has length 0 and the same CRC in every PNG ever made.',
-       '**GIF and BMP**: numbers are **little-endian** (`19 00` is 25), unlike PNG\'s big-endian lengths. A BMP stores its rows **bottom-up**, padded to a multiple of four bytes.',
+       '**GIF and BMP**: numbers are **little-endian** (`19 00` is 25), unlike PNG\'s big-endian lengths. A BMP stores its rows **bottom-up**, padded to a multiple of four bytes. Raymond Chen of Microsoft notes in a personal post (not an official statement) that Windows 2.0 adopted this layout from OS/2 Presentation Manager, whose vertical coordinate rises from the bottom-left corner; a negative height in the header stores rows top-down.',
        '**JPEG**: a chain of `FF xx` markers, each with a two-byte length, until `FF DA`; then the scan data runs to `FF D9`.',
        '**ZIP**: the same file name appears twice, in the local header at the start and in the central directory near the end. The end record points back at the directory, and the directory points back at each local header.',
        '**PDF**: plain text, mostly. The `xref` table near the end lists the byte offset of every object, and `startxref` gives the offset of the table.',
@@ -313,6 +313,30 @@ blocks = [
     P('''Download it and try it in Terminal: `file polyglot.png` says PNG, `unzip -l polyglot.png` lists `hello.txt`, and `open -a Preview polyglot.png` shows the image, while the same bytes renamed `polyglot.pdf` open as a page. A **polymock** (the widget in the magic section) only *looks* like many types to signature checks; a polyglot actually *works* as each.
     Albertini's [corkami/pocs](https://github.com/corkami/pocs) holds far stranger ones, valid in four or five formats at once, including files that are both a program and a document.'''),
     P('''Where a filter, a scanner or a server takes such a file for one thing and the program that opens it reads another, the check has been fooled. [Strange Files](#sec-files) builds polyglots and shows a check that holds, and [Hash Collisions](#crypto-collisions) combines the trick with a broken hash function.'''),
+
+    H2('Finding files without a directory', 'carving'),
+    P('''A [polyglot](#formats/polyglots) works because each reader obeys only its own end of the file. The same habit also leaves room for **trailing data** (an **overlay**): bytes appended after a format's logical end, such as after a PNG's `IEND` chunk or a JPEG's `FF D9` end marker. A viewer stops at the logical end and shows nothing unusual, yet the file is larger than its image requires. The opposite failure is **truncation**, where a file stops before its logical end and leaves a reader without the final chunk or trailer.'''),
+    P('''On a healthy disk, the file system tells you where each file begins, how long it is and which blocks belong to it. When that directory is damaged or missing, recovery tools fall back to **file carving**, which searches raw bytes for signatures from the [magic table](#formats/magic). The simplest method is **header-footer carving**: start at a file header signature, copy bytes until the matching end signature, and write out the slice.'''),
+    P('''That simple rule breaks in three predictable ways. First, short signatures appear by chance inside random or compressed data, so a naive scan invents files that never existed. Second, some formats nest inside another format: a JPEG with an [Exif thumbnail](#formats/metadata) stores a second JPEG inside its `APP1` header, before the main image scan begins, so stopping at the first `FF D9` leaves no main image at all. Third, not every format has a unique footer; a WAV file or an `ar` archive knows its length from size fields, not from a closing signature.'''),
+    P('''To separate real files from coincidences, a stronger carver uses **object validation**: it walks the format's own rules before keeping a candidate. For a PNG, that means checking that `IHDR` comes first with a length of 13 bytes, walking each chunk by its length field, verifying every chunk's CRC-32, and stopping only at a valid `IEND` chunk of length 0. That stops chance signatures, rejects damaged chunks and skips fake `IEND` bytes sitting inside another chunk's payload. In the exercise below you will write that validator in Python.'''),
+    P('''Even a careful validator hits a hard wall: **fragmentation**. When a file system runs short of space, it may split one file across separated blocks. Contiguous carving assumes every byte from the start block to the final block sits in order with nothing in between. As the NIST file carving test plan notes, a fragmented file carved straight through gets mixed with unrelated data from other files, and a later chapter, [Digital Forensics](#forensics/space), shows why investigators read file-system metadata first and keep carving as a fallback. Later chapters build on the same mechanics: [Strange Files](#sec-files/defence) strips trailing data after `IEND` as an upload defence, and [P01](#itp-magic/polyglot) finds a ZIP archive appended after a PNG's `IEND` chunk.'''),
+    TABLE(['Method', 'How it finds the end', 'Where it works', 'Main failure'], [
+        ['Header-footer carving', 'Scans from start signature to end marker', 'Contiguous files with rare footers', 'Stops early on embedded footers or chance bytes'],
+        ['Length-walking carving', 'Follows size fields or chunk lengths from the header', 'Formats with length fields (WAV, PNG, `ar`)', 'Stops on corrupt length fields; needs bounds checks'],
+        ['Directory or trailer carving', 'Reads an index at the end (ZIP, PDF, DMG)', 'Containers whose end holds the map', 'Overlays after the trailer can hide or shift offsets'],
+        ['Object validation', 'Parses full structure and verifies checksums', 'Validating any carved candidate', 'Cannot reassemble split blocks on its own'],
+    ], 'How carving finds a file end'),
+    P('''Carving without a file system is like rescuing torn books from a shredder bin by looking for "Chapter 1" and "The End". Finding those two phrases works only when a book is intact in one pile and does not quote another story inside it.'''),
+    ASCII('''
+      Contiguous file in raw bytes:
+      [noise][HDR][valid body][END][overlay]   carve -> OK
+
+      Nested marker (e.g. Exif thumbnail):
+      [HDR][thumb HDR..END][body][END]         first END cuts early
+
+      Fragmented file (two blocks apart):
+      [HDR][part 1][other file][part 2][END]   mixes two files
+    '''),
 ]
 
 blocks += [
@@ -477,6 +501,99 @@ blocks += [
        assert w[44:] == bytes.fromhex("0000e80318fc"), "Samples are signed 16-bit little-endian: 1000 is e8 03"
        assert "204" in out.split(), "Print the length: 44 bytes of header plus 80 samples of 2 bytes"
        '''),
+    EX('fmt-ex-carve', 'Carve valid PNGs from raw bytes', 'py',
+       '''Write `carve_pngs(blob)` that returns a list of `(start, end)` byte-offset pairs for every valid PNG inside `blob`, where `blob[start:end]` is the exact PNG file. Scan forward for the 8-byte PNG signature. Walk chunks by their 4-byte big-endian length: the first chunk must be `IHDR` with length `13`, every chunk's bounds and CRC-32 must pass, and the file must end at an `IEND` chunk of length `0`. Reject false signatures, truncated files and corrupt chunks, then keep scanning. After a valid PNG, continue scanning from `end`.''',
+       '''
+       import struct, zlib
+
+       PNG_SIG = b"\\x89PNG\\r\\n\\x1a\\n"
+
+       def _walk_png(blob, start):
+           pos = start + 8
+           first = True
+           while pos + 12 <= len(blob):
+               length, ctype = struct.unpack_from(">I4s", blob, pos)
+               end = pos + 12 + length
+               if end > len(blob):
+                   return None
+               if first:
+                   if ctype != b"IHDR" or length != 13:
+                       return None
+                   first = False
+               body = blob[pos + 8:pos + 8 + length]
+               crc, = struct.unpack_from(">I", blob, pos + 8 + length)
+               if (zlib.crc32(ctype + body) & 0xffffffff) != crc:
+                   return None
+               if ctype == b"IEND":
+                   return end if length == 0 else None
+               pos = end
+           return None
+
+       def carve_pngs(blob):
+           found, pos = [], 0
+           while True:
+               start = blob.find(PNG_SIG, pos)
+               if start < 0:
+                   return found
+               end = _walk_png(blob, start)
+               if end is not None:
+                   found.append((start, end))
+                   pos = end
+               else:
+                   pos = start + 1
+       ''',
+       hints=['`blob.find(PNG_SIG, pos)` finds the next candidate signature without missing a later valid PNG after a false one.', 'When a candidate fails (bad `IHDR`, out-of-bounds length, bad CRC or missing `IEND`), advance by `start + 1`, not past the whole broken region, in case a real PNG starts inside it.'],
+       why='''A real carver cannot trust a start signature alone, nor stop at the first `IEND` text it spots. Walking the length fields and verifying every CRC separates intact images from chance bytes, embedded decoy markers, damaged chunks and truncated files, while resuming at `end` catches files placed back to back or followed by an overlay.''',
+       starter='''
+       import struct, zlib
+
+       PNG_SIG = b"\\x89PNG\\r\\n\\x1a\\n"
+
+       def carve_pngs(blob):
+           return []
+       ''',
+       check='''
+       import struct, zlib
+
+       def _mc(t, body):
+           return struct.pack(">I", len(body)) + t + body + struct.pack(">I", zlib.crc32(t + body) & 0xffffffff)
+
+       def _mp(extra=()):
+           ihdr = struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)
+           idat = zlib.compress(b"\\x00\\xff\\x00\\x00", 9)
+           out = [b"\\x89PNG\\r\\n\\x1a\\n", _mc(b"IHDR", ihdr)]
+           for t, body in extra:
+               out.append(_mc(t, body))
+           out.append(_mc(b"IDAT", idat))
+           out.append(_mc(b"IEND", b""))
+           return b"".join(out)
+
+       png1 = _mp([(b"tEXt", b"Note\\x00fake IEND\\xaeB`\\x82 inside")])
+       png2 = _mp()
+       corrupt = bytearray(_mp())
+       corrupt[-20] ^= 0x01
+       truncated = _mp()[:-16]
+       fake_sig = b"\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\x04bad!"
+
+       no_ihdr = b"\\x89PNG\\r\\n\\x1a\\n" + _mc(b"tEXt", b"thirteenbytes") + _mc(b"IDAT", b"\\x78\\xda") + _mc(b"IEND", b"")
+       bad_ihdr_len = b"\\x89PNG\\r\\n\\x1a\\n" + _mc(b"IHDR", b"\\x00" * 12) + _mc(b"IEND", b"")
+       bad_iend_len = b"\\x89PNG\\r\\n\\x1a\\n" + _mc(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)) + _mc(b"IEND", b"oops")
+
+       blob = b"".join([b"NOISE", fake_sig, bytes(corrupt), b"GAP", png1, b"OVERLAY", png2, truncated])
+       s1 = blob.index(png1)
+       e1 = s1 + len(png1)
+       s2 = blob.index(png2, e1)
+       e2 = s2 + len(png2)
+
+       assert carve_pngs(blob) == [(s1, e1), (s2, e2)], "Expected only the two intact PNGs"
+       assert blob[s1:e1] == png1 and blob[s2:e2] == png2, "Returned slices must match the intact PNGs"
+       assert carve_pngs(fake_sig + png2) == [(len(fake_sig), len(fake_sig) + len(png2))], "Advance by 1 after a failed signature"
+       assert carve_pngs(no_ihdr) == [], "First chunk must be IHDR"
+       assert carve_pngs(bad_ihdr_len) == [], "IHDR length must be 13"
+       assert carve_pngs(bad_iend_len) == [], "IEND length must be 0"
+       assert carve_pngs(truncated) == [], "Truncated PNG without IEND must be rejected"
+       assert carve_pngs(b"no png here") == [] and carve_pngs(b"") == [], "Empty or non-PNG input must return []"
+       '''),
     CHECK('fmt-checkpoint', 'File formats checkpoint',
           Q('How does `file` decide that `report.pdf` is really a ZIP?', [('From the extension', False), ('From signatures in the bytes, not the name', True), ('From the file\'s size', False), ('By asking the program that created it', False)],
             '`file` ignores the name and matches signatures ("magic") at known offsets. The name is only a hint chosen by whoever saved the file.'),
@@ -516,7 +633,7 @@ blocks += [
     P('''On a Mac, `tar` is built in and `ar` comes with the Command Line Tools from [the Setup chapter](#setup/clt), so you can inspect a `.deb` package of your own without `dpkg-deb`, and without installing it (substitute `control.tar.xz` if `ar tv` lists an xz-compressed archive). On Linux, `dpkg-deb --info some.deb` and `dpkg-deb --contents some.deb` read the same archives directly. For a `.dmg`, `hdiutil imageinfo` reads the trailer and `tail -c 512` piped to `xxd` shows `koly` at the end.'''),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, inspect package containers, explain what a JPEG encoder throws away and where a photo keeps its location, and build and explain a polyglot.'''),
+    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, inspect package containers, explain what a JPEG encoder throws away and where a photo keeps its location, build and explain a polyglot, and carve valid PNGs from raw bytes.'''),
     P('''To identify files for real, see [P01: What Is Really on This USB Stick?](#itp-magic). It sorts a USB stick’s worth of misnamed, truncated and disguised files by their bytes, and repairs one of them on a copy.'''),
     P('''A format says what the bytes mean. It does not say how to make them fewer, or how to notice that one is wrong. Next: [Codes: Shorter, Safer, Repairable](#codes) does both, with compression, check digits and QR codes. Later, [How Networks Work](#networks) moves the same bytes between machines, where every protocol header is another format. [Hash Collisions](#crypto-collisions) combines this chapter with a broken hash function to make two different files share one MD5, and [Wireshark](#wireshark) reads the pcap format you saw here. For much more, Ange Albertini's
     [corkami/formats](https://github.com/corkami/formats) and his posters in [corkami/pics](https://github.com/corkami/pics) (CC BY 4.0) draw dozens of formats byte by byte. Two later chapters come back to files: [OpenCV](#opencv) works on the pixels of a picture, and [Running Models](#ai-inference/gguf) opens the file of a language model (GGUF).'''),
@@ -558,11 +675,15 @@ terms = [
     ('UDIF', 'Apple\'s Universal Disk Image Format for .dmg files, storing compressed disk chunks mapped by an XML property list referenced from a trailer at the end'),
     ('koly trailer', 'the 512-byte big-endian record at the very end of a compressed .dmg image that points to its data fork and XML property list'),
     ('static library', 'an ar archive (.a) bundling compiled object files (.o) and a symbol table so the linker can copy only the code a program uses'),
+    ('overlay', 'extra bytes appended after a format\'s logical end (such as after a PNG\'s IEND chunk or JPEG\'s FF D9), ignored by normal readers'),
+    ('header-footer carving', 'recovering a file by copying from a start signature to a matching end signature without checking the internal structure'),
+    ('object validation', 'parsing a carved candidate\'s structure and verifying checksums to separate real files from chance signature matches'),
+    ('fragmentation', 'storing one file across separated blocks on disk, which breaks contiguous file carving'),
 ]
 
 CHAPTER = chapter('formats', 'File Formats',
-                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
-                  'computers', 160,
+                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, how a JPEG stores a photo and what metadata travels with it, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving',
+                  'computers', 175,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
                    'Walk a chunked (type-length-value) format such as PNG by hand and in Python, and say why ZIP and PDF are read from the end',
@@ -572,7 +693,9 @@ CHAPTER = chapter('formats', 'File Formats',
                    'Recognise the file formats macOS is made of and look inside each with the right tool',
                    'Explain how DEB (ar plus two tar archives) and MSI (Compound File Binary) bundle files, metadata and installer actions, how a DMG (UDIF with a koly trailer at the end) wraps a compressed disk image, and compare them with xar (.pkg) and APK',
                    'Read a .deb package\'s ar headers, alignment pad byte and gzip-compressed control and data archives by hand, and explain why an installer\'s scripts can run with elevated privileges',
-                   'Build and explain a polyglot'],
+                   'Build and explain a polyglot',
+                   'Explain why header-footer carving produces false positives and misses on embedded markers (such as an Exif thumbnail before the main JPEG scan), and use format structure and checksums to validate a carved file',
+                   'Explain why fragmented files defeat contiguous carving, and distinguish an overlay after a format\'s logical end from a file cut short'],
                   blocks, terms, level='intermediate', part='found', file='02a-formats.gm',
                   needs=['computers', 'py-basics', 'py-modules'],
                   summary=['A file is a numbered row of bytes. A format is the agreement that says what those bytes mean, and a reader that follows it.',
@@ -580,4 +703,5 @@ CHAPTER = chapter('formats', 'File Formats',
                            'Readers look at the signature, not the file name. Most binary formats then use type, length and value, so a reader can skip a piece it does not know.',
                            'ZIP and PDF are read from the end. JPEG throws data away when it shrinks the colour and when it rounds after dividing the DCT weights.',
                            'DEB and MSI bundle metadata and install-time actions with the payload, while a DMG wraps a compressed disk image; read a package safely before running it.',
-                           'One file can be a PNG, a PDF and a ZIP at once, because those readers start in different places and skip what they do not understand.'])
+                           'One file can be a PNG, a PDF and a ZIP at once, because those readers start in different places and skip what they do not understand.',
+                           'Carving searches raw bytes by signature when metadata is missing; walk the format and check CRCs to avoid false matches, and remember that fragmentation defeats contiguous carving.'])

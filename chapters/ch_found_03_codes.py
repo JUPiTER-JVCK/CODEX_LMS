@@ -84,6 +84,11 @@ blocks = [
        why='A copy may read what it has just written. The pair `(1, 100)` after a single `a` therefore means one hundred more of them. The check of the distance matters: without it, a damaged file makes the program read memory it should not.'),
     P('The check in that exercise is not a formality. Forgetting it in a language without bounds checks has led to serious holes in real unpackers.'),
     P('First replace repetitions, then give frequent things short codes: that is **DEFLATE**, the method inside ZIP, gzip and PNG since the early 1990s. Zstandard and Brotli do the same with better parts.'),
+    TABLE(['Wrapper', 'Header', 'Trailer', 'Typical use'], [
+        ['Raw DEFLATE', 'None', 'None', 'Inside ZIP archive entries'],
+        ['zlib', '2 bytes (`CMF`, `FLG`; e.g. `78 DA`, divisible by 31)', '4-byte big-endian Adler-32 checksum', 'PNG `IDAT` chunks'],
+        ['gzip', 'At least 10 bytes starting `1F 8B 08` (method 8 = DEFLATE); tools such as `gzip` may store the file name here too', '4-byte CRC-32 and 4-byte size mod 2^32 (little-endian)', '`.gz` files, `.tar.gz`'],
+    ], 'Three wrappers around DEFLATE'),
     RUN('''
     import bz2, zlib, random
     random.seed(1)
