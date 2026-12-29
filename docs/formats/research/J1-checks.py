@@ -137,6 +137,9 @@ with tempfile.TemporaryDirectory() as td:
         d_out = subprocess.run(['tar', '-tzvf', os.path.join(td, 'data.tar.gz')], capture_output=True, text=True, check=True).stdout
         check('./control' in c_out and '153' in c_out, 'ar x + tar -tzvf lists ./control')
         check('./usr/share/doc/hello-codex/README.txt' in d_out and '36' in d_out, 'ar x + tar -tzvf lists README.txt')
+        p_ar = subprocess.run(['ar', 'p', deb_path, 'control.tar.gz'], capture_output=True, check=True)
+        p_tar = subprocess.run(['tar', '-tzvf', '-'], input=p_ar.stdout, capture_output=True, check=True).stdout.decode('utf-8')
+        check('./control' in p_tar and '153' in p_tar, 'ar p control.tar.gz | tar -tzvf - lists ./control')
     else:
         skipped.append('ar+tar')
 
@@ -333,7 +336,7 @@ r_big = parse_deb(bytes(bad_big))
 check_layout(r_big['fields'], len(bad_big))
 check(r_big['err'] is not None and len(r_big['fields']) < 31 and any('truncated' in f[2] for f in r_big['fields']), '9999999999 ASCII size field clamps safely with error')
 
-# ---- 4. Arithmetic & primary-source constants -----------------------------------------------------------------------
+# ---- 4. Arithmetic, packed binary layouts & primary-source constants -------------------------------------------------
 check(16 + 12 + 6 + 6 + 8 + 10 + 2 == 60, 'ar header sums to 60 bytes')
 check(b'`\n' == bytes([0x60, 0x0A]), 'ARFMAG is 0x60 0x0A')
 if os.path.exists('/usr/include/ar.h'):
@@ -341,7 +344,46 @@ if os.path.exists('/usr/include/ar.h'):
     check('#define ARFMAG\t"`\\n"' in arh, '/usr/include/ar.h confirms ARFMAG = "`\\n"')
 check('0x96' not in BRIEF, 'J1.md does not repeat FreeBSD ar(5) 0x96 typo')
 check(f'{9_999_999_999 / (1024 ** 2):.2f}' == '9536.74', '10-digit ar decimal max is 9536.74 MiB')
-check((1 << 9, 1 << 12, 1 << 6, 0x1000, 512 // 128) == (512, 4096, 64, 4096, 4), 'MS-CFB sector constants hold')
+
+# MS-CFB header (Source 5: [MS-CFB] 2.2) and directory entry (Source 7: [MS-CFB] 2.6.1)
+CFB_FMT = '<8s16sHHHHH6sIIIIIIIII109I'
+CFB_SIG = bytes.fromhex('D0 CF 11 E0 A1 B1 1A E1')
+ENDOFCHAIN, FREESECT = 0xFFFFFFFE, 0xFFFFFFFF
+cfb_v3 = struct.pack(CFB_FMT, CFB_SIG, b'\0' * 16, 0x003E, 0x0003, 0xFFFE, 0x0009, 0x0006, b'\0' * 6,
+                     0, 1, 1, 0, 0x00001000, ENDOFCHAIN, 0, ENDOFCHAIN, 0, *([FREESECT] * 109))
+cfb_v4 = struct.pack(CFB_FMT, CFB_SIG, b'\0' * 16, 0x003E, 0x0004, 0xFFFE, 0x000C, 0x0006, b'\0' * 6,
+                     1, 1, 1, 0, 0x00001000, ENDOFCHAIN, 0, ENDOFCHAIN, 0, *([FREESECT] * 109)) + b'\0' * 3584
+check(len(cfb_v3) == 512 and len(cfb_v4) == 4096, 'packed MS-CFB v3 header is 512 B and padded v4 header is 4,096 B')
+check(cfb_v3[:8] == CFB_SIG and struct.unpack_from('<H', cfb_v3, 28)[0] == 0xFFFE, 'MS-CFB signature and little-endian byte order match')
+check(1 << struct.unpack_from('<H', cfb_v3, 30)[0] == 512, 'MS-CFB v3 sector shift decodes to 512 bytes')
+check(1 << struct.unpack_from('<H', cfb_v4, 30)[0] == 4096, 'MS-CFB v4 sector shift decodes to 4,096 bytes')
+check(1 << struct.unpack_from('<H', cfb_v3, 32)[0] == 64, 'MS-CFB mini sector shift decodes to 64 bytes')
+check(struct.unpack_from('<I', cfb_v3, 56)[0] == 4096, 'MS-CFB mini stream cutoff is 4,096 bytes')
+check(struct.unpack_from('<I', cfb_v3, 60)[0] == ENDOFCHAIN and struct.unpack_from('<I', cfb_v3, 76)[0] == FREESECT,
+      'MS-CFB ENDOFCHAIN (0xFFFFFFFE) and FREESECT (0xFFFFFFFF) unpacked from header')
+DIR_FMT = '<64sHBBIII16sIQQIQ'
+dir_entry = struct.pack(DIR_FMT, 'Root Entry'.encode('utf-16le').ljust(64, b'\0'), 22, 5, 1,
+                        FREESECT, FREESECT, FREESECT, b'\0' * 16, 0, 0, 0, 0, 0)
+check(len(dir_entry) == 128 and (1 << struct.unpack_from('<H', cfb_v3, 30)[0]) // len(dir_entry) == 4,
+      'MS-CFB directory entry is 128 bytes (4 per 512-byte v3 sector)')
+for want in ('D0 CF 11 E0 A1 B1 1A E1', '512-byte header', '128-byte UTF-16LE directory entries',
+             '512-byte sectors (four directory entries per sector)', '4,096-byte sectors',
+             '64-byte mini-sectors', '0xFFFFFFFE', '0xFFFFFFFF'):
+    check(want in BRIEF, f'J1.md CFB claim matches packed check: {want}')
+
+# UDIF koly trailer (Source 11: libyal/libmodi 2.3)
+KOLY_FMT = '>4sIIIQQQQQII16sII128sQQ120sII128sIQIII'
+koly = struct.pack(KOLY_FMT, b'koly', 4, 512, 1, 0, 0, 1024, 0, 0, 1, 1, b'\0' * 16,
+                   0, 0, b'\0' * 128, 1024, 2048, b'\0' * 120, 0, 0, b'\0' * 128, 1, 4096, 0, 0, 0)
+check(len(koly) == 512, f'packed UDIF koly trailer is 512 bytes (got {len(koly)})')
+check(koly[0:4] == b'koly' and struct.unpack_from('>I', koly, 4)[0] == 4 and struct.unpack_from('>I', koly, 8)[0] == 512,
+      'koly offsets 0, 4, 8 match signature, version 4, size 512')
+check(struct.unpack_from('>QQ', koly, 24) == (0, 1024), 'koly offsets 24 and 32 match 8-byte data fork offset and size')
+check(struct.unpack_from('>QQ', koly, 216) == (1024, 2048), 'koly offsets 216 and 224 match 8-byte XML plist offset and size')
+check(struct.unpack_from('>Q', koly, 492)[0] == 4096, 'koly offset 492 matches 8-byte sector count')
+for want in ('version `4`', 'trailer size `512`', 'offset 24, 8-byte size at 32',
+             'offset 216, 8-byte size at 224', 'offset 492'):
+    check(want in BRIEF, f'J1.md koly claim matches packed check: {want}')
 
 # Checkpoint Q1: answer 438 never appears in hello.deb field table
 q1_ans = 72 + 60 + 305 + 1
@@ -373,17 +415,33 @@ for c in book['chapters']:
 
 for target in set(re.findall(r'\]\(#([a-z0-9-]+(?:/[a-z0-9-]+)?)\)', BRIEF)) - {'formats/packages'}:
     check(target in routes, f'link target exists in book: #{target}')
-for new_id in ('formats#packages', 'fmt-pkg-check', 'fmt-pkg-project', 'deb'):
+for new_id in ('formats#packages', 'fmt-pkg-check', 'deb'):
     check(new_id not in used_ids, f'new ID unused: {new_id}')
-for new_term in ('ar archive', 'Debian package', 'maintainer script', 'Compound File Binary', 'UDIF', 'koly trailer', 'static library'):
-    check(new_term.lower() not in used_terms, f'new term unused: {new_term}')
+check('fmt-pkg-project' not in BRIEF, 'no standalone PROJECT block ID remains in J1.md')
 
-for needle in ("*BLOCKS('formats-mac')", "H2('Inside a JPEG', 'jpeg')", "CHECK('fmt-checkpoint'", "terms = ["):
+expected_terms = ('ar archive', 'Debian package', 'maintainer script', 'Compound File Binary', 'UDIF', 'koly trailer', 'static library')
+for new_term in expected_terms:
+    check(new_term.lower() not in used_terms, f'new term unused: {new_term}')
+    check(f"('{new_term}', '" in BRIEF, f'glossary definition present in J1.md: {new_term}')
+
+for needle in ("*BLOCKS('formats-mac')", "H2('Inside a JPEG', 'jpeg')", "CHECK('fmt-checkpoint'",
+               'SH("tail -c 200 some.pdf")', "H2('Key terms and what comes next', 'glossary-and-next-steps')", "terms = ["):
     check(FORMATS_PY.count(needle) == 1, f'ch_found_formats.py anchor occurs once: {needle}')
 for needle in ('python3 -m pip install --require-hashes -r requirements.txt', "EX('secsup-ex-lock'"):
     check(SUPPLY_PY.count(needle) == 1, f'ch_sec_17_supply.py anchor occurs once: {needle}')
 
-# Draft word count and exact study time
+# Removed claims/tools and source citation completeness
+for banned in ('7z l', 'aapt', '000C1084'):
+    check(banned not in BRIEF, f'removed item absent from J1.md: {banned}')
+sources_sec = BRIEF.split('## 10. Sources')[1]
+listed_sources = {int(n) for n in re.findall(r'^(\d+)\. ', sources_sec, re.M)}
+cited_sources = set()
+for grp in re.findall(r'\[SOURCE ([0-9, ]+)\]', BRIEF.split('## 10. Sources')[0]):
+    cited_sources |= {int(x.strip()) for x in grp.split(',')}
+check(listed_sources == set(range(1, 12)), f'Section 10 lists sources 1..11 (got {sorted(listed_sources)})')
+check(cited_sources == listed_sources, f'every listed source is cited and vice versa (cited={sorted(cited_sources)})')
+
+# Draft word count and exact study time (including formats#real addition)
 sec_body = BRIEF.split('### `packages` (follows `mac-formats`, before `jpeg`): Packages and installers\n\n**Draft.** ')[1]
 draft_prose = sec_body.split('\n\n**Comparison table (`TABLE`):**')[0].strip()
 draft_words = len(draft_prose.split())
@@ -401,6 +459,12 @@ sec_blocks = [H2('Packages and installers', 'packages')] + [P(p) for p in draft_
     ASCII(pic),
     WIDGET('fmtanat', samples=[]),
 ]
+real_code = re.search(r'\*\*Exact addition to `formats#real`\*\*[^\n]*\n\n```python\n(.*?)\n```', BRIEF, re.S).group(1)
+from lib import SH  # noqa: E402
+real_blocks = eval('[' + ','.join(line.strip() for line in real_code.splitlines() if line.strip()) + ']', {'SH': SH, 'P': P})
+real_words = sum(len(restructure.text_of([b]).split()) for b in real_blocks if b['t'] != 'code')
+real_sh_lines = sum(sum(bool(x.strip()) for x in b['code'].splitlines()) for b in real_blocks if b['t'] == 'code')
+
 check_block = CHECK('fmt-pkg-check', 'Packages and installers check',
                     Q('q1', [('a', True)], 'w1'), Q('q2', [('a', True)], 'w2'), Q('q3', [('a', True)], 'w3'))
 fmt_ch = next(c for c in book['chapters'] if c['id'] == 'formats')
@@ -414,16 +478,18 @@ sup_add_min = restructure.minutes([P(sup_add_text)])
 prose_tbl_blocks = [b for b in sec_blocks if b['t'] not in ('code', 'widget')]
 prose_tbl_words = sum(len(restructure.text_of([b]).split()) for b in prose_tbl_blocks)
 ascii_lines = sum(bool(x.strip()) for x in pic.splitlines())
-added_min = restructure.minutes(sec_blocks + [check_block])
+added_min = restructure.minutes(sec_blocks + real_blocks + [check_block])
 fmt_after = fmt_today + added_min
 sup_after = sup_today + sup_add_min
 
 print(f'packages prose+table+heading+analogy: {prose_tbl_words} words (draft body only: {draft_words} words), ascii: {ascii_lines} lines')
+print(f'formats#real addition: {real_words} words, {real_sh_lines} shell lines ({restructure.minutes(real_blocks):.2f} min)')
 print(f'formats: {fmt_today:.2f} + {added_min:.2f} = {fmt_after:.2f} -> shown as {restructure.in_fives(fmt_after)}')
 print(f'sec-supply: {sup_today:.2f} + {sup_add_min:.2f} = {sup_after:.2f} -> shown as {restructure.in_fives(sup_after)}')
 
 check(f'`formats` today: **{fmt_today:.1f}** minutes (shown as **{restructure.in_fives(fmt_today)}**)' in BRIEF, 'J1.md states exact formats today minutes')
 check(f'prose and table **{prose_tbl_words} words**, ASCII **{ascii_lines} lines**' in BRIEF, 'J1.md states exact words and ASCII lines')
+check(f'Addition to `formats#real`: **{real_words} words**, **{real_sh_lines}** shell lines' in BRIEF, 'J1.md states exact formats#real addition')
 check(f'Total for `formats`: **{fmt_after:.1f}** minutes (shown as **{restructure.in_fives(fmt_after)}**' in BRIEF, 'J1.md states exact formats total minutes')
 check(f'**{restructure.in_fives(fmt_today)} → {restructure.in_fives(fmt_after)} minutes**' in BRIEF, 'J1.md identity line matches in_fives')
 check(f'**{sup_today:.1f} → {sup_after:.1f}** minutes (stays **{restructure.in_fives(sup_after)}**)' in BRIEF, 'J1.md states exact sec-supply minutes')
