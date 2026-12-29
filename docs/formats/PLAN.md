@@ -2,7 +2,7 @@
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved and Phase 0 checked on 29 December 2026.
-> The brief for J1 passed its second check the same day ([research/J1.review.md](research/J1.review.md)). Next: Gate 2 for J1, which is Gotti's decision.**
+> Gotti approved the brief for J1 at Gate 2 the same day. Next: Phase 2, the build of J1 ([research/J1.review.md](research/J1.review.md) has three notes for it), then Gate 3.**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
@@ -228,4 +228,33 @@ section there too: the text must be complete without the lab.
 
 ## 9. Message for Antigravity
 
-None. J1 waits at Gate 2. The message for the build goes here once Gotti has approved the brief.
+```text
+Gotti has approved the brief for J1 at Gate 2, with its three choices: no PROJECT block, commands without
+output in formats#real, and the edit in sec-supply#lock by the J1 builder. Build J1 only.
+
+1. On the branch expand/formats, run git fetch origin, then git merge origin/expand/media.
+2. Read CLAUDE.md, docs/restructure/STYLE.md, docs/ui/STYLE.md, docs/formats/PLAN.md (sections 5, 7, 8 and
+   Phase 2) and .claude/agents/chapter-builder.md, but use docs/formats/ where it says docs/media/. Then read
+   docs/formats/research/J1.md, and in J1.review.md the three notes for the build. Carry out all three:
+   - Put the error message through esc(), so that the page shows !<arch>. The test looks for that visible text.
+   - Use no long dash in any text a reader sees. Write commas, colons or two sentences. Keep the meaning.
+   - Say that ar on a Mac comes with the Command Line Tools from the Setup chapter.
+3. Write the test "deb" in test/formatsviz.py first. Run it, see it fail, and keep that output for the report.
+4. Build what section 8 of the brief lists. Use the brief's text word for word, apart from the three notes. If
+   something in it is wrong or cannot be built, stop and tell me. Do not repair it silently.
+5. Commit the builder's files without dist/. Then, as the lead, make a second commit: ITEMS from 1655 to 1656,
+   study_times.py --write, chapters.py, build.py, add_v3_updates.py, sync_docs.py, and build.py once more if
+   these changed a source. This commit holds dist/ and the generated tables.
+6. Run every command in section 7 of the plan with the page served. Also run tools/add_v3_updates.py --check
+   and tools/study_times.py --check. Never skip or loosen a test to make it pass.
+7. Look at the new section yourself in light, in dark and at 390 px, and read it in the terminal reader. The
+   text there must be complete without the lab.
+
+Do not add or change a warning box, an existing ID or src/ws-9-fmt-a.js. Leave docs/formats/research/ as it is.
+Run nothing from the archive and do not open the 36 files in Safety-Labels.csv.
+
+Commit and push expand/formats. Do not push to main and do not merge into it. Then stop and report: both
+commits, the failing and the passing run of "deb", the result of every command, the new size of pub.html and how
+much it grew, the minutes of formats and sec-supply, anything NOT RUN, and any place where you left the brief.
+Another agent compares the build with the brief before Gate 3. Do not start J2, J3, J5 or J6.
+```
