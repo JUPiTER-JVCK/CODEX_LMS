@@ -224,11 +224,12 @@ different agent compared each with its brief (`*.build-review.md`), and the corr
 
 - [x] Add the forward links that could not exist while chapters were being built. The last one missing was from the
       touchscreen in `screens` to the voltage divider in `circuits`.
-- [ ] `fresh-reader` reads each new chapter; fix what it trips on. For `sound`, `images`, `screens` and `circuits`
+- [x] `fresh-reader` reads each new chapter; fix what it trips on. For `sound`, `images`, `screens` and `circuits`
       Codex did the reading (`docs/media/research/fresh-read-codex.md`) and the fixes (`fresh-fix-codex.md`). A
       different agent checked them (`fresh-fix-codex.review.md`), and its corrections are in. For `video`,
       `streaming`, `hdmi` and `ble` see `fresh-read-video-streaming.md` and `fresh-read-hdmi-ble.md`; the
-      corrections are in. Still open: `hardware`, which Codex reads on `media/wrapup-codex-3`.
+      corrections are in. Codex read and fixed `hardware` too (`fresh-hardware-codex.md`), checked in the same way
+      (`fresh-hardware-codex.review.md`).
 - [x] Update counts and records: Apple test chapter count (202 → 208), `test/navviz.py`,
       `docs/restructure/BLUEPRINT.md`, the ledger, glossary homes.
 - [x] `test/forensics.py` sometimes stopped while it waited for a download. Codex's fix (`92e7f52`) is merged after a

@@ -42,7 +42,7 @@ print("graphics memory:", shown(pc["graphics_memory_gb"]))
 
 blocks = [
     H2('From drawing to parts', 'opening'),
-    P('The last chapter explained how a computer works, from gates and the instruction cycle to caches and flash storage. Here you meet those parts as things with shapes, sockets and labels. The slowest part on a path sets an upper limit on its speed.'),
+    P('The last chapter explained how a computer works, from gates and the instruction cycle to caches and flash storage. This one is about the parts that you can buy or already own, with their shapes, sockets and labels. Each label promises a speed, and the slowest part on a path decides.'),
     P('A desktop PC is built from parts that can be replaced. In a Mac with Apple silicon, Apple’s own chips since the [M1 of 2020](https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/), the processor, the graphics and the memory arrive as one piece. You need not open either: labels, sums and what the system reports are enough for this chapter. Until now you had the recipe. This is the kitchen.'),
     ASCII('''
     ⟪d:idea in the last chapter        part in this one⟫
@@ -54,13 +54,13 @@ blocks = [
     P('Watch one letter on every label. A small b is a bit, a capital B is a byte, and a byte has 8 bits. Links are mostly sold in gigabits a second (Gb/s), memory and drives in gigabytes or megabytes a second (GB/s, MB/s). Here giga is a billion and mega a million. The highest speed that a part can reach is called its **ceiling** in this chapter: like the ceiling of a room, nothing gets above it.'),
 
     H2('The board everything plugs into', 'board'),
-    P('The **motherboard**, also called main board or logic board, joins the parts. On a desktop PC it has a socket for the processor, slots for memory, connectors for drives, long slots for cards, and ports at the back. A card in a long slot gets its own fast **PCI Express** (PCIe) link to the rest of the computer. A laptop’s board has fewer parts that come off.'),
+    P('The **motherboard**, also called main board or logic board, joins the parts. On a desktop PC it has a socket for the processor, slots for memory, connectors for drives, long slots for cards, and ports at the back. A card in a long slot gets its own fast **PCI Express** (PCIe) link to the rest of the computer. A laptop’s board has fewer parts that come off. A board is like a town’s streets, and the parts are the houses along them.'),
     ASCII('''
      ⟪y:[ power ]⟫──▶┌──────────────────────────────────┐
                  │  ⟪m:[processor socket]⟫  [mem][mem]  │
                  │        │              slots      │
                  │        ⟪c:└──⟫ [PCIe card slot]      │
-                 │  [M.2]      [SATA] [SATA]         │
+                 │  [M.2]      [SATA] [SATA]        │
                  │  [network]  [USB ports]          │
                  │  ⟪d:[firmware chip]⟫                 │
                  └──────────────────────────────────┘
@@ -76,20 +76,20 @@ blocks = [
      ⟪d:contacts⟫  . . . . . . . .     LGA: pads · PGA: pins · BGA: solder
      ⟪d:board⟫    ═══════ socket (or none) ═══════
     '''),
-    P('A **CPU socket** accepts only its own family. Intel’s Core Ultra 200S desktop processors of 2024 need a motherboard with the LGA1851 socket.'),
-    P('Inside are several **cores**, each able to follow its own stream of instructions. The M1 has four fast cores and four economical ones. With **simultaneous multithreading**, also called Hyper-Threading by Intel, one core can keep track of two streams of instructions at once. The system sees two places to run threads. Both share the core’s hardware, like two workers at one bench. [Scheduling](#os-internals/scheduling) shows how the system assigns work to them.'),
+    P('A **CPU socket** accepts only its own family. Intel’s Core Ultra 200S desktop processors of 2024 need a motherboard with the LGA1851 socket. In a Mac with Apple silicon there is nothing to swap: the chip is part of the machine you bought.'),
+    P('Inside are several **cores**, and each follows its own stream of instructions. They need not be alike: the M1 has four fast cores and four economical ones. Some processors show each core to the system twice, so that it can follow two streams at once. This is **simultaneous multithreading**, which Intel calls Hyper-Threading, and each of the two is a **thread**. They share the parts of one core, so two threads are not two cores. Two workers at one bench get in each other’s way. [Scheduling](#os-internals/scheduling) shows how the system shares out the work.'),
     P('Speed is also limited by heat. When a processor reaches its temperature limit, it lowers its own clock and voltage. So a thin computer can do well in a short test and slow down in long work.'),
 
     H2('Memory on the board', 'modules'),
     P('On a desktop PC memory is bought as **memory modules**: small boards full of chips, usually called **DIMMs**. A laptop that has slots usually takes the shorter **SO-DIMM**. The generation is cut into the shape. DDR4 was in production by 2013, and DDR5 has been on sale since 2021. A notch in the edge stops a module from going into the wrong slot.'),
-    P('DDR stands for double data rate, two transfers per clock cycle. DDR5-4800 already counts both, at 4,800 million transfers per second (MT/s). A desktop memory **channel** in this example moves 64 bits, or 8 bytes, per transfer. That gives 4,800 × 8 = 38,400 MB/s, or 38.4 GB/s. Two independent channels can work at the same time, for a combined peak of 76.8 GB/s.'),
+    P('DDR stands for double data rate, two transfers in every clock cycle. The number on the label counts both: DDR5-4800 makes 4,800 million transfers a second (MT/s). The processor reaches memory over one or more **channels**, separate paths that work at the same time. A channel is 64 bits wide, so each transfer carries 8 bytes. For DDR5-4800 the peak is 4,800 × 8 = 38,400 MB/s, or 38.4 GB/s, on one channel and 76.8 GB/s on two.'),
     ASCII('''
      processor ⟪m:══ channel A ══⟫ [slot A1] [slot A2]
                ⟪c:══ channel B ══⟫ [slot B1] [slot B2]
 
      A1 + B1 : two channels      A1 + A2 : one channel, more room
     '''),
-    P('The slots on one channel take turns using its path. Check the board’s manual to see which slots share a channel. A desktop DDR5 module also divides its 64 data bits into two 32-bit paths within the module. The calculation above counts the full 64 bits together, as one board channel.'),
+    P('Two modules on two channels double the peak. Two on the same channel take turns on one path, so they add room but no speed. It is like checkout lanes: a second lane helps only if the queue is split. The slot names here are invented, so on a real board the manual says which slots share a channel. A DDR5 module also splits its 64 bits into two halves of 32. The sum above counts both halves together, so they are not two channels of the board.'),
     RUN('''
     def peak_gb_s(mt_s, channels):
         return mt_s * 8 * channels / 1000
@@ -98,7 +98,7 @@ blocks = [
         print(f"{mt}: one channel {peak_gb_s(mt, 1):5.1f} GB/s, two {peak_gb_s(mt, 2):5.1f} GB/s")
     ''', out='3200: one channel  25.6 GB/s, two  51.2 GB/s\n4800: one channel  38.4 GB/s, two  76.8 GB/s\n6400: one channel  51.2 GB/s, two 102.4 GB/s'),
     WIDGET('hwchannels', id='hw-channels', title='Two modules, one or two paths', about='Put the second module beside the first or on the other channel. Watch which paths carry data, and what happens to capacity and peak.'),
-    P('Bits in memory sometimes flip. **ECC** (error-correcting code) memory sends extra check bits along with the data, classically 8 for every 64. The processor’s memory controller can use them to repair one wrong bit or report two and can log corrections. The idea is in [Codes](#codes/repair). **On-die ECC** works inside a DDR5 chip before the data reach those wires. An error introduced on the wires is outside its reach.'),
+    P('Bits in memory sometimes flip. **ECC** (error-correcting code) memory keeps extra check bits beside the data, classically 8 for every 64, and sends them along. With them the processor repairs one wrong bit and reports two. The idea is in [Codes](#codes/repair). The system can log each correction, and a module that keeps needing them gets replaced. DDR5 chips also repair errors inside themselves, which is called **on-die ECC**. They cannot catch an error that happens later, on the wires to the processor.'),
     WIDGET('hwecc', id='hw-ecc', title='A bit flips. Who notices?', about='Let one or two bits flip, inside a memory chip or on the wires. Then change the kind of memory and see what is repaired, what is reported and what the program gets.'),
     P('In a Mac with Apple silicon the memory sits in the chip package, so you choose the amount when you buy. Apple says that the memory of a Mac mini with an M-series chip [cannot be upgraded](https://support.apple.com/en-us/102328).'),
 
@@ -115,8 +115,8 @@ blocks = [
 
      ⟪w:time = seek + half a turn + transfer⟫
     '''),
-    P('To read a sector the arm first moves to the track (**seek time**). Then it waits for the sector to come round (**rotational latency**). At 7,200 turns a minute, 60,000 ms divided by 7,200 gives 8.33 ms per turn. If the sector can start anywhere around the track, the average wait is half a turn, or 4.17 ms. The [manual of a desktop disk of 2009](https://www.seagate.com/staticfiles/support/disc/manuals/desktop/Barracuda%207200.12/100529369f.pdf) gives a typical average seek under 8.5 ms. Add those two waits and the brief transfer to get about 12.7 ms per small random read, or around 79 a second.'),
-    P('Read in order, the same drive gives up to 125 MB a second at its outer edge. One gigabyte then takes eight seconds at best. In random pieces of 4 KiB (4,096 bytes), it takes about 244,000 separate reads, each paying for movement and waiting. That comes to 52 minutes. A server disk of 2025 can transfer up to 285 MB a second and has the same average wait for a sector to come round.'),
+    P('To read a sector the arm first moves to the track (**seek time**). Then it waits for the sector to come round (**rotational latency**). Only then does it transfer anything. At 7,200 turns a minute, 60,000 ms divided by 7,200 gives 8.33 ms per turn. If the sector can start anywhere around the track, the average wait is half a turn, or 4.17 ms. The [manual of a desktop disk of 2009](https://www.seagate.com/staticfiles/support/disc/manuals/desktop/Barracuda%207200.12/100529369f.pdf) gives a typical average seek under 8.5 ms. Add those two waits and the brief transfer to get about 12.7 ms per small random read, or around 79 a second.'),
+    P('Read in order, the same drive gives up to 125 MB a second at its outer edge. One gigabyte then takes eight seconds at best. In random pieces of 4 KiB (4,096 bytes), it takes about 244,000 separate reads, each paying for movement and waiting. That comes to 52 minutes. A server disk of 2025 transfers up to 285 MB a second, but it turns at the same speed and waits just as long.'),
     RUN('''
     seek, wait = 8.5, 60000 / 7200 / 2                 # milliseconds
     rate, size = 125e6, 4096                           # bytes a second, bytes a request
@@ -125,12 +125,12 @@ blocks = [
     print(f"1 GB at random: {1e9 / size * one / 60000:.0f} minutes")
     print(f"1 GB in order:  {1e9 / rate:.0f} seconds")
     ''', out='one random read 12.70 ms, 79 a second\n1 GB at random: 52 minutes\n1 GB in order:  8 seconds'),
-    P('A solid-state drive has neither arm nor turn to wait for. Choose a hard disk for room more than for speed. Some disks use 4,096-byte sectors on the platter and report 512-byte units to the computer for compatibility.'),
+    P('A solid-state drive has neither arm nor turn to wait for. Choose a hard disk for room more than for speed. Modern disks use sectors of 4,096 bytes on the platter. Many of them still report the older units of 512 bytes to the computer, so that older systems can work with them.'),
     WIDGET('hwdisk', id='hw-disk', title='Seek, wait, transfer', about='Read the same amount in order and in random pieces. Then change the seek and the speed of the platter, and see which of the three times decides.'),
 
     H2('Solid-state drives and their links', 'drives'),
     P('[The SSD model](#machine/ssd) explained what flash does. The part you buy adds two separate choices: a **shape** and a **link**. The shapes are a 2.5-inch box with a cable, a small stick called **M.2**, and special forms for servers.'),
-    P('**SATA** is the older link, made for disks. Of its 6 Gb/s signalling rate, 8 bits out of every 10 carry data. That gives 4.8 Gb/s, or 600 MB/s after dividing by 8 and changing giga to mega. **NVMe** defines the commands that a computer sends to a drive over PCIe. It can keep commands waiting in many queues. SATA has one queue for up to 32 commands.'),
+    P('**SATA** is the older link, made for disks. It signals at 6 Gb/s, but only 8 of every 10 bits are data. That leaves 4.8 Gb/s. Divided by 8 bits, it is at most 600 MB a second. **NVMe** defines the commands that a computer sends to a drive over PCIe. It can keep commands waiting in many queues. SATA has one queue for up to 32 commands.'),
     P('The speed of PCIe depends on its generation and on its number of **lanes**, paths side by side. One lane carries about 1 GB a second in generation 3 (2010), 2 in generation 4 (2017) and 4 in generation 5 (2019). Later generations exist. A drive commonly uses four lanes, written ×4. Multiply the rate per lane by the number of lanes the drive and slot can use together.'),
     ASCII('''
      2.5-inch box ──cable──▶ SATA port      ⟪y:≤ 600 MB/s⟫
@@ -138,7 +138,7 @@ blocks = [
      M.2 stick ──▶ M.2 slot wired for PCIe  ⟪m:gen 3 ×4 ≈ 3.9 GB/s⟫
                                             ⟪m:gen 4 ×4 ≈ 7.9 GB/s⟫
     '''),
-    P('An M.2 drive and slot must speak the same link. For a PCIe drive, the usable generation and lane count are limited by both sides.'),
+    P('The trap is M.2. It is a shape, and it can carry SATA or PCIe. A stick can fit and still not work, just as a network socket in the wall can look right and be connected to nothing. Drive and slot must speak the same link. With PCIe, the lower generation and the smaller number of lanes of the two count.'),
     WIDGET('hwlink', id='hw-link', title='It fits. Does it work, and how fast?', about='Pair three drives with three places to put them. Where both speak the same link, change generation and lanes and find out which side is the limit.'),
     P('On a desktop PC a drive is added by plugging it in. In a Mac, treat the internal storage as chosen at purchase. Some desktop Macs (Mac mini 2024, Mac Studio, Mac Pro 2023) hold Apple’s own storage modules. Apple’s repair pages show how to replace them and then restore the machine from a second Mac. Apple calls its SSD modules [specific to the Mac model](https://support.apple.com/en-us/121989).'),
 
@@ -149,19 +149,19 @@ blocks = [
      discrete:    [ ⟪m:CPU⟫ ] ══ memory        [ ⟪y:GPU⟫ ] ══ its own memory
                      └────────── PCIe slot ──┘
     '''),
-    P('A faster graphics card can save time on arithmetic. To compare it with integrated graphics, add the time to copy the data across PCIe to the card’s calculation time. The saving is more likely to cover that copy when each byte needs a lot of work. Apple silicon calls its shared pool for CPU and graphics **unified memory**. Apple supports external graphics cards [only with Intel Macs](https://support.apple.com/en-us/102363).'),
+    P('The card is faster at arithmetic, but the data must cross the slot to reach it. So add two times for the card, the copying and the arithmetic, and compare the sum with integrated graphics. The trip is worth it if there is a lot of work to do on each byte. For a small job it is not. Integrated graphics is like a colleague beside you, and the card is like a specialist on the other side of town. The graphics of Apple silicon are integrated, with unified memory: one pool that all parts of the chip use. Apple supports external graphics cards [only with Intel Macs](https://support.apple.com/en-us/102363).'),
     WIDGET('hwgraphics', id='hw-graphics', title='Is the trip to the card worth it?', about='Give each byte more or less work and compare the two bars. Find a job that the card loses, and one where the copying no longer matters.'),
 
     H2('The network card', 'adapter'),
-    P('The **network interface controller** (**NIC**), or network card, sends and receives data over a cable or by radio. In this Ethernet example, a **frame** wraps a packet in local address labels and a check for damage. Standard frames are 64 to 1,518 bytes long. (In [Video](#video/frames) a frame was a picture.) The NIC may be a card, a USB stick or part of the main chip. It has a [MAC address](#networks/mac-addresses), and the system can tell it to use another one, as [private Wi-Fi addresses](#net-local/privatemac) do.'),
-    P('On a 1 Gb/s Ethernet link, divide a billion bits per second by the bits used for each frame. Count the frame, the 8 bytes that announce it (the preamble) and a gap lasting 12 byte times, as in appendix B of [RFC 2544](https://www.rfc-editor.org/rfc/rfc2544). That gives 81,274 largest frames or 1,488,095 smallest frames per second.'),
+    P('The **network interface controller** (**NIC**), or network card, sends and receives data over a cable or by radio. On Ethernet, the usual network over a cable, a **frame** is one packet with address labels and a check for damage around it. It is 64 to 1,518 bytes long. (In [Video](#video/frames) a frame was a picture.) The NIC may be a card, a USB stick or part of the main chip. It has a [MAC address](#networks/mac-addresses), and the system can tell it to use another one, as [private Wi-Fi addresses](#net-local/privatemac) do.'),
+    P('A busy link is real work. A full link of 1 Gb/s carries 81,274 frames of the largest size every second, or 1,488,095 of the smallest. The sum divides a billion bits by the bits of one frame. It adds 20 bytes to each frame, 8 that announce it (the preamble) and a gap as long as 12, as [RFC 2544](https://www.rfc-editor.org/rfc/rfc2544) does in its appendix B.'),
     RUN('''
     for frame in (64, 1518):
         per_second = 1e9 / ((frame + 20) * 8)          # 8 bytes of preamble, 12 of gap
         print(f"{frame:4}-byte frames at 1 Gb/s: {per_second:>9,.0f} a second")
     print("frames for one 64,240-byte send:", -(-64240 // 1460))
     ''', out='  64-byte frames at 1 Gb/s: 1,488,095 a second\n1518-byte frames at 1 Gb/s:    81,274 a second\nframes for one 64,240-byte send: 44'),
-    P('The card can take over work that repeats for every packet. This is **offload**. With **checksum offload** the card fills in the [checksum](#codes/checks) that helps detect damage. TCP sends a stream of bytes. With **TCP segmentation offload** (TSO), the system hands over one large block of that stream and the card divides it, adding a TCP header and checksum for every piece. Here an Ethernet frame has room for 1,500 bytes. The basic IPv4 and TCP headers take 20 bytes each, leaving 1,460 for data. So the 64,240-byte send below takes 44 frames.'),
+    P('So the card takes over jobs that repeat for every frame. This is **offload**. With **checksum offload** the card fills in the [checksum](#codes/checks) that helps detect damage. TCP sends a stream of bytes. With **TCP segmentation offload** (TSO), the system hands over one large block of that stream and the card cuts it into frames, each with a TCP header and a checksum of its own. That is why TSO needs checksum offload. An Ethernet frame here has room for 1,500 bytes. The basic IPv4 and TCP headers take 20 bytes each, which leaves 1,460 for data. So the 64,240-byte send below takes 44 frames. It is like handing a mail room one pile instead of stuffing 44 envelopes yourself.'),
     ASCII('''
      program ─▶ kernel: one 64,240-byte send
                       │  ⟪y:◀── a capture on this computer looks here⟫
@@ -172,7 +172,7 @@ blocks = [
                       ▲
                       └── ⟪y:a capture elsewhere on the path sees these⟫
     '''),
-    P('A **capture** is a recording of network traffic. On the sender it can see the system’s 64,240-byte block with an unfinished checksum before the card divides it. A capture from the cable sees the 44 finished frames. The receiver can also join packets before they reach its capture point. In the lab, TSO needs checksum offload because the card must give each new piece its own checksum. On a Mac, `ifconfig` shows in its `options` line which offloads are switched on, and `ifconfig -m` lists what the card can do.'),
+    P('This explains a strange sight. A **capture** is a recording of network traffic. On the sending computer it is made by the kernel, the core of the system, before the card acts. So it can show one impossible packet of 64,240 bytes with an unfinished checksum, while the cable carried 44 ordinary frames. A receiving computer can join frames into a large packet in the same way, before its capture sees them. On a Mac, `ifconfig` shows in its `options` line which offloads are switched on, and `ifconfig -m` lists what the card can do.'),
     WIDGET('hwnic', id='hw-nic', title='What the capture sees, what the cable carries', about='Switch the two offloads on and off, and move the capture from your computer to the cable. Look for the setting in which both agree.'),
 
     H2('USB: plugs, speeds and jobs', 'usb'),
@@ -186,13 +186,13 @@ blocks = [
         ['USB 3.2 Gen 2x2', 'USB 20Gbps', '20 Gb/s'],
         ['USB4', 'USB 20Gbps, 40Gbps, 80Gbps', '20, 40, 80 Gb/s'],
     ], title='USB speeds, as signalling rates'),
-    P('Find the fastest mode supported by the port, cable and device together. Read the mode as well as its rate. Apple lists its [Thunderbolt 4 Pro cable](https://support.apple.com/en-us/118204) at 40 Gb/s for USB4 and 10 Gb/s for USB 3.2. Some USB-C cables only support USB 2.0.'),
+    P('A connection runs at the fastest mode that the port, the cable and the device all support. A matching number is not enough. Apple lists its [Thunderbolt 4 Pro cable](https://support.apple.com/en-us/118204) at 40 Gb/s for USB4, but at 10 for USB 3.2. The shape of USB-C promises no speed at all: some such cables carry only USB 2.0.'),
     WIDGET('hwusb', id='hw-usb', title='The slowest of three', about='Set the port, the cable and the device. Improve one of them and see whether the connection gets faster.'),
-    P('**What is it?** A device declares a **class**, a hexadecimal number for its job. Code 01 is audio, 03 keyboard and mouse (HID, human interface device), 07 printer, 08 mass storage, 09 hub and 0E video. FF is for a class defined by the maker. A **driver** is software that operates a device. A [USB sound device](#sound/pc-audio) that follows the rules for class 01 can use the system’s audio driver.'),
+    P('**What is it?** A device declares a **class**, a hexadecimal number for its job. Code 01 is audio, 03 keyboard and mouse (HID, human interface device), 07 printer, 08 mass storage, 09 hub and 0E video. FF is for a class defined by the maker. A **driver** is the program that knows how to work a device, and one driver can serve every device of a class. So a [USB sound device](#sound/pc-audio) works without its maker’s software if it declares class 01 and keeps to its rules.'),
     P('**Thunderbolt** uses the same USB-C shape for faster links, 40 Gb/s in version 4 (2020) and 80 in version 5 (2023). The socket may also carry a display signal ([TV, HDMI and DisplayPort](#hdmi/displayport)).'),
 
     H2('USB-C and Power Delivery', 'usb-power'),
-    P('A plain USB-C charger stays at 5 volts. It can offer the default USB current ([500 or 900 mA](#rfdev-alfa/port)), 1.5 A or 3 A. With **USB Power Delivery**, the charger advertises the combinations it supports and the device requests one. The standard fixed voltages are 5, 9, 15 and 20 V. [Version 3.1](https://www.usb.org/usb-charger-pd) of May 2021 added 28, 36 and 48 V, with 48 V at 5 A giving 240 W.'),
+    P('A plain USB-C charger stays at 5 volts. It can offer the default USB current ([500 or 900 mA](#rfdev-alfa/port)), 1.5 A or 3 A. With **USB Power Delivery**, the two ends agree on more: the charger says which volts and amps it can offer, and the device asks for one of these offers. The standard fixed voltages are 5, 9, 15 and 20 V. [Version 3.1](https://www.usb.org/usb-charger-pd) of May 2021 added 28, 36 and 48 V, with 48 V at 5 A giving 240 W.'),
     ASCII('''
      charger: "I can offer 5, 9, 15, 20 V"  ──▶
                           cable: ⟪y:"3 A"⟫      ── limits ──▶
@@ -212,10 +212,10 @@ blocks = [
      ⟪y:gate: may this accessory connect?⟫  charging passes either way
     '''),
     OL('**Detect.** The port notices something has been connected. An HDMI screen signals this on its [hot plug](#hdmi/connector) wire.',
-       '**Identify.** The system asks a USB or PCIe device for the numbers that name its maker, model and class.',
+       '**Identify.** The system asks, and the device answers with numbers. A USB or PCIe device gives a vendor number, a product number and a class.',
        '**Match.** The system looks for a driver. A driver for that exact vendor and product is more specific than one for a whole class.',
        '**Load.** The driver starts and offers the device to programs.'),
-    P('If the device is listed with its numbers, detection and identification worked. Check whether a driver matched, then whether it started.'),
+    P('Think of a visitor who is noticed, asked for a badge, matched to a host and taken in. If a device is listed with its numbers but does nothing, detection and identification worked. Usually it has no driver. If it has one, check whether the driver started.'),
     P('The interview itself is [enumeration](#rfdev-alfa/enumeration), and [Firmware, Drivers and the Kernel](#rfdev-stack/modalias) shows how Linux matches drivers. A [Bluetooth](#ble) device introduces itself too, by radio instead of through a plug.'),
     P('The answers are claims, not proof ([USB: a port that trusts whatever it is told](#hack-physical/usb)). So there is also a gate. By default, a Mac laptop with Apple silicon [asks before a new accessory may connect](https://support.apple.com/en-us/102282). Refuse, and the accessory can still charge but gets no access to your data.'),
     WIDGET('hwplug', id='hw-plug', title='How far does the new device get?', about='Plug in five devices, with and without the maker’s driver. Find the one that stops because it has no driver. Then refuse an accessory and compare.'),
@@ -269,7 +269,7 @@ blocks = [
        ''',
        why='For small reads the first two terms are nearly everything, and a faster transfer rate changes nothing. For 50 MB it is the other way round.'),
     EX('hw-ex-driver', 'Choose the driver', 'py',
-       'Write `choose(device, drivers)`. The device is a dictionary with the numbers `vendor`, `product` and `class`. In `drivers`, each entry names a class or a vendor and product, as in `[{"name": "any-keyboard", "class": 3}, {"name": "maker", "vendor": 1, "product": 2}]`. Assume at most one match of each kind. Return the `name` of the driver for the exact vendor and product if there is one, otherwise the name of the class driver, or `None` if neither matches. The order of the list must not matter.',
+       'Write `choose(device, drivers)`. The device is a dictionary with the numbers `vendor`, `product` and `class`. `drivers` is a list such as `[{"name": "any-keyboard", "class": 3}, {"name": "maker", "vendor": 1, "product": 2}]`: a driver names either a class, or a vendor and a product. Assume at most one match of each kind. Return the `name` of the driver for the exact vendor and product if there is one, otherwise the name of the class driver, or `None` if neither matches. The order of the list must not matter.',
        '''
        def choose(device, drivers):
            wanted = (device["vendor"], device["product"])
@@ -323,8 +323,8 @@ blocks = [
        hints=['Where does the capture look: before or behind the network card?'],
        why='Both signs, a packet that is too large and a checksum that is not finished, point to offload on the computer that made the capture.'),
     EX('hw-ex-cable', 'Two cables that look the same', 'think',
-       'Keep the same USB port, external drive and file. The copy runs at 40 MB/s with one USB-C cable and 400 MB/s with another that looks exactly like it. Which link speeds could explain this, and how could you check the cables’ ratings?',
-       '40 MB/s fits within USB 2.0’s ceiling of 60 MB/s. It could also be a slow copy on a faster link.\n400 MB/s is 3,200 Mb/s, so the other cable had to support at least USB 5Gbps.\nCheck the marking on the plug or packaging, or the maker’s specification.',
+       'An external disk copies a file at 40 MB/s with one USB-C cable. With another that looks exactly like it, the same disk copies the same file at the same port at 400 MB/s. What differs, and how can you tell the cables apart without a measuring instrument?',
+       'Only the cable changed, so the slow cable is the limit.\n40 MB/s is 320 Mb/s: that cable most likely carries only USB 2.0, at most 60 MB/s.\n400 MB/s is 3,200 Mb/s, so the other one carries at least USB 5Gbps.\nTell them apart by the marking on the plug or packaging, by the maker’s\nspecification, or by copying the same file with both.',
        hints=['Multiply the measured MB/s by 8 and compare with the ceilings in the USB table.'],
        why='The shape says nothing about speed. Put a label on the good one.'),
     EX('hw-ex-inventory', 'Your own machine, part by part', 'terminal',
@@ -344,7 +344,7 @@ blocks = [
           Q('With TSO switched on, who cuts the data into frames?', [('The program', False), ('The network card', True), ('The router', False)], 'The system hands over one large block, and the card makes frames of it.'),
           Q('What does a USB-C plug promise?', [('10 Gb/s', False), ('100 W', False), ('Only its shape', True)], 'Speed and power depend on the port, the cable and the device.'),
           Q('How much can a USB-C cable without a marker carry at 20 V?', [('60 W', True), ('100 W', False), ('240 W', False)], 'Without a marker a cable counts as good for 3 A, and 20 × 3 is 60.'),
-          Q('A device is listed with its numbers. If the next step, match, fails, what could the system not find?', [('Power', False), ('A driver', True), ('A plug', False)], 'Detection and identification worked. The system could not match a driver.')),
+          Q('A device is listed with its numbers but does nothing. What does it probably lack?', [('Power', False), ('A driver', True), ('A plug', False)], 'It was detected and has answered. The step that failed is most likely the match.')),
     PROJECT('hw-project', 'What limits this computer?', 'core', 60, ['specifications', 'JSON', 'ceilings', 'system_profiler'],
             P('Find out what limits the parts of the practice PC when they work together. Then build an inventory of your own machine. You need Python 3 and a terminal. The inventory of your own hardware uses Mac commands. You can finish the practice PC on any system.'),
             WIDGET('wavedl', title='Files for the project', about='The practice PC, and an empty form for your own machine. Put both into one new folder.', files=[shipped(n) for n in ('practice-pc.json', 'inventory-template.json')]),
@@ -358,7 +358,7 @@ blocks = [
             external drive: 100 GB in 1667 s here, 80 s at 10 Gb/s
             graphics memory: not shown
             '''),
-            P('For memory, count distinct channel letters to get the number in use. For the drive, one generation 3 lane carries about 984.6 MB/s (8 billion transfers per second × 128/130 data bits per transfer ÷ 8 bits per byte). Each generation up to 5 doubles that rate. For the copy, divide the job size in gigabits by the lower of the drive and port rates. Repeat with the other port.'),
+            P('For memory, count distinct channel letters to get the number in use. For the drive, one lane carries 984.6 MB/s in generation 3: 8 billion transfers a second, one bit each, and 128 of every 130 bits are data. Each generation up to 5 doubles that rate. For the copy, divide the job size in gigabits by the lower of the drive and port rates. Repeat with the other port.'),
             SH('python3 inventory.py'),
             P('Then change a value in the file, for instance the letter of one module, and see whether the right line follows. Put the old value back afterwards.'),
             H3('Find the limits'),
@@ -366,7 +366,7 @@ blocks = [
             H3('Judge'),
             P('Which of the three can be helped without buying anything? Which needs a new part, and which one?'),
             H3('Your own machine'),
-            P('Fill in `inventory-template.json` by hand using [See it for real](#hardware/real). For example, for `memory_gb`, divide the byte count from `sysctl` by one billion. Record the value and the command it came from. Leave `null` where macOS does not show a value. Omit serial numbers, addresses and volume identifiers.'),
+            P('Fill in `inventory-template.json` by hand using [See it for real](#hardware/real). For `memory_gb`, divide the bytes that `sysctl` prints by 1,073,741,824, which is 1,024 × 1,024 × 1,024: memory is sold in this larger gigabyte. Write the value and, beside it, the command that showed it. Leave `null` where macOS does not show a value: an honest gap is better than a guess. No fault is expected here. Leave out serial numbers, addresses and volume identifiers.'),
             H3('Compare'),
             P('Open this step only when your own answers are written down.'),
             TABLE(['Line', 'What holds it back', 'The figure', 'What helps'], [
@@ -388,7 +388,7 @@ blocks = [
     ifconfig en0 | grep options
     diskutil info /
     '''),
-    P('The output can name serial numbers, addresses and, from `diskutil`, volume identifiers. The option `-detailLevel mini` trims what [system_profiler](#system/cmd-system-profiler) tells about you. Read everything before you share it. In the network command, use your interface name in place of `en0` if it differs. The line starting `options=` lists card features. Here `ioreg` gives USB device names, so leave the speed as `null` in the project.'),
+    P('The output can name serial numbers, addresses and, from `diskutil`, volume identifiers. The option `-detailLevel mini` trims what [system_profiler](#system/cmd-system-profiler) tells about you. Read everything before you share it. In the network command, use your interface name in place of `en0` if it differs. The line that begins with `options=` shows the offloads that are switched on. `grep options` also finds a line that begins with `nd6 options`, which belongs to the network address and not to the card. `ioreg` gives the names of USB devices here, not their speed, so a USB speed stays `null` in the project.'),
 
     H2('Key terms and what comes next', 'next'),
     P('Sources, read on 28 December 2026, besides those linked in the text. The standards for PCIe and for memory were not read, because their publishers refused access. Makers’ pages and Linux stand in.'),
