@@ -5596,10 +5596,10 @@
    "id": "images",
    "num": 34,
    "title": "Digital Images: From Light to Numbers",
-   "sub": "How light becomes numbers, how JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.",
+   "sub": "How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.",
    "part": "algo",
    "section": "Representing data",
-   "time": 160,
+   "time": 175,
    "level": "intermediate",
    "sections": [
     {
@@ -5640,6 +5640,11 @@
     {
      "id": "raster-vector",
      "text": "Raster and vector: a grid or a set of instructions",
+     "level": 2
+    },
+    {
+     "id": "png",
+     "text": "Inside a PNG: nothing is lost",
      "level": 2
     },
     {
@@ -5689,6 +5694,7 @@
     "images-ex-logo",
     "images-check",
     "fmt-heic-check",
+    "fmt-png-check",
     "images-project#0",
     "images-project#1",
     "images-project#2",

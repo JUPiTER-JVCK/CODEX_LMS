@@ -689,7 +689,7 @@ terms = [
 ]
 
 CHAPTER = chapter('images', 'Digital Images: From Light to Numbers',
-                  'How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.', 'sound', 160,
+                  'How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.', 'sound', 175,
                   ['Follow a pixel from photons to number, and say what clipping loses',
                    'Demosaic a Bayer grid, and explain false colour',
                    'Convert between sRGB values and light',
