@@ -10,20 +10,22 @@
 
 ## Structure
 
-[TESTED] The 404-byte fixture wraps the original Wave B TrueType font. The encoder uses null transforms for all its tables. The checker splits the Brotli output into tables, and FontTools and OpenType Sanitizer accepted the font.
+[TESTED] The 396-byte WOFF2 fixture wraps CODEX Sample. All tables use null transforms. With a Brotli decoder available, the checker splits the frozen stream into tables and compares them with the TrueType sample.
 
-Run `python3.12 docs/anatomy/research/woff2-check.py` to generate and check this sample. [TESTED] Generation uses FontTools 4.69.1 and Brotli 1.2.1.
+Run `python3 docs/anatomy/research/woff2-check.py` to emit and check this specimen.
+
+The byte constants were made once from the original rectangle and triangle outlines. FontTools and OpenType Sanitizer are optional additional readers.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
 | 0 | 4 | sig | Signature | [TESTED] wOF2. Identifies WOFF2. |
 | 4 | 4 | hdr | sfnt flavour | [TESTED] 0x00010000. The wrapped font uses TrueType outlines. |
-| 8 | 4 | len | File length | [TESTED] 404 bytes. Total length of this WOFF2. |
+| 8 | 4 | len | File length | [TESTED] 396 bytes. Total length of this WOFF2. |
 | 12 | 2 | len | Table count | [TESTED] 10 tables. Number of directory entries. |
 | 14 | 2 | hdr | Reserved | [TESTED] 0. Required zero value. |
-| 16 | 4 | len | Total sfnt size | [TESTED] 908 bytes. Reconstructed sfnt size for this untransformed fixture. |
-| 20 | 4 | len | Compressed size | [TESTED] 335 bytes. Length of the Brotli stream. |
+| 16 | 4 | len | Total sfnt size | [TESTED] 896 bytes. Reconstructed sfnt size for this untransformed fixture. |
+| 20 | 4 | len | Compressed size | [TESTED] 327 bytes. Length of the Brotli stream. |
 | 24 | 2 | hdr | Major version | [TESTED] 1. Major version of the WOFF file. |
 | 26 | 2 | hdr | Minor version | [TESTED] 0. Minor version of the WOFF file. |
 | 28 | 4 | len | Metadata offset | [TESTED] 0. There is no metadata block. |
@@ -48,10 +50,10 @@ Run `python3.12 docs/anatomy/research/woff2-check.py` to generate and check this
 | 62 | 1 | hdr | maxp flags | [TESTED] 0x04. Known table tag and null transform. |
 | 63 | 1 | len | maxp original length | [TESTED] 32 bytes. UIntBase128 table length. |
 | 64 | 1 | hdr | name flags | [TESTED] 0x05. Known table tag and null transform. |
-| 65 | 2 | len | name original length | [TESTED] 354 bytes. UIntBase128 table length. |
+| 65 | 2 | len | name original length | [TESTED] 342 bytes. UIntBase128 table length. |
 | 67 | 1 | hdr | post flags | [TESTED] 0x07. Known table tag and null transform. |
 | 68 | 1 | len | post original length | [TESTED] 38 bytes. UIntBase128 table length. |
-| 69 | 335 | dat | Compressed font data | [TESTED] 335 stored bytes. One Brotli stream contains all table bytes in directory order. |
+| 69 | 327 | dat | Compressed font data | [TESTED] 327 stored bytes. One Brotli stream contains all table bytes in directory order. |
 <!-- END GENERATED structure -->
 
 ## Reading tour
@@ -59,7 +61,7 @@ Run `python3.12 docs/anatomy/research/woff2-check.py` to generate and check this
 <!-- BEGIN GENERATED tour -->
 1. [TESTED] Read the table count and compressed font data size.
 2. [TESTED] Decode each tag and variable-length size. All tables use their null transform.
-3. [TESTED] Decode one stream, then split its output into the tables in directory order.
+3. [TESTED] Decode one stream and split its output into tables. The name table identifies CODEX Sample.
 <!-- END GENERATED tour -->
 
 ## Limits

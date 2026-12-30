@@ -10,14 +10,16 @@
 
 ## Structure
 
-[TESTED] The 908-byte sample uses two original, unhinted contours. Glyph zero is a rectangle for the missing-glyph outline. The font maps A to a triangle drawn for this fixture. FontTools recovered the outline and metrics. OpenType Sanitizer accepted the font.
+[TESTED] The 896-byte CODEX Sample font uses two original, unhinted contours. Glyph zero is a rectangle for the missing-glyph outline. U+0041 maps to a triangle. The checker reads the frozen sfnt directory, name table, outline records and creation and modification dates.
 
-Run `python3.12 docs/anatomy/research/ttf-check.py` to generate and check this sample. [TESTED] Generation uses FontTools 4.69.1.
+Run `python3 docs/anatomy/research/ttf-check.py` to emit and check this specimen.
+
+The byte constants were made once from the original rectangle and triangle outlines. FontTools and OpenType Sanitizer are optional additional readers.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
-| 0 | 4 | sig | sfnt version | [TESTED] 0x00010000. Identifies the outline flavor. |
+| 0 | 4 | sig | sfnt version | [TESTED] 0x00010000. Identifies the outline flavour. |
 | 4 | 2 | len | Table count | [TESTED] 10. Number of table directory records. |
 | 6 | 2 | len | Search range | [TESTED] 128. Sixteen times the largest power of two no greater than the table count. |
 | 8 | 2 | len | Entry selector | [TESTED] 3. Base-two logarithm of that power. |
@@ -55,21 +57,21 @@ Run `python3.12 docs/anatomy/research/ttf-check.py` to generate and check this s
 | 132 | 4 | len | maxp offset | [TESTED] Byte 264. Position from the file start. |
 | 136 | 4 | len | maxp length | [TESTED] 32 bytes. Table size excluding padding. |
 | 140 | 4 | hdr | name tag | [TESTED] name. Identifies the table. |
-| 144 | 4 | chk | name checksum | [TESTED] 0x05C34976. Sum of padded big-endian words. |
+| 144 | 4 | chk | name checksum | [TESTED] 0xB2CD719F. Sum of padded big-endian words. |
 | 148 | 4 | len | name offset | [TESTED] Byte 512. Position from the file start. |
-| 152 | 4 | len | name length | [TESTED] 354 bytes. Table size excluding padding. |
+| 152 | 4 | len | name length | [TESTED] 342 bytes. Table size excluding padding. |
 | 156 | 4 | hdr | post tag | [TESTED] post. Identifies the table. |
 | 160 | 4 | chk | post checksum | [TESTED] 0x00280000. Sum of padded big-endian words. |
-| 164 | 4 | len | post offset | [TESTED] Byte 868. Position from the file start. |
+| 164 | 4 | len | post offset | [TESTED] Byte 856. Position from the file start. |
 | 168 | 4 | len | post length | [TESTED] 38 bytes. Table size excluding padding. |
 | 172 | 4 | hdr | Format version | [TESTED] 1. Table version. |
 | 176 | 4 | hdr | Font revision | [TESTED] 1. Revision of the generated font. |
-| 180 | 4 | chk | Whole-font adjustment | [TESTED] 0xCB2A1495. Makes the entire font sum to 0xB1B0AFBA. |
+| 180 | 4 | chk | Whole-font adjustment | [TESTED] 0x7115C45B. Makes the entire font sum to 0xB1B0AFBA. |
 | 184 | 4 | sig | head magic | [TESTED] 0x5F0F3CF5. Required magic number. |
 | 188 | 2 | hdr | Font flags | [TESTED] 0x0003. Properties of the outline and layout. |
 | 190 | 2 | len | Units per em | [TESTED] 1000. Design units per em. |
-| 192 | 8 | hdr | Creation time | [TESTED] 3800000000. Seconds since 1904-01-01. |
-| 200 | 8 | hdr | Modification time | [TESTED] 3800000000. Seconds since 1904-01-01. |
+| 192 | 8 | hdr | Creation time | [TESTED] 2024-05-31 11:33:20 UTC. Seconds since 1904-01-01. |
+| 200 | 8 | hdr | Modification time | [TESTED] 2024-05-31 11:33:20 UTC. Seconds since 1904-01-01. |
 | 208 | 2 | hdr | Minimum X | [TESTED] 50. Left bound in design units. |
 | 210 | 2 | hdr | Minimum Y | [TESTED] 0. Bottom bound in design units. |
 | 212 | 2 | hdr | Maximum X | [TESTED] 450. Right bound in design units. |
@@ -105,7 +107,7 @@ Run `python3.12 docs/anatomy/research/ttf-check.py` to generate and check this s
 | 479 | 2 | dat | Glyph 0 point 1 X delta | [TESTED] 400. Difference from the previous point on this axis. |
 | 481 | 2 | dat | Glyph 0 point 3 X delta | [TESTED] -400. Difference from the previous point on this axis. |
 | 483 | 2 | dat | Glyph 0 point 2 Y delta | [TESTED] 500. Difference from the previous point on this axis. |
-| 485 | 1 | gap | Glyph 0 padding | [TESTED] 1 zero bytes. Aligns the next glyph offset. |
+| 485 | 1 | gap | Glyph 0 padding | [TESTED] 1 zero byte. Aligns the next glyph offset. |
 | 486 | 2 | len | Glyph 1 contours | [TESTED] 1 contour. Positive count indicates a simple glyph. |
 | 488 | 2 | hdr | Glyph 1 Minimum X | [TESTED] 50. Glyph bound in design units. |
 | 490 | 2 | hdr | Glyph 1 Minimum Y | [TESTED] 0. Glyph bound in design units. |
@@ -120,12 +122,12 @@ Run `python3.12 docs/anatomy/research/ttf-check.py` to generate and check this s
 | 504 | 2 | dat | Glyph 1 point 1 X delta | [TESTED] 400. Difference from the previous point on this axis. |
 | 506 | 1 | dat | Glyph 1 point 2 X delta | [TESTED] -200. Difference from the previous point on this axis. |
 | 507 | 2 | dat | Glyph 1 point 2 Y delta | [TESTED] 550. Difference from the previous point on this axis. |
-| 509 | 1 | gap | Glyph 1 padding | [TESTED] 1 zero bytes. Aligns the next glyph offset. |
+| 509 | 1 | gap | Glyph 1 padding | [TESTED] 1 zero byte. Aligns the next glyph offset. |
 | 510 | 2 | gap | Table alignment | [TESTED] 2 zero bytes. Aligns the next table. |
-| 512 | 354 | dat | name data | [TESTED] 354 bytes. Font names in platform-specific string encodings. |
-| 866 | 2 | gap | Table alignment | [TESTED] 2 zero bytes. Aligns the next table. |
-| 868 | 38 | dat | post data | [TESTED] 38 bytes. PostScript metrics and optional glyph names. |
-| 906 | 2 | gap | Final table padding | [TESTED] 2 zero bytes. Rounds the file to a whole word. |
+| 512 | 342 | str | Font family | [TESTED] CODEX Sample. Font names in platform-specific string encodings. |
+| 854 | 2 | gap | Table alignment | [TESTED] 2 zero bytes. Aligns the next table. |
+| 856 | 38 | dat | post data | [TESTED] 38 bytes. PostScript metrics and optional glyph names. |
+| 894 | 2 | gap | Final table padding | [TESTED] 2 zero bytes. Rounds the file to a whole word. |
 <!-- END GENERATED structure -->
 
 ## Reading tour

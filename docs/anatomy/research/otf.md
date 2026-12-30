@@ -10,29 +10,31 @@
 
 ## Structure
 
-[TESTED] The 916-byte sample draws two original glyphs, a rectangular missing-glyph outline and a triangular A. The checker builds the CFF charstrings from those points. FontTools recovered the expected outline and metrics, and OpenType Sanitizer accepted the file.
+[TESTED] The 900-byte CODEX Sample font stores a rectangular missing-glyph outline and a triangular A in CFF charstrings. The checker reads the frozen sfnt directory, family name, CFF indexes and font dates.
 
-Run `python3.12 docs/anatomy/research/otf-check.py` to generate and check this sample. [TESTED] Generation uses FontTools 4.69.1.
+Run `python3 docs/anatomy/research/otf-check.py` to emit and check this specimen.
+
+The byte constants were made once from the original rectangle and triangle outlines. FontTools and OpenType Sanitizer are optional additional readers.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
-| 0 | 4 | sig | sfnt version | [TESTED] OTTO. Identifies the outline flavor. |
+| 0 | 4 | sig | sfnt version | [TESTED] OTTO. Identifies the outline flavour. |
 | 4 | 2 | len | Table count | [TESTED] 9. Number of table directory records. |
 | 6 | 2 | len | Search range | [TESTED] 128. Sixteen times the largest power of two no greater than the table count. |
 | 8 | 2 | len | Entry selector | [TESTED] 3. Base-two logarithm of that power. |
 | 10 | 2 | len | Range shift | [TESTED] 16. Directory byte length minus the search range. |
 | 12 | 4 | hdr | CFF tag | [TESTED] CFF followed by a space. Identifies the table. |
-| 16 | 4 | chk | CFF checksum | [TESTED] 0xA988A73F. Sum of padded big-endian words. |
-| 20 | 4 | len | CFF offset | [TESTED] Byte 792. Position from the file start. |
-| 24 | 4 | len | CFF length | [TESTED] 113 bytes. Table size excluding padding. |
+| 16 | 4 | chk | CFF checksum | [TESTED] 0x837777AF. Sum of padded big-endian words. |
+| 20 | 4 | len | CFF offset | [TESTED] Byte 780. Position from the file start. |
+| 24 | 4 | len | CFF length | [TESTED] 110 bytes. Table size excluding padding. |
 | 28 | 4 | hdr | OS/2 tag | [TESTED] OS/2. Identifies the table. |
 | 32 | 4 | chk | OS/2 checksum | [TESTED] 0x452143D1. Sum of padded big-endian words. |
 | 36 | 4 | len | OS/2 offset | [TESTED] Byte 256. Position from the file start. |
 | 40 | 4 | len | OS/2 length | [TESTED] 96 bytes. Table size excluding padding. |
 | 44 | 4 | hdr | cmap tag | [TESTED] cmap. Identifies the table. |
 | 48 | 4 | chk | cmap checksum | [TESTED] 0x000C0094. Sum of padded big-endian words. |
-| 52 | 4 | len | cmap offset | [TESTED] Byte 708. Position from the file start. |
+| 52 | 4 | len | cmap offset | [TESTED] Byte 696. Position from the file start. |
 | 56 | 4 | len | cmap length | [TESTED] 52 bytes. Table size excluding padding. |
 | 60 | 4 | hdr | head tag | [TESTED] head. Identifies the table. |
 | 64 | 4 | chk | head checksum | [TESTED] 0x26090F06. Sum of padded big-endian words. |
@@ -44,28 +46,28 @@ Run `python3.12 docs/anatomy/research/otf-check.py` to generate and check this s
 | 88 | 4 | len | hhea length | [TESTED] 36 bytes. Table size excluding padding. |
 | 92 | 4 | hdr | hmtx tag | [TESTED] hmtx. Identifies the table. |
 | 96 | 4 | chk | hmtx checksum | [TESTED] 0x02260032. Sum of padded big-endian words. |
-| 100 | 4 | len | hmtx offset | [TESTED] Byte 908. Position from the file start. |
+| 100 | 4 | len | hmtx offset | [TESTED] Byte 892. Position from the file start. |
 | 104 | 4 | len | hmtx length | [TESTED] 6 bytes. Table size excluding padding. |
 | 108 | 4 | hdr | maxp tag | [TESTED] maxp. Identifies the table. |
 | 112 | 4 | chk | maxp checksum | [TESTED] 0x00025000. Sum of padded big-endian words. |
 | 116 | 4 | len | maxp offset | [TESTED] Byte 248. Position from the file start. |
 | 120 | 4 | len | maxp length | [TESTED] 6 bytes. Table size excluding padding. |
 | 124 | 4 | hdr | name tag | [TESTED] name. Identifies the table. |
-| 128 | 4 | chk | name checksum | [TESTED] 0x05C34976. Sum of padded big-endian words. |
+| 128 | 4 | chk | name checksum | [TESTED] 0xB2CD719F. Sum of padded big-endian words. |
 | 132 | 4 | len | name offset | [TESTED] Byte 352. Position from the file start. |
-| 136 | 4 | len | name length | [TESTED] 354 bytes. Table size excluding padding. |
+| 136 | 4 | len | name length | [TESTED] 342 bytes. Table size excluding padding. |
 | 140 | 4 | hdr | post tag | [TESTED] post. Identifies the table. |
 | 144 | 4 | chk | post checksum | [TESTED] 0x00030000. Sum of padded big-endian words. |
-| 148 | 4 | len | post offset | [TESTED] Byte 760. Position from the file start. |
+| 148 | 4 | len | post offset | [TESTED] Byte 748. Position from the file start. |
 | 152 | 4 | len | post length | [TESTED] 32 bytes. Table size excluding padding. |
 | 156 | 4 | hdr | Format version | [TESTED] 1. Table version. |
 | 160 | 4 | hdr | Font revision | [TESTED] 1. Revision of the generated font. |
-| 164 | 4 | chk | Whole-font adjustment | [TESTED] 0xA354B01A. Makes the entire font sum to 0xB1B0AFBA. |
+| 164 | 4 | chk | Whole-font adjustment | [TESTED] 0x9562BF2B. Makes the entire font sum to 0xB1B0AFBA. |
 | 168 | 4 | sig | head magic | [TESTED] 0x5F0F3CF5. Required magic number. |
 | 172 | 2 | hdr | Font flags | [TESTED] 0x0003. Properties of the outline and layout. |
 | 174 | 2 | len | Units per em | [TESTED] 1000. Design units per em. |
-| 176 | 8 | hdr | Creation time | [TESTED] 3800000000. Seconds since 1904-01-01. |
-| 184 | 8 | hdr | Modification time | [TESTED] 3800000000. Seconds since 1904-01-01. |
+| 176 | 8 | hdr | Creation time | [TESTED] 2024-05-31 11:33:20 UTC. Seconds since 1904-01-01. |
+| 184 | 8 | hdr | Modification time | [TESTED] 2024-05-31 11:33:20 UTC. Seconds since 1904-01-01. |
 | 192 | 2 | hdr | Minimum X | [TESTED] 50. Left bound in design units. |
 | 194 | 2 | hdr | Minimum Y | [TESTED] 0. Bottom bound in design units. |
 | 196 | 2 | hdr | Maximum X | [TESTED] 450. Right bound in design units. |
@@ -80,34 +82,34 @@ Run `python3.12 docs/anatomy/research/otf-check.py` to generate and check this s
 | 248 | 6 | dat | maxp data | [TESTED] 6 bytes. Glyph count and, for TrueType outlines, interpreter limits. |
 | 254 | 2 | gap | Table alignment | [TESTED] 2 zero bytes. Aligns the next table. |
 | 256 | 96 | dat | OS/2 data | [TESTED] 96 bytes. Metrics, character coverage and font classification. |
-| 352 | 354 | dat | name data | [TESTED] 354 bytes. Font names in platform-specific string encodings. |
-| 706 | 2 | gap | Table alignment | [TESTED] 2 zero bytes. Aligns the next table. |
-| 708 | 52 | dat | cmap data | [TESTED] 52 bytes. Maps character codes to glyph IDs. |
-| 760 | 32 | dat | post data | [TESTED] 32 bytes. PostScript metrics and optional glyph names. |
-| 792 | 1 | hdr | CFF major version | [TESTED] 1. CFF major version number. |
-| 793 | 1 | hdr | CFF minor version | [TESTED] 0. CFF minor version number. |
-| 794 | 1 | hdr | CFF header size | [TESTED] 4. Offset of the Name INDEX relative to CFF. |
-| 795 | 1 | hdr | CFF offset size | [TESTED] 1. Offset width in bytes. |
-| 796 | 2 | len | Name INDEX count | [TESTED] 1. Number of objects in this INDEX. |
-| 798 | 1 | len | Name INDEX offset width | [TESTED] 1 bytes. Width of INDEX offsets. |
-| 799 | 1 | len | Name INDEX offset 0 | [TESTED] 1. One-based position in the object data. |
-| 800 | 1 | len | Name INDEX offset 1 | [TESTED] 21. One-based position in the object data. |
-| 801 | 20 | dat | Name INDEX objects | [TESTED] 20 bytes. Object data addressed by the offsets. |
-| 821 | 2 | len | Top DICT INDEX count | [TESTED] 1. Number of objects in this INDEX. |
-| 823 | 1 | len | Top DICT INDEX offset width | [TESTED] 1 bytes. Width of INDEX offsets. |
-| 824 | 1 | len | Top DICT INDEX offset 0 | [TESTED] 1. One-based position in the object data. |
-| 825 | 1 | len | Top DICT INDEX offset 1 | [TESTED] 25. One-based position in the object data. |
-| 826 | 24 | dat | Top DICT INDEX objects | [TESTED] 24 bytes. Object data addressed by the offsets. |
-| 850 | 2 | len | String INDEX count | [TESTED] 1. Number of objects in this INDEX. |
-| 852 | 1 | len | String INDEX offset width | [TESTED] 1 bytes. Width of INDEX offsets. |
-| 853 | 1 | len | String INDEX offset 0 | [TESTED] 1. One-based position in the object data. |
-| 854 | 1 | len | String INDEX offset 1 | [TESTED] 15. One-based position in the object data. |
-| 855 | 14 | dat | String INDEX objects | [TESTED] 14 bytes. Object data addressed by the offsets. |
-| 869 | 2 | len | Global Subr INDEX count | [TESTED] 0. Number of objects in this INDEX. |
-| 871 | 34 | dat | Remaining CFF data | [TESTED] 34 bytes. Top DICT addresses these structures, including the CharStrings INDEX. |
-| 905 | 3 | gap | Table alignment | [TESTED] 3 zero bytes. Aligns the next table. |
-| 908 | 6 | dat | hmtx data | [TESTED] 6 bytes. Per-glyph advance widths and left side bearings. |
-| 914 | 2 | gap | Final table padding | [TESTED] 2 zero bytes. Rounds the file to a whole word. |
+| 352 | 342 | str | Font family | [TESTED] CODEX Sample. Font names in platform-specific string encodings. |
+| 694 | 2 | gap | Table alignment | [TESTED] 2 zero bytes. Aligns the next table. |
+| 696 | 52 | dat | cmap data | [TESTED] 52 bytes. Maps character codes to glyph IDs. |
+| 748 | 32 | dat | post data | [TESTED] 32 bytes. PostScript metrics and optional glyph names. |
+| 780 | 1 | hdr | CFF major version | [TESTED] 1. CFF major version number. |
+| 781 | 1 | hdr | CFF minor version | [TESTED] 0. CFF minor version number. |
+| 782 | 1 | hdr | CFF header size | [TESTED] 4. Offset of the Name INDEX relative to CFF. |
+| 783 | 1 | hdr | CFF offset size | [TESTED] 1. Offset width in bytes. |
+| 784 | 2 | len | Name INDEX count | [TESTED] 1. Number of objects in this INDEX. |
+| 786 | 1 | len | Name INDEX offset width | [TESTED] 1 bytes. Width of INDEX offsets. |
+| 787 | 1 | len | Name INDEX offset 0 | [TESTED] 1. One-based position in the object data. |
+| 788 | 1 | len | Name INDEX offset 1 | [TESTED] 20. One-based position in the object data. |
+| 789 | 19 | dat | Name INDEX objects | [TESTED] 19 bytes. Object data addressed by the offsets. |
+| 808 | 2 | len | Top DICT INDEX count | [TESTED] 1. Number of objects in this INDEX. |
+| 810 | 1 | len | Top DICT INDEX offset width | [TESTED] 1 bytes. Width of INDEX offsets. |
+| 811 | 1 | len | Top DICT INDEX offset 0 | [TESTED] 1. One-based position in the object data. |
+| 812 | 1 | len | Top DICT INDEX offset 1 | [TESTED] 25. One-based position in the object data. |
+| 813 | 24 | dat | Top DICT INDEX objects | [TESTED] 24 bytes. Object data addressed by the offsets. |
+| 837 | 2 | len | String INDEX count | [TESTED] 1. Number of objects in this INDEX. |
+| 839 | 1 | len | String INDEX offset width | [TESTED] 1 bytes. Width of INDEX offsets. |
+| 840 | 1 | len | String INDEX offset 0 | [TESTED] 1. One-based position in the object data. |
+| 841 | 1 | len | String INDEX offset 1 | [TESTED] 13. One-based position in the object data. |
+| 842 | 12 | dat | String INDEX objects | [TESTED] 12 bytes. Object data addressed by the offsets. |
+| 854 | 2 | len | Global Subr INDEX count | [TESTED] 0. Number of objects in this INDEX. |
+| 856 | 34 | dat | Remaining CFF data | [TESTED] 34 bytes. Top DICT addresses these structures, including the CharStrings INDEX. |
+| 890 | 2 | gap | Table alignment | [TESTED] 2 zero bytes. Aligns the next table. |
+| 892 | 6 | dat | hmtx data | [TESTED] 6 bytes. Per-glyph advance widths and left side bearings. |
+| 898 | 2 | gap | Final table padding | [TESTED] 2 zero bytes. Rounds the file to a whole word. |
 <!-- END GENERATED structure -->
 
 ## Reading tour

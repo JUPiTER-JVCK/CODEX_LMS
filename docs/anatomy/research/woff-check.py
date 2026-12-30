@@ -3,12 +3,13 @@
 import struct
 import zlib
 
-from font_fixture import add_slice, check_outlines, font_bytes, sfnt_index, table_checksum
+from fixed_bytes import TTF, WOFF
+from font_fixture import add_slice, check_outlines, font_family, sfnt_index, table_checksum
 from research_model import Sample, require
 
 
 def make_sample():
-    raw = font_bytes(wrapper="woff")
+    raw = WOFF
     fields = struct.unpack_from(">4s4sIHHIHHIIIII", raw)
     sig, flavor, length, count, reserved, total, major, minor, *optional = fields
     require((sig, flavor, length, reserved) == (b"wOFF", b"\x00\x01\x00\x00", len(raw), 0)
@@ -49,7 +50,7 @@ def make_sample():
     require([t[1] for t in tables] == sorted(t[1] for t in tables), "Unsorted WOFF directory")
     require(total == 12 + 16 * count + sum((t[3] + 3) & ~3 for t in tables), "Wrong reconstructed size")
     require(any(stored < size for _, _, stored, size, _ in tables), "Fixture has no compressed table")
-    original_sfnt = font_bytes()
+    original_sfnt = TTF
     _, sfnt_tables = sfnt_index(original_sfnt)
     require(len(original_sfnt) == total and len(sfnt_tables) == count, "Wrong source sfnt size")
     for offset, name, stored, original, checksum in sorted(tables):
@@ -68,7 +69,8 @@ def make_sample():
         _, source_offset, source_size = sfnt_tables[name]
         require(decoded == original_sfnt[source_offset:source_offset + source_size],
                 f"WOFF changed original sfnt table {name}")
-        add_slice(s, raw, stored, "dat", f"{name} bytes", f"{stored} bytes",
+        label = font_family(decoded) if name == "name" else f"{stored} bytes"
+        add_slice(s, raw, stored, "dat", f"{name} bytes", label,
                   "This table uses zlib compression." if stored < original else "This table is stored raw.")
     if len(s.data) < length:
         padding = raw[len(s.data):]

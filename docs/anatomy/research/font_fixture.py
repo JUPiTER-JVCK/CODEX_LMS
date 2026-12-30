@@ -1,21 +1,16 @@
 """Draw the two Wave B glyphs and check their sfnt tables."""
 
+from datetime import datetime, timedelta, timezone
 from io import BytesIO
 import struct
 import sys
 
-from fontTools.fontBuilder import FontBuilder
-from fontTools.pens.recordingPen import RecordingPen
-from fontTools.pens.t2CharStringPen import T2CharStringPen
-from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.ttLib import TTFont
-
+from fixed_bytes import OTF, TTF
 from research_model import Sample, bit, outside, require
 from wave_b_checks import sample_file
 
 
-FAMILY = "Wave B Fixture"
-CFF_NAME = "WaveBFixture-Regular"
+FAMILY = "CODEX Sample"
 GLYPHS = {
     ".notdef": ((50, 0), (450, 0), (450, 500), (50, 500)),
     "A": ((50, 0), (450, 0), (250, 550)),
@@ -33,51 +28,6 @@ TABLE_DESCRIPTIONS = {
     "name": "Font names in platform-specific string encodings.",
     "post": "PostScript metrics and optional glyph names.",
 }
-
-
-def draw(pen, points):
-    pen.moveTo(points[0])
-    for point in points[1:]:
-        pen.lineTo(point)
-    pen.closePath()
-
-
-def font_bytes(*, cff=False, wrapper=None):
-    f = FontBuilder(1000, isTTF=not cff)
-    f.setupGlyphOrder(list(GLYPHS))
-    f.setupCharacterMap({65: "A"})
-    if cff:
-        charstrings = {}
-        for name, points in GLYPHS.items():
-            pen = T2CharStringPen(500, None)
-            draw(pen, points)
-            charstrings[name] = pen.getCharString()
-        f.setupCFF(CFF_NAME, {"FullName": FAMILY, "FamilyName": FAMILY, "Weight": "Regular"},
-                   charstrings, {})
-    else:
-        glyphs = {}
-        for name, points in GLYPHS.items():
-            pen = TTGlyphPen(None)
-            draw(pen, points)
-            glyphs[name] = pen.glyph()
-        f.setupGlyf(glyphs)
-    f.setupHorizontalMetrics({name: (500, 50) for name in GLYPHS})
-    f.setupHorizontalHeader(ascent=800, descent=-200)
-    f.setupNameTable({
-        "familyName": FAMILY, "styleName": "Regular", "uniqueFontIdentifier": "WaveBFixture-1",
-        "fullName": FAMILY, "psName": CFF_NAME, "version": "Version 1.000",
-    })
-    f.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800, usWinDescent=200)
-    f.setupPost()
-    f.font["head"].created = f.font["head"].modified = 3_800_000_000
-    f.font.recalcTimestamp = False
-    f.font.flavor = wrapper
-    if wrapper == "woff2":
-        from fontTools.ttLib.woff2 import WOFF2FlavorData
-        f.font.flavorData = WOFF2FlavorData(transformedTables=set())
-    target = BytesIO()
-    f.font.save(target)
-    return target.getvalue()
 
 
 def sum_words(data):
@@ -108,6 +58,20 @@ def sfnt_index(raw):
     require(list(tables) == sorted(tables) and sum_words(raw) == 0xB1B0AFBA,
             "Unsorted table directory or bad whole-font checksum")
     return flavor, tables
+
+
+def font_family(raw):
+    version, count, storage = struct.unpack_from(">HHH", raw)
+    require(version == 0 and 6 + count * 12 <= storage <= len(raw), "Bad name table directory")
+    names = set()
+    for platform, _, _, name_id, length, offset in struct.iter_unpack(">6H", raw[6:6 + count * 12]):
+        if name_id != 1:
+            continue
+        first = storage + offset
+        require(first + length <= len(raw), "Bad font-family string extent")
+        names.add(raw[first:first + length].decode("mac_roman" if platform == 1 else "utf-16-be"))
+    require(names == {FAMILY}, "Unexpected family name")
+    return FAMILY
 
 
 def add_slice(s, data, size, kind, name, val, desc):
@@ -144,6 +108,9 @@ def add_head(s, raw, offset):
             "Whole-font adjustment", "head magic", "Font flags", "Macintosh style"} else str(value)
         if name in {"Format version", "Font revision"}:
             shown = f"{value / 65536:g}"
+        if name in {"Creation time", "Modification time"}:
+            date = datetime(1904, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=value)
+            shown = date.strftime("%Y-%m-%d %H:%M:%S UTC")
         flags = None
         if name == "Font flags":
             flags = [
@@ -241,14 +208,14 @@ def add_glyf(s, raw, offsets):
 
 
 def map_sfnt(filename, fmt, *, cff):
-    raw = font_bytes(cff=cff)
+    raw = OTF if cff else TTF
     flavor, tables = sfnt_index(raw)
-    require(flavor == (b"OTTO" if cff else b"\0\x01\0\0"), "Wrong sfnt outline flavor")
+    require(flavor == (b"OTTO" if cff else b"\0\x01\0\0"), "Wrong sfnt outline flavour")
     s = Sample(filename, fmt)
     s.group("Offset table")
     values = struct.unpack_from(">HHHH", raw, 4)
     add_slice(s, raw, 4, "sig", "sfnt version", "OTTO" if cff else "0x00010000",
-              "Identifies the outline flavor.")
+              "Identifies the outline flavour.")
     for i, (name, meaning) in enumerate([
         ("Table count", "Number of table directory records."),
         ("Search range", "Sixteen times the largest power of two no greater than the table count."),
@@ -282,6 +249,9 @@ def map_sfnt(filename, fmt, *, cff):
             add_glyf(s, raw, offsets)
         elif tag == "CFF ":
             add_cff(s, raw, offset, length)
+        elif tag == "name":
+            add_slice(s, raw, length, "str", "Font family", font_family(raw[offset:offset + length]),
+                      TABLE_DESCRIPTIONS[tag])
         elif tag == "loca":
             head_offset = tables["head"][1]
             loc_format = struct.unpack_from(">h", raw, head_offset + 50)[0]
@@ -312,7 +282,24 @@ def map_sfnt(filename, fmt, *, cff):
 
 
 def check_outlines(s):
+    try:
+        from fontTools.pens.recordingPen import RecordingPen
+        from fontTools.ttLib import TTFont
+        if s.model["fmt"] == "woff2":
+            import brotli  # noqa: F401 (needed by FontTools)
+    except ImportError as error:
+        print(f"SKIP FontTools outline and metrics: {error}", file=sys.stderr)
+    else:
+        verify_fonttools(s, TTFont, RecordingPen)
+    with sample_file(s) as path:
+        result = outside(["ots-sanitize", str(path), str(path.with_name("sanitised.sfnt"))], b"")
+        if result is not None:
+            print("PASS OpenType Sanitizer", file=sys.stderr)
+
+
+def verify_fonttools(s, TTFont, RecordingPen):
     font = TTFont(BytesIO(s.data))
+    require(font["name"].getDebugName(1) == FAMILY, "Wrong font family")
     require(font["maxp"].numGlyphs == len(GLYPHS) and font.getBestCmap() == {65: "A"},
             "Wrong glyph count or character map")
     pen = RecordingPen()
@@ -321,7 +308,3 @@ def check_outlines(s):
                 *[("lineTo", (point,)) for point in GLYPHS["A"][1:]], ("closePath", ())]
     require(pen.value == expected and font["hmtx"]["A"] == (500, 50), "Wrong outline or metrics")
     print("PASS FontTools outline and metrics", file=sys.stderr)
-    with sample_file(s) as path:
-        result = outside(["ots-sanitize", str(path), str(path.with_name("sanitised.sfnt"))], b"")
-        if result is not None:
-            print("PASS OpenType Sanitizer", file=sys.stderr)

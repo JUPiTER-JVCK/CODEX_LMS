@@ -2,22 +2,22 @@
 
 import gzip
 import hashlib
-from io import BytesIO
 import struct
 import sys
 import zlib
 
+from fixed_bytes import RPM_GZIP
 from research_model import Sample, bit, outside, require
 from wave_b_checks import sample_file
 
 
-NAME = b"wave-b"
-PATH = b"/usr/share/wave-b/note.txt"
-PAYLOAD = b"Wave B\n"
+NAME = b"codex-sample"
+PATH = b"/usr/share/codex-sample/note.txt"
+PAYLOAD = b"CODEX Sample\n"
 TIME = 1_700_000_000
 RPM_HEADER = bytes.fromhex("8e ad e8 01 00 00 00 00")
 LEAD = (bytes.fromhex("ed ab ee db 03 00 00 00 00 ff") +
-        b"wave-b-1-1".ljust(66, b"\0") + struct.pack(">HH", 1, 5) + bytes(16))
+        b"codex-sample-1-1".ljust(66, b"\0") + struct.pack(">HH", 1, 5) + bytes(16))
 
 
 def digest(method, data):
@@ -62,18 +62,13 @@ def make_header(region_tag, values):
 
 def make_fixture():
     archive = newc_entry(b"." + PATH, PAYLOAD) + newc_entry(b"TRAILER!!!", b"", trailer=True)
-    output = BytesIO()
-    with gzip.GzipFile(fileobj=output, mode="wb", filename="", mtime=0, compresslevel=9) as gz:
-        gz.write(archive)
-    stored = output.getvalue()
-    # Keep the UNIX OS byte used by the reference RPM issuer.
-    stored = stored[:9] + b"\x03" + stored[10:]
+    stored = RPM_GZIP
 
     metadata, tags = make_header(63, [
         (100, 8, "Locales", (b"C",)), (1000, 6, "Name", NAME),
         (1001, 6, "Version", b"1"), (1002, 6, "Release", b"1"),
         (1004, 9, "Summary", (b"File anatomy fixture",)),
-        (1005, 9, "Description", (b"One text file for the Wave B format map.",)),
+        (1005, 9, "Description", (b"One text file for the sample package.",)),
         (1006, 4, "Build time", TIME), (1007, 6, "Build host", b"sample.invalid"),
         (1009, 4, "Installed size", len(PAYLOAD)), (1014, 6, "Licence", b"CC0-1.0"),
         (1016, 9, "Group", (b"Unspecified",)), (1021, 6, "OS", b"linux"),
@@ -83,7 +78,7 @@ def make_fixture():
         (1035, 8, "File SHA-256", (digest("sha256", PAYLOAD).hexdigest().encode(),)),
         (1036, 8, "File link targets", (b"",)), (1037, 4, "File flags", (0,)),
         (1039, 8, "File owners", (b"root",)), (1040, 8, "File groups", (b"root",)),
-        (1044, 6, "Source RPM name", b"wave-b-1-1.src.rpm"),
+        (1044, 6, "Source RPM name", b"codex-sample-1-1.src.rpm"),
         (1045, 4, "File verify flags", (0xFFFFFFFF,)), (1047, 8, "Provides names", (NAME,)),
         (1048, 4, "Requires flags", (16777226, 16777226, 16777226)),
         (1049, 8, "Requires names", (b"rpmlib(CompressedFileNames)", b"rpmlib(FileDigests)",
@@ -93,7 +88,7 @@ def make_fixture():
         (1096, 4, "File inode numbers", (1,)), (1097, 8, "File languages", (b"",)),
         (1112, 4, "Provides flags", (8,)), (1113, 8, "Provides versions", (b"1-1",)),
         (1116, 4, "Directory index", (0,)), (1117, 8, "Base names", (b"note.txt",)),
-        (1118, 8, "Directory names", (b"/usr/share/wave-b/",)),
+        (1118, 8, "Directory names", (b"/usr/share/codex-sample/",)),
         (1122, 6, "Compiler flags", b"-O2 -g"), (1124, 6, "Payload format", b"cpio"),
         (1125, 6, "Payload compressor", b"gzip"), (1126, 6, "Payload compression level", b"9"),
         (1132, 6, "Platform", b"noarch-vendor-linux"), (1140, 4, "File colour", (0,)),
@@ -123,7 +118,7 @@ def make_sample(signature, sig_tags, metadata, tags, payload):
         (5, 6, "hdr", "Lead minor version", "0", "Historical lead minor version."),
         (6, 8, "hdr", "Package type", "0 (binary package)", "Binary RPM rather than source RPM."),
         (8, 10, "hdr", "Legacy architecture code", "255", "Legacy field. Use the main header architecture."),
-        (10, 76, "str", "Legacy package name", "wave-b-1-1", "NUL-terminated and padded with zeros."),
+        (10, 76, "str", "Legacy package name", "codex-sample-1-1", "NUL-terminated and padded with zeros."),
         (76, 78, "hdr", "Legacy OS code", "1", "Legacy operating-system field."),
         (78, 80, "hdr", "Legacy signature type", "5", "Signature header form."),
         (80, 96, "hdr", "Reserved lead bytes", "16 zero bytes", "Reserved area."),

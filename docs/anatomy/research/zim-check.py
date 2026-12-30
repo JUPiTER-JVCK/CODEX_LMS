@@ -8,34 +8,25 @@ import tempfile
 import uuid
 import zlib
 
+from fixed_bytes import ZIM_PNG
 from research_model import Sample, bit, outside, require
 
 
 FILE_UUID = uuid.UUID("12476789-abcd-4123-8def-0123456789ab")
 PATH = b"a.txt"
-TITLE = b"Wave A"
-PAYLOAD = b"wave A\n"
+TITLE = b"CODEX Sample"
+PAYLOAD = b"CODEX Sample\n"
 MIMES = (b"text/plain", b"image/png")
 NO_PAGE = 0xFFFFFFFF
 PNG_MAGIC = bytes.fromhex("89 50 4e 47 0d 0a 1a 0a")
 SCANLINES = bytes(48 * (1 + 48 // 8))
 
 
-def png_chunk(kind, data):
-    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
-
-
-def make_illustration():
-    header = struct.pack(">IIBBBBB", 48, 48, 1, 0, 0, 0, 0)
-    return (PNG_MAGIC + png_chunk(b"IHDR", header)
-            + png_chunk(b"IDAT", zlib.compress(SCANLINES, 9)) + png_chunk(b"IEND", b""))
-
-
 def records():
     metadata = {
         b"Creator": b"Codex", b"Date": b"2026-12-30", b"Description": b"A small text archive.",
-        b"Illustration_48x48@1": make_illustration(), b"Language": b"eng",
-        b"Name": b"wave_a", b"Publisher": b"CODEX_LMS", b"Title": b"Wave A",
+        b"Illustration_48x48@1": ZIM_PNG, b"Language": b"eng",
+        b"Name": b"codex_sample", b"Publisher": b"CODEX_LMS", b"Title": b"CODEX Sample",
     }
     return [(b"C", PATH, TITLE, 0, PAYLOAD)] + [
         (b"M", name, b"", int(name == b"Illustration_48x48@1"), value)

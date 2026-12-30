@@ -33,6 +33,7 @@ class Sample:
         fields = self.model["fields"]
         gi = len(self.model["groups"]) - 1
         group = self.model["groups"][gi]
+        val = "1 zero byte" if val == "1 zero bytes" else val
         field = dict(o=len(self.data), n=len(encoded), k=k, name=name, val=val, desc=desc, gi=gi)
         if bits:
             field["bits"] = bits
@@ -107,7 +108,7 @@ class Sample:
 
     def finish(self, script_file):
         self.check()
-        finish_document(script_file, self.sections(), self.record())
+        finish_document(script_file, self.sections(), {"samples": [{"id": "sample", **self.record()}]})
 
 
 def finish_samples(script_file, samples):

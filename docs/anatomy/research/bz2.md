@@ -10,7 +10,9 @@
 
 ## Structure
 
-[TESTED] The 50-byte sample contains one block encoding seven text bytes. Run `python3 docs/anatomy/research/bz2-check.py`. Python's `bz2` makes and opens the stream. The checker recomputes both CRCs, then compares output from the `bzip2` command. Byte 39 is shared by the block and end marker. The map describes bit boundaries inside whole-byte fields.
+[TESTED] The 50-byte sample contains one frozen bzip2 block encoding seven text bytes. The checker decodes it with the standard library, recomputes both CRCs and compares a second decode if the bzip2 command is installed. Byte 39 is shared by the block and end marker.
+
+Run `python3 docs/anatomy/research/bz2-check.py` to emit and check this specimen.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |

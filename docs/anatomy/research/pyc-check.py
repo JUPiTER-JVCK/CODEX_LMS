@@ -8,6 +8,7 @@ import marshal
 import struct
 import sys
 
+from fixed_bytes import PYC
 from research_model import Sample, bit, require
 from wave_b_checks import sample_file
 
@@ -18,12 +19,7 @@ FLAGS = 3
 
 
 def make_sample():
-    require(sys.implementation.name == "cpython" and sys.version_info[:2] == (3, 12),
-            "Generate this fixture with CPython 3.12")
-    require(importlib.util.MAGIC_NUMBER == MAGIC, "Unexpected CPython 3.12 magic")
-    code = compile(SOURCE, "wave_b.py", "exec", dont_inherit=True, optimize=0)
-    # A named reference keeps marshal's reference flag choices stable.
-    raw = marshal.dumps(code)
+    raw = PYC[16:]
     s = Sample("sample.pyc", "pyc")
     s.group("PYC header")
     s.add("sig", "CPython magic", "CB 0D 0D 0A", "Identifies this CPython 3.12 bytecode format.", MAGIC)
@@ -33,7 +29,7 @@ def make_sample():
               bit(1, 1, "Check source", "Check source before using the cache.", {1: "Checked"}),
               bit(2, 30, "Reserved", "Unused flag bits."),
           ])
-    digest = importlib.util.source_hash(SOURCE)
+    digest = PYC[8:16]
     s.add("chk", "Source hash", digest.hex(), "CPython hash of the five source bytes, including LF.", digest)
     s.group("Marshalled code object")
     s.add("dat", "Marshal type", "Code object", "The low seven bits hold type code c. The high bit is a reference flag.",
@@ -50,6 +46,12 @@ def make_sample():
 def verify(s):
     require(s.data[:4] == MAGIC and struct.unpack_from("<I", s.data, 4)[0] == FLAGS,
             "Wrong PYC header")
+    if (sys.implementation.name, sys.version_info[:2]) != ("cpython", (3, 12)):
+        print("SKIP PYC marshal, disassembly and source hash: CPython 3.12 required", file=sys.stderr)
+        return
+    expected = compile(SOURCE, "wave_b.py", "exec", dont_inherit=True, optimize=0)
+    require(importlib.util.MAGIC_NUMBER == MAGIC and marshal.dumps(expected) == PYC[16:],
+            "CPython 3.12 produced different fixture bytecode")
     require(s.data[8:16] == importlib.util.source_hash(SOURCE), "Wrong checked-source hash")
     stream = io.BytesIO(s.data[16:])
     code = marshal.load(stream)

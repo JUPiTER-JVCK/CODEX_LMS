@@ -1,14 +1,36 @@
 """Wrap the original TrueType font as WOFF2 with null table transforms."""
 
-from io import BytesIO
+import ctypes
 import struct
+import sys
 
-import brotli
-from fontTools.ttLib import TTFont
-from fontTools.ttLib.woff2 import woff2KnownTags
+from fixed_bytes import TTF, WOFF2
+from font_fixture import add_slice, check_outlines, font_family, sfnt_index
+from research_model import Sample, bind, bit, library, require
 
-from font_fixture import add_slice, check_outlines, font_bytes, sfnt_index
-from research_model import Sample, bit, require
+
+# Indices used by the fixture, from the WOFF 2.0 known-tag table.
+KNOWN_TAGS = dict(enumerate(("cmap", "head", "hhea", "hmtx", "maxp", "name",
+                             "OS/2", "post", "cvt ", "fpgm", "glyf", "loca")))
+
+
+def decode_brotli(stream, size):
+    try:
+        import brotli
+    except ImportError:
+        lib = library("brotlidec")
+        if lib is None:
+            print("SKIP Brotli table decoding: neither Python Brotli nor libbrotlidec is available", file=sys.stderr)
+            return None
+        unpack = bind(lib, "BrotliDecoderDecompress", ctypes.c_int,
+                      ctypes.c_size_t, ctypes.c_char_p,
+                      ctypes.POINTER(ctypes.c_size_t), ctypes.c_void_p)
+        output = ctypes.create_string_buffer(size)
+        actual = ctypes.c_size_t(size)
+        require(unpack(len(stream), stream, ctypes.byref(actual), output) == 1 and actual.value == size,
+                "Brotli rejected the stream or returned a different size")
+        return output.raw
+    return brotli.decompress(stream)
 
 
 def read_base128(data, offset):
@@ -23,7 +45,7 @@ def read_base128(data, offset):
 
 
 def make_sample():
-    raw = font_bytes(wrapper="woff2")
+    raw = WOFF2
     fields = struct.unpack_from(">4s4sIHHIIHHIIIII", raw)
     sig, flavor, length, count, reserved, total, compressed, major, minor, *optional = fields
     require((sig, flavor, length, reserved) == (b"wOF2", b"\x00\x01\x00\x00", len(raw), 0)
@@ -53,8 +75,8 @@ def make_sample():
     for _ in range(count):
         flags = raw[len(s.data)]
         index, version = flags & 63, flags >> 6
-        require(index < 63, "Expected known WOFF2 tag")
-        tag = woff2KnownTags[index]
+        require(index in KNOWN_TAGS, "Expected known WOFF2 tag")
+        tag = KNOWN_TAGS[index]
         require(version == (3 if tag in {"glyf", "loca"} else 0), f"Unexpected transform for {tag}")
         s.add("hdr", f"{tag} flags", f"0x{flags:02X}", "Known table tag and null transform.",
               bytes((flags,)), bits=[
@@ -74,49 +96,39 @@ def make_sample():
 
     s.group("Brotli stream")
     start = len(s.data)
-    decoded = brotli.decompress(raw[start:start + compressed])
-    source_padding = raw[start + compressed:]
-    require(len(source_padding) <= 3 and not any(source_padding), "Unexpected bytes after source Brotli stream")
-    # Use a stream that ends on a word boundary. No trailing pad bytes are needed.
-    stream = brotli.compress(decoded, mode=brotli.MODE_GENERIC, quality=10)
-    require((start + len(stream)) % 4 == 0 and brotli.decompress(stream) == decoded,
-            "Unexpected fixture Brotli stream")
-    require(len(decoded) == sum(size for _, size in tables), "Brotli data length differs from directory")
-    original = font_bytes()
-    _, index = sfnt_index(original)
-    pos = 0
-    for tag, size in tables:
-        _, offset, original_length = index[tag]
-        actual = decoded[pos:pos + size]
-        expected = original[offset:offset + original_length]
-        if tag == "head":
-            # WOFF2 may set bit 11 to indicate a lossless modifying transform and updates the adjustment.
-            flag = int.from_bytes(actual[16:18], "big")
-            require(flag ^ int.from_bytes(expected[16:18], "big") == 0x0800,
-                    "Unexpected change to WOFF2 head flags")
-            actual = actual[:8] + bytes(4) + actual[12:16] + expected[16:18] + actual[18:]
-            expected = expected[:8] + bytes(4) + expected[12:]
-        require(actual == expected, f"WOFF2 stream differs from original {tag} table")
-        pos += size
-    require(total == 12 + 16 * count + sum((n + 3) & ~3 for _, n in tables), "Wrong sfnt size")
-    compressed = len(stream)
-    actual_length = start + compressed
-    struct.pack_into(">I", s.data, 8, actual_length)
-    struct.pack_into(">I", s.data, 20, compressed)
-    s.model["fields"][2]["val"] = f"{actual_length} bytes"
-    s.model["fields"][6]["val"] = f"{compressed} bytes"
+    end = start + compressed
+    require(end == length and end % 4 == 0, "Wrong WOFF2 stream extent")
+    stream = raw[start:end]
     s.add("dat", "Compressed font data", f"{compressed} stored bytes",
           "One Brotli stream contains all table bytes in directory order.", stream)
-    require(len(s.data) == actual_length, "Wrong WOFF2 stream extent")
-    # WOFF2 leaves the reconstructed checksumAdjustment to the decoder.
-    rebuilt = TTFont(BytesIO(s.data), recalcTimestamp=False)
-    rebuilt.flavor = None
-    unwrapped = BytesIO()
-    rebuilt.save(unwrapped)
-    sfnt_index(unwrapped.getvalue())
+    require(s.data == raw, "WOFF2 fields reconstruct different bytes")
+    require(total == 12 + 16 * count + sum((n + 3) & ~3 for _, n in tables), "Wrong sfnt size")
+    _, index = sfnt_index(TTF)
+    require({tag: size for tag, size in tables} == {tag: entry[2] for tag, entry in index.items()},
+            "WOFF2 table lengths differ from the original")
+    size = sum(n for _, n in tables)
+    decoded = decode_brotli(stream, size)
+    if decoded is not None:
+        require(len(decoded) == size, "Brotli data length differs from directory")
+        pos = 0
+        for tag, width in tables:
+            _, offset, original_length = index[tag]
+            actual, expected = decoded[pos:pos + width], TTF[offset:offset + original_length]
+            if tag == "head":
+                # WOFF2 sets bit 11 and lets the reader recompute checksumAdjustment.
+                flag = int.from_bytes(actual[16:18], "big")
+                require(flag ^ int.from_bytes(expected[16:18], "big") == 0x0800,
+                        "Unexpected change to WOFF2 head flags")
+                actual = actual[:8] + bytes(4) + actual[12:16] + expected[16:18] + actual[18:]
+                expected = expected[:8] + bytes(4) + expected[12:]
+            require(actual == expected, f"WOFF2 stream differs from original {tag} table")
+            pos += width
+        print("PASS Brotli table decoding", file=sys.stderr)
     s.step("WOFF2 header", "Read the table count and compressed font data size.")
     s.step("Table directory", "Decode each tag and variable-length size. All tables use their null transform.")
-    s.step("Brotli stream", "Decode one stream, then split its output into the tables in directory order.")
+    _, offset, width = index["name"]
+    family = font_family(TTF[offset:offset + width])
+    s.step("Brotli stream", f"Decode one stream and split its output into tables. The name table identifies {family}.")
     return s
 
 

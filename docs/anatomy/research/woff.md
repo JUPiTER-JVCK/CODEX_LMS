@@ -10,19 +10,21 @@
 
 ## Structure
 
-[TESTED] The 720-byte fixture wraps the original TrueType font drawn for Wave B. It contains both stored and zlib-compressed tables. FontTools recovered the triangular A, and OpenType Sanitizer accepted the WOFF.
+[TESTED] The 712-byte WOFF 1.0 fixture wraps CODEX Sample. It contains stored and zlib-compressed tables. The checker decodes them and compares each with the corresponding table in the frozen TrueType sample.
 
-Run `python3.12 docs/anatomy/research/woff-check.py` to generate and check this sample. [TESTED] Generation uses FontTools 4.69.1.
+Run `python3 docs/anatomy/research/woff-check.py` to emit and check this specimen.
+
+The byte constants were made once from the original rectangle and triangle outlines. FontTools and OpenType Sanitizer are optional additional readers.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
 | 0 | 4 | sig | Signature | [TESTED] wOFF. Identifies WOFF 1.0. |
 | 4 | 4 | hdr | sfnt flavour | [TESTED] 0x00010000. The wrapped font uses TrueType outlines. |
-| 8 | 4 | len | File length | [TESTED] 720 bytes. Total length of this WOFF. |
+| 8 | 4 | len | File length | [TESTED] 712 bytes. Total length of this WOFF. |
 | 12 | 2 | len | Table count | [TESTED] 10 tables. Number of directory records. |
 | 14 | 2 | hdr | Reserved | [TESTED] 0. Required zero value. |
-| 16 | 4 | len | Total sfnt size | [TESTED] 908 bytes. Size of the reconstructed sfnt. |
+| 16 | 4 | len | Total sfnt size | [TESTED] 896 bytes. Size of the reconstructed sfnt. |
 | 20 | 2 | hdr | Major version | [TESTED] 1. Major version of the WOFF file. |
 | 22 | 2 | hdr | Minor version | [TESTED] 0. Minor version of the WOFF file. |
 | 24 | 4 | len | Metadata offset | [TESTED] 0. There is no metadata block. |
@@ -72,11 +74,11 @@ Run `python3.12 docs/anatomy/research/woff-check.py` to generate and check this 
 | 200 | 4 | chk | maxp original checksum | [TESTED] 0x00040006. Checksum of the reconstructed table. |
 | 204 | 4 | hdr | name tag | [TESTED] name. Identifies the table. |
 | 208 | 4 | len | name offset | [TESTED] Byte 512. Offset within WOFF. |
-| 212 | 4 | len | name stored size | [TESTED] 192 bytes. Stored length before padding. |
-| 216 | 4 | len | name original size | [TESTED] 354 bytes. Decoded table length. |
-| 220 | 4 | chk | name original checksum | [TESTED] 0x05C34976. Checksum of the reconstructed table. |
+| 212 | 4 | len | name stored size | [TESTED] 181 bytes. Stored length before padding. |
+| 216 | 4 | len | name original size | [TESTED] 342 bytes. Decoded table length. |
+| 220 | 4 | chk | name original checksum | [TESTED] 0xB2CD719F. Checksum of the reconstructed table. |
 | 224 | 4 | hdr | post tag | [TESTED] post. Identifies the table. |
-| 228 | 4 | len | post offset | [TESTED] Byte 704. Offset within WOFF. |
+| 228 | 4 | len | post offset | [TESTED] Byte 696. Offset within WOFF. |
 | 232 | 4 | len | post stored size | [TESTED] 15 bytes. Stored length before padding. |
 | 236 | 4 | len | post original size | [TESTED] 38 bytes. Decoded table length. |
 | 240 | 4 | chk | post original checksum | [TESTED] 0x00280000. Checksum of the reconstructed table. |
@@ -94,10 +96,11 @@ Run `python3.12 docs/anatomy/research/woff-check.py` to generate and check this 
 | 456 | 6 | dat | loca bytes | [TESTED] 6 bytes. This table is stored raw. |
 | 462 | 2 | gap | Padding | [TESTED] 2 zero bytes. Aligns the next table. |
 | 464 | 47 | dat | glyf bytes | [TESTED] 47 bytes. This table uses zlib compression. |
-| 511 | 1 | gap | Padding | [TESTED] 1 zero bytes. Aligns the next table. |
-| 512 | 192 | dat | name bytes | [TESTED] 192 bytes. This table uses zlib compression. |
-| 704 | 15 | dat | post bytes | [TESTED] 15 bytes. This table uses zlib compression. |
-| 719 | 1 | gap | Final padding | [TESTED] 1 zero bytes. Rounds the file to four bytes. |
+| 511 | 1 | gap | Padding | [TESTED] 1 zero byte. Aligns the next table. |
+| 512 | 181 | dat | name bytes | [TESTED] CODEX Sample. This table uses zlib compression. |
+| 693 | 3 | gap | Padding | [TESTED] 3 zero bytes. Aligns the next table. |
+| 696 | 15 | dat | post bytes | [TESTED] 15 bytes. This table uses zlib compression. |
+| 711 | 1 | gap | Final padding | [TESTED] 1 zero byte. Rounds the file to four bytes. |
 <!-- END GENERATED structure -->
 
 ## Reading tour
