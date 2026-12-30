@@ -675,7 +675,7 @@ cmd-path-join path.join(),card,node/fs,node/fs,changed,S1: the static server it 
 6f55fe732f7c,table,formats/polyglots,sec-files/defence,merged,"C18: the content security policy row is in the rules of sec-files/defence, the uploads and forensics rows in sec-files/type, hash collisions stay named in formats/polyglots, scanners in the paragraph that replaced the table"
 51b238dd899f,callout,formats/polyglots,sec-files/defence,merged,"C18: re-encode, explicit type, nosniff and trailing data after IEND are in the rules of sec-files/defence; 'decide the type from its bytes' is not carried, because sec-files says the opposite (E094)"
 fmt-checkpoint,checkpoint,formats/practice,formats/practice,changed,"C18: the question on accepting an uploaded image left, because nothing in formats prepares it now; secfile-check asks its nosniff half"
-e378c596b71d,paragraph,codes/lossy,formats/jpeg,merged,C31: the 64 patterns are in formats/jpeg; two sentences and a link stay; 'stores the coarse ones exactly' is not carried (E096)
+e378c596b71d,paragraph,codes/lossy,images/jpeg,merged,C31: the 64 patterns are in images/jpeg (moved from formats/jpeg); two sentences and a link stay; 'stores the coarse ones exactly' is not carried (E096)
 e3d4a1b682bf,list,files/perms,files/perms,merged,"C35: same list; takes in the address a download came from, that cp keeps extended attributes and cat does not, and that the book never needs SIP off"
 b9615671513a,list,system/protections,system/protections,merged,C35: files/perms is the home of SIP; two sentences and a link stay
 34e7779d0de4,paragraph,system/mac-formats,formats/mac-formats,merged,C35: moved to formats without the link to its own chapter; universal binaries are tied to the section above
@@ -1380,3 +1380,4 @@ cd94241dc3cc,code,hack-rules/lab,hack-rules/lab,merged,"Wave 1: the Colima insta
 cloud-ex-design-a-small-deployment,exercise,cloud/homelab,cloud/practice,changed,"Wave 1: the kept design task also asks for zones, the three firewall names and a backup"
 devtools-ch-devtools-checkpoint,checkpoint,devtools/practice,devtools/practice,changed,"Wave 1: two questions added for CORS and mixed content"
 ee2b9dbd6edb,code,cloud/iac,cloud/iac,merged,"Wave 1: the bucket name is the placeholder lab-reports-YOURNAME, because bucket names must be unique"
+7a63f85e698d,table,formats/jpeg,images/which-format,merged,"Moved from formats/jpeg to images/which-format with its own heading and SVG note"

@@ -76,4 +76,4 @@ The source preview stays in `dist/`. Rebuild `dist/index.html` and `dist/toc.jso
 
 ## License
 
-The project uses the [MIT License](LICENSE). The bundled Pyodide runtime uses MPL-2.0, and the bundled fonts use the SIL Open Font License 1.1. [NOTICE](NOTICE.md) lists the work of others that is part of the book: the Apex labs, the corkami file-format posters, sql.js and several data sets.
+The project uses the [MIT License](LICENSE). The bundled Pyodide runtime uses MPL-2.0, and the bundled fonts use the SIL Open Font License 1.1. [NOTICE](NOTICE.md) lists the work of others that is part of the book: the Apex labs, the File Anatomy parsers, the corkami file-format posters, sql.js and several data sets.

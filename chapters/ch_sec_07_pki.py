@@ -74,6 +74,7 @@ blocks = [
         ['**PKCS#12** (`.p12`, `.pfx`)', 'a password-protected bundle of a private key and its certificate chain: how a key travels between machines', '`openssl pkcs12 -export -in c.pem -inkey k.pem -out bundle.p12`'],
         ['**PKCS#7** (`.p7b`)', 'a chain of certificates with no private key', '`openssl pkcs7 -print_certs -in chain.p7b`'],
     ], 'Certificate file formats'),
+    P('A DER certificate is a tree of ASN.1 tags, lengths and values, while PEM wraps those same bytes in Base64 text. Later, [P02: Read a certificate as bytes](#itp-cert/der) opens real certificates byte by byte so you can inspect the serial number, dates, public key and extensions directly.'),
 
     H2('See it for real: live certificates and your own files', 'real'),
     P('''Every field in the table above can be read from a real certificate, with two commands whose cards stand in [HTTP and TLS](#http): [`openssl s_client`](#http/cmd-openssl-s-client) and [`openssl x509`](#http/cmd-openssl-x509). Fetch one from a public site (a handful of requests is harmless) and save it as a PEM file:'''),

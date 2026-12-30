@@ -1,4 +1,5 @@
 from more import *
+import samples
 
 blocks = [
     P('A shop’s order page took 40 milliseconds when it opened and takes nine seconds now. The code has not changed. The table has: it grew from two thousand rows to four million. Somebody adds one line of SQL, `CREATE INDEX`, and the page is back at 40 milliseconds. [SQL for Analysis](#sql-analytics) asked harder questions of the same language; this chapter is about what that line did, what it costs, and how to find out which line your own database needs.'),
@@ -14,6 +15,30 @@ blocks = [
         print(f"{name:36} whole table {pages * read_page:8.2f} s   one page {read_page * 1000:7.4f} ms")
     '''),
     P('Reading everything is a **full scan**. It is not always wrong. If the question needs most of the rows, a scan is the best plan there is. It is wrong when the question needs three rows out of four million, and the database has no way to know where they are.'),
+    H3('Inside a table page, byte by byte', 'page-bytes'),
+    P('''So far a page has been a black box holding dozens of rows. Inside SQLite, a **table leaf page** (`0x0d`) is a **slotted page**: fixed metadata at the front, packed row data (**cells**) at the back, and empty space between them. Although SQLite normally uses 4 KB pages as noted above, this example was made with a **512-byte** page size so the entire page is small enough to read whole. It shows **page 2** rather than page 1, because page 1 starts with SQLite's 100-byte file header. A later project, [P12](#itp-phone/practice), parses that file header to read the page size, page count and write-ahead log format bytes.'''),
+    P('''Page 2 begins with an **8-byte header**. Byte 0 is the page type (`0x0d` for a table leaf). Bytes 1 to 2 point to the first **freeblock** (0 when no gaps from deleted rows sit inside the cell area). Bytes 3 to 4 hold the **cell count**, bytes 5 to 6 point to where the packed cells begin, and byte 7 counts loose fragmented free bytes.'''),
+    P('''Immediately after the header sits the **cell pointer array**: one 2-byte big-endian offset per live row, ordered by **rowid**. Those pointers grow forward from offset 8 toward the middle of the page. Meanwhile the cells themselves are added backward from the end of the page toward offset 0, leaving an unallocated gap in the middle until the page fills.'''),
+    P('''Follow pointer 3 (`480`) to see one row up close. Every table leaf cell starts with two **varints**, the variable-length integers introduced in [Codes](#codes/framing) (SQLite puts the most significant bits first, using the top bit of each byte to say whether another byte follows). Here they give the payload size (`11` bytes) and `rowid` (`3`). Next comes the **SQLite record**: a header length varint (`3`), then one **serial type** varint per column describing both type and byte width. For serial types `12` and above, even numbers store raw BLOBs of `(N - 12) / 2` bytes, while odd numbers `13` and above store UTF-8 text of `(N - 13) / 2` bytes. In row 3, `25` means 6 bytes of UTF-8 text and `2` means a 2-byte signed integer; right after the header sit the raw column values `'washer'` and `300`.'''),
+    P('''That split between pointers and data explains what happens when you delete a row in the middle of a page. SQLite removes its 2-byte pointer and turns the first 4 bytes of the old cell into a **freeblock** header (next freeblock offset and block size). When `secure_delete` is off (SQLite's default), the remaining bytes stay intact until overwritten, which is how [P12](#itp-phone/deleted) recovers a deleted message from free space. Several systems and apps switch `secure_delete` on, in which case SQLite overwrites those remaining bytes with zeros right away.'''),
+    TABLE(['Part', 'Offset', 'Size', 'Role'], [
+        ['Page header', '`0`', '`8 B`', 'Page type (`0x0d`), first freeblock, cell count, content start, fragmented bytes'],
+        ['Cell pointer array', '`8`', '`2 B × count`', 'Big-endian offsets to each live cell, sorted by `rowid`'],
+        ['Unallocated space', '`14`', '`466 B`', 'Free middle between pointers (growing forward) and cells (growing backward)'],
+        ['Cell area (rows 3, 2, 1)', '`480`', '`32 B`', 'Packed records: payload size, `rowid`, serial-type header and column bytes'],
+    ], 'Inside a SQLite table leaf page (page 2, 512 bytes)'),
+    P('''A slotted page is a notebook written from both ends: the front holds a tidy table of contents pointing to each entry, while the entries themselves are written backward from the last page so the two lists only meet when the page is full.'''),
+    ASCII('''
+      0      8          14                        480        512
+      +------+----------+-------------------------+----------+
+      | hdr  | ptrs --> |    unallocated space    | <--cells |
+      | 8 B  | 6 B (3)  |      466 zero bytes     |  32 B    |
+      +------+----------+-------------------------+----------+
+                                   row 3 @480, row 2 @493,
+                                   row 1 @502
+    '''),
+    WIDGET('fmtanat', samples=samples.samples('sqlite'), select='row 3: payload size', title='Inside a SQLite table leaf page',
+           sub='Page 2 (512 bytes, chosen so the whole page is small enough to read whole; SQLite normally uses 4 KB) of a real SQLite database built by tools/make_samples.py, with three rows (bolt, nut, washer). Click a byte or a row to trace from the 8-byte header and cell pointers down to row 3 at offset 480.'),
     H2('B-trees: an index is a second, sorted copy', 'btree'),
     P('An index stores one column, sorted, with a pointer from every value to its row. Sorted data can be searched by halving: twenty-two steps find one value among four million. Databases do better by using a tree whose nodes are pages. One page holds a few hundred keys, so each step down the tree divides the remaining data by a few hundred instead of by two.'),
     LAB('btree', 'Insert keys one at a time and wait for a page to fill. It splits in the middle and sends one key up to its parent. Every leaf stays at the same depth, whatever order you insert in.'),
@@ -212,6 +237,25 @@ blocks = [
           Q('There is an index on (user_id, created). Which filter cannot use it well?', [('created > yesterday', True), ('user_id = 7', False), ('user_id = 7 AND created > yesterday', False)], 'The index is sorted by user first. Without a user the matching rows are spread over all of it.'),
           Q('Why does an LSM store need compaction?', [('Reads have to search every file, and old versions take up space', True), ('The files are not sorted', False)], 'Merging leaves one newest version per key and fewer files to look in.'),
           Q('What makes column stores compress so well?', [('Values of the same kind lie next to each other', True), ('They drop NULLs', False), ('They store fewer rows', False)], 'Dictionary and run-length encoding live on similar neighbours.')),
+    CHECK('dbeng-page-check', 'SQLite page bytes check',
+          Q('In a SQLite record header, a column has serial type `29` (an odd number `>= 13`). What type and byte length is that column?',
+            [('UTF-8 text, 8 bytes', True),
+             ('BLOB, 8 bytes', False),
+             ('UTF-8 text, 16 bytes', False),
+             ('Signed integer, 29 bytes', False)],
+            'For odd serial types `>= 13`, SQLite stores text with length `(N - 13) / 2`: `(29 - 13) / 2 = 8` bytes.'),
+          Q('Why does the page-bytes lab inspect page 2 of a SQLite file instead of page 1?',
+            [('Page 1 begins with the 100-byte database file header before its B-tree header', True),
+             ('Page 1 never holds table rows', False),
+             ('Page 1 is encrypted by default', False),
+             ('Page 2 holds the write-ahead log', False)],
+            'Every other page starts straight at offset 0 with its B-tree header, so cell offsets match the page bytes directly.'),
+          Q('When SQLite deletes a row in the middle of a leaf page, what happens to the old cell bytes?',
+            [('Its pointer drops; the cell stays or is zeroed per `secure_delete`', True),
+             ('Every byte of the whole page is immediately overwritten with zeros', False),
+             ('The whole database file immediately shrinks by one 512-byte page', False),
+             ('The page type byte changes from `0x0d` to `0x00` until vacuumed', False)],
+            'SQLite removes the 2-byte pointer and turns the cell\'s first 4 bytes into a freeblock header. When `secure_delete` is off (SQLite\'s default), the remaining bytes stay until overwritten; when on (as several systems and apps set it), SQLite overwrites them with zeros.')),
     H2('See it for real: plans in SQLite and PostgreSQL', 'real'),
     P('On your Mac, SQLite is already installed. Any application that keeps a `.db` or `.sqlite` file can be examined, on a copy.'),
     TERM('''
@@ -235,19 +279,30 @@ blocks = [
 ]
 
 CHAPTER = chapter('db-engine', 'Inside a Database: Pages, Indexes and Plans',
-                  'Open the engine and see why one query takes a millisecond and another nine seconds.', 'sql-analytics', 155,
-                  ['Estimate the cost of a query from the pages it reads', 'Read a query plan and choose an index', 'Explain B-trees, LSM trees and column stores', 'Say when a full scan is the right answer'],
+                  'Open the engine, see why one query takes a millisecond and another nine seconds, and read one SQLite table page byte by byte.', 'sql-analytics', 165,
+                  ['Estimate the cost of a query from the pages it reads',
+                   'Read a query plan and choose an index',
+                   'Explain B-trees, LSM trees and column stores',
+                   'Say when a full scan is the right answer',
+                   'Read a SQLite table leaf page\'s 8-byte header, cell pointer array and packed record bytes (varint length, rowid, serial types and column values) using a slotted-page layout',
+                   'Explain what deleting a middle row changes on a SQLite page: its pointer is removed and its first 4 bytes become a freeblock header, leaving the remaining bytes in place when secure_delete is off (SQLite\'s default) or overwriting them with zeros when secure_delete is on (as several systems and apps do), and explain why page 1 starts differently from later table pages'],
                   blocks, [('page', 'the fixed-size block a database reads and writes'),
                            ('B+tree', 'a balanced tree of pages with all row pointers in linked leaves'),
                            ('query plan', 'the steps a database chooses to answer a query'),
                            ('buffer pool', 'the memory in which a database keeps recently used pages'),
                            ('LSM tree', 'a store that writes sorted batches to new files and merges them later'),
                            ('column store', 'a database that keeps the values of each column together'),
-                           ('selectivity', 'the share of rows that pass a filter')],
+                           ('selectivity', 'the share of rows that pass a filter'),
+                           ('slotted page', 'a database page whose header and cell pointers grow forward from offset 0 while variable-size row cells grow backward from the end'),
+                           ('cell pointer array', 'the list of 2-byte offsets after a SQLite B-tree page header that locates each live row in key order'),
+                           ('serial type', 'a varint in a SQLite record header that encodes both a column\'s data type and its byte length'),
+                           ('SQLite record', 'the payload inside a SQLite table leaf cell: a header length, one serial type per column and the raw column values'),
+                           ('freeblock', 'a linked gap of unused bytes inside a SQLite page\'s cell content area left behind after a row is deleted or shrunk')],
                   part='data', file='28.022-engine.gm',
                   needs=['sql', 'structures', 'machine'],
                   summary=[
                       'A database reads pages, not rows. The cost of a query is, to a first approximation, the number of pages it touches.',
+                      'A SQLite table leaf page is a slotted page: header and cell pointers grow forward, packed varint records grow backward, and deleting a middle row removes its pointer and turns its first 4 bytes into a freeblock header, keeping the rest when secure_delete is off (default) or zeroing it when on.',
                       'An index is a second, sorted copy. A B+tree of pages finds a key in a handful of reads and then walks the leaves for a range.',
                       'EXPLAIN shows the plan. A scan can beat an index when most rows match, and a covering index can answer without visiting the table.',
                       'The planner estimates from statistics. Old statistics make a query that was fast yesterday slow today.',

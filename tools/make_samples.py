@@ -9,7 +9,7 @@ and committed, so building the book needs neither Pillow nor ffmpeg. Run this ag
 Every value that could vary between runs (times, names, ids) is fixed, so the output only changes when this script does,
 except for the MP3 and MP4, whose encoders may differ slightly between ffmpeg versions.
 """
-import hashlib, io, os, plistlib, struct, subprocess, sys, tarfile, tempfile, wave, zipfile, zlib, math
+import base64, gzip, hashlib, lzma, io, os, plistlib, sqlite3, struct, subprocess, sys, tarfile, tempfile, wave, zipfile, zlib, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'samples')
@@ -371,6 +371,434 @@ def icns():
     return b'icns' + struct.pack('>I', 8 + len(body)) + body
 
 
+def deb():
+    """A minimal 576-byte Debian binary package (.deb): Unix ar archive with debian-binary, control.tar.gz (odd size, pad byte at 353) and data.tar.gz."""
+    mtime = 1773480413  # 2026-03-14 09:26:53 UTC, same as notes.tar
+    control = (
+        b'Package: hello-codex\n'
+        b'Version: 1.0\n'
+        b'Architecture: all\n'
+        b'Maintainer: Codex Lab <lab@example.com>\n'
+        b'Description: Minimal Debian package\n'
+        b' Installs one text file.\n'
+    )
+    readme = b'Hello from inside a Debian package.\n'
+
+    def targz(entries):
+        raw = io.BytesIO()
+        old = tarfile.RECORDSIZE
+        tarfile.RECORDSIZE = tarfile.BLOCKSIZE
+        try:
+            with tarfile.open(fileobj=raw, mode='w', format=tarfile.USTAR_FORMAT) as t:
+                for name, data, mode in entries:
+                    ti = tarfile.TarInfo(name)
+                    ti.size, ti.mtime, ti.mode, ti.uid, ti.gid, ti.uname, ti.gname = len(data), mtime, mode, 0, 0, 'root', 'root'
+                    t.addfile(ti, io.BytesIO(data))
+        finally:
+            tarfile.RECORDSIZE = old
+        gz = io.BytesIO()
+        with gzip.GzipFile(filename='', mode='wb', fileobj=gz, compresslevel=9, mtime=0) as g:
+            g.write(raw.getvalue())
+        return gz.getvalue()
+
+    def member(name, data, mode=0o100644):
+        hdr = (
+            f'{name:<16}'
+            + f'{mtime:<12}'
+            + f'{"0":<6}'
+            + f'{"0":<6}'
+            + f'{mode:o}'.ljust(8)
+            + f'{len(data):<10}'
+            + '`\n'
+        ).encode('ascii')
+        assert len(hdr) == 60
+        return hdr + data + (b'\n' if len(data) & 1 else b'')
+
+    return (
+        b'!<arch>\n'
+        + member('debian-binary', b'2.0\n')
+        + member('control.tar.gz', targz([('./control', control, 0o644)]))
+        + member('data.tar.gz', targz([('./usr/share/doc/hello-codex/README.txt', readme, 0o644)]))
+    )
+
+
+def avif():
+    im = scene().resize((48, 32), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format='AVIF', quality=50, speed=10)
+    return buf.getvalue()
+
+
+def sqlite_page():
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, 't.sqlite')
+        con = sqlite3.connect(p)
+        con.execute('PRAGMA page_size=512')
+        con.execute('PRAGMA journal_mode=DELETE')
+        con.execute('CREATE TABLE items (name TEXT, qty INTEGER)')
+        con.executemany('INSERT INTO items VALUES (?, ?)', [('bolt', 12), ('nut', 24), ('washer', 300)])
+        con.commit()
+        con.close()
+        return open(p, 'rb').read()[512:1024]
+
+
+
+# ---------- Format Explorer samples (J6a: posters#explorer) ----------
+
+def crc8_flac(data: bytes) -> int:
+    c = 0
+    for byte in data:
+        c ^= byte
+        for _ in range(8):
+            c = ((c << 1) ^ 0x07) & 0xFF if c & 0x80 else (c << 1) & 0xFF
+    return c
+
+
+def crc16_flac(data: bytes) -> int:
+    c = 0
+    for byte in data:
+        c ^= byte << 8
+        for _ in range(8):
+            c = ((c << 1) ^ 0x8005) & 0xFFFF if c & 0x8000 else (c << 1) & 0xFFFF
+    return c
+
+
+def make_flac() -> bytes:
+    """Native FLAC: fLaC + STREAMINFO (not last) + VORBIS_COMMENT (last) + 1 CONSTANT frame (16 zero samples, 8 kHz mono 16-bit)."""
+    block_size = 16
+    sample_rate = 8000
+    channels = 1
+    bps = 16
+    total_samples = block_size
+    pcm_raw = b'\x00\x00' * block_size
+    md5 = hashlib.md5(pcm_raw).digest()
+
+    # Audio frame: sync 0xFFF8 (fixed blocksize), 0x68 (bs=16? use 0x00/0x60 code 6 + 8-bit bs-1? No: bs code 6 = 8-bit (bs-1) at end)
+    # Byte 0-1: 0xFF 0xF8 (14-bit sync 0x3FFE, reserved 0, blocking 0 fixed)
+    # Byte 2: bs_code=0x6 (get 8-bit bs-1), sr_code=0x4 (8000 Hz? check RFC 9639: 0x4=8000 Hz!)
+    # Byte 3: ch_assign=0x0 (1 channel), bps_code=0x4 (16-bit), reserved=0 -> 0x08
+    # Byte 4: UTF-8 frame number 0 -> 0x00
+    # Byte 5: bs-1 = 15 -> 0x0F
+    hdr_wo_crc = bytes([0xFF, 0xF8, 0x64, 0x08, 0x00, 0x0F])
+    frame_hdr = hdr_wo_crc + bytes([crc8_flac(hdr_wo_crc)])
+    # Subframe: 0x00 (zero pad 0, type 000000 CONSTANT, wasted_bits=0) + 16-bit sample 0x0000
+    subframe = b'\x00\x00\x00'
+    frame_wo_crc = frame_hdr + subframe
+    frame = frame_wo_crc + struct.pack('>H', crc16_flac(frame_wo_crc))
+
+    # STREAMINFO (34 bytes)
+    # min/max block size (16b each), min/max frame size (24b each)
+    min_fs = max_fs = len(frame)
+    sr_ch_bps_tot = (
+        (sample_rate << 44)
+        | ((channels - 1) << 41)
+        | ((bps - 1) << 36)
+        | total_samples
+    )
+    streaminfo = struct.pack(
+        '>HH', block_size, block_size
+    ) + min_fs.to_bytes(3, 'big') + max_fs.to_bytes(3, 'big') + sr_ch_bps_tot.to_bytes(8, 'big') + md5
+    assert len(streaminfo) == 34
+
+    # VORBIS_COMMENT: vendor="codex", 1 comment "TITLE=Test tone"
+    vendor = b'codex'
+    comment = b'TITLE=Test tone'
+    vc = (
+        struct.pack('<I', len(vendor)) + vendor
+        + struct.pack('<I', 1)
+        + struct.pack('<I', len(comment)) + comment
+    )
+
+    out = b'fLaC'
+    out += bytes([0x00]) + len(streaminfo).to_bytes(3, 'big') + streaminfo  # type 0, not last
+    out += bytes([0x84]) + len(vc).to_bytes(3, 'big') + vc                  # type 4, last
+    out += frame
+    return out
+
+
+def ogg_crc(data: bytes) -> int:
+    c = 0
+    for byte in data:
+        c ^= byte << 24
+        for _ in range(8):
+            c = ((c << 1) ^ 0x04C11DB7) & 0xFFFFFFFF if c & 0x80000000 else (c << 1) & 0xFFFFFFFF
+    return c
+
+
+def ogg_page(payload: bytes, header_type: int, granule: int, serial: int, seq_no: int) -> bytes:
+    # Single packet lacing
+    segs = []
+    rem = len(payload)
+    while rem >= 255:
+        segs.append(255)
+        rem -= 255
+    segs.append(rem)
+    seg_table = bytes(segs)
+    hdr = struct.pack('<4sBBQIIIB', b'OggS', 0, header_type, granule, serial, seq_no, 0, len(seg_table)) + seg_table
+    page = hdr + payload
+    crc = ogg_crc(page)
+    return page[:22] + struct.pack('<I', crc) + page[26:]
+
+
+def make_ogg() -> bytes:
+    """RFC 3533 Ogg stream with 3 pages wrapping an Ogg Opus header pair (OpusHead + OpusTags) and 1 silent packet."""
+    serial = 0x20260314
+    opus_head = struct.pack('<8sBBHIhB', b'OpusHead', 1, 1, 312, 48000, 0, 0)
+    vendor = b'codex'
+    comment = b'TITLE=Test'
+    opus_tags = (
+        b'OpusTags'
+        + struct.pack('<I', len(vendor)) + vendor
+        + struct.pack('<I', 1)
+        + struct.pack('<I', len(comment)) + comment
+    )
+    # 1 minimal Opus packet (TOC byte 0xB8 = config 23, CELT WB 20 ms mono + 2 zero bytes)
+    opus_pkt = b'\xB8\x00\x00'
+    return (
+        ogg_page(opus_head, 0x02, 0, serial, 0)       # bos
+        + ogg_page(opus_tags, 0x00, 0, serial, 1)     # header
+        + ogg_page(opus_pkt, 0x04, 960, serial, 2)    # eos (960 samples @ 48 kHz = 20 ms)
+    )
+
+
+def adts_frame(payload: bytes, mpeg2=False, profile=1, sr_idx=4, ch_cfg=1) -> bytes:
+    """7-byte ADTS header (protection_absent=1, VBR 0x7FF, 1 RDB) + payload."""
+    frame_len = 7 + len(payload)
+    # 56 bits:
+    # sync(12)=0xFFF, ID(1), layer(2)=0, prot_abs(1)=1
+    # profile(2), sr_idx(4), priv(1)=0, ch_cfg(3)
+    # orig(1)=0, home(1)=0, cpy_bit(1)=0, cpy_start(1)=0
+    # frame_len(13), fullness(11)=0x7FF, num_rdb(2)=0
+    bits = 0
+    fields = [
+        (0xFFF, 12),
+        (1 if mpeg2 else 0, 1),
+        (0, 2),
+        (1, 1),
+        (profile, 2),
+        (sr_idx, 4),
+        (0, 1),
+        (ch_cfg, 3),
+        (0, 1),
+        (0, 1),
+        (0, 1),
+        (0, 1),
+        (frame_len, 13),
+        (0x7FF, 11),
+        (0, 2),
+    ]
+    for val, w in fields:
+        bits = (bits << w) | val
+    return bits.to_bytes(7, 'big') + payload
+
+
+def make_aac() -> bytes:
+    """Two valid silent ADTS AAC-LC frames (44.1 kHz, mono, no CRC, VBR)."""
+    # 6-byte silent AAC-LC mono raw_data_block (decoded cleanly by ffmpeg)
+    f0 = adts_frame(bytes.fromhex('00C800802380'))
+    f1 = adts_frame(bytes.fromhex('00C800802380'))
+    return f0 + f1
+
+
+def ebml_vint(n: int) -> bytes:
+    """Minimal big-endian EBML VINT for element data size."""
+    for width in range(1, 9):
+        max_val = (1 << (7 * width)) - 2
+        if n <= max_val:
+            val = n | (1 << (7 * width))
+            return val.to_bytes(width, 'big')
+    raise ValueError(n)
+
+
+def ebml_elem(eid: bytes, data: bytes) -> bytes:
+    return eid + ebml_vint(len(data)) + data
+
+
+def make_mkv() -> bytes:
+    """Minimal RFC 9559 Matroska file: EBML Header + Segment (Info, Tracks, Cluster with 1 SimpleBlock)."""
+    ebml_hdr = ebml_elem(
+        b'\x1A\x45\xDF\xA3',
+        ebml_elem(b'\x42\x86', b'\x01')          # EBMLVersion = 1
+        + ebml_elem(b'\x42\xF7', b'\x01')        # EBMLReadVersion = 1
+        + ebml_elem(b'\x42\xF2', b'\x04')        # EBMLMaxIDLength = 4
+        + ebml_elem(b'\x42\xF3', b'\x08')        # EBMLMaxSizeLength = 8
+        + ebml_elem(b'\x42\x82', b'matroska')    # DocType
+        + ebml_elem(b'\x42\x87', b'\x04')        # DocTypeVersion = 4
+        + ebml_elem(b'\x42\x85', b'\x02'),       # DocTypeReadVersion = 2
+    )
+    info = ebml_elem(
+        b'\x15\x49\xA9\x66',
+        ebml_elem(b'\x2A\xD7\xB1', struct.pack('>I', 1000000)[1:])  # TimestampScale = 1,000,000 ns (1 ms)
+        + ebml_elem(b'\x4D\x80', b'codex')                          # MuxingApp
+        + ebml_elem(b'\x57\x41', b'make_samples'),                  # WritingApp
+    )
+    audio = ebml_elem(
+        b'\xE1',
+        ebml_elem(b'\xB5', struct.pack('>f', 8000.0))  # SamplingFrequency = 8000 Hz
+        + ebml_elem(b'\x9F', b'\x01')                  # Channels = 1
+        + ebml_elem(b'\x62\x64', b'\x10'),             # BitDepth = 16
+    )
+    track = ebml_elem(
+        b'\xAE',
+        ebml_elem(b'\xD7', b'\x01')                     # TrackNumber = 1
+        + ebml_elem(b'\x73\xC5', b'\x01')               # TrackUID = 1
+        + ebml_elem(b'\x83', b'\x02')                   # TrackType = 2 (audio)
+        + ebml_elem(b'\x86', b'A_PCM/INT/LIT')          # CodecID
+        + audio,
+    )
+    tracks = ebml_elem(b'\x16\x54\xAE\x6B', track)
+    # SimpleBlock: track 1 (0x81), relative ts 0 (0x0000), flags 0x80 (keyframe), 4 bytes PCM silence
+    simple_block = ebml_elem(b'\xA3', b'\x81\x00\x00\x80\x00\x00\x00\x00')
+    cluster = ebml_elem(
+        b'\x1F\x43\xB6\x75',
+        ebml_elem(b'\xE7', b'\x00')  # Timestamp = 0
+        + simple_block,
+    )
+    segment = ebml_elem(b'\x18\x53\x80\x67', info + tracks + cluster)
+    return ebml_hdr + segment
+
+
+def make_xz() -> bytes:
+    """Deterministic .xz file using Python stdlib lzma with CRC-64 check (same check default as xz CLI)."""
+    return lzma.compress(b'hello from codex\n', format=lzma.FORMAT_XZ, check=lzma.CHECK_CRC64, preset=0)
+
+
+def sz_num(n: int) -> bytes:
+    """7z variable-length UINT64 encoding."""
+    if n < 0x80:
+        return bytes([n])
+    for extra in range(1, 9):
+        if extra < 8 and n < (1 << (7 * extra + (8 - extra))):
+            first_mask = 0xFF & (0xFF << (8 - extra))
+            low_bits = 8 - extra
+            first = first_mask | (n >> (8 * extra))
+            return bytes([first]) + (n & ((1 << (8 * extra)) - 1)).to_bytes(extra, 'little')
+    return b'\xFF' + n.to_bytes(8, 'little')
+
+
+def make_7z() -> bytes:
+    """Minimal uncompressed 7z archive (Copy coder 0x00) holding note.txt = 'hello from codex\\n'."""
+    payload = b'hello from codex\n'
+    name_utf16 = 'note.txt\x00'.encode('utf-16-le')
+    payload_crc = zlib.crc32(payload) & 0xFFFFFFFF
+
+    # Uncompressed kHeader (0x01)
+    # kMainStreamsInfo (0x04):
+    #   kPackInfo (0x06): PackPos=0, NumPackStreams=1, kSize(0x09)=len(payload), kEnd(0x00)
+    #   kUnPackInfo (0x07): kFolder(0x0B), NumFolders=1, External=0,
+    #                       NumCoders=1, coder_flags=0x01 (idLen=1, simple), id=0x00 (Copy),
+    #                       kCodersUnPackSize(0x0C)=len(payload), kEnd(0x00)
+    #   kEnd(0x00)
+    # kFilesInfo (0x05):
+    #   NumFiles=1
+    #   kName(0x11): size=1+len(name_utf16), external=0, name_utf16
+    #   kCRC? optional; include kDigest(0x0A) in PackInfo or omit -> let's put CRC in kSubStreamsInfo kCRC(0x0A)
+    #   kEnd(0x00)
+    # kEnd(0x00)
+    pack_info = b'\x06' + sz_num(0) + sz_num(1) + b'\x09' + sz_num(len(payload)) + b'\x00'
+    folder = b'\x01' + b'\x01' + b'\x00'  # 1 coder, flags=0x01 (1-byte ID), ID=0x00 (Copy)
+    unpack_info = (
+        b'\x07'
+        + b'\x0B' + sz_num(1) + b'\x00' + folder
+        + b'\x0C' + sz_num(len(payload))
+        + b'\x00'
+    )
+    substreams = (
+        b'\x08'
+        + b'\x0A' + b'\x01' + struct.pack('<I', payload_crc)  # AllAreDefined=1, CRC of 1 file
+        + b'\x00'
+    )
+    streams_info = b'\x04' + pack_info + unpack_info + substreams + b'\x00'
+    names_prop = b'\x11' + sz_num(1 + len(name_utf16)) + b'\x00' + name_utf16
+    files_info = b'\x05' + sz_num(1) + names_prop + b'\x00'
+    header = b'\x01' + streams_info + files_info + b'\x00'
+
+    next_off = len(payload)
+    next_size = len(header)
+    next_crc = zlib.crc32(header) & 0xFFFFFFFF
+    start_hdr = struct.pack('<QQI', next_off, next_size, next_crc)
+    start_crc = zlib.crc32(start_hdr) & 0xFFFFFFFF
+    sig_hdr = b"7z\xBC\xAF\x27\x1C" + bytes([0, 4]) + struct.pack('<I', start_crc) + start_hdr
+    assert len(sig_hdr) == 32
+    return sig_hdr + payload + header
+
+
+
+def make_java_class() -> bytes:
+    """Verified 164-byte Hello.class compiled from:
+        class Hello { static int add(int a, int b) { return a + b; } }
+    with: javac -g:none --release 21 Hello.java
+    Embedded as base64 so regenerating samples does not require a JDK.
+    """
+    return base64.b64decode(
+        'yv66vgAAAEEADAoAAgADBwAEDAAFAAYBABBqYXZhL2xhbmcvT2JqZWN0AQAGPGluaXQ+'
+        'AQADKClWBwAIAQAFSGVsbG8BAARDb2RlAQADYWRkAQAFKElJKUkAIAAHAAIAAAAAAAIAAA'
+        'AFAAYAAQAJAAAAEQABAAEAAAAFKrcAAbEAAAAAAAgACgALAAEACQAAABAAAgACAAAABBob'
+        'YKwAAAAAAAA='
+    )
+
+
+def make_tiff() -> bytes:
+    """Minimal 2-page little-endian TIFF 6.0 (2x2 RGB uncompressed per page, NextIFD chained)."""
+    # Page 1: red/green/blue/white; Page 2: black/grey/grey/white
+    p1_pixels = bytes([
+        255, 0, 0,   0, 255, 0,
+        0, 0, 255,   255, 255, 255,
+    ])
+    p2_pixels = bytes([
+        0, 0, 0,     85, 85, 85,
+        170, 170, 170, 255, 255, 255,
+    ])
+    bps = struct.pack('<HHH', 8, 8, 8)  # 6 bytes (>4, stored out of line)
+    desc1 = b'Page 1\x00'
+    desc2 = b'Page 2\x00'
+
+    def ifd_entries(w, h, strip_off, strip_len, bps_off, desc_off, desc_len):
+        # Must be sorted ascending by tag number!
+        tags = [
+            (256, 3, 1, struct.pack('<HH', w, 0)),           # ImageWidth SHORT
+            (257, 3, 1, struct.pack('<HH', h, 0)),           # ImageLength SHORT
+            (258, 3, 3, struct.pack('<I', bps_off)),         # BitsPerSample SHORT[3]
+            (259, 3, 1, struct.pack('<HH', 1, 0)),           # Compression = 1 (uncompressed)
+            (262, 3, 1, struct.pack('<HH', 2, 0)),           # PhotometricInterpretation = 2 (RGB)
+            (270, 2, desc_len, struct.pack('<I', desc_off)), # ImageDescription ASCII
+            (273, 4, 1, struct.pack('<I', strip_off)),       # StripOffsets LONG
+            (277, 3, 1, struct.pack('<HH', 3, 0)),           # SamplesPerPixel = 3
+            (278, 3, 1, struct.pack('<HH', h, 0)),           # RowsPerStrip = h
+            (279, 4, 1, struct.pack('<I', strip_len)),       # StripByteCounts LONG
+        ]
+        out = struct.pack('<H', len(tags))
+        for tag, typ, cnt, val in tags:
+            out += struct.pack('<HHI4s', tag, typ, cnt, val)
+        return out
+
+    # Layout:
+    # 0..8:   TIFF header (II, 42, ifd0_off=8)
+    # 8..134: IFD0 (2 + 10*12 + 4 = 126 bytes)
+    # 134..260: IFD1 (126 bytes)
+    # 260..266: bps (6 bytes)
+    # 266..273: desc1 (7 bytes)
+    # 273..280: desc2 (7 bytes)
+    # 280..292: p1_pixels (12 bytes)
+    # 292..304: p2_pixels (12 bytes)
+    ifd0_off = 8
+    ifd_size = 2 + 10 * 12 + 4
+    ifd1_off = ifd0_off + ifd_size
+    bps_off = ifd1_off + ifd_size
+    desc1_off = bps_off + len(bps)
+    desc2_off = desc1_off + len(desc1)
+    p1_off = desc2_off + len(desc2)
+    p2_off = p1_off + len(p1_pixels)
+
+    hdr = struct.pack('<2sHI', b'II', 42, ifd0_off)
+    ifd0 = ifd_entries(2, 2, p1_off, len(p1_pixels), bps_off, desc1_off, len(desc1)) + struct.pack('<I', ifd1_off)
+    ifd1 = ifd_entries(2, 2, p2_off, len(p2_pixels), bps_off, desc2_off, len(desc2)) + struct.pack('<I', 0)
+    data = hdr + ifd0 + ifd1 + bps + desc1 + desc2 + p1_pixels + p2_pixels
+    assert len(data) == p2_off + len(p2_pixels)
+    return data
+
+
+
 def main():
     p, full = photo()
     put('photo.jpg', p)
@@ -381,12 +809,23 @@ def main():
     put('chord.mp3', mp3())
     put('sunrise.mp4', mp4(full))
     put('desk.webp', webp(full))
+    put('desk.avif', avif())
     put('notes.tar', tar())
     put('report.docx', docx())
     put('lab.api.plist', bplist())
     put('universal', fat())
     put('hello.xar', xar())
     put('app.icns', icns())
+    put('hello.deb', deb())
+    put('table-page.sqlite', sqlite_page())
+    put('tone.flac', make_flac())
+    put('tone.ogg', make_ogg())
+    put('tone.aac', make_aac())
+    put('clip.mkv', make_mkv())
+    put('note.txt.xz', make_xz())
+    put('note.7z', make_7z())
+    put('Hello.class', make_java_class())
+    put('pages.tiff', make_tiff())
 
 
 if __name__ == '__main__':

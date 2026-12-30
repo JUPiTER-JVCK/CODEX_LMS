@@ -372,5 +372,9 @@
  "devtools/cmd-console-log": "js-basics/cmd-console-log",
  "hack-osint/cmd-whois": "dns/cmd-whois",
  "hack-physical/cmd-pmset": "system/cmd-pmset",
- "hack-ssh/cmd-ssh-add": "ssh/cmd-ssh-add"
+ "hack-ssh/cmd-ssh-add": "ssh/cmd-ssh-add",
+ "formats/jpeg": "images/jpeg",
+ "formats/baseline-and-progressive": "images/baseline-and-progressive",
+ "formats/heic": "images/heic",
+ "formats/lab-jpeg-image": "images/lab-jpeg-image"
 }

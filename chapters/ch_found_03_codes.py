@@ -84,6 +84,11 @@ blocks = [
        why='A copy may read what it has just written. The pair `(1, 100)` after a single `a` therefore means one hundred more of them. The check of the distance matters: without it, a damaged file makes the program read memory it should not.'),
     P('The check in that exercise is not a formality. Forgetting it in a language without bounds checks has led to serious holes in real unpackers.'),
     P('First replace repetitions, then give frequent things short codes: that is **DEFLATE**, the method inside ZIP, gzip and PNG since the early 1990s. Zstandard and Brotli do the same with better parts.'),
+    TABLE(['Wrapper', 'Header', 'Trailer', 'Typical use'], [
+        ['Raw DEFLATE', 'None', 'None', 'Inside ZIP archive entries'],
+        ['zlib', '2 bytes (`CMF`, `FLG`; e.g. `78 DA`, divisible by 31)', '4-byte big-endian Adler-32 checksum', 'PNG `IDAT` chunks'],
+        ['gzip', 'At least 10 bytes starting `1F 8B 08` (method 8 = DEFLATE); tools such as `gzip` may store the file name here too', '4-byte CRC-32 and 4-byte size mod 2^32 (little-endian)', '`.gz` files, `.tar.gz`'],
+    ], 'Three wrappers around DEFLATE'),
     RUN('''
     import bz2, zlib, random
     random.seed(1)
@@ -101,7 +106,7 @@ blocks = [
     H2('Lossy compression: leaving out what nobody will miss', 'lossy'),
     P('Everything so far returns exactly what went in. For pictures, sound and video that is not necessary. You may drop what an eye or ear does not notice, and that brings another factor of ten. [Sound](#sound/smaller) shows what an ear does not notice.'),
     LAB('jpeg', 'Pull the quality down slowly. Find the point at which the numbers have mostly become zero and the picture still looks right, and then the point at which you see blocks.'),
-    P('JPEG describes each block of 8 by 8 pixels as a mixture of patterns and rounds their weights, and what it rounds to zero is gone. Every save rounds again, so keep the original; [File Formats](#formats/jpeg) shows the steps.'),
+    P('JPEG describes each block of 8 by 8 pixels as a mixture of patterns and rounds their weights, and what it rounds to zero is gone. Every save rounds again, so keep the original; [Digital Images](#images/jpeg) shows the steps.'),
     LAB('interframe', 'Move the camera and see how little has to be stored: “this block, but four pixels further left”. Then let a new object appear.'),
     P('That is why a video call of a person sitting still needs little data, why it breaks into blocks when somebody throws confetti, and why jumping to an arbitrary place in a film takes a moment. The player has to go back to the last complete picture. A real encoder usually stores a new object as a few blocks coded on their own inside a predicted frame (a P-frame), and starts a fresh complete picture at a cut or at a regular spacing. [Video](#video/key-frames) says which pictures a player can start from.'),
     H2('Check digits and checksums: noticing damage', 'checks'),

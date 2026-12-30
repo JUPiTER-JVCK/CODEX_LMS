@@ -48,6 +48,7 @@ blocks = [
     uv sync --locked                                      # exactly uv.lock
     python3 -m pip install --require-hashes -r requirements.txt
     '''),
+    P('''The same risk appears in system installers, not only npm: `dpkg` runs a Debian package's maintainer scripts with root privileges, and Windows Installer, though MSI custom actions default to the user's privileges, may run deferred custom actions with elevated system privileges during a managed install. [File Formats](#formats/packages) opens a package to show where those actions live.'''),
     EX('secsup-ex-lock', 'Check a delivery', 'py',
        'A lock file is a dictionary `{name: (version, sha256)}`. A delivery is a list of `(name, version, data)`, with `data` as bytes. Write `problems(lock, delivery)`, which returns a sorted list of messages: `"NAME: not in lock"`, `"NAME: wrong version"`, `"NAME: hash mismatch"` or `"NAME: missing"` for what was promised and not delivered. Report only the first problem per package.',
        '''
