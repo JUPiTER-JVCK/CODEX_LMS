@@ -1,6 +1,6 @@
 # CODEX_LMS
 
-The current plan is in `docs/anatomy/PLAN.md`: a quick reference of file formats inside the chapters, on the branch `expand/anatomy`. A second plan for the same material, `docs/formats/PLAN.md`, runs on `expand/formats`; section 2 of the first says how they fit. The UI plan is in `docs/ui/PLAN.md`, and the finished plans are in `docs/media/PLAN.md` and `docs/expand/PLAN.md`. Stop at every gate and wait for Gotti.
+The current plan is in `docs/anatomy/PLAN.md`: a quick reference of file formats inside the chapters, on the branch `expand/anatomy`. A second plan for the same material, `docs/formats/PLAN.md` (file formats from `reading material.zip`, merged from `expand/formats` into `main`), is also kept here; section 2 of `docs/anatomy/PLAN.md` says how they fit. The UI plan is in `docs/ui/PLAN.md`, and the finished plans are in `docs/media/PLAN.md` and `docs/expand/PLAN.md`. Stop at every gate and wait for Gotti.
 
 CODEX_LMS is one book with several readers: a web page (`dist/index.html`), a terminal reader (`apps/tui`) and a Mac and iOS app (`apple`). The restructure, the expansion and the first UI polish plan are finished, and the `restructure/v2`, `expand/v3` and `expand/v4` branches no longer exist. Work now starts from `main` on a new branch. `main` changes only with Gotti's explicit approval.
 

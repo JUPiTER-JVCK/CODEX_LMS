@@ -120,7 +120,7 @@ blocks = [
     WIDGET('fmtanat', samples=corkami.samples()),
     P('''Things to look for as you click through:'''),
     UL('**PNG**: signature, then three chunks (`IHDR`, `IDAT`, `IEND`), each with its length before it and its CRC after it. `IEND` has length 0 and the same CRC in every PNG ever made.',
-       '**GIF and BMP**: numbers are **little-endian** (`19 00` is 25), unlike PNG\'s big-endian lengths. A BMP stores its rows **bottom-up**, padded to a multiple of four bytes.',
+       '**GIF and BMP**: numbers are **little-endian** (`19 00` is 25), unlike PNG\'s big-endian lengths. A BMP stores its rows **bottom-up**, padded to a multiple of four bytes. Raymond Chen of Microsoft notes in a personal post (not an official statement) that Windows 2.0 adopted this layout from OS/2 Presentation Manager, whose vertical coordinate rises from the bottom-left corner; a negative height in the header stores rows top-down.',
        '**JPEG**: a chain of `FF xx` markers, each with a two-byte length, until `FF DA`; then the scan data runs to `FF D9`.',
        '**ZIP**: the same file name appears twice, in the local header at the start and in the central directory near the end. The end record points back at the directory, and the directory points back at each local header.',
        '**PDF**: plain text, mostly. The `xref` table near the end lists the byte offset of every object, and `startxref` gives the offset of the table.',
@@ -187,31 +187,37 @@ blocks = [
 
     *BLOCKS('formats-mac'),
 
-    H2('Inside a JPEG', 'jpeg'),
-    P('''The JPEG segments above are only the wrapper. The picture itself is not stored as pixels at all. JPEG (1992) is built on two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves. Two of them can throw data away: shrinking the colour, and rounding after the division:'''),
+    H2('Packages and installers', 'packages'),
+    P('''The [macOS formats above](#formats/mac-formats) included `.pkg`, a `xar` archive that wraps files alongside an installer script, and a table row for `.dmg` disk images. Android's [APK](#formats/everyday) is a ZIP archive. Linux and Windows solve the same delivery problem with containers of their own.'''),
+    P('''A **Debian package** (`.deb`) is a Unix **`ar` archive**, one of the oldest binary wrappers still in daily use. At offset 0 sit eight fixed ASCII bytes: `!<arch>\\n`. After them come the members, each led by a 60-byte header written in space-padded ASCII text. That header holds the name, timestamp, owner and group IDs, octal mode and a 10-digit decimal size (up to 9,999,999,999 bytes, about 9,536.74 MiB), ending with `` `\\n `` (`60 0A`). The lab below shows the exact width of every field. Because every header must start on an even byte offset, an odd-sized member is followed by one newline pad byte (`0x0A`).'''),
+    P('''The `deb(5)` specification fixes the order of the three members. First comes `debian-binary`, holding the format version as plain text (`2.0\\n`). Second is `control.tar` (uncompressed, or `.gz`, `.xz` or `.zst`), a [tar archive](#formats/everyday) holding the required `control` metadata file and optional **maintainer scripts** (`preinst`, `postinst`, `prerm`, `postrm`). Third is `data.tar` (uncompressed, or `.gz`, `.xz`, `.zst`, `.bz2` or `.lzma`), another tar archive whose files are unpacked onto the system. The lab below uses [gzip](#formats/anatomy) so you can inspect the compressed wrappers directly.'''),
+    P('''A Unix **static library** (`.a`) uses the same `ar` container as a `.deb`, packing compiled **object files** (`.o`, machine code not yet joined into a finished program) alongside a symbol table (`/` in GNU and SVR4 `ar`, `__.SYMDEF` in the BSD variant). The **linker**, the tool that joins object files and libraries into an executable, uses that table to pull in only the pieces a program calls; [C and Memory](#c-memory/compile) shows later how object files become a program.'''),
+    P('''A Windows **MSI** installer takes a different path: it is a Microsoft **Compound File Binary** (**CFB**) file, starting with `D0 CF 11 E0 A1 B1 1A E1` from the [signature lab](#formats/magic). Its 512-byte header describes a small file system inside one file, with a file allocation table (FAT) that chains sectors together and a directory of folders (storages) and named files (streams). Inside those streams, Windows Installer stores a relational database of installation tables alongside optional custom actions.'''),
+    P('''The `.dmg` row in the [macOS table above](#formats/mac-formats) names Apple's **UDIF** disk image format, which you created earlier with `hdiutil` in [System, Processes & macOS Tools](#system/disks) (and will encrypt later in [Symmetric Encryption](#crypto-symmetric/mac)). Like [ZIP and PDF](#formats/direction), a compressed DMG is read **from the end**. Its final 512 bytes are the big-endian **`koly` trailer**, carrying version `4` and trailer size `512`. That trailer points to the compressed data fork and to an XML property list holding a `blkx` array of base64 `mish` chunk tables, which map compressed runs (zlib, bzip2, LZFSE or LZMA) back to disk sectors. Apple publishes no public binary specification for UDIF; the binary fields come from community documentation (`libyal/libmodi`) alongside Apple's Disk Utility guide.'''),
+    P('''Containers decide *where* code hides, not just files. Mounting a read-only DMG lets you copy an app across without running installer scripts. By contrast, `dpkg` runs a `.deb`'s maintainer scripts with root privileges during system installation. On Windows, MSI custom actions run with the user's own privileges by default, but Windows Installer may run deferred custom actions with elevated system privileges when `msidbCustomActionTypeNoImpersonate` is set on a managed install with administrator permission. That is the same risk as package install scripts, which [The Software Supply Chain](#sec-supply/lock) examines later.'''),
+    P('''A software package is a flat-pack parcel with three envelopes inside: a version slip (`debian-binary`), an instruction sheet (`control.tar.gz`), and the parts (`data.tar.gz`). With an installer, the instruction sheet can swing the hammer itself while you open the box.'''),
+    TABLE(['Format', 'Container', 'Starts reading at', 'Inspect safely with'], [
+        ['DEB (`.deb`)', '`ar` archive with `debian-binary`, `control.tar.*`, `data.tar.*`', 'Offset 0 (`!<arch>\\n`)', '`file`, `ar tv`, `ar p ... | tar -tzvf -` (macOS), `dpkg-deb --info` / `--contents` (Linux)'],
+        ['MSI (`.msi`)', 'Compound File Binary (FAT, storages, streams)', 'Offset 0 (`D0 CF 11 E0 A1 B1 1A E1`)', '`file` (header signature)'],
+        ['DMG (`.dmg`)', 'UDIF disk image with XML `blkx`/`mish` chunk table', 'End of file (512-byte `koly` trailer)', '`hdiutil imageinfo`, `tail -c 512 ... | xxd` (macOS)'],
+        ['`.pkg` (macOS)', '`xar` archive (XML TOC + heap)', 'Offset 0 (`xar!`)', '`xar -tf`, `pkgutil --expand` (macOS)'],
+        ['APK (Android)', 'ZIP archive ([Everyday formats](#formats/everyday))', 'End of file (`PK 05 06` end record)', '`unzip -l`'],
+    ], 'Five package and installer formats'),
     ASCII('''
-      RGB pixels
-      ──▶ ⟪c:YCbCr⟫                 split brightness (Y) from colour (Cb, Cr)
-      ──▶ ⟪c:4:2:0⟫                 keep colour at half width and half height: a quarter of it
-      ──▶ ⟪c:8 × 8 blocks⟫          cut each plane into blocks of 64 numbers
-      ──▶ ⟪y:DCT⟫                   rewrite each block as 64 pattern weights: nothing lost yet
-      ──▶ ⟪r:÷ table, round⟫        divide by the quantisation table and round: the lossy step
-      ──▶ ⟪g:zigzag + Huffman⟫      order coarse to fine, code the run of zeros in a few bits
-      ──▶ .jpg
+      DEB (.deb)  from byte 0:
+      [!<arch>\\n][60B|debian-binary]
+                 [60B|control.tar.gz][pad][60B|data.tar.gz]
+
+      MSI (.msi)  from byte 0:
+      [512B CFB header] -> [FAT sectors] -> [128B directory] -> data
+
+      DMG (.dmg)  from the end:
+      [data fork (compressed chunks)][XML plist (blkx)] <- [512B koly]
     '''),
-    P('''The DCT describes each block as a mixture of 64 patterns, from flat to finely chequered, and each weight says how much of one pattern the block holds. The last step in the diagram is [Huffman coding](#codes/huffman): short bit strings for frequent values. The next chapter builds it.'''),
-    WIDGET('jpegdct', b64=samples.jpegs()['base']),
-    P('''Things to try: drag the quality to 5 and the picture breaks into its 8 × 8 blocks; click a block on the edge of the monitor and see how many coefficients survive. Switch to **what was lost**: the errors sit on edges and text, never on flat areas. Switch to **Cb** or **Cr**, then compare 4:2:0 with 4:4:4: halving the colour removes three quarters of the colour numbers, and you can hardly see it.
-    That is also why JPEG is the wrong format for screenshots, diagrams and text: sharp edges are exactly what it discards, and PNG keeps every pixel.'''),
-    TABLE(['Picture', 'Use', 'Why'], [
-        ['a photograph', 'JPEG, HEIC (iPhone), WebP or AVIF', 'lossy coding hides its losses in natural texture; files are 10 to 20 times smaller than lossless'],
-        ['a screenshot, diagram, logo or text', 'PNG (or lossless WebP)', 'lossless: sharp edges and flat colours compress well and stay exact'],
-        ['something you will edit again', 'a lossless format', 'every JPEG save rounds again, so the damage builds up'],
-        ['an animation', 'a video format, animated WebP or APNG', 'GIF is limited to 256 colours per frame'],
-    ], 'Which image format, and why'),
-    H3('Baseline and progressive'),
-    P('''A **baseline** JPEG stores each block completely, left to right, top to bottom. A **progressive** JPEG stores the picture in several **scans**: first the average colour of every block (the DC coefficient), then the coarsest patterns, then finer ones, then extra bits of precision. On a slow connection it appears blurry at once and sharpens, instead of arriving one strip at a time. Here your browser decodes both files after receiving only part of them:'''),
-    WIDGET('jpegscans', prog=samples.jpegs()['prog'], base=samples.jpegs()['base']),
+    WIDGET('fmtanat', samples=samples.samples('deb'), title='Inside a Debian package',
+           sub='A real 576-byte .deb package built by tools/make_samples.py: an 8-byte ar signature followed by three members, debian-binary, control.tar.gz (note its odd length and the pad byte after it) and data.tar.gz. Click a byte or a row to inspect it.'),
+
+    P('''The segments and boxes above are only the wrapper. [Digital Images](#images/jpeg) takes apart JPEG compression, and its next section opens [HEIC and AVIF](#images/heic) photos as items in ISO boxes.'''),
 
     H2('Metadata: what a file says about itself', 'metadata'),
     P('''Most formats carry data **about** their contents: who made the file, when, with what, and sometimes where. In a phone photo it is the **Exif** block: a complete little TIFF file inside the JPEG's `APP1` segment, with its own byte order, its own directories of tags (**IFDs**) and its own offsets. The location is in a separate GPS directory, found through a pointer in the first one; a second, smaller JPEG, the **thumbnail**, hangs off the end of the chain. Next to it, an XMP segment holds the same kind of data as plain XML.'''),
@@ -283,6 +289,30 @@ blocks = [
     P('''Download it and try it in Terminal: `file polyglot.png` says PNG, `unzip -l polyglot.png` lists `hello.txt`, and `open -a Preview polyglot.png` shows the image, while the same bytes renamed `polyglot.pdf` open as a page. A **polymock** (the widget in the magic section) only *looks* like many types to signature checks; a polyglot actually *works* as each.
     Albertini's [corkami/pocs](https://github.com/corkami/pocs) holds far stranger ones, valid in four or five formats at once, including files that are both a program and a document.'''),
     P('''Where a filter, a scanner or a server takes such a file for one thing and the program that opens it reads another, the check has been fooled. [Strange Files](#sec-files) builds polyglots and shows a check that holds, and [Hash Collisions](#crypto-collisions) combines the trick with a broken hash function.'''),
+
+    H2('Finding files without a directory', 'carving'),
+    P('''A [polyglot](#formats/polyglots) works because each reader obeys only its own end of the file. The same habit also leaves room for **trailing data** (an **overlay**): bytes appended after a format's logical end, such as after a PNG's `IEND` chunk or a JPEG's `FF D9` end marker. A viewer stops at the logical end and shows nothing unusual, yet the file is larger than its image requires. The opposite failure is **truncation**, where a file stops before its logical end and leaves a reader without the final chunk or trailer.'''),
+    P('''On a healthy disk, the file system tells you where each file begins, how long it is and which blocks belong to it. When that directory is damaged or missing, recovery tools fall back to **file carving**, which searches raw bytes for signatures from the [magic table](#formats/magic). The simplest method is **header-footer carving**: start at a file header signature, copy bytes until the matching end signature, and write out the slice.'''),
+    P('''That simple rule breaks in three predictable ways. First, short signatures appear by chance inside random or compressed data, so a naive scan invents files that never existed. Second, some formats nest inside another format: a JPEG with an [Exif thumbnail](#formats/metadata) stores a second JPEG inside its `APP1` segment, before the main image scan begins, so stopping at the first `FF D9` leaves no main image at all. Third, not every format has a unique footer; a WAV file or an `ar` archive knows its length from size fields, not from a closing signature.'''),
+    P('''To separate real files from coincidences, a stronger carver uses **object validation**: it walks the format's own rules before keeping a candidate. For a PNG, that means checking that `IHDR` comes first with a length of 13 bytes, walking each chunk by its length field, verifying every chunk's CRC-32, and stopping only at a valid `IEND` chunk of length 0. That stops chance signatures, rejects damaged chunks and skips fake `IEND` bytes sitting inside another chunk's payload. In the exercise below you will write that validator in Python.'''),
+    P('''Even a careful validator hits a hard wall: **fragmentation**. When a file system runs short of space, it may split one file across separated blocks. Contiguous carving assumes every byte from the start block to the final block sits in order with nothing in between. As the NIST file carving test plan notes, a fragmented file carved straight through gets mixed with unrelated data from other files, and a later chapter, [Memory and Disk Forensics](#forensics/space), shows why investigators read file-system metadata first and keep carving as a fallback. Later chapters build on the same mechanics: [Strange Files](#sec-files/defence) strips or rejects trailing data after `IEND` as an upload defence, and [P01](#itp-magic/polyglot) finds a ZIP archive appended after a PNG's `IEND` chunk.'''),
+    TABLE(['Method', 'How it finds the end', 'Where it works', 'Main failure'], [
+        ['Header-footer carving', 'Scans from start signature to end marker', 'Contiguous files with rare footers', 'Stops early on embedded footers or chance bytes'],
+        ['Length-walking carving', 'Follows size fields or chunk lengths from the header', 'Formats with length fields (WAV, PNG, `ar`)', 'Stops on corrupt length fields; needs bounds checks'],
+        ['Directory or trailer carving', 'Reads an index at the end (ZIP, PDF, DMG)', 'Containers whose end holds the map', 'Overlays after the trailer can hide the end record; bytes before the file can shift offsets'],
+        ['Object validation', 'Parses full structure and verifies checksums', 'Validating any carved candidate', 'Cannot reassemble split blocks on its own'],
+    ], 'How carving finds a file end'),
+    P('''Carving without a file system is like rescuing torn books from a shredder bin by looking for "Chapter 1" and "The End". Finding those two phrases works only when a book is intact in one pile and does not quote another story inside it.'''),
+    ASCII('''
+      Contiguous file in raw bytes:
+      [noise][HDR][valid body][END][overlay]   carve -> OK
+
+      Nested marker (e.g. Exif thumbnail):
+      [HDR][thumb HDR..END][body][END]         first END cuts early
+
+      Fragmented file (two blocks apart):
+      [HDR][part 1][other file][part 2][END]   mixes two files
+    '''),
 ]
 
 blocks += [
@@ -447,6 +477,100 @@ blocks += [
        assert w[44:] == bytes.fromhex("0000e80318fc"), "Samples are signed 16-bit little-endian: 1000 is e8 03"
        assert "204" in out.split(), "Print the length: 44 bytes of header plus 80 samples of 2 bytes"
        '''),
+    EX('fmt-ex-carve', 'Carve valid PNGs from raw bytes', 'py',
+       '''Write `carve_pngs(blob)` that returns a list of `(start, end)` byte-offset pairs for every valid PNG inside `blob`, where `blob[start:end]` is the exact PNG file. Scan forward for the 8-byte PNG signature. Walk chunks by their 4-byte big-endian length: the first chunk must be `IHDR` with length `13`, every chunk's bounds and CRC-32 must pass, and the file must end at an `IEND` chunk of length `0`. Reject false signatures, truncated files and corrupt chunks, then keep scanning. After a valid PNG, continue scanning from `end`.''',
+       '''
+       import struct, zlib
+
+       PNG_SIG = b"\\x89PNG\\r\\n\\x1a\\n"
+
+       def _walk_png(blob, start):
+           pos = start + 8
+           first = True
+           while pos + 12 <= len(blob):
+               length, ctype = struct.unpack_from(">I4s", blob, pos)
+               end = pos + 12 + length
+               if end > len(blob):
+                   return None
+               if first:
+                   if ctype != b"IHDR" or length != 13:
+                       return None
+                   first = False
+               body = blob[pos + 8:pos + 8 + length]
+               crc, = struct.unpack_from(">I", blob, pos + 8 + length)
+               if (zlib.crc32(ctype + body) & 0xffffffff) != crc:
+                   return None
+               if ctype == b"IEND":
+                   return end if length == 0 else None
+               pos = end
+           return None
+
+       def carve_pngs(blob):
+           found, pos = [], 0
+           while True:
+               start = blob.find(PNG_SIG, pos)
+               if start < 0:
+                   return found
+               end = _walk_png(blob, start)
+               if end is not None:
+                   found.append((start, end))
+                   pos = end
+               else:
+                   pos = start + 1
+       ''',
+       hints=['`blob.find(PNG_SIG, pos)` finds the next candidate signature without missing a later valid PNG after a false one.', 'When a candidate fails (bad `IHDR`, out-of-bounds length, bad CRC or missing `IEND`), advance by `start + 1`, not past the whole broken region, in case a real PNG starts inside it.'],
+       why='''A real carver cannot trust a start signature alone, nor stop at the first `IEND` text it spots. Walking the length fields and verifying every CRC separates intact images from chance bytes, embedded decoy markers, damaged chunks and truncated files, while resuming at `end` catches files placed back to back or followed by an overlay.''',
+       starter='''
+       import struct, zlib
+
+       PNG_SIG = b"\\x89PNG\\r\\n\\x1a\\n"
+
+       def carve_pngs(blob):
+           return []
+       ''',
+       check='''
+       import struct, zlib
+
+       def _mc(t, body):
+           return struct.pack(">I", len(body)) + t + body + struct.pack(">I", zlib.crc32(t + body) & 0xffffffff)
+
+       def _mp(extra=()):
+           ihdr = struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)
+           idat = zlib.compress(b"\\x00\\xff\\x00\\x00", 9)
+           out = [b"\\x89PNG\\r\\n\\x1a\\n", _mc(b"IHDR", ihdr)]
+           for t, body in extra:
+               out.append(_mc(t, body))
+           out.append(_mc(b"IDAT", idat))
+           out.append(_mc(b"IEND", b""))
+           return b"".join(out)
+
+       png1 = _mp([(b"tEXt", b"Note\\x00fake IEND\\xaeB`\\x82 inside")])
+       png2 = _mp()
+       corrupt = bytearray(_mp())
+       corrupt[-20] ^= 0x01
+       truncated = _mp()[:-16]
+       fake_sig = b"\\x89PNG\\r\\n\\x1a\\n\\x00\\x00\\x00\\x04bad!"
+
+       no_ihdr = b"\\x89PNG\\r\\n\\x1a\\n" + _mc(b"tEXt", b"thirteenbytes") + _mc(b"IDAT", b"\\x78\\xda") + _mc(b"IEND", b"")
+       bad_ihdr_len = b"\\x89PNG\\r\\n\\x1a\\n" + _mc(b"IHDR", b"\\x00" * 12) + _mc(b"IEND", b"")
+       bad_iend_len = b"\\x89PNG\\r\\n\\x1a\\n" + _mc(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 2, 0, 0, 0)) + _mc(b"IEND", b"oops")
+
+       blob = b"".join([b"NOISE", fake_sig, bytes(corrupt), b"GAP", png1, b"OVERLAY", png2, truncated])
+       s1 = blob.index(png1)
+       e1 = s1 + len(png1)
+       s2 = blob.index(png2, e1)
+       e2 = s2 + len(png2)
+
+       assert carve_pngs(blob) == [(s1, e1), (s2, e2)], "Expected only the two intact PNGs"
+       assert blob[s1:e1] == png1 and blob[s2:e2] == png2, "Returned slices must match the intact PNGs"
+       assert carve_pngs(png2 + png2) == [(0, len(png2)), (len(png2), 2 * len(png2))], "Back-to-back PNGs must both be found"
+       assert carve_pngs(fake_sig + png2) == [(len(fake_sig), len(fake_sig) + len(png2))], "Advance by 1 after a failed signature"
+       assert carve_pngs(no_ihdr) == [], "First chunk must be IHDR"
+       assert carve_pngs(bad_ihdr_len) == [], "IHDR length must be 13"
+       assert carve_pngs(bad_iend_len) == [], "IEND length must be 0"
+       assert carve_pngs(truncated) == [], "Truncated PNG without IEND must be rejected"
+       assert carve_pngs(b"no png here") == [] and carve_pngs(b"") == [], "Empty or non-PNG input must return []"
+       '''),
     CHECK('fmt-checkpoint', 'File formats checkpoint',
           Q('How does `file` decide that `report.pdf` is really a ZIP?', [('From the extension', False), ('From signatures in the bytes, not the name', True), ('From the file\'s size', False), ('By asking the program that created it', False)],
             '`file` ignores the name and matches signatures ("magic") at known offsets. The name is only a hint chosen by whoever saved the file.'),
@@ -458,12 +582,19 @@ blocks += [
             '`é` is two bytes in UTF-8, `C3 A9`; Windows-1252 reads each byte as its own character, `Ã` and `©`. That is mojibake.'),
           Q('What makes a polyglot possible?', [('A bug in one operating system', False), ('Readers that start in different places and skip what they do not understand', True), ('Encryption', False), ('A file larger than 4 GB', False)],
             'PNG skips unknown ancillary chunks, PDF accepts its header anywhere in the first kilobyte, ZIP reads from the end. Each reader sees only its own parts.'),
-          Q('Which step of JPEG compression actually loses information?', [('Converting RGB to YCbCr', False), ('The DCT', False), ('Dividing the DCT coefficients by the quantisation table and rounding', True), ('Huffman coding', False)],
-            'The DCT only re-expresses 64 pixels as 64 pattern weights, and Huffman coding is lossless. Rounding after division is where detail goes, most of all for the fine patterns, which have the biggest divisors. (Shrinking the colour planes to 4:2:0 also discards data, but it is optional.)'),
-          Q('You crop a photo and post it. What can still show the part you cut off?', [('Nothing: cropping removes those pixels', False), ('The Exif thumbnail, if the editor did not rebuild it', True), ('The quantisation table', False), ('The JPEG comment segment, always', False)],
+          Q('Why can header-footer carving fail on a JPEG photo that contains an Exif thumbnail?', [('The thumbnail has an earlier `FF D9` before the main scan', True), ('Exif removes the main JPEG start marker from offset 0', False), ('Thumbnails always sit after the main image ends', False), ('JPEG files store no end marker in their bytes', False)],
+            'The Exif thumbnail sits inside the `APP1` segment ahead of the main image scan. A carver that stops at the first `FF D9` cuts off before the main picture even starts.'),
+          Q('You crop a photo and post it. What can still show the part you cut off?', [('Nothing: cropping removes those pixels', False), ('The Exif thumbnail, if the editor did not rebuild it', True), ('The `FF D9` end marker', False), ('The JPEG comment segment, always', False)],
             'The Exif block can carry its own small JPEG. An editor that changes the picture but copies the old metadata leaves the old thumbnail behind. Strip metadata, or re-export, before sharing.'),
           Q('An MP4 recording stopped when the phone\'s battery died. Why will it not play, although most of its bytes are there?', [('MP4 is encrypted', False), ('The `moov` box, the index of where each frame is, was going to be written at the end', True), ('The last frame is a key frame', False), ('MP4 needs a trailer like ZIP', False)],
             '`mdat` is just frames back to back; only `moov` says where each starts and how long it is. Recovery tools rebuild `moov` from a healthy file made by the same device.')),
+    CHECK('fmt-pkg-check', 'Packages and installers check',
+          Q('In a `.deb` package, `control.tar.gz`\'s 60-byte header begins at offset 72 and its size field says `305`. At what byte offset does `data.tar.gz`\'s header start?', [('438', True), ('437', False), ('377', False), ('440', False)],
+            '72 + 60 + 305 = 437, which is odd, so `ar` adds 1 newline pad byte before the next header: 438. (437 forgets the 1-byte `0x0A` pad; 377 omits the 60-byte `ar` header; 440 aligns to 4-byte offsets instead of 2-byte even offsets.)'),
+          Q('Where does macOS look first when opening a compressed `.dmg` disk image?', [('The 512-byte `koly` trailer at the end of the file', True), ('A `koly` header at offset 0', False), ('A 60-byte `ar` member header at offset 512', False), ('The `CD001` signature at offset 32,769', False)],
+            'Like ZIP and PDF, a UDIF `.dmg` puts its index pointer at the end; `koly` points to the data fork and the XML property list holding the chunk table. The `ar` header belongs to Unix `ar` archives such as `.deb` and `.a`, and `CD001` at 32,769 identifies ISO 9660.'),
+          Q('Why is installing an untrusted `.deb` or `.msi` dangerous even before you open the program it installs?', [('Maintainer scripts in a `.deb` run as root during installation, and an MSI may run deferred custom actions with elevated privileges', True), ('The `ar` format executes `debian-binary` automatically when listed with `ar tv`', False), ('Decompressing gzip runs shell commands embedded in its header', False), ('`dpkg-deb --contents` unpacks and runs every file in `data.tar.gz`', False)],
+            'Both formats can carry install-time code: `dpkg` runs maintainer scripts as root during system installation, and Windows Installer, though custom actions default to user privileges, may elevate deferred custom actions on a managed install, before you ever run the installed program. `ar tv`, gzip and `dpkg-deb --contents` execute nothing.')),
 
     H2('See it for real', 'real'),
     P('''Every tool here is on a Mac already. Look at the first bytes of a few files you own, and see what `file` thinks of them:'''),
@@ -472,11 +603,16 @@ blocks += [
     SH("unzip -l ~/Downloads/*.docx 2>/dev/null | head"),
     SH("tail -c 200 some.pdf"),
     P('''A `.docx` is a ZIP of XML files, so `unzip -l` lists its parts. The end of a PDF shows `startxref` and `%%EOF`. Try `xxd` on a `.jpg`: the first bytes are `ffd8 ffe0` or `ffd8 ffe1` (an `APP1` segment, which holds the camera's EXIF data, often including where the photo was taken).'''),
+    SH("ar tv some.deb"),
+    SH("ar p some.deb control.tar.gz | tar -tzvf -"),
+    SH("hdiutil imageinfo some.dmg | head -20"),
+    SH("tail -c 512 some.dmg | xxd -l 32"),
+    P('''On a Mac, `tar` is built in and `ar` comes with the Command Line Tools from [the Setup chapter](#setup/clt), so you can inspect a `.deb` package of your own without `dpkg-deb`, and without installing it (substitute `control.tar.xz` if `ar tv` lists an xz-compressed archive). On Linux, `dpkg-deb --info some.deb` and `dpkg-deb --contents some.deb` read the same archives directly. For a `.dmg`, `hdiutil imageinfo` reads the trailer and `tail -c 512` piped to `xxd` shows `koly` at the end.'''),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
-    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, explain what a JPEG encoder throws away and where a photo keeps its location, and build and explain a polyglot.'''),
+    P('''You can now explain a file as numbers plus an agreement, read a character-set table and recognise mojibake, identify a file by its signature and say why the name does not count, walk a chunked format with a parser, find the signature, CPU and entry point in an executable header, inspect package containers, explain where a photo keeps its location, build and explain a polyglot, and carve valid PNGs from raw bytes.'''),
     P('''To identify files for real, see [P01: What Is Really on This USB Stick?](#itp-magic). It sorts a USB stick’s worth of misnamed, truncated and disguised files by their bytes, and repairs one of them on a copy.'''),
-    P('''A format says what the bytes mean. It does not say how to make them fewer, or how to notice that one is wrong. Next: [Codes: Shorter, Safer, Repairable](#codes) does both, with compression, check digits and QR codes. Later, [How Networks Work](#networks) moves the same bytes between machines, where every protocol header is another format. [Hash Collisions](#crypto-collisions) combines this chapter with a broken hash function to make two different files share one MD5, and [Wireshark](#wireshark) reads the pcap format you saw here. For much more, Ange Albertini's
+    P('''A format says what the bytes mean. It does not say how to make them fewer, or how to notice that one is wrong. Next: [Codes: Shorter, Safer, Repairable](#codes) does both, with compression, check digits and QR codes. Later, [Digital Images](#images/jpeg) opens JPEG compression and the HEIC and AVIF box container, [How Networks Work](#networks) moves the same bytes between machines, where every protocol header is another format, [Hash Collisions](#crypto-collisions) combines this chapter with a broken hash function to make two different files share one MD5, and [Wireshark](#wireshark) reads the pcap format you saw here. For much more, Ange Albertini's
     [corkami/formats](https://github.com/corkami/formats) and his posters in [corkami/pics](https://github.com/corkami/pics) (CC BY 4.0) draw dozens of formats byte by byte. Two later chapters come back to files: [OpenCV](#opencv) works on the pixels of a picture, and [Running Models](#ai-inference/gguf) opens the file of a language model (GGUF).'''),
 ]
 
@@ -501,31 +637,43 @@ terms = [
     ('ID3', 'the tag format that adds a title, artist and cover picture to an MP3, at its start (v2) or in its last 128 bytes (v1)'),
     ('box', 'one piece of an MP4, MOV or HEIC file: a size, a 4-letter type and contents, which may be more boxes; also called an atom'),
     ('tar', 'an archive of 512-byte header blocks, each followed by a file\'s bytes, with sizes written as octal text'),
-    ('YCbCr', 'brightness (Y) plus two colour differences (Cb, Cr): how JPEG and video store colour, so the colour can be kept at lower resolution'),
-    ('chroma subsampling', 'storing colour at lower resolution than brightness; 4:2:0 keeps one colour sample per 2 × 2 pixels'),
-    ('DCT', 'discrete cosine transform: rewrites an 8 × 8 block of pixels as the weights of 64 standard patterns'),
-    ('quantisation (JPEG)', 'dividing each DCT weight by a number from a table and rounding: the lossy step of JPEG, set by the quality'),
-    ('progressive JPEG', 'a JPEG stored in several scans, coarse to fine, so a partial download shows the whole picture blurred'),
     ('Exif', 'camera metadata in a photo (camera, settings, time, GPS, thumbnail), stored as a small TIFF structure in a JPEG\'s APP1 segment'),
     ('IFD', 'image file directory: a list of 12-byte tag entries in TIFF and Exif, linked to other IFDs by offsets'),
     ('XMP', 'Adobe\'s Extensible Metadata Platform: metadata as XML text, embedded in images, PDFs and other files'),
+    ('ar archive', 'a Unix archive starting with !<arch>\\n whose members each carry a 60-byte ASCII header and even-offset alignment; used for .deb packages and .a static libraries'),
+    ('Debian package', 'a .deb software package built as an ar archive holding debian-binary, a control.tar.* metadata archive and a data.tar.* file archive in that order'),
+    ('maintainer script', 'an executable script (preinst, postinst, prerm or postrm) inside a .deb package\'s control archive that dpkg runs during installation, upgrade or removal'),
+    ('Compound File Binary', 'Microsoft\'s container format (signature D0 CF 11 E0 A1 B1 1A E1) that stores a sector-based file system of storages and streams inside one file; used by .msi installers and older Office files'),
+    ('UDIF', 'Apple\'s Universal Disk Image Format for .dmg files, storing compressed disk chunks mapped by an XML property list referenced from a trailer at the end'),
+    ('koly trailer', 'the 512-byte big-endian record at the very end of a compressed .dmg image that points to its data fork and XML property list'),
+    ('static library', 'an ar archive (.a) bundling compiled object files (.o) and a symbol table so the linker can copy only the code a program uses'),
+    ('overlay', 'extra bytes appended after a format\'s logical end (such as after a PNG\'s IEND chunk or JPEG\'s FF D9), ignored by normal readers'),
+    ('header-footer carving', 'recovering a file by copying from a start signature to a matching end signature without checking the internal structure'),
+    ('object validation', 'parsing a carved candidate\'s structure and verifying checksums to separate real files from chance signature matches'),
+    ('fragmentation', 'storing one file across separated blocks on disk, which breaks contiguous file carving'),
 ]
 
 CHAPTER = chapter('formats', 'File Formats',
-                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once',
-                  'computers', 145,
+                  'What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, what metadata travels with a photo, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving',
+                  'computers', 160,
                   ['Explain a file as a grid or list of numbers plus an agreement, and recognise mojibake and its cause',
                    'Identify a file by its signature and explain why the name and extension do not decide its type',
                    'Walk a chunked (type-length-value) format such as PNG by hand and in Python, and say why ZIP and PDF are read from the end',
                    'Find the signature, CPU and entry point in ELF, Mach-O and PE headers',
-                   'Explain how JPEG stores a photo (YCbCr, 8 × 8 blocks, DCT, quantisation) and how WAV, MP3, MP4, tar and .docx are built',
+                   'Explain how WAV, MP3, MP4, tar and .docx are built',
                    'Find the metadata in a photo (Exif tags, GPS, thumbnail) and in other formats, and remove it before sharing',
                    'Recognise the file formats macOS is made of and look inside each with the right tool',
-                   'Build and explain a polyglot'],
+                   'Explain how DEB (ar plus two tar archives) and MSI (Compound File Binary) bundle files, metadata and installer actions, how a DMG (UDIF with a koly trailer at the end) wraps a compressed disk image, and compare them with xar (.pkg) and APK',
+                   'Read a .deb package\'s ar headers, alignment pad byte and gzip-compressed control and data archives by hand, and explain why an installer\'s scripts can run with elevated privileges',
+                   'Build and explain a polyglot',
+                   'Explain why header-footer carving produces false positives and misses on embedded markers (such as an Exif thumbnail before the main JPEG scan), and use format structure and checksums to validate a carved file',
+                   'Explain why fragmented files defeat contiguous carving, and distinguish an overlay after a format\'s logical end from a file cut short'],
                   blocks, terms, level='intermediate', part='found', file='02a-formats.gm',
                   needs=['computers', 'py-basics', 'py-modules'],
                   summary=['A file is a numbered row of bytes. A format is the agreement that says what those bytes mean, and a reader that follows it.',
                            'A text file does not name its character set. The wrong table turns UTF-8 café into mojibake.',
                            'Readers look at the signature, not the file name. Most binary formats then use type, length and value, so a reader can skip a piece it does not know.',
-                           'ZIP and PDF are read from the end. JPEG throws data away when it shrinks the colour and when it rounds after dividing the DCT weights.',
-                           'One file can be a PNG, a PDF and a ZIP at once, because those readers start in different places and skip what they do not understand.'])
+                           'ZIP and PDF are read from the end.',
+                           'DEB and MSI bundle metadata and install-time actions with the payload, while a DMG wraps a compressed disk image; read a package safely before running it.',
+                           'One file can be a PNG, a PDF and a ZIP at once, because those readers start in different places and skip what they do not understand.',
+                           'Carving searches raw bytes by signature when metadata is missing; walk the format and check CRCs to avoid false matches, and remember that fragmentation defeats contiguous carving.'])

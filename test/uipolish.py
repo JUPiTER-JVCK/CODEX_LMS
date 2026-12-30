@@ -250,7 +250,7 @@ def test_h1_and_rail(browser):
     page.set_viewport_size({'width': 1440, 'height': 900})
     go(page, 'posters')
     check(page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'), 'T5: rail on at three sections')
-    page.evaluate("() => { document.querySelector('#page h2.s[id]').remove(); document.dispatchEvent(new CustomEvent('codex:page', {detail: {}})); }")
+    page.evaluate("() => { [...document.querySelectorAll('#page h2.s[id]')].slice(2).forEach(h => h.remove()); document.dispatchEvent(new CustomEvent('codex:page', {detail: {}})); }")
     check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'), 'T5: rail hidden below three sections')
     go(page, 'contents')
     check(not page.evaluate('() => document.querySelector(".rail")?.classList.contains("on")'),

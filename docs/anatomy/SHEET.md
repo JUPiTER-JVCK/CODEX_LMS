@@ -64,6 +64,7 @@ A **shelf** is one widget in one reference section. It lists formats in groups; 
 12. Everything works from the keyboard, every button has a name, and nothing moves with `prefers-reduced-motion`.
 13. The parser source and its tests are not offered to readers.
 14. The terminal reader shows its usual "only in the page" line. Nothing to do there.
+15. Cross-links to the rest of the book: JPEG and HEIC (with AVIF) are taught in `images#jpeg` and `images#heic`, PNG also in `images#png`, and `images#which-format` compares them. FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class and TIFF also have labs in `posters#explorer`, and their sheets or shelves may link there in one sentence.
 
 ### Views
 

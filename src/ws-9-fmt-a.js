@@ -523,6 +523,11 @@
       '<div class="fm-kind" data-kind aria-live="polite"></div><div class="fm-two"><div class="fm-left"><div data-hex></div><div data-leg></div></div><div class="fm-right"><div class="fm-det" data-det aria-live="polite"></div><div class="fm-prev" data-prev></div></div></div>' +
       '<details class="fm-tbl-wrap"><summary>All fields as a table</summary><div class="tw"><table class="fm-tbl" data-tbl></table></div></details>' });
     r.appendChild(b);
+    function scrollHex() {
+      if (sel < 0) return;
+      var hb = $('.fm-hex', b), first = hb && $('.fm-hx [data-f="' + sel + '"]', hb);   // a long file scrolls inside its box: bring the field into view there, not the page
+      if (first && hb.scrollHeight > hb.clientHeight) { var top = first.getBoundingClientRect().top - hb.getBoundingClientRect().top; if (top < 24 || top > hb.clientHeight - 24) hb.scrollTop += top - 40; }
+    }
     function detail() {
       var d = $('[data-det]', b);
       if (sel < 0) { d.innerHTML = '<p class="fm-dim">Click any byte.</p>'; return; }
@@ -531,8 +536,7 @@
         '<tr><th>bytes</th><td><code>' + hexs(data, f.o, Math.min(f.n, 12)) + (f.n > 12 ? ' …' : '') + '</code></td></tr>' + (f.val ? '<tr><th>means</th><td data-val>' + esc(f.val) + '</td></tr>' : '') + '</table>' + (f.note ? '<p class="fm-note">' + K.inl(f.note) + '</p>' : '');
       $$('[data-f]', b).forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-f') === sel); });
       $$('tr[data-row]', b).forEach(function (x) { x.classList.toggle('on', +x.getAttribute('data-row') === sel); });
-      var hb = $('.fm-hex', b), first = hb && $('.fm-hx [data-f="' + sel + '"]', hb);   // a long file scrolls inside its box: bring the field into view there, not the page
-      if (first && hb.scrollHeight > hb.clientHeight) { var top = first.getBoundingClientRect().top - hb.getBoundingClientRect().top; if (top < 24 || top > hb.clientHeight - 24) hb.scrollTop += top - 40; }
+      scrollHex();
     }
     function preview() {
       var p = $('[data-prev]', b), s = S.filter(function (x) { return x.id === cur; })[0], html = '';
@@ -570,7 +574,13 @@
     });
     b.addEventListener('keydown', function (e) { var row = e.target.closest('tr[data-row]'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sel = +row.getAttribute('data-row'); detail(); } });
     draw();
-    if (args.select) { var k = -1; res.fields.forEach(function (f, i) { if (k < 0 && f.name === args.select) k = i; }); if (k >= 0) { sel = k; detail(); } }
+    if (args.select) {
+      var k = -1; res.fields.forEach(function (f, i) { if (k < 0 && f.name === args.select) k = i; });
+      if (k >= 0) {
+        sel = k; detail();
+        if (window.requestAnimationFrame) requestAnimationFrame(function () { if (sel === k) scrollHex(); });
+      }
+    }
     return r;
   };
 

@@ -4,20 +4,20 @@ Chapter: Digital Images: From Light to Numbers (exists: only the section below i
 
 ## Picture files · `#images/picture-files`
 
-23 formats staged, 2 to write.
+23 formats staged, 2 to write. PNG, JPEG and HEIC (with AVIF) are taught in `images#png`, `images#jpeg` and `images#heic`, and `images#which-format` compares them. TIFF also has a byte-explorer lab in `posters#explorer`.
 
 | Group | Format | Key | Samples | Questions | The book teaches it in | Posters |
 | --- | --- | --- | ---: | ---: | --- | --- |
-| Everyday | PNG | `png` | 5 | 11 | `formats#chunks`, `formats#anatomy`, `formats#parse` | `png`, `pngplus` |
-| Everyday | JPEG | `jpeg` | 5 | 13 | `formats#jpeg`, `formats#metadata`, `codes#lossy` | `jpg`, `exif`, `iptc`, `xmp` |
+| Everyday | PNG | `png` | 5 | 11 | `images#png`, `images#which-format`, `formats#chunks`, `formats#anatomy`, `formats#parse` | `png`, `pngplus` |
+| Everyday | JPEG | `jpeg` | 5 | 13 | `images#jpeg`, `images#which-format`, `formats#jpeg`, `formats#metadata`, `codes#lossy` | `jpg`, `exif`, `iptc`, `xmp` |
 | Everyday | GIF | `gif` | 5 | 8 | `formats#anatomy` | `gif`, `gif87`, `gif89` |
 | Everyday | WebP | `webp` | 6 | 8 | `formats#everyday` | – |
-| Everyday | HEIC | `heic` | 6 | 7 | `formats#metadata` | – |
-| Everyday | AVIF | `avif` | 5 | 5 | – | – |
+| Everyday | HEIC | `heic` | 6 | 7 | `images#heic`, `images#which-format`, `formats#metadata` | – |
+| Everyday | AVIF | `avif` | 5 | 5 | `images#heic`, `images#which-format` | – |
 | Everyday | SVG | `svg` | 4 | 5 | `xml#svg`, `images#raster-vector` | – |
 | Desktop and print | BMP | `bmp` | 6 | 14 | `formats#anatomy` | `bmp1`, `bmp3`, `bmp5` |
 | Desktop and print | ICO | `ico` | 4 | 11 | – | `ico-bmp`, `ico-png` |
-| Desktop and print | TIFF | `tiff` | 5 | 6 | `formats#metadata`, `images#raw` | `tiff-le`, `tiff-be` |
+| Desktop and print | TIFF | `tiff` | 5 | 6 | `formats#metadata`, `images#raw`, `posters#explorer` | `tiff-le`, `tiff-be` |
 | Desktop and print | PSD | `psd` | 6 | 8 | – | `psd` |
 | Desktop and print | ICC profile | `icc` | 3 | 5 | `images#profiles` | – |
 | Medicine and maps | DICOM | `dicom` | 4 | 6 | `sec-files#layouts` | `dicom` |

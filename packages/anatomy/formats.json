@@ -244,6 +244,8 @@
    "pngplus"
   ],
   "home": [
+   "images#png",
+   "images#which-format",
    "formats#chunks",
    "formats#anatomy",
    "formats#parse"
@@ -1425,6 +1427,8 @@
    "xmp"
   ],
   "home": [
+   "images#jpeg",
+   "images#which-format",
    "formats#jpeg",
    "formats#metadata",
    "codes#lossy"
@@ -2782,7 +2786,8 @@
   ],
   "posters": [],
   "home": [
-   "sound#smaller"
+   "sound#smaller",
+   "posters#explorer"
   ]
  },
  "ogg": {
@@ -2955,7 +2960,8 @@
   ],
   "posters": [],
   "home": [
-   "sound#smaller"
+   "sound#smaller",
+   "posters#explorer"
   ]
  },
  "gzip": {
@@ -3448,7 +3454,9 @@
    "class",
    "class101"
   ],
-  "home": []
+  "home": [
+   "posters#explorer"
+  ]
  },
  "sqlite": {
   "name": "SQLite",
@@ -5038,7 +5046,10 @@
    ]
   ],
   "posters": [],
-  "home": []
+  "home": [
+   "images#heic",
+   "images#which-format"
+  ]
  },
  "heic": {
   "name": "HEIC",
@@ -5220,6 +5231,8 @@
   ],
   "posters": [],
   "home": [
+   "images#heic",
+   "images#which-format",
    "formats#metadata"
   ]
  },
@@ -6012,7 +6025,9 @@
    ]
   ],
   "posters": [],
-  "home": []
+  "home": [
+   "posters#explorer"
+  ]
  },
  "mp3": {
   "name": "MP3",
@@ -7799,7 +7814,8 @@
   ],
   "home": [
    "formats#metadata",
-   "images#raw"
+   "images#raw",
+   "posters#explorer"
   ]
  },
  "psd": {
@@ -9422,7 +9438,8 @@
    "mkv"
   ],
   "home": [
-   "video#containers"
+   "video#containers",
+   "posters#explorer"
   ]
  },
  "webm": {
@@ -9978,7 +9995,9 @@
   "posters": [
    "7zip"
   ],
-  "home": []
+  "home": [
+   "posters#explorer"
+  ]
  },
  "rar": {
   "name": "RAR",
@@ -10602,7 +10621,8 @@
    "xz"
   ],
   "home": [
-   "codes#real"
+   "codes#real",
+   "posters#explorer"
   ]
  },
  "udf": {

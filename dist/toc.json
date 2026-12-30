@@ -5287,10 +5287,10 @@
    "id": "formats",
    "num": 31,
    "title": "File Formats",
-   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, how a JPEG stores a photo and what metadata travels with it, and one file that is a PNG, a PDF and a ZIP at once",
+   "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, what metadata travels with a photo, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving",
    "part": "algo",
    "section": "Representing data",
-   "time": 145,
+   "time": 160,
    "level": "intermediate",
    "sections": [
     {
@@ -5339,8 +5339,8 @@
      "level": 2
     },
     {
-     "id": "jpeg",
-     "text": "Inside a JPEG",
+     "id": "packages",
+     "text": "Packages and installers",
      "level": 2
     },
     {
@@ -5356,6 +5356,11 @@
     {
      "id": "polyglots",
      "text": "One file, many types: polymocks and polyglots",
+     "level": 2
+    },
+    {
+     "id": "carving",
+     "text": "Finding files without a directory",
      "level": 2
     },
     {
@@ -5392,7 +5397,9 @@
     "fmt-ex-sniff",
     "fmt-ex-png-chunks",
     "fmt-ex-wav",
-    "fmt-checkpoint"
+    "fmt-ex-carve",
+    "fmt-checkpoint",
+    "fmt-pkg-check"
    ]
   },
   {
@@ -5594,10 +5601,10 @@
    "id": "images",
    "num": 34,
    "title": "Digital Images: From Light to Numbers",
-   "sub": "How light becomes numbers, and how to develop a raw file yourself.",
+   "sub": "How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.",
    "part": "algo",
    "section": "Representing data",
-   "time": 135,
+   "time": 180,
    "level": "intermediate",
    "sections": [
     {
@@ -5641,6 +5648,26 @@
      "level": 2
     },
     {
+     "id": "png",
+     "text": "Inside a PNG: nothing is lost",
+     "level": 2
+    },
+    {
+     "id": "jpeg",
+     "text": "Inside a JPEG",
+     "level": 2
+    },
+    {
+     "id": "heic",
+     "text": "HEIC and AVIF: a photo as items in boxes",
+     "level": 2
+    },
+    {
+     "id": "which-format",
+     "text": "Which image format, and why",
+     "level": 2
+    },
+    {
      "id": "mistakes",
      "text": "Common mistakes",
      "level": 2
@@ -5671,6 +5698,8 @@
     "images-ex-size",
     "images-ex-logo",
     "images-check",
+    "fmt-heic-check",
+    "fmt-png-check",
     "images-project#0",
     "images-project#1",
     "images-project#2",
@@ -9144,10 +9173,10 @@
    "id": "db-engine",
    "num": 65,
    "title": "Inside a Database: Pages, Indexes and Plans",
-   "sub": "Open the engine and see why one query takes a millisecond and another nine seconds.",
+   "sub": "Open the engine, see why one query takes a millisecond and another nine seconds, and read one SQLite table page byte by byte.",
    "part": "data",
    "section": "Tables and databases",
-   "time": 155,
+   "time": 165,
    "level": "intermediate",
    "sections": [
     {
@@ -9212,7 +9241,8 @@
     "dbeng-ex-lsm",
     "dbeng-ex-lru",
     "dbeng-ex-depth",
-    "dbeng-check"
+    "dbeng-check",
+    "dbeng-page-check"
    ]
   },
   {
@@ -22291,14 +22321,19 @@
    "id": "posters",
    "num": 206,
    "title": "Poster Gallery: File Formats",
-   "sub": "126 file formats, drawn byte by byte by Ange Albertini.",
+   "sub": "126 file formats drawn byte by byte by Ange Albertini, plus eight live byte explorers.",
    "part": "ref",
-   "time": 5,
+   "time": 55,
    "level": "basics",
    "sections": [
     {
      "id": "read",
      "text": "How to read one",
+     "level": 2
+    },
+    {
+     "id": "explorer",
+     "text": "Format Explorer: eight files byte by byte",
      "level": 2
     },
     {
@@ -22314,6 +22349,7 @@
    ],
    "cards": [],
    "items": [
+    "posters-explorer-check",
     "posters-check"
    ]
   },
@@ -22776,6 +22812,10 @@
   "devtools/cmd-console-log": "js-basics/cmd-console-log",
   "hack-osint/cmd-whois": "dns/cmd-whois",
   "hack-physical/cmd-pmset": "system/cmd-pmset",
-  "hack-ssh/cmd-ssh-add": "ssh/cmd-ssh-add"
+  "hack-ssh/cmd-ssh-add": "ssh/cmd-ssh-add",
+  "formats/jpeg": "images/jpeg",
+  "formats/baseline-and-progressive": "images/baseline-and-progressive",
+  "formats/heic": "images/heic",
+  "formats/lab-jpeg-image": "images/lab-jpeg-image"
  }
 }

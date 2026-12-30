@@ -20,7 +20,7 @@ import corkami  # noqa: E402
 import samples  # noqa: E402
 
 problems = []
-CHAPTERS = ('formats', 'crypto-collisions', 'crypto-symmetric', 'wireshark', 'networks', 'capture', 'system', 'hack-osint')
+CHAPTERS = ('formats', 'images', 'db-engine', 'posters', 'crypto-collisions', 'crypto-symmetric', 'wireshark', 'networks', 'capture', 'system', 'hack-osint')
 
 
 def expect(cond, msg):
@@ -91,6 +91,28 @@ def sample_files():
            'universal: a fat header with 2 slices, each a Mach-O')
     x = samples.raw('hello.xar')
     expect(x[:4] == b'xar!', 'hello.xar: starts with xar!')
+    deb_raw = samples.raw('hello.deb')
+    expect(deb_raw[:8] == b'!<arch>\n' and len(deb_raw) == 576, 'hello.deb: starts with !<arch>\\n and is 576 bytes')
+    pos, deb_members = 8, []
+    while pos + 60 <= len(deb_raw):
+        name = deb_raw[pos:pos + 16].decode('ascii').rstrip()
+        sz = int(deb_raw[pos + 48:pos + 58].decode('ascii').strip())
+        assert deb_raw[pos + 58:pos + 60] == b'`\n'
+        deb_members.append((name, pos, deb_raw[pos + 60:pos + 60 + sz]))
+        pos += 60 + sz + (sz & 1)
+    expect([m[0] for m in deb_members] == ['debian-binary', 'control.tar.gz', 'data.tar.gz'], 'hello.deb: three ar members in deb(5) order')
+    expect(deb_members[0][2] == b'2.0\n' and deb_raw[353:354] == b'\n', 'hello.deb: debian-binary is 2.0\\n and offset 353 holds the 0x0A pad byte')
+    with tarfile.open(fileobj=io.BytesIO(deb_members[1][2]), mode='r:gz') as t:
+        expect('./control' in t.getnames() and b'Package: hello-codex' in t.extractfile('./control').read(), 'hello.deb: control.tar.gz holds ./control')
+    with tarfile.open(fileobj=io.BytesIO(deb_members[2][2]), mode='r:gz') as t:
+        expect('./usr/share/doc/hello-codex/README.txt' in t.getnames() and t.extractfile('./usr/share/doc/hello-codex/README.txt').read() == b'Hello from inside a Debian package.\n',
+               'hello.deb: data.tar.gz holds README.txt')
+    avif_raw = samples.raw('desk.avif')
+    expect(len(avif_raw) >= 32 and avif_raw[4:8] == b'ftyp' and avif_raw[8:12] == b'avif' and b'mif1' in avif_raw[16:struct.unpack('>I', avif_raw[:4])[0]],
+           'desk.avif: ftyp at offset 4, brand avif at offset 8 and mif1 in compatible brands')
+    sq_raw = samples.raw('table-page.sqlite')
+    expect(len(sq_raw) == 512 and sq_raw[0] == 0x0d and struct.unpack('>H', sq_raw[3:5])[0] == 3,
+           'table-page.sqlite: 512 bytes, page type 0x0d, cell count 3')
     ic = samples.raw('app.icns')
     expect(ic[:4] == b'icns' and struct.unpack('>I', ic[4:8])[0] == len(ic), 'app.icns: the length field is the file size')
     ph = samples.raw('photo.jpg')
@@ -208,6 +230,404 @@ def macos(pg):
     expect(wh == [16, 32], 'macos: the .icns holds 16 and 32 pixel PNGs (%s)' % wh)
 
 
+def deb(pg):
+    pg.goto(BASE + 'formats')
+    pg.wait_for_timeout(500)
+    has_widget = pg.locator('.wmount[data-w="fmtanat"]').count() >= 5
+    has_parser = pg.evaluate("() => !!(window.__fmt && typeof window.__fmt.P.deb === 'function')")
+    expect(has_widget and has_parser, 'deb: fifth fmtanat lab and P.deb parser exist')
+    if not (has_widget and has_parser):
+        return
+    l = pg.locator('.wmount[data-w="fmtanat"]').nth(4)
+    l.scroll_into_view_if_needed()
+    pg.wait_for_timeout(500)
+    expect('576 bytes' in txt(l.locator('[data-kind]')) and '31 fields' in txt(l.locator('[data-kind]')),
+           'deb: kind banner shows 576 bytes and 31 fields (%s)' % txt(l.locator('[data-kind]')))
+    l.get_by_text('All fields as a table').click()
+    tbl_text = txt(l.locator('[data-tbl]'))
+    expect('!<arch>\\n' in tbl_text and 'debian-binary' in tbl_text and 'control.tar.gz' in tbl_text and 'data.tar.gz' in tbl_text and '2.0\\n' in tbl_text,
+           'deb: table shows !<arch>\\n, all three members and 2.0\\n')
+    res = pg.evaluate("""() => {
+      const ch = window.__BOOK.chapters.find(c => c.id === 'formats');
+      const ws = ch.blocks.filter(b => b.t === 'widget' && b.name === 'fmtanat');
+      const bin = atob(ws[4].args.samples[0].b64);
+      const u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      const P = window.__fmt.P.deb;
+      const check = (parsed, len, full) => {
+        let prev = 0;
+        for (const f of parsed.fields) {
+          if (f.o < 0 || f.n < 0 || f.o + f.n > len || f.o < prev) return false;
+          if (full && f.o !== prev) return false;
+          prev = f.o + f.n;
+        }
+        return !full || prev === len;
+      };
+      const renderText = (parsed, data) => {
+        const el = document.createElement('div');
+        document.body.appendChild(el);
+        parsed.render(el, data);
+        const t = el.innerText;
+        el.remove();
+        return t;
+      };
+      const good = P(u);
+      const empty = P(new Uint8Array(0));
+      const halfU = u.subarray(0, 288);
+      const half = P(halfU);
+      const ffU = new Uint8Array(u);
+      ffU.set([0xff, 0xff, 0xff, 0xff], 120);
+      const ff = P(ffU);
+      const bigU = new Uint8Array(u);
+      '9999999999'.split('').forEach((c, i) => { bigU[120 + i] = c.charCodeAt(0); });
+      const big = P(bigU);
+      return {
+        len: u.length,
+        sig: good.fields[0],
+        names: good.fields.filter(f => f.name.endsWith(': name')).map(f => [f.o, f.val]),
+        ver: good.fields[7],
+        pad: good.fields[19],
+        crcs: good.fields.filter(f => f.name.endsWith('CRC-32')).map(f => f.val),
+        isizes: good.fields.filter(f => f.name.endsWith('uncompressed size')).map(f => f.val),
+        goodOk: good.fields.length === 31 && check(good, u.length, true),
+        emptyOk: empty.fields.length === 0 && check(empty, 0, true),
+        emptyText: renderText(empty, new Uint8Array(0)),
+        emptyKind: empty.kind,
+        halfOk: half.fields.length === 15 && check(half, halfU.length, false),
+        halfText: renderText(half, halfU),
+        halfKind: half.kind,
+        ffOk: ff.fields.length < 31 && check(ff, ffU.length, false),
+        ffText: renderText(ff, ffU),
+        ffKind: ff.kind,
+        bigOk: big.fields.length < 31 && check(big, bigU.length, false),
+        bigText: renderText(big, bigU),
+        bigKind: big.kind,
+      };
+    }""")
+    expect(res['sig']['o'] == 0 and res['sig']['n'] == 8 and res['sig']['val'] == '!<arch>\\n', 'deb: signature is !<arch> and newline in 8 bytes at offset 0')
+    expect(res['names'] == [[8, 'debian-binary'], [72, 'control.tar.gz'], [354, 'data.tar.gz']], 'deb: members appear in order at offsets 8, 72 and 354 (%s)' % res['names'])
+    expect(res['ver']['o'] == 68 and '2.0' in res['ver']['val'], 'deb: debian-binary holds 2.0 at offset 68')
+    expect(res['pad']['o'] == 353 and res['pad']['n'] == 1 and '0x0A' in res['pad']['val'], 'deb: odd control.tar.gz gets 0x0A pad byte at offset 353')
+    expect(res['crcs'] == ['87d34f8b', '984fe57c'] and res['isizes'] == ['2048 bytes', '2048 bytes'], 'deb: gzip CRC-32 and ISIZE values match (%s)' % res['crcs'])
+    expect(res['goodOk'], 'deb: all 31 fields lie in bounds, non-overlapping, covering all 576 bytes')
+    expect(res['emptyOk'] and '!<arch>' in res['emptyText'] and 'invalid' in res['emptyKind'],
+           'deb: empty file returns 0 fields and visible !<arch> error (%r)' % res['emptyText'])
+    expect(res['halfOk'] and 'truncated' in res['halfText'] and '156 of 221' in res['halfText'] and 'truncated' in res['halfKind'],
+           'deb: half file returns 15 safe fields and visible truncation error (%r)' % res['halfText'])
+    expect(res['ffOk'] and 'Invalid size' in res['ffText'] and 'invalid' in res['ffKind'],
+           'deb: FF FF FF FF size field stops safely with visible error (%r)' % res['ffText'])
+    expect(res['bigOk'] and 'truncated' in res['bigText'] and 'truncated' in res['bigKind'],
+           'deb: 9999999999 ASCII size field clamps safely with visible error (%r)' % res['bigText'])
+    prev = txt(l.locator('[data-prev]'))
+    for want in ('ar tv hello.deb', 'debian-binary', 'control.tar.gz', 'data.tar.gz',
+                 'Package: hello-codex', './usr/share/doc/hello-codex/README.txt', 'Hello from inside a Debian package.'):
+        expect(want in prev, 'deb: preview shows %r' % want)
+    l.locator('tr[data-row="7"]').focus()
+    pg.keyboard.press('Enter')
+    expect('2.0\\n' in txt(l.locator('[data-det]')), 'deb: Enter on table row 7 shows 2.0\\n')
+    l.locator('tr[data-row="19"]').focus()
+    pg.keyboard.press(' ')
+    expect('353' in txt(l.locator('[data-det]')) and '0x0A' in txt(l.locator('[data-det]')), 'deb: Space on table row 19 shows offset 353 and 0x0A')
+    pg.set_viewport_size({'width': 390, 'height': 800})
+    pg.wait_for_timeout(200)
+    wide = pg.evaluate("""() => {
+      const w = document.documentElement.clientWidth;
+      const el = document.querySelectorAll('.wmount[data-w="fmtanat"]')[4];
+      return [el.getBoundingClientRect().right - w, document.documentElement.scrollWidth - w];
+    }""")
+    expect(wide[0] <= 1 and wide[1] <= 1, 'deb: fits in 390 px without horizontal scroll (%s)' % wide)
+    pg.set_viewport_size({'width': 1100, 'height': 900})
+    ctx2 = pg.context.browser.new_context()
+    p2 = ctx2.new_page()
+    ext = []
+    p2.on('request', lambda r: ext.append(r.url) if r.url.startswith(('http://', 'https://')) else None)
+    p2.goto('file://' + os.path.join(ROOT, 'dist', 'index.html') + '#formats')
+    p2.wait_for_timeout(600)
+    l2 = p2.locator('.wmount[data-w="fmtanat"]').nth(4)
+    expect(not ext and '576 bytes' in txt(l2.locator('[data-kind]')) and 'Package: hello-codex' in txt(l2.locator('[data-prev]')),
+           'deb: works offline from file:// with zero network requests (%s)' % ext)
+    ctx2.close()
+
+
+def avif(pg):
+    pg.goto(BASE + 'images')
+    pg.wait_for_timeout(500)
+    has_widget = pg.locator('.wmount[data-w="fmtanat"]').count() >= 1
+    has_parser = pg.evaluate("() => !!(window.__fmt && typeof window.__fmt.P.avif === 'function')")
+    expect(has_widget and has_parser, 'avif: fmtanat lab in images and P.avif parser exist')
+    if not (has_widget and has_parser):
+        return
+    l = pg.locator('.wmount[data-w="fmtanat"]').nth(0)
+    expect('Click any byte.' in txt(l.locator('[data-det]')), 'avif: opens unselected (unlike SQLite)')
+    l.scroll_into_view_if_needed()
+    pg.wait_for_timeout(500)
+    expect('632 bytes' in txt(l.locator('[data-kind]')) and '35 fields' in txt(l.locator('[data-kind]')),
+           'avif: kind banner shows 632 bytes and 35 fields (%s)' % txt(l.locator('[data-kind]')))
+    l.get_by_text('All fields as a table').click()
+    tbl_text = txt(l.locator('[data-tbl]'))
+    for want in ('ftyp', 'avif', 'meta', 'pitm', 'iloc', 'iinf', 'av01', '48 x 32 px', 'mdat'):
+        expect(want in tbl_text, 'avif: table shows %r' % want)
+    res = pg.evaluate("""() => {
+      const ch = window.__BOOK.chapters.find(c => c.id === 'images');
+      const ws = ch.blocks.filter(b => b.t === 'widget' && b.name === 'fmtanat');
+      const bin = atob(ws[0].args.samples[0].b64);
+      const u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      const P = window.__fmt.P.avif;
+      const check = (parsed, len, full) => {
+        let prev = 0;
+        for (const f of parsed.fields) {
+          if (f.o < 0 || f.n < 0 || f.o + f.n > len || f.o < prev) return false;
+          if (full && f.o !== prev) return false;
+          prev = f.o + f.n;
+        }
+        return !full || prev === len;
+      };
+      const renderText = (parsed, data) => {
+        const el = document.createElement('div');
+        document.body.appendChild(el);
+        parsed.render(el, data);
+        const t = el.innerText;
+        el.remove();
+        return t;
+      };
+      const good = P(u);
+      const empty = P(new Uint8Array(0));
+      const halfU = u.subarray(0, 316);
+      const half = P(halfU);
+      const ffU = new Uint8Array(u);
+      ffU.set([0xff, 0xff, 0xff, 0xff], 32);
+      const ff = P(ffU);
+      const smallU = new Uint8Array(u);
+      smallU.set([0x00, 0x00, 0x00, 0x04], 32);
+      const small = P(smallU);
+      const bigBadU = new Uint8Array(u);
+      bigBadU.set([0x00, 0x00, 0x00, 0x01], 32);
+      bigBadU.set([0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08], 40);
+      const bigBad = P(bigBadU);
+      const infeBadU = new Uint8Array(u);
+      infeBadU.set([0x00, 0x00, 0x00, 0x0c], 135);
+      const infeBad = P(infeBadU);
+      const imgEl = document.querySelectorAll('.wmount[data-w="fmtanat"]')[0].querySelector('img');
+      const ilocOff = good.fields.find(f => f.name === 'item 1 offset');
+      const ilocLen = good.fields.find(f => f.name === 'item 1 length');
+      const mdatData = good.fields.find(f => f.name === 'AV1 coded image');
+      const ispe = good.fields.find(f => f.name === 'prop 1: ispe');
+      const av01 = good.fields.find(f => f.name === 'item type');
+      return {
+        goodOk: good.fields.length === 35 && check(good, u.length, true),
+        ilocOk: ilocOff && ilocLen && mdatData && Number(ilocOff.val) === mdatData.o && Number(ilocLen.val) === mdatData.n && Number(ilocOff.val) + Number(ilocLen.val) === u.length,
+        ispeOk: ispe && ispe.val === '48 x 32 px',
+        av01Ok: av01 && av01.val === 'av01',
+        imgOk: !!(imgEl && imgEl.classList.contains('fm-pix') && imgEl.complete && imgEl.naturalWidth === 48 && imgEl.naturalHeight === 32),
+        emptyOk: empty.fields.length === 0 && check(empty, 0, true),
+        emptyText: renderText(empty, new Uint8Array(0)),
+        emptyKind: empty.kind,
+        halfOk: half.fields.length > 0 && check(half, halfU.length, false),
+        halfText: renderText(half, halfU),
+        halfKind: half.kind,
+        ffOk: ff.fields.length > 0 && check(ff, ffU.length, false),
+        ffText: renderText(ff, ffU),
+        ffKind: ff.kind,
+        smallOk: small.fields.length > 0 && check(small, smallU.length, false),
+        smallText: renderText(small, smallU),
+        smallKind: small.kind,
+        bigBadOk: bigBad.fields.length > 0 && check(bigBad, bigBadU.length, false),
+        bigBadText: renderText(bigBad, bigBadU),
+        bigBadKind: bigBad.kind,
+        infeBadOk: infeBad.fields.length > 0 && check(infeBad, infeBadU.length, false),
+        infeBadText: renderText(infeBad, infeBadU),
+        infeBadKind: infeBad.kind,
+      };
+    }""")
+    expect(res['goodOk'], 'avif: all 35 fields lie in bounds, non-overlapping, covering all 632 bytes')
+    expect(res['ilocOk'], 'avif: iloc offset and length point cleanly inside mdat')
+    expect(res['ispeOk'] and res['av01Ok'], 'avif: ispe is 48 x 32 px and item type is av01')
+    expect(res['imgOk'], 'avif: preview uses .fm-pix and decodes 48x32')
+    expect(res['emptyOk'] and '8 bytes' in res['emptyText'] and 'invalid' in res['emptyKind'],
+           'avif: empty file returns 0 fields and visible error (%r)' % res['emptyText'])
+    expect(res['halfOk'] and 'truncated' in res['halfText'] and 'truncated' in res['halfKind'],
+           'avif: half file returns safe fields and visible truncation error (%r)' % res['halfText'])
+    expect(res['ffOk'] and 'truncated' in res['ffText'] and 'truncated' in res['ffKind'],
+           'avif: FF FF FF FF box size stops safely with visible error (%r)' % res['ffText'])
+    expect(res['smallOk'] and 'Invalid box size' in res['smallText'] and 'invalid' in res['smallKind'],
+           'avif: box size < 8 stops safely with visible error (%r)' % res['smallText'])
+    expect(res['bigBadOk'] and 'Invalid box size' in res['bigBadText'] and 'invalid' in res['bigBadKind'],
+           'avif: 64-bit box size < 16 stops safely with visible error (%r)' % res['bigBadText'])
+    expect(res['infeBadOk'] and 'Invalid infe box size' in res['infeBadText'] and 'invalid' in res['infeBadKind'],
+           'avif: infe box size < 20 stops safely with visible error (%r)' % res['infeBadText'])
+    l.locator('tr[data-row="2"]').focus()
+    pg.keyboard.press('Enter')
+    expect('avif' in txt(l.locator('[data-det]')), 'avif: Enter on table row 2 shows major brand avif')
+    l.locator('tr[data-row="22"]').focus()
+    pg.keyboard.press(' ')
+    expect('av01' in txt(l.locator('[data-det]')), 'avif: Space on table row 22 shows item type av01')
+    pg.set_viewport_size({'width': 390, 'height': 800})
+    pg.wait_for_timeout(200)
+    wide = pg.evaluate("""() => {
+      const w = document.documentElement.clientWidth;
+      const el = document.querySelectorAll('.wmount[data-w="fmtanat"]')[0];
+      return [el.getBoundingClientRect().right - w, document.documentElement.scrollWidth - w];
+    }""")
+    expect(wide[0] <= 1 and wide[1] <= 1, 'avif: fits in 390 px without horizontal scroll (%s)' % wide)
+    pg.set_viewport_size({'width': 1100, 'height': 900})
+    ctx2 = pg.context.browser.new_context()
+    p2 = ctx2.new_page()
+    ext = []
+    p2.on('request', lambda r: ext.append(r.url) if r.url.startswith(('http://', 'https://')) else None)
+    p2.goto('file://' + os.path.join(ROOT, 'dist', 'index.html') + '#images')
+    p2.wait_for_timeout(600)
+    l2 = p2.locator('.wmount[data-w="fmtanat"]').nth(0)
+    expect(not ext and '632 bytes' in txt(l2.locator('[data-kind]')),
+           'avif: works offline from file:// with zero network requests (%s)' % ext)
+    ctx2.close()
+
+
+def sqlite(pg):
+    pg.goto('about:blank')
+    pg.goto(BASE + 'db-engine')
+    pg.wait_for_timeout(600)
+    win_y0 = pg.evaluate("() => window.scrollY")
+    has_widget = pg.locator('.wmount[data-w="fmtanat"]').count() >= 1
+    has_parser = pg.evaluate("() => !!(window.__fmt && typeof window.__fmt.P.sqlite === 'function')")
+    expect(has_widget and has_parser, 'sqlite: fmtanat lab in db-engine and P.sqlite parser exist')
+    if not (has_widget and has_parser):
+        return
+    init = pg.evaluate("""() => {
+      const el = document.querySelectorAll('.wmount[data-w="fmtanat"]')[0];
+      const det = el.querySelector('[data-det]').innerText;
+      const hb = el.querySelector('.fm-hex');
+      const on = hb && hb.querySelector('.fm-hx i.on');
+      if (!hb || !on) return { det, scrollY: window.scrollY, hasOn: false };
+      const hr = hb.getBoundingClientRect();
+      const or = on.getBoundingClientRect();
+      return {
+        det,
+        scrollY: window.scrollY,
+        hasOn: true,
+        hexTop: hb.scrollTop,
+        visible: or.top >= hr.top && or.bottom <= hr.bottom,
+        off: on.getAttribute('data-o'),
+      };
+    }""")
+    expect(win_y0 == 0 and init['scrollY'] == 0, 'sqlite: initial selection does not scroll the page (%s -> %s)' % (win_y0, init['scrollY']))
+    expect('row 3: payload size' in init['det'] and '480' in init['det'],
+           'sqlite: opens with row 3: payload size selected (%r)' % init['det'])
+    expect(init.get('hasOn') and init.get('off') == '480' and init.get('hexTop', 0) > 0 and init.get('visible'),
+           'sqlite: hex panel scrolls to show offset 480 (%s)' % init)
+    l = pg.locator('.wmount[data-w="fmtanat"]').nth(0)
+    l.scroll_into_view_if_needed()
+    pg.wait_for_timeout(500)
+    expect('512 bytes' in txt(l.locator('[data-kind]')) and '24 fields' in txt(l.locator('[data-kind]')),
+           'sqlite: kind banner shows 512 bytes and 24 fields (%s)' % txt(l.locator('[data-kind]')))
+    l.get_by_text('All fields as a table').click()
+    tbl_text = txt(l.locator('[data-tbl]'))
+    for want in ('0x0d', '502', '493', '480', 'washer', 'nut', 'bolt', '300', '24', '12'):
+        expect(want in tbl_text, 'sqlite: table shows %r' % want)
+    res = pg.evaluate("""() => {
+      const ch = window.__BOOK.chapters.find(c => c.id === 'db-engine');
+      const ws = ch.blocks.filter(b => b.t === 'widget' && b.name === 'fmtanat');
+      const bin = atob(ws[0].args.samples[0].b64);
+      const u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      const P = window.__fmt.P.sqlite;
+      const check = (parsed, len, full) => {
+        let prev = 0;
+        for (const f of parsed.fields) {
+          if (f.o < 0 || f.n < 0 || f.o + f.n > len || f.o < prev) return false;
+          if (full && f.o !== prev) return false;
+          prev = f.o + f.n;
+        }
+        return !full || prev === len;
+      };
+      const renderText = (parsed, data) => {
+        const el = document.createElement('div');
+        document.body.appendChild(el);
+        parsed.render(el, data);
+        const t = el.innerText;
+        el.remove();
+        return t;
+      };
+      const good = P(u);
+      const empty = P(new Uint8Array(0));
+      const badTypeU = new Uint8Array(u); badTypeU[0] = 0x02;
+      const badType = P(badTypeU);
+      const halfU = u.subarray(0, 256);
+      const half = P(halfU);
+      const ffU = new Uint8Array(u); ffU.set([0xff, 0xff], 3);
+      const ff = P(ffU);
+      const resStU = new Uint8Array(u); resStU[483] = 10;
+      const resSt = P(resStU);
+      const ovlU = new Uint8Array(u); ovlU[497] = 2;
+      const ovl = P(ovlU);
+      const ptrs = good.fields.filter(f => f.name.startsWith('cell pointer ')).map(f => Number(f.val));
+      return {
+        goodOk: good.fields.length === 24 && check(good, u.length, true),
+        ptrs: ptrs,
+        goodPrev: renderText(good, u),
+        emptyOk: empty.fields.length === 0 && check(empty, 0, true),
+        emptyText: renderText(empty, new Uint8Array(0)),
+        emptyKind: empty.kind,
+        badTypeOk: badType.fields.length === 0 && check(badType, badTypeU.length, false),
+        badTypeText: renderText(badType, badTypeU),
+        badTypeKind: badType.kind,
+        halfOk: half.fields.length > 0 && check(half, halfU.length, false),
+        halfText: renderText(half, halfU),
+        halfKind: half.kind,
+        ffOk: ff.fields.length > 0 && check(ff, ffU.length, false),
+        ffText: renderText(ff, ffU),
+        ffKind: ff.kind,
+        resStOk: resSt.fields.length > 0 && check(resSt, resStU.length, false),
+        resStText: renderText(resSt, resStU),
+        resStKind: resSt.kind,
+        ovlOk: ovl.fields.length > 0 && check(ovl, ovlU.length, false),
+        ovlText: renderText(ovl, ovlU),
+        ovlKind: ovl.kind,
+      };
+    }""")
+    expect(res['goodOk'], 'sqlite: all 24 fields lie in bounds, non-overlapping, covering all 512 bytes')
+    expect(res['ptrs'] == [502, 493, 480], 'sqlite: cell pointers are [502, 493, 480] (%s)' % res['ptrs'])
+    for want in ('bolt', '12', 'nut', '24', 'washer', '300'):
+        expect(want in res['goodPrev'], 'sqlite: preview shows %r' % want)
+    expect(res['emptyOk'] and '8-byte' in res['emptyText'] and 'invalid' in res['emptyKind'],
+           'sqlite: empty file returns 0 fields and visible error (%r)' % res['emptyText'])
+    expect(res['badTypeOk'] and '0x02' in res['badTypeText'] and 'invalid' in res['badTypeKind'],
+           'sqlite: wrong page type 0x02 stops safely with visible error (%r)' % res['badTypeText'])
+    expect(res['halfOk'] and 'outside valid page bounds' in res['halfText'] and 'truncated' in res['halfKind'],
+           'sqlite: half file stops safely with visible error (%r)' % res['halfText'])
+    expect(res['ffOk'] and 'truncated' in res['ffText'] and 'truncated' in res['ffKind'],
+           'sqlite: FF FF cell count clamps safely with visible error (%r)' % res['ffText'])
+    expect(res['resStOk'] and 'reserved serial type 10' in res['resStText'] and 'invalid' in res['resStKind'],
+           'sqlite: reserved serial type 10 stops safely without overlap (%r)' % res['resStText'])
+    expect(res['ovlOk'] and 'overlaps' in res['ovlText'] and 'invalid' in res['ovlKind'],
+           'sqlite: column extending past next cell stops safely without overlap (%r)' % res['ovlText'])
+    l.locator('tr[data-row="5"]').focus()
+    pg.keyboard.press('Enter')
+    expect('502' in txt(l.locator('[data-det]')), 'sqlite: Enter on table row 5 shows pointer 502')
+    l.locator('tr[data-row="12"]').focus()
+    pg.keyboard.press(' ')
+    expect('washer' in txt(l.locator('[data-det]')), 'sqlite: Space on table row 12 shows washer')
+    pg.set_viewport_size({'width': 390, 'height': 800})
+    pg.wait_for_timeout(200)
+    wide = pg.evaluate("""() => {
+      const w = document.documentElement.clientWidth;
+      const el = document.querySelectorAll('.wmount[data-w="fmtanat"]')[0];
+      return [el.getBoundingClientRect().right - w, document.documentElement.scrollWidth - w];
+    }""")
+    expect(wide[0] <= 1 and wide[1] <= 1, 'sqlite: fits in 390 px without horizontal scroll (%s)' % wide)
+    pg.set_viewport_size({'width': 1100, 'height': 900})
+    ctx2 = pg.context.browser.new_context()
+    p2 = ctx2.new_page()
+    ext = []
+    p2.on('request', lambda r: ext.append(r.url) if r.url.startswith(('http://', 'https://')) else None)
+    p2.goto('file://' + os.path.join(ROOT, 'dist', 'index.html') + '#db-engine')
+    p2.wait_for_timeout(600)
+    l2 = p2.locator('.wmount[data-w="fmtanat"]').nth(0)
+    expect(not ext and '512 bytes' in txt(l2.locator('[data-kind]')) and 'washer' in txt(l2.locator('[data-prev]')),
+           'sqlite: works offline from file:// with zero network requests (%s)' % ext)
+    ctx2.close()
+
+
 def exifmap(pg):
     for chapter in ('formats', 'hack-osint'):
         l = lab(pg, chapter, 'exifmap')
@@ -223,7 +643,7 @@ def exifmap(pg):
 
 
 def jpegdct(pg):
-    l = lab(pg, 'formats', 'jpegdct')
+    l = lab(pg, 'images', 'jpegdct')
     pg.wait_for_timeout(300)
     nz = lambda: int(l.locator('[data-stat] b').first.inner_text().replace(',', ''))
     a = nz()
@@ -239,7 +659,7 @@ def jpegdct(pg):
 
 
 def jpegscans(pg):
-    l = lab(pg, 'formats', 'jpegscans')
+    l = lab(pg, 'images', 'jpegscans')
     pg.wait_for_timeout(300)
     n = l.locator('tr[data-row]').count()
     expect(n >= 6, 'jpegscans: the progressive file has %d scans' % n)
@@ -342,7 +762,153 @@ def gcmtwokeys(pg):
     expect(l.locator('[data-res]').get_attribute('data-res') == 'fail', 'gcmtwokeys: any other key fails the tag check')
 
 
-CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
+def explorer(pg):
+    pg.goto('about:blank')
+    pg.goto(BASE + 'posters')
+    pg.wait_for_timeout(800)
+    expected = [
+        ('flac', 90, 24, '0x0E85'),
+        ('ogg', 141, 41, 'OpusHead'),
+        ('aac', 26, 8, '13 bytes'),
+        ('mkv', 145, 74, 'matroska'),
+        ('xz', 76, 25, '0x0E700A32'),
+        ('sevenzip', 101, 35, '0xAA6EBA66'),
+        ('class', 164, 71, 'iload_0'),
+        ('tiff', 304, 92, 'Page 2'),
+    ]
+    n_widgets = pg.locator('.wmount[data-w="fmtanat"]').count()
+    expect(n_widgets == 8, 'explorer: posters has 8 fmtanat labs (got %d)' % n_widgets)
+    if n_widgets != 8:
+        return
+    # Wait for anatomy pack to finish unpacking
+    pg.wait_for_function("() => !!(window.__fmtAnatomy && window.__fmtAnatomy.flac && window.__fmtAnatomy.tiff)", timeout=10000)
+    pg.wait_for_timeout(400)
+    for idx, (fid, nbytes, nfields, needle) in enumerate(expected):
+        l = pg.locator('.wmount[data-w="fmtanat"]').nth(idx)
+        kind_txt = txt(l.locator('[data-kind]'))
+        expect(('%d bytes' % nbytes) in kind_txt and ('%d fields' % nfields) in kind_txt,
+               'explorer %s: banner shows %d bytes and %d fields (%s)' % (fid, nbytes, nfields, kind_txt))
+        l.get_by_text('All fields as a table').click()
+        tbl_txt = txt(l.locator('[data-tbl]'))
+        expect(needle in tbl_txt, 'explorer %s: table contains %r' % (fid, needle))
+        # Keyboard activation on first row
+        first_row = l.locator('tr[data-row="0"]')
+        first_row.focus()
+        first_row.press('Enter')
+        expect(len(txt(l.locator('[data-det]'))) > 0, 'explorer %s: Enter selects row 0' % fid)
+    # Bounds, overlap and malformed-input checks across all 8 parsers
+    mal_ok = pg.evaluate("""() => {
+      const ch = window.__BOOK.chapters.find(c => c.id === 'posters');
+      const ws = ch.blocks.filter(b => b.t === 'widget' && b.name === 'fmtanat');
+      const patches = {
+        flac: b => { b[5]=b[6]=b[7]=0xff; },
+        ogg: b => { b[26]=0xff; b[27]=b[28]=b[29]=b[30]=0xff; },
+        aac: b => { b[3]=b[4]=b[5]=b[6]=0xff; },
+        mkv: b => { b[4]=b[5]=b[6]=b[7]=0xff; },
+        xz: b => { b[b.length-8]=b[b.length-7]=b[b.length-6]=b[b.length-5]=0xff; },
+        sevenzip: b => { b[20]=b[21]=b[22]=b[23]=0xff; },
+        class: b => { b[111]=b[112]=b[113]=b[114]=0xff; },
+        tiff: b => { b[4]=b[5]=b[6]=b[7]=0xff; },
+      };
+      const errs = [];
+      for (const w of ws) {
+        const s = w.args.samples[0];
+        const bin = atob(s.b64);
+        const u = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        const fn = window.__fmtAnatomy[s.id];
+        if (!fn) { errs.push(s.id + ': missing'); continue; }
+        const checkFields = (res, len, tag) => {
+          let prev = 0;
+          for (const f of res.fields) {
+            if (f.o < 0 || f.n <= 0 || f.o + f.n > len || f.o < prev) {
+              errs.push(s.id + ':' + tag + ' bad field ' + JSON.stringify({o:f.o,n:f.n,prev,len}));
+              return;
+            }
+            prev = f.o + f.n;
+          }
+        };
+        checkFields(fn(u), u.length, 'valid');
+        checkFields(fn(new Uint8Array(0)), 0, 'empty');
+        checkFields(fn(u.slice(0, u.length >> 1)), u.length >> 1, 'half');
+        const bad = u.slice();
+        patches[s.id](bad);
+        checkFields(fn(bad), bad.length, 'ffffffff');
+      }
+      return errs;
+    }""")
+    expect(not mal_ok, 'explorer malformed/bounds/overlap checks: %s' % mal_ok[:4])
+    # Offline file:// check for posters explorer
+    file_url = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'dist', 'index.html')) + '#posters/explorer'
+    pg.goto(file_url)
+    pg.wait_for_function("() => !!(window.__fmtAnatomy && window.__fmtAnatomy.flac)", timeout=10000)
+    pg.wait_for_timeout(300)
+    expect('90 bytes' in txt(pg.locator('.wmount[data-w="fmtanat"]').first.locator('[data-kind]')),
+           'explorer works offline from file://')
+
+
+def contrast(pg):
+    modes = [
+        ('system-dark', 'dark', None),
+        ('system-light', 'light', None),
+        ('manual-dark', 'light', 'dark'),
+        ('manual-light', 'dark', 'light'),
+    ]
+    pg.goto(BASE + 'formats')
+    pg.wait_for_timeout(400)
+    for label, scheme, attr in modes:
+        pg.emulate_media(color_scheme=scheme)
+        pg.evaluate("""t => {
+          if (t === null) document.documentElement.removeAttribute('data-theme');
+          else document.documentElement.setAttribute('data-theme', t);
+        }""", attr)
+        pg.wait_for_timeout(120)
+        res = pg.evaluate("""() => {
+          const lum = ([r,g,b]) => {
+            const f = v => { v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+            return 0.2126*f(r) + 0.7152*f(g) + 0.0722*f(b);
+          };
+          const cr = (a, b) => { const la=lum(a), lb=lum(b); return (Math.max(la,lb)+0.05)/(Math.min(la,lb)+0.05); };
+          const parse = s => {
+            const c = document.createElement('canvas'); c.width = c.height = 1;
+            const x = c.getContext('2d'); x.clearRect(0,0,1,1); x.fillStyle = s; x.fillRect(0,0,1,1);
+            return [...x.getImageData(0,0,1,1).data];
+          };
+          const blend = (fg, bg) => {
+            const a = fg[3]/255;
+            return [Math.round(fg[0]*a + bg[0]*(1-a)), Math.round(fg[1]*a + bg[1]*(1-a)), Math.round(fg[2]*a + bg[2]*(1-a))];
+          };
+          const hex = document.querySelector('.fm-hex');
+          const base = parse(getComputedStyle(hex).backgroundColor);
+          const fails = [];
+          let minNorm = 99, minSel = 99, count = 0;
+          for (const g of ['mg','ln','ty','da','ck','pt','me','cd','pd']) {
+            const el = document.querySelector('.fm-hx i.g-' + g);
+            if (!el) continue;
+            count++;
+            const hadOn = el.classList.contains('on');
+            el.classList.remove('on');
+            const bg1 = blend(parse(getComputedStyle(el).backgroundColor), base);
+            const r1 = cr(parse(getComputedStyle(el).color), bg1);
+            minNorm = Math.min(minNorm, r1);
+            if (r1 < 4.5) fails.push('g-' + g + ' normal ' + r1.toFixed(2) + ':1');
+            el.classList.add('on');
+            const bg2 = blend(parse(getComputedStyle(el).backgroundColor), base);
+            const r2 = cr(parse(getComputedStyle(el).color), bg2);
+            minSel = Math.min(minSel, r2);
+            if (r2 < 4.5) fails.push('g-' + g + ' .on ' + r2.toFixed(2) + ':1');
+            if (!hadOn) el.classList.remove('on');
+          }
+          return { count, minNorm: +minNorm.toFixed(2), minSel: +minSel.toFixed(2), fails };
+        }""")
+        expect(res['count'] >= 5 and not res['fails'],
+               'contrast %s: %d groups, min normal=%.2f:1, min .on=%.2f:1, fails=%s'
+               % (label, res['count'], res['minNorm'], res['minSel'], res['fails']))
+    pg.emulate_media(color_scheme='light')
+    pg.evaluate("() => document.documentElement.removeAttribute('data-theme')")
+
+
+CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, avif, sqlite, explorer, contrast, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
 
 
 def main():
