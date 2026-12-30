@@ -1,0 +1,274 @@
+{
+ "name": "Zstandard",
+ "category": "compression",
+ "exts": [
+  "zst"
+ ],
+ "mime": "application/zstd",
+ "summary": "Zstandard stores compressed data in frames. Each frame holds a header, one or more blocks (raw, run-length or compressed) and an optional 32-bit content checksum.",
+ "sampleNote": "A 20-byte single-segment Zstandard frame made for this book with one raw block and an XXH64 content checksum. Opening a `.zst` file of your own shows its raw bytes; this sheet has no built-in parser for other Zstandard files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.zst",
+   "label": "Single raw block (7 text bytes)",
+   "bytes": 20,
+   "b64": "KLUv/SQHOQAAd2F2ZSBBCo6aRM4=",
+   "model": {
+    "fmt": "zstd",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "Magic",
+      "val": "0xFD2FB528",
+      "desc": "Identifies a Zstandard frame.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 1,
+      "k": "hdr",
+      "name": "Frame header descriptor",
+      "val": "0x24",
+      "desc": "Selects one segment and a content checksum.",
+      "gi": 0,
+      "bits": [
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Content size mode",
+        "desc": "With single segment, zero selects one size byte.",
+        "vals": {}
+       },
+       {
+        "at": 5,
+        "w": 1,
+        "name": "Single segment",
+        "desc": "Omits the Window Descriptor.",
+        "vals": {
+         "1": "Single segment"
+        }
+       },
+       {
+        "at": 4,
+        "w": 1,
+        "name": "Unused",
+        "desc": "Set to zero by the encoder.",
+        "vals": {}
+       },
+       {
+        "at": 3,
+        "w": 1,
+        "name": "Reserved",
+        "desc": "Must be zero.",
+        "vals": {}
+       },
+       {
+        "at": 2,
+        "w": 1,
+        "name": "Content checksum",
+        "desc": "A checksum follows the last block.",
+        "vals": {
+         "1": "Present"
+        }
+       },
+       {
+        "at": 0,
+        "w": 2,
+        "name": "Dictionary ID mode",
+        "desc": "Zero omits the dictionary ID.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 5,
+      "n": 1,
+      "k": "len",
+      "name": "Frame content size",
+      "val": "7 bytes",
+      "desc": "Total decoded content.",
+      "gi": 0
+     },
+     {
+      "o": 6,
+      "n": 3,
+      "k": "hdr",
+      "name": "Block header",
+      "val": "Last block, raw, 7 bytes",
+      "desc": "Contains the final bit, block type and block size.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Last block",
+        "desc": "Signals the final block.",
+        "vals": {
+         "1": "Last"
+        }
+       },
+       {
+        "at": 1,
+        "w": 2,
+        "name": "Block type",
+        "desc": "Selects how to read the block.",
+        "vals": {
+         "0": "Raw",
+         "1": "RLE",
+         "2": "Compressed",
+         "3": "Reserved"
+        }
+       },
+       {
+        "at": 3,
+        "w": 21,
+        "name": "Block size",
+        "desc": "Stored byte count for a raw block.",
+        "vals": {}
+       }
+      ],
+      "le": true
+     },
+     {
+      "o": 9,
+      "n": 7,
+      "k": "dat",
+      "name": "Raw data",
+      "val": "wave A followed by LF",
+      "desc": "These bytes are copied to the output.",
+      "gi": 1
+     },
+     {
+      "o": 16,
+      "n": 4,
+      "k": "chk",
+      "name": "Content checksum",
+      "val": "0xCE449A8E",
+      "desc": "Low 32 bits of seed-zero XXH64 over the decoded data.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "Frame header",
+      "o": 0,
+      "n": 6,
+      "fs": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Raw block",
+      "o": 6,
+      "n": 10,
+      "fs": [
+       3,
+       4
+      ]
+     },
+     {
+      "name": "Content checksum",
+      "o": 16,
+      "n": 4,
+      "fs": [
+       5
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 6,
+      "say": "Read the descriptor, then the one-byte decoded size."
+     },
+     {
+      "o": 6,
+      "n": 10,
+      "say": "Read the three-byte block header. Copy seven bytes and stop reading blocks."
+     },
+     {
+      "o": 16,
+      "n": 4,
+      "say": "Compare the trailer with the low 32 bits of XXH64 over the seven bytes."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: RFC 8878, Zstandard Compression and the `application/zstd` Media Type. Checksums store the low 32 bits of seed-zero XXH64."
+  ],
+  "mapped": [
+   "4-byte little-endian magic (`0xFD2FB528`), frame header descriptor (`0x24`) and 1-byte content size (7 bytes).",
+   "3-byte block header (last block, raw type, size 7) and 7 bytes of raw payload.",
+   "4-byte content checksum (`0xCE449A8E`), the low 32 bits of seed-zero XXH64."
+  ],
+  "limits": [
+   "Multiple independent frames can be concatenated; skippable frames carry metadata skipped by length.",
+   "Maximum block size is the smaller of window size and 128 KiB. Setting the single-segment flag omits the Window Descriptor and uses content size as the window size.",
+   "This sample maps one raw block only; compressed blocks, run-length blocks and dictionaries are not shown.",
+   "This sheet maps its built-in generated sample only. Opening another Zstandard file shows raw bytes."
+  ],
+  "links": [
+   [
+    "RFC 8878, Zstandard",
+    "https://www.rfc-editor.org/rfc/rfc8878"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What identifies an ordinary frame?",
+   "a": "Its first four bytes are `28 B5 2F FD`, the little-endian encoding of `0xFD2FB528`."
+  },
+  {
+   "q": "How large is the frame header?",
+   "a": "It spans 2 to 14 bytes after the 4-byte magic. The descriptor byte says which optional fields are present and how wide they are."
+  },
+  {
+   "q": "Why does this frame have a one-byte content size?",
+   "a": "The content-size flag is 0 and the single-segment flag is 1. That combination encodes a single-byte content size directly."
+  },
+  {
+   "q": "How do I read the block header?",
+   "a": "Read three little-endian bytes: bit 0 marks the last block, bits 1–2 give the block type and bits 3–23 give the block size."
+  },
+  {
+   "q": "What does block size count?",
+   "a": "For raw or compressed blocks it counts the stored bytes that follow. For an RLE block it gives the repeat count of the single stored byte."
+  },
+  {
+   "q": "How is the checksum made?",
+   "a": "Hash the decoded content with seed-zero XXH64 and store the low 32 bits in little-endian order."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "RFC 8878, Zstandard",
+   "https://www.rfc-editor.org/rfc/rfc8878",
+   "rfc-editor.org"
+  ],
+  [
+   "xxHash specification",
+   "https://raw.githubusercontent.com/Cyan4973/xxHash/dev/doc/xxhash_spec.md",
+   "raw.githubusercontent.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/zstd.hexpat"
+ ],
+ "posters": [
+  "zstd",
+  "zstd-skip"
+ ],
+ "home": []
+}

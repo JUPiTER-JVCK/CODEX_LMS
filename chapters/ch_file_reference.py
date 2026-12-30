@@ -1,19 +1,19 @@
 from more import *
 
 blocks = [
-    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining fifty-five formats across six shelves, plus an index to jump to any of the ninety-six formats in the book.'),
+    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns where available. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining fifty-eight formats across six shelves, plus an index to jump to any of the 105 formats in the book.'),
 
     H2('Find a format', 'find'),
     P('Filter by name, extension or group to jump straight to any format sheet across the book, or open one of the seven general articles below under Reading for all formats.'),
-    INDEX('Search all ninety-six file formats by name, extension or category, or read the general articles that apply across formats.'),
+    INDEX('Search all 105 file formats by name, extension or category, or read the general articles that apply across formats.'),
 
     H2('Archives and disc images', 'archives'),
-    P('Six formats pack files into a single archive or optical disc image. [File Formats](#formats/direction) explains why ZIP is read from the end and [everyday formats](#formats/everyday) introduces tar; Format Explorer also has interactive labs for [7-Zip](#posters/explorer-sevenzip) and [ISO 9660](#posters/explorer-iso), plus a layout guide for [UDF](#posters/explorer-udf). Pick any format below to inspect its headers, directories and samples.'),
+    P('Nine formats pack files into a single archive or optical disc image. [File Formats](#formats/direction) explains why ZIP is read from the end and [everyday formats](#formats/everyday) introduces tar; Format Explorer also has interactive labs for [7-Zip](#posters/explorer-sevenzip) and [ISO 9660](#posters/explorer-iso), plus a layout guide for [UDF](#posters/explorer-udf). Pick any format below to inspect its headers, directories and samples.'),
     TABLE(['Group', 'Formats', 'How entries are stored and indexed'], [
-        ['Archives', 'ZIP, tar, 7-Zip, RAR', 'Local headers and end central directory (ZIP), 512-byte octal blocks (tar), end-indexed coder chains (7-Zip), or varint blocks (RAR)'],
+        ['Archives', 'ZIP, tar, 7-Zip, RAR, CAB, CPIO, ZIM', 'End central directory (ZIP), 512-byte octal blocks (tar), end-indexed coder chains (7-Zip), varint blocks (RAR), folders of data blocks (CAB), sequential entries with ASCII hex headers (CPIO), or cluster/blob indexes with MD5 (ZIM)'],
         ['Disc images', 'ISO 9660, UDF', '2048-byte sectors with volume descriptors and path tables (ISO 9660), or anchor and partition descriptors (UDF)'],
     ]),
-    SHELF('file-reference#archives', about='Open any of the six archive and disc-image formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+    SHELF('file-reference#archives', about='Open any of the nine archive and disc-image formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
     H2('Documents', 'documents'),
     P('Four document formats cover fixed-layout pages and Office Open XML packages. [File Formats](#formats/anatomy) walks through PDF objects and cross-reference tables, and [XML](#xml/compare) compares Office XML with other markup formats. Pick any format below to inspect its structure byte by byte.'),
@@ -83,8 +83,8 @@ blocks = [
 ]
 
 CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte',
-                  'Quick reference to ninety-six file formats, with interactive byte maps, samples, specifications and reading.', 'formats', 45,
-                  ['Locate any of the ninety-six file formats by name, extension or category',
+                  'Quick reference to 105 file formats, with interactive byte maps, samples, specifications and reading.', 'formats', 45,
+                  ['Locate any of the 105 file formats by name, extension or category',
                    'Compare how archives, documents, tables, executables, 3D models and game data frame their bytes',
                    'Inspect binary samples statically with byte maps, reading tours and specifications'],
                   blocks, [
@@ -94,7 +94,7 @@ CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte'
                   part='algo', file='0321-file-reference.gm',
                   needs=['formats'],
                   summary=[
-                      'This chapter holds fifty-five file-format reference sheets across six shelves (archives, documents, data, programs, 3D models and game data) and indexes all ninety-six formats across the book.',
+                      'This chapter holds fifty-eight file-format reference sheets across six shelves (archives, documents, data, programs, 3D models and game data) and indexes all 105 formats across the book.',
                       'The seven general articles that apply across formats live once under Reading for all formats in the index.',
                       'Program and package samples are for static inspection only: read them in the byte map, do not run them.',
                   ])

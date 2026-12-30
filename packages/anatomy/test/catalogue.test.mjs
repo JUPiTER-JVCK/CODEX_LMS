@@ -23,11 +23,48 @@ test("96 formats, each with samples, questions and a specification", () => {
   }
 });
 
+const ownDir = path.join(root, "own");
+const ownEntries = fs.existsSync(ownDir)
+  ? Object.fromEntries(fs.readdirSync(ownDir).filter((f) => f.endsWith(".json")).sort().map((f) => [path.basename(f, ".json"), JSON.parse(fs.readFileSync(path.join(ownDir, f), "utf8"))]))
+  : {};
+const allFormats = { ...formats, ...ownEntries };
+
 test("every format stands on exactly one shelf", () => {
   const all = Object.values(placement).flatMap((s) => Object.values(s.groups).flat());
-  assert.deepEqual([...all].sort(), Object.keys(formats).sort());
+  assert.deepEqual([...all].sort(), Object.keys(allFormats).sort());
   assert.equal(new Set(all).size, all.length);
-  for (const id of used) assert.ok(formats[id], id);
+  for (const id of used) assert.ok(allFormats[id], id);
+});
+
+test("book-authored Wave A sheets cover every byte without a hole and avoid draft wording", () => {
+  const waveA = ["bz2", "cab", "cpio", "jp2", "lz4", "midi", "qoi", "zim", "zstd"];
+  assert.deepEqual(Object.keys(ownEntries).sort(), waveA);
+  assert.equal(Object.keys(allFormats).length, 105);
+  const kinds = new Set(["sig", "hdr", "len", "dat", "chk", "str", "gap"]);
+  const forbidden = /\[TESTED\]|\[SOURCE\b|\bresearch\b/i;
+  for (const [id, f] of Object.entries(ownEntries)) {
+    assert.equal(f.own, true, id + " own flag");
+    assert.ok(!formats[id], id + " must not collide with formats.json");
+    assert.ok(f.samples.length >= 1 && f.samples[0].id === "sample", id + " sample");
+    assert.ok(f.faq.length >= 4, id + " faq");
+    assert.ok(f.spec.intro.length && f.spec.links.length, id + " spec");
+    assert.doesNotMatch(JSON.stringify(f, (k, v) => (k === "b64" || k === "url" ? "" : v)), forbidden, id + " draft wording");
+    for (const s of f.samples) {
+      const buf = Buffer.from(s.b64, "base64");
+      assert.equal(buf.length, s.bytes, id + " byte length");
+      let end = 0;
+      for (const field of s.model.fields) {
+        assert.equal(field.o, end, id + " hole/overlap at " + end);
+        assert.ok(field.n > 0 && kinds.has(field.k), id + " bad field " + field.name);
+        end += field.n;
+      }
+      assert.equal(end, buf.length, id + " fields cover sample");
+    }
+    for (const [title, url, site] of f.links) {
+      assert.ok(title && site && url.startsWith("https://"), id + " link");
+      assert.equal(site, new URL(url).hostname.replace(/^www\./, ""), id + " site");
+    }
+  }
 });
 
 test("every ImHex pattern named for a topic is there", () => {
@@ -85,13 +122,13 @@ test("the format-focused reading leads, general articles stay out of single shee
 test("articles read without the website", () => {
   const blog = path.join(root, "vendor/content/blog"), slugs = fs.readdirSync(blog);
   const general = extra.articles?.supplementary ?? [];
-  const bundled = new Set([...used.flatMap((id) => formats[id].articles.map((a) => a.slug)), ...general]);
+  const bundled = new Set([...used.flatMap((id) => allFormats[id].articles.map((a) => a.slug)), ...general]);
   for (const s of slugs) {
-    const text = article(fs.readFileSync(path.join(blog, s, "en.md"), "utf8"), formats, bundled);
+    const text = article(fs.readFileSync(path.join(blog, s, "en.md"), "utf8"), allFormats, bundled);
     assert.doesNotMatch(text, /\]\(\/|^---/, s + " has no link into the website");
     assert.doesNotMatch(text, /\]\(#/, s + " has no raw # fragment link");
     assert.doesNotMatch(text, /\b(?:the|this) site\b/i, s);
-    for (const [, k] of text.matchAll(/\(anatomy:([\w-]+)\)/g)) assert.ok(formats[k], s + " links to " + k);
+    for (const [, k] of text.matchAll(/\(anatomy:([\w-]+)\)/g)) assert.ok(allFormats[k], s + " links to " + k);
     for (const [, k] of text.matchAll(/\(anatomy-article:([\w-]+)\)/g)) assert.ok(bundled.has(k), s + " links to unbundled article " + k);
   }
   assert.equal(article("---\na: b\n---\n\nSee [ZIP](/zip/) and [padding](/glossary/padding/).", formats), "See [ZIP](anatomy:zip) and padding.");
@@ -99,8 +136,8 @@ test("articles read without the website", () => {
 
 test("every internal link in every sheet resolves to a real format or bundled article", () => {
   const general = extra.articles?.supplementary ?? [];
-  const bundled = new Set([...used.flatMap((id) => formats[id].articles.map((a) => a.slug)), ...general]);
-  for (const [id, f] of Object.entries(formats)) {
+  const bundled = new Set([...used.flatMap((id) => allFormats[id].articles.map((a) => a.slug)), ...general]);
+  for (const [id, f] of Object.entries(allFormats)) {
     const texts = [f.summary ?? "", f.sampleNote ?? "", ...(f.spec?.intro ?? []), ...(f.spec?.mapped ?? []), ...(f.spec?.limits ?? []),
       ...(f.faq ?? []).flatMap((qa) => [qa.q ?? "", qa.a ?? ""])];
     for (const text of texts) {
@@ -108,7 +145,7 @@ test("every internal link in every sheet resolves to a real format or bundled ar
         if (/^https?:\/\//i.test(url)) continue;
         if (url.startsWith("anatomy:")) {
           const target = url.slice(8);
-          assert.ok(formats[target], `${id} links to unknown format ${target}`);
+          assert.ok(allFormats[target], `${id} links to unknown format ${target}`);
         } else if (url.startsWith("anatomy-article:")) {
           const target = url.slice(16);
           assert.ok(bundled.has(target), `${id} links to unbundled article ${target}`);

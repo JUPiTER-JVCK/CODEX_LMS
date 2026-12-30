@@ -429,12 +429,12 @@ def check_index_jumps(browser, track, errors):
 
 
 def check_320px_all_formats(browser, track, errors):
-    """Open all 96 formats at 320 px with every section open and assert no horizontal overflow (C5)."""
+    """Open all 105 formats at 320 px with every section open and assert no horizontal overflow (C5)."""
     import json as _json
     placement_path = Path(__file__).resolve().parents[1] / 'packages/anatomy/placement.json'
     placement = _json.loads(placement_path.read_text(encoding='utf-8'))
     pairs = [(shelf, fid) for shelf, info in placement.items() for grp in info['groups'].values() for fid in grp]
-    assert len(pairs) == 96, f'expected 96 placed formats, got {len(pairs)}'
+    assert len(pairs) == 105, f'expected 105 placed formats, got {len(pairs)}'
     page = browser.new_page(viewport={'width': 320, 'height': 640}, reduced_motion='reduce')
     page.on('request', track)
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -460,6 +460,60 @@ def check_320px_all_formats(browser, track, errors):
             bad.append((shelf_id, fid, info))
     page.close()
     assert not bad, f'320px overflow with all sections open: {bad[:5]}'
+
+
+def check_wave_a_own_sheets(browser, track, errors):
+    """Verify all 9 Wave A own sheets: credit, no draft markers, raw-byte upload note, ImHex and layout."""
+    import base64
+    import json as _json
+    own_dir = Path(__file__).resolve().parents[1] / 'packages/anatomy/own'
+    cases = [
+        ('sound#sound-files', 'midi', 'MIDI', True),
+        ('images#picture-files', 'qoi', 'QOI', True),
+        ('images#picture-files', 'jp2', 'JPEG 2000', False),
+        ('codes#codec-files', 'bz2', 'BZIP2', False),
+        ('codes#codec-files', 'lz4', 'LZ4', True),
+        ('codes#codec-files', 'zstd', 'Zstandard', True),
+        ('file-reference#archives', 'cab', 'CAB', True),
+        ('file-reference#archives', 'cpio', 'CPIO', True),
+        ('file-reference#archives', 'zim', 'ZIM', True),
+    ]
+    for theme, width, height in (('light', 1280, 800), ('dark', 390, 844)):
+        page = browser.new_page(color_scheme=theme, viewport={'width': width, 'height': height}, reduced_motion='reduce')
+        page.on('request', track)
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        for shelf_id, key, name, has_imhex in cases:
+            page.goto(BASE + shelf_id.replace('#', '/'))
+            shelf = page.locator(f'.an-shelf[data-shelf="{shelf_id}"]')
+            expect(shelf).to_have_count(1)
+            sheet = choose(shelf, name)
+            page.evaluate("""(sel) => {
+                const s = document.querySelector(sel);
+                for (const d of s.querySelectorAll('details')) { d.open = true; d.preparePrint?.(); }
+            }""", f'.an-shelf[data-shelf="{shelf_id}"]')
+            info = page.evaluate("""(sel) => {
+                const s = document.querySelector(sel);
+                const sh = s.querySelector('.an-sheet');
+                const txt = sh.innerText;
+                return {
+                    credit: s.querySelector('.an-credit').innerText,
+                    hasBad: /\\[TESTED\\]|\\[SOURCE\\b|\\bresearch\\b/i.test(txt),
+                    hasRawNote: /raw bytes/i.test(txt),
+                    patterns: s.querySelectorAll('.an-pattern-item').length,
+                    sw: s.scrollWidth, cw: s.clientWidth,
+                    dsw: document.documentElement.scrollWidth, dcw: document.documentElement.clientWidth,
+                };
+            }""", f'.an-shelf[data-shelf="{shelf_id}"]')
+            assert info['credit'] == 'Sheet made for this book.', f'{key}: {info["credit"]}'
+            assert not info['hasBad'], f'{key} contains draft marker'
+            assert info['hasRawNote'], f'{key} missing raw-byte note'
+            assert (info['patterns'] > 0) == has_imhex, f'{key} patterns={info["patterns"]} expected={has_imhex}'
+            assert info['sw'] <= info['cw'] + 1 and info['dsw'] <= info['dcw'] + 1, f'{key} overflow {info}'
+            if theme == 'light' and key == 'qoi':
+                raw = base64.b64decode(_json.loads((own_dir / 'qoi.json').read_text())['samples'][0]['b64'])
+                send_file(shelf, 'user.qoi', raw)
+                expect(shelf.locator('.an-status')).to_contain_text('raw bytes')
+        page.close()
 
 
 def main():
@@ -515,6 +569,7 @@ def main():
         check_sheet_links(browser, track, errors)
         check_index_jumps(browser, track, errors)
         check_320px_all_formats(browser, track, errors)
+        check_wave_a_own_sheets(browser, track, errors)
         if args.screenshots:
             args.screenshots.mkdir(parents=True, exist_ok=True)
         check_unplaced_fixtures(browser, track, errors, args.screenshots)
@@ -524,7 +579,7 @@ def main():
 
     assert not errors, errors
     assert not outside, outside
-    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps and 96x320px passed in Chromium')
+    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps, 105x320px and Wave A passed in Chromium')
 
 
 if __name__ == '__main__':

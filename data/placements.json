@@ -1365,7 +1365,7 @@
   "hardware": "A computer is a board with parts on it. The thicker a line is drawn, the more data it can carry. The slowest part on a path sets the speed.",
   "circuits": "A button press reaches the chip as a slope, because a capacitor cannot jump. A crystal gives the chip its beat. On the way out, a transistor switches the coil of a relay, and the relay switches a lamp.",
   "formats": "The first 33 bytes of a PNG file, and the picture they announce. Once you know the pattern, you can read it without any program.",
-  "file-reference": "Ninety-six file formats, each mapped to its bytes, samples, reading tour and specification.",
+  "file-reference": "105 file formats, each mapped to its bytes, samples, reading tour and specification.",
   "codes": "One bit was damaged on the way. Its row and its column no longer add up, and the place where they cross is the culprit.",
   "sound": "A smooth wave, the moments it was measured, and the list of numbers that is left. All a file knows about the sound is in that list.",
   "images": "Every pixel here measured one colour. The other two are a good guess.",

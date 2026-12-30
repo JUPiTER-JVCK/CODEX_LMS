@@ -646,10 +646,10 @@ for label, img in (('gradient+grain', make_gradient()),
     P('Run it on a raw file of your own camera, if it writes any. A ProRAW file has no filter pattern, because it is no longer a mosaic.'),
 
     H2('Picture files', 'picture-files'),
-    P('Use this reference to see how 23 picture and colour formats lay out their bytes. The chapter teaches [PNG](#images/png), [JPEG](#images/jpeg), [HEIC and AVIF](#images/heic) and [how to choose between them](#images/which-format); [TIFF](#posters/explorer-tiff) and [DICOM](#posters/explorer-dicom) also have byte-explorer labs in Format Explorer.'),
+    P('Use this reference to see how 25 picture and colour formats lay out their bytes. The chapter teaches [PNG](#images/png), [JPEG](#images/jpeg), [HEIC and AVIF](#images/heic) and [how to choose between them](#images/which-format); [TIFF](#posters/explorer-tiff) and [DICOM](#posters/explorer-dicom) also have byte-explorer labs in Format Explorer.'),
     TABLE(('Group', 'Formats', 'What to look for'), [
-        ('Everyday', 'PNG, JPEG, GIF, WebP, HEIC, AVIF, SVG', 'Chunks with CRCs (PNG), marker segments (JPEG), colour-table blocks (GIF), RIFF (WebP), ISO boxes (HEIC, AVIF) or XML text (SVG).'),
-        ('Desktop and print', 'BMP, ICO, TIFF, PSD, ICC profile', 'Windows bitmap headers and icon directories (BMP, ICO), IFD tag tables (TIFF), `8BPS` layers (PSD) or a 128-byte colour header (ICC).'),
+        ('Everyday', 'PNG, JPEG, GIF, WebP, HEIC, AVIF, SVG, QOI', 'Chunks with CRCs (PNG), marker segments (JPEG), colour-table blocks (GIF), RIFF (WebP), ISO boxes (HEIC, AVIF), XML text (SVG) or compact pixel ops (QOI).'),
+        ('Desktop and print', 'BMP, ICO, TIFF, JPEG 2000, PSD, ICC profile', 'Windows bitmap headers and icon directories (BMP, ICO), IFD tag tables (TIFF), JP2 boxes around a codestream (JPEG 2000), `8BPS` layers (PSD) or a 128-byte colour header (ICC).'),
         ('Medicine and maps', 'DICOM, NITF', 'A 128-byte preamble and `DICM` data elements (DICOM), or fixed-width ASCII headers and segment tables (NITF).'),
         ('Games and graphics cards', 'DDS, TGA, PSX TIM', '`DDS ` mipmap headers (DDS), an 18-byte header with raw or RLE pixels (TGA), or PlayStation CLUT and image blocks (PSX TIM).'),
         ('From the past', 'PCX, DCX, PIF, WMF, XWD, GIMP brush', 'RLE scan lines and page tables (PCX, DCX, PIF), GDI drawing records (WMF), X11 dumps (XWD) or big-endian brush pixels (GIMP brush).'),

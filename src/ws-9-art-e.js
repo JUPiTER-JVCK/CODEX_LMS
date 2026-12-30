@@ -63,17 +63,17 @@
   };
 
   SC['file-reference'] = function () {
-    // 96 formats arranged as a 16 by 6 shelf map, coloured by book category
-    var G = [['Sound (8)', 8, 'a'], ['Images (23)', 23, 'b'], ['Video (7)', 7, 'c'], ['Codecs (3)', 3, 'ok'], ['File reference (55)', 55, 'mu3']], o = '', at = 0;
+    // 105 formats arranged as a 15 by 7 shelf map, coloured by book category
+    var G = [['Sound (9)', 9, 'a'], ['Images (25)', 25, 'b'], ['Video (7)', 7, 'c'], ['Codecs (6)', 6, 'ok'], ['File reference (58)', 58, 'mu3']], o = '', at = 0;
     G.forEach(function (g, gi) {
       range(g[1]).forEach(function () {
-        var c = at % 16, r = Math.floor(at / 16);
-        o += box(28 + c * 24, 24 + r * 22, 20, 18, g[2], 3);
+        var c = at % 15, r = Math.floor(at / 15);
+        o += box(28 + c * 24, 16 + r * 20, 20, 16, g[2], 3);
         at++;
       });
-      o += box(450, 26 + gi * 24, 14, 14, g[2], 3) + text(472, 37 + gi * 24, g[0], 'tx');
+      o += box(430, 26 + gi * 24, 14, 14, g[2], 3) + text(452, 37 + gi * 24, g[0], 'tx');
     });
-    return o + text(220, 172, '96 formats mapped byte by byte', 'tx mid');
+    return o + text(206, 172, '105 formats mapped byte by byte', 'tx mid');
   };
 
   SC.codes = function () {

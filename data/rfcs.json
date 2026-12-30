@@ -239,6 +239,9 @@
     "8827": {
       "title": "WebRTC Security Architecture"
     },
+    "8878": {
+      "title": "Zstandard Compression and the 'application/zstd' Media Type"
+    },
     "8996": {
       "title": "Deprecating TLS 1.0 and TLS 1.1"
     },

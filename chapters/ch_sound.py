@@ -463,6 +463,7 @@ blocks = [
         ('MP3', 'MPEG audio frames, often preceded by an `ID3` tag.'),
         ('AAC', 'In an ADTS file, each frame carries its own sample rate and length.'),
         ('Ogg', '`OggS` at the start of each page. The packets inside can carry Opus, Vorbis or another codec.'),
+        ('MIDI', '`MThd` header, then `MTrk` chunks holding timed musical events instead of sampled audio.'),
     ]),
     SHELF('sound#sound-files', 'Choose a format to inspect its bytes, or compare a file from your computer.'),
 

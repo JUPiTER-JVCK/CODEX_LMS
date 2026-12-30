@@ -187,13 +187,16 @@ blocks = [
     '''),
     P('`$=t` splits the text into words, which zsh does not do by itself. The [Zstandard documentation](https://facebook.github.io/zstd/) has a chart of speed against size, and the site [Reed–Solomon codes for coders](https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders) builds a complete QR decoder in Python.'),
     H2('Compression codecs', 'codec-files'),
-    P('Here are the three single-stream compression formats in this book, byte by byte. The earlier sections explain [LZ77 and DEFLATE](#codes/lz) and [command-line tools](#codes/real), and Format Explorer also has an interactive lab for [XZ](#posters/explorer-xz). Pick any format below to open its map, samples, reading tour, specification and web references.'),
+    P('Here are the six single-stream compression formats in this book, byte by byte. The earlier sections explain [LZ77 and DEFLATE](#codes/lz) and [command-line tools](#codes/real), and Format Explorer also has an interactive lab for [XZ](#posters/explorer-xz). Pick any format below to open its map, samples, reading tour, specification and web references.'),
     TABLE(['Format', 'Extension', 'Stream and integrity check'], [
         ['gzip', '.gz, .tgz', 'Header with optional name and comment, DEFLATE stream, CRC-32 and ISIZE trailer (RFC 1952)'],
         ['LZMA', '.lzma, .tlz', '13-byte header (coder properties, dictionary size, unpacked size) and raw range-coded stream; no magic or checksum'],
         ['XZ', '.xz, .txz', 'Stream header, LZMA2 blocks with filter chains and check (CRC-32, CRC-64 or SHA-256), block index and footer'],
+        ['BZIP2', '.bz2', 'Bit-packed `BZh` stream of Burrows–Wheeler and Huffman blocks with block and stream CRC-32'],
+        ['LZ4', '.lz4', 'Frame header, literal-and-match blocks, zero end mark and optional XXH32 checksums'],
+        ['Zstandard', '.zst', 'Frame header, raw/RLE/compressed blocks and optional XXH64 content checksum (RFC 8878)'],
     ]),
-    SHELF('codes#codec-files', about='Open gzip, LZMA or XZ to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+    SHELF('codes#codec-files', about='Open gzip, LZMA, XZ, BZIP2, LZ4 or Zstandard to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('You have seen what can be done with bytes that somebody else made. Next: [Sound: From Air to Numbers](#sound) shows how a wave in the air becomes such bytes. Later, in [How Networks Work](#networks), the codes of this chapter are at work in every packet.'),
 ]

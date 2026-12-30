@@ -141,7 +141,7 @@ def validate_entry(key, entry):
             raise ValueError(f"{key}: bad web reference {(title, url, site)}")
         if site != site_of(url):
             raise ValueError(f"{key}: site mismatch {site!r} != {site_of(url)!r} for {url}")
-        norm = url.split("#", 1)[0].split("?", 1)[0].rstrip("/")
+        norm = url.split("#", 1)[0].rstrip("/")
         if norm in seen:
             raise ValueError(f"{key}: duplicate link destination {norm}")
         seen.add(norm)
@@ -149,6 +149,22 @@ def validate_entry(key, entry):
         if not title or not balanced_url(url):
             raise ValueError(f"{key}: bad spec link {(title, url)}")
     check_text_strings(entry, key)
+
+
+def run_research_checker(key):
+    """Run docs/anatomy/research/<key>-check.py and return its verified JSON payload."""
+    import subprocess
+    script = RESEARCH_DIR / f"{key}-check.py"
+    res = subprocess.run(
+        [sys.executable, str(script)],
+        cwd=str(ROOT),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        check=True,
+        timeout=30,
+    )
+    return json.loads(res.stdout)
 
 
 def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
@@ -159,10 +175,11 @@ def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
     parser.add_argument("--check", action="store_true", help="Exit 1 if the JSON is out of date")
     args = parser.parse_args(argv)
 
-    checker = load_research_checker(key)
-    sample = checker.make_sample()
-    checker.verify(sample)
-    raw = bytes(sample.data)
+    payload = run_research_checker(key)
+    raw = bytes.fromhex(payload["hex"])
+    if len(raw) != payload["size"]:
+        raise ValueError(f"{key}: checker size mismatch {len(raw)} != {payload['size']}")
+    model = payload["model"]
     entry = {
         "name": name,
         "category": category,
@@ -174,12 +191,12 @@ def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
         "samples": [
             {
                 "id": "sample",
-                "file": sample.filename,
+                "file": payload["file"],
                 "label": sample_label,
                 **({"note": sample_desc} if sample_desc else {}),
                 "bytes": len(raw),
                 "b64": base64.b64encode(raw).decode("ascii"),
-                "model": sample.model,
+                "model": model,
             }
         ],
         "spec": {
@@ -204,7 +221,7 @@ def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
         if old != text:
             print(f"{out_path.relative_to(ROOT)} is out of date: run python3.12 tools/anatomy_own/{key}.py", file=sys.stderr)
             sys.exit(1)
-        print(f"{key}: ok ({len(raw)} bytes, {len(sample.model['fields'])} fields)")
+        print(f"{key}: ok ({len(raw)} bytes, {len(model['fields'])} fields)")
     else:
         out_path.write_text(text, encoding="utf-8")
-        print(f"wrote {out_path.relative_to(ROOT)} ({len(raw)} bytes, {len(sample.model['fields'])} fields)")
+        print(f"wrote {out_path.relative_to(ROOT)} ({len(raw)} bytes, {len(model['fields'])} fields)")
