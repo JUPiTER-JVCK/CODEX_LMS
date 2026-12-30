@@ -398,7 +398,7 @@
    "Specification: the Linux kernel initramfs buffer format documents `newc` (`070701`) and `crc` (`070702`); libarchive’s `cpio(5)` manual documents the older binary and portable octal variants."
   ],
   "mapped": [
-   "110-byte ASCII hexadecimal header for `a.txt`: magic `070702`, inode, mode, UID/GID, links, time, sizes, device numbers and `c_check` sum.",
+   "110-byte ASCII hexadecimal header for `a.txt`: magic `070702`, inode, mode, UID/GID, links, time, sizes, device numbers and data sum.",
    "NUL-terminated file name, 7-byte payload and 4-byte alignment padding byte.",
    "Closing `TRAILER!!!` entry with zero file size, zero data sum and 3 bytes of trailing alignment padding."
   ],

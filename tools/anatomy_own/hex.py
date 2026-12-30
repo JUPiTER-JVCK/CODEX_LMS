@@ -27,7 +27,7 @@ if __name__ == "__main__":
         ],
         spec_mapped=[
             "Type `04` extended linear address record setting the upper 16 bits to `0x0001`.",
-            "Type `00` data record placing four bytes (`WAVE`) at offset `0x0010` within the base address (`0x00010010`).",
+            "Type `00` data record placing four bytes (`WAVE`) at offset `0x0010` within the base address (combined address 0x00010010).",
             "Type `01` end-of-file record (`:00000001FF`), each line closed by CRLF.",
         ],
         spec_limits=[

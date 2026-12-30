@@ -13,9 +13,10 @@ if __name__ == "__main__":
         summary=(
             "Since Windows Vista, Windows Explorer caches image thumbnails in `thumbcache_*.db` "
             "files: a 24-byte `CMMM` file header followed by sequential `CMMM` cache entries, "
-            "each storing a 64-bit `ThumbnailCacheId` hash, thumbnail dimensions (in Windows 8 "
-            "to 11), two CRC-64 checksums, a UTF-16LE identifier string and a raw embedded PNG, "
-            "JPEG or BMP thumbnail."
+            "each storing a 64-bit `ThumbnailCacheId` hash, two CRC-64 checksums, a UTF-16LE "
+            "identifier string, optional raw embedded PNG, JPEG or BMP thumbnail data (entries "
+            "can have zero data bytes), and — in the `thumbcache_viewer` parser used for this "
+            "Windows 8 to 11 sample — thumbnail width and height fields."
         ),
         sample_note=(
             "This sample (`thumbcache_32.db`, 184 bytes) is a complete, self-contained "
@@ -49,9 +50,9 @@ if __name__ == "__main__":
         ],
         faq=[
             ("How do you recognise a Windows thumbnail cache file?",
-             "Bytes 0 to 3 hold the ASCII magic `CMMM` (`43 4d 4d 4d`), followed at bytes 4 to 7 by the little-endian format version (`20` Vista, `21` Windows 7, `30` Windows 8, `31` Windows 8.1, `32` Windows 10/11). Companion index files (`thumbcache_idx.db`) use `IMMM`."),
+             "Bytes 0 to 3 hold the ASCII magic `CMMM` (`43 4d 4d 4d`), followed at bytes 4 to 7 by the little-endian format version (examples include `20` Vista, `21` Windows 7, `26`, `28` and `30` Windows 8 variants documented by `thumbcache_viewer`, `31` Windows 8.1 and `32` Windows 10/11). Companion index files (`thumbcache_idx.db`) use `IMMM`."),
             ("Where is the actual thumbnail image stored?",
-             "Inside each `CMMM` cache entry, immediately after the 56-byte entry header (in versions 30 to 32), the UTF-16LE identifier string and optional zero padding, as a raw embedded PNG, JPEG or BMP stream."),
+             "When an entry carries image data (entries can have zero data bytes), it sits inside the `CMMM` cache entry immediately after the 56-byte entry header (in versions 30 to 32), the UTF-16LE identifier string and optional zero padding, as a raw embedded PNG, JPEG or BMP stream."),
             ("Why do public descriptions of Windows 8.1 and 10 thumbcache differ?",
              "Because Microsoft never published the format. For versions 30 to 32, `thumbcache_viewer` (`read_thumbcache.h`) and `thumbcache.hexpat` document an unknown 4-byte header field at offset 12 (with no entry count); for entry offsets 28 to 35, `thumbcache_viewer` maps explicit width and height for versions 30 to 32 while `thumbcache.hexpat` maps them for version 32 only, whereas `libwtcdb` keeps the earlier Vista/Windows 7 header offsets and leaves entry bytes 28 to 39 as unknown."),
             ("Does `thumbcache_*.db` include a checksum?",

@@ -11,9 +11,10 @@ if __name__ == "__main__":
         exts=["img", "fat"],
         mime="application/octet-stream",
         summary=(
-            "FAT32 stores volume geometry in a 512-byte boot sector (BIOS Parameter Block), tracks "
-            "free-space hints in a 512-byte FSInfo sector, and chains clusters through two 32-bit "
-            "File Allocation Tables (using the low 28 bits of each entry)."
+            "FAT32 stores volume geometry in a boot sector (BIOS Parameter Block, 512 bytes in this "
+            "sample), tracks free-space hints in an FSInfo sector, and chains clusters through one "
+            "or more 32-bit File Allocation Tables (two are recommended and used here, with the low "
+            "28 bits of each entry holding the chain)."
         ),
         sample_note=(
             "This sample (`sample_fat32_boot_fsinfo.bin`, 1,024 bytes) is a cut-out of sectors 0 "
@@ -25,7 +26,7 @@ if __name__ == "__main__":
         ),
         sample_label="Sectors 0–1 (BPB and FSInfo) cut-out from a 33 MiB volume (1,024 bytes)",
         spec_intro=[
-            "Specification: Microsoft Extensible Firmware Initiative FAT32 File System Specification (FAT: General Overview of On-Disk Format, Version 1.03, 6 December 2000; linked below via a copy of Microsoft’s document hosted by MIT).",
+            "Specification: Microsoft FAT Specification (August 30 2005; Section 3 Boot Sector and BPB, Section 3.5 Determination of FAT type, and Section 5 File System Information (FSInfo) Structure; linked below via a copy of Microsoft’s document hosted by MIT).",
         ],
         spec_mapped=[
             "Sector 0 common BPB: `BS_jmpBoot` (`EB 58 90`), `BS_OEMName` (`CODEXLMS`), 512-byte sectors, 1 sector per cluster, 32 reserved sectors, 2 FATs, zeroed FAT12/16 counts and `BPB_TotSec32` (`67,584` sectors).",
@@ -35,12 +36,12 @@ if __name__ == "__main__":
         spec_limits=[
             "FAT type (FAT12, FAT16 or FAT32) is determined strictly by the count of data clusters (65,525 or more for FAT32), never by the `BS_FilSysType` text string.",
             "Maximum single file size on FAT32 is 4 GiB minus 1 byte (2 to the power of 32 minus 1 bytes) because directory entry file sizes are 32-bit unsigned integers.",
-            "FAT32 stores no checksum over the boot sector, FAT entries or file data, though it keeps a backup boot sector (here at sector 6) and a second FAT copy.",
+            "FAT32 stores no checksum over the boot sector, FAT entries or file data, though volumes commonly keep a backup boot sector (here at sector 6) and a second FAT copy (`BPB_NumFATs = 2`, mirrored according to `BPB_ExtFlags`).",
             "This sample is a 1,024-byte cut-out (sectors 0 and 1) from a 33 MiB volume and cannot be opened as a disk.",
             "This sheet maps its built-in generated sample only. Opening another volume image shows raw bytes.",
         ],
         spec_links=[
-            ("Microsoft FAT32 File System Specification v1.03 (copy hosted by MIT)", "https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf"),
+            ("Microsoft FAT Specification (August 30 2005; copy hosted by MIT)", "https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf"),
         ],
         faq=[
             ("How does a driver tell FAT32 apart from FAT12 and FAT16?",
@@ -50,10 +51,10 @@ if __name__ == "__main__":
             ("What does the FSInfo sector do?",
              "Sector 1 caches the last known free cluster count (`FSI_Free_Count`) and the next-free cluster hint (`FSI_Nxt_Free`) so the operating system does not have to scan the entire FAT on mount. Both are hints that can be `0xFFFFFFFF` (unknown)."),
             ("Does FAT32 include a checksum?",
-             "No. It relies on signatures (`0x55 0xAA`, `RRaA`, `rrAa`), a backup boot sector (`BPB_BkBootSec`, usually sector 6) and two redundant FAT copies rather than a CRC or hash."),
+             "No. It relies on signatures (`0x55 0xAA`, `RRaA`, `rrAa`), a backup boot sector (`BPB_BkBootSec`, usually sector 6) and whatever FAT copies `BPB_NumFATs` and `BPB_ExtFlags` configure (two mirrored copies in this sample) rather than a CRC or hash."),
         ],
         links=[
-            ("Microsoft FAT32 File System Specification v1.03 (copy hosted by MIT)", "https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf"),
+            ("Microsoft FAT Specification (August 30 2005; copy hosted by MIT)", "https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf"),
         ],
         imhex_topic="Disk and file systems/FAT32",
         posters=[],

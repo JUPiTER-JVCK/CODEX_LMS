@@ -226,9 +226,9 @@
    "Specification: Google Protocol Buffers Encoding guide. The wire bytes do not carry field names or exact declared types; this sample matches `syntax = \"proto3\"; message Sample { int32 id = 1; string label = 2; bool active = 3; }`."
   ],
   "mapped": [
-   "Field 1 (`id`): tag `0x08` (`VARINT`) followed by base-128 varint `150` (`96 01`).",
-   "Field 2 (`label`): tag `0x12` (`LEN`), length `5`, and UTF-8 bytes `CODEX`.",
-   "Field 3 (`active`): tag `0x18` (`VARINT`) followed by `1` (`true`)."
+   "Field 1 (schema name id): tag `0x08` (`VARINT`) followed by base-128 varint `150` (`96 01`).",
+   "Field 2 (schema name label): tag `0x12` (`LEN`), length `5`, and UTF-8 bytes `CODEX`.",
+   "Field 3 (schema name active): tag `0x18` (`VARINT`) followed by `1` (`true`)."
   ],
   "limits": [
    "Wire bytes omit field names and distinguish only six wire types (`VARINT`, `I64`, `LEN`, `SGROUP`, `EGROUP`, `I32`). You need the `.proto` file to recover names and distinguish `string` from `bytes` or embedded messages.",

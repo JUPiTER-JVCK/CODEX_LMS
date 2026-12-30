@@ -17,25 +17,27 @@ if __name__ == "__main__":
             "byte-sum checksum."
         ),
         sample_note=(
-            "This sample (`sample.vhd`, 1,024 bytes) is a complete, self-contained Fixed VHD file "
-            "storing one 512-byte raw virtual sector (`CODEX_LMS VHD FIXED SAMPLE SECTOR`, bytes 0 "
-            "to 511) followed by a 512-byte big-endian `conectix` footer (bytes 512 to 1023). "
-            "Opening a VHD file of your own shows its raw bytes; this sheet has no built-in parser "
-            "for other VHD files."
+            "This sample (`sample.vhd`, 1,024 bytes) is an illustrative Fixed VHD file with "
+            "artificial geometry (`C=1, H=1, S=1`): one 512-byte raw virtual sector "
+            "(`CODEX_LMS VHD FIXED SAMPLE SECTOR`, bytes 0 to 511) followed by a 512-byte "
+            "big-endian `conectix` footer (bytes 512 to 1023). Microsoft specifies 3 MB as the "
+            "minimum size for a virtual disk; this 1,024-byte fixture is scaled down for "
+            "byte-by-byte inspection. Opening a VHD file of your own shows its raw bytes; this "
+            "sheet has no built-in parser for other VHD files."
         ),
-        sample_label="Complete Fixed VHD file with one sector and footer (1,024 bytes)",
+        sample_label="Illustrative Fixed VHD file with artificial geometry (1,024 bytes)",
         spec_intro=[
             "Specification: Microsoft Learn About VHD (Win32 Virtual Storage) and Joachim Metz (libvhdi) Virtual Hard Disk (VHD) image format specification (based on Microsoft’s VHD Image Format Specification v1.0).",
         ],
         spec_mapped=[
             "Single 512-byte raw virtual sector starting with ASCII `CODEX_LMS VHD FIXED SAMPLE SECTOR` followed by 479 zero bytes.",
-            "512-byte big-endian `conectix` footer: `Features` (`0x00000002`), `File Format Version` `1.0`, `Data Offset` `0xFFFFFFFFFFFFFFFF`, `Time Stamp` `789,004,800` (`2025-01-01 00:00:00 UTC`), creator `codx` / `Wi2k`, 512-byte sizes, CHS geometry `C=1, H=1, S=1`, `Disk Type` `2` (Fixed), one’s-complement `Checksum` `0xFFFFE8AA` and 16-byte `Unique ID`.",
+            "512-byte big-endian `conectix` footer: `Features` (`0x00000002`), `File Format Version` `1.0`, `Data Offset` `0xFFFFFFFFFFFFFFFF`, `Time Stamp` `789,004,800` (`2025-01-01 00:00:00 UTC`), creator `codx` / `Wi2k`, 512-byte sizes, artificial CHS geometry `C=1, H=1, S=1`, `Disk Type` `2` (Fixed), one’s-complement `Checksum` `0xFFFFE8AA` and 16-byte `Unique ID`.",
         ],
         spec_limits=[
             "All multi-byte integers in the VHD footer (and dynamic disk header) are big-endian, unlike most PC disk formats.",
-            "Classic VHD is limited to 2,040 GiB (just under 2 TiB) because its 32-bit Block Allocation Table addresses 512-byte sectors; VHDX raises this limit to 64 TiB.",
+            "Microsoft’s About VHD documentation states a 2,040 GB maximum size for dynamic and differencing VHDs; fixed VHDs have no Block Allocation Table, and Microsoft specifies 3 MB as the minimum size for all virtual disk types. VHDX raises the maximum to 64 TB.",
             "The VHD epoch is `2000-01-01 00:00:00 UTC`, not the 1970 Unix epoch.",
-            "This sample is a complete 1,024-byte fixed VHD (not a dynamic or differencing VHD). Tools such as `qemu-img` need `-f vpc` to identify fixed VHDs because byte 0 holds raw disk data rather than `conectix`.",
+            "This sample is an illustrative 1,024-byte fixed VHD with artificial geometry (`C=1, H=1, S=1`), well below Microsoft’s 3 MB minimum virtual disk size. Tools such as `qemu-img` need `-f vpc` to identify fixed VHDs because byte 0 holds raw disk data rather than `conectix`.",
             "This sheet maps its built-in generated sample only. Opening another VHD file shows raw bytes.",
         ],
         spec_links=[

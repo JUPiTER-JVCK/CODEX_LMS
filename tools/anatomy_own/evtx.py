@@ -16,14 +16,15 @@ if __name__ == "__main__":
             "CRC32-protected `**\\0\\0` event records encoded in Binary XML (`BinXML`)."
         ),
         sample_note=(
-            "A minimal valid EVTX file is 68 KiB (69,632 bytes: one 4,096-byte header block plus "
-            "one 65,536-byte chunk), so both samples are cut-outs taken from a full 69,632-byte "
-            "synthetic EVTX file: `sample_evtx_header.bin` (128 bytes, original offset 0) is the "
-            "active file header, and `sample_evtx_chunk.bin` (772 bytes, original offset 4,096) "
-            "is the 512-byte chunk header plus the 260-byte event record #1. Neither cut-out can "
-            "be opened as a complete `.evtx` log on its own because the zero padding to 4,096 "
-            "bytes and 65,536 bytes is omitted. Opening an EVTX file of your own shows its raw "
-            "bytes; this sheet has no built-in parser for other EVTX files."
+            "A complete EVTX file containing this one 64 KiB chunk and its 4 KiB file header "
+            "occupies 68 KiB (69,632 bytes), so both samples are cut-outs taken from a full "
+            "69,632-byte synthetic EVTX file: `sample_evtx_header.bin` (128 bytes, original "
+            "offset 0) is the active file header, and `sample_evtx_chunk.bin` (772 bytes, "
+            "original offset 4,096) is the 512-byte chunk header plus the 260-byte event "
+            "record #1. Neither cut-out can be opened as a complete `.evtx` log on its own "
+            "because the zero padding to 4,096 bytes and 65,536 bytes is omitted. Opening an "
+            "EVTX file of your own shows its raw bytes; this sheet has no built-in parser for "
+            "other EVTX files."
         ),
         sample_label="File header cut-out from a 68 KiB EVTX log (128 bytes, offset 0)",
         sample_meta={
@@ -45,7 +46,7 @@ if __name__ == "__main__":
         ],
         spec_limits=[
             "Microsoft does not publish the full binary EVTX on-disk file layout in `[MS-EVEN6]`; the binary header, chunk and BinXML layout follows `libevtx`.",
-            "Each chunk is always exactly 65,536 bytes (64 KiB) so Windows can wrap logs circularly chunk by chunk without rewriting the whole file.",
+            "Each chunk is 65,536 bytes (64 KiB) so Windows can wrap logs circularly chunk by chunk without rewriting the whole file.",
             "Both samples are cut-outs from a 69,632-byte synthetic EVTX file (`sample_evtx_header.bin` at offset 0, `sample_evtx_chunk.bin` at original offset 4,096) and cannot be opened directly as a `.evtx` file.",
             "This sheet maps its built-in generated samples only. Opening another EVTX file shows raw bytes.",
         ],
@@ -61,7 +62,7 @@ if __name__ == "__main__":
             ("Why is the event payload encoded as BinXML instead of plain XML text?",
              "Binary XML separates shared XML templates and element names from per-event substitution values, cutting log size and parsing time."),
             ("Does EVTX include a checksum?",
-             "Yes, three CRC32 checksums: one in the file header (offset 124, covering bytes 0 to 119), one in each chunk header (offset 124, covering chunk bytes 0 to 119 and 128 to 511) and one covering all event records in the chunk (offset 52, covering bytes 512 to `FreeSpaceOffset`)."),
+             "Yes: one CRC32 in the file header (offset 124, covering bytes 0 to 119) and two per chunk — one in the chunk header (offset 124, covering chunk bytes 0 to 119 and 128 to 511) and one for the event records (offset 52, covering bytes 512 up to, but excluding, `FreeSpaceOffset`)."),
         ],
         links=[
             ("libevtx: Windows XML Event Log (EVTX) format specification", "https://raw.githubusercontent.com/libyal/libevtx/main/documentation/Windows%20XML%20Event%20Log%20(EVTX).asciidoc"),

@@ -134,6 +134,10 @@ def check_mapped_codes(key, entry):
         raw = base64.b64decode(s["b64"])
         raw_blobs.append(raw)
         parts.append(raw.decode("latin-1"))
+        parts.append(raw.decode("utf-16-le", errors="ignore"))
+        parts.append(raw[1:].decode("utf-16-le", errors="ignore"))
+        parts.append(raw.decode("utf-16-be", errors="ignore"))
+        parts.append(raw[1:].decode("utf-16-be", errors="ignore"))
         parts.append(raw.hex())
         parts.append(raw.hex(" "))
         m = s["model"]
@@ -141,11 +145,9 @@ def check_mapped_codes(key, entry):
         for g in m["groups"]:
             parts.append(g["name"])
         for f in m["fields"]:
-            parts.extend([f["name"], f["val"], f["desc"]])
+            parts.extend([f["name"], f["val"]])
             for b in f.get("bits", ()):
-                parts.extend([b["name"], b["desc"], *b.get("vals", {}).values()])
-        for t in m["tour"]:
-            parts.append(t["say"])
+                parts.extend([b["name"], *b.get("vals", {}).values()])
     hay = "\n".join(parts).lower()
     bit_hex = [f"{int.from_bytes(b, 'big'):0{len(b) * 8}b}" for b in raw_blobs]
     for line in entry["spec"]["mapped"]:

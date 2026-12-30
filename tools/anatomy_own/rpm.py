@@ -28,7 +28,7 @@ if __name__ == "__main__":
             "96-byte lead starting with `ED AB EE DB`, package name (`codex-sample`), architecture and OS codes.",
             "Signature header with region trailer and digests covering the main header and combined header-plus-payload.",
             "Main header with package metadata, file table (distinguishing `FILERDEVS` tag 1033 and `FILEDEVICES` tag 1095) and payload digests.",
-            "Gzip-compressed `newc` cpio payload mapped as one compressed stream region.",
+            "Gzip-compressed cpio (newc) payload mapped as one compressed stream region.",
         ],
         spec_limits=[
             "This map follows RPM version 4; other RPM versions revise regions, tags and verification rules.",

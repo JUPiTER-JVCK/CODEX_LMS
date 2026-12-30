@@ -30,11 +30,11 @@ if __name__ == "__main__":
         ],
         spec_mapped=[
             "`JumpBoot` (`EB 76 90`), `FileSystemName` (`EXFAT   `) and 53 zero bytes (`MustBeZero`) covering the legacy FAT BPB range.",
-            "64-bit `PartitionOffset` (`0`) and `VolumeLength` (`8,192` sectors), `FatOffset` (sector 24), `FatLength` (`8` sectors), `ClusterHeapOffset` (sector 32), `ClusterCount` (`1,020`) and `FirstClusterOfRootDirectory` (cluster 4).",
+            "64-bit `PartitionOffset` (`0`, ignored) and `VolumeLength` (`8,192` sectors), `FatOffset` (sector 24), `FatLength` (`8` sectors), `ClusterHeapOffset` (sector 32), `ClusterCount` (`1,020`) and `FirstClusterOfRootDirectory` (cluster 4).",
             "`VolumeSerialNumber` (`0x12345678`), `FileSystemRevision` `1.0`, `BytesPerSectorShift` (`9`, 512 bytes), `SectorsPerClusterShift` (`3`, 8 sectors = 4 KiB), `NumberOfFats` (`1`), 390 bytes of `0xF4` `BootCode` fill and `BootSignature` (`0x55 0xAA`).",
         ],
         spec_limits=[
-            "Bytes 11 to 63 (`MustBeZero`) intentionally zero out the legacy FAT BPB range so older FAT12/16/32 drivers cannot misidentify an exFAT volume.",
+            "Bytes 11 to 63 (`MustBeZero`) blank out the legacy FAT BPB range to help prevent older FAT12/16/32 drivers from mistaking the sector for a valid FAT BPB.",
             "Sector and cluster sizes are stored as base-2 exponents (`BytesPerSectorShift` 9 to 12 for 512 to 4,096 bytes; combined shifts at most 25, capping cluster size at 32 MiB).",
             "The full Main Boot Region spans 12 sectors (sectors 0 to 11), ending with a 32-bit rotating checksum repeated across sector 11; a full Backup Boot Region follows at sectors 12 to 23.",
             "This sample is a 512-byte cut-out (sector 0) from a 4 MiB volume and cannot be opened as a disk.",
@@ -45,11 +45,11 @@ if __name__ == "__main__":
         ],
         faq=[
             ("Why are bytes 11 to 63 required to be zero?",
-             "They overlap the BIOS Parameter Block of FAT12, FAT16 and FAT32. Zeroing them guarantees that legacy FAT drivers see invalid BPB geometry and refuse to mount the volume as FAT."),
+             "They overlap the BIOS Parameter Block of FAT12, FAT16 and FAT32. The zero bytes help prevent older FAT drivers from mistaking the sector for a valid FAT BPB."),
             ("How does exFAT store sector and cluster sizes?",
              "As base-2 exponents: `BytesPerSectorShift = 9` means 2 to the power of 9 = 512 bytes per sector, and `SectorsPerClusterShift = 3` means 2 to the power of 3 = 8 sectors (4,096 bytes) per cluster."),
             ("Why does exFAT need only one FAT by default?",
-             "Free-space tracking moves to an Allocation Bitmap file, and contiguous files set a `NoFatChain` flag so the driver skips FAT lookups altogether."),
+             "The Allocation Bitmap tracks allocation. When a contiguous allocation is marked `NoFatChain=1`, its cluster run is inferred without consulting the FAT (a FAT chain can still describe contiguous clusters, and the root directory uses an active-FAT chain)."),
             ("Does exFAT include a checksum?",
              "Yes, for metadata: sector 11 of the 12-sector boot region repeats a 32-bit rotating checksum over sectors 0 to 10 (excluding `VolumeFlags` and `PercentInUse`), directory entry sets carry 16-bit checksums, and the Up-case Table carries a 32-bit checksum. File data itself is not checksummed."),
         ],

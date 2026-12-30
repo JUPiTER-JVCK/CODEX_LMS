@@ -33,10 +33,10 @@ if __name__ == "__main__":
         spec_mapped=[
             "32-byte `obj_phys_t` header: 8-byte Fletcher-64 `o_cksum` (`0x7194E02BF9A8DFF4`), `o_oid` (`1`), `o_xid` (`1`), `o_type` (`0x80000001`, `OBJ_EPHEMERAL` | `OBJECT_TYPE_NX_SUPERBLOCK`) and `o_subtype` (`0`).",
             "Container header at offset 32: `nx_magic` (`NXSB`), `nx_block_size` (`4,096`), `nx_block_count` (`32,768` blocks = 128 MiB), `nx_incompatible_features` (`0x02`), 128-bit `nx_uuid` and `nx_next_oid` / `nx_next_xid` (`1124` / `2`).",
-            "Checkpoint descriptor and data ring pointers, `nx_spaceman_oid` (`1024`), `nx_omap_oid` (`20000`), `nx_reaper_oid` (`1025`), `nx_fs_oid[0]` (`1026`, `CODEXAPFS`) and `nx_ephemeral_info[0]`.",
+            "Checkpoint descriptor and data ring pointers, `nx_spaceman_oid` (`1024`), `nx_omap_oid` (`20000`), `nx_reaper_oid` (`1025`), `nx_fs_oid[0]` (`1026`) and `nx_ephemeral_info[0]`.",
         ],
         spec_limits=[
-            "Block 0 is only a bootstrap pointer; the latest authoritative container superblock lives inside the checkpoint descriptor ring (`nx_xp_desc_base`..`nx_xp_desc_blocks`) with the highest valid `o_xid`.",
+            "Block 0 holds a container superblock copy used to locate the checkpoint descriptor area (base `nx_xp_desc_base` and block count `nx_xp_desc_blocks` when contiguous); the authoritative superblock is the valid copy with the highest `o_xid`.",
             "Standard APFS metadata objects carry a Fletcher-64 checksum in `o_cksum`, but Apple’s specification defines an exception (`OBJ_NOHEADER`, `0x20000000`) for headerless metadata blocks such as the space manager’s bitmap. Regular user file data blocks are not checksummed by APFS (except sealed system volumes).",
             "This sample is a 4,096-byte Block 0 cut-out from a 128 MiB container and cannot be opened as a disk.",
             "This sheet maps its built-in generated sample only. Opening another container image shows raw bytes.",

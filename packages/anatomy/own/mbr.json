@@ -6,7 +6,7 @@
   "img"
  ],
  "mime": "application/octet-stream",
- "summary": "A legacy Master Boot Record occupies the first 512-byte sector (LBA 0) of a partitioned disk, combining an optional bootstrap area, a 4-byte disk signature, four 16-byte primary partition entries and the `0x55 0xAA` boot signature.",
+ "summary": "The legacy Master Boot Record layout uses the first 512 bytes of LBA 0 on a partitioned disk, combining an optional bootstrap area, a 4-byte disk signature, four 16-byte primary partition entries and the `0x55 0xAA` boot signature.",
  "sampleNote": "This sample (`sample_mbr_lba0.bin`, 512 bytes) is a cut-out of LBA 0 (bytes 0 to 511) taken from a full 2 MiB (2,097,152-byte, 4,096-sector) synthetic disk image. Because only the first sector is included, the cut-out cannot be opened as a complete disk. The bootstrap area (bytes 0 to 439) is zeroed so the sample contains no executable code. Opening a disk image of your own shows its raw bytes; this sheet has no built-in parser for other MBR images.",
  "own": true,
  "samples": [
@@ -42,9 +42,9 @@
       "o": 444,
       "n": 2,
       "k": "gap",
-      "name": "Reserved",
+      "name": "Unknown",
       "val": "0x0000",
-      "desc": "Two-byte reserved field (zero in the UEFI specification).",
+      "desc": "Two-byte field named Unknown in the UEFI legacy MBR table (zero in a Protective MBR and in this sample).",
       "gi": 1
      },
      {
@@ -71,7 +71,7 @@
       "k": "hdr",
       "name": "Entry 1 OS type",
       "val": "0x0C (FAT32 LBA)",
-      "desc": "Partition type byte identifying a Win95 FAT32 LBA partition.",
+      "desc": "Partition type byte identifying a FAT32 LBA partition (PARTITION_FAT32_XINT13).",
       "gi": 2
      },
      {
@@ -190,7 +190,7 @@
      {
       "o": 440,
       "n": 6,
-      "say": "Bytes 440–445 carry the 4-byte disk signature (0x12345678) and 2 reserved bytes."
+      "say": "Bytes 440–445 carry the 4-byte disk signature (0x12345678) and 2 Unknown bytes (zero in this sample)."
      },
      {
       "o": 446,
@@ -208,16 +208,16 @@
  ],
  "spec": {
   "intro": [
-   "Specification: UEFI Specification Version 2.10, Section 5.2.1 (Legacy Master Boot Record (MBR), Tables 5.1 and 5.2) and Section 5.2.3 (Protective MBR)."
+   "Specification: UEFI Specification Version 2.10, Section 5.2.1 (Legacy Master Boot Record (MBR), Tables 5.1 and 5.2) and Section 5.2.3 (Protective MBR), plus Microsoft’s Disk Partition Types table for legacy OS type codes."
   ],
   "mapped": [
-   "440-byte zeroed bootstrap area (`Bootstrap code`), 4-byte `Disk signature` (`0x12345678`) and 2-byte zero `Reserved` field.",
+   "440-byte zeroed bootstrap area (`Bootstrap code`), 4-byte `Disk signature` (`0x12345678`) and 2-byte `Unknown` field (zero in this sample).",
    "Four 16-byte primary partition entries: Entry 1 is active (`0x80`), OS type `0x0C` (FAT32 LBA), starting at LBA `2048` for `2048` sectors (1 MiB) with matching CHS bounds; entries 2 to 4 are zeroed.",
    "Mandatory 2-byte end-of-sector `MBR signature` (`0x55 0xAA`, little-endian `0xAA55`) at bytes 510 to 511."
   ],
   "limits": [
    "A legacy MBR holds at most four primary partition entries and uses 32-bit LBA fields, limiting addressable storage to 2 TiB with 512-byte sectors.",
-   "On GPT disks, LBA 0 holds a Protective MBR with a single `0xEE` partition entry so legacy tools do not overwrite GPT structures.",
+   "On GPT disks, LBA 0 holds a Protective MBR with a single `0xEE` partition entry (and zeroed `Unknown` bytes at 444 to 445) so legacy tools do not overwrite GPT structures.",
    "This sample is a 512-byte LBA 0 cut-out from a 2 MiB disk image and cannot be opened as a complete disk.",
    "This sheet maps its built-in generated sample only. Opening another disk image shows raw bytes."
   ],
@@ -225,6 +225,10 @@
    [
     "UEFI Specification 2.10, Section 5: GUID Partition Table (GPT) Disk Layout",
     "https://uefi.org/specs/UEFI/2.10/05_GUID_Partition_Table_Format.html"
+   ],
+   [
+    "Microsoft Learn: Disk Partition Types",
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/disk-partition-types"
    ]
   ]
  },
@@ -239,7 +243,7 @@
   },
   {
    "q": "What does partition type `0x0C` mean?",
-   "a": "The `OSType` byte hints at the partition’s contents: `0x0C` denotes a Win95 FAT32 partition using LBA addressing, while `0xEE` marks a GPT protective partition and `0xEF` marks a UEFI System Partition."
+   "a": "The `OSType` byte hints at the partition’s contents: Microsoft’s partition-types table assigns `0x0C` (`PARTITION_FAT32_XINT13`) to a FAT32 partition using LBA addressing, while UEFI defines `0xEE` for a GPT protective partition and `0xEF` for a UEFI System Partition."
   },
   {
    "q": "Does MBR include a checksum?",
@@ -252,6 +256,11 @@
    "UEFI Specification 2.10, Section 5: GUID Partition Table (GPT) Disk Layout",
    "https://uefi.org/specs/UEFI/2.10/05_GUID_Partition_Table_Format.html",
    "uefi.org"
+  ],
+  [
+   "Microsoft Learn: Disk Partition Types",
+   "https://learn.microsoft.com/en-us/windows/win32/fileio/disk-partition-types",
+   "learn.microsoft.com"
   ]
  ],
  "imhex": [
