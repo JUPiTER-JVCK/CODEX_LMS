@@ -166,7 +166,7 @@ Only the lead changes these.
 - [x] Method: "Sheets of our own" in `SHEET.md`. Facts from the public specification, never from an ImHex pattern. Where a format has no public specification (.DS_Store, thumbcache, parts of NTFS), the sheet says so and names the research it follows. (Wave A uses Codex's reviewed research in `docs/anatomy/research/`, merged from `origin/anatomy/research-a` at `05a6879`.)
 - [x] Try one of wave A first. If its sample cannot be made small and honest, the format gets text and its ImHex pattern, without a map. (`qoi` built and verified first, followed by `midi`, `jp2`, `bz2`, `lz4`, `zstd`, `cab`, `cpio`, `zim`.)
 - [x] When a wave is ready, its keys move from `later` to `groups` in `placement.json`, and `build.mjs`, `SHELF()` and the tests learn the folder `own/`. (Done for Wave A: 96 → 105 formats; [wave-a.md](reviews/wave-a.md) `PASS`.)
-- **⛔ Gate 4:** one per wave. Research for the next wave may go on meanwhile; nothing of a later wave is merged before the earlier one is approved. (Wave A approved with A1–A4; Wave B awaiting Gotti.)
+- **⛔ Gate 4:** one per wave. Research for the next wave may go on meanwhile; nothing of a later wave is merged before the earlier one is approved. (Wave A and Wave B approved; **PCAPNG** gets no own sheet because the vendored `pcap` sheet `"PCAP / pcapng"` already maps pcapng blocks and includes `presets/blocks.pcapng`, so our own sheets total **39** instead of 40.)
 
 ### Phase 4: release
 

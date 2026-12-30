@@ -26,7 +26,7 @@ if __name__ == "__main__":
         ],
         spec_mapped=[
             "Opening group `{` and RTF header control word (`\\rtf1`), character set and default font.",
-            "Font table destination (`{\\fonttbl...}`) defining font zero (`Wave`).",
+            "Font table destination (`{\\fonttbl`…) defining font zero (`Wave`).",
             "Paragraph body with a nested bold group (`{\\b Bold}`) followed by a plain full stop and closing brace.",
         ],
         spec_limits=[

@@ -684,8 +684,10 @@
     const browse = button('Open a file…', () => file.click());
     const head = el('header', 'an-head', title, expand);
     const hasOwn = options.some(option => option.own);
+    const allOwn = options.length > 0 && options.every(option => option.own);
     const defaultCredit = () => {
-      if (hasOwn) credit.replaceChildren('Sheets from ', external('File Anatomy', 'https://github.com/CycleChain/fileanatomy'),
+      if (allOwn) credit.textContent = 'Sheets made for this book.';
+      else if (hasOwn) credit.replaceChildren('Sheets from ', external('File Anatomy', 'https://github.com/CycleChain/fileanatomy'),
         ' (Apache-2.0) and sheets made for this book.');
       else credit.replaceChildren('Sheets from ', external('File Anatomy', 'https://github.com/CycleChain/fileanatomy'),
         ' (Apache-2.0), adapted for this book.');

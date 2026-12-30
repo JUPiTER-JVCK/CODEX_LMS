@@ -179,7 +179,7 @@
    "Specification: Adobe Encapsulated PostScript File Format Specification, version 3.0 (Technical Note 5002), summarised by the Library of Congress format description and Artifex Ghostscript documentation. Common extensions are `.eps` and `.epsf` (`application/postscript`)."
   ],
   "mapped": [
-   "Header comment (`%!PS-Adobe-3.0 EPSF-3.0`) and bounding box comments (`%%BoundingBox` and `%%HiResBoundingBox`).",
+   "Header comment (`%!PS-Adobe-3.0 EPSF-3.0`) and bounding box comment (`%%BoundingBox`).",
    "PostScript path commands moving to `(1, 1)`, drawing two straight edges to `(8, 1)` and `(4, 7)`, closing and filling.",
    "Trailing `%%EOF` comment marking the end of the file."
   ],

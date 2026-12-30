@@ -116,6 +116,57 @@ def validate_model(data, model, name):
             raise ValueError(f"{name}: tour step out of bounds: {step}")
 
 
+# Short exception list for specification field/tag names used in spec.mapped prose
+# that do not appear verbatim in the sample bytes or model labels.
+MAPPED_CODE_EXCEPTIONS = {
+    ("ttf", "checkSumAdjustment"): "OpenType head table specification field name",
+    ("ttf", "indexToLocFormat"): "OpenType head table specification field name",
+    ("otf", "checkSumAdjustment"): "OpenType head table specification field name",
+    ("rpm", "FILERDEVS"): "RPM specification tag name for tag 1033",
+    ("rpm", "FILEDEVICES"): "RPM specification tag name for tag 1095",
+}
+
+
+def check_mapped_codes(key, entry):
+    parts = []
+    raw_blobs = []
+    for s in entry["samples"]:
+        raw = base64.b64decode(s["b64"])
+        raw_blobs.append(raw)
+        parts.append(raw.decode("latin-1"))
+        parts.append(raw.hex())
+        parts.append(raw.hex(" "))
+        m = s["model"]
+        parts.append(m.get("fmt", ""))
+        for g in m["groups"]:
+            parts.append(g["name"])
+        for f in m["fields"]:
+            parts.extend([f["name"], f["val"], f["desc"]])
+            for b in f.get("bits", ()):
+                parts.extend([b["name"], b["desc"], *b.get("vals", {}).values()])
+        for t in m["tour"]:
+            parts.append(t["say"])
+    hay = "\n".join(parts).lower()
+    bit_hex = [f"{int.from_bytes(b, 'big'):0{len(b) * 8}b}" for b in raw_blobs]
+    for line in entry["spec"]["mapped"]:
+        for tok in re.findall(r"`([^`]+)`", line):
+            if (key, tok) in MAPPED_CODE_EXCEPTIONS:
+                continue
+            low = tok.lower()
+            if low in hay:
+                continue
+            unesc = tok.replace("\\n", "\n").replace("\\r", "\r").replace("\\t", "\t").replace("\\0", "\x00").replace("\\\\", "\\")
+            if unesc.lower() in hay:
+                continue
+            m_hex = re.fullmatch(r"0[xX]([0-9a-fA-F]+)", tok)
+            if m_hex:
+                digits = m_hex.group(1).lower()
+                bits = bin(int(digits, 16))[2:].zfill(len(digits) * 4)
+                if any(digits in b.hex() or bits in bh for b, bh in zip(raw_blobs, bit_hex)):
+                    continue
+            raise ValueError(f"{key}: spec.mapped code token {tok!r} not found in sample bytes or model")
+
+
 def validate_entry(key, entry):
     required = {"name", "category", "exts", "mime", "summary", "sampleNote", "own",
                 "samples", "spec", "faq", "articles", "links", "imhex", "posters", "home"}
@@ -148,6 +199,7 @@ def validate_entry(key, entry):
     for title, url in entry["spec"]["links"]:
         if not title or not balanced_url(url):
             raise ValueError(f"{key}: bad spec link {(title, url)}")
+    check_mapped_codes(key, entry)
     check_text_strings(entry, key)
 
 
