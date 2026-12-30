@@ -1,7 +1,7 @@
 from more import *
 
 blocks = [
-    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns where available. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining eighty-eight formats across eight shelves, plus an index to jump to any of the 135 formats in the book.'),
+    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns where available. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining eighty-eight formats across eight shelves, plus an index to jump to any of the 135 formats in the book. For static byte-by-byte posters and thirteen guided explorer labs, see [Poster Gallery](#posters).'),
 
     H2('Find a format', 'find'),
     P('Filter by name, extension or group to jump straight to any format sheet across the book, or open one of the seven general articles below under Reading for all formats.'),

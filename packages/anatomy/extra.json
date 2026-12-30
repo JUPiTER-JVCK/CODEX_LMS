@@ -261,7 +261,8 @@
       "images#profiles"
     ],
     "dicom": [
-      "sec-files#layouts"
+      "sec-files#layouts",
+      "posters#explorer"
     ],
     "heic": [
       "images#heic",
@@ -329,7 +330,8 @@
       "posters#explorer"
     ],
     "iso": [
-      "formats#magic"
+      "formats#magic",
+      "posters#explorer"
     ],
     "pdf": [
       "formats#direction",
@@ -384,6 +386,18 @@
     "dmg": [
       "system#disks",
       "crypto-symmetric#mac"
+    ],
+    "aiff": [
+      "posters#explorer"
+    ],
+    "caf": [
+      "posters#explorer"
+    ],
+    "rf64": [
+      "posters#explorer"
+    ],
+    "udf": [
+      "posters#explorer"
     ]
   },
   "faq": {

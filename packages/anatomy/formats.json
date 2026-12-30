@@ -2181,7 +2181,9 @@
    ]
   ],
   "posters": [],
-  "home": []
+  "home": [
+   "posters#explorer"
+  ]
  },
  "aiff": {
   "name": "AIFF",
@@ -2340,7 +2342,9 @@
    "aiff",
    "aiffc"
   ],
-  "home": []
+  "home": [
+   "posters#explorer"
+  ]
  },
  "caf": {
   "name": "CAF",
@@ -2491,7 +2495,9 @@
    ]
   ],
   "posters": [],
-  "home": []
+  "home": [
+   "posters#explorer"
+  ]
  },
  "flac": {
   "name": "FLAC",
@@ -7331,7 +7337,8 @@
    "dicom"
   ],
   "home": [
-   "sec-files#layouts"
+   "sec-files#layouts",
+   "posters#explorer"
   ]
  },
  "tiff": {
@@ -9964,7 +9971,8 @@
   ],
   "posters": [],
   "home": [
-   "formats#magic"
+   "formats#magic",
+   "posters#explorer"
   ]
  },
  "dmg": {
@@ -10401,7 +10409,9 @@
    ]
   ],
   "posters": [],
-  "home": []
+  "home": [
+   "posters#explorer"
+  ]
  },
  "msi": {
   "name": "MSI",
