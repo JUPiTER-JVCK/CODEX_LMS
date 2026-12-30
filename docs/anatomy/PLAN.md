@@ -3,7 +3,7 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 >
-> **Status:** Phase 2 in progress — `images#picture-files` (23) and `video#video-files` (7) complete and reviewed (`PASS`). Next: `codes#codec-files`, `file-reference`.
+> **Status:** Phase 2 in progress — `images#picture-files` (23), `video#video-files` (7), and `codes#codec-files` (3) complete and reviewed (`PASS`). Next: `file-reference`.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.

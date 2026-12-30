@@ -5409,7 +5409,7 @@
    "sub": "Compression, checksums and error correction, from Huffman’s tree to the QR code under your thumb.",
    "part": "algo",
    "section": "Representing data",
-   "time": 120,
+   "time": 125,
    "level": "intermediate",
    "sections": [
     {
@@ -5455,6 +5455,11 @@
     {
      "id": "real",
      "text": "See it for real: tools on your Mac",
+     "level": 2
+    },
+    {
+     "id": "codec-files",
+     "text": "Compression codecs",
      "level": 2
     },
     {

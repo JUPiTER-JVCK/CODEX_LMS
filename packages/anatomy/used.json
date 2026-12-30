@@ -12,10 +12,12 @@
 "flv",
 "gbr",
 "gif",
+"gzip",
 "heic",
 "icc",
 "ico",
 "jpeg",
+"lzma",
 "mkv",
 "mov",
 "mp3",
@@ -36,5 +38,6 @@
 "webm",
 "webp",
 "wmf",
-"xwd"
+"xwd",
+"xz"
 ]

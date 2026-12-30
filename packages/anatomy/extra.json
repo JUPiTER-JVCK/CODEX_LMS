@@ -390,11 +390,26 @@
   "faq": {
     "swf": {
       "How do I see the images and sounds inside a SWF file?": "The sheet maps the DefineBitsJPEG, DefineSound and DefineBinaryData tags directly in the byte map of an uncompressed (FWS) movie; for a compressed CWS or ZWS file, unpack the zlib or LZMA stream after the 8-byte header first. Vector shapes and zlib-packed bitmaps have no standalone file format of their own. To extract everything as files, use a tool such as JPEXS Free Flash Decompiler."
+    },
+    "gzip": {
+      "Can I inspect a gzip file in this lab?": "Yes: open it here and every header field, the optional fields, the DEFLATE stream and the trailer are mapped to their bytes; the file never leaves your browser. The sheet inflates the data, up to 64 MB, and checks the CRC-32 and ISIZE of the trailer and the FHCRC of the header; concatenated members are mapped one by one."
+    },
+    "lzma": {
+      "How do I open an .lzma file?": "xz -d file.lzma or lzma -d file.lzma unpacks it on Linux and macOS, and 7-Zip opens it on Windows. For a .tar.lzma, tar -xf archive.tar.lzma works where xz is installed. Open an .lzma file on this sheet to inspect its 13-byte header, coder properties, dictionary size and compressed stream in your browser."
+    },
+    "xz": {
+      "How do I open a .tar.xz file?": "On Linux and macOS, tar -xf archive.tar.xz unpacks it. On Windows, 7-Zip opens it in two steps, first the .xz and then the .tar. Open an .xz file on this sheet to inspect its stream header, blocks, filter chains, check values, index and footer in your browser without uploading anything."
     }
   },
   "sampleNotes": {
     "swf": {
       "zlib": "The same movie packed with zlib: only the first 8 bytes stay readable before the compressed stream."
+    },
+    "lzma": {
+      "tar": "A tar with a folder and two files, 10,240 bytes, compressed into 217 bytes."
+    },
+    "xz": {
+      "tar": "A tar with a folder and two files, 10,240 bytes, compressed into 272 bytes."
     }
   }
 }

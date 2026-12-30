@@ -20,7 +20,19 @@ export function article(text, formats) {
     if (one === "blog" && two) return `[${label}](anatomy-article:${two})`;
     return one && !two && formats[one] ? `[${label}](anatomy:${one})` : label;
   };
-  return here(text.replace(/^---\n[\s\S]*?\n---\n+/, "")).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_, label, to) => words(label, to));
+  const body = here(text.replace(/^---\n[\s\S]*?\n---\n+/, "")).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_, label, to) => words(label, to));
+  // Remove sentences that refer to the standalone app's Contents tab (not present in this shelf widget).
+  // Split only at sentence-ending periods (followed by space/newline/end), not dots inside filenames like .tar.gz.
+  return body
+    .split("\n")
+    .map((line) => {
+      if (!/\bContents tab\b/i.test(line)) return line;
+      return line
+        .split(/(?<=\.)\s+/)
+        .filter((sent) => !/\bContents tab\b/i.test(sent))
+        .join(" ");
+    })
+    .join("\n");
 }
 
 const isT = (n) => ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === "t" && n.arguments.length === 2;
