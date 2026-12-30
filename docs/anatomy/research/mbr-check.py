@@ -22,8 +22,8 @@ def make_sample():
     s.group("Disk signature")
     s.add("hdr", "Disk signature", "0x12345678",
           "Optional 32-bit little-endian UniqueMBRDiskSignature used by the OS.", b[440:444])
-    s.add("gap", "Reserved", "0x0000",
-          "Two-byte reserved field (zero in the UEFI specification).", b[444:446])
+    s.add("gap", "Unknown", "0x0000",
+          "Two-byte field named Unknown in the UEFI legacy MBR table (zero in a Protective MBR and in this sample).", b[444:446])
 
     s.group("Partition table")
     s.add("hdr", "Entry 1 boot indicator", "0x80 (bootable)",
@@ -31,7 +31,7 @@ def make_sample():
     s.add("hdr", "Entry 1 starting CHS", "C=0, H=32, S=33 (20 21 00)",
           "Legacy 3-byte cylinder-head-sector start address for LBA 2048.", b[447:450])
     s.add("hdr", "Entry 1 OS type", "0x0C (FAT32 LBA)",
-          "Partition type byte identifying a Win95 FAT32 LBA partition.", b[450:451])
+          "Partition type byte identifying a FAT32 LBA partition (PARTITION_FAT32_XINT13).", b[450:451])
     s.add("hdr", "Entry 1 ending CHS", "C=0, H=65, S=1 (41 01 00)",
           "Legacy 3-byte cylinder-head-sector end address for LBA 4095.", b[451:454])
     s.add("len", "Entry 1 starting LBA", "2048",
@@ -50,7 +50,7 @@ def make_sample():
           "Mandatory 2-byte end-of-sector signature validating the MBR.", b[510:512])
 
     s.step("Bootstrap area", "Bytes 0–439 hold optional legacy BIOS boot code (all zero here so no executable code is present).")
-    s.step("Disk signature", "Bytes 440–445 carry the 4-byte disk signature (0x12345678) and 2 reserved bytes.")
+    s.step("Disk signature", "Bytes 440–445 carry the 4-byte disk signature (0x12345678) and 2 Unknown bytes (zero in this sample).")
     s.step("Partition table", "Bytes 446–509 hold four 16-byte primary partition entries; entry 1 defines a bootable FAT32 LBA partition at LBA 2048 for 2048 sectors.")
     s.step("Boot signature", "Bytes 510–511 end the sector with 0x55 0xAA (little-endian 0xAA55).")
     return s
