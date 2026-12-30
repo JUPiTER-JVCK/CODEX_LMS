@@ -227,6 +227,83 @@ blocks = [
     P('The same circle, drawn twice from its description. The second grid is truly finer. Enlarging the first grid could only have invented values between its samples, which is [resampling](#opencv/image-resampling).'),
     P('Which should you use? Vector suits whatever was drawn: logos, diagrams, maps and letters. Most fonts are vector pictures too. A vector picture stays sharp at any size, and a program can change a single shape. A photograph has no short list of shapes, so it stays raster. When a drawing must become raster, as an icon or for a service that takes only PNG, keep the vector file as the original and export every size from it.'),
 
+    H2('Inside a PNG: nothing is lost', 'png'),
+    P('[File Formats](#formats/chunks) showed how PNG wraps data in chunks checked with a CRC-32, and [parse a PNG yourself](#formats/parse) walked those chunks to reach the `IDAT` bytes. Inside `IDAT` sits a [zlib-wrapped DEFLATE stream](#codes/lz), which finds repeated byte sequences and gives frequent bytes shorter codes. Raw raster pixels rarely repeat cleanly across smooth gradients, so PNG adds a reversible **row filter** before compression.'),
+    P('Under filter method `0`, each scanline begins with a single filter-type byte chosen for that row. Filtering runs on raw bytes modulo 256, stepping left by the number of bytes per pixel (rounded up to 1); bytes left of the first pixel or above the first row count as zero. Subtracting a good prediction turns a steady slope into tiny near-zero residuals, which DEFLATE packs tightly. All five filters are lossless: the decoder adds the same prediction back to recover every original byte.'),
+    TABLE(['Byte', 'Name', 'Predictor', 'Best suited for'],
+          [['0', 'None', '`0` (raw bytes unchanged)', 'flat drawings and indexed palettes'],
+           ['1', 'Sub', '`a` (left)', 'horizontal gradients'],
+           ['2', 'Up', '`b` (above)', 'vertical gradients'],
+           ['3', 'Average', '`floor((a + b) / 2)`', 'smooth 2D blends'],
+           ['4', 'Paeth', 'nearest of `a`, `b`, `c` to `a + b - c`', 'photographs and sloped edges']],
+          title='PNG row filters (filter method 0)'),
+    P('The Paeth predictor breaks ties in the fixed order `a`, `b`, then `c`, and encoders may pick a different filter for each row. Flat drawings behave differently from smooth gradients: when large patches share identical pixel bytes, DEFLATE already matches them directly, so `None` can beat every predictor.'),
+    TABLE(['Type', 'Interpretation', 'Allowed bit depths', '`PLTE`', '`tRNS`'],
+          [['0', 'Greyscale', '1, 2, 4, 8, 16', 'forbidden', '1 grey value'],
+           ['2', 'Truecolour (RGB)', '8, 16', 'optional hint', '1 RGB colour'],
+           ['3', 'Indexed-colour', '1, 2, 4, 8', 'required (1 to 256 RGB)', 'alpha per entry'],
+           ['4', 'Greyscale + alpha', '8, 16', 'forbidden', 'forbidden'],
+           ['6', 'Truecolour + alpha', '8, 16', 'optional hint', 'forbidden']],
+          title='PNG colour types, bit depths and palette rules'),
+    P('In `IHDR`, **bit depth** is the bits per sample, or per palette index for type 3, not the total bits per pixel. A **palette** (`PLTE`) stores up to 256 eight-bit RGB triplets, so repeated colours shrink to short indices. For transparency, PNG stores **unpremultiplied alpha**: colour samples are never multiplied by opacity, zero means transparent, and gamma is never applied to alpha. Without a full alpha channel, the optional `tRNS` chunk gives per-entry alpha for type 3 or a single transparent value for types 0 and 2.'),
+    P('To show a rough preview before the download finishes, PNG supports **Adam7** (interlace method 1). It splits an image into seven passes over a repeating 8 x 8 tile. Each pass is filtered as its own smaller image, which slightly expands most files, and tiny images skip empty passes with no filter byte. By contrast, a [progressive JPEG](#images/baseline-and-progressive) sends coarse-to-fine pattern scans of the whole picture rather than subsets of pixels.'),
+    P('PNG was designed as a patent-free replacement for GIF, whose little-endian layout appears in [Real files, byte by byte](#formats/anatomy). Each GIF frame is limited to a palette of at most 256 colours, 1-bit transparency (one transparent index) and LZW compression. PNG swaps LZW for DEFLATE, supports full truecolour and smooth alpha, and its third edition (June 2025) includes APNG chunks for lossless animation ([Which image format, and why](#images/which-format)).'),
+    P('A row filter is like logging staircase heights by recording only the step from the stair beside it: instead of recording steadily climbing heights, you write a repeated small rise, which shrinks tightly and rebuilds the exact steps.'),
+    ASCII('''
+  Filter neighbours        Adam7 pass (8 x 8 tile)
+  ┌───┬───┐                1 6 4 6 2 6 4 6   pass 1: 1/64
+  │ c │ b │  b = above     7 7 7 7 7 7 7 7   pass 2: +1/64
+  ├───┼───┤  a = left      5 6 5 6 5 6 5 6   pass 3: +2/64
+  │ a │ x │  c = up-left   7 7 7 7 7 7 7 7   pass 4: +4/64
+  └───┴───┘  x = current   3 6 4 6 3 6 4 6   pass 5: +8/64
+                           7 7 7 7 7 7 7 7   pass 6: +16/64
+  1-byte filter before     5 6 5 6 5 6 5 6   pass 7: +32/64
+  each scanline            7 7 7 7 7 7 7 7   (64/64 done)
+    '''),
+    RUN('''import zlib
+
+def paeth(a, b, c):
+    # Closest neighbour to a + b - c; ties go a, b, then c.
+    p = a + b - c
+    da, db, dc = abs(p - a), abs(p - b), abs(p - c)
+    return a if da <= db and da <= dc else (b if db <= dc else c)
+
+def filtered_size(rows, f):
+    out, prev = bytearray(), bytes(len(rows[0]))
+    for row in rows:
+        out.append(f)
+        for i, v in enumerate(row):
+            left = row[i - 3] if i >= 3 else 0
+            up, ul = prev[i], (prev[i - 3] if i >= 3 else 0)
+            pred = (0, left, up, (left + up) // 2, paeth(left, up, ul))[f]
+            out.append((v - pred) & 255)
+        prev = row
+    return len(zlib.compress(bytes(out), 9))
+
+def make_gradient(n=64):
+    # Smooth colour ramp with light grain.
+    def px(x, y):
+        return ((40 + 3*x + (x*13 ^ y*7) % 5) & 255,
+                (70 + 2*y + (x*5 ^ y*11) % 5) & 255,
+                (200 - x - y + (x*3 ^ y*17) % 5) & 255)
+    return [bytes(v for x in range(n) for v in px(x, y)) for y in range(n)]
+
+def make_drawing(n=64):
+    # Geometric shapes with flat colour areas.
+    def px(x, y):
+        if 12 <= x < 52 and 12 <= y < 52:
+            return (30, 110, 220) if x < y else (245, 200, 60)
+        return (255, 255, 255) if y < 32 else (220, 225, 230)
+    return [bytes(v for x in range(n) for v in px(x, y)) for y in range(n)]
+
+names = ('None', 'Sub', 'Up', 'Avg', 'Paeth')
+for label, img in (('gradient+grain', make_gradient()),
+                   ('flat drawing', make_drawing())):
+    sizes = ' '.join(f'{k}={filtered_size(img, i)}' for i, k in enumerate(names))
+    print(f'{label:14} {sizes}')''',
+        out='gradient+grain None=11394 Sub=5671 Up=5781 Avg=6034 Paeth=5751\nflat drawing   None=231 Sub=261 Up=281 Avg=310 Paeth=291'),
+    P('On the gradient with grain, `Sub` drops the size from 11,394 to 5,671 bytes, while `None` wins the flat drawing at 231 bytes. Remove the grain terms in `make_gradient` to watch `Paeth` (86 bytes) beat `Sub` (284). The exact byte counts can differ slightly with another zlib build, though the ordering stays the same. On the drawn desk from the JPEG lab (`desk-baseline.jpg`), `Paeth` drops RGB `IDAT` size from 42,495 to 32,984 bytes (22% smaller).'),
+
     H2('Inside a JPEG', 'jpeg'),
     P('''At 6,220,800 bytes for one uncompressed 1920 × 1080 picture, storing raw pixels fills a disk quickly. JPEG (1992) shrinks that file by using two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves. Two of them can throw data away: shrinking the colour, and rounding after the division:'''),
     ASCII('''
@@ -426,6 +503,25 @@ blocks = [
           Q('Which step of JPEG compression actually loses information?',
             [('Converting RGB to YCbCr', False), ('The DCT', False), ('Dividing the DCT coefficients by the quantisation table and rounding', True), ('Huffman coding', False)],
             'The DCT only re-expresses 64 pixels as 64 pattern weights, and Huffman coding is lossless. Rounding after division is where detail goes, most of all for the fine patterns, which have the biggest divisors. (Shrinking the colour planes to 4:2:0 also discards data, but it is optional.)')),
+    CHECK('fmt-png-check', 'Inside a PNG check',
+          Q('Why do PNG row filters shrink the gradient with grain sharply, yet leave the flat drawing smallest with `None`?',
+            [('Smooth slopes turn into small residuals; flat patches already repeat', True),
+             ('Filters drop tiny colour steps that human eyes do not normally notice', False),
+             ('Setting filter byte 0 switches off zlib compression inside `IDAT` data', False),
+             ('Paeth replaces raw RGB pixels with indices into a shared `PLTE` table', False)],
+            'Subtracting neighbours turns smooth slopes into small near-zero residuals for DEFLATE, while on flat shapes LZ77 already matches identical pixel triples directly.'),
+          Q('Which PNG configuration is valid according to the specification?',
+            [('Indexed (type 3) at 4-bit depth, with both `PLTE` and `tRNS` chunks', True),
+             ('Truecolour + alpha (type 6) at 8-bit depth, with a `tRNS` chunk', False),
+             ('Greyscale (type 0) at 8-bit depth, with a required `PLTE` chunk', False),
+             ('Indexed (type 3) at 16-bit depth, with a 256-entry `PLTE` chunk', False)],
+            'Type 3 allows bit depths 1, 2, 4 and 8, requires `PLTE`, and accepts `tRNS` for per-entry alpha values.'),
+          Q('How does an Adam7 interlaced PNG differ from a progressive JPEG?',
+            [('Adam7 sends pixels in seven passes; JPEG refines pattern weights', True),
+             ('Adam7 limits each image frame to 256 palette colours like a GIF', False),
+             ('Adam7 premultiplies colours by alpha to speed up blurring steps', False),
+             ('Adam7 drops odd rows on slow links to shrink the final PNG file', False)],
+            'Both show a preview early, but PNG sends subsets of pixels over an 8 x 8 tile and stays lossless, while progressive JPEG refines DCT pattern weights.')),
     PROJECT('images-project', 'Develop a raw photograph yourself', 'core', 90, ['struct', 'DNG', 'demosaicing', 'PNG'],
             P('You get a raw file, and you write the program that turns it into a picture. You need Python 3 and nothing else: no camera and no image library. The file comes from a made-up camera, 64 pixels wide and 48 high. It shows four grey patches, four coloured ones and a strip of one-pixel stripes. Because the scene is known, you can check every number.'),
             WIDGET('wavedl', title='Files for the project', about='The raw file and the frame of your program. Do not open the picture in another program yet.', files=[RAW, shipped('develop.py')]),
@@ -583,10 +679,17 @@ terms = [
     ('ISOBMFF', 'ISO Base Media File Format: the box-based container shared by MP4, MOV, HEIF and AVIF'),
     ('primary item', 'the item ID named in a HEIF or AVIF file\'s pitm box as the main image to display'),
     ('item location', 'the iloc table entry giving each item\'s byte offset and length inside a HEIF or AVIF file'),
+    ('row filter', 'a reversible byte-wise prediction applied to each PNG scanline before DEFLATE compression (None, Sub, Up, Average or Paeth)'),
+    ('Paeth filter', 'PNG row filter 4, which predicts a byte by picking whichever of left, above or upper-left lies closest to left + above - upper-left'),
+    ('indexed colour', 'an image representation (PNG colour type 3 and GIF) where each pixel stores a short index into a colour palette'),
+    ('palette', 'a table of RGB colours (up to 256 entries in GIF and PNG PLTE chunks) referenced by pixel indices'),
+    ('alpha channel', 'an extra sample per pixel storing opacity from 0 (fully transparent) to its maximum value (fully opaque)'),
+    ('unpremultiplied alpha', 'storing a pixel\'s colour samples untouched by its opacity (used by PNG); also called straight or non-associated alpha'),
+    ('Adam7', 'PNG\'s 7-pass progressive interlacing pattern over a repeating 8 x 8 tile, sending 1/64 of pixels in the first pass'),
 ]
 
 CHAPTER = chapter('images', 'Digital Images: From Light to Numbers',
-                  'How light becomes numbers, how JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.', 'sound', 160,
+                  'How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.', 'sound', 160,
                   ['Follow a pixel from photons to number, and say what clipping loses',
                    'Demosaic a Bayer grid, and explain false colour',
                    'Convert between sRGB values and light',
@@ -594,6 +697,7 @@ CHAPTER = chapter('images', 'Digital Images: From Light to Numbers',
                    'Develop a small DNG in Python',
                    'Say what bracketing adds and what tone mapping only rearranges',
                    'Choose between raster and vector',
+                   'Explain how PNG keeps pixels lossless and compact (row filters before DEFLATE, colour types with PLTE and tRNS, unpremultiplied alpha, and Adam7 interlacing), and compare PNG with GIF',
                    'Explain how JPEG stores a photo (YCbCr, 8 × 8 blocks, DCT, quantisation)',
                    'Trace how a HEIF/ISOBMFF photo finds its main picture through pitm, iinf/infe, iprp, iref (for tiled grid photos) and iloc, instead of reading straight from a scan header like JPEG',
                    'Explain what HEIC and AVIF share (the ISO box container and item layout) and where they differ (brands, item type, codec configuration box, patent licensing and browser support)',
@@ -604,5 +708,6 @@ CHAPTER = chapter('images', 'Digital Images: From Light to Numbers',
                            'Stored values have passed through a curve, so averages belong on the light, not on the numbers.',
                            'Three numbers mean a colour only together with a colour space, and a profile names it.',
                            'Developing a raw file is a chain of five steps that you can write yourself.',
+                           'PNG stays lossless by predicting each row with a filter before DEFLATE, supports unpremultiplied alpha and Adam7 passes, and handles truecolour and greyscale beyond GIF\'s 256-colour cap.',
                            'JPEG throws data away when it shrinks the colour and when it rounds after dividing the DCT weights.',
                            'HEIC and AVIF wrap compressed photos as items inside ISO boxes; meta points to the picture through pitm, iinf, iprp, iref (for grids) and iloc.'])
