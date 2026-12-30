@@ -8,7 +8,7 @@
 
 - **Job:** J6a (J6, first group: 8 formats)
 - **Chapter:** `posters` (*Poster Gallery: File Formats*), placed in part `ref` (`data/placements.json` `file: 1870`; chapter 207 of 208, before `fixes`, so every linked chapter is earlier in the book)
-- **Section:** new section **`explorer`** (*Format Explorer: eight files byte by byte*), placed immediately **before `read`** (right after `GALLERY()`)
+- **Section:** new section **`explorer`** (*Format Explorer: eight files byte by byte*), placed immediately **after `read`** ("How to read one") and **before `where`**
 - **Needs:** unchanged (`formats`)
 - **Estimated minutes (`tools/restructure.py` formula):** **5 → 55 minutes** [TESTED]:
   - `posters` today: **5.79** minutes (505 words; shown as **5**)
@@ -46,7 +46,7 @@ Every chapter below comes earlier than `posters` (ch. 207 of 208). J6a links to 
 
 ## 4. Sections
 
-### `explorer` (placed after `GALLERY()`, before `read`): Format Explorer: eight files byte by byte
+### `explorer` (placed after `read`, before `where`): Format Explorer: eight files byte by byte
 
 **Intro draft.** The posters above are static drawings of minimal files. Below them sit eight live labs, each opening a tiny, valid file built for this book so you can click any byte and see what field it belongs to. Earlier chapters already introduce most of these names for their codecs, tools or signatures; here you look strictly at the bytes that wrap them.
 
@@ -65,43 +65,43 @@ Every chapter below comes earlier than `posters` (ch. 207 of 208). J6a links to 
 
 #### `explorer-flac` (H3): FLAC (`.flac`)
 
-Earlier in [Sound](#sound/smaller), you saw how FLAC compresses sound losslessly by predicting samples and storing the miss. On disk, a native FLAC file begins with `fLaC` followed by metadata blocks, each starting with a byte whose top bit marks the last block and whose lower seven bits give the type [SOURCE 1, 2]. First comes the mandatory 34-byte `STREAMINFO` block (rate, channels, bit depth, sample count and an MD5 hash of the decoded audio), then here a `VORBIS_COMMENT` block whose string lengths switch to little-endian, and finally one audio frame guarded by CRC-8 on its header and CRC-16 over the whole frame [TESTED] [SOURCE 1, 2].
+Earlier in [Sound](#sound/smaller), you saw how FLAC compresses sound losslessly by predicting samples and storing the miss. On disk, a native FLAC file begins with `fLaC` followed by metadata blocks, each starting with a byte whose top bit marks the last block and whose lower seven bits give the type. First comes the mandatory 34-byte `STREAMINFO` block (rate, channels, bit depth, sample count and an MD5 hash of the decoded audio), then here a `VORBIS_COMMENT` block whose string lengths switch to little-endian, and finally one audio frame guarded by CRC-8 on its header and CRC-16 over the whole frame.
 
 #### `explorer-ogg` (H3): Ogg (`.ogg`)
 
-Ogg is a codec-independent wrapper that carries streams as self-contained **pages** rather than one big block; each page starts with `OggS`, a version byte (`0`) and header flags marking the start (`BOS`, `0x02`) or end (`EOS`, `0x04`) of a logical stream [SOURCE 3]. A 64-bit **granule position** tracks progress in codec units (sample counts for Opus), and a **segment table** chops packets into 255-byte pieces so long packets can span pages [SOURCE 3]. Every page carries a non-reflected CRC-32 using polynomial `0x04C11DB7`, computed with the checksum field zeroed; the sample wraps an `OpusHead` and `OpusTags` pair plus one tiny Opus packet [TESTED] [SOURCE 3].
+Ogg is a codec-independent wrapper that carries streams as self-contained **pages** rather than one big block; each page starts with `OggS`, a version byte (`0`) and header flags marking the start (`BOS`, `0x02`) or end (`EOS`, `0x04`) of a logical stream. A 64-bit **granule position** tracks progress in codec units (sample counts for Opus), and a **segment table** chops packets into 255-byte pieces so long packets can span pages. Every page carries a non-reflected CRC-32 using polynomial `0x04C11DB7`, computed with the checksum field zeroed; the sample wraps an `OpusHead` and `OpusTags` pair plus one tiny Opus packet.
 
 #### `explorer-aac` (H3): AAC ADTS (`.aac`)
 
-Earlier chapters name AAC as a lossy audio codec in [Sound](#sound/reference) and [Bluetooth](#ble/a2dp). When streamed without an MP4 wrapper, AAC uses **ADTS** (Audio Data Transport Stream): a repeating 7-byte header whose fields pack across byte boundaries, starting with twelve 1-bits (`0xFFF`). An optional 16-bit CRC extends the header, though it is absent here [SOURCE 4]. The sample holds two identical mono AAC-LC frames at 44,100 Hz with `protection_absent` set to `1` (no CRC) and buffer fullness set to `0x7FF`, which signals variable bit rate [TESTED] [SOURCE 4]. ISO/IEC 13818-7 itself is not free to read; the bit layout was confirmed against the public MultimediaWiki ADTS reference [SOURCE 4].
+Earlier chapters name AAC as a lossy audio codec in [Sound](#sound/reference) and [Bluetooth](#ble/a2dp). When streamed without an MP4 wrapper, AAC uses **ADTS** (Audio Data Transport Stream): a repeating 7-byte header whose fields pack across byte boundaries, starting with twelve 1-bits (`0xFFF`). An optional 16-bit CRC extends the header, though it is absent here. The sample holds two identical mono AAC-LC frames at 44,100 Hz with `protection_absent` set to `1` (no CRC) and buffer fullness set to `0x7FF`, which signals variable bit rate.
 
 #### `explorer-mkv` (H3): Matroska (`.mkv`)
 
-[Video](#video/containers) introduced Matroska as the container behind WebM. Its bytes follow **EBML** (Extensible Binary Meta Language), a binary tree where every element is a variable-length ID, a variable-length size and a payload [SOURCE 5]. The sample opens with an `EBML` header naming `docType` `"matroska"`, then one `Segment` containing `Info` (timestamp scale and app names), `Tracks` (one uncompressed PCM audio track) and a `Cluster` holding one `SimpleBlock` frame [TESTED] [SOURCE 5].
+[Video](#video/containers) introduced Matroska as the container behind WebM. Its bytes follow **EBML** (Extensible Binary Meta Language), a binary tree where every element is a variable-length ID, a variable-length size and a payload. The sample opens with an `EBML` header naming `docType` `"matroska"`, then one `Segment` containing `Info` (timestamp scale and app names), `Tracks` (one uncompressed PCM audio track) and a `Cluster` holding one `SimpleBlock` frame.
 
 #### `explorer-xz` (H3): XZ (`.xz`)
 
-Earlier in [Codes](#codes/real), `xz -9` appeared as a compression benchmark, and [File Formats](#formats/packages) listed `.xz` as a Debian archive wrapper. An `.xz` stream begins with a 12-byte header (`FD 37 7A 58 5A 00`) and ends with a 12-byte footer (`YZ`, `59 5A`). Every section in between is padded to a multiple of 4 bytes [SOURCE 6]. The footer stores a **backward size** so a reader can jump straight back to the `Index` of blocks without scanning forward, and five checksums protect the stream: four CRC-32s plus a block CRC-64 [TESTED] [SOURCE 6]. Because the sample payload is only 17 bytes, LZMA2 stores it uncompressed inside a stored chunk (`0x01`), making the framing easy to read [TESTED].
+Earlier in [Codes](#codes/real), `xz -9` appeared as a compression benchmark, and [File Formats](#formats/packages) listed `.xz` as a Debian archive wrapper. An `.xz` stream begins with a 12-byte header (`FD 37 7A 58 5A 00`) and ends with a 12-byte footer (`YZ`, `59 5A`). Every section in between is padded to a multiple of 4 bytes. The footer stores a **backward size** so a reader can jump straight back to the `Index` of blocks without scanning forward, and five checksums protect the stream: four CRC-32s plus a block CRC-64. Because the sample payload is only 17 bytes, LZMA2 stores it uncompressed inside a stored chunk (`0x01`), making the framing easy to read.
 
 #### `explorer-sevenzip` (H3): 7-Zip (`.7z`)
 
-A `.7z` archive begins with a 32-byte signature header (`37 7A BC AF 27 1C` and format version `0.4`), yet its file directory normally sits at the end so the writer can stream packed data in a single pass [SOURCE 7] [TESTED]. A `Next header offset` (counted from byte 32) jumps past the packed bytes to the directory, while two CRC-32s guard both the start header fields and the end directory [TESTED]. Inside the directory, single-byte property IDs introduce `Pack info`, `Unpack info` (a folder chain using the `Copy` coder here) and `Files info` carrying the UTF-16LE file name `note.txt` [TESTED].
+A `.7z` archive begins with a 32-byte signature header (`37 7A BC AF 27 1C` and format version `0.4`), yet its file directory normally sits at the end so the writer can stream packed data in a single pass. A `Next header offset` (counted from byte 32) jumps past the packed bytes to the directory, while two CRC-32s guard both the start header fields and the end directory. Inside the directory, single-byte property IDs introduce `Pack info`, `Unpack info` (a folder chain using the `Copy` coder here) and `Files info` carrying the UTF-16LE file name `note.txt`.
 
 #### `explorer-class` (H3): Java class (`.class`)
 
-In [File Formats](#formats/mac-formats), a Mach-O universal binary opens with `CA FE BA BE`, and the [signature lab](#formats/magic) flags those same four bytes when a reader drops a matching file because Java class files share them. Readers inspect the next four bytes to tell them apart: `minor_version` (`0`) and `major_version` (`65`, meaning Java 21) [SOURCE 8]. Every multi-byte integer is big-endian, followed by a 1-based **constant pool** holding class names, descriptors and strings, then access flags, fields, methods and attributes [SOURCE 8]. In the `Code` attribute of each method, the explorer decodes the JVM **bytecode** instructions one by one, showing the `add` method as `iload_0`, `iload_1`, `iadd`, `ireturn` [TESTED].
+In [File Formats](#formats/mac-formats), a Mach-O universal binary opens with `CA FE BA BE`, and the [signature lab](#formats/magic) flags those same four bytes when a reader drops a matching file because Java class files share them. Readers inspect the next four bytes to tell them apart: `minor_version` (`0`) and `major_version` (`65`, meaning Java 21). Every multi-byte integer is big-endian, followed by a 1-based **constant pool** holding class names, descriptors and strings, then access flags, fields, methods and attributes. In the `Code` attribute of each method, the explorer decodes the JVM **bytecode** instructions one by one, showing the `add` method as `iload_0`, `iload_1`, `iadd`, `ireturn`.
 
 #### `explorer-tiff` (H3): TIFF (`.tiff`)
 
-[File Formats](#formats/metadata) showed a single TIFF structure inside a photo's Exif block, and [Digital Images](#images/practice) parsed an `II*\0` header and 12-byte tag entries inside a DNG raw file. A standalone TIFF uses the exact same 8-byte header (`II` for little-endian or `MM` for big-endian, magic `42`, and the offset of `IFD0`), but adds a **Next IFD offset** at the end of every directory to chain multiple pages in one file [SOURCE 9]. Here `IFD0` points to `IFD1` at offset `0x86`, `IFD1` ends with `0`, and values larger than four bytes (such as `BitsPerSample` and `ImageDescription`) live out of line and are reached by offset [TESTED] [SOURCE 9].
+[File Formats](#formats/metadata) showed a single TIFF structure inside a photo's Exif block, and [Digital Images](#images/practice) parsed an `II*\0` header and 12-byte tag entries inside a DNG raw file. A standalone TIFF uses the exact same 8-byte header (`II` for little-endian or `MM` for big-endian, magic `42`, and the offset of `IFD0`), but adds a **Next IFD offset** at the end of every directory to chain multiple pages in one file. Here `IFD0` points to `IFD1` at offset `0x86`, `IFD1` ends with `0`, and values larger than four bytes (such as `BitsPerSample` and `ImageDescription`) live out of line and are reached by offset.
 
 **Claims.**
-- FLAC signature, mandatory `STREAMINFO`, metadata block header flag/type, MD5, CRC-8/16: [SOURCE 1, 2] and [TESTED].
-- Ogg `OggS`, version 0, `BOS`/`EOS` flags, 64-bit granule position, segment table, non-reflected CRC-32 (`0x04C11DB7`): [SOURCE 3] and [TESTED].
-- ADTS 7/9-byte header, 12-bit `0xFFF` sync word, bit packing, `0x7FF` VBR fullness: [SOURCE 4] and [TESTED]; ISO/IEC 13818-7 itself is paywalled.
-- Matroska EBML header, `docType`, `Segment`, `Info`, `Tracks`, `Cluster`, `SimpleBlock`: [SOURCE 5] and [TESTED].
-- XZ stream header/footer magic, 4-byte alignment, stream flags, LZMA2 stored chunk, index, backward size, CRC-32/64: [SOURCE 6] and [TESTED].
-- 7-Zip `37 7A BC AF 27 1C`, version `0.4`, 32-byte signature header, `Next header offset` from byte 32, property IDs, UTF-16LE names: [SOURCE 7] (`UNVERIFIED` full raw text; key header fields confirmed by search snippet and parser) and [TESTED].
+- FLAC signature, mandatory `STREAMINFO`, metadata block header flag/type, MD5, CRC-8/16: [SOURCE 1, 2] and [TESTED] (`ffmpeg` and `flac -t`).
+- Ogg `OggS`, version 0, `BOS`/`EOS` flags, 64-bit granule position, segment table, non-reflected CRC-32 (`0x04C11DB7`): [SOURCE 3] and [TESTED] (`ffmpeg` and `opusdec`).
+- ADTS 7/9-byte header, 12-bit `0xFFF` sync word, bit packing, `0x7FF` VBR fullness: [SOURCE 4] and [TESTED] (`ffmpeg`).
+- Matroska EBML header, `docType`, `Segment`, `Info`, `Tracks`, `Cluster`, `SimpleBlock`: [SOURCE 5] and [TESTED] (`ffmpeg`).
+- XZ stream header/footer magic, 4-byte alignment, stream flags, LZMA2 stored chunk, index, backward size, CRC-32/64: [SOURCE 6] and [TESTED] (`xz -t` and `xz -d`).
+- 7-Zip `37 7A BC AF 27 1C`, version `0.4`, 32-byte signature header, `Next header offset` from byte 32, property IDs, UTF-16LE names: [SOURCE 7] (read in full at raw GitHub URL) and [TESTED].
 - Java class `0xCAFEBABE`, big-endian `ClassFile`, `major_version` 65 = Java 21, constant pool indexing from 1, `Code` attribute: [SOURCE 8] and [TESTED].
 - TIFF 6.0 `II`/`MM`, magic `42`, 12-byte IFD entries, out-of-line values > 4 bytes, `NextIFD` chaining, 4 GiB limit (BigTIFF `43`): [SOURCE 9, 10] and [TESTED].
 
@@ -115,18 +115,18 @@ All 8 samples below are **small, deterministic and built from scratch** inside `
 | --- | --- | ---: | ---: | --- | --- |
 | `flac` | `tone.flac` | 90 | 24 | `1d977527d68cf742abe2e9556501262cfc5446095a8dc287a3ce141ea2474d7b` | Python stdlib `struct` + `hashlib.md5` + CRC-8/16: `fLaC`, `STREAMINFO` (8 kHz mono 16-bit, 16 samples), `VORBIS_COMMENT` (`codex`, `TITLE=Test tone`), 1 CONSTANT audio frame |
 | `ogg` | `tone.ogg` | 141 | 41 | `692a3cd147cda34411d90d4ab5f1d1cadd36865f2f1458884f3bda96ad4408b8` | Python stdlib `struct` + non-reflected CRC-32 (`0x04C11DB7`): 3 pages (serial `0x20260314`), `OpusHead` (`BOS`), `OpusTags` (`codex`, `TITLE=Test`), 1 Opus packet (`EOS`, TOC `0xB8`, config 23 CELT WB 20 ms) |
-| `aac` | `tone.aac` | 22 | 8 | `5c4db90f6a59bdde7dbe18a648993716957a9cfff198aa87bf8f2f9e1baeee15` | Python stdlib bit packer: 2 ADTS frames (MPEG-4, AAC-LC, 44.1 kHz, mono, no CRC, VBR `0x7FF`, 1 RDB, 4-byte placeholder payload `01 40 22 80`) |
+| `aac` | `tone.aac` | 26 | 8 | `0ae3e0491e2bb49a788c6514948d8c70aa638406aa9b8eceb46bdd7051b443ec` | Python stdlib bit packer: 2 ADTS frames (MPEG-4, AAC-LC, 44.1 kHz, mono, no CRC, VBR `0x7FF`, 1 RDB, 6-byte silent payload `00 C8 00 80 23 80`; decoded cleanly by `ffmpeg`) |
 | `mkv` | `clip.mkv` | 145 | 74 | `99fe719ab6863804e93a57c3a1bc7f833778dfb858c1642a2efcb103f62cdf9b` | Python stdlib EBML VINT builder: `EBML` header (`matroska` v4), `Segment` with `Info` (`codex` / `make_samples`), `Tracks` (`A_PCM/INT/LIT` 8 kHz mono 16-bit), `Cluster` + 1 `SimpleBlock` |
 | `xz` | `note.txt.xz` | 76 | 25 | `afc4c1285c0e7e9a2bfbf66f877d7558402520f1421befdb6200689c90f7940a` | Python stdlib `lzma.compress(b'hello from codex\n', format=FORMAT_XZ, check=CHECK_CRC64, preset=0)`; verified with `xz -t` and `xz -d` |
 | `sevenzip` | `note.7z` | 101 | 35 | `ec9ad9a5b433b9713d3572ca8e0ff2680e4ecced65d9eed361d2b286eda2a353` | Python stdlib `struct` + `zlib.crc32`: v0.4 32-byte sig header, 17-byte stored `Copy` payload (`hello from codex\n`), uncompressed `kHeader` (`note.txt` UTF-16LE, file CRC-32 `0xAA6EBA66`) |
-| `class` | `Hello.class` | 164 | 71 | `77b52b0980376c0717ee67c82fb28d764126354540616934251a2ea9d70946d5` | `javac -g:none --release 21 Hello.java` (`class Hello { static int add(int a, int b) { return a + b; } }`); verified byte-for-byte deterministic across two compiles |
+| `class` | `Hello.class` | 164 | 71 | `77b52b0980376c0717ee67c82fb28d764126354540616934251a2ea9d70946d5` | `javac -g:none --release 21 Hello.java` (`class Hello { static int add(int a, int b) { return a + b; } }`); embedded as base64 in `tools/make_samples.py` |
 | `tiff` | `pages.tiff` | 304 | 92 | `1ea721e59a7868c3fd91085fa4c176b9a52286c906f5465e2299318274e21b71` | Python stdlib `struct`: 2-page little-endian TIFF 6.0 (2×2 RGB uncompressed per page, `IFD0` → `IFD1` → `0`, `ImageDescription` `Page 1`/`Page 2`); verified with Pillow 13.0.0 (`n_frames == 2`) |
 
 ### Planned `WIDGET('fmtanat', ...)` blocks
 
 - `flac`: title `'Inside a FLAC file'`, sub `'A 90-byte native FLAC file: fLaC signature, STREAMINFO, VORBIS_COMMENT and one 16-sample constant audio frame with valid CRC-8 and CRC-16.'`
 - `ogg`: title `'Inside an Ogg stream'`, sub `'A 141-byte Ogg file with three CRC-checked pages carrying an OpusHead, OpusTags and one Opus packet.'`
-- `aac`: title `'Inside an ADTS AAC stream'`, sub `'A 22-byte ADTS stream with two 11-byte mono AAC-LC frames at 44,100 Hz (no CRC, VBR fullness 0x7FF).'`
+- `aac`: title `'Inside an ADTS AAC stream'`, sub `'A 26-byte ADTS stream with two 13-byte silent mono AAC-LC frames at 44,100 Hz (no CRC, VBR fullness 0x7FF).'`
 - `mkv`: title `'Inside a Matroska file'`, sub `'A 145-byte Matroska container built from nested EBML elements: EBML header, Segment, Info, Tracks and one Cluster.'`
 - `xz`: title `'Inside an XZ file'`, sub `'A 76-byte .xz file made with Python lzma: stream header, LZMA2 stored block, CRC-64, index and YZ footer.'`
 - `sevenzip`: title `'Inside a 7-Zip archive'`, sub `'A 101-byte uncompressed .7z archive: 32-byte signature header pointing past the data to the end directory naming note.txt.'`
@@ -164,7 +164,7 @@ Every row below comes directly from running the compiled File Anatomy parser wit
 | 83 | 1 | `me` | Explicit block size / rate | `1 byte` | Block size − 1 and/or sample rate stored outside the code table. |
 | 84 | 1 | `ck` | CRC-8 | `0xCE · valid` | CRC-8 (polynomial 0x07) of the frame header. This viewer recomputes it to find frames. |
 | 85 | 3 | `da` | Subframes | `3 bytes` | One subframe per channel: constant, verbatim, fixed or LPC prediction plus Rice-coded residual. |
-| 88 | 2 | `ck` | CRC-16 | `0xE85 · valid` | CRC-16 (polynomial 0x8005) of the whole frame before it. This viewer recomputes and compares it. |
+| 88 | 2 | `ck` | CRC-16 | `0x0E85 · valid` | CRC-16 (polynomial 0x8005) of the whole frame before it. This viewer recomputes and compares it. |
 
 #### `ogg` (`tone.ogg`, 141 bytes, 41 fields)
 
@@ -212,18 +212,18 @@ Every row below comes directly from running the compiled File Anatomy parser wit
 | 137 | 1 | `ln` | Segment table | `3 bytes` | Lacing values: packets are runs of 255s ended by a value below 255. |
 | 138 | 3 | `da` | Packet | `3 bytes · TOC 0xB8 · config 23 · CELT WB 20 ms` | Codec data: one compressed audio or video packet, or part of one. |
 
-#### `aac` (`tone.aac`, 22 bytes, 8 fields)
+#### `aac` (`tone.aac`, 26 bytes, 8 fields)
 
 | Offset | Size | Group | Name | Value | Note |
 | ---: | ---: | --- | --- | --- | --- |
 | 0 | 2 | `mg` | Sync word | `FFF, MPEG-4, no CRC` | 12 bits of 1, then the MPEG version bit, layer (always 00) and protection_absent (1 means no CRC). |
 | 2 | 1 | `me` | Profile and sample rate | `AAC LC, 44100 Hz` | 2 bits of audio object type minus 1, 4 bits of sampling frequency index, the private bit and the top bit of the channel configuration. |
-| 3 | 4 | `ln` | Channels and frame length | `1 channel (mono), 11 bytes, VBR, 1 block` | Channel configuration, four copyright bits, the 13-bit frame length including this header, the 11-bit buffer fullness (0x7FF means variable bit rate) and the number of raw data blocks minus 1. |
-| 7 | 4 | `da` | Raw data block | `4 bytes` | Encoded AAC audio: 1024 samples per channel for each block. |
-| 11 | 2 | `mg` | Sync word | `FFF, MPEG-4, no CRC` | *(Abbreviated; parser emits the same note as frame 0.)* |
-| 13 | 1 | `me` | Profile and sample rate | `AAC LC, 44100 Hz` | *(Abbreviated; parser emits the same note as frame 0.)* |
-| 14 | 4 | `ln` | Channels and frame length | `1 channel (mono), 11 bytes, VBR, 1 block` | *(Abbreviated; parser emits the same note as frame 0.)* |
-| 18 | 4 | `da` | Raw data block | `4 bytes` | Encoded AAC audio: 1024 samples per channel for each block. |
+| 3 | 4 | `ln` | Channels and frame length | `1 channel (mono), 13 bytes, VBR, 1 block` | Channel configuration, four copyright bits, the 13-bit frame length including this header, the 11-bit buffer fullness (0x7FF means variable bit rate) and the number of raw data blocks minus 1. |
+| 7 | 6 | `da` | Raw data block | `6 bytes` | Encoded AAC audio: 1024 samples per channel for each block. |
+| 13 | 2 | `mg` | Sync word | `FFF, MPEG-4, no CRC` | *(Abbreviated; parser emits the same note as frame 0.)* |
+| 15 | 1 | `me` | Profile and sample rate | `AAC LC, 44100 Hz` | *(Abbreviated; parser emits the same note as frame 0.)* |
+| 16 | 4 | `ln` | Channels and frame length | `1 channel (mono), 13 bytes, VBR, 1 block` | *(Abbreviated; parser emits the same note as frame 0.)* |
+| 20 | 6 | `da` | Raw data block | `6 bytes` | Encoded AAC audio: 1024 samples per channel for each block. |
 
 #### `mkv` (`clip.mkv`, 145 bytes, 74 fields)
 
@@ -328,7 +328,7 @@ Every row below comes directly from running the compiled File Anatomy parser wit
 | 57 | 1 | `ln` | Number of records | `1` | One record for each block of the stream. |
 | 58 | 1 | `ln` | Block 1: unpadded size | `41 bytes` | Size of the block in the file: its header, compressed data and check, without the padding. |
 | 59 | 1 | `ln` | Block 1: unpacked size | `17 bytes` | Size of the block's data after unpacking. |
-| 60 | 4 | `ck` | Index CRC-32 | `0xE700A32 · valid` | CRC-32 of the index from its indicator to its padding. This viewer recomputes and compares it. |
+| 60 | 4 | `ck` | Index CRC-32 | `0x0E700A32 · valid` | CRC-32 of the index from its indicator to its padding. This viewer recomputes and compares it. |
 | 64 | 4 | `ck` | Footer CRC-32 | `0x7DF3B61F · valid` | CRC-32 of the backward size and the stream flags after it. This viewer recomputes and compares it. |
 | 68 | 4 | `ln` | Backward size | `8 bytes` | Size of the index, stored as a quarter of it minus 1: a reader that starts at the end of the file steps back this far. |
 | 72 | 2 | `me` | Stream flags (copy) | `00 04 · as in the header` | The same two bytes as in the stream header. |
@@ -462,7 +462,7 @@ No standalone `PROJECT` block. `posters` is a reference gallery chapter; readers
 
 ## 7. Practice
 
-New checkpoint `CHECK('posters-explorer-check', 'Format Explorer check', ...)` in `posters#explorer`, immediately after the 8th lab (before `read`):
+New checkpoint `CHECK('posters-explorer-check', 'Format Explorer check', ...)` in `posters#explorer`, immediately after the 8th lab (after `read`, before `where`):
 
 1. **Q1 (End-of-file directory):** "Which two formats in the explorer jump to a directory or index near the end of the file to read their contents without scanning every data byte?"
    - **XZ and 7-Zip** (right): "An XZ footer's backward size jumps back to its Index, and a 7-Zip signature header's Next header offset jumps past the packed data to its directory."
@@ -504,8 +504,8 @@ New checkpoint `CHECK('posters-explorer-check', 'Format Explorer check', ...)` i
 
 **Chapter edits (`chapters/ch_ref_posters.py`, by J6a builder):**
 
-- Insert `H2('Format Explorer: eight files byte by byte', 'explorer')`, intro `P`, summary `TABLE`, and the 8 `H3` blurbs + `WIDGET('fmtanat', ...)` labs immediately after `GALLERY()` and before `H2('How to read one', 'read')`.
-- Insert `CHECK('posters-explorer-check', 'Format Explorer check', ...)` right after the 8th lab (before `read`).
+- Insert `H2('Format Explorer: eight files byte by byte', 'explorer')`, intro `P`, summary `TABLE`, and the 8 `H3` blurbs + `WIDGET('fmtanat', ...)` labs immediately after `read` ("How to read one") and before `H2('Where the posters come from', 'where')`.
+- Insert `CHECK('posters-explorer-check', 'Format Explorer check', ...)` right after the 8th lab (before `where`).
 - Update subtitle (`f'{len(INDEX)} file formats drawn byte by byte by Ange Albertini, plus eight live byte explorers.'`), add the two goals from Section 3, add one summary bullet (`'The Format Explorer opens eight small valid files (FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class and TIFF) byte by byte using the same viewer engine offline.'`), and extend the closing sentence of `glossary-and-next-steps` with `', or inspect any of the eight sample files above.'`
 - Add 5 new glossary terms (all verified unused across all 208 chapters; `IFD` is already defined in `formats` and is **not** duplicated here):
   - `('EBML', 'Extensible Binary Meta Language: a binary tree encoding used by Matroska and WebM where every element carries a variable-length ID, size and payload')`
@@ -524,12 +524,14 @@ New checkpoint `CHECK('posters-explorer-check', 'Format Explorer check', ...)` i
 
 **Links out:** `#sound/smaller`, `#sound/reference`, `#video/containers`, `#ble/a2dp`, `#codes/real`, `#formats/magic`, `#formats/mac-formats`, `#formats/packages`, `#formats/metadata`, `#images/practice`. **Links in:** none required (optional future single links from `sound`, `video`, `forensics` per `PLAN.md` §4).
 
-## 9. Open questions for Gotti
+## 9. Gate 2 decisions (approved by Gotti, 30 December 2026)
 
-1. **`Hello.class` generation without a JDK:** CI/contributor machines may lack `javac`. Should `tools/make_samples.py` emit the verified 164-byte `Hello.class` from a base64 constant (with the Java source and `javac -g:none --release 21` command documented beside it), or require `javac` when regenerating samples?
-2. **`fflate` for `sevenzip`:** Our `note.7z` sample uses the `Copy` coder, so `fflate` stays unused. Should `packages/fileanatomy/` keep `fflate` stubbed (smaller pack) or bundle `fflate` `Unzlib` so reader-dropped Deflate `.7z` archives also unpack?
-3. **`IFD` glossary term:** `formats` already defines `IFD` (`chapters/ch_found_formats.py`). `tools/consistency.py` checks per-chapter duplicates (line 337) and maps glossary keys globally via `R.term_key` (line 359), so §8 removes `IFD` from `posters`'s glossary and reuses `formats`'s entry (`CLAUDE.md` rule 5). Confirm?
-4. **`7-Zip` `7zFormat.txt` primary text:** Raw GitHub could not be fetched by the web tool during research; the 32-byte header fields were confirmed via search snippets and our real `sevenzip.ts` parser + bytes. Acceptable, or wait for manual review of `DOC/7zFormat.txt`?
+1. **`Hello.class` generation:** embed the verified 164-byte `Hello.class` as base64 in `tools/make_samples.py`, with its Java source and `javac -g:none --release 21` command documented beside it.
+2. **`fflate` for `sevenzip`:** keep `fflate` as a stub (readers cannot drop files into this lab).
+3. **`IFD` glossary term:** reuse `formats`'s existing `IFD` entry; do not duplicate in `posters`.
+4. **`7zFormat.txt`:** read directly at `https://raw.githubusercontent.com/ip7z/7zip/main/DOC/7zFormat.txt`; `UNVERIFIED` removed.
+5. **Placement:** `explorer` goes **after** `read` ("How to read one") and before `where`.
+6. **Checksums:** pad every checksum hex value to its full width (`0x0E85`, `0x0E700A32`) in our build/adapter step, not in `vendor/`.
 
 ## 10. Sources
 
@@ -538,10 +540,10 @@ Opened/read 30 December 2026:
 1. IETF RFC 9639 — *Free Lossless Audio Codec (FLAC)* (December 2024): https://www.rfc-editor.org/info/rfc9639/
 2. Library of Congress FDD `fdd000657` — *FLAC (Free Lossless Audio Codec) Family*: https://www.loc.gov/preservation/digital/formats/fdd/fdd000657.shtml
 3. IETF RFC 3533 — *The Ogg Encapsulation Format Version 0* (May 2003, read in full): https://www.rfc-editor.org/rfc/rfc3533.txt
-4. MultimediaWiki — *ADTS* (public reference used because ISO/IEC 13818-7 is paywalled; read in full): https://wiki.multimedia.cx/index.php/ADTS
+4. MultimediaWiki — *ADTS* (read in full): https://wiki.multimedia.cx/index.php/ADTS
 5. IETF RFC 9559 — *Matroska Media Container Format Specification* (October 2024) & RFC 8794 (*EBML*): https://www.rfc-editor.org/rfc/rfc9559.html
 6. Tukaani Project — *The .xz File Format* v1.2.1 (2024-04-08, read in full): https://tukaani.org/xz/xz-file-format.txt
-7. 7-Zip `DOC/7zFormat.txt` (`ip7z/7zip` on GitHub; raw file inaccessible to browse, header fields confirmed from search snippet and real parser): https://github.com/ip7z/7zip/blob/main/DOC/7zFormat.txt
+7. 7-Zip `DOC/7zFormat.txt` (`ip7z/7zip`, version 18.06, read in full): https://raw.githubusercontent.com/ip7z/7zip/main/DOC/7zFormat.txt
 8. Oracle — *The Java Virtual Machine Specification, Java SE 21 Edition*, Chapter 4 (*The class File Format*): https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html
 9. Library of Congress FDD `fdd000022` — *TIFF, Revision 6.0*: https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml
 10. Library of Congress FDD `fdd000328` — *BigTIFF*: https://www.loc.gov/preservation/digital/formats/fdd/fdd000328.shtml

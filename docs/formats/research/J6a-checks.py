@@ -198,10 +198,10 @@ def adts_frame(payload: bytes, mpeg2=False, profile=1, sr_idx=4, ch_cfg=1) -> by
 
 
 def make_aac() -> bytes:
-    """Two tiny ADTS AAC-LC frames (44.1 kHz, mono, no CRC, VBR)."""
-    # 0x01 0x40 = SCE + END element placeholder bytes (ADTS parser frames by header length)
-    f0 = adts_frame(bytes.fromhex('01402280'))
-    f1 = adts_frame(bytes.fromhex('01402280'))
+    """Two valid silent ADTS AAC-LC frames (44.1 kHz, mono, no CRC, VBR)."""
+    # 6-byte silent AAC-LC mono raw_data_block (decoded cleanly by ffmpeg)
+    f0 = adts_frame(bytes.fromhex('00C800802380'))
+    f1 = adts_frame(bytes.fromhex('00C800802380'))
     return f0 + f1
 
 
@@ -424,6 +424,18 @@ with tempfile.NamedTemporaryFile(suffix='.xz', delete=True) as tf:
     check(r.returncode == 0, f'xz -t accepts note.txt.xz (rc={r.returncode})')
     r2 = subprocess.run(['xz', '-d', '-c', tf.name], capture_output=True)
     check(r2.stdout == b'hello from codex\n', 'xz -d restores exact payload')
+
+# Check real decoders accept every audio and video sample
+with tempfile.TemporaryDirectory() as td:
+    for key, ext in (('flac', '.flac'), ('ogg', '.ogg'), ('aac', '.aac'), ('mkv', '.mkv')):
+        p = os.path.join(td, SAMPLES[key][0])
+        open(p, 'wb').write(SAMPLES[key][1])
+        rf = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'null', '-'], capture_output=True, text=True)
+        check(rf.returncode == 0 and rf.stderr == '', f'ffmpeg decodes {SAMPLES[key][0]} cleanly (rc={rf.returncode}, err={rf.stderr!r})')
+    r_flac = subprocess.run(['flac', '-t', '--silent', os.path.join(td, SAMPLES['flac'][0])], capture_output=True, text=True)
+    check(r_flac.returncode == 0, f'flac -t accepts tone.flac (rc={r_flac.returncode}, err={r_flac.stderr!r})')
+    r_opus = subprocess.run(['opusdec', '--quiet', os.path.join(td, SAMPLES['ogg'][0]), os.path.join(td, 'out.wav')], capture_output=True, text=True)
+    check(r_opus.returncode == 0, f'opusdec decodes tone.ogg (rc={r_opus.returncode}, err={r_opus.stderr!r})')
 
 # Check Pillow opens our 2-page TIFF
 from PIL import Image

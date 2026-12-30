@@ -1,8 +1,8 @@
 # CODEX_LMS: file formats from `reading material.zip`
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
-> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved, Phase 0 checked, J1 approved at Gate 3, and J2, J3 and J5 approved at Gate 4 on 29 December 2026.
-> Next: SQLite lab initial-scroll fix, moving JPEG and HEIC to `images`, draft PR, and briefs/trial for J7 and J6a (Gate 2).**
+> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved, Phase 0 checked, J1 approved at Gate 3, J2, J3, J5 and the JPEG/HEIC move approved at Gate 4, and J7 and J6a approved at Gate 2 on 30 December 2026.
+> Next: fix the J7 and J6a briefs, build J7 then J6a (Phase 3), and stop at Gate 4 for both.**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
@@ -120,8 +120,8 @@ and they apply to every later brief and build:
 | J2 | `formats` | `carving`, after `polyglots` | Find a file by its signature alone; why carving fails on scattered pieces; data after the end of a file | One Python exercise, no lab |
 | J3 | `images` | `heic`, after `jpeg` | A photo as items in ISO boxes: which box says where the picture is (moved from `formats` after Gate 4) | `avif`: the same boxes, and more browsers can show it |
 | J5 | `db-engine` (155) | Subsection `page-bytes` in `pages` | One table page, byte by byte: its header, the list of cell pointers and one row. The file header is not repeated: link to `itp-phone#practice`, and to `itp-phone#deleted` for deleted rows | `sqlite` |
-| J6 | `posters` (5) | `explorer`, before `read` | Formats no chapter needs, beginning with FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class, TIFF. Second group: AIFF, CAF, RF64, ISO 9660, UDF, DICOM | Up to 12 in each group |
-| J7 | `images` (160) | `png`, after `raster-vector` | Inside a PNG: row filters and why they help DEFLATE, bit depth and palette, alpha, Adam7 interlacing, and GIF's 256 colours by comparison (brief ready at Gate 2) | `RUN` + `CHECK` (11.7 min; no new JS) |
+| J6 | `posters` (5) | `explorer`, after `read` (before `where`) | Formats no chapter needs, beginning with FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class, TIFF. Second group: AIFF, CAF, RF64, ISO 9660, UDF, DICOM | Up to 12 in each group |
+| J7 | `images` (160) | `png`, after `raster-vector` | Inside a PNG: row filters and why they help DEFLATE, bit depth and palette, alpha, Adam7 interlacing, and GIF's 256 colours by comparison (Gate 2 approved) | `RUN` + `CHECK` (<= 15 min; no new JS) |
 
 J4 was dropped, and its number is not used again. J1 to J3 together may add at most 55 minutes to `formats`. `sec-supply` gets at most two sentences and a link to `formats#packages`:
 installer scripts run with the rights of the installer. `sound`, `video` and `forensics` get at most one link each.
