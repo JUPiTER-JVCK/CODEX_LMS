@@ -9,6 +9,11 @@ import { xz } from '../vendor/src/formats/xz';
 import { sevenZip } from '../vendor/src/formats/sevenzip';
 import { javaClass } from '../vendor/src/formats/javaClass';
 import { tiff } from '../vendor/src/formats/tiff';
+import { aiff } from '../vendor/src/formats/aiff';
+import { caf } from '../vendor/src/formats/caf';
+import { wav } from '../vendor/src/formats/wav';
+import { iso } from '../vendor/src/formats/iso';
+import { dicom } from '../vendor/src/formats/dicom';
 
 const GROUP_MAP: Record<Kind, string> = {
   sig: 'mg',
@@ -32,6 +37,9 @@ export interface BookField {
 export interface BookParseResult {
   kind: string;
   fields: BookField[];
+  hexFrom?: number;
+  foldNote?: string;
+  data?: Uint8Array;
   render?: (el: HTMLElement) => void;
 }
 
@@ -85,11 +93,11 @@ function mapField(f: Field): BookField {
   };
 }
 
-function adapt(fn: (b: Uint8Array, B: Builder) => void, baseKind: string) {
+function adapt(fn: (b: Uint8Array, B: Builder) => void, baseKind: string, opts?: { isoSlice?: boolean }) {
   const t = translator('en');
   return function parse(u: Uint8Array): BookParseResult {
-    const data = u instanceof Uint8Array ? u : new Uint8Array(0);
-    if (data.length === 0) {
+    const raw = u instanceof Uint8Array ? u : new Uint8Array(0);
+    if (raw.length === 0) {
       return {
         kind: `${baseKind} (invalid)`,
         fields: [],
@@ -97,6 +105,16 @@ function adapt(fn: (b: Uint8Array, B: Builder) => void, baseKind: string) {
           el.innerHTML = `<p class="fm-bad">${esc('File is empty (0 bytes).')}</p>`;
         },
       };
+    }
+    let data = raw;
+    let hexFrom = 0;
+    let foldNote = '';
+    if (opts?.isoSlice && raw.length > 0 && raw.length < 32768) {
+      // Restore the 32,768-byte zero system area in memory so iso.ts emits real offsets.
+      data = new Uint8Array(32768 + raw.length);
+      data.set(raw, 32768);
+      hexFrom = 32768;
+      foldNote = '0x0000 to 0x7FFF: 32,768 zero bytes, not drawn';
     }
     try {
       const B = builder(t);
@@ -114,7 +132,7 @@ function adapt(fn: (b: Uint8Array, B: Builder) => void, baseKind: string) {
         : model.partial
           ? cleanText(model.partial)
           : '';
-      return {
+      const res: BookParseResult = {
         kind: `${baseKind}${suffix}`,
         fields,
         render: errMsg
@@ -123,6 +141,12 @@ function adapt(fn: (b: Uint8Array, B: Builder) => void, baseKind: string) {
             }
           : undefined,
       };
+      if (hexFrom > 0) {
+        res.hexFrom = hexFrom;
+        res.foldNote = foldNote;
+        res.data = data;
+      }
+      return res;
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       return {
@@ -145,6 +169,11 @@ const parsers = {
   sevenzip: adapt(sevenZip, '7-Zip archive (.7z)'),
   class: adapt(javaClass, 'Java class file (.class)'),
   tiff: adapt(tiff, 'TIFF image (.tiff)'),
+  aiff: adapt(aiff, 'AIFF audio (.aiff)'),
+  caf: adapt(caf, 'Core Audio Format (.caf)'),
+  rf64: adapt(wav, 'RF64 audio (.rf64)'),
+  iso: adapt(iso, 'ISO 9660 disc image (.iso, slice from 0x8000)', { isoSlice: true }),
+  dicom: adapt(dicom, 'DICOM medical image (.dcm)'),
 };
 
 (globalThis as Record<string, unknown>).__fmtAnatomy = parsers;

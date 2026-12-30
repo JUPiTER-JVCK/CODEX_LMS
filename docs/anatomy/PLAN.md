@@ -3,11 +3,11 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 >
-> **Status:** Phase 2 complete (`images#picture-files` 23, `video#video-files` 7, `codes#codec-files` 3, `file-reference` 55 across 6 shelves + `#file-reference/find` index; 96/96 staged formats placed, all reviews `PASS`). Stopped at Gate 3 awaiting Gotti.
+> **Status:** Phase 2 complete (`images#picture-files` 23, `video#video-files` 7, `codes#codec-files` 3, `file-reference` 55 across 6 shelves + `#file-reference/find` index; 96/96 staged formats placed, all reviews `PASS`). Antigravity now leads `expand/anatomy` (taken over from Gemini). `docs/formats/PLAN.md` is finished and released in v4.1.9 (merged from `origin/expand/formats-done`). Making Gate 3 corrections; stopped at Gate 3 awaiting Gotti.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
-**Based on:** `main` at `223c728` (29 December 2026, 208 chapters). **Branch:** `expand/anatomy`.
+**Based on:** `main` at `4e678e7` (v4.1.9, merged via `origin/expand/formats-done` at `8f08eaf`; originally `223c728`). **Branch:** `expand/anatomy`.
 **Read with it:** [SHEET.md](SHEET.md) (the widget), [coverage.csv](coverage.csv) (all 384 topics), [briefs/](briefs) (one per chapter), [packages/anatomy](../../packages/anatomy/README.md) (the staged source).
 
 ## Contents
@@ -44,7 +44,7 @@ Answered 29 December 2026.
 
 ## 2. The other plan for the same material
 
-`docs/formats/PLAN.md` on `expand/media` and `expand/formats` was approved earlier the same day and is being built by Antigravity. It teaches; this one looks things up. Its jobs J1, J2, J3 and J5 add lessons to `formats` and `db-engine` and do not collide. Four of its decisions did, and **Gotti settled them on 29 December 2026**:
+`docs/formats/PLAN.md` (formerly on `expand/media` and `expand/formats`) is now finished and released in v4.1.9. It teaches; this one looks things up. Its jobs J1, J2, J3 and J5 add lessons to `formats` and `db-engine` and do not collide. Four of its decisions did, and **Gotti settled them on 29 December 2026**:
 
 | `docs/formats` | Here | Settled |
 | --- | --- | --- |

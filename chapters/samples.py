@@ -26,6 +26,11 @@ FILES = {
     'sevenzip': ('note.7z', 'sevenzip', '7-Zip (.7z)'),
     'class': ('Hello.class', 'class', 'Java class (.class)'),
     'tiff': ('pages.tiff', 'tiff', 'TIFF (.tiff)'),
+    'aiff': ('tone.aiff', 'aiff', 'AIFF (.aiff)'),
+    'caf': ('tone.caf', 'caf', 'CAF (.caf)'),
+    'rf64': ('tone.rf64', 'rf64', 'RF64 (.rf64)'),
+    'iso': ('disc.iso.slice', 'iso', 'ISO 9660 (.iso slice)'),
+    'dicom': ('synth.dcm', 'dicom', 'DICOM (.dcm)'),
 }
 
 
