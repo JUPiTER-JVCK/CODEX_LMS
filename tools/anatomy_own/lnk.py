@@ -47,7 +47,7 @@ if __name__ == "__main__":
             ("What is the magic signature of a `.lnk` file?",
              "Bytes 0 to 3 must be `0x0000004C` (76, the header size) followed at bytes 4 to 19 by the constant CLSID `00021401-0000-0000-C000-000000000046` (stored in Microsoft’s mixed-endian GUID layout)."),
             ("How does a reader know which sections follow the 76-byte header?",
-             "Presence bits in `LinkFlags` (offset 20) switch on optional sections in fixed order — here `0x02` (`HasLinkInfo`), `0x04` (`HasName`) and `0x08` (`HasRelativePath`). Other bits control encoding or behaviour rather than presence (such as `0x80`, `IsUnicode`, which selects UTF-16LE for `StringData`). `ExtraData` has no presence flag; readers walk self-identifying blocks until the 4-byte `TerminalBlock`."),
+             "Presence bits in `LinkFlags` (offset 20) switch on optional sections in fixed order: here `0x02` (`HasLinkInfo`), `0x04` (`HasName`) and `0x08` (`HasRelativePath`). Other bits control encoding or behaviour rather than presence (such as `0x80`, `IsUnicode`, which selects UTF-16LE for `StringData`). `ExtraData` has no presence flag; readers walk self-identifying blocks until the 4-byte `TerminalBlock`."),
             ("Why do `.lnk` files matter in digital forensics?",
              "Even after a target file is deleted or a USB drive is unplugged, a `.lnk` file can retain recorded timestamps, target size and, when present, local volume and path details from `LinkInfo` plus `TrackerDataBlock` machine identifiers."),
             ("Does `.lnk` include a checksum?",

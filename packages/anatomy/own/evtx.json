@@ -382,7 +382,7 @@
   },
   {
    "q": "Does EVTX include a checksum?",
-   "a": "Yes: one CRC32 in the file header (offset 124, covering bytes 0 to 119) and two per chunk — one in the chunk header (offset 124, covering chunk bytes 0 to 119 and 128 to 511) and one for the event records (offset 52, covering bytes 512 up to, but excluding, `FreeSpaceOffset`)."
+   "a": "Yes: one CRC32 in the file header (offset 124, covering bytes 0 to 119) and two per chunk: one in the chunk header (offset 124, covering chunk bytes 0 to 119 and 128 to 511) and one for the event records (offset 52, covering bytes 512 up to, but excluding, `FreeSpaceOffset`)."
   }
  ],
  "articles": [],

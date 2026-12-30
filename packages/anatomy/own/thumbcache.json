@@ -5,7 +5,7 @@
   "db"
  ],
  "mime": "application/octet-stream",
- "summary": "Since Windows Vista, Windows Explorer caches image thumbnails in `thumbcache_*.db` files: a 24-byte `CMMM` file header followed by sequential `CMMM` cache entries, each storing a 64-bit `ThumbnailCacheId` hash, two CRC-64 checksums, a UTF-16LE identifier string, optional raw embedded PNG, JPEG or BMP thumbnail data (entries can have zero data bytes), and — in the `thumbcache_viewer` parser used for this Windows 8 to 11 sample — thumbnail width and height fields.",
+ "summary": "Since Windows Vista, Windows Explorer caches image thumbnails in `thumbcache_*.db` files: a 24-byte `CMMM` file header followed by sequential `CMMM` cache entries, each storing a 64-bit `ThumbnailCacheId` hash, two CRC-64 checksums, a UTF-16LE identifier string, optional raw embedded PNG, JPEG or BMP thumbnail data (entries can have zero data bytes), and, in the `thumbcache_viewer` parser used for this Windows 8 to 11 sample, thumbnail width and height fields.",
  "sampleNote": "This sample (`thumbcache_32.db`, 184 bytes) is a complete, self-contained synthetic Windows 10/11 (version 32) `thumbcache_32.db` file built in the Windows 8.1/10 layout from `thumbcache_viewer` (`read_thumbcache.h`) and `thumbcache.hexpat`, holding one 160-byte `CMMM` entry with a valid 69-byte 1x1 RGB PNG thumbnail and computed CRC-64 checksums (no real Windows thumbnail cache was used). Opening a thumbcache file of your own shows its raw bytes; this sheet has no built-in parser for other thumbcache files.",
  "own": true,
  "samples": [

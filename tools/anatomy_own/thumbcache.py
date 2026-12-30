@@ -15,8 +15,8 @@ if __name__ == "__main__":
             "files: a 24-byte `CMMM` file header followed by sequential `CMMM` cache entries, "
             "each storing a 64-bit `ThumbnailCacheId` hash, two CRC-64 checksums, a UTF-16LE "
             "identifier string, optional raw embedded PNG, JPEG or BMP thumbnail data (entries "
-            "can have zero data bytes), and — in the `thumbcache_viewer` parser used for this "
-            "Windows 8 to 11 sample — thumbnail width and height fields."
+            "can have zero data bytes), and, in the `thumbcache_viewer` parser used for this "
+            "Windows 8 to 11 sample, thumbnail width and height fields."
         ),
         sample_note=(
             "This sample (`thumbcache_32.db`, 184 bytes) is a complete, self-contained "

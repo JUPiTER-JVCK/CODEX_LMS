@@ -256,7 +256,7 @@
   },
   {
    "q": "How does a reader know which sections follow the 76-byte header?",
-   "a": "Presence bits in `LinkFlags` (offset 20) switch on optional sections in fixed order — here `0x02` (`HasLinkInfo`), `0x04` (`HasName`) and `0x08` (`HasRelativePath`). Other bits control encoding or behaviour rather than presence (such as `0x80`, `IsUnicode`, which selects UTF-16LE for `StringData`). `ExtraData` has no presence flag; readers walk self-identifying blocks until the 4-byte `TerminalBlock`."
+   "a": "Presence bits in `LinkFlags` (offset 20) switch on optional sections in fixed order: here `0x02` (`HasLinkInfo`), `0x04` (`HasName`) and `0x08` (`HasRelativePath`). Other bits control encoding or behaviour rather than presence (such as `0x80`, `IsUnicode`, which selects UTF-16LE for `StringData`). `ExtraData` has no presence flag; readers walk self-identifying blocks until the 4-byte `TerminalBlock`."
   },
   {
    "q": "Why do `.lnk` files matter in digital forensics?",

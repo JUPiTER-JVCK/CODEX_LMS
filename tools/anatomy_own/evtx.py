@@ -62,7 +62,7 @@ if __name__ == "__main__":
             ("Why is the event payload encoded as BinXML instead of plain XML text?",
              "Binary XML separates shared XML templates and element names from per-event substitution values, cutting log size and parsing time."),
             ("Does EVTX include a checksum?",
-             "Yes: one CRC32 in the file header (offset 124, covering bytes 0 to 119) and two per chunk — one in the chunk header (offset 124, covering chunk bytes 0 to 119 and 128 to 511) and one for the event records (offset 52, covering bytes 512 up to, but excluding, `FreeSpaceOffset`)."),
+             "Yes: one CRC32 in the file header (offset 124, covering bytes 0 to 119) and two per chunk: one in the chunk header (offset 124, covering chunk bytes 0 to 119 and 128 to 511) and one for the event records (offset 52, covering bytes 512 up to, but excluding, `FreeSpaceOffset`)."),
         ],
         links=[
             ("libevtx: Windows XML Event Log (EVTX) format specification", "https://raw.githubusercontent.com/libyal/libevtx/main/documentation/Windows%20XML%20Event%20Log%20(EVTX).asciidoc"),
