@@ -54,9 +54,12 @@ def make_sample():
     s.add("pad", "Alignment padding", "3 zero bytes", "Zero padding aligning the entry to an 8-byte boundary.", b[112:115])
     s.add("dat", "Thumbnail image data", "PNG 1x1 RGB (69 bytes)", "Complete embedded PNG image (IHDR, IDAT, IEND).", b[115:184])
 
-    s.tour(0, 24, "Bytes 0–23 form the 24-byte CMMM header: version 32 (Windows 10/11), type 1 (thumbcache_32.db), first entry at 24.")
-    s.tour(24, 56, "Bytes 24–79 are the 56-byte v32 entry header with its 64-bit ThumbnailCacheId hash and two CRC-64 checksums (data and header).")
-    s.tour(80, 104, "Bytes 80–183 hold the UTF-16LE identifier '123456789abcdef0', 3 zero padding bytes and a complete 69-byte 1x1 PNG thumbnail.")
+    s.step("Cache file header (24 bytes)",
+           "Bytes 0–23 form the 24-byte CMMM header: version 32 (Windows 10/11), type 1 (thumbcache_32.db), first entry at 24.")
+    s.step("Cache entry header v32 (56 bytes)",
+           "Bytes 24–79 are the 56-byte v32 entry header with its 64-bit ThumbnailCacheId hash and two CRC-64 checksums (data and header).")
+    s.step("Identifier, padding and PNG payload (104 bytes)",
+           "Bytes 80–183 hold the UTF-16LE identifier '123456789abcdef0', 3 zero padding bytes and a complete 69-byte 1x1 PNG thumbnail.")
     return s
 
 

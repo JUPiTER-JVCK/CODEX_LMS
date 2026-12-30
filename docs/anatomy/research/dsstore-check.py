@@ -25,8 +25,10 @@ def make_header():
     s.add("len", "Page size", "0x00001000 (4,096 bytes)", "Constant B-tree node page size.", b[52:56])
     s.add("pad", "Block padding", "12 zero bytes", "Unused tail rounding the 20-byte DSDB header to a 32-byte buddy block.", b[56:68])
 
-    s.tour(0, 36, "Bytes 0–35 hold the 4-byte alignment prefix (1) and the 32-byte Bud1 header with its duplicated 0x800 bookkeeping offset.")
-    s.tour(36, 32, "Bytes 36–67 are the 32-byte DSDB B-tree master block: root block 2, 0 internal levels, 2 records, 1 node and 4,096-byte page size.")
+    s.step("Prefix and Bud1 header (36 bytes)",
+           "Bytes 0–35 hold the 4-byte alignment prefix (1) and the 32-byte Bud1 header with its duplicated 0x800 bookkeeping offset.")
+    s.step("DSDB B-tree master block (32 bytes)",
+           "Bytes 36–67 are the 32-byte DSDB B-tree master block: root block 2, 0 internal levels, 2 records, 1 node and 4,096-byte page size.")
     return s
 
 
@@ -48,9 +50,12 @@ def make_leaf():
     s.add("sig", "Record 1 structure / type", "cmmt / ustr", "FourCharCode structure ID (Spotlight comment) and Unicode string type.", b[80:88])
     s.add("str", "Record 1 cmmt payload", "'CODEX sample' (12 UTF-16BE chars)", "4-byte character count followed by big-endian UTF-16 string.", b[88:116])
 
-    s.tour(0, 8, "Bytes 0–7 (file offset 0x2004) open the leaf node: P=0 confirms a leaf and count=2 lists two records.")
-    s.tour(8, 50, "Bytes 8–57 store the Iloc blob for 'codex.txt', placing its icon centre at (100, 120).")
-    s.tour(58, 58, "Bytes 58–115 store the cmmt Unicode string 'CODEX sample' for 'codex.txt'.")
+    s.step("B-tree node header (8 bytes)",
+           "Bytes 0–7 (file offset 0x2004) open the leaf node: P=0 confirms a leaf and count=2 lists two records.")
+    s.step("Record 0: Iloc (50 bytes)",
+           "Bytes 8–57 store the Iloc blob for 'codex.txt', placing its icon centre at (100, 120).")
+    s.step("Record 1: cmmt (58 bytes)",
+           "Bytes 58–115 store the cmmt Unicode string 'CODEX sample' for 'codex.txt'.")
     return s
 
 
