@@ -23,7 +23,7 @@ Run `python3 docs/anatomy/research/vhd-check.py` to emit and check this specimen
 | 520 | 4 | hdr | Features | [TESTED] 0x00000002 (Reserved). Feature bitmask (bit 1 is always set). |
 | 524 | 4 | hdr | File Format Version | [TESTED] 1.0 (0x00010000). Major 1, minor 0 VHD format version. |
 | 528 | 8 | len | Data Offset | [TESTED] 0xFFFFFFFFFFFFFFFF (-1). Fixed VHD has no dynamic header; dynamic VHDs store offset 512. |
-| 536 | 4 | hdr | Time Stamp | [TESTED] 788,918,400 (2025-01-01 UTC). Seconds since 2000-01-01 00:00:00 UTC. |
+| 536 | 4 | hdr | Time Stamp | [TESTED] 789,004,800 (2025-01-01 00:00:00 UTC). Seconds since 2000-01-01 00:00:00 UTC. |
 | 540 | 4 | str | Creator Application | [TESTED] codx. 4-byte ASCII creator identifier. |
 | 544 | 4 | hdr | Creator Version | [TESTED] 1.0 (0x00010000). Creator tool version number. |
 | 548 | 4 | str | Creator Host OS | [TESTED] Wi2k (Windows). 4-byte host OS tag ('Wi2k' or 'Mac '). |
@@ -31,7 +31,7 @@ Run `python3 docs/anatomy/research/vhd-check.py` to emit and check this specimen
 | 560 | 8 | len | Current Size | [TESTED] 512 bytes. Big-endian uint64 current virtual disk size. |
 | 568 | 4 | hdr | Disk Geometry (CHS) | [TESTED] C=1, H=1, S=1. 2-byte cylinders, 1-byte heads, 1-byte sectors/track. |
 | 572 | 4 | hdr | Disk Type | [TESTED] 2 (Fixed hard disk). 2 = Fixed, 3 = Dynamic, 4 = Differencing. |
-| 576 | 4 | chk | Checksum | [TESTED] 0xFFFFE77E. One's-complement sum of all footer bytes with this field zeroed. |
+| 576 | 4 | chk | Checksum | [TESTED] 0xFFFFE8AA. One's-complement sum of all footer bytes with this field zeroed. |
 | 580 | 16 | hdr | Unique ID | [TESTED] 12345678-9abc-def0-1234-56789abcdef0. 16-byte UUID identifying the virtual disk. |
 | 596 | 1 | hdr | Saved State | [TESTED] 0 (not in saved state). 1 if the virtual machine is in a saved state. |
 | 597 | 427 | gap | Reserved | [TESTED] 427 zero bytes. Zero padding completing the 512-byte VHD footer. |
@@ -41,7 +41,7 @@ Run `python3 docs/anatomy/research/vhd-check.py` to emit and check this specimen
 
 <!-- BEGIN GENERATED tour -->
 1. [TESTED] A fixed VHD starts directly with raw virtual disk sectors (here one 512-byte sector containing 'CODEX_LMS VHD FIXED SAMPLE SECTOR').
-2. [TESTED] The trailing 512-byte big-endian footer opens with 'conectix', marks Disk Type 2 (Fixed), records 512-byte virtual size and validates itself with one's-complement checksum 0xFFFFE77E.
+2. [TESTED] The trailing 512-byte big-endian footer opens with 'conectix', marks Disk Type 2 (Fixed), records timestamp 789,004,800 (2025-01-01 00:00:00 UTC), 512-byte virtual size and one's-complement checksum 0xFFFFE8AA.
 <!-- END GENERATED tour -->
 
 ## Limits
@@ -55,7 +55,7 @@ Run `python3 docs/anatomy/research/vhd-check.py` to emit and check this specimen
 
 **Why does a fixed VHD put `conectix` at the end of the file instead of offset 0?** [SOURCE 2] Because a fixed VHD is a raw disk image with a 512-byte footer appended, so raw sector tools can read the disk straight from byte 0 while VHD-aware tools inspect the last 512 bytes. Dynamic and differencing VHDs place a copy of the footer at byte 0 as well.
 
-**Why are VHD footer fields big-endian on Windows?** [SOURCE 2] VHD originated with Connectix Virtual PC for PowerPC Macintosh before Microsoft acquired it in 2003, so the on-disk metadata stayed big-endian.
+**What byte order does the VHD footer use?** [SOURCE 2] All multi-byte integers in the 512-byte `conectix` footer (and dynamic disk header) are stored in big-endian byte order, unlike most PC disk formats.
 
 **What does `Data Offset = 0xFFFFFFFFFFFFFFFF` mean?** [SOURCE 2] In a fixed VHD (`Disk Type = 2`) there is no dynamic disk header, so `Data Offset` is set to all `0xFF` bytes. Dynamic (`3`) and differencing (`4`) VHDs point `Data Offset` to the 1,024-byte `cxsparse` dynamic header (usually at offset `512`).
 

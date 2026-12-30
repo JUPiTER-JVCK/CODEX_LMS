@@ -36,13 +36,13 @@ Run `python3 docs/anatomy/research/exfat-check.py` to emit and check this specim
 | 100 | 4 | hdr | VolumeSerialNumber | [TESTED] 0x12345678. 32-bit volume serial number. |
 | 104 | 2 | hdr | FileSystemRevision | [TESTED] 1.0 (0x0100). exFAT revision (minor byte 0, major byte 1). |
 | 106 | 2 | hdr | VolumeFlags | [TESTED] 0x0000. Volume state flags (excluded from boot checksum). |
-| 108 | 1 | len | BytesPerSectorShift | [TESTED] 9 (512 bytes). Log2 bytes per sector (2^9 = 512). |
-| 109 | 1 | len | SectorsPerClusterShift | [TESTED] 3 (8 sectors = 4 KiB). Log2 sectors per cluster (2^3 = 8). |
+| 108 | 1 | len | BytesPerSectorShift | [TESTED] 9 (512 bytes). Log2 bytes per sector (2 to the power of 9 = 512). |
+| 109 | 1 | len | SectorsPerClusterShift | [TESTED] 3 (8 sectors = 4 KiB). Log2 sectors per cluster (2 to the power of 3 = 8). |
 | 110 | 1 | len | NumberOfFats | [TESTED] 1 FAT. Count of FATs (1 for standard exFAT, 2 for TexFAT). |
 | 111 | 1 | hdr | DriveSelect | [TESTED] 0x80. Extended INT 13h drive number. |
 | 112 | 1 | hdr | PercentInUse | [TESTED] 0%. Estimated percentage of allocated clusters (excluded from boot checksum). |
 | 113 | 7 | gap | Reserved | [TESTED] 7 zero bytes. Reserved zero bytes. |
-| 120 | 390 | gap | BootCode | [TESTED] 390 zero bytes. Empty bootstrap code area in this non-bootable sample. |
+| 120 | 390 | gap | BootCode | [TESTED] 390 bytes of 0xF4 (HLT). Unused BootCode filled with 0xF4 per exFAT specification Section 3.1.19. |
 | 510 | 2 | sig | BootSignature | [TESTED] 0x55 0xAA. Mandatory 2-byte end-of-sector signature (0xAA55). |
 <!-- END GENERATED structure -->
 
@@ -51,8 +51,8 @@ Run `python3 docs/anatomy/research/exfat-check.py` to emit and check this specim
 <!-- BEGIN GENERATED tour -->
 1. [TESTED] Bytes 0–63 open with EB 76 90, 'EXFAT   ' and 53 zero bytes that deliberately blank out the old FAT BPB area.
 2. [TESTED] Bytes 64–99 define the 64-bit volume length (8,192 sectors = 4 MiB), FAT at sector 24, cluster heap at sector 32, 1,020 clusters and root directory at cluster 4.
-3. [TESTED] Bytes 100–119 store serial 0x12345678, revision 1.0, power-of-two shifts (2^9 = 512 B/sector, 2^3 = 8 sectors/cluster) and 1 FAT.
-4. [TESTED] Bytes 120–511 end with 390 zero boot-code bytes and the mandatory 0x55 0xAA signature.
+3. [TESTED] Bytes 100–119 store serial 0x12345678, revision 1.0, power-of-two shifts (2 to the power of 9 = 512 B/sector, 2 to the power of 3 = 8 sectors/cluster) and 1 FAT.
+4. [TESTED] Bytes 120–511 end with 390 bytes of 0xF4 (HLT) boot-code fill and the mandatory 0x55 0xAA signature.
 <!-- END GENERATED tour -->
 
 ## Limits
@@ -66,7 +66,7 @@ Run `python3 docs/anatomy/research/exfat-check.py` to emit and check this specim
 
 **Why are bytes 11 to 63 required to be zero?** [SOURCE 1] They overlap the BIOS Parameter Block of FAT12/16/32. Zeroing them guarantees that legacy FAT drivers see invalid BPB geometry and refuse to mount the volume as FAT.
 
-**How does exFAT store sector and cluster sizes?** [SOURCE 1] As base-2 exponents: `BytesPerSectorShift = 9` means $2^9 = 512$ bytes per sector, and `SectorsPerClusterShift = 3` means $2^3 = 8$ sectors ($4,096$ bytes) per cluster.
+**How does exFAT store sector and cluster sizes?** [SOURCE 1] As base-2 exponents: `BytesPerSectorShift = 9` means 2 to the power of 9 = 512 bytes per sector, and `SectorsPerClusterShift = 3` means 2 to the power of 3 = 8 sectors (4,096 bytes) per cluster.
 
 **Why does exFAT need only one FAT by default?** [SOURCE 1] Free-space tracking moves to an Allocation Bitmap file, and contiguous files set a `NoFatChain` flag so the driver skips FAT lookups altogether.
 

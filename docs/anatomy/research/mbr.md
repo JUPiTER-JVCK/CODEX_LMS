@@ -26,7 +26,7 @@ Run `python3 docs/anatomy/research/mbr-check.py` to emit and check this specimen
 | ---: | ---: | --- | --- | --- |
 | 0 | 440 | gap | Bootstrap code | [TESTED] 440 zero bytes. Empty x86 bootstrap area (bytes 0–439; no executable code in this sample). |
 | 440 | 4 | hdr | Disk signature | [TESTED] 0x12345678. Optional 32-bit little-endian UniqueMBRDiskSignature used by the OS. |
-| 444 | 2 | gap | Reserved | [TESTED] 0x0000. Two-byte reserved/unknown field (usually zero; 0x5A5A marks read-only in some systems). |
+| 444 | 2 | gap | Reserved | [TESTED] 0x0000. Two-byte reserved field (zero in the UEFI specification). |
 | 446 | 1 | hdr | Entry 1 boot indicator | [TESTED] 0x80 (bootable). 0x80 marks the active/bootable legacy partition; 0x00 is inactive. |
 | 447 | 3 | hdr | Entry 1 starting CHS | [TESTED] C=0, H=32, S=33 (20 21 00). Legacy 3-byte cylinder-head-sector start address for LBA 2048. |
 | 450 | 1 | hdr | Entry 1 OS type | [TESTED] 0x0C (FAT32 LBA). Partition type byte identifying a Win95 FAT32 LBA partition. |

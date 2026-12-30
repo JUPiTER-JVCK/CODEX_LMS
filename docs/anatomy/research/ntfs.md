@@ -1,6 +1,6 @@
 # NTFS file system
 
-**Summary.** [SOURCE 1] Microsoft’s New Technology File System (`NTFS`) describes every file, directory and metadata object as a 1,024-byte `FILE` record inside the Master File Table (`$MFT`), reached from a 512-byte Volume Boot Record (`NTFS    `) at sector 0.
+**Summary.** [SOURCE 1] Microsoft’s New Technology File System (`NTFS`) describes every file, directory and metadata object as a `FILE` record (usually 1,024 bytes; the boot sector gives the exact size) inside the Master File Table (`$MFT`), reached from a 512-byte Volume Boot Record (`NTFS    `) at sector 0.
 
 **Extension and MIME type.** `.img`, `.ntfs` (raw volume image), `application/octet-stream`.
 
@@ -43,7 +43,7 @@ Run `python3 docs/anatomy/research/ntfs-check.py` to emit and check both specime
 | 40 | 8 | len | Total sectors | [TESTED] 8,191 (4 MiB - 1 sector). 64-bit sector count (excludes backup VBR at last sector). |
 | 48 | 8 | hdr | $MFT cluster number | [TESTED] LCN 4 (offset 16,384). Starting logical cluster of the Master File Table. |
 | 56 | 8 | hdr | $MFTMirr cluster number | [TESTED] LCN 512. Starting logical cluster of the backup MFT mirror. |
-| 64 | 4 | len | Clusters per MFT record | [TESTED] -10 (0xF6 -> 1,024 bytes). Negative signed byte means 2^|n| bytes (2^10 = 1,024 B). |
+| 64 | 4 | len | Clusters per MFT record | [TESTED] -10 (0xF6 -> 1,024 bytes). Negative signed byte means 2 to the power of |n| bytes (2 to the power of 10 = 1,024 B). |
 | 68 | 4 | len | Clusters per index buffer | [TESTED] 1 cluster (4,096 bytes). Positive byte gives cluster count for index allocation blocks. |
 | 72 | 8 | hdr | Volume serial number | [TESTED] 0x123456789ABCDEF0. 64-bit volume serial number. |
 | 80 | 430 | gap | Checksum and boot code | [TESTED] 430 zero bytes. Unused checksum field and empty bootstrap area. |
@@ -98,12 +98,12 @@ Run `python3 docs/anatomy/research/ntfs-check.py` to emit and check both specime
 
 - [SOURCE 1] Microsoft does not publish a complete official on-disk NTFS specification; this summary relies on public reverse-engineering documentation (`libfsntfs`).
 - [SOURCE 1] Small file payloads can live directly inside an MFT record as a *resident* `$DATA` attribute, while larger files store *non-resident* cluster runlists.
-- [SOURCE 1] `ClustersPerFileRecordSegment` is a signed byte: negative values encode $2^{|n|}$ bytes (`-10` / `0xF6` = 1,024 bytes).
+- [SOURCE 1] `ClustersPerFileRecordSegment` is a signed byte: negative values encode 2 to the power of |n| bytes (`-10` / `0xF6` gives 2 to the power of 10 = 1,024 bytes).
 - [TESTED] Both samples are cut-outs from a 4 MiB synthetic volume (`sample_ntfs_boot.bin` at offset `0`, `sample_ntfs_mft0.bin` at original offset `16,384`) and cannot be opened as a disk.
 
 ## Questions and answers
 
-**Why is `ClustersPerFileRecordSegment` stored as `-10` (`0xF6`)?** [SOURCE 1] When a file record is smaller than one cluster (1,024 bytes vs 4,096 bytes), NTFS stores the size as a negative power of two: `0xF6` is `-10` in two’s complement, meaning $2^{10} = 1,024$ bytes.
+**Why is `ClustersPerFileRecordSegment` stored as `-10` (`0xF6`)?** [SOURCE 1] When a file record is smaller than one cluster (1,024 bytes vs 4,096 bytes), NTFS stores the size as a negative power of two: `0xF6` is `-10` in two’s complement, meaning 2 to the power of 10 = 1,024 bytes.
 
 **What is the Update Sequence Array (USA) in an MFT record?** [SOURCE 1] NTFS overwrites the last two bytes of each 512-byte sector in an MFT record (offsets `510` and `1022`) with a shared 16-bit Update Sequence Number (`0x0001` here), saving the original bytes in the USA at offset `48`. If a power loss tears a multi-sector write, the sector endings disagree.
 

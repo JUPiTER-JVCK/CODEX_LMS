@@ -27,7 +27,7 @@ with DSStore.open("sample.DS_Store", "w+") as d:
 
 Run `python3 docs/anatomy/research/dsstore-check.py` to emit and check both cut-outs.
 
-<!-- BEGIN GENERATED structure -->
+<!-- BEGIN GENERATED sample structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
 | 0 | 4 | sig | Alignment prefix | [TESTED] 0x00000001. Fixed 4-byte prefix; all buddy-allocator offsets are relative to byte 4. |
@@ -42,11 +42,11 @@ Run `python3 docs/anatomy/research/dsstore-check.py` to emit and check both cut-
 | 48 | 4 | len | Node count | [TESTED] 1. Number of B-tree nodes excluding this DSDB header block. |
 | 52 | 4 | len | Page size | [TESTED] 0x00001000 (4,096 bytes). Constant B-tree node page size. |
 | 56 | 12 | gap | Block padding | [TESTED] 12 zero bytes. Unused tail rounding the 20-byte DSDB header to a 32-byte buddy block. |
-<!-- END GENERATED structure -->
+<!-- END GENERATED sample structure -->
 
 ### Second sample: B-tree leaf node (`dsstore_leaf.bin`, original file offset `0x2004` / 8,196)
 
-<!-- BEGIN GENERATED leaf_structure -->
+<!-- BEGIN GENERATED leaf structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
 | 0 | 4 | hdr | Rightmost child P | [TESTED] 0 (leaf node). Zero marks a leaf node; non-zero gives the rightmost child block ID. |
@@ -57,20 +57,20 @@ Run `python3 docs/anatomy/research/dsstore-check.py` to emit and check both cut-
 | 58 | 22 | str | Record 1 filename | [TESTED] 'codex.txt' (9 UTF-16BE chars). 4-byte character count followed by big-endian UTF-16 filename. |
 | 80 | 8 | sig | Record 1 structure / type | [TESTED] cmmt / ustr. FourCharCode structure ID (Spotlight comment) and Unicode string type. |
 | 88 | 28 | str | Record 1 cmmt payload | [TESTED] 'CODEX sample' (12 UTF-16BE chars). 4-byte character count followed by big-endian UTF-16 string. |
-<!-- END GENERATED leaf_structure -->
+<!-- END GENERATED leaf structure -->
 
 ## Reading tour
 
-<!-- BEGIN GENERATED tour -->
+<!-- BEGIN GENERATED sample tour -->
 1. [TESTED] Bytes 0–35 hold the 4-byte alignment prefix (1) and the 32-byte Bud1 header with its duplicated 0x800 bookkeeping offset.
 2. [TESTED] Bytes 36–67 are the 32-byte DSDB B-tree master block: root block 2, 0 internal levels, 2 records, 1 node and 4,096-byte page size.
-<!-- END GENERATED tour -->
+<!-- END GENERATED sample tour -->
 
-<!-- BEGIN GENERATED leaf_tour -->
+<!-- BEGIN GENERATED leaf tour -->
 1. [TESTED] Bytes 0–7 (file offset 0x2004) open the leaf node: P=0 confirms a leaf and count=2 lists two records.
 2. [TESTED] Bytes 8–57 store the Iloc blob for 'codex.txt', placing its icon centre at (100, 120).
 3. [TESTED] Bytes 58–115 store the cmmt Unicode string 'CODEX sample' for 'codex.txt'.
-<!-- END GENERATED leaf_tour -->
+<!-- END GENERATED leaf tour -->
 
 ## Limits
 

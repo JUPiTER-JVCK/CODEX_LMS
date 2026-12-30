@@ -23,7 +23,7 @@ def make_sample():
     s.add("hdr", "Disk signature", "0x12345678",
           "Optional 32-bit little-endian UniqueMBRDiskSignature used by the OS.", b[440:444])
     s.add("gap", "Reserved", "0x0000",
-          "Two-byte reserved/unknown field (usually zero; 0x5A5A marks read-only in some systems).", b[444:446])
+          "Two-byte reserved field (zero in the UEFI specification).", b[444:446])
 
     s.group("Partition table")
     s.add("hdr", "Entry 1 boot indicator", "0x80 (bootable)",

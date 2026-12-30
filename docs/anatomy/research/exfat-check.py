@@ -52,15 +52,15 @@ def make_sample():
     s.add("hdr", "VolumeSerialNumber", "0x12345678", "32-bit volume serial number.", b[100:104])
     s.add("hdr", "FileSystemRevision", "1.0 (0x0100)", "exFAT revision (minor byte 0, major byte 1).", b[104:106])
     s.add("hdr", "VolumeFlags", "0x0000", "Volume state flags (excluded from boot checksum).", b[106:108])
-    s.add("len", "BytesPerSectorShift", "9 (512 bytes)", "Log2 bytes per sector (2^9 = 512).", b[108:109])
-    s.add("len", "SectorsPerClusterShift", "3 (8 sectors = 4 KiB)", "Log2 sectors per cluster (2^3 = 8).", b[109:110])
+    s.add("len", "BytesPerSectorShift", "9 (512 bytes)", "Log2 bytes per sector (2 to the power of 9 = 512).", b[108:109])
+    s.add("len", "SectorsPerClusterShift", "3 (8 sectors = 4 KiB)", "Log2 sectors per cluster (2 to the power of 3 = 8).", b[109:110])
     s.add("len", "NumberOfFats", "1 FAT", "Count of FATs (1 for standard exFAT, 2 for TexFAT).", b[110:111])
     s.add("hdr", "DriveSelect", "0x80", "Extended INT 13h drive number.", b[111:112])
     s.add("hdr", "PercentInUse", "0%", "Estimated percentage of allocated clusters (excluded from boot checksum).", b[112:113])
     s.add("gap", "Reserved", "7 zero bytes", "Reserved zero bytes.", b[113:120])
 
     s.group("Boot code and signature")
-    s.add("gap", "BootCode", "390 zero bytes", "Empty bootstrap code area in this non-bootable sample.", b[120:510])
+    s.add("gap", "BootCode", "390 bytes of 0xF4 (HLT)", "Unused BootCode filled with 0xF4 per exFAT specification Section 3.1.19.", b[120:510])
     s.add("sig", "BootSignature", "0x55 0xAA", "Mandatory 2-byte end-of-sector signature (0xAA55).", b[510:512])
 
     s.step("Boot header and FAT guard",
@@ -68,16 +68,16 @@ def make_sample():
     s.step("Volume geometry",
            "Bytes 64–99 define the 64-bit volume length (8,192 sectors = 4 MiB), FAT at sector 24, cluster heap at sector 32, 1,020 clusters and root directory at cluster 4.")
     s.step("Volume identity and shifts",
-           "Bytes 100–119 store serial 0x12345678, revision 1.0, power-of-two shifts (2^9 = 512 B/sector, 2^3 = 8 sectors/cluster) and 1 FAT.")
+           "Bytes 100–119 store serial 0x12345678, revision 1.0, power-of-two shifts (2 to the power of 9 = 512 B/sector, 2 to the power of 3 = 8 sectors/cluster) and 1 FAT.")
     s.step("Boot code and signature",
-           "Bytes 120–511 end with 390 zero boot-code bytes and the mandatory 0x55 0xAA signature.")
+           "Bytes 120–511 end with 390 bytes of 0xF4 (HLT) boot-code fill and the mandatory 0x55 0xAA signature.")
     return s
 
 
 def verify(s):
     b = bytes(s.data)
     require(len(b) == 512, "exFAT Main Boot Sector must be 512 bytes")
-    require(b[0:11] == b"\xeb\x76\x90EXFAT   " and b[11:64] == bytes(53) and b[510:512] == b"\x55\xaa",
+    require(b[0:11] == b"\xeb\x76\x90EXFAT   " and b[11:64] == bytes(53) and b[120:510] == b"\xf4" * 390 and b[510:512] == b"\x55\xaa",
             "Bad exFAT header or signature")
     part_off, vol_len = struct.unpack_from("<QQ", b, 64)
     fat_off, fat_len, heap_off, clus_cnt, root_clus, serial = struct.unpack_from("<IIIIII", b, 80)

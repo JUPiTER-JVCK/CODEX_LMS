@@ -88,4 +88,4 @@ Run `python3 docs/anatomy/research/fat32-check.py` to emit and check this specim
 
 ## Web references
 
-- [SOURCE 1] [Microsoft Extensible Firmware Initiative FAT32 File System Specification (v1.03, 2000)](https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf) (opened 2026-12-30; Boot Sector/BPB, FAT Type Determination, and FAT32 FSInfo Structure sections)
+- [SOURCE 1] [Microsoft Extensible Firmware Initiative FAT32 File System Specification (v1.03, 2000; copy of Microsoft’s document hosted by MIT)](https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf) (opened 2026-12-30; Boot Sector/BPB, FAT Type Determination, and FAT32 FSInfo Structure sections)

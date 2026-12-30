@@ -88,7 +88,7 @@ Run `python3 docs/anatomy/research/ext4-check.py` to emit and check this specime
 
 **How do ext2, ext3 and ext4 share the same `0xEF53` magic?** [SOURCE 1] All three use `0xEF53` at superblock offset `0x38` (file offset `1080`). Readers distinguish them through the `s_feature_compat`, `s_feature_incompat` and `s_feature_ro_compat` bitmasks — for example, `EXTENTS` (`0x40` in `incompat`) marks an ext4 volume.
 
-**What does `s_log_block_size = 2` mean?** [SOURCE 1] Block size is calculated as $2^{10 + \text{s\_log\_block\_size}}$ bytes, so `0` gives 1 KiB, `1` gives 2 KiB and `2` gives 4 KiB.
+**What does `s_log_block_size = 2` mean?** [SOURCE 1] Block size is calculated as 2 to the power of (10 + s_log_block_size) bytes, so `0` gives 1 KiB (2 to the power of 10), `1` gives 2 KiB (2 to the power of 11) and `2` gives 4 KiB (2 to the power of 12).
 
 **Does ext4 include a checksum?** [SOURCE 1] Optionally, for metadata: when `METADATA_CSUM` is set, ext4 stores a CRC32C checksum (`s_checksum_type = 1`) at the end of the superblock (`0x3FC`) and on inodes, group descriptors, bitmaps and extent blocks. File data blocks are not checksummed.
 

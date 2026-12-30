@@ -47,7 +47,7 @@ Run `python3 docs/anatomy/research/lnk-check.py` to emit and check this specimen
 
 - [SOURCE 2] Every optional section (`LinkTargetIDList`, `LinkInfo`, each `StringData` entry) is present if and only if its bit is set in `LinkFlags`, and must appear in the exact order defined by `[MS-SHLLINK]`.
 - [SOURCE 1] Real shortcuts often carry a `TrackerDataBlock` inside `ExtraData` containing the originating host’s NetBIOS name, volume GUID and MAC-derived object ID, making `.lnk` files valuable forensic artefacts.
-- [TESTED] This sample omits `LinkTargetIDList` and `ExtraData` blocks (ending directly with the 4-byte `0x00000000` `TerminalBlock`).
+- [TESTED] This sample omits `LinkTargetIDList` and `ExtraData` blocks (ending directly with the 4-byte `0x00000000` `TerminalBlock`). Note: `lnkinfo 20181227` has a known display quirk where it prints the file size in place of the window state and hot key fields; the sample bytes (`FileSize = 1,024`, `ShowCommand = 1`, `HotKey = 0`) are correct.
 
 ## Questions and answers
 

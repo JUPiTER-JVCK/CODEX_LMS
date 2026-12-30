@@ -10,17 +10,17 @@
 
 ## Structure
 
-[TESTED] A minimal valid EVTX file is 68 KiB (`69,632` bytes: one 4,096-byte header block plus one 65,536-byte chunk), so two **cut-out** samples are taken from a full 69,632-byte synthetic EVTX file verified cleanly with `evtxinfo` (`libevtx 20181227`, exit 0, version 3.1, 1 record):
+[TESTED] A minimal valid EVTX file is 68 KiB (`69,632` bytes: one 4,096-byte header block plus one 65,536-byte chunk), so two **cut-out** samples are taken from a full 69,632-byte synthetic EVTX file verified cleanly with `evtxinfo` (`libevtx 20181227`, version 3.1, 1 record), `evtxexport -f xml` (`libevtx 20181227`) and `python-evtx` (both exporting `<Event><System><EventID>1000</EventID><Computer>CODEX-HOST</Computer></System></Event>`):
 
 1. `sample_evtx_header.bin` (128 bytes, original offset `0`): active 128-byte `ElfFile\0` file header with CRC32 `0xD0FF1810`.
-2. `sample_evtx_chunk.bin` (580 bytes, original offset `4,096`): 512-byte `ElfChnk\0` chunk header (with header CRC32 `0xB008DF8C` and event-records CRC32 `0x98D00F2A`) plus the 68-byte event record #1 (`**\0\0`, 2025-01-01 UTC, `<Event/>`).
+2. `sample_evtx_chunk.bin` (772 bytes, original offset `4,096`): 512-byte `ElfChnk\0` chunk header plus the 260-byte event record #1 (`**\0\0`, 2025-01-01 00:00:00 UTC, BinXML template encoding `<Event><System><EventID>1000</EventID><Computer>CODEX-HOST</Computer></System></Event>`).
 
 Neither cut-out can be opened as a complete `.evtx` log on its own because the zero padding to 4,096 bytes and 65,536 bytes is omitted. True offsets within each structure are preserved, and the second sample’s original offset in the full 69,632-byte file is `4,096` bytes (`0x1000`).
 
 Commands used to create and verify the full 69,632-byte synthetic file in a temporary directory:
 
 ```bash
-python3.12 docs/anatomy/research/evtx-check.py   # reconstructs the 69,632-byte EVTX file in a temp dir and runs evtxinfo
+python3.12 docs/anatomy/research/evtx-check.py   # reconstructs the 69,632-byte EVTX file in a temp dir and runs evtxinfo + evtxexport -f xml
 ```
 
 Run `python3 docs/anatomy/research/evtx-check.py` to emit and check both specimens.
@@ -52,17 +52,17 @@ Run `python3 docs/anatomy/research/evtx-check.py` to emit and check both specime
 | 8 | 16 | hdr | First / last event record numbers | [TESTED] 1 / 1. 64-bit sequential record numbers in this chunk. |
 | 24 | 16 | hdr | First / last event record IDs | [TESTED] 1 / 1. 64-bit event record identifiers in this chunk. |
 | 40 | 4 | len | Header size | [TESTED] 128 bytes. Fixed chunk header metadata size. |
-| 44 | 8 | len | Last record / free space offsets | [TESTED] 512 / 580. Chunk-relative byte offsets of last record and free space. |
-| 52 | 4 | chk | Event records checksum | [TESTED] 0x98D00F2A. CRC32 over bytes 512–579 (all event records in the chunk). |
+| 44 | 8 | len | Last record / free space offsets | [TESTED] 512 / 772. Chunk-relative byte offsets of last record and free space. |
+| 52 | 4 | chk | Event records checksum | [TESTED] 0xC0B0B1EF. CRC32 over bytes 512–771 (all event records in the chunk). |
 | 56 | 68 | gap | Reserved and flags | [TESTED] 68 zero bytes. Unused bytes (56–119) and chunk flags (120–123). |
-| 124 | 4 | chk | Chunk header checksum | [TESTED] 0xB008DF8C. CRC32 over chunk bytes 0–119 concatenated with 128–511. |
+| 124 | 4 | chk | Chunk header checksum | [TESTED] 0x29A73692. CRC32 over chunk bytes 0–119 concatenated with 128–511. |
 | 128 | 384 | gap | Common string and template tables | [TESTED] 384 zero bytes. 64 string table offsets (256 B) and 32 template offsets (128 B). |
 | 512 | 4 | sig | Record signature | [TESTED] **\0\0 (0x00002A2A). 4-byte event record start marker. |
-| 516 | 4 | len | Record size | [TESTED] 68 bytes. Total size of this event record including trailing size copy. |
+| 516 | 4 | len | Record size | [TESTED] 260 bytes. Total size of this event record including trailing size copy. |
 | 520 | 8 | hdr | Event record ID | [TESTED] 1. 64-bit unique event record identifier. |
 | 528 | 8 | hdr | Written timestamp | [TESTED] 2025-01-01 00:00:00 UTC. Windows FILETIME (100-ns ticks since 1601-01-01). |
-| 536 | 40 | dat | BinXML payload | [TESTED] <Event/> (40 bytes). Binary XML fragment header (0F 01 01 00), element 'Event' (UTF-16LE), close and EOF. |
-| 576 | 4 | len | Trailing size copy | [TESTED] 68 bytes. Repeated 32-bit record size enabling reverse traversal. |
+| 536 | 232 | dat | BinXML template and substitutions | [TESTED] Event/System (232 bytes). BinXML TemplateInstance for <Event><System><EventID>1000</EventID><Computer>CODEX-HOST</Computer></System></Event>. |
+| 768 | 4 | len | Trailing size copy | [TESTED] 260 bytes. Repeated 32-bit record size enabling reverse traversal. |
 <!-- END GENERATED chunk structure -->
 
 ## Reading tour
@@ -76,8 +76,8 @@ Run `python3 docs/anatomy/research/evtx-check.py` to emit and check both specime
 ### Sample 2: Chunk 0 header and event record #1
 
 <!-- BEGIN GENERATED chunk tour -->
-1. [TESTED] Chunk 0 starts at file offset 4,096 with 'ElfChnk\0', record range 1–1, event-records CRC32 0x98D00F2A and header CRC32 0xB008DF8C.
-2. [TESTED] At chunk offset 512, event record #1 opens with '**\0\0', size 68, FILETIME 2025-01-01 UTC, a BinXML <Event/> fragment and trailing size copy 68.
+1. [TESTED] Chunk 0 starts at file offset 4,096 with 'ElfChnk\0', record range 1–1, event-records CRC32 0xC0B0B1EF and header CRC32 0x29A73692.
+2. [TESTED] At chunk offset 512, event record #1 opens with '**\0\0', size 260, FILETIME 2025-01-01 00:00:00 UTC, a BinXML template encoding <Event><System><EventID>1000</EventID><Computer>CODEX-HOST</Computer></System></Event> and trailing size copy 260.
 <!-- END GENERATED chunk tour -->
 
 ## Limits

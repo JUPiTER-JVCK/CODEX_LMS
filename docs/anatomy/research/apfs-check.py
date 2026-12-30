@@ -57,7 +57,7 @@ def make_sample():
           "Remaining zero fields and padding to the 4,096-byte block boundary.", b[1320:4096])
 
     s.step("Object header (obj_phys_t)",
-           "Every APFS metadata block begins with a 32-byte obj_phys_t header starting with an 8-byte Fletcher-64 checksum over bytes 8–4095.")
+           "Most APFS metadata blocks begin with a 32-byte obj_phys_t header starting with an 8-byte Fletcher-64 checksum over bytes 8–4095 (except OBJ_NOHEADER objects such as the space manager bitmap).")
     s.step("Container identity and geometry",
            "Offset 32 carries 'NXSB', 4,096-byte block size, 32,768 blocks (128 MiB full container) and the container UUID.")
     s.step("Checkpoint areas and core OIDs",

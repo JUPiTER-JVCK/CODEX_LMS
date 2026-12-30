@@ -33,7 +33,7 @@ def make_boot():
     s.add("len", "Total sectors", "8,191 (4 MiB - 1 sector)", "64-bit sector count (excludes backup VBR at last sector).", b[40:48])
     s.add("hdr", "$MFT cluster number", "LCN 4 (offset 16,384)", "Starting logical cluster of the Master File Table.", b[48:56])
     s.add("hdr", "$MFTMirr cluster number", "LCN 512", "Starting logical cluster of the backup MFT mirror.", b[56:64])
-    s.add("len", "Clusters per MFT record", "-10 (0xF6 -> 1,024 bytes)", "Negative signed byte means 2^|n| bytes (2^10 = 1,024 B).", b[64:68])
+    s.add("len", "Clusters per MFT record", "-10 (0xF6 -> 1,024 bytes)", "Negative signed byte means 2 to the power of |n| bytes (2 to the power of 10 = 1,024 B).", b[64:68])
     s.add("len", "Clusters per index buffer", "1 cluster (4,096 bytes)", "Positive byte gives cluster count for index allocation blocks.", b[68:72])
     s.add("hdr", "Volume serial number", "0x123456789ABCDEF0", "64-bit volume serial number.", b[72:80])
 
