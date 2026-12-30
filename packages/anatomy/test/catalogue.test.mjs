@@ -36,14 +36,15 @@ test("every format stands on exactly one shelf", () => {
   for (const id of used) assert.ok(allFormats[id], id);
 });
 
-test("book-authored Wave A, B and C sheets cover every byte without a hole and avoid draft wording", () => {
+test("book-authored Wave A, B, C and D sheets cover every byte without a hole and avoid draft wording", () => {
   const ownKeys = [
-    "asn1", "bencode", "bplist", "bson", "bz2", "cab", "cpio", "dex", "eps", "hex",
-    "jp2", "lz4", "midi", "msgpack", "openssh", "otf", "pickle", "protobuf", "pyc",
-    "qoi", "rpm", "rtf", "ttf", "uf2", "woff", "woff2", "zim", "zstd",
+    "apfs", "asn1", "bencode", "bplist", "bson", "bz2", "cab", "cpio", "dex", "dsstore",
+    "eps", "evtx", "exfat", "ext4", "fat32", "hex", "jp2", "lnk", "lz4", "mbr", "midi",
+    "msgpack", "ntfs", "openssh", "otf", "pickle", "protobuf", "pyc", "qoi", "rpm", "rtf",
+    "thumbcache", "ttf", "uf2", "vhd", "woff", "woff2", "zim", "zstd",
   ];
   assert.deepEqual(Object.keys(ownEntries).sort(), ownKeys);
-  assert.equal(Object.keys(allFormats).length, 124);
+  assert.equal(Object.keys(allFormats).length, 135);
   const kinds = new Set(["sig", "hdr", "len", "dat", "chk", "str", "gap"]);
   const forbidden = /\[TESTED\]|\[SOURCE\b|\bresearch\b/i;
   for (const [id, f] of Object.entries(ownEntries)) {

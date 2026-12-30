@@ -430,12 +430,12 @@ def check_index_jumps(browser, track, errors):
 
 
 def check_320px_all_formats(browser, track, errors):
-    """Open all 124 formats at 320 px with every section open and assert no horizontal overflow or stray backticks (C5, A2)."""
+    """Open all 135 formats at 320 px with every section open and assert no horizontal overflow or stray backticks (C5, A2)."""
     import json as _json
     placement_path = Path(__file__).resolve().parents[1] / 'packages/anatomy/placement.json'
     placement = _json.loads(placement_path.read_text(encoding='utf-8'))
     pairs = [(shelf, fid) for shelf, info in placement.items() for grp in info['groups'].values() for fid in grp]
-    assert len(pairs) == 124, f'expected 124 placed formats, got {len(pairs)}'
+    assert len(pairs) == 135, f'expected 135 placed formats, got {len(pairs)}'
     page = browser.new_page(viewport={'width': 320, 'height': 640}, reduced_motion='reduce')
     page.on('request', track)
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -482,7 +482,7 @@ def check_320px_all_formats(browser, track, errors):
 
 
 def check_own_sheets(browser, track, errors):
-    """Verify all 28 Wave A, B and C own sheets: credit, no draft markers, warnings, ImHex, Zstd 2nd sample and layout."""
+    """Verify all 39 Wave A, B, C and D own sheets: credit, no draft markers, warnings, ImHex, Zstd 2nd sample and layout."""
     import base64
     import json as _json
     own_dir = Path(__file__).resolve().parents[1] / 'packages/anatomy/own'
@@ -518,14 +518,28 @@ def check_own_sheets(browser, track, errors):
         ('file-reference#data', 'bplist', 'Binary plist', True),
         ('file-reference#data', 'pickle', 'Pickle', True),
         ('file-reference#data', 'openssh', 'OpenSSH key', True),
+        # Wave D (11)
+        ('file-reference#disks', 'mbr', 'MBR', True),
+        ('file-reference#disks', 'vhd', 'VHD', True),
+        ('file-reference#disks', 'fat32', 'FAT32', True),
+        ('file-reference#disks', 'exfat', 'exFAT', True),
+        ('file-reference#disks', 'ext4', 'ext4', True),
+        ('file-reference#disks', 'ntfs', 'NTFS', True),
+        ('file-reference#disks', 'apfs', 'APFS', True),
+        ('file-reference#disks', 'evtx', 'EVTX', True),
+        ('file-reference#disks', 'lnk', 'LNK', True),
+        ('file-reference#disks', 'dsstore', '.DS_Store', True),
+        ('file-reference#disks', 'thumbcache', 'thumbcache', True),
     ]
     for theme, width, height in (('light', 1280, 800), ('dark', 390, 844), ('dark', 320, 640)):
         page = browser.new_page(color_scheme=theme, viewport={'width': width, 'height': height}, reduced_motion='reduce')
         page.on('request', track)
         page.on('pageerror', lambda error: errors.append(str(error)))
-        # Verify Fonts shelf default credit before opening a sheet (all-own shelf)
+        # Verify Fonts and Disks shelves default credit before opening a sheet (all-own shelves)
         page.goto(BASE + 'file-reference/fonts')
         expect(page.locator('.an-shelf[data-shelf="file-reference#fonts"] .an-credit')).to_have_text('Sheets made for this book.')
+        page.goto(BASE + 'file-reference/disks')
+        expect(page.locator('.an-shelf[data-shelf="file-reference#disks"] .an-credit')).to_have_text('Sheets made for this book.')
         for shelf_id, key, name, has_imhex in cases:
             page.goto(BASE + shelf_id.replace('#', '/'))
             shelf = page.locator(f'.an-shelf[data-shelf="{shelf_id}"]')
@@ -638,7 +652,7 @@ def main():
 
     assert not errors, errors
     assert not outside, outside
-    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps, 124x320px and Wave A+B+C passed in Chromium')
+    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps, 135x320px and Wave A+B+C+D passed in Chromium')
 
 
 if __name__ == '__main__':

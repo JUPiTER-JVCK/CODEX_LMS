@@ -1,11 +1,11 @@
 from more import *
 
 blocks = [
-    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns where available. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining seventy-seven formats across seven shelves, plus an index to jump to any of the 124 formats in the book.'),
+    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns where available. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining eighty-eight formats across eight shelves, plus an index to jump to any of the 135 formats in the book.'),
 
     H2('Find a format', 'find'),
     P('Filter by name, extension or group to jump straight to any format sheet across the book, or open one of the seven general articles below under Reading for all formats.'),
-    INDEX('Search all 124 file formats by name, extension or category, or read the general articles that apply across formats.'),
+    INDEX('Search all 135 file formats by name, extension or category, or read the general articles that apply across formats.'),
 
     H2('Archives and disc images', 'archives'),
     P('Nine formats pack files into a single archive or optical disc image. [File Formats](#formats/direction) explains why ZIP is read from the end and [everyday formats](#formats/everyday) introduces tar; Format Explorer also has interactive labs for [7-Zip](#posters/explorer-sevenzip) and [ISO 9660](#posters/explorer-iso), plus a layout guide for [UDF](#posters/explorer-udf). Pick any format below to inspect its headers, directories and samples.'),
@@ -53,6 +53,15 @@ blocks = [
     ]),
     SHELF('file-reference#fonts', about='Open any of the four font formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
+    H2('Disks and system files', 'disks'),
+    P('Eleven formats describe disk partitions, virtual disks, file-system headers and operating-system artefacts. [Memory and Disk Forensics](#forensics/partitions) teaches partition maps, `mmls` and `fsstat`, [inodes and the MFT](#forensics/inode) explains how Unix inodes and NTFS Master File Table records locate file bytes, [Inside the Operating System](#os-internals/files) covers how names point to files, and [P01: What Is Really on This USB Stick?](#itp-magic/dsstore) inspects `.DS_Store` in a case. Pick any format below to inspect its headers and synthetic samples byte by byte.'),
+    TABLE(['Group', 'Formats', 'Headers and structures'], [
+        ['Partitions and virtual disks', 'MBR, VHD', '512-byte LBA 0 partition table with 0x55 0xAA (MBR), or big-endian 512-byte conectix footer with one’s-complement checksum (VHD)'],
+        ['File systems', 'FAT32, exFAT, ext4, NTFS, APFS', 'BPB and FSInfo sectors (FAT32), 64-bit boot sector with power-of-two shifts (exFAT), superblock at offset 1024 with 0xEF53 (ext4), VBR and USA-protected FILE records in $MFT (NTFS), or NXSB container superblock with Fletcher-64 checksum (APFS)'],
+        ['System files', 'EVTX, LNK, .DS_Store, thumbcache', '64 KiB CRC32-checked chunks with BinXML events (EVTX), 76-byte ShellLinkHeader with LinkInfo and UTF-16LE strings (LNK), Bud1 buddy allocator and DSDB B-tree (.DS_Store), or CMMM entries with CRC-64 checksums and embedded thumbnails (thumbcache)'],
+    ]),
+    SHELF('file-reference#disks', about='Open any of the eleven disk, file-system or system-file formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+
     H2('3D models', 'models'),
     P('Seven formats represent 3D geometry, materials and scenes, from plain-text triangle lists to binary scene graphs. Pick any format below to inspect its vertices, chunks, nodes or buffer views byte by byte.'),
     TABLE(['Group', 'Formats', 'How geometry and scenes are encoded'], [
@@ -94,9 +103,9 @@ blocks = [
 ]
 
 CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte',
-                  'Quick reference to 124 file formats, with interactive byte maps, samples, specifications and reading.', 'formats', 50,
-                  ['Locate any of the 124 file formats by name, extension or category',
-                   'Compare how archives, documents, tables, serialisation, executables, fonts, 3D models and game data frame their bytes',
+                  'Quick reference to 135 file formats, with interactive byte maps, samples, specifications and reading.', 'formats', 55,
+                  ['Locate any of the 135 file formats by name, extension or category',
+                   'Compare how archives, documents, tables, serialisation, executables, fonts, disks, 3D models and game data frame their bytes',
                    'Inspect binary samples statically with byte maps, reading tours and specifications'],
                   blocks, [
                       ('central directory', 'the index at the end of a ZIP archive that lists every member, its offset and its metadata'),
@@ -105,7 +114,7 @@ CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte'
                   part='algo', file='0321-file-reference.gm',
                   needs=['formats'],
                   summary=[
-                      'This chapter holds seventy-seven file-format reference sheets across seven shelves (archives, documents, data, programs, fonts, 3D models and game data) and indexes all 124 formats across the book.',
+                      'This chapter holds eighty-eight file-format reference sheets across eight shelves (archives, documents, data, programs, fonts, disks, 3D models and game data) and indexes all 135 formats across the book.',
                       'The seven general articles that apply across formats live once under Reading for all formats in the index.',
                       'Program, package, firmware and pickle samples are for static inspection only: read them in the byte map, do not run, load or flash them.',
                   ])
