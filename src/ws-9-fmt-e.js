@@ -622,7 +622,7 @@
      Keeps src/ws-9-fmt-a.js untouched: only intercepts fmtanat widgets whose
      samples belong to the pack, unpacks it once on demand, registers the 8
      parsers on window.__fmt.P, and swaps the rendered widget into place. */
-  var ANAT_IDS = { flac: 1, ogg: 1, aac: 1, mkv: 1, xz: 1, sevenzip: 1, 'class': 1, tiff: 1 };
+  var ANAT_IDS = { flac: 1, ogg: 1, aac: 1, mkv: 1, xz: 1, sevenzip: 1, 'class': 1, tiff: 1, aiff: 1, caf: 1, rf64: 1, iso: 1, dicom: 1 };
   var anatPromise = null;
   function loadAnatomy() {
     if (window.__fmtAnatomy) return Promise.resolve(window.__fmtAnatomy);

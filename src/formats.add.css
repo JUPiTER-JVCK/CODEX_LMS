@@ -51,6 +51,7 @@
 .fm-hex>.fm-hd{position:sticky;top:-8px;background:var(--code-bg);z-index:1}
 .fm-r{display:flex;gap:12px;white-space:pre;width:max-content}
 .fm-hd{color:var(--dim);font-size:11px}
+.fm-hex>.fm-hd{font-size:inherit;min-width:100%}
 .fm-o{color:var(--dim);min-width:4ch}
 .fm-hx i,.fm-as i{font-style:normal;display:inline-block;text-align:center;cursor:pointer;border-radius:3px}
 .fm-hx i{width:2.6ch}.fm-as i{width:1.15ch}

@@ -9,7 +9,7 @@ and committed, so building the book needs neither Pillow nor ffmpeg. Run this ag
 Every value that could vary between runs (times, names, ids) is fixed, so the output only changes when this script does,
 except for the MP3 and MP4, whose encoders may differ slightly between ffmpeg versions.
 """
-import base64, gzip, hashlib, lzma, io, os, plistlib, sqlite3, struct, subprocess, sys, tarfile, tempfile, wave, zipfile, zlib, math
+import base64, gzip, hashlib, lzma, io, os, plistlib, sqlite3, struct, subprocess, sys, tarfile, tempfile, uuid, wave, zipfile, zlib, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'samples')
@@ -799,6 +799,229 @@ def make_tiff() -> bytes:
 
 
 
+# ---------- J6b samples (Format Explorer, group 2) ----------
+
+def float80_be(val: int) -> bytes:
+    """Encode a positive integer (e.g. 8000) as 80-bit big-endian IEEE 754 extended float."""
+    assert val > 0
+    exp = val.bit_length() - 1
+    mant = val << (63 - exp)
+    return struct.pack('>HQ', 0x3FFF + exp, mant)
+
+
+def make_aiff() -> bytes:
+    """Minimal AIFF: FORM/AIFF + COMM (1 ch, 16 frames, 16-bit, 8000 Hz) + SSND (16 silent frames)."""
+    num_ch = 1
+    num_frames = 16
+    bps = 16
+    sample_rate = 8000
+    comm_data = struct.pack('>hIh', num_ch, num_frames, bps) + float80_be(sample_rate)
+    assert len(comm_data) == 18
+    pcm = b'\x00\x00' * num_frames
+    ssnd_data = struct.pack('>II', 0, 0) + pcm
+    body = (
+        b'AIFF'
+        + b'COMM' + struct.pack('>I', len(comm_data)) + comm_data
+        + b'SSND' + struct.pack('>I', len(ssnd_data)) + ssnd_data
+    )
+    return b'FORM' + struct.pack('>I', len(body)) + body
+
+
+def make_caf() -> bytes:
+    """Minimal CAF: caff v1 + desc (8000 Hz lpcm 16-bit mono BE) + data (editCount=0, 16 silent frames)."""
+    hdr = struct.pack('>4sHH', b'caff', 1, 0)
+    desc_data = struct.pack('>d4sIIIII', 8000.0, b'lpcm', 0, 2, 1, 1, 16)
+    assert len(desc_data) == 32
+    desc = struct.pack('>4sq', b'desc', len(desc_data)) + desc_data
+    pcm = b'\x00\x00' * 16
+    data_payload = struct.pack('>I', 0) + pcm
+    data_chunk = struct.pack('>4sq', b'data', len(data_payload)) + data_payload
+    return hdr + desc + data_chunk
+
+
+def make_rf64() -> bytes:
+    """Minimal RF64/WAVE: RF64 size=0xFFFFFFFF + ds64 + fmt (PCM 8 kHz mono 16-bit) + data size=0xFFFFFFFF."""
+    sample_rate = 8000
+    num_ch = 1
+    bps = 16
+    block_align = num_ch * (bps // 8)
+    byte_rate = sample_rate * block_align
+    num_frames = 16
+    pcm = b'\x00\x00' * num_frames
+    fmt_data = struct.pack('<HHIIHH', 1, num_ch, sample_rate, byte_rate, block_align, bps)
+    riff_size = 4 + (8 + 28) + (8 + len(fmt_data)) + (8 + len(pcm))
+    ds64_data = struct.pack('<QQQI', riff_size, len(pcm), num_frames, 0)
+    return (
+        b'RF64' + struct.pack('<I', 0xFFFFFFFF) + b'WAVE'
+        + b'ds64' + struct.pack('<I', len(ds64_data)) + ds64_data
+        + b'fmt ' + struct.pack('<I', len(fmt_data)) + fmt_data
+        + b'data' + struct.pack('<I', 0xFFFFFFFF) + pcm
+    )
+
+
+def _iso_both16(v: int) -> bytes:
+    return struct.pack('<H', v) + struct.pack('>H', v)
+
+
+def _iso_both32(v: int) -> bytes:
+    return struct.pack('<I', v) + struct.pack('>I', v)
+
+
+def _iso_date17(y='2026', mo='01', d='01', h='00', mi='00', s='00', hs='00', tz=0) -> bytes:
+    return f'{y}{mo}{d}{h}{mi}{s}{hs}'.encode('ascii') + struct.pack('b', tz)
+
+
+def _iso_date7() -> bytes:
+    return struct.pack('BBBBBBb', 2026 - 1900, 1, 1, 0, 0, 0, 0)
+
+
+def _iso_dir_record(lba: int, length: int, flags: int, ident: bytes) -> bytes:
+    pad = b'\x00' if len(ident) % 2 == 0 else b''
+    rec_len = 33 + len(ident) + len(pad)
+    return (
+        struct.pack('<BB', rec_len, 0)
+        + _iso_both32(lba)
+        + _iso_both32(length)
+        + _iso_date7()
+        + struct.pack('<BBB', flags, 0, 0)
+        + _iso_both16(1)
+        + struct.pack('<B', len(ident))
+        + ident
+        + pad
+    )
+
+
+def make_iso_full() -> bytes:
+    """Minimal real ISO 9660 image (22 sectors = 45,056 bytes) with L/M path tables and one file HI.TXT."""
+    S = 2048
+    total_sectors = 22
+    file_data = b'hello from codex\n'
+    l_path_table = struct.pack('<BBIHBB', 1, 0, 20, 1, 0, 0)
+    m_path_table = struct.pack('>BBIHBB', 1, 0, 20, 1, 0, 0)
+    assert len(l_path_table) == 10 and len(m_path_table) == 10
+
+    root_rec = _iso_dir_record(20, S, 0x02, b'\x00')
+    root_dir = (
+        root_rec
+        + _iso_dir_record(20, S, 0x02, b'\x01')
+        + _iso_dir_record(21, len(file_data), 0x00, b'HI.TXT;1')
+    )
+    root_dir = root_dir.ljust(S, b'\x00')
+
+    pvd = bytearray(S)
+    pvd[0] = 1
+    pvd[1:6] = b'CD001'
+    pvd[6] = 1
+    pvd[8:40] = b'CODEX'.ljust(32, b' ')
+    pvd[40:72] = b'CODEX_DEMO'.ljust(32, b' ')
+    pvd[80:88] = _iso_both32(total_sectors)
+    pvd[120:124] = _iso_both16(1)
+    pvd[124:128] = _iso_both16(1)
+    pvd[128:132] = _iso_both16(S)
+    pvd[132:140] = _iso_both32(len(l_path_table))
+    pvd[140:144] = struct.pack('<I', 18)
+    pvd[144:148] = struct.pack('<I', 0)
+    pvd[148:152] = struct.pack('>I', 19)
+    pvd[152:156] = struct.pack('>I', 0)
+    pvd[156:190] = root_rec
+    pvd[190:318] = b' '.ljust(128, b' ')
+    pvd[318:446] = b'CODEX'.ljust(128, b' ')
+    pvd[446:574] = b'make_samples'.ljust(128, b' ')
+    pvd[574:702] = b' '.ljust(128, b' ')
+    pvd[702:739] = b' '.ljust(37, b' ')
+    pvd[739:776] = b' '.ljust(37, b' ')
+    pvd[776:813] = b' '.ljust(37, b' ')
+    pvd[813:830] = _iso_date17()
+    pvd[830:847] = _iso_date17()
+    pvd[847:864] = b'0' * 16 + b'\x00'
+    pvd[864:881] = b'0' * 16 + b'\x00'
+    pvd[881] = 1
+
+    vdst = bytearray(S)
+    vdst[0] = 255
+    vdst[1:6] = b'CD001'
+    vdst[6] = 1
+
+    img = (
+        b'\x00' * (16 * S)
+        + bytes(pvd)
+        + bytes(vdst)
+        + l_path_table.ljust(S, b'\x00')
+        + m_path_table.ljust(S, b'\x00')
+        + root_dir
+        + file_data.ljust(S, b'\x00')
+    )
+    assert len(img) == total_sectors * S
+    return img
+
+
+def make_iso_slice() -> bytes:
+    """Slice of make_iso_full() from sector 16 (offset 32,768) through sector 21 (12,288 bytes)."""
+    return make_iso_full()[16 * 2048:]
+
+
+def _dcm_elem(group: int, elem: int, vr: bytes, val: bytes) -> bytes:
+    """Explicit VR Little Endian DICOM data element (even-length padding)."""
+    if vr in (b'UI',):
+        if len(val) % 2:
+            val += b'\x00'
+    elif vr in (b'OB', b'OW', b'OF', b'OD', b'OL', b'OV', b'SQ', b'UC', b'UN', b'UR', b'UT'):
+        if len(val) % 2:
+            val += b'\x00'
+        return struct.pack('<HH2sHI', group, elem, vr, 0, len(val)) + val
+    else:
+        if len(val) % 2:
+            val += b' '
+    return struct.pack('<HH2sH', group, elem, vr, len(val)) + val
+
+
+def _dcm_uuid_uid(label: str) -> bytes:
+    """Deterministic 2.25.<int> UUID-derived DICOM UID (PS3.5 B.2)."""
+    u = uuid.uuid5(uuid.NAMESPACE_URL, f'codex-lms:j6b:dicom:{label}')
+    return f'2.25.{u.int}'.encode('ascii')
+
+
+def make_dicom() -> bytes:
+    """Minimal DICOM PS3.10 file with invented patient EXAMPLE^ADA (CODEX-0001), 2.25. UIDs, and 4x4 8-bit greyscale pixels."""
+    preamble = b'\x00' * 128 + b'DICM'
+    sop_uid = _dcm_uuid_uid('sop-instance')
+    study_uid = _dcm_uuid_uid('study-instance')
+    series_uid = _dcm_uuid_uid('series-instance')
+    impl_uid = _dcm_uuid_uid('impl-class')
+
+    meta_body = (
+        _dcm_elem(0x0002, 0x0001, b'OB', b'\x00\x01')
+        + _dcm_elem(0x0002, 0x0002, b'UI', b'1.2.840.10008.5.1.4.1.1.7')
+        + _dcm_elem(0x0002, 0x0003, b'UI', sop_uid)
+        + _dcm_elem(0x0002, 0x0010, b'UI', b'1.2.840.10008.1.2.1')
+        + _dcm_elem(0x0002, 0x0012, b'UI', impl_uid)
+    )
+    meta = _dcm_elem(0x0002, 0x0000, b'UL', struct.pack('<I', len(meta_body))) + meta_body
+
+    pixels = bytes([i * 16 for i in range(16)])
+
+    dataset = (
+        _dcm_elem(0x0008, 0x0016, b'UI', b'1.2.840.10008.5.1.4.1.1.7')
+        + _dcm_elem(0x0008, 0x0018, b'UI', sop_uid)
+        + _dcm_elem(0x0008, 0x0020, b'DA', b'20260101')
+        + _dcm_elem(0x0008, 0x0060, b'CS', b'OT')
+        + _dcm_elem(0x0010, 0x0010, b'PN', b'EXAMPLE^ADA')
+        + _dcm_elem(0x0010, 0x0020, b'LO', b'CODEX-0001')
+        + _dcm_elem(0x0020, 0x000D, b'UI', study_uid)
+        + _dcm_elem(0x0020, 0x000E, b'UI', series_uid)
+        + _dcm_elem(0x0028, 0x0002, b'US', struct.pack('<H', 1))
+        + _dcm_elem(0x0028, 0x0004, b'CS', b'MONOCHROME2')
+        + _dcm_elem(0x0028, 0x0010, b'US', struct.pack('<H', 4))
+        + _dcm_elem(0x0028, 0x0011, b'US', struct.pack('<H', 4))
+        + _dcm_elem(0x0028, 0x0100, b'US', struct.pack('<H', 8))
+        + _dcm_elem(0x0028, 0x0101, b'US', struct.pack('<H', 8))
+        + _dcm_elem(0x0028, 0x0102, b'US', struct.pack('<H', 7))
+        + _dcm_elem(0x0028, 0x0103, b'US', struct.pack('<H', 0))
+        + _dcm_elem(0x7FE0, 0x0010, b'OB', pixels)
+    )
+    return preamble + meta + dataset
+
+
 def main():
     p, full = photo()
     put('photo.jpg', p)
@@ -826,6 +1049,11 @@ def main():
     put('note.7z', make_7z())
     put('Hello.class', make_java_class())
     put('pages.tiff', make_tiff())
+    put('tone.aiff', make_aiff())
+    put('tone.caf', make_caf())
+    put('tone.rf64', make_rf64())
+    put('disc.iso.slice', make_iso_slice())
+    put('synth.dcm', make_dicom())
 
 
 if __name__ == '__main__':
