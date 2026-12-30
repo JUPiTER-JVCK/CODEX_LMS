@@ -94,7 +94,7 @@ Run `python3 docs/anatomy/research/evtx-check.py` to emit and check both specime
 
 **Why is the event payload encoded as BinXML instead of plain XML text?** [SOURCE 1] Binary XML separates shared XML templates and element names from per-event substitution values, cutting log size and parsing time.
 
-**Does EVTX include a checksum?** [SOURCE 1] Yes: one CRC32 in the file header (offset `124`, covering bytes `0–119`) and two in each chunk header — one for the chunk header (offset `124`, covering chunk bytes `0–119` and `128–511`) and one for the event records (offset `52`, covering bytes from `512` up to, but excluding, `FreeSpaceOffset`).
+**Does EVTX include a checksum?** [SOURCE 1] Yes: one CRC32 in the file header (offset `124`, covering bytes `0–119`) and two in each chunk header: one for the chunk header (offset `124`, covering chunk bytes `0–119` and `128–511`) and one for the event records (offset `52`, covering bytes from `512` up to, but excluding, `FreeSpaceOffset`).
 
 ## Web references
 

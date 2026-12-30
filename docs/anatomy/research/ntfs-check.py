@@ -41,14 +41,14 @@ def make_boot():
     s.add("hdr", "Volume serial number", "0x123456789ABCDEF0", "64-bit volume serial number.", b[72:80])
 
     s.group("Boot code and signature")
-    s.add("gap", "Checksum and boot code", "430 bytes (mkntfs non-bootable stub)",
-          "Unused 4-byte checksum field followed by mkntfs's default non-bootable message stub and zero padding.", b[80:510])
+    s.add("gap", "Checksum and boot code", "430 zero bytes",
+          "Unused 4-byte checksum field and 426-byte boot code area; both are zero in this sample, which contains no executable code.", b[80:510])
     s.add("sig", "Boot signature", "0x55 0xAA", "End-of-sector signature (0xAA55).", b[510:512])
 
     s.step("Volume Boot Record header", "Sector 0 begins with EB 52 90 and the 8-byte ASCII OEM ID 'NTFS    '.")
     s.step("BIOS Parameter Block", "Bytes 11–39 set 512-byte sectors and 8 sectors per cluster (4 KiB clusters).")
     s.step("NTFS extended BPB", "Bytes 40–79 point to $MFT at LCN 4 (byte offset 16,384), $MFTMirr at LCN 511, 1,024-byte MFT records (-10) and serial 0x123456789ABCDEF0.")
-    s.step("Boot code and signature", "Bytes 80–511 hold mkntfs's non-bootable stub, zero padding and the 0x55 0xAA boot signature.")
+    s.step("Boot code and signature", "Bytes 80–511 hold the zeroed 4-byte checksum field and 426-byte boot code area (no executable code in this sample), ending with the 0x55 0xAA boot signature.")
     return s
 
 
@@ -116,6 +116,7 @@ def build_verified_volume(img_path: Path):
             img[idx:idx + 8] = fixed_ft_bytes
             pos = idx + 8
     struct.pack_into("<Q", img, 72, FIXED_SERIAL)
+    img[80:510] = bytes(430)
     img[-512:] = img[:512]
     mftmirr_off = 511 * 4096
     img[mftmirr_off:mftmirr_off + 4096] = img[mft_off:mft_off + 4096]
@@ -125,7 +126,7 @@ def build_verified_volume(img_path: Path):
 
 def verify(boot, mft0):
     vb, m0 = bytes(boot.data), bytes(mft0.data)
-    require(len(vb) == 512 and vb[3:11] == b"NTFS    " and vb[510:512] == b"\x55\xaa", "Bad NTFS VBR")
+    require(len(vb) == 512 and vb[3:11] == b"NTFS    " and vb[80:510] == bytes(430) and vb[510:512] == b"\x55\xaa", "Bad NTFS VBR")
     require(len(m0) == 1024 and m0[:4] == b"FILE" and m0[510:512] == b"\x02\x00" and m0[1022:1024] == b"\x02\x00",
             "Bad NTFS MFT record")
     bps, spc = struct.unpack_from("<HB", vb, 11)
@@ -136,7 +137,7 @@ def verify(boot, mft0):
         with tempfile.TemporaryDirectory() as td:
             img_path = Path(td) / "ntfs.img"
             img = build_verified_volume(img_path)
-            require(bytes(img[:512]) == vb, "VBR cut-out does not match mkntfs volume")
+            require(bytes(img[:512]) == vb and bytes(img[-512:]) == vb, "VBR or backup VBR cut-out does not match mkntfs volume")
             require(bytes(img[mft_lcn * spc * bps:mft_lcn * spc * bps + 1024]) == m0,
                     "MFT0 cut-out does not match mkntfs volume")
             require(bytes(img[mft_lcn * spc * bps:mft_lcn * spc * bps + 4096])
