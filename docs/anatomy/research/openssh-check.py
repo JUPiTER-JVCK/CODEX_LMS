@@ -17,7 +17,7 @@ SEED = b"CODEX SAMPLE KEY - DO NOT USE IT"
 
 def make_sample():
     b = OPENSSH_KEY
-    s = Sample("sample_ed25519", "openssh")
+    s = Sample("sample_ed25519.bin", "openssh")
 
     s.group("OpenSSH header")
     s.add("sig", "AUTH_MAGIC", "openssh-key-v1\\0", "15-byte magic identifying OpenSSH private key v1.", b[0:15])

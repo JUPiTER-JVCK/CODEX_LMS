@@ -4,7 +4,7 @@
 
 **Extension and MIME type.** `.plist`, `application/x-plist` (or `application/octet-stream`).
 
-**Specification.** [SOURCE 1] Python 3.12 `plistlib` documentation and Apple’s open-source `CFBinaryPList.c` format notes. (Note: `raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c` was not directly accessible in this session; verified against Python’s `plistlib.loads`.)
+**Specification.** [SOURCE 1] Apple’s open-source CoreFoundation `CFBinaryPList.c` header format comment (lines 239–284) and trailer serialisation, with [SOURCE 2] Python 3.12 `plistlib` documentation; verified against Python’s `plistlib.loads`.
 
 **Posters.** [TESTED] none.
 
@@ -62,8 +62,9 @@ Run `python3 docs/anatomy/research/bplist-check.py` to emit and check this speci
 
 **How are strings stored?** [SOURCE 1] Marker nibble `5` stores ASCII strings and nibble `6` stores UTF-16BE strings; nibble `F` in the low bits introduces a following integer length.
 
-**Does `bplist00` include a checksum?** [SOURCE 1] No. Integrity is checked by verifying header magic and trailer table bounds.
+**Does `bplist00` include a checksum?** [SOURCE 1] No. A reader can check that the header and trailer make sense, but a changed value inside goes unnoticed.
 
 ## Web references
 
-- [SOURCE 1] [Python 3.12 `plistlib` documentation](https://docs.python.org/3.12/library/plistlib.html)
+- [SOURCE 1] [Apple CoreFoundation `CFBinaryPList.c`](https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c) (opened 2026-12-30; header format comment lines 239–284 and trailer serialisation lines 660–710)
+- [SOURCE 2] [Python 3.12 `plistlib` documentation](https://docs.python.org/3.12/library/plistlib.html) (opened 2026-12-30; binary property list format)
