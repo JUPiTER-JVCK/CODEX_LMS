@@ -34,6 +34,7 @@ blocks = [
     P('Earlier in [Sound](#sound/smaller), you saw how FLAC compresses sound losslessly by predicting samples and storing the miss. On disk, a native FLAC file begins with `fLaC` followed by metadata blocks, each starting with a byte whose top bit marks the last block and whose lower seven bits give the type. First comes the mandatory 34-byte `STREAMINFO` block (rate, channels, bit depth, sample count and an MD5 hash of the decoded audio), then here a `VORBIS_COMMENT` block whose string lengths switch to little-endian, and finally one audio frame guarded by CRC-8 on its header and CRC-16 over the whole frame.'),
     WIDGET('fmtanat',
            samples=samples.samples('flac'),
+           select='Signature',
            title='Inside a FLAC file',
            sub='A 90-byte native FLAC file: fLaC signature, STREAMINFO, VORBIS_COMMENT and one 16-sample constant audio frame with valid CRC-8 and CRC-16.'),
 
@@ -41,6 +42,7 @@ blocks = [
     P('Ogg is a codec-independent wrapper that carries streams as self-contained **pages** rather than one big block; each page starts with `OggS`, a version byte (`0`) and header flags marking the start (`BOS`, `0x02`) or end (`EOS`, `0x04`) of a logical stream. A 64-bit **granule position** tracks progress in codec units (sample counts for Opus), and a **segment table** chops packets into 255-byte pieces so long packets can span pages. Every page carries a non-reflected CRC-32 using polynomial `0x04C11DB7`, computed with the checksum field zeroed; the sample wraps an `OpusHead` and `OpusTags` pair plus one tiny Opus packet.'),
     WIDGET('fmtanat',
            samples=samples.samples('ogg'),
+           select='Capture pattern',
            title='Inside an Ogg stream',
            sub='A 141-byte Ogg file with three CRC-checked pages carrying an OpusHead, OpusTags and one Opus packet.'),
 
@@ -48,6 +50,7 @@ blocks = [
     P('Earlier chapters name AAC as a lossy audio codec in [Sound](#sound/reference) and [Bluetooth](#ble/a2dp). When streamed without an MP4 wrapper, AAC uses **ADTS** (Audio Data Transport Stream): a repeating 7-byte header whose fields pack across byte boundaries, starting with twelve 1-bits (`0xFFF`). An optional 16-bit CRC extends the header, though it is absent here. The sample holds two identical mono AAC-LC frames at 44,100 Hz with `protection_absent` set to `1` (no CRC) and buffer fullness set to `0x7FF`, which signals variable bit rate.'),
     WIDGET('fmtanat',
            samples=samples.samples('aac'),
+           select='Sync word',
            title='Inside an ADTS AAC stream',
            sub='A 26-byte ADTS stream with two 13-byte silent mono AAC-LC frames at 44,100 Hz (no CRC, VBR fullness 0x7FF).'),
 
@@ -55,6 +58,7 @@ blocks = [
     P('[Video](#video/containers) introduced Matroska as the container behind WebM. Its bytes follow **EBML** (Extensible Binary Meta Language), a binary tree where every element is a variable-length ID, a variable-length size and a payload. The sample opens with an `EBML` header naming `docType` `"matroska"`, then one `Segment` containing `Info` (timestamp scale and app names), `Tracks` (one uncompressed PCM audio track) and a `Cluster` holding one `SimpleBlock` frame.'),
     WIDGET('fmtanat',
            samples=samples.samples('mkv'),
+           select='EBML',
            title='Inside a Matroska file',
            sub='A 145-byte Matroska container built from nested EBML elements: EBML header, Segment, Info, Tracks and one Cluster.'),
 
@@ -62,6 +66,7 @@ blocks = [
     P('Earlier in [Codes](#codes/real), `xz -9` appeared as a compression benchmark, and [File Formats](#formats/packages) listed `.xz` as a Debian archive wrapper. An `.xz` stream begins with a 12-byte header (`FD 37 7A 58 5A 00`) and ends with a 12-byte footer (`YZ`, `59 5A`). Every section in between is padded to a multiple of 4 bytes. The footer stores a **backward size** so a reader can jump straight back to the `Index` of blocks without scanning forward, and five checksums protect the stream: four CRC-32s plus a block CRC-64. Because the sample payload is only 17 bytes, LZMA2 stores it uncompressed inside a stored chunk (`0x01`), making the framing easy to read.'),
     WIDGET('fmtanat',
            samples=samples.samples('xz'),
+           select='Signature',
            title='Inside an XZ file',
            sub='A 76-byte .xz file made with Python lzma: stream header, LZMA2 stored block, CRC-64, index and YZ footer.'),
 
@@ -69,6 +74,7 @@ blocks = [
     P('A `.7z` archive begins with a 32-byte signature header (`37 7A BC AF 27 1C` and format version `0.4`), yet its file directory normally sits at the end so the writer can stream packed data in a single pass. A `Next header offset` (counted from byte 32) jumps past the packed bytes to the directory, while two CRC-32s guard both the start header fields and the end directory. Inside the directory, single-byte property IDs introduce `Pack info`, `Unpack info` (a folder chain using the `Copy` coder here) and `Files info` carrying the UTF-16LE file name `note.txt`.'),
     WIDGET('fmtanat',
            samples=samples.samples('sevenzip'),
+           select='Signature',
            title='Inside a 7-Zip archive',
            sub='A 101-byte uncompressed .7z archive: 32-byte signature header pointing past the data to the end directory naming note.txt.'),
 
@@ -76,13 +82,15 @@ blocks = [
     P('In [File Formats](#formats/mac-formats), a Mach-O universal binary opens with `CA FE BA BE`, and the [signature lab](#formats/magic) flags those same four bytes when a reader drops a matching file because Java class files share them. Readers inspect the next four bytes to tell them apart: `minor_version` (`0`) and `major_version` (`65`, meaning Java 21). Every multi-byte integer is big-endian, followed by a 1-based **constant pool** holding class names, descriptors and strings, then access flags, fields, methods and attributes. In the `Code` attribute of each method, the explorer decodes the JVM **bytecode** instructions one by one, showing the `add` method as `iload_0`, `iload_1`, `iadd`, `ireturn`.'),
     WIDGET('fmtanat',
            samples=samples.samples('class'),
+           select='Magic',
            title='Inside a Java class file',
-           sub='A 164-byte Java 21 class file compiled from a four-line class, with its constant pool and decoded add bytecode.'),
+           sub='A 164-byte Java 21 class file compiled from a small class, with its constant pool and decoded add bytecode.'),
 
     H3('TIFF (`.tiff`)', 'explorer-tiff'),
     P('[File Formats](#formats/metadata) showed a single TIFF structure inside a photo\'s Exif block, and [Digital Images](#images/practice) parsed an `II*\\0` header and 12-byte tag entries inside a DNG raw file. A standalone TIFF uses the exact same 8-byte header (`II` for little-endian or `MM` for big-endian, magic `42`, and the offset of `IFD0`), but adds a **Next IFD offset** at the end of every directory to chain multiple pages in one file. Here `IFD0` points to `IFD1` at offset `0x86`, `IFD1` ends with `0`, and values larger than four bytes (such as `BitsPerSample` and `ImageDescription`) live out of line and are reached by offset.'),
     WIDGET('fmtanat',
            samples=samples.samples('tiff'),
+           select='Byte order',
            title='Inside a two-page TIFF file',
            sub='A 304-byte little-endian TIFF 6.0 file chaining IFD0 to IFD1, with out-of-line tag data and two uncompressed 2x2 pixel strips.'),
 

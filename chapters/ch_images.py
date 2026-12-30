@@ -230,6 +230,17 @@ blocks = [
     H2('Inside a PNG: nothing is lost', 'png'),
     P('[File Formats](#formats/chunks) showed how PNG wraps data in chunks checked with a CRC-32, and [parse a PNG yourself](#formats/parse) walked those chunks to reach the `IDAT` bytes. Inside `IDAT` sits a [zlib-wrapped DEFLATE stream](#codes/lz), which finds repeated byte sequences and gives frequent bytes shorter codes. Raw raster pixels rarely repeat cleanly across smooth gradients, so PNG adds a reversible **row filter** before compression.'),
     P('Under filter method `0`, each scanline begins with a single filter-type byte chosen for that row. Filtering runs on raw bytes modulo 256, stepping left by the number of bytes per pixel (rounded up to 1); bytes left of the first pixel or above the first row count as zero. Subtracting a good prediction turns a steady slope into tiny near-zero residuals, which DEFLATE packs tightly. All five filters are lossless: the decoder adds the same prediction back to recover every original byte.'),
+    P('A row filter is like logging staircase heights by recording only the step from the stair beside it: instead of recording steadily climbing heights, you write a repeated small rise, which shrinks tightly and rebuilds the exact steps.'),
+    ASCII('''
+  Filter neighbours
+  ┌───┬───┐
+  │ c │ b │  b = above
+  ├───┼───┤  a = left
+  │ a │ x │  c = up-left
+  └───┴───┘  x = current
+
+  1-byte filter before each scanline
+    '''),
     TABLE(['Byte', 'Name', 'Predictor', 'Best suited for'],
           [['0', 'None', '`0` (raw bytes unchanged)', 'flat drawings and indexed palettes'],
            ['1', 'Sub', '`a` (left)', 'horizontal gradients'],
@@ -246,20 +257,19 @@ blocks = [
            ['6', 'Truecolour + alpha', '8, 16', 'optional hint', 'forbidden']],
           title='PNG colour types, bit depths and palette rules'),
     P('In `IHDR`, **bit depth** is the bits per sample, or per palette index for type 3, not the total bits per pixel. A **palette** (`PLTE`) stores up to 256 eight-bit RGB triplets, so repeated colours shrink to short indices. For transparency, PNG stores **unpremultiplied alpha**: colour samples are never multiplied by opacity, zero means transparent, and gamma is never applied to alpha. Without a full alpha channel, the optional `tRNS` chunk gives per-entry alpha for type 3 or a single transparent value for types 0 and 2.'),
-    P('To show a rough preview before the download finishes, PNG supports **Adam7** (interlace method 1). It splits an image into seven passes over a repeating 8 x 8 tile. Each pass is filtered as its own smaller image, which slightly expands most files, and tiny images skip empty passes with no filter byte. By contrast, a [progressive JPEG](#images/baseline-and-progressive) sends coarse-to-fine pattern scans of the whole picture rather than subsets of pixels.'),
-    P('PNG was designed as a patent-free replacement for GIF, whose little-endian layout appears in [Real files, byte by byte](#formats/anatomy). Each GIF frame is limited to a palette of at most 256 colours, 1-bit transparency (one transparent index) and LZW compression. PNG swaps LZW for DEFLATE, supports full truecolour and smooth alpha, and its third edition (June 2025) includes APNG chunks for lossless animation ([Which image format, and why](#images/which-format)).'),
-    P('A row filter is like logging staircase heights by recording only the step from the stair beside it: instead of recording steadily climbing heights, you write a repeated small rise, which shrinks tightly and rebuilds the exact steps.'),
+    P('To show a rough preview before the download finishes, PNG supports **Adam7** (interlace method 1). It splits an image into seven passes over a repeating 8 × 8 tile. Each pass is filtered as its own smaller image, which slightly expands most files, and tiny images skip empty passes with no filter byte. By contrast, a [progressive JPEG](#images/baseline-and-progressive) sends coarse-to-fine pattern scans of the whole picture rather than subsets of pixels.'),
     ASCII('''
-  Filter neighbours        Adam7 pass (8 x 8 tile)
-  ┌───┬───┐                1 6 4 6 2 6 4 6   pass 1: 1/64
-  │ c │ b │  b = above     7 7 7 7 7 7 7 7   pass 2: +1/64
-  ├───┼───┤  a = left      5 6 5 6 5 6 5 6   pass 3: +2/64
-  │ a │ x │  c = up-left   7 7 7 7 7 7 7 7   pass 4: +4/64
-  └───┴───┘  x = current   3 6 4 6 3 6 4 6   pass 5: +8/64
-                           7 7 7 7 7 7 7 7   pass 6: +16/64
-  1-byte filter before     5 6 5 6 5 6 5 6   pass 7: +32/64
-  each scanline            7 7 7 7 7 7 7 7   (64/64 done)
+  Adam7 pass (8 × 8 tile)
+  1 6 4 6 2 6 4 6   pass 1: 1/64
+  7 7 7 7 7 7 7 7   pass 2: +1/64
+  5 6 5 6 5 6 5 6   pass 3: +2/64
+  7 7 7 7 7 7 7 7   pass 4: +4/64
+  3 6 4 6 3 6 4 6   pass 5: +8/64
+  7 7 7 7 7 7 7 7   pass 6: +16/64
+  5 6 5 6 5 6 5 6   pass 7: +32/64
+  7 7 7 7 7 7 7 7   (64/64 done)
     '''),
+    P('PNG was designed as a patent-free replacement for GIF, whose little-endian layout appears in [Real files, byte by byte](#formats/anatomy). Each GIF frame is limited to a palette of at most 256 colours, 1-bit transparency (one transparent index) and LZW compression. PNG swaps LZW for DEFLATE, supports full truecolour and smooth alpha, and its third edition (June 2025) includes APNG chunks for lossless animation ([Which image format, and why](#images/which-format)).'),
     RUN('''import zlib
 
 def paeth(a, b, c):
@@ -305,7 +315,7 @@ for label, img in (('gradient+grain', make_gradient()),
     P('On the gradient with grain, `Sub` drops the size from 11,394 to 5,671 bytes, while `None` wins the flat drawing at 231 bytes. Remove the grain terms in `make_gradient` to watch `Paeth` (86 bytes) beat `Sub` (284). The exact byte counts can differ slightly with another zlib build, though the ordering stays the same. On the drawn desk from the JPEG lab (`desk-baseline.jpg`), `Paeth` drops RGB `IDAT` size from 42,495 to 32,984 bytes (22% smaller).'),
 
     H2('Inside a JPEG', 'jpeg'),
-    P('''At 6,220,800 bytes for one uncompressed 1920 × 1080 picture, storing raw pixels fills a disk quickly. JPEG (1992) shrinks that file by using two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves. Two of them can throw data away: shrinking the colour, and rounding after the division:'''),
+    P('''PNG loses nothing, which keeps screenshots and drawings razor sharp, but leaves a detailed photograph large because noisy pixels resist exact compression. JPEG (1992) trades exact fidelity for far smaller files by using two facts about eyes: we see detail in brightness far better than in colour, and we barely notice fine, busy detail. So an encoder makes six moves. Two of them can throw data away: shrinking the colour, and rounding after the division:'''),
     ASCII('''
       RGB pixels
       ──▶ ⟪c:YCbCr⟫                 split brightness (Y) from colour (Cb, Cr)
@@ -521,7 +531,7 @@ for label, img in (('gradient+grain', make_gradient()),
              ('Adam7 limits each image frame to 256 palette colours like a GIF', False),
              ('Adam7 premultiplies colours by alpha to speed up blurring steps', False),
              ('Adam7 drops odd rows on slow links to shrink the final PNG file', False)],
-            'Both show a preview early, but PNG sends subsets of pixels over an 8 x 8 tile and stays lossless, while progressive JPEG refines DCT pattern weights.')),
+            'Both show a preview early, but PNG sends subsets of pixels over an 8 × 8 tile and stays lossless, while progressive JPEG refines DCT pattern weights.')),
     PROJECT('images-project', 'Develop a raw photograph yourself', 'core', 90, ['struct', 'DNG', 'demosaicing', 'PNG'],
             P('You get a raw file, and you write the program that turns it into a picture. You need Python 3 and nothing else: no camera and no image library. The file comes from a made-up camera, 64 pixels wide and 48 high. It shows four grey patches, four coloured ones and a strip of one-pixel stripes. Because the scene is known, you can check every number.'),
             WIDGET('wavedl', title='Files for the project', about='The raw file and the frame of your program. Do not open the picture in another program yet.', files=[RAW, shipped('develop.py')]),
@@ -685,11 +695,11 @@ terms = [
     ('palette', 'a table of RGB colours (up to 256 entries in GIF and PNG PLTE chunks) referenced by pixel indices'),
     ('alpha channel', 'an extra sample per pixel storing opacity from 0 (fully transparent) to its maximum value (fully opaque)'),
     ('unpremultiplied alpha', 'storing a pixel\'s colour samples untouched by its opacity (used by PNG); also called straight or non-associated alpha'),
-    ('Adam7', 'PNG\'s 7-pass progressive interlacing pattern over a repeating 8 x 8 tile, sending 1/64 of pixels in the first pass'),
+    ('Adam7', 'PNG\'s 7-pass progressive interlacing pattern over a repeating 8 × 8 tile, sending 1/64 of pixels in the first pass'),
 ]
 
 CHAPTER = chapter('images', 'Digital Images: From Light to Numbers',
-                  'How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.', 'sound', 175,
+                  'How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.', 'sound', 180,
                   ['Follow a pixel from photons to number, and say what clipping loses',
                    'Demosaic a Bayer grid, and explain false colour',
                    'Convert between sRGB values and light',

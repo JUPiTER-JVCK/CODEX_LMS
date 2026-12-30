@@ -1,8 +1,8 @@
 # CODEX_LMS: file formats from `reading material.zip`
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
-> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved, Phase 0 checked, J1 approved at Gate 3, J2, J3, J5 and the JPEG/HEIC move approved at Gate 4, and J7 and J6a approved at Gate 2 on 30 December 2026.
-> Next: fix the J7 and J6a briefs, build J7 then J6a (Phase 3), and stop at Gate 4 for both.**
+> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved, Phase 0 checked, J1 approved at Gate 3, J2, J3, J5, the JPEG/HEIC move, J7 and J6a approved at Gate 4 on 30 December 2026.
+> This release holds J1, J2, J3, J5, J7, J6a and the move of JPEG and HEIC. The second group of J6 (AIFF, CAF, RF64, ISO 9660, UDF, DICOM) follows after it on a new branch. Currently preparing Phase 4 release (Gate 5).**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).

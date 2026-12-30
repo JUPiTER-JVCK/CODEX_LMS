@@ -5,6 +5,7 @@ CODEX_LMS is under the [MIT License](LICENSE). It contains or builds on the foll
 | Work | By | Licence | Where |
 | --- | --- | --- | --- |
 | [Apex](https://github.com/penpalabs/apex), 313 interactive protocol and system labs | pen-pal and the Apex contributors | MIT, [full text](packages/apex/vendor/LICENSE) | `packages/apex/`, `src/ws-apex.js`, `src/packs/apex.js.gz` |
+| File Anatomy format parsers (FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class, TIFF), adapted to strip Turkish text and tour code and run inside `fmtanat` | CycleChain | Apache-2.0, [full text](packages/fileanatomy/LICENSE) and [notice](packages/fileanatomy/NOTICE) | `packages/fileanatomy/`, `src/packs/anatomy.js.gz` |
 | [corkami/pics](https://github.com/corkami/pics), posters of file formats, reduced in size and converted to AVIF. Every card in the book names the author and links to the original | Ange Albertini | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `data/posters/` |
 | The idea of the poster generator, and the method of the polyglot builder, which follows [mitra](https://github.com/corkami/mitra). The code was written for this book | Ange Albertini | mitra: MIT | `labs/projects/poster/`, `src/ws-9-polybuild.js` |
 | [sql.js](https://github.com/sql-js/sql.js), SQLite compiled to WebAssembly | the sql.js authors. [SQLite](https://www.sqlite.org/copyright.html) itself is in the public domain | MIT | `src/packs/sqljs.js.gz`, `src/packs/sqlite.wasm.gz` |
