@@ -10,7 +10,7 @@
 
 ## Structure
 
-[TESTED] The 653-byte ZIM 6.1 sample has one text entry and eight required metadata entries, including a generated 48 × 48 PNG. Run `python3 docs/anatomy/research/zim-check.py`. The checker walks the indexes and blob offsets, recomputes the archive checksum and verifies the PNG CRCs and Adler-32. The libzim reader opened the text and all metadata, including the illustration.
+[TESTED] The 653-byte ZIM 6.1 sample uses a.txt as its main page and has eight required metadata entries, including a generated 48 × 48 PNG. Run `python3 docs/anatomy/research/zim-check.py`. The checker walks the indexes and blob offsets, recomputes the archive checksum and verifies the PNG CRCs and Adler-32. libzim opened the main page and all metadata. zimcheck 3.2.0 passed all checks with the `-A` option.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
@@ -25,7 +25,7 @@
 | 40 | 8 | len | Title index offset | [TESTED] Byte 174. Points to the legacy title index used here. |
 | 48 | 8 | len | Cluster pointer list offset | [TESTED] Byte 210. Points to the cluster index. |
 | 56 | 8 | len | MIME list offset | [TESTED] Byte 80. Begins just after the header. |
-| 64 | 4 | hdr | Main page | [TESTED] 0xFFFFFFFF. No main page is designated. |
+| 64 | 4 | hdr | Main page | [TESTED] Entry 0 (a.txt). Selects the main page by path index. |
 | 68 | 4 | hdr | Layout page | [TESTED] 0xFFFFFFFF. Deprecated field with the absent-page value. |
 | 72 | 8 | len | Checksum offset | [TESTED] Byte 637. Start of the final MD5 checksum. |
 | 80 | 11 | str | MIME type 0 | [TESTED] text/plain. NUL-terminated MIME type. |
@@ -133,22 +133,22 @@
 | 488 | 4 | len | Blob 7 offset | [TESTED] 162 bytes. Relative to the byte after the cluster information byte. |
 | 492 | 4 | len | Blob 8 offset | [TESTED] 171 bytes. Relative to the byte after the cluster information byte. |
 | 496 | 4 | len | End of last blob | [TESTED] 177 bytes. Relative to the byte after the cluster information byte. |
-| 500 | 7 | str | Blob contents | [TESTED] wave A followed by LF. Stored as 7 bytes. |
-| 507 | 5 | str | Blob contents | [TESTED] Codex. Stored as 5 bytes. |
-| 512 | 10 | str | Blob contents | [TESTED] 2026-12-30. Stored as 10 bytes. |
-| 522 | 21 | str | Blob contents | [TESTED] A small text archive.. Stored as 21 bytes. |
-| 543 | 70 | dat | Blob contents | [TESTED] A 48 × 48 greyscale PNG. Stored as 70 bytes. |
-| 613 | 3 | str | Blob contents | [TESTED] eng. Stored as 3 bytes. |
-| 616 | 6 | str | Blob contents | [TESTED] wave_a. Stored as 6 bytes. |
-| 622 | 9 | str | Blob contents | [TESTED] CODEX_LMS. Stored as 9 bytes. |
-| 631 | 6 | str | Blob contents | [TESTED] Wave A. Stored as 6 bytes. |
-| 637 | 16 | chk | MD5 | [TESTED] a8fbd3ab57aeba667141733accdb52ec. Computed over all preceding archive bytes. |
+| 500 | 7 | str | Blob 0: a.txt | [TESTED] wave A followed by LF. Stored as 7 bytes. |
+| 507 | 5 | str | Blob 1: Creator | [TESTED] Codex. Stored as 5 bytes. |
+| 512 | 10 | str | Blob 2: Date | [TESTED] 2026-12-30. Stored as 10 bytes. |
+| 522 | 21 | str | Blob 3: Description | [TESTED] A small text archive. Stored as 21 bytes. |
+| 543 | 70 | dat | Blob 4: Illustration_48x48@1 | [TESTED] A 48 × 48 greyscale PNG. Stored as 70 bytes. |
+| 613 | 3 | str | Blob 5: Language | [TESTED] eng. Stored as 3 bytes. |
+| 616 | 6 | str | Blob 6: Name | [TESTED] wave_a. Stored as 6 bytes. |
+| 622 | 9 | str | Blob 7: Publisher | [TESTED] CODEX_LMS. Stored as 9 bytes. |
+| 631 | 6 | str | Blob 8: Title | [TESTED] Wave A. Stored as 6 bytes. |
+| 637 | 16 | chk | MD5 | [TESTED] 4a64a20506954fd381a8c4a50144d2b7. Computed over all preceding archive bytes. |
 <!-- END GENERATED structure -->
 
 ## Reading tour
 
 <!-- BEGIN GENERATED tour -->
-1. [TESTED] Read the version and the offsets of the MIME list, indexes and archive checksum.
+1. [TESTED] Read the version and pointers. Main page index zero selects a.txt from the path index.
 2. [TESTED] Resolve the MIME types. Follow the first path pointer to the text entry and read its cluster and blob indexes.
 3. [TESTED] Read the first two blob offsets. Their difference gives the length of the text.
 4. [TESTED] Recompute the stored MD5 over the bytes preceding it.

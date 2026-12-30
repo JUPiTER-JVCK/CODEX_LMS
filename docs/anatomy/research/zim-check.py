@@ -8,7 +8,7 @@ import tempfile
 import uuid
 import zlib
 
-from research_model import Sample, bit, require
+from research_model import Sample, bit, outside, require
 
 
 FILE_UUID = uuid.UUID("12476789-abcd-4123-8def-0123456789ab")
@@ -77,7 +77,7 @@ def make_sample(entries):
     number(8, "len", "Title index offset", f"Byte {title_list}", "Points to the legacy title index used here.", title_list)
     number(8, "len", "Cluster pointer list offset", f"Byte {cluster_list}", "Points to the cluster index.", cluster_list)
     number(8, "len", "MIME list offset", f"Byte {mime_list}", "Begins just after the header.", mime_list)
-    number(4, "hdr", "Main page", "0xFFFFFFFF", "No main page is designated.", NO_PAGE)
+    number(4, "hdr", "Main page", "Entry 0 (a.txt)", "Selects the main page by path index.", 0)
     number(4, "hdr", "Layout page", "0xFFFFFFFF", "Deprecated field with the absent-page value.", NO_PAGE)
     number(8, "len", "Checksum offset", f"Byte {check_pos}", "Start of the final MD5 checksum.", check_pos)
 
@@ -119,13 +119,14 @@ def make_sample(entries):
     for i, (_, path, _, mime_index, content) in enumerate(entries):
         s.group(f"Blob {i} ({path.decode()})")
         val = "A 48 × 48 greyscale PNG" if mime_index else content.decode().replace("\n", " followed by LF")
-        s.add("dat" if mime_index else "str", "Blob contents", val, f"Stored as {len(content)} bytes.", content)
+        s.add("dat" if mime_index else "str", f"Blob {i}: {path.decode()}", val,
+              f"Stored as {len(content)} bytes.", content)
 
     s.group("Archive checksum")
     checksum = hashlib.md5(s.data, usedforsecurity=False).digest()
     s.add("chk", "MD5", checksum.hex(), "Computed over all preceding archive bytes.", checksum)
 
-    s.step("ZIM header", "Read the version and the offsets of the MIME list, indexes and archive checksum.")
+    s.step("ZIM header", "Read the version and pointers. Main page index zero selects a.txt from the path index.")
     s.step("MIME list", "Resolve the MIME types. Follow the first path pointer to the text entry and read its cluster and blob indexes.",
            through="Directory entry a.txt")
     s.step("Cluster offset table", "Read the first two blob offsets. Their difference gives the length of the text.",
@@ -155,8 +156,9 @@ def verify_png(content):
 
 def verify(s, entries):
     b = s.data
-    count, clusters, path_list, title_list, cluster_list, mime_list, _, _, check_pos = struct.unpack_from(
+    count, clusters, path_list, title_list, cluster_list, mime_list, main_page, _, check_pos = struct.unpack_from(
         "<IIQQQQIIQ", b, 24)
+    require(main_page == 0 and entries[main_page][1] == PATH, "Bad main page index")
     require(count == len(entries) and clusters == 1, "Wrong entry or cluster count")
     require(b[mime_list:path_list] == b"\0".join(MIMES) + b"\0\0", "Bad MIME list")
     require(list(struct.unpack_from(f"<{count}I", b, title_list)) == list(range(count)), "Bad title index")
@@ -179,11 +181,18 @@ def verify(s, entries):
         from libzim.reader import Archive
     except (ImportError, OSError) as exc:
         print(f"SKIP libzim: {exc}", file=sys.stderr)
-        return
+        Archive = None
     with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
         path = Path(folder) / s.filename
         path.write_bytes(b)
+        result = outside(["zimcheck", "-A", str(path)], b"")
+        if result is not None:
+            print("PASS zimcheck -A", file=sys.stderr)
+        if Archive is None:
+            return
         archive = Archive(path)
+        require(archive.has_main_entry and archive.main_entry.path == PATH.decode(),
+                "libzim opened a different main page")
         require(archive.check(), "libzim rejected the checksum")
         item = archive.get_entry_by_path(PATH.decode()).get_item()
         require(item.title == TITLE.decode() and item.mimetype == MIMES[0].decode() and bytes(item.content) == PAYLOAD,

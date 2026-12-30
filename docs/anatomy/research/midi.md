@@ -2,9 +2,9 @@
 
 **Summary.** [SOURCE 1] A Standard MIDI File stores timed events. A track can carry note messages, tempo changes and other instructions for a sequencer or instrument.
 
-**Extension and MIME type.** [SOURCE 3] `.mid` and `.midi`, commonly `audio/midi`.
+**Extension and MIME type.** [SOURCE 2] `.mid` and `.midi`, commonly `audio/midi`.
 
-**Specification.** [SOURCE 1] MIDI Manufacturers Association RP-001, *Standard MIDI Files 1.0*, revised February 1996. The PDF linked from the official MIDI Association page opened without an account. [SOURCE 2]
+**Specification.** [SOURCE 1] MIDI Manufacturers Association RP-001, *Standard MIDI Files 1.0*, revised February 1996. The PDF linked from the official MIDI Association page opened without an account.
 
 **Posters.** [TESTED] `midi`. The related `rmi` poster shows a RIFF wrapper around an SMF.
 
@@ -72,6 +72,5 @@
 
 ## Web references
 
-- [SOURCE 1] [MIDI Manufacturers Association RP-001 PDF](https://drive.usercontent.google.com/download?id=1t4jcCCKoi5HMi7YJ6skvZfKcefLhhOgU&export=download)
-- [SOURCE 2] [MIDI Association Standard MIDI Files specification page](https://midi.org/standard-midi-files-specification)
-- [SOURCE 3] [Apache Tika media type definitions](https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml)
+- [SOURCE 1] [MIDI Association Standard MIDI Files specification page](https://midi.org/standard-midi-files-specification)
+- [SOURCE 2] [Apache Tika media type definitions](https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml)
