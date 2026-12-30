@@ -167,6 +167,16 @@ def run_research_checker(key):
     return json.loads(res.stdout)
 
 
+def normalize_samples(payload):
+    """Accept both legacy single-sample JSON and frozen {'samples': [...]} JSON."""
+    if isinstance(payload, dict) and "samples" in payload:
+        samples = payload["samples"]
+        if not isinstance(samples, list) or not samples:
+            raise ValueError("research checker returned empty or invalid 'samples' list")
+        return samples
+    return [payload]
+
+
 def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
                 sample_label, sample_desc=None, spec_intro, spec_mapped,
                 spec_limits, spec_links, faq, links, imhex_topic=None,
@@ -176,10 +186,29 @@ def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
     args = parser.parse_args(argv)
 
     payload = run_research_checker(key)
-    raw = bytes.fromhex(payload["hex"])
-    if len(raw) != payload["size"]:
-        raise ValueError(f"{key}: checker size mismatch {len(raw)} != {payload['size']}")
-    model = payload["model"]
+    raw_samples = normalize_samples(payload)
+    built_samples = []
+    total_bytes = 0
+    total_fields = 0
+    for idx, item in enumerate(raw_samples):
+        raw = bytes.fromhex(item["hex"])
+        if len(raw) != item["size"]:
+            raise ValueError(f"{key}: checker size mismatch {len(raw)} != {item['size']}")
+        model = item["model"]
+        sample_id = "sample" if idx == 0 else item.get("id") or Path(item["file"]).stem
+        label = sample_label if idx == 0 else (item.get("label") or Path(item["file"]).name)
+        desc = sample_desc if idx == 0 else item.get("note")
+        built_samples.append({
+            "id": sample_id,
+            "file": item["file"],
+            "label": label,
+            **({"note": desc} if desc else {}),
+            "bytes": len(raw),
+            "b64": base64.b64encode(raw).decode("ascii"),
+            "model": model,
+        })
+        total_bytes += len(raw)
+        total_fields += len(model["fields"])
     entry = {
         "name": name,
         "category": category,
@@ -188,17 +217,7 @@ def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
         "summary": summary,
         "sampleNote": sample_note,
         "own": True,
-        "samples": [
-            {
-                "id": "sample",
-                "file": payload["file"],
-                "label": sample_label,
-                **({"note": sample_desc} if sample_desc else {}),
-                "bytes": len(raw),
-                "b64": base64.b64encode(raw).decode("ascii"),
-                "model": model,
-            }
-        ],
+        "samples": built_samples,
         "spec": {
             "intro": list(spec_intro),
             "mapped": list(spec_mapped),
@@ -221,7 +240,7 @@ def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
         if old != text:
             print(f"{out_path.relative_to(ROOT)} is out of date: run python3.12 tools/anatomy_own/{key}.py", file=sys.stderr)
             sys.exit(1)
-        print(f"{key}: ok ({len(raw)} bytes, {len(model['fields'])} fields)")
+        print(f"{key}: ok ({total_bytes} bytes, {total_fields} fields)")
     else:
         out_path.write_text(text, encoding="utf-8")
-        print(f"wrote {out_path.relative_to(ROOT)} ({len(raw)} bytes, {len(model['fields'])} fields)")
+        print(f"wrote {out_path.relative_to(ROOT)} ({total_bytes} bytes, {total_fields} fields)")
