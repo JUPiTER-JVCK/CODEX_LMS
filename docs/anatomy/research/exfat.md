@@ -25,8 +25,8 @@ Run `python3 docs/anatomy/research/exfat-check.py` to emit and check this specim
 | ---: | ---: | --- | --- | --- |
 | 0 | 3 | hdr | JumpBoot | [TESTED] EB 76 90. Mandatory x86 jump instruction. |
 | 3 | 8 | sig | FileSystemName | [TESTED] EXFAT   . 8-byte ASCII signature ('EXFAT' + 3 spaces). |
-| 11 | 53 | gap | MustBeZero | [TESTED] 53 zero bytes. Covers the legacy FAT12/16/32 BPB range so legacy FAT drivers reject the volume. |
-| 64 | 8 | len | PartitionOffset | [TESTED] 0 sectors. 64-bit starting sector of the partition on media. |
+| 11 | 53 | gap | MustBeZero | [TESTED] 53 zero bytes. Covers the legacy FAT12/16/32 BPB range to help prevent older FAT drivers from mistaking the sector for a valid FAT BPB. |
+| 64 | 8 | len | PartitionOffset | [TESTED] 0 (ignore this field). 64-bit media-relative starting sector; 0 is a sentinel telling implementations to ignore this field. |
 | 72 | 8 | len | VolumeLength | [TESTED] 8,192 sectors (4 MiB). 64-bit total sector count of the full volume. |
 | 80 | 4 | len | FatOffset | [TESTED] Sector 24. Sector offset of the first FAT (after Main and Backup boot regions). |
 | 84 | 4 | len | FatLength | [TESTED] 8 sectors. Length of each FAT in sectors. |
@@ -49,29 +49,29 @@ Run `python3 docs/anatomy/research/exfat-check.py` to emit and check this specim
 ## Reading tour
 
 <!-- BEGIN GENERATED tour -->
-1. [TESTED] Bytes 0–63 open with EB 76 90, 'EXFAT   ' and 53 zero bytes that deliberately blank out the old FAT BPB area.
-2. [TESTED] Bytes 64–99 define the 64-bit volume length (8,192 sectors = 4 MiB), FAT at sector 24, cluster heap at sector 32, 1,020 clusters and root directory at cluster 4.
+1. [TESTED] Bytes 0–63 open with EB 76 90, 'EXFAT   ' and 53 zero bytes that blank out the old FAT BPB area.
+2. [TESTED] Bytes 64–99 define PartitionOffset (0, ignored), the 64-bit volume length (8,192 sectors = 4 MiB), FAT at sector 24, cluster heap at sector 32, 1,020 clusters and root directory at cluster 4.
 3. [TESTED] Bytes 100–119 store serial 0x12345678, revision 1.0, power-of-two shifts (2 to the power of 9 = 512 B/sector, 2 to the power of 3 = 8 sectors/cluster) and 1 FAT.
 4. [TESTED] Bytes 120–511 end with 390 bytes of 0xF4 (HLT) boot-code fill and the mandatory 0x55 0xAA signature.
 <!-- END GENERATED tour -->
 
 ## Limits
 
-- [SOURCE 1] Bytes `11–63` (`MustBeZero`) intentionally zero out the legacy FAT BPB range so older FAT12/16/32 drivers cannot misidentify an exFAT volume.
+- [SOURCE 1] Bytes `11–63` (`MustBeZero`) blank out the legacy FAT BPB range to help prevent older FAT12/16/32 drivers from mistaking the sector for a valid FAT BPB.
 - [SOURCE 1] Sector and cluster sizes are stored as log2 shifts (`BytesPerSectorShift` 9–12 for 512–4,096 B; combined shifts at most 25, capping cluster size at 32 MiB).
 - [SOURCE 1] The full Main Boot Region spans 12 sectors (sectors `0–11`), ending with a 32-bit rotating checksum repeated across sector 11; a full Backup Boot Region follows at sectors `12–23`.
 - [TESTED] This sample is a 512-byte cut-out (sector 0) from a 4 MiB volume and cannot be opened as a disk.
 
 ## Questions and answers
 
-**Why are bytes 11 to 63 required to be zero?** [SOURCE 1] They overlap the BIOS Parameter Block of FAT12/16/32. Zeroing them guarantees that legacy FAT drivers see invalid BPB geometry and refuse to mount the volume as FAT.
+**Why are bytes 11 to 63 required to be zero?** [SOURCE 1] They overlap the BIOS Parameter Block of FAT12/16/32. The zero bytes help prevent older FAT drivers from mistaking the sector for a valid FAT BPB.
 
 **How does exFAT store sector and cluster sizes?** [SOURCE 1] As base-2 exponents: `BytesPerSectorShift = 9` means 2 to the power of 9 = 512 bytes per sector, and `SectorsPerClusterShift = 3` means 2 to the power of 3 = 8 sectors (4,096 bytes) per cluster.
 
-**Why does exFAT need only one FAT by default?** [SOURCE 1] Free-space tracking moves to an Allocation Bitmap file, and contiguous files set a `NoFatChain` flag so the driver skips FAT lookups altogether.
+**Why does exFAT need only one FAT by default?** [SOURCE 1] The Allocation Bitmap tracks allocation. When a contiguous allocation is marked `NoFatChain=1`, its cluster run is inferred without consulting the FAT (a FAT chain can still describe contiguous clusters, and the root directory uses an active-FAT chain).
 
 **Does exFAT include a checksum?** [SOURCE 1] Yes, for metadata: sector 11 of the 12-sector boot region repeats a 32-bit rotating checksum over sectors `0–10` (excluding `VolumeFlags` and `PercentInUse`), directory entry sets carry 16-bit checksums, and the Up-case Table carries a 32-bit checksum. File data itself is not checksummed.
 
 ## Web references
 
-- [SOURCE 1] [Microsoft exFAT File System Specification](https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification) (opened 2026-12-30; Section 3.1 Main Boot Sector Table 4, Section 3.3 Boot Checksum, and Section 7 Directory Structure)
+- [SOURCE 1] [Microsoft exFAT File System Specification](https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification) (opened 2026-12-30; Section 3.1 Main Boot Sector Table 4, Section 3.3 Boot Checksum, and Section 6–7 Allocation Bitmap and Directory Structure)
