@@ -1,0 +1,406 @@
+{
+ "name": "EVTX",
+ "category": "disks",
+ "exts": [
+  "evtx"
+ ],
+ "mime": "application/octet-stream",
+ "summary": "Windows XML Event Log (`EVTX`) stores system and security logs as a 4,096-byte `ElfFile\\0` header block followed by 64 KiB `ElfChnk\\0` chunks, each containing CRC32-protected `**\\0\\0` event records encoded in Binary XML (`BinXML`).",
+ "sampleNote": "A minimal valid EVTX file is 68 KiB (69,632 bytes: one 4,096-byte header block plus one 65,536-byte chunk), so both samples are cut-outs taken from a full 69,632-byte synthetic EVTX file: `sample_evtx_header.bin` (128 bytes, original offset 0) is the active file header, and `sample_evtx_chunk.bin` (772 bytes, original offset 4,096) is the 512-byte chunk header plus the 260-byte event record #1. Neither cut-out can be opened as a complete `.evtx` log on its own because the zero padding to 4,096 bytes and 65,536 bytes is omitted. Opening an EVTX file of your own shows its raw bytes; this sheet has no built-in parser for other EVTX files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample_evtx_header.bin",
+   "label": "File header cut-out (128 bytes, offset 0)",
+   "note": "Active 128-byte ElfFile header cut-out from a 69,632-byte synthetic EVTX file (cannot be opened on its own).",
+   "bytes": 128,
+   "b64": "RWxmRmlsZQAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAACAAAAAAQADAAAQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAY/9A=",
+   "model": {
+    "fmt": "evtx",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 8,
+      "k": "sig",
+      "name": "Signature",
+      "val": "ElfFile\\0",
+      "desc": "8-byte ASCII signature identifying a Windows XML Event Log.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 8,
+      "k": "hdr",
+      "name": "First chunk number",
+      "val": "0",
+      "desc": "64-bit index of the oldest active 64 KiB chunk.",
+      "gi": 0
+     },
+     {
+      "o": 16,
+      "n": 8,
+      "k": "hdr",
+      "name": "Last chunk number",
+      "val": "0",
+      "desc": "64-bit index of the newest 64 KiB chunk.",
+      "gi": 0
+     },
+     {
+      "o": 24,
+      "n": 8,
+      "k": "hdr",
+      "name": "Next record identifier",
+      "val": "2",
+      "desc": "Next event record ID to be assigned.",
+      "gi": 0
+     },
+     {
+      "o": 32,
+      "n": 4,
+      "k": "len",
+      "name": "Header size",
+      "val": "128 bytes",
+      "desc": "Active file header size in bytes.",
+      "gi": 0
+     },
+     {
+      "o": 36,
+      "n": 4,
+      "k": "hdr",
+      "name": "Version (minor / major)",
+      "val": "3.1",
+      "desc": "Minor version 1, major version 3 (EVTX).",
+      "gi": 0
+     },
+     {
+      "o": 40,
+      "n": 2,
+      "k": "len",
+      "name": "Header block size",
+      "val": "4,096 bytes",
+      "desc": "Total size of the file header block before Chunk 0.",
+      "gi": 0
+     },
+     {
+      "o": 42,
+      "n": 2,
+      "k": "len",
+      "name": "Number of chunks",
+      "val": "1 chunk",
+      "desc": "Count of 64 KiB chunks in the full file.",
+      "gi": 0
+     },
+     {
+      "o": 44,
+      "n": 76,
+      "k": "gap",
+      "name": "Unused header bytes",
+      "val": "76 zero bytes",
+      "desc": "Reserved padding before flags and checksum.",
+      "gi": 0
+     },
+     {
+      "o": 120,
+      "n": 4,
+      "k": "hdr",
+      "name": "File flags",
+      "val": "0x00000000 (clean)",
+      "desc": "Bit 0 = dirty, bit 1 = log full.",
+      "gi": 0
+     },
+     {
+      "o": 124,
+      "n": 4,
+      "k": "chk",
+      "name": "Checksum",
+      "val": "0xD0FF1810",
+      "desc": "CRC32 over bytes 0–119 of the file header.",
+      "gi": 0
+     }
+    ],
+    "groups": [
+     {
+      "name": "EVTX file header (bytes 0–127 of 4,096-byte header block)",
+      "o": 0,
+      "n": 128,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 128,
+      "say": "The file opens with 'ElfFile\\0', version 3.1, 1 chunk, 4,096-byte header block size and CRC32 0xD0FF1810 over bytes 0–119."
+     }
+    ]
+   }
+  },
+  {
+   "id": "chunk",
+   "file": "sample_evtx_chunk.bin",
+   "label": "Chunk 0 header and event record #1 cut-out (772 bytes, original offset 4,096)",
+   "note": "512-byte ElfChnk header plus 260-byte event record #1 cut-out from offset 4,096 of the same 69,632-byte file (cannot be opened on its own).",
+   "bytes": 772,
+   "b64": "RWxmQ2huawABAAAAAAAAAAEAAAAAAAAAAQAAAAAAAAABAAAAAAAAAIAAAAAAAgAABAMAAO+xsMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJI2pykAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqKgAABAEAAAEAAAAAAAAAAEC6GeBb2wEPAQEADAF4VjQSJgIAAAAAAAB4VjQSvJrw3hI0VniavN7wnQAAAA8BAQAB//+RAAAATQIAAAAAAAC6DAUARQB2AGUAbgB0AAAAAgH//3AAAABtAgAAAAAAAG9UBgBTAHkAcwB0AGUAbQAAAAIB//8iAAAAjwIAAAAAAAD1YQcARQB2AGUAbgB0AEkARAAAAAINAAAGBAH//yQAAAC4AgAAAAAAADtuCABDAG8AbQBwAHUAdABlAHIAAAACDQEAAQQEBAACAAAAAgAGABQAAQDoA0MATwBEAEUAWAAtAEgATwBTAFQAAAAABAEAAA==",
+   "model": {
+    "fmt": "evtx",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 8,
+      "k": "sig",
+      "name": "Signature",
+      "val": "ElfChnk\\0",
+      "desc": "8-byte ASCII chunk signature.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 16,
+      "k": "hdr",
+      "name": "First / last event record numbers",
+      "val": "1 / 1",
+      "desc": "64-bit sequential record numbers in this chunk.",
+      "gi": 0
+     },
+     {
+      "o": 24,
+      "n": 16,
+      "k": "hdr",
+      "name": "First / last event record IDs",
+      "val": "1 / 1",
+      "desc": "64-bit event record identifiers in this chunk.",
+      "gi": 0
+     },
+     {
+      "o": 40,
+      "n": 4,
+      "k": "len",
+      "name": "Header size",
+      "val": "128 bytes",
+      "desc": "Fixed chunk header metadata size.",
+      "gi": 0
+     },
+     {
+      "o": 44,
+      "n": 8,
+      "k": "len",
+      "name": "Last record / free space offsets",
+      "val": "512 / 772",
+      "desc": "Chunk-relative byte offsets of last record and free space.",
+      "gi": 0
+     },
+     {
+      "o": 52,
+      "n": 4,
+      "k": "chk",
+      "name": "Event records checksum",
+      "val": "0xC0B0B1EF",
+      "desc": "CRC32 over bytes 512–771 (all event records in the chunk).",
+      "gi": 0
+     },
+     {
+      "o": 56,
+      "n": 68,
+      "k": "gap",
+      "name": "Reserved and flags",
+      "val": "68 zero bytes",
+      "desc": "Unused bytes (56–119) and chunk flags (120–123).",
+      "gi": 0
+     },
+     {
+      "o": 124,
+      "n": 4,
+      "k": "chk",
+      "name": "Chunk header checksum",
+      "val": "0x29A73692",
+      "desc": "CRC32 over chunk bytes 0–119 concatenated with 128–511.",
+      "gi": 0
+     },
+     {
+      "o": 128,
+      "n": 384,
+      "k": "gap",
+      "name": "Common string and template tables",
+      "val": "384 zero bytes",
+      "desc": "64 string table offsets (256 B) and 32 template offsets (128 B).",
+      "gi": 0
+     },
+     {
+      "o": 512,
+      "n": 4,
+      "k": "sig",
+      "name": "Record signature",
+      "val": "**\\0\\0 (0x00002A2A)",
+      "desc": "4-byte event record start marker.",
+      "gi": 1
+     },
+     {
+      "o": 516,
+      "n": 4,
+      "k": "len",
+      "name": "Record size",
+      "val": "260 bytes",
+      "desc": "Total size of this event record including trailing size copy.",
+      "gi": 1
+     },
+     {
+      "o": 520,
+      "n": 8,
+      "k": "hdr",
+      "name": "Event record ID",
+      "val": "1",
+      "desc": "64-bit unique event record identifier.",
+      "gi": 1
+     },
+     {
+      "o": 528,
+      "n": 8,
+      "k": "hdr",
+      "name": "Written timestamp",
+      "val": "2025-01-01 00:00:00 UTC",
+      "desc": "Windows FILETIME (100-ns ticks since 1601-01-01).",
+      "gi": 1
+     },
+     {
+      "o": 536,
+      "n": 232,
+      "k": "dat",
+      "name": "BinXML template and substitutions",
+      "val": "Event/System (232 bytes)",
+      "desc": "BinXML TemplateInstance for <Event><System><EventID>1000</EventID><Computer>CODEX-HOST</Computer></System></Event>.",
+      "gi": 1
+     },
+     {
+      "o": 768,
+      "n": 4,
+      "k": "len",
+      "name": "Trailing size copy",
+      "val": "260 bytes",
+      "desc": "Repeated 32-bit record size enabling reverse traversal.",
+      "gi": 1
+     }
+    ],
+    "groups": [
+     {
+      "name": "Chunk header (original offset 4,096)",
+      "o": 0,
+      "n": 512,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "Event record #1 (chunk offset 512)",
+      "o": 512,
+      "n": 260,
+      "fs": [
+       9,
+       10,
+       11,
+       12,
+       13,
+       14
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 512,
+      "say": "Chunk 0 starts at file offset 4,096 with 'ElfChnk\\0', record range 1–1, event-records CRC32 0xC0B0B1EF and header CRC32 0x29A73692."
+     },
+     {
+      "o": 512,
+      "n": 260,
+      "say": "At chunk offset 512, event record #1 opens with '**\\0\\0', size 260, FILETIME 2025-01-01 00:00:00 UTC, a BinXML template encoding <Event><System><EventID>1000</EventID><Computer>CODEX-HOST</Computer></System></Event> and trailing size copy 260."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Microsoft does not publish the full binary EVTX on-disk layout in `[MS-EVEN6]`. This sheet follows Joachim Metz’s `libevtx` Windows XML Event Log (EVTX) format specification alongside Microsoft’s `[MS-EVEN6]` protocol overview."
+  ],
+  "mapped": [
+   "Sample 1 (File header): `ElfFile\\0` signature, chunk range `0` to `0`, next record ID `2`, 128-byte header size, version `3.1`, `4,096`-byte header block size, `1` chunk, clean flags (`0x00000000`) and CRC32 `0xD0FF1810`.",
+   "Sample 2 (Chunk 0 and event record #1): `ElfChnk\\0` signature, record range `1` to `1`, last-record/free-space offsets `512` / `772`, event-records CRC32 `0xC0B0B1EF`, chunk header CRC32 `0x29A73692`, event record `**\\0\\0` (size `260`, FILETIME `2025-01-01 00:00:00 UTC`, BinXML template for `EventID` `1000` on `CODEX-HOST`, and trailing size copy `260`)."
+  ],
+  "limits": [
+   "Microsoft does not publish the full binary EVTX on-disk file layout in `[MS-EVEN6]`; the binary header, chunk and BinXML layout follows `libevtx`.",
+   "Each chunk is always exactly 65,536 bytes (64 KiB) so Windows can wrap logs circularly chunk by chunk without rewriting the whole file.",
+   "Both samples are cut-outs from a 69,632-byte synthetic EVTX file (`sample_evtx_header.bin` at offset 0, `sample_evtx_chunk.bin` at original offset 4,096) and cannot be opened directly as a `.evtx` file.",
+   "This sheet maps its built-in generated samples only. Opening another EVTX file shows raw bytes."
+  ],
+  "links": [
+   [
+    "libevtx: Windows XML Event Log (EVTX) format specification",
+    "https://raw.githubusercontent.com/libyal/libevtx/main/documentation/Windows%20XML%20Event%20Log%20(EVTX).asciidoc"
+   ],
+   [
+    "Microsoft [MS-EVEN6]: EventLog Remoting Protocol Version 6.0",
+    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-even6/c73573ae-1c90-43a2-a65f-ad7501155956"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why are EVTX logs split into fixed 64 KiB chunks?",
+   "a": "Fixed-size chunks let the Event Log service flush and overwrite old log space circularly without shifting later records, and let each chunk maintain its own string/template tables and CRC32 checksums."
+  },
+  {
+   "q": "Why does every event record store its size twice?",
+   "a": "Storing the 32-bit record size at offset 4 and again in the final 4 bytes lets readers walk event records both forward and backward through a chunk."
+  },
+  {
+   "q": "Why is the event payload encoded as BinXML instead of plain XML text?",
+   "a": "Binary XML separates shared XML templates and element names from per-event substitution values, cutting log size and parsing time."
+  },
+  {
+   "q": "Does EVTX include a checksum?",
+   "a": "Yes, three CRC32 checksums: one in the file header (offset 124, covering bytes 0 to 119), one in each chunk header (offset 124, covering chunk bytes 0 to 119 and 128 to 511) and one covering all event records in the chunk (offset 52, covering bytes 512 to `FreeSpaceOffset`)."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "libevtx: Windows XML Event Log (EVTX) format specification",
+   "https://raw.githubusercontent.com/libyal/libevtx/main/documentation/Windows%20XML%20Event%20Log%20(EVTX).asciidoc",
+   "raw.githubusercontent.com"
+  ],
+  [
+   "Microsoft [MS-EVEN6]: EventLog Remoting Protocol Version 6.0",
+   "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-even6/c73573ae-1c90-43a2-a65f-ad7501155956",
+   "learn.microsoft.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/evtx.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

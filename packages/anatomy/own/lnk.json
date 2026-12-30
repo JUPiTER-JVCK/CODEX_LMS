@@ -1,0 +1,288 @@
+{
+ "name": "LNK",
+ "category": "disks",
+ "exts": [
+  "lnk"
+ ],
+ "mime": "application/x-ms-shortcut",
+ "summary": "Microsoft’s Shell Link (`.lnk`) binary format stores a Windows shortcut as a fixed 76-byte `ShellLinkHeader` (opening with size `0x0000004C` and the Shell Link CLSID) followed by optional sections controlled by `LinkFlags`: `LinkTargetIDList`, `LinkInfo`, `StringData` and `ExtraData`.",
+ "sampleNote": "This sample (`sample.lnk`, 207 bytes) is a complete, self-contained synthetic `.lnk` shortcut pointing to `C:\\CODEX\\note.txt` on volume `CODEX` (`0x12345678`) with fixed timestamp `2025-01-01 00:00:00 UTC`, description `CODEX sample link` and relative path `.\\note.txt`. Opening a `.lnk` file of your own shows its raw bytes; this sheet has no built-in parser for other LNK files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.lnk",
+   "label": "Complete synthetic Windows Shell Link file (207 bytes)",
+   "bytes": 207,
+   "b64": "TAAAAAEUAgAAAAAAwAAAAAAAAEaOAAAAIAAAAABAuhngW9sBAEC6GeBb2wEAQLoZ4FvbAQAEAAAAAAAAAQAAAAAAAAAAAAAAAAAAAEUAAAAcAAAAAQAAABwAAAAyAAAAAAAAAEQAAAAWAAAAAwAAAHhWNBIQAAAAQ09ERVgAQzpcQ09ERVhcbm90ZS50eHQAABEAQwBPAEQARQBYACAAcwBhAG0AcABsAGUAIABsAGkAbgBrAAoALgBcAG4AbwB0AGUALgB0AHgAdAAAAAAA",
+   "model": {
+    "fmt": "lnk",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "HeaderSize",
+      "val": "0x0000004C (76 bytes)",
+      "desc": "Mandatory header size acting as the leading magic.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 16,
+      "k": "sig",
+      "name": "LinkCLSID",
+      "val": "00021401-0000-0000-C000-000000000046",
+      "desc": "Fixed Shell Link class identifier GUID.",
+      "gi": 0
+     },
+     {
+      "o": 20,
+      "n": 4,
+      "k": "hdr",
+      "name": "LinkFlags",
+      "val": "0x0000008E",
+      "desc": "HasLinkInfo (0x02) | HasName (0x04) | HasRelativePath (0x08) | IsUnicode (0x80).",
+      "gi": 0
+     },
+     {
+      "o": 24,
+      "n": 4,
+      "k": "hdr",
+      "name": "FileAttributes",
+      "val": "0x00000020 (ARCHIVE)",
+      "desc": "Target file attributes bitmask.",
+      "gi": 0
+     },
+     {
+      "o": 28,
+      "n": 24,
+      "k": "hdr",
+      "name": "Timestamps (Creation/Access/Write)",
+      "val": "2025-01-01 00:00:00 UTC (x3)",
+      "desc": "Three 64-bit Windows FILETIME timestamps of the target.",
+      "gi": 0
+     },
+     {
+      "o": 52,
+      "n": 4,
+      "k": "len",
+      "name": "FileSize",
+      "val": "1,024 bytes",
+      "desc": "Lower 32 bits of the target file size.",
+      "gi": 0
+     },
+     {
+      "o": 56,
+      "n": 8,
+      "k": "hdr",
+      "name": "IconIndex / ShowCommand",
+      "val": "0 / 1 (SW_SHOWNORMAL)",
+      "desc": "Icon index and initial window state.",
+      "gi": 0
+     },
+     {
+      "o": 64,
+      "n": 12,
+      "k": "hdr",
+      "name": "HotKey and reserved bytes",
+      "val": "0 (12 zero bytes)",
+      "desc": "2-byte HotKey plus 10 reserved zero bytes.",
+      "gi": 0
+     },
+     {
+      "o": 76,
+      "n": 8,
+      "k": "len",
+      "name": "LinkInfoSize / HeaderSize",
+      "val": "69 / 28 bytes",
+      "desc": "Total LinkInfo size and header size.",
+      "gi": 1
+     },
+     {
+      "o": 84,
+      "n": 4,
+      "k": "hdr",
+      "name": "LinkInfoFlags",
+      "val": "0x00000001 (VolumeIDAndLocalBasePath)",
+      "desc": "Indicates local volume ID and path are present.",
+      "gi": 1
+     },
+     {
+      "o": 88,
+      "n": 16,
+      "k": "len",
+      "name": "LinkInfo offsets",
+      "val": "vol=28, local=50, net=0, suffix=68",
+      "desc": "Offsets relative to LinkInfo start for VolumeID, LocalBasePath, CommonNetworkRelativeLink and CommonPathSuffix.",
+      "gi": 1
+     },
+     {
+      "o": 104,
+      "n": 22,
+      "k": "hdr",
+      "name": "VolumeID",
+      "val": "Fixed (3), serial 0x12345678, label 'CODEX'",
+      "desc": "22-byte VolumeID structure with drive type, serial number and NUL-terminated label.",
+      "gi": 1
+     },
+     {
+      "o": 126,
+      "n": 19,
+      "k": "str",
+      "name": "LocalBasePath and suffix",
+      "val": "C:\\CODEX\\note.txt\\0 + \\0",
+      "desc": "NUL-terminated ANSI target path and empty CommonPathSuffix.",
+      "gi": 1
+     },
+     {
+      "o": 145,
+      "n": 36,
+      "k": "str",
+      "name": "NAME_STRING",
+      "val": "CODEX sample link (17 UTF-16LE chars)",
+      "desc": "2-byte character count (17) followed by UTF-16LE description string.",
+      "gi": 2
+     },
+     {
+      "o": 181,
+      "n": 22,
+      "k": "str",
+      "name": "RELATIVE_PATH",
+      "val": ".\\note.txt (10 UTF-16LE chars)",
+      "desc": "2-byte character count (10) followed by UTF-16LE relative path.",
+      "gi": 2
+     },
+     {
+      "o": 203,
+      "n": 4,
+      "k": "sig",
+      "name": "ExtraData TerminalBlock",
+      "val": "0x00000000",
+      "desc": "4-byte zero block size terminating ExtraData.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "ShellLinkHeader (76 bytes)",
+      "o": 0,
+      "n": 76,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "name": "LinkInfo (69 bytes)",
+      "o": 76,
+      "n": 69,
+      "fs": [
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     {
+      "name": "StringData and ExtraData",
+      "o": 145,
+      "n": 62,
+      "fs": [
+       13,
+       14,
+       15
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 76,
+      "say": "Bytes 0–75 hold the fixed 76-byte header: size 0x4C, Shell Link CLSID, LinkFlags 0x8E, FILETIME timestamps and target size 1,024."
+     },
+     {
+      "o": 76,
+      "n": 69,
+      "say": "Bytes 76–144 store the local volume serial 0x12345678, label 'CODEX' and target path 'C:\\CODEX\\note.txt'."
+     },
+     {
+      "o": 145,
+      "n": 62,
+      "say": "Bytes 145–206 carry counted UTF-16LE strings ('CODEX sample link' and '.\\note.txt') and the 4-byte zero ExtraData terminator."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Microsoft `[MS-SHLLINK]`: Shell Link (.LNK) Binary File Format (Overview, Section 2.1 ShellLinkHeader, Section 2.3 LinkInfo, Section 2.4 StringData and Section 2.5 ExtraData)."
+  ],
+  "mapped": [
+   "76-byte `ShellLinkHeader`: `HeaderSize` (`0x0000004C`), `LinkCLSID` (`00021401-0000-0000-C000-000000000046`), `LinkFlags` (`0x0000008E`), `FileAttributes` (`0x00000020`), three `2025-01-01 00:00:00 UTC` FILETIME timestamps, `FileSize` (`1,024`), `ShowCommand` (`SW_SHOWNORMAL`) and zero `HotKey`.",
+   "69-byte `LinkInfo`: `VolumeID` (Fixed drive, serial `0x12345678`, label `CODEX`) and `LocalBasePath` `C:\\CODEX\\note.txt`.",
+   "Counted UTF-16LE `NAME_STRING` (`CODEX sample link`), `RELATIVE_PATH` (`.\\note.txt`) and 4-byte zero `ExtraData TerminalBlock` (`0x00000000`)."
+  ],
+  "limits": [
+   "Every optional section (`LinkTargetIDList`, `LinkInfo`, each `StringData` entry) is present if and only if its bit is set in `LinkFlags`, and must appear in the exact order defined by `[MS-SHLLINK]`.",
+   "Real shortcuts often carry a `TrackerDataBlock` inside `ExtraData` containing the originating host’s NetBIOS name, volume GUID and MAC-derived object ID, making `.lnk` files valuable forensic artefacts.",
+   "This sample omits `LinkTargetIDList` and `ExtraData` blocks, ending directly with the 4-byte `0x00000000` `TerminalBlock`.",
+   "This sheet maps its built-in generated sample only. Opening another `.lnk` file shows raw bytes."
+  ],
+  "links": [
+   [
+    "Microsoft [MS-SHLLINK]: Shell Link (.LNK) Binary File Format",
+    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-shllink/16cb4ca1-9339-4d0c-a68d-bf1d6cc0f943"
+   ],
+   [
+    "Microsoft [MS-SHLLINK] Section 2.1: ShellLinkHeader",
+    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-shllink/c3376b21-0931-45e4-b2fc-a48ac0e60d15"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What is the magic signature of a `.lnk` file?",
+   "a": "Bytes 0 to 3 must be `0x0000004C` (76, the header size) followed at bytes 4 to 19 by the constant CLSID `00021401-0000-0000-C000-000000000046` (stored in Microsoft’s mixed-endian GUID layout)."
+  },
+  {
+   "q": "How does a reader know which sections follow the 76-byte header?",
+   "a": "Each bit of `LinkFlags` (offset 20) switches on a specific section in fixed order: `0x02` (`HasLinkInfo`), `0x04` (`HasName`), `0x08` (`HasRelativePath`) and `0x80` (`IsUnicode`, selecting UTF-16LE for `StringData`)."
+  },
+  {
+   "q": "Why do `.lnk` files matter in digital forensics?",
+   "a": "Even after a target file is deleted or a USB drive is unplugged, a `.lnk` file preserves the target’s original timestamps, file size, volume serial number, local path and (when present) `TrackerDataBlock` machine identifiers."
+  },
+  {
+   "q": "Does `.lnk` include a checksum?",
+   "a": "No. Readers check `HeaderSize = 0x4C`, the fixed CLSID and internal length fields, but modified values inside go undetected."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Microsoft [MS-SHLLINK]: Shell Link (.LNK) Binary File Format",
+   "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-shllink/16cb4ca1-9339-4d0c-a68d-bf1d6cc0f943",
+   "learn.microsoft.com"
+  ],
+  [
+   "Microsoft [MS-SHLLINK] Section 2.1: ShellLinkHeader",
+   "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-shllink/c3376b21-0931-45e4-b2fc-a48ac0e60d15",
+   "learn.microsoft.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/lnk.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

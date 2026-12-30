@@ -1,0 +1,548 @@
+{
+ "name": "NTFS",
+ "category": "disks",
+ "exts": [
+  "img",
+  "ntfs"
+ ],
+ "mime": "application/octet-stream",
+ "summary": "Microsoft’s New Technology File System (`NTFS`) describes every file, directory and metadata object as a `FILE` record (usually 1,024 bytes; the boot sector gives the exact size) inside the Master File Table (`$MFT`), reached from a 512-byte Volume Boot Record (`NTFS    `) at sector 0.",
+ "sampleNote": "Both samples are cut-outs taken from a full 4 MiB (4,194,304-byte, 8,192-sector, 4 KiB/cluster) synthetic NTFS volume: `sample_ntfs_boot.bin` (512 bytes, original offset 0) is the Volume Boot Record, and `sample_ntfs_mft0.bin` (1,024 bytes, original offset 16,384 = cluster 4) is MFT record #0 (`$MFT`). Neither cut-out can be opened as a disk on its own. Opening a volume image of your own shows its raw bytes; this sheet has no built-in parser for other NTFS images.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample_ntfs_boot.bin",
+   "label": "Volume Boot Record cut-out (512 bytes, offset 0)",
+   "note": "Sector 0 cut-out from a 4 MiB synthetic NTFS volume (cannot be opened as a disk).",
+   "bytes": 512,
+   "b64": "61KQTlRGUyAgICAAAggAAAAAAAAA+AAAPwD/AAAAAAAAAAAAgACAAP8fAAAAAAAABAAAAAAAAAAAAgAAAAAAAPYAAAABAAAA8N68mnhWNBIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVao=",
+   "model": {
+    "fmt": "ntfs",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 3,
+      "k": "hdr",
+      "name": "Jump instruction",
+      "val": "EB 52 90",
+      "desc": "x86 jump over the BIOS Parameter Block.",
+      "gi": 0
+     },
+     {
+      "o": 3,
+      "n": 8,
+      "k": "sig",
+      "name": "OEM ID",
+      "val": "NTFS    ",
+      "desc": "8-byte ASCII signature ('NTFS' + 4 spaces).",
+      "gi": 0
+     },
+     {
+      "o": 11,
+      "n": 2,
+      "k": "len",
+      "name": "Bytes per sector",
+      "val": "512 bytes",
+      "desc": "Logical sector size.",
+      "gi": 1
+     },
+     {
+      "o": 13,
+      "n": 1,
+      "k": "len",
+      "name": "Sectors per cluster",
+      "val": "8 sectors (4 KiB)",
+      "desc": "Cluster size = 4,096 bytes.",
+      "gi": 1
+     },
+     {
+      "o": 14,
+      "n": 7,
+      "k": "gap",
+      "name": "Reserved / unused FAT fields",
+      "val": "7 zero bytes",
+      "desc": "Must be zero on NTFS.",
+      "gi": 1
+     },
+     {
+      "o": 21,
+      "n": 1,
+      "k": "hdr",
+      "name": "Media descriptor",
+      "val": "0xF8 (fixed disk)",
+      "desc": "Media type byte.",
+      "gi": 1
+     },
+     {
+      "o": 22,
+      "n": 2,
+      "k": "gap",
+      "name": "Unused FAT16 sectors/FAT",
+      "val": "2 zero bytes",
+      "desc": "Always zero on NTFS.",
+      "gi": 1
+     },
+     {
+      "o": 24,
+      "n": 4,
+      "k": "hdr",
+      "name": "Sectors per track / heads",
+      "val": "63 / 255",
+      "desc": "Legacy BIOS geometry.",
+      "gi": 1
+     },
+     {
+      "o": 28,
+      "n": 4,
+      "k": "len",
+      "name": "Hidden sectors",
+      "val": "0",
+      "desc": "Sectors before this partition.",
+      "gi": 1
+     },
+     {
+      "o": 32,
+      "n": 8,
+      "k": "gap",
+      "name": "Unused / drive signature",
+      "val": "00 00 00 00 80 00 80 00",
+      "desc": "Unused fields and Windows NT signature.",
+      "gi": 1
+     },
+     {
+      "o": 40,
+      "n": 8,
+      "k": "len",
+      "name": "Total sectors",
+      "val": "8,191 (4 MiB - 1 sector)",
+      "desc": "64-bit sector count (excludes backup VBR at last sector).",
+      "gi": 2
+     },
+     {
+      "o": 48,
+      "n": 8,
+      "k": "hdr",
+      "name": "$MFT cluster number",
+      "val": "LCN 4 (offset 16,384)",
+      "desc": "Starting logical cluster of the Master File Table.",
+      "gi": 2
+     },
+     {
+      "o": 56,
+      "n": 8,
+      "k": "hdr",
+      "name": "$MFTMirr cluster number",
+      "val": "LCN 512",
+      "desc": "Starting logical cluster of the backup MFT mirror.",
+      "gi": 2
+     },
+     {
+      "o": 64,
+      "n": 4,
+      "k": "len",
+      "name": "Clusters per MFT record",
+      "val": "-10 (0xF6 -> 1,024 bytes)",
+      "desc": "Negative signed byte means 2 to the power of |n| bytes (2 to the power of 10 = 1,024 B).",
+      "gi": 2
+     },
+     {
+      "o": 68,
+      "n": 4,
+      "k": "len",
+      "name": "Clusters per index buffer",
+      "val": "1 cluster (4,096 bytes)",
+      "desc": "Positive byte gives cluster count for index allocation blocks.",
+      "gi": 2
+     },
+     {
+      "o": 72,
+      "n": 8,
+      "k": "hdr",
+      "name": "Volume serial number",
+      "val": "0x123456789ABCDEF0",
+      "desc": "64-bit volume serial number.",
+      "gi": 2
+     },
+     {
+      "o": 80,
+      "n": 430,
+      "k": "gap",
+      "name": "Checksum and boot code",
+      "val": "430 zero bytes",
+      "desc": "Unused checksum field and empty bootstrap area.",
+      "gi": 3
+     },
+     {
+      "o": 510,
+      "n": 2,
+      "k": "sig",
+      "name": "Boot signature",
+      "val": "0x55 0xAA",
+      "desc": "End-of-sector signature (0xAA55).",
+      "gi": 3
+     }
+    ],
+    "groups": [
+     {
+      "name": "Volume Boot Record header",
+      "o": 0,
+      "n": 11,
+      "fs": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "BIOS Parameter Block",
+      "o": 11,
+      "n": 29,
+      "fs": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     {
+      "name": "NTFS extended BPB",
+      "o": 40,
+      "n": 40,
+      "fs": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ]
+     },
+     {
+      "name": "Boot code and signature",
+      "o": 80,
+      "n": 432,
+      "fs": [
+       16,
+       17
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 11,
+      "say": "Sector 0 begins with EB 52 90 and the 8-byte ASCII OEM ID 'NTFS    '."
+     },
+     {
+      "o": 11,
+      "n": 29,
+      "say": "Bytes 11–39 set 512-byte sectors and 8 sectors per cluster (4 KiB clusters)."
+     },
+     {
+      "o": 40,
+      "n": 40,
+      "say": "Bytes 40–79 point to $MFT at LCN 4 (byte offset 16,384), $MFTMirr at LCN 512, 1,024-byte MFT records (-10) and serial 0x123456789ABCDEF0."
+     },
+     {
+      "o": 80,
+      "n": 432,
+      "say": "Bytes 80–511 end with the 0x55 0xAA boot signature."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mft0",
+   "file": "sample_ntfs_mft0.bin",
+   "label": "$MFT record #0 cut-out (1,024 bytes, original offset 16,384)",
+   "note": "Master File Table record #0 cut-out from cluster 4 of the same 4 MiB volume (cannot be opened as a disk).",
+   "bytes": 1024,
+   "b64": "RklMRTAAAwAAAAAAAAAAAAEAAQA4AAEAWAEAAAAEAAAAAAAAAAAAAAQAAAAAAAAAAQAAAAAAAAAQAAAASAAAAAAAAAAAAAAAMAAAABgAAAAAQLoZ4FvbAQBAuhngW9sBAEC6GeBb2wEAQLoZ4FvbAQYAAAAAAAAAAAAAAAAAAAAwAAAAaAAAAAAAAAAAAAEASgAAABgAAAAFAAAAAAAFAABAuhngW9sBAEC6GeBb2wEAQLoZ4FvbAQBAuhngW9sBAEAAAAAAAAAAQAAAAAAAAAYAAAAAAAAABAMkAE0ARgBUAAAAAAAAAIAAAABIAAAAAQAAAAAAAgAAAAAAAAAAAAMAAAAAAAAAQAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAEAAAAAAAAARBAQAAAAAALAAAAAgAAAAAAAAAAAAAwAIAAAAGAAAAEkAAAAAAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAA==",
+   "model": {
+    "fmt": "ntfs",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "Record signature",
+      "val": "FILE",
+      "desc": "4-byte ASCII signature for an MFT file record.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 4,
+      "k": "hdr",
+      "name": "USA offset and count",
+      "val": "offset 48, 3 entries",
+      "desc": "Update Sequence Array location and entry count (USN + 2 sectors).",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 8,
+      "k": "hdr",
+      "name": "$LogFile sequence number",
+      "val": "0",
+      "desc": "64-bit NTFS journal LSN.",
+      "gi": 0
+     },
+     {
+      "o": 16,
+      "n": 4,
+      "k": "hdr",
+      "name": "Sequence and link count",
+      "val": "seq 1, links 1",
+      "desc": "Record reuse sequence number and hard-link count.",
+      "gi": 0
+     },
+     {
+      "o": 20,
+      "n": 4,
+      "k": "hdr",
+      "name": "First attribute offset and flags",
+      "val": "offset 56, flags 0x0001 (IN_USE)",
+      "desc": "Start of attribute list and record status flags.",
+      "gi": 0
+     },
+     {
+      "o": 24,
+      "n": 8,
+      "k": "len",
+      "name": "Used and allocated size",
+      "val": "344 / 1,024 bytes",
+      "desc": "Logical bytes used and total record size.",
+      "gi": 0
+     },
+     {
+      "o": 32,
+      "n": 12,
+      "k": "hdr",
+      "name": "Base record and next attr ID",
+      "val": "base 0, next ID 4",
+      "desc": "Base MFT reference (0 = primary record) and next attribute ID.",
+      "gi": 0
+     },
+     {
+      "o": 44,
+      "n": 4,
+      "k": "hdr",
+      "name": "MFT record number",
+      "val": "0 ($MFT)",
+      "desc": "32-bit MFT entry index (0 is $MFT itself).",
+      "gi": 0
+     },
+     {
+      "o": 48,
+      "n": 8,
+      "k": "chk",
+      "name": "Update Sequence Array (USA)",
+      "val": "USN 0x0001, originals 0000 0000",
+      "desc": "2-byte sequence number plus saved end-of-sector words for bytes 510–511 and 1022–1023, padded to 8 bytes.",
+      "gi": 0
+     },
+     {
+      "o": 56,
+      "n": 72,
+      "k": "dat",
+      "name": "$STANDARD_INFORMATION (0x10)",
+      "val": "72 bytes (resident)",
+      "desc": "Timestamps (2025-01-01 UTC) and DOS flags (Hidden | System = 0x06).",
+      "gi": 1
+     },
+     {
+      "o": 128,
+      "n": 104,
+      "k": "dat",
+      "name": "$FILE_NAME (0x30)",
+      "val": "104 bytes (resident, '$MFT')",
+      "desc": "Parent MFT ref 5 (root), timestamps, sizes (16,384 B) and UTF-16LE name '$MFT'.",
+      "gi": 1
+     },
+     {
+      "o": 232,
+      "n": 72,
+      "k": "dat",
+      "name": "$DATA (0x80)",
+      "val": "72 bytes (non-resident, run 11 04 04 00)",
+      "desc": "Non-resident data attribute with runlist encoding 4 clusters starting at LCN 4 (16,384 B).",
+      "gi": 1
+     },
+     {
+      "o": 304,
+      "n": 32,
+      "k": "dat",
+      "name": "$BITMAP (0xB0)",
+      "val": "32 bytes (resident, 0x49)",
+      "desc": "Resident MFT allocation bitmap marking entries 0, 3 and 6 in use.",
+      "gi": 1
+     },
+     {
+      "o": 336,
+      "n": 8,
+      "k": "sig",
+      "name": "Attribute end marker",
+      "val": "0xFFFFFFFF",
+      "desc": "End-of-attributes sentinel plus 4-byte alignment padding.",
+      "gi": 1
+     },
+     {
+      "o": 344,
+      "n": 166,
+      "k": "gap",
+      "name": "Unused space (sector 0)",
+      "val": "166 zero bytes",
+      "desc": "Unused bytes before sector 0 fixup.",
+      "gi": 2
+     },
+     {
+      "o": 510,
+      "n": 2,
+      "k": "chk",
+      "name": "Sector 0 USA fixup",
+      "val": "0x0001",
+      "desc": "Matches USN 0x0001 to detect torn 512-byte sector writes.",
+      "gi": 2
+     },
+     {
+      "o": 512,
+      "n": 510,
+      "k": "gap",
+      "name": "Unused space (sector 1)",
+      "val": "510 zero bytes",
+      "desc": "Unused bytes before sector 1 fixup.",
+      "gi": 2
+     },
+     {
+      "o": 1022,
+      "n": 2,
+      "k": "chk",
+      "name": "Sector 1 USA fixup",
+      "val": "0x0001",
+      "desc": "Matches USN 0x0001 to detect torn 512-byte sector writes.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "MFT record header (original offset 16,384)",
+      "o": 0,
+      "n": 56,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "Attributes ($STANDARD_INFORMATION, $FILE_NAME, $DATA, $BITMAP)",
+      "o": 56,
+      "n": 288,
+      "fs": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     {
+      "name": "Unused record space and USA fixups",
+      "o": 344,
+      "n": 680,
+      "fs": [
+       14,
+       15,
+       16,
+       17
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 56,
+      "say": "Record #0 ($MFT, stored at byte offset 16,384 in the full 4 MiB image) opens with 'FILE', USA at offset 48 and IN_USE flag 0x0001."
+     },
+     {
+      "o": 56,
+      "n": 288,
+      "say": "Four attributes follow in ascending type order (0x10, 0x30 '$MFT', 0x80 non-resident runlist 11 04 04 00, 0xB0 bitmap), ending at 0xFFFFFFFF."
+     },
+     {
+      "o": 344,
+      "n": 680,
+      "say": "Both 512-byte sector endings (offsets 510 and 1022) store the Update Sequence Number 0x0001 to catch torn writes."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Microsoft has not published a full official on-disk NTFS specification. This sheet follows Joachim Metz’s public `libfsntfs` New Technologies File System (NTFS) format documentation."
+  ],
+  "mapped": [
+   "Sample 1 (Volume Boot Record): `EB 52 90`, OEM ID `NTFS    `, 512-byte sectors, 8 sectors per cluster (4 KiB), `8,191` total sectors, `$MFT` at `LCN 4`, `$MFTMirr` at `LCN 512`, `Clusters per MFT record` `-10` (`0xF6`, 1,024 bytes), volume serial `0x123456789ABCDEF0` and `0x55 0xAA`.",
+   "Sample 2 (`$MFT` record #0): `FILE` signature, Update Sequence Array (`USA`) at offset 48 (`USN 0x0001`), `IN_USE` flag (`0x0001`), `$STANDARD_INFORMATION` (`0x10`), `$FILE_NAME` (`0x30`, `$MFT`), non-resident `$DATA` (`0x80`, run `11 04 04 00`), `$BITMAP` (`0xB0`), `0xFFFFFFFF` end marker and matching `0x0001` sector fixups at offsets 510 and 1022."
+  ],
+  "limits": [
+   "Microsoft does not publish a complete official on-disk NTFS specification; this summary relies on public reverse-engineering documentation (`libfsntfs`).",
+   "Small file payloads can live directly inside an MFT record as a resident `$DATA` attribute, while larger files store non-resident cluster runlists.",
+   "`ClustersPerFileRecordSegment` is a signed byte: negative values encode 2 to the power of |n| bytes (`-10` / `0xF6` gives 2 to the power of 10 = 1,024 bytes).",
+   "Both samples are cut-outs from a 4 MiB synthetic volume (`sample_ntfs_boot.bin` at offset 0, `sample_ntfs_mft0.bin` at original offset 16,384) and cannot be opened as a disk.",
+   "This sheet maps its built-in generated samples only. Opening another volume image shows raw bytes."
+  ],
+  "links": [
+   [
+    "libfsntfs: New Technologies File System (NTFS) format specification",
+    "https://raw.githubusercontent.com/libyal/libfsntfs/main/documentation/New%20Technologies%20File%20System%20(NTFS).asciidoc"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why is `ClustersPerFileRecordSegment` stored as `-10` (`0xF6`)?",
+   "a": "When a file record is smaller than one cluster (1,024 bytes vs 4,096 bytes), NTFS stores the size as a negative power of two: `0xF6` is `-10` in two’s complement, meaning 2 to the power of 10 = 1,024 bytes."
+  },
+  {
+   "q": "What is the Update Sequence Array (USA) in an MFT record?",
+   "a": "NTFS overwrites the last two bytes of each 512-byte sector in an MFT record (offsets 510 and 1022) with a shared 16-bit Update Sequence Number (`0x0001` here), saving the original bytes in the USA at offset 48. If a power loss tears a multi-sector write, the sector endings disagree."
+  },
+  {
+   "q": "How does a non-resident `$DATA` runlist encode cluster locations?",
+   "a": "Each run opens with a header byte whose low nibble is the byte width of the run length and high nibble is the byte width of the signed LCN offset. Here `11 04 04 00` means 1-byte length 4 clusters, 1-byte offset +4 (LCN 4), terminated by `0x00`."
+  },
+  {
+   "q": "Does NTFS include a checksum?",
+   "a": "No general CRC covers the VBR, MFT records or file data. Instead, MFT records and index blocks use the 2-byte per-sector Update Sequence Array (USA) to detect torn writes, and the `$LogFile` journal protects metadata consistency."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "libfsntfs: New Technologies File System (NTFS) format specification",
+   "https://raw.githubusercontent.com/libyal/libfsntfs/main/documentation/New%20Technologies%20File%20System%20(NTFS).asciidoc",
+   "raw.githubusercontent.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/DFIR/NTFS.hexpat",
+  "patterns/fs/ntfs.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}
