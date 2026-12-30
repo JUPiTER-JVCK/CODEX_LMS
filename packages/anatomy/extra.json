@@ -236,7 +236,6 @@
     "jpeg": [
       "images#jpeg",
       "images#which-format",
-      "formats#jpeg",
       "formats#metadata",
       "codes#lossy"
     ],

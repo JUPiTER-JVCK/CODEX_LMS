@@ -68,7 +68,8 @@ const generalArticles = generalSlugs.map((slug) => {
   return { slug, title };
 });
 const slugs = [...new Set([...used.flatMap((id) => formats[id].articles.map((a) => a.slug)), ...generalSlugs])].sort();
-const articles = Object.fromEntries(slugs.map((s) => [s, article(fs.readFileSync(path.join(here, "vendor/content/blog", s, "en.md"), "utf8"), formats)]));
+const slugSet = new Set(slugs);
+const articles = Object.fromEntries(slugs.map((s) => [s, article(fs.readFileSync(path.join(here, "vendor/content/blog", s, "en.md"), "utf8"), formats, slugSet)]));
 // ImHex patterns are other people's files under their own licences (GPL-2.0 unless a file says otherwise). They travel as text in a
 // pack of their own, unchanged and with the licence, and no code of the book uses them.
 const topics = process.env.ANATOMY_ALL || used.length ? json("imhex.json") : {};

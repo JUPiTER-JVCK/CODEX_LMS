@@ -66,16 +66,26 @@
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
-.an-sheet-title { font-size: 21px; }
+.an-sheet-title {
+  font-size: 21px;
+  scroll-margin-top: 64px;
+}
 .an-sample-tools, .an-jump {
   color: var(--mute);
   font-size: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+.an-sample-tools label {
+  max-width: 100%;
+  min-width: 0;
 }
 .an-card .an-sample-tools select, .an-card .an-jump input {
   border-radius: var(--r-sm);
   font-size: 12px;
   padding: 4px 6px;
 }
+.an-card .an-sample-tools select { max-width: 100%; }
 .an-file-summary, .an-meta {
   font: 12px var(--font-mono);
   color: var(--mute);
@@ -307,7 +317,10 @@
   cursor: pointer;
   text-decoration: underline;
 }
-.an-reference { border-top: 1px solid var(--line); }
+.an-reference {
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
 .an-reference > details { border-bottom: 1px solid var(--line); }
 .an-reference summary {
   cursor: pointer;

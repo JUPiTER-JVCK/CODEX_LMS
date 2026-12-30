@@ -646,7 +646,7 @@ for label, img in (('gradient+grain', make_gradient()),
     P('Run it on a raw file of your own camera, if it writes any. A ProRAW file has no filter pattern, because it is no longer a mosaic.'),
 
     H2('Picture files', 'picture-files'),
-    P('Use this reference to see how 23 picture and colour formats lay out their bytes. The chapter teaches [PNG](#images/png), [JPEG](#images/jpeg), [HEIC and AVIF](#images/heic) and [how to choose between them](#images/which-format); TIFF also has a byte-explorer lab in [the poster explorer](#posters/explorer).'),
+    P('Use this reference to see how 23 picture and colour formats lay out their bytes. The chapter teaches [PNG](#images/png), [JPEG](#images/jpeg), [HEIC and AVIF](#images/heic) and [how to choose between them](#images/which-format); [TIFF](#posters/explorer-tiff) and [DICOM](#posters/explorer-dicom) also have byte-explorer labs in the poster explorer.'),
     TABLE(('Group', 'Formats', 'What to look for'), [
         ('Everyday', 'PNG, JPEG, GIF, WebP, HEIC, AVIF, SVG', 'Chunks with CRCs (PNG), marker segments (JPEG), colour-table blocks (GIF), RIFF (WebP), ISO boxes (HEIC, AVIF) or XML text (SVG).'),
         ('Desktop and print', 'BMP, ICO, TIFF, PSD, ICC profile', 'Windows bitmap headers and icon directories (BMP, ICO), IFD tag tables (TIFF), `8BPS` layers (PSD) or a 128-byte colour header (ICC).'),

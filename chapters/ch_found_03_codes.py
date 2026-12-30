@@ -187,7 +187,7 @@ blocks = [
     '''),
     P('`$=t` splits the text into words, which zsh does not do by itself. The [Zstandard documentation](https://facebook.github.io/zstd/) has a chart of speed against size, and the site [Reed–Solomon codes for coders](https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders) builds a complete QR decoder in Python.'),
     H2('Compression codecs', 'codec-files'),
-    P('Here are the three single-stream compression formats in this book, byte by byte. The earlier sections explain [LZ77 and DEFLATE](#codes/lz) and [command-line tools](#codes/real), and [the file-anatomy explorer](#posters/explorer) also has an interactive lab for XZ. Pick any format below to open its map, samples, reading tour, specification and web references.'),
+    P('Here are the three single-stream compression formats in this book, byte by byte. The earlier sections explain [LZ77 and DEFLATE](#codes/lz) and [command-line tools](#codes/real), and the poster explorer also has an interactive lab for [XZ](#posters/explorer-xz). Pick any format below to open its map, samples, reading tour, specification and web references.'),
     TABLE(['Format', 'Extension', 'Stream and integrity check'], [
         ['gzip', '.gz, .tgz', 'Header with optional name and comment, DEFLATE stream, CRC-32 and ISIZE trailer (RFC 1952)'],
         ['LZMA', '.lzma, .tlz', '13-byte header (coder properties, dictionary size, unpacked size) and raw range-coded stream; no magic or checksum'],

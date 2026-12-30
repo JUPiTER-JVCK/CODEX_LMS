@@ -93,8 +93,7 @@
     if (!place) return false;
     const card = document.querySelector('.an-shelf[data-shelf="' + CSS.escape(place) + '"]');
     if (card) {
-      card.scrollIntoView({block: 'start'});
-      card.openSheet(id);
+      card.openSheet(id, {jump: true});
     } else {
       pending = {place, id};
       location.hash = place.replace('#', '/');
@@ -693,6 +692,7 @@
     function build(format, catalogue, state = null) {
       const sheet = el('section', 'an-sheet');
       const heading = el('h5', 'an-sheet-title', format.name);
+      heading.tabIndex = -1;
       const samples = el('select');
       samples.setAttribute('aria-label', 'Sample');
       for (const sample of format.samples) samples.append(new Option(sample.label, sample.id));
@@ -725,7 +725,7 @@
       for (const [key, pick] of pickers) pressed(pick, key === id);
     }
 
-    async function open(next) {
+    async function open(next, opts = {}) {
       if (!pickers.has(next)) return;
       const request = ++order;
       status.textContent = 'Opening ' + options.find(format => format.id === next).name + '…';
@@ -736,6 +736,14 @@
         mark(next);
         area.replaceChildren(sheet);
         status.textContent = '';
+        if (opts.jump) {
+          const sheetTitle = sheet.querySelector('.an-sheet-title');
+          if (sheetTitle) {
+            sheetTitle.focus({preventScroll: true});
+            if (window.__holdAt) window.__holdAt(sheetTitle);
+            else sheetTitle.scrollIntoView({block: 'start'});
+          }
+        }
       } catch (error) {
         if (request === order) status.textContent = error.message;
       }
@@ -768,10 +776,11 @@
       }
     });
 
-    const wanted = pending?.place === args.id ? pending.id : visited.get(args.id);
+    const fromJump = pending?.place === args.id;
+    const wanted = fromJump ? pending.id : visited.get(args.id);
     if (wanted) {
-      if (pending?.place === args.id) pending = null;
-      queueMicrotask(() => open(wanted));
+      if (fromJump) pending = null;
+      queueMicrotask(() => open(wanted, {jump: fromJump}));
     }
     return root;
   };
@@ -843,8 +852,10 @@
       try {
         const catalogue = await packs();
         if (activeSlug !== slug) return;
-        const text = catalogue.articles?.[slug];
-        if (!text) { rBody.replaceChildren(el('p', 'an-subtle', 'Article unavailable.')); return; }
+        const raw = catalogue.articles?.[slug];
+        if (!raw) { rBody.replaceChildren(el('p', 'an-subtle', 'Article unavailable.')); return; }
+        const text = raw.replace(/\[([^\]]+)\]\(anatomy-article:([\w-]+)\)/g,
+          (link, label, target) => catalogue.articles[target] ? link : label);
         const closeBtn = button('Close article', () => openGeneral(slug), 'an-text-button');
         const box = el('article', 'an-reading-article');
         box.append(closeBtn, article(text, nextSlug => {

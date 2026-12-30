@@ -84,14 +84,46 @@ test("the format-focused reading leads, general articles stay out of single shee
 
 test("articles read without the website", () => {
   const blog = path.join(root, "vendor/content/blog"), slugs = fs.readdirSync(blog);
+  const general = extra.articles?.supplementary ?? [];
+  const bundled = new Set([...used.flatMap((id) => formats[id].articles.map((a) => a.slug)), ...general]);
   for (const s of slugs) {
-    const text = article(fs.readFileSync(path.join(blog, s, "en.md"), "utf8"), formats);
+    const text = article(fs.readFileSync(path.join(blog, s, "en.md"), "utf8"), formats, bundled);
     assert.doesNotMatch(text, /\]\(\/|^---/, s + " has no link into the website");
+    assert.doesNotMatch(text, /\]\(#/, s + " has no raw # fragment link");
     assert.doesNotMatch(text, /\b(?:the|this) site\b/i, s);
     for (const [, k] of text.matchAll(/\(anatomy:([\w-]+)\)/g)) assert.ok(formats[k], s + " links to " + k);
-    for (const [, k] of text.matchAll(/\(anatomy-article:([\w-]+)\)/g)) assert.ok(slugs.includes(k), s + " links to " + k);
+    for (const [, k] of text.matchAll(/\(anatomy-article:([\w-]+)\)/g)) assert.ok(bundled.has(k), s + " links to unbundled article " + k);
   }
   assert.equal(article("---\na: b\n---\n\nSee [ZIP](/zip/) and [padding](/glossary/padding/).", formats), "See [ZIP](anatomy:zip) and padding.");
+});
+
+test("every internal link in every sheet resolves to a real format or bundled article", () => {
+  const general = extra.articles?.supplementary ?? [];
+  const bundled = new Set([...used.flatMap((id) => formats[id].articles.map((a) => a.slug)), ...general]);
+  for (const [id, f] of Object.entries(formats)) {
+    const texts = [f.summary ?? "", f.sampleNote ?? "", ...(f.spec?.intro ?? []), ...(f.spec?.mapped ?? []), ...(f.spec?.limits ?? []),
+      ...(f.faq ?? []).flatMap((qa) => [qa.q ?? "", qa.a ?? ""])];
+    for (const text of texts) {
+      for (const [, url] of text.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
+        if (/^https?:\/\//i.test(url)) continue;
+        if (url.startsWith("anatomy:")) {
+          const target = url.slice(8);
+          assert.ok(formats[target], `${id} links to unknown format ${target}`);
+        } else if (url.startsWith("anatomy-article:")) {
+          const target = url.slice(16);
+          assert.ok(bundled.has(target), `${id} links to unbundled article ${target}`);
+        } else {
+          assert.fail(`${id} has non-external, non-anatomy link: ${url}`);
+        }
+      }
+    }
+  }
+  assert.match(formats.wav.spec.limits.join(" "), /anatomy:rf64/);
+  assert.match(formats.rf64.spec.mapped.join(" "), /anatomy:wav/);
+  assert.match(formats.jpeg.spec.mapped.join(" "), /anatomy:tiff/);
+  assert.match(formats.avif.spec.mapped.join(" "), /anatomy:heic/);
+  assert.match(formats.iso.spec.limits.join(" "), /anatomy:udf/);
+  assert.match(formats.nbt.spec.limits.join(" "), /anatomy:mca/);
 });
 
 test("t(en, tr) becomes its English half, nested templates included", () => {

@@ -14,10 +14,10 @@ export const here = (s) => s
 
 /** One article as Markdown: without its front matter, and with links that work in the book. A link to a format becomes anatomy:KEY,
  *  one to another article anatomy-article:SLUG. Links to the website's glossary and tools keep only their words. */
-export function article(text, formats) {
+export function article(text, formats, validArticles = null) {
   const words = (label, to) => {
     const [, one, two] = /^\/([\w-]+)\/?(?:([\w-]+)\/?)?(?:[#?].*)?$/.exec(to) ?? [];
-    if (one === "blog" && two) return `[${label}](anatomy-article:${two})`;
+    if (one === "blog" && two) return !validArticles || validArticles.has(two) ? `[${label}](anatomy-article:${two})` : label;
     return one && !two && formats[one] ? `[${label}](anatomy:${one})` : label;
   };
   const body = here(text.replace(/^---\n[\s\S]*?\n---\n+/, "")).replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_, label, to) => words(label, to));

@@ -313,7 +313,7 @@ blocks = [
     P('See Apple’s guides to the [Movie Inspector](https://support.apple.com/guide/quicktime-player/view-information-about-a-movie-file-qtp65619118c/mac) and [codec metadata](https://developer.apple.com/documentation/coreservices/kmditemcodecs). These Mac checks are **NOT RUN**.'),
 
     H2('Video files', 'video-files'),
-    P('Here are the seven video and Flash container formats in this book, byte by byte. The earlier sections explain [containers](#video/containers) and [timestamps](#video/timestamps), and [the file-anatomy explorer](#posters/explorer) also has an interactive lab for Matroska. Pick any format below to open its map, samples, reading tour, specification and web references.'),
+    P('Here are the seven video and Flash container formats in this book, byte by byte. The earlier sections explain [containers](#video/containers) and [timestamps](#video/timestamps), and the poster explorer also has an interactive lab for [Matroska](#posters/explorer-mkv). Pick any format below to open its map, samples, reading tour, specification and web references.'),
     TABLE(['Group', 'Formats', 'How the container is framed'], [
         ['Containers', 'MP4, QuickTime, Matroska, WebM, AVI', 'ISO boxes or atoms (MP4, QuickTime), EBML trees (Matroska, WebM), or RIFF chunks (AVI)'],
         ['Flash', 'FLV, SWF', '9-byte header and timestamped tags (FLV), or 8-byte header and frame tags with optional zlib/LZMA compression (SWF)'],

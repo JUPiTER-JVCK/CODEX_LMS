@@ -103,19 +103,26 @@ export function catalogue() {
     const text = read(`vendor/content/blog/${slug}/en.md`), field = (k) => new RegExp(`^${k}:\\s*(.+)$`, "m").exec(text)?.[1].trim() ?? "";
     return { slug, title: field("title").replace(/^["']|["']$/g, ""), formats: field("formats").split(/,\s*/) };
   });
+  const headingSlug = (s) => s.toLowerCase().replace(/[^a-z0-9 -]/g, "").replace(/ /g, "-");
+  const slugToKey = Object.fromEntries(kinds().map(([key, name]) => [headingSlug(name), key]));
+  const rewriteSpecLinks = (text) => text.replace(/\[([^\]]+)\]\((#[^)]+)\)/g, (_, label, hash) => {
+    const target = slugToKey[hash.slice(1)];
+    if (!target) throw new Error(`SPEC.md internal link ${hash} matches no format heading`);
+    return `[${label}](anatomy:${target})`;
+  });
   const out = {};
   for (const [key, name, category] of kinds()) {
     const a = about[key], samples = json(`vendor/samples/${key}/presets.json`);
     const faqFile = from["faq/" + faqs[key].ref];
     const fields = spec(name === "MP4" ? "MP4 / ISO base media" : name);
-    if (Array.isArray(fields.intro)) fields.intro = fields.intro.map(line => line.replace(/;\s*Contents tab\.$/i, "."));
+    if (Array.isArray(fields.intro)) fields.intro = fields.intro.map(line => rewriteSpecLinks(line.replace(/;\s*Contents tab\.$/i, ".")));
     fields.mapped = fields.mapped
       .filter(line => !/^Contents tab:/i.test(line))
-      .map(line => line
+      .map(line => rewriteSpecLinks(line
         .replace(/, and for a compressed one when it is opened from the Contents tab\b/i, "")
         .replace(/, and the reading tour and the Contents tab use the file list in it\b/i, ", and the reading tour uses the file list in it")
-        .replace(/;\s*Open in its Contents tab shows the NBT inside\b/i, ""));
-    fields.limits = fields.limits.map(line => stripContentsTab(extra.limits[key]?.[line] ?? line)).filter(Boolean);
+        .replace(/;\s*Open in its Contents tab shows the NBT inside\b/i, "")));
+    fields.limits = fields.limits.map(line => rewriteSpecLinks(stripContentsTab(extra.limits[key]?.[line] ?? line))).filter(Boolean);
     const topics = extra.articles;
     // General articles (supplementary) live once in file-reference ("Reading for all formats"), not on single-format sheets.
     const articles = posts.filter(({ slug, formats }) =>
@@ -128,7 +135,7 @@ export function catalogue() {
       parser: from[a.parser.ref],
       samples: samples.map((s) => { const b = fs.readFileSync(path.join(root, "vendor/samples", key, s.file)); const note = extra.sampleNotes?.[key]?.[s.id] ?? (s.note_en ? stripContentsTab(here(s.note_en)) : null); return { id: s.id, file: s.file, label: here(s.en), ...(note ? { note } : {}), bytes: b.length, sha256: createHash("sha256").update(b).digest("hex") }; }),
       spec: fields,
-      faq: value(constant(source(faqFile[0] + ".ts"), faqFile[1])).map(({ q, a }) => ({ q, a: extra.faq?.[key]?.[q] ?? stripContentsTab(a) })).filter(({ a }) => a),
+      faq: value(constant(source(faqFile[0] + ".ts"), faqFile[1])).map(({ q, a }) => ({ q: rewriteSpecLinks(q), a: rewriteSpecLinks(extra.faq?.[key]?.[q] ?? stripContentsTab(a)) })).filter(({ a }) => a),
       articles: articles.map(({ slug, title }) => ({ slug, title })),
       patterns: [`samples/${key}/${key}.ksy`, `samples/${key}/${key}.hexpat`],
       imhex: imhex[links[key].topic] ?? [],

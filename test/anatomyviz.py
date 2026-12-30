@@ -352,6 +352,116 @@ def capture_views(browser, directory):
         page.close()
 
 
+def check_sheet_links(browser, track, errors):
+    """Click the six cross-format links that previously fell back to Welcome (C3)."""
+    cases = [
+        ('sound#sound-files', 'WAV', 'RF64 / BW64'),
+        ('sound#sound-files', 'RF64 / BW64', 'WAV'),
+        ('images#picture-files', 'JPEG', 'TIFF'),
+        ('images#picture-files', 'AVIF', 'HEIC'),
+        ('file-reference#archives', 'ISO 9660', 'its own section'),
+        ('file-reference#games', 'Minecraft NBT', 'Minecraft region'),
+    ]
+    expected_title = {'its own section': 'UDF'}
+    page = browser.new_page(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
+    page.on('request', track)
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    for shelf_id, source_name, link_label in cases:
+        page.goto(BASE + shelf_id.replace('#', '/'))
+        shelf = page.locator(f'.an-shelf[data-shelf="{shelf_id}"]')
+        expect(shelf).to_have_count(1)
+        sheet = choose(shelf, source_name)
+        spec_det = sheet.locator('.an-reference > details').filter(has_text='Structure, specification and limits')
+        spec_det.locator('summary').click()
+        spec_det.get_by_role('button', name=link_label, exact=True).click()
+        want = expected_title.get(link_label, link_label)
+        expect(page.locator('.an-sheet-title').filter(has_text=re.compile(f'^{re.escape(want)}$'))).to_be_visible(timeout=5000)
+        assert not page.url.endswith('#contents'), f'{source_name} -> {link_label} fell back to Welcome'
+    page.close()
+
+
+def check_index_jumps(browser, track, errors):
+    """Jump from #file-reference/find to one format per shelf at 1280 and 390 px (C4)."""
+    samples = [
+        ('sound#sound-files', 'WAV'),
+        ('images#picture-files', 'PNG'),
+        ('video#video-files', 'MP4'),
+        ('codes#codec-files', 'XZ'),
+        ('file-reference#archives', 'ZIP'),
+        ('file-reference#documents', 'PDF'),
+        ('file-reference#data', 'Safetensors'),
+        ('file-reference#programs', 'ELF'),
+        ('file-reference#models', 'STL'),
+        ('file-reference#games', 'Doom WAD'),
+    ]
+    for width, height in ((1280, 800), (390, 844)):
+        page = browser.new_page(viewport={'width': width, 'height': height}, reduced_motion='reduce')
+        page.on('request', track)
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        for shelf_id, name in samples:
+            page.goto(BASE + 'file-reference/find')
+            idx = page.locator('.an-index')
+            expect(idx).to_have_count(1)
+            idx.get_by_role('button', name=name, exact=True).click()
+            title = page.locator(f'.an-shelf[data-shelf="{shelf_id}"] .an-sheet-title')
+            expect(title).to_have_text(name, timeout=5000)
+            # Wait for scroll position to settle (two consecutive checks 250ms apart)
+            page.wait_for_timeout(400)
+            prev_y = None
+            for _ in range(10):
+                y = page.evaluate('() => scrollY')
+                if prev_y is not None and abs(y - prev_y) <= 1:
+                    break
+                prev_y = y
+                page.wait_for_timeout(200)
+            info = page.evaluate("""(sel) => {
+                const t = document.querySelector(sel);
+                const topBar = document.getElementById('top');
+                const barBottom = topBar ? topBar.getBoundingClientRect().bottom : 0;
+                const r = t.getBoundingClientRect();
+                return {top: Math.round(r.top), bottom: Math.round(r.bottom), barBottom: Math.round(barBottom),
+                        vh: innerHeight, focused: document.activeElement === t};
+            }""", f'.an-shelf[data-shelf="{shelf_id}"] .an-sheet-title')
+            assert info['top'] >= info['barBottom'] - 1 and info['top'] <= info['barBottom'] + 80, \
+                f'{width}px jump to {name} ({shelf_id}) missed top below bar: {info}'
+            assert info['focused'], f'{width}px jump to {name} ({shelf_id}) did not focus title: {info}'
+        page.close()
+
+
+def check_320px_all_formats(browser, track, errors):
+    """Open all 96 formats at 320 px with every section open and assert no horizontal overflow (C5)."""
+    import json as _json
+    placement_path = Path(__file__).resolve().parents[1] / 'packages/anatomy/placement.json'
+    placement = _json.loads(placement_path.read_text(encoding='utf-8'))
+    pairs = [(shelf, fid) for shelf, info in placement.items() for grp in info['groups'].values() for fid in grp]
+    assert len(pairs) == 96, f'expected 96 placed formats, got {len(pairs)}'
+    page = browser.new_page(viewport={'width': 320, 'height': 640}, reduced_motion='reduce')
+    page.on('request', track)
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    last_shelf = None
+    bad = []
+    for shelf_id, fid in pairs:
+        if shelf_id != last_shelf:
+            page.goto(BASE + shelf_id.replace('#', '/'))
+            expect(page.locator(f'.an-shelf[data-shelf="{shelf_id}"]')).to_have_count(1)
+            last_shelf = shelf_id
+        info = page.evaluate("""async ([shelfId, fid]) => {
+            const s = document.querySelector('.an-shelf[data-shelf="' + shelfId + '"]');
+            await s.openSheet(fid);
+            for (const d of s.querySelectorAll('details')) {
+                d.open = true;
+                d.preparePrint?.();
+            }
+            const sw = s.scrollWidth, cw = s.clientWidth;
+            const dsw = document.documentElement.scrollWidth, dcw = document.documentElement.clientWidth;
+            return {sw, cw, dsw, dcw};
+        }""", [shelf_id, fid])
+        if info['sw'] > info['cw'] + 1 or info['dsw'] > info['dcw'] + 1:
+            bad.append((shelf_id, fid, info))
+    page.close()
+    assert not bad, f'320px overflow with all sections open: {bad[:5]}'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--screenshots', type=Path)
@@ -402,6 +512,9 @@ def main():
             }, 'each pack is requested once'
             page.close()
 
+        check_sheet_links(browser, track, errors)
+        check_index_jumps(browser, track, errors)
+        check_320px_all_formats(browser, track, errors)
         if args.screenshots:
             args.screenshots.mkdir(parents=True, exist_ok=True)
         check_unplaced_fixtures(browser, track, errors, args.screenshots)
@@ -411,7 +524,7 @@ def main():
 
     assert not errors, errors
     assert not outside, outside
-    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks and BMP pixels passed in Chromium')
+    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps and 96x320px passed in Chromium')
 
 
 if __name__ == '__main__':

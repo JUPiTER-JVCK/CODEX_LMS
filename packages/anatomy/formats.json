@@ -1133,7 +1133,7 @@
    "mapped": [
     "Markers and fill bytes; segment length",
     "APP0 JFIF: version, density units and values, RGB thumbnail",
-    "APP1 Exif: byte order, TIFF magic, IFD0/IFD1 and Exif/GPS/Interop IFDs (tag, type, count, inline value or offset, out-of-line value), special values named as in [TIFF](#tiff), JPEG thumbnail",
+    "APP1 Exif: byte order, TIFF magic, IFD0/IFD1 and Exif/GPS/Interop IFDs (tag, type, count, inline value or offset, out-of-line value), special values named as in [TIFF](anatomy:tiff), JPEG thumbnail",
     "APP14 Adobe: identifier, version, two flag words, colour transform",
     "Other APPn: null-terminated identifier and data",
     "COM text, DQT tables (8- and 16-bit), DHT class/id, code counts and symbols",
@@ -1344,7 +1344,6 @@
   "home": [
    "images#jpeg",
    "images#which-format",
-   "formats#jpeg",
    "formats#metadata",
    "codes#lossy"
   ]
@@ -1931,7 +1930,7 @@
     "Other chunks (cue, smpl, iXML, id3…): one described data field each"
    ],
    "limits": [
-    "Files that start with RF64 or BW64 have a section of their own: [RF64 / BW64](#rf64--bw64)",
+    "Files that start with RF64 or BW64 have a section of their own: [RF64 / BW64](anatomy:rf64)",
     "At most 10 000 chunks and 1 000 LIST sub-chunks are mapped (the rest of a LIST is one field)"
    ],
    "links": [
@@ -2090,7 +2089,7 @@
     "`ds64`, the first chunk: 64-bit outer size (compared with the file size), data size and sample count (a dummy field in BW64), then a table of chunk IDs with 64-bit sizes",
     "A 32-bit size of 0xFFFFFFFF in the header, `data`, `fact` or a chunk in the table means the value in ds64; any other 32-bit size is used as it is",
     "`chna`: number of tracks and track UIDs, then track index, UID, track format and pack format per entry; `axml` as text",
-    "`bext`, `fmt `, `data`, `fact`, `LIST` and the other chunks as in [WAV](#wav), read by the same code"
+    "`bext`, `fmt `, `data`, `fact`, `LIST` and the other chunks as in [WAV](anatomy:wav), read by the same code"
    ],
    "limits": [
     "Files over 512 MB are not opened in the browser, so a recording over 4 GiB cannot be shown",
@@ -4742,7 +4741,7 @@
     "pitm primary item; iloc field sizes and each item's extents; infe item ID, type and name",
     "ispe width and height, pixi bits per channel, av1C profile, level, bit depth and chroma subsampling, colr nclx primaries, transfer, matrix and range, irot",
     "ipma property associations with essential flags; mdat as the coded image",
-    "The other HEIF boxes listed under [HEIC](#heic), read by the same code"
+    "The other HEIF boxes listed under [HEIC](anatomy:heic), read by the same code"
    ],
    "limits": [
     "At most 1 000 iloc and ipma entries are decoded.",
@@ -9859,7 +9858,7 @@
    ],
    "limits": [
     "At most 50 000 directory records and 32 directory levels are read; a continuation area is read up to the end of its sector.",
-    "A disc with both ISO 9660 and UDF is read as ISO 9660: its UDF structures are named, not read, so a file that only UDF lists stays an unmapped region. An image with UDF alone has [its own section](#udf). Boot images are not decoded, and only the first sector of a boot catalog is read.",
+    "A disc with both ISO 9660 and UDF is read as ISO 9660: its UDF structures are named, not read, so a file that only UDF lists stays an unmapped region. An image with UDF alone has [its own section](anatomy:udf). Boot images are not decoded, and only the first sector of a boot catalog is read.",
     "At most 16 further descriptor sets are read."
    ],
    "links": [
@@ -13042,7 +13041,7 @@
    "limits": [
     "The map covers uncompressed NBT only; a file that is one bare zlib stream must be decompressed first. The varint NBT of the Bedrock network protocol is not read.",
     "Little-endian NBT is recognised only with a TAG_Compound root and at least one whole named tag in it. In a file with several roots in a row the first one is mapped and the rest is trailing data.",
-    "Region files have a section of their own: [Minecraft region](#minecraft-region).",
+    "Region files have a section of their own: [Minecraft region](anatomy:mca).",
     "A lone surrogate in modified UTF-8 shows as one replacement character."
    ],
    "links": [
