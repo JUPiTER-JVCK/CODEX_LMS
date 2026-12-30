@@ -61,7 +61,7 @@ def make_mft0():
     s.add("len", "Used and allocated size", "344 / 1,024 bytes", "Logical bytes used and total record size.", b[24:32])
     s.add("hdr", "Base record and next attr ID", "base 0, next ID 4", "Base MFT reference (0 = primary record) and next attribute ID.", b[32:44])
     s.add("hdr", "MFT record number", "0 ($MFT)", "32-bit MFT entry index (0 is $MFT itself).", b[44:48])
-    s.add("chk", "Update Sequence Array (USA)", "USN 0x0001, originals 0000 0000",
+    s.add("hdr", "Update Sequence Array (USA)", "USN 0x0001, originals 0000 0000",
           "2-byte sequence number plus saved end-of-sector words for bytes 510–511 and 1022–1023, padded to 8 bytes.", b[48:56])
 
     s.group("Attributes ($STANDARD_INFORMATION, $FILE_NAME, $DATA, $BITMAP)")
@@ -77,9 +77,9 @@ def make_mft0():
 
     s.group("Unused record space and USA fixups")
     s.add("gap", "Unused space (sector 0)", "166 zero bytes", "Unused bytes before sector 0 fixup.", b[344:510])
-    s.add("chk", "Sector 0 USA fixup", "0x0001", "Matches USN 0x0001 to detect torn 512-byte sector writes.", b[510:512])
+    s.add("hdr", "Sector 0 USA fixup", "0x0001", "Matches USN 0x0001 to detect torn 512-byte sector writes.", b[510:512])
     s.add("gap", "Unused space (sector 1)", "510 zero bytes", "Unused bytes before sector 1 fixup.", b[512:1022])
-    s.add("chk", "Sector 1 USA fixup", "0x0001", "Matches USN 0x0001 to detect torn 512-byte sector writes.", b[1022:1024])
+    s.add("hdr", "Sector 1 USA fixup", "0x0001", "Matches USN 0x0001 to detect torn 512-byte sector writes.", b[1022:1024])
 
     s.step("MFT record header (original offset 16,384)",
            "Record #0 ($MFT, stored at byte offset 16,384 in the full 4 MiB image) opens with 'FILE', USA at offset 48 and IN_USE flag 0x0001.")

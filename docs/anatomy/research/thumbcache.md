@@ -50,7 +50,7 @@ Run `python3 docs/anatomy/research/thumbcache-check.py` to emit and check this s
 
 - [SOURCE 1][SOURCE 4] Public reverse-engineering descriptions disagree on two areas of the Windows 8.1/10 (version 30–32) layout:
   - **File header bytes 12–23**: `thumbcache_viewer` (`read_thumbcache.h`, `database_header_entry_info_v3`) and `thumbcache.hexpat` place a 4-byte unknown field at offset 12, `first_cache_entry` at offset 16 and `available_cache_entry` at offset 20, with no entry count; `libwtcdb` instead lists `first_cache_entry` at 12, `first_available` at 16 and `number_of_cache_entries` at 20 (the Vista/Windows 7 layout).
-  - **Entry header bytes 28–39**: `thumbcache_viewer` (`database_cache_entry_8`) and `thumbcache.hexpat` identify bytes 28–31 as `width`, bytes 32–35 as `height` and bytes 36–39 as a 4-byte unknown field; `libwtcdb` leaves bytes 28–39 as two unknown fields (4 bytes + 8 bytes).
+  - **Entry header bytes 28–39**: `thumbcache_viewer` (`database_cache_entry_8`, for versions 30–32) and `thumbcache.hexpat` (for version 32 only) identify bytes 28–31 as `width`, bytes 32–35 as `height` and bytes 36–39 as a 4-byte unknown field; `libwtcdb` leaves bytes 28–39 as two unknown fields (4 bytes + 8 bytes).
 - [SOURCE 1][SOURCE 2] The CRC-64 lookup table is extracted from Windows `thumbcache.dll` (reflected polynomial `0x92C64265D32139A4`, initial seed `0xFFFFFFFFFFFFFFFF`, no final XOR).
 - [SOURCE 1] Thumbnails of deleted or external-drive pictures frequently remain in `thumbcache_*.db` after the source files are removed, making the cache a staple forensic artefact.
 
