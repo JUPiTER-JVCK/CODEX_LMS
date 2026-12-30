@@ -5,6 +5,7 @@ export const CORRECTIONS = [
   ['colors', 'colours'],
   ['Color', 'Colour'],
   ['organization', 'organisation'],
+  ['serialization', 'serialisation'],
   ['analyze', 'analyse'],
   ['recognized', 'recognised'],
   ['recognizes', 'recognises'],
@@ -14,6 +15,7 @@ export const CORRECTIONS = [
   ['This site recomputes', 'This viewer recomputes'],
   ['this site', 'this viewer'],
   ['This site', 'This viewer'],
+  [' · —', ''],
   ['—', ', '],
   ['–', '-'],
 ];

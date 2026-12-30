@@ -2,7 +2,13 @@ import { builder } from '../vendor/src/core/model';
 import type { Builder, Field, Kind } from '../vendor/src/core/model';
 import { translator } from '../vendor/src/core/i18n';
 import { flac } from '../vendor/src/formats/flac';
+import { ogg } from '../vendor/src/formats/ogg';
+import { aac } from '../vendor/src/formats/aac';
 import { mkv } from '../vendor/src/formats/mkv';
+import { xz } from '../vendor/src/formats/xz';
+import { sevenZip } from '../vendor/src/formats/sevenzip';
+import { javaClass } from '../vendor/src/formats/javaClass';
+import { tiff } from '../vendor/src/formats/tiff';
 
 const GROUP_MAP: Record<Kind, string> = {
   sig: 'mg',
@@ -33,8 +39,30 @@ function esc(s: string): string {
   return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] || c));
 }
 
+function cleanText(s: string): string {
+  return String(s || '')
+    .replace(/\bcolor\b/g, 'colour')
+    .replace(/\bcolors\b/g, 'colours')
+    .replace(/\bColor\b/g, 'Colour')
+    .replace(/\bserialization\b/g, 'serialisation')
+    .replace(/ · —/g, '')
+    .replace(/—/g, ', ')
+    .replace(/–/g, '-')
+    .replace(/’/g, "'");
+}
+
+function padChecksums(val: string, fieldBytes: number): string {
+  if (fieldBytes <= 0 || fieldBytes > 8) return val;
+  const width = fieldBytes * 2;
+  return val.replace(/0x([0-9A-Fa-f]+)/g, (_, hex: string) => {
+    if (hex.length >= width) return `0x${hex.toUpperCase()}`;
+    return `0x${hex.toUpperCase().padStart(width, '0')}`;
+  });
+}
+
 function mapField(f: Field): BookField {
-  let note = f.desc || '';
+  const g = GROUP_MAP[f.k] || 'me';
+  let note = cleanText(f.desc || '');
   if (f.bad) {
     const extra = f.k === 'chk'
       ? 'The stored checksum does not match.'
@@ -43,12 +71,14 @@ function mapField(f: Field): BookField {
         : 'This value does not match the format rules.';
     note = note ? `${note} (${extra})` : extra;
   }
+  const rawVal = cleanText(f.val);
+  const val = g === 'ck' ? padChecksums(rawVal, f.n) : rawVal;
   return {
     o: f.o,
     n: f.n,
-    name: f.name,
-    val: f.val,
-    g: GROUP_MAP[f.k] || 'me',
+    name: cleanText(f.name),
+    val,
+    g,
     note,
   };
 }
@@ -76,10 +106,11 @@ function adapt(fn: (b: Uint8Array, B: Builder) => void, baseKind: string) {
       const truncated = model.short !== undefined;
       const bad = model.fields.some((f) => f.bad);
       const suffix = truncated ? ' (truncated)' : bad ? ' (checksum mismatch)' : '';
+      const shortAt = truncated ? Math.min(model.short as number, data.length) : 0;
       const errMsg = truncated
-        ? `File appears truncated at offset ${model.short} of ${data.length} bytes.`
+        ? `File appears truncated at offset ${shortAt} of ${data.length} bytes.`
         : model.partial
-          ? model.partial
+          ? cleanText(model.partial)
           : '';
       return {
         kind: `${baseKind}${suffix}`,
@@ -105,7 +136,13 @@ function adapt(fn: (b: Uint8Array, B: Builder) => void, baseKind: string) {
 
 const parsers = {
   flac: adapt(flac, 'FLAC audio (.flac)'),
+  ogg: adapt(ogg, 'Ogg stream (.ogg)'),
+  aac: adapt(aac, 'AAC ADTS audio (.aac)'),
   mkv: adapt(mkv, 'Matroska / WebM (.mkv)'),
+  xz: adapt(xz, 'XZ compressed stream (.xz)'),
+  sevenzip: adapt(sevenZip, '7-Zip archive (.7z)'),
+  class: adapt(javaClass, 'Java class file (.class)'),
+  tiff: adapt(tiff, 'TIFF image (.tiff)'),
 };
 
 (globalThis as Record<string, unknown>).__fmtAnatomy = parsers;

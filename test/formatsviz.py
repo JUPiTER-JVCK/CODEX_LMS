@@ -20,7 +20,7 @@ import corkami  # noqa: E402
 import samples  # noqa: E402
 
 problems = []
-CHAPTERS = ('formats', 'images', 'db-engine', 'crypto-collisions', 'crypto-symmetric', 'wireshark', 'networks', 'capture', 'system', 'hack-osint')
+CHAPTERS = ('formats', 'images', 'db-engine', 'posters', 'crypto-collisions', 'crypto-symmetric', 'wireshark', 'networks', 'capture', 'system', 'hack-osint')
 
 
 def expect(cond, msg):
@@ -762,7 +762,92 @@ def gcmtwokeys(pg):
     expect(l.locator('[data-res]').get_attribute('data-res') == 'fail', 'gcmtwokeys: any other key fails the tag check')
 
 
-CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, avif, sqlite, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
+def explorer(pg):
+    pg.goto('about:blank')
+    pg.goto(BASE + 'posters')
+    pg.wait_for_timeout(800)
+    expected = [
+        ('flac', 90, 24, '0x0E85'),
+        ('ogg', 141, 41, 'OpusHead'),
+        ('aac', 26, 8, '13 bytes'),
+        ('mkv', 145, 74, 'matroska'),
+        ('xz', 76, 25, '0x0E700A32'),
+        ('sevenzip', 101, 35, 'note.txt'),
+        ('class', 164, 71, 'iload_0'),
+        ('tiff', 304, 92, 'Page 2'),
+    ]
+    n_widgets = pg.locator('.wmount[data-w="fmtanat"]').count()
+    expect(n_widgets == 8, 'explorer: posters has 8 fmtanat labs (got %d)' % n_widgets)
+    if n_widgets != 8:
+        return
+    # Wait for anatomy pack to finish unpacking
+    pg.wait_for_function("() => !!(window.__fmtAnatomy && window.__fmtAnatomy.flac && window.__fmtAnatomy.tiff)", timeout=10000)
+    pg.wait_for_timeout(400)
+    for idx, (fid, nbytes, nfields, needle) in enumerate(expected):
+        l = pg.locator('.wmount[data-w="fmtanat"]').nth(idx)
+        kind_txt = txt(l.locator('[data-kind]'))
+        expect(('%d bytes' % nbytes) in kind_txt and ('%d fields' % nfields) in kind_txt,
+               'explorer %s: banner shows %d bytes and %d fields (%s)' % (fid, nbytes, nfields, kind_txt))
+        l.get_by_text('All fields as a table').click()
+        tbl_txt = txt(l.locator('[data-tbl]'))
+        expect(needle in tbl_txt, 'explorer %s: table contains %r' % (fid, needle))
+        # Keyboard activation on first row
+        first_row = l.locator('tr[data-row="0"]')
+        first_row.focus()
+        first_row.press('Enter')
+        expect(len(txt(l.locator('[data-det]'))) > 0, 'explorer %s: Enter selects row 0' % fid)
+    # Bounds, overlap and malformed-input checks across all 8 parsers
+    mal_ok = pg.evaluate("""() => {
+      const ch = window.__BOOK.chapters.find(c => c.id === 'posters');
+      const ws = ch.blocks.filter(b => b.t === 'widget' && b.name === 'fmtanat');
+      const patches = {
+        flac: b => { b[5]=b[6]=b[7]=0xff; },
+        ogg: b => { b[26]=0xff; b[27]=b[28]=b[29]=b[30]=0xff; },
+        aac: b => { b[3]=b[4]=b[5]=b[6]=0xff; },
+        mkv: b => { b[4]=b[5]=b[6]=b[7]=0xff; },
+        xz: b => { b[b.length-8]=b[b.length-7]=b[b.length-6]=b[b.length-5]=0xff; },
+        sevenzip: b => { b[20]=b[21]=b[22]=b[23]=0xff; },
+        class: b => { b[111]=b[112]=b[113]=b[114]=0xff; },
+        tiff: b => { b[4]=b[5]=b[6]=b[7]=0xff; },
+      };
+      const errs = [];
+      for (const w of ws) {
+        const s = w.args.samples[0];
+        const bin = atob(s.b64);
+        const u = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        const fn = window.__fmtAnatomy[s.id];
+        if (!fn) { errs.push(s.id + ': missing'); continue; }
+        const checkFields = (res, len, tag) => {
+          let prev = 0;
+          for (const f of res.fields) {
+            if (f.o < 0 || f.n <= 0 || f.o + f.n > len || f.o < prev) {
+              errs.push(s.id + ':' + tag + ' bad field ' + JSON.stringify({o:f.o,n:f.n,prev,len}));
+              return;
+            }
+            prev = f.o + f.n;
+          }
+        };
+        checkFields(fn(u), u.length, 'valid');
+        checkFields(fn(new Uint8Array(0)), 0, 'empty');
+        checkFields(fn(u.slice(0, u.length >> 1)), u.length >> 1, 'half');
+        const bad = u.slice();
+        patches[s.id](bad);
+        checkFields(fn(bad), bad.length, 'ffffffff');
+      }
+      return errs;
+    }""")
+    expect(not mal_ok, 'explorer malformed/bounds/overlap checks: %s' % mal_ok[:4])
+    # Offline file:// check for posters explorer
+    file_url = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'dist', 'index.html')) + '#posters/explorer'
+    pg.goto(file_url)
+    pg.wait_for_function("() => !!(window.__fmtAnatomy && window.__fmtAnatomy.flac)", timeout=10000)
+    pg.wait_for_timeout(300)
+    expect('90 bytes' in txt(pg.locator('.wmount[data-w="fmtanat"]').first.locator('[data-kind]')),
+           'explorer works offline from file://')
+
+
+CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, avif, sqlite, explorer, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
 
 
 def main():

@@ -617,4 +617,52 @@
       }
     };
   };
+
+  /* Lazy loader for the J6a File Anatomy pack (src/packs/anatomy.js.gz).
+     Keeps src/ws-9-fmt-a.js untouched: only intercepts fmtanat widgets whose
+     samples belong to the pack, unpacks it once on demand, registers the 8
+     parsers on window.__fmt.P, and swaps the rendered widget into place. */
+  var ANAT_IDS = { flac: 1, ogg: 1, aac: 1, mkv: 1, xz: 1, sevenzip: 1, 'class': 1, tiff: 1 };
+  var anatPromise = null;
+  function loadAnatomy() {
+    if (window.__fmtAnatomy) return Promise.resolve(window.__fmtAnatomy);
+    if (!anatPromise) {
+      anatPromise = window.__pack('anatomy').then(function (code) {
+        var s = document.createElement('script');
+        s.textContent = code;
+        document.head.append(s);
+        s.remove();
+        if (!window.__fmtAnatomy) throw new Error('the anatomy pack did not start');
+        Object.keys(ANAT_IDS).forEach(function (k) {
+          if (window.__fmtAnatomy[k]) P[k] = window.__fmtAnatomy[k];
+        });
+        return window.__fmtAnatomy;
+      });
+    }
+    return anatPromise;
+  }
+  if (window.__widgets && typeof window.__widgets.fmtanat === 'function') {
+    var origFmtAnat = window.__widgets.fmtanat;
+    window.__widgets.fmtanat = function (args) {
+      var list = (args && args.samples) || [];
+      var needsPack = list.some(function (s) { return ANAT_IDS[s.kind || s.id]; });
+      if (!needsPack) return origFmtAnat(args);
+      if (window.__fmtAnatomy) {
+        Object.keys(ANAT_IDS).forEach(function (k) {
+          if (window.__fmtAnatomy[k] && !P[k]) P[k] = window.__fmtAnatomy[k];
+        });
+        return origFmtAnat(args);
+      }
+      var holder = document.createElement('div');
+      holder.className = 'wg fm';
+      holder.innerHTML = '<div class="fm-hd"><h4>' + esc((args && args.title) || 'Format explorer') + '</h4></div><p class="fm-note">Unpacking the offline format parser…</p>';
+      loadAnatomy().then(function () {
+        var real = origFmtAnat(args);
+        if (holder.parentNode) holder.parentNode.replaceChild(real, holder);
+      }, function (err) {
+        holder.innerHTML = '<div class="fm-hd"><h4>' + esc((args && args.title) || 'Format explorer') + '</h4></div><p class="fm-bad">' + esc('Could not load the format parser: ' + (err && err.message ? err.message : String(err))) + '</p>';
+      });
+      return holder;
+    };
+  }
 })();

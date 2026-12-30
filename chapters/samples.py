@@ -18,6 +18,14 @@ FILES = {
     'deb': ('hello.deb', 'deb', 'DEB (.deb)'),
     'avif': ('desk.avif', 'avif', 'AVIF (.avif)'),
     'sqlite': ('table-page.sqlite', 'sqlite', 'SQLite page (0x0d)'),
+    'flac': ('tone.flac', 'flac', 'FLAC (.flac)'),
+    'ogg': ('tone.ogg', 'ogg', 'Ogg (.ogg)'),
+    'aac': ('tone.aac', 'aac', 'AAC (.aac)'),
+    'mkv': ('clip.mkv', 'mkv', 'Matroska (.mkv)'),
+    'xz': ('note.txt.xz', 'xz', 'XZ (.xz)'),
+    'sevenzip': ('note.7z', 'sevenzip', '7-Zip (.7z)'),
+    'class': ('Hello.class', 'class', 'Java class (.class)'),
+    'tiff': ('pages.tiff', 'tiff', 'TIFF (.tiff)'),
 }
 
 
