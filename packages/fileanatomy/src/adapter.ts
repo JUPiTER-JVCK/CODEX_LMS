@@ -51,9 +51,10 @@ function cleanText(s: string): string {
     .replace(/’/g, "'");
 }
 
-function padChecksums(val: string, fieldBytes: number): string {
-  if (fieldBytes <= 0 || fieldBytes > 8) return val;
-  const width = fieldBytes * 2;
+function padChecksums(val: string, fieldBytes: number, fieldName: string): string {
+  const m = /CRC-(8|16|32|64)\b/i.exec(fieldName);
+  const width = m ? Number(m[1]) / 4 : fieldBytes > 0 && fieldBytes <= 8 ? fieldBytes * 2 : 0;
+  if (!width) return val;
   return val.replace(/0x([0-9A-Fa-f]+)/g, (_, hex: string) => {
     if (hex.length >= width) return `0x${hex.toUpperCase()}`;
     return `0x${hex.toUpperCase().padStart(width, '0')}`;
@@ -62,6 +63,7 @@ function padChecksums(val: string, fieldBytes: number): string {
 
 function mapField(f: Field): BookField {
   const g = GROUP_MAP[f.k] || 'me';
+  const name = cleanText(f.name);
   let note = cleanText(f.desc || '');
   if (f.bad) {
     const extra = f.k === 'chk'
@@ -72,11 +74,11 @@ function mapField(f: Field): BookField {
     note = note ? `${note} (${extra})` : extra;
   }
   const rawVal = cleanText(f.val);
-  const val = g === 'ck' ? padChecksums(rawVal, f.n) : rawVal;
+  const val = g === 'ck' ? padChecksums(rawVal, f.n, name) : rawVal;
   return {
     o: f.o,
     n: f.n,
-    name: cleanText(f.name),
+    name,
     val,
     g,
     note,

@@ -772,7 +772,7 @@ def explorer(pg):
         ('aac', 26, 8, '13 bytes'),
         ('mkv', 145, 74, 'matroska'),
         ('xz', 76, 25, '0x0E700A32'),
-        ('sevenzip', 101, 35, 'note.txt'),
+        ('sevenzip', 101, 35, '0xAA6EBA66'),
         ('class', 164, 71, 'iload_0'),
         ('tiff', 304, 92, 'Page 2'),
     ]
