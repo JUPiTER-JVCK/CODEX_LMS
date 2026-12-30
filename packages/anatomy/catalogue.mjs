@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { constant, here, parse, ts, value } from "./english.mjs";
+import { references } from "./references.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
@@ -69,27 +70,35 @@ export function catalogue() {
   for (const [file, dir] of [["index.ts", ""], ["faq/index.ts", "faq/"]]) for (const s of source(file).statements)
     if (ts.isImportDeclaration(s) && s.importClause?.namedBindings?.elements) for (const e of s.importClause.namedBindings.elements) from[dir + e.name.text] = [dir + s.moduleSpecifier.text.slice(2), (e.propertyName ?? e.name).text];
   const place = json("placement.json"), extra = json("extra.json"), links = json("refs.json");
+  const titles = json("reference-titles.json");
   const shelf = Object.fromEntries(Object.entries(place).flatMap(([c, { groups }]) => Object.values(groups).flat().map((f) => [f, c])));
   const imhex = json("imhex.json");
   const posts = fs.readdirSync(path.join(root, "vendor/content/blog")).sort().map((slug) => {
     const text = read(`vendor/content/blog/${slug}/en.md`), field = (k) => new RegExp(`^${k}:\\s*(.+)$`, "m").exec(text)?.[1].trim() ?? "";
-    return { slug, title: field("title").replace(/^["']|["']$/g, ""), formats: field("formats") };
+    return { slug, title: field("title").replace(/^["']|["']$/g, ""), formats: field("formats").split(/,\s*/) };
   });
   const out = {};
   for (const [key, name, category] of kinds()) {
     const a = about[key], samples = json(`vendor/samples/${key}/presets.json`);
     const faqFile = from["faq/" + faqs[key].ref];
+    const fields = spec(name === "MP4" ? "MP4 / ISO base media" : name);
+    fields.limits = fields.limits.map(line => extra.limits[key]?.[line] ?? line);
+    const topics = extra.articles;
+    const articles = posts.filter(({ slug, formats }) =>
+      formats.includes(key) && !topics.omit[slug]?.includes(key));
+    const isSupplement = ({slug}) => topics.supplementary.includes(slug) || topics.related[slug]?.includes(key);
+    articles.sort((left, right) => Number(Boolean(isSupplement(left))) - Number(Boolean(isSupplement(right))));
     out[key] = {
       name, category, shelf: shelf[key] ?? null, topic: links[key].topic, exts: a.exts, mime: a.mime,
       summary: extra.summary[key] ?? a.summary, sampleNote: a.sampleNote,
       parser: from[a.parser.ref],
       samples: samples.map((s) => { const b = fs.readFileSync(path.join(root, "vendor/samples", key, s.file)); return { id: s.id, file: s.file, label: here(s.en), ...(s.note_en ? { note: here(s.note_en) } : {}), bytes: b.length, sha256: createHash("sha256").update(b).digest("hex") }; }),
-      spec: spec(name === "MP4" ? "MP4 / ISO base media" : name),
+      spec: fields,
       faq: value(constant(source(faqFile[0] + ".ts"), faqFile[1])).map(({ q, a }) => ({ q, a })),
-      articles: posts.filter((p) => new RegExp(`\\b${key}\\b`).test(p.formats)).map(({ slug, title }) => ({ slug, title })),
+      articles: articles.map(({ slug, title }) => ({ slug, title })),
       patterns: [`samples/${key}/${key}.ksy`, `samples/${key}/${key}.hexpat`],
       imhex: imhex[links[key].topic] ?? [],
-      links: links[key].links, posters: extra.posters[key] ?? [], home: extra.home[key] ?? [],
+      links: references(links[key].links, titles), posters: extra.posters[key] ?? [], home: extra.home[key] ?? [],
     };
   }
   return out;

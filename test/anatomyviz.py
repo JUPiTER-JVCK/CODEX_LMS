@@ -47,7 +47,8 @@ def check_aac(page, shelf, width):
     expect(sheet.locator('.an-file-summary')).to_contain_text('766 bytes · 20 fields · 5 regions')
     expect(sheet.locator('.an-tour')).to_contain_text('Step 1 of 6')
     assert sheet.locator('.an-byte-row').first.get_by_role('button').count() == (8 if width < 600 else 16)
-    expect(sheet.locator('.an-byte[aria-pressed=true]')).to_have_count(0)
+    expect(sheet.locator('.an-byte[data-offset="0"]')).to_have_attribute('aria-pressed', 'true')
+    expect(sheet.locator('.an-inspector')).to_contain_text('Sync word')
     sheet.locator('.an-byte[data-offset="2"]').click()
     expect(sheet.locator('.an-inspector')).to_contain_text('Profile and sample rate')
     expect(sheet.locator('.an-inspector')).to_contain_text('AAC LC, 22050 Hz')
@@ -70,7 +71,7 @@ def check_aac(page, shelf, width):
     select = sheet.get_by_label('Sample', exact=True)
     select.select_option('mono-8khz')
     expect(sheet.locator('.an-tour')).to_contain_text('Step 1')
-    expect(sheet.locator('.an-byte[aria-pressed=true]')).to_have_count(0)
+    expect(sheet.locator('.an-byte[data-offset="0"]')).to_have_attribute('aria-pressed', 'true')
     select.select_option('sample')
     expect(sheet.locator('.an-file-summary')).to_contain_text('766 bytes')
 
@@ -85,8 +86,12 @@ def check_aac(page, shelf, width):
     expect(sheet.locator('.an-reference > details[open]')).to_have_count(0)
     sheet.get_by_text('Questions and answers · 9', exact=True).click()
     expect(sheet.locator('.an-faq dt')).to_have_count(9)
-    sheet.get_by_text('Reading · Inside an AAC file, byte by byte', exact=True).click()
+    sheet.get_by_text('Reading · 1', exact=True).click()
+    expect(sheet.locator('.an-reading-article summary').first).to_have_text('Inside an AAC file, byte by byte')
     expect(sheet.locator('.an-article')).to_contain_text('ADTS')
+    sheet.get_by_text('Web references · 4 (need the internet)', exact=True).click()
+    expect(sheet.locator('.an-web-references li')).to_have_count(4)
+    expect(sheet.locator('.an-web-references li').filter(has_text='ADTS')).to_contain_text('wiki.multimedia.cx')
     sheet.get_by_text('Samples to download · 4', exact=True).click()
     with page.expect_download() as pending:
         sheet.get_by_role('button', name='Download sample.aac', exact=True).click()
@@ -103,6 +108,113 @@ def check_aac(page, shelf, width):
     expect(sheet.get_by_text(re.compile(r'GNU GENERAL PUBLIC LICENSE')).last).to_be_visible()
 
 
+def show_view(sheet, name):
+    sheet.get_by_role('button', name=name, exact=True).click()
+
+
+def check_colours(sheet):
+    colours = sheet.evaluate("""el => {
+        const ctx = document.createElement('canvas').getContext('2d');
+        const lum = css => {
+            ctx.fillStyle = css;
+            const hex = ctx.fillStyle.slice(1).match(/../g);
+            if (!hex || hex.length !== 3) throw Error(css);
+            return hex.map(n => parseInt(n, 16) / 255)
+                .map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)
+                .reduce((l, c, i) => l + c * [.2126, .7152, .0722][i], 0);
+        };
+        const kinds = ['sig', 'hdr', 'len', 'dat', 'chk', 'str', 'gap'];
+        const pairs = kinds.map(k => {
+            const test = document.createElement('button');
+            test.className = 'an-byte k-' + k;
+            el.append(test);
+            const {color, backgroundColor} = getComputedStyle(test);
+            const a = lum(color), b = lum(backgroundColor);
+            test.remove();
+            return [backgroundColor, (Math.max(a, b) + .05) / (Math.min(a, b) + .05)];
+        });
+        const regions = [...el.querySelectorAll('.an-region')].map(e => getComputedStyle(e).backgroundColor);
+        return {pairs, regions};
+    }""")
+    assert all(ratio >= 4.5 for _, ratio in colours['pairs']), colours
+    assert len({colour for colour, _ in colours['pairs']}) == 7, colours
+    assert all(a != b for a, b in zip(colours['regions'], colours['regions'][1:])), colours
+    return min(ratio for _, ratio in colours['pairs'])
+
+
+def check_views(page, shelf, width):
+    sheet = choose(shelf, 'AAC')
+    desk_list = sheet.locator('.an-inspector-column .an-field-list')
+    if width > 700:
+        expect(desk_list.get_by_role('searchbox')).to_be_visible()
+        desk_list.get_by_role('searchbox').fill('profile')
+        desk_list.get_by_role('button', name=re.compile('Profile and sample rate')).first.click()
+        expect(sheet.locator('.an-inspector')).to_contain_text('AAC LC, 22050 Hz')
+        desk_list.get_by_role('searchbox').fill('')
+    else:
+        show_view(sheet, 'Fields')
+        expect(sheet.locator('.an-view-surface .an-field-list')).to_be_visible()
+
+    show_view(sheet, 'Structure map')
+    svg = sheet.locator('.an-map svg')
+    expect(sheet.get_by_role('button', name='Selected region', exact=True)).to_have_attribute('aria-pressed', 'true')
+    assert svg.evaluate("""el => {
+        const r = el.getBoundingClientRect(), p = el.parentElement.getBoundingClientRect();
+        return el.parentElement.scrollLeft === 0 && r.left >= p.left && r.right <= p.right && r.bottom <= p.bottom;
+    }"""), 'the selected region fits from its left edge'
+    expect(svg.locator('[data-g]')).to_have_count(1)
+    show_view(sheet, 'Full map')
+    expect(svg.locator('[data-g]')).to_have_count(5)
+    show_view(sheet, 'Rotate')
+    expect(svg).to_have_attribute('data-dir', 'v')
+    fitted = int(svg.get_attribute('width'))
+    show_view(sheet, 'Zoom in')
+    assert int(svg.get_attribute('width')) > fitted
+    show_view(sheet, 'Zoom out')
+    show_view(sheet, 'Fit')
+    assert int(svg.get_attribute('width')) == fitted
+    show_view(sheet, 'Selected region')
+    svg.locator('[data-f="1"]:not([data-g])').click()
+    expect(sheet.locator('.an-inspector')).to_contain_text('Profile and sample rate')
+
+    show_view(sheet, 'Byte map')
+    canvas = sheet.locator('.an-byte-map canvas')
+    box = canvas.bounding_box()
+    x, y = page.evaluate('window.__anatomy.d2xy(32, 2)')
+    canvas.click(position={'x': (x + .5) * box['width'] / 32, 'y': (y + .5) * box['height'] / 32})
+    expect(sheet.locator('.an-byte-map .an-viz-value')).to_contain_text('Byte 0x2')
+    show_view(sheet, 'Entropy')
+    expect(sheet.locator('.an-byte-map .an-viz-value')).to_contain_text('bits per byte')
+    show_view(sheet, 'Entropy graph')
+    graph = sheet.locator('.an-entropy-chart svg')
+    graph.click(position={'x': 100, 'y': 40})
+    expect(sheet.locator('.an-entropy .an-viz-value')).to_contain_text('bits per byte')
+    before = sheet.locator('.an-entropy .an-viz-value').inner_text()
+    graph.press('ArrowRight')
+    assert sheet.locator('.an-entropy .an-viz-value').inner_text() != before
+    show_view(sheet, 'Block sizes')
+    sheet.locator('.an-block-chart .bsr').filter(has_text='Frame 2').click()
+    expect(sheet.get_by_role('button', name='Frame 2', exact=True)).to_have_attribute('aria-pressed', 'true')
+    show_view(sheet, 'Treemap')
+    sheet.locator('.an-block-chart .btc').filter(has_text='Frame 3').click()
+    expect(sheet.get_by_role('button', name='Frame 3', exact=True)).to_have_attribute('aria-pressed', 'true')
+    show_view(sheet, 'Strings')
+    expect(sheet.get_by_role('searchbox', name='Find a string')).to_be_visible()
+    expect(sheet.locator('.an-strings')).to_contain_text('No printable strings found.')
+    sheet.get_by_label('Sample', exact=True).select_option('id3v2')
+    show_view(sheet, 'Strings')
+    search = sheet.get_by_role('searchbox', name='Find a string')
+    search.fill('00000000001')
+    found = sheet.locator('.an-string')
+    expect(found).to_have_count(1)
+    offset = int(found.get_attribute('data-offset'))
+    found.click()
+    show_view(sheet, 'Bytes')
+    expect(sheet.locator(f'.an-byte[data-offset="{offset}"]')).to_have_attribute('aria-pressed', 'true')
+    expect(sheet.get_by_role('button', name='Pixels', exact=True)).to_have_count(0)
+    check_layout(page, shelf)
+
+
 def check_uploads(page, shelf):
     wav = (SAMPLES / 'wav/tone.wav').read_bytes()
     send_file(shelf, 'recording.wav', wav)
@@ -116,7 +228,7 @@ def check_uploads(page, shelf):
     send_file(shelf, 'cut.wav', wav[:-1])
     expect(sheet.locator('.an-diagnostics')).to_contain_text(re.compile(r'missing|ends|expected|past the end', re.I))
     send_file(shelf, 'empty.bin', b'')
-    expect(shelf.get_by_role('status')).to_contain_text('empty')
+    expect(shelf.locator('.an-status')).to_contain_text('empty')
     send_file(shelf, 'one.bin', b'\x00')
     expect(sheet.locator('.an-file-summary')).to_contain_text('1 byte')
     expect(sheet.locator('.an-diagnostics')).to_contain_text('raw bytes')
@@ -125,7 +237,7 @@ def check_uploads(page, shelf):
         with large.open('wb') as fixture:
             fixture.truncate(16 * 1024 * 1024 + 1)
         shelf.locator('input[type=file]').set_input_files(large)
-        expect(shelf.get_by_role('status')).to_contain_text('16 MiB')
+        expect(shelf.locator('.an-status')).to_contain_text('16 MiB')
 
 
 def check_keyboard(page, shelf):
@@ -144,7 +256,7 @@ def check_keyboard(page, shelf):
     expect(sheet.get_by_role('heading', name='WAV', exact=True)).to_be_visible()
 
 
-def check_unplaced_fixtures(browser, track, errors):
+def check_unplaced_fixtures(browser, track, errors, screenshots):
     # Use the existing all-format build for these fixtures. The published pilot
     # only includes the eight sound parsers and never requires the extra pack.
     with TemporaryDirectory(prefix='anatomy-fixtures-') as output:
@@ -152,7 +264,7 @@ def check_unplaced_fixtures(browser, track, errors):
                        env={**os.environ, 'ANATOMY_ALL': '1', 'ANATOMY_OUT': output},
                        stdout=subprocess.DEVNULL)
         parsers = decompress((Path(output) / 'sheets.js.gz').read_bytes()).decode()
-    page = browser.new_page(reduced_motion='reduce')
+    page = browser.new_page(reduced_motion='reduce', color_scheme='dark', viewport={'width': 1180, 'height': 1000})
     page.on('request', track)
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(BASE + 'sound/sound-files')
@@ -170,11 +282,48 @@ def check_unplaced_fixtures(browser, track, errors):
     with ZipFile(buffer, 'w') as archive:
         archive.writestr(name, b'fixture')
     send_file(shelf, 'filename.zip', buffer.getvalue())
-    sheet.get_by_role('button', name='Fields', exact=True).click()
     sheet.get_by_role('searchbox', name='Find a field').fill(name)
     expect(sheet.locator('.an-field-results')).to_contain_text(name)
     expect(sheet.locator('.an-field-results img')).to_have_count(0)
+    send_file(shelf, 'pixels.bmp', (SAMPLES / 'bmp/sample.bmp').read_bytes())
+    show_view(sheet, 'Pixels')
+    canvas = sheet.locator('.an-pixels canvas')
+    canvas.click()
+    expect(sheet.locator('.an-pixels .an-viz-value')).to_contain_text('Pixel (')
+    expect(sheet.locator('.an-image-marker')).to_be_visible()
+    if screenshots:
+        sheet.locator('.an-pixels').screenshot(path=screenshots / 'bmp-pixels-dark.png', animations='disabled')
+    show_view(sheet, 'Bytes')
+    assert sheet.locator('.an-byte[aria-pressed=true]').count() > 0
     page.close()
+
+
+def capture_views(browser, directory):
+    for theme, width, captures in (
+        ('dark', 1180, [
+            ('bytes', ['Bytes']), ('structure-region', ['Structure map']),
+            ('structure-full', ['Structure map', 'Full map']),
+            ('structure-rotated', ['Structure map', 'Full map', 'Rotate']),
+            ('byte-class', ['Byte map', 'Byte class']), ('byte-entropy', ['Byte map', 'Entropy']),
+            ('entropy-graph', ['Entropy graph']), ('block-bars', ['Block sizes', 'Bars']),
+            ('block-treemap', ['Block sizes', 'Treemap']), ('strings', ['Strings']),
+        ]),
+        ('light', 1180, [('ribbon-and-bytes', ['Bytes'])]),
+        ('dark', 390, [('phone-bytes', ['Bytes']), ('phone-fields', ['Fields'])]),
+    ):
+        page = browser.new_page(color_scheme=theme, viewport={'width': width, 'height': 1000}, reduced_motion='reduce')
+        page.goto(BASE + 'sound/sound-files')
+        shelf = page.locator(SHELF)
+        sheet = choose(shelf, 'AAC')
+        sheet.get_by_role('button', name='Next step').click()
+        page.evaluate('document.fonts.ready')
+        for filename, buttons in captures:
+            if filename == 'strings':
+                sheet.get_by_label('Sample', exact=True).select_option('id3v2')
+            for name in buttons:
+                show_view(sheet, name)
+            shelf.screenshot(path=directory / f'aac-{filename}-{theme}.png', animations='disabled')
+        page.close()
 
 
 def main():
@@ -211,6 +360,8 @@ def main():
                 choose(shelf, name)
                 check_layout(page, shelf)
             check_aac(page, shelf, width)
+            print(f'{theme}: minimum byte text contrast {check_colours(shelf.locator(".an-sheet")):.2f}:1')
+            check_views(page, shelf, width)
             check_uploads(page, shelf)
             check_keyboard(page, shelf)
             assert page.evaluate('window.anatomyPacks') == {
@@ -218,27 +369,16 @@ def main():
             }, 'each pack is requested once'
             page.close()
 
-        check_unplaced_fixtures(browser, track, errors)
         if args.screenshots:
             args.screenshots.mkdir(parents=True, exist_ok=True)
-            for filename, theme, width, height in (
-                ('aac-light.png', 'light', 1180, 1000),
-                ('aac-dark.png', 'dark', 1180, 1000),
-                ('aac-phone.png', 'dark', 390, 900),
-            ):
-                page = browser.new_page(color_scheme=theme, viewport={'width': width, 'height': height}, reduced_motion='reduce')
-                page.goto(BASE + 'sound/sound-files')
-                shelf = page.locator(SHELF)
-                sheet = choose(shelf, 'AAC')
-                sheet.get_by_role('button', name='Next step').click()
-                page.evaluate('document.fonts.ready')
-                shelf.screenshot(path=args.screenshots / filename, animations='disabled')
-                page.close()
+        check_unplaced_fixtures(browser, track, errors, args.screenshots)
+        if args.screenshots:
+            capture_views(browser, args.screenshots)
         browser.close()
 
     assert not errors, errors
     assert not outside, outside
-    print('20 shelf selections, AAC interactions, local uploads and PNG/ZIP checks passed in Chromium')
+    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks and BMP pixels passed in Chromium')
 
 
 if __name__ == '__main__':

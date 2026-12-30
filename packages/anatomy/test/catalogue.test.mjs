@@ -5,6 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { article, english, here } from "../english.mjs";
+import { referenceKey } from "../references.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
@@ -39,12 +40,43 @@ test("no Turkish and no website is left in what the reader sees", () => {
   assert.doesNotMatch(seen, /\b[Tt]his (web)?site\b|\bthis project\b/);
 });
 
+test("every reference has a readable title, its site and a unique page", () => {
+  for (const [id, format] of Object.entries(formats)) {
+    const keys = new Set();
+    for (const [title, url, site] of format.links) {
+      assert.ok(title && site, id);
+      assert.doesNotMatch(title, /\.(?:hexpat|ksy|md|txt|hx|cs|h|c|cpp)`?$/i, id);
+      assert.equal(site, new URL(url).hostname.replace(/^www\./, ""));
+      const key = referenceKey(url);
+      assert.ok(!keys.has(key), id + " repeats " + key);
+      keys.add(key);
+    }
+  }
+  assert.equal(formats.aac.links.length, 4);
+  assert.equal(referenceKey("https://wiki.multimedia.cx/index.php?title=ADTS"),
+    referenceKey("https://wiki.multimedia.cx/index.php/ADTS#Header"));
+  assert.equal(referenceKey("http://www.rfc-editor.org/rfc/rfc7845/#section-5.1"),
+    referenceKey("https://rfc-editor.org/rfc/rfc7845?utm_source=example#section-5.2"));
+  assert.notEqual(referenceKey("https://mp4ra.org/#/atoms"), referenceKey("https://mp4ra.org/#/brands"));
+});
+
+test("the format-focused reading leads and passing mentions are excluded", () => {
+  assert.equal(formats.aac.articles[0].slug, "inside-an-aac-file");
+  assert.equal(formats.heic.articles[0].slug, "inside-a-heic-photo");
+  assert.equal(formats.aiff.articles[0].slug, "aiff-caf-and-rf64-audio-files");
+  assert.ok(!formats.mp3.articles.some(a => a.slug === "inside-an-aac-file"));
+  assert.ok(!formats.wav.articles.some(a => a.slug === "minecraft-nbt-warcraft-pud-and-heroes-bmp"));
+  assert.ok(!formats.wav.articles.some(a => a.slug === "magic-numbers"));
+  assert.ok(formats.aac.spec.limits.some(line => line.includes("individual header bits")));
+  assert.ok(!formats.aac.spec.limits.some(line => line.includes("not per bit")));
+});
+
 test("articles read without the website", () => {
   const blog = path.join(root, "vendor/content/blog"), slugs = fs.readdirSync(blog);
   for (const s of slugs) {
     const text = article(fs.readFileSync(path.join(blog, s, "en.md"), "utf8"), formats);
     assert.doesNotMatch(text, /\]\(\/|^---/, s + " has no link into the website");
-    assert.doesNotMatch(text, /\b[Tt]his site\b/, s);
+    assert.doesNotMatch(text, /\b(?:the|this) site\b/i, s);
     for (const [, k] of text.matchAll(/\(anatomy:([\w-]+)\)/g)) assert.ok(formats[k], s + " links to " + k);
     for (const [, k] of text.matchAll(/\(anatomy-article:([\w-]+)\)/g)) assert.ok(slugs.includes(k), s + " links to " + k);
   }

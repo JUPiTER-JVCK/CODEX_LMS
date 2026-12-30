@@ -6,8 +6,9 @@ export const here = (s) => s
   .replace(/\bmade for this (site|project)\b/g, "made for File Anatomy")
   .replace(/\b(for|by a script for|by hand for) this (project|site)\b/g, "$1 File Anatomy")
   .replace(/\b([Tt])his site[’']s samples?\b/g, (m, t) => (t === "T" ? "The" : "the") + (m.endsWith("s") && /samples$/.test(m) ? " samples here" : " sample here"))
+  .replace(/\bjoined the site later\b/g, "were added to File Anatomy later")
   .replace(/\b(on|to|for) this site\b/g, (m, w) => (w === "on" ? "in" : w) + " this lab")
-  .replace(/\bThe site\b/g, "The lab").replace(/\bThis site\b/g, "This lab").replace(/\bthis site\b/g, "this lab")
+  .replace(/\b([Tt]he|[Tt]his) site\b/g, "$1 lab")
   .replace(/\bthis project\b/g, "File Anatomy");
 
 /** One article as Markdown: without its front matter, and with links that work in the book. A link to a format becomes anatomy:KEY,

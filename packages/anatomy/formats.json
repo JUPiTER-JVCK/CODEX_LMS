@@ -165,67 +165,78 @@
   "links": [
    [
     "File Anatomy · PNG",
-    "https://fileanatomy.com/png/"
+    "https://fileanatomy.com/png/",
+    "fileanatomy.com"
    ],
    [
     "PNG specification (W3C, 3rd edition)",
-    "https://www.w3.org/TR/png-3/"
+    "https://www.w3.org/TR/png-3/",
+    "w3.org"
    ],
    [
-    "png.hexpat",
-    "https://www.w3.org/TR/png-3"
+    "Portable Network Graphics",
+    "https://en.wikipedia.org/wiki/Portable_Network_Graphics",
+    "en.wikipedia.org"
    ],
    [
-    "png.md",
-    "https://en.wikipedia.org/wiki/Portable_Network_Graphics"
+    "PNG specifications",
+    "http://www.libpng.org/pub/png/spec",
+    "libpng.org"
    ],
    [
-    "png.md",
-    "http://www.libpng.org/pub/png/spec"
+    "PNG public chunk registration",
+    "http://www.libpng.org/pub/png/spec/register/pngreg-1.4.6-pdg.html",
+    "libpng.org"
    ],
    [
-    "png.md",
-    "http://www.libpng.org/pub/png/spec/register/pngreg-1.4.6-pdg.html"
+    "PNG metadata tags",
+    "https://www.sno.phy.queensu.ca/~phil/exiftool/TagNames/PNG.htm",
+    "sno.phy.queensu.ca"
    ],
    [
-    "png.md",
-    "https://www.sno.phy.queensu.ca/~phil/exiftool/TagNames/PNG.htm"
+    "TweakPNG editor",
+    "http://entropymine.com/jason/tweakpng",
+    "entropymine.com"
    ],
    [
-    "png.md",
-    "http://entropymine.com/jason/tweakpng"
+    "OptiPNG optimiser",
+    "http://optipng.sourceforge.net",
+    "optipng.sourceforge.net"
    ],
    [
-    "png.md",
-    "http://optipng.sourceforge.net"
+    "AdvanceMAME downloads",
+    "http://www.advancemame.it/download",
+    "advancemame.it"
    ],
    [
-    "png.md",
-    "http://www.advancemame.it/download"
+    "Substitute character",
+    "https://en.wikipedia.org/wiki/Substitute_character",
+    "en.wikipedia.org"
    ],
    [
-    "png.md",
-    "https://en.wikipedia.org/wiki/Substitute_character"
+    "PNG extension chunks",
+    "http://www.libpng.org/pub/png/spec/register/pngext-1.4.0-pdg.html",
+    "libpng.org"
    ],
    [
-    "png.md",
-    "http://www.libpng.org/pub/png/spec/register/pngext-1.4.0-pdg.html"
+    "Animated PNG specification",
+    "https://wiki.mozilla.org/APNG_Specification",
+    "wiki.mozilla.org"
    ],
    [
-    "png.md",
-    "https://wiki.mozilla.org/APNG_Specification"
+    "ImageMagick PNG reader",
+    "https://github.com/ImageMagick/ImageMagick/blob/master/coders/png.c#L533",
+    "github.com"
    ],
    [
-    "png.md",
-    "https://github.com/ImageMagick/ImageMagick/blob/master/coders/png.c#L533"
+    "Extra data in PNG IDAT chunks",
+    "https://www.idontplaydarts.com/2012/06/encoding-web-shells-in-png-idat-chunks",
+    "idontplaydarts.com"
    ],
    [
-    "png.md",
-    "https://www.idontplaydarts.com/2012/06/encoding-web-shells-in-png-idat-chunks"
-   ],
-   [
-    "README.md",
-    "http://web.archive.org/web/20070905115613/http://www.jonof.id.au/forum/index.php?topic=934.15#msg5809"
+    "PNG discussion on the JonoF forum (archived)",
+    "http://web.archive.org/web/20070905115613/http://www.jonof.id.au/forum/index.php?topic=934.15#msg5809",
+    "web.archive.org"
    ]
   ],
   "posters": [
@@ -331,16 +342,16 @@
   ],
   "articles": [
    {
+    "slug": "office-files-and-apks-are-zip-packages",
+    "title": "Office files and APKs are ZIP packages, byte by byte"
+   },
+   {
     "slug": "compression-inside-files",
     "title": "Compression inside files: Deflate, zlib, gzip and more"
    },
    {
     "slug": "file-metadata-and-privacy",
     "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "office-files-and-apks-are-zip-packages",
-    "title": "Office files and APKs are ZIP packages, byte by byte"
    }
   ],
   "patterns": [
@@ -351,15 +362,18 @@
   "links": [
    [
     "File Anatomy · DOCX",
-    "https://fileanatomy.com/docx/"
+    "https://fileanatomy.com/docx/",
+    "fileanatomy.com"
    ],
    [
     "ECMA-376 Office Open XML",
-    "https://ecma-international.org/publications-and-standards/standards/ecma-376/"
+    "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+    "ecma-international.org"
    ],
    [
-    "ZIP APPNOTE",
-    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+    "ZIP file format specification",
+    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+    "pkware.cachefly.net"
    ]
   ],
   "posters": [
@@ -469,15 +483,18 @@
   "links": [
    [
     "File Anatomy · XLSX",
-    "https://fileanatomy.com/xlsx/"
+    "https://fileanatomy.com/xlsx/",
+    "fileanatomy.com"
    ],
    [
     "ECMA-376 Office Open XML",
-    "https://ecma-international.org/publications-and-standards/standards/ecma-376/"
+    "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+    "ecma-international.org"
    ],
    [
-    "xlsx.hexpat",
-    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+    "ZIP file format specification",
+    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+    "pkware.cachefly.net"
    ]
   ],
   "posters": [],
@@ -573,15 +590,18 @@
   "links": [
    [
     "File Anatomy · PPTX",
-    "https://fileanatomy.com/pptx/"
+    "https://fileanatomy.com/pptx/",
+    "fileanatomy.com"
    ],
    [
     "ECMA-376 Office Open XML",
-    "https://ecma-international.org/publications-and-standards/standards/ecma-376/"
+    "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+    "ecma-international.org"
    ],
    [
-    "pptx.hexpat",
-    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+    "ZIP file format specification",
+    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+    "pkware.cachefly.net"
    ]
   ],
   "posters": [],
@@ -692,15 +712,18 @@
   "links": [
    [
     "File Anatomy · APK",
-    "https://fileanatomy.com/apk/"
+    "https://fileanatomy.com/apk/",
+    "fileanatomy.com"
    ],
    [
     "APK Signature Scheme v2",
-    "https://source.android.com/docs/security/features/apksigning/v2"
+    "https://source.android.com/docs/security/features/apksigning/v2",
+    "source.android.com"
    ],
    [
     "v3",
-    "https://source.android.com/docs/security/features/apksigning/v3"
+    "https://source.android.com/docs/security/features/apksigning/v3",
+    "source.android.com"
    ]
   ],
   "posters": [],
@@ -844,6 +867,10 @@
   ],
   "articles": [
    {
+    "slug": "why-zip-is-read-from-the-end",
+    "title": "Why a ZIP file is read from the end"
+   },
+   {
     "slug": "compression-inside-files",
     "title": "Compression inside files: Deflate, zlib, gzip and more"
    },
@@ -870,10 +897,6 @@
    {
     "slug": "smallest-valid-files",
     "title": "The smallest valid files, measured for 25 formats"
-   },
-   {
-    "slug": "why-zip-is-read-from-the-end",
-    "title": "Why a ZIP file is read from the end"
    }
   ],
   "patterns": [
@@ -886,39 +909,48 @@
   "links": [
    [
     "File Anatomy · ZIP",
-    "https://fileanatomy.com/zip/"
+    "https://fileanatomy.com/zip/",
+    "fileanatomy.com"
    ],
    [
-    "PKWARE APPNOTE.TXT",
-    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+    "ZIP file format specification",
+    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+    "pkware.cachefly.net"
    ],
    [
-    "ZIP.md",
-    "https://github.com/kornelski/7z/blob/master/CPP/7zip/Archive/Zip/ZipIn.h#L125"
+    "7-Zip ZIP archive reader",
+    "https://github.com/kornelski/7z/blob/master/CPP/7zip/Archive/Zip/ZipIn.h#L125",
+    "github.com"
    ],
    [
-    "ZIP.md",
-    "https://github.com/madler/zlib/blob/master/contrib/minizip/zip.c#L646"
+    "MiniZip writer",
+    "https://github.com/madler/zlib/blob/master/contrib/minizip/zip.c#L646",
+    "github.com"
    ],
    [
-    "ZIP.md",
-    "https://github.com/SpiderOak/ZipStream"
+    "ZipStream project",
+    "https://github.com/SpiderOak/ZipStream",
+    "github.com"
    ],
    [
-    "ZIP.md",
-    "http://developer.classpath.org/doc/java/util/zip/ZipFile-source.html"
+    "GNU Classpath ZipFile API",
+    "http://developer.classpath.org/doc/java/util/zip/ZipFile-source.html",
+    "developer.classpath.org"
    ],
    [
-    "ZIP.md",
-    "https://landave.io/2018/05/7-zip-from-uninitialized-memory-to-remote-code-execution"
+    "7-Zip security research",
+    "https://landave.io/2018/05/7-zip-from-uninitialized-memory-to-remote-code-execution",
+    "landave.io"
    ],
    [
-    "README.md",
-    "https://github.com/google/zopfli"
+    "Zopfli compressor",
+    "https://github.com/google/zopfli",
+    "github.com"
    ],
    [
-    "README.md",
-    "https://www.advancemame.it/comp-readme.html"
+    "AdvanceCOMP documentation",
+    "https://www.advancemame.it/comp-readme.html",
+    "advancemame.it"
    ]
   ],
   "posters": [
@@ -1060,20 +1092,16 @@
   ],
   "articles": [
    {
+    "slug": "pe-elf-macho-compared",
+    "title": "PE, ELF and Mach-O compared, byte by byte"
+   },
+   {
     "slug": "file-signatures-guide",
     "title": "File signatures list: magic bytes by file type"
    },
    {
-    "slug": "inside-a-static-library",
-    "title": "Inside a static library, .a and .lib files byte by byte"
-   },
-   {
     "slug": "magic-numbers",
     "title": "Magic numbers: how a file says what it is"
-   },
-   {
-    "slug": "pe-elf-macho-compared",
-    "title": "PE, ELF and Mach-O compared, byte by byte"
    },
    {
     "slug": "smallest-valid-files",
@@ -1090,15 +1118,18 @@
   "links": [
    [
     "File Anatomy · ELF",
-    "https://fileanatomy.com/elf/"
+    "https://fileanatomy.com/elf/",
+    "fileanatomy.com"
    ],
    [
     "System V ABI / ELF specification",
-    "https://refspecs.linuxfoundation.org/elf/gabi4+/contents.html"
+    "https://refspecs.linuxfoundation.org/elf/gabi4+/contents.html",
+    "refspecs.linuxfoundation.org"
    ],
    [
-    "elf101.txt",
-    "http://corkami.com"
+    "Corkami file-format resources",
+    "http://corkami.com",
+    "corkami.com"
    ]
   ],
   "posters": [
@@ -1283,87 +1314,108 @@
   "links": [
    [
     "File Anatomy · JPEG",
-    "https://fileanatomy.com/jpeg/"
+    "https://fileanatomy.com/jpeg/",
+    "fileanatomy.com"
    ],
    [
     "ITU-T T.81",
-    "https://www.w3.org/Graphics/JPEG/itu-t81.pdf"
+    "https://www.w3.org/Graphics/JPEG/itu-t81.pdf",
+    "w3.org"
    ],
    [
     "JFIF 1.02",
-    "https://www.w3.org/Graphics/JPEG/jfif3.pdf"
+    "https://www.w3.org/Graphics/JPEG/jfif3.pdf",
+    "w3.org"
    ],
    [
     "ITU-T T.872 (the Adobe APP14 segment)",
-    "https://www.itu.int/rec/T-REC-T.872-201206-I/en"
+    "https://www.itu.int/rec/T-REC-T.872-201206-I/en",
+    "itu.int"
    ],
    [
     "Exif 2.32 (CIPA DC-008)",
-    "https://www.cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf"
+    "https://www.cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf",
+    "cipa.jp"
    ],
    [
-    "jpeg.md",
-    "https://en.wikipedia.org/wiki/JPEG"
+    "JPEG overview",
+    "https://en.wikipedia.org/wiki/JPEG",
+    "en.wikipedia.org"
    ],
    [
-    "jpeg.md",
-    "http://libjpeg.sourceforge.net"
+    "Independent JPEG Group library",
+    "http://libjpeg.sourceforge.net",
+    "libjpeg.sourceforge.net"
    ],
    [
-    "jpeg.md",
-    "https://github.com/libjpeg-turbo/libjpeg-turbo"
+    "libjpeg-turbo library",
+    "https://github.com/libjpeg-turbo/libjpeg-turbo",
+    "github.com"
    ],
    [
-    "jpeg.md",
-    "https://svn.xiph.org/experimental/giles/jpegdump.c"
+    "JPEG marker dump utility",
+    "https://svn.xiph.org/experimental/giles/jpegdump.c",
+    "svn.xiph.org"
    ],
    [
-    "jpeg.md",
-    "https://github.com/uclouvain/openjpeg.git"
+    "OpenJPEG JPEG 2000 library",
+    "https://github.com/uclouvain/openjpeg.git",
+    "github.com"
    ],
    [
-    "jpeg.md",
-    "https://www.sno.phy.queensu.ca/~phil/exiftool/TagNames/JPEG.html"
+    "JPEG metadata tags",
+    "https://www.sno.phy.queensu.ca/~phil/exiftool/TagNames/JPEG.html",
+    "sno.phy.queensu.ca"
    ],
    [
-    "jpeg.md",
-    "https://github.com/lixingcong/JPEG-encoder-python"
+    "JPEG encoder in Python",
+    "https://github.com/lixingcong/JPEG-encoder-python",
+    "github.com"
    ],
    [
-    "jpeg.md",
-    "https://github.com/sullerandras/nanojpeg-python"
+    "NanoJPEG in Python",
+    "https://github.com/sullerandras/nanojpeg-python",
+    "github.com"
    ],
    [
-    "jpeg.md",
-    "https://github.com/aguaviva/micro-jpeg-visualizer"
+    "Micro JPEG Visualizer",
+    "https://github.com/aguaviva/micro-jpeg-visualizer",
+    "github.com"
    ],
    [
-    "jpeg.md",
-    "https://github.com/ImpulseAdventure/JPEGsnoop"
+    "JPEGsnoop analyser",
+    "https://github.com/ImpulseAdventure/JPEGsnoop",
+    "github.com"
    ],
    [
-    "jpeg.md",
-    "https://github.com/jerem/JPEGsnoop/blob/master/JfifDecode.h#L21"
+    "JPEGsnoop JFIF decoder",
+    "https://github.com/jerem/JPEGsnoop/blob/master/JfifDecode.h#L21",
+    "github.com"
    ],
    [
-    "jpeg.md",
-    "https://en.wikipedia.org/wiki/Lossless_JPEG"
+    "Lossless JPEG",
+    "https://en.wikipedia.org/wiki/Lossless_JPEG",
+    "en.wikipedia.org"
    ],
    [
-    "jpeg.md",
-    "https://en.wikipedia.org/wiki/JPEG_2000"
+    "JPEG 2000",
+    "https://en.wikipedia.org/wiki/JPEG_2000",
+    "en.wikipedia.org"
    ],
    [
-    "jpeg.md",
-    "https://en.wikipedia.org/wiki/JPEG_XL"
+    "JPEG XL",
+    "https://en.wikipedia.org/wiki/JPEG_XL",
+    "en.wikipedia.org"
    ],
    [
-    "jpeg.md",
-    "https://developer.apple.com/standards/qtff-2001.pdf#page=98"
+    "QuickTime file format, 2001 edition",
+    "https://developer.apple.com/standards/qtff-2001.pdf#page=98",
+    "developer.apple.com"
    ],
    [
-    "jpeg.md",
-    "https://github.com/cloudflare/jpegtran/blob/master/wizard.txt#L113"
+    "jpegtran advanced options",
+    "https://github.com/cloudflare/jpegtran/blob/master/wizard.txt#L113",
+    "github.com"
    ]
   ],
   "posters": [
@@ -1514,11 +1566,13 @@
   "links": [
    [
     "File Anatomy · GIF",
-    "https://fileanatomy.com/gif/"
+    "https://fileanatomy.com/gif/",
+    "fileanatomy.com"
    ],
    [
     "GIF89a specification (W3C copy)",
-    "https://www.w3.org/Graphics/GIF/spec-gif89a.txt"
+    "https://www.w3.org/Graphics/GIF/spec-gif89a.txt",
+    "w3.org"
    ]
   ],
   "posters": [
@@ -1674,15 +1728,18 @@
   "links": [
    [
     "File Anatomy · WebP",
-    "https://fileanatomy.com/webp/"
+    "https://fileanatomy.com/webp/",
+    "fileanatomy.com"
    ],
    [
     "WebP Container Specification",
-    "https://developers.google.com/speed/webp/docs/riff_container"
+    "https://developers.google.com/speed/webp/docs/riff_container",
+    "developers.google.com"
    ],
    [
-    "webp.ksy",
-    "https://www.rfc-editor.org/rfc/rfc9649"
+    "RFC 9649 — WebP file format",
+    "https://www.rfc-editor.org/rfc/rfc9649",
+    "rfc-editor.org"
    ]
   ],
   "posters": [],
@@ -1848,16 +1905,12 @@
   ],
   "articles": [
    {
-    "slug": "minecraft-nbt-warcraft-pud-and-heroes-bmp",
-    "title": "Game data: Minecraft NBT, Warcraft II PUD, Heroes BMP"
+    "slug": "why-bmp-images-are-stored-upside-down",
+    "title": "Why BMP images are stored upside down"
    },
    {
     "slug": "smallest-valid-files",
     "title": "The smallest valid files, measured for 25 formats"
-   },
-   {
-    "slug": "why-bmp-images-are-stored-upside-down",
-    "title": "Why BMP images are stored upside down"
    }
   ],
   "patterns": [
@@ -1870,19 +1923,23 @@
   "links": [
    [
     "File Anatomy · BMP",
-    "https://fileanatomy.com/bmp/"
+    "https://fileanatomy.com/bmp/",
+    "fileanatomy.com"
    ],
    [
     "Microsoft BITMAPINFOHEADER / BITMAPV5HEADER",
-    "https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-structures"
+    "https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-structures",
+    "learn.microsoft.com"
    ],
    [
     "Windows CE BITMAPINFOHEADER (BI_ALPHABITFIELDS)",
-    "https://learn.microsoft.com/en-us/previous-versions/windows/embedded/aa452885(v=msdn.10)"
+    "https://learn.microsoft.com/en-us/previous-versions/windows/embedded/aa452885(v=msdn.10)",
+    "learn.microsoft.com"
    ],
    [
     "Mozilla BMPHeaders.h (52 and 56-byte headers)",
-    "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/image/BMPHeaders.h"
+    "https://raw.githubusercontent.com/mozilla-firefox/firefox/main/image/BMPHeaders.h",
+    "raw.githubusercontent.com"
    ]
   ],
   "posters": [
@@ -2039,14 +2096,6 @@
     "title": "File metadata and privacy: what your files say about you"
    },
    {
-    "slug": "magic-numbers",
-    "title": "Magic numbers: how a file says what it is"
-   },
-   {
-    "slug": "minecraft-nbt-warcraft-pud-and-heroes-bmp",
-    "title": "Game data: Minecraft NBT, Warcraft II PUD, Heroes BMP"
-   },
-   {
     "slug": "smallest-valid-files",
     "title": "The smallest valid files, measured for 25 formats"
    }
@@ -2061,19 +2110,23 @@
   "links": [
    [
     "File Anatomy · WAV",
-    "https://fileanatomy.com/wav/"
+    "https://fileanatomy.com/wav/",
+    "fileanatomy.com"
    ],
    [
     "Microsoft RIFF / WAVE (Multimedia Programming Interface and Data Specifications 1.0)",
-    "https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/WAVE/Docs/riffmci.pdf"
+    "https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/WAVE/Docs/riffmci.pdf",
+    "mmsp.ece.mcgill.ca"
    ],
    [
     "WAVE_FORMAT_EXTENSIBLE",
-    "https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatextensible"
+    "https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatextensible",
+    "learn.microsoft.com"
    ],
    [
     "EBU Tech 3285 (Broadcast Wave Format, bext)",
-    "https://tech.ebu.ch/docs/tech/tech3285.pdf"
+    "https://tech.ebu.ch/docs/tech/tech3285.pdf",
+    "tech.ebu.ch"
    ]
   ],
   "posters": [
@@ -2233,19 +2286,23 @@
   "links": [
    [
     "File Anatomy · RF64 and BW64",
-    "https://fileanatomy.com/rf64/"
+    "https://fileanatomy.com/rf64/",
+    "fileanatomy.com"
    ],
    [
     "EBU Tech 3306 (RF64)",
-    "https://tech.ebu.ch/docs/tech/tech3306v1_1.pdf"
+    "https://tech.ebu.ch/docs/tech/tech3306v1_1.pdf",
+    "tech.ebu.ch"
    ],
    [
     "ITU-R BS.2088 (BW64)",
-    "https://www.itu.int/rec/R-REC-BS.2088"
+    "https://www.itu.int/rec/R-REC-BS.2088",
+    "itu.int"
    ],
    [
     "EBU Tech 3285 (Broadcast Wave Format, bext)",
-    "https://tech.ebu.ch/docs/tech/tech3285.pdf"
+    "https://tech.ebu.ch/docs/tech/tech3285.pdf",
+    "tech.ebu.ch"
    ]
   ],
   "posters": [],
@@ -2382,10 +2439,6 @@
     "title": "AIFF, CAF and RF64: WAV's relatives, byte by byte"
    },
    {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
     "slug": "file-metadata-and-privacy",
     "title": "File metadata and privacy: what your files say about you"
    }
@@ -2398,15 +2451,18 @@
   "links": [
    [
     "File Anatomy · AIFF",
-    "https://fileanatomy.com/aiff/"
+    "https://fileanatomy.com/aiff/",
+    "fileanatomy.com"
    ],
    [
     "Audio Interchange File Format 1.3",
-    "https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-1.3.pdf"
+    "https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-1.3.pdf",
+    "mmsp.ece.mcgill.ca"
    ],
    [
     "AIFF-C draft, 26 September 1991",
-    "https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-C.9.26.91.pdf"
+    "https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/AIFF/Docs/AIFF-C.9.26.91.pdf",
+    "mmsp.ece.mcgill.ca"
    ]
   ],
   "posters": [
@@ -2546,10 +2602,6 @@
     "title": "AIFF, CAF and RF64: WAV's relatives, byte by byte"
    },
    {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
     "slug": "file-metadata-and-privacy",
     "title": "File metadata and privacy: what your files say about you"
    }
@@ -2562,11 +2614,13 @@
   "links": [
    [
     "File Anatomy · CAF",
-    "https://fileanatomy.com/caf/"
+    "https://fileanatomy.com/caf/",
+    "fileanatomy.com"
    ],
    [
     "Apple Core Audio Format Specification 1.0",
-    "https://developer.apple.com/library/archive/documentation/MusicAudio/Reference/CAFSpec/CAF_spec/CAF_spec.html"
+    "https://developer.apple.com/library/archive/documentation/MusicAudio/Reference/CAFSpec/CAF_spec/CAF_spec.html",
+    "developer.apple.com"
    ]
   ],
   "posters": [],
@@ -2717,11 +2771,13 @@
   "links": [
    [
     "File Anatomy · FLAC",
-    "https://fileanatomy.com/flac/"
+    "https://fileanatomy.com/flac/",
+    "fileanatomy.com"
    ],
    [
     "RFC 9639 – Free Lossless Audio Codec (FLAC)",
-    "https://www.rfc-editor.org/rfc/rfc9639"
+    "https://www.rfc-editor.org/rfc/rfc9639",
+    "rfc-editor.org"
    ]
   ],
   "posters": [],
@@ -2873,31 +2929,28 @@
   "links": [
    [
     "File Anatomy · Ogg",
-    "https://fileanatomy.com/ogg/"
+    "https://fileanatomy.com/ogg/",
+    "fileanatomy.com"
    ],
    [
     "RFC 3533 (Ogg encapsulation)",
-    "https://www.rfc-editor.org/rfc/rfc3533"
+    "https://www.rfc-editor.org/rfc/rfc3533",
+    "rfc-editor.org"
    ],
    [
     "RFC 7845 (Ogg Opus)",
-    "https://www.rfc-editor.org/rfc/rfc7845"
+    "https://www.rfc-editor.org/rfc/rfc7845",
+    "rfc-editor.org"
    ],
    [
     "RFC 6716 §3.1 (Opus TOC)",
-    "https://www.rfc-editor.org/rfc/rfc6716"
+    "https://www.rfc-editor.org/rfc/rfc6716",
+    "rfc-editor.org"
    ],
    [
     "Vorbis I spec",
-    "https://xiph.org/vorbis/doc/Vorbis_I_spec.html"
-   ],
-   [
-    "ogg.ksy",
-    "https://www.rfc-editor.org/rfc/rfc7845#section-5.1"
-   ],
-   [
-    "ogg.ksy",
-    "https://www.rfc-editor.org/rfc/rfc7845#section-5.2"
+    "https://xiph.org/vorbis/doc/Vorbis_I_spec.html",
+    "xiph.org"
    ]
   ],
   "posters": [],
@@ -3060,11 +3113,13 @@
   "links": [
    [
     "File Anatomy · GZIP",
-    "https://fileanatomy.com/gzip/"
+    "https://fileanatomy.com/gzip/",
+    "fileanatomy.com"
    ],
    [
     "RFC 1952 – GZIP file format",
-    "https://www.rfc-editor.org/rfc/rfc1952"
+    "https://www.rfc-editor.org/rfc/rfc1952",
+    "rfc-editor.org"
    ]
   ],
   "posters": [
@@ -3215,11 +3270,13 @@
   "links": [
    [
     "File Anatomy · WebAssembly",
-    "https://fileanatomy.com/wasm/"
+    "https://fileanatomy.com/wasm/",
+    "fileanatomy.com"
    ],
    [
     "WebAssembly Core Specification, Binary Format",
-    "https://webassembly.github.io/spec/core/binary/index.html"
+    "https://webassembly.github.io/spec/core/binary/index.html",
+    "webassembly.github.io"
    ]
   ],
   "posters": [
@@ -3378,11 +3435,13 @@
   "links": [
    [
     "File Anatomy · Java class",
-    "https://fileanatomy.com/class/"
+    "https://fileanatomy.com/class/",
+    "fileanatomy.com"
    ],
    [
     "JVM Specification, Chapter 4: The class File Format",
-    "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html"
+    "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html",
+    "docs.oracle.com"
    ]
   ],
   "posters": [
@@ -3547,11 +3606,13 @@
   "links": [
    [
     "File Anatomy · SQLite",
-    "https://fileanatomy.com/sqlite/"
+    "https://fileanatomy.com/sqlite/",
+    "fileanatomy.com"
    ],
    [
     "Database File Format",
-    "https://www.sqlite.org/fileformat.html"
+    "https://www.sqlite.org/fileformat.html",
+    "sqlite.org"
    ]
   ],
   "posters": [],
@@ -3679,15 +3740,18 @@
   "links": [
    [
     "File Anatomy · gettext MO",
-    "https://fileanatomy.com/mo/"
+    "https://fileanatomy.com/mo/",
+    "fileanatomy.com"
    ],
    [
     "The Format of GNU MO Files",
-    "https://www.gnu.org/software/gettext/manual/html_node/MO-Files.html"
+    "https://www.gnu.org/software/gettext/manual/html_node/MO-Files.html",
+    "gnu.org"
    ],
    [
     "msgfmt Invocation",
-    "https://www.gnu.org/software/gettext/manual/html_node/msgfmt-Invocation.html"
+    "https://www.gnu.org/software/gettext/manual/html_node/msgfmt-Invocation.html",
+    "gnu.org"
    ]
   ],
   "posters": [],
@@ -3797,19 +3861,18 @@
   "links": [
    [
     "File Anatomy · InfluxDB TSM",
-    "https://fileanatomy.com/tsm/"
+    "https://fileanatomy.com/tsm/",
+    "fileanatomy.com"
    ],
    [
     "InfluxDB storage engine and the Time-Structured Merge Tree",
-    "https://docs.influxdata.com/influxdb/v1/concepts/storage_engine/"
+    "https://docs.influxdata.com/influxdb/v1/concepts/storage_engine/",
+    "docs.influxdata.com"
    ],
    [
     "tsm1 source (writer.go, encoding.go)",
-    "https://github.com/influxdata/influxdb/tree/1.8/tsdb/engine/tsm1"
-   ],
-   [
-    "tsm.hexpat",
-    "https://docs.influxdata.com/influxdb/v1/concepts/storage_engine"
+    "https://github.com/influxdata/influxdb/tree/1.8/tsdb/engine/tsm1",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -3959,20 +4022,24 @@
   ],
   "links": [
    [
-    "parquet.hexpat",
-    "https://parquet.apache.org/docs/file-format/ß"
+    "Parquet file format",
+    "https://parquet.apache.org/docs/file-format/ß",
+    "parquet.apache.org"
    ],
    [
-    "parquet.hexpat",
-    "https://issues.apache.org/jira/secure/attachment/12399869/compact-proto-spec-2.txt"
+    "Thrift compact protocol specification",
+    "https://issues.apache.org/jira/secure/attachment/12399869/compact-proto-spec-2.txt",
+    "issues.apache.org"
    ],
    [
-    "parquet.hexpat",
-    "https://issues.apache.org/jira/secure/attachment/12399879/thrift-110-v12.patch"
+    "Thrift compact protocol patch",
+    "https://issues.apache.org/jira/secure/attachment/12399879/thrift-110-v12.patch",
+    "issues.apache.org"
    ],
    [
-    "parquet.hexpat",
-    "https://raw.githubusercontent.com/apache/parquet-format/refs/heads/master/src/main/thrift/parquet.thrift"
+    "Parquet Thrift schema",
+    "https://raw.githubusercontent.com/apache/parquet-format/refs/heads/master/src/main/thrift/parquet.thrift",
+    "raw.githubusercontent.com"
    ]
   ],
   "posters": [],
@@ -4119,12 +4186,14 @@
   ],
   "links": [
    [
-    "gguf.hexpat",
-    "https://github.com/ggerganov/ggml/blob/master/docs/gguf.md"
+    "GGUF specification in GGML",
+    "https://github.com/ggerganov/ggml/blob/master/docs/gguf.md",
+    "github.com"
    ],
    [
-    "gguf.hexpat",
-    "https://github.com/openxla/iree/blob/main/runtime/src/iree/io/formats/gguf/gguf_parser.c"
+    "IREE GGUF parser",
+    "https://github.com/openxla/iree/blob/main/runtime/src/iree/io/formats/gguf/gguf_parser.c",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -4427,23 +4496,23 @@
   "links": [
    [
     "File Anatomy · PDF",
-    "https://fileanatomy.com/pdf/"
+    "https://fileanatomy.com/pdf/",
+    "fileanatomy.com"
    ],
    [
     "ISO 32000-2 (PDF 2.0)",
-    "https://pdfa.org/resource/iso-32000-pdf/"
+    "https://pdfa.org/resource/iso-32000-pdf/",
+    "pdfa.org"
    ],
    [
     "ISO 32000-1 (PDF 1.7)",
-    "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf"
+    "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf",
+    "opensource.adobe.com"
    ],
    [
-    "pdf.hexpat",
-    "https://pdfa.org/resource/iso-32000-pdf"
-   ],
-   [
-    "README.md",
-    "http://www.corkami.com"
+    "Corkami file-format resources",
+    "http://www.corkami.com",
+    "corkami.com"
    ]
   ],
   "posters": [
@@ -4584,6 +4653,10 @@
   ],
   "articles": [
    {
+    "slug": "pe-elf-macho-compared",
+    "title": "PE, ELF and Mach-O compared, byte by byte"
+   },
+   {
     "slug": "file-forensics-overlays-polyglots-carving",
     "title": "File forensics: overlays, polyglots and carving"
    },
@@ -4594,14 +4667,6 @@
    {
     "slug": "file-signatures-guide",
     "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "memory-fill-patterns",
-    "title": "What CDCDCDCD, FDFDFDFD and BAADF00D mean in memory"
-   },
-   {
-    "slug": "pe-elf-macho-compared",
-    "title": "PE, ELF and Mach-O compared, byte by byte"
    },
    {
     "slug": "smallest-valid-files",
@@ -4618,23 +4683,23 @@
   "links": [
    [
     "File Anatomy · PE",
-    "https://fileanatomy.com/pe/"
+    "https://fileanatomy.com/pe/",
+    "fileanatomy.com"
    ],
    [
     "Microsoft PE Format",
-    "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format"
+    "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format",
+    "learn.microsoft.com"
    ],
    [
-    "pe.hexpat",
-    "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#delay-load-import-tables-image-only"
+    "Corkami file-format resources",
+    "http://corkami.com",
+    "corkami.com"
    ],
    [
-    "jpg.txt",
-    "http://corkami.com"
-   ],
-   [
-    "readme.txt",
-    "http://pe.corkami.com"
+    "Corkami PE reference",
+    "http://pe.corkami.com",
+    "pe.corkami.com"
    ]
   ],
   "posters": [
@@ -4792,20 +4857,16 @@
   ],
   "articles": [
    {
+    "slug": "pe-elf-macho-compared",
+    "title": "PE, ELF and Mach-O compared, byte by byte"
+   },
+   {
     "slug": "file-metadata-and-privacy",
     "title": "File metadata and privacy: what your files say about you"
    },
    {
     "slug": "file-signatures-guide",
     "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "inside-a-static-library",
-    "title": "Inside a static library, .a and .lib files byte by byte"
-   },
-   {
-    "slug": "pe-elf-macho-compared",
-    "title": "PE, ELF and Mach-O compared, byte by byte"
    },
    {
     "slug": "smallest-valid-files",
@@ -4822,15 +4883,18 @@
   "links": [
    [
     "File Anatomy · Mach-O",
-    "https://fileanatomy.com/macho/"
+    "https://fileanatomy.com/macho/",
+    "fileanatomy.com"
    ],
    [
-    "Apple `mach-o/loader.h`",
-    "https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h"
+    "Apple Mach-O load commands",
+    "https://github.com/apple-oss-distributions/xnu/blob/main/EXTERNAL_HEADERS/mach-o/loader.h",
+    "github.com"
    ],
    [
-    "macho.hexpat",
-    "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h"
+    "XNU code-signing blob definitions",
+    "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h",
+    "github.com"
    ]
   ],
   "posters": [
@@ -4964,15 +5028,13 @@
   "links": [
    [
     "File Anatomy · AVIF",
-    "https://fileanatomy.com/avif/"
+    "https://fileanatomy.com/avif/",
+    "fileanatomy.com"
    ],
    [
     "AVIF",
-    "https://aomediacodec.github.io/av1-avif/"
-   ],
-   [
-    "avif.ksy",
-    "https://aomediacodec.github.io/av1-avif"
+    "https://aomediacodec.github.io/av1-avif/",
+    "aomediacodec.github.io"
    ]
   ],
   "posters": [],
@@ -5112,16 +5174,16 @@
   ],
   "articles": [
    {
+    "slug": "inside-a-heic-photo",
+    "title": "Inside a HEIC photo, byte by byte"
+   },
+   {
     "slug": "container-formats-chunks-boxes-atoms",
     "title": "Chunks, boxes and atoms: how container formats work"
    },
    {
     "slug": "file-metadata-and-privacy",
     "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "inside-a-heic-photo",
-    "title": "Inside a HEIC photo, byte by byte"
    }
   ],
   "patterns": [
@@ -5132,23 +5194,28 @@
   "links": [
    [
     "File Anatomy · HEIC",
-    "https://fileanatomy.com/heic/"
+    "https://fileanatomy.com/heic/",
+    "fileanatomy.com"
    ],
    [
     "ITU-T H.265",
-    "https://www.itu.int/rec/T-REC-H.265"
+    "https://www.itu.int/rec/T-REC-H.265",
+    "itu.int"
    ],
    [
     "HEIF technical information",
-    "https://nokiatech.github.io/heif/technical.html"
+    "https://nokiatech.github.io/heif/technical.html",
+    "nokiatech.github.io"
    ],
    [
     "image/heic registration",
-    "https://www.iana.org/assignments/media-types/image/heic"
+    "https://www.iana.org/assignments/media-types/image/heic",
+    "iana.org"
    ],
    [
-    "heic.ksy",
-    "https://www.iso.org/standard/83650.html"
+    "ISO/IEC 23008-12 — High Efficiency Image File Format",
+    "https://www.iso.org/standard/83650.html",
+    "iso.org"
    ]
   ],
   "posters": [],
@@ -5253,11 +5320,13 @@
   "links": [
    [
     "File Anatomy · MOV - QuickTime",
-    "https://fileanatomy.com/mov/"
+    "https://fileanatomy.com/mov/",
+    "fileanatomy.com"
    ],
    [
-    "QuickTime File Format",
-    "https://developer.apple.com/documentation/quicktime-file-format"
+    "QuickTime File Format documentation",
+    "https://developer.apple.com/documentation/quicktime-file-format",
+    "developer.apple.com"
    ]
   ],
   "posters": [],
@@ -5387,10 +5456,6 @@
     "title": "Inside an AAC file, byte by byte"
    },
    {
-    "slug": "inside-an-flv-file",
-    "title": "Inside an FLV file: a header and a chain of tags"
-   },
-   {
     "slug": "smallest-valid-files",
     "title": "The smallest valid files, measured for 25 formats"
    }
@@ -5405,47 +5470,58 @@
   "links": [
    [
     "File Anatomy · MP4",
-    "https://fileanatomy.com/mp4/"
+    "https://fileanatomy.com/mp4/",
+    "fileanatomy.com"
    ],
    [
     "ISO/IEC 14496-12 (ISO base media file format)",
-    "https://www.iso.org/standard/83102.html"
+    "https://www.iso.org/standard/83102.html",
+    "iso.org"
    ],
    [
-    "mp4.hexpat",
-    "https://developer.apple.com/documentation/quicktime-file-format"
+    "QuickTime File Format documentation",
+    "https://developer.apple.com/documentation/quicktime-file-format",
+    "developer.apple.com"
    ],
    [
-    "mp4.md",
-    "http://standards.iso.org/ittf/PubliclyAvailableStandards/c061988_ISO_IEC_14496-12_2012.zip"
+    "ISO/IEC 14496-12 — ISO Base Media File Format",
+    "http://standards.iso.org/ittf/PubliclyAvailableStandards/c061988_ISO_IEC_14496-12_2012.zip",
+    "standards.iso.org"
    ],
    [
-    "mp4.md",
-    "https://dvcs.w3.org/hg/html-media/raw-file/ff10d356cc07/encrypted-media/cenc-format.html"
+    "Common Encryption format for ISO base media",
+    "https://dvcs.w3.org/hg/html-media/raw-file/ff10d356cc07/encrypted-media/cenc-format.html",
+    "dvcs.w3.org"
    ],
    [
-    "mp4.md",
-    "http://mp4ra.org/#/atoms"
+    "MP4 registration authority — atom types",
+    "http://mp4ra.org/#/atoms",
+    "mp4ra.org"
    ],
    [
-    "mp4.md",
-    "https://developer.apple.com/library/archive/documentation/QuickTime/QTFF/QTFFChap1/qtff1.html"
+    "QuickTime movie atoms",
+    "https://developer.apple.com/library/archive/documentation/QuickTime/QTFF/QTFFChap1/qtff1.html",
+    "developer.apple.com"
    ],
    [
-    "mp4.md",
-    "https://sourceforge.net/projects/atomicparsley"
+    "AtomicParsley metadata tool",
+    "https://sourceforge.net/projects/atomicparsley",
+    "sourceforge.net"
    ],
    [
-    "mp4.md",
-    "http://atomicparsley.sourceforge.net/mpeg-4files.html"
+    "AtomicParsley MPEG-4 metadata notes",
+    "http://atomicparsley.sourceforge.net/mpeg-4files.html",
+    "atomicparsley.sourceforge.net"
    ],
    [
-    "mp4.md",
-    "https://www.bento4.com"
+    "Bento4 project website",
+    "https://www.bento4.com",
+    "bento4.com"
    ],
    [
-    "mp4.md",
-    "https://github.com/axiomatic-systems/Bento4"
+    "Bento4 source repository",
+    "https://github.com/axiomatic-systems/Bento4",
+    "github.com"
    ]
   ],
   "posters": [
@@ -5608,15 +5684,18 @@
   "links": [
    [
     "File Anatomy · TAR",
-    "https://fileanatomy.com/tar/"
+    "https://fileanatomy.com/tar/",
+    "fileanatomy.com"
    ],
    [
     "POSIX.1-2017 pax – ustar Interchange Format",
-    "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html#tag_20_92_13_06"
+    "https://pubs.opengroup.org/onlinepubs/9699919799/utilities/pax.html#tag_20_92_13_06",
+    "pubs.opengroup.org"
    ],
    [
     "GNU tar header format",
-    "https://www.gnu.org/software/tar/manual/html_node/Standard.html"
+    "https://www.gnu.org/software/tar/manual/html_node/Standard.html",
+    "gnu.org"
    ]
   ],
   "posters": [
@@ -5752,10 +5831,6 @@
    {
     "slug": "smallest-valid-files",
     "title": "The smallest valid files, measured for 25 formats"
-   },
-   {
-    "slug": "why-bmp-images-are-stored-upside-down",
-    "title": "Why BMP images are stored upside down"
    }
   ],
   "patterns": [
@@ -5768,19 +5843,23 @@
   "links": [
    [
     "File Anatomy · ICO",
-    "https://fileanatomy.com/ico/"
+    "https://fileanatomy.com/ico/",
+    "fileanatomy.com"
    ],
    [
     "Microsoft Icons (ICONDIR / ICONDIRENTRY)",
-    "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10)"
+    "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10)",
+    "learn.microsoft.com"
    ],
    [
     "Mozilla ICOFileHeaders.h (cursor hotspot fields)",
-    "https://github.com/mozilla-firefox/firefox/blob/main/image/ICOFileHeaders.h"
+    "https://github.com/mozilla-firefox/firefox/blob/main/image/ICOFileHeaders.h",
+    "github.com"
    ],
    [
-    "ico.hexpat",
-    "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10"
+    "Microsoft icon format documentation",
+    "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10",
+    "learn.microsoft.com"
    ]
   ],
   "posters": [
@@ -5849,7 +5928,7 @@
    ],
    "limits": [
     "At most 5 000 frames are mapped one by one; the rest is one field.",
-    "Header bit fields are shown per byte group, not per bit.",
+    "The inspector shows individual header bits and their meanings within each mapped field.",
     "The raw data blocks (spectral data, SBR, PS) are not decoded."
    ],
    "links": [
@@ -5913,27 +5992,23 @@
   "links": [
    [
     "File Anatomy · AAC",
-    "https://fileanatomy.com/aac/"
+    "https://fileanatomy.com/aac/",
+    "fileanatomy.com"
    ],
    [
     "ADTS header layout",
-    "https://wiki.multimedia.cx/index.php/ADTS"
+    "https://wiki.multimedia.cx/index.php/ADTS",
+    "wiki.multimedia.cx"
    ],
    [
-    "adts.hexpat",
-    "https://wiki.multimedia.cx/index.php?title=ADTS"
+    "Advanced Audio Coding",
+    "https://en.wikipedia.org/wiki/Advanced_Audio_Coding",
+    "en.wikipedia.org"
    ],
    [
-    "adts.hexpat",
-    "https://en.wikipedia.org/wiki/Advanced_Audio_Coding"
-   ],
-   [
-    "adts.hexpat",
-    "https://en.wikipedia.org/wiki/AAC"
-   ],
-   [
-    "adts.hexpat",
-    "https://juejin.cn/post/7032170229732442148"
+    "AAC reference article",
+    "https://juejin.cn/post/7032170229732442148",
+    "juejin.cn"
    ]
   ],
   "posters": [],
@@ -6063,10 +6138,6 @@
   ],
   "articles": [
    {
-    "slug": "inside-an-aac-file",
-    "title": "Inside an AAC file, byte by byte"
-   },
-   {
     "slug": "smallest-valid-files",
     "title": "The smallest valid files, measured for 25 formats"
    }
@@ -6081,23 +6152,28 @@
   "links": [
    [
     "File Anatomy · MP3",
-    "https://fileanatomy.com/mp3/"
+    "https://fileanatomy.com/mp3/",
+    "fileanatomy.com"
    ],
    [
     "ISO/IEC 11172-3 and 13818-3 (MPEG audio)",
-    "https://www.iso.org/standard/22412.html"
+    "https://www.iso.org/standard/22412.html",
+    "iso.org"
    ],
    [
     "ID3v2.3",
-    "https://id3.org/id3v2.3.0"
+    "https://id3.org/id3v2.3.0",
+    "id3.org"
    ],
    [
     "ID3v2.4",
-    "https://id3.org/id3v2.4.0-structure"
+    "https://id3.org/id3v2.4.0-structure",
+    "id3.org"
    ],
    [
     "ID3v1",
-    "https://id3.org/ID3v1"
+    "https://id3.org/ID3v1",
+    "id3.org"
    ]
   ],
   "posters": [],
@@ -6276,47 +6352,53 @@
   "links": [
    [
     "File Anatomy · X.509 and PEM",
-    "https://fileanatomy.com/x509/"
+    "https://fileanatomy.com/x509/",
+    "fileanatomy.com"
    ],
    [
     "RFC 5280 – X.509 certificate profile",
-    "https://www.rfc-editor.org/rfc/rfc5280"
+    "https://www.rfc-editor.org/rfc/rfc5280",
+    "rfc-editor.org"
    ],
    [
     "RFC 7468 – PEM textual encodings",
-    "https://www.rfc-editor.org/rfc/rfc7468"
+    "https://www.rfc-editor.org/rfc/rfc7468",
+    "rfc-editor.org"
    ],
    [
     "ITU-T X.690 – DER",
-    "https://www.itu.int/rec/T-REC-X.690"
+    "https://www.itu.int/rec/T-REC-X.690",
+    "itu.int"
    ],
    [
     "RFC 5958 – PKCS#8 private keys",
-    "https://www.rfc-editor.org/rfc/rfc5958"
+    "https://www.rfc-editor.org/rfc/rfc5958",
+    "rfc-editor.org"
    ],
    [
     "RFC 8017 – PKCS#1 RSAPrivateKey",
-    "https://www.rfc-editor.org/rfc/rfc8017"
+    "https://www.rfc-editor.org/rfc/rfc8017",
+    "rfc-editor.org"
    ],
    [
     "RFC 5915 – ECPrivateKey",
-    "https://www.rfc-editor.org/rfc/rfc5915"
+    "https://www.rfc-editor.org/rfc/rfc5915",
+    "rfc-editor.org"
    ],
    [
     "RFC 8410 – Ed25519, Ed448, X25519 and X448 keys",
-    "https://www.rfc-editor.org/rfc/rfc8410"
+    "https://www.rfc-editor.org/rfc/rfc8410",
+    "rfc-editor.org"
    ],
    [
     "RFC 8018 – PKCS#5 / PBES2",
-    "https://www.rfc-editor.org/rfc/rfc8018"
+    "https://www.rfc-editor.org/rfc/rfc8018",
+    "rfc-editor.org"
    ],
    [
     "RFC 1421 – Proc-Type / DEK-Info headers",
-    "https://www.rfc-editor.org/rfc/rfc1421"
-   ],
-   [
-    "x509.hexpat",
-    "https://www.rfc-editor.org/rfc/rfc5280#section-4.1"
+    "https://www.rfc-editor.org/rfc/rfc1421",
+    "rfc-editor.org"
    ]
   ],
   "posters": [
@@ -6443,15 +6525,18 @@
   "links": [
    [
     "File Anatomy · DEB",
-    "https://fileanatomy.com/deb/"
+    "https://fileanatomy.com/deb/",
+    "fileanatomy.com"
    ],
    [
     "deb(5)",
-    "https://manpages.debian.org/deb.5"
+    "https://manpages.debian.org/deb.5",
+    "manpages.debian.org"
    ],
    [
     "ar(5) on FreeBSD",
-    "https://man.freebsd.org/cgi/man.cgi?query=ar&sektion=5"
+    "https://man.freebsd.org/cgi/man.cgi?query=ar&sektion=5",
+    "man.freebsd.org"
    ]
   ],
   "posters": [],
@@ -6605,19 +6690,23 @@
   "links": [
    [
     "File Anatomy · AR",
-    "https://fileanatomy.com/ar/"
+    "https://fileanatomy.com/ar/",
+    "fileanatomy.com"
    ],
    [
     "ar(5) on FreeBSD",
-    "https://man.freebsd.org/cgi/man.cgi?query=ar&sektion=5"
+    "https://man.freebsd.org/cgi/man.cgi?query=ar&sektion=5",
+    "man.freebsd.org"
    ],
    [
     "Archive (Library) File Format in the PE specification",
-    "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#archive-library-file-format"
+    "https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#archive-library-file-format",
+    "learn.microsoft.com"
    ],
    [
     "llvm-ar",
-    "https://llvm.org/docs/CommandGuide/llvm-ar.html"
+    "https://llvm.org/docs/CommandGuide/llvm-ar.html",
+    "llvm.org"
    ]
   ],
   "posters": [
@@ -6752,10 +6841,6 @@
    {
     "slug": "inside-a-coff-object-file",
     "title": "Inside a COFF object file, the .obj before the EXE"
-   },
-   {
-    "slug": "inside-a-static-library",
-    "title": "Inside a static library, .a and .lib files byte by byte"
    }
   ],
   "patterns": [
@@ -6880,15 +6965,18 @@
   "links": [
    [
     "File Anatomy · SVG",
-    "https://fileanatomy.com/svg/"
+    "https://fileanatomy.com/svg/",
+    "fileanatomy.com"
    ],
    [
     "SVG 2, Document structure",
-    "https://www.w3.org/TR/SVG2/struct.html"
+    "https://www.w3.org/TR/SVG2/struct.html",
+    "w3.org"
    ],
    [
     "XML 1.0",
-    "https://www.w3.org/TR/xml/"
+    "https://www.w3.org/TR/xml/",
+    "w3.org"
    ]
   ],
   "posters": [],
@@ -7160,10 +7248,6 @@
    {
     "slug": "smallest-valid-files",
     "title": "The smallest valid files, measured for 25 formats"
-   },
-   {
-    "slug": "why-bmp-images-are-stored-upside-down",
-    "title": "Why BMP images are stored upside down"
    }
   ],
   "patterns": [
@@ -7176,15 +7260,18 @@
   "links": [
    [
     "File Anatomy · TGA",
-    "https://fileanatomy.com/tga/"
+    "https://fileanatomy.com/tga/",
+    "fileanatomy.com"
    ],
    [
     "Truevision TGA File Format Specification, version 2.0 (1989)",
-    "https://www.opennet.ru/docs/formats/targa.pdf"
+    "https://www.opennet.ru/docs/formats/targa.pdf",
+    "opennet.ru"
    ],
    [
-    "tga.ksy",
-    "https://www.dca.fee.unicamp.br/~martino/disciplinas/ea978/tgaffs.pdf"
+    "Truevision TGA file format specification",
+    "https://www.dca.fee.unicamp.br/~martino/disciplinas/ea978/tgaffs.pdf",
+    "dca.fee.unicamp.br"
    ]
   ],
   "posters": [],
@@ -7335,23 +7422,28 @@
   "links": [
    [
     "File Anatomy · DDS",
-    "https://fileanatomy.com/dds/"
+    "https://fileanatomy.com/dds/",
+    "fileanatomy.com"
    ],
    [
     "DDS_HEADER",
-    "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header"
+    "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header",
+    "learn.microsoft.com"
    ],
    [
     "DDS_PIXELFORMAT",
-    "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-pixelformat"
+    "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-pixelformat",
+    "learn.microsoft.com"
    ],
    [
     "DDS_HEADER_DXT10",
-    "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header-dxt10"
+    "https://learn.microsoft.com/en-us/windows/win32/direct3ddds/dds-header-dxt10",
+    "learn.microsoft.com"
    ],
    [
     "Textures with alpha channels (DXT2 to DXT5)",
-    "https://learn.microsoft.com/en-us/windows/win32/direct3d9/textures-with-alpha-channels"
+    "https://learn.microsoft.com/en-us/windows/win32/direct3d9/textures-with-alpha-channels",
+    "learn.microsoft.com"
    ]
   ],
   "posters": [],
@@ -7490,55 +7582,53 @@
   "links": [
    [
     "File Anatomy · DICOM",
-    "https://fileanatomy.com/dicom/"
+    "https://fileanatomy.com/dicom/",
+    "fileanatomy.com"
    ],
    [
     "DICOM PS3.10 Media Storage and File Format, chapter 7",
-    "https://dicom.nema.org/medical/dicom/current/output/html/part10.html#chapter_7"
+    "https://dicom.nema.org/medical/dicom/current/output/html/part10.html#chapter_7",
+    "dicom.nema.org"
    ],
    [
     "PS3.5 Data Structures and Encoding, sections 7 and A.4",
-    "https://dicom.nema.org/medical/dicom/current/output/html/part05.html#chapter_7"
+    "https://dicom.nema.org/medical/dicom/current/output/html/part05.html#chapter_7",
+    "dicom.nema.org"
    ],
    [
     "PS3.6 Data Dictionary",
-    "https://dicom.nema.org/medical/dicom/current/output/html/part06.html"
-   ],
-   [
-    "PS3.5 section 6.1.2.5",
-    "https://dicom.nema.org/medical/dicom/current/output/html/part05.html#sect_6.1.2.5"
+    "https://dicom.nema.org/medical/dicom/current/output/html/part06.html",
+    "dicom.nema.org"
    ],
    [
     "PS3.3 section C.12.1.1.2",
-    "https://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_C.12.1.1.2)"
+    "https://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_C.12.1.1.2)",
+    "dicom.nema.org"
    ],
    [
-    "dicom.md",
-    "https://www.dicomstandard.org/current"
+    "DICOM standard",
+    "https://www.dicomstandard.org/current",
+    "dicomstandard.org"
    ],
    [
-    "dicom.md",
-    "http://dicom.nema.org/medical/dicom/current/output/html/part10.html#chapter_7"
+    "DICOM transfer syntaxes",
+    "https://dicomlibrary.com/dicom/transfer-syntax",
+    "dicomlibrary.com"
    ],
    [
-    "dicom.md",
-    "http://dicom.nema.org/medical/dicom/current/output/html/part05.html#chapter_7"
+    "MicroDicom viewer",
+    "http://www.microdicom.com",
+    "microdicom.com"
    ],
    [
-    "dicom.md",
-    "https://dicomlibrary.com/dicom/transfer-syntax"
+    "DICOM metadata tags",
+    "https://sno.phy.queensu.ca/~phil/exiftool/TagNames/DICOM.html",
+    "sno.phy.queensu.ca"
    ],
    [
-    "dicom.md",
-    "http://www.microdicom.com"
-   ],
-   [
-    "dicom.md",
-    "https://sno.phy.queensu.ca/~phil/exiftool/TagNames/DICOM.html"
-   ],
-   [
-    "dicom.md",
-    "https://github.com/DCMTK/dcmtk"
+    "DCMTK toolkit",
+    "https://github.com/DCMTK/dcmtk",
+    "github.com"
    ]
   ],
   "posters": [
@@ -7684,19 +7774,23 @@
   "links": [
    [
     "File Anatomy · TIFF",
-    "https://fileanatomy.com/tiff/"
+    "https://fileanatomy.com/tiff/",
+    "fileanatomy.com"
    ],
    [
     "TIFF Revision 6.0",
-    "https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.pdf"
+    "https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.pdf",
+    "itu.int"
    ],
    [
     "Exif 2.32 (CIPA DC-008)",
-    "https://www.cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf"
+    "https://www.cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf",
+    "cipa.jp"
    ],
    [
     "TIFF at the Library of Congress",
-    "https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml"
+    "https://www.loc.gov/preservation/digital/formats/fdd/fdd000022.shtml",
+    "loc.gov"
    ]
   ],
   "posters": [
@@ -7963,15 +8057,18 @@
   "links": [
    [
     "File Anatomy · GIMP brush",
-    "https://fileanatomy.com/gbr/"
+    "https://fileanatomy.com/gbr/",
+    "fileanatomy.com"
    ],
    [
     "GIMP brush file format (devel-docs/gbr.txt)",
-    "https://gitlab.gnome.org/GNOME/gimp/-/blob/master/devel-docs/gbr.txt"
+    "https://gitlab.gnome.org/GNOME/gimp/-/blob/master/devel-docs/gbr.txt",
+    "gitlab.gnome.org"
    ],
    [
     "GIMP manual: Brushes",
-    "https://docs.gimp.org/en/gimp-concepts-brushes.html"
+    "https://docs.gimp.org/en/gimp-concepts-brushes.html",
+    "docs.gimp.org"
    ]
   ],
   "posters": [],
@@ -8085,19 +8182,23 @@
   "links": [
    [
     "File Anatomy · ICC profile",
-    "https://fileanatomy.com/icc/"
+    "https://fileanatomy.com/icc/",
+    "fileanatomy.com"
    ],
    [
     "ICC.1:2022, Image technology colour management, profile version 4.4",
-    "https://www.color.org/specification/ICC.1-2022-05.pdf"
+    "https://www.color.org/specification/ICC.1-2022-05.pdf",
+    "color.org"
    ],
    [
     "ICC.1:2001-04, profile version 2.4",
-    "https://www.color.org/ICC_Minor_Revision_for_Web.pdf"
+    "https://www.color.org/ICC_Minor_Revision_for_Web.pdf",
+    "color.org"
    ],
    [
     "ICC specifications index",
-    "https://www.color.org/icc_specs2.xalter"
+    "https://www.color.org/icc_specs2.xalter",
+    "color.org"
    ]
   ],
   "posters": [],
@@ -8234,27 +8335,33 @@
   "links": [
    [
     "File Anatomy · NITF",
-    "https://fileanatomy.com/nitf/"
+    "https://fileanatomy.com/nitf/",
+    "fileanatomy.com"
    ],
    [
     "Joint BIIF Profile JBP-2024.1 (NSG Standards Registry), the current definition of NITF 2.1",
-    "https://nsgreg.nga.mil/doc/view?i=5582"
+    "https://nsgreg.nga.mil/doc/view?i=5582",
+    "nsgreg.nga.mil"
    ],
    [
     "MIL-STD-2500C, NITF version 2.1 (EverySpec copy)",
-    "https://everyspec.com/MIL-STD/MIL-STD-2000-2999/MIL-STD-2500C_2997/"
+    "https://everyspec.com/MIL-STD/MIL-STD-2000-2999/MIL-STD-2500C_2997/",
+    "everyspec.com"
    ],
    [
     "STANAG 4545 Edition 1, NSIF 1.0 (EverySpec copy)",
-    "https://everyspec.com/NATO/NATO-STANAG/STANAG-4545%28EDITION1%29_6294/"
+    "https://everyspec.com/NATO/NATO-STANAG/STANAG-4545%28EDITION1%29_6294/",
+    "everyspec.com"
    ],
    [
     "NITF Extensions compendium STDI-0002",
-    "https://nsgreg.nga.mil/doc/view?i=5584"
+    "https://nsgreg.nga.mil/doc/view?i=5584",
+    "nsgreg.nga.mil"
    ],
    [
     "MIL-STD-2500A, NITF version 2.0 (EverySpec copy)",
-    "https://everyspec.com/MIL-STD/MIL-STD-2000-2999/MIL-STD-2500A_2996/"
+    "https://everyspec.com/MIL-STD/MIL-STD-2000-2999/MIL-STD-2500A_2996/",
+    "everyspec.com"
    ]
   ],
   "posters": [],
@@ -8387,15 +8494,18 @@
   "links": [
    [
     "File Anatomy · PCX",
-    "https://fileanatomy.com/pcx/"
+    "https://fileanatomy.com/pcx/",
+    "fileanatomy.com"
    ],
    [
     "ZSoft PCX File Format Technical Reference Manual",
-    "https://web.archive.org/web/20100206055706/http://www.qzx.com/pc-gpe/pcx.txt"
+    "https://web.archive.org/web/20100206055706/http://www.qzx.com/pc-gpe/pcx.txt",
+    "web.archive.org"
    ],
    [
     "Encyclopedia of Graphics File Formats: PCX",
-    "https://www.fileformat.info/format/pcx/egff.htm"
+    "https://www.fileformat.info/format/pcx/egff.htm",
+    "fileformat.info"
    ]
   ],
   "posters": [
@@ -8514,15 +8624,18 @@
   "links": [
    [
     "File Anatomy · DCX",
-    "https://fileanatomy.com/dcx/"
+    "https://fileanatomy.com/dcx/",
+    "fileanatomy.com"
    ],
    [
     "ZSoft PCX technical reference (DCX section, Encyclopedia of Graphics File Formats copy)",
-    "https://www.fileformat.info/format/pcx/egff.htm"
+    "https://www.fileformat.info/format/pcx/egff.htm",
+    "fileformat.info"
    ],
    [
     "Library of Congress: PCX format description",
-    "https://www.loc.gov/preservation/digital/formats/fdd/fdd000585.shtml"
+    "https://www.loc.gov/preservation/digital/formats/fdd/fdd000585.shtml",
+    "loc.gov"
    ]
   ],
   "posters": [],
@@ -8649,15 +8762,18 @@
   "links": [
    [
     "File Anatomy · PIF - Portable Image",
-    "https://fileanatomy.com/pif/"
+    "https://fileanatomy.com/pif/",
+    "fileanatomy.com"
    ],
    [
     "PIF Format Specification",
-    "https://github.com/gfcwfzkm/PIF-Image-Format/tree/main/Specification"
+    "https://github.com/gfcwfzkm/PIF-Image-Format/tree/main/Specification",
+    "github.com"
    ],
    [
     "PIF-Image-Format repository",
-    "https://github.com/gfcwfzkm/PIF-Image-Format"
+    "https://github.com/gfcwfzkm/PIF-Image-Format",
+    "github.com"
    ]
   ],
   "posters": [
@@ -8770,15 +8886,13 @@
   "links": [
    [
     "File Anatomy · PSX TIM",
-    "https://fileanatomy.com/tim/"
+    "https://fileanatomy.com/tim/",
+    "fileanatomy.com"
    ],
    [
     "psx-spx: CDROM File Formats, TIM",
-    "https://psx-spx.consoledev.net/cdromfileformats/"
-   ],
-   [
-    "tim.ksy",
-    "https://psx-spx.consoledev.net/cdromfileformats"
+    "https://psx-spx.consoledev.net/cdromfileformats/",
+    "psx-spx.consoledev.net"
    ]
   ],
   "posters": [],
@@ -8897,15 +9011,18 @@
   "links": [
    [
     "File Anatomy · WMF",
-    "https://fileanatomy.com/wmf/"
+    "https://fileanatomy.com/wmf/",
+    "fileanatomy.com"
    ],
    [
     "Microsoft KB Q66949, Aldus Placeable Metafiles (archived copy)",
-    "https://jeffpar.github.io/kbarchive/kb/066/Q66949/"
+    "https://jeffpar.github.io/kbarchive/kb/066/Q66949/",
+    "jeffpar.github.io"
    ],
    [
-    "wmf.ksy",
-    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-wmf/4813e7fd-52d0-4f42-965f-228c8b7488d2"
+    "Microsoft Windows Metafile Format specification",
+    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-wmf/4813e7fd-52d0-4f42-965f-228c8b7488d2",
+    "learn.microsoft.com"
    ]
   ],
   "posters": [
@@ -9035,15 +9152,18 @@
   "links": [
    [
     "File Anatomy · XWD",
-    "https://fileanatomy.com/xwd/"
+    "https://fileanatomy.com/xwd/",
+    "fileanatomy.com"
    ],
    [
     "X11 XWDFile.h (XWD_FILE_VERSION 7)",
-    "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/blob/master/include/X11/XWDFile.h"
+    "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/blob/master/include/X11/XWDFile.h",
+    "gitlab.freedesktop.org"
    ],
    [
     "Xlib image formats (XImage)",
-    "https://www.x.org/releases/current/doc/libX11/libX11/libX11.html#Transferring_Images_between_Client_and_Server"
+    "https://www.x.org/releases/current/doc/libX11/libX11/libX11.html#Transferring_Images_between_Client_and_Server",
+    "x.org"
    ]
   ],
   "posters": [],
@@ -9157,11 +9277,13 @@
   "links": [
    [
     "File Anatomy · AVI",
-    "https://fileanatomy.com/avi/"
+    "https://fileanatomy.com/avi/",
+    "fileanatomy.com"
    ],
    [
     "AVI RIFF File Reference",
-    "https://learn.microsoft.com/en-us/windows/win32/directshow/avi-riff-file-reference"
+    "https://learn.microsoft.com/en-us/windows/win32/directshow/avi-riff-file-reference",
+    "learn.microsoft.com"
    ]
   ],
   "posters": [],
@@ -9282,15 +9404,18 @@
   "links": [
    [
     "File Anatomy · MKV - Matroska",
-    "https://fileanatomy.com/mkv/"
+    "https://fileanatomy.com/mkv/",
+    "fileanatomy.com"
    ],
    [
     "RFC 9559 Matroska",
-    "https://www.rfc-editor.org/rfc/rfc9559"
+    "https://www.rfc-editor.org/rfc/rfc9559",
+    "rfc-editor.org"
    ],
    [
     "RFC 8794 EBML",
-    "https://www.rfc-editor.org/rfc/rfc8794"
+    "https://www.rfc-editor.org/rfc/rfc8794",
+    "rfc-editor.org"
    ]
   ],
   "posters": [
@@ -9400,15 +9525,18 @@
   "links": [
    [
     "File Anatomy · WebM",
-    "https://fileanatomy.com/webm/"
+    "https://fileanatomy.com/webm/",
+    "fileanatomy.com"
    ],
    [
     "WebM container guidelines",
-    "https://www.webmproject.org/docs/container/"
+    "https://www.webmproject.org/docs/container/",
+    "webmproject.org"
    ],
    [
     "RFC 9559",
-    "https://www.rfc-editor.org/rfc/rfc9559"
+    "https://www.rfc-editor.org/rfc/rfc9559",
+    "rfc-editor.org"
    ]
   ],
   "posters": [],
@@ -9532,10 +9660,6 @@
   ],
   "articles": [
    {
-    "slug": "inside-a-swf-file",
-    "title": "Inside a SWF file: how a Flash movie is stored"
-   },
-   {
     "slug": "inside-an-flv-file",
     "title": "Inside an FLV file: a header and a chain of tags"
    }
@@ -9549,8 +9673,9 @@
   ],
   "links": [
    [
-    "flv.hexpat",
-    "https://veovera.org/docs/enhanced/enhanced-rtmp-v2#flv-file-format-overview"
+    "Enhanced RTMP — FLV file format overview",
+    "https://veovera.org/docs/enhanced/enhanced-rtmp-v2#flv-file-format-overview",
+    "veovera.org"
    ]
   ],
   "posters": [],
@@ -9836,15 +9961,18 @@
   "links": [
    [
     "File Anatomy · 7-Zip",
-    "https://fileanatomy.com/sevenzip/"
+    "https://fileanatomy.com/sevenzip/",
+    "fileanatomy.com"
    ],
    [
-    "7zFormat.txt",
-    "https://github.com/ip7z/7zip/blob/main/DOC/7zFormat.txt"
+    "7z format description",
+    "https://github.com/ip7z/7zip/blob/main/DOC/7zFormat.txt",
+    "github.com"
    ],
    [
-    "sevenzip.ksy",
-    "https://py7zr.readthedocs.io/en/latest/archive_format.html"
+    "py7zr archive format notes",
+    "https://py7zr.readthedocs.io/en/latest/archive_format.html",
+    "py7zr.readthedocs.io"
    ]
   ],
   "posters": [
@@ -9962,35 +10090,43 @@
   "links": [
    [
     "File Anatomy · RAR",
-    "https://fileanatomy.com/rar/"
+    "https://fileanatomy.com/rar/",
+    "fileanatomy.com"
    ],
    [
     "RAR 5.0 archive format",
-    "https://www.rarlab.com/technote.htm"
+    "https://www.rarlab.com/technote.htm",
+    "rarlab.com"
    ],
    [
-    "RAR.md",
-    "https://www.virustotal.com/#/file/6e09a221115efd7f2a9a468fb41f1f014b08472ca854ef615f838b84d8eefec5"
+    "VirusTotal sample report",
+    "https://www.virustotal.com/#/file/6e09a221115efd7f2a9a468fb41f1f014b08472ca854ef615f838b84d8eefec5",
+    "virustotal.com"
    ],
    [
-    "RAR.md",
-    "http://old-dos.ru/files/file_696.html"
+    "RAR archive reference on Old-DOS",
+    "http://old-dos.ru/files/file_696.html",
+    "old-dos.ru"
    ],
    [
-    "RAR.md",
-    "https://github.com/adamhathcock/sharpcompress/blob/master/reference/unrar/archive.cpp#L97"
+    "SharpCompress RAR archive reader",
+    "https://github.com/adamhathcock/sharpcompress/blob/master/reference/unrar/archive.cpp#L97",
+    "github.com"
    ],
    [
-    "RAR.md",
-    "http://jasonblanks.com/wp-includes/images/papers/KnowyourarchiveRAR.pdf"
+    "Know Your Archive — RAR",
+    "http://jasonblanks.com/wp-includes/images/papers/KnowyourarchiveRAR.pdf",
+    "jasonblanks.com"
    ],
    [
-    "RAR.md",
-    "https://github.com/file/file/blob/master/magic/Magdir/archive#L1001"
+    "File magic database — archive signatures",
+    "https://github.com/file/file/blob/master/magic/Magdir/archive#L1001",
+    "github.com"
    ],
    [
-    "RAR.md",
-    "https://github.com/markokr/rarfile"
+    "Python rarfile library",
+    "https://github.com/markokr/rarfile",
+    "github.com"
    ]
   ],
   "posters": [
@@ -10132,10 +10268,6 @@
    {
     "slug": "file-signatures-guide",
     "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "how-udf-disk-images-work",
-    "title": "How UDF disk images work: from sector 256 to a file"
    }
   ],
   "patterns": [
@@ -10148,27 +10280,33 @@
   "links": [
    [
     "File Anatomy · ISO 9660",
-    "https://fileanatomy.com/iso/"
+    "https://fileanatomy.com/iso/",
+    "fileanatomy.com"
    ],
    [
     "ECMA-119",
-    "https://ecma-international.org/publications-and-standards/standards/ecma-119/"
+    "https://ecma-international.org/publications-and-standards/standards/ecma-119/",
+    "ecma-international.org"
    ],
    [
     "IEEE P1281 draft (SUSP)",
-    "https://web.archive.org/web/20170404132301/http://www.ymi.com/ymi/sites/default/files/pdf/Systems%20Use%20P1281.pdf"
+    "https://web.archive.org/web/20170404132301/http://www.ymi.com/ymi/sites/default/files/pdf/Systems%20Use%20P1281.pdf",
+    "web.archive.org"
    ],
    [
     "IEEE P1282 draft (Rock Ridge)",
-    "https://web.archive.org/web/20160303170142/http://www.ymi.com/ymi/sites/default/files/pdf/Rockridge.pdf"
+    "https://web.archive.org/web/20160303170142/http://www.ymi.com/ymi/sites/default/files/pdf/Rockridge.pdf",
+    "web.archive.org"
    ],
    [
     "hybrid images",
-    "https://wiki.syslinux.org/wiki/index.php?title=Isohybrid)"
+    "https://wiki.syslinux.org/wiki/index.php?title=Isohybrid)",
+    "wiki.syslinux.org"
    ],
    [
-    "iso.ksy",
-    "https://wiki.osdev.org/ISO_9660"
+    "ISO 9660 overview",
+    "https://wiki.osdev.org/ISO_9660",
+    "wiki.osdev.org"
    ]
   ],
   "posters": [],
@@ -10284,19 +10422,18 @@
   "links": [
    [
     "File Anatomy · DMG",
-    "https://fileanatomy.com/dmg/"
+    "https://fileanatomy.com/dmg/",
+    "fileanatomy.com"
    ],
    [
     "UDIF format notes",
-    "https://newosxbook.com/DMG.html"
+    "https://newosxbook.com/DMG.html",
+    "newosxbook.com"
    ],
    [
     "Keramics UDIF notes",
-    "https://keramics.github.io/udif.html"
-   ],
-   [
-    "dmg.hexpat",
-    "http://newosxbook.com/DMG.html"
+    "https://keramics.github.io/udif.html",
+    "keramics.github.io"
    ]
   ],
   "posters": [],
@@ -10436,12 +10573,12 @@
   ],
   "articles": [
    {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
-   },
-   {
     "slug": "inside-an-xz-file",
     "title": "Inside an .xz file: streams, blocks and an index"
+   },
+   {
+    "slug": "compression-inside-files",
+    "title": "Compression inside files: Deflate, zlib, gzip and more"
    }
   ],
   "patterns": [
@@ -10452,11 +10589,13 @@
   "links": [
    [
     "File Anatomy · XZ",
-    "https://fileanatomy.com/xz/"
+    "https://fileanatomy.com/xz/",
+    "fileanatomy.com"
    ],
    [
     "The .xz File Format 1.2.1",
-    "https://tukaani.org/xz/xz-file-format.txt"
+    "https://tukaani.org/xz/xz-file-format.txt",
+    "tukaani.org"
    ]
   ],
   "posters": [
@@ -10599,19 +10738,18 @@
   "links": [
    [
     "File Anatomy · UDF",
-    "https://fileanatomy.com/udf/"
+    "https://fileanatomy.com/udf/",
+    "fileanatomy.com"
    ],
    [
     "ECMA-167",
-    "https://ecma-international.org/publications-and-standards/standards/ecma-167/"
+    "https://ecma-international.org/publications-and-standards/standards/ecma-167/",
+    "ecma-international.org"
    ],
    [
     "UDF 2.01",
-    "https://ecma-international.org/wp-content/uploads/ECMA_TR-112-4_1st_edition_december_2023.pdf"
-   ],
-   [
-    "udf.ksy",
-    "https://ecma-international.org/publications-and-standards/standards/ecma-167"
+    "https://ecma-international.org/wp-content/uploads/ECMA_TR-112-4_1st_edition_december_2023.pdf",
+    "ecma-international.org"
    ]
   ],
   "posters": [],
@@ -10732,27 +10870,28 @@
   "links": [
    [
     "File Anatomy · MSI",
-    "https://fileanatomy.com/msi/"
+    "https://fileanatomy.com/msi/",
+    "fileanatomy.com"
    ],
    [
     "MS-CFB Compound File Binary",
-    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb/"
+    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb/",
+    "learn.microsoft.com"
    ],
    [
     "Windows Installer database",
-    "https://learn.microsoft.com/en-us/windows/win32/msi/installer-database"
+    "https://learn.microsoft.com/en-us/windows/win32/msi/installer-database",
+    "learn.microsoft.com"
    ],
    [
     "Summary Information Stream Property Set",
-    "https://learn.microsoft.com/en-us/windows/win32/msi/summary-information-stream-property-set"
+    "https://learn.microsoft.com/en-us/windows/win32/msi/summary-information-stream-property-set",
+    "learn.microsoft.com"
    ],
    [
-    "Wine dlls/msi/table.c",
-    "https://github.com/wine-mirror/wine/blob/master/dlls/msi/table.c"
-   ],
-   [
-    "msi.hexpat",
-    "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb"
+    "Wine MSI table implementation",
+    "https://github.com/wine-mirror/wine/blob/master/dlls/msi/table.c",
+    "github.com"
    ]
   ],
   "posters": [
@@ -10867,10 +11006,6 @@
   ],
   "articles": [
    {
-    "slug": "binary-3d-model-formats",
-    "title": "How binary 3D model files store a scene: FBX, 3DS and GR2"
-   },
-   {
     "slug": "smallest-valid-files",
     "title": "The smallest valid files, measured for 25 formats"
    }
@@ -10883,15 +11018,13 @@
   "links": [
    [
     "File Anatomy · OBJ",
-    "https://fileanatomy.com/obj/"
+    "https://fileanatomy.com/obj/",
+    "fileanatomy.com"
    ],
    [
     "Wavefront OBJ",
-    "https://paulbourke.net/dataformats/obj/"
-   ],
-   [
-    "obj.hexpat",
-    "https://paulbourke.net/dataformats/obj"
+    "https://paulbourke.net/dataformats/obj/",
+    "paulbourke.net"
    ]
   ],
   "posters": [],
@@ -11034,10 +11167,6 @@
   ],
   "articles": [
    {
-    "slug": "binary-3d-model-formats",
-    "title": "How binary 3D model files store a scene: FBX, 3DS and GR2"
-   },
-   {
     "slug": "container-formats-chunks-boxes-atoms",
     "title": "Chunks, boxes and atoms: how container formats work"
    },
@@ -11060,23 +11189,23 @@
   "links": [
    [
     "File Anatomy · glTF",
-    "https://fileanatomy.com/gltf/"
+    "https://fileanatomy.com/gltf/",
+    "fileanatomy.com"
    ],
    [
     "glTF 2.0",
-    "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html"
+    "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+    "registry.khronos.org"
    ],
    [
     "glTF 1.0",
-    "https://github.com/KhronosGroup/glTF/tree/main/specification/1.0"
+    "https://github.com/KhronosGroup/glTF/tree/main/specification/1.0",
+    "github.com"
    ],
    [
     "KHR_binary_glTF",
-    "https://github.com/KhronosGroup/glTF/tree/main/extensions/1.0/Khronos/KHR_binary_glTF"
-   ],
-   [
-    "gltf.ksy",
-    "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#glb-file-format-specification"
+    "https://github.com/KhronosGroup/glTF/tree/main/extensions/1.0/Khronos/KHR_binary_glTF",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -11231,23 +11360,28 @@
   "links": [
    [
     "File Anatomy · FBX",
-    "https://fileanatomy.com/fbx/"
+    "https://fileanatomy.com/fbx/",
+    "fileanatomy.com"
    ],
    [
     "ufbx",
-    "https://github.com/ufbx/ufbx"
+    "https://github.com/ufbx/ufbx",
+    "github.com"
    ],
    [
-    "fbx.hexpat",
-    "https://code.blender.org/2013/08/fbx-binary-file-format-specification"
+    "FBX binary file format specification",
+    "https://code.blender.org/2013/08/fbx-binary-file-format-specification",
+    "code.blender.org"
    ],
    [
-    "fbx.hexpat",
-    "https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_fbx/parse_fbx.py"
+    "Blender FBX binary reader",
+    "https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_fbx/parse_fbx.py",
+    "projects.blender.org"
    ],
    [
-    "fbx.hexpat",
-    "https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_fbx/encode_bin.py"
+    "Blender FBX binary writer",
+    "https://projects.blender.org/blender/blender/src/branch/main/scripts/addons_core/io_scene_fbx/encode_bin.py",
+    "projects.blender.org"
    ]
   ],
   "posters": [],
@@ -11368,23 +11502,23 @@
   "links": [
    [
     "File Anatomy · Blender",
-    "https://fileanatomy.com/blend/"
+    "https://fileanatomy.com/blend/",
+    "fileanatomy.com"
    ],
    [
     "Blender developer docs: blend file",
-    "https://developer.blender.org/docs/features/core/blend_file/"
+    "https://developer.blender.org/docs/features/core/blend_file/",
+    "developer.blender.org"
    ],
    [
-    "blend.hexpat",
-    "https://projects.blender.org/blender/blender"
+    "Blender source repository",
+    "https://projects.blender.org/blender/blender",
+    "projects.blender.org"
    ],
    [
-    "blend.hexpat",
-    "https://github.com/facebook/zstd/blob/master/contrib/seekable_format/zstd_seekable_compression_format.md"
-   ],
-   [
-    "blend.hexpat",
-    "https://developer.blender.org/docs/features/core/blend_file"
+    "Zstandard seekable compression format",
+    "https://github.com/facebook/zstd/blob/master/contrib/seekable_format/zstd_seekable_compression_format.md",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -11515,19 +11649,23 @@
   "links": [
    [
     "File Anatomy · 3DS",
-    "https://fileanatomy.com/max3ds/"
+    "https://fileanatomy.com/max3ds/",
+    "fileanatomy.com"
    ],
    [
     "3DS chunk reference",
-    "https://en.wikipedia.org/wiki/.3ds"
+    "https://en.wikipedia.org/wiki/.3ds",
+    "en.wikipedia.org"
    ],
    [
     "3D Studio File Format Information",
-    "https://files.scene.org/view/resources/code/docs/3dsinfo.txt"
+    "https://files.scene.org/view/resources/code/docs/3dsinfo.txt",
+    "files.scene.org"
    ],
    [
     "3D-Studio File Format",
-    "https://www.cis.temple.edu/~latecki/Courses/CIS601-03/Lectures/Matlab/3d/DOC/3ds-fileformat.rtf"
+    "https://www.cis.temple.edu/~latecki/Courses/CIS601-03/Lectures/Matlab/3d/DOC/3ds-fileformat.rtf",
+    "cis.temple.edu"
    ]
   ],
   "posters": [],
@@ -11629,19 +11767,23 @@
   "links": [
    [
     "File Anatomy · Granny 3D",
-    "https://fileanatomy.com/gr2/"
+    "https://fileanatomy.com/gr2/",
+    "fileanatomy.com"
    ],
    [
     "LSLib",
-    "https://github.com/Norbyte/lslib/blob/master/LSLib/Granny/GR2/Format.cs"
+    "https://github.com/Norbyte/lslib/blob/master/LSLib/Granny/GR2/Format.cs",
+    "github.com"
    ],
    [
     "opengr2",
-    "https://github.com/arves100/opengr2/blob/HEAD/libopengrn/compression.h"
+    "https://github.com/arves100/opengr2/blob/HEAD/libopengrn/compression.h",
+    "github.com"
    ],
    [
-    "gr2.hexpat",
-    "https://github.com/Norbyte/lslib"
+    "LSLib game resource tools",
+    "https://github.com/Norbyte/lslib",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -11925,35 +12067,43 @@
   "links": [
    [
     "File Anatomy · Doom WAD",
-    "https://fileanatomy.com/wad/"
+    "https://fileanatomy.com/wad/",
+    "fileanatomy.com"
    ],
    [
     "The Unofficial Doom Specs, v1.666 (Matthew S Fell)",
-    "https://www.gamers.org/dhs/helpdocs/dmsp1666.html"
+    "https://www.gamers.org/dhs/helpdocs/dmsp1666.html",
+    "gamers.org"
    ],
    [
     "WAD",
-    "https://doomwiki.org/wiki/WAD"
+    "https://doomwiki.org/wiki/WAD",
+    "doomwiki.org"
    ],
    [
     "Thing",
-    "https://doomwiki.org/wiki/Thing"
+    "https://doomwiki.org/wiki/Thing",
+    "doomwiki.org"
    ],
    [
     "Linedef",
-    "https://doomwiki.org/wiki/Linedef"
+    "https://doomwiki.org/wiki/Linedef",
+    "doomwiki.org"
    ],
    [
     "PLAYPAL",
-    "https://doomwiki.org/wiki/PLAYPAL"
+    "https://doomwiki.org/wiki/PLAYPAL",
+    "doomwiki.org"
    ],
    [
-    "README.md",
-    "http://slade.mancubus.net"
+    "SLADE Doom editor",
+    "http://slade.mancubus.net",
+    "slade.mancubus.net"
    ],
    [
-    "README.md",
-    "https://zdoom.org/downloads"
+    "ZDoom downloads",
+    "https://zdoom.org/downloads",
+    "zdoom.org"
    ]
   ],
   "posters": [],
@@ -12079,19 +12229,23 @@
   "links": [
    [
     "File Anatomy · Quake PAK",
-    "https://fileanatomy.com/quakepak/"
+    "https://fileanatomy.com/quakepak/",
+    "fileanatomy.com"
    ],
    [
-    "Quake `common.c`",
-    "https://github.com/id-Software/Quake/blob/master/WinQuake/common.c"
+    "Quake PAK archive loader",
+    "https://github.com/id-Software/Quake/blob/master/WinQuake/common.c",
+    "github.com"
    ],
    [
-    "Quake II `qcommon/files.c`",
-    "https://github.com/id-Software/Quake-2/blob/master/qcommon/files.c"
+    "Quake II filesystem and PAK loader",
+    "https://github.com/id-Software/Quake-2/blob/master/qcommon/files.c",
+    "github.com"
    ],
    [
-    "`qfiles.h`",
-    "https://github.com/id-Software/Quake-2/blob/master/qcommon/qfiles.h"
+    "Quake II file format definitions",
+    "https://github.com/id-Software/Quake-2/blob/master/qcommon/qfiles.h",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -12211,19 +12365,23 @@
   "links": [
    [
     "File Anatomy · Heaps PAK",
-    "https://fileanatomy.com/heapspak/"
+    "https://fileanatomy.com/heapspak/",
+    "fileanatomy.com"
    ],
    [
-    "hxd/fmt/pak/Reader.hx",
-    "https://github.com/HeapsIO/heaps/blob/master/hxd/fmt/pak/Reader.hx"
+    "Heaps PAK archive reader",
+    "https://github.com/HeapsIO/heaps/blob/master/hxd/fmt/pak/Reader.hx",
+    "github.com"
    ],
    [
-    "hxd/fmt/pak/Writer.hx",
-    "https://github.com/HeapsIO/heaps/blob/master/hxd/fmt/pak/Writer.hx"
+    "Heaps PAK archive writer",
+    "https://github.com/HeapsIO/heaps/blob/master/hxd/fmt/pak/Writer.hx",
+    "github.com"
    ],
    [
-    "hxd/fmt/pak/Build.hx",
-    "https://github.com/HeapsIO/heaps/blob/master/hxd/fmt/pak/Build.hx"
+    "Heaps PAK archive builder",
+    "https://github.com/HeapsIO/heaps/blob/master/hxd/fmt/pak/Build.hx",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -12335,19 +12493,23 @@
   "links": [
    [
     "File Anatomy · Gran Turismo VOL",
-    "https://fileanatomy.com/gtvol/"
+    "https://fileanatomy.com/gtvol/",
+    "fileanatomy.com"
    ],
    [
     "Kaitai Struct format gallery description of the GTFS volume",
-    "https://formats.kaitai.io/gran_turismo_vol/"
+    "https://formats.kaitai.io/gran_turismo_vol/",
+    "formats.kaitai.io"
    ],
    [
     "GTVolTools",
-    "https://github.com/adeyblue/GTVolTools"
+    "https://github.com/adeyblue/GTVolTools",
+    "github.com"
    ],
    [
     "Wikidata Q32096599",
-    "https://www.wikidata.org/wiki/Q32096599"
+    "https://www.wikidata.org/wiki/Q32096599",
+    "wikidata.org"
    ]
   ],
   "posters": [],
@@ -12464,27 +12626,28 @@
   "links": [
    [
     "File Anatomy · Saints Row 2 VPP_PC",
-    "https://fileanatomy.com/vpp/"
+    "https://fileanatomy.com/vpp/",
+    "fileanatomy.com"
    ],
    [
     "ASM and VPP file formats",
-    "https://saintsrowmods.com/forum/threads/asm-and-vpp-file-formats.8448"
+    "https://saintsrowmods.com/forum/threads/asm-and-vpp-file-formats.8448",
+    "saintsrowmods.com"
    ],
    [
     "Saints Row 2 VPP_PC",
-    "https://formats.kaitai.io/saints_row_2_vpp_pc/"
+    "https://formats.kaitai.io/saints_row_2_vpp_pc/",
+    "formats.kaitai.io"
    ],
    [
-    "Gibbed.Volition PackageFileV4.cs",
-    "https://github.com/gibbed/Gibbed.Volition/blob/HEAD/projects/Gibbed.Volition.FileFormats/PackageFileV4.cs"
+    "Gibbed Volition VPP package reader",
+    "https://github.com/gibbed/Gibbed.Volition/blob/HEAD/projects/Gibbed.Volition.FileFormats/PackageFileV4.cs",
+    "github.com"
    ],
    [
     "Volition VPP notes",
-    "https://saintsrowmods2.github.io/volition-docs/SRTT/formats/vpp"
-   ],
-   [
-    "vpp.ksy",
-    "https://formats.kaitai.io/saints_row_2_vpp_pc"
+    "https://saintsrowmods2.github.io/volition-docs/SRTT/formats/vpp",
+    "saintsrowmods2.github.io"
    ]
   ],
   "posters": [],
@@ -12608,23 +12771,28 @@
   "links": [
    [
     "File Anatomy · Allegro DAT",
-    "https://fileanatomy.com/allegro/"
+    "https://fileanatomy.com/allegro/",
+    "fileanatomy.com"
    ],
    [
     "Allegro 4 documentation, \"Datafile format\"",
-    "https://liballeg.org/stabledocs/en/datafile.html"
+    "https://liballeg.org/stabledocs/en/datafile.html",
+    "liballeg.org"
    ],
    [
     "Allegro 4 datafile API",
-    "https://liballeg.org/stabledocs/en/alleg012.html"
+    "https://liballeg.org/stabledocs/en/alleg012.html",
+    "liballeg.org"
    ],
    [
-    "Allegro 4.4 source: src/datafile.c and src/lzss.c",
-    "https://github.com/liballeg/allegro5/tree/4.4/src"
+    "Allegro 4.4 datafile and LZSS implementation",
+    "https://github.com/liballeg/allegro5/tree/4.4/src",
+    "github.com"
    ],
    [
-    "allegro.ksy",
-    "https://liballeg.org/stabledocs/en/grabber.html"
+    "Allegro Grabber datafile documentation",
+    "https://liballeg.org/stabledocs/en/grabber.html",
+    "liballeg.org"
    ]
   ],
   "posters": [],
@@ -12744,19 +12912,23 @@
   "links": [
    [
     "File Anatomy · Quake II MD2",
-    "https://fileanatomy.com/md2/"
+    "https://fileanatomy.com/md2/",
+    "fileanatomy.com"
    ],
    [
-    "qcommon/qfiles.h",
-    "https://github.com/id-Software/Quake-2/blob/master/qcommon/qfiles.h"
+    "Quake II file format definitions",
+    "https://github.com/id-Software/Quake-2/blob/master/qcommon/qfiles.h",
+    "github.com"
    ],
    [
-    "ref_gl/gl_model.c",
-    "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_model.c"
+    "Quake II OpenGL model loader",
+    "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_model.c",
+    "github.com"
    ],
    [
-    "ref_gl/gl_mesh.c",
-    "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_mesh.c"
+    "Quake II OpenGL mesh handling",
+    "https://github.com/id-Software/Quake-2/blob/master/ref_gl/gl_mesh.c",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -12879,27 +13051,33 @@
   "links": [
    [
     "File Anatomy · Quake MDL",
-    "https://fileanatomy.com/mdl/"
+    "https://fileanatomy.com/mdl/",
+    "fileanatomy.com"
    ],
    [
-    "Quake `modelgen.h`",
-    "https://github.com/id-Software/Quake/blob/master/WinQuake/modelgen.h"
+    "Quake model format definitions",
+    "https://github.com/id-Software/Quake/blob/master/WinQuake/modelgen.h",
+    "github.com"
    ],
    [
-    "`model.c`",
-    "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c"
+    "Quake model loader",
+    "https://github.com/id-Software/Quake/blob/master/WinQuake/model.c",
+    "github.com"
    ],
    [
-    "`model.h`",
-    "https://github.com/id-Software/Quake/blob/master/WinQuake/model.h"
+    "Quake model structures",
+    "https://github.com/id-Software/Quake/blob/master/WinQuake/model.h",
+    "github.com"
    ],
    [
     "MD2/MDL file format specifications",
-    "http://tfc.duke.free.fr/coding/mdl-specs-en.html"
+    "http://tfc.duke.free.fr/coding/mdl-specs-en.html",
+    "tfc.duke.free.fr"
    ],
    [
     "IDST",
-    "https://github.com/ValveSoftware/halflife/blob/master/utils/studiomdl/studiomdl.h)"
+    "https://github.com/ValveSoftware/halflife/blob/master/utils/studiomdl/studiomdl.h)",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -13011,15 +13189,18 @@
   "links": [
    [
     "File Anatomy · Warcraft II PUD",
-    "https://fileanatomy.com/pud/"
+    "https://fileanatomy.com/pud/",
+    "fileanatomy.com"
    ],
    [
     "PUD file format description",
-    "http://web.archive.org/web/20191231002028/http://cade.datamax.bg/war2x/pudspec.html"
+    "http://web.archive.org/web/20191231002028/http://cade.datamax.bg/war2x/pudspec.html",
+    "web.archive.org"
    ],
    [
-    "Wargus `pud.cpp`",
-    "https://github.com/Wargus/wargus/blob/master/pud.cpp"
+    "Wargus Warcraft II map reader",
+    "https://github.com/Wargus/wargus/blob/master/pud.cpp",
+    "github.com"
    ]
   ],
   "posters": [],
@@ -13295,12 +13476,12 @@
   ],
   "articles": [
    {
-    "slug": "inside-a-minecraft-region-file",
-    "title": "Inside a Minecraft region file: how .mca stores chunks"
-   },
-   {
     "slug": "minecraft-nbt-warcraft-pud-and-heroes-bmp",
     "title": "Game data: Minecraft NBT, Warcraft II PUD, Heroes BMP"
+   },
+   {
+    "slug": "inside-a-minecraft-region-file",
+    "title": "Inside a Minecraft region file: how .mca stores chunks"
    }
   ],
   "patterns": [
@@ -13313,15 +13494,18 @@
   "links": [
    [
     "File Anatomy · Minecraft NBT",
-    "https://fileanatomy.com/nbt/"
+    "https://fileanatomy.com/nbt/",
+    "fileanatomy.com"
    ],
    [
     "NBT format on the Minecraft Wiki",
-    "https://minecraft.wiki/w/NBT_format"
+    "https://minecraft.wiki/w/NBT_format",
+    "minecraft.wiki"
    ],
    [
     "NBT specification",
-    "https://web.archive.org/web/20110723210920/http://www.minecraft.net/docs/NBT.txt"
+    "https://web.archive.org/web/20110723210920/http://www.minecraft.net/docs/NBT.txt",
+    "web.archive.org"
    ]
   ],
   "posters": [],
@@ -13428,15 +13612,18 @@
   "links": [
    [
     "File Anatomy · Heroes of Might and Magic BMP",
-    "https://fileanatomy.com/homm2bmp/"
+    "https://fileanatomy.com/homm2bmp/",
+    "fileanatomy.com"
    ],
    [
     "fheroes2",
-    "https://github.com/ihhub/fheroes2"
+    "https://github.com/ihhub/fheroes2",
+    "github.com"
    ],
    [
     "Kaitai Struct format gallery entry",
-    "https://formats.kaitai.io/heroes_of_might_and_magic_bmp/"
+    "https://formats.kaitai.io/heroes_of_might_and_magic_bmp/",
+    "formats.kaitai.io"
    ]
   ],
   "posters": [],
@@ -13559,19 +13746,23 @@
   "links": [
    [
     "File Anatomy · dBASE DBF",
-    "https://fileanatomy.com/dbf/"
+    "https://fileanatomy.com/dbf/",
+    "fileanatomy.com"
    ],
    [
     "dBASE III PLUS / dBASE IV table file structure (Xbase file format description)",
-    "https://www.clicketyclick.dk/databases/xbase/format/dbf.html"
+    "https://www.clicketyclick.dk/databases/xbase/format/dbf.html",
+    "clicketyclick.dk"
    ],
    [
     "Microsoft Visual FoxPro: Table File Structure (.dbc, .dbf, .frx, .lbx, .mnx, .pjx, .scx, .vcx)",
-    "https://learn.microsoft.com/en-us/previous-versions/visualstudio/foxpro/st4a0s68(v=vs.80)"
+    "https://learn.microsoft.com/en-us/previous-versions/visualstudio/foxpro/st4a0s68(v=vs.80)",
+    "learn.microsoft.com"
    ],
    [
     "Microsoft Visual FoxPro: RECCOUNT( ) Function",
-    "https://learn.microsoft.com/en-us/previous-versions/ctf3dt6d(v=vs.90)"
+    "https://learn.microsoft.com/en-us/previous-versions/ctf3dt6d(v=vs.90)",
+    "learn.microsoft.com"
    ]
   ],
   "posters": [],
@@ -13705,15 +13896,18 @@
   "links": [
    [
     "File Anatomy · Minecraft region",
-    "https://fileanatomy.com/mca/"
+    "https://fileanatomy.com/mca/",
+    "fileanatomy.com"
    ],
    [
     "Region file format",
-    "https://minecraft.wiki/w/Region_file_format"
+    "https://minecraft.wiki/w/Region_file_format",
+    "minecraft.wiki"
    ],
    [
     "Anvil file format",
-    "https://minecraft.wiki/w/Anvil_file_format"
+    "https://minecraft.wiki/w/Anvil_file_format",
+    "minecraft.wiki"
    ]
   ],
   "posters": [],
@@ -13819,19 +14013,23 @@
   "links": [
    [
     "File Anatomy · Dune II PAK",
-    "https://fileanatomy.com/dune2pak/"
+    "https://fileanatomy.com/dune2pak/",
+    "fileanatomy.com"
    ],
    [
     "ModdingWiki: PAK Format (Westwood)",
-    "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood)"
+    "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood)",
+    "moddingwiki.shikadi.net"
    ],
    [
-    "OpenDUNE `src/file.c`",
-    "https://github.com/OpenDUNE/OpenDUNE/blob/master/src/file.c"
+    "OpenDUNE file and PAK archive reader",
+    "https://github.com/OpenDUNE/OpenDUNE/blob/master/src/file.c",
+    "github.com"
    ],
    [
-    "dune2pak.ksy",
-    "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood"
+    "Westwood PAK file format",
+    "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood",
+    "moddingwiki.shikadi.net"
    ]
   ],
   "posters": [],
@@ -13953,19 +14151,23 @@
   "links": [
    [
     "File Anatomy · Heroes of Might and Magic AGG",
-    "https://fileanatomy.com/agg/"
+    "https://fileanatomy.com/agg/",
+    "fileanatomy.com"
    ],
    [
     "fheroes2 engine source: AGG reader and name hash (agg_file.cpp)",
-    "https://github.com/ihhub/fheroes2/blob/master/src/engine/agg_file.cpp"
+    "https://github.com/ihhub/fheroes2/blob/master/src/engine/agg_file.cpp",
+    "github.com"
    ],
    [
     "fheroes2 engine source: 15-byte name entry (agg_file.h)",
-    "https://github.com/ihhub/fheroes2/blob/master/src/engine/agg_file.h"
+    "https://github.com/ihhub/fheroes2/blob/master/src/engine/agg_file.h",
+    "github.com"
    ],
    [
     "fheroes2 notes on the Heroes II and Heroes I data files",
-    "https://thaddeus002.github.io/fheroes2-WoT/infos/informations.html"
+    "https://thaddeus002.github.io/fheroes2-WoT/infos/informations.html",
+    "thaddeus002.github.io"
    ]
   ],
   "posters": [],
@@ -14072,15 +14274,18 @@
   "links": [
    [
     "File Anatomy · Fallout DAT",
-    "https://fileanatomy.com/fallout1dat/"
+    "https://fileanatomy.com/fallout1dat/",
+    "fileanatomy.com"
    ],
    [
     "DAT file formats (fodev.net, after Shadowbird's notes)",
-    "https://fodev.net/files/fo2/dat.html"
+    "https://fodev.net/files/fo2/dat.html",
+    "fodev.net"
    ],
    [
     "DAT file (The Vault, Fallout Wiki)",
-    "https://fallout.fandom.com/wiki/DAT_file"
+    "https://fallout.fandom.com/wiki/DAT_file",
+    "fallout.fandom.com"
    ]
   ],
   "posters": [],
@@ -14204,19 +14409,23 @@
   "links": [
    [
     "File Anatomy · Fallout 2 DAT",
-    "https://fileanatomy.com/fallout2dat/"
+    "https://fileanatomy.com/fallout2dat/",
+    "fileanatomy.com"
    ],
    [
     "DAT file formats (fodev.net, after Shadowbird's notes)",
-    "https://fodev.net/files/fo2/dat.html"
+    "https://fodev.net/files/fo2/dat.html",
+    "fodev.net"
    ],
    [
     "Falltergeist DAT2 reader",
-    "https://github.com/falltergeist/falltergeist/tree/develop/src/Format/Dat"
+    "https://github.com/falltergeist/falltergeist/tree/develop/src/Format/Dat",
+    "github.com"
    ],
    [
     "DAT file format",
-    "https://falloutmods.fandom.com/wiki/DAT_file_format"
+    "https://falloutmods.fandom.com/wiki/DAT_file_format",
+    "falloutmods.fandom.com"
    ]
   ],
   "posters": [],
@@ -14336,15 +14545,18 @@
   "links": [
    [
     "File Anatomy · FTL DAT",
-    "https://fileanatomy.com/ftldat/"
+    "https://fileanatomy.com/ftldat/",
+    "fileanatomy.com"
    ],
    [
     "Slipstream Mod Manager",
-    "https://github.com/Vhati/Slipstream-Mod-Manager"
+    "https://github.com/Vhati/Slipstream-Mod-Manager",
+    "github.com"
    ],
    [
     "ftl_dat in the Kaitai Struct format gallery",
-    "https://formats.kaitai.io/ftl_dat/"
+    "https://formats.kaitai.io/ftl_dat/",
+    "formats.kaitai.io"
    ]
   ],
   "posters": [],
@@ -14487,43 +14699,53 @@
   "links": [
    [
     "File Anatomy · RenderWare binary stream",
-    "https://fileanatomy.com/rws/"
+    "https://fileanatomy.com/rws/",
+    "fileanatomy.com"
    ],
    [
     "RenderWare binary stream file",
-    "https://gtamods.com/wiki/RenderWare_binary_stream_file"
+    "https://gtamods.com/wiki/RenderWare_binary_stream_file",
+    "gtamods.com"
    ],
    [
     "List of RW sections",
-    "https://gtamods.com/wiki/List_of_RW_section_IDs"
+    "https://gtamods.com/wiki/List_of_RW_section_IDs",
+    "gtamods.com"
    ],
    [
     "Library ID stamp",
-    "https://gtamods.com/wiki/RenderWare#Version_Numbers"
+    "https://gtamods.com/wiki/RenderWare#Version_Numbers",
+    "gtamods.com"
    ],
    [
     "Clump",
-    "https://gtamods.com/wiki/RpClump"
+    "https://gtamods.com/wiki/RpClump",
+    "gtamods.com"
    ],
    [
     "Frame List",
-    "https://gtamods.com/wiki/Frame_List_(RW_Section)"
+    "https://gtamods.com/wiki/Frame_List_(RW_Section)",
+    "gtamods.com"
    ],
    [
     "Geometry",
-    "https://gtamods.com/wiki/RpGeometry"
+    "https://gtamods.com/wiki/RpGeometry",
+    "gtamods.com"
    ],
    [
     "Material",
-    "https://gtamods.com/wiki/RpMaterial"
+    "https://gtamods.com/wiki/RpMaterial",
+    "gtamods.com"
    ],
    [
     "Atomic",
-    "https://gtamods.com/wiki/Atomic_(RW_Section)"
+    "https://gtamods.com/wiki/Atomic_(RW_Section)",
+    "gtamods.com"
    ],
    [
     "librw",
-    "https://github.com/aap/librw"
+    "https://github.com/aap/librw",
+    "github.com"
    ]
   ],
   "posters": [],

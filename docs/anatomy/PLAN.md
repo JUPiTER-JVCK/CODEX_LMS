@@ -3,7 +3,7 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 >
-> **Status:** Gate 1 approved. The Phase 1 sound pilot is at Gate 2 for Gotti to try.
+> **Status:** The revised Phase 1 sound pilot is at Gate 2 for Gotti to try.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
@@ -93,7 +93,7 @@ Data Representation and Algorithms
 | --- | --- | --- |
 | 96 parsers, 429 samples, texts, 41 articles, upstream tests | `packages/anatomy/vendor/` | unchanged copy, each file with its SHA-256 |
 | 312 ImHex patterns, their helper files and includes | `packages/anatomy/imhex/`, by topic in `imhex.json` | unchanged copy, equal to the folder's |
-| Catalogue with 672 questions and 395 web links | `packages/anatomy/formats.json` | generated in English |
+| Catalogue with 672 questions and 374 distinct web references | `packages/anatomy/formats.json` | generated in English from 395 imported links |
 | The shelves | `packages/anatomy/placement.json` | 6 tests pass |
 | Bundler | `packages/anatomy/build.mjs` | everything: 653 + 844 + 568 KB packed, 2.8 MB in the page. `pub.html` would grow from 12.0 to about 14.9 MB; the build stops at 16.8 MB |
 | `SHELF()` and the list of placed formats | `chapters/anatomy.py`, `tools/anatomy_formats.py` | tried with no shelf placed |
@@ -145,6 +145,7 @@ Only the lead changes these.
 
 - [x] Write `test/anatomyviz.py` from `SHEET.md`, see it fail, then build `src/ws-anatomy.js` and `src/anatomy.add.css`. The initial Chromium run found zero shelves. The pilot run passed at desktop and phone widths, including the PNG and ZIP cases with a test-only parser pack.
 - [x] Add `sound#sound-files`. The [independent review](reviews/sound.md) compared the pilot with the brief, `SHEET.md` and the staged AAC article and sample. It recorded six findings. The pilot now prepares reading and pattern text for print, syncs the tour with selection and exercises the corrected WAV fixture and the PNG and ZIP cases. The book's catalogue corrects the WAV and MP3 generalisations. The original reading-folder page and external specifications were unavailable to the reviewer.
+- [x] Apply the Gate 2 feedback: add the remaining views, strengthen colours, select the first field on open and fit the selected region. Group the focused reading, tidy the reference titles and destinations, and correct the AAC specification note. The [second independent review](reviews/sound-gate-2.md) covers the six prior findings and the revised checklist.
 - **⛔ Gate 2:** Gotti tries the AAC sheet. Screenshots in light, dark and phone; size of `pub.html`.
 
 ### Phase 2: the other shelves

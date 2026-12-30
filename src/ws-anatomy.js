@@ -11,6 +11,7 @@
   };
   const IMHEX = 'https://github.com/WerWolv/ImHex-Patterns/blob/ec891826aaacb0d5210d12301632a5d96695d264/';
   const phone = matchMedia('(max-width: 600px)');
+  const narrow = matchMedia('(max-width: 700px)');
   const hex = n => '0x' + n.toString(16).toUpperCase();
   const hexByte = n => n.toString(16).padStart(2, '0').toUpperCase();
   const count = (n, name) => n.toLocaleString('en-GB') + ' ' + name + (n === 1 ? '' : 's');
@@ -225,13 +226,18 @@
 
   function reference(format, catalogue) {
     const root = el('div', 'an-reference');
+    const reading = details('Reading · ' + format.articles.length);
     const articleViews = new Map();
 
     function renderReading(slug, container) {
-      container.replaceChildren(article(catalogue.articles[slug], target => {
+      const text = catalogue.articles[slug].replace(/\[([^\]]+)\]\(anatomy-article:([\w-]+)\)/g,
+        (link, label, target) => catalogue.articles[target] ? link : label);
+      container.replaceChildren(article(text, target => {
         const known = articleViews.get(target);
         if (known) {
+          reading.open = true;
           known.open = true;
+          known.preparePrint();
           known.scrollIntoView({block: 'nearest'});
         } else if (catalogue.articles[target]) {
           for (const box of articleViews.values()) {
@@ -247,10 +253,17 @@
 
     for (const item of format.articles) {
       const body = el('div');
-      const reading = details('Reading · ' + item.title, body);
-      articleViews.set(item.slug, reading);
-      reading.preparePrint = () => { if (!body.hasChildNodes()) renderReading(item.slug, body); };
-      reading.addEventListener('toggle', () => { if (reading.open) reading.preparePrint(); });
+      const entry = details(item.title, body);
+      entry.className = 'an-reading-article';
+      articleViews.set(item.slug, entry);
+      entry.preparePrint = () => { if (!body.hasChildNodes()) renderReading(item.slug, body); };
+      entry.addEventListener('toggle', () => { if (entry.open) entry.preparePrint(); });
+      reading.append(entry);
+    }
+    if (format.articles.length) {
+      const first = articleViews.get(format.articles[0].slug);
+      first.open = true;
+      reading.addEventListener('toggle', () => { if (reading.open && first.open) first.preparePrint(); });
       root.append(reading);
     }
 
@@ -295,7 +308,8 @@
         return result;
       }, read));
     }
-    const links = el('ul', '', ...format.links.map(([label, url]) => el('li', '', external(label, url))));
+    const links = el('ul', 'an-web-references', ...format.links.map(([label, url, site]) =>
+      el('li', '', external(label, url), el('span', 'an-site', ' · ' + site))));
     root.append(details('Structure, specification and limits', spec), details('Questions and answers · ' + format.faq.length, faq), samples);
     if (patterns.childElementCount > 1) root.append(patterns);
     root.append(details('Web references · ' + format.links.length + ' (need the internet)', links));
@@ -309,7 +323,6 @@
     const api = window.__anatomy;
     const steps = model.tour ?? [];
     let selected = -1, byte = -1, start = 0, step = 0, hasStep = true, view = 'bytes', fieldPage = 0;
-    let activeMap;
     const body = el('div', 'an-viewer');
     const regions = el('div', 'an-ribbon');
     regions.setAttribute('aria-label', 'File regions');
@@ -319,12 +332,21 @@
     const grid = el('div', 'an-byte-grid');
     grid.setAttribute('role', 'group');
     grid.setAttribute('aria-label', 'File bytes');
-    const map = el('div', 'an-map');
     const tabs = el('div', 'an-controls an-tabs');
-    const gridButton = button('Bytes', () => show('bytes'));
-    const mapButton = button('Structure map', () => show('map'));
-    const listButton = button('Fields', () => show('fields'));
-    tabs.append(gridButton, mapButton, listButton);
+    const tabButtons = new Map();
+    const views = new Map();
+    const artists = window.__anatomyViews(name, model, bytes, at => select(api.fieldAt(model, at), at),
+      {el, button, pressed, hex, count});
+    const modes = [
+      ['bytes', 'Bytes'], ['map', 'Structure map'], ['byte-map', 'Byte map'], ['entropy', 'Entropy graph'],
+      ['blocks', 'Block sizes'], ['strings', 'Strings'], ...(model.raster ? [['pixels', 'Pixels']] : []),
+      ['fields', 'Fields'],
+    ];
+    for (const [key, label] of modes) {
+      const tab = button(label, () => show(key));
+      tabButtons.set(key, tab);
+      tabs.append(tab);
+    }
     const offset = el('input');
     offset.type = 'text';
     offset.spellcheck = false;
@@ -353,7 +375,10 @@
     const fieldPager = el('div', 'an-controls an-field-pager', previousFields, fieldRange, nextFields);
     const list = el('div', 'an-field-list', search, rows, fieldPager);
     search.addEventListener('input', () => { fieldPage = 0; drawFields(); });
-    const display = el('div', 'an-display', tabs, gridView, map, list);
+    const surface = el('div', 'an-view-surface', gridView);
+    const display = el('div', 'an-display', tabs, surface);
+    const inspectorColumn = el('div', 'an-inspector-column', inspector);
+    workspace.append(display, inspectorColumn);
 
     const position = el('span', 'an-tour-position');
     const message = button('', () => tourStep(step), 'an-tour-say');
@@ -390,6 +415,7 @@
           const node = button(group.name, () => select(group.fs[0], group.o), 'an-region');
           const groupIndex = index + first;
           node.dataset.group = groupIndex;
+          node.classList.add('k-' + ['sig', 'len', 'str', 'chk', 'hdr'][groupIndex % 5]);
           node.title = group.name + ' · ' + hex(group.o) + ' · ' + count(group.n, 'byte');
           return node;
         }));
@@ -460,47 +486,6 @@
       const at = Math.min(bytes.length - 1, Math.max(0, +cell.dataset.offset + moves[event.key]));
       select(api.fieldAt(model, at), at, true);
       grid.querySelector('[data-offset="' + at + '"]')?.scrollIntoView({block: 'nearest'});
-    });
-
-    function drawMap() {
-      if (!activeMap) {
-        map.innerHTML = api.mapSvg(model, name, bytes.length, 'en');
-        activeMap = map.firstElementChild;
-        activeMap.setAttribute('width', activeMap.dataset.w);
-        activeMap.setAttribute('height', activeMap.dataset.h);
-        activeMap.setAttribute('role', 'group');
-        for (const node of activeMap.querySelectorAll('[data-f]')) {
-          node.setAttribute('tabindex', '0');
-          node.setAttribute('role', 'button');
-          node.setAttribute('aria-label', node.querySelector('text').textContent);
-        }
-      }
-      for (const node of activeMap.querySelectorAll('[data-f]')) {
-        if (!node.hasAttribute('data-g') && +node.dataset.f === selected) node.setAttribute('aria-current', 'true');
-        else node.removeAttribute('aria-current');
-      }
-      const target = activeMap.querySelector('[aria-current=true]');
-      if (target) {
-        const panel = map.getBoundingClientRect();
-        const box = target.getBoundingClientRect();
-        const left = map.scrollLeft + box.left - panel.left - 12;
-        const top = map.scrollTop + box.top - panel.top - 12;
-        if (box.left < panel.left || box.right > panel.right || box.top < panel.top || box.bottom > panel.bottom) {
-          map.scrollTo(left, top);
-        }
-      }
-    }
-
-    function pickNode(event) {
-      const node = event.target.closest('[data-f]');
-      if (node) select(+node.dataset.f);
-    }
-    map.addEventListener('click', pickNode);
-    map.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        pickNode(event);
-      }
     });
 
     function drawFields(focus = false) {
@@ -574,23 +559,48 @@
       groupButtons();
       drawInspector();
       if (view === 'bytes') drawGrid(focusByte ? byte : null);
-      else if (view === 'map') drawMap();
-      else drawFields(true);
+      else views.get(view)?.update(byte, selected);
+      if (!list.hidden) {
+        if (!search.value.trim() && !rows.contains(document.activeElement)) fieldPage = Math.floor(selected / FIELD_PAGE);
+        drawFields(true);
+      }
     }
 
     function show(nextView) {
       view = nextView;
+      for (const [key, tab] of tabButtons) pressed(tab, view === key);
       gridView.hidden = view !== 'bytes';
-      map.hidden = view !== 'map';
-      list.hidden = view !== 'fields';
-      pressed(gridButton, view === 'bytes');
-      pressed(mapButton, view === 'map');
-      pressed(listButton, view === 'fields');
+      for (const entry of views.values()) entry.panel.hidden = true;
       if (view === 'bytes') drawGrid();
-      else if (view === 'map') drawMap();
-      else {
-        if (!search.value.trim()) fieldPage = Math.max(0, Math.floor(selected / FIELD_PAGE));
-        drawFields();
+      else if (view !== 'fields') {
+        if (!views.has(view)) {
+          const entry = artists[view]();
+          views.set(view, entry);
+          surface.append(entry.panel);
+        }
+        const entry = views.get(view);
+        entry.panel.hidden = false;
+        entry.update(byte, selected);
+        entry.open?.();
+        entry.resize?.();
+      }
+      layoutFields();
+    }
+
+    function layoutFields() {
+      tabButtons.get('fields').hidden = !narrow.matches;
+      if (!narrow.matches && view === 'fields') {
+        show('bytes');
+        return;
+      }
+      const host = narrow.matches ? surface : inspectorColumn;
+      if (list.parentElement !== host) host.append(list);
+      list.hidden = narrow.matches && view !== 'fields';
+      if (!list.hidden) {
+        if (!search.value.trim() && !rows.contains(document.activeElement)) {
+          fieldPage = Math.max(0, Math.floor(selected / FIELD_PAGE));
+        }
+        drawFields(true);
       }
     }
 
@@ -609,21 +619,24 @@
       if (document.activeElement === document.body) message.focus({preventScroll: true});
     }
 
-    if (steps.length) updateTour();
-    groupButtons();
-    drawInspector();
+    select(0);
     show('bytes');
-    workspace.append(display, inspector);
     body.append(el('p', 'an-file-summary', [fileName || name, model.fmt, count(bytes.length, 'byte'),
       count(fields.length, 'field'), count(groups.length, 'region')].join(' · ')),
     diagnostics, regions, ...(steps.length ? [tour] : []), workspace, legend);
-    body.resizeByteGrid = () => { if (view === 'bytes') drawGrid(); };
+    body.resizeLayout = () => {
+      if (view === 'bytes') drawGrid();
+      layoutFields();
+      views.get(view)?.resize?.();
+    };
     return body;
   }
 
-  phone.addEventListener('change', () => {
-    for (const view of document.querySelectorAll('.an-viewer')) view.resizeByteGrid();
-  });
+  for (const breakpoint of [phone, narrow]) {
+    breakpoint.addEventListener('change', () => {
+      for (const view of document.querySelectorAll('.an-viewer')) view.resizeLayout();
+    });
+  }
 
   widgets.anatomy = args => {
     const options = args.groups.flatMap(([, formats]) => formats);

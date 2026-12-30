@@ -4,6 +4,37 @@
     "wav": "Audio in a RIFF container. The fmt chunk describes the encoding, such as PCM or IMA ADPCM, and the data chunk holds the audio. Optional chunks hold metadata.",
     "mp3": "MPEG Layer III audio frames start with a four-byte header. A frame can use audio data from earlier frames through the bit reservoir. An optional ID3v2 tag can come first and an ID3v1 tag can come last."
   },
+  "limits": {
+    "aac": {
+      "Header bit fields are shown per byte group, not per bit.": "The inspector shows individual header bits and their meanings within each mapped field."
+    }
+  },
+  "articles": {
+    "supplementary": [
+      "compression-inside-files", "container-formats-chunks-boxes-atoms", "file-forensics-overlays-polyglots-carving",
+      "file-metadata-and-privacy", "file-signatures-guide", "magic-numbers", "smallest-valid-files"
+    ],
+    "omit": {
+      "binary-3d-model-formats": ["obj", "gltf"],
+      "container-formats-chunks-boxes-atoms": ["aiff", "caf"],
+      "how-udf-disk-images-work": ["iso"],
+      "inside-a-static-library": ["elf", "macho", "coff"],
+      "inside-a-swf-file": ["flv"],
+      "inside-an-aac-file": ["mp3"],
+      "inside-an-flv-file": ["mp4"],
+      "magic-numbers": ["wav"],
+      "memory-fill-patterns": ["pe"],
+      "minecraft-nbt-warcraft-pud-and-heroes-bmp": ["bmp", "wav"],
+      "why-bmp-images-are-stored-upside-down": ["ico", "tga"]
+    },
+    "related": {
+      "inside-a-deb-package": ["tar", "gzip"],
+      "inside-a-minecraft-region-file": ["nbt"],
+      "inside-an-aac-file": ["mp4"],
+      "inside-an-xz-file": ["lzma", "tar"],
+      "office-files-and-apks-are-zip-packages": ["zip"]
+    }
+  },
   "topic": {"flv": "Video/FLV", "swf": "Video/SWF", "stl": "3D models/STL", "psd": "Images/PSD", "gguf": "Data and serialization/GGUF", "parquet": "Databases/PARQUET", "pcap": "Network/PCAP", "lzma": "Compression/LZMA", "coff": "Executables/COFF", "safetensors": null},
   "posters": {
     "png": ["png", "pngplus"], "jpeg": ["jpg", "exif", "iptc", "xmp"], "gif": ["gif", "gif87", "gif89"], "bmp": ["bmp1", "bmp3", "bmp5"], "ico": ["ico-bmp", "ico-png"], "tiff": ["tiff-le", "tiff-be"], "psd": ["psd"],

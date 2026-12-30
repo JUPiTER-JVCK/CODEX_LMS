@@ -3,10 +3,14 @@
 import { diagnose } from "../vendor/src/core/diagnose";
 import { translator } from "../vendor/src/core/i18n";
 import type { Model } from "../vendor/src/core/model";
+import { colourAt, pixelAt, pixelBytes, rgbaOf } from "../vendor/src/core/raster";
+import { strings, STR_MIN } from "../vendor/src/core/strings";
+import { byteMap, Cls, d2xy, entropySeries, graphWindow, xy2d } from "../vendor/src/core/viz";
 import { fields, findFiles, tell, unwrap } from "../vendor/src/formats/parse";
 import { bitfield, hasBits } from "../vendor/src/view/bits";
 import { mapSvg } from "../vendor/src/view/map";
 import { fieldAt, findFields, readings } from "../vendor/src/view/render";
+import { blocksHtml, byteMapLegend, CLASS_RGB, ENT, entropySvg, rampRgb } from "../vendor/src/view/viz";
 import { FORMATS } from "virtual:formats";
 
 const MAX = 16 * 1024 * 1024;
@@ -33,4 +37,7 @@ export function open(input: Uint8Array): { model: Model; bytes: Uint8Array; faul
   bitfield, hasBits,
   /** [name, value] pairs: the selected bytes read as numbers, times and text. */
   readings,
+  byteMap, Cls, d2xy, xy2d, CLASS_RGB, rampRgb, byteMapLegend,
+  entropySeries, graphWindow, entropySvg, ENT, blocksHtml,
+  strings, STR_MIN, colourAt, pixelAt, pixelBytes, rgbaOf,
 };
