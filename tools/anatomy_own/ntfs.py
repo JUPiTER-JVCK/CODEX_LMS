@@ -45,7 +45,7 @@ if __name__ == "__main__":
         spec_limits=[
             "Microsoft does not publish a complete official on-disk NTFS specification; this summary relies on public reverse-engineering documentation (`libfsntfs`).",
             "Small file payloads can live directly inside an MFT record as a resident `$DATA` attribute, while larger files store non-resident cluster runlists.",
-            "`ClustersPerFileRecordSegment` is a signed byte: negative values encode 2 to the power of |n| bytes (`-10` / `0xF6` gives 2 to the power of 10 = 1,024 bytes).",
+            "`Clusters per MFT record` (`ClustersPerFileRecordSegment`) is a signed byte: negative values encode 2 to the power of |n| bytes (`-10` / `0xF6` gives 2 to the power of 10 = 1,024 bytes).",
             "Both samples are cut-outs from a 4 MiB synthetic volume (`sample_ntfs_boot.bin` at offset 0, `sample_ntfs_mft0.bin` at original offset 16,384) and cannot be opened as a disk.",
             "This sheet maps its built-in generated samples only. Opening another volume image shows raw bytes.",
         ],
@@ -53,7 +53,7 @@ if __name__ == "__main__":
             ("libfsntfs: New Technologies File System (NTFS) format specification", "https://raw.githubusercontent.com/libyal/libfsntfs/main/documentation/New%20Technologies%20File%20System%20(NTFS).asciidoc"),
         ],
         faq=[
-            ("Why is `ClustersPerFileRecordSegment` stored as `-10` (`0xF6`)?",
+            ("Why is `Clusters per MFT record` (`ClustersPerFileRecordSegment`) stored as `-10` (`0xF6`)?",
              "When a file record is smaller than one cluster (1,024 bytes vs 4,096 bytes), NTFS stores the size as a negative power of two: `0xF6` is `-10` in two’s complement, meaning 2 to the power of 10 = 1,024 bytes."),
             ("What is the Update Sequence Array (USA) in an MFT record?",
              "NTFS overwrites the last two bytes of each 512-byte sector in an MFT record (offsets 510 and 1022) with a shared 16-bit Update Sequence Number (`0x0001` here), saving the original bytes in the USA at offset 48. If a power loss tears a multi-sector write, the sector endings disagree."),

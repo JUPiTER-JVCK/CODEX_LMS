@@ -429,6 +429,35 @@ def check_index_jumps(browser, track, errors):
         page.close()
 
 
+def check_format_counts_sync(browser, track, errors):
+    """Verify file-reference caption, opening picture and text all match the format count in placement.json."""
+    import json as _json
+    root = Path(__file__).resolve().parents[1]
+    placement = _json.loads((root / 'packages/anatomy/placement.json').read_text(encoding='utf-8'))
+    total = sum(len(grp) for info in placement.values() for grp in info['groups'].values())
+    ch_total = sum(len(grp) for shelf, info in placement.items() if shelf.startswith('file-reference#') for grp in info['groups'].values())
+    placements_data = _json.loads((root / 'data/placements.json').read_text(encoding='utf-8'))
+    cap_src = placements_data.get('art', {}).get('file-reference', '')
+    assert f'{total} file formats' in cap_src, f'data/placements.json caption mismatch: {cap_src!r} (expected {total})'
+    page = browser.new_page(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
+    page.on('request', track)
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(BASE + 'file-reference')
+    expect(page.locator('.an-index')).to_have_count(1)
+    info = page.evaluate("""() => {
+        const art = document.querySelector('.ch-art, figure.art, .art-wrap');
+        const svgText = art ? art.innerText : '';
+        const cap = document.querySelector('.ch-art figcaption, figure.art figcaption, .art-cap')?.innerText || '';
+        const body = document.querySelector('main, #content, .ch-body')?.innerText || document.body.innerText;
+        return {svgText, cap, body};
+    }""")
+    assert f'{total} formats mapped byte by byte' in info['svgText'], f'opening picture missing {total}: {info["svgText"]!r}'
+    assert f'File reference ({ch_total})' in info['svgText'], f'opening picture legend missing {ch_total}: {info["svgText"]!r}'
+    assert f'{total} file formats' in info['cap'] or f'{total} file formats' in info['body'], f'caption/text missing {total}'
+    assert f'any of the {total} formats' in info['body'], f'chapter intro missing {total}'
+    page.close()
+
+
 def check_320px_all_formats(browser, track, errors):
     """Open all 135 formats at 320 px with every section open and assert no horizontal overflow or stray backticks (C5, A2)."""
     import json as _json
@@ -641,6 +670,7 @@ def main():
 
         check_sheet_links(browser, track, errors)
         check_index_jumps(browser, track, errors)
+        check_format_counts_sync(browser, track, errors)
         check_320px_all_formats(browser, track, errors)
         check_own_sheets(browser, track, errors)
         if args.screenshots:

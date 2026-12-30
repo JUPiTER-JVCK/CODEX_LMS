@@ -342,7 +342,7 @@
      {
       "o": 48,
       "n": 8,
-      "k": "chk",
+      "k": "hdr",
       "name": "Update Sequence Array (USA)",
       "val": "USN 0x0001, originals 0000 0000",
       "desc": "2-byte sequence number plus saved end-of-sector words for bytes 510–511 and 1022–1023, padded to 8 bytes.",
@@ -405,7 +405,7 @@
      {
       "o": 510,
       "n": 2,
-      "k": "chk",
+      "k": "hdr",
       "name": "Sector 0 USA fixup",
       "val": "0x0001",
       "desc": "Matches USN 0x0001 to detect torn 512-byte sector writes.",
@@ -423,7 +423,7 @@
      {
       "o": 1022,
       "n": 2,
-      "k": "chk",
+      "k": "hdr",
       "name": "Sector 1 USA fixup",
       "val": "0x0001",
       "desc": "Matches USN 0x0001 to detect torn 512-byte sector writes.",
@@ -502,7 +502,7 @@
   "limits": [
    "Microsoft does not publish a complete official on-disk NTFS specification; this summary relies on public reverse-engineering documentation (`libfsntfs`).",
    "Small file payloads can live directly inside an MFT record as a resident `$DATA` attribute, while larger files store non-resident cluster runlists.",
-   "`ClustersPerFileRecordSegment` is a signed byte: negative values encode 2 to the power of |n| bytes (`-10` / `0xF6` gives 2 to the power of 10 = 1,024 bytes).",
+   "`Clusters per MFT record` (`ClustersPerFileRecordSegment`) is a signed byte: negative values encode 2 to the power of |n| bytes (`-10` / `0xF6` gives 2 to the power of 10 = 1,024 bytes).",
    "Both samples are cut-outs from a 4 MiB synthetic volume (`sample_ntfs_boot.bin` at offset 0, `sample_ntfs_mft0.bin` at original offset 16,384) and cannot be opened as a disk.",
    "This sheet maps its built-in generated samples only. Opening another volume image shows raw bytes."
   ],
@@ -515,7 +515,7 @@
  },
  "faq": [
   {
-   "q": "Why is `ClustersPerFileRecordSegment` stored as `-10` (`0xF6`)?",
+   "q": "Why is `Clusters per MFT record` (`ClustersPerFileRecordSegment`) stored as `-10` (`0xF6`)?",
    "a": "When a file record is smaller than one cluster (1,024 bytes vs 4,096 bytes), NTFS stores the size as a negative power of two: `0xF6` is `-10` in two’s complement, meaning 2 to the power of 10 = 1,024 bytes."
   },
   {

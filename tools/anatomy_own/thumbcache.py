@@ -18,7 +18,7 @@ if __name__ == "__main__":
             "JPEG or BMP thumbnail."
         ),
         sample_note=(
-            "This sample (`sample_thumbcache_32.db`, 184 bytes) is a complete, self-contained "
+            "This sample (`thumbcache_32.db`, 184 bytes) is a complete, self-contained "
             "synthetic Windows 10/11 (version 32) `thumbcache_32.db` file built in the Windows "
             "8.1/10 layout from `thumbcache_viewer` (`read_thumbcache.h`) and `thumbcache.hexpat`, "
             "holding one 160-byte `CMMM` entry with a valid 69-byte 1x1 RGB PNG thumbnail and "
@@ -36,7 +36,7 @@ if __name__ == "__main__":
             "Payload: UTF-16LE `Identifier string` (`123456789abcdef0`), 3 zero alignment bytes and a complete 69-byte 1x1 RGB `PNG` thumbnail.",
         ],
         spec_limits=[
-            "Microsoft has never published an official specification for `thumbcache_*.db`, and the two main public descriptions disagree on two areas of the Windows 8.1/10 (version 30 to 32) layout: in file header bytes 12 to 23, `thumbcache_viewer` (`read_thumbcache.h`) and `thumbcache.hexpat` place a 4-byte unknown field at 12, first entry at 16 and first available at 20 with no entry count, whereas `libwtcdb` puts first entry at 12, first available at 16 and an entry count at 20 (the Vista/Windows 7 layout); in entry header bytes 28 to 39, `thumbcache_viewer` and `thumbcache.hexpat` map width (28 to 31), height (32 to 35) and a 4-byte unknown field (36 to 39), whereas `libwtcdb` leaves bytes 28 to 39 as unknown fields.",
+            "Microsoft has never published an official specification for `thumbcache_*.db`, and the two main public descriptions disagree on two areas of the Windows 8.1/10 (version 30 to 32) layout: in file header bytes 12 to 23, `thumbcache_viewer` (`read_thumbcache.h`) and `thumbcache.hexpat` place a 4-byte unknown field at 12, first entry at 16 and first available at 20 with no entry count, whereas `libwtcdb` puts first entry at 12, first available at 16 and an entry count at 20 (the Vista/Windows 7 layout); in entry header bytes 28 to 39, `thumbcache_viewer` (for versions 30 to 32) and `thumbcache.hexpat` (for version 32 only) map width (28 to 31), height (32 to 35) and a 4-byte unknown field (36 to 39), whereas `libwtcdb` leaves bytes 28 to 39 as unknown fields.",
             "The CRC-64 lookup table is extracted from Windows `thumbcache.dll` (reflected polynomial `0x92C64265D32139A4`, initial seed `0xFFFFFFFFFFFFFFFF`, no final XOR).",
             "Thumbnails of deleted or external-drive pictures frequently remain in `thumbcache_*.db` after the source files are removed, making the cache a staple forensic artefact.",
             "This sheet maps its built-in generated sample only. Opening another thumbcache file shows raw bytes.",
@@ -53,7 +53,7 @@ if __name__ == "__main__":
             ("Where is the actual thumbnail image stored?",
              "Inside each `CMMM` cache entry, immediately after the 56-byte entry header (in versions 30 to 32), the UTF-16LE identifier string and optional zero padding, as a raw embedded PNG, JPEG or BMP stream."),
             ("Why do public descriptions of Windows 8.1 and 10 thumbcache differ?",
-             "Because Microsoft never published the format. For versions 30 to 32, `thumbcache_viewer` (`read_thumbcache.h`) and `thumbcache.hexpat` document an unknown 4-byte header field at offset 12 (with no entry count) and explicit width/height fields at entry offsets 28 to 35, whereas `libwtcdb` keeps the earlier Vista/Windows 7 header offsets and leaves entry bytes 28 to 39 as unknown."),
+             "Because Microsoft never published the format. For versions 30 to 32, `thumbcache_viewer` (`read_thumbcache.h`) and `thumbcache.hexpat` document an unknown 4-byte header field at offset 12 (with no entry count); for entry offsets 28 to 35, `thumbcache_viewer` maps explicit width and height for versions 30 to 32 while `thumbcache.hexpat` maps them for version 32 only, whereas `libwtcdb` keeps the earlier Vista/Windows 7 header offsets and leaves entry bytes 28 to 39 as unknown."),
             ("Does `thumbcache_*.db` include a checksum?",
              "Yes, per entry. Each cache entry stores two 64-bit weak CRC-64 checksums (polynomial `0x92C64265D32139A4`, initial value `-1`): one over the embedded thumbnail bytes and one over the first 48 bytes (v20 and v30 to 32) or 40 bytes (v21) of the entry header. The 24-byte file header has no checksum."),
         ],

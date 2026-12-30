@@ -45,7 +45,7 @@ if __name__ == "__main__":
         ],
         spec_limits=[
             "Apple has never published an official `.DS_Store` specification; field meanings come from public reverse-engineering documentation (`DSStoreFormat.pod`).",
-            "Every buddy-allocator offset (in the `Bud1` header, block-address table and free lists) is relative to byte 4, not byte 0. Forgetting that 4-byte shift lands in the middle of every block.",
+            "Every buddy-allocator offset (in the `Bud1` header, block-address table and free lists) is relative to byte 4, not byte 0. Forgetting that 4-byte shift means every block is read four bytes too early.",
             "Each entry in the block-address table packs `(offset & ~0x1F) | log2(size)`, forcing every allocated block to be a power of two at least 32 bytes (2 to the power of 5) and aligned to 32 bytes.",
             "Both samples are cut-outs from a 16,388-byte synthetic `.DS_Store` file and cannot be opened on their own.",
             "This sheet maps its built-in generated samples only. Opening another `.DS_Store` file shows raw bytes.",
