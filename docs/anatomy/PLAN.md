@@ -3,7 +3,7 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 >
-> **Status:** Phase 2 in progress — `images#picture-files` (23), `video#video-files` (7), and `codes#codec-files` (3) complete and reviewed (`PASS`). Next: `file-reference`.
+> **Status:** Phase 2 complete (`images#picture-files` 23, `video#video-files` 7, `codes#codec-files` 3, `file-reference` 55 across 6 shelves + `#file-reference/find` index; 96/96 staged formats placed, all reviews `PASS`). Stopped at Gate 3 awaiting Gotti.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
@@ -150,8 +150,8 @@ Only the lead changes these.
 
 ### Phase 2: the other shelves
 
-- [ ] In parallel: `images`, `video`, `codes`. Then `file-reference` with its index.
-- [ ] The lead alone runs `npm run anatomy` and commits packs, `used.json` and `dist/`.
+- [x] In parallel: `images`, `video`, `codes`. Then `file-reference` with its index.
+- [x] The lead alone runs `npm run anatomy` and commits packs, `used.json` and `dist/`.
 - **⛔ Gate 3:** one screen per shelf.
 
 ### Phase 3: forty sheets of our own

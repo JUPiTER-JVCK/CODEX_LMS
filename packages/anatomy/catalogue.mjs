@@ -51,6 +51,16 @@ function refs(index, web) {
   console.log(Object.values(out).filter((x) => x.topic).length + " formats found in the reading folder, " + Object.values(out).reduce((n, x) => n + x.links.length, 0) + " web links");
 }
 
+/** Drop sentences that refer to the standalone app's Contents tab (not present in this shelf widget). */
+function stripContentsTab(text) {
+  if (!text || !/\bContents tab\b/i.test(text)) return text;
+  return text
+    .split(/(?<=\.)\s+/)
+    .filter((sent) => !/\bContents tab\b/i.test(sent))
+    .join(" ")
+    .trim();
+}
+
 function mdLinks(body) {
   const out = [];
   const re = /\[([^\]]+)\]\((https?:)/g;
@@ -98,8 +108,14 @@ export function catalogue() {
     const a = about[key], samples = json(`vendor/samples/${key}/presets.json`);
     const faqFile = from["faq/" + faqs[key].ref];
     const fields = spec(name === "MP4" ? "MP4 / ISO base media" : name);
-    fields.mapped = fields.mapped.filter(line => !/^Contents tab:/i.test(line));
-    fields.limits = fields.limits.map(line => extra.limits[key]?.[line] ?? line);
+    if (Array.isArray(fields.intro)) fields.intro = fields.intro.map(line => line.replace(/;\s*Contents tab\.$/i, "."));
+    fields.mapped = fields.mapped
+      .filter(line => !/^Contents tab:/i.test(line))
+      .map(line => line
+        .replace(/, and for a compressed one when it is opened from the Contents tab\b/i, "")
+        .replace(/, and the reading tour and the Contents tab use the file list in it\b/i, ", and the reading tour uses the file list in it")
+        .replace(/;\s*Open in its Contents tab shows the NBT inside\b/i, ""));
+    fields.limits = fields.limits.map(line => stripContentsTab(extra.limits[key]?.[line] ?? line)).filter(Boolean);
     const topics = extra.articles;
     // General articles (supplementary) live once in file-reference ("Reading for all formats"), not on single-format sheets.
     const articles = posts.filter(({ slug, formats }) =>
@@ -110,9 +126,9 @@ export function catalogue() {
       name, category, shelf: shelf[key] ?? null, topic: links[key].topic, exts: a.exts, mime: a.mime,
       summary: extra.summary[key] ?? a.summary, sampleNote: a.sampleNote,
       parser: from[a.parser.ref],
-      samples: samples.map((s) => { const b = fs.readFileSync(path.join(root, "vendor/samples", key, s.file)); const note = extra.sampleNotes?.[key]?.[s.id] ?? (s.note_en ? here(s.note_en) : null); return { id: s.id, file: s.file, label: here(s.en), ...(note ? { note } : {}), bytes: b.length, sha256: createHash("sha256").update(b).digest("hex") }; }),
+      samples: samples.map((s) => { const b = fs.readFileSync(path.join(root, "vendor/samples", key, s.file)); const note = extra.sampleNotes?.[key]?.[s.id] ?? (s.note_en ? stripContentsTab(here(s.note_en)) : null); return { id: s.id, file: s.file, label: here(s.en), ...(note ? { note } : {}), bytes: b.length, sha256: createHash("sha256").update(b).digest("hex") }; }),
       spec: fields,
-      faq: value(constant(source(faqFile[0] + ".ts"), faqFile[1])).map(({ q, a }) => ({ q, a: extra.faq?.[key]?.[q] ?? a })),
+      faq: value(constant(source(faqFile[0] + ".ts"), faqFile[1])).map(({ q, a }) => ({ q, a: extra.faq?.[key]?.[q] ?? stripContentsTab(a) })).filter(({ a }) => a),
       articles: articles.map(({ slug, title }) => ({ slug, title })),
       patterns: [`samples/${key}/${key}.ksy`, `samples/${key}/${key}.hexpat`],
       imhex: imhex[links[key].topic] ?? [],

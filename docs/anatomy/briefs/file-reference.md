@@ -115,7 +115,7 @@ Chapter: File Reference: Every Format, Byte by Byte (**new**). Generated from `p
 
 **dBASE DBF** · .dbf. dBASE and FoxPro DBF table: a 32-byte header with the version, last update date, record count, header and record lengths and language driver, 32-byte column descriptors ended by 0x0D, the Visual FoxPro database backlink, then fixed-length records that each start with a deletion flag and hold typed column values.
 
-- Specification: [dBASE III PLUS / dBASE IV table file structure (Xbase file format description)](https://www.clicketyclick.dk/databases/xbase/format/dbf.html), [Microsoft Visual FoxPro: Table File Structure (.dbc, .dbf, .frx, .lbx, .mnx, .pjx, .scx, .vcx)](https://learn.microsoft.com/en-us/previous-versions/visualstudio/foxpro/st4a0s68(v=vs.80), [Microsoft Visual FoxPro: RECCOUNT( ) Function](https://learn.microsoft.com/en-us/previous-versions/ctf3dt6d(v=vs.90)
+- Specification: [dBASE III PLUS / dBASE IV table file structure (Xbase file format description)](https://www.clicketyclick.dk/databases/xbase/format/dbf.html), [Microsoft Visual FoxPro: Table File Structure (.dbc, .dbf, .frx, .lbx, .mnx, .pjx, .scx, .vcx)](https://learn.microsoft.com/en-us/previous-versions/visualstudio/foxpro/st4a0s68(v=vs.80)), [Microsoft Visual FoxPro: RECCOUNT( ) Function](https://learn.microsoft.com/en-us/previous-versions/ctf3dt6d(v=vs.90))
 - Samples: dBASE III, 3 records (202 bytes); Visual FoxPro (479 bytes); dBASE IV with memo (252 bytes); Empty table (98 bytes)
 
 **Parquet** · .parquet. Apache Parquet file (.parquet): a table stored column by column, with row groups, compressed pages and a Thrift footer at the end that holds the schema. Every field of the footer, the page headers, column and offset indexes and Bloom filters is named, page checksums are compared, and values are shown for pages that are not compressed. Files with an encrypted footer (PARE) are read as far as they can be without the key.
@@ -373,7 +373,7 @@ Chapter: File Reference: Every Format, Byte by Byte (**new**). Generated from `p
 
 **Dune II PAK** · .pak. Westwood Dune II PAK archive: no magic number, a table of entries that each hold a 32-bit little-endian file offset and a NUL-terminated DOS 8.3 name, ended by a zero offset or the archive size, then the stored files, each running to the next offset.
 
-- Specification: [ModdingWiki: PAK Format (Westwood)](https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood), [OpenDUNE `src/file.c`](https://github.com/OpenDUNE/OpenDUNE/blob/master/src/file.c)
+- Specification: [ModdingWiki: PAK Format (Westwood)](https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood)), [OpenDUNE `src/file.c`](https://github.com/OpenDUNE/OpenDUNE/blob/master/src/file.c)
 - Samples: Three files, zero terminator (184 bytes); One file (46 bytes); Table ended by the file size (70 bytes)
 
 **Fallout DAT** · .dat. Fallout 1 DAT archive: a big-endian header with the directory count and timestamp, the length-prefixed directory names, then one block per directory with its file count and file entries. Each entry shows its storage mode bits (0x20 plain, 0x40 LZSS), offset, original and packed size, and the file data is mapped per file.
@@ -403,7 +403,7 @@ Chapter: File Reference: Every Format, Byte by Byte (**new**). Generated from `p
 
 **RenderWare binary stream** · .dff, .txd, .rws. RenderWare binary stream (.dff models, .txd texture dictionaries): nested chunks, each a little-endian type, a body size that excludes the 12-byte header and a library ID stamp holding the RenderWare version and build; Clump, Frame List, Geometry List, Geometry, Material, Atomic and Texture Dictionary chunks hold further chunks, with a Struct child for their own fields.
 
-- Specification: [RenderWare binary stream file](https://gtamods.com/wiki/RenderWare_binary_stream_file), [List of RW sections](https://gtamods.com/wiki/List_of_RW_section_IDs), [Library ID stamp](https://gtamods.com/wiki/RenderWare#Version_Numbers), [Clump](https://gtamods.com/wiki/RpClump), [Frame List](https://gtamods.com/wiki/Frame_List_(RW_Section)
+- Specification: [RenderWare binary stream file](https://gtamods.com/wiki/RenderWare_binary_stream_file), [List of RW sections](https://gtamods.com/wiki/List_of_RW_section_IDs), [Library ID stamp](https://gtamods.com/wiki/RenderWare#Version_Numbers), [Clump](https://gtamods.com/wiki/RpClump), [Frame List](https://gtamods.com/wiki/Frame_List_(RW_Section))
 - Samples: Clump with one triangle (464 bytes); Empty texture dictionary (40 bytes); RenderWare 3.1 stamp (468 bytes)
 
 **Allegro DAT** · .dat. Allegro 4 datafile: the packfile magic "slh." or "slh!" (the whole file packed with LZSS), "ALL." and a big-endian object count, then objects that each carry NAME, ORIG and DATE property chunks, a four-character type such as DATA, BMP, FONT or a nested FILE, compressed and uncompressed sizes and the data.

@@ -7,6 +7,7 @@ goes into the packs. Not a chapter module: tools/chapters.py only loads chapters
 """
 import json
 import os
+import re
 
 from lib import WIDGET
 
@@ -29,3 +30,33 @@ def SHELF(place, about):
         raise ValueError(f'the shelf {place} is still empty')
     return WIDGET('anatomy', id=place, title=shelf['title'], about=about,
                   groups=[[name, [{'id': i, 'name': FORMATS[i]['name'], 'exts': FORMATS[i]['exts']} for i in ids]] for name, ids in shelf['groups'].items()])
+
+
+def _general_articles():
+    extra = _read('extra.json')
+    out = []
+    for slug in extra.get('articles', {}).get('supplementary', []):
+        md = os.path.join(ROOT, 'packages/anatomy/vendor/content/blog', slug, 'en.md')
+        with open(md, encoding='utf-8') as f:
+            text = f.read()
+        m = re.search(r'^title:\s*(.+)$', text, re.M)
+        title = m.group(1).strip().strip('"\'') if m else slug
+        out.append({'slug': slug, 'title': title})
+    return out
+
+
+def INDEX(about):
+    entries = []
+    for place, shelf in SHELVES.items():
+        for group, ids in shelf['groups'].items():
+            for i in ids:
+                entries.append({
+                    'id': i,
+                    'name': FORMATS[i]['name'],
+                    'exts': FORMATS[i]['exts'],
+                    'group': group,
+                    'shelf': place,
+                    'shelfTitle': shelf['title'],
+                })
+    return WIDGET('anatomyindex', id='file-reference#find', title='Find a format', about=about,
+                  entries=entries, generalArticles=_general_articles())

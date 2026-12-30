@@ -521,3 +521,19 @@
 .an-string[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--accent); }
 .an-reading-article { padding-left: 10px; }
 .an-reference .an-site { color: var(--mute); font-size: 12px; }
+
+.an-index .an-search {
+  width: 100%;
+  padding: 6px 10px;
+  margin: 6px 0 4px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font: 14px var(--font-ui);
+}
+.an-index-count { margin: 2px 0 8px; }
+.an-index-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.an-index-reading { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 10px; }
+.an-index-reading h5 { margin: 0 0 8px; font: 600 14px var(--font-ui); }
+.an-index-article { margin-top: 10px; }

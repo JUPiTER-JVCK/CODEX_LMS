@@ -224,7 +224,7 @@
     return section;
   }
 
-  function reference(format, catalogue) {
+  function reference(format, catalogue, shelfId) {
     const root = el('div', 'an-reference');
     const reading = details('Reading · ' + format.articles.length);
     const articleViews = new Map();
@@ -285,7 +285,7 @@
         sample.note ? el('p', '', sample.note) : ''), action));
     }
     const samples = details('Samples to download · ' + format.samples.length, downloads);
-    if (format.category === 'executables') samples.insertBefore(el('p', '', 'Read it, do not run it.'), downloads);
+    if (format.category === 'executables' || shelfId === 'file-reference#programs') samples.insertBefore(el('p', '', 'Read it, do not run it.'), downloads);
     const patterns = details('Patterns');
     for (const [name, text] of format.patterns) {
       const read = () => ({text});
@@ -700,7 +700,7 @@
       const controls = el('div', 'an-controls an-sample-tools', el('label', '', 'Sample ', samples), browse);
       const mount = el('div');
       const note = el('p', 'an-sample-note');
-      const refs = reference(format, catalogue);
+      const refs = reference(format, catalogue, args.id);
 
       function fromSample() {
         const sample = format.samples.find(s => s.id === samples.value) ?? format.samples[0];
@@ -773,6 +773,102 @@
       if (pending?.place === args.id) pending = null;
       queueMicrotask(() => open(wanted));
     }
+    return root;
+  };
+
+
+  widgets.anatomyindex = args => {
+    const root = el('section', 'wg an-index');
+    root.dataset.index = args.id;
+    const card = el('div', 'an-card');
+    const title = el('h4', '', args.title);
+    title.id = 'an-idx-' + args.id.replace('#', '-');
+    root.setAttribute('aria-labelledby', title.id);
+    const search = el('input', 'an-search');
+    search.type = 'search';
+    search.setAttribute('aria-label', 'Search formats');
+    search.placeholder = 'Filter by name, extension or group…';
+    const count = el('p', 'an-subtle an-index-count', args.entries.length + ' formats');
+    const list = el('div', 'an-index-list');
+    const entries = args.entries || [];
+
+    function render(q) {
+      const needle = (q || '').trim().toLowerCase().replace(/^\./, '');
+      const shown = needle ? entries.filter(e =>
+        e.name.toLowerCase().includes(needle) ||
+        e.id.toLowerCase().includes(needle) ||
+        e.group.toLowerCase().includes(needle) ||
+        e.shelfTitle.toLowerCase().includes(needle) ||
+        e.exts.some(x => x.toLowerCase().includes(needle))
+      ) : entries;
+      count.textContent = needle ? (shown.length + ' of ' + entries.length + ' formats') : (entries.length + ' formats');
+      const byShelf = new Map();
+      for (const e of shown) {
+        if (!byShelf.has(e.shelfTitle)) byShelf.set(e.shelfTitle, []);
+        byShelf.get(e.shelfTitle).push(e);
+      }
+      const rows = [];
+      for (const [st, items] of byShelf) {
+        const row = el('div', 'an-choice-row', el('strong', '', st));
+        for (const item of items) {
+          const pick = button(item.name, () => window.__anatomyOpen(item.id));
+          pick.title = item.exts.map(ext => '.' + ext).join(', ');
+          row.append(pick);
+        }
+        rows.push(row);
+      }
+      if (!rows.length) rows.push(el('p', 'an-subtle', 'No format matches “' + q.trim() + '”.'));
+      list.replaceChildren(...rows);
+    }
+    search.addEventListener('input', () => render(search.value));
+    render('');
+
+    const reading = el('div', 'an-index-reading');
+    const rHead = el('h5', '', 'Reading for all formats');
+    const rBtns = el('div', 'an-choice-row');
+    const rBody = el('div', 'an-index-article');
+    let activeSlug = null;
+    const artButtons = new Map();
+
+    async function openGeneral(slug) {
+      if (activeSlug === slug) {
+        activeSlug = null;
+        rBody.replaceChildren();
+        for (const [s, b] of artButtons) pressed(b, false);
+        return;
+      }
+      activeSlug = slug;
+      for (const [s, b] of artButtons) pressed(b, s === slug);
+      rBody.replaceChildren(el('p', 'an-subtle', 'Loading article…'));
+      try {
+        const catalogue = await packs();
+        if (activeSlug !== slug) return;
+        const text = catalogue.articles?.[slug];
+        if (!text) { rBody.replaceChildren(el('p', 'an-subtle', 'Article unavailable.')); return; }
+        const closeBtn = button('Close article', () => openGeneral(slug), 'an-text-button');
+        const box = el('article', 'an-reading-article');
+        box.append(closeBtn, article(text, nextSlug => {
+          if (catalogue.articles?.[nextSlug]) {
+            activeSlug = null;
+            openGeneral(nextSlug);
+          }
+        }));
+        rBody.replaceChildren(box);
+      } catch (err) {
+        if (activeSlug === slug) rBody.replaceChildren(el('p', 'an-subtle', err.message));
+      }
+    }
+
+    for (const art of (args.generalArticles || [])) {
+      const b = button(art.title, () => openGeneral(art.slug));
+      pressed(b, false);
+      artButtons.set(art.slug, b);
+      rBtns.append(b);
+    }
+    reading.append(rHead, rBtns, rBody);
+
+    card.append(el('header', 'an-head', title), el('p', 'an-subtle', args.about), search, count, list, reading);
+    root.append(card);
     return root;
   };
 

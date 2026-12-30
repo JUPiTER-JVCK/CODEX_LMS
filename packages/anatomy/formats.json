@@ -281,7 +281,7 @@
     "Each part name described: [Content_Types].xml, relationships, word/document.xml, styles, settings, numbering, fonts, headers and footers, comments, theme, core and app properties, media"
    ],
    "limits": [
-    "The map does not inflate the parts. A part opened from the Contents tab shows its XML as raw bytes with their text."
+    "The map does not inflate the parts."
    ],
    "links": [
     [
@@ -297,7 +297,7 @@
   "faq": [
    {
     "q": "Is a .docx file really a ZIP?",
-    "a": "Yes. It starts with PK 03 04 like any ZIP, and renaming it to .zip lets you open the XML parts. On this sheet you need no renaming: press Open next to a part in the Contents tab. The Office Open XML standard (ECMA-376) calls this layout the Open Packaging Conventions."
+    "a": "Yes. It starts with PK 03 04 like any ZIP, and renaming it to .zip lets you open the XML parts. The Office Open XML standard (ECMA-376) calls this layout the Open Packaging Conventions."
    },
    {
     "q": "Where is the text of a Word document?",
@@ -309,7 +309,7 @@
    },
    {
     "q": "Where are the author and the dates stored?",
-    "a": "In docProps/core.xml as Dublin Core elements (dc:creator, dcterms:created, dcterms:modified), and the saving application in docProps/app.xml. To read them here, press Open next to these parts in the Contents tab. Removing personal information clears these parts."
+    "a": "In docProps/core.xml as Dublin Core elements (dc:creator, dcterms:created, dcterms:modified), and the saving application in docProps/app.xml. Removing personal information clears these parts."
    }
   ],
   "articles": [
@@ -402,7 +402,7 @@
   "spec": {
    "intro": [
     "Specification: [ECMA-376 Office Open XML](https://ecma-international.org/publications-and-standards/standards/ecma-376/)",
-    "Mapped structures: the ZIP records, with workbook, worksheets, shared strings, styles, calculation chain, theme, relationships and properties described; Contents tab."
+    "Mapped structures: the ZIP records, with workbook, worksheets, shared strings, styles, calculation chain, theme, relationships and properties described."
    ],
    "mapped": [],
    "limits": [
@@ -418,7 +418,7 @@
   "faq": [
    {
     "q": "Is a .xlsx file really a ZIP?",
-    "a": "Yes. It starts with PK 03 04 and holds XML parts: xl/workbook.xml with the sheet list, one xl/worksheets/sheetN.xml per sheet, styles and shared strings, plus [Content_Types].xml and relationships. The Contents tab on this sheet lists the parts, and Open shows the XML of one."
+    "a": "Yes. It starts with PK 03 04 and holds XML parts: xl/workbook.xml with the sheet list, one xl/worksheets/sheetN.xml per sheet, styles and shared strings, plus [Content_Types].xml and relationships."
    },
    {
     "q": "Why is text not in the sheet XML?",
@@ -509,7 +509,7 @@
   "spec": {
    "intro": [
     "Specification: [ECMA-376 Office Open XML](https://ecma-international.org/publications-and-standards/standards/ecma-376/)",
-    "Mapped structures: the ZIP records, with presentation, slides, layouts, masters, notes, printer settings, theme, media, relationships and properties described; Contents tab."
+    "Mapped structures: the ZIP records, with presentation, slides, layouts, masters, notes, printer settings, theme, media, relationships and properties described."
    ],
    "mapped": [],
    "limits": [
@@ -533,7 +533,7 @@
    },
    {
     "q": "Where are images in a presentation stored?",
-    "a": "As separate files in ppt/media/, usually stored without recompression. A slide refers to an image through an r:embed ID that its .rels file maps to the media file. On this sheet, press Open next to an image in the Contents tab to see its own fields."
+    "a": "As separate files in ppt/media/, usually stored without recompression. A slide refers to an image through an r:embed ID that its .rels file maps to the media file."
    },
    {
     "q": "Where are the speaker notes?",
@@ -646,7 +646,7 @@
   "faq": [
    {
     "q": "Is an APK a ZIP file?",
-    "a": "Yes, with fixed entries: AndroidManifest.xml in binary XML, classes.dex with the compiled code, resources.arsc and res/ with resources, lib/ with native libraries and META-INF/ with the v1 signature. A split package holds only some of these: one for a CPU type has the manifest and lib/, but no classes.dex. On this sheet the Contents tab lists the entries, and Open shows one of them; a native library opens as ELF, field by field. Binary XML and DEX are shown as raw bytes."
+    "a": "Yes, with fixed entries: AndroidManifest.xml in binary XML, classes.dex with the compiled code, resources.arsc and res/ with resources, lib/ with native libraries and META-INF/ with the v1 signature. A split package holds only some of these: one for a CPU type has the manifest and lib/, but no classes.dex. Binary XML and DEX are shown as raw bytes."
    },
    {
     "q": "What is the APK Signing Block?",
@@ -765,7 +765,7 @@
    ],
    "mapped": [
     "Local file headers: version, flags, method, DOS time and date, CRC-32, sizes, name, extra field, file data",
-    "CRC-32 checked for stored (uncompressed) entries, and for a compressed one when it is opened from the Contents tab",
+    "CRC-32 checked for stored (uncompressed) entries",
     "Data descriptors (with or without signature)",
     "Central directory entries: made-by system and version, attributes, Unix mode, local header offset, comment",
     "End of central directory record and archive comment",
@@ -816,15 +816,15 @@
    },
    {
     "q": "Can I inspect a ZIP file in this lab?",
-    "a": "Yes. Open the file here and its local headers, data descriptors, central directory and EOCD are mapped in the browser; the file never leaves your device. The map checks the CRC-32 of stored entries; that of a compressed entry is checked when you open the file from the Contents tab. ZIP64 sizes and offsets are followed, at most 5000 entries are mapped and listed, and without an EOCD the local headers are walked in order."
+    "a": "Yes. Open the file here and its local headers, data descriptors, central directory and EOCD are mapped in the browser; the file never leaves your device. ZIP64 sizes and offsets are followed, at most 5000 entries are mapped and listed, and without an EOCD the local headers are walked in order."
    },
    {
     "q": "How do I look inside a file in a ZIP without unpacking the archive?",
-    "a": "Open the ZIP on this sheet, go to the Contents tab and press Open next to the file. The page unpacks only that file, in your browser, and shows it like any other: its format, its fields and, for an archive inside the archive, a Contents tab of its own. The button that starts with “← Back to” returns to the ZIP. Stored, Deflate, Deflate64, BZip2, LZMA, XZ and Zstandard entries open, and a compressed one may unpack to at most 64 MB. An encrypted entry, or one packed with another method such as PPMd, has no button; its row gives the reason."
+    "a": "The button that starts with “← Back to” returns to the ZIP. Stored, Deflate, Deflate64, BZip2, LZMA, XZ and Zstandard entries open, and a compressed one may unpack to at most 64 MB. An encrypted entry, or one packed with another method such as PPMd, has no button; its row gives the reason."
    },
    {
     "q": "Why does an EXE file list files like a ZIP?",
-    "a": "A self-extracting archive is a program with a ZIP behind it. Windows loads only the program, and ZIP readers look for the end record from the end of the file, so both work. When the program is signed, the certificate table comes after the ZIP, with up to 7 zero bytes in between, or it stands inside the archive comment. This sheet finds the ZIP in all three cases and lists its files on the Contents tab of the EXE."
+    "a": "A self-extracting archive is a program with a ZIP behind it. Windows loads only the program, and ZIP readers look for the end record from the end of the file, so both work. When the program is signed, the certificate table comes after the ZIP, with up to 7 zero bytes in between, or it stands inside the archive comment."
    }
   ],
   "articles": [
@@ -4572,7 +4572,6 @@
     "Zero runs from page/section alignment and header padding are labelled as padding"
    ],
    "limits": [
-    "A slice that is a static library (`!<arch>`) is one field; the Contents tab lists each such slice, and Open shows its members as an ar archive.",
     "Offsets inside a slice are shown as stored, counted from the start of the slice.",
     "The disassembly of a fat file lists its x86 and arm64 slices; slices for other processors are left out.",
     "LC_NOTE, LC_LINKER_OPTION, LC_THREAD and other rare commands keep their body as one field.",
@@ -5388,7 +5387,7 @@
    },
    {
     "q": "Can I inspect a tar file in this lab?",
-    "a": "Yes: open a .tar here and every header, data block, padding and end block is mapped, with each header checksum recomputed; the file never leaves your browser. The lab detects archives by the ustar magic, or by a valid checksum in the first header for V7 archives, which have no magic; it shows entries after the first 20000 as trailing data. The Contents tab lists the files, and its Open button shows one of them without unpacking the archive. A .tar.gz opens as gzip, a .tar.xz as XZ and a .tar.lzma as LZMA; their Contents tab lists and opens the files of the tar in the same way, within the first 64 MB of unpacked data. Tars packed with bzip2 or zstd are not unpacked here."
+    "a": "Yes: open a .tar here and every header, data block, padding and end block is mapped, with each header checksum recomputed; the file never leaves your browser. The lab detects archives by the ustar magic, or by a valid checksum in the first header for V7 archives, which have no magic; it shows entries after the first 20000 as trailing data. Tars packed with bzip2 or zstd are not unpacked here."
    }
   ],
   "articles": [
@@ -6184,7 +6183,7 @@
     "Contents tree: the ar members"
    ],
    "limits": [
-    "The map does not look inside compressed tars. From the Contents tab a .tar.gz member opens as gzip, a .tar.xz member as XZ and a .tar.lzma member as LZMA, whose own Contents tab lists its files; .tar.zst and .tar.bz2 are not unpacked.",
+    "The map does not look inside compressed tars.",
     "Optional gzip header fields (name, comment) stay inside the compressed data field.",
     "At most 10 000 members and 2 000 tar entries per uncompressed member are mapped."
    ],
@@ -6222,7 +6221,7 @@
    },
    {
     "q": "How do I see the files in a .deb without installing it?",
-    "a": "On Debian and Ubuntu, dpkg-deb -c package.deb lists them. A package whose tars end in .tar.gz or .tar.xz can also be read on this sheet: go to the Contents tab and press Open next to data.tar.gz or data.tar.xz. The Contents tab then lists the files the package installs, each with an Open button of its own. The control tar opens the same way and holds the control file and the maintainer scripts. The limit is 64 MB unpacked. The page does not unpack .tar.zst, which current Ubuntu packages use."
+    "a": "On Debian and Ubuntu, dpkg-deb -c package.deb lists them. The control tar opens the same way and holds the control file and the maintainer scripts. The limit is 64 MB unpacked. The page does not unpack .tar.zst, which current Ubuntu packages use."
    }
   ],
   "articles": [
@@ -6338,9 +6337,8 @@
    ],
    "limits": [
     "The first 500 entries of each symbol or name table have a field each; the rest are one field, whose first million entries are checked too.",
-    "At most 20 000 members are mapped, and the Contents tab lists the first 5 000.",
     "The further linker tables of a .lib (`/<ECSYMBOLS>/`, `/<HYBRIDMAP>/`, `/<XFGHASHMAP>/`) are one field each.",
-    "A Debian package is an ar archive too and has its own page. A universal macOS library opens as Mach-O; its Contents tab lists one library per CPU.",
+    "A Debian package is an ar archive too and has its own page.",
     "AIX big archives (`<bigaf>`) are not read."
    ],
    "links": [
@@ -6365,7 +6363,7 @@
    },
    {
     "q": "How do I see which object files a static library holds?",
-    "a": "Open it on this sheet and go to the Contents tab: it lists every object file, and Open shows one of them; an ELF, Mach-O or COFF object appears with its headers and sections, and the Disassembly panel shows its x86 or AArch64 code. In a terminal, ar t libfoo.a lists the names, ar x libfoo.a takes the files out and nm libfoo.a prints their symbols."
+    "a": "In a terminal, ar t libfoo.a lists the names, ar x libfoo.a takes the files out and nm libfoo.a prints their symbols."
    },
    {
     "q": "What is the member named “/” or __.SYMDEF?",
@@ -6377,7 +6375,7 @@
    },
    {
     "q": "What is the difference between a .lib and a .a file?",
-    "a": "Both are ar archives with the same signature. A Windows .lib has two symbol tables, both named “/”: the second one is little-endian and sorted by name. Its members are COFF objects, and each of them opens from the Contents tab. A .lib may also be an import library, which has no code and only says which functions come from which DLL."
+    "a": "Both are ar archives with the same signature. A Windows .lib has two symbol tables, both named “/”: the second one is little-endian and sorted by name. A .lib may also be an import library, which has no code and only says which functions come from which DLL."
    },
    {
     "q": "What is a thin archive?",
@@ -6385,7 +6383,7 @@
    },
    {
     "q": "How do I open a macOS library for more than one CPU?",
-    "a": "Such a file is a universal (fat) file and starts with CA FE BA BE, so this lab opens it as Mach-O. Its Contents tab lists one library per CPU, such as x86-64.a and ARM64.a, and Open shows its members. In a terminal, lipo -thin arm64 libfoo.a -output arm64.a takes one out."
+    "a": "Such a file is a universal (fat) file and starts with CA FE BA BE, so this lab opens it as Mach-O. In a terminal, lipo -thin arm64 libfoo.a -output arm64.a takes one out."
    }
   ],
   "articles": [
@@ -6548,7 +6546,7 @@
    },
    {
     "q": "Are all members of a .lib file COFF objects?",
-    "a": "In a static library, usually yes. An import library, which only describes a DLL, holds mostly import records: 20 bytes, then the name of a function and of the DLL. They start with 00 00 FF FF and have no code. The .lib file itself is an ar archive; open it here and its members are listed in the Contents tab."
+    "a": "In a static library, usually yes. An import library, which only describes a DLL, holds mostly import records: 20 bytes, then the name of a function and of the DLL. They start with 00 00 FF FF and have no code."
    }
   ],
   "articles": [
@@ -9545,7 +9543,7 @@
     "id": "encoded",
     "file": "presets/encoded.7z",
     "label": "Encoded header (default)",
-    "note": "7-Zip’s default: the header itself is LZMA-compressed into a second packed stream, and the next header is only an Encoded header (0x17) with the streams info to unpack it. This sheet unpacks it for the Contents tab.",
+    "note": "7-Zip’s default: the header itself is LZMA-compressed into a second packed stream, and the next header is only an Encoded header (0x17) with the streams info to unpack it.",
     "bytes": 368,
     "sha256": "ce58235914ef23c424cf872e016c06b310ca348d8c73085211577cc543daa202"
    },
@@ -9573,13 +9571,13 @@
    "mapped": [
     "Signature header: signature, version, start header CRC (checked), next header offset, size and CRC (checked)",
     "Packed streams as one region, and the packed header as a field of its own when the header is encoded",
-    "Encoded header: it is unpacked (LZMA, LZMA2, Deflate, Zstandard or stored; up to 64 MiB, or 16 MiB behind filters or BCJ2, and up to four times when it is encoded again), its CRC-32 is checked, and the reading tour and the Contents tab use the file list in it",
+    "Encoded header: it is unpacked (LZMA, LZMA2, Deflate, Zstandard or stored; up to 64 MiB, or 16 MiB behind filters or BCJ2, and up to four times when it is encoded again), its CRC-32 is checked, and the reading tour uses the file list in it",
     "Plain header, property by property: pack info (position, sizes, CRCs), folders with each coder chain and dictionary size, unpack sizes, substreams (files per folder, sizes, CRCs)",
     "Files info: empty streams, empty files, names, creation, access and modification times, attributes"
    ],
    "limits": [
     "The bytes of an unpacked header are not bytes of the file, so they have no fields; the map shows its packed stream and the streams info. With an AES-256 encrypted header no name can be read.",
-    "Packed data is one field in the map. The Contents tab opens files that are stored or packed with LZMA, LZMA2, BZip2, PPMd (a model of up to 256 MB), Deflate, Deflate64 or Zstandard, also behind BCJ2, Delta and branch filters. AES-256 is not undone.",
+    "Packed data is one field in the map. AES-256 is not undone.",
     "An encoded header packed with BZip2, PPMd or Deflate64 is named but not unpacked, so its files are not listed.",
     "In a solid folder a file must end within the first 64 MiB of the unpacked data.",
     "A header with more than 500 000 files, folders or streams is not read."
@@ -9602,11 +9600,11 @@
    },
    {
     "q": "Why are the file names not readable in the bytes of most 7z archives?",
-    "a": "By default 7-Zip compresses the header too: the end of the file then holds an encoded header (property 0x17) that only describes a packed stream. The names are inside that stream, compressed with LZMA. This sheet unpacks it, checks its CRC-32 and lists the files in the Contents tab. Archives made with -mhc=off keep a plain header, whose fields you can see byte by byte. If the header was encrypted (-mhe=on), the names cannot be read without the password."
+    "a": "By default 7-Zip compresses the header too: the end of the file then holds an encoded header (property 0x17) that only describes a packed stream. The names are inside that stream, compressed with LZMA. Archives made with -mhc=off keep a plain header, whose fields you can see byte by byte. If the header was encrypted (-mhe=on), the names cannot be read without the password."
    },
    {
     "q": "Can I open the files in a 7z archive here?",
-    "a": "Yes, when they are packed with LZMA2 or LZMA, as most 7z archives are, or with BZip2, PPMd, Deflate, Deflate64 or Zstandard, or stored. The filters for program code, such as BCJ and BCJ2, and Delta are undone too. Press Open next to a file in the Contents tab; your browser unpacks it and checks its CRC-32. In a solid archive everything before the file in its folder has to be unpacked too, so the file must end within the first 64 MB of it. Encrypted files do not open, nor do files packed with a method from outside 7-Zip, such as Brotli or LZ4, or with PPMd set to more than 256 MB of memory; the list gives the reason."
+    "a": "Yes, when they are packed with LZMA2 or LZMA, as most 7z archives are, or with BZip2, PPMd, Deflate, Deflate64 or Zstandard, or stored. The filters for program code, such as BCJ and BCJ2, and Delta are undone too. In a solid archive everything before the file in its folder has to be unpacked too, so the file must end within the first 64 MB of it. Encrypted files do not open, nor do files packed with a method from outside 7-Zip, such as Brotli or LZ4, or with PPMd set to more than 256 MB of memory; the list gives the reason."
    },
    {
     "q": "What is BCJ2, and why do some 7z archives have four packed streams for one file?",
@@ -9714,7 +9712,6 @@
     "RAR 4 archives without an end block: a warning when every file needs a version below 2.9, as RAR before 3.0 wrote no end block, else an error"
    ],
    "limits": [
-    "Extra area records and packed data are not decoded; the Contents tab opens stored files only.",
     "At most 20 000 blocks are mapped."
    ],
    "links": [
@@ -9743,7 +9740,7 @@
    },
    {
     "q": "Can I open the files in a RAR archive in this lab?",
-    "a": "Only files stored without compression (method 0). The Contents tab lists every file in the archive, and those have an Open button. The rows of the others give the reason: “compressed with RAR”, “encrypted” or “split across volumes”. Most RAR files are compressed, so you need a RAR program to read them; this sheet shows their names, sizes, dates and checksums."
+    "a": "Only files stored without compression (method 0). The rows of the others give the reason: “compressed with RAR”, “encrypted” or “split across volumes”. Most RAR files are compressed, so you need a RAR program to read them; this sheet shows their names, sizes, dates and checksums."
    }
   ],
   "articles": [],
@@ -9923,7 +9920,7 @@
    },
    {
     "q": "How do I open one file from an ISO without mounting it?",
-    "a": "Open the image on this sheet, go to the Contents tab and press Open next to the file. The page shows that file with its own fields, and the button that starts with “← Back to” returns to the image. An archive on the disc opens the same way, one level at a time. The image stays in your browser and may be up to 512 MB. Interleaved files, whose data is stored in pieces, do not open."
+    "a": "The page shows that file with its own fields, and the button that starts with “← Back to” returns to the image. An archive on the disc opens the same way, one level at a time. The image stays in your browser and may be up to 512 MB. Interleaved files, whose data is stored in pieces, do not open."
    }
   ],
   "articles": [],
@@ -10332,7 +10329,7 @@
    ],
    "limits": [
     "Chains of file entries (strategy 4096), volumes split over several discs and later sessions of a multi-session disc are not followed.",
-    "A file entry is spelled out until 60 000 fields and is one field after that; no more files are read after 160 000 fields. Directories are followed 64 levels deep, and the contents tab lists 5 000 entries.",
+    "A file entry is spelled out until 60 000 fields and is one field after that; no more files are read after 160 000 fields.",
     "An image cut before the NSR descriptor at 0x8800 is not recognised."
    ],
    "links": [
@@ -10357,7 +10354,7 @@
    },
    {
     "q": "How do I open a UDF image?",
-    "a": "Current versions of Windows, macOS and Linux can read UDF, so they can usually mount the image like any other .iso file. If the system refuses it, open it on this sheet: the Contents tab lists the files with their sizes, its Open button shows a file without mounting the image, and the byte map shows which descriptor is damaged. The image stays in your browser, and files up to 512 MB can be opened."
+    "a": "Current versions of Windows, macOS and Linux can read UDF, so they can usually mount the image like any other .iso file. The image stays in your browser, and files up to 512 MB can be opened."
    },
    {
     "q": "How do I recognise a UDF image from its bytes?",
@@ -10504,7 +10501,7 @@
    },
    {
     "q": "Where are the files an MSI installs?",
-    "a": "Usually in cabinet (.cab) files, either embedded as streams named in the Media table or next to the .msi. The File, Component and Directory tables say where each file goes. On this sheet the Contents tab lists the streams and Open shows the bytes of one, but the files inside a cabinet are not unpacked."
+    "a": "Usually in cabinet (.cab) files, either embedded as streams named in the Media table or next to the .msi. The File, Component and Directory tables say where each file goes."
    }
   ],
   "articles": [
@@ -11079,7 +11076,7 @@
     "DNA1: names, types, type lengths and structs decoded to find struct names and the ID.name offset; REND frame range and scene, TEST thumbnail size"
    ],
    "limits": [
-    "A zstd-compressed file is decompressed first, up to 64 MiB, and offsets count in the result. A gzip-compressed one opens as gzip; Open in its Contents tab shows the Blender file.",
+    "A zstd-compressed file is decompressed first, up to 64 MiB, and offsets count in the result.",
     "Struct fields inside blocks are not mapped one by one; at most 50 000 blocks."
    ],
    "links": [
@@ -11104,7 +11101,7 @@
    },
    {
     "q": "Can I open a compressed .blend file here?",
-    "a": "Yes. With \"Compress\" turned on, Blender writes the whole file as zstd (28 B5 2F FD), or as gzip (1F 8B) in versions before 3.0. A zstd file is unpacked as you open it. A gzip file opens as gzip: press Open in the Contents tab to see the blocks. Both work up to 64 MB unpacked. For a larger file, save it again with compression off."
+    "a": "Yes. With \"Compress\" turned on, Blender writes the whole file as zstd (28 B5 2F FD), or as gzip (1F 8B) in versions before 3.0. A zstd file is unpacked as you open it. Both work up to 64 MB unpacked. For a larger file, save it again with compression off."
    },
    {
     "q": "What is the Blender file format (.blend)?",
@@ -13040,7 +13037,7 @@
     "Strings: 16-bit length and the quoted text, decoded from modified UTF-8 (C0 80 as NUL, surrogate pairs as one character); arrays (Byte, Int, Long): signed 32-bit count and the first 16 values",
     "Lists: element type and count, scalar elements one by one (first 256), string, list and compound elements recursively with `[i]` paths; compounds end with their TAG_End byte",
     "Unknown tag types, negative counts and nesting deeper than 512 levels are marked; a file cut inside a tag is marked short; bytes after the root are trailing data",
-    "A file starting 1F 8B opens as gzip; Open in its Contents tab shows the NBT inside"
+    "A file starting 1F 8B opens as gzip"
    ],
    "limits": [
     "The map covers uncompressed NBT only; a file that is one bare zlib stream must be decompressed first. The varint NBT of the Bedrock network protocol is not read.",
@@ -13070,7 +13067,7 @@
    },
    {
     "q": "Why does my level.dat start with 1F 8B?",
-    "a": "Java edition writes level.dat, player .dat files and structure .nbt files gzip-compressed, and 1F 8B is the gzip magic. This lab opens such a file as gzip: press Open in the Contents tab to see the NBT inside, which starts 0A, a root TAG_Compound. Chunks in .mca region files are zlib-compressed instead, and Bedrock edition writes uncompressed little-endian NBT."
+    "a": "Java edition writes level.dat, player .dat files and structure .nbt files gzip-compressed, and 1F 8B is the gzip magic. Chunks in .mca region files are zlib-compressed instead, and Bedrock edition writes uncompressed little-endian NBT."
    },
    {
     "q": "What is the difference between a list and a compound?",
@@ -13090,7 +13087,7 @@
    },
    {
     "q": "How do I read Minecraft NBT data?",
-    "a": "Open the file here: every tag is shown with its type, name and value, mapped to its bytes, and the file stays in your browser. If it starts with 1F 8B, it is compressed and opens as gzip first; go to the Contents tab and press Open to see the NBT, up to 64 MB unpacked. The chunks of an .mca region file open from its Contents tab in the same way. On the command line, gzip -dc level.dat > level.nbt decompresses the file. Inside a running Java edition game, the /data get command prints the NBT of an entity, a block entity or a storage."
+    "a": "Open the file here: every tag is shown with its type, name and value, mapped to its bytes, and the file stays in your browser. On the command line, gzip -dc level.dat > level.nbt decompresses the file. Inside a running Java edition game, the /data get command prints the NBT of an entity, a block entity or a storage."
    },
    {
     "q": "How do I read a Bedrock level.dat or .mcstructure file?",
@@ -13454,7 +13451,6 @@
     "Verdicts: an entry that points past the end or into the tables, overlapping chunks, a wrong length or a checksum that does not match are errors; missing padding after the last chunk is a cut end; unused sectors are normal"
    ],
    "limits": [
-    "The NBT inside a chunk is not part of the map; Open in the Contents tab shows it as an NBT file of its own.",
     "At most 8 MiB of zlib data is inflated per file; the Adler-32 of later chunks shows \"not checked\". gzip and LZ4 chunks are checked by their first bytes only.",
     "A region file without any chunk, or cut before its first one, is not recognised.",
     "`.mcc` files are not recognised on their own."
@@ -13477,7 +13473,7 @@
    },
    {
     "q": "How do I open an .mca file?",
-    "a": "Minecraft opens it itself when the file is in the region folder of a world. To see what is inside, open it on this sheet: it lists the chunks with their positions, times, sizes and compression, checks their data and stays in your browser. The blocks are NBT data inside the compressed chunks. To read them, press Open next to a chunk in the Contents tab: it opens as NBT, with every tag. This works for gzip, zlib and uncompressed chunks, not for LZ4 or for data in a .mcc file. The page does not draw the blocks and does not edit the file. For that you need a world editor."
+    "a": "Minecraft opens it itself when the file is in the region folder of a world. To see what is inside, open it on this sheet: it lists the chunks with their positions, times, sizes and compression, checks their data and stays in your browser. The blocks are NBT data inside the compressed chunks. This works for gzip, zlib and uncompressed chunks, not for LZ4 or for data in a .mcc file. The page does not draw the blocks and does not edit the file. For that you need a world editor."
    },
    {
     "q": "Which region file holds a given chunk?",

@@ -3,7 +3,7 @@ import hashlib
 import json
 import os
 
-from anatomy import SHELF    # noqa: F401  (re-exported)
+from anatomy import INDEX, SHELF    # noqa: F401  (re-exported)
 from apex import LAB          # noqa: F401  (re-exported)
 from lib import *             # noqa: F401,F403
 from lib import WIDGET, _ln, d

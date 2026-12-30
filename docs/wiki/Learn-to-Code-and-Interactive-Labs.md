@@ -44,6 +44,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#structures` | `art`, `apex` |
 | Data Representation and Algorithms | `#algorithms` | `art`, `apex` |
 | Data Representation and Algorithms | `#formats` | `art`, `ppmlab`, `charsets`, `magicid`, `fmtanat`, `poster`, `exifmap`, `polyglot` |
+| Data Representation and Algorithms | `#file-reference` | `art`, `anatomyindex`, `anatomy` |
 | Data Representation and Algorithms | `#codes` | `art`, `apex`, `poster`, `anatomy` |
 | Data Representation and Algorithms | `#sound` | `art`, `soundwave`, `soundsample`, `soundbits`, `soundbuffer`, `soundcodec`, `wavedl`, `anatomy` |
 | Data Representation and Algorithms | `#images` | `art`, `imgsensor`, `imgmosaic`, `imggamma`, `imggamut`, `imgprofile`, `imgdevelop`, `imghdr`, `jpegdct`, `jpegscans`, `poster`, `fmtanat`, `wavedl`, `anatomy` |

@@ -1,0 +1,101 @@
+from more import *
+
+blocks = [
+    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining fifty-five formats across six shelves, plus an index to jump to any of the ninety-six formats in the book.'),
+
+    H2('Find a format', 'find'),
+    P('Filter by name, extension or group to jump straight to any format sheet across the book, or open one of the seven general articles below under Reading for all formats.'),
+    INDEX('Search all ninety-six file formats by name, extension or category, or read the general articles that apply across formats.'),
+
+    H2('Archives and disc images', 'archives'),
+    P('Six formats pack files into a single archive or optical disc image. [File Formats](#formats/direction) explains why ZIP is read from the end and [everyday formats](#formats/everyday) introduces tar; [the file-anatomy explorer](#posters/explorer) also has an interactive lab for 7-Zip. Pick any format below to inspect its headers, directories and samples.'),
+    TABLE(['Group', 'Formats', 'How entries are stored and indexed'], [
+        ['Archives', 'ZIP, tar, 7-Zip, RAR', 'Local headers and end central directory (ZIP), 512-byte octal blocks (tar), end-indexed coder chains (7-Zip), or varint blocks (RAR)'],
+        ['Disc images', 'ISO 9660, UDF', '2048-byte sectors with volume descriptors and path tables (ISO 9660), or anchor and partition descriptors (UDF)'],
+    ]),
+    SHELF('file-reference#archives', about='Open any of the six archive and disc-image formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+
+    H2('Documents', 'documents'),
+    P('Four document formats cover fixed-layout pages and Office Open XML packages. [File Formats](#formats/anatomy) walks through PDF objects and cross-reference tables, and [XML](#xml/compare) compares Office XML with other markup formats. Pick any format below to inspect its structure byte by byte.'),
+    TABLE(['Group', 'Formats', 'Container and structure'], [
+        ['Pages', 'PDF', 'Indirect objects, dictionaries, streams, cross-reference table or stream, trailer and %%EOF'],
+        ['Office', 'DOCX, XLSX, PPTX', 'ZIP packages of XML parts ([Content_Types].xml, relationships, document/workbook/presentation XML and media)'],
+    ]),
+    SHELF('file-reference#documents', about='Open PDF, DOCX, XLSX or PPTX to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+
+    H2('Data, packets, keys and models', 'data'),
+    P('Nine formats store tables, translations, network captures, certificates and AI model weights. The book teaches columnar storage in [Database Engine](#db-engine/columns), packet captures in [Wireshark](#wireshark/lab), certificates in [PKI and Certificates](#crypto-pki/x509), and model weights in [AI Inference](#ai-inference/gguf) and [Fine-Tuning and LoRA](#ai-train/lora). Pick any format below to inspect its bytes.'),
+    TABLE(['Group', 'Formats', 'Layout and records'], [
+        ['Tables', 'SQLite, dBASE DBF, Parquet, InfluxDB TSM', 'B-tree pages (SQLite), 32-byte header and fixed records (DBF), column pages and Thrift footer (Parquet), or CRC-checked time-series blocks (TSM)'],
+        ['Texts, packets and keys', 'gettext MO, PCAP / pcapng, X.509 / PEM', 'String offset tables (MO), timestamped packet blocks (PCAP/pcapng), or PEM-armoured ASN.1 DER trees (X.509)'],
+        ['AI models', 'GGUF, Safetensors', 'Key-value metadata and quantised tensor table (GGUF), or JSON header with tensor shapes and byte offsets (Safetensors)'],
+    ]),
+    SHELF('file-reference#data', about='Open any of the nine table, packet, certificate or AI model formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+
+    H2('Programs and packages', 'programs'),
+    P('Eleven formats carry compiled code, object files, bytecode or installable packages. [File Formats](#formats/executables) and [macOS formats](#formats/mac-formats) introduce ELF, PE and Mach-O, and [the file-anatomy explorer](#posters/explorer) also has an interactive lab for Java class files. Every program sample here is for inspection only: **read it, do not run it**.'),
+    TABLE(['Group', 'Formats', 'What the container holds'], [
+        ['Programs', 'ELF, Mach-O, PE / EXE', 'Headers, segments or load commands, section tables, symbols, imports and signatures'],
+        ['Before linking', 'COFF object, ar archive', 'Unlinked sections, relocations and symbol tables (COFF), or 60-byte text headers around object members (ar)'],
+        ['Virtual machines', 'WebAssembly, Java class', 'LEB128-sized sections with typed functions (Wasm), or constant pool, fields, methods and bytecode attributes (Java class)'],
+        ['Packages', 'APK, Debian package, MSI, DMG', 'Signed ZIP with Android manifest (APK), ar archive of tar members (deb), Compound File Binary tables (MSI), or UDIF compressed chunks and koly trailer (DMG)'],
+    ]),
+    SHELF('file-reference#programs', about='Open any of the eleven program, object, bytecode or package formats to inspect its bytes, samples, reading tour, specification, questions and patterns. Read program samples; do not run them.'),
+
+    H2('3D models', 'models'),
+    P('Seven formats represent 3D geometry, materials and scenes, from plain-text triangle lists to binary scene graphs. Pick any format below to inspect its vertices, chunks, nodes or buffer views byte by byte.'),
+    TABLE(['Group', 'Formats', 'How geometry and scenes are encoded'], [
+        ['Text and triangles', 'OBJ, STL', 'Line-oriented vertex and face statements (OBJ), or binary/ASCII triangle normals and vertices without units (STL)'],
+        ['Scenes', 'glTF, FBX, Blender, 3DS, Granny 3D', 'JSON and BIN chunks (glTF), typed node trees (FBX), DNA-described memory blocks (Blender), nested ID/length chunks (3DS), or CRC-checked section tables (Granny 3D)'],
+    ]),
+    SHELF('file-reference#models', about='Open any of the seven 3D model and scene formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+
+    H2('Game data', 'games'),
+    P('Eighteen classic and modern game formats pack levels, sprites, 3D meshes and resource archives. They show the same building blocks—headers, offset tables, hash directories and tagged trees—in compact, real-world designs. Pick any format below to inspect its bytes.'),
+    TABLE(['Group', 'Formats', 'Structure'], [
+        ['Doom and Quake', 'Doom WAD, Quake PAK, Quake MDL, Quake II MD2', 'Lump directories (WAD, PAK) and palette-indexed or byte-compressed frame meshes (MDL, MD2)'],
+        ['Minecraft', 'Minecraft NBT, Minecraft region', 'Recursive typed named tags (NBT) stored in 4096-byte sector tables (MCA/MCR)'],
+        ['Maps and sprites', 'Warcraft II PUD, Heroes of Might and Magic BMP, Heroes of Might and Magic AGG', 'Four-character map sections (PUD), 6-byte indexed sprites (HoMM2 BMP), and hashed resource tables (AGG)'],
+        ['Archives', 'Dune II PAK, Fallout DAT, Fallout 2 DAT, FTL DAT, Gran Turismo VOL, Saints Row 2 VPP_PC', 'Offset tables, directory trees, 2048-byte block indices and zlib or LZSS streams'],
+        ['Engines', 'RenderWare binary stream, Allegro DAT, Heaps PAK', 'Version-stamped nested chunks (RenderWare), property-tagged objects (Allegro), or Adler-32 verified resource trees (Heaps)'],
+    ]),
+    SHELF('file-reference#games', about='Open any of the eighteen game-data formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+
+    CHECK('file-reference-check', 'Check: headers, containers and signatures',
+          Q('Why does a ZIP reader start from the end of the file rather than byte 0?',
+            [('The End of Central Directory record at the end locates the full directory of entries', True),
+             ('ZIP files have no local headers before compressed data', False),
+             ('Byte 0 is always reserved for a digital signature', False)],
+            'Reading from the end lets a reader find the central directory even when a stub or script sits in front of the archive.'),
+          Q('What do DOCX, XLSX, PPTX and APK files share at the container level?',
+            [('All four are ZIP archives containing named parts in a fixed layout', True),
+             ('All four use 512-byte tar blocks', False),
+             ('All four use Compound File Binary sectors', False)],
+            'Office Open XML documents and Android packages are structured ZIP archives with specific entry names.'),
+          Q('What rule applies to the compiled program samples in this reference?',
+            [('Read them in the byte map; do not run them', True),
+             ('Execute them first to check their exit code', False),
+             ('Rename them to .zip before opening', False)],
+            'Inspect executable and package samples statically in the viewer—never run unfamiliar binaries.')),
+
+    H2('Key terms and what comes next', 'glossary-and-next-steps'),
+    P('Every format on these shelves is built from the same handful of ideas—magic numbers, length-prefixed records, offset tables, trees and checksums. Continue to [Codes: Shorter, Safer, Repairable](#codes) to see how compression and error detection work inside those payloads, or jump back to [File Formats](#formats) for the lessons behind the layouts.'),
+]
+
+CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte',
+                  'Quick reference to ninety-six file formats, with interactive byte maps, samples, specifications and reading.', 'formats', 45,
+                  ['Locate any of the ninety-six file formats by name, extension or category',
+                   'Compare how archives, documents, tables, executables, 3D models and game data frame their bytes',
+                   'Inspect binary samples statically with byte maps, reading tours and specifications'],
+                  blocks, [
+                      ('central directory', 'the index at the end of a ZIP archive that lists every member, its offset and its metadata'),
+                      ('Compound File Binary', 'Microsoft’s sector-based container format (FAT, mini FAT, directory entries and streams) used by MSI packages'),
+                      ('Named Binary Tag (NBT)', 'Minecraft’s recursive tree of typed, named binary tags'),
+                  ],
+                  part='algo', file='0321-file-reference.gm',
+                  needs=['formats'],
+                  summary=[
+                      'This chapter holds fifty-five file-format reference sheets across six shelves (archives, documents, data, programs, 3D models and game data) and indexes all ninety-six formats across the book.',
+                      'The seven general articles that apply across formats live once under Reading for all formats in the index.',
+                      'Program and package samples are for static inspection only: read them in the byte map, do not run them.',
+                  ])
