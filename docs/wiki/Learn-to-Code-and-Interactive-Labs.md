@@ -47,7 +47,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Data Representation and Algorithms | `#codes` | `art`, `apex`, `poster` |
 | Data Representation and Algorithms | `#sound` | `art`, `soundwave`, `soundsample`, `soundbits`, `soundbuffer`, `soundcodec`, `wavedl`, `anatomy` |
 | Data Representation and Algorithms | `#images` | `art`, `imgsensor`, `imgmosaic`, `imggamma`, `imggamut`, `imgprofile`, `imgdevelop`, `imghdr`, `jpegdct`, `jpegscans`, `poster`, `fmtanat`, `wavedl`, `anatomy` |
-| Data Representation and Algorithms | `#video` | `art`, `vidmotion`, `vidfields`, `vidgop`, `vidsize`, `vidsync`, `wavedl` |
+| Data Representation and Algorithms | `#video` | `art`, `vidmotion`, `vidfields`, `vidgop`, `vidsize`, `vidsync`, `wavedl`, `anatomy` |
 | Hardware and Operating Systems | `#machine` | `art`, `gates`, `apex` |
 | Hardware and Operating Systems | `#hardware` | `art`, `hwchannels`, `hwecc`, `hwdisk`, `hwlink`, `hwgraphics`, `hwnic`, `hwusb`, `hwpower`, `hwplug`, `wavedl` |
 | Hardware and Operating Systems | `#screens` | `art`, `scrdensity`, `scrfit`, `scrwear`, `scrmatrix`, `scrhold`, `scrresist`, `scrgrid`, `wavedl` |

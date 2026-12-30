@@ -278,8 +278,7 @@
    ],
    "mapped": [
     "Every ZIP record, as for ZIP: local headers, names, extra fields, compressed parts, central directory, EOCD",
-    "Each part name described: [Content_Types].xml, relationships, word/document.xml, styles, settings, numbering, fonts, headers and footers, comments, theme, core and app properties, media",
-    "Contents tab: the part tree"
+    "Each part name described: [Content_Types].xml, relationships, word/document.xml, styles, settings, numbering, fonts, headers and footers, comments, theme, core and app properties, media"
    ],
    "limits": [
     "The map does not inflate the parts. A part opened from the Contents tab shows its XML as raw bytes with their text."
@@ -628,7 +627,6 @@
     "Every ZIP record, with AndroidManifest.xml, classes.dex, resources.arsc, res/, lib/, assets/ and the META-INF v1 signature files described",
     "APK Signing Block: block size, each ID-value pair (v2, v3, v3.1, verity padding, source stamp, Play metadata), size again and the \"APK Sig Block 42\" magic",
     "Zero padding before the block",
-    "Contents tab: the file tree",
     "Recognised by AndroidManifest.xml together with classes.dex, resources.arsc or a lib/<abi>/*.so library, or by a manifest in Android binary XML alone, as split packages have"
    ],
    "limits": [
@@ -771,8 +769,7 @@
     "Data descriptors (with or without signature)",
     "Central directory entries: made-by system and version, attributes, Unix mode, local header offset, comment",
     "End of central directory record and archive comment",
-    "Data before the archive (a script line, a launcher, a stub), one field. The archive is found from its end record: the directory ends where the end records start, so its real place gives the shift for offsets that count from the start of the ZIP; offsets that count from the start of the file need none. When that data starts like another ZIP, the file is suspicious: it is two joined archives, or one that was cut after a ZIP it holds",
-    "Contents tab: the file tree; also for a PE, ELF or Mach-O program that ends in a ZIP, and for a signed PE program whose certificate table follows the ZIP or stands in its comment"
+    "Data before the archive (a script line, a launcher, a stub), one field. The archive is found from its end record: the directory ends where the end records start, so its real place gives the shift for offsets that count from the start of the ZIP; offsets that count from the start of the file need none. When that data starts like another ZIP, the file is suspicious: it is two joined archives, or one that was cut after a ZIP it holds"
    ],
    "limits": [
     "ZIP64 end records and extra fields (0x0001) are followed; split (multi-disk) archives are not.",
@@ -2885,8 +2882,7 @@
     "FHCRC header CRC-16, recomputed and shown as valid/MISMATCH",
     "DEFLATE stream as one field, with BFINAL/BTYPE of the first block",
     "Trailer: CRC-32 and ISIZE, compared with the inflated data",
-    "Concatenated members, each with its own header, stream and trailer",
-    "Contents tab: the stream is inflated (up to 64 MiB); a tar inside has its files listed, anything else is one file, named by FNAME or else by the archive without .gz"
+    "Concatenated members, each with its own header, stream and trailer"
    ],
    "limits": [
     "When a member is damaged or inflates to more than 64 MiB, the end of its stream is unknown: the last 8 bytes are taken as the trailer, and nothing after them is read."
@@ -5262,7 +5258,7 @@
     "atomicparsley.sourceforge.net"
    ],
    [
-    "Bento4 project website",
+    "Bento4 project",
     "https://www.bento4.com",
     "bento4.com"
    ],
@@ -5342,8 +5338,7 @@
     "File data and padding to the next 512-byte boundary",
     "PAX extended/global headers ('x', 'g'): each `length key=value` record; `path` renames and `size` resizes the next entry",
     "GNU long name/link ('L', 'K')",
-    "Two end-of-archive zero blocks, record padding, trailing data",
-    "Contents tab: the file tree"
+    "Two end-of-archive zero blocks, record padding, trailing data"
    ],
    "limits": [
     "Entries past 20000 show as trailing data.",
@@ -9399,7 +9394,7 @@
     "id": "zlib",
     "file": "presets/zlib.swf",
     "label": "zlib (CWS)",
-    "note": "The same movie packed with zlib: only the first 8 bytes stay readable. The Contents tab opens it unpacked.",
+    "note": "The same movie packed with zlib: only the first 8 bytes stay readable before the compressed stream.",
     "bytes": 1379,
     "sha256": "450f293a2b25bc91f1caf4250bc09901119d8b1f621c02a499567bab5eed28ff"
    },
@@ -9445,8 +9440,7 @@
     "Every tag with its code, name, short or long length, grouped by frame; the tags inside a sprite",
     "Fields of FileAttributes, Metadata, SetBackgroundColor, FrameLabel, scene and label names, ScriptLimits, ExportAssets, ImportAssets, SymbolClass, ProductInfo, PlaceObject and RemoveObject, DefineSound, SoundStreamHead, video streams, bitmaps, binary data, fonts and the bounds of shapes and texts",
     "ActionScript 1 and 2: one field per instruction, with the addresses and labels it names; ActionScript 3: flags, name and ABC version",
-    "CWS and ZWS: zlib header, packed data checked by unpacking it, Adler-32",
-    "Contents tab: the unpacked movie of a CWS or ZWS file; JPEG, PNG and GIF images, MP3 sounds and embedded data of an FWS file"
+    "CWS and ZWS: zlib header, packed data checked by unpacking it, Adler-32"
    ],
    "limits": [
     "At most 20 000 tags, instructions and list entries are mapped one by one; the rest are one field.",
@@ -9477,7 +9471,7 @@
    },
    {
     "q": "How do I see the images and sounds inside a SWF file?",
-    "a": "Open it here and go to the Contents tab. A CWS or ZWS file first shows the unpacked movie; open that one and the tab lists its JPEG, PNG and GIF images, MP3 sounds and embedded files. Vector shapes and zlib-packed bitmaps have no file format of their own, so they are not in the list. To save everything as files, use a tool such as JPEXS Free Flash Decompiler."
+    "a": "The sheet maps the DefineBitsJPEG, DefineSound and DefineBinaryData tags directly in the byte map of an uncompressed (FWS) movie; for a compressed CWS or ZWS file, unpack the zlib or LZMA stream after the 8-byte header first. Vector shapes and zlib-packed bitmaps have no standalone file format of their own. To extract everything as files, use a tool such as JPEXS Free Flash Decompiler."
    },
    {
     "q": "What are the tags in a SWF file?",
@@ -9581,8 +9575,7 @@
     "Packed streams as one region, and the packed header as a field of its own when the header is encoded",
     "Encoded header: it is unpacked (LZMA, LZMA2, Deflate, Zstandard or stored; up to 64 MiB, or 16 MiB behind filters or BCJ2, and up to four times when it is encoded again), its CRC-32 is checked, and the reading tour and the Contents tab use the file list in it",
     "Plain header, property by property: pack info (position, sizes, CRCs), folders with each coder chain and dictionary size, unpack sizes, substreams (files per folder, sizes, CRCs)",
-    "Files info: empty streams, empty files, names, creation, access and modification times, attributes",
-    "Contents tab: the file tree with sizes. In a solid folder the data before a file is unpacked with it; the CRC-32 of the file is checked"
+    "Files info: empty streams, empty files, names, creation, access and modification times, attributes"
    ],
    "limits": [
     "The bytes of an unpacked header are not bytes of the file, so they have no fields; the map shows its packed stream and the streams info. With an AES-256 encrypted header no name can be read.",
@@ -9718,8 +9711,7 @@
     "Main archive header flags; file and service headers: file flags, unpacked size, attributes, modification time, data CRC, compression (version, solid, method, dictionary), host OS, name; extra area; data",
     "End of archive block; an encryption header stops the walk, as the rest is encrypted",
     "RAR 4 blocks: CRC (checked), type, flags, size, added size; file headers with sizes (64-bit with the large file flag), CRC, DOS time, method and name (the packed Unicode form when there is one); a main header with encrypted headers stops the walk",
-    "RAR 4 archives without an end block: a warning when every file needs a version below 2.9, as RAR before 3.0 wrote no end block, else an error",
-    "Contents tab: the file tree with sizes"
+    "RAR 4 archives without an end block: a warning when every file needs a version below 2.9, as RAR before 3.0 wrote no end block, else an error"
    ],
    "limits": [
     "Extra area records and packed data are not decoded; the Contents tab opens stored files only.",
@@ -9866,8 +9858,7 @@
     "UDF volume recognition sectors, and UDF structures named by their descriptor tag (checksum and CRC checked)",
     "L and M path tables, one entry per directory",
     "Directory records of every directory in both trees: extent, length, time, flags, name, SUSP / Rock Ridge entries (PX, NM, TF, ER...), also in the continuation areas CE entries point to",
-    "File data and sector padding",
-    "Contents tab: the Joliet (or primary) tree of the first session with sizes; the extents of one file are joined"
+    "File data and sector padding"
    ],
    "limits": [
     "At most 50 000 directory records and 32 directory levels are read; a continuation area is read up to the end of its sector.",
@@ -10192,8 +10183,7 @@
     "Block padding and check: CRC-32, CRC-64 and SHA-256 are compared with the unpacked data",
     "Index: number of records and both sizes of every block, compared with the blocks; padding, CRC-32",
     "Stream footer: CRC-32, backward size, stream flags, compared with the index and the header",
-    "Stream padding, further streams, trailing data",
-    "Contents tab: the data is unpacked (up to 64 MiB) with its Delta and BCJ filters undone; a tar inside has its files listed, anything else is one file, named by the archive without .xz"
+    "Stream padding, further streams, trailing data"
    ],
    "limits": [
     "Blocks that end after the first 64 MiB of unpacked data have their check shown as not checked, and so do blocks with a RISC-V filter or a check ID that the specification reserves.",
@@ -10338,8 +10328,7 @@
     "Partition maps: physical, virtual (virtual allocation table), sparable (sparing tables) and metadata (metadata, mirror and bitmap files)",
     "File set descriptor, file entries and extended file entries, directories with every file identifier, extended attributes, named streams, symbolic links, space bitmaps",
     "File data by path, in all its extents or embedded in the file entry",
-    "Verdicts: a wrong checksum or CRC, or data past the end of the file, is an error; a closed volume with only one anchor misses its closing record; a partition longer than the image is normal on a write-once disc",
-    "Contents tab: the file tree with sizes; deleted entries are left out"
+    "Verdicts: a wrong checksum or CRC, or data past the end of the file, is an error; a closed volume with only one anchor misses its closing record; a partition longer than the image is normal on a write-once disc"
    ],
    "limits": [
     "Chains of file entries (strategy 4096), volumes split over several discs and later sessions of a multi-session disc are not followed.",
@@ -10469,8 +10458,7 @@
     "FAT, DIFAT and mini FAT sectors",
     "Directory: every 128-byte entry (name with MSI decoding, type, colour, siblings and child, CLSID, creation and modification times, start sector, size)",
     "Streams, in the regular or the mini stream, with mini sector padding; unused mini sectors and free sectors",
-    "Values: SummaryInformation properties with their dates, string pool and string data, the table list, the Property table; strings are decoded in the code page that _StringPool (for the tables) or property 1 (for SummaryInformation) names",
-    "Contents tab: storages and streams"
+    "Values: SummaryInformation properties with their dates, string pool and string data, the table list, the Property table; strings are decoded in the code page that _StringPool (for the tables) or property 1 (for SummaryInformation) names"
    ],
    "limits": [
     "Tables other than _Tables and Property are not decoded, and the files inside embedded cabinets are not listed.",
@@ -12920,8 +12908,7 @@
     "Header: LZMA properties (lc, lp, pb), dictionary size, unpacked size or eight FF bytes when it is not known",
     "First byte of the range coder, which must be zero",
     "LZMA data, unpacked (up to 64 MiB) to its size or its end marker; damage, a cut and a wrong size are shown, with how much came out",
-    "Trailing data: the format holds one stream, and xz reports an error for what follows",
-    "Contents tab: a tar inside has its files listed, anything else is one file, named by the archive without .lzma; .tlz stands for .tar.lzma"
+    "Trailing data: the format holds one stream, and xz reports an error for what follows"
    ],
    "limits": [
     "The format has no checksum. A changed byte that still unpacks to the end cannot be found by any program, and what comes out before the damage is noticed may already be wrong.",
@@ -13464,8 +13451,7 @@
     "zlib chunks: header, deflate stream, Adler-32 checked against the inflated data; xPos and zPos when they agree with the chunk's place in the table",
     "Sectors that no entry points to, and the bytes after the last whole sector",
     "Detection, as there is no magic: more than 8 KiB, at least one chunk whose length fits its sectors and whose data starts as its compression byte says, and no more wrong or overlapping entries than right ones",
-    "Verdicts: an entry that points past the end or into the tables, overlapping chunks, a wrong length or a checksum that does not match are errors; missing padding after the last chunk is a cut end; unused sectors are normal",
-    "Contents tab: the chunks, such as `chunk 3, 2.nbt`"
+    "Verdicts: an entry that points past the end or into the tables, overlapping chunks, a wrong length or a checksum that does not match are errors; missing padding after the last chunk is a cut end; unused sectors are normal"
    ],
    "limits": [
     "The NBT inside a chunk is not part of the map; Open in the Contents tab shows it as an NBT file of its own.",

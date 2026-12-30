@@ -98,6 +98,7 @@ export function catalogue() {
     const a = about[key], samples = json(`vendor/samples/${key}/presets.json`);
     const faqFile = from["faq/" + faqs[key].ref];
     const fields = spec(name === "MP4" ? "MP4 / ISO base media" : name);
+    fields.mapped = fields.mapped.filter(line => !/^Contents tab:/i.test(line));
     fields.limits = fields.limits.map(line => extra.limits[key]?.[line] ?? line);
     const topics = extra.articles;
     // General articles (supplementary) live once in file-reference ("Reading for all formats"), not on single-format sheets.
@@ -109,9 +110,9 @@ export function catalogue() {
       name, category, shelf: shelf[key] ?? null, topic: links[key].topic, exts: a.exts, mime: a.mime,
       summary: extra.summary[key] ?? a.summary, sampleNote: a.sampleNote,
       parser: from[a.parser.ref],
-      samples: samples.map((s) => { const b = fs.readFileSync(path.join(root, "vendor/samples", key, s.file)); return { id: s.id, file: s.file, label: here(s.en), ...(s.note_en ? { note: here(s.note_en) } : {}), bytes: b.length, sha256: createHash("sha256").update(b).digest("hex") }; }),
+      samples: samples.map((s) => { const b = fs.readFileSync(path.join(root, "vendor/samples", key, s.file)); const note = extra.sampleNotes?.[key]?.[s.id] ?? (s.note_en ? here(s.note_en) : null); return { id: s.id, file: s.file, label: here(s.en), ...(note ? { note } : {}), bytes: b.length, sha256: createHash("sha256").update(b).digest("hex") }; }),
       spec: fields,
-      faq: value(constant(source(faqFile[0] + ".ts"), faqFile[1])).map(({ q, a }) => ({ q, a })),
+      faq: value(constant(source(faqFile[0] + ".ts"), faqFile[1])).map(({ q, a }) => ({ q, a: extra.faq?.[key]?.[q] ?? a })),
       articles: articles.map(({ slug, title }) => ({ slug, title })),
       patterns: [`samples/${key}/${key}.ksy`, `samples/${key}/${key}.hexpat`],
       imhex: imhex[links[key].topic] ?? [],

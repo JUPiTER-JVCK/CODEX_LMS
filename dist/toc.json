@@ -5722,7 +5722,7 @@
    "sub": "Still pictures, a clock, and the art of not storing them.",
    "part": "algo",
    "section": "Representing data",
-   "time": 115,
+   "time": 120,
    "level": "intermediate",
    "sections": [
     {
@@ -5793,6 +5793,11 @@
     {
      "id": "real",
      "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "video-files",
+     "text": "Video files",
      "level": 2
     },
     {
