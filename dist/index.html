@@ -13306,6 +13306,20 @@ window.__pcapCols = {"arp":[["Apple_4a:2e:17","Broadcast","ARP","Who has 192.168
     return o + text(210, 172, '33 bytes of a PNG file', 'tx mid') + text(650, 172, '20 × 12 pixels', 'tx mid');
   };
 
+  SC['file-reference'] = function () {
+    // 96 formats arranged as a 16 by 6 shelf map, coloured by book category
+    var G = [['Sound (8)', 8, 'a'], ['Images (23)', 23, 'b'], ['Video (7)', 7, 'c'], ['Codecs (3)', 3, 'ok'], ['File reference (55)', 55, 'mu3']], o = '', at = 0;
+    G.forEach(function (g, gi) {
+      range(g[1]).forEach(function () {
+        var c = at % 16, r = Math.floor(at / 16);
+        o += box(28 + c * 24, 24 + r * 22, 20, 18, g[2], 3);
+        at++;
+      });
+      o += box(450, 26 + gi * 24, 14, 14, g[2], 3) + text(472, 37 + gi * 24, g[0], 'tx');
+    });
+    return o + text(220, 172, '96 formats mapped byte by byte', 'tx mid');
+  };
+
   SC.codes = function () {
     // two-dimensional parity: the row and the column that disagree meet at the wrong bit
     var R = rnd(16), w = 9, h = 5, g = range(h).map(function () { return range(w).map(function () { return R() < 0.5 ? 0 : 1; }); }), hx = 5, hy = 2, o = '', X = function (c) { return 70 + c * 34; }, Y = function (r) { return 14 + r * 27; };
