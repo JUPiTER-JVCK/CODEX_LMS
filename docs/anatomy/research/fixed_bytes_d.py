@@ -136,3 +136,17 @@ APFS = (
     + bytes.fromhex("01 00 04 00 08")
     + bytes(2779)
 )  # 4096 B
+
+# 7. VHD (complete 1,024-byte Fixed VHD: 512 B virtual sector + 512 B big-endian 'conectix' footer)
+VHD = (
+    b"CODEX_LMS VHD FIXED SAMPLE SECTOR".ljust(512, b"\x00")
+    + bytes.fromhex(
+        "63 6f 6e 65 63 74 69 78 00 00 00 02 00 01 00 00"
+        "ff ff ff ff ff ff ff ff 2f 05 f0 80 63 6f 64 78"
+        "00 01 00 00 57 69 32 6b 00 00 00 00 00 00 02 00"
+        "00 00 00 00 00 00 02 00 00 01 01 01 00 00 00 02"
+        "ff ff e7 7e 12 34 56 78 9a bc de f0 12 34 56 78"
+        "9a bc de f0 00"
+    )
+    + bytes(427)
+)  # 1024 B
