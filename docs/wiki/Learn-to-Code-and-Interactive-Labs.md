@@ -218,5 +218,5 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Reference | `#cheats` | `art`, `sqlplay` |
 | Reference | `#cisco` | `art`, `iosinfo`, `iosmodes` |
 | Reference | `#wireshark-ref` | `wsart` |
-| Reference | `#posters` | `poster` |
+| Reference | `#posters` | `poster`, `fmtanat` |
 | Reference | `#fixes` | `art` |

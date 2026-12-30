@@ -22316,14 +22316,19 @@
    "id": "posters",
    "num": 206,
    "title": "Poster Gallery: File Formats",
-   "sub": "126 file formats, drawn byte by byte by Ange Albertini.",
+   "sub": "126 file formats drawn byte by byte by Ange Albertini, plus eight live byte explorers.",
    "part": "ref",
-   "time": 5,
+   "time": 55,
    "level": "basics",
    "sections": [
     {
      "id": "read",
      "text": "How to read one",
+     "level": 2
+    },
+    {
+     "id": "explorer",
+     "text": "Format Explorer: eight files byte by byte",
      "level": 2
     },
     {
@@ -22339,6 +22344,7 @@
    ],
    "cards": [],
    "items": [
+    "posters-explorer-check",
     "posters-check"
    ]
   },
