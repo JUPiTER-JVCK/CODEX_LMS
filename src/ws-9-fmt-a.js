@@ -463,8 +463,9 @@
     opt = opt || {};
     var cols = opt.cols || 16, from = opt.from || 0, to = Math.min(opt.to === undefined ? u.length : opt.to, u.length), map = fieldMap(u.length, fields), diff = opt.diff || {}, rows = [], r, i;
     var hd = '<div class="fm-r fm-hd" aria-hidden="true"><span class="fm-o"></span><span class="fm-hx">';
-    for (i = 0; i < cols; i++) hd += '<i>' + hx(i, 1).toUpperCase() + '</i>';
-    rows.push(hd + '</span><span class="fm-as"></span></div>');
+    var hda = '';
+    for (i = 0; i < cols; i++) { hd += '<i>' + hx(i, 1).toUpperCase() + '</i>'; hda += '<i class="fm-x"> </i>'; }
+    rows.push(hd + '</span><span class="fm-as">' + hda + '</span></div>');
     for (r = from - from % cols; r < to; r += cols) {
       var hxs = '', as = '';
       if (opt.blockLines && r % 64 === 0 && r > from) rows.push('<div class="fm-blk">' + (opt.blockLines(r / 64) || '') + '</div>');

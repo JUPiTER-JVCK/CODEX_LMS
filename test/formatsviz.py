@@ -934,7 +934,56 @@ def contrast(pg):
     pg.evaluate("() => document.documentElement.removeAttribute('data-theme')")
 
 
-CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, avif, sqlite, explorer, contrast, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
+def hexalign(pg):
+    for vw in (1280, 390):
+        pg.set_viewport_size({'width': vw, 'height': 900})
+        for chapter in ('posters', 'formats', 'crypto-collisions'):
+            pg.goto(BASE + chapter)
+            pg.wait_for_selector('.fm-hex > .fm-hd', timeout=15000)
+            pg.wait_for_timeout(400)
+            res = pg.evaluate("""() => {
+              const hexes = [...document.querySelectorAll('.fm-hex')];
+              const bad = [];
+              let checked = 0;
+              for (let hIdx = 0; hIdx < hexes.length; hIdx++) {
+                const hex = hexes[hIdx];
+                const hd = hex.querySelector(':scope > .fm-hd');
+                if (!hd) continue;
+                const hdCells = [...hd.querySelectorAll('.fm-hx i')];
+                const cols = hdCells.length;
+                if (cols < 8) {
+                  bad.push(`hex#${hIdx} hd cols=${cols}`);
+                  continue;
+                }
+                const rows = [...hex.querySelectorAll(':scope > .fm-r')].filter(r => r !== hd);
+                const row = rows.find(r => r.querySelectorAll('.fm-hx i').length >= cols);
+                if (!row) continue;
+                checked++;
+                const hdW = hd.getBoundingClientRect().width;
+                const rowW = row.getBoundingClientRect().width;
+                if (hdW + 0.5 < rowW) {
+                  bad.push(`hex#${hIdx} width: hd=${hdW.toFixed(1)} < row=${rowW.toFixed(1)}`);
+                }
+                const bCells = [...row.querySelectorAll('.fm-hx i')];
+                let maxOff = 0, worst = -1;
+                for (let i = 0; i < cols; i++) {
+                  const hr = hdCells[i].getBoundingClientRect();
+                  const br = bCells[i].getBoundingClientRect();
+                  const off = Math.abs((hr.left + hr.width / 2) - (br.left + br.width / 2));
+                  if (off > maxOff) { maxOff = off; worst = i; }
+                }
+                if (maxOff > 2) {
+                  bad.push(`hex#${hIdx} col ${worst.toString(16).toUpperCase()} off=${maxOff.toFixed(1)}px`);
+                }
+              }
+              return { checked, bad };
+            }""")
+            expect(res['checked'] >= 1 and not res['bad'],
+                   'hexalign %s @%dpx: %d hex views checked, bad=%s'
+                   % (chapter, vw, res['checked'], res['bad'][:5]))
+
+
+CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, avif, sqlite, explorer, contrast, hexalign, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
 
 
 def main():
