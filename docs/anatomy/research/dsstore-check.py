@@ -14,21 +14,21 @@ def make_header():
     s.add("sig", "Buddy magic", "Bud1 (42 75 64 31)", "Buddy-allocator header signature.", b[4:8])
     s.add("len", "Bookkeeping offset", "0x00000800 (file 0x0804)", "Allocator-relative offset to the bookkeeping metadata block.", b[8:12])
     s.add("len", "Bookkeeping size", "0x00000800 (2,048 bytes)", "Size of the bookkeeping metadata block.", b[12:16])
-    s.add("chk", "Duplicate offset", "0x00000800 (matches)", "Second copy of the bookkeeping offset; Finder rejects mismatches.", b[16:20])
-    s.add("hdr", "Header reserved bytes", "16 bytes", "Allocator-reserved tail of the 32-byte header block.", b[20:36])
+    s.add("chk", "Duplicate offset", "0x00000800 (matches)", "Second copy of the bookkeeping offset; Finder refuses to read the file if they differ.", b[16:20])
+    s.add("hdr", "Unknown header tail", "16 bytes", "16-byte unknown tail of the 32-byte header block.", b[20:36])
 
-    s.group("DSDB B-tree master block (32 bytes)")
+    s.group("DSDB master record (20 bytes in a 32-byte allocation)")
     s.add("len", "DSDB root block ID", "2 (file 0x2004)", "Buddy block index of the B-tree root node.", b[36:40])
     s.add("hdr", "Internal levels", "0 (height 1)", "Number of internal B-tree levels; 0 means the root is a leaf.", b[40:44])
     s.add("len", "Record count", "2", "Total number of Finder attribute records in the tree.", b[44:48])
     s.add("len", "Node count", "1", "Number of B-tree nodes excluding this DSDB header block.", b[48:52])
-    s.add("len", "Page size", "0x00001000 (4,096 bytes)", "Constant B-tree node page size.", b[52:56])
-    s.add("gap", "Block padding", "12 zero bytes", "Unused tail rounding the 20-byte DSDB header to a 32-byte buddy block.", b[56:68])
+    s.add("len", "Page size", "0x00001000 (4,096 bytes)", "Observed value 0x1000, presumed B-tree node page size.", b[52:56])
+    s.add("gap", "Block padding", "12 zero bytes", "Unused tail rounding the 20-byte DSDB master record to a 32-byte buddy allocation.", b[56:68])
 
     s.step("Prefix and Bud1 header (36 bytes)",
            "Bytes 0–35 hold the 4-byte alignment prefix (1) and the 32-byte Bud1 header with its duplicated 0x800 bookkeeping offset.")
-    s.step("DSDB B-tree master block (32 bytes)",
-           "Bytes 36–67 are the 32-byte DSDB B-tree master block: root block 2, 0 internal levels, 2 records, 1 node and 4,096-byte page size.")
+    s.step("DSDB master record (20 bytes in a 32-byte allocation)",
+           "Bytes 36–67 hold the 20-byte DSDB B-tree master record in a 32-byte allocation: root block 2, 0 internal levels, 2 records, 1 node, observed 0x1000 page size and 12 padding bytes.")
     return s
 
 
@@ -53,7 +53,7 @@ def make_leaf():
     s.step("B-tree node header (8 bytes)",
            "Bytes 0–7 (file offset 0x2004) open the leaf node: P=0 confirms a leaf and count=2 lists two records.")
     s.step("Record 0: Iloc (50 bytes)",
-           "Bytes 8–57 store the Iloc blob for 'codex.txt', placing its icon centre at (100, 120).")
+           "Bytes 8–57 store the Iloc blob for 'codex.txt', placing its icon centre at x=100, y=120.")
     s.step("Record 1: cmmt (58 bytes)",
            "Bytes 58–115 store the cmmt Unicode string 'CODEX sample' for 'codex.txt'.")
     return s

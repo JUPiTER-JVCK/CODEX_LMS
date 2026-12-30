@@ -38,7 +38,8 @@ def make_sample():
 
     s.group("Cache file header (24 bytes)")
     s.add("sig", "File signature", "CMMM (43 4d 4d 4d)", "Windows thumbnail cache file magic.", b[0:4])
-    s.add("hdr", "Format version", f"{ver} (Windows 10/11)", "Cache format version (20 Vista, 21 Win7, 30 Win8, 31 Win8.1, 32 Win10/11).", b[4:8])
+    s.add("hdr", "Format version", f"{ver} (Windows 10/11)",
+          "Cache format version (e.g. 20 Vista, 21 Win7, 26/28/30 Win8, 31 Win8.1, 32 Win10/11).", b[4:8])
     s.add("hdr", "Cache type", f"{ctype} (thumbcache_32.db)", "Thumbnail size bucket (32x32 in version 32).", b[8:12])
     s.add("hdr", "Unknown header field", f"{unk_hdr}", "4-byte unknown field present in Windows 8.1/10 (v30–32) headers; there is no entry count.", b[12:16])
     s.add("len", "First cache entry offset", f"{first_off} (0x{first_off:02x})", "File offset of the first CMMM cache entry.", b[16:20])
@@ -49,7 +50,8 @@ def make_sample():
     s.add("len", "Cache entry size", f"{esize} bytes", "Total byte length of this entry including signature and payload.", b[28:32])
     s.add("hdr", "Entry hash", f"0x{ehash:016X}", "64-bit ThumbnailCacheId hash linking index and cache entries.", b[32:40])
     s.add("len", "Identifier / Padding / Data sizes", f"{id_sz} / {pad_sz} / {dat_sz} bytes", "Byte lengths of UTF-16LE identifier, zero padding and thumbnail image.", b[40:52])
-    s.add("hdr", "Width / Height", f"{width} x {height} px", "32-bit thumbnail width (bytes 28–31 of entry) and height (bytes 32–35 of entry).", b[52:60])
+    s.add("hdr", "Width / Height", f"{width} x {height} px",
+          "32-bit thumbnail width (bytes 28–31) and height (bytes 32–35) per thumbcache_viewer and thumbcache.hexpat (libwtcdb leaves these unknown).", b[52:60])
     s.add("hdr", "Unknown entry field", f"{unk_ent}", "4-byte unknown field before the two CRC-64 checksums.", b[60:64])
     s.add("chk", "Data checksum (CRC-64)", f"0x{dat_crc:016x} (valid)", "Windows thumbcache CRC-64 (poly 0x92C64265D32139A4, init -1) over the 69-byte PNG.", b[64:72])
     s.add("chk", "Header checksum (CRC-64)", f"0x{hdr_crc:016x} (valid)", "Windows thumbcache CRC-64 over the first 48 bytes of the entry header.", b[72:80])
@@ -62,7 +64,7 @@ def make_sample():
     s.step("Cache file header (24 bytes)",
            "Bytes 0–23 form the 24-byte CMMM header (Windows 10/11 v32 layout): magic, version 32, type 1, unknown 0, first entry at 24 and first available at 184 (no entry count).")
     s.step("Cache entry header v32 (56 bytes)",
-           f"Bytes 24–79 are the 56-byte v32 entry header with hash 0x{ehash:016X}, width {width}, height {height} and both CRC-64 checksums (data 0x{dat_crc:016x}, header 0x{hdr_crc:016x}).")
+           f"Bytes 24–79 are the 56-byte v32 entry header with hash 0x{ehash:016X}, width {width}, height {height} (per thumbcache_viewer) and both CRC-64 checksums (data 0x{dat_crc:016x}, header 0x{hdr_crc:016x}).")
     s.step("Identifier, padding and PNG payload (104 bytes)",
            "Bytes 80–183 hold the UTF-16LE identifier '123456789abcdef0', 3 zero padding bytes and a complete 69-byte 1x1 PNG thumbnail.")
     return s

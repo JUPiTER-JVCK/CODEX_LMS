@@ -1,6 +1,6 @@
 # Windows Shell Link (LNK)
 
-**Summary.** [SOURCE 1][SOURCE 2] Microsoft’s Shell Link (`.lnk`) binary format stores a Windows shortcut as a fixed 76-byte `ShellLinkHeader` (opening with size `0x0000004C` and the Shell Link CLSID) followed by optional sections controlled by `LinkFlags`: `LinkTargetIDList`, `LinkInfo`, `StringData` and `ExtraData`.
+**Summary.** [SOURCE 1][SOURCE 2] Microsoft’s Shell Link (`.lnk`) binary format stores a Windows shortcut as a fixed 76-byte `ShellLinkHeader` (opening with size `0x0000004C` and the Shell Link CLSID), followed by optional `LinkTargetIDList`, `LinkInfo` and `StringData` sections controlled by `LinkFlags`, and a self-delimited `ExtraData` sequence ending in a 4-byte zero `TerminalBlock`.
 
 **Extension and MIME type.** `.lnk`, `application/x-ms-shortcut` (or `application/octet-stream`).
 
@@ -45,7 +45,7 @@ Run `python3 docs/anatomy/research/lnk-check.py` to emit and check this specimen
 
 ## Limits
 
-- [SOURCE 2] Every optional section (`LinkTargetIDList`, `LinkInfo`, each `StringData` entry) is present if and only if its bit is set in `LinkFlags`, and must appear in the exact order defined by `[MS-SHLLINK]`.
+- [SOURCE 2] Each optional `LinkTargetIDList`, `LinkInfo` and `StringData` entry is present if and only if its presence bit is set in `LinkFlags`, in the fixed order defined by `[MS-SHLLINK]`; `ExtraData` has no presence bit and ends with a 4-byte block size below `4` (`0x00000000`).
 - [SOURCE 1] Real shortcuts often carry a `TrackerDataBlock` inside `ExtraData` containing the originating host’s NetBIOS name, volume GUID and MAC-derived object ID, making `.lnk` files valuable forensic artefacts.
 - [TESTED] This sample omits `LinkTargetIDList` and `ExtraData` blocks (ending directly with the 4-byte `0x00000000` `TerminalBlock`). Note: `lnkinfo 20181227` has a known display quirk where it prints the file size in place of the window state and hot key fields; the sample bytes (`FileSize = 1,024`, `ShowCommand = 1`, `HotKey = 0`) are correct.
 
@@ -53,9 +53,9 @@ Run `python3 docs/anatomy/research/lnk-check.py` to emit and check this specimen
 
 **What is the magic signature of a `.lnk` file?** [SOURCE 2] Bytes `0–3` must be `0x0000004C` (`76`, the header size) followed at bytes `4–19` by the constant CLSID `00021401-0000-0000-C000-000000000046` (stored in Microsoft’s mixed-endian GUID layout).
 
-**How does a reader know which sections follow the 76-byte header?** [SOURCE 2] Each bit of `LinkFlags` (offset `20`) switches on a specific section in fixed order: `0x02` (`HasLinkInfo`), `0x04` (`HasName`), `0x08` (`HasRelativePath`) and `0x80` (`IsUnicode`, selecting UTF-16LE for `StringData`).
+**How does a reader know which sections follow the 76-byte header?** [SOURCE 2] Presence bits in `LinkFlags` (offset `20`) switch on optional sections in fixed order — here `0x02` (`HasLinkInfo`), `0x04` (`HasName`) and `0x08` (`HasRelativePath`) — while other bits control encoding or behaviour (such as `0x80`, `IsUnicode`, which selects UTF-16LE for `StringData`). `ExtraData` has no presence flag and ends at a 4-byte `TerminalBlock` (`0x00000000`).
 
-**Why do `.lnk` files matter in digital forensics?** [SOURCE 1] Even after a target file is deleted or a USB drive is unplugged, a `.lnk` file preserves the target’s original timestamps, file size, volume serial number, local path and (when present) `TrackerDataBlock` machine identifiers.
+**Why do `.lnk` files matter in digital forensics?** [SOURCE 1] Even after a target file is deleted or a USB drive is unplugged, a `.lnk` file can retain recorded timestamps, target size and — when `LinkInfo` or `ExtraData` blocks are present — local volume serial, path and `TrackerDataBlock` machine identifiers.
 
 **Does `.lnk` include a checksum?** [SOURCE 1][SOURCE 2] No. Readers check `HeaderSize = 0x4C`, the fixed CLSID and internal length fields, but modified values inside go undetected.
 
