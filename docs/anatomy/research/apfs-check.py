@@ -26,7 +26,8 @@ def make_sample():
     s.add("chk", "o_cksum", "0x7194E02BF9A8DFF4", "Fletcher-64 checksum over bytes 8–4095 of the block.", b[0:8])
     s.add("hdr", "o_oid", "1", "Object identifier of the container superblock.", b[8:16])
     s.add("hdr", "o_xid", "1", "Transaction identifier (copy-on-write generation).", b[16:24])
-    s.add("hdr", "o_type", "0x80000001", "OBJ_EPHEMERAL (0x80000000) | OBJECT_TYPE_NX_SUPERBLOCK (1).", b[24:28])
+    s.add("hdr", "o_type", "0x80000001 (OBJ_EPHEMERAL | OBJECT_TYPE_NX_SUPERBLOCK)",
+          "Object flags (0x80000000 = OBJ_EPHEMERAL) and type (1 = OBJECT_TYPE_NX_SUPERBLOCK).", b[24:28])
     s.add("hdr", "o_subtype", "0", "Object subtype (0 for container superblock).", b[28:32])
 
     s.group("Container identity and geometry")
@@ -47,7 +48,8 @@ def make_sample():
     s.add("hdr", "nx_omap_oid", "20000 (0x4E20)", "Physical OID of the container object map (omap).", b[160:168])
     s.add("hdr", "nx_reaper_oid", "1025 (0x401)", "Ephemeral OID of the container reaper.", b[168:176])
     s.add("hdr", "nx_test_type / nx_max_file_systems", "0 / 1 volume", "Test type (0) and maximum volume count in this container.", b[176:184])
-    s.add("hdr", "nx_fs_oid[0]", "1026 (0x402)", "Virtual OID of Volume 1 ('CODEXAPFS').", b[184:192])
+    s.add("hdr", "nx_fs_oid[0]", "1026 (0x402)",
+          "Virtual OID of Volume 1 (the volume name lives in the separate volume superblock, omitted from this cut-out).", b[184:192])
 
     s.group("Remaining volume slots, counters and block padding")
     s.add("gap", "nx_fs_oid[1..99], counters and zero fields", "1,120 zero bytes",

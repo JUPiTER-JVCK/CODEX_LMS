@@ -29,7 +29,7 @@ Run `python3 docs/anatomy/research/apfs-check.py` to emit and check this specime
 | 0 | 8 | chk | o_cksum | [TESTED] 0x7194E02BF9A8DFF4. Fletcher-64 checksum over bytes 8–4095 of the block. |
 | 8 | 8 | hdr | o_oid | [TESTED] 1. Object identifier of the container superblock. |
 | 16 | 8 | hdr | o_xid | [TESTED] 1. Transaction identifier (copy-on-write generation). |
-| 24 | 4 | hdr | o_type | [TESTED] 0x80000001. OBJ_EPHEMERAL (0x80000000) | OBJECT_TYPE_NX_SUPERBLOCK (1). |
+| 24 | 4 | hdr | o_type | [TESTED] 0x80000001 (OBJ_EPHEMERAL | OBJECT_TYPE_NX_SUPERBLOCK). Object flags (0x80000000 = OBJ_EPHEMERAL) and type (1 = OBJECT_TYPE_NX_SUPERBLOCK). |
 | 28 | 4 | hdr | o_subtype | [TESTED] 0. Object subtype (0 for container superblock). |
 | 32 | 4 | sig | nx_magic | [TESTED] NXSB ('BSXN'). 4-byte ASCII magic identifying an APFS container superblock. |
 | 36 | 4 | len | nx_block_size | [TESTED] 4,096 bytes. Container block size in bytes. |
@@ -45,7 +45,7 @@ Run `python3 docs/anatomy/research/apfs-check.py` to emit and check this specime
 | 160 | 8 | hdr | nx_omap_oid | [TESTED] 20000 (0x4E20). Physical OID of the container object map (omap). |
 | 168 | 8 | hdr | nx_reaper_oid | [TESTED] 1025 (0x401). Ephemeral OID of the container reaper. |
 | 176 | 8 | hdr | nx_test_type / nx_max_file_systems | [TESTED] 0 / 1 volume. Test type (0) and maximum volume count in this container. |
-| 184 | 8 | hdr | nx_fs_oid[0] | [TESTED] 1026 (0x402). Virtual OID of Volume 1 ('CODEXAPFS'). |
+| 184 | 8 | hdr | nx_fs_oid[0] | [TESTED] 1026 (0x402). Virtual OID of Volume 1 (the volume name lives in the separate volume superblock, omitted from this cut-out). |
 | 192 | 1120 | gap | nx_fs_oid[1..99], counters and zero fields | [TESTED] 1,120 zero bytes. Unused volume OID slots, zero counters, EFI jumpstart, fusion UUID and keylocker fields. |
 | 1312 | 8 | hdr | nx_ephemeral_info[0] | [TESTED] 0x000800040001. Ephemeral object pool parameters. |
 | 1320 | 2776 | gap | Trailing superblock fields and padding | [TESTED] 2,776 zero bytes. Remaining zero fields and padding to the 4,096-byte block boundary. |
@@ -62,7 +62,7 @@ Run `python3 docs/anatomy/research/apfs-check.py` to emit and check this specime
 
 ## Limits
 
-- [SOURCE 1] Block 0 is only a bootstrap pointer; the latest authoritative container superblock lives inside the checkpoint descriptor ring (`nx_xp_desc_base`..`nx_xp_desc_blocks`) with the highest valid `o_xid`.
+- [SOURCE 1] Block 0 holds a container superblock copy used to locate the checkpoint descriptor area (base `nx_xp_desc_base` and block count `nx_xp_desc_blocks` when contiguous); the authoritative superblock is the valid copy with the highest `o_xid`.
 - [SOURCE 1] Standard APFS metadata objects carry a Fletcher-64 checksum in `o_cksum`, but Apple’s specification defines an exception (`OBJ_NOHEADER`, `0x20000000`) for headerless metadata blocks such as the space manager’s bitmap. Regular user file data blocks are not checksummed by APFS (except sealed system volumes).
 - [TESTED] This sample is a 4,096-byte Block 0 cut-out from a 128 MiB container and cannot be opened as a disk.
 

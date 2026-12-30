@@ -35,7 +35,8 @@ def make_sample():
     s.group("State, magic and revision")
     s.add("hdr", "s_mtime", "0 (never mounted)", "Last mount timestamp (Unix seconds).", b[1068:1072])
     s.add("hdr", "s_wtime", "1735689600 (2025-01-01 UTC)", "Last write timestamp (Unix seconds).", b[1072:1076])
-    s.add("hdr", "s_mnt_count / s_max_mnt_count", "0 / 65535", "Mount count and maximum mounts before fsck.", b[1076:1080])
+    s.add("hdr", "s_mnt_count / s_max_mnt_count", "0 mounts / mount-count check disabled (raw 0xFFFF)",
+          "Mount count and signed max-mount limit (-1 / raw 0xFFFF disables mount-count fsck).", b[1076:1080])
     s.add("sig", "s_magic", "0xEF53 (53 EF)", "Mandatory ext2/ext3/ext4 superblock magic at superblock offset 0x38 (file offset 1080).", b[1080:1082])
     s.add("hdr", "s_state", "1 (cleanly unmounted)", "File system state flags.", b[1082:1084])
     s.add("hdr", "s_errors", "1 (continue)", "Error-handling policy.", b[1084:1086])
@@ -72,7 +73,7 @@ def make_sample():
           "Unused quota, encryption, snapshot fields and trailing reserved padding through offset 2047.", b[1398:2048])
 
     s.step("Boot padding (bytes 0–1023)",
-           "ext4 leaves the first 1,024 bytes of the volume empty for legacy boot loaders; the primary superblock always starts at byte 1024.")
+           "ext4 reserves the first 1,024 bytes for boot code; this sample fills that space with zeroes, and the primary superblock starts at byte 1024.")
     s.step("Superblock geometry (offset 1024)",
            "Bytes 1024–1067 declare 128 inodes, 512 blocks of 4,096 bytes (2 MiB total), 499 free blocks and 118 free inodes.")
     s.step("State, magic and revision",

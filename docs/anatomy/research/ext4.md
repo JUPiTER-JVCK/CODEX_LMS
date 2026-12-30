@@ -1,6 +1,6 @@
 # ext4 file system
 
-**Summary.** [SOURCE 1] Linux’s fourth extended file system (`ext4`) divides a volume into fixed-size block groups described by a 1,024-byte superblock starting at byte offset `1024`, using magic `0xEF53`, feature bitmasks (`compat`, `incompat`, `ro_compat`) and extent trees instead of indirect block pointers.
+**Summary.** [SOURCE 1][SOURCE 2] Linux’s fourth extended file system (`ext4`) divides a volume into fixed-size block groups described by a 1,024-byte superblock starting at byte offset `1024`, using magic `0xEF53`, feature bitmasks (`compat`, `incompat`, `ro_compat`) and extent trees (when enabled; individual inodes choose between extents and legacy block maps via inode flags).
 
 **Extension and MIME type.** `.img`, `.ext4` (raw volume image), `application/octet-stream`.
 
@@ -37,7 +37,7 @@ Run `python3 docs/anatomy/research/ext4-check.py` to emit and check this specime
 | 1064 | 4 | len | s_inodes_per_group | [TESTED] 128 inodes. Inodes per block group. |
 | 1068 | 4 | hdr | s_mtime | [TESTED] 0 (never mounted). Last mount timestamp (Unix seconds). |
 | 1072 | 4 | hdr | s_wtime | [TESTED] 1735689600 (2025-01-01 UTC). Last write timestamp (Unix seconds). |
-| 1076 | 4 | hdr | s_mnt_count / s_max_mnt_count | [TESTED] 0 / 65535. Mount count and maximum mounts before fsck. |
+| 1076 | 4 | hdr | s_mnt_count / s_max_mnt_count | [TESTED] 0 mounts / mount-count check disabled (raw 0xFFFF). Mount count and signed max-mount limit (-1 / raw 0xFFFF disables mount-count fsck). |
 | 1080 | 2 | sig | s_magic | [TESTED] 0xEF53 (53 EF). Mandatory ext2/ext3/ext4 superblock magic at superblock offset 0x38 (file offset 1080). |
 | 1082 | 2 | hdr | s_state | [TESTED] 1 (cleanly unmounted). File system state flags. |
 | 1084 | 2 | hdr | s_errors | [TESTED] 1 (continue). Error-handling policy. |
@@ -68,7 +68,7 @@ Run `python3 docs/anatomy/research/ext4-check.py` to emit and check this specime
 ## Reading tour
 
 <!-- BEGIN GENERATED tour -->
-1. [TESTED] ext4 leaves the first 1,024 bytes of the volume empty for legacy boot loaders; the primary superblock always starts at byte 1024.
+1. [TESTED] ext4 reserves the first 1,024 bytes for boot code; this sample fills that space with zeroes, and the primary superblock starts at byte 1024.
 2. [TESTED] Bytes 1024–1067 declare 128 inodes, 512 blocks of 4,096 bytes (2 MiB total), 499 free blocks and 118 free inodes.
 3. [TESTED] Offset 1080 (superblock +0x38) holds the classic ext2/3/4 magic 0xEF53 (bytes 53 EF), clean state 1 and dynamic revision 1.
 4. [TESTED] Feature bitmasks enable directory filetypes and ext4 extent trees (0x42), followed by the 128-bit UUID and volume label CODEXEXT4.
@@ -77,20 +77,20 @@ Run `python3 docs/anatomy/research/ext4-check.py` to emit and check this specime
 
 ## Limits
 
-- [SOURCE 1] The primary superblock always starts at byte `1024` regardless of block size, leaving bytes `0–1023` for legacy x86 boot loaders.
+- [SOURCE 1] The primary superblock starts at byte `1024` regardless of block size, reserving bytes `0–1023` for boot code (zeroed in this sample).
 - [SOURCE 1] Three separate 32-bit feature bitmasks control compatibility: a kernel refuses to mount if an unknown `incompat` bit is set, mounts read-only if an unknown `ro_compat` bit is set, and ignores unknown `compat` bits.
-- [SOURCE 1] When `EXT4_FEATURE_RO_COMPAT_METADATA_CSUM` is enabled, a CRC32C checksum at superblock offset `0x3FC` (`s_checksum`) covers the superblock and metadata structures; file data is not checksummed.
+- [SOURCE 1] When `EXT4_FEATURE_RO_COMPAT_METADATA_CSUM` is enabled, `s_checksum` at superblock offset `0x3FC` checks the superblock, while inodes, group descriptors, bitmaps and extent blocks carry their own CRC32C fields; file data is not checksummed. Metadata checksums are disabled in this sample (`s_checksum` is 0).
 - [TESTED] This sample is a 2,048-byte cut-out from a 2 MiB volume and cannot be opened as a disk.
 
 ## Questions and answers
 
 **Why does the ext4 superblock start at byte 1024 instead of byte 0?** [SOURCE 1] Bytes `0–1023` are reserved for legacy boot-loader code so a volume can remain bootable without colliding with file system metadata.
 
-**How do ext2, ext3 and ext4 share the same `0xEF53` magic?** [SOURCE 1] All three use `0xEF53` at superblock offset `0x38` (file offset `1080`). Readers distinguish them through the `s_feature_compat`, `s_feature_incompat` and `s_feature_ro_compat` bitmasks — for example, `EXTENTS` (`0x40` in `incompat`) marks an ext4 volume.
+**How do ext2, ext3 and ext4 share the same `0xEF53` magic?** [SOURCE 1] All three use `0xEF53` at superblock offset `0x38` (file offset `1080`). Readers distinguish them through the `s_feature_compat`, `s_feature_incompat` and `s_feature_ro_compat` bitmasks — for example, `EXTENTS` (`0x40` in `incompat`) marks an ext4 volume that permits extent trees.
 
 **What does `s_log_block_size = 2` mean?** [SOURCE 1] Block size is calculated as 2 to the power of (10 + s_log_block_size) bytes, so `0` gives 1 KiB (2 to the power of 10), `1` gives 2 KiB (2 to the power of 11) and `2` gives 4 KiB (2 to the power of 12).
 
-**Does ext4 include a checksum?** [SOURCE 1] Optionally, for metadata: when `METADATA_CSUM` is set, ext4 stores a CRC32C checksum (`s_checksum_type = 1`) at the end of the superblock (`0x3FC`) and on inodes, group descriptors, bitmaps and extent blocks. File data blocks are not checksummed.
+**Does ext4 include a checksum?** [SOURCE 1] Optionally, for metadata: when `METADATA_CSUM` is set, `s_checksum` at superblock offset `0x3FC` stores a CRC32C checksum for the superblock (`s_checksum_type = 1`), and inodes, group descriptors, bitmaps and extent blocks carry their own CRC32C fields. File data blocks are not checksummed, and metadata checksums are disabled in this sample.
 
 ## Web references
 
