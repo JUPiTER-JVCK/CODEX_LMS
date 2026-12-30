@@ -1,8 +1,8 @@
 # CODEX_LMS: file formats from `reading material.zip`
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
-> Nothing merges into `main` without his explicit approval. **Status: Gate 1 approved, Phase 0 checked, J1 approved at Gate 3, J2, J3, J5, the JPEG/HEIC move, J7 and J6a approved at Gate 4 on 30 December 2026.
-> This release holds J1, J2, J3, J5, J7, J6a and the move of JPEG and HEIC. The second group of J6 (AIFF, CAF, RF64, ISO 9660, UDF, DICOM) follows after it on a new branch. Currently preparing Phase 4 release (Gate 5).**
+> Nothing merges into `main` without his explicit approval. **Status: Released in `v4.1.6` (Build 416) on 30 December 2026 via PR #124 merge commit `383d8be` (CI run `52692637020`, all 18 jobs green; prerelease and wiki published).
+> That release holds J1, J2, J3, J5, J7, J6a and the move of JPEG and HEIC. PR #122 (`expand/media`) remains open on GitHub. This branch (`expand/formats-2`, from `383d8be`) is ready for the second group of J6 (AIFF, CAF, RF64, ISO 9660, UDF, DICOM), not started yet.**
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
