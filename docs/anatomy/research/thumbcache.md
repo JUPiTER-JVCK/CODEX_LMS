@@ -1,33 +1,45 @@
-# thumbcache (`thumbcache_*.db`, Windows Explorer Thumbnail Cache)
+# Windows Thumbnail Cache (`thumbcache_*.db`)
 
-## 1. Sources (opened 2026-12-30)
+**Summary.** [SOURCE 1] Since Windows Vista, Windows Explorer caches image thumbnails in `thumbcache_*.db` files: a 24-byte `CMMM` file header followed by sequential `CMMM` cache entries, each storing a 64-bit `ThumbnailCacheId` hash, two CRC-64 checksums, a UTF-16LE identifier string and a raw embedded PNG, JPEG or BMP thumbnail.
 
-Microsoft has never published an official specification for the Windows Explorer thumbnail cache (`thumbcache_*.db`). Every field and checksum calculation below is grounded in Joachim Metz's `libwtcdb` reverse-engineering specification and reference implementation:
+**Extension and MIME type.** `.db` (`thumbcache_32.db`, `thumbcache_96.db`, `thumbcache_256.db`, etc.), `application/octet-stream`.
 
-1. **Joachim Metz, `libwtcdb` — Windows Explorer Thumbnail Cache database file format specification** — <https://raw.githubusercontent.com/libyal/libwtcdb/main/documentation/Windows%20Explorer%20Thumbnail%20Cache%20database%20format.asciidoc>
-   - Sections used: `Overview`, `Common` (`Format versions`), `Cache file` (`File header`, `Cache types - format version 32`, `Cache entry - format version 30 (and later)`).
-2. **`libwtcdb` CRC-64 reference implementation (`libwtcdb_crc.c`)** — <https://raw.githubusercontent.com/libyal/libwtcdb/main/libwtcdb/libwtcdb_crc.c>
-   - Used to verify the exact 256-entry reflected CRC-64 table (polynomial `0x92C64265D32139A4`) and `libwtcdb_crc64_weak_calculate` loop.
-3. **`libwtcdb` cache entry parser (`libwtcdb_cache_entry.c`)** — <https://raw.githubusercontent.com/libyal/libwtcdb/main/libwtcdb/libwtcdb_cache_entry.c>
-   - Used to verify version 30–32 header field layout and the `(uint64_t) -1` (`0xFFFFFFFFFFFFFFFF`) initial CRC-64 seed.
+**Specification.** [SOURCE 1][SOURCE 2][SOURCE 3] No official specification has ever been published by Microsoft. This sheet relies on Joachim Metz’s `libwtcdb` reverse-engineering specification and reference C source (`libwtcdb_crc.c`, `libwtcdb_cache_entry.c`).
 
-## 2. Format overview
+**Posters.** [TESTED] none.
 
-- **Magic & offset**: 4-byte ASCII signature `CMMM` (`43 4d 4d 4d`) at offset `0` of the file header, and again at offset `0` of every cache entry. (The companion index file `thumbcache_idx.db` uses `IMMM`.)
-- **Byte order**: Little-endian (`<`) for all integer fields; identifier strings are UTF-16LE without a BOM or NUL terminator.
-- **Structure**:
-  1. **24-byte file header**: `CMMM` magic, 32-bit format version (`20` Vista, `21` Windows 7, `30` Windows 8.0, `31` Windows 8.1, `32` Windows 10/11), 32-bit cache type (size bucket: in v32, `1` = `thumbcache_32.db` for 32×32 thumbnails), offset to first cache entry (`24`), offset to first available entry, and entry count.
-  2. **Sequential `CMMM` cache entries**: Each v30–v32 entry opens with a 56-byte header (`CMMM`, total entry size, 64-bit `ThumbnailCacheId` entry hash, identifier byte length, padding byte length, image data byte length, 12 bytes of version/zero fields, 64-bit data CRC-64, 64-bit header CRC-64), followed by the UTF-16LE identifier string, optional zero alignment padding, and the raw embedded thumbnail image (typically JPEG, PNG or BMP).
-- **Integrity / checksum**: Yes, per entry. Both the first 48 bytes of the entry header and the embedded thumbnail data carry a 64-bit weak CRC-64 (reflected polynomial `0x92C64265D32139A4`, initial value `0xFFFFFFFFFFFFFFFF`, no final XOR) matching the lookup table in Windows `thumbcache.dll`. The 24-byte file header itself has no checksum.
-- **Forensic relevance**: Thumbnails of deleted or external-drive images often persist in `thumbcache_*.db` long after the original files are gone, along with their 64-bit `ThumbnailCacheId` hashes.
+## Structure
 
-## 3. Sample (`thumbcache_32.db`, complete 184-byte synthetic file)
+[TESTED] This **complete, self-contained** 184-byte Windows 10/11 (format version `32`) `thumbcache_32.db` file holds one synthetic `CMMM` cache entry with hash `0x123456789ABCDEF0`, UTF-16LE identifier `"123456789abcdef0"`, 3 zero alignment bytes and a complete 69-byte 1×1 RGB PNG thumbnail, with both CRC-64 checksums computed via the exact `libwtcdb_crc.c` algorithm. No real Windows thumbnail cache was used.
 
-All content is synthetic; no real Windows thumbnail cache was used. The sample is a complete 184-byte Windows 10/11 (version 32) `thumbcache_32.db` containing one `CMMM` entry with fixed hash `0x123456789ABCDEF0`, UTF-16LE identifier `"123456789abcdef0"`, 3 zero alignment bytes, and a complete 69-byte 1×1 RGB PNG thumbnail (`IHDR`, `IDAT`, `IEND`), with both CRC-64 checksums computed via the exact `libwtcdb_crc.c` algorithm.
+Outside tools: `file` validated the extracted 69-byte PNG (`PNG image data, 1 x 1, 8-bit/color RGB, non-interlaced`). Neither `wtcdbinfo` (`libwtcdb-utils`, not packaged in Ubuntu apt) nor Windows `thumbcache_viewer` could be run in this Linux environment.
 
-Outside tools: `file` independently validated the extracted 69-byte embedded PNG (`PNG image data, 1 x 1, 8-bit/color RGB, non-interlaced`). Neither `wtcdbinfo` (`libwtcdb-utils`, not packaged in Ubuntu apt) nor Windows `thumbcache_viewer` was available to run in this Linux environment.
+Run `python3 docs/anatomy/research/thumbcache-check.py` to emit and check this specimen.
 
-## 4. Byte map
+<!-- BEGIN GENERATED structure -->
+<!-- END GENERATED structure -->
 
-<!-- TABLE:START -->
-<!-- TABLE:END -->
+## Reading tour
+
+<!-- BEGIN GENERATED tour -->
+<!-- END GENERATED tour -->
+
+## Limits
+
+- [SOURCE 1] Format version controls both cache-type numbering and entry header size: version `20` (Vista) has a 56-byte entry header with an 8-byte UTF-16 file extension; version `21` (Windows 7) drops the extension to 48 bytes; versions `30–32` (Windows 8–11) expand back to 56 bytes with 12 reserved/version bytes before the checksums.
+- [SOURCE 1][SOURCE 2] The CRC-64 lookup table is extracted from Windows `thumbcache.dll` (reflected polynomial `0x92C64265D32139A4`, initial seed `0xFFFFFFFFFFFFFFFF`, no final XOR).
+- [SOURCE 1] Thumbnails of deleted or external-drive pictures frequently remain in `thumbcache_*.db` after the source files are removed, making the cache a staple forensic artefact.
+
+## Questions and answers
+
+**How do you recognise a Windows thumbnail cache file?** [SOURCE 1] Bytes `0–3` hold the ASCII magic `CMMM` (`43 4d 4d 4d`), followed at bytes `4–7` by the little-endian format version (`20`, `21`, `30`, `31` or `32`). Companion index files (`thumbcache_idx.db`) use `IMMM`.
+
+**Where is the actual thumbnail image stored?** [SOURCE 1] Inside each `CMMM` cache entry, immediately after the 56-byte entry header (in v30–32), the UTF-16LE identifier string and optional zero padding, as a raw embedded PNG, JPEG or BMP stream.
+
+**Does `thumbcache_*.db` include a checksum?** [SOURCE 1][SOURCE 2][SOURCE 3] Yes, per entry. Each cache entry stores two 64-bit weak CRC-64 checksums (polynomial `0x92C64265D32139A4`, initial value `-1`): one over the embedded thumbnail bytes and one over the first 48 bytes (v20/v30–32) or 40 bytes (v21) of the entry header. The 24-byte file header has no checksum.
+
+## Web references
+
+- [SOURCE 1] [Joachim Metz, `libwtcdb` — Windows Explorer Thumbnail Cache database file format specification](https://raw.githubusercontent.com/libyal/libwtcdb/main/documentation/Windows%20Explorer%20Thumbnail%20Cache%20database%20format.asciidoc) (opened 2026-12-30; Overview, Format versions, Cache file header, Cache types v32, Cache entry v30+)
+- [SOURCE 2] [`libwtcdb` CRC-64 implementation (`libwtcdb_crc.c`)](https://raw.githubusercontent.com/libyal/libwtcdb/main/libwtcdb/libwtcdb_crc.c) (opened 2026-12-30; 256-entry lookup table and `libwtcdb_crc64_weak_calculate`)
+- [SOURCE 3] [`libwtcdb` cache entry parser (`libwtcdb_cache_entry.c`)](https://raw.githubusercontent.com/libyal/libwtcdb/main/libwtcdb/libwtcdb_cache_entry.c) (opened 2026-12-30; v30–32 header fields and initial CRC-64 seed `-1`)

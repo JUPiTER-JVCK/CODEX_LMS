@@ -1,25 +1,21 @@
-# .DS_Store (macOS Finder Directory Metadata)
+# macOS .DS_Store
 
-## 1. Sources (opened 2026-12-30)
+**Summary.** [SOURCE 1] Apple’s Finder stores per-directory view settings, icon positions and Spotlight comments in `.DS_Store`, a big-endian binary database layering a `Bud1` buddy allocator (whose offsets are measured from byte 4) underneath a `DSDB` B-tree of UTF-16BE attribute records.
 
-Apple has never published an official specification for `.DS_Store`. Every field below is grounded in the primary community reverse-engineering specification:
+**Extension and MIME type.** `.DS_Store` (dotfile name, no extension), `application/octet-stream`.
 
-1. **Wim Lewis, `Mac::Finder::DSStore` — `DSStoreFormat.pod`** (based on Mark Mentovai's original Mozilla wiki reverse-engineering notes) — <https://metacpan.org/dist/Mac-Finder-DSStore/view/DSStoreFormat.pod>
-   - Sections used: `OVERVIEW`, `FILE FORMAT` (`Records`, `B-Tree`, `Buddy Allocator`).
+**Specification.** [SOURCE 1] No official specification has ever been published by Apple. This sheet relies on Wim Lewis’s community reverse-engineering specification `Mac::Finder::DSStore` (`DSStoreFormat.pod`), building on Mark Mentovai’s original Mozilla wiki notes.
 
-## 2. Format overview
+**Posters.** [TESTED] none.
 
-- **Magic & offset**: Big-endian 4-byte alignment prefix `00 00 00 01` at offset `0`, followed immediately at offset `4` by the 4-byte buddy-allocator signature `Bud1` (`42 75 64 31`). All buddy-allocator offsets are relative to byte `4`, not byte `0`.
-- **Byte order**: Big-endian (`>`) throughout headers, B-tree metadata, record lengths and UTF-16BE strings.
-- **Structure**: A `.DS_Store` file combines two layers:
-  1. **Buddy allocator**: Manages power-of-two blocks (`2^5` = 32 bytes up to `2^31`) in a notional 2 GiB address space. The 32-byte `Bud1` header points to a bookkeeping block containing the allocated-block table (packed `(offset & ~0x1F) | log2(size)`), a directory mapping `"DSDB"` to the B-tree master block ID, and 32 power-of-two free lists.
-  2. **B-tree (`DSDB`)**: A 20-byte master block (root block ID, internal level count, record count, node count, page size `0x1000`) pointing to leaf and internal nodes. Each record holds a big-endian UTF-16 filename, a 4-byte FourCharCode structure ID (`Iloc`, `cmmt`, `bwsp`, `fwi0`, `vstl`, etc.), a 4-byte data type (`blob`, `ustr`, `long`, `shor`, `bool`, `type`, `comp`, `dutc`), and its payload.
-- **Integrity / checksum**: No file-wide checksum or MAC. The only built-in consistency check is the duplicated bookkeeping offset at bytes `8..11` and `16..19` of the `Bud1` header; Finder refuses to read the file if those two copies disagree. Changes inside B-tree records go undetected.
-- **Forensic & security relevance**: `.DS_Store` files record filenames, icon positions, Spotlight comments and window layout even for files later deleted or hidden, and when accidentally uploaded to web servers they disclose directory listings.
+## Structure
 
-## 3. Samples (two cut-outs from a 16,388-byte synthetic `.DS_Store`)
+[TESTED] Both samples below are **cut-outs** taken from a complete synthetic **16,388-byte** `.DS_Store` file built and read back with the independent Python `ds_store` package (no real macOS `.DS_Store` was used). Neither cut-out can be opened on its own by Finder or `ds_store`:
 
-All content is synthetic; no real macOS `.DS_Store` was used. A complete 16,388-byte `.DS_Store` was generated with the independent Python `ds_store` package (installed in a temporary virtual environment) and read back by `ds_store.DSStore.open(..., 'r')` to verify both records (`codex.txt` `Iloc` at `(100, 120)` and `cmmt` `"CODEX sample"`):
+- **`dsstore_header.bin`** (68 bytes, file offset `0`): the 4-byte alignment prefix `00 00 00 01`, the 32-byte `Bud1` header (`0x0004–0x0023`) and the 32-byte `DSDB` B-tree master block (`0x0024–0x0043`).
+- **`dsstore_leaf.bin`** (116 bytes, **original file offset `0x2004` / 8,196**): the B-tree leaf node header (`P = 0`, `count = 2`) and both synthetic records for `codex.txt` (`Iloc` icon centre `(100, 120)` and `cmmt` `"CODEX sample"`).
+
+Command used to create and verify the full 16,388-byte `.DS_Store` (in a temporary virtual environment with `ds-store`; macOS Finder was not available on Linux):
 
 ```python
 from ds_store import DSStore, DSStoreEntry
@@ -29,43 +25,67 @@ with DSStore.open("sample.DS_Store", "w+") as d:
     d.insert(DSStoreEntry("codex.txt", b"cmmt", b"ustr", "CODEX sample"))
 ```
 
-Because the allocator places the 2,048-byte bookkeeping block at `0x0804` and the 8,192-byte B-tree leaf block at `0x2004`, the full file is 16,388 bytes. Two small cut-outs are stored instead; neither cut-out can be opened on its own by Finder or `ds_store`:
+Run `python3 docs/anatomy/research/dsstore-check.py` to emit and check both cut-outs.
 
-1. **`dsstore_header.bin`** (68 bytes, file offset `0x0000`–`0x0043`): 4-byte prefix `00 00 00 01`, 32-byte `Bud1` header, and 32-byte `DSDB` B-tree master block.
-2. **`dsstore_leaf.bin`** (116 bytes, original file offset `0x2004` / 8,196): Leaf node header (`P = 0`, `count = 2`) and both complete attribute records (`Iloc` and `cmmt`) for `codex.txt`.
+<!-- BEGIN GENERATED structure -->
+| Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
+| ---: | ---: | --- | --- | --- |
+| 0 | 4 | sig | Alignment prefix | [TESTED] 0x00000001. Fixed 4-byte prefix; all buddy-allocator offsets are relative to byte 4. |
+| 4 | 4 | sig | Buddy magic | [TESTED] Bud1 (42 75 64 31). Buddy-allocator header signature. |
+| 8 | 4 | len | Bookkeeping offset | [TESTED] 0x00000800 (file 0x0804). Allocator-relative offset to the bookkeeping metadata block. |
+| 12 | 4 | len | Bookkeeping size | [TESTED] 0x00000800 (2,048 bytes). Size of the bookkeeping metadata block. |
+| 16 | 4 | chk | Duplicate offset | [TESTED] 0x00000800 (matches). Second copy of the bookkeeping offset; Finder rejects mismatches. |
+| 20 | 16 | hdr | Header reserved bytes | [TESTED] 16 bytes. Allocator-reserved tail of the 32-byte header block. |
+| 36 | 4 | len | DSDB root block ID | [TESTED] 2 (file 0x2004). Buddy block index of the B-tree root node. |
+| 40 | 4 | hdr | Internal levels | [TESTED] 0 (height 1). Number of internal B-tree levels; 0 means the root is a leaf. |
+| 44 | 4 | len | Record count | [TESTED] 2. Total number of Finder attribute records in the tree. |
+| 48 | 4 | len | Node count | [TESTED] 1. Number of B-tree nodes excluding this DSDB header block. |
+| 52 | 4 | len | Page size | [TESTED] 0x00001000 (4,096 bytes). Constant B-tree node page size. |
+| 56 | 12 | pad | Block padding | [TESTED] 12 zero bytes. Unused tail rounding the 20-byte DSDB header to a 32-byte buddy block. |
+<!-- END GENERATED structure -->
 
-Outside tools: `ds_store` (Python package) created and verified the complete 16,388-byte `.DS_Store`. macOS Finder was not available on Linux.
+### Second sample: B-tree leaf node (`dsstore_leaf.bin`, original file offset `0x2004` / 8,196)
 
-## 4. Byte map
+<!-- BEGIN GENERATED leaf_structure -->
+| Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
+| ---: | ---: | --- | --- | --- |
+| 0 | 4 | hdr | Rightmost child P | [TESTED] 0 (leaf node). Zero marks a leaf node; non-zero gives the rightmost child block ID. |
+| 4 | 4 | len | Record count | [TESTED] 2. Number of attribute records stored in this node. |
+| 8 | 22 | str | Record 0 filename | [TESTED] 'codex.txt' (9 UTF-16BE chars). 4-byte character count followed by big-endian UTF-16 filename. |
+| 30 | 8 | sig | Record 0 structure / type | [TESTED] Iloc / blob. FourCharCode structure ID (icon location) and data type. |
+| 38 | 20 | dat | Record 0 Iloc payload | [TESTED] len=16, x=100, y=120. 4-byte blob length plus 16-byte icon centre coordinates and tail. |
+| 58 | 22 | str | Record 1 filename | [TESTED] 'codex.txt' (9 UTF-16BE chars). 4-byte character count followed by big-endian UTF-16 filename. |
+| 80 | 8 | sig | Record 1 structure / type | [TESTED] cmmt / ustr. FourCharCode structure ID (Spotlight comment) and Unicode string type. |
+| 88 | 28 | str | Record 1 cmmt payload | [TESTED] 'CODEX sample' (12 UTF-16BE chars). 4-byte character count followed by big-endian UTF-16 string. |
+<!-- END GENERATED leaf_structure -->
 
-<!-- TABLE:START -->
-### dsstore_header.bin (68 B cut-out, file offset 0x0000)
+## Reading tour
 
-| Offset | Len | Kind | Field | Value |
-|---:|---:|---|---|---|
-| `0x0000` | 4 | sig | Alignment prefix | `0x00000001` |
-| `0x0004` | 4 | sig | Buddy magic | `Bud1 (42 75 64 31)` |
-| `0x0008` | 4 | len | Bookkeeping offset | `0x00000800 (file 0x0804)` |
-| `0x000c` | 4 | len | Bookkeeping size | `0x00000800 (2,048 bytes)` |
-| `0x0010` | 4 | chk | Duplicate offset | `0x00000800 (matches)` |
-| `0x0014` | 16 | hdr | Header reserved bytes | `16 bytes` |
-| `0x0024` | 4 | len | DSDB root block ID | `2 (file 0x2004)` |
-| `0x0028` | 4 | hdr | Internal levels | `0 (height 1)` |
-| `0x002c` | 4 | len | Record count | `2` |
-| `0x0030` | 4 | len | Node count | `1` |
-| `0x0034` | 4 | len | Page size | `0x00001000 (4,096 bytes)` |
-| `0x0038` | 12 | pad | Block padding | `12 zero bytes` |
+<!-- BEGIN GENERATED tour -->
+1. [TESTED] Bytes 0–35 hold the 4-byte alignment prefix (1) and the 32-byte Bud1 header with its duplicated 0x800 bookkeeping offset.
+2. [TESTED] Bytes 36–67 are the 32-byte DSDB B-tree master block: root block 2, 0 internal levels, 2 records, 1 node and 4,096-byte page size.
+<!-- END GENERATED tour -->
 
-### dsstore_leaf.bin (116 B cut-out, original file offset 0x2004)
+<!-- BEGIN GENERATED leaf_tour -->
+1. [TESTED] Bytes 0–7 (file offset 0x2004) open the leaf node: P=0 confirms a leaf and count=2 lists two records.
+2. [TESTED] Bytes 8–57 store the Iloc blob for 'codex.txt', placing its icon centre at (100, 120).
+3. [TESTED] Bytes 58–115 store the cmmt Unicode string 'CODEX sample' for 'codex.txt'.
+<!-- END GENERATED leaf_tour -->
 
-| Offset | Len | Kind | Field | Value |
-|---:|---:|---|---|---|
-| `0x0000` | 4 | hdr | Rightmost child P | `0 (leaf node)` |
-| `0x0004` | 4 | len | Record count | `2` |
-| `0x0008` | 22 | str | Record 0 filename | `'codex.txt' (9 UTF-16BE chars)` |
-| `0x001e` | 8 | sig | Record 0 structure / type | `Iloc / blob` |
-| `0x0026` | 20 | dat | Record 0 Iloc payload | `len=16, x=100, y=120` |
-| `0x003a` | 22 | str | Record 1 filename | `'codex.txt' (9 UTF-16BE chars)` |
-| `0x0050` | 8 | sig | Record 1 structure / type | `cmmt / ustr` |
-| `0x0058` | 28 | str | Record 1 cmmt payload | `'CODEX sample' (12 UTF-16BE chars)` |
-<!-- TABLE:END -->
+## Limits
+
+- [SOURCE 1] Every buddy-allocator offset (in the `Bud1` header, block-address table and free lists) is relative to byte `4`, not byte `0`. Forgetting that 4-byte shift lands in the middle of every block.
+- [SOURCE 1] Each entry in the block-address table packs `(offset & ~0x1F) | log2(size)`, forcing every allocated block to be a power of two at least 32 bytes (`2^5`) and aligned to 32 bytes.
+- [SOURCE 1] `.DS_Store` files are a classic information-disclosure artefact: when accidentally deployed to a web server or archived, they reveal filenames, comments and window geometry even for unlinked or deleted items.
+
+## Questions and answers
+
+**Why is `Bud1` at offset 4 instead of offset 0?** [SOURCE 1] Bytes `0–3` hold the constant alignment prefix `00 00 00 01`, and the buddy allocator treats byte `4` as address `0` of its 2 GiB address space.
+
+**How are records stored inside `.DS_Store`?** [SOURCE 1] The buddy allocator’s directory maps `"DSDB"` to a 20-byte B-tree master block, whose root block ID points to 4,096-byte B-tree nodes sorted case-insensitively by UTF-16BE filename and then by FourCharCode structure ID.
+
+**Does `.DS_Store` include a checksum?** [SOURCE 1] No. The `Bud1` header duplicates the bookkeeping block offset at bytes `8–11` and `16–19` (and Finder refuses to read the file if they differ), but modified bytes inside B-tree records go undetected.
+
+## Web references
+
+- [SOURCE 1] [Wim Lewis, `Mac::Finder::DSStore` — `DSStoreFormat.pod`](https://metacpan.org/dist/Mac-Finder-DSStore/view/DSStoreFormat.pod) (opened 2026-12-30; Overview, Records, B-Tree and Buddy Allocator)
