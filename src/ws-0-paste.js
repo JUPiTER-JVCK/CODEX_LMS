@@ -215,7 +215,8 @@
         }
       }
       if (!chosen) {
-        chosen = { left: Math.round(Math.max(4, Math.min(r.left, maxLeft))), top: Math.round(Math.min(r.bottom + 4, maxTop)) };
+        btn.classList.remove('on');
+        return;
       }
       left = chosen.left;
       top = chosen.top;

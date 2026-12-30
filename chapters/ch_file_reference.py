@@ -89,7 +89,6 @@ CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte'
                    'Inspect binary samples statically with byte maps, reading tours and specifications'],
                   blocks, [
                       ('central directory', 'the index at the end of a ZIP archive that lists every member, its offset and its metadata'),
-                      ('Compound File Binary', 'Microsoft’s sector-based container format (FAT, mini FAT, directory entries and streams) used by MSI packages'),
                       ('Named Binary Tag (NBT)', 'Minecraft’s recursive tree of typed, named binary tags'),
                   ],
                   part='algo', file='0321-file-reference.gm',

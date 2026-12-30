@@ -5290,7 +5290,7 @@
    "sub": "What is inside a file: numbers, character sets, magic signatures and chunks, real files byte by byte, the formats macOS is made of, software packages and installers, what metadata travels with a photo, one file that is a PNG, a PDF and a ZIP at once, and finding files by carving",
    "part": "algo",
    "section": "Representing data",
-   "time": 160,
+   "time": 165,
    "level": "intermediate",
    "sections": [
     {
