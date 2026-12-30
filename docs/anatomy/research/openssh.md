@@ -10,7 +10,7 @@
 
 ## Structure
 
-[TESTED] The 258-byte binary payload inside the standard `-----BEGIN OPENSSH PRIVATE KEY-----` armour stores an unencrypted Ed25519 key derived deterministically from the 32-byte ASCII seed `CODEX SAMPLE KEY - DO NOT USE IT`. Never use this key for authentication or encryption.
+[TESTED] A real OpenSSH private key file is text beginning with `-----BEGIN OPENSSH PRIVATE KEY-----` and usually has no extension. The downloadable sample `sample_ed25519.bin` (258 bytes) is the binary content after base64 decoding; it stores an unencrypted Ed25519 key derived deterministically from the 32-byte ASCII seed `CODEX SAMPLE KEY - DO NOT USE IT`. Never use this key for authentication or encryption. During verification, `ssh-keygen -y` read the base64-encoded text version (with `-----BEGIN OPENSSH PRIVATE KEY-----` / `-----END OPENSSH PRIVATE KEY-----` lines), not the raw `.bin` file.
 
 Run `python3 docs/anatomy/research/openssh-check.py` to emit and check this specimen.
 
@@ -55,7 +55,8 @@ Run `python3 docs/anatomy/research/openssh-check.py` to emit and check this spec
 ## Limits
 
 - [SOURCE 1] Encrypted keys use `ciphername` (such as `aes256-ctr` or `aes256-gcm@openssh.com`), `kdfname` (`bcrypt`) and salt/rounds options. This sample uses `none` for both so every field is readable.
-- [SOURCE 1] This sample shows the decoded binary payload stored inside the base64 PEM armour.
+- [SOURCE 1] A real OpenSSH private key file is text beginning with `-----BEGIN OPENSSH PRIVATE KEY-----` and usually has no extension; `sample_ed25519.bin` is the content after base64 decoding.
+- [TESTED] `ssh-keygen` read the text version wrapped in `-----BEGIN OPENSSH PRIVATE KEY-----` / `-----END OPENSSH PRIVATE KEY-----`, not the raw `.bin` file.
 - [TESTED] The private seed is the plain text `CODEX SAMPLE KEY - DO NOT USE IT` so anyone can confirm it is not a secret. Never use this key.
 
 ## Questions and answers
