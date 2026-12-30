@@ -6,33 +6,43 @@
 
 **Specification.** [SOURCE 1] Dominic Szablewski's *Quite OK Image Format*, version 1.0, 5 January 2022.
 
+**Posters.** [TESTED] `qoi`.
+
 ## Structure
 
 [TESTED] The sample is a 36-byte, 4 × 2 RGBA image with one chunk of each type. Run `python3 docs/anatomy/research/qoi-check.py` from the checkout root. The checker builds the bytes and field list together and prints them as JSON. ImageMagick 7.1.1-43 opened the sample from standard input and returned the expected dimensions and all eight RGBA pixels. A separate run with FFmpeg 7.1.5 returned the same pixels.
 
+<!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
-| 0 | 4 | sig | Magic | [TESTED] ASCII `qoif`. |
-| 4 | 4 | len | Width | [TESTED] Unsigned big-endian value 4, the number of pixels per row. |
-| 8 | 4 | len | Height | [TESTED] Unsigned big-endian value 2, the number of rows. |
-| 12 | 1 | hdr | Channels | [TESTED] Value 4 signals RGBA. |
-| 13 | 1 | hdr | Colour space | [SOURCE 1] Value 0 signals sRGB with linear alpha. |
-| 14 | 5 | dat | QOI_OP_RGBA | [TESTED] Tag `FF` followed by the four channel bytes. Pixel 1 is (40, 50, 60, 128). |
-| 19 | 4 | dat | QOI_OP_RGB | [TESTED] Tag `FE` followed by three colour bytes. Pixel 2 is (20, 30, 40, 128). Alpha stays at 128. |
-| 23 | 1 | dat | QOI_OP_DIFF | [TESTED] Byte `76` adds (+1, −1, 0) to RGB. Pixel 3 is (21, 29, 40, 128). |
-| 24 | 2 | dat | QOI_OP_LUMA | [TESTED] Bytes `AA 79` give a green difference of +10 and red and blue differences of −1 and +1 relative to green. Pixel 4 is (30, 39, 51, 128). |
-| 26 | 1 | dat | QOI_OP_INDEX | [TESTED] Byte `16` recalls slot 22 and makes pixel 5 equal to pixel 1. |
-| 27 | 1 | dat | QOI_OP_RUN | [TESTED] Byte `C2` repeats pixel 5 three times, filling the row. |
-| 28 | 8 | sig | End marker | [TESTED] Seven zero bytes, then `01`. |
+| 0 | 4 | sig | Magic | [TESTED] qoif. Identifies a QOI image. |
+| 4 | 4 | len | Width | [TESTED] 4 px. Pixels per row, big-endian. |
+| 8 | 4 | len | Height | [TESTED] 2 px. Number of rows, big-endian. |
+| 12 | 1 | hdr | Channels | [TESTED] 4 channels. The image has RGB and alpha channels. |
+| 13 | 1 | hdr | Colour space | [TESTED] sRGB with linear alpha. Describes the colour values. |
+| 14 | 1 | hdr | QOI_OP_RGBA tag | [TESTED] 0xFF. Introduces four explicit channel values. |
+| 15 | 4 | dat | RGBA values | [TESTED] R 40, G 50, B 60, A 128. Sets pixel 1. |
+| 19 | 1 | hdr | QOI_OP_RGB tag | [TESTED] 0xFE. Introduces three explicit colour values. |
+| 20 | 3 | dat | RGB values | [TESTED] R 20, G 30, B 40. Sets pixel 2 and keeps alpha at 128. |
+| 23 | 1 | dat | QOI_OP_DIFF | [TESTED] ΔR +1, ΔG −1, ΔB 0. Makes pixel 3 (21, 29, 40, 128). |
+| 24 | 1 | dat | QOI_OP_LUMA tag and dg | [TESTED] ΔG +10. Sets the green difference. |
+| 25 | 1 | dat | LUMA relative differences | [TESTED] ΔR − ΔG = −1, ΔB − ΔG = +1. Makes pixel 4 (30, 39, 51, 128). |
+| 26 | 1 | dat | QOI_OP_INDEX | [TESTED] Slot 22. Recalls the first RGBA value for pixel 5. |
+| 27 | 1 | dat | QOI_OP_RUN | [TESTED] 3 pixels. Repeats pixel 5 to fill the row. |
+| 28 | 8 | sig | End marker | [TESTED] 00 00 00 00 00 00 00 01. Closes the chunk stream. |
+<!-- END GENERATED structure -->
 
 ## Reading tour
 
-1. [TESTED] Read width and height at offsets 4 and 8. Expect eight decoded pixels, four per row.
-2. [TESTED] Follow the first row from offset 14. The RGBA chunk sets all four channels. RGB, DIFF and LUMA then change the colours while alpha stays at 128.
-3. [TESTED] At offset 26, the index recalls the first pixel's colour. The run at offset 27 fills the remaining three places with that same colour. The end marker starts at offset 28.
+<!-- BEGIN GENERATED tour -->
+1. [TESTED] Read the dimensions. Expect two rows of four pixels each.
+2. [TESTED] Follow the first row. RGBA sets four channels. RGB, DIFF and LUMA then change the colours while keeping alpha at 128.
+3. [TESTED] Recall the first pixel's colour and repeat it three times. The end marker follows the second row.
+<!-- END GENERATED tour -->
 
 ## Limits
 
+- [SOURCE 1] A valid encoder never writes two consecutive INDEX chunks for the same index. It uses RUN for repeats.
 - [SOURCE 1] The header and end marker have fixed sizes of 14 and 8 bytes. The chunks between them have variable lengths. Decode until the dimensions' pixel count is reached.
 - [SOURCE 1] RGB arithmetic for DIFF and LUMA wraps modulo 256. Colour values use straight alpha, with each colour channel stored independently of alpha.
 - [SOURCE 1] QOI 1.0 defines no checksum. [TESTED] The checker compares the fixed end marker and verifies the dimensions and decoded pixels.
