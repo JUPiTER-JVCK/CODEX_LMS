@@ -298,7 +298,7 @@
   "faq": [
    {
     "q": "Is a .docx file really a ZIP?",
-    "a": "Yes. It starts with PK 03 04 like any ZIP, and renaming it to .zip lets you open the XML parts. On this page you need no renaming: press Open next to a part in the Contents tab. The Office Open XML standard (ECMA-376) calls this layout the Open Packaging Conventions."
+    "a": "Yes. It starts with PK 03 04 like any ZIP, and renaming it to .zip lets you open the XML parts. On this sheet you need no renaming: press Open next to a part in the Contents tab. The Office Open XML standard (ECMA-376) calls this layout the Open Packaging Conventions."
    },
    {
     "q": "Where is the text of a Word document?",
@@ -419,7 +419,7 @@
   "faq": [
    {
     "q": "Is a .xlsx file really a ZIP?",
-    "a": "Yes. It starts with PK 03 04 and holds XML parts: xl/workbook.xml with the sheet list, one xl/worksheets/sheetN.xml per sheet, styles and shared strings, plus [Content_Types].xml and relationships. The Contents tab on this page lists the parts, and Open shows the XML of one."
+    "a": "Yes. It starts with PK 03 04 and holds XML parts: xl/workbook.xml with the sheet list, one xl/worksheets/sheetN.xml per sheet, styles and shared strings, plus [Content_Types].xml and relationships. The Contents tab on this sheet lists the parts, and Open shows the XML of one."
    },
    {
     "q": "Why is text not in the sheet XML?",
@@ -534,7 +534,7 @@
    },
    {
     "q": "Where are images in a presentation stored?",
-    "a": "As separate files in ppt/media/, usually stored without recompression. A slide refers to an image through an r:embed ID that its .rels file maps to the media file. On this page, press Open next to an image in the Contents tab to see its own fields."
+    "a": "As separate files in ppt/media/, usually stored without recompression. A slide refers to an image through an r:embed ID that its .rels file maps to the media file. On this sheet, press Open next to an image in the Contents tab to see its own fields."
    },
    {
     "q": "Where are the speaker notes?",
@@ -648,7 +648,7 @@
   "faq": [
    {
     "q": "Is an APK a ZIP file?",
-    "a": "Yes, with fixed entries: AndroidManifest.xml in binary XML, classes.dex with the compiled code, resources.arsc and res/ with resources, lib/ with native libraries and META-INF/ with the v1 signature. A split package holds only some of these: one for a CPU type has the manifest and lib/, but no classes.dex. On this page the Contents tab lists the entries, and Open shows one of them; a native library opens as ELF, field by field. Binary XML and DEX are shown as raw bytes."
+    "a": "Yes, with fixed entries: AndroidManifest.xml in binary XML, classes.dex with the compiled code, resources.arsc and res/ with resources, lib/ with native libraries and META-INF/ with the v1 signature. A split package holds only some of these: one for a CPU type has the manifest and lib/, but no classes.dex. On this sheet the Contents tab lists the entries, and Open shows one of them; a native library opens as ELF, field by field. Binary XML and DEX are shown as raw bytes."
    },
    {
     "q": "What is the APK Signing Block?",
@@ -791,7 +791,7 @@
   "faq": [
    {
     "q": "How do I recognise a ZIP file?",
-    "a": "A ZIP file normally starts with the local file header signature \"PK\\x03\\x04\", bytes 50 4B 03 04, at offset 0. An empty archive starts with the end of central directory signature 50 4B 05 06 instead, and self-extracting archives, Python zipapps and executable JARs have a program or a script before the first header. Readers find those archives from the end record, and so does this page."
+    "a": "A ZIP file normally starts with the local file header signature \"PK\\x03\\x04\", bytes 50 4B 03 04, at offset 0. An empty archive starts with the end of central directory signature 50 4B 05 06 instead, and self-extracting archives, Python zipapps and executable JARs have a program or a script before the first header. Readers find those archives from the end record, and so does this sheet."
    },
    {
     "q": "What is the structure of a ZIP file?",
@@ -815,7 +815,7 @@
    },
    {
     "q": "Why is my ZIP file reported as corrupt?",
-    "a": "The most common cause is a truncated download or copy: the central directory and EOCD sit at the end, so they are the first parts lost. Other causes are data put in front without adjusting the offsets, which some tools refuse although the files are intact (this page works out the shift), text-mode transfers that change line endings, and CRC mismatches from damaged data."
+    "a": "The most common cause is a truncated download or copy: the central directory and EOCD sit at the end, so they are the first parts lost. Other causes are data put in front without adjusting the offsets, which some tools refuse although the files are intact (this sheet works out the shift), text-mode transfers that change line endings, and CRC mismatches from damaged data."
    },
    {
     "q": "Can I inspect a ZIP file in this lab?",
@@ -823,11 +823,11 @@
    },
    {
     "q": "How do I look inside a file in a ZIP without unpacking the archive?",
-    "a": "Open the ZIP on this page, go to the Contents tab and press Open next to the file. The page unpacks only that file, in your browser, and shows it like any other: its format, its fields and, for an archive inside the archive, a Contents tab of its own. The button that starts with “← Back to” returns to the ZIP. Stored, Deflate, Deflate64, BZip2, LZMA, XZ and Zstandard entries open, and a compressed one may unpack to at most 64 MB. An encrypted entry, or one packed with another method such as PPMd, has no button; its row gives the reason."
+    "a": "Open the ZIP on this sheet, go to the Contents tab and press Open next to the file. The page unpacks only that file, in your browser, and shows it like any other: its format, its fields and, for an archive inside the archive, a Contents tab of its own. The button that starts with “← Back to” returns to the ZIP. Stored, Deflate, Deflate64, BZip2, LZMA, XZ and Zstandard entries open, and a compressed one may unpack to at most 64 MB. An encrypted entry, or one packed with another method such as PPMd, has no button; its row gives the reason."
    },
    {
     "q": "Why does an EXE file list files like a ZIP?",
-    "a": "A self-extracting archive is a program with a ZIP behind it. Windows loads only the program, and ZIP readers look for the end record from the end of the file, so both work. When the program is signed, the certificate table comes after the ZIP, with up to 7 zero bytes in between, or it stands inside the archive comment. This page finds the ZIP in all three cases and lists its files on the Contents tab of the EXE."
+    "a": "A self-extracting archive is a program with a ZIP behind it. Windows loads only the program, and ZIP readers look for the end record from the end of the file, so both work. When the program is signed, the certificate table comes after the ZIP, with up to 7 zero bytes in between, or it stands inside the archive comment. This sheet finds the ZIP in all three cases and lists its files on the Contents tab of the EXE."
    }
   ],
   "articles": [
@@ -1741,7 +1741,7 @@
     ],
     [
      "Windows CE BITMAPINFOHEADER (BI_ALPHABITFIELDS)",
-     "https://learn.microsoft.com/en-us/previous-versions/windows/embedded/aa452885(v=msdn.10"
+     "https://learn.microsoft.com/en-us/previous-versions/windows/embedded/aa452885(v=msdn.10)"
     ],
     [
      "Mozilla BMPHeaders.h (52 and 56-byte headers)",
@@ -1983,7 +1983,7 @@
    },
    {
     "q": "How can I inspect a WAV file in this lab?",
-    "a": "Open the file on this page and every chunk is mapped to named fields: the RIFF header, fmt parameters, data frame count and duration, and LIST INFO text such as title and artist, and the broadcast fields of bext. Parsing runs in your browser and the file is never uploaded."
+    "a": "Open the file on this sheet and every chunk is mapped to named fields: the RIFF header, fmt parameters, data frame count and duration, and LIST INFO text such as title and artist, and the broadcast fields of bext. Parsing runs in your browser and the file is never uploaded."
    }
   ],
   "articles": [],
@@ -2132,7 +2132,7 @@
    },
    {
     "q": "Why is the size field FF FF FF FF in an RF64 file?",
-    "a": "It tells the reader to take the real size from the ds64 chunk. In this page’s sample the 32-bit sizes of RF64 and data are both FFFFFFFF, and ds64 gives 1,526 and 800 bytes. A 32-bit size with any other value is used as it is."
+    "a": "It tells the reader to take the real size from the ds64 chunk. In this sheet’s sample the 32-bit sizes of RF64 and data are both FFFFFFFF, and ds64 gives 1,526 and 800 bytes. A 32-bit size with any other value is used as it is."
    },
    {
     "q": "What is the maximum size of an RF64 file?",
@@ -2144,10 +2144,10 @@
    },
    {
     "q": "How do I open an RF64 file or convert it to WAV?",
-    "a": "Use a program that knows RF64; ffmpeg and macOS’s afinfo read this page’s samples. If the audio is under 4 GiB, ffmpeg -i in.wav -c copy out.wav writes a plain RIFF file with the same samples. A longer recording has to be split first or stay RF64. A reader that only knows RIFF rejects the file at the first four bytes."
+    "a": "Use a program that knows RF64; ffmpeg and macOS’s afinfo read this sheet’s samples. If the audio is under 4 GiB, ffmpeg -i in.wav -c copy out.wav writes a plain RIFF file with the same samples. A longer recording has to be split first or stay RF64. A reader that only knows RIFF rejects the file at the first four bytes."
    },
    {
-    "q": "Can I open a recording over 4 GiB on this page?",
+    "q": "Can I open a recording over 4 GiB on this sheet?",
     "a": "No. The page opens files up to 512 MB, because the whole file is read in your browser. Smaller RF64 and BW64 files open in full: ds64, bext, fmt, chna, axml and data are mapped field by field, and nothing is uploaded."
    }
   ],
@@ -2297,11 +2297,11 @@
    },
    {
     "q": "What does sowt mean in an AIFF-C file?",
-    "a": "It means the PCM samples are little-endian. The name is “twos” spelled backwards. Nothing is compressed, and the chunk headers and sizes stay big-endian. The sowt preset on this page has 220 stereo frames of 16 bits stored this way."
+    "a": "It means the PCM samples are little-endian. The name is “twos” spelled backwards. Nothing is compressed, and the chunk headers and sizes stay big-endian. The sowt preset on this sheet has 220 stereo frames of 16 bits stored this way."
    },
    {
     "q": "How is the sample rate stored in an AIFF file?",
-    "a": "As an 80-bit extended floating-point number in the COMM chunk: 1 sign bit, 15 exponent bits and a 64-bit mantissa. In this page’s sample the ten bytes 40 0B FA 00 00 00 00 00 00 00 mean 1.953125 × 2^12 = 8000 Hz. The field can also hold a fraction, such as 22,254.545455 Hz in the float preset."
+    "a": "As an 80-bit extended floating-point number in the COMM chunk: 1 sign bit, 15 exponent bits and a 64-bit mantissa. In this sheet’s sample the ten bytes 40 0B FA 00 00 00 00 00 00 00 mean 1.953125 × 2^12 = 8000 Hz. The field can also hold a fraction, such as 22,254.545455 Hz in the float preset."
    },
    {
     "q": "What is the maximum size of an AIFF file?",
@@ -2452,15 +2452,15 @@
    },
    {
     "q": "Is CAF lossless or compressed?",
-    "a": "It can be either, because CAF is a container and not a codec. The format ID in the desc chunk decides: lpcm is uncompressed, alac and flac are lossless, and aac and ima4 are lossy. This page’s sample is lpcm."
+    "a": "It can be either, because CAF is a container and not a codec. The format ID in the desc chunk decides: lpcm is uncompressed, alac and flac are lossless, and aac and ima4 are lossy. This sheet’s sample is lpcm."
    },
    {
     "q": "Can a CAF file be larger than 4 GB?",
-    "a": "Yes. Every chunk size is a signed 64-bit number, so the format has no 4 GiB limit like WAV and AIFF. This page opens files up to 512 MB, because the whole file is read in the browser."
+    "a": "Yes. Every chunk size is a signed 64-bit number, so the format has no 4 GiB limit like WAV and AIFF. This sheet opens files up to 512 MB, because the whole file is read in the browser."
    },
    {
     "q": "Is CAF big-endian or little-endian?",
-    "a": "All header fields are big-endian; the audio may be either. For PCM, bit 1 of the format flags in the desc chunk says which: 0 means big-endian and 1 little-endian. This page’s sample has flags 0, and the stream preset has flags 2 with little-endian samples."
+    "a": "All header fields are big-endian; the audio may be either. For PCM, bit 1 of the format flags in the desc chunk says which: 0 means big-endian and 1 little-endian. This sheet’s sample has flags 0, and the stream preset has flags 2 with little-endian samples."
    },
    {
     "q": "What does a data chunk size of -1 mean?",
@@ -2607,7 +2607,7 @@
    },
    {
     "q": "How can I inspect a FLAC file in this lab?",
-    "a": "Open the file on this page to see each metadata block field by field and the first 5,000 frames with their headers and recomputed CRCs; subframes and CUESHEET contents are shown as single fields. Everything is parsed in your browser and the file never leaves your device."
+    "a": "Open the file on this sheet to see each metadata block field by field and the first 5,000 frames with their headers and recomputed CRCs; subframes and CUESHEET contents are shown as single fields. Everything is parsed in your browser and the file never leaves your device."
    },
    {
     "q": "What is in the FLAC header?",
@@ -2619,7 +2619,7 @@
    },
    {
     "q": "Where are the FLAC source code and specification?",
-    "a": "The reference implementation is libFLAC, maintained by the Xiph.Org Foundation at github.com/xiph/flac. libFLAC and libFLAC++ are under a BSD-style licence, and the flac and metaflac command-line tools are under the GPL. The format itself is specified in RFC 9639 (December 2024). This page also offers its own description of the FLAC layout as an ImHex pattern (flac.hexpat) and a Kaitai Struct file (flac.ksy)."
+    "a": "The reference implementation is libFLAC, maintained by the Xiph.Org Foundation at github.com/xiph/flac. libFLAC and libFLAC++ are under a BSD-style licence, and the flac and metaflac command-line tools are under the GPL. The format itself is specified in RFC 9639 (December 2024). This sheet also offers its own description of the FLAC layout as an ImHex pattern (flac.hexpat) and a Kaitai Struct file (flac.ksy)."
    }
   ],
   "articles": [],
@@ -3402,7 +3402,7 @@
    },
    {
     "q": "What is a .sqlite or .db file?",
-    "a": "It is a complete SQLite database, with every table, index and view, stored in one ordinary file. The extension does not change the format: .sqlite, .sqlite3, .db and .db3 files, and many app files with no extension at all, start with the same \"SQLite format 3\" header. You can open one with the sqlite3 command-line shell, for example sqlite3 file.db \".tables\", or open it on this page to see its bytes."
+    "a": "It is a complete SQLite database, with every table, index and view, stored in one ordinary file. The extension does not change the format: .sqlite, .sqlite3, .db and .db3 files, and many app files with no extension at all, start with the same \"SQLite format 3\" header. You can open one with the sqlite3 command-line shell, for example sqlite3 file.db \".tables\", or open it on this sheet to see its bytes."
    },
    {
     "q": "What fields are in the 100-byte SQLite header?",
@@ -3798,7 +3798,7 @@
    },
    {
     "q": "How do I open a .parquet file?",
-    "a": "Open it on this page to see the schema, the row groups, the statistics and the page headers; nothing is uploaded. Values are shown for pages that are not compressed. To get all rows, use DuckDB with SELECT * FROM 'file.parquet', or pandas with read_parquet. A text editor does not help, because the file is binary."
+    "a": "Open it on this sheet to see the schema, the row groups, the statistics and the page headers; nothing is uploaded. Values are shown for pages that are not compressed. To get all rows, use DuckDB with SELECT * FROM 'file.parquet', or pandas with read_parquet. A text editor does not help, because the file is binary."
    },
    {
     "q": "What does “Parquet magic bytes not found in footer” mean?",
@@ -3810,7 +3810,7 @@
    },
    {
     "q": "Why is Parquet smaller and faster than CSV?",
-    "a": "Values of one column are alike, so they compress well next to each other, and repeated texts are stored once in a dictionary. A query reads only the columns it names and skips row groups whose smallest and largest values rule them out. With few rows it is the other way round: the sample on this page has 1,667 bytes, and the same eight rows are 256 bytes as CSV."
+    "a": "Values of one column are alike, so they compress well next to each other, and repeated texts are stored once in a dictionary. A query reads only the columns it names and skips row groups whose smallest and largest values rule them out. With few rows it is the other way round: the sample on this sheet has 1,667 bytes, and the same eight rows are 256 bytes as CSV."
    },
    {
     "q": "Which compression does a Parquet file use?",
@@ -3966,7 +3966,7 @@
    },
    {
     "q": "How do I open a GGUF file?",
-    "a": "To chat with the model, load the file in LM Studio, start it with llama.cpp (llama cli -m model.gguf, llama-cli in older versions), or import it into Ollama with a Modelfile whose first line is FROM ./model.gguf. To see what is inside, open it on this page. The page takes files up to 512 MB. Of a larger model the start is enough: head -c 50000000 model.gguf > head.gguf keeps the metadata and the tensor list, and the page then says that the weights are missing."
+    "a": "To chat with the model, load the file in LM Studio, start it with llama.cpp (llama cli -m model.gguf, llama-cli in older versions), or import it into Ollama with a Modelfile whose first line is FROM ./model.gguf. To see what is inside, open it on this sheet. The page takes files up to 512 MB. Of a larger model the start is enough: head -c 50000000 model.gguf > head.gguf keeps the metadata and the tensor list, and the page then says that the weights are missing."
    },
    {
     "q": "What does Q4_K_M mean in a GGUF file name?",
@@ -3978,7 +3978,7 @@
    },
    {
     "q": "Is it safe to download a GGUF file?",
-    "a": "Safer than a PyTorch .pt or .bin file, because loading it does not run code from the file: it is numbers and text. Two risks remain. The program that reads it can have bugs, so keep it up to date. And tokenizer.chat_template is a small Jinja program: in 2024 a hole in llama-cpp-python (CVE-2024-34359) let such a template run commands. The template is shown on this page as text."
+    "a": "Safer than a PyTorch .pt or .bin file, because loading it does not run code from the file: it is numbers and text. Two risks remain. The program that reads it can have bugs, so keep it up to date. And tokenizer.chat_template is a small Jinja program: in 2024 a hole in llama-cpp-python (CVE-2024-34359) let such a template run commands. The template is shown on this sheet as text."
    },
    {
     "q": "What is the difference between GGUF and safetensors?",
@@ -3986,7 +3986,7 @@
    },
    {
     "q": "Why does llama.cpp say “invalid magic characters”?",
-    "a": "The file does not start with the letters GGUF. If the message shows “vers”, the file is not the model but a Git LFS pointer, a text of about 130 bytes: run git lfs pull or download the file again. If it shows “<!DO”, a web page was saved instead. A download that stopped halfway still has the letters; the loader then complains about the data, and this page shows where the file ends."
+    "a": "The file does not start with the letters GGUF. If the message shows “vers”, the file is not the model but a Git LFS pointer, a text of about 130 bytes: run git lfs pull or download the file again. If it shows “<!DO”, a web page was saved instead. A download that stopped halfway still has the letters; the loader then complains about the data, and this sheet shows where the file ends."
    }
   ],
   "articles": [
@@ -4117,7 +4117,7 @@
    },
    {
     "q": "How do I open a PCAP file?",
-    "a": "Open it in Wireshark, or in a terminal with tcpdump -nn -r file.pcap. To see which byte means what, open it on this page: it names the headers of Ethernet, IPv4, IPv6, TCP, UDP, ICMP, ARP and DNS. The file is read in your browser and is not uploaded."
+    "a": "Open it in Wireshark, or in a terminal with tcpdump -nn -r file.pcap. To see which byte means what, open it on this sheet: it names the headers of Ethernet, IPv4, IPv6, TCP, UDP, ICMP, ARP and DNS. The file is read in your browser and is not uploaded."
    },
    {
     "q": "What is the difference between pcap and pcapng?",
@@ -5505,7 +5505,7 @@
    "links": [
     [
      "Microsoft Icons (ICONDIR / ICONDIRENTRY)",
-     "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10"
+     "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10)"
     ],
     [
      "Mozilla ICOFileHeaders.h (cursor hotspot fields)",
@@ -5574,7 +5574,7 @@
     "fileanatomy.com"
    ],
    [
-    "Microsoft Icons (ICONDIR / ICONDIRENTRY)",
+    "Microsoft icon format documentation",
     "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10)",
     "learn.microsoft.com"
    ],
@@ -5582,11 +5582,6 @@
     "Mozilla ICOFileHeaders.h (cursor hotspot fields)",
     "https://github.com/mozilla-firefox/firefox/blob/main/image/ICOFileHeaders.h",
     "github.com"
-   ],
-   [
-    "Microsoft icon format documentation",
-    "https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10",
-    "learn.microsoft.com"
    ]
   ],
   "posters": [
@@ -5862,7 +5857,7 @@
    },
    {
     "q": "How can I inspect an MP3 file in this lab?",
-    "a": "Open the file on this page to see the ID3v2 frames, the Xing/Info header, the first 5,000 MPEG frames with their header fields and the ID3v1 tag; bytes where sync is lost are marked as one field. Free-format bitrate, APEv2 tags and VBRI headers are not mapped, and the file is parsed in your browser without being uploaded."
+    "a": "Open the file on this sheet to see the ID3v2 frames, the Xing/Info header, the first 5,000 MPEG frames with their header fields and the ID3v1 tag; bytes where sync is lost are marked as one field. Free-format bitrate, APEv2 tags and VBRI headers are not mapped, and the file is parsed in your browser without being uploaded."
    }
   ],
   "articles": [],
@@ -6232,7 +6227,7 @@
    },
    {
     "q": "How do I see the files in a .deb without installing it?",
-    "a": "On Debian and Ubuntu, dpkg-deb -c package.deb lists them. A package whose tars end in .tar.gz or .tar.xz can also be read on this page: go to the Contents tab and press Open next to data.tar.gz or data.tar.xz. The Contents tab then lists the files the package installs, each with an Open button of its own. The control tar opens the same way and holds the control file and the maintainer scripts. The limit is 64 MB unpacked. The page does not unpack .tar.zst, which current Ubuntu packages use."
+    "a": "On Debian and Ubuntu, dpkg-deb -c package.deb lists them. A package whose tars end in .tar.gz or .tar.xz can also be read on this sheet: go to the Contents tab and press Open next to data.tar.gz or data.tar.xz. The Contents tab then lists the files the package installs, each with an Open button of its own. The control tar opens the same way and holds the control file and the maintainer scripts. The limit is 64 MB unpacked. The page does not unpack .tar.zst, which current Ubuntu packages use."
    }
   ],
   "articles": [
@@ -6375,7 +6370,7 @@
    },
    {
     "q": "How do I see which object files a static library holds?",
-    "a": "Open it on this page and go to the Contents tab: it lists every object file, and Open shows one of them; an ELF, Mach-O or COFF object appears with its headers and sections, and the Disassembly panel shows its x86 or AArch64 code. In a terminal, ar t libfoo.a lists the names, ar x libfoo.a takes the files out and nm libfoo.a prints their symbols."
+    "a": "Open it on this sheet and go to the Contents tab: it lists every object file, and Open shows one of them; an ELF, Mach-O or COFF object appears with its headers and sections, and the Disassembly panel shows its x86 or AArch64 code. In a terminal, ar t libfoo.a lists the names, ar x libfoo.a takes the files out and nm libfoo.a prints their symbols."
    },
    {
     "q": "What is the member named “/” or __.SYMDEF?",
@@ -6546,7 +6541,7 @@
    },
    {
     "q": "Can I run or open an .obj file directly?",
-    "a": "No. Its code still has empty addresses and it may call functions from other files, so Windows cannot start it. Link it first, for example with link.exe or lld-link. To look inside, open it on this page: the Disassembly panel shows x86 and ARM64 code. In a terminal, dumpbin /all file.obj lists the headers and tables and dumpbin /disasm file.obj the code; llvm-readobj and llvm-objdump -d do the same."
+    "a": "No. Its code still has empty addresses and it may call functions from other files, so Windows cannot start it. Link it first, for example with link.exe or lld-link. To look inside, open it on this sheet: the Disassembly panel shows x86 and ARM64 code. In a terminal, dumpbin /all file.obj lists the headers and tables and dumpbin /disasm file.obj the code; llvm-readobj and llvm-objdump -d do the same."
    },
    {
     "q": "What does /bigobj change in the file?",
@@ -6791,7 +6786,7 @@
    },
    {
     "q": "How do I open a .safetensors file?",
-    "a": "To use the model, put the file where your program looks for models, such as the models folder of ComfyUI, or load it in Python with safetensors.torch.load_file(\"model.safetensors\"). To see which tensors it holds, open it on this page. The page takes files up to 512 MB; of a larger one, the first megabytes are enough to read the header."
+    "a": "To use the model, put the file where your program looks for models, such as the models folder of ComfyUI, or load it in Python with safetensors.torch.load_file(\"model.safetensors\"). To see which tensors it holds, open it on this sheet. The page takes files up to 512 MB; of a larger one, the first megabytes are enough to read the header."
    },
    {
     "q": "Is safetensors safe? Can it contain a virus?",
@@ -7311,7 +7306,7 @@
    ],
    [
     "PS3.3 section C.12.1.1.2",
-    "https://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_C.12.1.1.2)",
+    "https://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_C.12.1.1.2",
     "dicom.nema.org"
    ],
    [
@@ -7612,7 +7607,7 @@
    },
    {
     "q": "How do I open a PSD file without Photoshop?",
-    "a": "GIMP and Krita open the layers, although some effects and text come out as plain pixels or are left out. Preview on a Mac shows the merged image. On this page you see the layer names, channels, masks and metadata of the file, but not the picture. The file stays on your computer."
+    "a": "GIMP and Krita open the layers, although some effects and text come out as plain pixels or are left out. Preview on a Mac shows the merged image. On this sheet you see the layer names, channels, masks and metadata of the file, but not the picture. The file stays on your computer."
    },
    {
     "q": "What is the difference between PSD and PSB?",
@@ -9478,7 +9473,7 @@
    },
    {
     "q": "How do I open a SWF file today?",
-    "a": "Adobe ended Flash Player on 31 December 2020 and browsers no longer run it. Ruffle, an open-source emulator, plays many movies in the browser and on the desktop. This page does not run a movie: it shows its bytes and opens the files inside."
+    "a": "Adobe ended Flash Player on 31 December 2020 and browsers no longer run it. Ruffle, an open-source emulator, plays many movies in the browser and on the desktop. This sheet does not run a movie: it shows its bytes and opens the files inside."
    },
    {
     "q": "How do I see the images and sounds inside a SWF file?",
@@ -9556,7 +9551,7 @@
     "id": "encoded",
     "file": "presets/encoded.7z",
     "label": "Encoded header (default)",
-    "note": "7-Zip’s default: the header itself is LZMA-compressed into a second packed stream, and the next header is only an Encoded header (0x17) with the streams info to unpack it. This page unpacks it for the Contents tab.",
+    "note": "7-Zip’s default: the header itself is LZMA-compressed into a second packed stream, and the next header is only an Encoded header (0x17) with the streams info to unpack it. This sheet unpacks it for the Contents tab.",
     "bytes": 368,
     "sha256": "ce58235914ef23c424cf872e016c06b310ca348d8c73085211577cc543daa202"
    },
@@ -9614,7 +9609,7 @@
    },
    {
     "q": "Why are the file names not readable in the bytes of most 7z archives?",
-    "a": "By default 7-Zip compresses the header too: the end of the file then holds an encoded header (property 0x17) that only describes a packed stream. The names are inside that stream, compressed with LZMA. This page unpacks it, checks its CRC-32 and lists the files in the Contents tab. Archives made with -mhc=off keep a plain header, whose fields you can see byte by byte. If the header was encrypted (-mhe=on), the names cannot be read without the password."
+    "a": "By default 7-Zip compresses the header too: the end of the file then holds an encoded header (property 0x17) that only describes a packed stream. The names are inside that stream, compressed with LZMA. This sheet unpacks it, checks its CRC-32 and lists the files in the Contents tab. Archives made with -mhc=off keep a plain header, whose fields you can see byte by byte. If the header was encrypted (-mhe=on), the names cannot be read without the password."
    },
    {
     "q": "Can I open the files in a 7z archive here?",
@@ -9756,7 +9751,7 @@
    },
    {
     "q": "Can I open the files in a RAR archive in this lab?",
-    "a": "Only files stored without compression (method 0). The Contents tab lists every file in the archive, and those have an Open button. The rows of the others give the reason: “compressed with RAR”, “encrypted” or “split across volumes”. Most RAR files are compressed, so you need a RAR program to read them; this page shows their names, sizes, dates and checksums."
+    "a": "Only files stored without compression (method 0). The Contents tab lists every file in the archive, and those have an Open button. The rows of the others give the reason: “compressed with RAR”, “encrypted” or “split across volumes”. Most RAR files are compressed, so you need a RAR program to read them; this sheet shows their names, sizes, dates and checksums."
    }
   ],
   "articles": [],
@@ -9937,7 +9932,7 @@
    },
    {
     "q": "How do I open one file from an ISO without mounting it?",
-    "a": "Open the image on this page, go to the Contents tab and press Open next to the file. The page shows that file with its own fields, and the button that starts with “← Back to” returns to the image. An archive on the disc opens the same way, one level at a time. The image stays in your browser and may be up to 512 MB. Interleaved files, whose data is stored in pieces, do not open."
+    "a": "Open the image on this sheet, go to the Contents tab and press Open next to the file. The page shows that file with its own fields, and the button that starts with “← Back to” returns to the image. An archive on the disc opens the same way, one level at a time. The image stays in your browser and may be up to 512 MB. Interleaved files, whose data is stored in pieces, do not open."
    }
   ],
   "articles": [],
@@ -9971,7 +9966,7 @@
    ],
    [
     "hybrid images",
-    "https://wiki.syslinux.org/wiki/index.php?title=Isohybrid)",
+    "https://wiki.syslinux.org/wiki/index.php?title=Isohybrid",
     "wiki.syslinux.org"
    ],
    [
@@ -10219,7 +10214,7 @@
    },
    {
     "q": "How do I open a .tar.xz file?",
-    "a": "On Linux and macOS, tar -xf archive.tar.xz unpacks it. On Windows, 7-Zip opens it in two steps, first the .xz and then the .tar. To look inside without unpacking, open the file on this page: the Contents tab lists the files of the tar, and Open shows one of them. This runs in your browser, nothing is uploaded, and it reaches the files within the first 64 MB of unpacked data."
+    "a": "On Linux and macOS, tar -xf archive.tar.xz unpacks it. On Windows, 7-Zip opens it in two steps, first the .xz and then the .tar. To look inside without unpacking, open the file on this sheet: the Contents tab lists the files of the tar, and Open shows one of them. This runs in your browser, nothing is uploaded, and it reaches the files within the first 64 MB of unpacked data."
    },
    {
     "q": "How do I recognise an XZ file by its bytes?",
@@ -10235,7 +10230,7 @@
    },
    {
     "q": "How do I check whether an XZ file is damaged?",
-    "a": "xz -t file.xz unpacks it without writing anything and reports damage; xz -lvv file.xz lists the blocks. This page checks the CRC-32 of the headers, the index and the footer, compares the index with the blocks, and unpacks up to 64 MB to compare the check of each block, a CRC-32, CRC-64 or SHA-256. “Unexpected end of input” means that the file is cut short, most often by an incomplete download."
+    "a": "xz -t file.xz unpacks it without writing anything and reports damage; xz -lvv file.xz lists the blocks. This sheet checks the CRC-32 of the headers, the index and the footer, compares the index with the blocks, and unpacks up to 64 MB to compare the check of each block, a CRC-32, CRC-64 or SHA-256. “Unexpected end of input” means that the file is cut short, most often by an incomplete download."
    },
    {
     "q": "Can one byte of an XZ file be read without unpacking all of it?",
@@ -10373,7 +10368,7 @@
    },
    {
     "q": "How do I open a UDF image?",
-    "a": "Current versions of Windows, macOS and Linux can read UDF, so they can usually mount the image like any other .iso file. If the system refuses it, open it on this page: the Contents tab lists the files with their sizes, its Open button shows a file without mounting the image, and the byte map shows which descriptor is damaged. The image stays in your browser, and files up to 512 MB can be opened."
+    "a": "Current versions of Windows, macOS and Linux can read UDF, so they can usually mount the image like any other .iso file. If the system refuses it, open it on this sheet: the Contents tab lists the files with their sizes, its Open button shows a file without mounting the image, and the byte map shows which descriptor is damaged. The image stays in your browser, and files up to 512 MB can be opened."
    },
    {
     "q": "How do I recognise a UDF image from its bytes?",
@@ -10389,7 +10384,7 @@
    },
    {
     "q": "Why does a UDF image say that its anchor is missing?",
-    "a": "Usually because the image was cut. UDF asks for an anchor in at least two of three places: sector 256, the last sector N, and sector N - 256. A copy that stopped early keeps the first and loses the other. This page then reports a missing closing record when everything else is there, and a broken file when data is gone too. A disc that is still open for writing may have only one anchor, and that is allowed."
+    "a": "Usually because the image was cut. UDF asks for an anchor in at least two of three places: sector 256, the last sector N, and sector N - 256. A copy that stopped early keeps the first and loses the other. This sheet then reports a missing closing record when everything else is there, and a broken file when data is gone too. A disc that is still open for writing may have only one anchor, and that is allowed."
    }
   ],
   "articles": [
@@ -10521,7 +10516,7 @@
    },
    {
     "q": "Where are the files an MSI installs?",
-    "a": "Usually in cabinet (.cab) files, either embedded as streams named in the Media table or next to the .msi. The File, Component and Directory tables say where each file goes. On this page the Contents tab lists the streams and Open shows the bytes of one, but the files inside a cabinet are not unpacked."
+    "a": "Usually in cabinet (.cab) files, either embedded as streams named in the Media table or next to the .msi. The File, Component and Directory tables say where each file goes. On this sheet the Contents tab lists the streams and Open shows the bytes of one, but the files inside a cabinet are not unpacked."
    }
   ],
   "articles": [
@@ -10825,7 +10820,7 @@
    },
    {
     "q": "What is different in glTF 1.0?",
-    "a": "Objects refer to each other by ID instead of by index, because the top-level collections are dictionaries. Materials name a technique, which joins a vertex and a fragment shader written in GLSL; glTF 2.0 replaced these with physically based materials. The binary form is an extension, KHR_binary_glTF, with the media type model/gltf.binary: a 20-byte header with version 1, the JSON and one body, without chunks. A program that reads only 2.0 cannot open such a file. This page reads both and shows the version in the asset field."
+    "a": "Objects refer to each other by ID instead of by index, because the top-level collections are dictionaries. Materials name a technique, which joins a vertex and a fragment shader written in GLSL; glTF 2.0 replaced these with physically based materials. The binary form is an extension, KHR_binary_glTF, with the media type model/gltf.binary: a 20-byte header with version 1, the JSON and one body, without chunks. A program that reads only 2.0 cannot open such a file. This sheet reads both and shows the version in the asset field."
    }
   ],
   "articles": [],
@@ -10959,7 +10954,7 @@
   "faq": [
    {
     "q": "How do I recognise a binary or an ASCII FBX file?",
-    "a": "A binary FBX starts with the text \"Kaydara FBX Binary\", two spaces, a zero byte, 1A 00 (1A 01 in a big-endian file) and a 32-bit version such as 7400 (FBX 7.4). An ASCII FBX is plain text. It usually starts with a comment such as \"; FBX 7.4.0 project file\", and its first statement is FBXHeaderExtension: {. This page reads both forms."
+    "a": "A binary FBX starts with the text \"Kaydara FBX Binary\", two spaces, a zero byte, 1A 00 (1A 01 in a big-endian file) and a 32-bit version such as 7400 (FBX 7.4). An ASCII FBX is plain text. It usually starts with a comment such as \"; FBX 7.4.0 project file\", and its first statement is FBXHeaderExtension: {. This sheet reads both forms."
    },
    {
     "q": "How is an FBX file organised?",
@@ -10991,7 +10986,7 @@
    },
    {
     "q": "Why does an FBX polygon list hold negative numbers?",
-    "a": "A negative number ends a polygon. PolygonVertexIndex lists the corners of all polygons in a row, and the last corner of each is stored as -(index) - 1. In the text sample on this page the first polygon is 0, 2, 3, -2, so its corners are the vertices 0, 2, 3 and 1. The minus 1 is there because vertex 0 could not be marked otherwise. The binary form uses the same numbers."
+    "a": "A negative number ends a polygon. PolygonVertexIndex lists the corners of all polygons in a row, and the last corner of each is stored as -(index) - 1. In the text sample on this sheet the first polygon is 0, 2, 3, -2, so its corners are the vertices 0, 2, 3 and 1. The minus 1 is there because vertex 0 could not be marked otherwise. The binary form uses the same numbers."
    }
   ],
   "articles": [
@@ -11528,7 +11523,7 @@
    },
    {
     "q": "How do I open an STL file?",
-    "a": "To see the shape, open it in a slicer such as PrusaSlicer or Cura, in Blender or in a CAD program. To see what is inside, open it on this page: it shows the triangle count, the bounding box and every triangle with its bytes. The file stays on your computer."
+    "a": "To see the shape, open it in a slicer such as PrusaSlicer or Cura, in Blender or in a CAD program. To see what is inside, open it on this sheet: it shows the triangle count, the bounding box and every triangle with its bytes. The file stays on your computer."
    },
    {
     "q": "What is the difference between binary and ASCII STL?",
@@ -11536,11 +11531,11 @@
    },
    {
     "q": "How do I tell whether an STL file is binary or ASCII?",
-    "a": "Do not trust the first word alone. ASCII files start with “solid”, but some binary files have that word in their header too. Read the 32-bit little-endian number at offset 80: if 84 + 50 × that number is the file size, the file is binary. This page uses the same test."
+    "a": "Do not trust the first word alone. ASCII files start with “solid”, but some binary files have that word in their header too. Read the 32-bit little-endian number at offset 80: if 84 + 50 × that number is the file size, the file is binary. This sheet uses the same test."
    },
    {
     "q": "Does an STL file store units such as millimetres or inches?",
-    "a": "No. The coordinates are plain numbers. When a model comes out 25.4 times too small or too large, one program wrote inches and the other read millimetres. The bounding box on this page shows the size in the units of the file: compare it with the size the part should have and scale the model."
+    "a": "No. The coordinates are plain numbers. When a model comes out 25.4 times too small or too large, one program wrote inches and the other read millimetres. The bounding box on this sheet shows the size in the units of the file: compare it with the size the part should have and scale the model."
    },
    {
     "q": "Why is my STL file so large?",
@@ -11552,7 +11547,7 @@
    },
    {
     "q": "What does a wrong normal in an STL file mean?",
-    "a": "The stored direction and the order of the three corners say different things about which side is outside. Some programs use the normal, others only the order, so the part may look inside out in one of them. This page compares the two for every triangle. A normal of 0, 0, 0 is no fault in practice: the reader computes it from the corners."
+    "a": "The stored direction and the order of the three corners say different things about which side is outside. Some programs use the normal, others only the order, so the part may look inside out in one of them. This sheet compares the two for every triangle. A normal of 0, 0, 0 is no fault in practice: the reader computes it from the corners."
    }
   ],
   "articles": [
@@ -11693,7 +11688,7 @@
    },
    {
     "q": "Are Quake and Half-Life WAD files the same format?",
-    "a": "No: they are texture archives with their own magic, WAD2 for Quake and WAD3 for Half-Life. The 12-byte header has the same layout (magic, lump count, directory offset), but each directory entry is 32 bytes: offset, stored size, full size, a type byte, a compression byte, 2 padding bytes and a 16-byte name. This page maps only Doom-style IWAD and PWAD files."
+    "a": "No: they are texture archives with their own magic, WAD2 for Quake and WAD3 for Half-Life. The 12-byte header has the same layout (magic, lump count, directory offset), but each directory entry is 32 bytes: offset, stored size, full size, a type byte, a compression byte, 2 padding bytes and a 16-byte name. This sheet maps only Doom-style IWAD and PWAD files."
    }
   ],
   "articles": [
@@ -12721,7 +12716,7 @@
    ],
    [
     "IDST",
-    "https://github.com/ValveSoftware/halflife/blob/master/utils/studiomdl/studiomdl.h)",
+    "https://github.com/ValveSoftware/halflife/blob/master/utils/studiomdl/studiomdl.h",
     "github.com"
    ]
   ],
@@ -12763,7 +12758,7 @@
     "id": "allow",
     "file": "presets/allow.pud",
     "label": "Map with an ALOW section",
-    "note": "An 8x8 swamp map with a 384-byte ALOW section of allowed units, spells and upgrades, all bits set. This page keeps it as one field and the next section is read through its length.",
+    "note": "An 8x8 swamp map with a 384-byte ALOW section of allowed units, spells and upgrades, all bits set. This sheet keeps it as one field and the next section is read through its length.",
     "bytes": 1112,
     "sha256": "b13e1f5dbfae97784610be7d9b844c82548f359d7a254d121c21be2be2486587"
    }
@@ -12950,19 +12945,19 @@
    },
    {
     "q": "How do I open an .lzma file?",
-    "a": "xz -d file.lzma or lzma -d file.lzma unpacks it on Linux and macOS, and 7-Zip opens it on Windows. For a .tar.lzma, tar -xf archive.tar.lzma works where xz is installed. To look inside without unpacking, open the file on this page: the Contents tab lists the files of the tar, or the one file it holds, and Open shows one of them. This runs in your browser and reaches the first 64 MB of unpacked data."
+    "a": "xz -d file.lzma or lzma -d file.lzma unpacks it on Linux and macOS, and 7-Zip opens it on Windows. For a .tar.lzma, tar -xf archive.tar.lzma works where xz is installed. To look inside without unpacking, open the file on this sheet: the Contents tab lists the files of the tar, or the one file it holds, and Open shows one of them. This runs in your browser and reaches the first 64 MB of unpacked data."
    },
    {
     "q": "How do I recognise an .lzma file by its bytes?",
-    "a": "It has no signature. Most files start with 5D 00 00, because 5D stands for the usual settings lc 3, lp 0 and pb 2, and the dictionary size after it is usually a power of two. This page asks for more: a valid settings byte, a dictionary size that xz accepts, an unpacked size under 256 GiB or eight FF bytes, then a zero byte and a start that an encoder can write. A file that passes all this by chance is possible, but rare."
+    "a": "It has no signature. Most files start with 5D 00 00, because 5D stands for the usual settings lc 3, lp 0 and pb 2, and the dictionary size after it is usually a power of two. This sheet asks for more: a valid settings byte, a dictionary size that xz accepts, an unpacked size under 256 GiB or eight FF bytes, then a zero byte and a start that an encoder can write. A file that passes all this by chance is possible, but rare."
    },
    {
     "q": "What is in the 13-byte header?",
-    "a": "Byte 0 holds the settings as (pb × 5 + lp) × 9 + lc. Bytes 1 to 4 are the dictionary size and bytes 5 to 12 the unpacked size, both little-endian. A program that packs a stream does not know the size when it writes the header; it puts eight FF bytes there and closes the data with an end marker. The sample on this page is such a file, and xz always writes them that way."
+    "a": "Byte 0 holds the settings as (pb × 5 + lp) × 9 + lc. Bytes 1 to 4 are the dictionary size and bytes 5 to 12 the unpacked size, both little-endian. A program that packs a stream does not know the size when it writes the header; it puts eight FF bytes there and closes the data with an end marker. The sample on this sheet is such a file, and xz always writes them that way."
    },
    {
     "q": "How do I check whether an .lzma file is damaged?",
-    "a": "Only by unpacking it, as xz -t file.lzma does, and even then without proof: the format has no checksum. A changed byte turns what follows into nonsense, and that usually leads to an impossible copy or a wrong end, which this page reports. The bytes that came out before that point may already be wrong. If you still have the original, compare the two, or pack it as .xz, which carries a check."
+    "a": "Only by unpacking it, as xz -t file.lzma does, and even then without proof: the format has no checksum. A changed byte turns what follows into nonsense, and that usually leads to an impossible copy or a wrong end, which this sheet reports. The bytes that came out before that point may already be wrong. If you still have the original, compare the two, or pack it as .xz, which carries a check."
    },
    {
     "q": "What is the difference between .lzma and .xz?",
@@ -13096,7 +13091,7 @@
    },
    {
     "q": "Is NBT big-endian or little-endian?",
-    "a": "Java edition NBT is big-endian: name lengths, integers, floats and counts are stored most significant byte first. Bedrock edition stores the same tags little-endian, and its network form uses variable-length integers, so a Java reader cannot open Bedrock files without switching byte order. The name length 14 is 00 0E in Java edition and 0E 00 in Bedrock edition. This page reads both file forms and tells them apart by the first names; it does not read the network form."
+    "a": "Java edition NBT is big-endian: name lengths, integers, floats and counts are stored most significant byte first. Bedrock edition stores the same tags little-endian, and its network form uses variable-length integers, so a Java reader cannot open Bedrock files without switching byte order. The name length 14 is 00 0E in Java edition and 0E 00 in Bedrock edition. This sheet reads both file forms and tells them apart by the first names; it does not read the network form."
    },
    {
     "q": "Where are the NBT files in Minecraft?",
@@ -13112,7 +13107,7 @@
    },
    {
     "q": "How do I read a Bedrock level.dat or .mcstructure file?",
-    "a": "Open it here as it is: neither is compressed. A Bedrock level.dat has 8 bytes in front of the NBT, a version and the length of the data, both 32-bit little-endian. The sample on this page starts 0A 00 00 00 B1 00 00 00: version 10 and 177 bytes, and the root tag 0A is at offset 8. A tool that expects plain NBT must skip those 8 bytes. A .mcstructure file has no such header. It holds the size of the structure, block_indices for each block position and a palette of block names."
+    "a": "Open it here as it is: neither is compressed. A Bedrock level.dat has 8 bytes in front of the NBT, a version and the length of the data, both 32-bit little-endian. The sample on this sheet starts 0A 00 00 00 B1 00 00 00: version 10 and 177 bytes, and the root tag 0A is at offset 8. A tool that expects plain NBT must skip those 8 bytes. A .mcstructure file has no such header. It holds the size of the structure, block_indices for each block position and a palette of block names."
    }
   ],
   "articles": [
@@ -13343,11 +13338,11 @@
     ],
     [
      "Microsoft Visual FoxPro: Table File Structure (.dbc, .dbf, .frx, .lbx, .mnx, .pjx, .scx, .vcx)",
-     "https://learn.microsoft.com/en-us/previous-versions/visualstudio/foxpro/st4a0s68(v=vs.80"
+     "https://learn.microsoft.com/en-us/previous-versions/visualstudio/foxpro/st4a0s68(v=vs.80)"
     ],
     [
      "Microsoft Visual FoxPro: RECCOUNT( ) Function",
-     "https://learn.microsoft.com/en-us/previous-versions/ctf3dt6d(v=vs.90"
+     "https://learn.microsoft.com/en-us/previous-versions/ctf3dt6d(v=vs.90)"
     ]
    ]
   },
@@ -13496,11 +13491,11 @@
    },
    {
     "q": "How do I open an .mca file?",
-    "a": "Minecraft opens it itself when the file is in the region folder of a world. To see what is inside, open it on this page: it lists the chunks with their positions, times, sizes and compression, checks their data and stays in your browser. The blocks are NBT data inside the compressed chunks. To read them, press Open next to a chunk in the Contents tab: it opens as NBT, with every tag. This works for gzip, zlib and uncompressed chunks, not for LZ4 or for data in a .mcc file. The page does not draw the blocks and does not edit the file. For that you need a world editor."
+    "a": "Minecraft opens it itself when the file is in the region folder of a world. To see what is inside, open it on this sheet: it lists the chunks with their positions, times, sizes and compression, checks their data and stays in your browser. The blocks are NBT data inside the compressed chunks. To read them, press Open next to a chunk in the Contents tab: it opens as NBT, with every tag. This works for gzip, zlib and uncompressed chunks, not for LZ4 or for data in a .mcc file. The page does not draw the blocks and does not edit the file. For that you need a world editor."
    },
    {
     "q": "Which region file holds a given chunk?",
-    "a": "Divide the chunk’s x and z by 32 and round down: chunk 33, -32 is in r.1.-1.mca. For block coordinates, divide by 512. The remainder gives the place inside the file: 33 mod 32 = 1 and -32 mod 32 = 0, so the table index is 1 + 32 × 0 = 1 and the entry is at byte 4 × 1 = 4. This is the first chunk of the sample on this page. Round towards minus infinity, not towards zero, or negative chunks end up in the wrong file."
+    "a": "Divide the chunk’s x and z by 32 and round down: chunk 33, -32 is in r.1.-1.mca. For block coordinates, divide by 512. The remainder gives the place inside the file: 33 mod 32 = 1 and -32 mod 32 = 0, so the table index is 1 + 32 × 0 = 1 and the entry is at byte 4 × 1 = 4. This is the first chunk of the sample on this sheet. Round towards minus infinity, not towards zero, or negative chunks end up in the wrong file."
    },
    {
     "q": "How is a chunk stored in a region file?",
@@ -13508,7 +13503,7 @@
    },
    {
     "q": "What is the difference between .mca and .mcr?",
-    "a": "The container is the same: two tables, then chunks in 4,096-byte sectors. What changed is the NBT inside the chunks. McRegion (.mcr) came with Beta 1.3 and stores a chunk as one column of 128 blocks. Anvil (.mca) replaced it in Java edition 1.2.1: it divides a chunk into sections of 16×16×16 blocks and allows more height and more kinds of block. This page reads both."
+    "a": "The container is the same: two tables, then chunks in 4,096-byte sectors. What changed is the NBT inside the chunks. McRegion (.mcr) came with Beta 1.3 and stores a chunk as one column of 128 blocks. Anvil (.mca) replaced it in Java edition 1.2.1: it divides a chunk into sections of 16×16×16 blocks and allows more height and more kinds of block. This sheet reads both."
    },
    {
     "q": "Does an .mca file have a magic number?",
@@ -13610,7 +13605,7 @@
    "links": [
     [
      "ModdingWiki: PAK Format (Westwood)",
-     "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood"
+     "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood)"
     ],
     [
      "OpenDUNE `src/file.c`",
@@ -13633,7 +13628,7 @@
    },
    {
     "q": "Why do some PAK tables end with the file size instead of zero?",
-    "a": "The oldest Westwood PAK layout, used by Eye of the Beholder (1991), writes a last offset equal to the archive size, so the last file’s size follows the same rule as the others; Dune II writes 0. This page accepts both. The \"Table ended by the file size\" preset ends its table with 0x46, its own length of 70 bytes."
+    "a": "The oldest Westwood PAK layout, used by Eye of the Beholder (1991), writes a last offset equal to the archive size, so the last file’s size follows the same rule as the others; Dune II writes 0. This sheet accepts both. The \"Table ended by the file size\" preset ends its table with 0x46, its own length of 70 bytes."
    },
    {
     "q": "Are PAK file names case-sensitive or longer than 12 characters?",
@@ -13658,7 +13653,7 @@
     "fileanatomy.com"
    ],
    [
-    "ModdingWiki: PAK Format (Westwood)",
+    "Westwood PAK file format",
     "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood)",
     "moddingwiki.shikadi.net"
    ],
@@ -13666,11 +13661,6 @@
     "OpenDUNE file and PAK archive reader",
     "https://github.com/OpenDUNE/OpenDUNE/blob/master/src/file.c",
     "github.com"
-   ],
-   [
-    "Westwood PAK file format",
-    "https://moddingwiki.shikadi.net/wiki/PAK_Format_(Westwood",
-    "moddingwiki.shikadi.net"
    ]
   ],
   "posters": [],
@@ -13767,7 +13757,7 @@
    },
    {
     "q": "How is the AGG file name hash computed?",
-    "a": "The name is read from its last character to its first and each character is upper-cased. For each one the 32-bit hash is rotated left by 5 bits, the character is added to a running sum, and the sum plus the character is added to the hash. README.TXT gives 0x9266B958, the first entry of this page's sample."
+    "a": "The name is read from its last character to its first and each character is upper-cased. For each one the 32-bit hash is rotated left by 5 bits, the character is added to a running sum, and the sum plus the character is added to the hash. README.TXT gives 0x9266B958, the first entry of this sheet's sample."
    },
    {
     "q": "Are files in an AGG archive compressed?",
@@ -13775,7 +13765,7 @@
    },
    {
     "q": "Is the first Heroes of Might and Magic AGG the same format?",
-    "a": "No. HEROES.AGG from the first game uses 14-byte table entries, with a 16-bit field and the size stored twice instead of an offset, so this page maps only the Heroes II layout with 12-byte entries and 15-byte names."
+    "a": "No. HEROES.AGG from the first game uses 14-byte table entries, with a 16-bit field and the size stored twice instead of an offset, so this sheet maps only the Heroes II layout with 12-byte entries and 15-byte names."
    }
   ],
   "articles": [
@@ -14165,11 +14155,11 @@
    },
    {
     "q": "Can I download ftl.dat here?",
-    "a": "No: ftl.dat is part of the game and this lab does not distribute game files. The sample on this page is a synthetic 332-byte archive with 4 index slots and 3 small text files, made only to show the layout. If your ftl.dat is missing or broken by a mod, restore it from your store, for example with Verify integrity of game files on Steam, or reinstall the game."
+    "a": "No: ftl.dat is part of the game and this lab does not distribute game files. The sample on this sheet is a synthetic 332-byte archive with 4 index slots and 3 small text files, made only to show the layout. If your ftl.dat is missing or broken by a mod, restore it from your store, for example with Verify integrity of game files on Steam, or reinstall the game."
    },
    {
     "q": "How do I open or inspect an FTL .dat file?",
-    "a": "For data.dat and resource.dat from versions before 1.6.1, open the file here: every index slot and every entry’s size, path and data are mapped to their bytes, and the file stays in your browser. Extracting a file means copying its data bytes out under its path, because nothing is compressed. ftl.dat from 1.6.1 and later starts with PKG and a newline byte; this page does not parse that format, so use a mod tool that supports it."
+    "a": "For data.dat and resource.dat from versions before 1.6.1, open the file here: every index slot and every entry’s size, path and data are mapped to their bytes, and the file stays in your browser. Extracting a file means copying its data bytes out under its path, because nothing is compressed. ftl.dat from 1.6.1 and later starts with PKG and a newline byte; this sheet does not parse that format, so use a mod tool that supports it."
    }
   ],
   "articles": [
@@ -14280,7 +14270,7 @@
     ],
     [
      "Frame List",
-     "https://gtamods.com/wiki/Frame_List_(RW_Section"
+     "https://gtamods.com/wiki/Frame_List_(RW_Section)"
     ],
     [
      "Geometry",
@@ -14292,11 +14282,11 @@
     ],
     [
      "Atomic",
-     "https://gtamods.com/wiki/Atomic_(RW_Section"
+     "https://gtamods.com/wiki/Atomic_(RW_Section)"
     ],
     [
      "Texture Dictionary",
-     "https://gtamods.com/wiki/Texture_Dictionary_(RW_Section"
+     "https://gtamods.com/wiki/Texture_Dictionary_(RW_Section)"
     ],
     [
      "librw",

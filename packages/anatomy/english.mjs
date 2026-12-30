@@ -9,7 +9,8 @@ export const here = (s) => s
   .replace(/\bjoined the site later\b/g, "were added to File Anatomy later")
   .replace(/\b(on|to|for) this site\b/g, (m, w) => (w === "on" ? "in" : w) + " this lab")
   .replace(/\b([Tt]he|[Tt]his) site\b/g, "$1 lab")
-  .replace(/\bthis project\b/g, "File Anatomy");
+  .replace(/\bthis project\b/g, "File Anatomy")
+  .replace(/\b([Tt])his page\b/g, "$1his sheet");
 
 /** One article as Markdown: without its front matter, and with links that work in the book. A link to a format becomes anatomy:KEY,
  *  one to another article anatomy-article:SLUG. Links to the website's glossary and tools keep only their words. */

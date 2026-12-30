@@ -1,4 +1,5 @@
 from lib import *
+from more import SHELF
 import base64, hashlib
 from pathlib import Path
 import samples
@@ -644,6 +645,17 @@ for label, img in (('gradient+grain', make_gradient()),
     '''),
     P('Run it on a raw file of your own camera, if it writes any. A ProRAW file has no filter pattern, because it is no longer a mosaic.'),
 
+    H2('Picture files', 'picture-files'),
+    P('Use this reference to see how 23 picture and colour formats lay out their bytes. The chapter teaches [PNG](#images/png), [JPEG](#images/jpeg), [HEIC and AVIF](#images/heic) and [how to choose between them](#images/which-format); TIFF also has a byte-explorer lab in [the poster explorer](#posters/explorer).'),
+    TABLE(('Group', 'Formats', 'What to look for'), [
+        ('Everyday', 'PNG, JPEG, GIF, WebP, HEIC, AVIF, SVG', 'Chunks with CRCs (PNG), marker segments (JPEG), colour-table blocks (GIF), RIFF (WebP), ISO boxes (HEIC, AVIF) or XML text (SVG).'),
+        ('Desktop and print', 'BMP, ICO, TIFF, PSD, ICC profile', 'Windows bitmap headers and icon directories (BMP, ICO), IFD tag tables (TIFF), `8BPS` layers (PSD) or a 128-byte colour header (ICC).'),
+        ('Medicine and maps', 'DICOM, NITF', 'A 128-byte preamble and `DICM` data elements (DICOM), or fixed-width ASCII headers and segment tables (NITF).'),
+        ('Games and graphics cards', 'DDS, TGA, PSX TIM', '`DDS ` mipmap headers (DDS), an 18-byte header with raw or RLE pixels (TGA), or PlayStation CLUT and image blocks (PSX TIM).'),
+        ('From the past', 'PCX, DCX, PIF, WMF, XWD, GIMP brush', 'RLE scan lines and page tables (PCX, DCX, PIF), GDI drawing records (WMF), X11 dumps (XWD) or big-endian brush pixels (GIMP brush).'),
+    ]),
+    SHELF('images#picture-files', 'Choose a format to inspect its bytes, or compare a file from your computer.'),
+
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Sources, read on 28 December 2026:'),
     UL('[EMVA 1288, release 4.0](https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf): how a sensor turns light into numbers',
@@ -699,7 +711,7 @@ terms = [
 ]
 
 CHAPTER = chapter('images', 'Digital Images: From Light to Numbers',
-                  'How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.', 'sound', 180,
+                  'How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.', 'sound', 185,
                   ['Follow a pixel from photons to number, and say what clipping loses',
                    'Demosaic a Bayer grid, and explain false colour',
                    'Convert between sRGB values and light',

@@ -73,12 +73,12 @@ Chapter: Digital Images: From Light to Numbers (exists: only the section below i
 
 **BMP** · .bmp, .dib. Windows bitmap: a file header, a DIB header that names its version, an optional colour table and rows of pixels.
 
-- Specification: [Microsoft BITMAPINFOHEADER / BITMAPV5HEADER](https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-structures), [Windows CE BITMAPINFOHEADER (BI_ALPHABITFIELDS)](https://learn.microsoft.com/en-us/previous-versions/windows/embedded/aa452885(v=msdn.10), [Mozilla BMPHeaders.h (52 and 56-byte headers)](https://raw.githubusercontent.com/mozilla-firefox/firefox/main/image/BMPHeaders.h)
+- Specification: [Microsoft BITMAPINFOHEADER / BITMAPV5HEADER](https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-structures), [Windows CE BITMAPINFOHEADER (BI_ALPHABITFIELDS)](https://learn.microsoft.com/en-us/previous-versions/windows/embedded/aa452885(v=msdn.10)), [Mozilla BMPHeaders.h (52 and 56-byte headers)](https://raw.githubusercontent.com/mozilla-firefox/firefox/main/image/BMPHeaders.h)
 - Samples: 8-bit palette (94 bytes); 24-bit (246 bytes); 1-bit monochrome (94 bytes); 16-bit RGB565 (266 bytes); 32-bit with alpha (394 bytes); RLE8 compressed (1,118 bytes)
 
 **ICO** · .ico, .cur. Windows icon or cursor: a directory of sizes, each pointing to a BMP-style image or a full PNG.
 
-- Specification: [Microsoft Icons (ICONDIR / ICONDIRENTRY)](https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10), [Mozilla ICOFileHeaders.h (cursor hotspot fields)](https://github.com/mozilla-firefox/firefox/blob/main/image/ICOFileHeaders.h)
+- Specification: [Microsoft Icons (ICONDIR / ICONDIRENTRY)](https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10)), [Mozilla ICOFileHeaders.h (cursor hotspot fields)](https://github.com/mozilla-firefox/firefox/blob/main/image/ICOFileHeaders.h)
 - Samples: BMP + PNG icon (1,399 bytes); Two BMP sizes (486 bytes); PNG only (115 bytes); Cursor (.cur) (350 bytes)
 
 **TIFF** · .tif, .tiff, .exif. Tagged Image File Format, the same structure Exif metadata uses: an 8-byte header with the byte order (II or MM), the number 42 and the offset of IFD0. Each IFD lists 12-byte tag entries and the next IFD offset; strip offsets and byte counts point to the pixels.

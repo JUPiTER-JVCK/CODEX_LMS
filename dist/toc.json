@@ -5604,7 +5604,7 @@
    "sub": "How light becomes numbers, how PNG keeps them lossless and JPEG, HEIC and AVIF compress them, and how to develop a raw file yourself.",
    "part": "algo",
    "section": "Representing data",
-   "time": 180,
+   "time": 185,
    "level": "intermediate",
    "sections": [
     {
@@ -5680,6 +5680,11 @@
     {
      "id": "real",
      "text": "See it for real",
+     "level": 2
+    },
+    {
+     "id": "picture-files",
+     "text": "Picture files",
      "level": 2
     },
     {

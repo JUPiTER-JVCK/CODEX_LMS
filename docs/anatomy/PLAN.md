@@ -3,7 +3,7 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 >
-> **Status:** Gate 2 approved (29 December 2026); `main` (`383d8be`, PR #124) merged and all six viewer fixes applied. Starting Phase 2 (`images`, `video`, `codes`, `file-reference`).
+> **Status:** Phase 2 in progress — `images#picture-files` (23 formats) complete and reviewed (`PASS`). Next: `video#video-files`, `codes#codec-files`, `file-reference`.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.

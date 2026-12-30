@@ -51,6 +51,22 @@ function refs(index, web) {
   console.log(Object.values(out).filter((x) => x.topic).length + " formats found in the reading folder, " + Object.values(out).reduce((n, x) => n + x.links.length, 0) + " web links");
 }
 
+function mdLinks(body) {
+  const out = [];
+  const re = /\[([^\]]+)\]\((https?:)/g;
+  let m;
+  while ((m = re.exec(body))) {
+    let i = m.index + m[0].length, depth = 1;
+    while (i < body.length && depth > 0 && !/\s/.test(body[i])) {
+      if (body[i] === "(") depth++;
+      else if (body[i] === ")") depth--;
+      i++;
+    }
+    if (depth === 0) out.push([m[1], m[2] + body.slice(m.index + m[0].length, i - 1)]);
+  }
+  return out;
+}
+
 /** The section of SPEC.md: which specification, what the parser maps, what it leaves out. */
 function spec(name) {
   const at = specs.search(new RegExp(`^### ${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=[ \\n])`, "m"));
@@ -61,7 +77,7 @@ function spec(name) {
   const [before, limits = ""] = body.split(/\n?^Limits:?[ \t]*/m);
   const items = (s) => s.split("\n").filter((l) => /^- /.test(l)).map((l) => l.slice(2));
   const intro = before.split("\n").filter((l) => l.trim() && !/^- /.test(l) && !/^Mapped structures:$/.test(l));
-  return { intro, mapped: items(before), limits: items(limits).length ? items(limits) : limits.trim() ? [limits.trim()] : [], links: [...body.matchAll(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g)].map(([, a, b]) => [a, b]) };
+  return { intro, mapped: items(before), limits: items(limits).length ? items(limits) : limits.trim() ? [limits.trim()] : [], links: mdLinks(body) };
 }
 
 export function catalogue() {
