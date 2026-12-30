@@ -552,11 +552,6 @@
    "MIDI Association Standard MIDI Files specification",
    "https://midi.org/standard-midi-files-specification",
    "midi.org"
-  ],
-  [
-   "Apache Tika media type definitions",
-   "https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml",
-   "raw.githubusercontent.com"
   ]
  ],
  "imhex": [

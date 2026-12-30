@@ -57,7 +57,6 @@ if __name__ == "__main__":
             ("openZIM File Format", "https://wiki.openzim.org/wiki/ZIM_file_format"),
             ("openZIM Metadata", "https://wiki.openzim.org/wiki/Metadata"),
             ("openZIM Python binding examples", "https://raw.githubusercontent.com/openzim/python-libzim/main/README.md"),
-            ("Apache Tika media type definitions", "https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml"),
         ],
         imhex_topic="Archives/ZIM",
         posters=[],

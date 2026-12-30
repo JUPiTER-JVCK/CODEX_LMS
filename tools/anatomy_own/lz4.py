@@ -56,7 +56,6 @@ if __name__ == "__main__":
             ("LZ4 Frame Format", "https://raw.githubusercontent.com/lz4/lz4/dev/doc/lz4_Frame_format.md"),
             ("LZ4 Block Format", "https://raw.githubusercontent.com/lz4/lz4/dev/doc/lz4_Block_format.md"),
             ("xxHash specification", "https://raw.githubusercontent.com/Cyan4973/xxHash/dev/doc/xxhash_spec.md"),
-            ("Apache Tika media type definitions", "https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml"),
         ],
         imhex_topic="Compression/LZ4",
         posters=["lz4"],

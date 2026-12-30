@@ -317,11 +317,6 @@
    "bzip2 reference manual",
    "https://sourceware.org/git/?p=bzip2.git;a=blob_plain;f=manual.xml;hb=HEAD",
    "sourceware.org"
-  ],
-  [
-   "Apache Tika media type definitions",
-   "https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml",
-   "raw.githubusercontent.com"
   ]
  ],
  "imhex": [],

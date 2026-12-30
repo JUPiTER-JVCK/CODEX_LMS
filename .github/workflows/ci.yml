@@ -160,6 +160,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Book-authored sheets match their source
+        run: |
+          for script in tools/anatomy_own/*.py; do
+            [ "$(basename "$script")" = own_sheet.py ] && continue
+            python "$script" --check
+          done
       - run: npm ci
       - run: python -m pip install playwright==1.63.0 && python -m playwright install --with-deps chromium
       - run: |

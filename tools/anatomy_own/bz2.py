@@ -56,7 +56,6 @@ if __name__ == "__main__":
             ("bzip2 reference encoder (compress.c)", "https://sourceware.org/git/?p=bzip2.git;a=blob_plain;f=compress.c;hb=HEAD"),
             ("bzip2 CRC definitions (bzlib_private.h)", "https://sourceware.org/git/?p=bzip2.git;a=blob_plain;f=bzlib_private.h;hb=HEAD"),
             ("bzip2 reference manual", "https://sourceware.org/git/?p=bzip2.git;a=blob_plain;f=manual.xml;hb=HEAD"),
-            ("Apache Tika media type definitions", "https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml"),
         ],
         imhex_topic=None,
         posters=["bz2"],

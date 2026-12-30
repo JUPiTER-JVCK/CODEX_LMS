@@ -1600,11 +1600,6 @@
    "openZIM Python binding examples",
    "https://raw.githubusercontent.com/openzim/python-libzim/main/README.md",
    "raw.githubusercontent.com"
-  ],
-  [
-   "Apache Tika media type definitions",
-   "https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml",
-   "raw.githubusercontent.com"
   ]
  ],
  "imhex": [

@@ -456,11 +456,6 @@
    "libarchive cpio(5) format manual",
    "https://manpages.debian.org/unstable/libarchive-dev/cpio.5.en.html",
    "manpages.debian.org"
-  ],
-  [
-   "Apache Tika media type definitions",
-   "https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml",
-   "raw.githubusercontent.com"
   ]
  ],
  "imhex": [

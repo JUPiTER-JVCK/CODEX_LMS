@@ -56,7 +56,6 @@ if __name__ == "__main__":
         links=[
             ("Linux kernel initramfs buffer format", "https://www.kernel.org/doc/html/latest/driver-api/early-userspace/buffer-format.html"),
             ("libarchive cpio(5) format manual", "https://manpages.debian.org/unstable/libarchive-dev/cpio.5.en.html"),
-            ("Apache Tika media type definitions", "https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml"),
         ],
         imhex_topic="Archives/CPIO",
         posters=["cpio-bin", "cpio-ascii"],

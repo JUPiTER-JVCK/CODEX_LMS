@@ -6208,7 +6208,7 @@
    },
    {
     "q": "How is an ar member header laid out?",
-    "a": "Each header is 60 bytes of ASCII: a 16-byte name, 12-byte modification time, 6-byte owner and group ids, an 8-byte octal mode, a 10-byte decimal size and the two bytes ` and newline. All numbers are text padded with spaces, so a header is readable in any text editor."
+    "a": "Each header is 60 bytes of ASCII: a 16-byte name, 12-byte modification time, 6-byte owner and group ids, an 8-byte octal mode, a 10-byte decimal size and the two bytes `` ` `` and newline. All numbers are text padded with spaces, so a header is readable in any text editor."
    },
    {
     "q": "Why is there a newline after some members?",

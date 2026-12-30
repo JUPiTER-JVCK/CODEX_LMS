@@ -104,25 +104,26 @@
   // The vendored articles use headings, lists, tables and fenced code.
   // Build those elements and inline markup without interpreting any source HTML.
   function inline(parent, text, openArticle) {
-    const tokens = /`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+    const tokens = /``\s?(.+?)\s?``|`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
     let end = 0;
     for (const token of text.matchAll(tokens)) {
-      const [raw, code, label, url, strong, em] = token;
+      const [raw, dcode, code, label, url, strong, em] = token;
       parent.append(text.slice(end, token.index));
       end = token.index + raw.length;
-      if (code !== undefined) parent.append(el('code', '', code));
+      if (dcode !== undefined) parent.append(el('code', '', dcode));
+      else if (code !== undefined) parent.append(el('code', '', code));
       else if (strong !== undefined) inline(parent.appendChild(el('strong')), strong, openArticle);
       else if (em !== undefined) inline(parent.appendChild(el('em')), em, openArticle);
-      else if (/^https?:\/\//i.test(url)) parent.append(external(label, url));
+      else if (/^https?:\/\//i.test(url)) parent.append(inline(external('', url), label, openArticle));
       else if (url.startsWith('#')) {
-        const link = el('a', '', label);
+        const link = el('a');
         link.href = url;
-        parent.append(link);
+        parent.append(inline(link, label, openArticle));
       } else if (url.startsWith('anatomy-article:') && openArticle) {
-        parent.append(button(label, () => openArticle(url.slice(16)), 'an-text-button'));
+        parent.append(inline(button('', () => openArticle(url.slice(16)), 'an-text-button'), label, openArticle));
       } else if (url.startsWith('anatomy:') && shelfFor(url.slice(8))) {
-        parent.append(button(label, () => window.__anatomyOpen(url.slice(8)), 'an-text-button'));
-      } else parent.append(label);
+        parent.append(inline(button('', () => window.__anatomyOpen(url.slice(8)), 'an-text-button'), label, openArticle));
+      } else inline(parent, label, openArticle);
     }
     parent.append(text.slice(end));
     return parent;
@@ -272,10 +273,10 @@
       if (lines.length) spec.append(el('h5', '', label), el('ul', '', ...lines.map(line => inline(el('li'), line))));
     }
     if (format.spec.links.length) {
-      spec.append(el('ul', '', ...format.spec.links.map(([label, url]) => el('li', '', external(label, url)))));
+      spec.append(el('ul', '', ...format.spec.links.map(([label, url]) => el('li', '', inline(external('', url), label)))));
     }
     const faq = el('dl', 'an-faq');
-    for (const {q, a} of format.faq) faq.append(el('dt', '', q), inline(el('dd'), a));
+    for (const {q, a} of format.faq) faq.append(inline(el('dt'), q), inline(el('dd'), a));
     const downloads = el('ul', 'an-downloads');
     for (const sample of format.samples) {
       const name = sample.file.split('/').pop();
@@ -719,7 +720,8 @@
         const sample = format.samples.find(s => s.id === samples.value) ?? format.samples[0];
         samples.querySelector('[value=file]')?.remove();
         status.textContent = '';
-        note.textContent = sample.note || format.sampleNote;
+        note.replaceChildren();
+        inline(note, sample.note || format.sampleNote);
         const parsed = sample.model
           ? {model: sample.model, bytes: sampleBytes(sample), faults: {summary: '', findings: []}}
           : window.__anatomy.open(sampleBytes(sample));

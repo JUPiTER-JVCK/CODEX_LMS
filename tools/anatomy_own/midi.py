@@ -52,7 +52,6 @@ if __name__ == "__main__":
         ],
         links=[
             ("MIDI Association Standard MIDI Files specification", "https://midi.org/standard-midi-files-specification"),
-            ("Apache Tika media type definitions", "https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml"),
         ],
         imhex_topic="Audio/MIDI",
         posters=["midi"],

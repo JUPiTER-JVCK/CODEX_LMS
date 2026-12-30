@@ -398,6 +398,9 @@
     },
     "xz": {
       "How do I open a .tar.xz file?": "On Linux and macOS, tar -xf archive.tar.xz unpacks it. On Windows, 7-Zip opens it in two steps, first the .xz and then the .tar. Open an .xz file on this sheet to inspect its stream header, blocks, filter chains, check values, index and footer in your browser without uploading anything."
+    },
+    "deb": {
+      "How is an ar member header laid out?": "Each header is 60 bytes of ASCII: a 16-byte name, 12-byte modification time, 6-byte owner and group ids, an 8-byte octal mode, a 10-byte decimal size and the two bytes `` ` `` and newline. All numbers are text padded with spaces, so a header is readable in any text editor."
     }
   },
   "sampleNotes": {

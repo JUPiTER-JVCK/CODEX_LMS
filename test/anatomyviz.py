@@ -429,7 +429,7 @@ def check_index_jumps(browser, track, errors):
 
 
 def check_320px_all_formats(browser, track, errors):
-    """Open all 105 formats at 320 px with every section open and assert no horizontal overflow (C5)."""
+    """Open all 105 formats at 320 px with every section open and assert no horizontal overflow or stray backticks (C5, A2)."""
     import json as _json
     placement_path = Path(__file__).resolve().parents[1] / 'packages/anatomy/placement.json'
     placement = _json.loads(placement_path.read_text(encoding='utf-8'))
@@ -440,6 +440,7 @@ def check_320px_all_formats(browser, track, errors):
     page.on('pageerror', lambda error: errors.append(str(error)))
     last_shelf = None
     bad = []
+    bad_ticks = []
     for shelf_id, fid in pairs:
         if shelf_id != last_shelf:
             page.goto(BASE + shelf_id.replace('#', '/'))
@@ -454,12 +455,29 @@ def check_320px_all_formats(browser, track, errors):
             }
             const sw = s.scrollWidth, cw = s.clientWidth;
             const dsw = document.documentElement.scrollWidth, dcw = document.documentElement.clientWidth;
-            return {sw, cw, dsw, dcw};
+            const ticks = [];
+            const sh = s.querySelector('.an-sheet');
+            if (sh) {
+                const walker = document.createTreeWalker(sh, NodeFilter.SHOW_TEXT);
+                let node;
+                while ((node = walker.nextNode())) {
+                    if (!node.nodeValue.includes('`')) continue;
+                    const p = node.parentElement;
+                    if (p?.closest('.an-byte-grid, .an-pattern, .an-pattern-code, .an-preview, .an-strings, .an-article pre')) continue;
+                    if (p?.tagName === 'CODE' && (node.nodeValue === '`' || node.nodeValue === '`\\\\n')) continue;
+                    if (p?.classList.contains('an-field-value') && node.nodeValue === '`\\\\n') continue;
+                    ticks.push((p?.className || p?.tagName || '') + ': ' + node.nodeValue.trim().slice(0, 80));
+                }
+            }
+            return {sw, cw, dsw, dcw, ticks};
         }""", [shelf_id, fid])
         if info['sw'] > info['cw'] + 1 or info['dsw'] > info['dcw'] + 1:
             bad.append((shelf_id, fid, info))
+        if info['ticks']:
+            bad_ticks.append((shelf_id, fid, info['ticks'][:3]))
     page.close()
     assert not bad, f'320px overflow with all sections open: {bad[:5]}'
+    assert not bad_ticks, f'literal backtick outside bytes and patterns: {bad_ticks[:5]}'
 
 
 def check_wave_a_own_sheets(browser, track, errors):
