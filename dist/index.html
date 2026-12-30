@@ -1261,6 +1261,7 @@ p.cx-bad,p.cx-ok{margin:8px 0}
 .fm-hex>.fm-hd{position:sticky;top:-8px;background:var(--code-bg);z-index:1}
 .fm-r{display:flex;gap:12px;white-space:pre;width:max-content}
 .fm-hd{color:var(--dim);font-size:11px}
+.fm-hex>.fm-hd{font-size:inherit;min-width:100%}
 .fm-o{color:var(--dim);min-width:4ch}
 .fm-hx i,.fm-as i{font-style:normal;display:inline-block;text-align:center;cursor:pointer;border-radius:3px}
 .fm-hx i{width:2.6ch}.fm-as i{width:1.15ch}
@@ -17445,8 +17446,9 @@ window.__pcapCols = {"arp":[["Apple_4a:2e:17","Broadcast","ARP","Who has 192.168
     opt = opt || {};
     var cols = opt.cols || 16, from = opt.from || 0, to = Math.min(opt.to === undefined ? u.length : opt.to, u.length), map = fieldMap(u.length, fields), diff = opt.diff || {}, rows = [], r, i;
     var hd = '<div class="fm-r fm-hd" aria-hidden="true"><span class="fm-o"></span><span class="fm-hx">';
-    for (i = 0; i < cols; i++) hd += '<i>' + hx(i, 1).toUpperCase() + '</i>';
-    rows.push(hd + '</span><span class="fm-as"></span></div>');
+    var hda = '';
+    for (i = 0; i < cols; i++) { hd += '<i>' + hx(i, 1).toUpperCase() + '</i>'; hda += '<i class="fm-x"> </i>'; }
+    rows.push(hd + '</span><span class="fm-as">' + hda + '</span></div>');
     for (r = from - from % cols; r < to; r += cols) {
       var hxs = '', as = '';
       if (opt.blockLines && r % 64 === 0 && r > from) rows.push('<div class="fm-blk">' + (opt.blockLines(r / 64) || '') + '</div>');
