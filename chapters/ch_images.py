@@ -652,7 +652,7 @@ for label, img in (('gradient+grain', make_gradient()),
         ('Desktop and print', 'BMP, ICO, TIFF, JPEG 2000, PSD, ICC profile', 'Windows bitmap headers and icon directories (BMP, ICO), IFD tag tables (TIFF), JP2 boxes around a codestream (JPEG 2000), `8BPS` layers (PSD) or a 128-byte colour header (ICC).'),
         ('Medicine and maps', 'DICOM, NITF', 'A 128-byte preamble and `DICM` data elements (DICOM), or fixed-width ASCII headers and segment tables (NITF).'),
         ('Games and graphics cards', 'DDS, TGA, PSX TIM', '`DDS ` mipmap headers (DDS), an 18-byte header with raw or RLE pixels (TGA), or PlayStation CLUT and image blocks (PSX TIM).'),
-        ('From the past', 'PCX, DCX, PIF, WMF, XWD, GIMP brush', 'RLE scan lines and page tables (PCX, DCX, PIF), GDI drawing records (WMF), X11 dumps (XWD) or big-endian brush pixels (GIMP brush).'),
+        ('From the past', 'PCX, DCX, PIF, WMF, XWD, GIMP brush', 'RLE scan lines and page tables (PCX, DCX, PIF), GDI drawing records (WMF), X11 dumps (XWD) or big-endian pixel stamps (GIMP brush).'),
     ]),
     SHELF('images#picture-files', 'Choose a format to inspect its bytes, or compare a file from your computer.'),
 
