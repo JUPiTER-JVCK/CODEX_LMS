@@ -3,7 +3,7 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 >
-> **Status:** Phase 2 complete (`images#picture-files` 23, `video#video-files` 7, `codes#codec-files` 3, `file-reference` 55 across 6 shelves + `#file-reference/find` index; 96/96 staged formats placed, all reviews `PASS`). Antigravity now leads `expand/anatomy` (taken over from Gemini). `docs/formats/PLAN.md` is finished and released in v4.1.9 (merged via `origin/expand/formats-done`). Gate 3 corrections done (B1–B2, C3–C8, plus `SC['file-reference']` opening illustration); independent review [gate-3-fixes.md](reviews/gate-3-fixes.md) `PASS` (0 blocking findings). Stopped at Gate 3 awaiting Gotti.
+> **Status:** Phase 2 complete (`images#picture-files` 23, `video#video-files` 7, `codes#codec-files` 3, `file-reference` 55 across 6 shelves + `#file-reference/find` index; 96/96 staged formats placed, all reviews `PASS`). Antigravity leads `expand/anatomy` (taken over from Gemini). `docs/formats/PLAN.md` is finished and released in v4.1.9 (merged via `origin/expand/formats-done`). Gate 3 approved by Gotti (30 December 2026); building Phase 3, Wave A.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
@@ -152,7 +152,7 @@ Only the lead changes these.
 
 - [x] In parallel: `images`, `video`, `codes`. Then `file-reference` with its index.
 - [x] The lead alone runs `npm run anatomy` and commits packs, `used.json` and `dist/`.
-- **⛔ Gate 3:** one screen per shelf.
+- [x] **⛔ Gate 3:** Approved by Gotti (30 December 2026), with Gate 3 corrections and [gate-3-fixes.md](reviews/gate-3-fixes.md) `PASS`.
 
 ### Phase 3: forty sheets of our own
 

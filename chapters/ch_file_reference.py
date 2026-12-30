@@ -8,7 +8,7 @@ blocks = [
     INDEX('Search all ninety-six file formats by name, extension or category, or read the general articles that apply across formats.'),
 
     H2('Archives and disc images', 'archives'),
-    P('Six formats pack files into a single archive or optical disc image. [File Formats](#formats/direction) explains why ZIP is read from the end and [everyday formats](#formats/everyday) introduces tar; the poster explorer also has interactive labs for [7-Zip](#posters/explorer-sevenzip) and [ISO 9660](#posters/explorer-iso), plus a layout guide for [UDF](#posters/explorer-udf). Pick any format below to inspect its headers, directories and samples.'),
+    P('Six formats pack files into a single archive or optical disc image. [File Formats](#formats/direction) explains why ZIP is read from the end and [everyday formats](#formats/everyday) introduces tar; Format Explorer also has interactive labs for [7-Zip](#posters/explorer-sevenzip) and [ISO 9660](#posters/explorer-iso), plus a layout guide for [UDF](#posters/explorer-udf). Pick any format below to inspect its headers, directories and samples.'),
     TABLE(['Group', 'Formats', 'How entries are stored and indexed'], [
         ['Archives', 'ZIP, tar, 7-Zip, RAR', 'Local headers and end central directory (ZIP), 512-byte octal blocks (tar), end-indexed coder chains (7-Zip), or varint blocks (RAR)'],
         ['Disc images', 'ISO 9660, UDF', '2048-byte sectors with volume descriptors and path tables (ISO 9660), or anchor and partition descriptors (UDF)'],
@@ -33,7 +33,7 @@ blocks = [
     SHELF('file-reference#data', about='Open any of the nine table, packet, certificate or AI model formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
     H2('Programs and packages', 'programs'),
-    P('Eleven formats carry compiled code, object files, bytecode or installable packages. [File Formats](#formats/executables) and [macOS formats](#formats/mac-formats) introduce ELF, PE and Mach-O, and the poster explorer also has an interactive lab for [Java class](#posters/explorer-class) files. Every program sample here is for inspection only: **read it, do not run it**.'),
+    P('Eleven formats carry compiled code, object files, bytecode or installable packages. [File Formats](#formats/executables) and [macOS formats](#formats/mac-formats) introduce ELF, PE and Mach-O, and Format Explorer also has an interactive lab for [Java class](#posters/explorer-class) files. Every program sample here is for inspection only: **read it, do not run it**.'),
     TABLE(['Group', 'Formats', 'What the container holds'], [
         ['Programs', 'ELF, Mach-O, PE / EXE', 'Headers, segments or load commands, section tables, symbols, imports and signatures'],
         ['Before linking', 'COFF object, ar archive', 'Unlinked sections, relocations and symbol tables (COFF), or 60-byte text headers around object members (ar)'],
@@ -51,7 +51,7 @@ blocks = [
     SHELF('file-reference#models', about='Open any of the seven 3D model and scene formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
     H2('Game data', 'games'),
-    P('Eighteen classic and modern game formats pack levels, sprites, 3D meshes and resource archives. They show the same building blocks, headers, offset tables, hash directories and tagged trees, in compact, real-world designs. Pick any format below to inspect its bytes.'),
+    P('Eighteen classic and modern game formats pack levels, sprites, 3D meshes and resource archives. They show the same building blocks: headers, offset tables, hash directories and tagged trees. Each packs them into a compact, real-world design. Pick any format below to inspect its bytes.'),
     TABLE(['Group', 'Formats', 'Structure'], [
         ['Doom and Quake', 'Doom WAD, Quake PAK, Quake MDL, Quake II MD2', 'Lump directories (WAD, PAK) and palette-indexed or byte-compressed frame meshes (MDL, MD2)'],
         ['Minecraft', 'Minecraft NBT, Minecraft region', 'Recursive typed named tags (NBT) stored in 4096-byte sector tables (MCA/MCR)'],

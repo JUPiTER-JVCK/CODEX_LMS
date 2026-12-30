@@ -1,0 +1,618 @@
+{
+ "name": "QOI",
+ "category": "images",
+ "exts": [
+  "qoi"
+ ],
+ "mime": "image/qoi",
+ "summary": "The Quite OK Image format stores a lossless raster image. A 14-byte header gives the dimensions, channel count and colour space, then byte-aligned chunks describe pixels in row order, left to right and top to bottom.",
+ "sampleNote": "A 36-byte, 4 × 2 RGBA image made for this book with one chunk of each type (RGBA, RGB, DIFF, LUMA, INDEX and RUN). Opening a QOI file of your own shows its raw bytes; this sheet has no built-in parser for other QOI files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.qoi",
+   "label": "4 × 2 RGBA (all six chunk types)",
+   "bytes": 36,
+   "b64": "cW9pZgAAAAQAAAACBAD/KDI8gP4UHih2qnkWwgAAAAAAAAAB",
+   "model": {
+    "fmt": "qoi",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "Magic",
+      "val": "qoif",
+      "desc": "Identifies a QOI image.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 4,
+      "k": "len",
+      "name": "Width",
+      "val": "4 px",
+      "desc": "Pixels per row, big-endian.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 4,
+      "k": "len",
+      "name": "Height",
+      "val": "2 px",
+      "desc": "Number of rows, big-endian.",
+      "gi": 0
+     },
+     {
+      "o": 12,
+      "n": 1,
+      "k": "hdr",
+      "name": "Channels",
+      "val": "4 channels",
+      "desc": "The image has RGB and alpha channels.",
+      "gi": 0
+     },
+     {
+      "o": 13,
+      "n": 1,
+      "k": "hdr",
+      "name": "Colour space",
+      "val": "sRGB with linear alpha",
+      "desc": "Describes the colour values.",
+      "gi": 0
+     },
+     {
+      "o": 14,
+      "n": 1,
+      "k": "hdr",
+      "name": "QOI_OP_RGBA tag",
+      "val": "0xFF",
+      "desc": "Introduces four explicit channel values.",
+      "gi": 1
+     },
+     {
+      "o": 15,
+      "n": 4,
+      "k": "dat",
+      "name": "RGBA values",
+      "val": "R 40, G 50, B 60, A 128",
+      "desc": "Sets pixel 1.",
+      "gi": 1
+     },
+     {
+      "o": 19,
+      "n": 1,
+      "k": "hdr",
+      "name": "QOI_OP_RGB tag",
+      "val": "0xFE",
+      "desc": "Introduces three explicit colour values.",
+      "gi": 2
+     },
+     {
+      "o": 20,
+      "n": 3,
+      "k": "dat",
+      "name": "RGB values",
+      "val": "R 20, G 30, B 40",
+      "desc": "Sets pixel 2 and keeps alpha at 128.",
+      "gi": 2
+     },
+     {
+      "o": 23,
+      "n": 1,
+      "k": "dat",
+      "name": "QOI_OP_DIFF",
+      "val": "ΔR +1, ΔG −1, ΔB 0",
+      "desc": "Makes pixel 3 (21, 29, 40, 128).",
+      "gi": 3,
+      "bits": [
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Tag",
+        "desc": "Identifies DIFF.",
+        "vals": {
+         "1": "DIFF"
+        }
+       },
+       {
+        "at": 4,
+        "w": 2,
+        "name": "dr",
+        "desc": "Red difference, stored with bias 2.",
+        "vals": {
+         "0": "-2",
+         "1": "-1",
+         "2": "+0",
+         "3": "+1"
+        }
+       },
+       {
+        "at": 2,
+        "w": 2,
+        "name": "dg",
+        "desc": "Green difference, stored with bias 2.",
+        "vals": {
+         "0": "-2",
+         "1": "-1",
+         "2": "+0",
+         "3": "+1"
+        }
+       },
+       {
+        "at": 0,
+        "w": 2,
+        "name": "db",
+        "desc": "Blue difference, stored with bias 2.",
+        "vals": {
+         "0": "-2",
+         "1": "-1",
+         "2": "+0",
+         "3": "+1"
+        }
+       }
+      ]
+     },
+     {
+      "o": 24,
+      "n": 1,
+      "k": "dat",
+      "name": "QOI_OP_LUMA tag and dg",
+      "val": "ΔG +10",
+      "desc": "Sets the green difference.",
+      "gi": 4,
+      "bits": [
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Tag",
+        "desc": "Identifies LUMA.",
+        "vals": {
+         "2": "LUMA"
+        }
+       },
+       {
+        "at": 0,
+        "w": 6,
+        "name": "dg",
+        "desc": "Green difference, stored with bias 32.",
+        "vals": {
+         "0": "-32",
+         "1": "-31",
+         "2": "-30",
+         "3": "-29",
+         "4": "-28",
+         "5": "-27",
+         "6": "-26",
+         "7": "-25",
+         "8": "-24",
+         "9": "-23",
+         "10": "-22",
+         "11": "-21",
+         "12": "-20",
+         "13": "-19",
+         "14": "-18",
+         "15": "-17",
+         "16": "-16",
+         "17": "-15",
+         "18": "-14",
+         "19": "-13",
+         "20": "-12",
+         "21": "-11",
+         "22": "-10",
+         "23": "-9",
+         "24": "-8",
+         "25": "-7",
+         "26": "-6",
+         "27": "-5",
+         "28": "-4",
+         "29": "-3",
+         "30": "-2",
+         "31": "-1",
+         "32": "+0",
+         "33": "+1",
+         "34": "+2",
+         "35": "+3",
+         "36": "+4",
+         "37": "+5",
+         "38": "+6",
+         "39": "+7",
+         "40": "+8",
+         "41": "+9",
+         "42": "+10",
+         "43": "+11",
+         "44": "+12",
+         "45": "+13",
+         "46": "+14",
+         "47": "+15",
+         "48": "+16",
+         "49": "+17",
+         "50": "+18",
+         "51": "+19",
+         "52": "+20",
+         "53": "+21",
+         "54": "+22",
+         "55": "+23",
+         "56": "+24",
+         "57": "+25",
+         "58": "+26",
+         "59": "+27",
+         "60": "+28",
+         "61": "+29",
+         "62": "+30",
+         "63": "+31"
+        }
+       }
+      ]
+     },
+     {
+      "o": 25,
+      "n": 1,
+      "k": "dat",
+      "name": "LUMA relative differences",
+      "val": "ΔR − ΔG = −1, ΔB − ΔG = +1",
+      "desc": "Makes pixel 4 (30, 39, 51, 128).",
+      "gi": 4,
+      "bits": [
+       {
+        "at": 4,
+        "w": 4,
+        "name": "dr − dg",
+        "desc": "Red difference relative to green, bias 8.",
+        "vals": {
+         "0": "-8",
+         "1": "-7",
+         "2": "-6",
+         "3": "-5",
+         "4": "-4",
+         "5": "-3",
+         "6": "-2",
+         "7": "-1",
+         "8": "+0",
+         "9": "+1",
+         "10": "+2",
+         "11": "+3",
+         "12": "+4",
+         "13": "+5",
+         "14": "+6",
+         "15": "+7"
+        }
+       },
+       {
+        "at": 0,
+        "w": 4,
+        "name": "db − dg",
+        "desc": "Blue difference relative to green, bias 8.",
+        "vals": {
+         "0": "-8",
+         "1": "-7",
+         "2": "-6",
+         "3": "-5",
+         "4": "-4",
+         "5": "-3",
+         "6": "-2",
+         "7": "-1",
+         "8": "+0",
+         "9": "+1",
+         "10": "+2",
+         "11": "+3",
+         "12": "+4",
+         "13": "+5",
+         "14": "+6",
+         "15": "+7"
+        }
+       }
+      ]
+     },
+     {
+      "o": 26,
+      "n": 1,
+      "k": "dat",
+      "name": "QOI_OP_INDEX",
+      "val": "Slot 22",
+      "desc": "Recalls the first RGBA value for pixel 5.",
+      "gi": 5,
+      "bits": [
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Tag",
+        "desc": "Identifies INDEX.",
+        "vals": {
+         "0": "INDEX"
+        }
+       },
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Index",
+        "desc": "Slot of the saved RGBA value.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 27,
+      "n": 1,
+      "k": "dat",
+      "name": "QOI_OP_RUN",
+      "val": "3 pixels",
+      "desc": "Repeats pixel 5 to fill the row.",
+      "gi": 6,
+      "bits": [
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Tag",
+        "desc": "Identifies RUN after the full-byte tags have been checked.",
+        "vals": {
+         "3": "RUN"
+        }
+       },
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Run length",
+        "desc": "Repeat count minus one.",
+        "vals": {
+         "0": "1",
+         "1": "2",
+         "2": "3",
+         "3": "4",
+         "4": "5",
+         "5": "6",
+         "6": "7",
+         "7": "8",
+         "8": "9",
+         "9": "10",
+         "10": "11",
+         "11": "12",
+         "12": "13",
+         "13": "14",
+         "14": "15",
+         "15": "16",
+         "16": "17",
+         "17": "18",
+         "18": "19",
+         "19": "20",
+         "20": "21",
+         "21": "22",
+         "22": "23",
+         "23": "24",
+         "24": "25",
+         "25": "26",
+         "26": "27",
+         "27": "28",
+         "28": "29",
+         "29": "30",
+         "30": "31",
+         "31": "32",
+         "32": "33",
+         "33": "34",
+         "34": "35",
+         "35": "36",
+         "36": "37",
+         "37": "38",
+         "38": "39",
+         "39": "40",
+         "40": "41",
+         "41": "42",
+         "42": "43",
+         "43": "44",
+         "44": "45",
+         "45": "46",
+         "46": "47",
+         "47": "48",
+         "48": "49",
+         "49": "50",
+         "50": "51",
+         "51": "52",
+         "52": "53",
+         "53": "54",
+         "54": "55",
+         "55": "56",
+         "56": "57",
+         "57": "58",
+         "58": "59",
+         "59": "60",
+         "60": "61",
+         "61": "62",
+         "62": "RGB tag",
+         "63": "RGBA tag"
+        }
+       }
+      ]
+     },
+     {
+      "o": 28,
+      "n": 8,
+      "k": "sig",
+      "name": "End marker",
+      "val": "00 00 00 00 00 00 00 01",
+      "desc": "Closes the chunk stream.",
+      "gi": 7
+     }
+    ],
+    "groups": [
+     {
+      "name": "Header",
+      "o": 0,
+      "n": 14,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "RGBA chunk",
+      "o": 14,
+      "n": 5,
+      "fs": [
+       5,
+       6
+      ]
+     },
+     {
+      "name": "RGB chunk",
+      "o": 19,
+      "n": 4,
+      "fs": [
+       7,
+       8
+      ]
+     },
+     {
+      "name": "DIFF chunk",
+      "o": 23,
+      "n": 1,
+      "fs": [
+       9
+      ]
+     },
+     {
+      "name": "LUMA chunk",
+      "o": 24,
+      "n": 2,
+      "fs": [
+       10,
+       11
+      ]
+     },
+     {
+      "name": "INDEX chunk",
+      "o": 26,
+      "n": 1,
+      "fs": [
+       12
+      ]
+     },
+     {
+      "name": "RUN chunk",
+      "o": 27,
+      "n": 1,
+      "fs": [
+       13
+      ]
+     },
+     {
+      "name": "End marker",
+      "o": 28,
+      "n": 8,
+      "fs": [
+       14
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 14,
+      "say": "Read the dimensions. Expect two rows of four pixels each."
+     },
+     {
+      "o": 14,
+      "n": 12,
+      "say": "Follow the first row. RGBA sets four channels. RGB, DIFF and LUMA then change the colours while keeping alpha at 128."
+     },
+     {
+      "o": 26,
+      "n": 10,
+      "say": "Recall the first pixel's colour and repeat it three times. The end marker follows the second row."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Dominic Szablewski’s Quite OK Image Format, version 1.0 (5 January 2022). The IANA media type registry has no QOI entry; ImageMagick uses `image/qoi`."
+  ],
+  "mapped": [
+   "14-byte header: `qoif` magic, big-endian width and height, channels (3 or 4) and colour space (0 sRGB with linear alpha, 1 all linear).",
+   "All six pixel chunks: `QOI_OP_RGBA` (0xFF), `QOI_OP_RGB` (0xFE), `QOI_OP_DIFF`, `QOI_OP_LUMA`, `QOI_OP_INDEX` and `QOI_OP_RUN`.",
+   "8-byte fixed end marker (`00 00 00 00 00 00 00 01`)."
+  ],
+  "limits": [
+   "A valid encoder never writes two consecutive INDEX chunks for the same slot; it uses RUN for repeats.",
+   "RGB differences in DIFF and LUMA wrap modulo 256, and colour values use straight alpha.",
+   "QOI 1.0 defines no checksum. Decode until width × height pixels are produced, then expect the end marker.",
+   "This sheet maps its built-in generated sample only. Opening another QOI file shows raw bytes."
+  ],
+  "links": [
+   [
+    "QOI specification 1.0 (Dominic Szablewski)",
+    "https://qoiformat.org/qoi-specification.pdf"
+   ],
+   [
+    "QOI reference converter (qoiconv.c)",
+    "https://raw.githubusercontent.com/phoboslab/qoi/master/qoiconv.c"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "How do I recognise QOI?",
+   "a": "Look for ASCII `qoif` at byte 0. The next eight bytes hold the width and height, most significant byte first."
+  },
+  {
+   "q": "What do the last two header bytes tell me?",
+   "a": "Channels is 3 for RGB or 4 for RGBA. Colour space is 0 for sRGB with linear alpha or 1 for all channels linear. Both fields describe the image; the chunk rules stay the same."
+  },
+  {
+   "q": "What does a chunk depend on before the first pixel?",
+   "a": "The previous pixel starts at (0, 0, 0, 255). The 64-slot colour index starts with all four channels zero in every slot."
+  },
+  {
+   "q": "How does the colour index choose a slot?",
+   "a": "The slot is `(3r + 5g + 7b + 11a) mod 64`. Seeing a colour replaces the value at its slot. The first pixel in this sample lands at slot 22."
+  },
+  {
+   "q": "What is the difference between DIFF and LUMA?",
+   "a": "DIFF stores three separate changes, each from −2 to +1. LUMA stores the green change from −32 to +31, then the red and blue changes relative to green, each from −8 to +7. Both keep the previous alpha."
+  },
+  {
+   "q": "Why does a run stop at 62 pixels?",
+   "a": "The low six bits store the repeat count minus one. The codes for 63 and 64 share their full byte with the RGB (0xFE) and RGBA (0xFF) tags, which take precedence."
+  },
+  {
+   "q": "How do I tell where the pixel stream ends?",
+   "a": "Count decoded pixels until width × height is reached. The eight-byte end marker follows the last chunk."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "QOI specification 1.0 (Dominic Szablewski)",
+   "https://qoiformat.org/qoi-specification.pdf",
+   "qoiformat.org"
+  ],
+  [
+   "QOI reference converter (qoiconv.c)",
+   "https://raw.githubusercontent.com/phoboslab/qoi/master/qoiconv.c",
+   "raw.githubusercontent.com"
+  ],
+  [
+   "ImageMagick QOI coder and MIME declaration",
+   "https://raw.githubusercontent.com/ImageMagick/ImageMagick/main/coders/qoi.c",
+   "raw.githubusercontent.com"
+  ],
+  [
+   "IANA media type registry (XML)",
+   "https://www.iana.org/assignments/media-types/media-types.xml",
+   "iana.org"
+  ]
+ ],
+ "imhex": [
+  "patterns/qoi.hexpat"
+ ],
+ "posters": [
+  "qoi"
+ ],
+ "home": []
+}

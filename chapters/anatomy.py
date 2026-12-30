@@ -19,7 +19,21 @@ def _read(name):
         return json.load(f)
 
 
-FORMATS, SHELVES = _read('formats.json'), _read('placement.json')
+def _load_formats():
+    out = _read('formats.json')
+    own_dir = os.path.join(ROOT, 'packages/anatomy/own')
+    if os.path.isdir(own_dir):
+        for fn in sorted(os.listdir(own_dir)):
+            if not fn.endswith('.json'):
+                continue
+            key = fn[:-5]
+            if key in out:
+                raise ValueError(f'own/{fn} collides with formats.json')
+            out[key] = _read(os.path.join('own', fn))
+    return out
+
+
+FORMATS, SHELVES = _load_formats(), _read('placement.json')
 
 
 def SHELF(place, about):
@@ -29,7 +43,8 @@ def SHELF(place, about):
     if not shelf['groups']:
         raise ValueError(f'the shelf {place} is still empty')
     return WIDGET('anatomy', id=place, title=shelf['title'], about=about,
-                  groups=[[name, [{'id': i, 'name': FORMATS[i]['name'], 'exts': FORMATS[i]['exts']} for i in ids]] for name, ids in shelf['groups'].items()])
+                  groups=[[name, [{'id': i, 'name': FORMATS[i]['name'], 'exts': FORMATS[i]['exts'],
+                                   **({'own': True} if FORMATS[i].get('own') else {})} for i in ids]] for name, ids in shelf['groups'].items()])
 
 
 def _general_articles():

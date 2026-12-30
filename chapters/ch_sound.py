@@ -453,7 +453,7 @@ blocks = [
         notes=[NOT_RUN], see=['afinfo', 'afplay'], tags=['sound', 'convert', 'aac', 'wav']),
 
     H2('Sound files', 'sound-files'),
-    P('Use this reference to see where a sound file keeps the information a player needs. Start with [PCM and channels](#sound/pcm) for the sample values or [lossless and lossy sound](#sound/smaller) for the way codecs store them. The poster explorer also has interactive labs for [FLAC](#posters/explorer-flac), [Ogg](#posters/explorer-ogg), [AAC](#posters/explorer-aac), [AIFF](#posters/explorer-aiff), [CAF](#posters/explorer-caf) and [RF64](#posters/explorer-rf64).'),
+    P('Use this reference to see where a sound file keeps the information a player needs. Start with [PCM and channels](#sound/pcm) for the sample values or [lossless and lossy sound](#sound/smaller) for the way codecs store them. Format Explorer also has interactive labs for [FLAC](#posters/explorer-flac), [Ogg](#posters/explorer-ogg), [AAC](#posters/explorer-aac), [AIFF](#posters/explorer-aiff), [CAF](#posters/explorer-caf) and [RF64](#posters/explorer-rf64).'),
     TABLE(('Format', 'What to look for'), [
         ('WAV', '`RIFF`, then `fmt ` for the sample format and `data` for the audio.'),
         ('RF64 / BW64', '`RF64` or `BW64`, then a `ds64` chunk with 64-bit sizes.'),

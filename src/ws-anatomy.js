@@ -286,7 +286,7 @@
     const samples = details('Samples to download · ' + format.samples.length, downloads);
     if (format.category === 'executables' || shelfId === 'file-reference#programs') samples.insertBefore(el('p', '', 'Read it, do not run it.'), downloads);
     const patterns = details('Patterns');
-    for (const [name, text] of format.patterns) {
+    for (const [name, text] of (format.patterns ?? [])) {
       const read = () => ({text});
       patterns.append(pattern(name, name, read, read));
     }
@@ -682,12 +682,25 @@
     file.hidden = true;
     const browse = button('Open a file…', () => file.click());
     const head = el('header', 'an-head', title, expand);
-    const credit = el('p', 'an-credit', 'Sheets from ', external('File Anatomy', 'https://github.com/CycleChain/fileanatomy'),
-      ' (Apache-2.0), adapted for this book.');
+    const hasOwn = options.some(option => option.own);
+    const defaultCredit = () => {
+      if (hasOwn) credit.replaceChildren('Sheets from ', external('File Anatomy', 'https://github.com/CycleChain/fileanatomy'),
+        ' (Apache-2.0) and sheets made for this book.');
+      else credit.replaceChildren('Sheets from ', external('File Anatomy', 'https://github.com/CycleChain/fileanatomy'),
+        ' (Apache-2.0), adapted for this book.');
+    };
+    const credit = el('p', 'an-credit');
+    defaultCredit();
     card.append(head, el('p', 'an-subtle', args.about), choices, area, status, file, credit);
     root.append(card, dialog);
 
     let id, order = 0;
+
+    function sheetCredit(format) {
+      if (format.own) credit.textContent = 'Sheet made for this book.';
+      else credit.replaceChildren('Sheet from ', external('File Anatomy', 'https://github.com/CycleChain/fileanatomy'),
+        ' (Apache-2.0), adapted for this book.');
+    }
 
     function build(format, catalogue, state = null) {
       const sheet = el('section', 'an-sheet');
@@ -707,15 +720,22 @@
         samples.querySelector('[value=file]')?.remove();
         status.textContent = '';
         note.textContent = sample.note || format.sampleNote;
-        mount.replaceChildren(viewer(sample.file.split('/').pop(), window.__anatomy.open(sampleBytes(sample))));
+        const parsed = sample.model
+          ? {model: sample.model, bytes: sampleBytes(sample), faults: {summary: '', findings: []}}
+          : window.__anatomy.open(sampleBytes(sample));
+        mount.replaceChildren(viewer(sample.file.split('/').pop(), parsed));
       }
       samples.addEventListener('change', () => {
         order++;
         fromSample();
       });
       sheet.append(el('header', 'an-sheet-head', heading, controls), mount, note, refs);
-      if (state) mount.append(viewer(state.name, state.parsed, state.name));
-      else fromSample();
+      if (state) {
+        note.textContent = format.own
+          ? 'Showing raw bytes; this sheet has no built-in parser for other files of this format.'
+          : '';
+        mount.append(viewer(state.name, state.parsed, state.name));
+      } else fromSample();
       return sheet;
     }
 
@@ -732,8 +752,10 @@
       try {
         const catalogue = await packs();
         if (request !== order || !root.isConnected) return;
-        const sheet = build(catalogue.formats[next], catalogue);
+        const format = catalogue.formats[next];
+        const sheet = build(format, catalogue);
         mark(next);
+        sheetCredit(format);
         area.replaceChildren(sheet);
         status.textContent = '';
         if (opts.jump) {
@@ -765,11 +787,17 @@
         const parsed = window.__anatomy.open(new Uint8Array(buffer));
         const match = options.find(option => option.name === parsed.model.fmt);
         const next = match?.id ?? id;
+        const format = catalogue.formats[next];
         const state = {name: chosen.name, parsed};
-        const sheet = build(catalogue.formats[next], catalogue, state);
+        const sheet = build(format, catalogue, state);
         mark(next);
+        sheetCredit(format);
         area.replaceChildren(sheet);
-        status.textContent = match ? 'Opened as ' + match.name + '.' : 'Showing the bytes of ' + chosen.name + '.';
+        status.textContent = match
+          ? 'Opened as ' + match.name + '.'
+          : format.own
+            ? 'Showing raw bytes of ' + chosen.name + ' (no built-in parser for other files of this format).'
+            : 'Showing the bytes of ' + chosen.name + '.';
         browse.focus({preventScroll: true});
       } catch (error) {
         if (request === order) status.textContent = 'Could not read the file. ' + error.message;

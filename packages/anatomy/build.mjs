@@ -14,6 +14,14 @@ import { article, english } from "./english.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const json = (f) => JSON.parse(fs.readFileSync(path.join(here, f), "utf8"));
 const formats = json("formats.json");
+const ownDir = path.join(here, "own");
+if (fs.existsSync(ownDir)) {
+  for (const file of fs.readdirSync(ownDir).filter((f) => f.endsWith(".json")).sort()) {
+    const key = path.basename(file, ".json");
+    if (formats[key]) throw new Error("own/" + file + " collides with formats.json");
+    formats[key] = json("own/" + file);
+  }
+}
 const extra = json("extra.json");
 const used = process.env.ANATOMY_ALL ? Object.keys(formats) : json("used.json");
 for (const id of used) if (!formats[id]) throw new Error("used.json names an unknown format: " + id);
@@ -36,8 +44,9 @@ function patchVendorSource(filePath, contents) {
 }
 
 // The order of KINDS is the order of detection, and formats.json keeps it. A matcher is imported with its line in kinds.ts.
+// Book-authored sheets (own/*.json) carry sample.model instead of a vendor parser.
 const registry = () => {
-  const list = Object.keys(formats).filter((k) => used.includes(k));
+  const list = Object.keys(formats).filter((k) => used.includes(k) && !formats[k].own);
   return `import { KINDS } from "./vendor/src/formats/kinds";\n`
     + list.map((k, i) => `import { ${formats[k].parser[1]} as p${i} } from "./vendor/src/formats/${formats[k].parser[0]}";`).join("\n")
     + `\nconst P = { ${list.map((k, i) => `${JSON.stringify(k)}: p${i}`).join(", ")} };\nexport const FORMATS = KINDS.filter((k) => k.key in P).map((k) => ({ ...k, parser: P[k.key] }));`;
@@ -54,10 +63,11 @@ const js = NOTE + (await build({ entryPoints: [path.join(here, "src/index.ts")],
 
 const data = {};
 for (const id of used) {
-  const { parser, topic, home, posters, shelf, patterns, ...f } = formats[id];
+  const { parser, topic, home, posters, shelf, patterns = [], ...f } = formats[id];
   data[id] = {
     ...f,
-    samples: f.samples.map(({ sha256, ...s }) => ({ ...s, b64: fs.readFileSync(path.join(here, "vendor/samples", id, s.file)).toString("base64") })),
+    samples: f.samples.map(({ sha256, ...s }) =>
+      f.own ? s : { ...s, b64: fs.readFileSync(path.join(here, "vendor/samples", id, s.file)).toString("base64") }),
     patterns: patterns.map((p) => [path.basename(p), fs.readFileSync(path.join(here, "vendor", p), "utf8")]),
   };
 }
