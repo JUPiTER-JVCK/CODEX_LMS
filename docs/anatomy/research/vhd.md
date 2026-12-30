@@ -59,7 +59,7 @@ Run `python3 docs/anatomy/research/vhd-check.py` to emit and check this specimen
 
 **What does `Data Offset = 0xFFFFFFFFFFFFFFFF` mean?** [SOURCE 2] In a fixed VHD (`Disk Type = 2`) there is no dynamic disk header, so `Data Offset` is set to all `0xFF` bytes. Dynamic (`3`) and differencing (`4`) VHDs point `Data Offset` to the 1,024-byte `cxsparse` dynamic header (usually at offset `512`).
 
-**Does VHD include a checksum?** [SOURCE 2] Yes, for the footer (and dynamic header): a 32-bit one’s-complement sum of all 512 footer bytes with the checksum field zeroed (`0xFFFFE77E` here). Virtual sector data itself is not checksummed.
+**Does VHD include a checksum?** [SOURCE 2] Yes, for the footer (and dynamic header): a 32-bit one’s-complement sum of all 512 footer bytes with the checksum field zeroed (`0xFFFFE8AA` here). Virtual sector data itself is not checksummed.
 
 ## Web references
 
