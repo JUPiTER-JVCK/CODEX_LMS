@@ -2,7 +2,7 @@
 
 **Summary.** [SOURCE 1] Intel HEX represents addressed bytes as lines of ASCII hexadecimal. Each record starts with a colon and carries a byte count, address, type and checksum.
 
-**Extension and MIME type.** [SOURCE 1] `.hex`. [SOURCE 2] `text/plain` is a generic MIME type for the ASCII text; it identifies no particular record format.
+**Extension and MIME type.** [SOURCE 1] `.hex`. [SOURCE 2] `text/plain` is a generic MIME type for the ASCII text.
 
 **Specification.** [SOURCE 1] Arm Keil's *Intel HEX File Format*, documenting the Intel record types and worked examples.
 

@@ -12,7 +12,7 @@
 
 [TESTED] The 916-byte sample draws two original glyphs, a rectangular missing-glyph outline and a triangular A. The checker builds the CFF charstrings from those points. FontTools recovered the expected outline and metrics, and OpenType Sanitizer accepted the file.
 
-Run `python3.12 docs/anatomy/research/otf-check.py` to generate and check this sample. Generation uses FontTools 4.69.1.
+Run `python3.12 docs/anatomy/research/otf-check.py` to generate and check this sample. [TESTED] Generation uses FontTools 4.69.1.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |

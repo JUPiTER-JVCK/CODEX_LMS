@@ -12,7 +12,7 @@
 
 [TESTED] The 908-byte sample uses two original, unhinted contours. Glyph zero is a rectangle for the missing-glyph outline. The font maps A to a triangle drawn for this fixture. FontTools recovered the outline and metrics. OpenType Sanitizer accepted the font.
 
-Run `python3.12 docs/anatomy/research/ttf-check.py` to generate and check this sample. Generation uses FontTools 4.69.1.
+Run `python3.12 docs/anatomy/research/ttf-check.py` to generate and check this sample. [TESTED] Generation uses FontTools 4.69.1.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |

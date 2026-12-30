@@ -137,10 +137,10 @@ Run `python3.12 docs/anatomy/research/rpm-check.py` to generate and check this s
 | 668 | 4 | hdr | File modes type | [TESTED] 3. Storage type code. |
 | 672 | 4 | len | File modes offset | [TESTED] Byte 140. Offset relative to the data store. |
 | 676 | 4 | len | File modes count | [TESTED] 1. Count of items in this value. |
-| 680 | 4 | hdr | File devices tag | [TESTED] 1033. Numeric tag identifier. |
-| 684 | 4 | hdr | File devices type | [TESTED] 3. Storage type code. |
-| 688 | 4 | len | File devices offset | [TESTED] Byte 142. Offset relative to the data store. |
-| 692 | 4 | len | File devices count | [TESTED] 1. Count of items in this value. |
+| 680 | 4 | hdr | Special-file device IDs tag | [TESTED] 1033. Numeric tag identifier. |
+| 684 | 4 | hdr | Special-file device IDs type | [TESTED] 3. Storage type code. |
+| 688 | 4 | len | Special-file device IDs offset | [TESTED] Byte 142. Offset relative to the data store. |
+| 692 | 4 | len | Special-file device IDs count | [TESTED] 1. Count of items in this value. |
 | 696 | 4 | hdr | File timestamps tag | [TESTED] 1034. Numeric tag identifier. |
 | 700 | 4 | hdr | File timestamps type | [TESTED] 4. Storage type code. |
 | 704 | 4 | len | File timestamps offset | [TESTED] Byte 144. Offset relative to the data store. |
@@ -193,10 +193,10 @@ Run `python3.12 docs/anatomy/research/rpm-check.py` to generate and check this s
 | 892 | 4 | hdr | RPM version type | [TESTED] 6. Storage type code. |
 | 896 | 4 | len | RPM version offset | [TESTED] Byte 377. Offset relative to the data store. |
 | 900 | 4 | len | RPM version count | [TESTED] 1. Count of items in this value. |
-| 904 | 4 | hdr | File device numbers tag | [TESTED] 1095. Numeric tag identifier. |
-| 908 | 4 | hdr | File device numbers type | [TESTED] 4. Storage type code. |
-| 912 | 4 | len | File device numbers offset | [TESTED] Byte 384. Offset relative to the data store. |
-| 916 | 4 | len | File device numbers count | [TESTED] 1. Count of items in this value. |
+| 904 | 4 | hdr | Hardlink device IDs tag | [TESTED] 1095. Numeric tag identifier. |
+| 908 | 4 | hdr | Hardlink device IDs type | [TESTED] 4. Storage type code. |
+| 912 | 4 | len | Hardlink device IDs offset | [TESTED] Byte 384. Offset relative to the data store. |
+| 916 | 4 | len | Hardlink device IDs count | [TESTED] 1. Count of items in this value. |
 | 920 | 4 | hdr | File inode numbers tag | [TESTED] 1096. Numeric tag identifier. |
 | 924 | 4 | hdr | File inode numbers type | [TESTED] 4. Storage type code. |
 | 928 | 4 | len | File inode numbers offset | [TESTED] Byte 388. Offset relative to the data store. |
@@ -295,7 +295,7 @@ Run `python3.12 docs/anatomy/research/rpm-check.py` to generate and check this s
 | 1373 | 3 | gap | Value alignment | [TESTED] 3 zero bytes. Pads the data store before a value. |
 | 1376 | 4 | hdr | File sizes | [TESTED] 7. Value addressed by its header index record. |
 | 1380 | 2 | hdr | File modes | [TESTED] 33188. Value addressed by its header index record. |
-| 1382 | 2 | hdr | File devices | [TESTED] 0. Value addressed by its header index record. |
+| 1382 | 2 | hdr | Special-file device IDs | [TESTED] 0. Value addressed by its header index record. |
 | 1384 | 4 | hdr | File timestamps | [TESTED] 1700000000. Value addressed by its header index record. |
 | 1388 | 65 | chk | File SHA-256 | [TESTED] f9662d373020297e25422f4b01e98b71fa0955b2cbc798d39415604685554646. Value addressed by its header index record. |
 | 1453 | 1 | hdr | File link targets | [TESTED] Empty string. Value addressed by its header index record. |
@@ -312,7 +312,7 @@ Run `python3.12 docs/anatomy/research/rpm-check.py` to generate and check this s
 | 1516 | 79 | hdr | Requires names | [TESTED] rpmlib(CompressedFileNames), rpmlib(FileDigests), rpmlib(PayloadFilesHavePrefix). Value addressed by its header index record. |
 | 1595 | 22 | hdr | Requires versions | [TESTED] 3.0.4-1, 4.6.0-1, 4.0-1. Value addressed by its header index record. |
 | 1617 | 7 | hdr | RPM version | [TESTED] 4.20.1. Value addressed by its header index record. |
-| 1624 | 4 | hdr | File device numbers | [TESTED] 1. Value addressed by its header index record. |
+| 1624 | 4 | hdr | Hardlink device IDs | [TESTED] 1. Value addressed by its header index record. |
 | 1628 | 4 | hdr | File inode numbers | [TESTED] 1. Value addressed by its header index record. |
 | 1632 | 1 | hdr | File languages | [TESTED] Empty string. Value addressed by its header index record. |
 | 1633 | 3 | gap | Value alignment | [TESTED] 3 zero bytes. Pads the data store before a value. |

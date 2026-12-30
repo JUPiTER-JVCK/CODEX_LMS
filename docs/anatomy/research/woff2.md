@@ -12,7 +12,7 @@
 
 [TESTED] The 404-byte fixture wraps the original Wave B TrueType font. The encoder uses null transforms for all its tables. The checker splits the Brotli output into tables, and FontTools and OpenType Sanitizer accepted the font.
 
-Run `python3.12 docs/anatomy/research/woff2-check.py` to generate and check this sample. Generation uses FontTools 4.69.1 and Brotli 1.2.1.
+Run `python3.12 docs/anatomy/research/woff2-check.py` to generate and check this sample. [TESTED] Generation uses FontTools 4.69.1 and Brotli 1.2.1.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |

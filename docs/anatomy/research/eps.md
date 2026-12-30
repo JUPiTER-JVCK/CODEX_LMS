@@ -17,7 +17,7 @@ Run `python3.12 docs/anatomy/research/eps-check.py` to generate and check this s
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
-| 0 | 24 | sig | EPSF identification | [TESTED] PS-Adobe-3.0 EPSF-3.0. Identifies a text EPS file. |
+| 0 | 24 | sig | EPSF identification | [TESTED] %!PS-Adobe-3.0 EPSF-3.0. Identifies a text EPS file. |
 | 24 | 23 | hdr | Bounding box | [TESTED] 1 1 8 7. Lower-left and upper-right coordinates in points. |
 | 47 | 14 | hdr | End of comments | [TESTED] EndComments. Ends the DSC header comment section. |
 | 61 | 8 | dat | Start path | [TESTED] newpath. Starts an empty path. |

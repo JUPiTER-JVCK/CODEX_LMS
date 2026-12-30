@@ -11,7 +11,7 @@ from research_model import Sample, require
 def make_sample():
     s = Sample("sample.eps", "eps")
     s.group("DSC header")
-    s.add("sig", "EPSF identification", "PS-Adobe-3.0 EPSF-3.0", "Identifies a text EPS file.", b"%!PS-Adobe-3.0 EPSF-3.0\n")
+    s.add("sig", "EPSF identification", "%!PS-Adobe-3.0 EPSF-3.0", "Identifies a text EPS file.", b"%!PS-Adobe-3.0 EPSF-3.0\n")
     s.add("hdr", "Bounding box", "1 1 8 7", "Lower-left and upper-right coordinates in points.", b"%%BoundingBox: 1 1 8 7\n")
     s.add("hdr", "End of comments", "EndComments", "Ends the DSC header comment section.", b"%%EndComments\n")
     s.group("Drawing")

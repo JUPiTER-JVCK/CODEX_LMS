@@ -12,7 +12,7 @@
 
 [TESTED] The 720-byte fixture wraps the original TrueType font drawn for Wave B. It contains both stored and zlib-compressed tables. FontTools recovered the triangular A, and OpenType Sanitizer accepted the WOFF.
 
-Run `python3.12 docs/anatomy/research/woff-check.py` to generate and check this sample. Generation uses FontTools 4.69.1.
+Run `python3.12 docs/anatomy/research/woff-check.py` to generate and check this sample. [TESTED] Generation uses FontTools 4.69.1.
 
 <!-- BEGIN GENERATED structure -->
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |

@@ -4,7 +4,7 @@
 
 **Extension and MIME type.** [SOURCE 4] `.pyc`, commonly `application/x-python-bytecode`.
 
-**Specification.** [SOURCE 1] PEP 552 for the header. [SOURCE 2] CPython 3.12 marshal documentation for the object stream. [SOURCE 3] CPython 3.12 disassembly documentation for the instruction names.
+**Specification.** [SOURCE 1] PEP 552 for the header. [SOURCE 2] CPython 3.12 marshal documentation for the object stream. [SOURCE 5] The implementation defines the exact magic and marshal type and flag bits. [SOURCE 3] CPython 3.12 disassembly documentation for the instruction names.
 
 **Posters.** [TESTED] `pyc`.
 
@@ -59,3 +59,4 @@ Run `python3.12 docs/anatomy/research/pyc-check.py` to generate and check this s
 - [SOURCE 2] [Python 3.12 marshal documentation](https://docs.python.org/3.12/library/marshal.html)
 - [SOURCE 3] [Python 3.12 dis documentation](https://docs.python.org/3.12/library/dis.html)
 - [SOURCE 4] [Apache Tika media type definitions](https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml)
+- [SOURCE 5] [CPython 3.12 bytecode header implementation](https://raw.githubusercontent.com/python/cpython/3.12/Lib/importlib/_bootstrap_external.py) and [marshal type codes and reference flag](https://raw.githubusercontent.com/python/cpython/3.12/Python/marshal.c)
