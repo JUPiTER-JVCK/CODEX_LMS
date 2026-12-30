@@ -847,7 +847,68 @@ def explorer(pg):
            'explorer works offline from file://')
 
 
-CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, avif, sqlite, explorer, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
+def contrast(pg):
+    modes = [
+        ('system-dark', 'dark', None),
+        ('system-light', 'light', None),
+        ('manual-dark', 'light', 'dark'),
+        ('manual-light', 'dark', 'light'),
+    ]
+    pg.goto(BASE + 'formats')
+    pg.wait_for_timeout(400)
+    for label, scheme, attr in modes:
+        pg.emulate_media(color_scheme=scheme)
+        pg.evaluate("""t => {
+          if (t === null) document.documentElement.removeAttribute('data-theme');
+          else document.documentElement.setAttribute('data-theme', t);
+        }""", attr)
+        pg.wait_for_timeout(120)
+        res = pg.evaluate("""() => {
+          const lum = ([r,g,b]) => {
+            const f = v => { v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+            return 0.2126*f(r) + 0.7152*f(g) + 0.0722*f(b);
+          };
+          const cr = (a, b) => { const la=lum(a), lb=lum(b); return (Math.max(la,lb)+0.05)/(Math.min(la,lb)+0.05); };
+          const parse = s => {
+            const c = document.createElement('canvas'); c.width = c.height = 1;
+            const x = c.getContext('2d'); x.clearRect(0,0,1,1); x.fillStyle = s; x.fillRect(0,0,1,1);
+            return [...x.getImageData(0,0,1,1).data];
+          };
+          const blend = (fg, bg) => {
+            const a = fg[3]/255;
+            return [Math.round(fg[0]*a + bg[0]*(1-a)), Math.round(fg[1]*a + bg[1]*(1-a)), Math.round(fg[2]*a + bg[2]*(1-a))];
+          };
+          const hex = document.querySelector('.fm-hex');
+          const base = parse(getComputedStyle(hex).backgroundColor);
+          const fails = [];
+          let minNorm = 99, minSel = 99, count = 0;
+          for (const g of ['mg','ln','ty','da','ck','pt','me','cd','pd']) {
+            const el = document.querySelector('.fm-hx i.g-' + g);
+            if (!el) continue;
+            count++;
+            const hadOn = el.classList.contains('on');
+            el.classList.remove('on');
+            const bg1 = blend(parse(getComputedStyle(el).backgroundColor), base);
+            const r1 = cr(parse(getComputedStyle(el).color), bg1);
+            minNorm = Math.min(minNorm, r1);
+            if (r1 < 4.5) fails.push('g-' + g + ' normal ' + r1.toFixed(2) + ':1');
+            el.classList.add('on');
+            const bg2 = blend(parse(getComputedStyle(el).backgroundColor), base);
+            const r2 = cr(parse(getComputedStyle(el).color), bg2);
+            minSel = Math.min(minSel, r2);
+            if (r2 < 4.5) fails.push('g-' + g + ' .on ' + r2.toFixed(2) + ':1');
+            if (!hadOn) el.classList.remove('on');
+          }
+          return { count, minNorm: +minNorm.toFixed(2), minSel: +minSel.toFixed(2), fails };
+        }""")
+        expect(res['count'] >= 5 and not res['fails'],
+               'contrast %s: %d groups, min normal=%.2f:1, min .on=%.2f:1, fails=%s'
+               % (label, res['count'], res['minNorm'], res['minSel'], res['fails']))
+    pg.emulate_media(color_scheme='light')
+    pg.evaluate("() => document.documentElement.removeAttribute('data-theme')")
+
+
+CASES = [ppmlab, charsets, magicid, fmtanat, everyday, macos, deb, avif, sqlite, explorer, contrast, exifmap, jpegdct, jpegscans, hdrgrid, polyglot, mdtrace, collswitch, gcmtwokeys]
 
 
 def main():
