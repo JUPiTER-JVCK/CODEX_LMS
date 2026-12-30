@@ -353,8 +353,8 @@ Run `python3.12 docs/anatomy/research/rpm-check.py` to generate and check this s
 
 <!-- BEGIN GENERATED tour -->
 1. [TESTED] Recognise the RPM lead and read its historical package name.
-2. [TESTED] Use the signature index to locate header, payload and combined digests.
-3. [TESTED] Read the metadata index and store. The file list contains one plain text file.
+2. [TESTED] Use the signature index to locate the main-header digests and the combined header and payload MD5.
+3. [TESTED] Find the stored and decoded payload digests in the main header. The file list contains one plain text file.
 4. [TESTED] Decode the gzip stream to get a newc archive and recompute its CRC.
 <!-- END GENERATED tour -->
 

@@ -23,8 +23,8 @@ Run `python3.12 docs/anatomy/research/woff-check.py` to generate and check this 
 | 12 | 2 | len | Table count | [TESTED] 10 tables. Number of directory records. |
 | 14 | 2 | hdr | Reserved | [TESTED] 0. Required zero value. |
 | 16 | 4 | len | Total sfnt size | [TESTED] 908 bytes. Size of the reconstructed sfnt. |
-| 20 | 2 | hdr | Major version | [TESTED] 1. Major version of the font. |
-| 22 | 2 | hdr | Minor version | [TESTED] 0. Minor version of the font. |
+| 20 | 2 | hdr | Major version | [TESTED] 1. Major version of the WOFF file. |
+| 22 | 2 | hdr | Minor version | [TESTED] 0. Minor version of the WOFF file. |
 | 24 | 4 | len | Metadata offset | [TESTED] 0. There is no metadata block. |
 | 28 | 4 | len | Metadata stored size | [TESTED] 0 bytes. There is no metadata block. |
 | 32 | 4 | len | Metadata decoded size | [TESTED] 0 bytes. There is no metadata block. |

@@ -38,8 +38,8 @@ def make_sample():
         (2, "hdr", "Reserved", "0", "Required zero value."),
         (4, "len", "Total sfnt size", f"{total} bytes", "Reconstructed sfnt size for this untransformed fixture."),
         (4, "len", "Compressed size", f"{compressed} bytes", "Length of the Brotli stream."),
-        (2, "hdr", "Major version", str(major), "Major version of the font."),
-        (2, "hdr", "Minor version", str(minor), "Minor version of the font."),
+        (2, "hdr", "Major version", str(major), "Major version of the WOFF file."),
+        (2, "hdr", "Minor version", str(minor), "Minor version of the WOFF file."),
         (4, "len", "Metadata offset", "0", "There is no metadata block."),
         (4, "len", "Metadata stored size", "0 bytes", "There is no metadata block."),
         (4, "len", "Metadata decoded size", "0 bytes", "There is no metadata block."),
@@ -74,8 +74,13 @@ def make_sample():
 
     s.group("Brotli stream")
     start = len(s.data)
-    stream = raw[start:start + compressed]
-    decoded = brotli.decompress(stream)
+    decoded = brotli.decompress(raw[start:start + compressed])
+    source_padding = raw[start + compressed:]
+    require(len(source_padding) <= 3 and not any(source_padding), "Unexpected bytes after source Brotli stream")
+    # Use a stream that ends on a word boundary. No trailing pad bytes are needed.
+    stream = brotli.compress(decoded, mode=brotli.MODE_GENERIC, quality=10)
+    require((start + len(stream)) % 4 == 0 and brotli.decompress(stream) == decoded,
+            "Unexpected fixture Brotli stream")
     require(len(decoded) == sum(size for _, size in tables), "Brotli data length differs from directory")
     original = font_bytes()
     _, index = sfnt_index(original)
@@ -94,16 +99,17 @@ def make_sample():
         require(actual == expected, f"WOFF2 stream differs from original {tag} table")
         pos += size
     require(total == 12 + 16 * count + sum((n + 3) & ~3 for _, n in tables), "Wrong sfnt size")
+    compressed = len(stream)
+    actual_length = start + compressed
+    struct.pack_into(">I", s.data, 8, actual_length)
+    struct.pack_into(">I", s.data, 20, compressed)
+    s.model["fields"][2]["val"] = f"{actual_length} bytes"
+    s.model["fields"][6]["val"] = f"{compressed} bytes"
     s.add("dat", "Compressed font data", f"{compressed} stored bytes",
           "One Brotli stream contains all table bytes in directory order.", stream)
-    if len(s.data) < length:
-        padding = raw[len(s.data):]
-        require(len(padding) <= 3 and not any(padding), "Bad final WOFF2 padding")
-        s.group("Final padding")
-        s.add("gap", "Final padding", f"{len(padding)} zero bytes", "Rounds the file to four bytes.", padding)
-    require(s.data == raw, "WOFF2 fields reconstruct different bytes")
+    require(len(s.data) == actual_length, "Wrong WOFF2 stream extent")
     # WOFF2 leaves the reconstructed checksumAdjustment to the decoder.
-    rebuilt = TTFont(BytesIO(raw), recalcTimestamp=False)
+    rebuilt = TTFont(BytesIO(s.data), recalcTimestamp=False)
     rebuilt.flavor = None
     unwrapped = BytesIO()
     rebuilt.save(unwrapped)

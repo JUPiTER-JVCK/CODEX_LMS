@@ -22,7 +22,7 @@ Run `python3.12 docs/anatomy/research/otf-check.py` to generate and check this s
 | 6 | 2 | len | Search range | [TESTED] 128. Sixteen times the largest power of two no greater than the table count. |
 | 8 | 2 | len | Entry selector | [TESTED] 3. Base-two logarithm of that power. |
 | 10 | 2 | len | Range shift | [TESTED] 16. Directory byte length minus the search range. |
-| 12 | 4 | hdr | CFF tag | [TESTED] CFF. Identifies the table. |
+| 12 | 4 | hdr | CFF tag | [TESTED] CFF followed by a space. Identifies the table. |
 | 16 | 4 | chk | CFF checksum | [TESTED] 0xA988A73F. Sum of padded big-endian words. |
 | 20 | 4 | len | CFF offset | [TESTED] Byte 792. Position from the file start. |
 | 24 | 4 | len | CFF length | [TESTED] 113 bytes. Table size excluding padding. |

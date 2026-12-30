@@ -23,9 +23,9 @@ Run `python3.12 docs/anatomy/research/woff2-check.py` to generate and check this
 | 12 | 2 | len | Table count | [TESTED] 10 tables. Number of directory entries. |
 | 14 | 2 | hdr | Reserved | [TESTED] 0. Required zero value. |
 | 16 | 4 | len | Total sfnt size | [TESTED] 908 bytes. Reconstructed sfnt size for this untransformed fixture. |
-| 20 | 4 | len | Compressed size | [TESTED] 333 bytes. Length of the Brotli stream. |
-| 24 | 2 | hdr | Major version | [TESTED] 1. Major version of the font. |
-| 26 | 2 | hdr | Minor version | [TESTED] 0. Minor version of the font. |
+| 20 | 4 | len | Compressed size | [TESTED] 335 bytes. Length of the Brotli stream. |
+| 24 | 2 | hdr | Major version | [TESTED] 1. Major version of the WOFF file. |
+| 26 | 2 | hdr | Minor version | [TESTED] 0. Minor version of the WOFF file. |
 | 28 | 4 | len | Metadata offset | [TESTED] 0. There is no metadata block. |
 | 32 | 4 | len | Metadata stored size | [TESTED] 0 bytes. There is no metadata block. |
 | 36 | 4 | len | Metadata decoded size | [TESTED] 0 bytes. There is no metadata block. |
@@ -51,8 +51,7 @@ Run `python3.12 docs/anatomy/research/woff2-check.py` to generate and check this
 | 65 | 2 | len | name original length | [TESTED] 354 bytes. UIntBase128 table length. |
 | 67 | 1 | hdr | post flags | [TESTED] 0x07. Known table tag and null transform. |
 | 68 | 1 | len | post original length | [TESTED] 38 bytes. UIntBase128 table length. |
-| 69 | 333 | dat | Compressed font data | [TESTED] 333 stored bytes. One Brotli stream contains all table bytes in directory order. |
-| 402 | 2 | gap | Final padding | [TESTED] 2 zero bytes. Rounds the file to four bytes. |
+| 69 | 335 | dat | Compressed font data | [TESTED] 335 stored bytes. One Brotli stream contains all table bytes in directory order. |
 <!-- END GENERATED structure -->
 
 ## Reading tour

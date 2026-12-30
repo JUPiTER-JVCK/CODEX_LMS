@@ -196,9 +196,9 @@ def make_sample(signature, sig_tags, metadata, tags, payload):
         ] if name == "Gzip flags" else None
         s.add(kind, name, val, desc, payload[a:b], bits=flags)
     s.step("Lead", "Recognise the RPM lead and read its historical package name.")
-    s.step("Signature header prologue", "Use the signature index to locate header, payload and combined digests.",
+    s.step("Signature header prologue", "Use the signature index to locate the main-header digests and the combined header and payload MD5.",
            through="Signature header store")
-    s.step("Main header prologue", "Read the metadata index and store. The file list contains one plain text file.",
+    s.step("Main header prologue", "Find the stored and decoded payload digests in the main header. The file list contains one plain text file.",
            through="Main header store")
     s.step("Gzip payload", "Decode the gzip stream to get a newc archive and recompute its CRC.")
     return s

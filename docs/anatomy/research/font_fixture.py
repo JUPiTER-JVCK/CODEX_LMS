@@ -259,7 +259,8 @@ def map_sfnt(filename, fmt, *, cff):
     s.group("Table directory")
     for tag, (checksum, offset, length) in tables.items():
         name = tag.rstrip()
-        add_slice(s, raw, 4, "hdr", f"{name} tag", name, "Identifies the table.")
+        label = f"{name} followed by a space" if tag.endswith(" ") else name
+        add_slice(s, raw, 4, "hdr", f"{name} tag", label, "Identifies the table.")
         add_slice(s, raw, 4, "chk", f"{name} checksum", f"0x{checksum:08X}", "Sum of padded big-endian words.")
         add_slice(s, raw, 4, "len", f"{name} offset", f"Byte {offset}", "Position from the file start.")
         add_slice(s, raw, 4, "len", f"{name} length", f"{length} bytes", "Table size excluding padding.")
