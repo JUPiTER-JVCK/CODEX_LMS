@@ -2,7 +2,7 @@
 
 **Summary.** [SOURCE 1] A JP2 file wraps a JPEG 2000 codestream in named boxes. The image header and colour information sit outside the codestream. Coding parameters and tile data sit inside it.
 
-**Extension and MIME type.** [SOURCE 2] `.jp2`, `image/jp2` for the JP2 file format.
+**Extension and MIME type.** [SOURCE 2] `.jp2` (preferred) or `.jpg2`, with MIME type `image/jp2`.
 
 **Specification.** [SOURCE 1] ITU-T T.800 (August 2002), Annex A for codestream markers and Annex I for JP2.
 
@@ -16,7 +16,7 @@
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
 | 0 | 4 | len | Box length | [TESTED] 12 bytes. Includes the box header. |
-| 4 | 4 | hdr | Box type | [TESTED] jP. Four-character box identifier. |
+| 4 | 4 | hdr | Box type | [TESTED] jP followed by two spaces. Four-character box identifier. |
 | 8 | 4 | sig | Signature bytes | [TESTED] 0D 0A 87 0A. Fixed signature payload. |
 | 12 | 4 | len | Box length | [TESTED] 20 bytes. Includes the box header. |
 | 16 | 4 | hdr | Box type | [TESTED] ftyp. Four-character box identifier. |
@@ -37,8 +37,8 @@
 | 62 | 4 | len | Box length | [TESTED] 15 bytes. Includes the box header. |
 | 66 | 4 | hdr | Box type | [TESTED] colr. Four-character box identifier. |
 | 70 | 1 | hdr | Colour specification method | [TESTED] 1 (enumerated). An enumerated colour space follows. |
-| 71 | 1 | hdr | Precedence | [TESTED] 0. Default precedence. |
-| 72 | 1 | hdr | Approximation | [TESTED] 0. Default approximation. |
+| 71 | 1 | hdr | Precedence | [TESTED] 0. Reserved. Writers set this to zero and readers ignore it. |
+| 72 | 1 | hdr | Approximation | [TESTED] 0. Writers set this to zero and readers ignore it. |
 | 73 | 4 | hdr | Enumerated colour space | [TESTED] 17 (greyscale). The component is greyscale. |
 | 77 | 4 | len | Box length | [TESTED] 98 bytes. Includes the box header. |
 | 81 | 4 | hdr | Box type | [TESTED] jp2c. Four-character box identifier. |

@@ -1,6 +1,6 @@
 # LZ4
 
-**Summary.** [SOURCE 1] An LZ4 frame wraps one or more blocks. A compressed block describes runs of literal bytes and copies from earlier decoded bytes. [SOURCE 2]
+**Summary.** [SOURCE 1] An LZ4 frame wraps zero or more data blocks. [SOURCE 2] A compressed block describes runs of literal bytes and copies from earlier decoded bytes.
 
 **Extension and MIME type.** [SOURCE 3] `.lz4`, commonly `application/x-lz4`.
 

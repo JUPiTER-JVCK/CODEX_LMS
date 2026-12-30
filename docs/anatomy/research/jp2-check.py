@@ -25,7 +25,8 @@ def make_sample():
 
     def box(typ, size):
         number(4, "len", "Box length", f"{size} bytes", "Includes the box header.", size)
-        s.add("hdr", "Box type", typ.decode().rstrip(), "Four-character box identifier.", typ)
+        label = "jP followed by two spaces" if typ == b"jP  " else typ.decode()
+        s.add("hdr", "Box type", label, "Four-character box identifier.", typ)
 
     def marker(name, code, size=None):
         s.add("sig", f"{name} marker", f"0x{code:04X}", "JPEG 2000 codestream marker.", code.to_bytes(2, "big"))
@@ -56,8 +57,8 @@ def make_sample():
     s.group("Colour Specification box")
     box(b"colr", 15)
     number(1, "hdr", "Colour specification method", "1 (enumerated)", "An enumerated colour space follows.", 1)
-    number(1, "hdr", "Precedence", "0", "Default precedence.", 0)
-    number(1, "hdr", "Approximation", "0", "Default approximation.", 0)
+    number(1, "hdr", "Precedence", "0", "Reserved. Writers set this to zero and readers ignore it.", 0)
+    number(1, "hdr", "Approximation", "0", "Writers set this to zero and readers ignore it.", 0)
     number(4, "hdr", "Enumerated colour space", "17 (greyscale)", "The component is greyscale.", 17)
 
     s.group("Contiguous Codestream box")

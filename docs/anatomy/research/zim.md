@@ -2,7 +2,7 @@
 
 **Summary.** [SOURCE 1] ZIM stores content and metadata in a single archive for offline readers. A directory entry uses a cluster number and a blob number to find its content.
 
-**Extension and MIME type.** [SOURCE 1] `.zim`. [SOURCE 3] Commonly `application/x-zim`.
+**Extension and MIME type.** [SOURCE 4] `.zim`. [SOURCE 3] Commonly `application/x-zim`.
 
 **Specification.** [SOURCE 1] openZIM's *ZIM File Format*. [SOURCE 2] The openZIM metadata document lists the required metadata and illustration.
 
@@ -179,3 +179,4 @@
 - [SOURCE 1] [openZIM File Format](https://wiki.openzim.org/wiki/ZIM_file_format)
 - [SOURCE 2] [openZIM Metadata](https://wiki.openzim.org/wiki/Metadata)
 - [SOURCE 3] [Apache Tika media type definitions](https://raw.githubusercontent.com/apache/tika/main/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml)
+- [SOURCE 4] [openZIM Python binding examples](https://raw.githubusercontent.com/openzim/python-libzim/main/README.md)
