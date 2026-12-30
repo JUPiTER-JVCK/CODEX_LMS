@@ -1,6 +1,6 @@
 # Windows Thumbnail Cache (`thumbcache_*.db`)
 
-**Summary.** [SOURCE 1][SOURCE 4] Since Windows Vista, Windows Explorer caches image thumbnails in `thumbcache_*.db` files: a 24-byte `CMMM` file header followed by sequential `CMMM` cache entries, each storing a 64-bit `ThumbnailCacheId` hash, thumbnail dimensions (in Windows 8–11), two CRC-64 checksums, a UTF-16LE identifier string and a raw embedded PNG, JPEG or BMP thumbnail.
+**Summary.** [SOURCE 1][SOURCE 4] Since Windows Vista, Windows Explorer caches image thumbnails in `thumbcache_*.db` files: a 24-byte `CMMM` file header followed by sequential `CMMM` cache entries, each storing a 64-bit `ThumbnailCacheId` hash, two CRC-64 checksums, a UTF-16LE identifier string and an optional embedded PNG, JPEG or BMP thumbnail (entries can have zero data bytes; `thumbcache_viewer` also reads width and height fields in Windows 8–11).
 
 **Extension and MIME type.** `.db` (`thumbcache_32.db`, `thumbcache_96.db`, `thumbcache_256.db`, etc.), `application/octet-stream`.
 
@@ -20,7 +20,7 @@ Run `python3 docs/anatomy/research/thumbcache-check.py` to emit and check this s
 | Offset (decimal) | Size (bytes) | Kind | Name | Meaning |
 | ---: | ---: | --- | --- | --- |
 | 0 | 4 | sig | File signature | [TESTED] CMMM (43 4d 4d 4d). Windows thumbnail cache file magic. |
-| 4 | 4 | hdr | Format version | [TESTED] 32 (Windows 10/11). Cache format version (20 Vista, 21 Win7, 30 Win8, 31 Win8.1, 32 Win10/11). |
+| 4 | 4 | hdr | Format version | [TESTED] 32 (Windows 10/11). Cache format version (e.g. 20 Vista, 21 Win7, 26/28/30 Win8, 31 Win8.1, 32 Win10/11). |
 | 8 | 4 | hdr | Cache type | [TESTED] 1 (thumbcache_32.db). Thumbnail size bucket (32x32 in version 32). |
 | 12 | 4 | hdr | Unknown header field | [TESTED] 0. 4-byte unknown field present in Windows 8.1/10 (v30–32) headers; there is no entry count. |
 | 16 | 4 | len | First cache entry offset | [TESTED] 24 (0x18). File offset of the first CMMM cache entry. |
@@ -29,7 +29,7 @@ Run `python3 docs/anatomy/research/thumbcache-check.py` to emit and check this s
 | 28 | 4 | len | Cache entry size | [TESTED] 160 bytes. Total byte length of this entry including signature and payload. |
 | 32 | 8 | hdr | Entry hash | [TESTED] 0x123456789ABCDEF0. 64-bit ThumbnailCacheId hash linking index and cache entries. |
 | 40 | 12 | len | Identifier / Padding / Data sizes | [TESTED] 32 / 3 / 69 bytes. Byte lengths of UTF-16LE identifier, zero padding and thumbnail image. |
-| 52 | 8 | hdr | Width / Height | [TESTED] 1 x 1 px. 32-bit thumbnail width (bytes 28–31 of entry) and height (bytes 32–35 of entry). |
+| 52 | 8 | hdr | Width / Height | [TESTED] 1 x 1 px. 32-bit thumbnail width (bytes 28–31) and height (bytes 32–35) per thumbcache_viewer and thumbcache.hexpat (libwtcdb leaves these unknown). |
 | 60 | 4 | hdr | Unknown entry field | [TESTED] 0. 4-byte unknown field before the two CRC-64 checksums. |
 | 64 | 8 | chk | Data checksum (CRC-64) | [TESTED] 0xf388080e625a7b3f (valid). Windows thumbcache CRC-64 (poly 0x92C64265D32139A4, init -1) over the 69-byte PNG. |
 | 72 | 8 | chk | Header checksum (CRC-64) | [TESTED] 0x22ec8cdf905aba06 (valid). Windows thumbcache CRC-64 over the first 48 bytes of the entry header. |
@@ -42,7 +42,7 @@ Run `python3 docs/anatomy/research/thumbcache-check.py` to emit and check this s
 
 <!-- BEGIN GENERATED tour -->
 1. [TESTED] Bytes 0–23 form the 24-byte CMMM header (Windows 10/11 v32 layout): magic, version 32, type 1, unknown 0, first entry at 24 and first available at 184 (no entry count).
-2. [TESTED] Bytes 24–79 are the 56-byte v32 entry header with hash 0x123456789ABCDEF0, width 1, height 1 and both CRC-64 checksums (data 0xf388080e625a7b3f, header 0x22ec8cdf905aba06).
+2. [TESTED] Bytes 24–79 are the 56-byte v32 entry header with hash 0x123456789ABCDEF0, width 1, height 1 (per thumbcache_viewer) and both CRC-64 checksums (data 0xf388080e625a7b3f, header 0x22ec8cdf905aba06).
 3. [TESTED] Bytes 80–183 hold the UTF-16LE identifier '123456789abcdef0', 3 zero padding bytes and a complete 69-byte 1x1 PNG thumbnail.
 <!-- END GENERATED tour -->
 
@@ -56,9 +56,9 @@ Run `python3 docs/anatomy/research/thumbcache-check.py` to emit and check this s
 
 ## Questions and answers
 
-**How do you recognise a Windows thumbnail cache file?** [SOURCE 1][SOURCE 4] Bytes `0–3` hold the ASCII magic `CMMM` (`43 4d 4d 4d`), followed at bytes `4–7` by the little-endian format version (`20` Vista, `21` Windows 7, `30` Windows 8, `31` Windows 8.1, `32` Windows 10/11). Companion index files (`thumbcache_idx.db`) use `IMMM`.
+**How do you recognise a Windows thumbnail cache file?** [SOURCE 1][SOURCE 4] Bytes `0–3` hold the ASCII magic `CMMM` (`43 4d 4d 4d`), followed at bytes `4–7` by the little-endian format version (for example `20` Vista, `21` Windows 7, `26`/`28`/`30` Windows 8 variants documented by `thumbcache_viewer` and `libwtcdb`, `31` Windows 8.1, `32` Windows 10/11). Companion index files (`thumbcache_idx.db`) use `IMMM`.
 
-**Where is the actual thumbnail image stored?** [SOURCE 1][SOURCE 4] Inside each `CMMM` cache entry, immediately after the 56-byte entry header (in v30–32), the UTF-16LE identifier string and optional zero padding, as a raw embedded PNG, JPEG or BMP stream.
+**Where is the actual thumbnail image stored?** [SOURCE 1][SOURCE 4] Inside a `CMMM` cache entry that carries image data (entries can have zero data bytes), immediately after the 56-byte entry header (in v30–32), the UTF-16LE identifier string and optional zero padding, as a raw embedded PNG, JPEG or BMP stream.
 
 **Does `thumbcache_*.db` include a checksum?** [SOURCE 1][SOURCE 2][SOURCE 3] Yes, per entry. Each cache entry stores two 64-bit weak CRC-64 checksums (polynomial `0x92C64265D32139A4`, initial value `-1`): one over the embedded thumbnail bytes and one over the first 48 bytes (v20/v30–32) or 40 bytes (v21) of the entry header. The 24-byte file header has no checksum.
 

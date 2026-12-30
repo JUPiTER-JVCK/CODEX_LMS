@@ -10,7 +10,7 @@
 
 ## Structure
 
-[TESTED] A minimal valid EVTX file is 68 KiB (`69,632` bytes: one 4,096-byte header block plus one 65,536-byte chunk), so two **cut-out** samples are taken from a full 69,632-byte synthetic EVTX file verified cleanly with `evtxinfo` (`libevtx 20181227`, version 3.1, 1 record), `evtxexport -f xml` (`libevtx 20181227`) and `python-evtx` (both exporting `<Event><System><EventID>1000</EventID><Computer>CODEX-HOST</Computer></System></Event>`):
+[TESTED] A complete EVTX file containing this one 64 KiB chunk and its 4 KiB file header occupies 68 KiB (`69,632` bytes), so two **cut-out** samples are taken from a full 69,632-byte synthetic EVTX file verified cleanly with `evtxinfo` (`libevtx 20181227`, version 3.1, 1 record), `evtxexport -f xml` (`libevtx 20181227`) and `python-evtx` (both exporting `<Event><System><EventID>1000</EventID><Computer>CODEX-HOST</Computer></System></Event>`):
 
 1. `sample_evtx_header.bin` (128 bytes, original offset `0`): active 128-byte `ElfFile\0` file header with CRC32 `0xD0FF1810`.
 2. `sample_evtx_chunk.bin` (772 bytes, original offset `4,096`): 512-byte `ElfChnk\0` chunk header plus the 260-byte event record #1 (`**\0\0`, 2025-01-01 00:00:00 UTC, BinXML template encoding `<Event><System><EventID>1000</EventID><Computer>CODEX-HOST</Computer></System></Event>`).
@@ -94,7 +94,7 @@ Run `python3 docs/anatomy/research/evtx-check.py` to emit and check both specime
 
 **Why is the event payload encoded as BinXML instead of plain XML text?** [SOURCE 1] Binary XML separates shared XML templates and element names from per-event substitution values, cutting log size and parsing time.
 
-**Does EVTX include a checksum?** [SOURCE 1] Yes, three CRC32 checksums: one in the file header (offset `124`, covering bytes `0–119`), one in each chunk header (offset `124`, covering chunk bytes `0–119` and `128–511`) and one covering all event records in the chunk (offset `52`, covering bytes `512` to `FreeSpaceOffset`).
+**Does EVTX include a checksum?** [SOURCE 1] Yes: one CRC32 in the file header (offset `124`, covering bytes `0–119`) and two in each chunk header — one for the chunk header (offset `124`, covering chunk bytes `0–119` and `128–511`) and one for the event records (offset `52`, covering bytes from `512` up to, but excluding, `FreeSpaceOffset`).
 
 ## Web references
 

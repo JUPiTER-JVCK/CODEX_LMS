@@ -37,10 +37,11 @@ def make_sample():
     s.add("hdr", "JumpBoot", "EB 76 90", "Mandatory x86 jump instruction.", b[0:3])
     s.add("sig", "FileSystemName", "EXFAT   ", "8-byte ASCII signature ('EXFAT' + 3 spaces).", b[3:11])
     s.add("gap", "MustBeZero", "53 zero bytes",
-          "Covers the legacy FAT12/16/32 BPB range so legacy FAT drivers reject the volume.", b[11:64])
+          "Covers the legacy FAT12/16/32 BPB range to help prevent older FAT drivers from mistaking the sector for a valid FAT BPB.", b[11:64])
 
     s.group("Volume geometry")
-    s.add("len", "PartitionOffset", "0 sectors", "64-bit starting sector of the partition on media.", b[64:72])
+    s.add("len", "PartitionOffset", "0 (ignore this field)",
+          "64-bit media-relative starting sector; 0 is a sentinel telling implementations to ignore this field.", b[64:72])
     s.add("len", "VolumeLength", "8,192 sectors (4 MiB)", "64-bit total sector count of the full volume.", b[72:80])
     s.add("len", "FatOffset", "Sector 24", "Sector offset of the first FAT (after Main and Backup boot regions).", b[80:84])
     s.add("len", "FatLength", "8 sectors", "Length of each FAT in sectors.", b[84:88])
@@ -64,9 +65,9 @@ def make_sample():
     s.add("sig", "BootSignature", "0x55 0xAA", "Mandatory 2-byte end-of-sector signature (0xAA55).", b[510:512])
 
     s.step("Boot header and FAT guard",
-           "Bytes 0–63 open with EB 76 90, 'EXFAT   ' and 53 zero bytes that deliberately blank out the old FAT BPB area.")
+           "Bytes 0–63 open with EB 76 90, 'EXFAT   ' and 53 zero bytes that blank out the old FAT BPB area.")
     s.step("Volume geometry",
-           "Bytes 64–99 define the 64-bit volume length (8,192 sectors = 4 MiB), FAT at sector 24, cluster heap at sector 32, 1,020 clusters and root directory at cluster 4.")
+           "Bytes 64–99 define PartitionOffset (0, ignored), the 64-bit volume length (8,192 sectors = 4 MiB), FAT at sector 24, cluster heap at sector 32, 1,020 clusters and root directory at cluster 4.")
     s.step("Volume identity and shifts",
            "Bytes 100–119 store serial 0x12345678, revision 1.0, power-of-two shifts (2 to the power of 9 = 512 B/sector, 2 to the power of 3 = 8 sectors/cluster) and 1 FAT.")
     s.step("Boot code and signature",

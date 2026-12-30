@@ -10,7 +10,7 @@
 
 ## Structure
 
-[TESTED] This **complete, self-contained** 1,024-byte Fixed VHD file (`sample.vhd`) stores one 512-byte raw virtual sector (`CODEX_LMS VHD FIXED SAMPLE SECTOR`, bytes `0–511`) followed by a 512-byte big-endian `conectix` footer (bytes `512–1023`). It is opened cleanly by `qemu-img info -f vpc` and extracted back to the exact 512-byte raw sector by `qemu-img convert -f vpc -O raw`.
+[TESTED] This illustrative 1,024-byte Fixed VHD file (`sample.vhd`) stores one 512-byte raw virtual sector (`CODEX_LMS VHD FIXED SAMPLE SECTOR`, bytes `0–511`) followed by a 512-byte big-endian `conectix` footer (bytes `512–1023`) with artificial CHS geometry (`C=1, H=1, S=1`). It is intentionally tiny for inspection (Microsoft specifies `3 MB` as the minimum size for a real virtual hard disk) and is still opened cleanly by `qemu-img info -f vpc` and extracted back to the exact 512-byte raw sector by `qemu-img convert -f vpc -O raw`.
 
 Run `python3 docs/anatomy/research/vhd-check.py` to emit and check this specimen.
 
@@ -47,9 +47,9 @@ Run `python3 docs/anatomy/research/vhd-check.py` to emit and check this specimen
 ## Limits
 
 - [SOURCE 2] All multi-byte integers in the VHD footer (and dynamic disk header) are **big-endian**, unlike most PC disk formats.
-- [SOURCE 1][SOURCE 2] Classic VHD is limited to `2,040 GiB` (just under `2 TiB`) because its 32-bit Block Allocation Table addresses 512-byte sectors; `VHDX` raises this limit to `64 TiB`.
+- [SOURCE 1][SOURCE 2] Microsoft’s VHD documentation gives a `2,040 GB` maximum size for dynamic and differencing VHD disks (a fixed VHD has no Block Allocation Table); `VHDX` raises the virtual disk limit to `64 TB`.
 - [SOURCE 2] The VHD epoch is `2000-01-01 00:00:00 UTC` (not the 1970 Unix epoch).
-- [TESTED] This sample is a complete 1,024-byte fixed VHD (not a dynamic or differencing VHD); tools such as `qemu-img` need `-f vpc` to identify fixed VHDs because byte 0 contains raw disk data rather than `conectix`.
+- [SOURCE 1][TESTED] Microsoft specifies `3 MB` as the minimum size for a virtual hard disk; this 1,024-byte sample is an illustrative fixed VHD footer fixture with artificial CHS geometry (`C=1, H=1, S=1`). Tools such as `qemu-img` need `-f vpc` to identify fixed VHDs because byte 0 holds raw disk data rather than `conectix`.
 
 ## Questions and answers
 
@@ -63,5 +63,5 @@ Run `python3 docs/anatomy/research/vhd-check.py` to emit and check this specimen
 
 ## Web references
 
-- [SOURCE 1] [Microsoft Learn: About VHD](https://learn.microsoft.com/en-us/windows/win32/vstor/about-vhd) (opened 2026-12-30; VHD disk types and 2,040 GB limit)
+- [SOURCE 1] [Microsoft Learn: About VHD](https://learn.microsoft.com/en-us/windows/win32/vstor/about-vhd) (opened 2026-12-30; VHD disk types, 3 MB minimum size and 2,040 GB dynamic/differencing limit)
 - [SOURCE 2] [Joachim Metz (`libvhdi`): Virtual Hard Disk (VHD) image format specification](https://raw.githubusercontent.com/libyal/libvhdi/main/documentation/Virtual%20Hard%20Disk%20(VHD)%20image%20format.asciidoc) (opened 2026-12-30; File footer structure, checksum calculation and disk types)
