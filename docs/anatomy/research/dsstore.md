@@ -74,7 +74,7 @@ Run `python3 docs/anatomy/research/dsstore-check.py` to emit and check both cut-
 
 ## Limits
 
-- [SOURCE 1] Every buddy-allocator offset (in the `Bud1` header, block-address table and free lists) is relative to byte `4`, not byte `0`. Forgetting that 4-byte shift lands in the middle of every block.
+- [SOURCE 1] Every buddy-allocator offset (in the `Bud1` header, block-address table and free lists) is relative to byte `4`, not byte `0`. Forgetting that 4-byte shift means every block is read four bytes too early.
 - [SOURCE 1] Each entry in the block-address table packs `(offset & ~0x1F) | log2(size)`, forcing every allocated block to be a power of two at least 32 bytes (`2^5`) and aligned to 32 bytes.
 - [SOURCE 1] `.DS_Store` files are a classic information-disclosure artefact: when accidentally deployed to a web server or archived, they reveal filenames, comments and window geometry even for unlinked or deleted items.
 

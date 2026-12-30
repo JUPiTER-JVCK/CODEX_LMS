@@ -63,16 +63,16 @@ Run `python3 docs/anatomy/research/ntfs-check.py` to emit and check both specime
 | 24 | 8 | len | Used and allocated size | [TESTED] 344 / 1,024 bytes. Logical bytes used and total record size. |
 | 32 | 12 | hdr | Base record and next attr ID | [TESTED] base 0, next ID 4. Base MFT reference (0 = primary record) and next attribute ID. |
 | 44 | 4 | hdr | MFT record number | [TESTED] 0 ($MFT). 32-bit MFT entry index (0 is $MFT itself). |
-| 48 | 8 | chk | Update Sequence Array (USA) | [TESTED] USN 0x0001, originals 0000 0000. 2-byte sequence number plus saved end-of-sector words for bytes 510–511 and 1022–1023, padded to 8 bytes. |
+| 48 | 8 | hdr | Update Sequence Array (USA) | [TESTED] USN 0x0001, originals 0000 0000. 2-byte sequence number plus saved end-of-sector words for bytes 510–511 and 1022–1023, padded to 8 bytes. |
 | 56 | 72 | dat | $STANDARD_INFORMATION (0x10) | [TESTED] 72 bytes (resident). Timestamps (2025-01-01 UTC) and DOS flags (Hidden | System = 0x06). |
 | 128 | 104 | dat | $FILE_NAME (0x30) | [TESTED] 104 bytes (resident, '$MFT'). Parent MFT ref 5 (root), timestamps, sizes (16,384 B) and UTF-16LE name '$MFT'. |
 | 232 | 72 | dat | $DATA (0x80) | [TESTED] 72 bytes (non-resident, run 11 04 04 00). Non-resident data attribute with runlist encoding 4 clusters starting at LCN 4 (16,384 B). |
 | 304 | 32 | dat | $BITMAP (0xB0) | [TESTED] 32 bytes (resident, 0x49). Resident MFT allocation bitmap marking entries 0, 3 and 6 in use. |
 | 336 | 8 | sig | Attribute end marker | [TESTED] 0xFFFFFFFF. End-of-attributes sentinel plus 4-byte alignment padding. |
 | 344 | 166 | gap | Unused space (sector 0) | [TESTED] 166 zero bytes. Unused bytes before sector 0 fixup. |
-| 510 | 2 | chk | Sector 0 USA fixup | [TESTED] 0x0001. Matches USN 0x0001 to detect torn 512-byte sector writes. |
+| 510 | 2 | hdr | Sector 0 USA fixup | [TESTED] 0x0001. Matches USN 0x0001 to detect torn 512-byte sector writes. |
 | 512 | 510 | gap | Unused space (sector 1) | [TESTED] 510 zero bytes. Unused bytes before sector 1 fixup. |
-| 1022 | 2 | chk | Sector 1 USA fixup | [TESTED] 0x0001. Matches USN 0x0001 to detect torn 512-byte sector writes. |
+| 1022 | 2 | hdr | Sector 1 USA fixup | [TESTED] 0x0001. Matches USN 0x0001 to detect torn 512-byte sector writes. |
 <!-- END GENERATED mft0 structure -->
 
 ## Reading tour
@@ -98,12 +98,12 @@ Run `python3 docs/anatomy/research/ntfs-check.py` to emit and check both specime
 
 - [SOURCE 1] Microsoft does not publish a complete official on-disk NTFS specification; this summary relies on public reverse-engineering documentation (`libfsntfs`).
 - [SOURCE 1] Small file payloads can live directly inside an MFT record as a *resident* `$DATA` attribute, while larger files store *non-resident* cluster runlists.
-- [SOURCE 1] `ClustersPerFileRecordSegment` is a signed byte: negative values encode 2 to the power of |n| bytes (`-10` / `0xF6` gives 2 to the power of 10 = 1,024 bytes).
+- [SOURCE 1] `Clusters per MFT record` (`ClustersPerFileRecordSegment`) is a signed byte: negative values encode 2 to the power of |n| bytes (`-10` / `0xF6` gives 2 to the power of 10 = 1,024 bytes).
 - [TESTED] Both samples are cut-outs from a 4 MiB synthetic volume (`sample_ntfs_boot.bin` at offset `0`, `sample_ntfs_mft0.bin` at original offset `16,384`) and cannot be opened as a disk.
 
 ## Questions and answers
 
-**Why is `ClustersPerFileRecordSegment` stored as `-10` (`0xF6`)?** [SOURCE 1] When a file record is smaller than one cluster (1,024 bytes vs 4,096 bytes), NTFS stores the size as a negative power of two: `0xF6` is `-10` in two’s complement, meaning 2 to the power of 10 = 1,024 bytes.
+**Why is `Clusters per MFT record` (`ClustersPerFileRecordSegment`) stored as `-10` (`0xF6`)?** [SOURCE 1] When a file record is smaller than one cluster (1,024 bytes vs 4,096 bytes), NTFS stores the size as a negative power of two: `0xF6` is `-10` in two’s complement, meaning 2 to the power of 10 = 1,024 bytes.
 
 **What is the Update Sequence Array (USA) in an MFT record?** [SOURCE 1] NTFS overwrites the last two bytes of each 512-byte sector in an MFT record (offsets `510` and `1022`) with a shared 16-bit Update Sequence Number (`0x0001` here), saving the original bytes in the USA at offset `48`. If a power loss tears a multi-sector write, the sector endings disagree.
 
