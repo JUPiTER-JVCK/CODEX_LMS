@@ -1,0 +1,826 @@
+{
+ "name": "DEX",
+ "category": "executables",
+ "exts": [
+  "dex"
+ ],
+ "mime": "application/x-dex",
+ "summary": "Dalvik Executable (DEX) format stores classes and shared identifier tables for strings, types, prototypes, fields and methods, followed by variable-length data sections.",
+ "sampleNote": "A 272-byte DEX 035 file made for this book defining one empty abstract class (`Lwave/Empty;`). Read it, do not run it. Opening a `.dex` file of your own shows its raw bytes; this sheet has no built-in parser for other DEX files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.dex",
+   "label": "DEX 035 empty abstract class (272 bytes)",
+   "bytes": 272,
+   "b64": "ZGV4CjAzNQByIRkR4FVJ3aMa1l2s0HldGUACRNc3bWEQAQAAcAAAAHhWNBIAAAAAAAAAAMQAAAACAAAAcAAAAAIAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAIAAAABwAAAAoAAAAKAAAAC0AAAAAAAAAAEAAAABAAAAAQQAAAAAAAAAAAAA/////wAAAAAAAAAAAAAAABJMamF2YS9sYW5nL09iamVjdDsADEx3YXZlL0VtcHR5OwAAAAYAAAAAAAAAAQAAAAAAAAABAAAAAgAAAHAAAAACAAAAAgAAAHgAAAAGAAAAAQAAAIAAAAACIAAAAgAAAKAAAAAAEAAAAQAAAMQAAAA=",
+   "model": {
+    "fmt": "dex",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 8,
+      "k": "sig",
+      "name": "Magic and version",
+      "val": "DEX 035",
+      "desc": "Starts with dex and LF, then 035 and NUL.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 4,
+      "k": "chk",
+      "name": "Adler-32",
+      "val": "0x11192172",
+      "desc": "Covers the file from byte 12.",
+      "gi": 0
+     },
+     {
+      "o": 12,
+      "n": 20,
+      "k": "chk",
+      "name": "SHA-1",
+      "val": "e05549dda31ad65dacd0795d19400244d7376d61",
+      "desc": "Covers the file from byte 32.",
+      "gi": 0
+     },
+     {
+      "o": 32,
+      "n": 4,
+      "k": "len",
+      "name": "File size",
+      "val": "272",
+      "desc": "Byte count.",
+      "gi": 0
+     },
+     {
+      "o": 36,
+      "n": 4,
+      "k": "len",
+      "name": "Header size",
+      "val": "112",
+      "desc": "Byte count.",
+      "gi": 0
+     },
+     {
+      "o": 40,
+      "n": 4,
+      "k": "hdr",
+      "name": "Endian tag",
+      "val": "0x12345678",
+      "desc": "The normal little-endian marker.",
+      "gi": 0
+     },
+     {
+      "o": 44,
+      "n": 4,
+      "k": "len",
+      "name": "Link size",
+      "val": "0",
+      "desc": "Zero because the section is absent.",
+      "gi": 0
+     },
+     {
+      "o": 48,
+      "n": 4,
+      "k": "len",
+      "name": "Link offset",
+      "val": "0",
+      "desc": "Zero because the section is absent.",
+      "gi": 0
+     },
+     {
+      "o": 52,
+      "n": 4,
+      "k": "len",
+      "name": "Map offset",
+      "val": "196",
+      "desc": "Absolute byte offset.",
+      "gi": 0
+     },
+     {
+      "o": 56,
+      "n": 4,
+      "k": "len",
+      "name": "String ID count",
+      "val": "2",
+      "desc": "Item count.",
+      "gi": 0
+     },
+     {
+      "o": 60,
+      "n": 4,
+      "k": "len",
+      "name": "String IDs offset",
+      "val": "112",
+      "desc": "Absolute byte offset.",
+      "gi": 0
+     },
+     {
+      "o": 64,
+      "n": 4,
+      "k": "len",
+      "name": "Type ID count",
+      "val": "2",
+      "desc": "Item count.",
+      "gi": 0
+     },
+     {
+      "o": 68,
+      "n": 4,
+      "k": "len",
+      "name": "Type IDs offset",
+      "val": "120",
+      "desc": "Absolute byte offset.",
+      "gi": 0
+     },
+     {
+      "o": 72,
+      "n": 4,
+      "k": "len",
+      "name": "Prototype count",
+      "val": "0",
+      "desc": "Zero because the section is absent.",
+      "gi": 0
+     },
+     {
+      "o": 76,
+      "n": 4,
+      "k": "len",
+      "name": "Prototype IDs offset",
+      "val": "0",
+      "desc": "Zero because the section is absent.",
+      "gi": 0
+     },
+     {
+      "o": 80,
+      "n": 4,
+      "k": "len",
+      "name": "Field ID count",
+      "val": "0",
+      "desc": "Zero because the section is absent.",
+      "gi": 0
+     },
+     {
+      "o": 84,
+      "n": 4,
+      "k": "len",
+      "name": "Field IDs offset",
+      "val": "0",
+      "desc": "Zero because the section is absent.",
+      "gi": 0
+     },
+     {
+      "o": 88,
+      "n": 4,
+      "k": "len",
+      "name": "Method ID count",
+      "val": "0",
+      "desc": "Zero because the section is absent.",
+      "gi": 0
+     },
+     {
+      "o": 92,
+      "n": 4,
+      "k": "len",
+      "name": "Method IDs offset",
+      "val": "0",
+      "desc": "Zero because the section is absent.",
+      "gi": 0
+     },
+     {
+      "o": 96,
+      "n": 4,
+      "k": "len",
+      "name": "Class definition count",
+      "val": "1",
+      "desc": "Item count.",
+      "gi": 0
+     },
+     {
+      "o": 100,
+      "n": 4,
+      "k": "len",
+      "name": "Class definitions offset",
+      "val": "128",
+      "desc": "Absolute byte offset.",
+      "gi": 0
+     },
+     {
+      "o": 104,
+      "n": 4,
+      "k": "len",
+      "name": "Data size",
+      "val": "112",
+      "desc": "Byte count.",
+      "gi": 0
+     },
+     {
+      "o": 108,
+      "n": 4,
+      "k": "len",
+      "name": "Data offset",
+      "val": "160",
+      "desc": "Absolute byte offset.",
+      "gi": 0
+     },
+     {
+      "o": 112,
+      "n": 4,
+      "k": "len",
+      "name": "String 0 offset",
+      "val": "Byte 160",
+      "desc": "Points into the string data section.",
+      "gi": 1
+     },
+     {
+      "o": 116,
+      "n": 4,
+      "k": "len",
+      "name": "String 1 offset",
+      "val": "Byte 180",
+      "desc": "Points into the string data section.",
+      "gi": 1
+     },
+     {
+      "o": 120,
+      "n": 4,
+      "k": "hdr",
+      "name": "Type 0 descriptor index",
+      "val": "String 0",
+      "desc": "Selects Ljava/lang/Object;",
+      "gi": 2
+     },
+     {
+      "o": 124,
+      "n": 4,
+      "k": "hdr",
+      "name": "Type 1 descriptor index",
+      "val": "String 1",
+      "desc": "Selects Lwave/Empty;",
+      "gi": 2
+     },
+     {
+      "o": 128,
+      "n": 4,
+      "k": "hdr",
+      "name": "Class index",
+      "val": "1",
+      "desc": "Selects Lwave/Empty; in the type table.",
+      "gi": 3
+     },
+     {
+      "o": 132,
+      "n": 4,
+      "k": "hdr",
+      "name": "Access flags",
+      "val": "0x00000401",
+      "desc": "The class is public and abstract.",
+      "gi": 3,
+      "bits": [
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Public",
+        "desc": "Public class.",
+        "vals": {
+         "1": "Set"
+        }
+       },
+       {
+        "at": 10,
+        "w": 1,
+        "name": "Abstract",
+        "desc": "Abstract class.",
+        "vals": {
+         "1": "Set"
+        }
+       }
+      ],
+      "le": true
+     },
+     {
+      "o": 136,
+      "n": 4,
+      "k": "hdr",
+      "name": "Superclass index",
+      "val": "0",
+      "desc": "Selects java.lang.Object.",
+      "gi": 3
+     },
+     {
+      "o": 140,
+      "n": 4,
+      "k": "len",
+      "name": "Interfaces offset",
+      "val": "0",
+      "desc": "Interface list is absent.",
+      "gi": 3
+     },
+     {
+      "o": 144,
+      "n": 4,
+      "k": "hdr",
+      "name": "Source file index",
+      "val": "0xFFFFFFFF",
+      "desc": "Source file name is absent.",
+      "gi": 3
+     },
+     {
+      "o": 148,
+      "n": 4,
+      "k": "len",
+      "name": "Annotations offset",
+      "val": "0",
+      "desc": "Annotations are absent.",
+      "gi": 3
+     },
+     {
+      "o": 152,
+      "n": 4,
+      "k": "len",
+      "name": "Class data offset",
+      "val": "0",
+      "desc": "The class declares no fields or methods.",
+      "gi": 3
+     },
+     {
+      "o": 156,
+      "n": 4,
+      "k": "len",
+      "name": "Static values offset",
+      "val": "0",
+      "desc": "Static initial values are absent.",
+      "gi": 3
+     },
+     {
+      "o": 160,
+      "n": 1,
+      "k": "len",
+      "name": "String 0 length",
+      "val": "18 UTF-16 units",
+      "desc": "ULEB128 is one byte for this value.",
+      "gi": 4
+     },
+     {
+      "o": 161,
+      "n": 19,
+      "k": "str",
+      "name": "String 0 data",
+      "val": "Ljava/lang/Object followed by semicolon",
+      "desc": "Modified UTF-8 followed by NUL.",
+      "gi": 4
+     },
+     {
+      "o": 180,
+      "n": 1,
+      "k": "len",
+      "name": "String 1 length",
+      "val": "12 UTF-16 units",
+      "desc": "ULEB128 is one byte for this value.",
+      "gi": 4
+     },
+     {
+      "o": 181,
+      "n": 13,
+      "k": "str",
+      "name": "String 1 data",
+      "val": "Lwave/Empty followed by semicolon",
+      "desc": "Modified UTF-8 followed by NUL.",
+      "gi": 4
+     },
+     {
+      "o": 194,
+      "n": 2,
+      "k": "gap",
+      "name": "Alignment",
+      "val": "2 zero bytes",
+      "desc": "Aligns the map list to four bytes.",
+      "gi": 4
+     },
+     {
+      "o": 196,
+      "n": 4,
+      "k": "len",
+      "name": "Map count",
+      "val": "6 entries",
+      "desc": "Counts map items.",
+      "gi": 5
+     },
+     {
+      "o": 200,
+      "n": 2,
+      "k": "hdr",
+      "name": "Header type",
+      "val": "0x0000",
+      "desc": "Map item type code.",
+      "gi": 5
+     },
+     {
+      "o": 202,
+      "n": 2,
+      "k": "hdr",
+      "name": "Header reserved",
+      "val": "0",
+      "desc": "Unused half-word.",
+      "gi": 5
+     },
+     {
+      "o": 204,
+      "n": 4,
+      "k": "len",
+      "name": "Header count",
+      "val": "1",
+      "desc": "Count of items of this type.",
+      "gi": 5
+     },
+     {
+      "o": 208,
+      "n": 4,
+      "k": "len",
+      "name": "Header offset",
+      "val": "Byte 0",
+      "desc": "File offset of the first item.",
+      "gi": 5
+     },
+     {
+      "o": 212,
+      "n": 2,
+      "k": "hdr",
+      "name": "String IDs type",
+      "val": "0x0001",
+      "desc": "Map item type code.",
+      "gi": 5
+     },
+     {
+      "o": 214,
+      "n": 2,
+      "k": "hdr",
+      "name": "String IDs reserved",
+      "val": "0",
+      "desc": "Unused half-word.",
+      "gi": 5
+     },
+     {
+      "o": 216,
+      "n": 4,
+      "k": "len",
+      "name": "String IDs count",
+      "val": "2",
+      "desc": "Count of items of this type.",
+      "gi": 5
+     },
+     {
+      "o": 220,
+      "n": 4,
+      "k": "len",
+      "name": "String IDs offset",
+      "val": "Byte 112",
+      "desc": "File offset of the first item.",
+      "gi": 5
+     },
+     {
+      "o": 224,
+      "n": 2,
+      "k": "hdr",
+      "name": "Type IDs type",
+      "val": "0x0002",
+      "desc": "Map item type code.",
+      "gi": 5
+     },
+     {
+      "o": 226,
+      "n": 2,
+      "k": "hdr",
+      "name": "Type IDs reserved",
+      "val": "0",
+      "desc": "Unused half-word.",
+      "gi": 5
+     },
+     {
+      "o": 228,
+      "n": 4,
+      "k": "len",
+      "name": "Type IDs count",
+      "val": "2",
+      "desc": "Count of items of this type.",
+      "gi": 5
+     },
+     {
+      "o": 232,
+      "n": 4,
+      "k": "len",
+      "name": "Type IDs offset",
+      "val": "Byte 120",
+      "desc": "File offset of the first item.",
+      "gi": 5
+     },
+     {
+      "o": 236,
+      "n": 2,
+      "k": "hdr",
+      "name": "Class definitions type",
+      "val": "0x0006",
+      "desc": "Map item type code.",
+      "gi": 5
+     },
+     {
+      "o": 238,
+      "n": 2,
+      "k": "hdr",
+      "name": "Class definitions reserved",
+      "val": "0",
+      "desc": "Unused half-word.",
+      "gi": 5
+     },
+     {
+      "o": 240,
+      "n": 4,
+      "k": "len",
+      "name": "Class definitions count",
+      "val": "1",
+      "desc": "Count of items of this type.",
+      "gi": 5
+     },
+     {
+      "o": 244,
+      "n": 4,
+      "k": "len",
+      "name": "Class definitions offset",
+      "val": "Byte 128",
+      "desc": "File offset of the first item.",
+      "gi": 5
+     },
+     {
+      "o": 248,
+      "n": 2,
+      "k": "hdr",
+      "name": "String data type",
+      "val": "0x2002",
+      "desc": "Map item type code.",
+      "gi": 5
+     },
+     {
+      "o": 250,
+      "n": 2,
+      "k": "hdr",
+      "name": "String data reserved",
+      "val": "0",
+      "desc": "Unused half-word.",
+      "gi": 5
+     },
+     {
+      "o": 252,
+      "n": 4,
+      "k": "len",
+      "name": "String data count",
+      "val": "2",
+      "desc": "Count of items of this type.",
+      "gi": 5
+     },
+     {
+      "o": 256,
+      "n": 4,
+      "k": "len",
+      "name": "String data offset",
+      "val": "Byte 160",
+      "desc": "File offset of the first item.",
+      "gi": 5
+     },
+     {
+      "o": 260,
+      "n": 2,
+      "k": "hdr",
+      "name": "Map list type",
+      "val": "0x1000",
+      "desc": "Map item type code.",
+      "gi": 5
+     },
+     {
+      "o": 262,
+      "n": 2,
+      "k": "hdr",
+      "name": "Map list reserved",
+      "val": "0",
+      "desc": "Unused half-word.",
+      "gi": 5
+     },
+     {
+      "o": 264,
+      "n": 4,
+      "k": "len",
+      "name": "Map list count",
+      "val": "1",
+      "desc": "Count of items of this type.",
+      "gi": 5
+     },
+     {
+      "o": 268,
+      "n": 4,
+      "k": "len",
+      "name": "Map list offset",
+      "val": "Byte 196",
+      "desc": "File offset of the first item.",
+      "gi": 5
+     }
+    ],
+    "groups": [
+     {
+      "name": "DEX header",
+      "o": 0,
+      "n": 112,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22
+      ]
+     },
+     {
+      "name": "String IDs",
+      "o": 112,
+      "n": 8,
+      "fs": [
+       23,
+       24
+      ]
+     },
+     {
+      "name": "Type IDs",
+      "o": 120,
+      "n": 8,
+      "fs": [
+       25,
+       26
+      ]
+     },
+     {
+      "name": "Class definition",
+      "o": 128,
+      "n": 32,
+      "fs": [
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34
+      ]
+     },
+     {
+      "name": "String data",
+      "o": 160,
+      "n": 36,
+      "fs": [
+       35,
+       36,
+       37,
+       38,
+       39
+      ]
+     },
+     {
+      "name": "Map list",
+      "o": 196,
+      "n": 76,
+      "fs": [
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 112,
+      "say": "Read version 035 and the offsets of the ID tables, class definition and map."
+     },
+     {
+      "o": 112,
+      "n": 48,
+      "say": "Follow the string and type indexes to the sole class and its superclass."
+     },
+     {
+      "o": 160,
+      "n": 36,
+      "say": "Read the two length-prefixed, NUL-terminated descriptors."
+     },
+     {
+      "o": 196,
+      "n": 76,
+      "say": "Check the listed section types, item counts and offsets."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Android Open Source Project Dalvik executable format (version 035). This sample is for inspection: read it, do not run it."
+  ],
+  "mapped": [
+   "112-byte header: magic (`dex\\n035\\0`), Adler-32 checksum, SHA-1 signature, file size, endian tag, section counts and offsets.",
+   "String IDs, type IDs and the single class definition (`Lwave/Empty;`).",
+   "Data section holding two modified UTF-8 string descriptors and the trailing map list."
+  ],
+  "limits": [
+   "Header layout and supported records vary across DEX versions. This map covers the 112-byte header and sections present in the 035 sample.",
+   "String data uses modified UTF-8 with a ULEB128 count of UTF-16 code units; both descriptors here are plain ASCII.",
+   "There are no method code items, annotations or hidden API records in this sample.",
+   "This sheet maps its built-in generated sample only. Opening another DEX file shows raw bytes."
+  ],
+  "links": [
+   [
+    "Android Dalvik executable format",
+    "https://source.android.com/docs/core/runtime/dex-format"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What identifies the file version?",
+   "a": "The 8-byte magic contains `dex`, LF, three ASCII version digits and NUL. Here the digits are `035`."
+  },
+  {
+   "q": "What is the SHA-1 field?",
+   "a": "The specification calls it the signature. It is a digest of the bytes from offset 32 to the end of the file, not a public-key signature."
+  },
+  {
+   "q": "What does Adler-32 cover?",
+   "a": "Every byte from offset 12 onward, which includes the stored SHA-1 digest."
+  },
+  {
+   "q": "How does a class find its name?",
+   "a": "Its class index selects a type ID, which selects a string ID. The string ID supplies the file offset of the string data record."
+  },
+  {
+   "q": "What is the map list for?",
+   "a": "It lists section types, item counts and file offsets so a reader can verify the overall layout in offset order."
+  },
+  {
+   "q": "How is the sample kept inert?",
+   "a": "Read it, do not run it. Its single abstract class has no class data, static values or methods."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Android Dalvik executable format",
+   "https://source.android.com/docs/core/runtime/dex-format",
+   "source.android.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/dex.hexpat"
+ ],
+ "posters": [
+  "dex"
+ ],
+ "home": []
+}

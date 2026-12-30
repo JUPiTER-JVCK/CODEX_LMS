@@ -15,24 +15,38 @@ if __name__ == "__main__":
             "blocks (raw, run-length or compressed) and an optional 32-bit content checksum."
         ),
         sample_note=(
-            "A 20-byte single-segment Zstandard frame made for this book with one raw block "
-            "and an XXH64 content checksum. Opening a `.zst` file of your own shows its raw "
-            "bytes; this sheet has no built-in parser for other Zstandard files."
+            "Two single-segment Zstandard frames made for this book: a 20-byte raw block and a "
+            "23-byte compressed block. Opening a `.zst` file of your own shows its raw bytes; "
+            "this sheet has no built-in parser for other Zstandard files."
         ),
         sample_label="Single raw block (7 text bytes)",
+        sample_desc=(
+            "A 20-byte single-segment Zstandard frame made for this book with one raw block "
+            "(`wave A` and LF) and an XXH64 content checksum. Opening a `.zst` file of your own "
+            "shows its raw bytes; this sheet has no built-in parser for other Zstandard files."
+        ),
+        sample_meta={
+            "compressed": (
+                "Compressed block (24 text bytes)",
+                "A 23-byte single-segment Zstandard frame made for this book with one compressed "
+                "block (four raw literals and one match sequence that decode to 24 bytes) and an "
+                "XXH64 content checksum. Opening a `.zst` file of your own shows its raw bytes; "
+                "this sheet has no built-in parser for other Zstandard files.",
+            ),
+        },
         spec_intro=[
             "Specification: RFC 8878, Zstandard Compression and the `application/zstd` Media Type. Checksums store the low 32 bits of seed-zero XXH64.",
         ],
         spec_mapped=[
-            "4-byte little-endian magic (`0xFD2FB528`), frame header descriptor (`0x24`) and 1-byte content size (7 bytes).",
-            "3-byte block header (last block, raw type, size 7) and 7 bytes of raw payload.",
-            "4-byte content checksum (`0xCE449A8E`), the low 32 bits of seed-zero XXH64.",
+            "4-byte little-endian magic (`0xFD2FB528`), frame header descriptor (`0x24`) and 1-byte content size.",
+            "3-byte block header (last block, block type and stored size), followed by either a 7-byte raw payload or a 10-byte compressed block (raw literals and one match sequence decoding to 24 bytes).",
+            "4-byte content checksum, the low 32 bits of seed-zero XXH64 (`0xCE449A8E` for the raw frame).",
         ],
         spec_limits=[
             "Multiple independent frames can be concatenated; skippable frames carry metadata skipped by length.",
             "Maximum block size is the smaller of window size and 128 KiB. Setting the single-segment flag omits the Window Descriptor and uses content size as the window size.",
-            "This sample maps one raw block only; compressed blocks, run-length blocks and dictionaries are not shown.",
-            "This sheet maps its built-in generated sample only. Opening another Zstandard file shows raw bytes.",
+            "The two samples map one raw block and one compressed block with raw literals and one match sequence; run-length blocks, Huffman-coded literals and dictionaries are not shown.",
+            "This sheet maps its built-in generated samples only. Opening another Zstandard file shows raw bytes.",
         ],
         spec_links=[
             ("RFC 8878, Zstandard", "https://www.rfc-editor.org/rfc/rfc8878"),

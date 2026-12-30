@@ -391,6 +391,7 @@ def check_index_jumps(browser, track, errors):
         ('file-reference#documents', 'PDF'),
         ('file-reference#data', 'Safetensors'),
         ('file-reference#programs', 'ELF'),
+        ('file-reference#fonts', 'TrueType'),
         ('file-reference#models', 'STL'),
         ('file-reference#games', 'Doom WAD'),
     ]
@@ -429,12 +430,12 @@ def check_index_jumps(browser, track, errors):
 
 
 def check_320px_all_formats(browser, track, errors):
-    """Open all 105 formats at 320 px with every section open and assert no horizontal overflow or stray backticks (C5, A2)."""
+    """Open all 116 formats at 320 px with every section open and assert no horizontal overflow or stray backticks (C5, A2)."""
     import json as _json
     placement_path = Path(__file__).resolve().parents[1] / 'packages/anatomy/placement.json'
     placement = _json.loads(placement_path.read_text(encoding='utf-8'))
     pairs = [(shelf, fid) for shelf, info in placement.items() for grp in info['groups'].values() for fid in grp]
-    assert len(pairs) == 105, f'expected 105 placed formats, got {len(pairs)}'
+    assert len(pairs) == 116, f'expected 116 placed formats, got {len(pairs)}'
     page = browser.new_page(viewport={'width': 320, 'height': 640}, reduced_motion='reduce')
     page.on('request', track)
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -480,12 +481,13 @@ def check_320px_all_formats(browser, track, errors):
     assert not bad_ticks, f'literal backtick outside bytes and patterns: {bad_ticks[:5]}'
 
 
-def check_wave_a_own_sheets(browser, track, errors):
-    """Verify all 9 Wave A own sheets: credit, no draft markers, raw-byte upload note, ImHex and layout."""
+def check_own_sheets(browser, track, errors):
+    """Verify all 20 Wave A and Wave B own sheets: credit, no draft markers, warnings, ImHex, Zstd 2nd sample and layout."""
     import base64
     import json as _json
     own_dir = Path(__file__).resolve().parents[1] / 'packages/anatomy/own'
     cases = [
+        # Wave A (9)
         ('sound#sound-files', 'midi', 'MIDI', True),
         ('images#picture-files', 'qoi', 'QOI', True),
         ('images#picture-files', 'jp2', 'JPEG 2000', False),
@@ -495,8 +497,20 @@ def check_wave_a_own_sheets(browser, track, errors):
         ('file-reference#archives', 'cab', 'CAB', True),
         ('file-reference#archives', 'cpio', 'CPIO', True),
         ('file-reference#archives', 'zim', 'ZIM', True),
+        # Wave B (11)
+        ('file-reference#documents', 'rtf', 'RTF', False),
+        ('file-reference#documents', 'eps', 'EPS', False),
+        ('file-reference#fonts', 'ttf', 'TrueType', True),
+        ('file-reference#fonts', 'otf', 'OpenType', False),
+        ('file-reference#fonts', 'woff', 'WOFF', False),
+        ('file-reference#fonts', 'woff2', 'WOFF2', False),
+        ('file-reference#programs', 'pyc', 'PYC', True),
+        ('file-reference#programs', 'dex', 'DEX', True),
+        ('file-reference#programs', 'rpm', 'RPM', True),
+        ('file-reference#programs', 'hex', 'Intel HEX', True),
+        ('file-reference#programs', 'uf2', 'UF2', True),
     ]
-    for theme, width, height in (('light', 1280, 800), ('dark', 390, 844)):
+    for theme, width, height in (('light', 1280, 800), ('dark', 390, 844), ('dark', 320, 640)):
         page = browser.new_page(color_scheme=theme, viewport={'width': width, 'height': height}, reduced_motion='reduce')
         page.on('request', track)
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -517,6 +531,8 @@ def check_wave_a_own_sheets(browser, track, errors):
                     credit: s.querySelector('.an-credit').innerText,
                     hasBad: /\\[TESTED\\]|\\[SOURCE\\b|\\bresearch\\b/i.test(txt),
                     hasRawNote: /raw bytes/i.test(txt),
+                    hasNoRun: /read it, do not run it/i.test(txt),
+                    hasNoFlash: /do not flash it/i.test(txt),
                     patterns: s.querySelectorAll('.an-pattern-item').length,
                     sw: s.scrollWidth, cw: s.clientWidth,
                     dsw: document.documentElement.scrollWidth, dcw: document.documentElement.clientWidth,
@@ -525,8 +541,18 @@ def check_wave_a_own_sheets(browser, track, errors):
             assert info['credit'] == 'Sheet made for this book.', f'{key}: {info["credit"]}'
             assert not info['hasBad'], f'{key} contains draft marker'
             assert info['hasRawNote'], f'{key} missing raw-byte note'
+            if key in ('pyc', 'dex', 'rpm', 'uf2'):
+                assert info['hasNoRun'], f'{key} missing do-not-run note'
+            if key == 'uf2':
+                assert info['hasNoFlash'], f'{key} missing do-not-flash note'
             assert (info['patterns'] > 0) == has_imhex, f'{key} patterns={info["patterns"]} expected={has_imhex}'
-            assert info['sw'] <= info['cw'] + 1 and info['dsw'] <= info['dcw'] + 1, f'{key} overflow {info}'
+            assert info['sw'] <= info['cw'] + 1 and info['dsw'] <= info['dcw'] + 1, f'{key} ({width}px) overflow {info}'
+            if theme == 'light' and key == 'zstd':
+                select = sheet.get_by_label('Sample', exact=True)
+                expect(select.locator('option[value="compressed"]')).to_have_text('Compressed block (24 text bytes)')
+                select.select_option('compressed')
+                expect(sheet.locator('.an-sample-note')).to_contain_text('23-byte single-segment Zstandard frame')
+                expect(sheet.locator('.an-file-summary')).to_contain_text('23 bytes')
             if theme == 'light' and key == 'qoi':
                 raw = base64.b64decode(_json.loads((own_dir / 'qoi.json').read_text())['samples'][0]['b64'])
                 send_file(shelf, 'user.qoi', raw)
@@ -587,7 +613,7 @@ def main():
         check_sheet_links(browser, track, errors)
         check_index_jumps(browser, track, errors)
         check_320px_all_formats(browser, track, errors)
-        check_wave_a_own_sheets(browser, track, errors)
+        check_own_sheets(browser, track, errors)
         if args.screenshots:
             args.screenshots.mkdir(parents=True, exist_ok=True)
         check_unplaced_fixtures(browser, track, errors, args.screenshots)
@@ -597,7 +623,7 @@ def main():
 
     assert not errors, errors
     assert not outside, outside
-    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps, 105x320px and Wave A passed in Chromium')
+    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps, 116x320px and Wave A+B passed in Chromium')
 
 
 if __name__ == '__main__':

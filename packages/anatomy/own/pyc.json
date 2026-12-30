@@ -1,0 +1,240 @@
+{
+ "name": "PYC",
+ "category": "executables",
+ "exts": [
+  "pyc"
+ ],
+ "mime": "application/x-python-bytecode",
+ "summary": "A CPython bytecode cache (PYC) stores a header for bytecode versioning and cache invalidation, followed by a marshalled code object.",
+ "sampleNote": "A 109-byte CPython 3.12 bytecode cache made for this book from `pass` and LF. Read it, do not run it. Opening a `.pyc` file of your own shows its raw bytes; this sheet has no built-in parser for other PYC files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.pyc",
+   "label": "CPython 3.12 no-op module (109 bytes)",
+   "bytes": 109,
+   "b64": "yw0NCgMAAAC7DS5+ACyZ/OMAAAAAAAAAAAAAAAAAAAAAAAAAAPMEAAAAlwB5ACkBTqkAcgIAAADzAAAAAPoJd2F2ZV9iLnB52gg8bW9kdWxlPnIFAAAAAQAAAHMIAAAA8AMBAQHYAARyAwAAAA==",
+   "model": {
+    "fmt": "pyc",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "CPython magic",
+      "val": "CB 0D 0D 0A",
+      "desc": "Identifies this CPython 3.12 bytecode format.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 4,
+      "k": "hdr",
+      "name": "Invalidation flags",
+      "val": "0x00000003",
+      "desc": "Selects a checked source hash.",
+      "gi": 0,
+      "bits": [
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Hash-based",
+        "desc": "The header carries a source hash.",
+        "vals": {
+         "1": "Hash-based"
+        }
+       },
+       {
+        "at": 1,
+        "w": 1,
+        "name": "Check source",
+        "desc": "Check source before using the cache.",
+        "vals": {
+         "1": "Checked"
+        }
+       },
+       {
+        "at": 2,
+        "w": 30,
+        "name": "Reserved",
+        "desc": "Unused flag bits.",
+        "vals": {}
+       }
+      ],
+      "le": true
+     },
+     {
+      "o": 8,
+      "n": 8,
+      "k": "chk",
+      "name": "Source hash",
+      "val": "bb0d2e7e002c99fc",
+      "desc": "CPython hash of the five source bytes, including LF.",
+      "gi": 0
+     },
+     {
+      "o": 16,
+      "n": 1,
+      "k": "dat",
+      "name": "Marshal type",
+      "val": "Code object",
+      "desc": "The low seven bits hold type code c. The high bit is a reference flag.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Type code",
+        "desc": "Marshal object type.",
+        "vals": {
+         "99": "Code object"
+        }
+       },
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Reference flag",
+        "desc": "Registers this object in the reference table.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 17,
+      "n": 92,
+      "k": "dat",
+      "name": "Code object body",
+      "val": "92 bytes",
+      "desc": "Version-specific object fields and nested values stay together.",
+      "gi": 1
+     }
+    ],
+    "groups": [
+     {
+      "name": "PYC header",
+      "o": 0,
+      "n": 16,
+      "fs": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Marshalled code object",
+      "o": 16,
+      "n": 93,
+      "fs": [
+       3,
+       4
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 16,
+      "say": "Check the magic, invalidation flags and hash of the source."
+     },
+     {
+      "o": 16,
+      "n": 93,
+      "say": "Read the code object using CPython 3.12. Disassemble it without evaluating it."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: PEP 552 for the header, plus the CPython 3.12 `marshal` and `dis` documentation and implementation files for the magic number, type codes and reference flag. This sample is for inspection: read it, do not run it."
+  ],
+  "mapped": [
+   "16-byte header: CPython 3.12 magic (`CB 0D 0D 0A`), invalidation flags (`3`, checked hash-based) and 8-byte SipHash source digest.",
+   "Marshal type byte (`0xE3`: code object `c` with the reference flag set) and the remaining marshalled code object body."
+  ],
+  "limits": [
+   "Marshal format versions do not guarantee interchangeability across Python releases; this sample requires CPython 3.12 with matching magic bytes.",
+   "The header hash checks the source file used to build the cache. It does not authenticate the marshalled payload.",
+   "The map leaves nested marshal values together after the opening type byte.",
+   "This sheet maps its built-in generated sample only. Opening another PYC file shows raw bytes."
+  ],
+  "links": [
+   [
+    "PEP 552, Deterministic pycs",
+    "https://peps.python.org/pep-0552/"
+   ],
+   [
+    "Python 3.12 marshal documentation",
+    "https://docs.python.org/3.12/library/marshal.html"
+   ],
+   [
+    "Python 3.12 dis documentation",
+    "https://docs.python.org/3.12/library/dis.html"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What does the magic identify?",
+   "a": "The PYC and bytecode format version. In this sample the bytes are `CB 0D 0D 0A` (CPython 3.12)."
+  },
+  {
+   "q": "Why is the flags word 3?",
+   "a": "Bit 0 selects a hash-based header. Bit 1 asks Python to verify the hash against the source file before using the cache."
+  },
+  {
+   "q": "What is the timestamp alternative?",
+   "a": "When flags is zero, bytes 8 to 15 hold the source timestamp and source file size instead of a hash."
+  },
+  {
+   "q": "Where does the code object start?",
+   "a": "At byte 16. Its first byte holds the marshal type code (`c` for code object) in the low seven bits and a reference flag in bit 7."
+  },
+  {
+   "q": "What instructions are inside this sample?",
+   "a": "CPython 3.12 disassembles the body as `RESUME 0` and `RETURN_CONST None`, with no external names."
+  },
+  {
+   "q": "How should I inspect this sample safely?",
+   "a": "Read it, do not run it. Use static inspection tools such as `marshal` and `dis` on trusted bytes instead of executing untrusted bytecode."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "PEP 552, Deterministic pycs",
+   "https://peps.python.org/pep-0552/",
+   "peps.python.org"
+  ],
+  [
+   "Python 3.12 marshal documentation",
+   "https://docs.python.org/3.12/library/marshal.html",
+   "docs.python.org"
+  ],
+  [
+   "Python 3.12 dis documentation",
+   "https://docs.python.org/3.12/library/dis.html",
+   "docs.python.org"
+  ],
+  [
+   "CPython 3.12 bytecode header implementation",
+   "https://raw.githubusercontent.com/python/cpython/3.12/Lib/importlib/_bootstrap_external.py",
+   "raw.githubusercontent.com"
+  ],
+  [
+   "CPython 3.12 marshal implementation",
+   "https://raw.githubusercontent.com/python/cpython/3.12/Python/marshal.c",
+   "raw.githubusercontent.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/pyc.hexpat"
+ ],
+ "posters": [
+  "pyc"
+ ],
+ "home": []
+}

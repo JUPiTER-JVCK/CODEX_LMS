@@ -37,7 +37,7 @@ for (const [id, f] of Object.entries(data)) test(id, () => {
       assert.doesNotMatch(x.name ?? "", singularPluralByte, where + " field name plural");
       assert.doesNotMatch(x.val ?? "", singularPluralByte, where + " field val plural");
       assert.doesNotMatch(x.desc ?? "", singularPluralByte, where + " field desc plural");
-      if (x.k === "chk" && x.val && x.val.includes("0x") && !(id === "cpio" && x.name === "Data sum")) {
+      if (x.k === "chk" && x.val && x.val.includes("0x") && !(id === "cpio" && x.name === "Data sum") && !(id === "hex" && x.name === "Checksum")) {
         const expected = checksumWidth(x.name ?? "", x.desc ?? "", x.n);
         for (const [, hex] of x.val.matchAll(/\b0x([0-9a-fA-F]+)\b/g)) {
           assert.ok(hex.length >= expected, `${where} checksum ${x.name} (${x.n} bytes): 0x${hex} has fewer than ${expected} digits`);

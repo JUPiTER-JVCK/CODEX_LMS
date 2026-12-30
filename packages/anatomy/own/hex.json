@@ -1,0 +1,330 @@
+{
+ "name": "Intel HEX",
+ "category": "executables",
+ "exts": [
+  "hex"
+ ],
+ "mime": "text/plain",
+ "summary": "Intel HEX represents addressed binary bytes as lines of ASCII hexadecimal. Each record starts with a colon and carries a byte count, address, type, data and two’s-complement checksum.",
+ "sampleNote": "A 51-byte Intel HEX file made for this book setting base `0x00010000`, placing four ASCII bytes (`WAVE`) at `0x00010010`, and ending with EOF. Opening a `.hex` file of your own shows its raw bytes; this sheet has no built-in parser for other Intel HEX files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.hex",
+   "label": "3 CRLF records placing 4 bytes (51 bytes)",
+   "bytes": 51,
+   "b64": "OjAyMDAwMDA0MDAwMUY5DQo6MDQwMDEwMDA1NzQxNTY0NUI5DQo6MDAwMDAwMDFGRg0K",
+   "model": {
+    "fmt": "hex",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 1,
+      "k": "sig",
+      "name": "Record start",
+      "val": "Colon",
+      "desc": "Introduces a text record.",
+      "gi": 0
+     },
+     {
+      "o": 1,
+      "n": 2,
+      "k": "len",
+      "name": "Byte count",
+      "val": "2 bytes",
+      "desc": "Counts decoded data bytes.",
+      "gi": 0
+     },
+     {
+      "o": 3,
+      "n": 4,
+      "k": "len",
+      "name": "Address",
+      "val": "0x0000",
+      "desc": "16-bit record address.",
+      "gi": 0
+     },
+     {
+      "o": 7,
+      "n": 2,
+      "k": "hdr",
+      "name": "Record type",
+      "val": "04",
+      "desc": "Selects the record meaning.",
+      "gi": 0
+     },
+     {
+      "o": 9,
+      "n": 4,
+      "k": "dat",
+      "name": "Extended linear address",
+      "val": "Upper address 0x0001",
+      "desc": "Replaces the upper 16 address bits.",
+      "gi": 0
+     },
+     {
+      "o": 13,
+      "n": 2,
+      "k": "chk",
+      "name": "Checksum",
+      "val": "0xF9",
+      "desc": "Two's complement of the decoded byte sum.",
+      "gi": 0
+     },
+     {
+      "o": 15,
+      "n": 2,
+      "k": "gap",
+      "name": "Line ending",
+      "val": "CRLF",
+      "desc": "Ends this record line.",
+      "gi": 0
+     },
+     {
+      "o": 17,
+      "n": 1,
+      "k": "sig",
+      "name": "Record start",
+      "val": "Colon",
+      "desc": "Introduces a text record.",
+      "gi": 1
+     },
+     {
+      "o": 18,
+      "n": 2,
+      "k": "len",
+      "name": "Byte count",
+      "val": "4 bytes",
+      "desc": "Counts decoded data bytes.",
+      "gi": 1
+     },
+     {
+      "o": 20,
+      "n": 4,
+      "k": "len",
+      "name": "Address",
+      "val": "0x0010",
+      "desc": "16-bit record address.",
+      "gi": 1
+     },
+     {
+      "o": 24,
+      "n": 2,
+      "k": "hdr",
+      "name": "Record type",
+      "val": "00",
+      "desc": "Selects the record meaning.",
+      "gi": 1
+     },
+     {
+      "o": 26,
+      "n": 8,
+      "k": "dat",
+      "name": "Data",
+      "val": "WAVE",
+      "desc": "Four data bytes at the effective address.",
+      "gi": 1
+     },
+     {
+      "o": 34,
+      "n": 2,
+      "k": "chk",
+      "name": "Checksum",
+      "val": "0xB9",
+      "desc": "Two's complement of the decoded byte sum.",
+      "gi": 1
+     },
+     {
+      "o": 36,
+      "n": 2,
+      "k": "gap",
+      "name": "Line ending",
+      "val": "CRLF",
+      "desc": "Ends this record line.",
+      "gi": 1
+     },
+     {
+      "o": 38,
+      "n": 1,
+      "k": "sig",
+      "name": "Record start",
+      "val": "Colon",
+      "desc": "Introduces a text record.",
+      "gi": 2
+     },
+     {
+      "o": 39,
+      "n": 2,
+      "k": "len",
+      "name": "Byte count",
+      "val": "0 bytes",
+      "desc": "Counts decoded data bytes.",
+      "gi": 2
+     },
+     {
+      "o": 41,
+      "n": 4,
+      "k": "len",
+      "name": "Address",
+      "val": "0x0000",
+      "desc": "16-bit record address.",
+      "gi": 2
+     },
+     {
+      "o": 45,
+      "n": 2,
+      "k": "hdr",
+      "name": "Record type",
+      "val": "01",
+      "desc": "Selects the record meaning.",
+      "gi": 2
+     },
+     {
+      "o": 47,
+      "n": 2,
+      "k": "chk",
+      "name": "Checksum",
+      "val": "0xFF",
+      "desc": "Two's complement of the decoded byte sum.",
+      "gi": 2
+     },
+     {
+      "o": 49,
+      "n": 2,
+      "k": "gap",
+      "name": "Line ending",
+      "val": "CRLF",
+      "desc": "Ends this record line.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "Extended linear address record",
+      "o": 0,
+      "n": 17,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "name": "Data record",
+      "o": 17,
+      "n": 21,
+      "fs": [
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     {
+      "name": "End-of-file record",
+      "o": 38,
+      "n": 13,
+      "fs": [
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 17,
+      "say": "Set the upper address bits to 0x0001."
+     },
+     {
+      "o": 17,
+      "n": 21,
+      "say": "Place four bytes at 0x00010010 and check the byte sum."
+     },
+     {
+      "o": 38,
+      "n": 13,
+      "say": "Read the zero-length end-of-file record."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Arm Keil Intel HEX File Format documentation. Files use `.hex` and the generic ASCII media type `text/plain`."
+  ],
+  "mapped": [
+   "Type `04` extended linear address record setting the upper 16 bits to `0x0001`.",
+   "Type `00` data record placing four bytes (`WAVE`) at offset `0x0010` within the base address (`0x00010010`).",
+   "Type `01` end-of-file record (`:00000001FF`), each line closed by CRLF."
+  ],
+  "limits": [
+   "The byte count is one decoded byte, so each record can carry at most 255 data bytes.",
+   "Extended linear (type `04`) and extended segment (type `02`) records calculate the base address differently; this sample uses the linear form.",
+   "This sample carries a short four-byte text payload for inspection only.",
+   "This sheet maps its built-in generated sample only. Opening another Intel HEX file shows raw bytes."
+  ],
+  "links": [
+   [
+    "Arm Keil, Intel HEX file format",
+    "https://www.keil.com/support/docs/1584/_hlp_hexfile.htm"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What does one byte look like in a record?",
+   "a": "Two ASCII hexadecimal digits represent one decoded byte."
+  },
+  {
+   "q": "Where does the line’s address go?",
+   "a": "The two-byte address field is an offset within the current base address for a data record."
+  },
+  {
+   "q": "How is the base set in this sample?",
+   "a": "A type `04` record carries `0001`. Shifting it left by 16 bits gives base `0x00010000`."
+  },
+  {
+   "q": "What does the checksum include?",
+   "a": "The byte count, both address bytes, record type and all data bytes. Adding the checksum byte makes the low eight bits of the sum zero."
+  },
+  {
+   "q": "What ends the file?",
+   "a": "A type `01` record with zero data bytes: `:00000001FF`."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Arm Keil, Intel HEX file format",
+   "https://www.keil.com/support/docs/1584/_hlp_hexfile.htm",
+   "keil.com"
+  ],
+  [
+   "IANA media type registry",
+   "https://www.iana.org/assignments/media-types/media-types.xml",
+   "iana.org"
+  ]
+ ],
+ "imhex": [
+  "patterns/intel_hex.hexpat"
+ ],
+ "posters": [
+  "hex"
+ ],
+ "home": []
+}

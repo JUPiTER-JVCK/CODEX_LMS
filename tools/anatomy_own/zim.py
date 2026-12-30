@@ -16,11 +16,12 @@ if __name__ == "__main__":
             "checks the archive."
         ),
         sample_note=(
-            "A 653-byte ZIM 6.1 archive made for this book with one text entry and eight required "
-            "metadata entries (including a 48 × 48 PNG illustration). Opening a `.zim` file of your "
-            "own shows its raw bytes; this sheet has no built-in parser for other ZIM files."
+            "A 677-byte ZIM 6.1 archive made for this book titled CODEX Sample, with `a.txt` as "
+            "its main page and eight required metadata entries (including a 48 × 48 PNG "
+            "illustration). Opening a `.zim` file of your own shows its raw bytes; this sheet has "
+            "no built-in parser for other ZIM files."
         ),
-        sample_label="ZIM 6.1 (1 text entry + 8 metadata)",
+        sample_label="ZIM 6.1 (CODEX Sample, 1 page + 8 metadata)",
         spec_intro=[
             "Specification: openZIM’s ZIM File Format and Metadata specifications. Single-file archives conventionally use `.zim`.",
         ],

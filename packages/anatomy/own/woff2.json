@@ -1,0 +1,857 @@
+{
+ "name": "WOFF2",
+ "category": "fonts",
+ "exts": [
+  "woff2"
+ ],
+ "mime": "font/woff2",
+ "summary": "WOFF2 packages an sfnt font as a compact variable-length directory and a single Brotli-compressed stream. Selected tables can be transformed before compression.",
+ "sampleNote": "A 396-byte WOFF2 wrapper made for this book around the CODEX Sample TrueType font using null transforms and one Brotli stream. Opening a `.woff2` file of your own shows its raw bytes; this sheet has no built-in parser for other WOFF2 files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.woff2",
+   "label": "CODEX Sample wrapped in WOFF2 (396 bytes)",
+   "bytes": 396,
+   "b64": "d09GMgABAAAAAAGMAAoAAAAAA4AAAAFHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANMoyATYCJAMGywYEIAWCVgcmG8cCIK4KbGNY2Kci0gsp95CGojsHw8Uf4nly6N5P0rKHYjv2eajQTLuNBaOmk6gajeJ8sXRq3kNtt9CUnVaZldYAJOSAcIOY8NCrmOEC/p+6yX8v9j7x6UEffbR1AceBjEUQwdQoXUaJB5i5q20LH0VxN3l6iTeqGYSOpqgBziYBPX5l6FElfQBuiAUVi2Ey32ygFYPesDxPQJyQ7wxzuimrLvR/ZRAVFR/74z6SINwt1UupP1H9hZ+XgTnB21QFhO2fyIDrJAsAIOBvY8qaoGgCCgAAJr0JiEkEFCMmBVRTFgQ0Gu6YsrHftWBflTYmVp0PcTHtFlfrnodNcMe617xrz9dTj6PbPzTbi6n0rPF434E0Y9qtBFr+N4USkVhBcaG2u2x6ud7ot6kRy+m44di13uM1Ox0Uxw4cdY3CyouPhlBNCXYA",
+   "model": {
+    "fmt": "woff2",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "Signature",
+      "val": "wOF2",
+      "desc": "Identifies WOFF2.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 4,
+      "k": "hdr",
+      "name": "sfnt flavour",
+      "val": "0x00010000",
+      "desc": "The wrapped font uses TrueType outlines.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 4,
+      "k": "len",
+      "name": "File length",
+      "val": "396 bytes",
+      "desc": "Total length of this WOFF2.",
+      "gi": 0
+     },
+     {
+      "o": 12,
+      "n": 2,
+      "k": "len",
+      "name": "Table count",
+      "val": "10 tables",
+      "desc": "Number of directory entries.",
+      "gi": 0
+     },
+     {
+      "o": 14,
+      "n": 2,
+      "k": "hdr",
+      "name": "Reserved",
+      "val": "0",
+      "desc": "Required zero value.",
+      "gi": 0
+     },
+     {
+      "o": 16,
+      "n": 4,
+      "k": "len",
+      "name": "Total sfnt size",
+      "val": "896 bytes",
+      "desc": "Reconstructed sfnt size for this untransformed fixture.",
+      "gi": 0
+     },
+     {
+      "o": 20,
+      "n": 4,
+      "k": "len",
+      "name": "Compressed size",
+      "val": "327 bytes",
+      "desc": "Length of the Brotli stream.",
+      "gi": 0
+     },
+     {
+      "o": 24,
+      "n": 2,
+      "k": "hdr",
+      "name": "Major version",
+      "val": "1",
+      "desc": "Major version of the WOFF file.",
+      "gi": 0
+     },
+     {
+      "o": 26,
+      "n": 2,
+      "k": "hdr",
+      "name": "Minor version",
+      "val": "0",
+      "desc": "Minor version of the WOFF file.",
+      "gi": 0
+     },
+     {
+      "o": 28,
+      "n": 4,
+      "k": "len",
+      "name": "Metadata offset",
+      "val": "0",
+      "desc": "There is no metadata block.",
+      "gi": 0
+     },
+     {
+      "o": 32,
+      "n": 4,
+      "k": "len",
+      "name": "Metadata stored size",
+      "val": "0 bytes",
+      "desc": "There is no metadata block.",
+      "gi": 0
+     },
+     {
+      "o": 36,
+      "n": 4,
+      "k": "len",
+      "name": "Metadata decoded size",
+      "val": "0 bytes",
+      "desc": "There is no metadata block.",
+      "gi": 0
+     },
+     {
+      "o": 40,
+      "n": 4,
+      "k": "len",
+      "name": "Private data offset",
+      "val": "0",
+      "desc": "There is no private data block.",
+      "gi": 0
+     },
+     {
+      "o": 44,
+      "n": 4,
+      "k": "len",
+      "name": "Private data size",
+      "val": "0 bytes",
+      "desc": "There is no private data block.",
+      "gi": 0
+     },
+     {
+      "o": 48,
+      "n": 1,
+      "k": "hdr",
+      "name": "OS/2 flags",
+      "val": "0x06",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "6": "OS/2"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "0": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 49,
+      "n": 1,
+      "k": "len",
+      "name": "OS/2 original length",
+      "val": "96 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 50,
+      "n": 1,
+      "k": "hdr",
+      "name": "cmap flags",
+      "val": "0x00",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "0": "cmap"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "0": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 51,
+      "n": 1,
+      "k": "len",
+      "name": "cmap original length",
+      "val": "52 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 52,
+      "n": 1,
+      "k": "hdr",
+      "name": "glyf flags",
+      "val": "0xCA",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "10": "glyf"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "3": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 53,
+      "n": 1,
+      "k": "len",
+      "name": "glyf original length",
+      "val": "50 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 54,
+      "n": 1,
+      "k": "hdr",
+      "name": "head flags",
+      "val": "0x01",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "1": "head"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "0": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 55,
+      "n": 1,
+      "k": "len",
+      "name": "head original length",
+      "val": "54 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 56,
+      "n": 1,
+      "k": "hdr",
+      "name": "hhea flags",
+      "val": "0x02",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "2": "hhea"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "0": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 57,
+      "n": 1,
+      "k": "len",
+      "name": "hhea original length",
+      "val": "36 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 58,
+      "n": 1,
+      "k": "hdr",
+      "name": "hmtx flags",
+      "val": "0x03",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "3": "hmtx"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "0": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 59,
+      "n": 1,
+      "k": "len",
+      "name": "hmtx original length",
+      "val": "6 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 60,
+      "n": 1,
+      "k": "hdr",
+      "name": "loca flags",
+      "val": "0xCB",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "11": "loca"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "3": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 61,
+      "n": 1,
+      "k": "len",
+      "name": "loca original length",
+      "val": "6 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 62,
+      "n": 1,
+      "k": "hdr",
+      "name": "maxp flags",
+      "val": "0x04",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "4": "maxp"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "0": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 63,
+      "n": 1,
+      "k": "len",
+      "name": "maxp original length",
+      "val": "32 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 64,
+      "n": 1,
+      "k": "hdr",
+      "name": "name flags",
+      "val": "0x05",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "5": "name"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "0": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 65,
+      "n": 2,
+      "k": "len",
+      "name": "name original length",
+      "val": "342 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 15,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 8,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       },
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 2 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 2 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ],
+      "le": false
+     },
+     {
+      "o": 67,
+      "n": 1,
+      "k": "hdr",
+      "name": "post flags",
+      "val": "0x07",
+      "desc": "Known table tag and null transform.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 6,
+        "name": "Known tag index",
+        "desc": "Index into the standard tag list.",
+        "vals": {
+         "7": "post"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Transform version",
+        "desc": "Selects the null transform for this table.",
+        "vals": {
+         "0": "Null"
+        }
+       }
+      ]
+     },
+     {
+      "o": 68,
+      "n": 1,
+      "k": "len",
+      "name": "post original length",
+      "val": "38 bytes",
+      "desc": "UIntBase128 table length.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Byte 1 continuation",
+        "desc": "A set bit continues the value.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Byte 1 value",
+        "desc": "Seven value bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 69,
+      "n": 327,
+      "k": "dat",
+      "name": "Compressed font data",
+      "val": "327 stored bytes",
+      "desc": "One Brotli stream contains all table bytes in directory order.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "WOFF2 header",
+      "o": 0,
+      "n": 48,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
+      ]
+     },
+     {
+      "name": "Table directory",
+      "o": 48,
+      "n": 21,
+      "fs": [
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33
+      ]
+     },
+     {
+      "name": "Brotli stream",
+      "o": 69,
+      "n": 327,
+      "fs": [
+       34
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 48,
+      "say": "Read the table count and compressed font data size."
+     },
+     {
+      "o": 48,
+      "n": 21,
+      "say": "Decode each tag and variable-length size. All tables use their null transform."
+     },
+     {
+      "o": 69,
+      "n": 327,
+      "say": "Decode one stream and split its output into tables. The name table identifies CODEX Sample."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: W3C WOFF File Format 2.0 Recommendation, with media type `font/woff2` registered by RFC 8081."
+  ],
+  "mapped": [
+   "48-byte header starting with `wOF2`, flavour, file length, table count, total sfnt size, compressed stream size and WOFF file version.",
+   "Compact table directory entries using a flags byte (known-tag index and transform version) and UIntBase128 original lengths.",
+   "Single Brotli-compressed stream covering all table payloads through the end of the file."
+  ],
+  "limits": [
+   "WOFF2 can carry font collections and transformed tables; this sample contains a single font with null transforms.",
+   "The WOFF2 directory has no per-table sfnt checksum fields. They are recomputed when reconstructing an sfnt font.",
+   "The Brotli stream stays in one model field because compressed bytes cannot be sliced into independent table boundaries.",
+   "This sheet maps its built-in generated sample only. Opening another WOFF2 file shows raw bytes."
+  ],
+  "links": [
+   [
+    "W3C WOFF 2.0 Recommendation",
+    "https://www.w3.org/TR/WOFF2/"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What identifies the envelope?",
+   "a": "The first four bytes spell `wOF2`."
+  },
+  {
+   "q": "How is a table tag encoded?",
+   "a": "The low six bits of the flags byte index a table of known tags. Index 63 indicates that an explicit four-byte tag follows."
+  },
+  {
+   "q": "What do the other flag bits describe?",
+   "a": "The high two bits give the transform version. The null transform is version 3 for `glyf` and `loca`, and version 0 for other tables."
+  },
+  {
+   "q": "How is a length written?",
+   "a": "UIntBase128 carries seven bits per byte, with the high bit set while more bytes follow, up to five bytes."
+  },
+  {
+   "q": "How are the tables recovered here?",
+   "a": "Decode the single Brotli stream and slice consecutive ranges using the original lengths in directory order."
+  },
+  {
+   "q": "Why is there no per-table checksum in the header?",
+   "a": "WOFF2 omits per-table sfnt checksums to save space; decoders calculate them when rebuilding the sfnt font."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "W3C WOFF 2.0 Recommendation",
+   "https://www.w3.org/TR/WOFF2/",
+   "w3.org"
+  ],
+  [
+   "RFC 8081, font media types",
+   "https://www.rfc-editor.org/rfc/rfc8081",
+   "rfc-editor.org"
+  ]
+ ],
+ "imhex": [],
+ "posters": [
+  "woff2"
+ ],
+ "home": []
+}

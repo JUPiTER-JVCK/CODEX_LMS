@@ -6,13 +6,14 @@
  ],
  "mime": "application/zstd",
  "summary": "Zstandard stores compressed data in frames. Each frame holds a header, one or more blocks (raw, run-length or compressed) and an optional 32-bit content checksum.",
- "sampleNote": "A 20-byte single-segment Zstandard frame made for this book with one raw block and an XXH64 content checksum. Opening a `.zst` file of your own shows its raw bytes; this sheet has no built-in parser for other Zstandard files.",
+ "sampleNote": "Two single-segment Zstandard frames made for this book: a 20-byte raw block and a 23-byte compressed block. Opening a `.zst` file of your own shows its raw bytes; this sheet has no built-in parser for other Zstandard files.",
  "own": true,
  "samples": [
   {
    "id": "sample",
    "file": "sample.zst",
    "label": "Single raw block (7 text bytes)",
+   "note": "A 20-byte single-segment Zstandard frame made for this book with one raw block (`wave A` and LF) and an XXH64 content checksum. Opening a `.zst` file of your own shows its raw bytes; this sheet has no built-in parser for other Zstandard files.",
    "bytes": 20,
    "b64": "KLUv/SQHOQAAd2F2ZSBBCo6aRM4=",
    "model": {
@@ -100,7 +101,7 @@
       "k": "hdr",
       "name": "Block header",
       "val": "Last block, raw, 7 bytes",
-      "desc": "Contains the final bit, block type and block size.",
+      "desc": "Contains the final bit, block type and stored block size.",
       "gi": 1,
       "bits": [
        {
@@ -128,7 +129,7 @@
         "at": 3,
         "w": 21,
         "name": "Block size",
-        "desc": "Stored byte count for a raw block.",
+        "desc": "Stored data size for raw and compressed blocks.",
         "vals": {}
        }
       ],
@@ -196,7 +197,325 @@
      {
       "o": 16,
       "n": 4,
-      "say": "Compare the trailer with the low 32 bits of XXH64 over the seven bytes."
+      "say": "Compare the trailer with the low 32 bits of XXH64 over the decoded bytes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "compressed",
+   "file": "compressed.zst",
+   "label": "Compressed block (24 text bytes)",
+   "note": "A 23-byte single-segment Zstandard frame made for this book with one compressed block (four raw literals and one match sequence that decode to 24 bytes) and an XXH64 content checksum. Opening a `.zst` file of your own shows its raw bytes; this sheet has no built-in parser for other Zstandard files.",
+   "bytes": 23,
+   "b64": "KLUv/SQYVQAAIEFCQ0QBANOOCHc7voQ=",
+   "model": {
+    "fmt": "zstd",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "Magic",
+      "val": "0xFD2FB528",
+      "desc": "Identifies a Zstandard frame.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 1,
+      "k": "hdr",
+      "name": "Frame header descriptor",
+      "val": "0x24",
+      "desc": "Selects one segment and a content checksum.",
+      "gi": 0,
+      "bits": [
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Content size mode",
+        "desc": "With single segment, zero selects one size byte.",
+        "vals": {}
+       },
+       {
+        "at": 5,
+        "w": 1,
+        "name": "Single segment",
+        "desc": "Omits the Window Descriptor.",
+        "vals": {
+         "1": "Single segment"
+        }
+       },
+       {
+        "at": 4,
+        "w": 1,
+        "name": "Unused",
+        "desc": "Set to zero by the encoder.",
+        "vals": {}
+       },
+       {
+        "at": 3,
+        "w": 1,
+        "name": "Reserved",
+        "desc": "Must be zero.",
+        "vals": {}
+       },
+       {
+        "at": 2,
+        "w": 1,
+        "name": "Content checksum",
+        "desc": "A checksum follows the last block.",
+        "vals": {
+         "1": "Present"
+        }
+       },
+       {
+        "at": 0,
+        "w": 2,
+        "name": "Dictionary ID mode",
+        "desc": "Zero omits the dictionary ID.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 5,
+      "n": 1,
+      "k": "len",
+      "name": "Frame content size",
+      "val": "24 bytes",
+      "desc": "Total decoded content.",
+      "gi": 0
+     },
+     {
+      "o": 6,
+      "n": 3,
+      "k": "hdr",
+      "name": "Block header",
+      "val": "Last block, compressed, 10 bytes",
+      "desc": "Contains the final bit, block type and stored block size.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Last block",
+        "desc": "Signals the final block.",
+        "vals": {
+         "1": "Last"
+        }
+       },
+       {
+        "at": 1,
+        "w": 2,
+        "name": "Block type",
+        "desc": "Selects how to read the block.",
+        "vals": {
+         "0": "Raw",
+         "1": "RLE",
+         "2": "Compressed",
+         "3": "Reserved"
+        }
+       },
+       {
+        "at": 3,
+        "w": 21,
+        "name": "Block size",
+        "desc": "Stored data size for raw and compressed blocks.",
+        "vals": {}
+       }
+      ],
+      "le": true
+     },
+     {
+      "o": 9,
+      "n": 1,
+      "k": "hdr",
+      "name": "Literals section header",
+      "val": "Raw, 4 literals",
+      "desc": "For this raw format, bit 2 selects the one-byte form and bit 3 already belongs to the size.",
+      "gi": 2,
+      "bits": [
+       {
+        "at": 0,
+        "w": 2,
+        "name": "Literals block type",
+        "desc": "Selects how literals are stored.",
+        "vals": {
+         "0": "Raw"
+        }
+       },
+       {
+        "at": 2,
+        "w": 1,
+        "name": "Size format selector",
+        "desc": "Zero here selects the one-byte form.",
+        "vals": {}
+       },
+       {
+        "at": 3,
+        "w": 5,
+        "name": "Regenerated size",
+        "desc": "Number of literals after decoding.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 10,
+      "n": 4,
+      "k": "dat",
+      "name": "Raw literals",
+      "val": "ABCD",
+      "desc": "Four literal bytes feed the sequence.",
+      "gi": 2
+     },
+     {
+      "o": 14,
+      "n": 1,
+      "k": "len",
+      "name": "Sequence count",
+      "val": "1 sequence",
+      "desc": "One-byte form for counts below 128.",
+      "gi": 3
+     },
+     {
+      "o": 15,
+      "n": 1,
+      "k": "hdr",
+      "name": "Symbol compression modes",
+      "val": "All predefined",
+      "desc": "Uses the predefined decoding tables for lengths and offsets.",
+      "gi": 3,
+      "bits": [
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Literal length mode",
+        "desc": "Selects the literal-length decoding table.",
+        "vals": {
+         "0": "Predefined"
+        }
+       },
+       {
+        "at": 4,
+        "w": 2,
+        "name": "Offset mode",
+        "desc": "Selects the offset decoding table.",
+        "vals": {
+         "0": "Predefined"
+        }
+       },
+       {
+        "at": 2,
+        "w": 2,
+        "name": "Match length mode",
+        "desc": "Selects the match-length decoding table.",
+        "vals": {
+         "0": "Predefined"
+        }
+       },
+       {
+        "at": 0,
+        "w": 2,
+        "name": "Reserved",
+        "desc": "Must be zero.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 16,
+      "n": 3,
+      "k": "dat",
+      "name": "Sequence bitstream",
+      "val": "D3 8E 08",
+      "desc": "Read backwards. The decoder states, additional values and end bit share bytes and stay in one field.",
+      "gi": 3
+     },
+     {
+      "o": 19,
+      "n": 4,
+      "k": "chk",
+      "name": "Content checksum",
+      "val": "0x84BE3B77",
+      "desc": "Low 32 bits of seed-zero XXH64 over the decoded data.",
+      "gi": 4
+     }
+    ],
+    "groups": [
+     {
+      "name": "Frame header",
+      "o": 0,
+      "n": 6,
+      "fs": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Compressed block",
+      "o": 6,
+      "n": 3,
+      "fs": [
+       3
+      ]
+     },
+     {
+      "name": "Literals section",
+      "o": 9,
+      "n": 5,
+      "fs": [
+       4,
+       5
+      ]
+     },
+     {
+      "name": "Sequences section",
+      "o": 14,
+      "n": 5,
+      "fs": [
+       6,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "Content checksum",
+      "o": 19,
+      "n": 4,
+      "fs": [
+       9
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 6,
+      "say": "Read the descriptor, then the one-byte decoded size."
+     },
+     {
+      "o": 6,
+      "n": 3,
+      "say": "Read the block header and use its size to bound both sections."
+     },
+     {
+      "o": 9,
+      "n": 5,
+      "say": "Read the one-byte literals header and take four raw literals."
+     },
+     {
+      "o": 14,
+      "n": 5,
+      "say": "Read the count and modes, then read the bitstream backwards. The sequence copies four literals and repeats their pattern with a match."
+     },
+     {
+      "o": 19,
+      "n": 4,
+      "say": "Compare the trailer with the low 32 bits of XXH64 over the decoded bytes."
      }
     ]
    }
@@ -207,15 +526,15 @@
    "Specification: RFC 8878, Zstandard Compression and the `application/zstd` Media Type. Checksums store the low 32 bits of seed-zero XXH64."
   ],
   "mapped": [
-   "4-byte little-endian magic (`0xFD2FB528`), frame header descriptor (`0x24`) and 1-byte content size (7 bytes).",
-   "3-byte block header (last block, raw type, size 7) and 7 bytes of raw payload.",
-   "4-byte content checksum (`0xCE449A8E`), the low 32 bits of seed-zero XXH64."
+   "4-byte little-endian magic (`0xFD2FB528`), frame header descriptor (`0x24`) and 1-byte content size.",
+   "3-byte block header (last block, block type and stored size), followed by either a 7-byte raw payload or a 10-byte compressed block (raw literals and one match sequence decoding to 24 bytes).",
+   "4-byte content checksum, the low 32 bits of seed-zero XXH64 (`0xCE449A8E` for the raw frame)."
   ],
   "limits": [
    "Multiple independent frames can be concatenated; skippable frames carry metadata skipped by length.",
    "Maximum block size is the smaller of window size and 128 KiB. Setting the single-segment flag omits the Window Descriptor and uses content size as the window size.",
-   "This sample maps one raw block only; compressed blocks, run-length blocks and dictionaries are not shown.",
-   "This sheet maps its built-in generated sample only. Opening another Zstandard file shows raw bytes."
+   "The two samples map one raw block and one compressed block with raw literals and one match sequence; run-length blocks, Huffman-coded literals and dictionaries are not shown.",
+   "This sheet maps its built-in generated samples only. Opening another Zstandard file shows raw bytes."
   ],
   "links": [
    [

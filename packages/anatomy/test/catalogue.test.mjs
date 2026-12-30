@@ -36,10 +36,13 @@ test("every format stands on exactly one shelf", () => {
   for (const id of used) assert.ok(allFormats[id], id);
 });
 
-test("book-authored Wave A sheets cover every byte without a hole and avoid draft wording", () => {
-  const waveA = ["bz2", "cab", "cpio", "jp2", "lz4", "midi", "qoi", "zim", "zstd"];
-  assert.deepEqual(Object.keys(ownEntries).sort(), waveA);
-  assert.equal(Object.keys(allFormats).length, 105);
+test("book-authored Wave A and Wave B sheets cover every byte without a hole and avoid draft wording", () => {
+  const ownKeys = [
+    "bz2", "cab", "cpio", "dex", "eps", "hex", "jp2", "lz4", "midi", "otf",
+    "pyc", "qoi", "rpm", "rtf", "ttf", "uf2", "woff", "woff2", "zim", "zstd",
+  ];
+  assert.deepEqual(Object.keys(ownEntries).sort(), ownKeys);
+  assert.equal(Object.keys(allFormats).length, 116);
   const kinds = new Set(["sig", "hdr", "len", "dat", "chk", "str", "gap"]);
   const forbidden = /\[TESTED\]|\[SOURCE\b|\bresearch\b/i;
   for (const [id, f] of Object.entries(ownEntries)) {
@@ -50,6 +53,7 @@ test("book-authored Wave A sheets cover every byte without a hole and avoid draf
     assert.ok(f.spec.intro.length && f.spec.links.length, id + " spec");
     assert.doesNotMatch(JSON.stringify(f, (k, v) => (k === "b64" || k === "url" ? "" : v)), forbidden, id + " draft wording");
     for (const s of f.samples) {
+      assert.ok(s.label && s.label !== s.file && s.label !== path.basename(s.file), id + " readable label for " + s.id);
       const buf = Buffer.from(s.b64, "base64");
       assert.equal(buf.length, s.bytes, id + " byte length");
       let end = 0;
@@ -62,6 +66,7 @@ test("book-authored Wave A sheets cover every byte without a hole and avoid draf
     }
     for (const [title, url, site] of f.links) {
       assert.ok(title && site && url.startsWith("https://"), id + " link");
+      assert.ok(!/tika-mimetypes\.xml/i.test(url), id + " raw Tika XML link");
       assert.equal(site, new URL(url).hostname.replace(/^www\./, ""), id + " site");
     }
   }

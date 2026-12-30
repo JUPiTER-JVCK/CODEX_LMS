@@ -267,7 +267,7 @@
       root.append(reading);
     }
 
-    const spec = el('div', 'an-spec', el('p', '', format.summary));
+    const spec = el('div', 'an-spec', inline(el('p'), format.summary));
     for (const line of format.spec.intro) spec.append(inline(el('p'), line));
     for (const [label, lines] of [['What the map shows', format.spec.mapped], ['Limits', format.spec.limits]]) {
       if (lines.length) spec.append(el('h5', '', label), el('ul', '', ...lines.map(line => inline(el('li'), line))));
@@ -282,7 +282,7 @@
       const name = sample.file.split('/').pop();
       const action = button('Download ' + name, () => download(name, sampleBytes(sample), format.mime));
       downloads.append(el('li', '', el('div', '', el('strong', '', sample.label), ' · ' + count(sample.bytes, 'byte'),
-        sample.note ? el('p', '', sample.note) : ''), action));
+        sample.note ? inline(el('p'), sample.note) : ''), action));
     }
     const samples = details('Samples to download · ' + format.samples.length, downloads);
     if (format.category === 'executables' || shelfId === 'file-reference#programs') samples.insertBefore(el('p', '', 'Read it, do not run it.'), downloads);

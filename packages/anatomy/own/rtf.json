@@ -1,0 +1,309 @@
+{
+ "name": "RTF",
+ "category": "documents",
+ "exts": [
+  "rtf"
+ ],
+ "mime": "application/rtf",
+ "summary": "Rich Text Format represents a document as text, control words and nested groups. A group limits a formatting change or sends its contents to a destination such as the font table.",
+ "sampleNote": "A 70-byte RTF document made for this book with one plain paragraph containing a bold word. Opening an `.rtf` file of your own shows its raw bytes; this sheet has no built-in parser for other RTF files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.rtf",
+   "label": "One paragraph with a bold word (70 bytes)",
+   "bytes": 70,
+   "b64": "e1xydGYxXGFuc2lcZGVmZjB7XGZvbnR0Ymx7XGYwXGZuaWwgV2F2ZTt9fVxmMCBOb3JtYWwge1xiIEJvbGR9LlxwYXJ9Cg==",
+   "model": {
+    "fmt": "rtf",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 1,
+      "k": "sig",
+      "name": "Opening brace",
+      "val": "{",
+      "desc": "Opens the outer document group.",
+      "gi": 0
+     },
+     {
+      "o": 1,
+      "n": 5,
+      "k": "hdr",
+      "name": "RTF version",
+      "val": "1",
+      "desc": "The control word is rtf with parameter 1.",
+      "gi": 0
+     },
+     {
+      "o": 6,
+      "n": 5,
+      "k": "hdr",
+      "name": "Character set",
+      "val": "ANSI",
+      "desc": "Declares the document character set.",
+      "gi": 0
+     },
+     {
+      "o": 11,
+      "n": 6,
+      "k": "hdr",
+      "name": "Default font",
+      "val": "Font 0",
+      "desc": "Selects the default font table entry.",
+      "gi": 0
+     },
+     {
+      "o": 17,
+      "n": 9,
+      "k": "hdr",
+      "name": "Font table group",
+      "val": "fonttbl",
+      "desc": "Starts the font-table destination.",
+      "gi": 1
+     },
+     {
+      "o": 26,
+      "n": 10,
+      "k": "hdr",
+      "name": "Font entry",
+      "val": "Font 0, unknown family",
+      "desc": "Opens an entry and declares fnil.",
+      "gi": 1
+     },
+     {
+      "o": 36,
+      "n": 5,
+      "k": "str",
+      "name": "Font name",
+      "val": "Wave",
+      "desc": "A semicolon terminates the name.",
+      "gi": 1
+     },
+     {
+      "o": 41,
+      "n": 2,
+      "k": "hdr",
+      "name": "Font table closing braces",
+      "val": "Two braces",
+      "desc": "Close the font entry and then the font table.",
+      "gi": 1
+     },
+     {
+      "o": 43,
+      "n": 4,
+      "k": "hdr",
+      "name": "Select font",
+      "val": "Font 0",
+      "desc": "The space terminates the control word.",
+      "gi": 2
+     },
+     {
+      "o": 47,
+      "n": 7,
+      "k": "str",
+      "name": "Ordinary text",
+      "val": "Normal",
+      "desc": "The trailing space belongs to the paragraph.",
+      "gi": 2
+     },
+     {
+      "o": 54,
+      "n": 4,
+      "k": "hdr",
+      "name": "Bold group start",
+      "val": "Bold on",
+      "desc": "Opens a local group and enables bold.",
+      "gi": 2
+     },
+     {
+      "o": 58,
+      "n": 4,
+      "k": "str",
+      "name": "Bold text",
+      "val": "Bold",
+      "desc": "Inherits bold from the group.",
+      "gi": 2
+     },
+     {
+      "o": 62,
+      "n": 1,
+      "k": "hdr",
+      "name": "Bold group end",
+      "val": "One closing brace",
+      "desc": "Returns to the surrounding formatting.",
+      "gi": 2
+     },
+     {
+      "o": 63,
+      "n": 1,
+      "k": "str",
+      "name": "Full stop",
+      "val": "Full stop",
+      "desc": "Ordinary punctuation after the bold group.",
+      "gi": 2
+     },
+     {
+      "o": 64,
+      "n": 4,
+      "k": "hdr",
+      "name": "Paragraph end",
+      "val": "par",
+      "desc": "Ends the paragraph.",
+      "gi": 2
+     },
+     {
+      "o": 68,
+      "n": 1,
+      "k": "hdr",
+      "name": "Final brace",
+      "val": "One closing brace",
+      "desc": "Closes the outer document group.",
+      "gi": 3
+     },
+     {
+      "o": 69,
+      "n": 1,
+      "k": "gap",
+      "name": "Line ending",
+      "val": "LF",
+      "desc": "Ends the source line.",
+      "gi": 3
+     }
+    ],
+    "groups": [
+     {
+      "name": "Document header",
+      "o": 0,
+      "n": 17,
+      "fs": [
+       0,
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Font table",
+      "o": 17,
+      "n": 26,
+      "fs": [
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "name": "Paragraph text",
+      "o": 43,
+      "n": 25,
+      "fs": [
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14
+      ]
+     },
+     {
+      "name": "Document end",
+      "o": 68,
+      "n": 2,
+      "fs": [
+       15,
+       16
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 17,
+      "say": "Read the root group, RTF version and default font."
+     },
+     {
+      "o": 17,
+      "n": 26,
+      "say": "Find the Wave font name in entry zero."
+     },
+     {
+      "o": 43,
+      "n": 25,
+      "say": "Follow the plain text into the local bold group. The full stop follows the closing brace."
+     },
+     {
+      "o": 68,
+      "n": 2,
+      "say": "Close the outer group."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Microsoft Rich Text Format (RTF) Version 1.5 Specification (public HTML mirror). Extensions use `.rtf` with media type `application/rtf` or `text/rtf`."
+  ],
+  "mapped": [
+   "Opening group `{` and RTF header control word (`\\rtf1`), character set and default font.",
+   "Font table destination (`{\\fonttbl...}`) defining font zero (`Wave`).",
+   "Paragraph body with a nested bold group (`{\\b Bold}`) followed by a plain full stop and closing brace."
+  ],
+  "limits": [
+   "This sample uses ASCII text, one font entry and one local formatting group.",
+   "Real documents may include other character encodings, Unicode controls, pictures, binary data and destinations whose byte sequences depend on context.",
+   "The RTF document syntax defines no file checksum.",
+   "This sheet maps its built-in generated sample only. Opening another RTF file shows raw bytes."
+  ],
+  "links": [
+   [
+    "Microsoft RTF 1.5 specification (mirror)",
+    "https://www.biblioscape.com/rtf15_spec.htm"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What starts the document?",
+   "a": "An opening brace and the RTF version control word, normally `{\\rtf1`."
+  },
+  {
+   "q": "What is a control word?",
+   "a": "It begins with a backslash and letters, optionally followed by a signed decimal parameter. A space that delimits it is consumed by the reader."
+  },
+  {
+   "q": "How are literal braces stored?",
+   "a": "Escape them with backslashes. An unescaped brace opens or closes a group."
+  },
+  {
+   "q": "Why is the final full stop plain?",
+   "a": "The closing brace of the bold group restores the surrounding formatting before the full stop."
+  },
+  {
+   "q": "What does the font table supply?",
+   "a": "It associates numeric font identifiers with font definitions. In this sample, font zero is Wave."
+  },
+  {
+   "q": "What does the line ending do?",
+   "a": "Literal carriage returns and line feeds outside binary data can separate source lines. A `\\par` control marks a paragraph break."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Microsoft RTF 1.5 specification (mirror)",
+   "https://www.biblioscape.com/rtf15_spec.htm",
+   "biblioscape.com"
+  ]
+ ],
+ "imhex": [],
+ "posters": [
+  "rtf"
+ ],
+ "home": []
+}

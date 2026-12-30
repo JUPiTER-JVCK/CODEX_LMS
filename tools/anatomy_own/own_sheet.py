@@ -168,25 +168,26 @@ def run_research_checker(key):
 
 
 def normalize_samples(payload):
-    """Accept both legacy single-sample JSON and frozen {'samples': [...]} JSON."""
-    if isinstance(payload, dict) and "samples" in payload:
-        samples = payload["samples"]
-        if not isinstance(samples, list) or not samples:
-            raise ValueError("research checker returned empty or invalid 'samples' list")
-        return samples
-    return [payload]
+    """Accept only the frozen {'samples': [...]} JSON shape."""
+    if not isinstance(payload, dict) or "samples" not in payload:
+        raise ValueError("research checker must return a JSON object with a 'samples' list")
+    samples = payload["samples"]
+    if not isinstance(samples, list) or not samples:
+        raise ValueError("research checker returned empty or invalid 'samples' list")
+    return samples
 
 
 def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
-                sample_label, sample_desc=None, spec_intro, spec_mapped,
-                spec_limits, spec_links, faq, links, imhex_topic=None,
-                posters=(), home=(), argv=None):
+                sample_label, sample_desc=None, sample_meta=None, spec_intro,
+                spec_mapped, spec_limits, spec_links, faq, links,
+                imhex_topic=None, posters=(), home=(), argv=None):
     parser = argparse.ArgumentParser(description=f"Generate packages/anatomy/own/{key}.json")
     parser.add_argument("--check", action="store_true", help="Exit 1 if the JSON is out of date")
     args = parser.parse_args(argv)
 
     payload = run_research_checker(key)
     raw_samples = normalize_samples(payload)
+    meta = sample_meta or {}
     built_samples = []
     total_bytes = 0
     total_fields = 0
@@ -195,9 +196,14 @@ def write_sheet(key, *, name, category, exts, mime, summary, sample_note,
         if len(raw) != item["size"]:
             raise ValueError(f"{key}: checker size mismatch {len(raw)} != {item['size']}")
         model = item["model"]
-        sample_id = "sample" if idx == 0 else item.get("id") or Path(item["file"]).stem
-        label = sample_label if idx == 0 else (item.get("label") or Path(item["file"]).name)
-        desc = sample_desc if idx == 0 else item.get("note")
+        raw_id = item.get("id") or Path(item["file"]).stem
+        sample_id = "sample" if idx == 0 else raw_id
+        if raw_id in meta:
+            label, desc = meta[raw_id]
+        elif idx == 0:
+            label, desc = sample_label, sample_desc
+        else:
+            raise ValueError(f"{key}: missing readable label/note in sample_meta for sample {raw_id!r}")
         built_samples.append({
             "id": sample_id,
             "file": item["file"],

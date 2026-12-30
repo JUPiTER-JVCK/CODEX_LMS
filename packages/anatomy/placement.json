@@ -4,10 +4,10 @@
   "video#video-files": {"title": "Video files", "groups": {"Containers": ["mp4", "mov", "mkv", "webm", "avi"], "Flash": ["flv", "swf"]}, "later": []},
   "codes#codec-files": {"title": "Compression codecs", "groups": {"One compressed stream": ["gzip", "lzma", "xz", "bz2", "lz4", "zstd"]}, "later": []},
   "file-reference#archives": {"title": "Archives and disc images", "groups": {"Archives": ["zip", "tar", "sevenzip", "rar", "cab", "cpio", "zim"], "Disc images": ["iso", "udf"]}, "later": []},
-  "file-reference#documents": {"title": "Documents", "groups": {"Pages": ["pdf"], "Office": ["docx", "xlsx", "pptx"]}, "later": ["RTF", "EPS"]},
+  "file-reference#documents": {"title": "Documents", "groups": {"Pages": ["pdf", "eps"], "Office": ["docx", "xlsx", "pptx"], "Text": ["rtf"]}, "later": []},
   "file-reference#data": {"title": "Data, packets, keys and models", "groups": {"Tables": ["sqlite", "dbf", "parquet", "tsm"], "Texts, packets and keys": ["mo", "pcap", "x509"], "AI models": ["gguf", "safetensors"]}, "later": ["PCAPNG", "ASN1", "Protocol Buffers", "BSON", "MSGPACK", "BENCODE", "Binary plist", "PICKLE", "OPENSSH"]},
-  "file-reference#programs": {"title": "Programs and packages", "groups": {"Programs": ["elf", "macho", "pe"], "Before linking": ["coff", "ar"], "Virtual machines": ["wasm", "class"], "Packages": ["apk", "deb", "msi", "dmg"]}, "later": ["PYC", "DEX", "RPM", "INTEL HEX", "UF2"]},
-  "file-reference#fonts": {"title": "Fonts", "groups": {}, "later": ["TTF", "OTF", "WOFF", "WOFF2"]},
+  "file-reference#programs": {"title": "Programs and packages", "groups": {"Programs": ["elf", "macho", "pe"], "Before linking": ["coff", "ar"], "Virtual machines": ["wasm", "class", "pyc", "dex"], "Packages": ["apk", "deb", "msi", "dmg", "rpm"], "Firmware": ["hex", "uf2"]}, "later": []},
+  "file-reference#fonts": {"title": "Fonts", "groups": {"Desktop fonts": ["ttf", "otf"], "Web fonts": ["woff", "woff2"]}, "later": []},
   "file-reference#disks": {"title": "Disks and system files", "groups": {}, "later": ["MBR", "FAT32", "EXFAT", "EXT4", "NTFS", "APFS", "VHD", "EVTX", "LNK", "DSSTORE", "THUMBCACHE"]},
   "file-reference#models": {"title": "3D models", "groups": {"Text and triangles": ["obj", "stl"], "Scenes": ["gltf", "fbx", "blend", "max3ds", "gr2"]}, "later": []},
   "file-reference#games": {"title": "Game data", "groups": {"Doom and Quake": ["wad", "quakepak", "mdl", "md2"], "Minecraft": ["nbt", "mca"], "Maps and sprites": ["pud", "homm2bmp", "agg"], "Archives": ["dune2pak", "fallout1dat", "fallout2dat", "ftldat", "gtvol", "vpp"], "Engines": ["rws", "allegro", "heapspak"]}, "later": []}

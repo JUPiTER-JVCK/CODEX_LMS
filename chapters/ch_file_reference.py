@@ -1,11 +1,11 @@
 from more import *
 
 blocks = [
-    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns where available. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining fifty-eight formats across six shelves, plus an index to jump to any of the 105 formats in the book.'),
+    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns where available. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining sixty-nine formats across seven shelves, plus an index to jump to any of the 116 formats in the book.'),
 
     H2('Find a format', 'find'),
     P('Filter by name, extension or group to jump straight to any format sheet across the book, or open one of the seven general articles below under Reading for all formats.'),
-    INDEX('Search all 105 file formats by name, extension or category, or read the general articles that apply across formats.'),
+    INDEX('Search all 116 file formats by name, extension or category, or read the general articles that apply across formats.'),
 
     H2('Archives and disc images', 'archives'),
     P('Nine formats pack files into a single archive or optical disc image. [File Formats](#formats/direction) explains why ZIP is read from the end and [everyday formats](#formats/everyday) introduces tar; Format Explorer also has interactive labs for [7-Zip](#posters/explorer-sevenzip) and [ISO 9660](#posters/explorer-iso), plus a layout guide for [UDF](#posters/explorer-udf). Pick any format below to inspect its headers, directories and samples.'),
@@ -16,12 +16,13 @@ blocks = [
     SHELF('file-reference#archives', about='Open any of the nine archive and disc-image formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
     H2('Documents', 'documents'),
-    P('Four document formats cover fixed-layout pages and Office Open XML packages. [File Formats](#formats/anatomy) walks through PDF objects and cross-reference tables, and [XML](#xml/compare) compares Office XML with other markup formats. Pick any format below to inspect its structure byte by byte.'),
+    P('Six document formats cover fixed-layout pages, Office Open XML packages and text markup. [File Formats](#formats/anatomy) walks through PDF objects and cross-reference tables, and [XML](#xml/compare) compares Office XML with other markup formats. Pick any format below to inspect its structure byte by byte.'),
     TABLE(['Group', 'Formats', 'Container and structure'], [
-        ['Pages', 'PDF', 'Indirect objects, dictionaries, streams, cross-reference table or stream, trailer and %%EOF'],
+        ['Pages', 'PDF, EPS', 'Indirect objects, dictionaries, streams, cross-reference table or stream and %%EOF (PDF), or DSC comments around PostScript drawing commands (EPS)'],
         ['Office', 'DOCX, XLSX, PPTX', 'ZIP packages of XML parts ([Content_Types].xml, relationships, document/workbook/presentation XML and media)'],
+        ['Text', 'RTF', 'Nested brace groups with control words, a font table and plain ASCII text'],
     ]),
-    SHELF('file-reference#documents', about='Open PDF, DOCX, XLSX or PPTX to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+    SHELF('file-reference#documents', about='Open any of the six document formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
     H2('Data, packets, keys and models', 'data'),
     P('Nine formats store tables, translations, network captures, certificates and AI model weights. The book teaches columnar storage in [Database Engine](#db-engine/columns), packet captures in [Wireshark](#wireshark/lab), certificates in [PKI and Certificates](#crypto-pki/x509), and model weights in [AI Inference](#ai-inference/gguf) and [Fine-Tuning and LoRA](#ai-train/lora). Pick any format below to inspect its bytes.'),
@@ -33,14 +34,23 @@ blocks = [
     SHELF('file-reference#data', about='Open any of the nine table, packet, certificate or AI model formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
     H2('Programs and packages', 'programs'),
-    P('Eleven formats carry compiled code, object files, bytecode or installable packages. [File Formats](#formats/executables) and [macOS formats](#formats/mac-formats) introduce ELF, PE and Mach-O, and Format Explorer also has an interactive lab for [Java class](#posters/explorer-class) files. Every program sample here is for inspection only: **read it, do not run it**.'),
+    P('Sixteen formats carry compiled code, object files, bytecode, installable packages or firmware images. [File Formats](#formats/executables) and [macOS formats](#formats/mac-formats) introduce ELF, PE and Mach-O, and Format Explorer also has an interactive lab for [Java class](#posters/explorer-class) files. Every program, package and firmware sample here is for inspection only: **read it, do not run it** (and for UF2, **do not flash it**).'),
     TABLE(['Group', 'Formats', 'What the container holds'], [
         ['Programs', 'ELF, Mach-O, PE / EXE', 'Headers, segments or load commands, section tables, symbols, imports and signatures'],
         ['Before linking', 'COFF object, ar archive', 'Unlinked sections, relocations and symbol tables (COFF), or 60-byte text headers around object members (ar)'],
-        ['Virtual machines', 'WebAssembly, Java class', 'LEB128-sized sections with typed functions (Wasm), or constant pool, fields, methods and bytecode attributes (Java class)'],
-        ['Packages', 'APK, Debian package, MSI, DMG', 'Signed ZIP with Android manifest (APK), ar archive of tar members (deb), Compound File Binary tables (MSI), or UDIF compressed chunks and koly trailer (DMG)'],
+        ['Virtual machines', 'WebAssembly, Java class, PYC, DEX', 'LEB128-sized sections (Wasm), constant pool and bytecode (Java class), CPython header and marshalled code object (PYC), or Dalvik identifier tables and map list (DEX)'],
+        ['Packages', 'APK, Debian package, MSI, DMG, RPM', 'Signed ZIP (APK), ar of tar members (deb), Compound File Binary tables (MSI), UDIF trailer (DMG), or lead, digest headers and gzip cpio payload (RPM)'],
+        ['Firmware', 'Intel HEX, UF2', 'ASCII hex records with addresses and checksums (Intel HEX), or 512-byte self-contained flashing blocks with family ID (UF2)'],
     ]),
-    SHELF('file-reference#programs', about='Open any of the eleven program, object, bytecode or package formats to inspect its bytes, samples, reading tour, specification, questions and patterns. Read program samples; do not run them.'),
+    SHELF('file-reference#programs', about='Open any of the sixteen program, object, bytecode, package or firmware formats to inspect its bytes, samples, reading tour, specification, questions and patterns. Read program samples; do not run them or flash them.'),
+
+    H2('Fonts', 'fonts'),
+    P('Four font formats wrap scalable glyph outlines in sfnt table directories for desktop use or compressed delivery on the web. Pick any format below to inspect its directory entries, outlines and compression byte by byte.'),
+    TABLE(['Group', 'Formats', 'Outline and wrapper structure'], [
+        ['Desktop fonts', 'TrueType, OpenType', 'sfnt directory with quadratic glyf/loca outlines (TrueType), or OTTO directory with CFF charstrings (OpenType)'],
+        ['Web fonts', 'WOFF, WOFF2', 'Per-table zlib wrapper with original checksums (WOFF), or compact UIntBase128 directory with one Brotli stream (WOFF2)'],
+    ]),
+    SHELF('file-reference#fonts', about='Open any of the four font formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
     H2('3D models', 'models'),
     P('Seven formats represent 3D geometry, materials and scenes, from plain-text triangle lists to binary scene graphs. Pick any format below to inspect its vertices, chunks, nodes or buffer views byte by byte.'),
@@ -83,9 +93,9 @@ blocks = [
 ]
 
 CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte',
-                  'Quick reference to 105 file formats, with interactive byte maps, samples, specifications and reading.', 'formats', 45,
-                  ['Locate any of the 105 file formats by name, extension or category',
-                   'Compare how archives, documents, tables, executables, 3D models and game data frame their bytes',
+                  'Quick reference to 116 file formats, with interactive byte maps, samples, specifications and reading.', 'formats', 50,
+                  ['Locate any of the 116 file formats by name, extension or category',
+                   'Compare how archives, documents, tables, executables, fonts, 3D models and game data frame their bytes',
                    'Inspect binary samples statically with byte maps, reading tours and specifications'],
                   blocks, [
                       ('central directory', 'the index at the end of a ZIP archive that lists every member, its offset and its metadata'),
@@ -94,7 +104,7 @@ CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte'
                   part='algo', file='0321-file-reference.gm',
                   needs=['formats'],
                   summary=[
-                      'This chapter holds fifty-eight file-format reference sheets across six shelves (archives, documents, data, programs, 3D models and game data) and indexes all 105 formats across the book.',
+                      'This chapter holds sixty-nine file-format reference sheets across seven shelves (archives, documents, data, programs, fonts, 3D models and game data) and indexes all 116 formats across the book.',
                       'The seven general articles that apply across formats live once under Reading for all formats in the index.',
-                      'Program and package samples are for static inspection only: read them in the byte map, do not run them.',
+                      'Program, package and firmware samples are for static inspection only: read them in the byte map, do not run them or flash them.',
                   ])

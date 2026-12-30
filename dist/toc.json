@@ -5406,10 +5406,10 @@
    "id": "file-reference",
    "num": 32,
    "title": "File Reference: Every Format, Byte by Byte",
-   "sub": "Quick reference to 105 file formats, with interactive byte maps, samples, specifications and reading.",
+   "sub": "Quick reference to 116 file formats, with interactive byte maps, samples, specifications and reading.",
    "part": "algo",
    "section": "Representing data",
-   "time": 45,
+   "time": 50,
    "level": "intermediate",
    "sections": [
     {
@@ -5435,6 +5435,11 @@
     {
      "id": "programs",
      "text": "Programs and packages",
+     "level": 2
+    },
+    {
+     "id": "fonts",
+     "text": "Fonts",
      "level": 2
     },
     {
