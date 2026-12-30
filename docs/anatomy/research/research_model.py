@@ -33,6 +33,7 @@ class Sample:
         fields = self.model["fields"]
         gi = len(self.model["groups"]) - 1
         group = self.model["groups"][gi]
+        val = "1 zero byte" if val == "1 zero bytes" else val
         field = dict(o=len(self.data), n=len(encoded), k=k, name=name, val=val, desc=desc, gi=gi)
         if bits:
             field["bits"] = bits
@@ -86,42 +87,59 @@ class Sample:
             require(step["o"] >= 0 and step["n"] > 0 and step["o"] + step["n"] <= end,
                     "Tour step is outside the sample")
 
-    def finish(self, script_file):
-        self.check()
-        parser = argparse.ArgumentParser()
-        parser.add_argument("--write-doc", action="store_true", help="Update the generated table and tour")
-        args = parser.parse_args()
-        doc = Path(script_file).with_name(Path(script_file).name.removesuffix("-check.py") + ".md")
-        old = doc.read_text(encoding="utf-8")
-        sections = {
-            "structure": [
-                "| Offset (decimal) | Size (bytes) | Kind | Name | Meaning |",
-                "| ---: | ---: | --- | --- | --- |",
-                *[
-                    f"| {f['o']} | {f['n']} | {f['k']} | {f['name']} | "
-                    f"[TESTED] {f['val']}. {f['desc']} |"
-                    for f in self.model["fields"]
-                ],
-            ],
-            "tour": [f"{i}. [TESTED] {step['say']}"
-                     for i, step in enumerate(self.model["tour"], 1)],
-        }
-        updated = old
-        for section, lines in sections.items():
-            start = f"<!-- BEGIN GENERATED {section} -->"
-            stop = f"<!-- END GENERATED {section} -->"
-            replacement = "\n".join([start, *lines, stop])
-            updated, count = re.subn(re.escape(start) + r".*?" + re.escape(stop),
-                                     lambda _: replacement, updated, flags=re.S)
-            require(count == 1, f"Expected one generated {section} in {doc.name}")
-        if args.write_doc:
-            doc.write_text(updated, encoding="utf-8")
-        else:
-            require(old == updated, f"{doc.name} table or tour differs from the model")
-        print(json.dumps({
+    def record(self):
+        return {
             "file": self.filename, "size": len(self.data), "hex": self.data.hex(" "),
             "model": self.model,
-        }, indent=2, ensure_ascii=False))
+        }
+
+    def sections(self):
+        rows = [
+            "| Offset (decimal) | Size (bytes) | Kind | Name | Meaning |",
+            "| ---: | ---: | --- | --- | --- |",
+        ]
+        for f in self.model["fields"]:
+            stop = "" if f["val"].endswith(".") else "."
+            rows.append(f"| {f['o']} | {f['n']} | {f['k']} | {f['name']} | "
+                        f"[TESTED] {f['val']}{stop} {f['desc']} |")
+        tour = [f"{i}. [TESTED] {step['say']}"
+                for i, step in enumerate(self.model["tour"], 1)]
+        return {"structure": rows, "tour": tour}
+
+    def finish(self, script_file):
+        self.check()
+        finish_document(script_file, self.sections(), {"samples": [{"id": "sample", **self.record()}]})
+
+
+def finish_samples(script_file, samples):
+    sections = {}
+    records = []
+    for key, sample in samples:
+        sample.check()
+        sections.update({f"{key} {name}": lines for name, lines in sample.sections().items()})
+        records.append({"id": key, **sample.record()})
+    finish_document(script_file, sections, {"samples": records})
+
+
+def finish_document(script_file, sections, output):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--write-doc", action="store_true", help="Update the generated table and tour")
+    args = parser.parse_args()
+    script = Path(script_file)
+    doc = script.with_name(script.name.removesuffix("-check.py") + ".md")
+    old = doc.read_text(encoding="utf-8")
+    updated = old
+    for section, lines in sections.items():
+        start = f"<!-- BEGIN GENERATED {section} -->"
+        stop = f"<!-- END GENERATED {section} -->"
+        updated, count = re.subn(re.escape(start) + r".*?" + re.escape(stop),
+                                 lambda _: "\n".join([start, *lines, stop]), updated, flags=re.S)
+        require(count == 1, f"Expected one generated {section} in {doc.name}")
+    if args.write_doc:
+        doc.write_text(updated, encoding="utf-8")
+    else:
+        require(old == updated, f"{doc.name} table or tour differs from the model")
+    print(json.dumps(output, indent=2, ensure_ascii=False))
 
 
 def outside(argv, data):

@@ -3,6 +3,7 @@
 import bz2
 import sys
 
+from fixed_bytes import BZIP2
 from research_model import Sample, bit, outside, require
 
 
@@ -74,7 +75,7 @@ def make_sample(raw):
 
 
 if __name__ == "__main__":
-    raw = bz2.compress(PAYLOAD, compresslevel=1)
+    raw = BZIP2
     bits = bit_string(raw)
     require(len(raw) == 50 and raw[:4] == b"BZh1", "Unexpected one-block sample layout")
     require(int(bits[32:80], 2) == BLOCK_MAGIC and int(bits[317:365], 2) == END_MAGIC,
