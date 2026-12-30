@@ -121,6 +121,7 @@ and they apply to every later brief and build:
 | J3 | `images` | `heic`, after `jpeg` | A photo as items in ISO boxes: which box says where the picture is (moved from `formats` after Gate 4) | `avif`: the same boxes, and more browsers can show it |
 | J5 | `db-engine` (155) | Subsection `page-bytes` in `pages` | One table page, byte by byte: its header, the list of cell pointers and one row. The file header is not repeated: link to `itp-phone#practice`, and to `itp-phone#deleted` for deleted rows | `sqlite` |
 | J6 | `posters` (5) | `explorer`, before `read` | Formats no chapter needs, beginning with FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class, TIFF. Second group: AIFF, CAF, RF64, ISO 9660, UDF, DICOM | Up to 12 in each group |
+| J7 | `images` (160) | `png`, after `raster-vector` | Inside a PNG: row filters and why they help DEFLATE, bit depth and palette, alpha, Adam7 interlacing, and GIF's 256 colours by comparison (brief ready at Gate 2) | `RUN` + `CHECK` (11.7 min; no new JS) |
 
 J4 was dropped, and its number is not used again. J1 to J3 together may add at most 55 minutes to `formats`. `sec-supply` gets at most two sentences and a link to `formats#packages`:
 installer scripts run with the rights of the installer. `sound`, `video` and `forensics` get at most one link each.
