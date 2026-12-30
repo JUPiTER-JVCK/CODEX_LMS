@@ -52,7 +52,7 @@ if __name__ == "__main__":
             ("Which entries are visible as ordinary content?",
              "In the namespace scheme used here, `C` holds user content and `M` holds archive metadata."),
             ("What does the archive checksum cover?",
-             "The final 16 bytes store the MD5 digest of every preceding byte in the archive."),
+             "In standard ZIM archives, the 16 bytes at `checksumPos` (the end of the file) store the MD5 digest of every preceding byte."),
         ],
         links=[
             ("openZIM File Format", "https://wiki.openzim.org/wiki/ZIM_file_format"),

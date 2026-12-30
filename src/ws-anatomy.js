@@ -619,7 +619,16 @@
       if (document.activeElement === document.body) message.focus({preventScroll: true});
     }
 
-    select(0);
+    if (steps.length) {
+      step = 0;
+      hasStep = true;
+      updateTour();
+      const firstAt = steps[0].o;
+      const firstField = api.fieldAt(model, firstAt);
+      select(firstField >= 0 ? firstField : 0, firstAt, false, true);
+    } else {
+      select(0);
+    }
     show('bytes');
     body.append(el('p', 'an-file-summary', [fileName || name, model.fmt, count(bytes.length, 'byte'),
       count(fields.length, 'field'), count(groups.length, 'region')].join(' · ')),

@@ -10,7 +10,7 @@ blocks = [
     H2('Archives and disc images', 'archives'),
     P('Nine formats pack files into a single archive or optical disc image. [File Formats](#formats/direction) explains why ZIP is read from the end and [everyday formats](#formats/everyday) introduces tar; Format Explorer also has interactive labs for [7-Zip](#posters/explorer-sevenzip) and [ISO 9660](#posters/explorer-iso), plus a layout guide for [UDF](#posters/explorer-udf).'),
     TABLE(['Group', 'Formats', 'How entries are stored and indexed'], [
-        ['Archives', 'ZIP, tar, 7-Zip, RAR, CAB, CPIO, ZIM', 'End central directory (ZIP), 512-byte octal blocks (tar), end-indexed coder chains (7-Zip), varint blocks (RAR), folders of data blocks (CAB), sequential entries with ASCII hex headers (CPIO), or cluster/blob indexes with MD5 (ZIM)'],
+        ['Archives', 'ZIP, tar, 7-Zip, RAR, CAB, CPIO, ZIM', 'End central directory (ZIP), 512-byte records with octal numeric header fields (tar), end-indexed coder chains (7-Zip), varint blocks (RAR), folders of data blocks (CAB), sequential entries with ASCII hex headers (CPIO), or cluster/blob indexes with MD5 (ZIM)'],
         ['Disc images', 'ISO 9660, UDF', '2048-byte sectors with volume descriptors and path tables (ISO 9660), or anchor and partition descriptors (UDF)'],
     ]),
     SHELF('file-reference#archives', about='Open any of the nine archive and disc-image formats to inspect its bytes, samples, reading tour, specification, questions and patterns where available.'),
@@ -40,7 +40,7 @@ blocks = [
         ['Programs', 'ELF, Mach-O, PE / EXE', 'Headers, segments or load commands, section tables, symbols, imports and signatures'],
         ['Before linking', 'COFF object, ar archive', 'Unlinked sections, relocations and symbol tables (COFF), or 60-byte text headers around object members (ar)'],
         ['Virtual machines', 'WebAssembly, Java class, PYC, DEX', 'LEB128-sized sections (Wasm), constant pool and bytecode (Java class), CPython header and marshalled code object (PYC), or Dalvik identifier tables and map list (DEX)'],
-        ['Packages', 'APK, Debian package, MSI, DMG, RPM', 'Signed ZIP (APK), ar of tar members (deb), Compound File Binary tables (MSI), UDIF trailer (DMG), or lead, digest headers and gzip CPIO payload (RPM)'],
+        ['Packages', 'APK, Debian package, MSI, DMG, RPM', 'Signed ZIP (APK), ar of tar members (deb), Compound File Binary tables (MSI), UDIF trailer (DMG), or lead, signature section, metadata header and compressed CPIO payload (RPM)'],
         ['Firmware', 'Intel HEX, UF2', 'ASCII hex records with addresses and checksums (Intel HEX), or 512-byte self-contained flashing blocks with family ID (UF2)'],
     ]),
     SHELF('file-reference#programs', about='Open any of the sixteen program, object, bytecode, package or firmware formats to inspect its bytes, samples, reading tour, specification, questions and patterns where available. Read program samples; do not run them or flash them.'),
@@ -48,7 +48,7 @@ blocks = [
     H2('Fonts', 'fonts'),
     P('Four font formats wrap scalable glyph outlines in sfnt table directories for desktop use or compressed delivery on the web.'),
     TABLE(['Group', 'Formats', 'Outline and wrapper structure'], [
-        ['Desktop fonts', 'TrueType, OpenType', 'sfnt directory with quadratic glyf/loca outlines (TrueType), or OTTO directory with CFF charstrings (OpenType)'],
+        ['Desktop fonts', 'TrueType, OpenType', 'sfnt directory with quadratic glyf/loca outlines (TrueType), or sfnt directory carrying TrueType, CFF or CFF2 outlines (OpenType)'],
         ['Web fonts', 'WOFF, WOFF2', 'Per-table zlib wrapper with original checksums (WOFF), or compact UIntBase128 directory with one Brotli stream (WOFF2)'],
     ]),
     SHELF('file-reference#fonts', about='Open any of the four font formats to inspect its bytes, samples, reading tour, specification, questions and patterns where available.'),
@@ -56,9 +56,9 @@ blocks = [
     H2('Disks and system files', 'disks'),
     P('Eleven formats describe disk partitions, virtual disks, file-system headers and operating-system artefacts. [Memory and Disk Forensics](#forensics/partitions) teaches partition maps, `mmls` and `fsstat`, [inodes and the MFT](#forensics/inode) explains how Unix inodes and NTFS Master File Table records locate file bytes, [Inside the Operating System](#os-internals/files) covers how names point to files, and [P01: What Is Really on This USB Stick?](#itp-magic/dsstore) inspects `.DS_Store` in a case.'),
     TABLE(['Group', 'Formats', 'Headers and structures'], [
-        ['Partitions and virtual disks', 'MBR, VHD', '512-byte LBA 0 partition table with 0x55 0xAA (MBR), or big-endian 512-byte conectix footer with one’s-complement checksum (VHD)'],
-        ['File systems', 'FAT32, exFAT, ext4, NTFS, APFS', 'BPB and FSInfo sectors (FAT32), 64-bit boot sector with power-of-two shifts (exFAT), superblock at offset 1024 with 0xEF53 (ext4), volume boot record (VBR) and Update Sequence Array (USA)-protected FILE records in $MFT (NTFS), or NXSB container superblock with Fletcher-64 checksum (APFS)'],
-        ['System files', 'EVTX, LNK, .DS_Store, thumbcache', '64 KiB CRC-32-checked chunks with BinXML events (EVTX), 76-byte ShellLinkHeader with LinkInfo and UTF-16LE strings (LNK), Bud1 buddy allocator and DSDB B-tree (.DS_Store), or CMMM entries with CRC-64 checksums and embedded thumbnails (thumbcache)'],
+        ['Partitions and virtual disks', 'MBR, VHD', 'legacy 512-byte LBA 0 layout with 0x55 0xAA (MBR), or big-endian 512-byte conectix footer with one’s-complement checksum (VHD)'],
+        ['File systems', 'FAT32, exFAT, ext4, NTFS, APFS', 'BPB and FSInfo sectors (FAT32), boot sector with 64-bit partition offset and volume length, plus sector and cluster size shifts (exFAT), superblock at offset 1024 with 0xEF53 (ext4), volume boot record (VBR) and Update Sequence Array (USA)-protected FILE records in $MFT (NTFS), or NXSB container superblock with Fletcher-64 checksum (APFS)'],
+        ['System files', 'EVTX, LNK, .DS_Store, thumbcache', '64 KiB CRC-32-checked chunks with BinXML events (EVTX), 76-byte ShellLinkHeader with optional LinkInfo and strings, often UTF-16LE (LNK), Bud1 buddy allocator and DSDB B-tree (.DS_Store), or CMMM entries with CRC-64 checksums and embedded thumbnails (thumbcache)'],
     ]),
     SHELF('file-reference#disks', about='Open any of the eleven disk, file-system or system-file formats to inspect its bytes, samples, reading tour, specification, questions and patterns where available.'),
 
@@ -66,7 +66,7 @@ blocks = [
     P('Seven formats represent 3D geometry, materials and scenes, from plain-text triangle lists to binary scene graphs.'),
     TABLE(['Group', 'Formats', 'How geometry and scenes are encoded'], [
         ['Text and triangles', 'OBJ, STL', 'Line-oriented vertex and face statements (OBJ), or binary/ASCII triangle normals and vertices without units (STL)'],
-        ['Scenes', 'glTF, FBX, Blender, 3DS, Granny 3D', 'JSON and BIN chunks (glTF), typed node trees (FBX), DNA-described memory blocks (Blender), nested ID/length chunks (3DS), or CRC-checked section tables (Granny 3D)'],
+        ['Scenes', 'glTF, FBX, Blender, 3DS, Granny 3D', 'JSON scene description with external or embedded buffers; GLB wraps JSON and an optional BIN chunk (glTF), typed node trees (FBX), DNA-described memory blocks (Blender), nested ID/length chunks (3DS), or CRC-checked section tables (Granny 3D)'],
     ]),
     SHELF('file-reference#models', about='Open any of the seven 3D model and scene formats to inspect its bytes, samples, reading tour, specification, questions and patterns where available.'),
 

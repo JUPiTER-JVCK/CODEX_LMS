@@ -1581,7 +1581,7 @@
   },
   {
    "q": "What does the archive checksum cover?",
-   "a": "The final 16 bytes store the MD5 digest of every preceding byte in the archive."
+   "a": "In standard ZIM archives, the 16 bytes at `checksumPos` (the end of the file) store the MD5 digest of every preceding byte."
   }
  ],
  "articles": [],

@@ -475,6 +475,7 @@ def check_320px_all_formats(browser, track, errors):
         if shelf_id != last_shelf:
             page.goto(BASE + shelf_id.replace('#', '/'))
             expect(page.locator(f'.an-shelf[data-shelf="{shelf_id}"]')).to_have_count(1)
+            page.evaluate("() => { window.scrollTo(0, 0); }")
             last_shelf = shelf_id
         info = page.evaluate("""async ([shelfId, fid]) => {
             const s = document.querySelector('.an-shelf[data-shelf="' + shelfId + '"]');
@@ -618,6 +619,89 @@ def check_own_sheets(browser, track, errors):
         page.close()
 
 
+
+def check_all_samples_tour_step1(browser, track, errors):
+    """Open all samples across all 135 formats and verify every tour opens at Step 1 without scrolling or moving focus (Finding 33)."""
+    import json as _json
+    placement_path = Path(__file__).resolve().parents[1] / 'packages/anatomy/placement.json'
+    placement = _json.loads(placement_path.read_text(encoding='utf-8'))
+    pairs = [(shelf, fid) for shelf, info in placement.items() for grp in info['groups'].values() for fid in grp]
+    page = browser.new_page(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
+    page.on('request', track)
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    last_chapter = None
+    total_samples = 0
+    total_tours = 0
+    bad = []
+    for shelf_id, fid in pairs:
+        chapter = shelf_id.split('#')[0]
+        if chapter != last_chapter:
+            page.goto(BASE + chapter)
+            expect(page.locator(f'.an-shelf[data-shelf="{shelf_id}"]')).to_have_count(1)
+            page.evaluate("() => { window.scrollTo(0, 0); }")
+            last_chapter = chapter
+        res = page.evaluate("""async ([shelfId, fid]) => {
+            const s = document.querySelector('.an-shelf[data-shelf="' + shelfId + '"]');
+            const sentinel = s.querySelector('.an-choices button');
+            sentinel?.focus({preventScroll: true});
+            const yBeforeOpen = window.scrollY;
+            await s.openSheet(fid);
+            const yAfterOpen = window.scrollY;
+            const focusAfterOpen = document.activeElement === sentinel;
+            const issues = [];
+            if (Math.abs(yAfterOpen - yBeforeOpen) > 1) {
+                issues.push({sample: 'initial', err: 'scroll changed on open: ' + yBeforeOpen + ' -> ' + yAfterOpen});
+            }
+            if (!focusAfterOpen) {
+                issues.push({sample: 'initial', err: 'focus moved on open to ' + (document.activeElement?.className || document.activeElement?.tagName)});
+            }
+            const select = s.querySelector('.an-sample-tools select');
+            const options = select ? [...select.options].map(o => o.value) : ['sample'];
+            let samplesChecked = 0;
+            let toursChecked = 0;
+            function inspect(sampleId) {
+                samplesChecked++;
+                const tour = s.querySelector('.an-tour');
+                if (tour) {
+                    toursChecked++;
+                    const txt = tour.innerText;
+                    if (!txt.includes('Step 1 of')) {
+                        issues.push({sample: sampleId, err: 'tour did not open at Step 1: ' + txt.slice(0, 80)});
+                    }
+                    const pressed = s.querySelector('.an-byte[aria-pressed="true"]');
+                    if (!pressed) {
+                        issues.push({sample: sampleId, err: 'no byte selected on Step 1'});
+                    }
+                }
+            }
+            inspect(options[0]);
+            if (select && options.length > 1) {
+                select.focus({preventScroll: true});
+                for (let i = 1; i < options.length; i++) {
+                    const yBefore = window.scrollY;
+                    select.value = options[i];
+                    select.dispatchEvent(new Event('change', {bubbles: true}));
+                    if (Math.abs(window.scrollY - yBefore) > 1) {
+                        issues.push({sample: options[i], err: 'scroll changed on sample switch'});
+                    }
+                    if (document.activeElement !== select) {
+                        issues.push({sample: options[i], err: 'focus moved on sample switch'});
+                    }
+                    inspect(options[i]);
+                }
+            }
+            return {samplesChecked, toursChecked, issues};
+        }""", [shelf_id, fid])
+        total_samples += res['samplesChecked']
+        total_tours += res['toursChecked']
+        for issue in res['issues']:
+            bad.append((fid, issue))
+    page.close()
+    assert not bad, f'Tour step-1 / scroll / focus failures ({len(bad)}): {bad[:10]}'
+    assert total_samples >= 472, f'expected at least 472 samples, checked {total_samples}'
+    print(f'all {total_samples} samples ({total_tours} with tours) across 135 formats open at Step 1 without scrolling or moving focus')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--screenshots', type=Path)
@@ -673,6 +757,7 @@ def main():
         check_format_counts_sync(browser, track, errors)
         check_320px_all_formats(browser, track, errors)
         check_own_sheets(browser, track, errors)
+        check_all_samples_tour_step1(browser, track, errors)
         if args.screenshots:
             args.screenshots.mkdir(parents=True, exist_ok=True)
         check_unplaced_fixtures(browser, track, errors, args.screenshots)

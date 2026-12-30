@@ -33,12 +33,12 @@ Fixed items:
 - **Shared metadata & UI:** Added `src/ws-anatomy.js`, `src/anatomy.add.css`, `packages/anatomy/` (catalogue, bundler, tests, 39 own-sheet generators), `file-reference` opening art in `src/ws-9-art-e.js`, `data/placements.json`, and `test/anatomyviz.py`.
 
 ### Sizes
-- **`pub.html`:** `15,270,206` bytes (`14.563 MiB`, under the `16 MiB` limit)
-- **`dist/index.html`:** `29,415,661` bytes (`28.053 MiB`)
+- **`pub.html`:** `15,272,191` bytes (`14.565 MiB`, under the `16 MiB` limit)
+- **`dist/index.html`:** `29,417,772` bytes (`28.055 MiB`)
 - **`dist/toc.json`:** `553,613` bytes (`540.6 KiB`)
 - **Anatomy packs (`src/packs/`):**
   - `sheets.js.gz`: `672,253` bytes (`656.5 KiB`)
-  - `sheets-data.json.gz`: `979,869` bytes (`956.9 KiB`)
+  - `sheets-data.json.gz`: `981,091` bytes (`958.1 KiB`)
   - `sheets-imhex.json.gz`: `582,086` bytes (`568.4 KiB`)
 
 ### Study times (`dist/toc.json`)
@@ -56,7 +56,8 @@ Fixed items:
 - **Book-authored Wave A–D sheets (39 formats) and widget code:** Repository MIT licence.
 - **corkami posters:** CC BY 4.0 (unchanged from `main`).
 
-### What was not tested
-- **Safari and iPhone were not tested on a real device** (only headless Chromium and Playwright WebKit on Linux were run).
+### What was tested by hand and what was not tested
+- **Desktop Safari 27.3.1 (hand-tested on `82269ce2`):** Loaded the local HTML from a `file:` URL; tested two sheets per shelf across all 12 shelves in both light and dark themes, verified index jumps, reading-tour stepping, Byte map activation, local sample download (`sample_mbr_lba0.bin`), and **Open a file…** fallback. Finding 33 (tours opening past step 1 on 45 samples across 11 formats) was fixed afterwards and covered across all 472 samples in `test/anatomyviz.py`.
+- **iPhone (iOS Safari / touch) was not tested** (Xcode Simulator inventories were empty; desktop Safari network-disconnected repeat was also unverified).
 - **External binary viewers unavailable on Linux:** Windows `thumbcache_viewer`, `wtcdbinfo` (`libwtcdb-utils`, not packaged in Ubuntu apt), and macOS Finder were not run locally; `thumbcache` was verified against `read_thumbcache.h`, `thumbcache.hexpat`, `libwtcdb_crc.c`, and `file`, and `.DS_Store` was verified with Python `ds_store`.
 - **GitHub Actions-only / extra-package CI jobs** not run locally are listed in the Gate 5 hand-off report (e.g. `tshark`/`nmap`/`scapy`, `restic`/`zsh` project suite, full `blocks.py`, `apexviz.py`, and non-anatomy browser matrix suites).

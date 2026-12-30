@@ -5,7 +5,7 @@
   "bson"
  ],
  "mime": "application/bson",
- "summary": "Binary JSON (BSON) stores ordered key-value pairs in a length-prefixed document. Every field carries a one-byte type tag, a NUL-terminated key name and a typed little-endian value.",
+ "summary": "Binary JSON (BSON) stores ordered key-value pairs in a length-prefixed document. Each element carries a one-byte type tag, a NUL-terminated key name and (for types with a payload) a typed little-endian value.",
  "sampleNote": "A 31-byte BSON 1.1 document made for this book encoding `{\"a\": 42, \"hi\": \"CODEX\", \"ok\": true}`. Opening a `.bson` file of your own shows its raw bytes; this sheet has no built-in parser for other BSON files.",
  "own": true,
  "samples": [

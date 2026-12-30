@@ -12,8 +12,8 @@ if __name__ == "__main__":
         mime="application/bson",
         summary=(
             "Binary JSON (BSON) stores ordered key-value pairs in a length-prefixed document. "
-            "Every field carries a one-byte type tag, a NUL-terminated key name and a typed "
-            "little-endian value."
+            "Each element carries a one-byte type tag, a NUL-terminated key name and (for types "
+            "with a payload) a typed little-endian value."
         ),
         sample_note=(
             "A 31-byte BSON 1.1 document made for this book encoding "
