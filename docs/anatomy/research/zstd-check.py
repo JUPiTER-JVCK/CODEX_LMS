@@ -69,8 +69,7 @@ def make_sample(filename, plain, block, *, compressed):
           checksum.to_bytes(4, "little"))
     s.step("Frame header", "Read the descriptor, then the one-byte decoded size.")
     if compressed:
-        s.step("Compressed block", "Read the block header and use its size to bound both sections.",
-               through="Sequences section")
+        s.step("Compressed block", "Read the block header and use its size to bound both sections.")
         s.step("Literals section", "Read the one-byte literals header and take four raw literals.")
         s.step("Sequences section", "Read the count and modes, then read the bitstream backwards. The sequence copies four literals and repeats their pattern with a match.")
     else:
