@@ -51,7 +51,7 @@ def make_sample():
 
     s.group("Identifier, padding and PNG payload (104 bytes)")
     s.add("str", "Identifier string", "'123456789abcdef0' (UTF-16LE)", "Hexadecimal ThumbnailCacheId string without NUL terminator.", b[80:112])
-    s.add("pad", "Alignment padding", "3 zero bytes", "Zero padding aligning the entry to an 8-byte boundary.", b[112:115])
+    s.add("gap", "Alignment padding", "3 zero bytes", "Zero padding aligning the entry to an 8-byte boundary.", b[112:115])
     s.add("dat", "Thumbnail image data", "PNG 1x1 RGB (69 bytes)", "Complete embedded PNG image (IHDR, IDAT, IEND).", b[115:184])
 
     s.step("Cache file header (24 bytes)",

@@ -23,7 +23,7 @@ def make_header():
     s.add("len", "Record count", "2", "Total number of Finder attribute records in the tree.", b[44:48])
     s.add("len", "Node count", "1", "Number of B-tree nodes excluding this DSDB header block.", b[48:52])
     s.add("len", "Page size", "0x00001000 (4,096 bytes)", "Constant B-tree node page size.", b[52:56])
-    s.add("pad", "Block padding", "12 zero bytes", "Unused tail rounding the 20-byte DSDB header to a 32-byte buddy block.", b[56:68])
+    s.add("gap", "Block padding", "12 zero bytes", "Unused tail rounding the 20-byte DSDB header to a 32-byte buddy block.", b[56:68])
 
     s.step("Prefix and Bud1 header (36 bytes)",
            "Bytes 0–35 hold the 4-byte alignment prefix (1) and the 32-byte Bud1 header with its duplicated 0x800 bookkeeping offset.")
