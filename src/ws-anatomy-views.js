@@ -53,8 +53,33 @@
         active.setAttribute('height', Math.round(+active.dataset.h * scale));
       }
 
+      function fitText() {
+        if (!active || !stage.clientWidth) return;
+        for (const node of active.querySelectorAll('.mn')) {
+          const rect = node.querySelector('rect');
+          const maxW = rect ? (+rect.getAttribute('width') - 20) : 0;
+          if (maxW <= 0) continue;
+          for (const t of node.querySelectorAll('text')) {
+            if (t.dataset.full === undefined) t.dataset.full = t.textContent;
+            const orig = t.dataset.full;
+            t.textContent = orig;
+            if (typeof t.getComputedTextLength === 'function' && t.getComputedTextLength() > maxW) {
+              let lo = 0, hi = orig.length;
+              while (lo < hi) {
+                const mid = (lo + hi + 1) >> 1;
+                t.textContent = orig.slice(0, mid).trimEnd() + '…';
+                if (t.getComputedTextLength() <= maxW) lo = mid;
+                else hi = mid - 1;
+              }
+              t.textContent = lo > 0 ? orig.slice(0, lo).trimEnd() + '…' : '…';
+            }
+          }
+        }
+      }
+
       function fit() {
         if (!active || !stage.clientWidth) return;
+        fitText();
         scale = Math.min(1, (stage.clientWidth - 2) / +active.dataset.w, (stage.clientHeight - 2) / +active.dataset.h);
         size();
         stage.scrollTo(0, 0);
@@ -85,7 +110,17 @@
           for (const node of active.querySelectorAll('[data-f]')) {
             node.setAttribute('tabindex', '0');
             node.setAttribute('role', 'button');
-            node.setAttribute('aria-label', node.querySelector('text').textContent);
+            let label = node.querySelector('text').textContent;
+            if (node.matches('.k-root')) {
+              label = [name || model.fmt, model.fmt, count(bytes.length, 'byte')].filter(Boolean).join(' · ');
+            } else if (node.matches('[data-g]')) {
+              const grp = scope.groups[+node.dataset.g];
+              if (grp) label = [grp.name, hex(grp.o), count(grp.n, 'byte'), count(grp.fs.length, 'field')].join(' · ');
+            } else {
+              const f = model.fields[+node.dataset.f];
+              if (f) label = [f.name, hex(f.o), f.n + ' B', f.val].filter(Boolean).join(' · ');
+            }
+            node.setAttribute('aria-label', label);
           }
           note.textContent = full ? count(model.groups.length, 'region') + ' in the file. Zoom to read the fields.' :
             (model.groups[g]?.name ?? 'No region') + ' · ' + count(scope.groups[0]?.fs.length ?? 0, 'field');
@@ -111,7 +146,7 @@
       });
       return {
         panel,
-        open() { if (full) modes.firstElementChild.click(); },
+        open() { if (full) modes.firstElementChild.click(); else fit(); },
         update(_, index) { selected = index; display(false); },
         resize: fit,
       };

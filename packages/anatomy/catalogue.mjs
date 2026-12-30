@@ -84,10 +84,11 @@ export function catalogue() {
     const fields = spec(name === "MP4" ? "MP4 / ISO base media" : name);
     fields.limits = fields.limits.map(line => extra.limits[key]?.[line] ?? line);
     const topics = extra.articles;
+    // General articles (supplementary) live once in file-reference ("Reading for all formats"), not on single-format sheets.
     const articles = posts.filter(({ slug, formats }) =>
-      formats.includes(key) && !topics.omit[slug]?.includes(key));
-    const isSupplement = ({slug}) => topics.supplementary.includes(slug) || topics.related[slug]?.includes(key);
-    articles.sort((left, right) => Number(Boolean(isSupplement(left))) - Number(Boolean(isSupplement(right))));
+      formats.includes(key) && !topics.supplementary.includes(slug) && !topics.omit[slug]?.includes(key));
+    const isRelated = ({ slug }) => topics.related[slug]?.includes(key);
+    articles.sort((left, right) => Number(Boolean(isRelated(left))) - Number(Boolean(isRelated(right))));
     out[key] = {
       name, category, shelf: shelf[key] ?? null, topic: links[key].topic, exts: a.exts, mime: a.mime,
       summary: extra.summary[key] ?? a.summary, sampleNote: a.sampleNote,

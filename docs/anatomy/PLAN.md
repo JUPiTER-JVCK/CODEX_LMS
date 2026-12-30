@@ -3,7 +3,7 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 >
-> **Status:** The revised Phase 1 sound pilot is at Gate 2 for Gotti to try.
+> **Status:** Gate 2 approved (29 December 2026); `main` (`383d8be`, PR #124) merged and all six viewer fixes applied. Starting Phase 2 (`images`, `video`, `codes`, `file-reference`).
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
@@ -146,7 +146,7 @@ Only the lead changes these.
 - [x] Write `test/anatomyviz.py` from `SHEET.md`, see it fail, then build `src/ws-anatomy.js` and `src/anatomy.add.css`. The initial Chromium run found zero shelves. The pilot run passed at desktop and phone widths, including the PNG and ZIP cases with a test-only parser pack.
 - [x] Add `sound#sound-files`. The [independent review](reviews/sound.md) compared the pilot with the brief, `SHEET.md` and the staged AAC article and sample. It recorded six findings. The pilot now prepares reading and pattern text for print, syncs the tour with selection and exercises the corrected WAV fixture and the PNG and ZIP cases. The book's catalogue corrects the WAV and MP3 generalisations. The original reading-folder page and external specifications were unavailable to the reviewer.
 - [x] Apply the Gate 2 feedback: add the remaining views, strengthen colours, select the first field on open and fit the selected region. Group the focused reading, tidy the reference titles and destinations, and correct the AAC specification note. The [second independent review](reviews/sound-gate-2.md) covers the six prior findings and the revised checklist.
-- **⛔ Gate 2:** Gotti tries the AAC sheet. Screenshots in light, dark and phone; size of `pub.html`.
+- [x] **⛔ Gate 2:** Approved by Gotti (29 December 2026), with six viewer fixes applied before Phase 2.
 
 ### Phase 2: the other shelves
 

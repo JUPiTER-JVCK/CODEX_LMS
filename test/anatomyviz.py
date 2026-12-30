@@ -92,6 +92,7 @@ def check_aac(page, shelf, width):
     sheet.get_by_text('Web references · 4 (need the internet)', exact=True).click()
     expect(sheet.locator('.an-web-references li')).to_have_count(4)
     expect(sheet.locator('.an-web-references li').filter(has_text='ADTS')).to_contain_text('wiki.multimedia.cx')
+    expect(sheet.locator('.an-web-references li').filter(has_text='juejin.cn')).to_contain_text('(in Chinese)')
     sheet.get_by_text('Samples to download · 4', exact=True).click()
     with page.expect_download() as pending:
         sheet.get_by_role('button', name='Download sample.aac', exact=True).click()
@@ -124,22 +125,30 @@ def check_colours(sheet):
                 .reduce((l, c, i) => l + c * [.2126, .7152, .0722][i], 0);
         };
         const kinds = ['sig', 'hdr', 'len', 'dat', 'chk', 'str', 'gap'];
-        const pairs = kinds.map(k => {
-            const test = document.createElement('button');
-            test.className = 'an-byte k-' + k;
-            el.append(test);
-            const {color, backgroundColor} = getComputedStyle(test);
-            const a = lum(color), b = lum(backgroundColor);
-            test.remove();
-            return [backgroundColor, (Math.max(a, b) + .05) / (Math.min(a, b) + .05)];
-        });
+        const ratio = (c1, c2) => {
+            const a = lum(c1), b = lum(c2);
+            return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+        };
+        const pairs = [];
+        for (const k of kinds) {
+            for (const sel of [false, true]) {
+                const test = document.createElement('button');
+                test.className = 'an-byte k-' + k;
+                if (sel) test.setAttribute('aria-pressed', 'true');
+                el.append(test);
+                const {color, backgroundColor} = getComputedStyle(test);
+                test.remove();
+                pairs.push([backgroundColor, ratio(color, backgroundColor), k + (sel ? ':selected' : '')]);
+            }
+        }
         const regions = [...el.querySelectorAll('.an-region')].map(e => getComputedStyle(e).backgroundColor);
         return {pairs, regions};
     }""")
-    assert all(ratio >= 4.5 for _, ratio in colours['pairs']), colours
-    assert len({colour for colour, _ in colours['pairs']}) == 7, colours
+    assert all(r >= 4.5 for _, r, _ in colours['pairs']), colours
+    unselected = [bg for bg, _, tag in colours['pairs'] if ':selected' not in tag]
+    assert len(set(unselected)) == 7, colours
     assert all(a != b for a, b in zip(colours['regions'], colours['regions'][1:])), colours
-    return min(ratio for _, ratio in colours['pairs'])
+    return min(r for _, r, _ in colours['pairs'])
 
 
 def check_views(page, shelf, width):
@@ -163,6 +172,23 @@ def check_views(page, shelf, width):
         return el.parentElement.scrollLeft === 0 && r.left >= p.left && r.right <= p.right && r.bottom <= p.bottom;
     }"""), 'the selected region fits from its left edge'
     expect(svg.locator('[data-g]')).to_have_count(1)
+    overflows = svg.evaluate("""el => {
+        const bad = [];
+        for (const g of el.querySelectorAll('.mn')) {
+            const rect = g.querySelector('rect');
+            if (!rect) continue;
+            const maxX = +rect.getAttribute('width') - 6;
+            for (const t of g.querySelectorAll('text')) {
+                const x = +t.getAttribute('x') || 0;
+                const end = x + t.getComputedTextLength();
+                if (end > maxX + 1) bad.push({text: t.textContent, end, maxX});
+            }
+        }
+        return bad;
+    }""")
+    assert not overflows, f'structure map text overflows its box: {overflows}'
+    first_field_label = svg.locator('[data-f="1"]:not([data-g])').get_attribute('aria-label')
+    assert first_field_label and 'Profile and sample rate' in first_field_label and 'AAC LC, 22050 Hz' in first_field_label, first_field_label
     show_view(sheet, 'Full map')
     expect(svg.locator('[data-g]')).to_have_count(5)
     show_view(sheet, 'Rotate')
@@ -364,6 +390,13 @@ def main():
             check_views(page, shelf, width)
             check_uploads(page, shelf)
             check_keyboard(page, shelf)
+            mp3 = choose(shelf, 'MP3')
+            expect(mp3.locator('.an-reference > details > summary').filter(has_text=re.compile(r'^Reading'))).to_have_count(0)
+            # Manual opposite theme toggle check (4-case contrast: system light/dark + manual light/dark)
+            manual = 'dark' if theme == 'light' else 'light'
+            page.evaluate('m => document.documentElement.setAttribute("data-theme", m)', manual)
+            print(f'manual-{manual} (from system-{theme}): minimum byte text contrast {check_colours(shelf.locator(".an-sheet")):.2f}:1')
+            page.evaluate('() => document.documentElement.removeAttribute("data-theme")')
             assert page.evaluate('window.anatomyPacks') == {
                 'sheets': 1, 'sheets-data': 1, 'sheets-imhex': 1,
             }, 'each pack is requested once'

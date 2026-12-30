@@ -9,9 +9,9 @@ import { referenceKey } from "../references.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const json = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
-const formats = json("formats.json"), placement = json("placement.json"), used = json("used.json");
+const formats = json("formats.json"), placement = json("placement.json"), used = json("used.json"), extra = json("extra.json");
 
-test("96 formats, each with samples, questions, a specification and an article", () => {
+test("96 formats, each with samples, questions and a specification", () => {
   assert.equal(Object.keys(formats).length, 96);
   for (const [id, f] of Object.entries(formats)) {
     assert.ok(f.samples.length >= 3, id + " samples");
@@ -19,7 +19,7 @@ test("96 formats, each with samples, questions, a specification and an article",
     assert.equal(new Set(f.samples.map((s) => s.id)).size, f.samples.length, id + " sample ids");
     assert.ok(f.faq.length >= 4, id + " questions");
     assert.ok(f.spec.links.length && f.spec.intro.length, id + " specification");
-    assert.ok(f.articles.length, id + " article");
+    assert.ok(Array.isArray(f.articles), id + " articles list");
   }
 });
 
@@ -53,6 +53,8 @@ test("every reference has a readable title, its site and a unique page", () => {
     }
   }
   assert.equal(formats.aac.links.length, 4);
+  assert.ok(formats.aac.links.some(([t, u]) => u.includes("juejin.cn") && t.includes("(in Chinese)")));
+  assert.ok(formats.rar.links.some(([t, u]) => u.includes("old-dos.ru") && t.includes("(in Russian)")));
   assert.equal(referenceKey("https://wiki.multimedia.cx/index.php?title=ADTS"),
     referenceKey("https://wiki.multimedia.cx/index.php/ADTS#Header"));
   assert.equal(referenceKey("http://www.rfc-editor.org/rfc/rfc7845/#section-5.1"),
@@ -60,11 +62,20 @@ test("every reference has a readable title, its site and a unique page", () => {
   assert.notEqual(referenceKey("https://mp4ra.org/#/atoms"), referenceKey("https://mp4ra.org/#/brands"));
 });
 
-test("the format-focused reading leads and passing mentions are excluded", () => {
+test("the format-focused reading leads, general articles stay out of single sheets, and passing mentions are excluded", () => {
+  const general = new Set(extra.articles.supplementary);
+  assert.equal(general.size, 7);
+  for (const [id, f] of Object.entries(formats)) {
+    for (const a of f.articles) {
+      assert.ok(!general.has(a.slug), `${id} should not carry general article ${a.slug}`);
+    }
+  }
   assert.equal(formats.aac.articles[0].slug, "inside-an-aac-file");
   assert.equal(formats.heic.articles[0].slug, "inside-a-heic-photo");
   assert.equal(formats.aiff.articles[0].slug, "aiff-caf-and-rf64-audio-files");
-  assert.ok(!formats.mp3.articles.some(a => a.slug === "inside-an-aac-file"));
+  assert.equal(formats.caf.articles[0].slug, "aiff-caf-and-rf64-audio-files");
+  assert.equal(formats.rf64.articles[0].slug, "aiff-caf-and-rf64-audio-files");
+  assert.equal(formats.mp3.articles.length, 0);
   assert.ok(!formats.wav.articles.some(a => a.slug === "minecraft-nbt-warcraft-pud-and-heroes-bmp"));
   assert.ok(!formats.wav.articles.some(a => a.slug === "magic-numbers"));
   assert.ok(formats.aac.spec.limits.some(line => line.includes("individual header bits")));

@@ -15,6 +15,49 @@ import { FORMATS } from "virtual:formats";
 
 const MAX = 16 * 1024 * 1024;
 
+/** Fix singular "N byte" counts (N != 1) while preserving "1 byte", "16-byte header", and "a 0 byte". */
+export function fixBytePlurals(text: string): string {
+  if (!text || !text.includes(" byte")) return text;
+  return text.replace(/(?<!\ba\s)\b(?!1\b)(\d+(?:,\d+)*)\s+byte\b/g, "$1 bytes");
+}
+
+/** Expected hex digit width of a checksum value from its kind and field byte size. */
+export function checksumWidth(name: string, desc: string, n: number): number {
+  const src = `${name} ${desc}`;
+  if (/\bcrc[- ]?8\b/i.test(src)) return 2;
+  if (/\bcrc[- ]?16\b/i.test(src)) return 4;
+  if (/\bcrc[- ]?24\b/i.test(src)) return 6;
+  if (/\b(?:crc[- ]?32|adler[- ]?32)\b/i.test(src)) return 8;
+  if (/\bcrc[- ]?64\b/i.test(src)) return 16;
+  if (n === 1 || n === 2 || n === 3 || n === 4 || n === 8) return n * 2;
+  if (/\b64[- ]bit\b/i.test(src)) return 16;
+  if (/\b32[- ]bit\b/i.test(src)) return 8;
+  if (/\b24[- ]bit\b/i.test(src)) return 6;
+  if (/\b16[- ]bit\b/i.test(src)) return 4;
+  if (/\b8[- ]bit\b/i.test(src)) return 2;
+  return 8;
+}
+
+function normalizeModel(model: Model) {
+  for (const f of model.fields) {
+    if (f.name) f.name = fixBytePlurals(f.name);
+    if (f.val) f.val = fixBytePlurals(f.val);
+    if (f.desc) f.desc = fixBytePlurals(f.desc);
+    if (f.k === "chk" && f.val && f.val.includes("0x")) {
+      const width = checksumWidth(f.name || "", f.desc || "", f.n);
+      f.val = f.val.replace(/\b0x([0-9a-fA-F]+)\b/g, (_, hex) => "0x" + hex.toUpperCase().padStart(width, "0"));
+    }
+  }
+  for (const g of model.groups) {
+    if (g.name) g.name = fixBytePlurals(g.name);
+  }
+  if (model.tour) {
+    for (const step of model.tour) {
+      if (step.say) step.say = fixBytePlurals(step.say);
+    }
+  }
+}
+
 /** Parse a file as opened. `bytes` are the bytes the fields cover (a packed .blend is unpacked first). Throws only when the file is over 16 MiB. */
 export function open(input: Uint8Array): { model: Model; bytes: Uint8Array; faults: ReturnType<typeof diagnose> } {
   if (input.length > MAX) throw new Error("This lab opens files of up to 16 MiB.");
@@ -22,11 +65,20 @@ export function open(input: Uint8Array): { model: Model; bytes: Uint8Array; faul
   const model = fields(FORMATS, file.b, "en");
   findFiles(model, FORMATS, file.b, "en");
   tell(model, file);
-  return { model, bytes: file.b, faults: diagnose(model, file.b, translator("en")) };
+  normalizeModel(model);
+  const faults = diagnose(model, file.b, translator("en"));
+  faults.summary = fixBytePlurals(faults.summary);
+  for (const f of faults.findings) {
+    f.title = fixBytePlurals(f.title);
+    f.detail = fixBytePlurals(f.detail);
+  }
+  return { model, bytes: file.b, faults };
 }
 
 (globalThis as any).__anatomy = {
   open,
+  checksumWidth,
+  fixBytePlurals,
   /** The index of the field that holds byte `o`. */
   fieldAt,
   /** Indexes of the fields whose name, value or description holds the text. */

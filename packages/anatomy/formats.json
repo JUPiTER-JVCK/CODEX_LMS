@@ -124,36 +124,7 @@
     "a": "Yes: open the file here and every chunk is mapped, with IHDR and tEXt decoded and each CRC-32 recomputed and compared. The file never leaves your browser; IDAT data is shown compressed, and zTXt and iTXt appear as single data fields."
    }
   ],
-  "articles": [
-   {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
-   },
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
-    "slug": "file-forensics-overlays-polyglots-carving",
-    "title": "File forensics: overlays, polyglots and carving"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "magic-numbers",
-    "title": "Magic numbers: how a file says what it is"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/png/png.ksy",
    "samples/png/png.hexpat"
@@ -346,14 +317,6 @@
    {
     "slug": "office-files-and-apks-are-zip-packages",
     "title": "Office files and APKs are ZIP packages, byte by byte"
-   },
-   {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
    }
   ],
   "patterns": [
@@ -873,32 +836,8 @@
     "title": "Why a ZIP file is read from the end"
    },
    {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
-   },
-   {
-    "slug": "file-forensics-overlays-polyglots-carving",
-    "title": "File forensics: overlays, polyglots and carving"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "magic-numbers",
-    "title": "Magic numbers: how a file says what it is"
-   },
-   {
     "slug": "office-files-and-apks-are-zip-packages",
     "title": "Office files and APKs are ZIP packages, byte by byte"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
    }
   ],
   "patterns": [
@@ -1096,18 +1035,6 @@
    {
     "slug": "pe-elf-macho-compared",
     "title": "PE, ELF and Mach-O compared, byte by byte"
-   },
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "magic-numbers",
-    "title": "Magic numbers: how a file says what it is"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
    }
   ],
   "patterns": [
@@ -1296,16 +1223,7 @@
     "a": "Yes: open the file here to see every marker and segment, the quantisation and Huffman tables, SOF and SOS fields and the Exif IFDs with their tags. The file never leaves your browser; scan data is shown as one field, not decoded into pixels, and stray bytes between segments end the walk."
    }
   ],
-  "articles": [
-   {
-    "slug": "file-forensics-overlays-polyglots-carving",
-    "title": "File forensics: overlays, polyglots and carving"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/jpeg/jpeg.ksy",
    "samples/jpeg/jpeg.hexpat"
@@ -1550,16 +1468,7 @@
     "a": "Yes: open the file here to see the header, screen descriptor, colour tables, every extension and image descriptor, and the loop count. The file never leaves your browser; LZW data is shown as one field and not decompressed, and a comment shows only the beginning of its first sub-block."
    }
   ],
-  "articles": [
-   {
-    "slug": "file-forensics-overlays-polyglots-carving",
-    "title": "File forensics: overlays, polyglots and carving"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/gif/gif.ksy",
    "samples/gif/gif.hexpat"
@@ -1712,16 +1621,7 @@
     "a": "Yes: open the file here and every chunk, VP8X flag, ANIM and ANMF frame field is mapped to its bytes, with the RIFF size compared against the file. The file is parsed in your browser and never leaves it; VP8 partitions and VP8L transforms are shown as one field each."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/webp/webp.ksy",
    "samples/webp/webp.hexpat"
@@ -1911,10 +1811,6 @@
    {
     "slug": "why-bmp-images-are-stored-upside-down",
     "title": "Why BMP images are stored upside down"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
    }
   ],
   "patterns": [
@@ -2090,20 +1986,7 @@
     "a": "Open the file on this page and every chunk is mapped to named fields: the RIFF header, fmt parameters, data frame count and duration, and LIST INFO text such as title and artist, and the broadcast fields of bext. Parsing runs in your browser and the file is never uploaded."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/wav/wav.ksy",
    "samples/wav/wav.hexpat"
@@ -2272,14 +2155,6 @@
    {
     "slug": "aiff-caf-and-rf64-audio-files",
     "title": "AIFF, CAF and RF64: WAV's relatives, byte by byte"
-   },
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
    }
   ],
   "patterns": [
@@ -2441,10 +2316,6 @@
    {
     "slug": "aiff-caf-and-rf64-audio-files",
     "title": "AIFF, CAF and RF64: WAV's relatives, byte by byte"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
    }
   ],
   "patterns": [
@@ -2604,10 +2475,6 @@
    {
     "slug": "aiff-caf-and-rf64-audio-files",
     "title": "AIFF, CAF and RF64: WAV's relatives, byte by byte"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
    }
   ],
   "patterns": [
@@ -2755,16 +2622,7 @@
     "a": "The reference implementation is libFLAC, maintained by the Xiph.Org Foundation at github.com/xiph/flac. libFLAC and libFLAC++ are under a BSD-style licence, and the flac and metaflac command-line tools are under the GPL. The format itself is specified in RFC 9639 (December 2024). This page also offers its own description of the FLAC layout as an ImHex pattern (flac.hexpat) and a Kaitai Struct file (flac.ksy)."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/flac/flac.ksy",
    "samples/flac/flac.hexpat"
@@ -2918,12 +2776,7 @@
     "a": "Offset 0 holds the capture pattern \"OggS\" (4 bytes), offset 4 the version (1 byte, always 0) and offset 5 the header type flags: 0x01 continued packet, 0x02 first page (BOS), 0x04 last page (EOS). Offset 6 holds the 8-byte granule position, offset 14 the 4-byte stream serial number, offset 18 the 4-byte page sequence number and offset 22 the 4-byte CRC-32. Offset 26 is the segment count, and the lacing values start at offset 27. In the sample here the first page starts 4F 67 67 53 00 02, and offsets 26 and 27 hold 01 and 13: one 19-byte packet, the OpusHead header."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/ogg/ogg.ksy",
    "samples/ogg/ogg.hexpat"
@@ -3093,20 +2946,8 @@
   ],
   "articles": [
    {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
     "slug": "inside-a-deb-package",
     "title": "Inside a .deb package, byte by byte"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
    }
   ],
   "patterns": [
@@ -3258,16 +3099,7 @@
     "a": "Yes: open the file here and it is parsed in your browser, it never leaves your device. Every section is mapped with its types, imports, exports, globals, data segments and the name section, but function bodies are not disassembled, GC types and element segments stay as one field, and component-model binaries are shown as one body."
    }
   ],
-  "articles": [
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/wasm/wasm.ksy",
    "samples/wasm/wasm.hexpat"
@@ -3421,16 +3253,7 @@
     "a": "In descriptors a byte is B and a byte array is [B, so a method void f(byte[] b) has the descriptor ([B)V. A static final byte constant is stored as a CONSTANT_Integer (tag 3) in the constant pool, because the class file has no separate byte constant. In bytecode, bipush (0x10) pushes a signed 8-bit immediate, newarray (0xBC) with type code 8 creates a byte[], and baload (0x33) and bastore (0x54) read and write its elements."
    }
   ],
-  "articles": [
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/class/class.ksy",
    "samples/class/class.hexpat"
@@ -3590,20 +3413,7 @@
     "a": "The 4-byte big-endian value at offset 96 is the SQLITE_VERSION_NUMBER of the library that last wrote the file, computed as X × 1000000 + Y × 1000 + Z. In the sample here the bytes 00 2E 8D F8 decode to 3051000, which is SQLite 3.51.0. The value is current only when the 4 bytes at offset 92 equal the file change counter at offset 24; in the sample both are 6."
    }
   ],
-  "articles": [
-   {
-    "slug": "file-forensics-overlays-polyglots-carving",
-    "title": "File forensics: overlays, polyglots and carving"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/sqlite/sqlite.ksy",
    "samples/sqlite/sqlite.hexpat"
@@ -4474,28 +4284,7 @@
     "a": "Yes: open it here to see the header, every object, stream, cross-reference entry and trailer mapped to its bytes, with the xref and startxref offsets checked. The file never leaves your browser. Stream filters such as FlateDecode are not decoded, so compressed content, object streams and xref streams show as raw data."
    }
   ],
-  "articles": [
-   {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
-   },
-   {
-    "slug": "file-forensics-overlays-polyglots-carving",
-    "title": "File forensics: overlays, polyglots and carving"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/pdf/pdf.ksy",
    "samples/pdf/pdf.hexpat"
@@ -4663,22 +4452,6 @@
    {
     "slug": "pe-elf-macho-compared",
     "title": "PE, ELF and Mach-O compared, byte by byte"
-   },
-   {
-    "slug": "file-forensics-overlays-polyglots-carving",
-    "title": "File forensics: overlays, polyglots and carving"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
    }
   ],
   "patterns": [
@@ -4867,18 +4640,6 @@
    {
     "slug": "pe-elf-macho-compared",
     "title": "PE, ELF and Mach-O compared, byte by byte"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
    }
   ],
   "patterns": [
@@ -5022,12 +4783,7 @@
     "a": "AV1 intra coding has larger and more flexible transform blocks, better prediction and film grain synthesis. The container adds only a few hundred bytes of boxes, which matters only for tiny images like the 8×8 sample."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/avif/avif.ksy",
    "samples/avif/avif.hexpat"
@@ -5187,14 +4943,6 @@
    {
     "slug": "inside-a-heic-photo",
     "title": "Inside a HEIC photo, byte by byte"
-   },
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
    }
   ],
   "patterns": [
@@ -5319,12 +5067,7 @@
     "a": "A camera or recorder only knows the sample tables after recording ends, so it writes mdat first and moov last. Such files cannot start playing over the network until moov is fetched; tools like ffmpeg -movflags faststart move moov to the front."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/mov/mov.ksy",
    "samples/mov/mov.hexpat"
@@ -5461,16 +5204,8 @@
   ],
   "articles": [
    {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
     "slug": "inside-an-aac-file",
     "title": "Inside an AAC file, byte by byte"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
    }
   ],
   "patterns": [
@@ -5663,28 +5398,12 @@
   ],
   "articles": [
    {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   },
-   {
     "slug": "inside-a-deb-package",
     "title": "Inside a .deb package, byte by byte"
    },
    {
     "slug": "inside-an-xz-file",
     "title": "Inside an .xz file: streams, blocks and an index"
-   },
-   {
-    "slug": "magic-numbers",
-    "title": "Magic numbers: how a file says what it is"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
    }
   ],
   "patterns": [
@@ -5840,12 +5559,7 @@
     "a": "Yes: open the file here to see ICONDIR, every ICONDIRENTRY and each embedded BMP or PNG image mapped to its bytes, with PNG CRC-32 values checked. The file is parsed in your browser and never leaves it; at most 1024 directory entries are read."
    }
   ],
-  "articles": [
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/ico/ico.ksy",
    "samples/ico/ico.hexpat"
@@ -6019,7 +5733,7 @@
     "en.wikipedia.org"
    ],
    [
-    "AAC reference article",
+    "AAC reference article (in Chinese)",
     "https://juejin.cn/post/7032170229732442148",
     "juejin.cn"
    ]
@@ -6151,12 +5865,7 @@
     "a": "Open the file on this page to see the ID3v2 frames, the Xing/Info header, the first 5,000 MPEG frames with their header fields and the ID3v1 tag; bytes where sync is lost are marked as one field. Free-format bitrate, APEv2 tags and VBRI headers are not mapped, and the file is parsed in your browser without being uploaded."
    }
   ],
-  "articles": [
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/mp3/mp3.ksy",
    "samples/mp3/mp3.hexpat"
@@ -6966,12 +6675,7 @@
     "a": "SVG 1.0 and 1.1 files often reference the SVG DTD. SVG 2 removed it, browsers never fetch it, and a DOCTYPE can declare entities, so many tools strip it."
    }
   ],
-  "articles": [
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/svg/svg.ksy",
    "samples/svg/svg.hexpat"
@@ -7259,12 +6963,7 @@
     "a": "Read the last 26 bytes. A TGA 2.0 file ends with a footer: the extension area offset (uint32), the developer directory offset (uint32) and the 18 bytes \"TRUEVISION-XFILE.\" with a zero byte. An offset of 0 means that area is absent. Without the signature, the file is TGA 1.0."
    }
   ],
-  "articles": [
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/tga/tga.ksy",
    "samples/tga/tga.hexpat"
@@ -7421,12 +7120,7 @@
     "a": "GIMP 2.10 and later and Paint.NET open and save DDS without plugins. Microsoft’s texconv tool from DirectXTex converts DDS to and from PNG and other formats on the command line. Photoshop needs a plugin such as the NVIDIA Texture Tools Exporter."
    }
   ],
-  "articles": [
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/dds/dds.ksy",
    "samples/dds/dds.hexpat"
@@ -9279,12 +8973,7 @@
     "a": "Not in the original format: RIFF sizes are 32-bit and the idx1 offsets are relative to movi. The OpenDML extension adds RIFF AVIX forms after the first one, each up to about 1 GB, with indx super indexes, and a dmlh header that holds the real frame count."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/avi/avi.ksy",
    "samples/avi/avi.hexpat"
@@ -9406,12 +9095,7 @@
     "a": "SeekHead lists where Info, Tracks, Cues and Tags are, so a player can jump to them. Writers reserve a Void element next to it so they can add Cues or a longer SeekHead after recording without moving the rest of the file."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/mkv/mkv.ksy",
    "samples/mkv/mkv.hexpat"
@@ -9528,12 +9212,7 @@
     "a": "Segment and Cluster sizes can be written as unknown, and each cluster carries its own timestamp. A player can start at any cluster that begins with a keyframe, which is how MediaRecorder and live WebM streams work."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/webm/webm.ksy",
    "samples/webm/webm.hexpat"
@@ -9954,20 +9633,7 @@
     "a": "As variable-length NUMBERs: the count of leading 1 bits in the first byte says how many little-endian bytes follow, and the rest of the first byte holds the high bits. Values under 128 take one byte."
    }
   ],
-  "articles": [
-   {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/sevenzip/sevenzip.ksy",
    "samples/sevenzip/sevenzip.hexpat"
@@ -10093,12 +9759,7 @@
     "a": "Only files stored without compression (method 0). The Contents tab lists every file in the archive, and those have an Open button. The rows of the others give the reason: “compressed with RAR”, “encrypted” or “split across volumes”. Most RAR files are compressed, so you need a RAR program to read them; this page shows their names, sizes, dates and checksums."
    }
   ],
-  "articles": [
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/rar/rar.ksy",
    "samples/rar/rar.hexpat"
@@ -10123,7 +9784,7 @@
     "virustotal.com"
    ],
    [
-    "RAR archive reference on Old-DOS",
+    "RAR archive reference on Old-DOS (in Russian)",
     "http://old-dos.ru/files/file_696.html",
     "old-dos.ru"
    ],
@@ -10279,16 +9940,7 @@
     "a": "Open the image on this page, go to the Contents tab and press Open next to the file. The page shows that file with its own fields, and the button that starts with “← Back to” returns to the image. An archive on the disc opens the same way, one level at a time. The image stays in your browser and may be up to 512 MB. Interleaved files, whose data is stored in pieces, do not open."
    }
   ],
-  "articles": [
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "file-signatures-guide",
-    "title": "File signatures list: magic bytes by file type"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/iso/iso.ksy",
    "samples/iso/iso.hexpat"
@@ -10594,10 +10246,6 @@
    {
     "slug": "inside-an-xz-file",
     "title": "Inside an .xz file: streams, blocks and an index"
-   },
-   {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
    }
   ],
   "patterns": [
@@ -11024,12 +10672,7 @@
     "a": "Yes. An f line can list any number of corners, so quads and n-gons are stored as they are: f 1 2 3 4 is a quad. Readers that need triangles split them, usually as a fan from the first corner. OBJ also has l statements for lines and p statements for points."
    }
   ],
-  "articles": [
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/obj/obj.ksy",
    "samples/obj/obj.hexpat"
@@ -11185,20 +10828,7 @@
     "a": "Objects refer to each other by ID instead of by index, because the top-level collections are dictionaries. Materials name a technique, which joins a vertex and a fragment shader written in GLSL; glTF 2.0 replaced these with physically based materials. The binary form is an extension, KHR_binary_glTF, with the media type model/gltf.binary: a 20-byte header with version 1, the JSON and one body, without chunks. A program that reads only 2.0 cannot open such a file. This page reads both and shows the version in the asset field."
    }
   ],
-  "articles": [
-   {
-    "slug": "container-formats-chunks-boxes-atoms",
-    "title": "Chunks, boxes and atoms: how container formats work"
-   },
-   {
-    "slug": "file-metadata-and-privacy",
-    "title": "File metadata and privacy: what your files say about you"
-   },
-   {
-    "slug": "smallest-valid-files",
-    "title": "The smallest valid files, measured for 25 formats"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/gltf/gltf.ksy",
    "samples/gltf/gltf.hexpat"
@@ -11506,12 +11136,7 @@
     "a": "Five fields: a 4-character code (such as OB, ME, DATA or DNA1), the data length, the old memory address, the SDNA struct index and the number of structs. After a 12-byte file header they come in that order, in 20 bytes with 4-byte pointers or 24 bytes with 8-byte pointers. After a 17-byte file header the block header is 32 bytes: code, SDNA index, old address, then a 64-bit length and a 64-bit count. A block with the code ENDB marks the end of the file."
    }
   ],
-  "articles": [
-   {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
-   }
-  ],
+  "articles": [],
   "patterns": [
    "samples/blend/blend.ksy",
    "samples/blend/blend.hexpat"
@@ -13345,10 +12970,6 @@
    }
   ],
   "articles": [
-   {
-    "slug": "compression-inside-files",
-    "title": "Compression inside files: Deflate, zlib, gzip and more"
-   },
    {
     "slug": "inside-an-xz-file",
     "title": "Inside an .xz file: streams, blocks and an index"
