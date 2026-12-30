@@ -775,9 +775,9 @@ def explorer(pg):
         ('sevenzip', 101, 35, '0xAA6EBA66', 'Signature'),
         ('class', 164, 71, 'iload_0', 'Magic'),
         ('tiff', 304, 92, 'Page 2', 'Byte order'),
-        ('aiff', 86, 14, 'AIFF', 'Form ID'),
-        ('caf', 100, 16, 'caff', 'File type'),
-        ('rf64', 112, 20, 'ds64', 'Chunk ID'),
+        ('aiff', 86, 14, 'AIFF', 'Signature'),
+        ('caf', 100, 16, 'caff', 'Signature'),
+        ('rf64', 112, 20, 'ds64', 'Signature'),
         ('iso', 45056, 85, 'CD001', 'Standard identifier'),
         ('dicom', 696, 96, 'DICM', 'DICOM prefix'),
     ]
