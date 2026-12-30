@@ -3,7 +3,7 @@
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
 >
-> **Status:** Phase 2 complete (`images#picture-files` 23, `video#video-files` 7, `codes#codec-files` 3, `file-reference` 55 across 6 shelves + `#file-reference/find` index; 96/96 staged formats placed, all reviews `PASS`). Antigravity leads `expand/anatomy` (taken over from Gemini). `docs/formats/PLAN.md` is finished and released in v4.1.9 (merged via `origin/expand/formats-done`). Gate 3 approved by Gotti (30 December 2026); building Phase 3, Wave A.
+> **Status:** Phase 3, Wave A complete (`sound#sound-files` 9, `images#picture-files` 25, `video#video-files` 7, `codes#codec-files` 6, `file-reference` 58 across 6 shelves + `#file-reference/find` index; 105 formats placed: 96 vendored + 9 own; [wave-a.md](reviews/wave-a.md) `PASS`). Antigravity leads `expand/anatomy` (taken over from Gemini). `docs/formats/PLAN.md` is finished and released in v4.1.9 (merged via `origin/expand/formats-done`). Gate 3 approved by Gotti (30 December 2026); stopped at Gate 4, Wave A awaiting Gotti.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
@@ -163,10 +163,10 @@ Only the lead changes these.
 | C | PCAPNG, ASN.1, Protocol Buffers, BSON, MessagePack, Bencode, binary property list, Pickle, OpenSSH key |
 | D | MBR, FAT32, exFAT, ext4, NTFS, APFS, VHD, EVTX, LNK, .DS_Store, thumbcache |
 
-- [ ] Method: "Sheets of our own" in `SHEET.md`. Facts from the public specification, never from an ImHex pattern. Where a format has no public specification (.DS_Store, thumbcache, parts of NTFS), the sheet says so and names the research it follows.
-- [ ] Try one of wave A first. If its sample cannot be made small and honest, the format gets text and its ImHex pattern, without a map.
-- [ ] When a wave is ready, its keys move from `later` to `groups` in `placement.json`, and `build.mjs`, `SHELF()` and the tests learn the folder `own/`.
-- **⛔ Gate 4:** one per wave. Research for the next wave may go on meanwhile; nothing of a later wave is merged before the earlier one is approved.
+- [x] Method: "Sheets of our own" in `SHEET.md`. Facts from the public specification, never from an ImHex pattern. Where a format has no public specification (.DS_Store, thumbcache, parts of NTFS), the sheet says so and names the research it follows. (Wave A uses Codex's reviewed research in `docs/anatomy/research/`, merged from `origin/anatomy/research-a` at `05a6879`.)
+- [x] Try one of wave A first. If its sample cannot be made small and honest, the format gets text and its ImHex pattern, without a map. (`qoi` built and verified first, followed by `midi`, `jp2`, `bz2`, `lz4`, `zstd`, `cab`, `cpio`, `zim`.)
+- [x] When a wave is ready, its keys move from `later` to `groups` in `placement.json`, and `build.mjs`, `SHELF()` and the tests learn the folder `own/`. (Done for Wave A: 96 → 105 formats; [wave-a.md](reviews/wave-a.md) `PASS`.)
+- **⛔ Gate 4:** one per wave. Research for the next wave may go on meanwhile; nothing of a later wave is merged before the earlier one is approved. (Wave A awaiting Gotti.)
 
 ### Phase 4: release
 
