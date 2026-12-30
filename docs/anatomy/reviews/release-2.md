@@ -51,3 +51,12 @@ Compared initial review baseline commit `82269ce2` against updated commit `831c7
 ### Remaining FIX items
 
 None.
+
+## Follow-up verification (release-3)
+
+Verified on `expand/anatomy` (`d45f4528`) and `anatomy/research-d` (`2fac0d02`).
+
+| Point | Checked files | Result | Verdict |
+| :--- | :--- | :--- | :--- |
+| 1. NTFS boot sector bytes 80–509 zeroed | `docs/anatomy/research/fixed_bytes_d.py`, `docs/anatomy/research/ntfs-check.py`, `docs/anatomy/research/ntfs.md`, `tools/anatomy_own/ntfs.py`, `packages/anatomy/own/ntfs.json` | `NTFS_BOOT` (512 B) and base64-decoded `samples[0].b64` in `ntfs.json` are identical: bytes `80..509` (430 B) are all `0x00`, bytes `0..79` and `510..511` (`55 AA`) are preserved. `build_verified_volume()` zeroes bytes `80..509` in both primary and backup boot sectors of the 4 MiB image. `python3 docs/anatomy/research/ntfs-check.py` exits `0` with `PASS ntfsinfo -m (ntfs-3g)`, `PASS fsstat (Sleuth Kit)`, and `PASS istat (Sleuth Kit)`. The sheet, `Checksum and boot code` field, tour step 4, and `spec.mapped` all state that the checksum field and boot code area are zero in this sample and it contains no executable code; no stale references to `mkntfs`'s non-bootable stub remain. | PASS |
+| 2. Long dashes (`—`, U+2014) replaced in `evtx`, `lnk`, and `thumbcache` | `packages/anatomy/own/{evtx,lnk,thumbcache}.json`, `tools/anatomy_own/{evtx,lnk,thumbcache}.py`, `docs/anatomy/research/{evtx,lnk,thumbcache}.md` | `0` U+2014 characters remain across all 9 files. Replacements use clean colons (`evtx`, `lnk` generator, `thumbcache.md`) and commas (`lnk.md`, `thumbcache` generator). | PASS |
