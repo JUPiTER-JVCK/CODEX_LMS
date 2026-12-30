@@ -150,3 +150,33 @@ VHD = (
     )
     + bytes(427)
 )  # 1024 B
+
+# 8. EVTX (two cut-outs from a verified 69,632-byte EVTX file: 128 B file header at offset 0 and 580 B chunk + record at offset 4,096)
+EVTX_HEADER = (
+    bytes.fromhex(
+        "45 6c 66 46 69 6c 65 00 00 00 00 00 00 00 00 00"
+        "00 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00"
+        "80 00 00 00 01 00 03 00 00 10 01 00"
+    )
+    + bytes(76)
+    + bytes.fromhex("00 00 00 00 10 18 ff d0")
+)  # 128 B
+
+EVTX_CHUNK = (
+    bytes.fromhex(
+        "45 6c 66 43 68 6e 6b 00 01 00 00 00 00 00 00 00"
+        "01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00"
+        "01 00 00 00 00 00 00 00 80 00 00 00 00 02 00 00"
+        "44 02 00 00 2a 0f d0 98"
+    )
+    + bytes(68)
+    + bytes.fromhex("8c df 08 b0")
+    + bytes(384)
+    + bytes.fromhex(
+        "2a 2a 00 00 44 00 00 00 01 00 00 00 00 00 00 00"
+        "00 40 ba 19 e0 5b db 01 0f 01 01 00 01 ff ff 19"
+        "00 00 00 27 02 00 00 00 00 00 00 ba 0c 05 00 45"
+        "00 76 00 65 00 6e 00 74 00 00 00 03 00 00 00 00"
+        "44 00 00 00"
+    )
+)  # 580 B
