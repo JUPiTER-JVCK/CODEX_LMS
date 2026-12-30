@@ -1,8 +1,8 @@
 # CODEX_LMS: file formats from `reading material.zip`
 
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
-> Nothing merges into `main` without his explicit approval. **Status: Released in `v4.1.6` (Build 416) on 30 December 2026 via PR #124 merge commit `383d8be` (CI run `52692637020`, all 18 jobs green; prerelease and wiki published).
-> That release holds J1, J2, J3, J5, J7, J6a and the move of JPEG and HEIC. PR #122 (`expand/media`) was marked merged and closed by GitHub (`2026-12-30T06:11:43Z`). This branch (`expand/formats-2`, from `383d8be`) holds the brief for the second group of J6 (AIFF, CAF, RF64, ISO 9660, UDF, DICOM).**
+> Nothing merges into `main` without his explicit approval. **Status: Released in `v4.1.9` (Build 419) on 30 December 2026 via PR #125 merge commit `4e678e7` (CI run `52703837919`, all 18 jobs green; prerelease and wiki published).**
+> **Release history:** `v4.1.6` (Build 416, PR #124 merge `383d8be`, run `52692637020`) released J1, J2, J3, J5, J7, J6a and the move of JPEG and HEIC; PR #122 (`expand/media`) was marked merged and closed by GitHub (`2026-12-30T06:11:43Z`). `v4.1.9` (Build 419, PR #125 merge `4e678e7`, run `52703837919`) released **J6b** (AIFF, CAF, RF64, ISO 9660 slice, UDF text-only, synthetic DICOM) and the `.fm-hex>.fm-hd` hex column alignment fix, completing **J6** (13 live labs in `posters#explorer` plus UDF in text). **Still open:** optional CC BY Corkami poster selection (§1 #4), optional game/3D formats (§1 #3), and any decision to publish a full release.
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
