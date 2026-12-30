@@ -19,3 +19,14 @@ Independent review of the J6b build against `docs/formats/research/J6b.md` and t
 | Prose rules (no `—`, British spelling, `×`, no `[SOURCE]`/`[TESTED]`) | PASS | `0` em-dashes, `0` `[SOURCE]`/`[TESTED]` marks, British spelling (`greyscale`, `recognise`; no US hits), `×` used for dimensions (`4 × 4`, `256 × sector size`). |
 | Untouched paths (`expand/anatomy`, `packages/anatomy/`, `src/packs/sheets*.gz`) | PASS | None touched in `021d84f..7c981f3`. |
 | Study time & `ITEMS` | PASS | `chapters/ch_ref_posters.py:215` study time is `85`; `test/navviz.py:15` `ITEMS` is `1662`. |
+
+## Hex header alignment fix review
+
+**PASS** (commits `ea61c6b` sources, `04b1824` rebuilt `dist/index.html`)
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| `src/formats.add.css` scoped rule | PASS | Line 54 adds `.fm-hex>.fm-hd{font-size:inherit;min-width:100%}` right after `.fm-hd{color:var(--dim);font-size:11px}`. `.fm-hd` itself is unchanged, leaving the loading and error headers in `src/ws-9-fmt-e.js:658,663` untouched. |
+| `src/ws-9-fmt-a.js` ASCII header placeholders | PASS | Lines 466–468 append `cols` `<i class="fm-x"> </i>` placeholders inside `<span class="fm-as">` in `.fm-hd` so the sticky header row matches the byte rows' exact intrinsic width. |
+| `test/formatsviz.py` `hexalign` check | PASS | Added to `CASES`; verifies `posters`, `formats` and `crypto-collisions` at `1280px` and `390px` (every column label centred within 2px of its byte cell, and header width at least byte row width). |
+| Rebuilt `dist/index.html` & live test run | PASS | `04b1824` rebuilds `dist/index.html`. Ran `CODEX_PORT=8791 python3.12 test/formatsviz.py hexalign`: `posters` (13 views), `formats` (6 views) and `crypto-collisions` (2 views) all passed at both `1280px` and `390px` (`bad=[]`, zero page/console errors, `problems: 0`). |
