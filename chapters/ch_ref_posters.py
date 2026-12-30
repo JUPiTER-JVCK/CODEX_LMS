@@ -212,7 +212,7 @@ blocks = [
 ]
 
 CHAPTER = chapter('posters', 'Poster Gallery: File Formats',
-                  f'{len(INDEX)} file formats drawn byte by byte by Ange Albertini, plus thirteen live byte explorers.', 'wireshark-ref', 55,
+                  f'{len(INDEX)} file formats drawn byte by byte by Ange Albertini, plus thirteen live byte explorers.', 'wireshark-ref', 85,
                   ['Recognise the building plan of a file',
                    'Compare formats of the same kind',
                    'Find places where something could hide',
