@@ -53,9 +53,9 @@ Run `python3 docs/anatomy/research/lnk-check.py` to emit and check this specimen
 
 **What is the magic signature of a `.lnk` file?** [SOURCE 2] Bytes `0–3` must be `0x0000004C` (`76`, the header size) followed at bytes `4–19` by the constant CLSID `00021401-0000-0000-C000-000000000046` (stored in Microsoft’s mixed-endian GUID layout).
 
-**How does a reader know which sections follow the 76-byte header?** [SOURCE 2] Presence bits in `LinkFlags` (offset `20`) switch on optional sections in fixed order — here `0x02` (`HasLinkInfo`), `0x04` (`HasName`) and `0x08` (`HasRelativePath`) — while other bits control encoding or behaviour (such as `0x80`, `IsUnicode`, which selects UTF-16LE for `StringData`). `ExtraData` has no presence flag and ends at a 4-byte `TerminalBlock` (`0x00000000`).
+**How does a reader know which sections follow the 76-byte header?** [SOURCE 2] Presence bits in `LinkFlags` (offset `20`) switch on optional sections in fixed order, here `0x02` (`HasLinkInfo`), `0x04` (`HasName`) and `0x08` (`HasRelativePath`), while other bits control encoding or behaviour (such as `0x80`, `IsUnicode`, which selects UTF-16LE for `StringData`). `ExtraData` has no presence flag and ends at a 4-byte `TerminalBlock` (`0x00000000`).
 
-**Why do `.lnk` files matter in digital forensics?** [SOURCE 1] Even after a target file is deleted or a USB drive is unplugged, a `.lnk` file can retain recorded timestamps, target size and — when `LinkInfo` or `ExtraData` blocks are present — local volume serial, path and `TrackerDataBlock` machine identifiers.
+**Why do `.lnk` files matter in digital forensics?** [SOURCE 1] Even after a target file is deleted or a USB drive is unplugged, a `.lnk` file can retain recorded timestamps, target size and, when `LinkInfo` or `ExtraData` blocks are present, local volume serial, path and `TrackerDataBlock` machine identifiers.
 
 **Does `.lnk` include a checksum?** [SOURCE 1][SOURCE 2] No. Readers check `HeaderSize = 0x4C`, the fixed CLSID and internal length fields, but modified values inside go undetected.
 

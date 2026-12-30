@@ -10,9 +10,9 @@
 
 ## Structure
 
-[TESTED] Two **cut-out** samples are taken from a full 4 MiB (`4,194,304`-byte, `8,192`-sector, `4 KiB`/cluster) synthetic NTFS volume created as an image file with `mkntfs -F -Q -s 512 -c 4096 -L CODEXNTFS`, with the volume serial number pinned to `0x123456789ABCDEF0`, all timestamps pinned to `2025-01-01 00:00:00 UTC`, backup VBR matched to sector 0, and `$MFTMirr` (cluster 511) kept identical to the first four records of `$MFT` (cluster 4). The full image was verified cleanly with `ntfsinfo -m`, The Sleuth Kit `fsstat`, and `istat 0`:
+[TESTED] Two **cut-out** samples are taken from a full 4 MiB (`4,194,304`-byte, `8,192`-sector, `4 KiB`/cluster) synthetic NTFS volume created as an image file with `mkntfs -F -Q -s 512 -c 4096 -L CODEXNTFS`, with the volume serial number pinned to `0x123456789ABCDEF0`, all timestamps pinned to `2025-01-01 00:00:00 UTC`, bytes `80–509` (checksum field and boot code area) zeroed in both boot sectors so the sample contains no executable code, and `$MFTMirr` (cluster 511) kept identical to the first four records of `$MFT` (cluster 4). The full image was verified cleanly with `ntfsinfo -m`, The Sleuth Kit `fsstat`, and `istat 0`:
 
-1. `sample_ntfs_boot.bin` (512 bytes, original offset `0`): sector 0 Volume Boot Record with OEM ID `NTFS    `, cluster geometry, `$MFT` pointer (`LCN 4`), `$MFTMirr` pointer (`LCN 511`) and `mkntfs`’s non-bootable message stub.
+1. `sample_ntfs_boot.bin` (512 bytes, original offset `0`): sector 0 Volume Boot Record with OEM ID `NTFS    `, cluster geometry, `$MFT` pointer (`LCN 4`), `$MFTMirr` pointer (`LCN 511`), zeroed checksum field and boot code area (bytes `80–509`, no executable code) and `0x55 0xAA`.
 2. `sample_ntfs_mft0.bin` (1,024 bytes, original offset `16,384` = cluster `4` × `4,096` bytes): MFT record #0 (`$MFT`) with `FILE` signature, Update Sequence Array fixups (`USN 0x0002`), `$STANDARD_INFORMATION`, `$FILE_NAME`, non-resident `$DATA` runlist (7 clusters at LCN 4) and non-resident `$BITMAP` runlist (cluster 2, whose bitmap begins `ff ff 00 07`, marking records 0–15 and 24–26 in use).
 
 Neither cut-out can be opened as a disk on its own. True offsets within each structure are preserved, and the second sample’s original offset in the full 4 MiB volume is `16,384` bytes (`0x4000`).
@@ -46,7 +46,7 @@ Run `python3 docs/anatomy/research/ntfs-check.py` to emit and check both specime
 | 64 | 4 | len | Clusters per MFT record | [TESTED] -10 (0xF6 -> 1,024 bytes). Negative signed byte means 2 to the power of |n| bytes (2 to the power of 10 = 1,024 B). |
 | 68 | 4 | len | Clusters per index buffer | [TESTED] 1 cluster (4,096 bytes). Positive byte gives cluster count for index allocation blocks. |
 | 72 | 8 | hdr | Volume serial number | [TESTED] 0x123456789ABCDEF0. 64-bit volume serial number. |
-| 80 | 430 | gap | Checksum and boot code | [TESTED] 430 bytes (mkntfs non-bootable stub). Unused 4-byte checksum field followed by mkntfs's default non-bootable message stub and zero padding. |
+| 80 | 430 | gap | Checksum and boot code | [TESTED] 430 zero bytes. Unused 4-byte checksum field and 426-byte boot code area; both are zero in this sample, which contains no executable code. |
 | 510 | 2 | sig | Boot signature | [TESTED] 0x55 0xAA. End-of-sector signature (0xAA55). |
 <!-- END GENERATED sample structure -->
 
@@ -83,7 +83,7 @@ Run `python3 docs/anatomy/research/ntfs-check.py` to emit and check both specime
 1. [TESTED] Sector 0 begins with EB 52 90 and the 8-byte ASCII OEM ID 'NTFS    '.
 2. [TESTED] Bytes 11–39 set 512-byte sectors and 8 sectors per cluster (4 KiB clusters).
 3. [TESTED] Bytes 40–79 point to $MFT at LCN 4 (byte offset 16,384), $MFTMirr at LCN 511, 1,024-byte MFT records (-10) and serial 0x123456789ABCDEF0.
-4. [TESTED] Bytes 80–511 hold mkntfs's non-bootable stub, zero padding and the 0x55 0xAA boot signature.
+4. [TESTED] Bytes 80–511 hold the zeroed 4-byte checksum field and 426-byte boot code area (no executable code in this sample), ending with the 0x55 0xAA boot signature.
 <!-- END GENERATED sample tour -->
 
 ### Sample 2: `$MFT` record #0

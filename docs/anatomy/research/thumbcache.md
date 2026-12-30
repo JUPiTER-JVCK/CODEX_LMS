@@ -64,7 +64,7 @@ Run `python3 docs/anatomy/research/thumbcache-check.py` to emit and check this s
 
 ## Web references
 
-- [SOURCE 1] [Joachim Metz, `libwtcdb` — Windows Explorer Thumbnail Cache database file format specification](https://raw.githubusercontent.com/libyal/libwtcdb/main/documentation/Windows%20Explorer%20Thumbnail%20Cache%20database%20format.asciidoc) (opened 2026-12-30; Overview, Format versions, Cache file header, Cache types v32, Cache entry v30+)
+- [SOURCE 1] [Joachim Metz, `libwtcdb`: Windows Explorer Thumbnail Cache database file format specification](https://raw.githubusercontent.com/libyal/libwtcdb/main/documentation/Windows%20Explorer%20Thumbnail%20Cache%20database%20format.asciidoc) (opened 2026-12-30; Overview, Format versions, Cache file header, Cache types v32, Cache entry v30+)
 - [SOURCE 2] [`libwtcdb` CRC-64 implementation (`libwtcdb_crc.c`)](https://raw.githubusercontent.com/libyal/libwtcdb/main/libwtcdb/libwtcdb_crc.c) (opened 2026-12-30; 256-entry lookup table and `libwtcdb_crc64_weak_calculate`)
 - [SOURCE 3] [`libwtcdb` cache entry parser (`libwtcdb_cache_entry.c`)](https://raw.githubusercontent.com/libyal/libwtcdb/main/libwtcdb/libwtcdb_cache_entry.c) (opened 2026-12-30; v30–32 header fields and initial CRC-64 seed `-1`)
-- [SOURCE 4] [Eric Kutcher, `thumbcache_viewer` — `read_thumbcache.h`](https://raw.githubusercontent.com/thumbcacheviewer/thumbcacheviewer/master/thumbcache_viewer/read_thumbcache.h) (opened 2026-12-30; `database_header_entry_info_v3` and `database_cache_entry_8` layout with width/height)
+- [SOURCE 4] [Eric Kutcher, `thumbcache_viewer`: `read_thumbcache.h`](https://raw.githubusercontent.com/thumbcacheviewer/thumbcacheviewer/master/thumbcache_viewer/read_thumbcache.h) (opened 2026-12-30; `database_header_entry_info_v3` and `database_cache_entry_8` layout with width/height)
