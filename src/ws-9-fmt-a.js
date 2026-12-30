@@ -560,9 +560,11 @@
       }, function (e) { el.textContent = 'WebAssembly refused it: ' + e.message; });
     }
     function draw() {
-      var s = S.filter(function (x) { return x.id === cur; })[0]; data = b64(s.b64); res = P[s.kind || cur](data); sel = -1;
+      var s = S.filter(function (x) { return x.id === cur; })[0]; data = b64(s.b64); res = P[s.kind || cur](data); if (res.data) data = res.data; sel = -1;
       $('[data-kind]', b).innerHTML = '<b>' + esc(res.kind) + '</b> · ' + data.length + ' bytes · ' + res.fields.length + ' fields';
-      $('[data-hex]', b).innerHTML = hexHTML(data, res.fields, { cols: narrow() ? 8 : 16 });
+      var hxEl = hexHTML(data, res.fields, { cols: narrow() ? 8 : 16, from: res.hexFrom || 0 });
+      if (res.foldNote) hxEl = hxEl.replace('aria-label="hex dump">', 'aria-label="hex dump"><div class="fm-blk">' + esc(res.foldNote) + '</div>');
+      $('[data-hex]', b).innerHTML = hxEl;
       $('[data-leg]', b).innerHTML = legend(res.fields);
       $('[data-tbl]', b).innerHTML = '<thead><tr><th>offset</th><th>size</th><th>field</th><th>value</th></tr></thead><tbody>' + res.fields.map(function (f, k) { return '<tr data-row="' + k + '" tabindex="0"><td><code>' + hx(f.o, 4) + '</code></td><td>' + f.n + '</td><td><i class="g-' + f.g + '"></i>' + esc(f.name) + '</td><td>' + esc(f.val) + '</td></tr>'; }).join('') + '</tbody>';
       detail(); preview();

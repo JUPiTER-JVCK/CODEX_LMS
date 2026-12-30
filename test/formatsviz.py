@@ -767,36 +767,53 @@ def explorer(pg):
     pg.goto(BASE + 'posters')
     pg.wait_for_timeout(800)
     expected = [
-        ('flac', 90, 24, '0x0E85'),
-        ('ogg', 141, 41, 'OpusHead'),
-        ('aac', 26, 8, '13 bytes'),
-        ('mkv', 145, 74, 'matroska'),
-        ('xz', 76, 25, '0x0E700A32'),
-        ('sevenzip', 101, 35, '0xAA6EBA66'),
-        ('class', 164, 71, 'iload_0'),
-        ('tiff', 304, 92, 'Page 2'),
+        ('flac', 90, 24, '0x0E85', 'Signature'),
+        ('ogg', 141, 41, 'OpusHead', 'Capture pattern'),
+        ('aac', 26, 8, '13 bytes', 'Sync word'),
+        ('mkv', 145, 74, 'matroska', 'EBML'),
+        ('xz', 76, 25, '0x0E700A32', 'Signature'),
+        ('sevenzip', 101, 35, '0xAA6EBA66', 'Signature'),
+        ('class', 164, 71, 'iload_0', 'Magic'),
+        ('tiff', 304, 92, 'Page 2', 'Byte order'),
+        ('aiff', 86, 14, 'AIFF', 'Form ID'),
+        ('caf', 100, 16, 'caff', 'File type'),
+        ('rf64', 112, 20, 'ds64', 'Chunk ID'),
+        ('iso', 45056, 85, 'CD001', 'Standard identifier'),
+        ('dicom', 696, 96, 'DICM', 'DICOM prefix'),
     ]
     n_widgets = pg.locator('.wmount[data-w="fmtanat"]').count()
-    expect(n_widgets == 8, 'explorer: posters has 8 fmtanat labs (got %d)' % n_widgets)
-    if n_widgets != 8:
+    expect(n_widgets == 13, 'explorer: posters has 13 fmtanat labs (got %d)' % n_widgets)
+    if n_widgets != 13:
         return
     # Wait for anatomy pack to finish unpacking
-    pg.wait_for_function("() => !!(window.__fmtAnatomy && window.__fmtAnatomy.flac && window.__fmtAnatomy.tiff)", timeout=10000)
+    pg.wait_for_function("() => !!(window.__fmtAnatomy && window.__fmtAnatomy.flac && window.__fmtAnatomy.dicom)", timeout=10000)
     pg.wait_for_timeout(400)
-    for idx, (fid, nbytes, nfields, needle) in enumerate(expected):
+    for idx, (fid, nbytes, nfields, needle, init_sel) in enumerate(expected):
         l = pg.locator('.wmount[data-w="fmtanat"]').nth(idx)
         kind_txt = txt(l.locator('[data-kind]'))
         expect(('%d bytes' % nbytes) in kind_txt and ('%d fields' % nfields) in kind_txt,
                'explorer %s: banner shows %d bytes and %d fields (%s)' % (fid, nbytes, nfields, kind_txt))
+        det_txt = txt(l.locator('[data-det]'))
+        expect(init_sel in det_txt, 'explorer %s: opens on %r (%s)' % (fid, init_sel, det_txt[:60]))
+        if fid == 'iso':
+            # Verify folded system area (32,768 zeros not drawn) and hex starts at 0x8000
+            hex_info = pg.evaluate("""el => {
+              const blk = el.querySelector('.fm-blk')?.textContent || '';
+              const firstOff = el.querySelector('.fm-r:not(.fm-hd) .fm-o')?.textContent || '';
+              const nodeCount = el.querySelectorAll('.fm-hx i[data-o]').length;
+              return { blk, firstOff, nodeCount };
+            }""", l.element_handle())
+            expect('32,768 zero bytes' in hex_info['blk'] and hex_info['firstOff'] == '8000' and hex_info['nodeCount'] == 12288,
+                   'explorer iso: folds 0x0000-0x7FFF and draws from 0x8000 (%s)' % hex_info)
         l.get_by_text('All fields as a table').click()
         tbl_txt = txt(l.locator('[data-tbl]'))
         expect(needle in tbl_txt, 'explorer %s: table contains %r' % (fid, needle))
-        # Keyboard activation on first row
+        # Keyboard activation on first row (for ISO this is "System area", which is folded out)
         first_row = l.locator('tr[data-row="0"]')
         first_row.focus()
         first_row.press('Enter')
         expect(len(txt(l.locator('[data-det]'))) > 0, 'explorer %s: Enter selects row 0' % fid)
-    # Bounds, overlap and malformed-input checks across all 8 parsers
+    # Bounds, overlap and malformed-input checks across all 13 parsers
     mal_ok = pg.evaluate("""() => {
       const ch = window.__BOOK.chapters.find(c => c.id === 'posters');
       const ws = ch.blocks.filter(b => b.t === 'widget' && b.name === 'fmtanat');
@@ -809,6 +826,11 @@ def explorer(pg):
         sevenzip: b => { b[20]=b[21]=b[22]=b[23]=0xff; },
         class: b => { b[111]=b[112]=b[113]=b[114]=0xff; },
         tiff: b => { b[4]=b[5]=b[6]=b[7]=0xff; },
+        aiff: b => { b[4]=b[5]=b[6]=b[7]=0xff; },
+        caf: b => { b[12]=b[13]=b[14]=b[15]=0xff; },
+        rf64: b => { b[4]=b[5]=b[6]=b[7]=0xff; },
+        iso: b => { b[132]=b[133]=b[134]=b[135]=0xff; },
+        dicom: b => { b[140]=b[141]=b[142]=b[143]=0xff; },
       };
       const errs = [];
       for (const w of ws) {
@@ -818,6 +840,7 @@ def explorer(pg):
         for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
         const fn = window.__fmtAnatomy[s.id];
         if (!fn) { errs.push(s.id + ': missing'); continue; }
+        const maxLen = res => s.id === 'iso' && res.hexFrom ? u.length + res.hexFrom : u.length;
         const checkFields = (res, len, tag) => {
           let prev = 0;
           for (const f of res.fields) {
@@ -828,12 +851,15 @@ def explorer(pg):
             prev = f.o + f.n;
           }
         };
-        checkFields(fn(u), u.length, 'valid');
+        const rv = fn(u);
+        checkFields(rv, maxLen(rv), 'valid');
         checkFields(fn(new Uint8Array(0)), 0, 'empty');
-        checkFields(fn(u.slice(0, u.length >> 1)), u.length >> 1, 'half');
+        const rh = fn(u.slice(0, u.length >> 1));
+        checkFields(rh, s.id === 'iso' && rh.hexFrom ? (u.length >> 1) + rh.hexFrom : (u.length >> 1), 'half');
         const bad = u.slice();
         patches[s.id](bad);
-        checkFields(fn(bad), bad.length, 'ffffffff');
+        const rb = fn(bad);
+        checkFields(rb, s.id === 'iso' && rb.hexFrom ? bad.length + rb.hexFrom : bad.length, 'ffffffff');
       }
       return errs;
     }""")
@@ -841,7 +867,7 @@ def explorer(pg):
     # Offline file:// check for posters explorer
     file_url = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'dist', 'index.html')) + '#posters/explorer'
     pg.goto(file_url)
-    pg.wait_for_function("() => !!(window.__fmtAnatomy && window.__fmtAnatomy.flac)", timeout=10000)
+    pg.wait_for_function("() => !!(window.__fmtAnatomy && window.__fmtAnatomy.flac && window.__fmtAnatomy.dicom)", timeout=10000)
     pg.wait_for_timeout(300)
     expect('90 bytes' in txt(pg.locator('.wmount[data-w="fmtanat"]').first.locator('[data-kind]')),
            'explorer works offline from file://')
