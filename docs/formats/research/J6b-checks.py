@@ -23,6 +23,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 FA_J6B = pathlib.Path(
@@ -148,21 +149,27 @@ def _iso_dir_record(lba: int, length: int, flags: int, ident: bytes) -> bytes:
 
 
 def make_iso_full() -> bytes:
-    """Minimal real ISO 9660 image (20 sectors = 40,960 bytes) with one file HI.TXT."""
+    """Minimal real ISO 9660 image (22 sectors = 45,056 bytes) with L/M path tables and one file HI.TXT."""
     S = 2048
     # Layout:
     #   0..15: System area (32,768 zero bytes)
     #   16:    Primary Volume Descriptor (CD001)
     #   17:    Volume Descriptor Set Terminator (CD001)
-    #   18:    Root directory (., .., HI.TXT;1)
-    #   19:    File extent for HI.TXT ("hello from codex\n")
-    total_sectors = 20
+    #   18:    L path table (little-endian, 10 bytes)
+    #   19:    M path table (big-endian, 10 bytes)
+    #   20:    Root directory (., .., HI.TXT;1)
+    #   21:    File extent for HI.TXT ("hello from codex\n")
+    total_sectors = 22
     file_data = b'hello from codex\n'
-    root_rec = _iso_dir_record(18, S, 0x02, b'\x00')
+    l_path_table = struct.pack('<BBIHBB', 1, 0, 20, 1, 0, 0)  # len=1, ext=0, lba=20, parent=1, id=0, pad=0
+    m_path_table = struct.pack('>BBIHBB', 1, 0, 20, 1, 0, 0)
+    assert len(l_path_table) == 10 and len(m_path_table) == 10
+
+    root_rec = _iso_dir_record(20, S, 0x02, b'\x00')
     root_dir = (
         root_rec
-        + _iso_dir_record(18, S, 0x02, b'\x01')
-        + _iso_dir_record(19, len(file_data), 0x00, b'HI.TXT;1')
+        + _iso_dir_record(20, S, 0x02, b'\x01')
+        + _iso_dir_record(21, len(file_data), 0x00, b'HI.TXT;1')
     )
     root_dir = root_dir.ljust(S, b'\x00')
 
@@ -176,7 +183,11 @@ def make_iso_full() -> bytes:
     pvd[120:124] = _iso_both16(1)  # volume set size
     pvd[124:128] = _iso_both16(1)  # volume sequence number
     pvd[128:132] = _iso_both16(S)  # logical block size
-    pvd[132:140] = _iso_both32(0)  # path table size (none needed for isoinfo/7z? test!)
+    pvd[132:140] = _iso_both32(len(l_path_table))  # path table size (10 bytes)
+    pvd[140:144] = struct.pack('<I', 18)           # L path table sector (LE)
+    pvd[144:148] = struct.pack('<I', 0)            # Optional L path table
+    pvd[148:152] = struct.pack('>I', 19)           # M path table sector (BE)
+    pvd[152:156] = struct.pack('>I', 0)            # Optional M path table
     pvd[156:190] = root_rec        # 34-byte root directory record
     pvd[190:318] = b' '.ljust(128, b' ')
     pvd[318:446] = b'CODEX'.ljust(128, b' ')
@@ -200,6 +211,8 @@ def make_iso_full() -> bytes:
         b'\x00' * (16 * S)
         + bytes(pvd)
         + bytes(vdst)
+        + l_path_table.ljust(S, b'\x00')
+        + m_path_table.ljust(S, b'\x00')
         + root_dir
         + file_data.ljust(S, b'\x00')
     )
@@ -208,7 +221,7 @@ def make_iso_full() -> bytes:
 
 
 def make_iso_slice(full_iso: bytes) -> bytes:
-    """Slice of full_iso from sector 16 (offset 32,768) through sector 19 (4 sectors = 8,192 bytes)."""
+    """Slice of full_iso from sector 16 (offset 32,768) through sector 21 (6 sectors = 12,288 bytes)."""
     S = 2048
     return full_iso[16 * S:]
 
@@ -251,16 +264,26 @@ def _dcm_elem(group: int, elem: int, vr: bytes, val: bytes) -> bytes:
     return struct.pack('<HH2sH', group, elem, vr, len(val)) + val
 
 
+def _dcm_uuid_uid(label: str) -> bytes:
+    """Deterministic 2.25.<int> UUID-derived DICOM UID (PS3.5 B.2)."""
+    u = uuid.uuid5(uuid.NAMESPACE_URL, f'codex-lms:j6b:dicom:{label}')
+    return f'2.25.{u.int}'.encode('ascii')
+
+
 def make_dicom() -> bytes:
-    """Minimal DICOM PS3.10 file with invented patient EXAMPLE^ADA (CODEX-0001) and 4x4 8-bit greyscale pixels."""
+    """Minimal DICOM PS3.10 file with invented patient EXAMPLE^ADA (CODEX-0001), 2.25. UIDs, and 4x4 8-bit greyscale pixels."""
     preamble = b'\x00' * 128 + b'DICM'
+    sop_uid = _dcm_uuid_uid('sop-instance')
+    study_uid = _dcm_uuid_uid('study-instance')
+    series_uid = _dcm_uuid_uid('series-instance')
+    impl_uid = _dcm_uuid_uid('impl-class')  # demo only; PS3.5 B.2 advises against 2.25. for Implementation Class UID
 
     meta_body = (
         _dcm_elem(0x0002, 0x0001, b'OB', b'\x00\x01')                                      # File Meta Information Version
         + _dcm_elem(0x0002, 0x0002, b'UI', b'1.2.840.10008.5.1.4.1.1.7')                    # Secondary Capture Image Storage
-        + _dcm_elem(0x0002, 0x0003, b'UI', b'1.2.826.0.1.3680043.8.498.1')                  # Invented SOP Instance UID
+        + _dcm_elem(0x0002, 0x0003, b'UI', sop_uid)                                         # SOP Instance UID (2.25.)
         + _dcm_elem(0x0002, 0x0010, b'UI', b'1.2.840.10008.1.2.1')                          # Explicit VR Little Endian
-        + _dcm_elem(0x0002, 0x0012, b'UI', b'1.2.826.0.1.3680043.8.498.2')                  # Invented Implementation Class UID
+        + _dcm_elem(0x0002, 0x0012, b'UI', impl_uid)                                        # Implementation Class UID (demo 2.25.)
     )
     meta = _dcm_elem(0x0002, 0x0000, b'UL', struct.pack('<I', len(meta_body))) + meta_body
 
@@ -269,11 +292,13 @@ def make_dicom() -> bytes:
 
     dataset = (
         _dcm_elem(0x0008, 0x0016, b'UI', b'1.2.840.10008.5.1.4.1.1.7')                      # SOP Class UID
-        + _dcm_elem(0x0008, 0x0018, b'UI', b'1.2.826.0.1.3680043.8.498.1')                  # SOP Instance UID
+        + _dcm_elem(0x0008, 0x0018, b'UI', sop_uid)                                         # SOP Instance UID (2.25.)
         + _dcm_elem(0x0008, 0x0020, b'DA', b'20260101')                                     # Study Date (fixed)
         + _dcm_elem(0x0008, 0x0060, b'CS', b'OT')                                           # Modality: Other
         + _dcm_elem(0x0010, 0x0010, b'PN', b'EXAMPLE^ADA')                                  # Invented patient name
         + _dcm_elem(0x0010, 0x0020, b'LO', b'CODEX-0001')                                   # Invented patient ID
+        + _dcm_elem(0x0020, 0x000D, b'UI', study_uid)                                       # Study Instance UID (2.25.)
+        + _dcm_elem(0x0020, 0x000E, b'UI', series_uid)                                      # Series Instance UID (2.25.)
         + _dcm_elem(0x0028, 0x0002, b'US', struct.pack('<H', 1))                            # Samples per Pixel
         + _dcm_elem(0x0028, 0x0004, b'CS', b'MONOCHROME2')                                  # Photometric Interpretation
         + _dcm_elem(0x0028, 0x0010, b'US', struct.pack('<H', 4))                            # Rows = 4
@@ -307,15 +332,18 @@ def verify_cli(samples: dict, tmp: pathlib.Path):
         summary = ' | '.join(rp.stdout.strip().splitlines())
         print(f'  {fname} ({len(samples[key])} B, sha256={sha256(samples[key])}): ffprobe OK [{summary}], ffmpeg decode rc={rd.returncode}')
 
-    # ISO 9660 (full image verified by isoinfo and 7z)
+    # ISO 9660 (full image verified by isoinfo -p, isoinfo -l, and 7z l)
     iso_p = tmp / 'disc.iso'
     iso_p.write_bytes(samples['iso_full'])
+    rp_iso = run(['isoinfo', '-p', '-i', str(iso_p)])
     ri = run(['isoinfo', '-l', '-i', str(iso_p)])
     r7 = run(['7z', 'l', str(iso_p)])
-    check(ri.returncode == 0 and 'HI.TXT;1' in ri.stdout, f'isoinfo failed: {ri.stdout} {ri.stderr}')
+    check(rp_iso.returncode == 0 and 'block 18, size 10' in rp_iso.stdout and '1:    1 14' in rp_iso.stdout, f'isoinfo -p failed: {rp_iso.stdout} {rp_iso.stderr}')
+    check(ri.returncode == 0 and 'HI.TXT;1' in ri.stdout, f'isoinfo -l failed: {ri.stdout} {ri.stderr}')
     check(r7.returncode == 0 and 'HI.TXT' in r7.stdout, f'7z failed on disc.iso: {r7.stdout} {r7.stderr}')
-    print(f'  disc.iso full ({len(samples["iso_full"])} B, sha256={sha256(samples["iso_full"])}): isoinfo rc={ri.returncode} (HI.TXT;1 found), 7z rc={r7.returncode} (HI.TXT found)')
-    print(f'  disc.iso.slice ({len(samples["iso_slice"])} B, sectors 16..19): sha256={sha256(samples["iso_slice"])}')
+    print(f'  disc.iso full ({len(samples["iso_full"])} B, sha256={sha256(samples["iso_full"])}): isoinfo -p rc={rp_iso.returncode}, isoinfo -l rc={ri.returncode} (HI.TXT;1 found), 7z rc={r7.returncode} (HI.TXT found)')
+    print('  isoinfo -p output:', ' | '.join(l.strip() for l in rp_iso.stdout.splitlines() if l.strip()))
+    print(f'  disc.iso.slice ({len(samples["iso_slice"])} B, sectors 16..21): sha256={sha256(samples["iso_slice"])}')
 
     # Check if iso slice alone is accepted by isoinfo (expected to fail)
     iso_sl_p = tmp / 'disc.iso.slice'
@@ -331,7 +359,7 @@ def verify_cli(samples: dict, tmp: pathlib.Path):
     # Verify tag checksum (sum of bytes 0..3 and 5..15 mod 256)
     calc_chk = (sum(avdp_s[:4]) + sum(avdp_s[5:16])) & 0xFF
     check(avdp_s[4] == calc_chk, 'AVDP tag checksum valid')
-    print(f'  UDF minimal real image requires AVDP at sector 256 (byte {256 * 2048:,}); NOT bundled in book (see brief)')
+    print(f'  UDF minimal real image requires AVDP at sector 256 (byte 256 * sector size: 131,072 @ 512 B, 524,288 @ 2,048 B); NOT bundled in book')
 
     # DICOM verified with dcmdump
     dcm_p = tmp / 'synth.dcm'
@@ -453,10 +481,10 @@ function stripTurkishAndTour(source, filePath) {
   return ts.createPrinter({ removeComments: true }).printFile(res.transformed[0]);
 }
 
-// Stage combined source tree in tmpDir
+// Stage combined source tree in tmpDir (13 parsers: 8 J6a + 5 J6b; udf.ts omitted)
 const stageSrc = path.join(tmpDir, 'src');
 fs.cpSync(vendorSrc, stageSrc, { recursive: true });
-for (const f of ['aiff.ts', 'caf.ts', 'wav.ts', 'iso.ts', 'udf.ts', 'dicom.ts']) {
+for (const f of ['aiff.ts', 'caf.ts', 'wav.ts', 'iso.ts', 'dicom.ts']) {
   fs.copyFileSync(path.join(j6bSrc, f), path.join(stageSrc, 'formats', f));
 }
 
@@ -472,7 +500,6 @@ import { aiff } from './src/formats/aiff';
 import { caf } from './src/formats/caf';
 import { wav } from './src/formats/wav';
 import { iso } from './src/formats/iso';
-import { udf } from './src/formats/udf';
 import { dicom } from './src/formats/dicom';
 `;
 const j6bExports = `
@@ -480,7 +507,6 @@ const j6bExports = `
   caf: adapt(caf, 'Core Audio Format (.caf)'),
   rf64: adapt(wav, 'RF64 / WAV audio (.rf64)'),
   iso: adapt(iso, 'ISO 9660 disc image (.iso)'),
-  udf: adapt(udf, 'UDF disc image (.udf)'),
   dicom: adapt(dicom, 'DICOM medical image (.dcm)'),
 `;
 const entryCode = `
@@ -709,10 +735,12 @@ def check_study_times():
     # - 5 new fmtanat labs (aiff, caf, rf64, iso, dicom) -> 5 * 5.00 = 25.00 min
     # - 1 new checkpoint (3 questions) -> 3.00 min
     # Total added = 32.27 min -> 87.42 min (displayed as 87; well under 200)
+    total = cur_mins + 32.27
+    shown = restructure.in_fives(total)
     print(f'=== Study times (posters) ===')
-    print(f'  Current posters (with J6a): {cur_mins:.2f} min (displayed as {int(cur_mins)})')
-    print(f'  After J6b (5 labs, 853 words, 3-Q check): {cur_mins + 32.27:.2f} min (displayed as {int(cur_mins + 32.27)}; well under 200)')
-    check(cur_mins + 32.27 <= 200, 'posters stays well under 200 minutes')
+    print(f'  Current posters (with J6a): {cur_mins:.2f} min (displayed as {restructure.in_fives(cur_mins)})')
+    print(f'  After J6b (5 labs, 853 words, 3-Q check): {total:.2f} min (in_fives -> {shown}; well under 200)')
+    check(total <= 200 and shown == 85, f'posters in_fives expected 85, got {shown}')
 
 
 # ---------------------------------------------------------------------------
@@ -737,10 +765,10 @@ def main():
         b_j6a = run_node_bundle('j6a', samples, tmp / 'j6a') if (tmp / 'j6a').mkdir() is None else None
         b_j6ab = run_node_bundle('j6ab', samples, tmp / 'j6ab') if (tmp / 'j6ab').mkdir() is None else None
         print(f'  J6a only (8 parsers): {b_j6a["minBytes"]:,} B min, {b_j6a["gzBytes"]:,} B gz-9, turkish={b_j6a["turkish"]}, thisSite={b_j6a["thisSite"]}')
-        print(f'  J6a+J6b (14 parsers): {b_j6ab["minBytes"]:,} B min, {b_j6ab["gzBytes"]:,} B gz-9, turkish={b_j6ab["turkish"]}, thisSite={b_j6ab["thisSite"]}')
+        print(f'  J6a+J6b (13 parsers, udf.ts omitted): {b_j6ab["minBytes"]:,} B min, {b_j6ab["gzBytes"]:,} B gz-9, turkish={b_j6ab["turkish"]}, thisSite={b_j6ab["thisSite"]}')
         delta_gz = b_j6ab['gzBytes'] - b_j6a['gzBytes']
         delta_b64 = ((b_j6ab['gzBytes'] + 2) // 3) * 4 - ((b_j6a['gzBytes'] + 2) // 3) * 4
-        print(f'  Delta (adding J6b 6 parsers): +{delta_gz:,} B gz-9 (+{delta_b64:,} B base64 in pub.html)')
+        print(f'  Delta (adding J6b 5 parsers): +{delta_gz:,} B gz-9 (+{delta_b64:,} B base64 in pub.html)')
         check(b_j6ab['turkish'] == 0, f'Zero Turkish chars in J6a+J6b bundle (got {b_j6ab["turkish"]})')
         check(not b_j6ab['thisSite'], 'Zero "this site" in J6a+J6b bundle')
         check(b_j6ab['gzBytes'] < 150_000, f'Combined pack stays compact ({b_j6ab["gzBytes"]} B)')
