@@ -16,9 +16,12 @@ if __name__ == "__main__":
             "throwaway made only for this book — never use it."
         ),
         sample_note=(
-            "A 258-byte decoded `openssh-key-v1` Ed25519 payload derived from the plain text seed "
-            "`CODEX SAMPLE KEY - DO NOT USE IT`. Never use this key. Opening a key file of your "
-            "own shows its raw bytes; this sheet has no built-in parser for other OpenSSH keys."
+            "A real OpenSSH private key file is text beginning with "
+            "`-----BEGIN OPENSSH PRIVATE KEY-----` and usually has no extension. This downloadable "
+            "sample (`sample_ed25519.bin`, 258 bytes) is the content after base64 decoding, "
+            "derived from the plain text seed `CODEX SAMPLE KEY - DO NOT USE IT` — never use this "
+            "key. Opening a key file of your own shows its raw bytes; this sheet has no built-in "
+            "parser for other OpenSSH keys."
         ),
         sample_label="Unencrypted Ed25519 throwaway payload (258 bytes)",
         spec_intro=[
@@ -31,7 +34,7 @@ if __name__ == "__main__":
         ],
         spec_limits=[
             "Encrypted keys use a cipher (such as `aes256-ctr` or `aes256-gcm@openssh.com`), `bcrypt` KDF and salt/rounds options. This sample uses `none` for both so every field is readable.",
-            "This sample shows the decoded binary payload stored inside the base64 PEM armour.",
+            "A real OpenSSH private key file is text beginning with `-----BEGIN OPENSSH PRIVATE KEY-----` and usually has no extension; this sample (`sample_ed25519.bin`) is the content after base64 decoding.",
             "The private seed is the plain text `CODEX SAMPLE KEY - DO NOT USE IT` so anyone can confirm it is not a secret. Never use this key.",
             "This sheet maps its built-in generated sample only. Opening another OpenSSH key shows raw bytes.",
         ],

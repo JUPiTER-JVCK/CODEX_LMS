@@ -23,7 +23,7 @@ if __name__ == "__main__":
         ),
         sample_label="bplist00 dictionary with 7 objects (81 bytes)",
         spec_intro=[
-            "Specification: Python 3.12 `plistlib` documentation and Apple’s open-source `CFBinaryPList.c` format notes. Binary property lists commonly use `.plist` and `application/x-plist`.",
+            "Specification: Apple’s open-source CoreFoundation `CFBinaryPList.c` format notes and Python 3.12 `plistlib` documentation. Binary property lists commonly use `.plist` and `application/x-plist`.",
         ],
         spec_mapped=[
             "8-byte `bplist00` header magic and version.",
@@ -37,6 +37,7 @@ if __name__ == "__main__":
             "This sheet maps its built-in generated sample only. Opening another binary property list shows raw bytes.",
         ],
         spec_links=[
+            ("Apple CoreFoundation CFBinaryPList.c", "https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c"),
             ("Python 3.12 plistlib documentation", "https://docs.python.org/3.12/library/plistlib.html"),
         ],
         faq=[
@@ -49,9 +50,10 @@ if __name__ == "__main__":
             ("How are strings stored?",
              "Marker nibble `5` stores ASCII strings and nibble `6` stores UTF-16BE strings; nibble `F` in the low bits introduces a following integer length."),
             ("Does `bplist00` include a checksum?",
-             "No. Integrity is checked by verifying header magic and trailer table bounds."),
+             "No. A reader can check that the header and trailer make sense, but a changed value inside goes unnoticed."),
         ],
         links=[
+            ("Apple CoreFoundation CFBinaryPList.c", "https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c"),
             ("Python 3.12 plistlib documentation", "https://docs.python.org/3.12/library/plistlib.html"),
         ],
         imhex_topic="Data and serialization/Binary plist",

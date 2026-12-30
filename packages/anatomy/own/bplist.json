@@ -257,7 +257,7 @@
  ],
  "spec": {
   "intro": [
-   "Specification: Python 3.12 `plistlib` documentation and Apple’s open-source `CFBinaryPList.c` format notes. Binary property lists commonly use `.plist` and `application/x-plist`."
+   "Specification: Apple’s open-source CoreFoundation `CFBinaryPList.c` format notes and Python 3.12 `plistlib` documentation. Binary property lists commonly use `.plist` and `application/x-plist`."
   ],
   "mapped": [
    "8-byte `bplist00` header magic and version.",
@@ -271,6 +271,10 @@
    "This sheet maps its built-in generated sample only. Opening another binary property list shows raw bytes."
   ],
   "links": [
+   [
+    "Apple CoreFoundation CFBinaryPList.c",
+    "https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c"
+   ],
    [
     "Python 3.12 plistlib documentation",
     "https://docs.python.org/3.12/library/plistlib.html"
@@ -296,11 +300,16 @@
   },
   {
    "q": "Does `bplist00` include a checksum?",
-   "a": "No. Integrity is checked by verifying header magic and trailer table bounds."
+   "a": "No. A reader can check that the header and trailer make sense, but a changed value inside goes unnoticed."
   }
  ],
  "articles": [],
  "links": [
+  [
+   "Apple CoreFoundation CFBinaryPList.c",
+   "https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c",
+   "raw.githubusercontent.com"
+  ],
   [
    "Python 3.12 plistlib documentation",
    "https://docs.python.org/3.12/library/plistlib.html",
