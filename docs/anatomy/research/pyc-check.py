@@ -50,7 +50,7 @@ def verify(s):
         print("SKIP PYC marshal, disassembly and source hash: CPython 3.12 required", file=sys.stderr)
         return
     expected = compile(SOURCE, "wave_b.py", "exec", dont_inherit=True, optimize=0)
-    require(importlib.util.MAGIC_NUMBER == MAGIC and marshal.dumps(expected) == PYC[16:],
+    require(importlib.util.MAGIC_NUMBER == MAGIC and marshal.loads(PYC[16:]) == expected,
             "CPython 3.12 produced different fixture bytecode")
     require(s.data[8:16] == importlib.util.source_hash(SOURCE), "Wrong checked-source hash")
     stream = io.BytesIO(s.data[16:])

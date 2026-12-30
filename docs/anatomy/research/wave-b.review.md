@@ -47,3 +47,15 @@ PASS. I checked the four approval corrections without editing the checkers or fi
 I ran all 20 checkers with FontTools 4.69.1 and Brotli 1.2.1 on CPython 3.12 with zlib 1.3.2. I then reran them with Python's site packages disabled and an empty executable search path, on CPython 3.12 with zlib 1.3.2 and CPython 3.13 with Debian zlib 1.3.1. I rebuilt zlib-ng 2.2.5 in compatibility mode, confirmed that CPython 3.13 loaded it and reported `1.3.1.zlib-ng`, then reran all 20 checkers with that backend as well. All runs returned identical JSON. The standard-library run decoded WOFF2 through the available native Brotli library. With that lookup disabled as well, it emitted a named Brotli decoding skip and the same model. The 3.13 run named its CPython 3.12-only PYC readback skip. The checks using CPython 3.12, FontTools, Brotli, bzip2, FFmpeg, Ghostscript, ImageMagick, libarchive, liblz4, Pandoc and zstd passed where available.
 
 **UNVERIFIED in this rerun:** optional dexdump, libzim, Mido, OpenType Sanitizer, rpm2cpio, rpmkeys, SRecord, uf2conv, UnRTF and zimcheck readbacks. The prior review's Adobe Technical Note 5002 access limitation still applies.
+
+## Independent check of the PYC marshal comparison
+
+PASS.
+
+- **`git diff` on `docs/anatomy/research/pyc-check.py`:** Confirmed the single-line change in `verify()` from `marshal.dumps(expected) == PYC[16:]` to `marshal.loads(PYC[16:]) == expected`. `importlib.util.MAGIC_NUMBER == MAGIC` is still checked in the same `require(...)` call.
+- **`docs/anatomy/research/fixed_bytes.py`:** `git diff docs/anatomy/research/fixed_bytes.py` is empty; the stored `PYC` sample is unchanged.
+- **Script runs:**
+  - `python3.12 docs/anatomy/research/pyc-check.py >/dev/null` (`Python 3.12.16` via `/opt/pyenv/shims/python3.12`): exited `0` and printed `PASS CPython 3.12 importlib, marshal and dis (inspection only)` on stderr.
+  - `/usr/bin/python3.12 docs/anatomy/research/pyc-check.py >/dev/null` (`Python 3.12.3`, installed locally at `/usr/bin/python3.12`): exited `0` and printed `PASS CPython 3.12 importlib, marshal and dis (inspection only)` on stderr. On CPython 3.12.3, `marshal.dumps(expected) == PYC[16:]` evaluates to `False` while `marshal.loads(PYC[16:]) == expected` evaluates to `True`, confirming the fix addresses the 3.12.3 marshal serialization difference.
+- **Equality coverage:** Mutating `expected` with `CodeType.replace(...)` confirmed `marshal.loads(PYC[16:]) == expected` catches differences in `co_code`, `co_consts`, `co_names`, `co_name`, `co_firstlineno`, `co_flags`, `co_nlocals`/`co_varnames`, `co_argcount`, `co_linetable`, and `co_exceptiontable`. Note that CPython `CodeType.__eq__` does not compare `co_filename`, `co_qualname`, or `co_stacksize`.
+
