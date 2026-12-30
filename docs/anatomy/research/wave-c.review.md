@@ -15,7 +15,7 @@ All eight checkers ran under `python3.12 -s`, exited `0`, and emitted valid `{"s
 | Bencode | `sample.bencode` | 30 B | `PASS` | `SKIP` `bencodepy` (module not installed) |
 | Binary plist | `sample.bplist` | 81 B | `PASS` | `PASS` `plistlib`; `SKIP` `plutil` (command not installed) |
 | Python Pickle | `sample.pkl` | 31 B | `PASS` | `PASS` `pickletools` (static disassembly only; never loaded) |
-| OpenSSH private key | `sample_ed25519` | 258 B | `PASS` | `PASS` `cryptography`; `PASS` `ssh-keygen -y` |
+| OpenSSH private key | `sample_ed25519.bin` | 258 B | `PASS` | `PASS` `cryptography`; `PASS` `ssh-keygen -y` |
 
 ## Independent raw-byte verification
 
@@ -54,4 +54,28 @@ No other American-spelling hits were found across the eight `.md` files and emit
 - `msgpack` Python module (not installed)
 - `bencodepy` Python module (not installed)
 - `plutil` (command not installed)
-- `CFBinaryPList.c` direct URL (`raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c`, noted as inaccessible in `bplist.md`)
+
+## Wave C corrections review (2026-12-30)
+
+**Verdict: PASS**
+
+Independently reviewed all 3 Wave C corrections on `anatomy/research-d` (working tree) and `expand/anatomy` (via `git show`):
+
+1. **Binary plist specification and link (`bplist.md`, `expand/anatomy:tools/anatomy_own/bplist.py`, `expand/anatomy:packages/anatomy/own/bplist.json`):** `PASS`
+   - Independently fetched `https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c` (1,609 lines) and checked the header format comment (lines 239–284) and trailer serialisation (lines 660–710). Every statement in `bplist.md` and `bplist.py` matches (`bplist00` header magic/version, `0x09` bool true, `0x10` `2^0`-byte big-endian int, `0x5x` ASCII / `0x6x` UTF-16BE strings with `0xF` extended length, `0xDx` dict with `keyref* objref*`, big-endian offset table, 32-byte trailer layout).
+   - Direct link to `CFBinaryPList.c` is present in `bplist.md:69`, `bplist.py` (`spec_links` and `links`), and `bplist.json` (`spec.links` and `links`).
+   - Old "could not be opened / not directly accessible / inaccessible" wording is removed from all three files (`0` grep hits). `CFBinaryPList.c` has been removed from `UNVERIFIED items` above.
+
+2. **Binary plist checksum answer (`bplist.md`, `expand/anatomy:tools/anatomy_own/bplist.py`, `expand/anatomy:packages/anatomy/own/bplist.json`):** `PASS`
+   - Verified exact wording in `bplist.md:65`, `bplist.py`, and `bplist.json`: `No. A reader can check that the header and trailer make sense, but a changed value inside goes unnoticed.`
+
+3. **OpenSSH key (`openssh-check.py`, `openssh.md`, `expand/anatomy:tools/anatomy_own/openssh.py`, `expand/anatomy:packages/anatomy/own/openssh.json`):** `PASS`
+   - Sample filename is `sample_ed25519.bin` in `openssh-check.py:20` and `openssh.json` (`samples[0].file`). Review table above updated accordingly.
+   - `openssh.py` (`sample_note`) and `openssh.json` (`sampleNote`) state that a real OpenSSH private key file is text beginning with `-----BEGIN OPENSSH PRIVATE KEY-----`, usually has no extension, and that `sample_ed25519.bin` (258 bytes) is the content after base64 decoding.
+   - `openssh.md:13` and `openssh.md:59` state that `ssh-keygen -y` / `ssh-keygen` read the base64-encoded text version wrapped in `-----BEGIN OPENSSH PRIVATE KEY-----` / `-----END OPENSSH PRIVATE KEY-----`, not the raw `.bin` file.
+   - British spelling (`armour` / `armoured`) was already fixed in `openssh.md`, `openssh-check.py`, `openssh.py`, and `openssh.json` (`0` hits for `armor`).
+
+4. **Checker re-runs (`python3.12 -s`):** `PASS`
+   - `docs/anatomy/research/bplist-check.py`: exited `0` (`PASS plistlib`, `SKIP plutil: command not installed`); generated table (18 fields, 4 groups) and tour (4 steps) match `docs/anatomy/research/bplist.md`.
+   - `docs/anatomy/research/openssh-check.py`: exited `0` (`SKIP cryptography: module not installed`, `PASS ssh-keygen -y`); generated table (25 fields, 3 groups) and tour (3 steps) match `docs/anatomy/research/openssh.md`.
+
