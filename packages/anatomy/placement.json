@@ -5,7 +5,7 @@
   "codes#codec-files": {"title": "Compression codecs", "groups": {"One compressed stream": ["gzip", "lzma", "xz", "bz2", "lz4", "zstd"]}, "later": []},
   "file-reference#archives": {"title": "Archives and disc images", "groups": {"Archives": ["zip", "tar", "sevenzip", "rar", "cab", "cpio", "zim"], "Disc images": ["iso", "udf"]}, "later": []},
   "file-reference#documents": {"title": "Documents", "groups": {"Pages": ["pdf", "eps"], "Office": ["docx", "xlsx", "pptx"], "Text": ["rtf"]}, "later": []},
-  "file-reference#data": {"title": "Data, packets, keys and models", "groups": {"Tables": ["sqlite", "dbf", "parquet", "tsm"], "Texts, packets and keys": ["mo", "pcap", "x509"], "AI models": ["gguf", "safetensors"]}, "later": ["ASN1", "Protocol Buffers", "BSON", "MSGPACK", "BENCODE", "Binary plist", "PICKLE", "OPENSSH"]},
+  "file-reference#data": {"title": "Data, packets, keys and models", "groups": {"Tables": ["sqlite", "dbf", "parquet", "tsm"], "Texts, packets and keys": ["mo", "pcap", "x509", "asn1", "openssh"], "Serialisation": ["protobuf", "bson", "msgpack", "bencode", "bplist", "pickle"], "AI models": ["gguf", "safetensors"]}, "later": []},
   "file-reference#programs": {"title": "Programs and packages", "groups": {"Programs": ["elf", "macho", "pe"], "Before linking": ["coff", "ar"], "Virtual machines": ["wasm", "class", "pyc", "dex"], "Packages": ["apk", "deb", "msi", "dmg", "rpm"], "Firmware": ["hex", "uf2"]}, "later": []},
   "file-reference#fonts": {"title": "Fonts", "groups": {"Desktop fonts": ["ttf", "otf"], "Web fonts": ["woff", "woff2"]}, "later": []},
   "file-reference#disks": {"title": "Disks and system files", "groups": {}, "later": ["MBR", "FAT32", "EXFAT", "EXT4", "NTFS", "APFS", "VHD", "EVTX", "LNK", "DSSTORE", "THUMBCACHE"]},

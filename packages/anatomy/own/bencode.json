@@ -1,0 +1,262 @@
+{
+ "name": "Bencode",
+ "category": "data",
+ "exts": [
+  "bencode",
+  "torrent"
+ ],
+ "mime": "application/x-bittorrent",
+ "summary": "Bencode (used in BitTorrent `.torrent` metainfo files) encodes byte strings, signed base-10 integers, lists and dictionaries using printable ASCII delimiters with no whitespace.",
+ "sampleNote": "A 30-byte Bencode dictionary made for this book encoding `{\"a\": 42, \"l\": [1, 2], \"s\": \"CODEX\"}` with keys in sorted raw-byte order. Opening a `.bencode` or `.torrent` file of your own shows its raw bytes; this sheet has no built-in parser for other Bencode files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.bencode",
+   "label": "BEP 3 dictionary with int, list and string (30 bytes)",
+   "bytes": 30,
+   "b64": "ZDE6YWk0MmUxOmxsaTFlaTJlZTE6czU6Q09ERVhl",
+   "model": {
+    "fmt": "bencode",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 1,
+      "k": "hdr",
+      "name": "Start marker",
+      "val": "d",
+      "desc": "Starts a Bencode dictionary; keys must be raw-byte sorted.",
+      "gi": 0
+     },
+     {
+      "o": 1,
+      "n": 3,
+      "k": "str",
+      "name": "Key a",
+      "val": "1:a",
+      "desc": "Length-prefixed string key 'a'.",
+      "gi": 1
+     },
+     {
+      "o": 4,
+      "n": 4,
+      "k": "dat",
+      "name": "Integer 42",
+      "val": "i42e",
+      "desc": "Base-10 signed integer delimited by 'i' and 'e'.",
+      "gi": 1
+     },
+     {
+      "o": 8,
+      "n": 3,
+      "k": "str",
+      "name": "Key l",
+      "val": "1:l",
+      "desc": "Length-prefixed string key 'l'.",
+      "gi": 2
+     },
+     {
+      "o": 11,
+      "n": 1,
+      "k": "hdr",
+      "name": "List start",
+      "val": "l",
+      "desc": "Starts a Bencode list.",
+      "gi": 2
+     },
+     {
+      "o": 12,
+      "n": 3,
+      "k": "dat",
+      "name": "Element 0",
+      "val": "i1e",
+      "desc": "Integer 1.",
+      "gi": 2
+     },
+     {
+      "o": 15,
+      "n": 3,
+      "k": "dat",
+      "name": "Element 1",
+      "val": "i2e",
+      "desc": "Integer 2.",
+      "gi": 2
+     },
+     {
+      "o": 18,
+      "n": 1,
+      "k": "hdr",
+      "name": "List end",
+      "val": "e",
+      "desc": "Closes the list.",
+      "gi": 2
+     },
+     {
+      "o": 19,
+      "n": 3,
+      "k": "str",
+      "name": "Key s",
+      "val": "1:s",
+      "desc": "Length-prefixed string key 's'.",
+      "gi": 3
+     },
+     {
+      "o": 22,
+      "n": 2,
+      "k": "len",
+      "name": "String prefix",
+      "val": "5:",
+      "desc": "Decimal byte length followed by colon.",
+      "gi": 3
+     },
+     {
+      "o": 24,
+      "n": 5,
+      "k": "str",
+      "name": "String value",
+      "val": "CODEX",
+      "desc": "Five raw bytes.",
+      "gi": 3
+     },
+     {
+      "o": 29,
+      "n": 1,
+      "k": "hdr",
+      "name": "End marker",
+      "val": "e",
+      "desc": "Closes the top-level dictionary.",
+      "gi": 4
+     }
+    ],
+    "groups": [
+     {
+      "name": "Dictionary start",
+      "o": 0,
+      "n": 1,
+      "fs": [
+       0
+      ]
+     },
+     {
+      "name": "Entry a (integer 42)",
+      "o": 1,
+      "n": 7,
+      "fs": [
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Entry l (list [1, 2])",
+      "o": 8,
+      "n": 11,
+      "fs": [
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "name": "Entry s (string CODEX)",
+      "o": 19,
+      "n": 10,
+      "fs": [
+       8,
+       9,
+       10
+      ]
+     },
+     {
+      "name": "Dictionary end",
+      "o": 29,
+      "n": 1,
+      "fs": [
+       11
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 1,
+      "say": "A leading 'd' opens a dictionary whose keys must appear in sorted raw-byte order."
+     },
+     {
+      "o": 1,
+      "n": 7,
+      "say": "Key '1:a' holds integer 'i42e' with no leading zeros."
+     },
+     {
+      "o": 8,
+      "n": 11,
+      "say": "Key '1:l' holds list 'l i1e i2e e'."
+     },
+     {
+      "o": 19,
+      "n": 11,
+      "say": "Key '1:s' holds length-prefixed string '5:CODEX', closed by the outer 'e'."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: BitTorrent Enhancement Proposal (BEP) 3, The BitTorrent Protocol Specification. Metainfo files use `.torrent` and `application/x-bittorrent`."
+  ],
+  "mapped": [
+   "Top-level dictionary delimiters `d` and `e` with raw-byte-sorted keys (`1:a`, `1:l`, `1:s`).",
+   "Base-10 integer (`i42e`), list (`l`, `i1e`, `i2e`, `e`) and length-prefixed string (`5:` + `CODEX`)."
+  ],
+  "limits": [
+   "Integers forbid leading zeros (`i03e`) and negative zero (`i-0e`). Only `i0e` is valid for zero.",
+   "Dictionary keys must be byte strings sorted strictly as raw bytes.",
+   "Bencode defines no checksum. In `.torrent` files, the SHA-1 `info_hash` covers the exact bencoded bytes of the `info` dictionary.",
+   "This sheet maps its built-in generated sample only. Opening another Bencode file shows raw bytes."
+  ],
+  "links": [
+   [
+    "BitTorrent BEP 3, The BitTorrent Protocol Specification",
+    "https://www.bittorrent.org/beps/bep_0003.html"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What are the four Bencode types?",
+   "a": "Byte strings (`<len>:<bytes>`), integers (`i<decimal>e`), lists (`l<items>e`) and dictionaries (`d<key><val>…e`)."
+  },
+  {
+   "q": "Why must dictionary keys be sorted?",
+   "a": "So the same dictionary always encodes to one canonical byte sequence, keeping BitTorrent’s `info_hash` stable."
+  },
+  {
+   "q": "Are strings required to be UTF-8?",
+   "a": "Raw Bencode strings are arbitrary byte sequences (for example, `pieces` holds concatenated 20-byte SHA-1 hashes). Text fields in `.torrent` files use UTF-8."
+  },
+  {
+   "q": "Why is `i-0e` invalid?",
+   "a": "BEP 3 forbids negative zero and leading zeros so every integer has one canonical encoding."
+  },
+  {
+   "q": "Does Bencode support booleans or floats?",
+   "a": "No. Only integers, byte strings, lists and dictionaries exist in Bencode."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "BitTorrent BEP 3, The BitTorrent Protocol Specification",
+   "https://www.bittorrent.org/beps/bep_0003.html",
+   "bittorrent.org"
+  ]
+ ],
+ "imhex": [
+  "patterns/bencode.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

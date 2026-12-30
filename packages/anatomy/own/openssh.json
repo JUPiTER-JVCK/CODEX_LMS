@@ -1,0 +1,373 @@
+{
+ "name": "OpenSSH key",
+ "category": "data",
+ "exts": [
+  "key"
+ ],
+ "mime": "application/x-pem-file",
+ "summary": "OpenSSH’s `openssh-key-v1` format wraps a header, an unencrypted list of public keys and a (usually encrypted) padded private key section. This sample is a deterministic throwaway made only for this book — never use it.",
+ "sampleNote": "A 258-byte decoded `openssh-key-v1` Ed25519 payload derived from the plain text seed `CODEX SAMPLE KEY - DO NOT USE IT`. Never use this key. Opening a key file of your own shows its raw bytes; this sheet has no built-in parser for other OpenSSH keys.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample_ed25519",
+   "label": "Unencrypted Ed25519 throwaway payload (258 bytes)",
+   "bytes": 258,
+   "b64": "b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZWQyNTUxOQAAACBmu/jcXyqCtJfOYCLu1WBqDdhMqux6EwzrAATltOuB4QAAAKASNFZ4EjRWeAAAAAtzc2gtZWQyNTUxOQAAACBmu/jcXyqCtJfOYCLu1WBqDdhMqux6EwzrAATltOuB4QAAAEBDT0RFWCBTQU1QTEUgS0VZIC0gRE8gTk9UIFVTRSBJVGa7+NxfKoK0l85gIu7VYGoN2Eyq7HoTDOsABOW064HhAAAAF2NvZGV4LXNhbXBsZS1kby1ub3QtdXNlAQIDBAUG",
+   "model": {
+    "fmt": "openssh",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 15,
+      "k": "sig",
+      "name": "AUTH_MAGIC",
+      "val": "openssh-key-v1\\0",
+      "desc": "15-byte magic identifying OpenSSH private key v1.",
+      "gi": 0
+     },
+     {
+      "o": 15,
+      "n": 4,
+      "k": "len",
+      "name": "Cipher name length",
+      "val": "4 bytes",
+      "desc": "Big-endian uint32 string length.",
+      "gi": 0
+     },
+     {
+      "o": 19,
+      "n": 4,
+      "k": "str",
+      "name": "Cipher name",
+      "val": "none",
+      "desc": "Unencrypted key; do not use for real secrets.",
+      "gi": 0
+     },
+     {
+      "o": 23,
+      "n": 4,
+      "k": "len",
+      "name": "KDF name length",
+      "val": "4 bytes",
+      "desc": "Big-endian uint32 string length.",
+      "gi": 0
+     },
+     {
+      "o": 27,
+      "n": 4,
+      "k": "str",
+      "name": "KDF name",
+      "val": "none",
+      "desc": "No passphrase key derivation function.",
+      "gi": 0
+     },
+     {
+      "o": 31,
+      "n": 4,
+      "k": "len",
+      "name": "KDF options length",
+      "val": "0 bytes",
+      "desc": "Empty options string when kdfname is none.",
+      "gi": 0
+     },
+     {
+      "o": 35,
+      "n": 4,
+      "k": "len",
+      "name": "Number of keys",
+      "val": "1 key",
+      "desc": "Big-endian uint32 key count.",
+      "gi": 0
+     },
+     {
+      "o": 39,
+      "n": 4,
+      "k": "len",
+      "name": "Public blob length",
+      "val": "51 bytes",
+      "desc": "Length of the ssh-ed25519 public key record.",
+      "gi": 1
+     },
+     {
+      "o": 43,
+      "n": 4,
+      "k": "len",
+      "name": "Type length",
+      "val": "11 bytes",
+      "desc": "Length of 'ssh-ed25519'.",
+      "gi": 1
+     },
+     {
+      "o": 47,
+      "n": 11,
+      "k": "str",
+      "name": "Key type",
+      "val": "ssh-ed25519",
+      "desc": "Public key algorithm identifier.",
+      "gi": 1
+     },
+     {
+      "o": 58,
+      "n": 4,
+      "k": "len",
+      "name": "Public key length",
+      "val": "32 bytes",
+      "desc": "Ed25519 public key length.",
+      "gi": 1
+     },
+     {
+      "o": 62,
+      "n": 32,
+      "k": "dat",
+      "name": "Public key",
+      "val": "32-byte Ed25519 point",
+      "desc": "Derived from the throwaway ASCII seed.",
+      "gi": 1
+     },
+     {
+      "o": 94,
+      "n": 4,
+      "k": "len",
+      "name": "Private section length",
+      "val": "160 bytes",
+      "desc": "Multiple of the 8-byte block size for cipher 'none'.",
+      "gi": 2
+     },
+     {
+      "o": 98,
+      "n": 4,
+      "k": "chk",
+      "name": "checkint 1",
+      "val": "0x12345678",
+      "desc": "Random/sample check integer repeated to confirm decryption.",
+      "gi": 2
+     },
+     {
+      "o": 102,
+      "n": 4,
+      "k": "chk",
+      "name": "checkint 2",
+      "val": "0x12345678",
+      "desc": "Must equal checkint 1 after decryption.",
+      "gi": 2
+     },
+     {
+      "o": 106,
+      "n": 4,
+      "k": "len",
+      "name": "Type length",
+      "val": "11 bytes",
+      "desc": "Length of 'ssh-ed25519'.",
+      "gi": 2
+     },
+     {
+      "o": 110,
+      "n": 11,
+      "k": "str",
+      "name": "Key type",
+      "val": "ssh-ed25519",
+      "desc": "Algorithm identifier repeated in private record.",
+      "gi": 2
+     },
+     {
+      "o": 121,
+      "n": 4,
+      "k": "len",
+      "name": "Public key length",
+      "val": "32 bytes",
+      "desc": "Length of the embedded public key copy.",
+      "gi": 2
+     },
+     {
+      "o": 125,
+      "n": 32,
+      "k": "dat",
+      "name": "Public key copy",
+      "val": "32-byte Ed25519 point",
+      "desc": "Matches the public key blob above.",
+      "gi": 2
+     },
+     {
+      "o": 157,
+      "n": 4,
+      "k": "len",
+      "name": "Private key length",
+      "val": "64 bytes",
+      "desc": "Ed25519 private key stores 32-byte seed plus 32-byte public key.",
+      "gi": 2
+     },
+     {
+      "o": 161,
+      "n": 32,
+      "k": "str",
+      "name": "Throwaway seed",
+      "val": "CODEX SAMPLE KEY - DO NOT USE IT",
+      "desc": "Deterministic 32-byte text seed showing this is not a real secret.",
+      "gi": 2
+     },
+     {
+      "o": 193,
+      "n": 32,
+      "k": "dat",
+      "name": "Public key suffix",
+      "val": "32-byte Ed25519 point",
+      "desc": "Second half of the 64-byte OpenSSH Ed25519 private field.",
+      "gi": 2
+     },
+     {
+      "o": 225,
+      "n": 4,
+      "k": "len",
+      "name": "Comment length",
+      "val": "23 bytes",
+      "desc": "Length of the key comment.",
+      "gi": 2
+     },
+     {
+      "o": 229,
+      "n": 23,
+      "k": "str",
+      "name": "Comment",
+      "val": "codex-sample-do-not-use",
+      "desc": "Human-readable key comment.",
+      "gi": 2
+     },
+     {
+      "o": 252,
+      "n": 6,
+      "k": "gap",
+      "name": "Padding",
+      "val": "01 02 03 04 05 06",
+      "desc": "Sequential 1..N bytes padding to an 8-byte boundary.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "OpenSSH header",
+      "o": 0,
+      "n": 39,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "name": "Public key blob",
+      "o": 39,
+      "n": 55,
+      "fs": [
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     {
+      "name": "Private key section",
+      "o": 94,
+      "n": 164,
+      "fs": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 39,
+      "say": "AUTH_MAGIC opens the binary payload inside the armoured PEM block; cipher and KDF are both 'none'."
+     },
+     {
+      "o": 39,
+      "n": 55,
+      "say": "The unencrypted header repeats the ssh-ed25519 public key so readers can extract it without a passphrase."
+     },
+     {
+      "o": 94,
+      "n": 164,
+      "say": "The two matching checkint values verify decryption, followed by the 64-byte Ed25519 private key (throwaway seed + public key), comment and 1..6 padding."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: OpenSSH `PROTOCOL.key` (`v1.4`, 30 March 2024). This sample shows the decoded binary payload stored inside the standard base64 PEM armour. It is a throwaway key derived from plain text — never use it."
+  ],
+  "mapped": [
+   "`openssh-key-v1\\0` magic, cipher `none`, KDF `none`, empty KDF options and key count (`1`).",
+   "Unencrypted `ssh-ed25519` public key blob (51 bytes) carrying the 32-byte Ed25519 public key.",
+   "Private section with matching `checkint` pair (`0x12345678`), repeated key type and public key, 64-byte private field (32-byte text seed + 32-byte public key), comment `codex-sample-do-not-use` and padding `01 02 03 04 05 06`."
+  ],
+  "limits": [
+   "Encrypted keys use a cipher (such as `aes256-ctr` or `aes256-gcm@openssh.com`), `bcrypt` KDF and salt/rounds options. This sample uses `none` for both so every field is readable.",
+   "This sample shows the decoded binary payload stored inside the base64 PEM armour.",
+   "The private seed is the plain text `CODEX SAMPLE KEY - DO NOT USE IT` so anyone can confirm it is not a secret. Never use this key.",
+   "This sheet maps its built-in generated sample only. Opening another OpenSSH key shows raw bytes."
+  ],
+  "links": [
+   [
+    "OpenSSH PROTOCOL.key specification",
+    "https://raw.githubusercontent.com/openssh/openssh-portable/master/PROTOCOL.key"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why are there two `checkint` values?",
+   "a": "Both 32-bit integers are set to the same value before encryption so OpenSSH can quickly confirm that decryption succeeded with the right passphrase."
+  },
+  {
+   "q": "Why is the public key stored twice?",
+   "a": "Once in the unencrypted header (so tools can read the public key without a passphrase) and again inside the private section."
+  },
+  {
+   "q": "Why is the Ed25519 private key field 64 bytes long?",
+   "a": "OpenSSH stores the 32-byte secret seed immediately followed by the 32-byte public key."
+  },
+  {
+   "q": "What are the trailing bytes `01 02 03 04 05 06`?",
+   "a": "Sequential padding bytes starting at `1` that fill the private section to a multiple of the cipher block size (`8` bytes for `none`)."
+  },
+  {
+   "q": "Is this key safe to use?",
+   "a": "No. It is unencrypted and derived from a public text string solely to show the file layout. Never use it."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "OpenSSH PROTOCOL.key specification",
+   "https://raw.githubusercontent.com/openssh/openssh-portable/master/PROTOCOL.key",
+   "raw.githubusercontent.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/openssh.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

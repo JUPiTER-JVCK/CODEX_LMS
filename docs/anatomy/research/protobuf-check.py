@@ -27,7 +27,7 @@ def make_sample():
           "Low three bits give the wire type; upper bits give field number 1. No field name is stored.",
           b[0:1], bits=[
               bit(0, 3, "Wire type", "0 means VARINT.", {0: "VARINT"}),
-              bit(3, 4, "Field number", "Matches field `id = 1` in the .proto schema.", {1: "Field 1"}),
+              bit(3, 4, "Field number", "Matches field id = 1 in the .proto schema.", {1: "Field 1"}),
               bit(7, 1, "Continuation", "0 means the tag fits in one byte.", {0: "Last byte"}),
           ])
     s.add("dat", "Value 150", "150 (base-128 varint)",
@@ -39,7 +39,7 @@ def make_sample():
           "Wire type 2 means a varint length prefix followed by payload bytes.",
           b[3:4], bits=[
               bit(0, 3, "Wire type", "2 means length-delimited (LEN).", {2: "LEN"}),
-              bit(3, 4, "Field number", "Matches field `label = 2` in the .proto schema.", {2: "Field 2"}),
+              bit(3, 4, "Field number", "Matches field label = 2 in the .proto schema.", {2: "Field 2"}),
               bit(7, 1, "Continuation", "0 means the tag fits in one byte.", {0: "Last byte"}),
           ])
     s.add("len", "String length", "5 bytes", "Varint byte length of the UTF-8 string.", b[4:5])
@@ -50,7 +50,7 @@ def make_sample():
           "Booleans use wire type 0 with value 0 or 1.",
           b[10:11], bits=[
               bit(0, 3, "Wire type", "0 means VARINT.", {0: "VARINT"}),
-              bit(3, 4, "Field number", "Matches field `active = 3` in the .proto schema.", {3: "Field 3"}),
+              bit(3, 4, "Field number", "Matches field active = 3 in the .proto schema.", {3: "Field 3"}),
               bit(7, 1, "Continuation", "0 means the tag fits in one byte.", {0: "Last byte"}),
           ])
     s.add("dat", "Boolean value", "1 (true)", "One-byte varint encoding of true.", b[11:12])

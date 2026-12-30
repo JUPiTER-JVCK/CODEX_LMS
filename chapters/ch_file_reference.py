@@ -1,11 +1,11 @@
 from more import *
 
 blocks = [
-    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns where available. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining sixty-nine formats across seven shelves, plus an index to jump to any of the 116 formats in the book.'),
+    P('Every file format in this book has a reference sheet with an interactive byte map, built-in samples, a reading tour, a specification summary, questions and answers, and ImHex patterns where available. Sound, picture, video and compression formats live at the ends of [Sound](#sound/sound-files), [Digital Images](#images/picture-files), [Video](#video/video-files) and [Codes](#codes/codec-files). This chapter holds the remaining seventy-seven formats across seven shelves, plus an index to jump to any of the 124 formats in the book.'),
 
     H2('Find a format', 'find'),
     P('Filter by name, extension or group to jump straight to any format sheet across the book, or open one of the seven general articles below under Reading for all formats.'),
-    INDEX('Search all 116 file formats by name, extension or category, or read the general articles that apply across formats.'),
+    INDEX('Search all 124 file formats by name, extension or category, or read the general articles that apply across formats.'),
 
     H2('Archives and disc images', 'archives'),
     P('Nine formats pack files into a single archive or optical disc image. [File Formats](#formats/direction) explains why ZIP is read from the end and [everyday formats](#formats/everyday) introduces tar; Format Explorer also has interactive labs for [7-Zip](#posters/explorer-sevenzip) and [ISO 9660](#posters/explorer-iso), plus a layout guide for [UDF](#posters/explorer-udf). Pick any format below to inspect its headers, directories and samples.'),
@@ -25,13 +25,14 @@ blocks = [
     SHELF('file-reference#documents', about='Open any of the six document formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
     H2('Data, packets, keys and models', 'data'),
-    P('Nine formats store tables, translations, network captures, certificates and AI model weights. The book teaches columnar storage in [Database Engine](#db-engine/columns), packet captures in [Wireshark](#wireshark/lab), certificates in [PKI and Certificates](#crypto-pki/x509), and model weights in [AI Inference](#ai-inference/gguf) and [Fine-Tuning and LoRA](#ai-train/lora). Pick any format below to inspect its bytes.'),
+    P('Seventeen formats store tables, translations, network captures, keys, serialised data and AI model weights. The book teaches columnar storage in [Database Engine](#db-engine/columns), packet captures in [Wireshark](#wireshark/lab), certificates in [PKI and Certificates](#crypto-pki/x509), and model weights in [AI Inference](#ai-inference/gguf) and [Fine-Tuning and LoRA](#ai-train/lora). Pick any format below to inspect its bytes. For Pickle, **read it, do not run it or load it**; for the throwaway OpenSSH key, **never use it**.'),
     TABLE(['Group', 'Formats', 'Layout and records'], [
         ['Tables', 'SQLite, dBASE DBF, Parquet, InfluxDB TSM', 'B-tree pages (SQLite), 32-byte header and fixed records (DBF), column pages and Thrift footer (Parquet), or CRC-checked time-series blocks (TSM)'],
-        ['Texts, packets and keys', 'gettext MO, PCAP / pcapng, X.509 / PEM', 'String offset tables (MO), timestamped packet blocks (PCAP/pcapng), or PEM-armoured ASN.1 DER trees (X.509)'],
+        ['Texts, packets and keys', 'gettext MO, PCAP / pcapng, X.509 / PEM, ASN.1, OpenSSH key', 'String offset tables (MO), timestamped packet blocks (PCAP/pcapng), PEM-armoured ASN.1 DER trees (X.509), canonical DER TLV records (ASN.1), or openssh-key-v1 public and private blobs (OpenSSH key)'],
+        ['Serialisation', 'Protocol Buffers, BSON, MessagePack, Bencode, Binary plist, Pickle', 'Schema-based varint/LEN tags (Protobuf), length-prefixed typed documents (BSON), single-byte fix* tags (MessagePack), ASCII d/i/l/e tokens (Bencode), indexed object table and trailer (Binary plist), or stack VM opcodes (Pickle)'],
         ['AI models', 'GGUF, Safetensors', 'Key-value metadata and quantised tensor table (GGUF), or JSON header with tensor shapes and byte offsets (Safetensors)'],
     ]),
-    SHELF('file-reference#data', about='Open any of the nine table, packet, certificate or AI model formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
+    SHELF('file-reference#data', about='Open any of the seventeen table, packet, key, serialisation or AI model formats to inspect its bytes, samples, reading tour, specification, questions and patterns.'),
 
     H2('Programs and packages', 'programs'),
     P('Sixteen formats carry compiled code, object files, bytecode, installable packages or firmware images. [File Formats](#formats/executables) and [macOS formats](#formats/mac-formats) introduce ELF, PE and Mach-O, and Format Explorer also has an interactive lab for [Java class](#posters/explorer-class) files. Every program, package and firmware sample here is for inspection only: **read it, do not run it** (and for UF2, **do not flash it**).'),
@@ -93,9 +94,9 @@ blocks = [
 ]
 
 CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte',
-                  'Quick reference to 116 file formats, with interactive byte maps, samples, specifications and reading.', 'formats', 50,
-                  ['Locate any of the 116 file formats by name, extension or category',
-                   'Compare how archives, documents, tables, executables, fonts, 3D models and game data frame their bytes',
+                  'Quick reference to 124 file formats, with interactive byte maps, samples, specifications and reading.', 'formats', 50,
+                  ['Locate any of the 124 file formats by name, extension or category',
+                   'Compare how archives, documents, tables, serialisation, executables, fonts, 3D models and game data frame their bytes',
                    'Inspect binary samples statically with byte maps, reading tours and specifications'],
                   blocks, [
                       ('central directory', 'the index at the end of a ZIP archive that lists every member, its offset and its metadata'),
@@ -104,7 +105,7 @@ CHAPTER = chapter('file-reference', 'File Reference: Every Format, Byte by Byte'
                   part='algo', file='0321-file-reference.gm',
                   needs=['formats'],
                   summary=[
-                      'This chapter holds sixty-nine file-format reference sheets across seven shelves (archives, documents, data, programs, fonts, 3D models and game data) and indexes all 116 formats across the book.',
+                      'This chapter holds seventy-seven file-format reference sheets across seven shelves (archives, documents, data, programs, fonts, 3D models and game data) and indexes all 124 formats across the book.',
                       'The seven general articles that apply across formats live once under Reading for all formats in the index.',
-                      'Program, package and firmware samples are for static inspection only: read them in the byte map, do not run them or flash them.',
+                      'Program, package, firmware and pickle samples are for static inspection only: read them in the byte map, do not run, load or flash them.',
                   ])

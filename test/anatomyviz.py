@@ -430,12 +430,12 @@ def check_index_jumps(browser, track, errors):
 
 
 def check_320px_all_formats(browser, track, errors):
-    """Open all 116 formats at 320 px with every section open and assert no horizontal overflow or stray backticks (C5, A2)."""
+    """Open all 124 formats at 320 px with every section open and assert no horizontal overflow or stray backticks (C5, A2)."""
     import json as _json
     placement_path = Path(__file__).resolve().parents[1] / 'packages/anatomy/placement.json'
     placement = _json.loads(placement_path.read_text(encoding='utf-8'))
     pairs = [(shelf, fid) for shelf, info in placement.items() for grp in info['groups'].values() for fid in grp]
-    assert len(pairs) == 116, f'expected 116 placed formats, got {len(pairs)}'
+    assert len(pairs) == 124, f'expected 124 placed formats, got {len(pairs)}'
     page = browser.new_page(viewport={'width': 320, 'height': 640}, reduced_motion='reduce')
     page.on('request', track)
     page.on('pageerror', lambda error: errors.append(str(error)))
@@ -482,7 +482,7 @@ def check_320px_all_formats(browser, track, errors):
 
 
 def check_own_sheets(browser, track, errors):
-    """Verify all 20 Wave A and Wave B own sheets: credit, no draft markers, warnings, ImHex, Zstd 2nd sample and layout."""
+    """Verify all 28 Wave A, B and C own sheets: credit, no draft markers, warnings, ImHex, Zstd 2nd sample and layout."""
     import base64
     import json as _json
     own_dir = Path(__file__).resolve().parents[1] / 'packages/anatomy/own'
@@ -509,11 +509,23 @@ def check_own_sheets(browser, track, errors):
         ('file-reference#programs', 'rpm', 'RPM', True),
         ('file-reference#programs', 'hex', 'Intel HEX', True),
         ('file-reference#programs', 'uf2', 'UF2', True),
+        # Wave C (8)
+        ('file-reference#data', 'asn1', 'ASN.1', False),
+        ('file-reference#data', 'protobuf', 'Protocol Buffers', True),
+        ('file-reference#data', 'bson', 'BSON', True),
+        ('file-reference#data', 'msgpack', 'MessagePack', True),
+        ('file-reference#data', 'bencode', 'Bencode', True),
+        ('file-reference#data', 'bplist', 'Binary plist', True),
+        ('file-reference#data', 'pickle', 'Pickle', True),
+        ('file-reference#data', 'openssh', 'OpenSSH key', True),
     ]
     for theme, width, height in (('light', 1280, 800), ('dark', 390, 844), ('dark', 320, 640)):
         page = browser.new_page(color_scheme=theme, viewport={'width': width, 'height': height}, reduced_motion='reduce')
         page.on('request', track)
         page.on('pageerror', lambda error: errors.append(str(error)))
+        # Verify Fonts shelf default credit before opening a sheet (all-own shelf)
+        page.goto(BASE + 'file-reference/fonts')
+        expect(page.locator('.an-shelf[data-shelf="file-reference#fonts"] .an-credit')).to_have_text('Sheets made for this book.')
         for shelf_id, key, name, has_imhex in cases:
             page.goto(BASE + shelf_id.replace('#', '/'))
             shelf = page.locator(f'.an-shelf[data-shelf="{shelf_id}"]')
@@ -533,6 +545,7 @@ def check_own_sheets(browser, track, errors):
                     hasRawNote: /raw bytes/i.test(txt),
                     hasNoRun: /read it, do not run it/i.test(txt),
                     hasNoFlash: /do not flash it/i.test(txt),
+                    hasNeverUse: /never use/i.test(txt),
                     patterns: s.querySelectorAll('.an-pattern-item').length,
                     sw: s.scrollWidth, cw: s.clientWidth,
                     dsw: document.documentElement.scrollWidth, dcw: document.documentElement.clientWidth,
@@ -541,10 +554,12 @@ def check_own_sheets(browser, track, errors):
             assert info['credit'] == 'Sheet made for this book.', f'{key}: {info["credit"]}'
             assert not info['hasBad'], f'{key} contains draft marker'
             assert info['hasRawNote'], f'{key} missing raw-byte note'
-            if key in ('pyc', 'dex', 'rpm', 'uf2'):
+            if key in ('pyc', 'dex', 'rpm', 'uf2', 'pickle'):
                 assert info['hasNoRun'], f'{key} missing do-not-run note'
             if key == 'uf2':
                 assert info['hasNoFlash'], f'{key} missing do-not-flash note'
+            if key == 'openssh':
+                assert info['hasNeverUse'], f'{key} missing never-use warning'
             assert (info['patterns'] > 0) == has_imhex, f'{key} patterns={info["patterns"]} expected={has_imhex}'
             assert info['sw'] <= info['cw'] + 1 and info['dsw'] <= info['dcw'] + 1, f'{key} ({width}px) overflow {info}'
             if theme == 'light' and key == 'zstd':
@@ -623,7 +638,7 @@ def main():
 
     assert not errors, errors
     assert not outside, outside
-    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps, 116x320px and Wave A+B passed in Chromium')
+    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps, 124x320px and Wave A+B+C passed in Chromium')
 
 
 if __name__ == '__main__':

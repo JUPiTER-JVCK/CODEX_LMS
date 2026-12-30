@@ -37,7 +37,7 @@ def make_sample():
 
     s.group("UTF8String (Hi)")
     s.add("hdr", "UTF8String tag", "0x0C (Universal, primitive, tag 12)", "Starts a UTF-8 text string.", b[15:16])
-    s.add("len", "UTF8String length", "2 bytes", "UTF-8 byte count.", b[16:17])
+    s.add("len", "UTF8String length", "2 bytes", "Byte count of the UTF-8 string.", b[16:17])
     s.add("str", "UTF8String value", "Hi", "Two UTF-8 characters.", b[17:19])
 
     s.group("NULL")

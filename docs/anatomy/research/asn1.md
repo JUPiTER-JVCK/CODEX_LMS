@@ -29,7 +29,7 @@ Run `python3 docs/anatomy/research/asn1-check.py` to emit and check this specime
 | 9 | 1 | len | OCTET STRING length | [TESTED] 5 bytes. Byte length of the octet string. |
 | 10 | 5 | dat | OCTET STRING value | [TESTED] CODEX. Five bytes: 43 4F 44 45 58. |
 | 15 | 1 | hdr | UTF8String tag | [TESTED] 0x0C (Universal, primitive, tag 12). Starts a UTF-8 text string. |
-| 16 | 1 | len | UTF8String length | [TESTED] 2 bytes. UTF-8 byte count. |
+| 16 | 1 | len | UTF8String length | [TESTED] 2 bytes. Byte count of the UTF-8 string. |
 | 17 | 2 | str | UTF8String value | [TESTED] Hi. Two UTF-8 characters. |
 | 19 | 1 | hdr | NULL tag | [TESTED] 0x05 (Universal, primitive, tag 5). Starts a NULL value. |
 | 20 | 1 | len | NULL length | [TESTED] 0 bytes. NULL always has zero content bytes. |

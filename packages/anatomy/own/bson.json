@@ -1,0 +1,262 @@
+{
+ "name": "BSON",
+ "category": "data",
+ "exts": [
+  "bson"
+ ],
+ "mime": "application/bson",
+ "summary": "Binary JSON (BSON) stores ordered key-value pairs in a length-prefixed document. Every field carries a one-byte type tag, a NUL-terminated key name and a typed little-endian value.",
+ "sampleNote": "A 31-byte BSON 1.1 document made for this book encoding `{\"a\": 42, \"hi\": \"CODEX\", \"ok\": true}`. Opening a `.bson` file of your own shows its raw bytes; this sheet has no built-in parser for other BSON files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.bson",
+   "label": "BSON 1.1 document with 3 fields (31 bytes)",
+   "bytes": 31,
+   "b64": "HwAAABBhACoAAAACaGkABgAAAENPREVYAAhvawABAA==",
+   "model": {
+    "fmt": "bson",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "len",
+      "name": "Document size",
+      "val": "31 bytes",
+      "desc": "Little-endian int32 giving the total document byte length.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 1,
+      "k": "hdr",
+      "name": "Type byte",
+      "val": "0x10 (int32)",
+      "desc": "BSON element type 16 selects a 32-bit signed integer.",
+      "gi": 1
+     },
+     {
+      "o": 5,
+      "n": 2,
+      "k": "str",
+      "name": "Key name",
+      "val": "a",
+      "desc": "NUL-terminated C string key.",
+      "gi": 1
+     },
+     {
+      "o": 7,
+      "n": 4,
+      "k": "dat",
+      "name": "int32 value",
+      "val": "42",
+      "desc": "Little-endian signed 32-bit integer.",
+      "gi": 1
+     },
+     {
+      "o": 11,
+      "n": 1,
+      "k": "hdr",
+      "name": "Type byte",
+      "val": "0x02 (string)",
+      "desc": "BSON element type 2 selects a length-prefixed UTF-8 string.",
+      "gi": 2
+     },
+     {
+      "o": 12,
+      "n": 3,
+      "k": "str",
+      "name": "Key name",
+      "val": "hi",
+      "desc": "NUL-terminated C string key.",
+      "gi": 2
+     },
+     {
+      "o": 15,
+      "n": 4,
+      "k": "len",
+      "name": "String length",
+      "val": "6 bytes",
+      "desc": "Includes the trailing NUL byte.",
+      "gi": 2
+     },
+     {
+      "o": 19,
+      "n": 6,
+      "k": "str",
+      "name": "String value",
+      "val": "CODEX",
+      "desc": "Five UTF-8 bytes plus a terminating NUL byte.",
+      "gi": 2
+     },
+     {
+      "o": 25,
+      "n": 1,
+      "k": "hdr",
+      "name": "Type byte",
+      "val": "0x08 (boolean)",
+      "desc": "BSON element type 8 selects a one-byte boolean.",
+      "gi": 3
+     },
+     {
+      "o": 26,
+      "n": 3,
+      "k": "str",
+      "name": "Key name",
+      "val": "ok",
+      "desc": "NUL-terminated C string key.",
+      "gi": 3
+     },
+     {
+      "o": 29,
+      "n": 1,
+      "k": "dat",
+      "name": "Boolean value",
+      "val": "0x01 (true)",
+      "desc": "0x00 is false and 0x01 is true.",
+      "gi": 3
+     },
+     {
+      "o": 30,
+      "n": 1,
+      "k": "hdr",
+      "name": "End byte",
+      "val": "0x00",
+      "desc": "Marks the end of the BSON element list.",
+      "gi": 4
+     }
+    ],
+    "groups": [
+     {
+      "name": "Document header",
+      "o": 0,
+      "n": 4,
+      "fs": [
+       0
+      ]
+     },
+     {
+      "name": "Element a (int32)",
+      "o": 4,
+      "n": 7,
+      "fs": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Element hi (string)",
+      "o": 11,
+      "n": 14,
+      "fs": [
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "name": "Element ok (boolean)",
+      "o": 25,
+      "n": 5,
+      "fs": [
+       8,
+       9,
+       10
+      ]
+     },
+     {
+      "name": "Document terminator",
+      "o": 30,
+      "n": 1,
+      "fs": [
+       11
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 4,
+      "say": "Every BSON document starts with its total little-endian int32 byte size (31)."
+     },
+     {
+      "o": 4,
+      "n": 7,
+      "say": "Type 0x10, key 'a\\0' and little-endian int32 value 42."
+     },
+     {
+      "o": 11,
+      "n": 14,
+      "say": "Type 0x02, key 'hi\\0', length 6 (including the NUL) and 'CODEX\\0'."
+     },
+     {
+      "o": 25,
+      "n": 6,
+      "say": "Type 0x08, key 'ok\\0' and value 0x01 (true), then the 0x00 document end byte."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: BSON Specification Version 1.1. Files commonly use `.bson` and `application/bson`."
+  ],
+  "mapped": [
+   "4-byte little-endian document size (`31 bytes`).",
+   "Elements for `a` (`0x10` `int32` = `42`), `hi` (`0x02` `string` = `CODEX` with length `6` including NUL) and `ok` (`0x08` `boolean` = `0x01`).",
+   "Trailing `0x00` document end byte."
+  ],
+  "limits": [
+   "All multi-byte integers are little-endian. String lengths include the trailing `0x00` byte.",
+   "Arrays are encoded as documents whose string keys are sequential decimal indices (`\"0\"`, `\"1\"`, …).",
+   "This sample shows `int32`, `string` and `boolean` elements only, with no nested documents, arrays, `ObjectId` or `Decimal128`.",
+   "This sheet maps its built-in generated sample only. Opening another BSON file shows raw bytes."
+  ],
+  "links": [
+   [
+    "BSON Specification Version 1.1",
+    "https://bsonspec.org/spec.html"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why does a BSON document start with its total size?",
+   "a": "Storing the little-endian `int32` byte length up front lets a reader skip an entire document or embedded subdocument in constant time."
+  },
+  {
+   "q": "What does the string length count?",
+   "a": "The UTF-8 byte count plus one for the trailing NUL byte (`0x00`). Here `\"CODEX\"` has length `6`."
+  },
+  {
+   "q": "How are keys encoded?",
+   "a": "As `cstring` values: UTF-8 bytes without embedded NUL bytes, followed by `0x00`."
+  },
+  {
+   "q": "What ends the element list?",
+   "a": "A single `0x00` byte at the end of the document, counted inside the document length."
+  },
+  {
+   "q": "Does BSON include a checksum?",
+   "a": "No. It relies on the surrounding protocol or storage layer for integrity checking."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "BSON Specification Version 1.1",
+   "https://bsonspec.org/spec.html",
+   "bsonspec.org"
+  ]
+ ],
+ "imhex": [
+  "patterns/bson.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}
