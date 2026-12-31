@@ -91,7 +91,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 1C | Repository: folder map, unused script, set-up script | 0 | done | Part 1C commit |
 | 1D | Three posters | 0 | done | Part 1D commit |
 | 1E | Settled rows and out-of-date notes | 1A to 1D | done | Part 1E commit |
-| 2A | Safari S1 to S8 | 0 | todo | |
+| 2A | Safari S1 to S8 | 0 | waiting | Part 2A commit |
 | 2B | Cookie presets in Safari | 0 | todo | |
 | 2C | Mac steps in six chapters | 0 | todo | |
 | 2D | Correct the text from the results | 2A to 2C | todo | |
@@ -119,6 +119,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 1C | Added the folder map and Mac setup instructions. `git grep -w fix_ascii` found only plan references and the script’s own help. The branch-independent copy passed `bash -n`. |
 | 31 December 2026 | Codex | 1D | Inspected the three CC BY 4.0 originals at `669facb`. Pillow 13.0.0 converted the additions in isolation. The previous 126 AVIFs are byte-identical. |
 | 31 December 2026 | Codex | 1E | Closed the fixed and decided rows and updated the waiting list. The Stanford HTTPS connection returned no HTTP status, so the link stays on the list. |
+| 31 December 2026 | Codex | 2A | Recorded desktop Safari checks in [mac-checks.md](mac-checks.md). The S7 HTTP control ran. HTTPS awaits the visit-only certificate decision. The S4 test worker was removed. |
 
 ## Phase 0: local set-up
 
