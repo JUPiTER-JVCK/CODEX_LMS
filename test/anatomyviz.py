@@ -429,6 +429,127 @@ def check_index_jumps(browser, track, errors):
         page.close()
 
 
+def check_pattern_index(browser, track, errors):
+    """Verify pattern coverage, filtering, keyboard access and offline behaviour."""
+    import json
+
+    root = Path(__file__).resolve().parents[1]
+    anatomy = root / 'packages/anatomy'
+    topics = json.loads((anatomy / 'imhex.json').read_text())
+    all_files = {file for files in topics.values() for file in files}
+    sheet_files = {
+        file
+        for path in [anatomy / 'formats.json', *anatomy.glob('own/*.json')]
+        for sheet in (json.loads(path.read_text()).values() if path.name == 'formats.json'
+                      else [json.loads(path.read_text())])
+        for file in sheet.get('imhex', ())
+    }
+    categories = {'Images': (25, 5), 'Video': (7, 5), 'Sound': (9, 9),
+                  'Codecs': (10, 3), 'File formats': (88, 143)}
+    for width in (1280, 390):
+        context = browser.new_context(viewport={'width': width, 'height': 844},
+                                      reduced_motion='reduce', accept_downloads=True)
+        page = context.new_page()
+        page.on('request', track)
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(BASE + 'file-reference/find')
+        index = page.locator('.an-index')
+        sheet_buttons = index.locator('.an-sheet-choices button')
+        pattern_buttons = index.locator('.an-pattern-choices button')
+        expect(sheet_buttons).to_have_count(135)
+        expect(pattern_buttons).to_have_count(165)
+        expect(index.locator('.an-index-count')).to_have_text('135 formats · 165 more as ImHex patterns')
+        pattern_files = set()
+        for topic in pattern_buttons.evaluate_all('buttons => buttons.map(button => button.dataset.topic)'):
+            pattern_files.update(topics[topic])
+        assert len(sheet_files) == 82 and len(pattern_files) == 230
+        assert sheet_files.isdisjoint(pattern_files)
+        assert sheet_files | pattern_files == all_files and len(all_files) == 312
+
+        page.evaluate("""() => {
+            const unpack = window.__pack;
+            window.imhexCalls = 0;
+            window.__pack = name => {
+                if (name === 'sheets-imhex') window.imhexCalls++;
+                return unpack(name);
+            };
+        }""")
+        filters = index.get_by_role('group', name='Format categories')
+        search = index.get_by_role('searchbox', name='Search formats')
+        for name, (sheets, patterns) in categories.items():
+            control = filters.get_by_role('button', name=name, exact=True)
+            expect(control).to_have_attribute('aria-pressed', 'false')
+            control.focus()
+            page.keyboard.press('Space')
+            expect(control).to_have_attribute('aria-pressed', 'true')
+            expect(sheet_buttons).to_have_count(sheets)
+            expect(pattern_buttons).to_have_count(patterns)
+            if name in ('Sound', 'Codecs'):
+                expect(sheet_buttons.get_by_text('FLAC', exact=True)).to_be_visible()
+                search.fill('FLAC')
+                expect(sheet_buttons).to_have_count(1)
+                expect(pattern_buttons).to_have_count(0)
+                search.clear()
+        filters.get_by_role('button', name='All', exact=True).click()
+        expect(sheet_buttons).to_have_count(135)
+        expect(pattern_buttons).to_have_count(165)
+        assert page.evaluate('window.imhexCalls') == 0
+
+        search.fill('APE')
+        ape = pattern_buttons.get_by_text('APE (ImHex pattern)', exact=True)
+        ape.focus()
+        page.keyboard.press('Enter')
+        panel = index.locator('.an-index-pattern')
+        expect(panel.get_by_role('heading', name='APE', exact=True)).to_be_focused()
+        ape_file, = topics['Audio/APE']
+        expect(panel.locator('summary')).to_have_text('ImHex · ' + ape_file)
+        expect(panel.locator('code')).not_to_be_empty()
+        expect(panel.get_by_role('link', name='Pattern source')).to_have_attribute('href', re.compile(re.escape(ape_file) + '$'))
+        expect(panel).to_contain_text('GPL-2.0')
+        licence = panel.get_by_role('button', name='Full licence text')
+        licence.focus()
+        page.keyboard.press('Enter')
+        expect(licence).to_have_attribute('aria-expanded', 'true')
+        expect(panel.locator('.an-licence')).to_be_visible()
+        filename = ape_file.rsplit('/', 1)[1]
+        with page.expect_download() as download:
+            panel.get_by_role('button', name='Download ' + filename).click()
+        assert download.value.suggested_filename == filename
+        assert Path(download.value.path()).read_text() == panel.locator('code').text_content()
+
+        search.fill('Final Fantasy X')
+        pattern_buttons.get_by_text('Final Fantasy X (ImHex pattern)', exact=True).click()
+        expect(panel.get_by_role('heading', name='Final Fantasy X', exact=True)).to_be_focused()
+        expect(panel.get_by_role('heading', name='APE', exact=True)).to_have_count(0)
+        expect(panel.locator('summary')).to_have_count(28)
+        assert page.evaluate('window.imhexCalls') == 1
+        search.fill('no such format xyz')
+        expect(index).to_contain_text('No format matches')
+        context.close()
+
+    page = browser.new_page(viewport={'width': 320, 'height': 844}, reduced_motion='reduce')
+    page.on('request', track)
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(BASE + 'file-reference/find')
+    index = page.locator('.an-index')
+    expect(index.locator('.an-pattern-choices button')).to_have_count(165)
+    check_layout_without_sheet = '() => document.documentElement.scrollWidth <= innerWidth'
+    assert page.evaluate(check_layout_without_sheet)
+    page.evaluate("""() => {
+        const unpack = window.__pack;
+        window.__pack = name => name === 'sheets-imhex'
+            ? Promise.reject(new Error('Pack omitted from this copy.')) : unpack(name);
+    }""")
+    index.get_by_role('searchbox').fill('APE')
+    index.get_by_role('button', name='APE (ImHex pattern)', exact=True).click()
+    expect(index.locator('.an-index-pattern')).to_contain_text('The pattern is unavailable.')
+    assert page.evaluate(check_layout_without_sheet)
+    index.get_by_role('searchbox').fill('WAV')
+    index.get_by_role('button', name='WAV', exact=True).click()
+    expect(page.locator('.an-sheet-title')).to_have_text('WAV')
+    page.close()
+
+
 def check_format_counts_sync(browser, track, errors):
     """Verify file-reference caption, opening picture and text all match the format count in placement.json."""
     import json as _json
@@ -753,6 +874,7 @@ def main():
             page.close()
 
         check_sheet_links(browser, track, errors)
+        check_pattern_index(browser, track, errors)
         check_index_jumps(browser, track, errors)
         check_format_counts_sync(browser, track, errors)
         check_320px_all_formats(browser, track, errors)
@@ -767,7 +889,7 @@ def main():
 
     assert not errors, errors
     assert not outside, outside
-    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, index jumps, 135x320px and Wave A+B+C+D passed in Chromium')
+    print('20 shelf selections, AAC views, local uploads, PNG/ZIP checks, BMP pixels, cross-links, pattern index, index jumps, 135x320px and Wave A+B+C+D passed in Chromium')
 
 
 if __name__ == '__main__':
