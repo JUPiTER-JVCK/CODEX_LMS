@@ -21,7 +21,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 1A | [`docs/README.md`](#task-1-the-state-of-every-plan) | 0 | done | `ccbda798` |
 | 1B | Status lines of six plans | 1A | done | `d941cd13` |
 | 1C | `CLAUDE.md` and `AGENTS.md` | 1A | done | `0198a939` |
-| 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | todo | |
+| 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | doing | |
 | 2B | Index: one shared pattern loader | 0 | todo | |
 | 2C | Index: buttons, filters and panel, with the test | 2A, 2B | todo | |
 | 2D | Index: text, `SHEET.md`, pictures | 2C | todo | |
