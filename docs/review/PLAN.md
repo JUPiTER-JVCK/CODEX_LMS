@@ -25,7 +25,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 2B | Index: one shared pattern loader | 0 | done | `a1f2357b` |
 | 2C | Index: buttons, filters and panel, with the test | 2A, 2B | done | `d7aa05f3` |
 | 2D | Index: text, `SHEET.md`, pictures | 2C | done | `ea0e0f17` |
-| 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | doing | |
+| 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | done | `0ca041d9` |
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | todo | |
 | 4B | Wiki | 3 | todo | |
 | 4C | Package documents | 0 | todo | |
@@ -74,6 +74,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 2B | The rebuilt book passed test/anatomyviz.py in Chromium with sheets using the shared lazy loader. |
 | 31 December 2026 | Codex | 2C | The focused browser test failed before implementation and passed after it. All seven index checks and the full anatomy suite passed. The anatomy CI job uses committed dist until Part 7A. |
 | 31 December 2026 | Codex | 2D | Anatomy, Chromium accessibility, offline, UI polish, UI style and npm passed. Links had one scroll timing failure: the same assertion failed on main at 262 px and passed on an isolated PR build at 62 px. The other link checks passed, including all 378 redirects. WebKit NOT RUN locally. Reviewed PR screenshots in light, dark and at 390 px. pub.html is 15,281,935 bytes. |
+| 31 December 2026 | Codex | 3 | npm run fileanatomy reproduced the committed pack. A temporary correction changed it and the CI diff failed. Restoring the correction reproduced the original pack again. |
 
 ## Contents
 
@@ -355,9 +356,9 @@ patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", file
 
 `packages/fileanatomy/` makes `src/packs/anatomy.js.gz`. It is a different package from `packages/anatomy/`, and has no `package.json` of its own.
 
-- [ ] In the root `package.json`, beside `"anatomy"`: `"fileanatomy": "node packages/fileanatomy/build.mjs"`.
-- [ ] Run `npm run fileanatomy`. It must print `(unchanged)`, and `git diff --exit-code -- src/packs/anatomy.js.gz` must pass. **If the pack changes, stop and find out why.** Do not commit a new pack without telling Gotti.
-- [ ] In `.github/workflows/ci.yml`, job `labs`, after "File anatomy packs and placement are up to date":
+- [x] In the root `package.json`, beside `"anatomy"`: `"fileanatomy": "node packages/fileanatomy/build.mjs"`.
+- [x] Run `npm run fileanatomy`. It must print `(unchanged)`, and `git diff --exit-code -- src/packs/anatomy.js.gz` must pass. **If the pack changes, stop and find out why.** Do not commit a new pack without telling Gotti.
+- [x] In `.github/workflows/ci.yml`, job `labs`, after "File anatomy packs and placement are up to date":
 
 ```yaml
       - name: The Format Explorer pack is up to date
@@ -366,7 +367,7 @@ patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", file
           git diff --exit-code -- src/packs/anatomy.js.gz
 ```
 
-- [ ] Prove that it can fail: change one string in `packages/fileanatomy/corrections.mjs`, run both commands, see the difference, and undo the change.
+- [x] Prove that it can fail: change one string in `packages/fileanatomy/corrections.mjs`, run both commands, see the difference, and undo the change.
 
 ---
 
