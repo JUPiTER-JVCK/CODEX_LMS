@@ -16,3 +16,20 @@ The debug page came from the chapter’s files and both picker pages came from `
 | S6 · Temporal | Safari 26.6.2 raised `ReferenceError: Can't find variable: Temporal` at line 11, column 21 | `Temporal.Now.plainDateISO()` succeeded and the fixture printed `today 2026-12-31`. A first reconstruction attempt used string concatenation and called `PlainDate.valueOf`, so the fixture was corrected to use a template literal and rerun. | Keep the historical error and record that the API now works in this Safari version. |
 | S7 · Mixed content | Compare the HTTP control with a loopback HTTPS page and a host-name HTTPS page | The HTTP control printed `loaded http script`. Both HTTPS cases are NOT RUN pending a visit-only certificate decision. Safari showed a certificate warning. | Keep the HTTPS recordings open. |
 | S8 · Responsive Design Mode | The mode opens. Record the viewport and simulator option. | The mode opened with a custom 75 × 75 CSS-pixel viewport at 2× pixel ratio. The `Open with Simulator` control was present. | Record the mode and simulator option. |
+
+## 2B · Set-Cookie workbench
+
+Safari 27.3.1 received the eight exact workbench headers over loopback HTTP in a private window. Storage and a follow-up request to `/account/check` agreed on the retained presets.
+
+| Preset | What the HTTP run showed |
+| --- | --- |
+| Login session | Absent. This host-only `Secure` cookie was refused over HTTP. |
+| Preference | Retained with `SameSite=Lax` and the configured one-year expiry. |
+| Tracking ID | Absent. The preset’s domain also differs from the loopback host, so this result cannot isolate the `Secure` attribute. |
+| Cross-site widget | Absent. This host-only `Secure` cookie was refused over HTTP. |
+| No attributes | Retained as a session cookie with default path `/account` and no stored SameSite attribute. |
+| Mistake · None without Secure | Retained as a session cookie. Storage showed a dash in SameSite. This run did not measure cross-site delivery. |
+| Mistake · Someone else’s domain | Absent. |
+| Mistake · __Host- with Domain | Absent. The loopback run also supplies a mismatched domain and uses HTTP, so it cannot isolate the prefix rule. |
+
+The two host-only Secure presets support the plain-HTTP finding for Safari 27.3.1 as well as the chapter’s older Safari observation. The None-without-Secure result supports separating cookie retention from cross-site delivery. HTTPS is NOT RUN pending a visit-only certificate decision.
