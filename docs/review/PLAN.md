@@ -25,7 +25,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 2B | Index: one shared pattern loader | 0 | done | `a1f2357b` |
 | 2C | Index: buttons, filters and panel, with the test | 2A, 2B | done | `d7aa05f3` |
 | 2D | Index: text, `SHEET.md`, pictures | 2C | done | `ea0e0f17` |
-| 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | todo | |
+| 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | doing | |
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | todo | |
 | 4B | Wiki | 3 | todo | |
 | 4C | Package documents | 0 | todo | |
