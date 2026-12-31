@@ -17,7 +17,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | Part | What | Needs | State | Commit |
 | --- | --- | --- | --- | --- |
 | 0 | [Set up](#task-0-set-up) (repeat on every new machine) | – | – | – |
-| 5C | [Timing test](#part-5c-the-timing-test-testsoundpy). **First, or CI stays red at random** | 0 | todo | |
+| 5C | [Timing test](#part-5c-the-timing-test-testsoundpy). **First, or CI stays red at random** | 0 | doing | |
 | 1A | [`docs/README.md`](#task-1-the-state-of-every-plan) | 0 | todo | |
 | 1B | Status lines of six plans | 1A | todo | |
 | 1C | `CLAUDE.md` and `AGENTS.md` | 1A | todo | |
