@@ -31,7 +31,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 4C | Package documents | 0 | done | `6bfc3692` |
 | 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | done | `9abb59ed` |
 | 5B | Practice terminal | 0 | done | `de223cc9` |
-| 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | doing | |
+| 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | done | `f7bee66a` |
 | 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | todo | |
 | 7B | Independent review (another agent) | 7A | todo | |
 | 7C | Pull request and **Gate A** | 7B | todo | |
@@ -80,6 +80,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 4C | Documentation sync, Phase 9 audit and consistency checks passed. |
 | 31 December 2026 | Codex | 5A | The ledger check passed after adding rows for the two affected tables. All 185 opening pictures passed artviz, and the three Bit pictures were reviewed in light and dark. Loopback binding also covers the runnable Python Modules example. |
 | 31 December 2026 | Codex | 5B | Seven new simulator cases failed first and passed after the fixes. Redirection and ledger checks passed. Number and count spacing checked against Apple BSD source, macOS execution NOT RUN. |
+| 31 December 2026 | Codex | 6 | All 70 original rows and sources are present, with the new media row and both Gate A questions. The terminal options and the remaining ML project are recorded on their respective mixed rows. |
 
 ## Contents
 
@@ -477,8 +478,8 @@ Seen on 31 December 2026 with Node, in a folder with the files named here:
 
 **Rewrite** `docs/restructure/later.md`. It has 70 rows. Work from top to bottom and push after every 20 rows; until all are sorted, keep the rest in a table **Not sorted yet**.
 
-- [ ] Three tables: **Open**, **Done**, **Dropped**. Keep every idea and its source. Open rows get a size (small, medium, large). Done rows name the proof. Dropped rows name the decision.
-- [ ] Compare every row with the book of today. The review found the following. Confirm each one:
+- [x] Three tables: **Open**, **Done**, **Dropped**. Keep every idea and its source. Open rows get a size (small, medium, large). Done rows name the proof. Dropped rows name the decision.
+- [x] Compare every row with the book of today. The review found the following. Confirm each one:
 
 | Row | Probable state |
 | --- | --- |
@@ -493,8 +494,8 @@ Seen on 31 December 2026 with Node, in a folder with the files named here:
 | pictures of `code-hello`, `code-loops`, `code-objects`; `js-deeper` without `--bind`; four options in `sim.js` | done by Task 5 |
 | install lines for `awscli` and `kind` | open, small: no chapter has either |
 
-- [ ] Add one row from `docs/media/PLAN.md`, Phase 4: on a very busy machine, the smooth scroll to a result is sometimes lost in the labs of `winad` and `forensics`.
-- [ ] Add a short list, **Questions for Gotti**:
+- [x] Add one row from `docs/media/PLAN.md`, Phase 4: on a very busy machine, the smooth scroll to a result is sometimes lost in the labs of `winad` and `forensics`.
+- [x] Add a short list, **Questions for Gotti**:
   - Rule 2 in `CLAUDE.md` allows only `badssl.com` and `toscrape.com` as practice sites. Commands in the book also contact other sites: `developer.apple.com` (`xml/mac`), `example.com` (`capture`, the trace-url project and others), and, found by the second review, `api.github.com`, `github.com`, `raw.githubusercontent.com`, `captive.apple.com`, `www.apple.com`, `rdap.org`, `www.iana.org`, `stat.ripe.net` and `cloudflare.com`. Does the rule mean only sites that a reader practises on, so that one ordinary request to a public service is allowed? Or should they be replaced? **Change none yourself.**
   - Which open rows should become the next plan?
 
