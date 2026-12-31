@@ -86,7 +86,7 @@ The build derives these lists from `placement.json`, the format catalogue and `i
 
 ## Sheets of our own
 
-The 40 formats marked `write` in `coverage.csv` have no parser. Each is one program in `tools/anatomy_own/KEY.py` that writes the sample and its fields **in the same step**, so that they cannot disagree, into `packages/anatomy/own/KEY.json`: the same keys as an entry of `sheets-data.json`, and in each sample a `model` with `fields`, `groups` and `tour`. `build.mjs` merges them; the sheet uses `sample.model` instead of `open()`. A file that the reader opens is then shown as raw bytes, and the sheet says so. A test checks that the fields cover each sample without a hole and that `--check` reproduces every file.
+The 39 formats marked `write` in `coverage.csv` have no parser. Each is one program in `tools/anatomy_own/KEY.py` that writes the sample and its fields **in the same step**, so that they cannot disagree, into `packages/anatomy/own/KEY.json`: the same keys as an entry of `sheets-data.json`, and in each sample a `model` with `fields`, `groups` and `tour`. `build.mjs` merges them; the sheet uses `sample.model` instead of `open()`. A file that the reader opens is then shown as raw bytes, and the sheet says so. A test checks that the fields cover each sample without a hole and that `--check` reproduces every file.
 
 ## Tests that must exist
 
