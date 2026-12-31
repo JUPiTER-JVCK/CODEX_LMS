@@ -1,29 +1,46 @@
 # Later
 
-New ideas during the content freeze (D14), and sections that still seem misplaced once Phase 4 has begun. Gotti gets this list after the release.
+Ideas recorded during the content freeze (D14) and subsequent reviews.
+
+## Open
+
+| Idea | Where it came from | Size | Current state |
+| --- | --- | --- | --- |
+| welcome has no section 'See it for real'. As an orientation chapter it may not need one. | Phase 4 wave 1, U01 | Medium |  |
+| setup has no section 'See it for real'. The whole chapter happens on the reader's Mac. | Phase 4 wave 1, U01 | Medium |  |
+| welcome/map: the tip 'Short on time?' could give two or three short paths by aim. The one path leaves out zsh-basics, which explains wildcards and quoting. | Phase 4 wave 1, audit U01 | Small |  |
+| welcome/legend explains sixteen kinds of elements in one table before the reader has seen most of them. Fewer rows, with the rest where each kind first appears, would shorten the way to setup. | Phase 4 wave 1, audit U01 | Small |  |
+| setup/lab: the box 'Do not create ~/lab yourself' stands in setup/pycharm and would do its work better directly before the Lab Kit. | Phase 4 wave 1, audit U01 | Small |  |
+| labScript() in src/engine.js: leave out the first line of the Lab Kit, a comment, or move it into the function, so that pasting it prints no error. Then the sentence on `zsh: command not found: #` in setup/lab goes too. | Phase 4 wave 1, second reader of U01, R4 | Small |  |
+| `computers` and `zsh-basics` have no section "See it for real". | Phase 4 wave 1, U02b | Medium |  |
+| `computers`: two or three conversions with pencil and paper; since the Python exercises moved, no exercise on binary numbers is left. | Phase 4 wave 1, U02b, audit U02a | Small |  |
+| `computers/numbers`: a small lab for byte order, the only idea of the chapter without one. | Phase 4 wave 1, U02b, audit U02a | Medium |  |
+| `zsh-basics`: missions for its practice terminal; `files` and `pipes` have them. | Phase 4 wave 1, U02b, audit U02a | Medium |  |
+| `pipes` and `text` have no "See it for real" section. | Phase 4 wave 1, U02c | Medium |  |
+| `text/shape` covers eleven tools, but its heading names six. | Phase 4 wave 1, U02c | Small |  |
+| `scripting`: an exercise that turns `triage.zsh` from `pipes` into a tool with options, as `pipes` promises. | Phase 4 wave 1, U02c | Medium |  |
+| Missing in `src/sim.js`: here-documents, `>\|`, `find -print0`, `$pipestatus`, and any effect of `setopt pipefail` and `NO_CLOBBER`; the commands `join`, `fold`, `fmt`, `jq`, `xxd`, `base64`, `rg`, `fzf`. Wrong: `nl -ba` prints nothing, `uniq -f 1` takes `1` for a file, `grep --include` is refused, `paste - - -` prints each line three times. When one is mended, the paragraphs in `pipes/sim` and `text/sim` have to follow. | Phase 4 wave 1, U02c, second reader | Large | Part 5B fixed the four option cases in `test/sim_options.js`. The remaining simulator features are open. |
+| `scripting`: a note on which sections are enough for a first reading (first, vars, tests, loops). | Phase 4 wave 1, U02d, audit U02b | Small |  |
+| `scripting` and `system` have no "See it for real" section, and `system` has no practice terminal. | Phase 4 wave 1, U02d, audit U02b | Medium | `system` now has a process simulator. The proposed real-world sections and a general practice terminal are still open. |
+| The hints of seven missions (code-3-pick, code-3-wall, code-4-corridor, code-4-trail, code-5-there-back, code-5-walk, code-5-return) give most of the solution in code. Decide whether a hint should stop earlier. | Phase 4 wave 1, U03b, old branch | Medium |  |
+
+## Done
+
+| Idea | Where it came from | Proof |
+| --- | --- | --- |
+| The lab's `access.log` and `ips.txt` share four client addresses. `grep -F -f ips.txt access.log \| wc -l` prints 55 (padded on macOS), `comm -12` lists those four IPs, and the exercise "IPs in the log but not in the inventory" returns eight log-only clients. | Phase 4 wave 1, U02c; overlap fixed in expand Task 1B | Expansion Task 1B fixed the fixture overlap. The recorded counts and the four shared addresses are in the original row. |
+| The practice terminal now applies redirections left to right, before the command. `test/sim_redir.js` checks `> file 2>&1`, `2>&1 > file`, `sort data.txt > data.txt` and `> a > b`. | Phase 4 wave 1, U02c; fixed 24 December 2026 | The redirection cases pass in `test/sim_redir.js`. |
+| The opening picture of code-loops shows roll(3), a command that Bit does not know. The one of code-hello shows roll(3) and deliver(). | Phase 4 wave 1, U03b, audit U03 | Part 5A updated both opening pictures in `src/ws-9-art-f.js`. |
+
+## Dropped
+
+| Idea | Where it came from | Decision |
+| --- | --- | --- |
+
+## Not sorted yet
 
 | Idea | Where it came from |
 | --- | --- |
-| welcome has no section 'See it for real'. As an orientation chapter it may not need one. | Phase 4 wave 1, U01 |
-| setup has no section 'See it for real'. The whole chapter happens on the reader's Mac. | Phase 4 wave 1, U01 |
-| welcome/map: the tip 'Short on time?' could give two or three short paths by aim. The one path leaves out zsh-basics, which explains wildcards and quoting. | Phase 4 wave 1, audit U01 |
-| welcome/legend explains sixteen kinds of elements in one table before the reader has seen most of them. Fewer rows, with the rest where each kind first appears, would shorten the way to setup. | Phase 4 wave 1, audit U01 |
-| setup/lab: the box 'Do not create ~/lab yourself' stands in setup/pycharm and would do its work better directly before the Lab Kit. | Phase 4 wave 1, audit U01 |
-| labScript() in src/engine.js: leave out the first line of the Lab Kit, a comment, or move it into the function, so that pasting it prints no error. Then the sentence on `zsh: command not found: #` in setup/lab goes too. | Phase 4 wave 1, second reader of U01, R4 |
-| `computers` and `zsh-basics` have no section "See it for real". | Phase 4 wave 1, U02b |
-| `computers`: two or three conversions with pencil and paper; since the Python exercises moved, no exercise on binary numbers is left. | Phase 4 wave 1, U02b, audit U02a |
-| `computers/numbers`: a small lab for byte order, the only idea of the chapter without one. | Phase 4 wave 1, U02b, audit U02a |
-| `zsh-basics`: missions for its practice terminal; `files` and `pipes` have them. | Phase 4 wave 1, U02b, audit U02a |
-| `pipes` and `text` have no "See it for real" section. | Phase 4 wave 1, U02c |
-| `text/shape` covers eleven tools, but its heading names six. | Phase 4 wave 1, U02c |
-| `scripting`: an exercise that turns `triage.zsh` from `pipes` into a tool with options, as `pipes` promises. | Phase 4 wave 1, U02c |
-| The lab's `access.log` and `ips.txt` share four client addresses. `grep -F -f ips.txt access.log \| wc -l` prints 55 (padded on macOS), `comm -12` lists those four IPs, and the exercise "IPs in the log but not in the inventory" returns eight log-only clients. | Phase 4 wave 1, U02c; overlap fixed in expand Task 1B |
-| The practice terminal now applies redirections left to right, before the command. `test/sim_redir.js` checks `> file 2>&1`, `2>&1 > file`, `sort data.txt > data.txt` and `> a > b`. | Phase 4 wave 1, U02c; fixed 24 December 2026 |
-| Missing in `src/sim.js`: here-documents, `>\|`, `find -print0`, `$pipestatus`, and any effect of `setopt pipefail` and `NO_CLOBBER`; the commands `join`, `fold`, `fmt`, `jq`, `xxd`, `base64`, `rg`, `fzf`. Wrong: `nl -ba` prints nothing, `uniq -f 1` takes `1` for a file, `grep --include` is refused, `paste - - -` prints each line three times. When one is mended, the paragraphs in `pipes/sim` and `text/sim` have to follow. | Phase 4 wave 1, U02c, second reader |
-| `scripting`: a note on which sections are enough for a first reading (first, vars, tests, loops). | Phase 4 wave 1, U02d, audit U02b |
-| `scripting` and `system` have no "See it for real" section, and `system` has no practice terminal. | Phase 4 wave 1, U02d, audit U02b |
-| The hints of seven missions (code-3-pick, code-3-wall, code-4-corridor, code-4-trail, code-5-there-back, code-5-walk, code-5-return) give most of the solution in code. Decide whether a hint should stop earlier. | Phase 4 wave 1, U03b, old branch |
-| The opening picture of code-loops shows roll(3), a command that Bit does not know. The one of code-hello shows roll(3) and deliver(). | Phase 4 wave 1, U03b, audit U03 |
 | The opening picture of code-objects calls the robots Bit, Ada and Rex; the text has Bit, Pip and Dot. | Phase 4 wave 1, U03c, U03 audit, carried over from the first try at wave 1 |
 | The exercises are fixed to one language: code-6-ex-evens, code-7-ex-total and code-9-ex-drain are JavaScript only. A reader who chose Python alone meets one JavaScript exercise per chapter. A version in both languages would keep the promise of code-hello. | Phase 4 wave 1, U03c, U03 audit, carried over |
 | `code-lists`, `code-dicts` and `code-objects` have no section 'Common mistakes'. Material for one, tried with Python 3.12 and Node 22, stands in docs/restructure/changes/U03c.md: words borrowed from the other language, `for k, v in d` without .items(), for ... of on an object, a method without self, a class called without new. | Phase 4 wave 1, U03c, The old branch had such sections; ruling for wave 1: none is invented |
