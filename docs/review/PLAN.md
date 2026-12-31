@@ -27,7 +27,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 2D | Index: text, `SHEET.md`, pictures | 2C | done | `ea0e0f17` |
 | 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | done | `0ca041d9` |
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | done | `541face8` |
-| 4B | Wiki | 3 | doing | |
+| 4B | Wiki | 3 | done | `c8d88eb4` |
 | 4C | Package documents | 0 | todo | |
 | 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | todo | |
 | 5B | Practice terminal | 0 | todo | |
@@ -76,6 +76,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 2D | Anatomy, Chromium accessibility, offline, UI polish, UI style and npm passed. Links had one scroll timing failure: the same assertion failed on main at 262 px and passed on an isolated PR build at 62 px. The other link checks passed, including all 378 redirects. WebKit NOT RUN locally. Reviewed PR screenshots in light, dark and at 390 px. pub.html is 15,281,935 bytes. |
 | 31 December 2026 | Codex | 3 | npm run fileanatomy reproduced the committed pack. A temporary correction changed it and the CI diff failed. Restoring the correction reproduced the original pack again. |
 | 31 December 2026 | Codex | 4A | Documentation sync, Phase 9 audit and consistency checks passed. |
+| 31 December 2026 | Codex | 4B | Documentation sync, Phase 9 audit and consistency checks passed. |
 
 ## Contents
 
@@ -386,12 +387,12 @@ Edit the wiki in `docs/wiki/`, never on GitHub. A build of `main` publishes it.
 - [x] **`README.md`, "License":** the ImHex patterns are GPL-2.0 unless a file names another licence, and the MIT licence does not cover them. Name them in the sentence about `NOTICE.md`.
 ### Part 4B: wiki
 
-- [ ] **`Architecture-Build-and-Testing.md`:**
+- [x] **`Architecture-Build-and-Testing.md`:**
   - path table: `packages/anatomy/` (sheets of File Reference) and `packages/fileanatomy/` (parsers of the Format Explorer);
   - pack table: `npm run anatomy` writes `src/packs/sheets*.gz` and `packages/anatomy/used.json`; `npm run fileanatomy` writes `src/packs/anatomy.js.gz`;
   - CI table: a row for the job `anatomy` (own sheets match their source, every sheet opens in Chromium).
-- [ ] **`Security-Ethical-Hacking-and-Wireless.md`:** the bullet "File formats appear three times" is out of date. Add `#file-reference` and the shelves at the ends of `#sound`, `#images`, `#video` and `#codes`.
-- [ ] **`Authoring-Style-Guide.md`:** add `SHELF(place, about)` and `INDEX(about)` to the table of helpers. Both are in `chapters/anatomy.py`.
+- [x] **`Security-Ethical-Hacking-and-Wireless.md`:** the bullet "File formats appear three times" is out of date. Add `#file-reference` and the shelves at the ends of `#sound`, `#images`, `#video` and `#codes`.
+- [x] **`Authoring-Style-Guide.md`:** add `SHELF(place, about)` and `INDEX(about)` to the table of helpers. Both are in `chapters/anatomy.py`.
 ### Part 4C: package documents
 
 - [ ] **`packages/anatomy/README.md`:** 96 vendored formats and 39 of our own make 135. Add a row for `own/`, written by `tools/anatomy_own/KEY.py`.
