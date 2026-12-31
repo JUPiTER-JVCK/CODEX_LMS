@@ -88,7 +88,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 0 | Local set-up and baseline | – | done | Phase 0 commit |
 | 1A | Two faults | 0 | done | Part 1A commit |
 | 1B | Sixteen small edits | 0 | done | Part 1B commit |
-| 1C | Repository: folder map, unused script, set-up script | 0 | todo | |
+| 1C | Repository: folder map, unused script, set-up script | 0 | done | Part 1C commit |
 | 1D | Three posters | 0 | todo | |
 | 1E | Settled rows and out-of-date notes | 1A to 1D | todo | |
 | 2A | Safari S1 to S8 | 0 | todo | |
@@ -116,6 +116,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 0 | Set-up script already run. Untouched build matched tracked `dist/`. macOS 26.7.5, Safari 27.3.1, Xcode 26.6 (17F113), iOS Simulator runtime 26.5 (23F77), Node 26.13.1, Python 3.12.16. |
 | 31 December 2026 | Codex | 1A | Interactive zsh in a temporary home reproduced the Lab Kit error and then reached `Lab ready:` without it. Chromium at 390 px reproduced the dropped smooth scroll in both labs and verified the retry. Phase 4 consistency passed. |
 | 31 December 2026 | Codex | 1B | Sixteen edits checked against the chapter sources. Python 3.12.16 confirmed the opening error text. Homebrew’s formula pages confirmed both install commands. The Linux setup paragraph was already present. Phase 4 consistency passed. |
+| 31 December 2026 | Codex | 1C | Added the folder map and Mac setup instructions. `git grep -w fix_ascii` found only plan references and the script’s own help. The branch-independent copy passed `bash -n`. |
 
 ## Phase 0: local set-up
 
@@ -164,9 +165,9 @@ Work in `~/Developer/GitHub/CODEX_LMS`. Leave the copies in `~/ao/projects/CODEX
 
 ### 1C: the repository itself
 
-- [ ] **`README.md`: a map of the folders**, as a table under "Build and test". One line each: `chapters` and `data` (the book), `src` (design and labs), `packages` (parsers, patterns, lab parts), `labs` and `docker` (files for readers), `dist` (the built book, checked by CI), `apps` and `apple` (the terminal, Mac and iOS readers), `tools` and `test`, `docs` (wiki, style, plans). Above it, one sentence: whoever only wants to read downloads `CODEX_LMS.html` from the latest release.
-- [ ] **Remove `tools/fix_ascii.py`.** Nothing uses it; only an old plan mentions it. Confirm with `git grep -w fix_ascii`.
-- [ ] **Add `tools/setup_mac.sh`**, the set-up script of Phase 0, once it has worked here. Without the fixed branch name. Mention it in the wiki page on building.
+- [x] **`README.md`: a map of the folders**, as a table under "Build and test". One line each: `chapters` and `data` (the book), `src` (design and labs), `packages` (parsers, patterns, lab parts), `labs` and `docker` (files for readers), `dist` (the built book, checked by CI), `apps` and `apple` (the terminal, Mac and iOS readers), `tools` and `test`, `docs` (wiki, style, plans). Above it, one sentence: whoever only wants to read downloads `CODEX_LMS.html` from the latest release.
+- [x] **Remove `tools/fix_ascii.py`.** Nothing uses it; only an old plan mentions it. Confirm with `git grep -w fix_ascii`.
+- [x] **Add `tools/setup_mac.sh`**, the set-up script of Phase 0, once it has worked here. Without the fixed branch name. Mention it in the wiki page on building.
 
 ### 1D: posters
 

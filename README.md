@@ -62,6 +62,19 @@ The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter a
 
 ## Build and test
 
+To read the book, download `CODEX_LMS.html` from the [latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest).
+
+| Folders | What they hold |
+| --- | --- |
+| `chapters/` and `data/` | Chapter sources and book data |
+| `src/` | Web reader design and interactive labs |
+| `packages/` | Parsers, patterns and lab components |
+| `labs/` and `docker/` | Files for readers |
+| `dist/` | Built book checked by CI |
+| `apps/` and `apple/` | Terminal, Mac and iOS readers |
+| `tools/` and `test/` | Build tools and tests |
+| `docs/` | Wiki, style guide and plans |
+
 The repository's Node requirement is **20.19 or later**. CI uses Node 22 and Python 3.12.
 
 ```sh

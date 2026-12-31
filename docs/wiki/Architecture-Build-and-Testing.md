@@ -19,7 +19,7 @@ Sources of material from other projects and their licenses are listed in [NOTICE
 
 ## Build from a checkout
 
-Use Python 3 and Node 20.19 or later. CI uses Python 3.12 and Node 22.
+Use Python 3 and Node 20.19 or later. CI uses Python 3.12 and Node 22. From a clean Mac checkout, run [`bash tools/setup_mac.sh`](../../tools/setup_mac.sh) to prepare the tools, test browsers and baseline build. Then use `source ~/codex-venv/bin/activate` in each new shell.
 
 ```sh
 npm ci
