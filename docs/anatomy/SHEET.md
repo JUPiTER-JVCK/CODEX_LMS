@@ -78,7 +78,11 @@ A **shelf** is one widget in one reference section. It lists formats in groups; 
 
 ## The index (`anatomyindex`)
 
-A search box over name, extension and shelf, filtered by **Images · Video · Codecs · Sound · File formats**. Codecs are the group "Codecs" of `sound#sound-files` and all of `codes#codec-files`; FLAC, MP3, AAC and Ogg answer to Sound as well. File formats are the shelves of `file-reference`. One row per placed format opens its sheet through `__anatomyOpen`. The formats marked `pattern` in `coverage.csv` have a row too: it opens the ImHex pattern as text. The rows are an argument made at build time from `placement.json`, `formats.json` and `imhex.json`.
+Search by name, extension or group and filter by **All**, **Images**, **Video**, **Sound**, **Codecs** or **File formats**. The 135 placed formats open their sheets through `__anatomyOpen`. FLAC, MP3, AAC and Ogg appear under both Sound and Codecs.
+
+**Pattern only** lists 165 topics whose ImHex files do not appear on any sheet. This includes ZLIB, CHM, DOS MZ, NE, NRO, PEF, IP and Ethernet, and PCAPNG. The 165 topics cover 230 files. Together with the 82 files on sheets, they account for all 312 patterns. The panel opens patterns as text and includes the source, licence and download. Both the index and the sheets unpack `sheets-imhex` on demand.
+
+The build derives these lists from `placement.json`, the format catalogue and `imhex.json`. The topic folders Images, Video, Audio and Compression map to the corresponding categories. All other topics fall under File formats.
 
 ## Sheets of our own
 
