@@ -224,6 +224,24 @@
     return section;
   }
 
+  function imhexPattern(path) {
+    const source = IMHEX + path.split('/').map(encodeURIComponent).join('/');
+    const read = () => {
+      const text = imhexData?.files[path];
+      const declared = text?.match(/SPDX-License-Identifier:\s*([^\r\n*]+)/)?.[1].trim();
+      return {
+        text, source, licence: declared || 'GPL-2.0 unless stated in the file', fullLicence: imhexData?.licence,
+      };
+    };
+    return pattern('ImHex · ' + path, path.split('/').pop(), async () => {
+      imhex ??= window.__pack('sheets-imhex').then(text => { imhexData = JSON.parse(text); });
+      await imhex;
+      const result = read();
+      if (result.text === undefined) throw new Error('This copy has no file at ' + path + '.');
+      return result;
+    }, read);
+  }
+
   function reference(format, catalogue, shelfId) {
     const root = el('div', 'an-reference');
     const reading = details('Reading · ' + format.articles.length);
@@ -291,23 +309,7 @@
       const read = () => ({text});
       patterns.append(pattern(name, name, read, read));
     }
-    for (const path of format.imhex) {
-      const source = IMHEX + path.split('/').map(encodeURIComponent).join('/');
-      const read = () => {
-        const text = imhexData?.files[path];
-        const declared = text?.match(/SPDX-License-Identifier:\s*([^\r\n*]+)/)?.[1].trim();
-        return {
-          text, source, licence: declared || 'GPL-2.0 unless stated in the file', fullLicence: imhexData?.licence,
-        };
-      };
-      patterns.append(pattern('ImHex · ' + path, path.split('/').pop(), async () => {
-        imhex ??= window.__pack('sheets-imhex').then(text => { imhexData = JSON.parse(text); });
-        await imhex;
-        const result = read();
-        if (result.text === undefined) throw new Error('This copy has no file at ' + path + '.');
-        return result;
-      }, read));
-    }
+    for (const path of format.imhex) patterns.append(imhexPattern(path));
     const links = el('ul', 'an-web-references', ...format.links.map(([label, url, site]) =>
       el('li', '', external(label, url), el('span', 'an-site', ' · ' + site))));
     root.append(details('Structure, specification and limits', spec), details('Questions and answers · ' + format.faq.length, faq), samples);
