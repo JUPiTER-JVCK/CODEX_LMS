@@ -34,7 +34,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | done | `f7bee66a` |
 | 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | done | `a7d604f0` |
 | 7B | Independent review (another agent) | 7A | done | `1955151f` |
-| 7C | Pull request and **Gate A** | 7B | doing | |
+| 7C | Pull request and **Gate A** | 7B | waiting | |
 | 8 | [Old branches](#task-8-old-branches) | Gotti merged | todo | |
 | 9 | [Release](#task-9-release-gate-b) and **Gate B** | 8 | todo | |
 
@@ -83,6 +83,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 6 | All 70 original rows and sources are present, with the new media row and both Gate A questions. The terminal options and the remaining ML project are recorded on their respective mixed rows. |
 | 31 December 2026 | Codex | 7A | PASS: rebuild, study times, docs sync, npm, sim_redir, sim_options, links, anatomyviz, formatsviz (17 non-cryptanalytic browser cases), Chromium a11y, offline, navviz, uipolish, artviz, sound, blocks (18 chapters), sources, both consistency checks, ledger, restructure, code_pairs, itp_samples, add_v3_updates, both pack rebuilds and their diff, lint_ascii and ui_style. Sound and navviz passed on sequential retry after capture and navigation failures under parallel load. The link suite passed in full on this build. NOT RUN locally: WebKit for a11y and UI polish, actual Safari/iPhone/macOS checks, crypto and crypto-symmetric runnable blocks, and the full formatsviz invocation including its cryptanalytic cases. [CI passed on the rebuilt commit](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/52982055032). |
 | 31 December 2026 | Codex | 7B | Independent review passed. Verified the pattern inventory and Chromium index behaviour, terminal and redirection cases, the ledger and documentation checks. No source changes were needed. |
+| 31 December 2026 | Codex | 7C | Updated draft PR #126 with reader changes, screenshots, tests and local exceptions. The rebuilt commit passed all 17 applicable CI jobs. The Gate A handoff waits for CI on this final revision and Gotti’s answer. |
 
 ## Contents
 
@@ -542,8 +543,8 @@ python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 - [x] A **different** agent or a fresh session compares the new texts with Tasks 2, 4 and 5 (rule 4 in `CLAUDE.md`). Its result goes into `docs/review/review.md`, first line `PASS` or `FIX`.
 ### Part 7C: pull request
 
-- [ ] Push. Update the draft pull request #126. Its text: what changed for a reader, the 165 against 157, points 5 and 6 of section 2, pictures of the index (light, dark, 390 px), tests run, and everything NOT RUN.
-- [ ] Wait for CI. All jobs must be green, except `prerelease` and `wiki`, which run only on `main`.
+- [x] Push. Update the draft pull request #126. Its text: what changed for a reader, the 165 against 157, points 5 and 6 of section 2, pictures of the index (light, dark, 390 px), tests run, and everything NOT RUN.
+- [x] Wait for CI. All jobs must be green, except `prerelease` and `wiki`, which run only on `main`.
 
 > **⛔ Gate A. Stop.** Report to Gotti in one screen:
 > 1. the link to the pull request and the CI result;
