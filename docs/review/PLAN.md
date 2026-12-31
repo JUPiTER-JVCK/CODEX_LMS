@@ -17,7 +17,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | Part | What | Needs | State | Commit |
 | --- | --- | --- | --- | --- |
 | 0 | [Set up](#task-0-set-up) (repeat on every new machine) | – | – | – |
-| 5C | [Timing test](#part-5c-the-timing-test-testsoundpy). **First, or CI stays red at random** | 0 | doing | |
+| 5C | [Timing test](#part-5c-the-timing-test-testsoundpy). **First, or CI stays red at random** | 0 | done | `56e1040e` |
 | 1A | [`docs/README.md`](#task-1-the-state-of-every-plan) | 0 | todo | |
 | 1B | Status lines of six plans | 1A | todo | |
 | 1C | `CLAUDE.md` and `AGENTS.md` | 1A | todo | |
@@ -66,6 +66,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | --- | --- | --- | --- |
 | 31 December 2026 | Claude Code | plan written | Start with Part 0, then 1A. An untouched build reproduced `dist/` on Linux with Python 3.12 |
 | 31 December 2026 | Claude (second reader) | plan checked, nothing built | Start with Part 0, then **5C**, then 1A. Read section 17 first |
+| 31 December 2026 | Codex | 5C | Full Chromium sound suite passed, 20 runs under CPU load measured 1.500 s, and the 1.600 s variant failed the duration check. [Browser CI passed](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/52976782308/job/164026028238). Setup reproduced dist byte for byte. WebKit for a11y and UI polish NOT RUN locally because host libraries are absent. The uipolish runner in this checkout launches Chromium. |
 
 ## Contents
 
@@ -453,9 +454,9 @@ Seen on 31 December 2026 with Node, in a folder with the files named here:
 
 **Cause, found on 31 December 2026.** The lab is right: `src/ws-sound.js` makes a buffer of exactly 1.5 s and calls `source.stop(end)`. The recorder in the test joins its blocks of 2,048 samples by `playbackTime`. In Chromium that value wobbles by multiples of 128 samples, and `heard()` (near line 206) takes a jump of 1,024 or more for a silent gap and fills it with zeros. With the processor kept busy, 1 of 70 runs measured 1.523 s although all 33 blocks were there. The 1.506 s in CI is 1.5 s and 256 samples at 44,100 Hz: probably one lost block, filled with 2,304 zeros instead of 2,048.
 
-- [ ] In `RECORDER`, count the calls of `onaudioprocess` for each recorder node, silent ones included, and store `count * 2048` in place of `playbackTime`. In `heard()`, fill every gap by that number and remove the threshold of 1,024 and its comment. A lost block can then make a recording shorter, never longer. Rounding the gap to whole blocks is not enough: a wobble of more than 1,024 would add a whole block.
-- [ ] **Keep the limit of 1.5 s.** 20 runs with the processor kept busy pass, and a lab changed to 1.6 s still fails. In the second review a trial of the counter gave 1.494 to 1.500 s in 110 runs and 1.594 to 1.600 s in 12 runs with a lab of 1.6 s. The old way did not fail in those 110 runs either, so the proof is how the counter works, not the number of runs.
-- [ ] The rest of `test/sound.py` passes, and the job `browser` that holds `sound` is green in CI.
+- [x] In `RECORDER`, count the calls of `onaudioprocess` for each recorder node, silent ones included, and store `count * 2048` in place of `playbackTime`. In `heard()`, fill every gap by that number and remove the threshold of 1,024 and its comment. A lost block can then make a recording shorter, never longer. Rounding the gap to whole blocks is not enough: a wobble of more than 1,024 would add a whole block.
+- [x] **Keep the limit of 1.5 s.** 20 runs with the processor kept busy pass, and a lab changed to 1.6 s still fails. In the second review a trial of the counter gave 1.494 to 1.500 s in 110 runs and 1.594 to 1.600 s in 12 runs with a lab of 1.6 s. The old way did not fail in those 110 runs either, so the proof is how the counter works, not the number of runs.
+- [x] The rest of `test/sound.py` passes, and the job `browser` that holds `sound` is green in CI.
 
 ---
 
