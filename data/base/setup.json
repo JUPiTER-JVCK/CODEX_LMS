@@ -933,19 +933,6 @@
    "line": 385
   },
   {
-   "t": "callout",
-   "kind": "warn",
-   "title": "Do not create ~/lab yourself",
-   "blocks": [
-    {
-     "t": "p",
-     "text": "The Lab Kit below refuses to run if `~/lab` already exists, to protect your files. If you create that folder by hand, or let PyCharm create a project inside it, the kit stops with a message. Keep PyCharm projects in `~/projects` for now.",
-     "line": 1
-    }
-   ],
-   "line": 422
-  },
-  {
    "t": "h",
    "level": 2,
    "text": "Create ~/lab with the Lab Kit",
@@ -963,6 +950,19 @@
    "attrs": {},
    "code": "  ~/lab\n  ├── README.txt              what is here\n  ├── access.log              120 web-server log lines (combined format)\n  ├── ips.txt                 23 IP addresses, with duplicates\n  ├── hosts.txt               10 domain names\n  ├── users.csv               name,role,ip,port with a header row\n  ├── ping.log                a saved macOS ping run, one lost probe\n  ├── scan.txt                a saved nmap scan of five LAN hosts\n  ├── notes.txt               free text with TODO and ERROR lines\n  ├── sec/                    lists and logs for the Ethical Hacking chapters\n  └── data/\n      ├── alpha.txt  beta.txt  gamma.log  delta.log  report-2026-09.csv\n      └── archive/old.log",
    "line": 429
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "title": "Do not create ~/lab yourself",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "The Lab Kit below refuses to run if `~/lab` already exists, to protect your files. If you create that folder by hand, or let PyCharm create a project inside it, the kit stops with a message. Keep PyCharm projects in `~/projects` for now.",
+     "line": 1
+    }
+   ],
+   "line": 422
   },
   {
    "t": "widget",

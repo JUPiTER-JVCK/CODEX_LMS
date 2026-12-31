@@ -39,6 +39,10 @@
    "text": "A **script** is a text file of commands that the shell runs in order, plus the few constructs that turn a list into a program: variables, decisions, loops and functions. If you can type a pipeline, you can already write a script. This chapter adds the structure that makes a pipeline reusable, safe and pleasant to run at three in the morning when something is broken. You will finish by building `netcheck.zsh`, a tool you will keep extending through the networking chapters, and a backup script with rotation, which keeps the newest archives and deletes the older ones."
   },
   {
+   "t": "p",
+   "text": "For a first reading, stop after [script files](#scripting/first), [variables](#scripting/vars), [tests](#scripting/tests) and [loops](#scripting/loops). These give you enough to write a script that takes input, makes a decision and repeats a task."
+  },
+  {
    "t": "callout",
    "kind": "tip",
    "title": "The ideas, from scratch",

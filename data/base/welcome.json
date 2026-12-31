@@ -207,51 +207,6 @@
      "**Command card**",
      "A reference entry: summary, how it works, options, examples, pipe examples, traps",
      "Skim it first, return to it when you need the detail"
-    ],
-    [
-     "Exercise with **hints**",
-     "A task with one hint at a time, then a solution and a reason",
-     "Try for a minute, open one hint, try again, only then open the solution"
-    ],
-    [
-     "Checkpoint",
-     "Usually three to eight questions with explanations",
-     "Answer from memory; the explanation matters more than the score"
-    ],
-    [
-     "Project",
-     "A multi-step build with a checklist",
-     "Work down the steps and tick each one"
-    ],
-    [
-     "Practice terminal",
-     "A simulated shell with the book's lab files",
-     "Experiment freely: it cannot damage anything"
-    ],
-    [
-     "**Run** button on JavaScript",
-     "Your browser's own JavaScript engine in a sandboxed frame; output is printed the way Node.js prints it",
-     "Edit and run; `fetch()` reaches the book's built-in practice server"
-    ],
-    [
-     "Web playground with a **DevTools** drawer",
-     "HTML, CSS and JavaScript editors, a live page, and Console, Elements, Network and Storage panes",
-     "Change the code, click elements, type JavaScript into the console, watch requests"
-    ],
-    [
-     "**Lab** with an **Expand** button",
-     "A model of one mechanism that you operate: a connection being opened, a database index, a cipher, a neural network. It runs in the page and sends nothing",
-     "Predict what will happen, then press **▶** or go one step at a time. Change one setting and watch what else changes"
-    ],
-    [
-     "**Run** button on SQL",
-     "A real SQLite database with its own tables, running in the page",
-     "Change the query and run it again; **Reset** brings the first version back"
-    ],
-    [
-     "**Project files**",
-     "A `.zip` with everything a project needs: captures, logs, programs, small servers",
-     "Download it, unzip it where the project says, and read its README first"
     ]
    ],
    "title": "",
@@ -574,8 +529,21 @@
    "title": "Short on time?",
    "blocks": [
     {
-     "t": "p",
-     "text": "The minimum path to useful skills at the command line and on your network is this chapter, [Setting Up Your Lab](#setup), [Streams, Redirection & Pipes](#pipes), [The Text-Processing Toolkit](#text), [See Your Own Network](#net-local) and [Troubleshooting a Network](#troubleshoot). It leaves out programming; for that, add the ten chapters that begin with [Meet Bit: Your First Program](#code-hello).",
+     "t": "ul",
+     "items": [
+      {
+       "text": "**Command line** · [Set up your lab](#setup), [learn zsh](#zsh-basics), then [combine commands](#pipes) and [work with text](#text).",
+       "children": []
+      },
+      {
+       "text": "**Networks** · [See your own network](#net-local), then [work through a network fault](#troubleshoot).",
+       "children": []
+      },
+      {
+       "text": "**Programming** · Start with [Meet Bit](#code-hello) and follow the ten chapters in Programming.",
+       "children": []
+      }
+     ],
      "line": 1
     }
    ],
