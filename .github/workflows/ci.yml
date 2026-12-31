@@ -240,6 +240,10 @@ jobs:
           python3 tools/anatomy_formats.py --check
           npm run anatomy
           git diff --exit-code -- packages/anatomy/used.json src/packs/sheets.js.gz src/packs/sheets-data.json.gz src/packs/sheets-imhex.json.gz
+      - name: The Format Explorer pack is up to date
+        run: |
+          npm run fileanatomy
+          git diff --exit-code -- src/packs/anatomy.js.gz
       - name: Type-check the Apex labs
         run: npx tsc --noEmit -p packages/apex
 
