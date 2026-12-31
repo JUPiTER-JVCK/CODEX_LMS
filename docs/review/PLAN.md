@@ -24,7 +24,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | done | `3a04ba6a` |
 | 2B | Index: one shared pattern loader | 0 | done | `a1f2357b` |
 | 2C | Index: buttons, filters and panel, with the test | 2A, 2B | done | `d7aa05f3` |
-| 2D | Index: text, `SHEET.md`, pictures | 2C | doing | |
+| 2D | Index: text, `SHEET.md`, pictures | 2C | done | `ea0e0f17` |
 | 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | todo | |
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | todo | |
 | 4B | Wiki | 3 | todo | |
@@ -73,6 +73,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 2A | Verified 135 sheets, 165 topics, all category counts, and 82 plus 230 distinct files covering all 312 ImHex patterns. |
 | 31 December 2026 | Codex | 2B | The rebuilt book passed test/anatomyviz.py in Chromium with sheets using the shared lazy loader. |
 | 31 December 2026 | Codex | 2C | The focused browser test failed before implementation and passed after it. All seven index checks and the full anatomy suite passed. The anatomy CI job uses committed dist until Part 7A. |
+| 31 December 2026 | Codex | 2D | Anatomy, Chromium accessibility, offline, UI polish, UI style and npm passed. Links had one scroll timing failure: the same assertion failed on main at 262 px and passed on an isolated PR build at 62 px. The other link checks passed, including all 378 redirects. WebKit NOT RUN locally. Reviewed PR screenshots in light, dark and at 390 px. pub.html is 15,281,935 bytes. |
 
 ## Contents
 
@@ -342,8 +343,8 @@ patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", file
 
 ### Part 2D: text and a last look
 
-- [ ] Text in `#file-reference/find`: one or two sentences that say what a pattern is, that these formats have no byte map and no sample, and that the patterns are GPL-2.0 unless a file names another licence. Keep the words "any of the 135 formats": `check_format_counts_sync` looks for them.
-- [ ] Bring "The index" in `docs/anatomy/SHEET.md` up to date, with the 8 extra topics.
+- [x] Text in `#file-reference/find`: one or two sentences that say what a pattern is, that these formats have no byte map and no sample, and that the patterns are GPL-2.0 unless a file names another licence. Keep the words "any of the 135 formats": `check_format_counts_sync` looks for them.
+- [x] Bring "The index" in `docs/anatomy/SHEET.md` up to date, with the 8 extra topics.
 
 
 **Check:** serve `dist/` (see Task 7), then run `test/anatomyviz.py`, `a11y`, `offline`, `links` and `uipolish`; also `python3.12 tools/ui_style.py --check` and `npm test`. `pub.html` must stay under 16,777,216 bytes (it was 15,272,035 in PR #123). Look at the index in light, in dark and at 390 px, and keep the pictures for the pull request.
