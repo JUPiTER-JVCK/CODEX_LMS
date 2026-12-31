@@ -34,7 +34,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | done | `f7bee66a` |
 | 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | done | `a7d604f0` |
 | 7B | Independent review (another agent) | 7A | done | `1955151f` |
-| 7C | Pull request and **Gate A** | 7B | todo | |
+| 7C | Pull request and **Gate A** | 7B | doing | |
 | 8 | [Old branches](#task-8-old-branches) | Gotti merged | todo | |
 | 9 | [Release](#task-9-release-gate-b) and **Gate B** | 8 | todo | |
 
