@@ -22,7 +22,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 1B | Status lines of six plans | 1A | done | `d941cd13` |
 | 1C | `CLAUDE.md` and `AGENTS.md` | 1A | done | `0198a939` |
 | 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | done | `3a04ba6a` |
-| 2B | Index: one shared pattern loader | 0 | doing | |
+| 2B | Index: one shared pattern loader | 0 | done | `a1f2357b` |
 | 2C | Index: buttons, filters and panel, with the test | 2A, 2B | todo | |
 | 2D | Index: text, `SHEET.md`, pictures | 2C | todo | |
 | 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | todo | |
@@ -71,6 +71,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 1B | Verified six status lines, preserved historical checklist boxes except for the requested Hardware entry, and preserved the restructure milestone rows. |
 | 31 December 2026 | Codex | 1C | Both consistency checks passed and the agent instructions point to the review plan. |
 | 31 December 2026 | Codex | 2A | Verified 135 sheets, 165 topics, all category counts, and 82 plus 230 distinct files covering all 312 ImHex patterns. |
+| 31 December 2026 | Codex | 2B | The rebuilt book passed test/anatomyviz.py in Chromium with sheets using the shared lazy loader. |
 
 ## Contents
 
@@ -313,8 +314,8 @@ patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", file
 
 ### Part 2B: one loader
 
-- [ ] Move the ImHex part of `reference()` into a helper, `imhexPattern(path)`, that returns the element from `pattern(…)`. Sheets and index both use it, so there is one loader and one place for the licence text.
-- [ ] `python3.12 test/anatomyviz.py` still passes after a rebuild. Sheets show their patterns as before.
+- [x] Move the ImHex part of `reference()` into a helper, `imhexPattern(path)`, that returns the element from `pattern(…)`. Sheets and index both use it, so there is one loader and one place for the licence text.
+- [x] `python3.12 test/anatomyviz.py` still passes after a rebuild. Sheets show their patterns as before.
 
 **Safe to stop here:** nothing looks different.
 
