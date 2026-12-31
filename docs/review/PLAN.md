@@ -30,7 +30,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 4B | Wiki | 3 | done | `c8d88eb4` |
 | 4C | Package documents | 0 | done | `6bfc3692` |
 | 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | done | `9abb59ed` |
-| 5B | Practice terminal | 0 | todo | |
+| 5B | Practice terminal | 0 | doing | |
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | todo | |
 | 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | todo | |
 | 7B | Independent review (another agent) | 7A | todo | |
