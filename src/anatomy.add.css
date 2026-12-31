@@ -9,7 +9,7 @@
   scroll-margin-top: 64px;
   min-width: 0;
 }
-.an-shelf [hidden] { display: none !important; }
+.an-shelf [hidden], .an-index [hidden] { display: none !important; }
 .an-card {
   padding: 16px;
   min-width: 0;
@@ -550,3 +550,15 @@
 .an-index-reading { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 10px; }
 .an-index-reading h5 { margin: 0 0 8px; font: 600 14px var(--font-ui); }
 .an-index-article { margin-top: 10px; }
+
+.an-index-filters { margin: 4px 0 8px; }
+.an-pattern-choices h5, .an-index-pattern h5 {
+  margin: 8px 0;
+  font: 600 14px var(--font-ui);
+}
+.an-index-pattern:not(:empty) {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  overflow-wrap: anywhere;
+}
+.an-index-pattern h5 { scroll-margin-top: 64px; }
