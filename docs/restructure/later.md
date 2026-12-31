@@ -51,6 +51,15 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | html/validate: the HTML and XML table still stands here. Phase 4 moves nothing between chapters. | Phase 4 wave 3, Audit U12 | Small |  |
 | css stays one chapter of 205 minutes. A later cut before display is proposed and was not done. | Phase 4 wave 3, U12 | Large |  |
 | js-data still holds js-basics-ex-format-a-port-table-with-padstart. Audit S4 said that exercise stays in js-basics. Phase 4 moves nothing between chapters. | Phase 4 wave 4, Audit U13a | Small |  |
+| js-data checkpoint has two questions. The audit said two questions are few, and any more would be new text. | Phase 4 wave 4, Audit U13a | Small |  |
+| cookies holds two subjects, the cookie and tracking. If it ever grows, the cut is before learn. | Phase 4 wave 4, Audit U13b | Large |  |
+| A short section on service workers and offline pages. The lab in dom/storage is the only place in the book that shows them. | Phase 4 wave 4, Audit U13b | Medium | `#dom/storage` introduces service workers and caching. A dedicated offline-page section remains open. |
+| xml/mac still fetches developer.apple.com/news/rss/news.rss, which is not a practice site of rule 8 and has no local fallback. | Phase 4 wave 4, Audit U14a | Small | Site policy decision pending. |
+| node/practice has two exercises and none on modules, files or npm. | Phase 4 wave 4, Audit U14a | Medium |  |
+| cloud: the aws card is marked brew:awscli, but no chapter writes the install command. | Phase 4 wave 4, Audit U15 | Small |  |
+| containers/practice: kind is named, but the book does not say how to install it. | Phase 4 wave 4, Audit U15 | Small |  |
+| ml-linear has one exercise and no project. | Phase 4 wave 4, Audit U16 | Large | The chapter now has five exercises. A project remains open. |
+| On a very busy machine, the smooth scroll to a result can be lost in the `winad` and `forensics` labs. | Media plan, Phase 4 | Medium | |
 
 ## Done
 
@@ -76,18 +85,10 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | vpn and routing have no Common mistakes section. None was invented. | Phase 4 wave 3, U10a | Wave 1 ruling deferred new Common mistakes sections. |
 | troubleshoot has no section Common mistakes. None was invented. | Phase 4 wave 3, U10b | Wave 1 ruling deferred new Common mistakes sections. |
 | No chapter in U11 had a Common mistakes section, and none was invented. | Phase 4 wave 3, U11 | Wave 1 ruling deferred new Common mistakes sections. |
+| xml stays one chapter of 190 minutes. Gotti chose that on 24 December 2026. | Phase 4 wave 4, U14a | Gotti decided on 24 December 2026 to keep XML in one chapter. |
+| dom stays one chapter. Gotti chose that on 24 December 2026. On 25 December 2026 the stated time was put back to 205 minutes, matching the formula. | Phase 4 wave 4, U13b | Gotti decided on 24 December 2026 to keep The DOM in one chapter. |
 
-## Not sorted yet
+## Questions for Gotti
 
-| Idea | Where it came from |
-| --- | --- |
-| js-data checkpoint has two questions. The audit said two questions are few, and any more would be new text. | Phase 4 wave 4, Audit U13a |
-| cookies holds two subjects, the cookie and tracking. If it ever grows, the cut is before learn. | Phase 4 wave 4, Audit U13b |
-| A short section on service workers and offline pages. The lab in dom/storage is the only place in the book that shows them. | Phase 4 wave 4, Audit U13b |
-| xml stays one chapter of 190 minutes. Gotti chose that on 24 December 2026. | Phase 4 wave 4, U14a |
-| xml/mac still fetches developer.apple.com/news/rss/news.rss, which is not a practice site of rule 8 and has no local fallback. | Phase 4 wave 4, Audit U14a |
-| node/practice has two exercises and none on modules, files or npm. | Phase 4 wave 4, Audit U14a |
-| dom stays one chapter. Gotti chose that on 24 December 2026. On 25 December 2026 the stated time was put back to 205 minutes, matching the formula. | Phase 4 wave 4, U13b |
-| cloud: the aws card is marked brew:awscli, but no chapter writes the install command. | Phase 4 wave 4, Audit U15 |
-| containers/practice: kind is named, but the book does not say how to install it. | Phase 4 wave 4, Audit U15 |
-| ml-linear has one exercise and no project. | Phase 4 wave 4, Audit U16 |
+- May readers make one ordinary request to a public service outside the two approved practice sites, `badssl.com` and `toscrape.com`, or should those requests be replaced? The current destinations include `developer.apple.com`, `example.com`, `api.github.com`, `github.com`, `raw.githubusercontent.com`, `captive.apple.com`, `www.apple.com`, `rdap.org`, `www.iana.org`, `stat.ripe.net` and `cloudflare.com`.
+- Which open rows should become the next plan?
