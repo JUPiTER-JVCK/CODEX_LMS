@@ -28,7 +28,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | done | `0ca041d9` |
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | done | `541face8` |
 | 4B | Wiki | 3 | done | `c8d88eb4` |
-| 4C | Package documents | 0 | doing | |
+| 4C | Package documents | 0 | done | `6bfc3692` |
 | 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | todo | |
 | 5B | Practice terminal | 0 | todo | |
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | todo | |
@@ -77,6 +77,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 3 | npm run fileanatomy reproduced the committed pack. A temporary correction changed it and the CI diff failed. Restoring the correction reproduced the original pack again. |
 | 31 December 2026 | Codex | 4A | Documentation sync, Phase 9 audit and consistency checks passed. |
 | 31 December 2026 | Codex | 4B | Documentation sync, Phase 9 audit and consistency checks passed. |
+| 31 December 2026 | Codex | 4C | Documentation sync, Phase 9 audit and consistency checks passed. |
 
 ## Contents
 
@@ -395,8 +396,8 @@ Edit the wiki in `docs/wiki/`, never on GitHub. A build of `main` publishes it.
 - [x] **`Authoring-Style-Guide.md`:** add `SHELF(place, about)` and `INDEX(about)` to the table of helpers. Both are in `chapters/anatomy.py`.
 ### Part 4C: package documents
 
-- [ ] **`packages/anatomy/README.md`:** 96 vendored formats and 39 of our own make 135. Add a row for `own/`, written by `tools/anatomy_own/KEY.py`.
-- [ ] **`docs/anatomy/SHEET.md`**, "Sheets of our own": 40 becomes 39. **`docs/anatomy/coverage.csv`**, row PCAPNG: the `pcap` sheet covers it.
+- [x] **`packages/anatomy/README.md`:** 96 vendored formats and 39 of our own make 135. Add a row for `own/`, written by `tools/anatomy_own/KEY.py`.
+- [x] **`docs/anatomy/SHEET.md`**, "Sheets of our own": 40 becomes 39. **`docs/anatomy/coverage.csv`**, row PCAPNG: the `pcap` sheet covers it.
 
 **Check after each part:** `python3.12 tools/sync_docs.py --check`, `python3.12 tools/audit_phase9.py` and `python3.12 tools/consistency.py`.
 
