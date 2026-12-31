@@ -20,7 +20,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 5C | [Timing test](#part-5c-the-timing-test-testsoundpy). **First, or CI stays red at random** | 0 | done | `56e1040e` |
 | 1A | [`docs/README.md`](#task-1-the-state-of-every-plan) | 0 | done | `ccbda798` |
 | 1B | Status lines of six plans | 1A | done | `d941cd13` |
-| 1C | `CLAUDE.md` and `AGENTS.md` | 1A | doing | |
+| 1C | `CLAUDE.md` and `AGENTS.md` | 1A | done | `0198a939` |
 | 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | todo | |
 | 2B | Index: one shared pattern loader | 0 | todo | |
 | 2C | Index: buttons, filters and panel, with the test | 2A, 2B | todo | |
@@ -69,6 +69,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 5C | Full Chromium sound suite passed, 20 runs under CPU load measured 1.500 s, and the 1.600 s variant failed the duration check. [Browser CI passed](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/52976782308/job/164026028238). Setup reproduced dist byte for byte. WebKit for a11y and UI polish NOT RUN locally because host libraries are absent. The uipolish runner in this checkout launches Chromium. |
 | 31 December 2026 | Codex | 1A | All seven plans and the pending owner checks are listed. All local links resolve. |
 | 31 December 2026 | Codex | 1B | Verified six status lines, preserved historical checklist boxes except for the requested Hardware entry, and preserved the restructure milestone rows. |
+| 31 December 2026 | Codex | 1C | Both consistency checks passed and the agent instructions point to the review plan. |
 
 ## Contents
 
@@ -244,7 +245,7 @@ Use it for every build. If the difference stays, go on, but **do not commit `dis
 - [x] `docs/restructure/PLAN.md`: change only the top. `test/consistency.py` reads the rows that start with `| M`.
 ### Part 1C: the two files every agent reads first
 
-- [ ] **`CLAUDE.md`**, first paragraph, becomes:
+- [x] **`CLAUDE.md`**, first paragraph, becomes:
 
 ```markdown
 The state of every plan, and what waits for Gotti, is in `docs/README.md`. The current plan is `docs/review/PLAN.md`; all others are finished. Stop at every gate and wait for Gotti.
@@ -252,7 +253,7 @@ The state of every plan, and what waits for Gotti, is in `docs/README.md`. The c
 
   In the second paragraph, keep the first sentence and the last two. Remove the one about finished plans and deleted branches.
 
-- [ ] **`AGENTS.md`**, first paragraph, becomes the same pointer. In the second, name all six files in `.claude/agents/`, and say that they were written for the media and anatomy plans, so the current plan wins where they differ. Leave the six files themselves as they are. Keep the third paragraph. Name no tool as the lead in either file.
+- [x] **`AGENTS.md`**, first paragraph, becomes the same pointer. In the second, name all six files in `.claude/agents/`, and say that they were written for the media and anatomy plans, so the current plan wins where they differ. Leave the six files themselves as they are. Keep the third paragraph. Name no tool as the lead in either file.
 
 **Check:** `python3.12 tools/consistency.py && python3.12 test/consistency.py` both pass. `grep -nE "Gemini|Antigravity|expand/anatomy" CLAUDE.md AGENTS.md` finds nothing.
 
