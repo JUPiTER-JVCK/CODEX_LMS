@@ -133,5 +133,53 @@
     });
     return { head, w: out };
   }
-  window.__viz = { h, s, css, card, slider, select, check, segments, button, tiles, legend, live, canvas, loop, random, hex, mix, diverge, tensors };
+  let cancelReveal;
+  function revealResult(el) {
+    if (cancelReveal) cancelReveal();
+    const onScreen = () => {
+      const box = el.getBoundingClientRect();
+      return box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth;
+    };
+    if (onScreen()) return;
+    const options = { block: 'nearest', inline: 'nearest', behavior: 'auto' };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.scrollIntoView(options);
+      return;
+    }
+
+    const listeners = new AbortController();
+    const capture = { capture: true, signal: listeners.signal };
+    const focused = document.activeElement;
+    const cancel = () => {
+      clearTimeout(timer);
+      listeners.abort();
+      cancelReveal = null;
+    };
+    const check = () => {
+      cancel();
+      if (!el.isConnected || document.activeElement !== focused || onScreen()) return;
+      // The book sets smooth scrolling on the root element. Override it for this jump.
+      const style = document.documentElement.style;
+      const previous = style.scrollBehavior;
+      style.scrollBehavior = 'auto';
+      try {
+        el.scrollIntoView(options);
+      } finally {
+        style.scrollBehavior = previous;
+      }
+    };
+    const timer = setTimeout(check, 700);
+    cancelReveal = cancel;
+    for (const event of ['wheel', 'touchmove', 'pointerdown', 'focusin']) {
+      document.addEventListener(event, cancel, capture);
+    }
+    document.addEventListener('keydown', event => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) cancel();
+    }, capture);
+    document.addEventListener('scrollend', event => {
+      if (event.target === document || event.target.contains(el)) check();
+    }, capture);
+    el.scrollIntoView({ ...options, behavior: 'smooth' });
+  }
+  window.__viz = { h, s, css, card, slider, select, check, segments, button, tiles, legend, live, canvas, loop, random, hex, mix, diverge, tensors, revealResult };
 })();

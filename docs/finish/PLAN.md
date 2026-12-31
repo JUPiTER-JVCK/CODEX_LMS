@@ -86,7 +86,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | Part | What | Needs | State | Commit |
 | --- | --- | --- | --- | --- |
 | 0 | Local set-up and baseline | – | done | Phase 0 commit |
-| 1A | Two faults | 0 | todo | |
+| 1A | Two faults | 0 | done | Part 1A commit |
 | 1B | Sixteen small edits | 0 | todo | |
 | 1C | Repository: folder map, unused script, set-up script | 0 | todo | |
 | 1D | Three posters | 0 | todo | |
@@ -114,6 +114,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | --- | --- | --- | --- |
 | 31 December 2026 | Claude | plan written | Start with Phase 0 |
 | 31 December 2026 | Codex | 0 | Set-up script already run. Untouched build matched tracked `dist/`. macOS 26.7.5, Safari 27.3.1, Xcode 26.6 (17F113), iOS Simulator runtime 26.5 (23F77), Node 26.13.1, Python 3.12.16. |
+| 31 December 2026 | Codex | 1A | Interactive zsh in a temporary home reproduced the Lab Kit error and then reached `Lab ready:` without it. Chromium at 390 px reproduced the dropped smooth scroll in both labs and verified the retry. Phase 4 consistency passed. |
 
 ## Phase 0: local set-up
 

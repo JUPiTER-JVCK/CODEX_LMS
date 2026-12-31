@@ -278,7 +278,7 @@ def main():
                 for ident in ('lab-winad-pipeline', 'lab-winad-token', 'lab-winad-dacl', 'lab-winad-logon',
                               'lab-winad-filter', 'lab-winad-policy', 'lab-winad-spray', 'lab-winad-admin'):
                     box = page.locator('#' + ident)
-                    check(result_on_screen(page, box, '.winad-result'),
+                    check(result_on_screen(page, box, '.winad-result', miss_smooth=motion == 'no-preference'),
                           '%s result is on screen after Check at %s width with %s motion' % (ident, label, motion))
 
         body = page.locator('#page').inner_text()
