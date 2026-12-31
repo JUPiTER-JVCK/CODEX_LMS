@@ -23,7 +23,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 1C | `CLAUDE.md` and `AGENTS.md` | 1A | done | `0198a939` |
 | 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | done | `3a04ba6a` |
 | 2B | Index: one shared pattern loader | 0 | done | `a1f2357b` |
-| 2C | Index: buttons, filters and panel, with the test | 2A, 2B | doing | |
+| 2C | Index: buttons, filters and panel, with the test | 2A, 2B | done | `d7aa05f3` |
 | 2D | Index: text, `SHEET.md`, pictures | 2C | todo | |
 | 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | todo | |
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | todo | |
@@ -72,6 +72,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 1C | Both consistency checks passed and the agent instructions point to the review plan. |
 | 31 December 2026 | Codex | 2A | Verified 135 sheets, 165 topics, all category counts, and 82 plus 230 distinct files covering all 312 ImHex patterns. |
 | 31 December 2026 | Codex | 2B | The rebuilt book passed test/anatomyviz.py in Chromium with sheets using the shared lazy loader. |
+| 31 December 2026 | Codex | 2C | The focused browser test failed before implementation and passed after it. All seven index checks and the full anatomy suite passed. The anatomy CI job uses committed dist until Part 7A. |
 
 ## Contents
 
@@ -321,7 +322,7 @@ patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", file
 
 ### Part 2C: buttons, filters and panel
 
-- [ ] **Test first.** Add `check_pattern_index(browser, track, errors)` to `test/anatomyviz.py`, call it from `main()`, run it and see it fail. At 1280 and at 390 px it checks:
+- [x] **Test first.** Add `check_pattern_index(browser, track, errors)` to `test/anatomyviz.py`, call it from `main()`, run it and see it fail. At 1280 and at 390 px it checks:
   1. 135 sheet buttons and 165 pattern buttons. The files on all sheets and all rows together are exactly the 312 in `imhex.json`.
   2. Each filter shows the numbers in the table above. FLAC appears under Sound and under Codecs. Filter and search work together. **All** shows everything again.
   3. Before a pattern is opened, `sheets-imhex` has not been unpacked. After two patterns, it has been unpacked once.
@@ -329,13 +330,13 @@ patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", file
   5. Opening a second pattern replaces the first. A search without a match says "No format matches".
   6. When the pack cannot be loaded, a sentence says so, and a sheet still opens. `docs/anatomy/PLAN.md`, section 5, promises that a release without the GPL files works.
   7. Everything works from the keyboard. Filters have `aria-pressed`. Nothing scrolls sideways at 320 px, and no request leaves the page.
-- [ ] In `widgets.anatomyindex`:
+- [x] In `widgets.anatomyindex`:
   - six filter buttons (**All** and the five categories) above the list;
   - pattern rows under their own heading, **Pattern only**, grouped by folder;
   - each button named `NAME (ImHex pattern)`, so that it cannot be mistaken for a sheet in `check_index_jumps`;
   - the opened pattern in a panel under the list, with the focus on its title;
   - the count line `135 formats · 165 more as ImHex patterns`.
-- [ ] The new test passes, and the rest of `test/anatomyviz.py` too.
+- [x] The new test passes, and the rest of `test/anatomyviz.py` too.
 
 **If you stop here,** say in the log which of the seven points of the test pass.
 
