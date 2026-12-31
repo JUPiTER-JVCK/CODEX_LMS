@@ -23,7 +23,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 1C | `CLAUDE.md` and `AGENTS.md` | 1A | done | `0198a939` |
 | 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | done | `3a04ba6a` |
 | 2B | Index: one shared pattern loader | 0 | done | `a1f2357b` |
-| 2C | Index: buttons, filters and panel, with the test | 2A, 2B | todo | |
+| 2C | Index: buttons, filters and panel, with the test | 2A, 2B | doing | |
 | 2D | Index: text, `SHEET.md`, pictures | 2C | todo | |
 | 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | todo | |
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | todo | |
