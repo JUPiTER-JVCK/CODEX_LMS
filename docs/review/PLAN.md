@@ -19,7 +19,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 0 | [Set up](#task-0-set-up) (repeat on every new machine) | – | – | – |
 | 5C | [Timing test](#part-5c-the-timing-test-testsoundpy). **First, or CI stays red at random** | 0 | done | `56e1040e` |
 | 1A | [`docs/README.md`](#task-1-the-state-of-every-plan) | 0 | done | `ccbda798` |
-| 1B | Status lines of six plans | 1A | todo | |
+| 1B | Status lines of six plans | 1A | doing | |
 | 1C | `CLAUDE.md` and `AGENTS.md` | 1A | todo | |
 | 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | todo | |
 | 2B | Index: one shared pattern loader | 0 | todo | |
