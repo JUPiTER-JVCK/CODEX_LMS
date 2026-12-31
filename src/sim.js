@@ -560,7 +560,17 @@ var SIM = (function () {
     for (; i < args.length; i++) {
       var a = args[i];
       if (a === '--') { rest = rest.concat(args.slice(i + 1)); break; }
-      if (a.slice(0, 2) === '--' && a.length > 2) { var eq = a.indexOf('='), nm = eq < 0 ? a.slice(2) : a.slice(2, eq); if (long[nm]) { var sh = long[nm]; if (spec.indexOf(sh + ':') >= 0) { f[sh] = eq < 0 ? args[++i] : a.slice(eq + 1); } else f[sh] = true; } else throw fail('illegal option -- ' + a); continue; }
+      if (a.slice(0, 2) === '--' && a.length > 2) {
+        var eq = a.indexOf('='), nm = eq < 0 ? a.slice(2) : a.slice(2, eq);
+        if (!Object.hasOwn(long, nm)) throw fail('illegal option -- ' + a);
+        var option = long[nm], sh = typeof option === 'string' ? option : option.key;
+        if (option.value || spec.indexOf(sh + ':') >= 0) {
+          var value = eq < 0 ? args[++i] : a.slice(eq + 1);
+          if (value === undefined) throw fail('option requires an argument -- ' + nm);
+          f[sh] = opts.multi && opts.multi[sh] ? (f[sh] || []).concat(value) : value;
+        } else f[sh] = true;
+        continue;
+      }
       if (a[0] === '-' && a.length > 1 && !(opts.stopAtFirst && false)) {
         if (opts.num && /^-\d+$/.test(a)) { f.n = a.slice(1); continue; }
         var ok = true;
@@ -828,7 +838,17 @@ var SIM = (function () {
   };
   C.rev = function (a, c) { var r = inputs(a, c, 'rev'); return { out: r.texts.map(function (t) { return lines(t.text).map(function (l) { return Array.from(l).reverse().join(''); }).join('\n') + '\n'; }).join(''), err: r.err }; };
   C.tac = function (a, c) { var r = inputs(a, c, 'tac'); return { out: joinL(lines(r.texts.map(function (t) { return t.text; }).join('')).reverse()), err: r.err }; };
-  C.nl = function (a, c) { var p = flags(a, 'ba:', {}), r = inputs(p.rest, c, 'nl'), i = 0, o = ''; r.texts.forEach(function (t) { lines(t.text).forEach(function (l) { o += (l === '' ? '       ' : pad(++i, 6)) + '\t' + l + '\n'; }); }); return { out: o, err: r.err }; };
+  C.nl = function (a, c) {
+    var p = flags(a, 'b:s:'), r = inputs(p.rest, c, 'nl');
+    var separator = p.f.s === undefined ? '\t' : p.f.s, number = 0, out = '';
+    r.texts.forEach(function (file) {
+      lines(file.text).forEach(function (line) {
+        var numbered = p.f.b === 'a' || (p.f.b !== 'n' && line !== '');
+        out += (numbered ? pad(++number, 6) : pad('', 6)) + separator + line + '\n';
+      });
+    });
+    return { out: out, err: r.err };
+  };
   C.tee = function (a, c) {
     var p = flags(a, 'a'), err = '';
     p.rest.forEach(function (f) { var ab = c.sh.abs(f); c.fs.write(ab, (p.f.a ? c.fs.read(ab) || '' : '') + c.in); });
@@ -869,8 +889,18 @@ var SIM = (function () {
     return { out: o, err: r.err, code: r.err ? 2 : 0 };
   };
   C.uniq = function (a, c) {
-    var p = flags(a, 'cduifs:', {}), r = inputs(p.rest.slice(0, 1), c, 'uniq'), ls = lines(r.texts.map(function (t) { return t.text; }).join('')), out = [], prev = null, cnt = 0;
-    function key(l) { return p.f.i ? l.toLowerCase() : l; }
+    var p = flags(a, 'cduif:s:', {}), r = inputs(p.rest.slice(0, 1), c, 'uniq'), ls = lines(r.texts.map(function (t) { return t.text; }).join('')), out = [], prev = null, cnt = 0;
+    var skippedFields = p.f.f === undefined ? 0 : Number(p.f.f);
+    if (!Number.isSafeInteger(skippedFields) || skippedFields < 0) throw fail('invalid field count: ' + p.f.f);
+    function key(line) {
+      var fields = /[ \t]*[^ \t]+/g, offset = 0;
+      for (var i = 0; i < skippedFields; i++) {
+        if (!fields.exec(line)) { offset = line.length; break; }
+        offset = fields.lastIndex;
+      }
+      var value = line.slice(offset);
+      return p.f.i ? value.toLowerCase() : value;
+    }
     function flush() { if (prev === null) return; if (p.f.d && cnt < 2) return; if (p.f.u && cnt > 1) return; out.push(p.f.c ? pad(cnt, 4) + ' ' + prev : prev); }
     ls.forEach(function (l) { if (prev !== null && key(l) === key(prev)) cnt++; else { flush(); prev = l; cnt = 1; } });
     flush();
@@ -893,8 +923,15 @@ var SIM = (function () {
   C.paste = function (a, c) {
     var p = flags(a, 'd:s'), d = p.f.d === undefined ? '\t' : p.f.d, r = inputs(p.rest, c, 'paste');
     if (p.f.s) return { out: r.texts.map(function (t) { return lines(t.text).join(d); }).join('\n') + '\n', err: r.err };
-    var cols = r.texts.map(function (t) { return lines(t.text); }), n = Math.max.apply(null, cols.map(function (x) { return x.length; }).concat([0])), o = '';
-    for (var i = 0; i < n; i++) o += cols.map(function (x) { return x[i] === undefined ? '' : x[i]; }).join(d) + '\n';
+    var cols = r.texts.map(function (file) { return file.name === '-' ? null : lines(file.text); });
+    var stdin = cols.includes(null) ? lines(c.in) : [], stdinIndex = 0;
+    var fileRows = Math.max(0, ...cols.map(function (column) { return column ? column.length : 0; }));
+    var o = '';
+    for (var i = 0; i < fileRows || stdinIndex < stdin.length; i++) {
+      o += cols.map(function (column) {
+        return column ? column[i] || '' : stdin[stdinIndex++] || '';
+      }).join(d) + '\n';
+    }
     return { out: o, err: r.err };
   };
   C.tr = function (a, c) {
@@ -965,7 +1002,7 @@ var SIM = (function () {
 
   /* ---- grep ---- */
   function grepCmd(a, c, forceE) {
-    var p = flags(a, 'ivcnEFoqwlLrRhHxsA:B:C:m:e:', { multi: { e: 1 }, long: { 'color': 'G', 'extended-regexp': 'E', 'ignore-case': 'i', 'invert-match': 'v', 'count': 'c', 'line-number': 'n', 'recursive': 'r' } });
+    var p = flags(a, 'ivcnEFoqwlLrRhHxsA:B:C:m:e:', { multi: { e: 1, include: 1 }, long: { 'color': 'G', 'extended-regexp': 'E', 'ignore-case': 'i', 'invert-match': 'v', 'count': 'c', 'line-number': 'n', 'recursive': 'r', 'include': { key: 'include', value: true } } });
     var f = p.f; if (forceE) f.E = true;
     var pats = f.e ? f.e : [p.rest.shift()];
     if (pats[0] === undefined) return { err: 'usage: grep [-abcdDEFGHhIiJLlMmnOopqRSsUVvwXxZz] [-A num] [-B num] [-C[num]]\n\t[-e pattern] [-f file] [--binary-files=value] [--color=when]\n\t[--context[=num]] [--directories=action] [--label] [--line-buffered]\n\t[--null] [pattern] [file ...]\n', code: 2 };
@@ -978,6 +1015,14 @@ var SIM = (function () {
       if (c.fs.isDir(ab)) { if (!rec) { err += 'grep: ' + fl + ': Is a directory\n'; return; } (function w(d, show) { c.fs.list(d).forEach(function (n) { var q = d + '/' + n, sh = show + '/' + n; if (c.fs.isDir(q)) w(q, sh); else targets.push({ name: sh.replace(/^\.\//, fl === '.' ? '' : ''), text: c.fs.read(q) }); }); })(ab, fl === '.' ? '.' : fl.replace(/\/$/, '')); return; }
       var t = c.fs.read(ab); if (t === null) { if (!f.s) err += 'grep: ' + fl + ': No such file or directory\n'; } else targets.push({ name: fl, text: t });
     });
+    if (f.include) {
+      var includes = f.include.map(U.globRe);
+      targets = targets.filter(function (target) {
+        return target.name === '(standard input)' || includes.some(function (pattern) {
+          return pattern.test(target.name.split('/').pop());
+        });
+      });
+    }
     var multi = (targets.length > 1 || rec) && !f.h || f.H, o = '', any = false, A = +(f.A || f.C || 0), B = +(f.B || f.C || 0);
     targets.forEach(function (t) {
       var ls = lines(t.text), count = 0, printed = {}, lastP = -2, outL = [];

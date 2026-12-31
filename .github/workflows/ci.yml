@@ -47,6 +47,8 @@ jobs:
       - run: npm ci
       - name: The practice terminal follows redirection order
         run: node test/sim_redir.js
+      - name: The practice terminal handles text options and repeated stdin
+        run: node test/sim_options.js
       - name: Ethical Hacking lab files and missions are up to date
         run: python tools/add_hack_lab.py --check
       - name: The Welcome map matches the book
