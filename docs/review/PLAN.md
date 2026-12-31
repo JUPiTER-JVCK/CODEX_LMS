@@ -30,7 +30,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 4B | Wiki | 3 | done | `c8d88eb4` |
 | 4C | Package documents | 0 | done | `6bfc3692` |
 | 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | done | `9abb59ed` |
-| 5B | Practice terminal | 0 | doing | |
+| 5B | Practice terminal | 0 | done | `de223cc9` |
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | todo | |
 | 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | todo | |
 | 7B | Independent review (another agent) | 7A | todo | |
@@ -79,6 +79,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 4B | Documentation sync, Phase 9 audit and consistency checks passed. |
 | 31 December 2026 | Codex | 4C | Documentation sync, Phase 9 audit and consistency checks passed. |
 | 31 December 2026 | Codex | 5A | The ledger check passed after adding rows for the two affected tables. All 185 opening pictures passed artviz, and the three Bit pictures were reviewed in light and dark. Loopback binding also covers the runnable Python Modules example. |
+| 31 December 2026 | Codex | 5B | Seven new simulator cases failed first and passed after the fixes. Redirection and ledger checks passed. Number and count spacing checked against Apple BSD source, macOS execution NOT RUN. |
 
 ## Contents
 
@@ -454,11 +455,11 @@ Seen on 31 December 2026 with Node, in a folder with the files named here:
 | `grep -rn --include='*.log' timeout d` | `illegal option` | only matches in files that end in `.log` |
 | `seq 1 9 \| paste - - -` | each line three times | three rows of three numbers |
 
-- [ ] Create `test/sim_options.js` on the model of `test/sim_redir.js`, with these six cases and one more: `seq 1 4 | paste - - -` fills the last row with empty columns. See it fail.
-- [ ] Mend the four commands. Where the fault lies: `nl` declares `a` as an option of its own, so `-ba` never reaches the numbering. `uniq` declares `f` without a value. `grep` has no `include` among its long options, and it needs a value that may be repeated. `paste` reads all of stdin for each `-`, instead of one line in turn.
-- [ ] Check the exact spacing against macOS or the BSD manual. If you have no Mac, say that it was NOT RUN there.
-- [ ] Add the test to `ci.yml`, beside "The practice terminal follows redirection order".
-- [ ] In `data/base/text.json`, section `sim`, remove the sentence part that calls these four missing. Leave the list of commands that really are missing. `pipes/sim` names none of the four and needs no change.
+- [x] Create `test/sim_options.js` on the model of `test/sim_redir.js`, with these six cases and one more: `seq 1 4 | paste - - -` fills the last row with empty columns. See it fail.
+- [x] Mend the four commands. Where the fault lies: `nl` declares `a` as an option of its own, so `-ba` never reaches the numbering. `uniq` declares `f` without a value. `grep` has no `include` among its long options, and it needs a value that may be repeated. `paste` reads all of stdin for each `-`, instead of one line in turn.
+- [x] Check the exact spacing against macOS or the BSD manual. If you have no Mac, say that it was NOT RUN there.
+- [x] Add the test to `ci.yml`, beside "The practice terminal follows redirection order".
+- [x] In `data/base/text.json`, section `sim`, remove the sentence part that calls these four missing. Leave the list of commands that really are missing. `pipes/sim` names none of the four and needs no change.
 
 ### Part 5C: the timing test, `test/sound.py`
 
