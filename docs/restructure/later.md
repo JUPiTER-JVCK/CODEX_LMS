@@ -39,6 +39,18 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | The caption of py-oop shows a generator chain and fits generators, not the chapter as a whole. | Phase 4 wave 2, Audit U05b | Small |  |
 | os-internals/practice: the project says to run each step on a Linux machine. The student has not been given one yet. | Phase 4 wave 2, Audit U06 | Small |  |
 | algorithms/graphs holds order, shortest paths, spanning trees and flow under one heading. | Phase 4 wave 2, Audit U06 | Small |  |
+| The labs layers, handshake, dns and http each stand in networks and again in the chapter about that protocol. | Phase 4 wave 2, Audit U07 | Large |  |
+| net-local/hardware still has no transcript of sudo wdutil info. | Phase 4 wave 2, Audit U07 | Small | The `wdutil` command card contains a transcript. The hardware section still lacks one. |
+| capture: snaplen and promiscuous mode still stand only in the glossary. | Phase 4 wave 3, Audit U09 | Small |  |
+| wireshark/tls: a small HTTPS server the student can start without crypto-pki. The Python run is now labelled as a recording. | Phase 4 wave 3, Audit U09 | Medium |  |
+| capture/conversation and the trace-url project still fetch example.com. Whether a site fetched once counts under rule 8 is open. | Phase 4 wave 3, Audit U09 | Medium | Site policy decision pending. |
+| routing and vpn projects need a Linux machine. The vpn project now says so. One shared pointer to where the student gets Linux is still later work. | Phase 4 wave 3, Audit U10 | Small |  |
+| ssh/how: the lab SSH transport from sec-identity/ssh would help here. Not moved. | Phase 4 wave 3, Audit U10 | Medium |  |
+| datascience, opening picture: how far each point is from the line. The chapter never explains a fitted line. | Phase 4 wave 3, Audit U11 | Small |  |
+| stats: one lab for power with a slider up to 5,000 trials. | Phase 4 wave 3, Audit U11 | Small | The lab demonstrates power now. Its slider stops at 1,000 trials. |
+| html/validate: the HTML and XML table still stands here. Phase 4 moves nothing between chapters. | Phase 4 wave 3, Audit U12 | Small |  |
+| css stays one chapter of 205 minutes. A later cut before display is proposed and was not done. | Phase 4 wave 3, U12 | Large |  |
+| js-data still holds js-basics-ex-format-a-port-table-with-padstart. Audit S4 said that exercise stays in js-basics. Phase 4 moves nothing between chapters. | Phase 4 wave 4, Audit U13a | Small |  |
 
 ## Done
 
@@ -50,37 +62,25 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | The opening picture of code-objects calls the robots Bit, Ada and Rex; the text has Bit, Pip and Dot. | Phase 4 wave 1, U03c, U03 audit, carried over from the first try at wave 1 | Part 5A updated the opening picture to Bit, Pip and Dot. |
 | algorithms: the opening picture showed merge sort, which this chapter does not teach. Replaced on 24 December 2026 with breadth-first search. | Phase 4 wave 2, Audit U06 | The breadth-first search drawing is in `src/ws-9-art-f.js`. |
 | B04 pr-search says the page needs The DOM, which is part 8. The box should say so. | Phase 4 wave 2, Audit U06 | The B04 prerequisites box in `#pr-search` links to The DOM for its page. |
+| webproto: a second exercise. The programs that read HTTP/2 frames and Protocol Buffers are only run, never written. | Phase 4 wave 2, Audit U08 | `#webproto/practice` has five exercises including “Read a varint” and “Nine bytes of HTTP/2”. |
+| 422 Unprocessable Content is still missing from the http/methods table. | Phase 4 wave 2, Blueprint C8 | `#http/methods` lists 422 Unprocessable Content in the response table. |
+| troubleshoot/netdoctor: a link to py-net, where the student could write the same walk in Python. | Phase 4 wave 3, Audit U10 | The chapter’s final paragraph links from the shell diagnosis to `#py-net`. |
+| js-data and js-deeper: an opening picture each. Both would be new drawings. | Phase 4 wave 4, Audit U13a | Both chapters now have opening-picture captions in `data/placements.json` and matching scenes. |
+| js-deeper, exercise Modules over HTTP: it starts python3 -m http.server 8000 without --bind 127.0.0.1, which the section itself uses. | Phase 4 wave 4, Audit U13a | Part 5A bound the exercise and solution to `127.0.0.1`. |
 
 ## Dropped
 
 | Idea | Where it came from | Decision |
 | --- | --- | --- |
 | `code-lists`, `code-dicts` and `code-objects` have no section 'Common mistakes'. Material for one, tried with Python 3.12 and Node 22, stands in docs/restructure/changes/U03c.md: words borrowed from the other language, `for k, v in d` without .items(), for ... of on an object, a method without self, a class called without new. | Phase 4 wave 1, U03c, The old branch had such sections; ruling for wave 1: none is invented | Wave 1 ruling deferred new Common mistakes sections. |
+| vpn and routing have no Common mistakes section. None was invented. | Phase 4 wave 3, U10a | Wave 1 ruling deferred new Common mistakes sections. |
+| troubleshoot has no section Common mistakes. None was invented. | Phase 4 wave 3, U10b | Wave 1 ruling deferred new Common mistakes sections. |
+| No chapter in U11 had a Common mistakes section, and none was invented. | Phase 4 wave 3, U11 | Wave 1 ruling deferred new Common mistakes sections. |
 
 ## Not sorted yet
 
 | Idea | Where it came from |
 | --- | --- |
-| The labs layers, handshake, dns and http each stand in networks and again in the chapter about that protocol. | Phase 4 wave 2, Audit U07 |
-| net-local/hardware still has no transcript of sudo wdutil info. | Phase 4 wave 2, Audit U07 |
-| webproto: a second exercise. The programs that read HTTP/2 frames and Protocol Buffers are only run, never written. | Phase 4 wave 2, Audit U08 |
-| 422 Unprocessable Content is still missing from the http/methods table. | Phase 4 wave 2, Blueprint C8 |
-| capture: snaplen and promiscuous mode still stand only in the glossary. | Phase 4 wave 3, Audit U09 |
-| wireshark/tls: a small HTTPS server the student can start without crypto-pki. The Python run is now labelled as a recording. | Phase 4 wave 3, Audit U09 |
-| capture/conversation and the trace-url project still fetch example.com. Whether a site fetched once counts under rule 8 is open. | Phase 4 wave 3, Audit U09 |
-| vpn and routing have no Common mistakes section. None was invented. | Phase 4 wave 3, U10a |
-| routing and vpn projects need a Linux machine. The vpn project now says so. One shared pointer to where the student gets Linux is still later work. | Phase 4 wave 3, Audit U10 |
-| ssh/how: the lab SSH transport from sec-identity/ssh would help here. Not moved. | Phase 4 wave 3, Audit U10 |
-| troubleshoot has no section Common mistakes. None was invented. | Phase 4 wave 3, U10b |
-| troubleshoot/netdoctor: a link to py-net, where the student could write the same walk in Python. | Phase 4 wave 3, Audit U10 |
-| No chapter in U11 had a Common mistakes section, and none was invented. | Phase 4 wave 3, U11 |
-| datascience, opening picture: how far each point is from the line. The chapter never explains a fitted line. | Phase 4 wave 3, Audit U11 |
-| stats: one lab for power with a slider up to 5,000 trials. | Phase 4 wave 3, Audit U11 |
-| html/validate: the HTML and XML table still stands here. Phase 4 moves nothing between chapters. | Phase 4 wave 3, Audit U12 |
-| css stays one chapter of 205 minutes. A later cut before display is proposed and was not done. | Phase 4 wave 3, U12 |
-| js-data still holds js-basics-ex-format-a-port-table-with-padstart. Audit S4 said that exercise stays in js-basics. Phase 4 moves nothing between chapters. | Phase 4 wave 4, Audit U13a |
-| js-data and js-deeper: an opening picture each. Both would be new drawings. | Phase 4 wave 4, Audit U13a |
-| js-deeper, exercise Modules over HTTP: it starts python3 -m http.server 8000 without --bind 127.0.0.1, which the section itself uses. | Phase 4 wave 4, Audit U13a |
 | js-data checkpoint has two questions. The audit said two questions are few, and any more would be new text. | Phase 4 wave 4, Audit U13a |
 | cookies holds two subjects, the cookie and tracking. If it ever grows, the cut is before learn. | Phase 4 wave 4, Audit U13b |
 | A short section on service workers and offline pages. The lab in dom/storage is the only place in the book that shows them. | Phase 4 wave 4, Audit U13b |
