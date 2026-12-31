@@ -1,194 +1,473 @@
-# CODEX_LMS: repository review and clean-up plan
+# CODEX_LMS: review and clean-up plan
 
-> **For the coding agent:** you are the lead. Read `CLAUDE.md` first, then do the tasks in order and tick the boxes. Use superpowers:executing-plans. Stop at both gates and wait for Gotti.
+> **For the coding agent.** You are the lead. This file is complete: you need no other briefing. Read `CLAUDE.md`, then this file, then work through the tasks in order. Tick a box only when its check has passed. **Stop at Gate A and Gate B and wait for Gotti.**
+>
+> **Status:** written 31 December 2026. Nothing is built yet. *(Rewrite this line at the end of every session.)*
 
-## Context
+**Goal:** build the one feature that was planned but never built, close a gap in CI, and make every plan, document, branch and release show the real state.
+**Based on:** `main` at `3146fbe` (v4.3.8, CI run 438, all jobs green).
+**Branch:** `claude/loving-fermi-n3tks3`. It exists, and holds only this file on top of `main`.
+**Owner:** Gotti. Only Gotti approves a merge, a release or a change to a locked box.
 
-Gotti asked for a review of the repository, branches, README, wiki and plans, to find anything left out, skipped, outdated or disorganised. The review was made on 31 December 2026 at `main` = `3146fbe` (v4.3.8, CI run 438, all jobs green).
+## Contents
 
-**The book is healthy.** No pull request or issue is open, all 209 chapters are released, and the counts in the README and wiki are right. The problems are one feature that was planned but never built, one missing CI check, and records that stopped being updated after each release.
+1. [What the review found](#1-what-the-review-found)
+2. [What Gotti decided](#2-what-gotti-decided)
+3. [Rules](#3-rules)
+4. [Order and gates](#4-order-and-gates)
+5. [Task 0: set up](#task-0-set-up)
+6. [Task 1: the state of every plan](#task-1-the-state-of-every-plan)
+7. [Task 2: the pattern index and filters](#task-2-the-pattern-index-and-filters)
+8. [Task 3: CI rebuilds the Format Explorer pack](#task-3-ci-rebuilds-the-format-explorer-pack)
+9. [Task 4: README, wiki and package documents](#task-4-readme-wiki-and-package-documents)
+10. [Task 5: small fixes](#task-5-small-fixes)
+11. [Task 6: sort the backlog](#task-6-sort-the-backlog)
+12. [Task 7: finish the branch, Gate A](#task-7-finish-the-branch-gate-a)
+13. [Task 8: old branches](#task-8-old-branches)
+14. [Task 9: release, Gate B](#task-9-release-gate-b)
+15. [If something goes wrong](#15-if-something-goes-wrong)
+16. [What was not checked](#16-what-was-not-checked)
 
-**Goal:** build the missing feature, close the CI gap, and make every plan, document and branch show the real state.
+## 1. What the review found
 
-## Findings
+The book itself is healthy. There was no open pull request or issue, all 209 chapters are released, and the counts in the README and wiki are right.
 
-| # | Finding | Evidence | Task |
+| # | Finding | Where | Task |
 | --- | --- | --- | --- |
-| 1 | **Skipped feature.** The File Reference index should also list the pattern-only formats and have five category filters. It has neither. 230 of the 312 shipped ImHex patterns cannot be opened anywhere in the book | `docs/anatomy/SHEET.md`, "The index"; 157 `pattern` rows in `coverage.csv`; `INDEX()` in `chapters/anatomy.py`. No review mentions it | 2 |
-| 2 | **Missing CI check.** `docs/formats/PLAN.md` section 5 says CI rebuilds `src/packs/anatomy.js.gz` and compares it. Nothing does | no `fileanatomy` in `ci.yml` or `package.json` | 3 |
-| 3 | `CLAUDE.md` and `AGENTS.md` call the finished anatomy plan current, on a branch that no longer exists, and name different leads from the plan | first paragraph of each | 1 |
-| 4 | `docs/anatomy/PLAN.md` still says "stopped at Gate 5". It was released in v4.3.8 | PR #123 | 1 |
-| 5 | The media, UI, formats and restructure plans have no released status or have boxes never ticked. `docs/expand/PLAN.md` calls the media plan current | 101 open boxes in `docs/restructure/PLAN.md` alone | 1 |
-| 6 | `docs/formats/PLAN.md` lists game and 3D formats as open. File Reference shipped them. The Corkami poster choice is still open | its Status | 1 |
-| 7 | No page lists the seven plans (this one included) and their state | – | 1 |
-| 8 | The wiki omits both anatomy packages, their build commands and the `anatomy` CI job. It says file formats appear in three places | `Architecture-Build-and-Testing.md`, `Security-Ethical-Hacking-and-Wireless.md` | 4 |
-| 9 | The README part table leaves out sound, images, video, File Reference, screens, HDMI, circuits and streaming. Its licence section does not mention the GPL-2.0 ImHex patterns | `README.md` lines 36–38 and 79 | 4 |
-| 10 | `packages/anatomy/README.md` says 96 formats and omits `own/`. `SHEET.md` and `coverage.csv` still count 40 own sheets. There are 39 | `packages/anatomy/own/` | 4 |
-| 11 | `docs/restructure/later.md` mixes finished and open ideas. For example, 422 is in the HTTP table but listed as missing | `data/base/http.json:796` | 5 |
-| 12 | Small known mistakes were noted in reviews and left | see Task 5 | 5 |
-| 13 | `test/sound.py` failed once on timing (1.506 s, limit 1.501 s) and passed on the second run | body of PR #123 | 5 |
-| 14 | 33 old branches. `docs/ui/BRANCHES.md` lists only 23, and its approved clean-up was never done | `git ls-remote --heads origin` | 6 |
-| 15 | "Download the latest release" gives v1.5.1. The repository description says 208 chapters | GitHub API | 7 |
+| 1 | **A planned feature was never built.** The index of File Reference should also list the formats that have only an ImHex pattern, and have five category filters. It has neither. 230 of the 312 patterns that ship with the book cannot be opened anywhere. No review mentions it | `docs/anatomy/SHEET.md`, "The index"; 157 rows marked `pattern` in `docs/anatomy/coverage.csv` | 2 |
+| 2 | **A promised CI check is missing.** `docs/formats/PLAN.md`, section 5, says that CI rebuilds `src/packs/anatomy.js.gz` and compares it. No job does | `.github/workflows/ci.yml` | 3 |
+| 3 | `CLAUDE.md` and `AGENTS.md` call the finished anatomy plan current, on a branch that no longer exists. Agents start from the wrong plan | first paragraph of each | 1 |
+| 4 | The anatomy plan still says "stopped at Gate 5", but v4.3.8 released it. The media, UI and restructure plans have no released status. The expansion plan calls the media plan current | top of each `PLAN.md` | 1 |
+| 5 | The formats plan lists game and 3D formats as open. File Reference shipped them | `docs/formats/PLAN.md`, Status | 1 |
+| 6 | No page lists all plans and what still waits for Gotti | – | 1 |
+| 7 | The README and wiki leave out newer chapters, two packages, two build commands, one CI job and the GPL licence of the patterns | see Task 4 | 4 |
+| 8 | Small mistakes were written down in reviews and left | see Task 5 | 5 |
+| 9 | `test/sound.py` once failed on timing: 1.506 s against a limit of 1.501 s | body of PR #123 | 5 |
+| 10 | `docs/restructure/later.md` mixes finished and open ideas | 70 rows | 6 |
+| 11 | 33 old branches are left. `docs/ui/BRANCHES.md` lists 23 of them | GitHub | 8 |
+| 12 | "Download the latest release" leads to v1.5.1. The repository description says 208 chapters | GitHub | 9 |
 
-## Decisions (Gotti, 31 December 2026)
+## 2. What Gotti decided
 
-1. Build the pattern index and the filters.
-2. Tag the 7 branches with unique content, then delete all 33 old branches.
-3. The build with these fixes becomes the latest release, after his final yes.
-4. Triage `later.md` and fix only small, clear errors. Larger content waits for him.
+31 December 2026:
 
-## Global constraints
+1. **Pattern index:** build it, with the filters.
+2. **Branches:** tag the 7 with unique content, then delete all 33.
+3. **Release:** the build that contains these fixes becomes the latest release, after a final yes.
+4. **Backlog:** sort it, and fix only small, clear mistakes. Larger content waits.
 
-- Work on `claude/loving-fermi-n3tks3`, from `main`. One draft pull request. **Never merge without Gotti's yes.**
-- IDs are permanent. Locked warning boxes do not change. British spelling, and no long dash in text a reader sees.
-- Never edit `packages/*/vendor/`, `packages/anatomy/imhex/`, `data/new/` or `dist/` by hand.
-- Never weaken a test to make it pass.
-- Research, briefs, reviews and `errata.md` are historical records. Do not rewrite them, even where the first line says `FIX`.
-- `pub.html` must stay under 16,777,216 bytes (15,272,035 now).
-- Commit sources first, then `dist/` and generated tables in a second commit.
+**Changed since that decision, so point it out at Gate A:** the index gets **165** pattern rows, not 157. The 8 extra are formats whose pattern would otherwise still be impossible to open: ZLIB, CHM, DOS MZ, NE, NRO, PEF, IP and Ethernet, PCAPNG.
 
-## Task 0: baseline
+## 3. Rules
 
-- [ ] `git fetch --unshallow origin` if the clone is shallow; `tools/restructure.py` reads old commits.
-- [ ] `npm ci`, then `python3.12 tools/chapters.py && python3.12 tools/build.py`. `git diff --exit-code -- dist` must be empty. If only compressed strings differ, the local zlib is different: do not commit `dist/` from this machine, and tell Gotti.
-- [ ] Copy this plan to `docs/review/PLAN.md` and commit.
+`CLAUDE.md` applies in full. The points that matter most here:
 
-## Task 1: one true state for every plan
+- **Never merge into `main`, publish a release or delete a branch before the gate that allows it.**
+- IDs are permanent. The text of `warn`, `danger` and `gotcha` boxes is locked.
+- British spelling. No long dash (`—`) in text that a reader of the book sees.
+- Never edit by hand: `dist/`, `pub.html`, `data/new/`, `src/packs/`, `packages/*/vendor/`, `packages/anatomy/imhex/`.
+- Never weaken, skip or delete a test to make it pass.
+- Reviews, briefs, research and `errata.md` are records of their day. Leave them as they are, even where the first line says `FIX`. The plans say that those corrections went in.
+- Use existing colours, sizes and button styles (`docs/ui/STYLE.md`). No new libraries.
+- Write only what you ran and saw. Mark everything else NOT RUN.
+- One commit for each task, sources first. `dist/` and the generated tables go into one commit at the end (Task 7).
 
-**Create** `docs/README.md`. **Modify** `CLAUDE.md`, `AGENTS.md` and the top of six plans.
+## 4. Order and gates
 
-- [ ] `docs/README.md`: one table with plan, state, release, and what is still open. Rows:
+```
+0 set up ─▶ 1 plans ─▶ 2 index ─▶ 3 CI ─▶ 4 README, wiki ─▶ 5 fixes ─▶ 6 backlog ─▶ 7 finish ─⛔ Gate A
+                                                                                                  │ Gotti merges
+                                                             9 release ─⛔ Gate B ◀─ 8 branches ◀──┘
+```
 
-| Plan | State | Release |
-| --- | --- | --- |
-| `docs/review/PLAN.md` | current | – |
-| `docs/anatomy/PLAN.md` | finished | v4.3.8 (PR #123) |
-| `docs/formats/PLAN.md` | finished | v4.1.6 and v4.1.9 (PRs #124, #125) |
-| `docs/media/PLAN.md` | finished | v3.9.4 (PR #121) |
-| `docs/ui/PLAN.md` | finished, except section 8 | v3.5.4 to v3.6.7 (PRs #116 to #120) |
-| `docs/expand/PLAN.md` | finished | v3.1.4, v3.3.3, v3.4.5 |
-| `docs/restructure/PLAN.md` | finished | v2.4.3 (PR #83) |
+Tasks 1 to 6 do not depend on each other, except that Task 4 names the command from Task 3, and Task 6 records what Task 5 fixed. If a session must end early, finish the task you are in, commit, push and rewrite **Status**.
 
-- [ ] Below the table, a list **Waiting for Gotti**:
-  - Corkami posters: 46 names are not in `data/posters/list.txt`.
-  - E129, the Safari check of the cookie presets, and the Stanford link in `pr-search`.
-  - Safari and iPhone checks S1 to S9, and File Reference on a real iPhone.
-  - Mac output still marked NOT RUN in `sound`, `images`, `video`, `streaming` and `ble`. Search each chapter and list the exact commands.
-- [ ] Each finished plan gets a **Status** line at the top with its release. Where boxes are unticked, add: "Boxes were not ticked during the work; the release is the record." Do not tick old boxes yourself.
-- [ ] `docs/anatomy/PLAN.md`: replace the long Status and mark Gate 5 as passed. `docs/formats/PLAN.md`: move game and 3D formats out of "Still open" (now in `#file-reference`), and mark section 9 as a historical message. `docs/expand/PLAN.md`: point at `docs/README.md`, not at the media plan.
-- [ ] `docs/restructure/PLAN.md`: change only the top. `test/consistency.py` reads its `| M… |` rows.
-- [ ] `CLAUDE.md` (first two paragraphs) and `AGENTS.md`: point at `docs/README.md` for the state of all plans and at `docs/review/PLAN.md` as current. Name no tool as lead. Keep every rule. In `AGENTS.md`, keep the instruction to read your role file, for all six files in `.claude/agents/`.
-- [ ] Verify: `python3.12 tools/consistency.py && python3.12 test/consistency.py`.
+---
+
+## Task 0: set up
+
+**Needs:** Python 3.12, Node 22, internet access to npm, PyPI and the Playwright download hosts (`cdn.playwright.dev`, `playwright.download.prss.microsoft.com`).
+
+- [ ] Get the branch and its full history. `tools/restructure.py` and `test/consistency.py` read old commits.
+
+```bash
+git fetch origin claude/loving-fermi-n3tks3 main
+git switch claude/loving-fermi-n3tks3
+[ "$(git rev-parse --is-shallow-repository)" = true ] && git fetch --unshallow origin
+git log --oneline origin/main -1      # 3146fbe, or newer
+```
+
+- [ ] If `main` is newer than `3146fbe`, merge it into the branch and read what changed before going on.
+- [ ] Install and build:
+
+```bash
+npm ci
+python3.12 -m pip install playwright==1.63.0 cryptography      # in a virtual environment outside the repo
+python3.12 -m playwright install --with-deps chromium webkit
+python3.12 tools/chapters.py && python3.12 tools/build.py
+git diff --exit-code -- dist
+```
+
+**Expected:** 209 chapters, and no difference in `dist/`. The review got exactly that on Linux with Python 3.12. If only packed strings such as `"z":"…"` differ, your zlib is a different one: go on, but **do not commit `dist/`** from this machine, and say so.
+
+---
+
+## Task 1: the state of every plan
+
+**Create** `docs/README.md`. **Change** `CLAUDE.md`, `AGENTS.md` and the top of six plans.
+
+- [ ] **`docs/README.md`**, with this table and the list below it. Link each path.
+
+| Plan | What it did | State | Released in |
+| --- | --- | --- | --- |
+| `docs/review/PLAN.md` | this clean-up | **current** | – |
+| `docs/anatomy/PLAN.md` | File Reference, 135 formats | finished | v4.3.8 (PR #123) |
+| `docs/formats/PLAN.md` | packages, carving, HEIC, PNG, Format Explorer | finished | v4.1.6 and v4.1.9 (PRs #124, #125) |
+| `docs/media/PLAN.md` | sound, pictures, video, screens, hardware | finished | v3.9.4 (PR #121) |
+| `docs/ui/PLAN.md` | interface batches A to D | finished, except section 8 | v3.5.4, v3.5.7, v3.5.9, v3.6.1, v3.6.7 (PRs #116 to #120) |
+| `docs/expand/PLAN.md` | twelve subjects, from C and memory to the cloud | finished | v3.1.4, v3.3.3, v3.4.5 |
+| `docs/restructure/PLAN.md` | the order and shape of the book | finished | v2.4.3 (PR #83) |
+
+  **Waiting for Gotti** (nobody else can do or decide these):
+  - The Safari and iPhone checks S1 to S9, and File Reference on a real iPhone.
+  - The Safari check of the cookie presets (`cookies`), and E129 in `docs/restructure/errata.md`.
+  - The link `https://nlp.stanford.edu/IR-book/` in `pr-search`, which did not open in December.
+  - Mac steps still marked NOT RUN: `video` (Finder, QuickTime, Movie Inspector, `avconvert`), `streaming` (the project and Safari), `ble` (`system_profiler SPBluetoothDataType`; Wireshark 5.0).
+  - Corkami posters: 46 names in the archive are not in `data/posters/list.txt`. He chooses, and only from those with a CC BY notice.
+  - The open rows of `docs/restructure/later.md`.
+
+- [ ] **Status lines.** Directly under the title of each finished plan, add one line. Pattern: `> **Status:** finished, released in vX (PR #N) on DATE. The state of all plans is in [docs/README.md](../README.md).` Take the dates from the GitHub releases.
+- [ ] Where a finished plan has unticked boxes, add: "Boxes were not all ticked during the work; the release is the record." **Do not tick old boxes.**
+- [ ] `docs/anatomy/PLAN.md`: replace the whole long **Status** paragraph. Add to Gate 5: approved, merged on 31 December 2026 as `3146fbe`.
+- [ ] `docs/formats/PLAN.md`: in "Still open", remove game and 3D formats and say that `#file-reference` has them. Keep the poster choice. Put "Historical: this message was sent and answered." above the message in section 9.
+- [ ] `docs/ui/PLAN.md`, section 8: mark the text of the Hardware chapter as done (v3.9.4). The description and latest release are done in Task 9.
+- [ ] `docs/expand/PLAN.md`: replace "the current plan is in `docs/media/PLAN.md`" with a pointer to `docs/README.md`.
+- [ ] `docs/restructure/PLAN.md`: change only the top. `test/consistency.py` reads the rows that start with `| M`.
+- [ ] **`CLAUDE.md`**, first paragraph, becomes:
+
+```markdown
+The state of every plan, and what waits for Gotti, is in `docs/README.md`. The current plan is `docs/review/PLAN.md`; all others are finished. Stop at every gate and wait for Gotti.
+```
+
+  In the second paragraph, keep the first sentence and the last two. Remove the one about finished plans and deleted branches.
+
+- [ ] **`AGENTS.md`**, first paragraph, becomes the same pointer. In the second, name all six files in `.claude/agents/`, and say that they were written for the media and anatomy plans, so the current plan wins where they differ. Keep the third paragraph. Name no tool as the lead in either file.
+
+**Check:** `python3.12 tools/consistency.py && python3.12 test/consistency.py` both pass. `grep -nE "Gemini|Antigravity|expand/anatomy" CLAUDE.md AGENTS.md` finds nothing.
+
+---
 
 ## Task 2: the pattern index and filters
 
-**Modify** `chapters/anatomy.py`, `src/ws-anatomy.js`, `src/anatomy.add.css`, `chapters/ch_file_reference.py`, `docs/anatomy/SHEET.md`. **Test** `test/anatomyviz.py`.
+**Change** `chapters/anatomy.py` (`INDEX`), `src/ws-anatomy.js` (`reference()` and `widgets.anatomyindex`), `src/anatomy.add.css`, `chapters/ch_file_reference.py` (section `find`), `docs/anatomy/SHEET.md`. **Test** `test/anatomyviz.py`.
 
-**Which rows:** every topic in `packages/anatomy/imhex.json` whose files no sheet shows. That is **165 topics**: the 157 marked `pattern`, plus 8 whose pattern would otherwise stay unreachable (ZLIB, CHM, DOS MZ, NE, NRO, PEF, IP and Ethernet, PCAPNG). Compute them at build time from `imhex.json` and `FORMATS`. Do not read `docs/`, because `tools/restructure.py` builds without it.
+### How it works today
 
-**Interfaces**
+- `INDEX(about)` in `chapters/anatomy.py` passes `entries` (135 sheets) and `generalArticles` to the widget `anatomyindex`.
+- `packages/anatomy/imhex.json` maps 241 topics, named `Folder/Topic`, to 312 pattern files. All 312 texts are already in the pack `sheets-imhex`, so nothing has to be added to it.
+- `pattern(title, name, load, print)` in `src/ws-anatomy.js` draws one pattern with source, licence and download. The loop that loads ImHex files stands inside `reference()`, near line 294.
 
-- `INDEX(about)` keeps its signature. Each entry gains `cats`, a list. The widget gains `patterns: [{topic, name, folder, cat, files}]`.
-- Categories are `Images`, `Video`, `Codecs`, `Sound`, `File formats`:
+### Which rows
+
+A topic gets a row if none of its files is shown by a sheet. Compute this when the book is built, from `imhex.json` and `FORMATS`. Do not read `docs/`: `tools/restructure.py` builds old versions without it. The numbers to expect:
+
+| | Sheets | Pattern-only topics |
+| --- | ---: | ---: |
+| **All** | 135 | 165 |
+| Images | 25 | 5 |
+| Video | 7 | 5 |
+| Sound | 9 | 9 |
+| Codecs | 10 | 3 |
+| File formats | 88 | 143 |
+
+The sheets add up to 139 because FLAC, MP3, AAC and Ogg count under both Sound and Codecs. The 165 topics hold 230 files: 149 topics have one file, and `Game data/Final Fantasy X` has 28. With the 82 files on sheets, that makes all 312.
+
+### Categories
 
 | Source | Category |
 | --- | --- |
 | shelves `images#…`, `video#…`, `sound#…`, `codes#…` | Images, Video, Sound, Codecs |
-| group `Codecs` of `sound#sound-files` | Sound **and** Codecs |
+| the group `Codecs` of `sound#sound-files` | Sound and Codecs |
 | shelves `file-reference#…` | File formats |
 | topic folders `Images`, `Video`, `Audio`, `Compression` | Images, Video, Sound, Codecs |
 | every other topic folder | File formats |
 
-- [ ] Write `check_pattern_index(browser, track, errors)` in `test/anatomyviz.py`, call it from `main()`, and see it fail. At 1280 and 390 px it asserts:
-  - 135 sheet buttons and 165 pattern buttons. The files behind the sheets and patterns together equal all 312.
-  - Each filter shows exactly the entries of its category. FLAC appears under both Sound and Codecs. Filter and search work together, and **All** resets the filter.
-  - `sheets-imhex` is not unpacked until a pattern is opened, and then only once. No request leaves the page.
-  - Opening a pattern shows its text, path, source link, licence line, full licence button and download. One topic with several files lists all of them.
-  - Opening a second pattern replaces the first. A search without a match shows the existing "No format matches" sentence.
-  - If the ImHex pack is missing, a sentence appears and sheets still open. `docs/anatomy/PLAN.md` section 5 promises this.
-  - Everything works by keyboard, filters have `aria-pressed`, and nothing scrolls sideways at 320 px.
-- [ ] Move the ImHex loading in `reference()` (`src/ws-anatomy.js:294–310`) into one helper, `imhexPattern(path)`, which returns the `pattern(...)` element. Sheets and the index both use it.
-- [ ] In `widgets.anatomyindex`, add the filter buttons above the list, and the pattern rows under their own heading, "Pattern only", grouped by folder. A pattern button is named `NAME (ImHex pattern)`, so it never collides with a sheet in `check_index_jumps`. The pattern opens in a panel below the list.
-- [ ] Count line: `135 formats · 165 more as ImHex patterns`. Keep the wording "any of the 135 formats", which `check_format_counts_sync` tests.
-- [ ] Extend the paragraph and `about` text of `#file-reference/find`: say in one or two sentences what a pattern is, that these formats have no byte map or sample, and that the text is GPL-2.0 unless a file names another licence.
-- [ ] Update "The index" in `SHEET.md` to match what was built, including the 8 extra topics.
-- [ ] Verify: `test/anatomyviz.py`, `a11y`, `offline`, `links`, `uipolish`, `python3.12 tools/ui_style.py --check`, `npm test`, and the size of `pub.html`. Look at it in light, dark and at 390 px.
+### Interface
+
+`INDEX(about)` keeps its signature. The widget receives:
+
+```text
+entries:  [{id, name, exts, group, shelf, shelfTitle, cats: ["Sound", "Codecs"]}]
+patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", files: ["patterns/…"]}]
+```
+
+### Steps
+
+- [ ] **Test first.** Add `check_pattern_index(browser, track, errors)` to `test/anatomyviz.py`, call it from `main()`, run it and see it fail. At 1280 and at 390 px it checks:
+  1. 135 sheet buttons and 165 pattern buttons. The files on all sheets and all rows together are exactly the 312 in `imhex.json`.
+  2. Each filter shows the numbers in the table above. FLAC appears under Sound and under Codecs. Filter and search work together. **All** shows everything again.
+  3. Before a pattern is opened, `sheets-imhex` has not been unpacked. After two patterns, it has been unpacked once.
+  4. An opened pattern shows its text, path, source link, licence line, **Full licence text** and download button. `Final Fantasy X` lists its 28 files.
+  5. Opening a second pattern replaces the first. A search without a match says "No format matches".
+  6. When the pack cannot be loaded, a sentence says so, and a sheet still opens. `docs/anatomy/PLAN.md`, section 5, promises that a release without the GPL files works.
+  7. Everything works from the keyboard. Filters have `aria-pressed`. Nothing scrolls sideways at 320 px, and no request leaves the page.
+- [ ] Move the ImHex part of `reference()` into a helper, `imhexPattern(path)`, that returns the element from `pattern(…)`. Sheets and index both use it, so there is one loader and one place for the licence text.
+- [ ] Build `patterns` and `cats` in `INDEX`.
+- [ ] In `widgets.anatomyindex`:
+  - six filter buttons (**All** and the five categories) above the list;
+  - pattern rows under their own heading, **Pattern only**, grouped by folder;
+  - each button named `NAME (ImHex pattern)`, so that it cannot be mistaken for a sheet in `check_index_jumps`;
+  - the opened pattern in a panel under the list, with the focus on its title;
+  - the count line `135 formats · 165 more as ImHex patterns`.
+- [ ] Text in `#file-reference/find`: one or two sentences that say what a pattern is, that these formats have no byte map and no sample, and that the patterns are GPL-2.0 unless a file names another licence. Keep the words "any of the 135 formats": `check_format_counts_sync` looks for them.
+- [ ] Bring "The index" in `docs/anatomy/SHEET.md` up to date, with the 8 extra topics.
+
+**Check:** serve `dist/` (see Task 7), then run `test/anatomyviz.py`, `a11y`, `offline`, `links` and `uipolish`; also `python3.12 tools/ui_style.py --check` and `npm test`. `pub.html` must stay under 16,777,216 bytes (it was 15,272,035 in PR #123). Look at the index in light, in dark and at 390 px, and keep the pictures for the pull request.
+
+---
 
 ## Task 3: CI rebuilds the Format Explorer pack
 
-**Modify** `package.json` and `.github/workflows/ci.yml` (job `labs`).
+`packages/fileanatomy/` makes `src/packs/anatomy.js.gz`. It is a different package from `packages/anatomy/`, and has no `package.json` of its own.
 
-- [ ] Add the script `"fileanatomy": "node packages/fileanatomy/build.mjs"`.
-- [ ] Run it once locally. `src/packs/anatomy.js.gz` must not change. If it does, stop, find out why, and report before committing a new pack.
-- [ ] Add a step beside "File anatomy packs and placement are up to date": `npm run fileanatomy`, then `git diff --exit-code -- src/packs/anatomy.js.gz`.
-- [ ] Prove that the check can fail: change one string in `corrections.mjs` locally, see the diff, and revert it.
+- [ ] In the root `package.json`, beside `"anatomy"`: `"fileanatomy": "node packages/fileanatomy/build.mjs"`.
+- [ ] Run `npm run fileanatomy`. It must print `(unchanged)`, and `git diff --exit-code -- src/packs/anatomy.js.gz` must pass. **If the pack changes, stop and find out why.** Do not commit a new pack without telling Gotti.
+- [ ] In `.github/workflows/ci.yml`, job `labs`, after "File anatomy packs and placement are up to date":
+
+```yaml
+      - name: The Format Explorer pack is up to date
+        run: |
+          npm run fileanatomy
+          git diff --exit-code -- src/packs/anatomy.js.gz
+```
+
+- [ ] Prove that it can fail: change one string in `packages/fileanatomy/corrections.mjs`, run both commands, see the difference, and undo the change.
+
+---
 
 ## Task 4: README, wiki and package documents
 
-- [ ] `README.md`, part table: **Data Representation** adds sound, images, video and a reference of 135 file formats. **Hardware** adds screens, HDMI and circuits. **Networking** adds streaming.
-- [ ] `README.md`, "What to try first": one line for `#file-reference`. Licence section: the ImHex patterns are GPL-2.0 and the MIT licence does not cover them.
-- [ ] Wiki `Architecture-Build-and-Testing.md`: add `packages/anatomy/` and `packages/fileanatomy/` to the path table, `npm run anatomy` and `npm run fileanatomy` to the pack table, and the job `anatomy` to the CI table.
-- [ ] Wiki `Security-Ethical-Hacking-and-Wireless.md`: correct the "File formats" bullet, and add `#file-reference` and the shelves in sound, images, video and codes.
-- [ ] Wiki `Authoring-Style-Guide.md`: add `SHELF(place, about)` and `INDEX(about)` to the helper table.
-- [ ] `packages/anatomy/README.md`: 96 vendored + 39 own = 135 formats, and a row for `own/` (written by `tools/anatomy_own/KEY.py`). `SHEET.md`: 40 → 39 own sheets. `coverage.csv`: say in the PCAPNG row that the `pcap` sheet covers it.
-- [ ] Verify: `python3.12 tools/sync_docs.py --check`, `python3.12 tools/audit_phase9.py`, `python3.12 tools/consistency.py`.
+Edit the wiki in `docs/wiki/`, never on GitHub. A build of `main` publishes it.
 
-## Task 5: backlog and small fixes
+- [ ] **`README.md`, table of parts** (the "Focus" text is written by hand, the numbers are generated):
+  - Data Representation and Algorithms: add sound, pictures and video, and the reference of 135 file formats.
+  - Hardware and Operating Systems: add screens, HDMI and circuits.
+  - Networking: add streaming.
+- [ ] **`README.md`, "What to try first":** one line for File Reference (`#file-reference`): open a sample file and step through its bytes.
+- [ ] **`README.md`, "License":** the ImHex patterns are GPL-2.0 unless a file names another licence, and the MIT licence does not cover them. Name them in the sentence about `NOTICE.md`.
+- [ ] **`Architecture-Build-and-Testing.md`:**
+  - path table: `packages/anatomy/` (sheets of File Reference) and `packages/fileanatomy/` (parsers of the Format Explorer);
+  - pack table: `npm run anatomy` writes `src/packs/sheets*.gz` and `packages/anatomy/used.json`; `npm run fileanatomy` writes `src/packs/anatomy.js.gz`;
+  - CI table: a row for the job `anatomy` (own sheets match their source, every sheet opens in Chromium).
+- [ ] **`Security-Ethical-Hacking-and-Wireless.md`:** the bullet "File formats appear three times" is out of date. Add `#file-reference` and the shelves at the ends of `#sound`, `#images`, `#video` and `#codes`.
+- [ ] **`Authoring-Style-Guide.md`:** add `SHELF(place, about)` and `INDEX(about)` to the table of helpers. Both are in `chapters/anatomy.py`.
+- [ ] **`packages/anatomy/README.md`:** 96 vendored formats and 39 of our own make 135. Add a row for `own/`, written by `tools/anatomy_own/KEY.py`.
+- [ ] **`docs/anatomy/SHEET.md`**, "Sheets of our own": 40 becomes 39. **`docs/anatomy/coverage.csv`**, row PCAPNG: the `pcap` sheet covers it.
 
-- [ ] Rewrite `docs/restructure/later.md` with a **State** column: `done` (name the place that proves it), `open`, or `dropped` (name the decision). Check every row in the current book. Keep every row. Put the open rows first, grouped by small, medium and large.
-- [ ] Add open items that stand only in reviews: smooth scrolling sometimes lost in the labs of `winad` and `forensics` on a busy machine (`docs/media/PLAN.md`, Phase 4).
-- [ ] Flag for Gotti: `xml/mac` fetches from `developer.apple.com` and `capture` from `example.com`. Rule 2 in `CLAUDE.md` allows only two practice sites. Change neither.
-- [ ] Fix only these. Confirm each mistake first, and skip any already fixed:
+**Check:** `python3.12 tools/sync_docs.py --check`, `python3.12 tools/audit_phase9.py` and `python3.12 tools/consistency.py`.
 
-| Place | Fix |
+---
+
+## Task 5: small fixes
+
+Confirm each mistake before you change it. If it is already fixed, note that and go on.
+
+### Text
+
+- [ ] `chapters/ch_found_03_codes.py`, table "Three wrappers around DEFLATE": `2^32` → `2³²`. Say in a few words that `CMF` and `FLG` are the two header bytes, and that Adler-32 is a checksum.
+- [ ] `chapters/ch_images.py`, near line 273: say in a few words what LZW is.
+- [ ] `chapters/ch_ref_posters.py`, near line 89: "when a reader drops a matching file" reads as if the file were thrown away. Say that the file is opened in the lab. Near line 102: `2x2` → `2 × 2`.
+- [ ] `chapters/ch_found_formats.py`, near line 605: `EXIF` → `Exif`.
+- [ ] `data/base/js-deeper.json`, exercise "Modules over HTTP" (near lines 1550 and 1565): add `--bind 127.0.0.1` to both `http.server` commands. Without it the folder is visible to everybody on the network, and the section itself already uses it.
+
+### Opening pictures, `src/ws-9-art-f.js`
+
+- [ ] `code-hello` shows `roll(3)` and `deliver()`, and `code-loops` shows `roll(3)`. Bit knows neither. Use commands from the two chapters, such as `move()`, `turn_right()` and `say()`. Keep picture and label consistent: `code-loops` says "three lines instead of eight".
+- [ ] `code-objects` names the robots Bit, Ada and Rex. The text has Bit, **Pip** and **Dot**.
+- [ ] Run `test/artviz.py` and look at all three pictures, light and dark.
+
+### Practice terminal, `src/sim.js`
+
+Seen on 31 December 2026 with Node, in a folder with the files named here:
+
+| Command | Now | Should print |
+| --- | --- | --- |
+| `nl -ba n.txt` (`a`, empty line, `b`) | nothing | numbers 1, 2 and 3, the empty line included |
+| `nl -ba -s': ' n.txt` | ignores both options | the same, with `: ` instead of the tab |
+| `uniq -f 1 u.txt` (`1 x`, `2 x`, `3 y`) | `uniq: 1: No such file or directory` | `1 x` and `3 y` |
+| `uniq -f 1 -c u.txt` | the same error | the same two lines, with counts 2 and 1 |
+| `grep -rn --include='*.log' timeout d` | `illegal option` | only matches in files that end in `.log` |
+| `seq 1 9 \| paste - - -` | each line three times | three rows of three numbers |
+
+- [ ] Create `test/sim_options.js` on the model of `test/sim_redir.js`, with these six cases and one more: `seq 1 4 | paste - - -` fills the last row with empty columns. See it fail.
+- [ ] Mend the four commands. Where the fault lies: `nl` declares `a` as an option of its own, so `-ba` never reaches the numbering. `uniq` declares `f` without a value. `grep` has no `include` among its long options, and it needs a value that may be repeated. `paste` reads all of stdin for each `-`, instead of one line in turn.
+- [ ] Check the exact spacing against macOS or the BSD manual. If you have no Mac, say that it was NOT RUN there.
+- [ ] Add the test to `ci.yml`, beside "The practice terminal follows redirection order".
+- [ ] In `data/base/text.json`, section `sim`, remove the sentence part that calls these four missing. Leave the list of commands that really are missing. `pipes/sim` names none of the four and needs no change.
+
+### The timing test, `test/sound.py`
+
+The lab is probably right: `src/ws-sound.js` makes a buffer of exactly 1.5 s and calls `source.stop(end)`. The likely cause is the recorder in the test, which joins blocks by `playbackTime` (`heard()`, near line 206).
+
+- [ ] Reproduce the failure, for example with the processor kept busy, and print the blocks of a run that is too long.
+- [ ] Mend the recorder so that it measures the sound and not the moment at which the browser delivers it. **Keep the limit of 1.5 s.** Afterwards 20 runs pass, and a lab changed to 1.6 s still fails.
+- [ ] If you cannot reproduce it in about 30 minutes, change nothing, and record it as open in Task 6.
+
+---
+
+## Task 6: sort the backlog
+
+**Rewrite** `docs/restructure/later.md`. It has 70 rows.
+
+- [ ] Three tables: **Open**, **Done**, **Dropped**. Keep every idea and its source. Open rows get a size (small, medium, large). Done rows name the proof. Dropped rows name the decision.
+- [ ] Compare every row with the book of today. The review found the following. Confirm each one:
+
+| Row | Probable state |
 | --- | --- |
-| `chapters/ch_found_03_codes.py:89–90` | `2^32` → `2³²`; say in a few words what `CMF`, `FLG` and Adler-32 are |
-| `chapters/ch_images.py:273` | explain LZW in a few words |
-| `chapters/ch_ref_posters.py:89, 102` | "drops a matching file" → clear wording; `2x2` → `2 × 2` |
-| `chapters/ch_found_formats.py:605` | `EXIF` → `Exif` |
-| `src/ws-9-art-f.js:11, 31, 59` | opening pictures use only commands Bit knows, and the robots of the text (Bit, Pip, Dot) |
-| `src/sim.js` | `nl -ba`, `uniq -f 1`, `grep --include` and `paste - - -` behave as on macOS. Write a failing test for each first, following `test/sim_redir.js`, and run it in CI. Then correct the paragraphs in `pipes/sim` and `text/sim` |
+| overlap of `access.log` and `ips.txt`; redirections; picture of `algorithms` | done, the row says so |
+| 422 in `http/methods` | done, `data/base/http.json`, near line 796 |
+| second exercise in `webproto` | done: five exercises, among them "Read a varint" and "Nine bytes of HTTP/2" |
+| `ml-linear` has one exercise | exercises done (five); the project is still open |
+| `pr-search` needs The DOM | done, the box says "for the page The DOM" |
+| `troubleshoot/netdoctor`: a link to `py-net` | done by the last paragraph of the chapter, if that is enough |
+| `xml` and `dom` stay one chapter | dropped, Gotti decided on 24 December 2026 |
+| "Common mistakes" was not invented | dropped by ruling, unless Gotti wants the sections |
+| pictures of `code-hello`, `code-loops`, `code-objects`; `js-deeper` without `--bind`; four options in `sim.js` | done by Task 5 |
+| install lines for `awscli` and `kind` | open, small: no chapter has either |
 
-- [ ] `test/sound.py:255`: find out why the recording can be 5 ms too long. Measure the sound that the lab schedules, not the time the browser takes. Keep the 1.5 s limit. If that needs a looser limit, stop and ask.
-- [ ] A different agent compares the changed text with this plan (rule 4 in `CLAUDE.md`).
+- [ ] Add one row from `docs/media/PLAN.md`, Phase 4: on a very busy machine, the smooth scroll to a result is sometimes lost in the labs of `winad` and `forensics`.
+- [ ] Add a short list, **Questions for Gotti**:
+  - `xml/mac` fetches a feed from `developer.apple.com`, and `capture` fetches `example.com`. Rule 2 in `CLAUDE.md` allows only `badssl.com` and `toscrape.com`. Allow them, or replace them? **Change neither yourself.**
+  - Which open rows should become the next plan?
 
-## Finish the branch
+**Check:** 70 old rows and the new one are all there. Count them.
 
-- [ ] Rebuild, run `tools/sync_docs.py`, and commit `dist/`. Run `python3.12 tools/study_times.py --write` only if a stated time no longer matches.
-- [ ] Run the suites named above, plus `navviz`, `formatsviz`, `artviz` and `test/blocks.py` for each changed chapter. Run independent suites side by side, each with its own `CODEX_PORT`.
-- [ ] Push and open a draft pull request with screenshots of the new index in light, dark and at 390 px, and a list of everything not run.
+---
 
-> **⛔ Gate A.** Green CI, then stop. Gotti reads the index, `docs/README.md` and the open rows of `later.md`. Merge only after his yes.
+## Task 7: finish the branch, Gate A
 
-## Task 6: branches (after the merge)
+- [ ] Before the merge, bring `docs/ui/BRANCHES.md` up to date: add the 10 branches of Task 8, group 1, with their commits, and the decision of 31 December 2026 in place of "no remote branches were deleted".
+- [ ] Rebuild and sync:
 
-- [ ] Compare every branch with its recorded commit again. If one has moved or is new, leave it alone and report it.
-- [ ] Before the pull request is merged, add the 10 merged branches to `docs/ui/BRANCHES.md`: `anatomy/research-a` to `-d`, `expand/formats-done`, `media/wave-b`, `media/wave-c`, `media/wrapup-codex`, `-2` and `-3`. Record the decision and the date.
-- [ ] Tag these 7 at their recorded commits as `archive/BRANCH` and push the tags:
-  - `cursor/step3-captures-f98c`, `cursor/step4-captures-f98c`, `cursor/foundry-capture-fc86`, `cursor/docker-linux-check-3f50`
-  - `cursor/wave2-screenshots-fc86`, `cursor/wave2-cleanup-screenshots`
-  - `claude/sharp-brahmagupta-cii00z`
-- [ ] Check with `git ls-remote --tags origin` that all 7 tags exist. Only then delete the 33 branches, one by one by name. Never use a pattern.
-- [ ] Check that the pictures in PRs #112 and #114 still load. They link to commits `c3c98bc` and `a11486e`. If one fails, restore that branch from its tag.
+```bash
+python3.12 tools/chapters.py && python3.12 tools/build.py
+python3.12 tools/sync_docs.py
+python3.12 tools/consistency.py
+git status --short
+```
 
-## Task 7: release and repository page (after the merge)
+- [ ] Commit `dist/` and the generated tables together, as one commit after all sources.
+- [ ] Run everything below. Independent suites may run side by side, each with its own port.
 
-- [ ] Wait for the CI run on `main`. Its prerelease gets the run number as its version. Never choose a version by hand.
-- [ ] Check that the prerelease has all files, that `SHA256SUMS.txt` matches, and that the wiki shows the changes of Task 4.
+```bash
+(cd dist && python3.12 -m http.server 8765 >/dev/null 2>&1 &)
+npm test
+node test/sim_redir.js && node test/sim_options.js
+for t in links anatomyviz formatsviz a11y offline navviz uipolish artviz sound; do python3.12 test/$t.py || echo "FAILED $t"; done
+python3.12 test/blocks.py file-reference codes images posters formats js-deeper text
+python3.12 test/sources.py && python3.12 test/consistency.py
+python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
+```
 
-> **⛔ Gate B.** Give Gotti the link to the prerelease and stop. After his yes:
+- [ ] A **different** agent or a fresh session compares the new texts with Tasks 2, 4 and 5 (rule 4 in `CLAUDE.md`). Its result goes into `docs/review/review.md`, first line `PASS` or `FIX`.
+- [ ] Push. Open a **draft** pull request into `main`, or update the one that exists. Its text: what changed for a reader, the 165 against 157, pictures of the index (light, dark, 390 px), tests run, and everything NOT RUN.
+- [ ] Wait for CI. All jobs must be green, except `prerelease` and `wiki`, which run only on `main`.
 
-- [ ] Clear the prerelease flag and mark that build as latest. Check that `/releases/latest` opens it and that no second release workflow started.
-- [ ] Change 208 to 209 chapters in the repository description, and nothing else.
-- [ ] In a small follow-up pull request, set this plan to finished in `docs/README.md`, with its release number.
+> **⛔ Gate A. Stop.** Report to Gotti in one screen:
+> 1. the link to the pull request and the CI result;
+> 2. how to try the index: `#file-reference/find`;
+> 3. the questions from Task 6;
+> 4. everything NOT RUN.
+>
+> Merge only after a clear yes. If `main` has moved, merge it in and rebuild first.
 
-## Verification, end to end
+---
 
-1. Open the built book from disk with the network off. In `#file-reference/find`, choose **Sound**, open FLAC, go back, choose **File formats**, and open one pattern-only format.
-2. A new reader of `CLAUDE.md` reaches the right current plan in one click.
-3. `git ls-remote --heads origin` shows `main` and only branches still in use.
-4. The README download link opens the new build.
+## Task 8: old branches
 
-## Not checked in this review
+**Only after the merge.** 33 branches go. `main`, the branch of this plan and any branch not listed here stay.
 
-The full test suite was not run again: CI run 438 passed on this exact commit. Of the roughly 70 rows in `later.md`, only a sample was compared with the book, so Task 5 checks all of them.
+- [ ] Run `git ls-remote --heads origin` and compare each commit. **If a branch has moved, leave it alone and report it.**
+
+**Group 1: fully merged (10). Delete.**
+
+| Branch | Commit |
+| --- | --- |
+| `anatomy/research-a` | `daa83f427b1e43317ee2367b2ebc5ae045929ea1` |
+| `anatomy/research-b` | `28f609cff656d8c7608372455e70c058e94b0399` |
+| `anatomy/research-c` | `7c7ddcc55ab84823aa9a8b673b7524d274536bdb` |
+| `anatomy/research-d` | `2fac0d02c4eb6633a9cfe017c76eedf47737696a` |
+| `expand/formats-done` | `8f08eaf4706a27e3652b62abd6064d27714a17fb` |
+| `media/wave-b` | `0eeb093ed9b0a43177c701a978f1140d46086e32` |
+| `media/wave-c` | `a400b521b36afdb14debe94c5f09f4461240be13` |
+| `media/wrapup-codex` | `92e7f52b13023ed70f2f5964cdcc8176b208fa87` |
+| `media/wrapup-codex-2` | `caccd5a6b6bc043f0b2e8fb25ad55c7c8d3a404b` |
+| `media/wrapup-codex-3` | `313ecd7dfba3deff00dc91380c6053d73764a28c` |
+
+**Group 2: unique content (7). Tag first, then delete.**
+
+| Branch | Commit | Holds |
+| --- | --- | --- |
+| `cursor/step3-captures-f98c` | `e1d08d8f4851989da652c9f4891a0d11aeca7c91` | capture workflow and two C programs |
+| `cursor/step4-captures-f98c` | `2b96e6ddbe75da0e721bce0b1b8689b9ee456c12` | capture workflow and EDID script |
+| `cursor/foundry-capture-fc86` | `f04750b7a8cafe374a5caa4942b852d4c0b12314` | Foundry capture and scoring |
+| `cursor/docker-linux-check-3f50` | `33b50874be4af7d5954cdef9057a10d3bdc72a28` | Docker check on Linux |
+| `cursor/wave2-screenshots-fc86` | `c3c98bca92e4360dda4ec9e38ec1994bb40842a7` | pictures in PR #112 |
+| `cursor/wave2-cleanup-screenshots` | `a11486e882c2b711d397d893800e1b15282eef85` | pictures in PR #114 |
+| `claude/sharp-brahmagupta-cii00z` | `a14943551fccee9861f71118216f4e68f928b61d` | old light and dark app icon |
+
+**Group 3: replaced work (16). Delete.** Names and commits are in `docs/ui/BRANCHES.md`, first table: ten `unit/…`, `claude/phase4-wave1`, `codex/restructure-continuation`, `phase4-pilot`, and `cursor/step3-forensics-f98c`, `-remal-f98c`, `-winad-f98c`.
+
+- [ ] Tag group 2, by commit and not by branch name:
+
+```bash
+git fetch origin BRANCH
+git tag archive/BRANCH COMMIT
+git push origin refs/tags/archive/BRANCH
+```
+
+- [ ] `git ls-remote --tags origin 'refs/tags/archive/*'` shows all 7 new tags with the right commits. **Only then** delete.
+- [ ] Delete by full name, one at a time: `git push origin --delete BRANCH`. Never use a wildcard or a loop over "all branches".
+- [ ] Open PR #112 and PR #114 and check that their pictures still load. If not, push the branch again from its tag.
+
+---
+
+## Task 9: release, Gate B
+
+- [ ] Wait for the CI run on `main` after the merge. It publishes a prerelease by itself. The version is the CI run number with dots between the digits: run 445 is v4.4.5. **Never choose a version.**
+- [ ] Download the files and run `sha256sum -c SHA256SUMS.txt`. Open `CODEX_LMS.html` from disk and try the new index. Check that the wiki on GitHub shows the changes of Task 4.
+
+> **⛔ Gate B. Stop.** Give Gotti the link to the prerelease and ask whether it becomes the latest release.
+
+After the yes:
+
+- [ ] On that release, clear **Set as a pre-release** and tick **Set as the latest release**, or:
+
+```bash
+gh api -X PATCH repos/JUPiTER-JVCK/CODEX_LMS/releases/RELEASE_ID -F prerelease=false -f make_latest=true
+```
+
+- [ ] `https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest` opens this build, and the workflow "Publish release files" has not started.
+- [ ] In the repository description, change 208 to 209 chapters. Nothing else.
+- [ ] From the new `main`, open a last small pull request on a new branch. In `docs/README.md` and in this file, set this plan to finished with its release, and in `CLAUDE.md` and `AGENTS.md` say that no plan is current. Stop again before merging. That merge makes one more prerelease. It holds only documents and does not need to become the latest.
+
+---
+
+## 15. If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| `dist/` differs after an untouched build | Your zlib is different. Do not commit `dist/`. Work on the sources and say that the lead's build is missing |
+| "the book of … cannot be read" from `tools/restructure.py` | The clone is shallow. `git fetch --unshallow origin` |
+| A test says that the server shows another book | Another checkout has the port. Start your own and set `CODEX_PORT` |
+| `tshark` tests fail on your machine | They are written for tshark 4.2 on Ubuntu 24.04. Leave them to CI and write NOT RUN |
+| A test fails that you did not touch | Run it on `origin/main`. If it fails there too, report it. Never loosen it |
+| You have no right to push tags, delete branches or edit releases | Give Gotti the exact commands and stop |
+| A task grows far beyond its description | Leave it out, say why, and add it to `later.md` |
+
+## 16. What was not checked
+
+- The full test suite was not run again for this review. CI run 438 passed on the same commit.
+- Only some rows of `later.md` were compared with the book. Task 6 checks all of them.
+- Links to other websites were not opened.
+- Nothing was looked at on a Mac, an iPhone or in Safari.
