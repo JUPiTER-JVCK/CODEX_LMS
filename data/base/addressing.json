@@ -474,7 +474,7 @@
   },
   {
    "t": "p",
-   "text": "A harder case where the interesting octet is the third: `10.20.77.130/20`. The mask is `255.255.240.0`, so block size 256 - 240 = 16 in the third octet. Multiples of 16: ..., 64, 80, ... and 77 is in `[64, 79]`. Network `10.20.64.0`, broadcast `10.20.79.255`, usable `10.20.64.1` to `10.20.79.254`, and 2^12 - 2 = 4094 hosts. Everything after the interesting octet is 0 in the network address and 255 in the broadcast.",
+   "text": "A harder case where the interesting octet is the third: `10.20.77.130/20`. The mask is `255.255.240.0`, so block size 256 - 240 = 16 in the third octet. Multiples of 16: ..., 64, 80, ... and 77 is in `[64, 79]`. Network `10.20.64.0`, broadcast `10.20.79.255`, usable `10.20.64.1` to `10.20.79.254`, and 2¹² - 2 = 4094 hosts. Everything after the interesting octet is 0 in the network address and 255 in the broadcast.",
    "line": 186
   },
   {
@@ -1288,7 +1288,7 @@
     }
    ],
    "hints": [
-    "Host bits needed: 200 hosts + 2 = 202 addresses, so 2^8 = 256 (a /24). Repeat for each department.",
+    "Host bits needed: 200 hosts + 2 = 202 addresses, so 2⁸ = 256 (a /24). Repeat for each department.",
     "After the /24 at `172.16.4.0`, the next free address is `172.16.5.0`. A /25 takes 128 addresses, so the next one starts at `172.16.5.128`."
    ],
    "solution": "plan = {\n    \"Engineering\": \"172.16.4.0/24\",\n    \"Operations\": \"172.16.5.0/25\",\n    \"Sales\": \"172.16.5.128/26\",\n    \"Support\": \"172.16.5.192/27\",\n    \"Guests\": \"172.16.5.224/29\",\n}",

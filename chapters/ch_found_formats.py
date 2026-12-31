@@ -602,7 +602,7 @@ blocks += [
     SH("file ~/Downloads/* | head -20"),
     SH("unzip -l ~/Downloads/*.docx 2>/dev/null | head"),
     SH("tail -c 200 some.pdf"),
-    P('''A `.docx` is a ZIP of XML files, so `unzip -l` lists its parts. The end of a PDF shows `startxref` and `%%EOF`. Try `xxd` on a `.jpg`: the first bytes are `ffd8 ffe0` or `ffd8 ffe1` (an `APP1` segment, which holds the camera's EXIF data, often including where the photo was taken).'''),
+    P('''A `.docx` is a ZIP of XML files, so `unzip -l` lists its parts. The end of a PDF shows `startxref` and `%%EOF`. Try `xxd` on a `.jpg`: the first bytes are `ffd8 ffe0` or `ffd8 ffe1` (an `APP1` segment, which holds the camera's Exif data, often including where the photo was taken).'''),
     SH("ar tv some.deb"),
     SH("ar p some.deb control.tar.gz | tar -tzvf -"),
     SH("hdiutil imageinfo some.dmg | head -20"),

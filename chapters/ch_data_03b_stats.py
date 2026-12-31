@@ -147,7 +147,7 @@ blocks = [
        check='from math import isclose\nlow, high = wilson(20, 20)\nassert low > 0.838 and isclose(high, 1.0)\nl, h = wilson(1, 40)\nassert l < 0.05 and h > 0.1\nassert wilson(0, 10)[0] < 0.001\nl, h = wilson(63, 100)\nassert isclose(l, 0.5322034757513312) and isclose(h, 0.7181778743049083)\nl, h = wilson(630, 1000)\nassert isclose(l, 0.5996311529703994) and isclose(h, 0.659373853397139)',
        why='The naive interval says 100% when every trial passes, which is absurd for a small test. Wilson widens the ends so that rare events do not look certain.'),
     EX('stats-ex-sem', 'Standard error', 'py',
-       'Write `standard_error(population_stdev, n)`: return the **standard error** from the sampling section — how far sample averages typically spread from the true mean, given the population spread and sample size `n`.',
+       'Write `standard_error(population_stdev, n)`: return the **standard error** from the sampling section. It measures how far sample averages typically spread from the true mean, given the population spread and sample size `n`.',
        '''
        from math import sqrt
 

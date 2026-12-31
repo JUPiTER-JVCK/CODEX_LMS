@@ -8,7 +8,7 @@
 
   /* ---------- Programming: Bit the robot ---------- */
   SC['code-hello'] = function () {
-    var L = [['say("I am awake")', 1], ['roll(3)', 1], ['deliver()', 0]], o = '';
+    var L = [['say("I am awake")', 1], ['move()', 1], ['turn_right()', 0]], o = '';
     L.forEach(function (l, i) { var y = 34 + i * 44; o += box(30, y, 200, 34, i === 1 ? 'a' : 'mu', 7) + text(62, y + 22, l[0], i === 1 ? 'tp' : 'tb') + text(48, y + 22, i + 1, (i === 1 ? 'tp' : 'tx') + ' mid'); });
     o += path('M236 95H290', 'sa w3 flow') + robot(352, 100, 1.5, 'a') + path('M392 46h120a10 10 0 0 1 10 10v14a10 10 0 0 1 -10 10h-108l-14 10l2 -44z', 'panel') + path('M392 46h120a10 10 0 0 1 10 10v14a10 10 0 0 1 -10 10h-108l-14 10z', 'sa w2') + text(458, 68, 'I am awake', 'tb mid');
     range(4).forEach(function (i) { o += box(410 + i * 62, 122, 56, 28, 'mu', 4, 'opacity="' + (i < 3 ? 1 : 0.5) + '"') + (i ? '' : ''); });
@@ -28,7 +28,7 @@
     o += box(cx - s, 95 - s, 2 * s, 2 * s, 'smu', 10, 'stroke-width="24"');
     [[cx - s, 95 - s, cx + s, 95 - s], [cx + s, 95 - s, cx + s, 95 + s], [cx + s, 95 + s, cx - s, 95 + s], [cx - s, 95 + s, cx - s, 95 - s]].forEach(function (e, i) { var dx = Math.sign(e[2] - e[0]), dy = Math.sign(e[3] - e[1]); o += arrow(e[0] + dx * 18, e[1] + dy * 18, e[2] - dx * 18, e[3] - dy * 18, 'sa w3 draw', delay(i * 0.5)); });
     o += robot(cx - s, 95 - s + 6, 0.85, 'a') + text(cx, 101, '4 times', 'tb mid', 'style="font-size:16px"') + box(400, 40, 280, 106, 'panel', 9) + box(400, 40, 280, 106, 'smu w2', 9);
-    [['for side in range(4):', 0], ['roll(3)', 1], ['turn_right()', 1]].forEach(function (l, i) { o += (i ? box(424, 63 + i * 25, 3, 20, 'a', 1) : '') + text(418 + l[1] * 22, 72 + i * 26, l[0], i ? 'tb' : 'ta'); });
+    [['for side in range(4):', 0], ['move()', 1], ['turn_right()', 1]].forEach(function (l, i) { o += (i ? box(424, 63 + i * 25, 3, 20, 'a', 1) : '') + text(418 + l[1] * 22, 72 + i * 26, l[0], i ? 'tb' : 'ta'); });
     return o + text(540, 172, 'three lines instead of eight', 'tx mid');
   };
   SC['code-funcs'] = function () {
@@ -56,7 +56,7 @@
   };
   SC['code-objects'] = function () {
     var o = box(30, 24, 190, 138, 'c', 8, 'opacity=".14"') + map(9, function (i) { return line(30 + i * 21, 24, 30 + i * 21, 162, 'sc w1', 'opacity=".25"') + (i < 7 ? line(30, 24 + i * 21, 220, 24 + i * 21, 'sc w1', 'opacity=".25"') : ''); }) + group(path('M0 -27V-36M-17 -27h34v25h-34zM-13 1h26v20h-26z', 'sc w2') + dot(0, -38, 3.6, 'sc w2') + dot(-7, -15, 3.8, 'sc w2') + dot(7, -15, 3.8, 'sc w2'), '', 'transform="translate(125 100) scale(1.55)"') + text(125, 182, 'class Robot', 'tb mid');
-    [['Bit', 80, 'a', 60], ['Ada', 45, 'b', 95], ['Rex', 100, 'ok', 130]].forEach(function (r, i) { var x = 350 + i * 146; o += path('M224 93C270 93 280 ' + (80 + i * 6) + ' ' + (x - 40) + ' 84', 'sc w2 flow', 'opacity=".5"') + robot(x, 84, 1.3, r[2]) + text(x, 140, r[0], 'tb mid') + box(x - 34, 150, 68, 10, 'mu', 5) + box(x - 34, 150, 68 * r[1] / 100, 10, r[2], 5) + text(x, 178, 'battery ' + r[1], 'tx mid', 'style="font-size:11px"'); });
+    [['Bit', 80, 'a', 60], ['Pip', 45, 'b', 95], ['Dot', 100, 'ok', 130]].forEach(function (r, i) { var x = 350 + i * 146; o += path('M224 93C270 93 280 ' + (80 + i * 6) + ' ' + (x - 40) + ' 84', 'sc w2 flow', 'opacity=".5"') + robot(x, 84, 1.3, r[2]) + text(x, 140, r[0], 'tb mid') + box(x - 34, 150, 68, 10, 'mu', 5) + box(x - 34, 150, 68 * r[1] / 100, 10, r[2], 5) + text(x, 178, 'battery ' + r[1], 'tx mid', 'style="font-size:11px"'); });
     return o;
   };
   SC['code-capstone'] = function () {

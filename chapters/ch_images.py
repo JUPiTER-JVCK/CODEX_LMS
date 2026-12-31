@@ -270,7 +270,7 @@ blocks = [
   5 6 5 6 5 6 5 6   pass 7: +32/64
   7 7 7 7 7 7 7 7   (64/64 done)
     '''),
-    P('PNG was designed as a patent-free replacement for GIF, whose little-endian layout appears in [Real files, byte by byte](#formats/anatomy). Each GIF frame is limited to a palette of at most 256 colours, 1-bit transparency (one transparent index) and LZW compression. PNG swaps LZW for DEFLATE, supports full truecolour and smooth alpha, and its third edition (June 2025) includes APNG chunks for lossless animation ([Which image format, and why](#images/which-format)).'),
+    P('PNG was designed as a patent-free replacement for GIF, whose little-endian layout appears in [Real files, byte by byte](#formats/anatomy). Each GIF frame is limited to a palette of at most 256 colours, 1-bit transparency (one transparent index) and LZW, a lossless method that builds a dictionary of repeated sequences. PNG swaps LZW for DEFLATE, supports full truecolour and smooth alpha, and its third edition (June 2025) includes APNG chunks for lossless animation ([Which image format, and why](#images/which-format)).'),
     RUN('''import zlib
 
 def paeth(a, b, c):
