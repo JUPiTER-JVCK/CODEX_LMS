@@ -32,7 +32,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | done | `9abb59ed` |
 | 5B | Practice terminal | 0 | done | `de223cc9` |
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | done | `f7bee66a` |
-| 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | todo | |
+| 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | doing | |
 | 7B | Independent review (another agent) | 7A | todo | |
 | 7C | Pull request and **Gate A** | 7B | todo | |
 | 8 | [Old branches](#task-8-old-branches) | Gotti merged | todo | |
