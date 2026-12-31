@@ -26,7 +26,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 2C | Index: buttons, filters and panel, with the test | 2A, 2B | done | `d7aa05f3` |
 | 2D | Index: text, `SHEET.md`, pictures | 2C | done | `ea0e0f17` |
 | 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | done | `0ca041d9` |
-| 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | doing | |
+| 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | done | `541face8` |
 | 4B | Wiki | 3 | todo | |
 | 4C | Package documents | 0 | todo | |
 | 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | todo | |
@@ -75,6 +75,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 2C | The focused browser test failed before implementation and passed after it. All seven index checks and the full anatomy suite passed. The anatomy CI job uses committed dist until Part 7A. |
 | 31 December 2026 | Codex | 2D | Anatomy, Chromium accessibility, offline, UI polish, UI style and npm passed. Links had one scroll timing failure: the same assertion failed on main at 262 px and passed on an isolated PR build at 62 px. The other link checks passed, including all 378 redirects. WebKit NOT RUN locally. Reviewed PR screenshots in light, dark and at 390 px. pub.html is 15,281,935 bytes. |
 | 31 December 2026 | Codex | 3 | npm run fileanatomy reproduced the committed pack. A temporary correction changed it and the CI diff failed. Restoring the correction reproduced the original pack again. |
+| 31 December 2026 | Codex | 4A | Documentation sync, Phase 9 audit and consistency checks passed. |
 
 ## Contents
 
@@ -377,12 +378,12 @@ Edit the wiki in `docs/wiki/`, never on GitHub. A build of `main` publishes it.
 
 ### Part 4A: README
 
-- [ ] **`README.md`, table of parts** (the "Focus" text is written by hand, the numbers are generated):
+- [x] **`README.md`, table of parts** (the "Focus" text is written by hand, the numbers are generated):
   - Data Representation and Algorithms: add sound, pictures and video, and the reference of 135 file formats.
   - Hardware and Operating Systems: add screens, HDMI and circuits.
   - Networking: add streaming.
-- [ ] **`README.md`, "What to try first":** one line for File Reference (`#file-reference`): open a sample file and step through its bytes.
-- [ ] **`README.md`, "License":** the ImHex patterns are GPL-2.0 unless a file names another licence, and the MIT licence does not cover them. Name them in the sentence about `NOTICE.md`.
+- [x] **`README.md`, "What to try first":** one line for File Reference (`#file-reference`): open a sample file and step through its bytes.
+- [x] **`README.md`, "License":** the ImHex patterns are GPL-2.0 unless a file names another licence, and the MIT licence does not cover them. Name them in the sentence about `NOTICE.md`.
 ### Part 4B: wiki
 
 - [ ] **`Architecture-Build-and-Testing.md`:**
