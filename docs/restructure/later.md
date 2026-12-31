@@ -23,6 +23,22 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | `scripting`: a note on which sections are enough for a first reading (first, vars, tests, loops). | Phase 4 wave 1, U02d, audit U02b | Small |  |
 | `scripting` and `system` have no "See it for real" section, and `system` has no practice terminal. | Phase 4 wave 1, U02d, audit U02b | Medium | `system` now has a process simulator. The proposed real-world sections and a general practice terminal are still open. |
 | The hints of seven missions (code-3-pick, code-3-wall, code-4-corridor, code-4-trail, code-5-there-back, code-5-walk, code-5-return) give most of the solution in code. Decide whether a hint should stop earlier. | Phase 4 wave 1, U03b, old branch | Medium |  |
+| The exercises are fixed to one language: code-6-ex-evens, code-7-ex-total and code-9-ex-drain are JavaScript only. A reader who chose Python alone meets one JavaScript exercise per chapter. A version in both languages would keep the promise of code-hello. | Phase 4 wave 1, U03c, U03 audit, carried over | Medium |  |
+| code-lists, code-dicts and code-objects have no 'See it for real'. | Phase 4 wave 1, U03c, STYLE.md, the shape of a chapter | Medium |  |
+| The opening picture of code-debug could use the enrgy example of the text. | Phase 4 wave 1, U03d, audit U03 | Small |  |
+| code-debug and code-capstone have no "See it for real". An idea for code-debug: read a real error message from a program of the reader's own. | Phase 4 wave 1, U03d, shape in STYLE.md | Medium |  |
+| `thinking` has no "See it for real" section. A candidate: time `sort`, `uniq` and a set on a large log on the student's own Mac. | Phase 4 wave 1, U04, chapter shape | Medium |  |
+| `thinking/structures`: a small lab for breadth-first search. Text and program are all there is. | Phase 4 wave 1, Audit U04 | Medium |  |
+| `github/actions`: the example workflow is for a Node project, and Node comes in part 8. The project `github-project` has a zsh workflow of its own now (E400); the section could show that one first. | Phase 4 wave 1, U04 | Small |  |
+| `github`: an opening picture for both halves. Today's caption covers only the pull request. | Phase 4 wave 1, Audit U04 | Medium |  |
+| Lab `ghactions` shows Node 22 and 24 with the jobs lint, test and package, the workflow above it Node 24 and 26 with one job `check`. The text says now that the lab follows a different workflow; giving both the same jobs would be better. | Phase 4 wave 1, Audit U04 | Medium |  |
+| py-start, py-basics, py-flow and py-data still use addresses, ports and masks as the familiar examples. Networking now comes later. | Phase 4 wave 2, Audit U05a | Large |  |
+| The mask anatomy in py-basics/operators is the same one computers/numbers has. Phase 4 moves nothing between chapters. | Phase 4 wave 2, Audit U05a | Small |  |
+| C3 would move the PyCharm picture, two sentences and setup-ex-one-python-file-two-ways. C34 would move three exercises into py-basics and py-data. | Phase 4 wave 2, BLUEPRINT G03 and G04 | Large |  |
+| py-files has no Common mistakes and no See it for real. | Phase 4 wave 2, U05b | Medium |  |
+| The caption of py-oop shows a generator chain and fits generators, not the chapter as a whole. | Phase 4 wave 2, Audit U05b | Small |  |
+| os-internals/practice: the project says to run each step on a Linux machine. The student has not been given one yet. | Phase 4 wave 2, Audit U06 | Small |  |
+| algorithms/graphs holds order, shortest paths, spanning trees and flow under one heading. | Phase 4 wave 2, Audit U06 | Small |  |
 
 ## Done
 
@@ -31,36 +47,20 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | The lab's `access.log` and `ips.txt` share four client addresses. `grep -F -f ips.txt access.log \| wc -l` prints 55 (padded on macOS), `comm -12` lists those four IPs, and the exercise "IPs in the log but not in the inventory" returns eight log-only clients. | Phase 4 wave 1, U02c; overlap fixed in expand Task 1B | Expansion Task 1B fixed the fixture overlap. The recorded counts and the four shared addresses are in the original row. |
 | The practice terminal now applies redirections left to right, before the command. `test/sim_redir.js` checks `> file 2>&1`, `2>&1 > file`, `sort data.txt > data.txt` and `> a > b`. | Phase 4 wave 1, U02c; fixed 24 December 2026 | The redirection cases pass in `test/sim_redir.js`. |
 | The opening picture of code-loops shows roll(3), a command that Bit does not know. The one of code-hello shows roll(3) and deliver(). | Phase 4 wave 1, U03b, audit U03 | Part 5A updated both opening pictures in `src/ws-9-art-f.js`. |
+| The opening picture of code-objects calls the robots Bit, Ada and Rex; the text has Bit, Pip and Dot. | Phase 4 wave 1, U03c, U03 audit, carried over from the first try at wave 1 | Part 5A updated the opening picture to Bit, Pip and Dot. |
+| algorithms: the opening picture showed merge sort, which this chapter does not teach. Replaced on 24 December 2026 with breadth-first search. | Phase 4 wave 2, Audit U06 | The breadth-first search drawing is in `src/ws-9-art-f.js`. |
+| B04 pr-search says the page needs The DOM, which is part 8. The box should say so. | Phase 4 wave 2, Audit U06 | The B04 prerequisites box in `#pr-search` links to The DOM for its page. |
 
 ## Dropped
 
 | Idea | Where it came from | Decision |
 | --- | --- | --- |
+| `code-lists`, `code-dicts` and `code-objects` have no section 'Common mistakes'. Material for one, tried with Python 3.12 and Node 22, stands in docs/restructure/changes/U03c.md: words borrowed from the other language, `for k, v in d` without .items(), for ... of on an object, a method without self, a class called without new. | Phase 4 wave 1, U03c, The old branch had such sections; ruling for wave 1: none is invented | Wave 1 ruling deferred new Common mistakes sections. |
 
 ## Not sorted yet
 
 | Idea | Where it came from |
 | --- | --- |
-| The opening picture of code-objects calls the robots Bit, Ada and Rex; the text has Bit, Pip and Dot. | Phase 4 wave 1, U03c, U03 audit, carried over from the first try at wave 1 |
-| The exercises are fixed to one language: code-6-ex-evens, code-7-ex-total and code-9-ex-drain are JavaScript only. A reader who chose Python alone meets one JavaScript exercise per chapter. A version in both languages would keep the promise of code-hello. | Phase 4 wave 1, U03c, U03 audit, carried over |
-| `code-lists`, `code-dicts` and `code-objects` have no section 'Common mistakes'. Material for one, tried with Python 3.12 and Node 22, stands in docs/restructure/changes/U03c.md: words borrowed from the other language, `for k, v in d` without .items(), for ... of on an object, a method without self, a class called without new. | Phase 4 wave 1, U03c, The old branch had such sections; ruling for wave 1: none is invented |
-| code-lists, code-dicts and code-objects have no 'See it for real'. | Phase 4 wave 1, U03c, STYLE.md, the shape of a chapter |
-| The opening picture of code-debug could use the enrgy example of the text. | Phase 4 wave 1, U03d, audit U03 |
-| code-debug and code-capstone have no "See it for real". An idea for code-debug: read a real error message from a program of the reader's own. | Phase 4 wave 1, U03d, shape in STYLE.md |
-| `thinking` has no "See it for real" section. A candidate: time `sort`, `uniq` and a set on a large log on the student's own Mac. | Phase 4 wave 1, U04, chapter shape |
-| `thinking/structures`: a small lab for breadth-first search. Text and program are all there is. | Phase 4 wave 1, Audit U04 |
-| `github/actions`: the example workflow is for a Node project, and Node comes in part 8. The project `github-project` has a zsh workflow of its own now (E400); the section could show that one first. | Phase 4 wave 1, U04 |
-| `github`: an opening picture for both halves. Today's caption covers only the pull request. | Phase 4 wave 1, Audit U04 |
-| Lab `ghactions` shows Node 22 and 24 with the jobs lint, test and package, the workflow above it Node 24 and 26 with one job `check`. The text says now that the lab follows a different workflow; giving both the same jobs would be better. | Phase 4 wave 1, Audit U04 |
-| py-start, py-basics, py-flow and py-data still use addresses, ports and masks as the familiar examples. Networking now comes later. | Phase 4 wave 2, Audit U05a |
-| The mask anatomy in py-basics/operators is the same one computers/numbers has. Phase 4 moves nothing between chapters. | Phase 4 wave 2, Audit U05a |
-| C3 would move the PyCharm picture, two sentences and setup-ex-one-python-file-two-ways. C34 would move three exercises into py-basics and py-data. | Phase 4 wave 2, BLUEPRINT G03 and G04 |
-| py-files has no Common mistakes and no See it for real. | Phase 4 wave 2, U05b |
-| The caption of py-oop shows a generator chain and fits generators, not the chapter as a whole. | Phase 4 wave 2, Audit U05b |
-| algorithms: the opening picture showed merge sort, which this chapter does not teach. Replaced on 24 December 2026 with breadth-first search. | Phase 4 wave 2, Audit U06 |
-| os-internals/practice: the project says to run each step on a Linux machine. The student has not been given one yet. | Phase 4 wave 2, Audit U06 |
-| algorithms/graphs holds order, shortest paths, spanning trees and flow under one heading. | Phase 4 wave 2, Audit U06 |
-| B04 pr-search says the page needs The DOM, which is part 8. The box should say so. | Phase 4 wave 2, Audit U06 |
 | The labs layers, handshake, dns and http each stand in networks and again in the chapter about that protocol. | Phase 4 wave 2, Audit U07 |
 | net-local/hardware still has no transcript of sudo wdutil info. | Phase 4 wave 2, Audit U07 |
 | webproto: a second exercise. The programs that read HTTP/2 frames and Protocol Buffers are only run, never written. | Phase 4 wave 2, Audit U08 |
