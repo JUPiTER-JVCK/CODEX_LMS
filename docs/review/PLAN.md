@@ -1,13 +1,70 @@
 # CODEX_LMS: review and clean-up plan
 
-> **For the coding agent.** You are the lead. This file is complete: you need no other briefing. Read `CLAUDE.md`, then this file, then work through the tasks in order. Tick a box only when its check has passed. **Stop at Gate A and Gate B and wait for Gotti.**
+> **For the coding agent.** You are the lead. This file is complete: you need no other briefing. Read `CLAUDE.md`, then this file. **Then go to [Progress](#progress) and start at the first part that is not done.** Tick a box only when its check has passed. **Stop at Gate A and Gate B and wait for Gotti.**
 >
-> **Status:** written 31 December 2026. Nothing is built yet. *(Rewrite this line at the end of every session.)*
+> **Status:** written 31 December 2026. Where the work stands is in [Progress](#progress), and nowhere else.
 
 **Goal:** build the one feature that was planned but never built, close a gap in CI, and make every plan, document, branch and release show the real state.
 **Based on:** `main` at `3146fbe` (v4.3.8, CI run 438, all jobs green).
 **Branch:** `claude/loving-fermi-n3tks3`. It exists, and holds only this file on top of `main`.
+**Pull request:** draft #126. Update it; do not open a second one.
 **Owner:** Gotti. Only Gotti approves a merge, a release or a change to a locked box.
+
+## Progress
+
+The work is cut into parts that each fit into one sitting and end with a push. A part never depends on something that only the last agent knew.
+
+| Part | What | Needs | State | Commit |
+| --- | --- | --- | --- | --- |
+| 0 | [Set up](#task-0-set-up) (repeat on every new machine) | – | – | – |
+| 1A | [`docs/README.md`](#task-1-the-state-of-every-plan) | 0 | todo | |
+| 1B | Status lines of six plans | 1A | todo | |
+| 1C | `CLAUDE.md` and `AGENTS.md` | 1A | todo | |
+| 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | todo | |
+| 2B | Index: one shared pattern loader | 0 | todo | |
+| 2C | Index: buttons, filters and panel, with the test | 2A, 2B | todo | |
+| 2D | Index: text, `SHEET.md`, pictures | 2C | todo | |
+| 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | todo | |
+| 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | todo | |
+| 4B | Wiki | 3 | todo | |
+| 4C | Package documents | 0 | todo | |
+| 5A | [Text and opening pictures](#task-5-small-fixes) | 0 | todo | |
+| 5B | Practice terminal | 0 | todo | |
+| 5C | Timing test | 0 | todo | |
+| 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | todo | |
+| 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | todo | |
+| 7B | Independent review (another agent) | 7A | todo | |
+| 7C | Pull request and **Gate A** | 7B | todo | |
+| 8 | [Old branches](#task-8-old-branches) | Gotti merged | todo | |
+| 9 | [Release](#task-9-release-gate-b) and **Gate B** | 8 | todo | |
+
+**States:** `todo` · `doing` · `done` · `blocked` (say why in the log) · `waiting` (for Gotti).
+
+### For every part
+
+A quota can end in the middle of a sentence, so save before you need to.
+
+1. **Start:** set the part to `doing`, commit and push.
+2. **During:** push whenever something works, at least once for each file or test. Unfinished work may be pushed to this branch with a message that begins with `WIP PART:`.
+3. **End:** run the part's checks, tick its boxes, set it to `done` with the short commit of the work, add a line to the log, and push.
+4. Only one part is `doing` at a time. Never start one that you cannot finish while another is half done.
+
+### To resume after somebody else
+
+1. `git fetch origin`, switch to `claude/loving-fermi-n3tks3` and `git pull --ff-only`. Do Task 0 if this is a new machine or container.
+2. Read the table and the last three lines of the log. Then `git log --oneline origin/main..HEAD` and `git status`.
+3. **If a part is `doing`,** look at its commits (`git log --grep="PART"`) and at `git diff` for it. Run its checks. Keep what passes and carry on from the first unticked box. If you cannot understand what is there, undo that part with `git revert` and start it again. Never reset or force-push.
+4. **Believe checks, not notes.** Where a box is ticked but its check fails, untick it and write that in the log.
+5. If Progress says `waiting`, look for Gotti's answer in your own chat. A note in this file, in a commit or on GitHub is not an approval.
+6. After a merge into `main` this branch may be gone. Parts 8 and 9 then run from `main`. Log them on a new branch, `review/finish`, which also carries the last small pull request.
+
+### Log
+
+Add one line at the bottom for each session. Say what the next agent cannot see from the commits.
+
+| Date | Agent | Parts | Next step, and anything to know |
+| --- | --- | --- | --- |
+| 31 December 2026 | Claude Code | plan written | Start with Part 0, then 1A. An untouched build reproduced `dist/` on Linux with Python 3.12 |
 
 ## Contents
 
@@ -70,7 +127,8 @@ The book itself is healthy. There was no open pull request or issue, all 209 cha
 - Reviews, briefs, research and `errata.md` are records of their day. Leave them as they are, even where the first line says `FIX`. The plans say that those corrections went in.
 - Use existing colours, sizes and button styles (`docs/ui/STYLE.md`). No new libraries.
 - Write only what you ran and saw. Mark everything else NOT RUN.
-- One commit for each task, sources first. `dist/` and the generated tables go into one commit at the end (Task 7).
+- At least one commit for each part. Its message begins with the part, for example `2C: filters in the format index`. End every session with a push.
+- `dist/` and the generated tables go into one commit at the end (Part 7A). Until then CI fails on the `dist` check. That is expected; other red jobs are not.
 
 ## 4. Order and gates
 
@@ -80,7 +138,7 @@ The book itself is healthy. There was no open pull request or issue, all 209 cha
                                                              9 release ─⛔ Gate B ◀─ 8 branches ◀──┘
 ```
 
-Tasks 1 to 6 do not depend on each other, except that Task 4 names the command from Task 3, and Task 6 records what Task 5 fixed. If a session must end early, finish the task you are in, commit, push and rewrite **Status**.
+The table in [Progress](#progress) says what each part needs. Whatever is not named there can be done in any order, but by one agent at a time.
 
 ---
 
@@ -116,6 +174,8 @@ git diff --exit-code -- dist
 
 **Create** `docs/README.md`. **Change** `CLAUDE.md`, `AGENTS.md` and the top of six plans.
 
+### Part 1A: the list of plans
+
 - [ ] **`docs/README.md`**, with this table and the list below it. Link each path.
 
 | Plan | What it did | State | Released in |
@@ -136,6 +196,8 @@ git diff --exit-code -- dist
   - Corkami posters: 46 names in the archive are not in `data/posters/list.txt`. He chooses, and only from those with a CC BY notice.
   - The open rows of `docs/restructure/later.md`.
 
+### Part 1B: the six finished plans
+
 - [ ] **Status lines.** Directly under the title of each finished plan, add one line. Pattern: `> **Status:** finished, released in vX (PR #N) on DATE. The state of all plans is in [docs/README.md](../README.md).` Take the dates from the GitHub releases.
 - [ ] Where a finished plan has unticked boxes, add: "Boxes were not all ticked during the work; the release is the record." **Do not tick old boxes.**
 - [ ] `docs/anatomy/PLAN.md`: replace the whole long **Status** paragraph. Add to Gate 5: approved, merged on 31 December 2026 as `3146fbe`.
@@ -143,6 +205,8 @@ git diff --exit-code -- dist
 - [ ] `docs/ui/PLAN.md`, section 8: mark the text of the Hardware chapter as done (v3.9.4). The description and latest release are done in Task 9.
 - [ ] `docs/expand/PLAN.md`: replace "the current plan is in `docs/media/PLAN.md`" with a pointer to `docs/README.md`.
 - [ ] `docs/restructure/PLAN.md`: change only the top. `test/consistency.py` reads the rows that start with `| M`.
+### Part 1C: the two files every agent reads first
+
 - [ ] **`CLAUDE.md`**, first paragraph, becomes:
 
 ```markdown
@@ -201,7 +265,21 @@ entries:  [{id, name, exts, group, shelf, shelfTitle, cats: ["Sound", "Codecs"]}
 patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", files: ["patterns/…"]}]
 ```
 
-### Steps
+### Part 2A: the data
+
+- [ ] In `INDEX`, build `patterns` and the `cats` of each entry as described above.
+- [ ] Compare the numbers with the two tables: 135 sheets, 165 topics, 230 files, 312 files together, and each category. A short script is enough; Part 2C puts the numbers into the test.
+
+**Safe to stop here:** the page ignores the new data, and nothing looks different.
+
+### Part 2B: one loader
+
+- [ ] Move the ImHex part of `reference()` into a helper, `imhexPattern(path)`, that returns the element from `pattern(…)`. Sheets and index both use it, so there is one loader and one place for the licence text.
+- [ ] `python3.12 test/anatomyviz.py` still passes after a rebuild. Sheets show their patterns as before.
+
+**Safe to stop here:** nothing looks different.
+
+### Part 2C: buttons, filters and panel
 
 - [ ] **Test first.** Add `check_pattern_index(browser, track, errors)` to `test/anatomyviz.py`, call it from `main()`, run it and see it fail. At 1280 and at 390 px it checks:
   1. 135 sheet buttons and 165 pattern buttons. The files on all sheets and all rows together are exactly the 312 in `imhex.json`.
@@ -211,16 +289,21 @@ patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", file
   5. Opening a second pattern replaces the first. A search without a match says "No format matches".
   6. When the pack cannot be loaded, a sentence says so, and a sheet still opens. `docs/anatomy/PLAN.md`, section 5, promises that a release without the GPL files works.
   7. Everything works from the keyboard. Filters have `aria-pressed`. Nothing scrolls sideways at 320 px, and no request leaves the page.
-- [ ] Move the ImHex part of `reference()` into a helper, `imhexPattern(path)`, that returns the element from `pattern(…)`. Sheets and index both use it, so there is one loader and one place for the licence text.
-- [ ] Build `patterns` and `cats` in `INDEX`.
 - [ ] In `widgets.anatomyindex`:
   - six filter buttons (**All** and the five categories) above the list;
   - pattern rows under their own heading, **Pattern only**, grouped by folder;
   - each button named `NAME (ImHex pattern)`, so that it cannot be mistaken for a sheet in `check_index_jumps`;
   - the opened pattern in a panel under the list, with the focus on its title;
   - the count line `135 formats · 165 more as ImHex patterns`.
+- [ ] The new test passes, and the rest of `test/anatomyviz.py` too.
+
+**If you stop here,** say in the log which of the seven points of the test pass.
+
+### Part 2D: text and a last look
+
 - [ ] Text in `#file-reference/find`: one or two sentences that say what a pattern is, that these formats have no byte map and no sample, and that the patterns are GPL-2.0 unless a file names another licence. Keep the words "any of the 135 formats": `check_format_counts_sync` looks for them.
 - [ ] Bring "The index" in `docs/anatomy/SHEET.md` up to date, with the 8 extra topics.
+
 
 **Check:** serve `dist/` (see Task 7), then run `test/anatomyviz.py`, `a11y`, `offline`, `links` and `uipolish`; also `python3.12 tools/ui_style.py --check` and `npm test`. `pub.html` must stay under 16,777,216 bytes (it was 15,272,035 in PR #123). Look at the index in light, in dark and at 390 px, and keep the pictures for the pull request.
 
@@ -249,22 +332,28 @@ patterns: [{topic: "Audio/APE", folder: "Audio", name: "APE", cat: "Sound", file
 
 Edit the wiki in `docs/wiki/`, never on GitHub. A build of `main` publishes it.
 
+### Part 4A: README
+
 - [ ] **`README.md`, table of parts** (the "Focus" text is written by hand, the numbers are generated):
   - Data Representation and Algorithms: add sound, pictures and video, and the reference of 135 file formats.
   - Hardware and Operating Systems: add screens, HDMI and circuits.
   - Networking: add streaming.
 - [ ] **`README.md`, "What to try first":** one line for File Reference (`#file-reference`): open a sample file and step through its bytes.
 - [ ] **`README.md`, "License":** the ImHex patterns are GPL-2.0 unless a file names another licence, and the MIT licence does not cover them. Name them in the sentence about `NOTICE.md`.
+### Part 4B: wiki
+
 - [ ] **`Architecture-Build-and-Testing.md`:**
   - path table: `packages/anatomy/` (sheets of File Reference) and `packages/fileanatomy/` (parsers of the Format Explorer);
   - pack table: `npm run anatomy` writes `src/packs/sheets*.gz` and `packages/anatomy/used.json`; `npm run fileanatomy` writes `src/packs/anatomy.js.gz`;
   - CI table: a row for the job `anatomy` (own sheets match their source, every sheet opens in Chromium).
 - [ ] **`Security-Ethical-Hacking-and-Wireless.md`:** the bullet "File formats appear three times" is out of date. Add `#file-reference` and the shelves at the ends of `#sound`, `#images`, `#video` and `#codes`.
 - [ ] **`Authoring-Style-Guide.md`:** add `SHELF(place, about)` and `INDEX(about)` to the table of helpers. Both are in `chapters/anatomy.py`.
+### Part 4C: package documents
+
 - [ ] **`packages/anatomy/README.md`:** 96 vendored formats and 39 of our own make 135. Add a row for `own/`, written by `tools/anatomy_own/KEY.py`.
 - [ ] **`docs/anatomy/SHEET.md`**, "Sheets of our own": 40 becomes 39. **`docs/anatomy/coverage.csv`**, row PCAPNG: the `pcap` sheet covers it.
 
-**Check:** `python3.12 tools/sync_docs.py --check`, `python3.12 tools/audit_phase9.py` and `python3.12 tools/consistency.py`.
+**Check after each part:** `python3.12 tools/sync_docs.py --check`, `python3.12 tools/audit_phase9.py` and `python3.12 tools/consistency.py`.
 
 ---
 
@@ -272,7 +361,9 @@ Edit the wiki in `docs/wiki/`, never on GitHub. A build of `main` publishes it.
 
 Confirm each mistake before you change it. If it is already fixed, note that and go on.
 
-### Text
+### Part 5A: text and opening pictures
+
+**Text**
 
 - [ ] `chapters/ch_found_03_codes.py`, table "Three wrappers around DEFLATE": `2^32` → `2³²`. Say in a few words that `CMF` and `FLG` are the two header bytes, and that Adler-32 is a checksum.
 - [ ] `chapters/ch_images.py`, near line 273: say in a few words what LZW is.
@@ -280,13 +371,13 @@ Confirm each mistake before you change it. If it is already fixed, note that and
 - [ ] `chapters/ch_found_formats.py`, near line 605: `EXIF` → `Exif`.
 - [ ] `data/base/js-deeper.json`, exercise "Modules over HTTP" (near lines 1550 and 1565): add `--bind 127.0.0.1` to both `http.server` commands. Without it the folder is visible to everybody on the network, and the section itself already uses it.
 
-### Opening pictures, `src/ws-9-art-f.js`
+**Opening pictures, `src/ws-9-art-f.js`**
 
 - [ ] `code-hello` shows `roll(3)` and `deliver()`, and `code-loops` shows `roll(3)`. Bit knows neither. Use commands from the two chapters, such as `move()`, `turn_right()` and `say()`. Keep picture and label consistent: `code-loops` says "three lines instead of eight".
 - [ ] `code-objects` names the robots Bit, Ada and Rex. The text has Bit, **Pip** and **Dot**.
 - [ ] Run `test/artviz.py` and look at all three pictures, light and dark.
 
-### Practice terminal, `src/sim.js`
+### Part 5B: practice terminal, `src/sim.js`
 
 Seen on 31 December 2026 with Node, in a folder with the files named here:
 
@@ -305,7 +396,7 @@ Seen on 31 December 2026 with Node, in a folder with the files named here:
 - [ ] Add the test to `ci.yml`, beside "The practice terminal follows redirection order".
 - [ ] In `data/base/text.json`, section `sim`, remove the sentence part that calls these four missing. Leave the list of commands that really are missing. `pipes/sim` names none of the four and needs no change.
 
-### The timing test, `test/sound.py`
+### Part 5C: the timing test, `test/sound.py`
 
 The lab is probably right: `src/ws-sound.js` makes a buffer of exactly 1.5 s and calls `source.stop(end)`. The likely cause is the recorder in the test, which joins blocks by `playbackTime` (`heard()`, near line 206).
 
@@ -317,7 +408,7 @@ The lab is probably right: `src/ws-sound.js` makes a buffer of exactly 1.5 s and
 
 ## Task 6: sort the backlog
 
-**Rewrite** `docs/restructure/later.md`. It has 70 rows.
+**Rewrite** `docs/restructure/later.md`. It has 70 rows. Work from top to bottom and push after every 20 rows; until all are sorted, keep the rest in a table **Not sorted yet**.
 
 - [ ] Three tables: **Open**, **Done**, **Dropped**. Keep every idea and its source. Open rows get a size (small, medium, large). Done rows name the proof. Dropped rows name the decision.
 - [ ] Compare every row with the book of today. The review found the following. Confirm each one:
@@ -346,6 +437,8 @@ The lab is probably right: `src/ws-sound.js` makes a buffer of exactly 1.5 s and
 
 ## Task 7: finish the branch, Gate A
 
+### Part 7A: rebuild and test
+
 - [ ] Before the merge, bring `docs/ui/BRANCHES.md` up to date: add the 10 branches of Task 8, group 1, with their commits, and the decision of 31 December 2026 in place of "no remote branches were deleted".
 - [ ] Rebuild and sync:
 
@@ -369,8 +462,14 @@ python3.12 test/sources.py && python3.12 test/consistency.py
 python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 ```
 
+- [ ] Write the result of each suite into the log, so that a second agent repeats only what is missing. After any later change to a source, rebuild and run the suites that it touches again.
+
+### Part 7B: independent review
+
 - [ ] A **different** agent or a fresh session compares the new texts with Tasks 2, 4 and 5 (rule 4 in `CLAUDE.md`). Its result goes into `docs/review/review.md`, first line `PASS` or `FIX`.
-- [ ] Push. Open a **draft** pull request into `main`, or update the one that exists. Its text: what changed for a reader, the 165 against 157, pictures of the index (light, dark, 390 px), tests run, and everything NOT RUN.
+### Part 7C: pull request
+
+- [ ] Push. Update the draft pull request #126. Its text: what changed for a reader, the 165 against 157, pictures of the index (light, dark, 390 px), tests run, and everything NOT RUN.
 - [ ] Wait for CI. All jobs must be green, except `prerelease` and `wiki`, which run only on `main`.
 
 > **⛔ Gate A. Stop.** Report to Gotti in one screen:
@@ -427,6 +526,7 @@ git push origin refs/tags/archive/BRANCH
 ```
 
 - [ ] `git ls-remote --tags origin 'refs/tags/archive/*'` shows all 7 new tags with the right commits. **Only then** delete.
+- [ ] **When resuming:** `git ls-remote` shows which tags and deletions are already done. Do only the rest.
 - [ ] Delete by full name, one at a time: `git push origin --delete BRANCH`. Never use a wildcard or a loop over "all branches".
 - [ ] Open PR #112 and PR #114 and check that their pictures still load. If not, push the branch again from its tag.
 
