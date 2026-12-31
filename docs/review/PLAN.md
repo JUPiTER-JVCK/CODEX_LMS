@@ -28,7 +28,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 3 | [CI rebuilds the pack](#task-3-ci-rebuilds-the-format-explorer-pack) | 0 | done | `0ca041d9` |
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | done | `541face8` |
 | 4B | Wiki | 3 | done | `c8d88eb4` |
-| 4C | Package documents | 0 | todo | |
+| 4C | Package documents | 0 | doing | |
 | 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | todo | |
 | 5B | Practice terminal | 0 | todo | |
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | todo | |
