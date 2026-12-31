@@ -2,10 +2,10 @@
 
 > **For the coding agent.** You are the lead. This file is complete: you need no other briefing. Read `CLAUDE.md`, then this file. **Then go to [Progress](#progress) and start at the first part that is not done.** Tick a box only when its check has passed. **Stop at Gate A and Gate B and wait for Gotti.**
 >
-> **Status:** written 31 December 2026. Where the work stands is in [Progress](#progress), and nowhere else.
+> **Status:** written 31 December 2026, checked against the repository by a second reader the same day. What that changed is in [section 17](#17-second-review-31-december-2026). Where the work stands is in [Progress](#progress), and nowhere else.
 
 **Goal:** build the one feature that was planned but never built, close a gap in CI, and make every plan, document, branch and release show the real state.
-**Based on:** `main` at `3146fbe` (v4.3.8, CI run 438, all jobs green).
+**Based on:** `main` at `3146fbe` (v4.3.8, CI run 438, all jobs green). Run 440, on this branch with only this file added, is red: `sound` failed on timing. Part 5C mends that, so it comes first.
 **Branch:** `claude/loving-fermi-n3tks3`. It exists, and holds only this file on top of `main`.
 **Pull request:** draft #126. Update it; do not open a second one.
 **Owner:** Gotti. Only Gotti approves a merge, a release or a change to a locked box.
@@ -17,6 +17,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | Part | What | Needs | State | Commit |
 | --- | --- | --- | --- | --- |
 | 0 | [Set up](#task-0-set-up) (repeat on every new machine) | – | – | – |
+| 5C | [Timing test](#part-5c-the-timing-test-testsoundpy). **First, or CI stays red at random** | 0 | todo | |
 | 1A | [`docs/README.md`](#task-1-the-state-of-every-plan) | 0 | todo | |
 | 1B | Status lines of six plans | 1A | todo | |
 | 1C | `CLAUDE.md` and `AGENTS.md` | 1A | todo | |
@@ -28,9 +29,8 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | todo | |
 | 4B | Wiki | 3 | todo | |
 | 4C | Package documents | 0 | todo | |
-| 5A | [Text and opening pictures](#task-5-small-fixes) | 0 | todo | |
+| 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | todo | |
 | 5B | Practice terminal | 0 | todo | |
-| 5C | Timing test | 0 | todo | |
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | todo | |
 | 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | todo | |
 | 7B | Independent review (another agent) | 7A | todo | |
@@ -47,7 +47,7 @@ A quota can end in the middle of a sentence, so save before you need to.
 1. **Start:** set the part to `doing`, commit and push.
 2. **During:** push whenever something works, at least once for each file or test. Unfinished work may be pushed to this branch with a message that begins with `WIP PART:`.
 3. **End:** run the part's checks, tick its boxes, set it to `done` with the short commit of the work, add a line to the log, and push.
-4. Only one part is `doing` at a time. Never start one that you cannot finish while another is half done.
+4. Each agent has only one part `doing` at a time. Never start one that you cannot finish while another is half done. Several agents at once: see [section 4](#4-order-and-gates).
 
 ### To resume after somebody else
 
@@ -65,6 +65,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | Date | Agent | Parts | Next step, and anything to know |
 | --- | --- | --- | --- |
 | 31 December 2026 | Claude Code | plan written | Start with Part 0, then 1A. An untouched build reproduced `dist/` on Linux with Python 3.12 |
+| 31 December 2026 | Claude (second reader) | plan checked, nothing built | Start with Part 0, then **5C**, then 1A. Read section 17 first |
 
 ## Contents
 
@@ -84,6 +85,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 14. [Task 9: release, Gate B](#task-9-release-gate-b)
 15. [If something goes wrong](#15-if-something-goes-wrong)
 16. [What was not checked](#16-what-was-not-checked)
+17. [Second review, 31 December 2026](#17-second-review-31-december-2026)
 
 ## 1. What the review found
 
@@ -99,10 +101,13 @@ The book itself is healthy. There was no open pull request or issue, all 209 cha
 | 6 | No page lists all plans and what still waits for Gotti | – | 1 |
 | 7 | The README and wiki leave out newer chapters, two packages, two build commands, one CI job and the GPL licence of the patterns | see Task 4 | 4 |
 | 8 | Small mistakes were written down in reviews and left | see Task 5 | 5 |
-| 9 | `test/sound.py` once failed on timing: 1.506 s against a limit of 1.501 s | body of PR #123 | 5 |
+| 9 | `test/sound.py` fails at random: 1.506 s against a limit of 1.501 s. Seen in PR #123 and again in CI run 440. The fault is in the recorder of the test, not in the lab | `heard()` in `test/sound.py` | 5C |
 | 10 | `docs/restructure/later.md` mixes finished and open ideas | 70 rows | 6 |
 | 11 | 33 old branches are left. `docs/ui/BRANCHES.md` lists 23 of them | GitHub | 8 |
 | 12 | "Download the latest release" leads to v1.5.1. The repository description says 208 chapters | GitHub | 9 |
+| 13 | Changing an exercise or a code block without a row in `docs/restructure/ledger.csv` fails the CI step "Nothing of the old book is lost". The first version of this plan did not say so | `tools/restructure.py` | 5A |
+| 14 | The mistakes of Part 5A stand in more chapters: `http.server` without `--bind`, powers written `2^32`, two long dashes in prose | see Part 5A | 5A |
+| 15 | Six branches that were to be deleted without a tag hold commits that are in no pull request | Task 8, group 3 | 8 |
 
 ## 2. What Gotti decided
 
@@ -114,6 +119,11 @@ The book itself is healthy. There was no open pull request or issue, all 209 cha
 4. **Backlog:** sort it, and fix only small, clear mistakes. Larger content waits.
 
 **Changed since that decision, so point it out at Gate A:** the index gets **165** pattern rows, not 157. The 8 extra are formats whose pattern would otherwise still be impossible to open: ZLIB, CHM, DOS MZ, NE, NRO, PEF, IP and Ethernet, PCAPNG.
+
+**Added by the second review. These stand unless Gotti says otherwise; name them at Gate A:**
+
+5. The small mistakes of Part 5A are mended in every chapter that has them, not only where they were first seen (follows from decision 4).
+6. Six more branches get a tag before they are deleted, so 13 tags instead of 7 (goes further than decision 2, and loses nothing).
 
 ## 3. Rules
 
@@ -128,7 +138,9 @@ The book itself is healthy. There was no open pull request or issue, all 209 cha
 - Use existing colours, sizes and button styles (`docs/ui/STYLE.md`). No new libraries.
 - Write only what you ran and saw. Mark everything else NOT RUN.
 - At least one commit for each part. Its message begins with the part, for example `2C: filters in the format index`. End every session with a push.
-- `dist/` and the generated tables go into one commit at the end (Part 7A). Until then CI fails on the `dist` check. That is expected; other red jobs are not.
+- `dist/` and the generated tables go into one commit at the end (Part 7A). Until then these jobs may be red, and no others:
+  - `classic-site`, at the step "dist is up to date". **The steps after it do not run,** so run them yourself: they are in the list of Part 7A.
+  - `anatomy`, from Part 2C on. The browser jobs test the committed `dist/` and never rebuild it, so the new test meets the old index.
 
 ## 4. Order and gates
 
@@ -138,7 +150,18 @@ The book itself is healthy. There was no open pull request or issue, all 209 cha
                                                              9 release ─⛔ Gate B ◀─ 8 branches ◀──┘
 ```
 
-The table in [Progress](#progress) says what each part needs. Whatever is not named there can be done in any order, but by one agent at a time.
+The table in [Progress](#progress) says what each part needs. Whatever is not named there can be done in any order.
+
+**One agent** is enough: 0, 5C, 1A to 4C, 5A, 5B, 6, 7. **With several agents,** each works in its own worktree, on its own branch from this one and with its own `CODEX_PORT`. The lead merges the branches into `claude/loving-fermi-n3tks3`:
+
+| Agent | Parts, in this order | Files that only this agent changes |
+| --- | --- | --- |
+| Lead | 0, 5C, 1A to 1C, 3, 4A to 4C, then 6 and 7 | `test/sound.py`, all plans, `CLAUDE.md`, `AGENTS.md`, `README.md`, `docs/wiki/`, `package.json`, `ci.yml`, `ledger.csv`, `SHEET.md`, `dist/` |
+| Index | 2A to 2D | `chapters/anatomy.py`, `chapters/ch_file_reference.py`, `src/ws-anatomy.js`, `src/anatomy.add.css`, `test/anatomyviz.py` |
+| Fixes | 5A, 5B | the chapters named in 5A, `src/ws-9-art-f.js`, `src/sim.js`, `test/sim_options.js` |
+| Reviewer | 7B, a fresh agent that built nothing | `docs/review/review.md` |
+
+A worker that needs a line in a file of the lead (`ledger.csv`, `ci.yml`, `SHEET.md`, the table in this file) sends the exact text.
 
 ---
 
@@ -166,7 +189,16 @@ python3.12 tools/chapters.py && python3.12 tools/build.py
 git diff --exit-code -- dist
 ```
 
-**Expected:** 209 chapters, and no difference in `dist/`. The review got exactly that on Linux with Python 3.12. If only packed strings such as `"z":"…"` differ, your zlib is a different one: go on, but **do not commit `dist/`** from this machine, and say so.
+**Expected:** 209 chapters, and no difference in `dist/`. The review got exactly that on Linux with Python 3.12. If only packed strings such as `"z":"…"` and their `"zsize"` differ, your Python uses another zlib (`python3.12 -c "import zlib; print(zlib.ZLIB_RUNTIME_VERSION)"` prints `zlib-ng`). Take a Python with the classic zlib. This one gave no difference on 31 December 2026 (3.12.16, zlib 1.4):
+
+```bash
+uv python install 3.12 --install-dir ~/uvpy
+~/uvpy/cpython-3.12*/bin/python3.12 tools/chapters.py
+~/uvpy/cpython-3.12*/bin/python3.12 tools/build.py
+git diff --exit-code -- dist
+```
+
+Use it for every build. If the difference stays, go on, but **do not commit `dist/`** from this machine, and say so.
 
 ---
 
@@ -198,7 +230,7 @@ git diff --exit-code -- dist
 
 ### Part 1B: the six finished plans
 
-- [ ] **Status lines.** Directly under the title of each finished plan, add one line. Pattern: `> **Status:** finished, released in vX (PR #N) on DATE. The state of all plans is in [docs/README.md](../README.md).` Take the dates from the GitHub releases.
+- [ ] **Status lines.** Directly under the title of each finished plan, add one line. Pattern: `> **Status:** finished, released in vX (PR #N) on DATE. The state of all plans is in [docs/README.md](../README.md).` Dates (UTC): restructure v2.4.3, 25 December 2026; expand v3.4.5, 27 December; ui v3.6.7, 28 December; media v3.9.4, 29 December; formats v4.1.9, 30 December; anatomy v4.3.8, 31 December.
 - [ ] Where a finished plan has unticked boxes, add: "Boxes were not all ticked during the work; the release is the record." **Do not tick old boxes.**
 - [ ] `docs/anatomy/PLAN.md`: replace the whole long **Status** paragraph. Add to Gate 5: approved, merged on 31 December 2026 as `3146fbe`.
 - [ ] `docs/formats/PLAN.md`: in "Still open", remove game and 3D formats and say that `#file-reference` has them. Keep the poster choice. Put "Historical: this message was sent and answered." above the message in section 9.
@@ -215,7 +247,7 @@ The state of every plan, and what waits for Gotti, is in `docs/README.md`. The c
 
   In the second paragraph, keep the first sentence and the last two. Remove the one about finished plans and deleted branches.
 
-- [ ] **`AGENTS.md`**, first paragraph, becomes the same pointer. In the second, name all six files in `.claude/agents/`, and say that they were written for the media and anatomy plans, so the current plan wins where they differ. Keep the third paragraph. Name no tool as the lead in either file.
+- [ ] **`AGENTS.md`**, first paragraph, becomes the same pointer. In the second, name all six files in `.claude/agents/`, and say that they were written for the media and anatomy plans, so the current plan wins where they differ. Leave the six files themselves as they are. Keep the third paragraph. Name no tool as the lead in either file.
 
 **Check:** `python3.12 tools/consistency.py && python3.12 test/consistency.py` both pass. `grep -nE "Gemini|Antigravity|expand/anatomy" CLAUDE.md AGENTS.md` finds nothing.
 
@@ -369,7 +401,24 @@ Confirm each mistake before you change it. If it is already fixed, note that and
 - [ ] `chapters/ch_images.py`, near line 273: say in a few words what LZW is.
 - [ ] `chapters/ch_ref_posters.py`, near line 89: "when a reader drops a matching file" reads as if the file were thrown away. Say that the file is opened in the lab. Near line 102: `2x2` → `2 × 2`.
 - [ ] `chapters/ch_found_formats.py`, near line 605: `EXIF` → `Exif`.
-- [ ] `data/base/js-deeper.json`, exercise "Modules over HTTP" (near lines 1550 and 1565): add `--bind 127.0.0.1` to both `http.server` commands. Without it the folder is visible to everybody on the network, and the section itself already uses it.
+- [ ] **Add `--bind 127.0.0.1`** to the `http.server` commands that the reader is told to run. Without it the folder is visible to everybody on the network:
+  - `data/base/js-deeper.json`, near lines 1550 and 1565 (the section itself already uses it);
+  - `data/base/dom.json`, near 2075 and 2083; `data/base/web-capstone.json`, near 944; `data/base/system.json`, near 1510;
+  - `chapters/ch_itp_03_pcap.py`, near 123; `chapters/ch_http_explore.py`, near 594; `chapters/ch_pr_02_game.py`, near 81.
+
+  **Leave alone:** `fixes` (its subject is two servers on one port), `system.json` near 1435 and `ch_itp_06_inventory.py` (they explain the danger), and every place that only names the module.
+- [ ] **Powers in prose:** `2^8`, `2^12` and `2^32` → `2⁸`, `2¹²`, `2³²` in `data/base/computers.json` (near 54), `data/base/addressing.json` (477, 1291), `chapters/ch_sec_04_symmetric.py` (491, 518) and `chapters/ch_sec_01_foundations.py` (173, 175; leave `2^(n/2)`). Not in code or program output, such as `ch_sec_03_hashing.py`.
+- [ ] **Two long dashes in prose:** `chapters/ch_data_03b_stats.py`, near 150, and `chapters/ch_net_02_webproto.py`, near 196. Titles of labs and an empty table cell shown as `—` stay.
+
+**Ledger.** CI compares every exercise and code block with the old book. In the same commit, add these rows to `docs/restructure/ledger.csv`:
+
+```text
+js-deeper-ex-modules-over-http-and-why-file-fails,exercise,js-deeper/practice,js-deeper/practice,changed,"Review clean-up: both http.server commands bind to 127.0.0.1"
+dom-ex-break-it-on-your-mac-a-script-in-the-head,exercise,dom/practice,dom/practice,changed,"Review clean-up: both http.server commands bind to 127.0.0.1"
+15eb9b249a16,code,itp-pcap/real,itp-pcap/real,merged,"Review clean-up: same command, bound to 127.0.0.1"
+```
+
+- [ ] `python3.12 tools/chapters.py && python3.12 tools/restructure.py check --phase 4` says "nothing is missing". The second review tried the text edits of this part and the sentence of Part 5B with these three rows, and it passed. If it names something else, add a row that says what changed. Never loosen the check.
 
 **Opening pictures, `src/ws-9-art-f.js`**
 
@@ -398,11 +447,13 @@ Seen on 31 December 2026 with Node, in a folder with the files named here:
 
 ### Part 5C: the timing test, `test/sound.py`
 
-The lab is probably right: `src/ws-sound.js` makes a buffer of exactly 1.5 s and calls `source.stop(end)`. The likely cause is the recorder in the test, which joins blocks by `playbackTime` (`heard()`, near line 206).
+**Do this part first.** It made CI run 440 red on a change that holds only this plan.
 
-- [ ] Reproduce the failure, for example with the processor kept busy, and print the blocks of a run that is too long.
-- [ ] Mend the recorder so that it measures the sound and not the moment at which the browser delivers it. **Keep the limit of 1.5 s.** Afterwards 20 runs pass, and a lab changed to 1.6 s still fails.
-- [ ] If you cannot reproduce it in about 30 minutes, change nothing, and record it as open in Task 6.
+**Cause, found on 31 December 2026.** The lab is right: `src/ws-sound.js` makes a buffer of exactly 1.5 s and calls `source.stop(end)`. The recorder in the test joins its blocks of 2,048 samples by `playbackTime`. In Chromium that value wobbles by multiples of 128 samples, and `heard()` (near line 206) takes a jump of 1,024 or more for a silent gap and fills it with zeros. With the processor kept busy, 1 of 70 runs measured 1.523 s although all 33 blocks were there. The 1.506 s in CI is 1.5 s and 256 samples at 44,100 Hz: probably one lost block, filled with 2,304 zeros instead of 2,048.
+
+- [ ] In `RECORDER`, count the calls of `onaudioprocess` for each recorder node, silent ones included, and store `count * 2048` in place of `playbackTime`. In `heard()`, fill every gap by that number and remove the threshold of 1,024 and its comment. A lost block can then make a recording shorter, never longer. Rounding the gap to whole blocks is not enough: a wobble of more than 1,024 would add a whole block.
+- [ ] **Keep the limit of 1.5 s.** 20 runs with the processor kept busy pass, and a lab changed to 1.6 s still fails. In the second review a trial of the counter gave 1.494 to 1.500 s in 110 runs and 1.594 to 1.600 s in 12 runs with a lab of 1.6 s. The old way did not fail in those 110 runs either, so the proof is how the counter works, not the number of runs.
+- [ ] The rest of `test/sound.py` passes, and the job `browser` that holds `sound` is green in CI.
 
 ---
 
@@ -428,7 +479,7 @@ The lab is probably right: `src/ws-sound.js` makes a buffer of exactly 1.5 s and
 
 - [ ] Add one row from `docs/media/PLAN.md`, Phase 4: on a very busy machine, the smooth scroll to a result is sometimes lost in the labs of `winad` and `forensics`.
 - [ ] Add a short list, **Questions for Gotti**:
-  - `xml/mac` fetches a feed from `developer.apple.com`, and `capture` fetches `example.com`. Rule 2 in `CLAUDE.md` allows only `badssl.com` and `toscrape.com`. Allow them, or replace them? **Change neither yourself.**
+  - Rule 2 in `CLAUDE.md` allows only `badssl.com` and `toscrape.com` as practice sites. Commands in the book also contact other sites: `developer.apple.com` (`xml/mac`), `example.com` (`capture`, the trace-url project and others), and, found by the second review, `api.github.com`, `github.com`, `raw.githubusercontent.com`, `captive.apple.com`, `www.apple.com`, `rdap.org`, `www.iana.org`, `stat.ripe.net` and `cloudflare.com`. Does the rule mean only sites that a reader practises on, so that one ordinary request to a public service is allowed? Or should they be replaced? **Change none yourself.**
   - Which open rows should become the next plan?
 
 **Check:** 70 old rows and the new one are all there. Count them.
@@ -439,7 +490,7 @@ The lab is probably right: `src/ws-sound.js` makes a buffer of exactly 1.5 s and
 
 ### Part 7A: rebuild and test
 
-- [ ] Before the merge, bring `docs/ui/BRANCHES.md` up to date: add the 10 branches of Task 8, group 1, with their commits, and the decision of 31 December 2026 in place of "no remote branches were deleted".
+- [ ] Before the merge, bring `docs/ui/BRANCHES.md` up to date: add the 10 branches of Task 8, group 1, with their commits, the 13 tags, and the decision of 31 December 2026 in place of "no remote branches were deleted".
 - [ ] Rebuild and sync:
 
 ```bash
@@ -457,8 +508,11 @@ git status --short
 npm test
 node test/sim_redir.js && node test/sim_options.js
 for t in links anatomyviz formatsviz a11y offline navviz uipolish artviz sound; do python3.12 test/$t.py || echo "FAILED $t"; done
-python3.12 test/blocks.py file-reference codes images posters formats js-deeper text
+python3.12 test/blocks.py file-reference codes images posters formats js-deeper text dom system web-capstone computers addressing itp-pcap httpclient-explore pr-game stats webproto crypto crypto-symmetric
 python3.12 test/sources.py && python3.12 test/consistency.py
+python3.12 tools/restructure.py check --phase 4 && python3.12 test/restructure.py
+python3.12 test/code_pairs.py && python3.12 test/itp_samples.py && python3.12 tools/add_v3_updates.py --check
+npm run anatomy && npm run fileanatomy && git diff --exit-code -- src/packs packages/anatomy/used.json
 python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 ```
 
@@ -469,7 +523,7 @@ python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 - [ ] A **different** agent or a fresh session compares the new texts with Tasks 2, 4 and 5 (rule 4 in `CLAUDE.md`). Its result goes into `docs/review/review.md`, first line `PASS` or `FIX`.
 ### Part 7C: pull request
 
-- [ ] Push. Update the draft pull request #126. Its text: what changed for a reader, the 165 against 157, pictures of the index (light, dark, 390 px), tests run, and everything NOT RUN.
+- [ ] Push. Update the draft pull request #126. Its text: what changed for a reader, the 165 against 157, points 5 and 6 of section 2, pictures of the index (light, dark, 390 px), tests run, and everything NOT RUN.
 - [ ] Wait for CI. All jobs must be green, except `prerelease` and `wiki`, which run only on `main`.
 
 > **⛔ Gate A. Stop.** Report to Gotti in one screen:
@@ -484,7 +538,7 @@ python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 
 ## Task 8: old branches
 
-**Only after the merge.** 33 branches go. `main`, the branch of this plan and any branch not listed here stay.
+**Only after the merge.** 33 branches go. `main` and any branch not listed here stay. GitHub deletes the branch of this plan by itself when the pull request is merged (a setting of the repository).
 
 - [ ] Run `git ls-remote --heads origin` and compare each commit. **If a branch has moved, leave it alone and report it.**
 
@@ -503,7 +557,7 @@ python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 | `media/wrapup-codex-2` | `caccd5a6b6bc043f0b2e8fb25ad55c7c8d3a404b` |
 | `media/wrapup-codex-3` | `313ecd7dfba3deff00dc91380c6053d73764a28c` |
 
-**Group 2: unique content (7). Tag first, then delete.**
+**Group 2: unique content (13). Tag first, then delete.**
 
 | Branch | Commit | Holds |
 | --- | --- | --- |
@@ -514,8 +568,14 @@ python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 | `cursor/wave2-screenshots-fc86` | `c3c98bca92e4360dda4ec9e38ec1994bb40842a7` | pictures in PR #112 |
 | `cursor/wave2-cleanup-screenshots` | `a11486e882c2b711d397d893800e1b15282eef85` | pictures in PR #114 |
 | `claude/sharp-brahmagupta-cii00z` | `a14943551fccee9861f71118216f4e68f928b61d` | old light and dark app icon |
+| `cursor/step3-forensics-f98c` | `c7796d756ce2f227db3dbea48e6defd865940040` | earlier versions of `forensics`; in no pull request |
+| `cursor/step3-remal-f98c` | `9b1a170f91e28e4e125e50de63a8868b681d9291` | earlier versions of `remal`; in no pull request |
+| `cursor/step3-winad-f98c` | `466b16313892a5543920ad862f9e2bf5d01dfa8c` | earlier versions of `winad`; in no pull request |
+| `unit/G02` | `4a35b401f34dc16fd5df39eff33c6d8d91eab6e2` | audit notes; in no pull request |
+| `unit/G03` | `96cafab60e8dd2b6785a91bb6ce441f1c3cd147f` | audit notes; in no pull request |
+| `unit/G17` | `b4b824b32fd9b78bf976ac1eb1b06e8dc3387a93` | audit notes; in no pull request |
 
-**Group 3: replaced work (16). Delete.** Names and commits are in `docs/ui/BRANCHES.md`, first table: ten `unit/…`, `claude/phase4-wave1`, `codex/restructure-continuation`, `phase4-pilot`, and `cursor/step3-forensics-f98c`, `-remal-f98c`, `-winad-f98c`.
+**Group 3: replaced work (10). Delete.** GitHub keeps these commits, because closed pull requests hold them (#55, #57 to #62, #66). Commits are in `docs/ui/BRANCHES.md`, first table: `unit/U02`, `unit/U02b`, `unit/U02c`, `unit/U02d`, `unit/U03`, `unit/U03b`, `unit/U03c`, `claude/phase4-wave1`, `codex/restructure-continuation` and `phase4-pilot`.
 
 - [ ] Tag group 2, by commit and not by branch name:
 
@@ -525,10 +585,10 @@ git tag archive/BRANCH COMMIT
 git push origin refs/tags/archive/BRANCH
 ```
 
-- [ ] `git ls-remote --tags origin 'refs/tags/archive/*'` shows all 7 new tags with the right commits. **Only then** delete.
+- [ ] `git ls-remote --tags origin 'refs/tags/archive/*'` shows all 13 new tags with the right commits (`archive/restructure-notes` was there before). **Only then** delete.
 - [ ] **When resuming:** `git ls-remote` shows which tags and deletions are already done. Do only the rest.
 - [ ] Delete by full name, one at a time: `git push origin --delete BRANCH`. Never use a wildcard or a loop over "all branches".
-- [ ] Open PR #112 and PR #114 and check that their pictures still load. If not, push the branch again from its tag.
+- [ ] Open PR #112 and PR #114 and check that their pictures still load. They are linked by commit, so the tags should keep them. If not, push the branch again from its tag.
 
 ---
 
@@ -557,7 +617,8 @@ gh api -X PATCH repos/JUPiTER-JVCK/CODEX_LMS/releases/RELEASE_ID -F prerelease=f
 
 | What you see | What to do |
 | --- | --- |
-| `dist/` differs after an untouched build | Your zlib is different. Do not commit `dist/`. Work on the sources and say that the lead's build is missing |
+| `dist/` differs after an untouched build | Your zlib is different. Use the Python of Task 0 |
+| `restructure.py`: "its content has changed" or "is gone and not in the ledger" | Add a row to `docs/restructure/ledger.csv`, see Part 5A. For a warning box, undo the change and ask Gotti |
 | "the book of … cannot be read" from `tools/restructure.py` | The clone is shallow. `git fetch --unshallow origin` |
 | A test says that the server shows another book | Another checkout has the port. Start your own and set `CODEX_PORT` |
 | `tshark` tests fail on your machine | They are written for tshark 4.2 on Ubuntu 24.04. Leave them to CI and write NOT RUN |
@@ -567,7 +628,27 @@ gh api -X PATCH repos/JUPiTER-JVCK/CODEX_LMS/releases/RELEASE_ID -F prerelease=f
 
 ## 16. What was not checked
 
-- The full test suite was not run again for this review. CI run 438 passed on the same commit.
+- The full test suite was not run by hand. CI run 440 ran it on this branch: all jobs passed except the one with `sound`.
 - Only some rows of `later.md` were compared with the book. Task 6 checks all of them.
+- The chapters were searched for known kinds of mistakes. They were not read from beginning to end.
 - Links to other websites were not opened.
 - Nothing was looked at on a Mac, an iPhone or in Safari.
+
+## 17. Second review, 31 December 2026
+
+A second reader compared this plan with the repository. It changed no chapter, code or test, only this file.
+
+**Confirmed:** all numbers of Task 2 (135 sheets, 165 topics, 230 and 82 files, every category), the six terminal faults, the mistakes in Part 5A, the 70 rows of `later.md`, all 33 branches and their commits, the releases, the unchanged Format Explorer pack, and `dist/` byte for byte.
+
+**Changed:**
+
+| Before | Now |
+| --- | --- |
+| The sound test failed once, cause unknown, may be left open | It failed again and blocks Gate A. Cause found. Part 5C comes first |
+| Part 5A changed an exercise without a ledger row. CI would have failed, and Part 7A did not run that check | Rows given and tried; the check is in Part 7A |
+| Only the `dist` check is red before the end | `anatomy` is red as well from Part 2C on, and the later steps of `classic-site` do not run |
+| A machine with another zlib cannot commit `dist/` | Task 0 names a Python that can |
+| `--bind`, powers and long dashes mended in one place, or not at all | In every place found |
+| 7 branches tagged, 26 deleted without a tag | 13 tagged, 20 deleted without one; the commits of all 20 are in `main` or in a pull request |
+| The question on outside sites named two | It names all that were found |
+| One agent only | Also a split for several agents |
