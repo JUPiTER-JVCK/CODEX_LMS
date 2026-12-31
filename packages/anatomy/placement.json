@@ -1,0 +1,14 @@
+{
+  "sound#sound-files": {"title": "Sound files", "groups": {"Plain samples": ["wav", "rf64", "aiff", "caf"], "Codecs": ["flac", "mp3", "aac", "ogg"], "Sequences": ["midi"]}, "later": []},
+  "images#picture-files": {"title": "Picture files", "groups": {"Everyday": ["png", "jpeg", "gif", "webp", "heic", "avif", "svg", "qoi"], "Desktop and print": ["bmp", "ico", "tiff", "jp2", "psd", "icc"], "Medicine and maps": ["dicom", "nitf"], "Games and graphics cards": ["dds", "tga", "tim"], "From the past": ["pcx", "dcx", "pif", "wmf", "xwd", "gbr"]}, "later": []},
+  "video#video-files": {"title": "Video files", "groups": {"Containers": ["mp4", "mov", "mkv", "webm", "avi"], "Flash": ["flv", "swf"]}, "later": []},
+  "codes#codec-files": {"title": "Compression codecs", "groups": {"One compressed stream": ["gzip", "lzma", "xz", "bz2", "lz4", "zstd"]}, "later": []},
+  "file-reference#archives": {"title": "Archives and disc images", "groups": {"Archives": ["zip", "tar", "sevenzip", "rar", "cab", "cpio", "zim"], "Disc images": ["iso", "udf"]}, "later": []},
+  "file-reference#documents": {"title": "Documents", "groups": {"Pages": ["pdf", "eps"], "Office": ["docx", "xlsx", "pptx"], "Text": ["rtf"]}, "later": []},
+  "file-reference#data": {"title": "Data, packets, keys and models", "groups": {"Tables": ["sqlite", "dbf", "parquet", "tsm"], "Texts, packets and keys": ["mo", "pcap", "x509", "asn1", "openssh"], "Serialisation": ["protobuf", "bson", "msgpack", "bencode", "bplist", "pickle"], "AI models": ["gguf", "safetensors"]}, "later": []},
+  "file-reference#programs": {"title": "Programs and packages", "groups": {"Programs": ["elf", "macho", "pe"], "Before linking": ["coff", "ar"], "Virtual machines": ["wasm", "class", "pyc", "dex"], "Packages": ["apk", "deb", "msi", "dmg", "rpm"], "Firmware": ["hex", "uf2"]}, "later": []},
+  "file-reference#fonts": {"title": "Fonts", "groups": {"Desktop fonts": ["ttf", "otf"], "Web fonts": ["woff", "woff2"]}, "later": []},
+  "file-reference#disks": {"title": "Disks and system files", "groups": {"Partitions and virtual disks": ["mbr", "vhd"], "File systems": ["fat32", "exfat", "ext4", "ntfs", "apfs"], "System files": ["evtx", "lnk", "dsstore", "thumbcache"]}, "later": []},
+  "file-reference#models": {"title": "3D models", "groups": {"Text and triangles": ["obj", "stl"], "Scenes": ["gltf", "fbx", "blend", "max3ds", "gr2"]}, "later": []},
+  "file-reference#games": {"title": "Game data", "groups": {"Doom and Quake": ["wad", "quakepak", "mdl", "md2"], "Minecraft": ["nbt", "mca"], "Maps and sprites": ["pud", "homm2bmp", "agg"], "Archives": ["dune2pak", "fallout1dat", "fallout2dat", "ftldat", "gtvol", "vpp"], "Engines": ["rws", "allegro", "heapspak"]}, "later": []}
+}

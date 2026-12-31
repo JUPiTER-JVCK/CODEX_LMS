@@ -1,0 +1,363 @@
+{
+ "name": "APFS",
+ "category": "disks",
+ "exts": [
+  "img",
+  "apfs",
+  "dmg"
+ ],
+ "mime": "application/octet-stream",
+ "summary": "Apple File System (`APFS`) organises storage as a copy-on-write container (`NXSB`) hosting one or more volumes that share a single space pool; most metadata blocks start with a 32-byte `obj_phys_t` header carrying a Fletcher-64 checksum and transaction ID (`o_xid`), except objects marked `OBJ_NOHEADER` such as the space manager’s bitmap.",
+ "sampleNote": "This sample (`sample_apfs_nxsb.bin`, 4,096 bytes) is a cut-out of Block 0 (`nx_superblock_t`, bytes 0 to 4095) taken from a full 128 MiB (134,217,728-byte, 32,768-block) synthetic APFS container. Because the checkpoint areas, object map and volume blocks are omitted, this cut-out cannot be opened as a disk. True offsets (0 to 4095) and the real Fletcher-64 checksum (`0x7194E02BF9A8DFF4`) are preserved. Opening a container image of your own shows its raw bytes; this sheet has no built-in parser for other APFS images.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample_apfs_nxsb.bin",
+   "label": "Block 0 (NXSB superblock) cut-out from a 128 MiB container (4,096 bytes)",
+   "bytes": 4096,
+   "b64": "9N+o+SvglHEBAAAAAAAAAAEAAAAAAAAAAQAAgAAAAABOWFNCABAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAEjRWeJq83vASNFZ4mrze8GQEAAAAAAAAAgAAAAAAAABAAAAAEBcAAAEAAAAAAAAAQQAAAAAAAAACAAAABAAAAAAAAAACAAAAAAAAAAQAAAAABAAAAAAAACBOAAAAAAAAAQQAAAAAAAAAAAAAAQAAAAIEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEABAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "model": {
+    "fmt": "apfs",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 8,
+      "k": "chk",
+      "name": "o_cksum",
+      "val": "0x7194E02BF9A8DFF4",
+      "desc": "Fletcher-64 checksum over bytes 8–4095 of the block.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 8,
+      "k": "hdr",
+      "name": "o_oid",
+      "val": "1",
+      "desc": "Object identifier of the container superblock.",
+      "gi": 0
+     },
+     {
+      "o": 16,
+      "n": 8,
+      "k": "hdr",
+      "name": "o_xid",
+      "val": "1",
+      "desc": "Transaction identifier (copy-on-write generation).",
+      "gi": 0
+     },
+     {
+      "o": 24,
+      "n": 4,
+      "k": "hdr",
+      "name": "o_type",
+      "val": "0x80000001 (OBJ_EPHEMERAL | OBJECT_TYPE_NX_SUPERBLOCK)",
+      "desc": "Object flags (0x80000000 = OBJ_EPHEMERAL) and type (1 = OBJECT_TYPE_NX_SUPERBLOCK).",
+      "gi": 0
+     },
+     {
+      "o": 28,
+      "n": 4,
+      "k": "hdr",
+      "name": "o_subtype",
+      "val": "0",
+      "desc": "Object subtype (0 for container superblock).",
+      "gi": 0
+     },
+     {
+      "o": 32,
+      "n": 4,
+      "k": "sig",
+      "name": "nx_magic",
+      "val": "NXSB ('BSXN')",
+      "desc": "4-byte ASCII magic identifying an APFS container superblock.",
+      "gi": 1
+     },
+     {
+      "o": 36,
+      "n": 4,
+      "k": "len",
+      "name": "nx_block_size",
+      "val": "4,096 bytes",
+      "desc": "Container block size in bytes.",
+      "gi": 1
+     },
+     {
+      "o": 40,
+      "n": 8,
+      "k": "len",
+      "name": "nx_block_count",
+      "val": "32,768 blocks (128 MiB)",
+      "desc": "Total number of blocks in the full container.",
+      "gi": 1
+     },
+     {
+      "o": 48,
+      "n": 16,
+      "k": "hdr",
+      "name": "nx_features / ro_compat",
+      "val": "0 / 0",
+      "desc": "Optional and read-only compatible feature flags.",
+      "gi": 1
+     },
+     {
+      "o": 64,
+      "n": 8,
+      "k": "hdr",
+      "name": "nx_incompatible_features",
+      "val": "0x02 (NX_INCOMPAT_VERSION2)",
+      "desc": "Incompatible container feature bitmask.",
+      "gi": 1
+     },
+     {
+      "o": 72,
+      "n": 16,
+      "k": "hdr",
+      "name": "nx_uuid",
+      "val": "12345678-9abc-def0-1234-56789abcdef0",
+      "desc": "128-bit container UUID.",
+      "gi": 1
+     },
+     {
+      "o": 88,
+      "n": 16,
+      "k": "hdr",
+      "name": "nx_next_oid / nx_next_xid",
+      "val": "1124 / 2",
+      "desc": "Next allocatable object ID and transaction ID.",
+      "gi": 1
+     },
+     {
+      "o": 104,
+      "n": 8,
+      "k": "len",
+      "name": "nx_xp_desc_blocks / data_blocks",
+      "val": "64 / 5,904 blocks",
+      "desc": "Sizes of the checkpoint descriptor and checkpoint data areas.",
+      "gi": 2
+     },
+     {
+      "o": 112,
+      "n": 16,
+      "k": "hdr",
+      "name": "nx_xp_desc_base / data_base",
+      "val": "Block 1 / Block 65",
+      "desc": "Physical starting block addresses of the checkpoint areas.",
+      "gi": 2
+     },
+     {
+      "o": 128,
+      "n": 24,
+      "k": "hdr",
+      "name": "Checkpoint ring cursors",
+      "val": "desc next=2 idx=0 len=2; data next=4 idx=0 len=4",
+      "desc": "Active checkpoint descriptor and data ring buffer indices and lengths.",
+      "gi": 2
+     },
+     {
+      "o": 152,
+      "n": 8,
+      "k": "hdr",
+      "name": "nx_spaceman_oid",
+      "val": "1024 (0x400)",
+      "desc": "Ephemeral OID of the space manager.",
+      "gi": 2
+     },
+     {
+      "o": 160,
+      "n": 8,
+      "k": "hdr",
+      "name": "nx_omap_oid",
+      "val": "20000 (0x4E20)",
+      "desc": "Physical OID of the container object map (omap).",
+      "gi": 2
+     },
+     {
+      "o": 168,
+      "n": 8,
+      "k": "hdr",
+      "name": "nx_reaper_oid",
+      "val": "1025 (0x401)",
+      "desc": "Ephemeral OID of the container reaper.",
+      "gi": 2
+     },
+     {
+      "o": 176,
+      "n": 8,
+      "k": "hdr",
+      "name": "nx_test_type / nx_max_file_systems",
+      "val": "0 / 1 volume",
+      "desc": "Test type (0) and maximum volume count in this container.",
+      "gi": 2
+     },
+     {
+      "o": 184,
+      "n": 8,
+      "k": "hdr",
+      "name": "nx_fs_oid[0]",
+      "val": "1026 (0x402)",
+      "desc": "Virtual OID of Volume 1 (the volume name lives in the separate volume superblock, omitted from this cut-out).",
+      "gi": 2
+     },
+     {
+      "o": 192,
+      "n": 1120,
+      "k": "gap",
+      "name": "nx_fs_oid[1..99], counters and zero fields",
+      "val": "1,120 zero bytes",
+      "desc": "Unused volume OID slots, zero counters, EFI jumpstart, fusion UUID and keylocker fields.",
+      "gi": 3
+     },
+     {
+      "o": 1312,
+      "n": 8,
+      "k": "hdr",
+      "name": "nx_ephemeral_info[0]",
+      "val": "0x000800040001",
+      "desc": "Ephemeral object pool parameters.",
+      "gi": 3
+     },
+     {
+      "o": 1320,
+      "n": 2776,
+      "k": "gap",
+      "name": "Trailing superblock fields and padding",
+      "val": "2,776 zero bytes",
+      "desc": "Remaining zero fields and padding to the 4,096-byte block boundary.",
+      "gi": 3
+     }
+    ],
+    "groups": [
+     {
+      "name": "Object header (obj_phys_t)",
+      "o": 0,
+      "n": 32,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "Container identity and geometry",
+      "o": 32,
+      "n": 72,
+      "fs": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     {
+      "name": "Checkpoint areas and core OIDs",
+      "o": 104,
+      "n": 88,
+      "fs": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ]
+     },
+     {
+      "name": "Remaining volume slots, counters and block padding",
+      "o": 192,
+      "n": 3904,
+      "fs": [
+       20,
+       21,
+       22
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 32,
+      "say": "Most APFS metadata blocks begin with a 32-byte obj_phys_t header starting with an 8-byte Fletcher-64 checksum over bytes 8–4095 (except OBJ_NOHEADER objects such as the space manager bitmap)."
+     },
+     {
+      "o": 32,
+      "n": 72,
+      "say": "Offset 32 carries 'NXSB', 4,096-byte block size, 32,768 blocks (128 MiB full container) and the container UUID."
+     },
+     {
+      "o": 104,
+      "n": 88,
+      "say": "Bytes 104–191 locate the checkpoint descriptor/data rings, space manager (1024), container omap (20000), reaper (1025) and Volume 1 (1026)."
+     },
+     {
+      "o": 192,
+      "n": 3904,
+      "say": "Bytes 192–4095 hold the remaining 99 empty volume slots, ephemeral pool info and zero padding to the 4 KiB block boundary."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Apple Inc., Apple File System Reference (22 June 2020), Objects (`obj_phys_t`), EFI Jumpstart (Fletcher-64 verification) and Container (`nx_superblock_t`)."
+  ],
+  "mapped": [
+   "32-byte `obj_phys_t` header: 8-byte Fletcher-64 `o_cksum` (`0x7194E02BF9A8DFF4`), `o_oid` (`1`), `o_xid` (`1`), `o_type` (`0x80000001`, `OBJ_EPHEMERAL` | `OBJECT_TYPE_NX_SUPERBLOCK`) and `o_subtype` (`0`).",
+   "Container header at offset 32: `nx_magic` (`NXSB`), `nx_block_size` (`4,096`), `nx_block_count` (`32,768` blocks = 128 MiB), `nx_incompatible_features` (`0x02`), 128-bit `nx_uuid` and `nx_next_oid` / `nx_next_xid` (`1124` / `2`).",
+   "Checkpoint descriptor and data ring pointers, `nx_spaceman_oid` (`1024`), `nx_omap_oid` (`20000`), `nx_reaper_oid` (`1025`), `nx_fs_oid[0]` (`1026`) and `nx_ephemeral_info[0]`."
+  ],
+  "limits": [
+   "Block 0 holds a container superblock copy used to locate the checkpoint descriptor area (base `nx_xp_desc_base` and block count `nx_xp_desc_blocks` when contiguous); the authoritative superblock is the valid copy with the highest `o_xid`.",
+   "Standard APFS metadata objects carry a Fletcher-64 checksum in `o_cksum`, but Apple’s specification defines an exception (`OBJ_NOHEADER`, `0x20000000`) for headerless metadata blocks such as the space manager’s bitmap. Regular user file data blocks are not checksummed by APFS (except sealed system volumes).",
+   "This sample is a 4,096-byte Block 0 cut-out from a 128 MiB container and cannot be opened as a disk.",
+   "This sheet maps its built-in generated sample only. Opening another container image shows raw bytes."
+  ],
+  "links": [
+   [
+    "Apple File System Reference (PDF, 2020-06-22)",
+    "https://developer.apple.com/support/downloads/Apple-File-System-Reference.pdf"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why is `NXSB` at offset 32 instead of offset 0?",
+   "a": "Standard on-disk APFS metadata blocks (excluding `OBJ_NOHEADER` objects such as the space manager’s bitmap) start with the 32-byte `obj_phys_t` header (`o_cksum`, `o_oid`, `o_xid`, `o_type`, `o_subtype`), so format-specific fields begin at byte 32."
+  },
+  {
+   "q": "How does APFS verify metadata integrity?",
+   "a": "Each metadata block with an `obj_phys_t` header computes a 64-bit Fletcher-64 checksum over bytes 8 through `block_size - 1` and stores it in `o_cksum` (bytes 0 to 7). Objects flagged `OBJ_NOHEADER` (such as the space manager’s bitmap) omit `obj_phys_t` and therefore have no per-block Fletcher-64 header."
+  },
+  {
+   "q": "Why can multiple APFS volumes share free space?",
+   "a": "Space allocation belongs to the container (`nx_spaceman_oid`), not to individual volumes. Up to `NX_MAX_FILE_SYSTEMS` (100) volume OIDs are listed in `nx_fs_oid[]` and draw blocks from the same pool."
+  },
+  {
+   "q": "Does APFS include a checksum?",
+   "a": "Yes, for metadata blocks that carry an `obj_phys_t` header: bytes 0 to 7 store an 8-byte Fletcher-64 checksum covering the rest of the block. Headerless `OBJ_NOHEADER` objects (such as the space manager’s bitmap) and user file data blocks are not checksummed by default."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Apple File System Reference (PDF, 2020-06-22)",
+   "https://developer.apple.com/support/downloads/Apple-File-System-Reference.pdf",
+   "developer.apple.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/fs/apfs.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

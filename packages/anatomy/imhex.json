@@ -1,0 +1,796 @@
+{
+ "3D models/3DS": [
+  "patterns/3ds.hexpat"
+ ],
+ "3D models/BGCODE": [
+  "patterns/bgcode.hexpat"
+ ],
+ "3D models/Blender": [
+  "patterns/blend.hexpat"
+ ],
+ "3D models/FBX": [
+  "patterns/fbx.hexpat"
+ ],
+ "3D models/QBCL": [
+  "patterns/qbcl.hexpat"
+ ],
+ "3D models/STL": [
+  "patterns/stl.hexpat"
+ ],
+ "3D models/VOX": [
+  "patterns/vox.hexpat"
+ ],
+ "3D models/glTF": [
+  "patterns/gltf.hexpat"
+ ],
+ "Animation and media/DeskMates": [
+  "patterns/fas_oskasoftware.hexpat",
+  "patterns/fas_oskasoftware_old.hexpat",
+  "patterns/was_oskasoftware.hexpat"
+ ],
+ "Animation and media/VEADO": [
+  "patterns/veado.hexpat"
+ ],
+ "Archives/7-Zip": [
+  "patterns/7z.hexpat"
+ ],
+ "Archives/AR": [
+  "patterns/ar.hexpat"
+ ],
+ "Archives/CAB": [
+  "patterns/cab.hexpat"
+ ],
+ "Archives/CHROMIUM PAK": [
+  "patterns/chromium_pak.hexpat"
+ ],
+ "Archives/CPIO": [
+  "patterns/cpio.hexpat",
+  "patterns/cpio_new_ascii.hexpat",
+  "patterns/cpio_portable_ascii.hexpat"
+ ],
+ "Archives/GZIP": [
+  "patterns/gzip.hexpat"
+ ],
+ "Archives/RAR": [
+  "patterns/rar.hexpat"
+ ],
+ "Archives/SIT5": [
+  "patterns/sit5.hexpat"
+ ],
+ "Archives/TAR": [
+  "patterns/tar.hexpat"
+ ],
+ "Archives/ZIM": [
+  "patterns/zim.hexpat"
+ ],
+ "Archives/ZIP": [
+  "patterns/zip.hexpat"
+ ],
+ "Audio/AAC": [
+  "patterns/adts.hexpat"
+ ],
+ "Audio/APE": [
+  "patterns/ape.hexpat"
+ ],
+ "Audio/BINKA": [
+  "patterns/binka.hexpat"
+ ],
+ "Audio/CDA": [
+  "patterns/cda.hexpat"
+ ],
+ "Audio/FLAC": [
+  "patterns/flac.hexpat"
+ ],
+ "Audio/FLP": [
+  "patterns/flp.hexpat"
+ ],
+ "Audio/MIDI": [
+  "patterns/midi.hexpat"
+ ],
+ "Audio/MP3": [
+  "patterns/id3.hexpat"
+ ],
+ "Audio/MSSCMP": [
+  "patterns/msscmp.hexpat"
+ ],
+ "Audio/NSF": [
+  "patterns/nsf.hexpat"
+ ],
+ "Audio/NSFe": [
+  "patterns/nsfe.hexpat"
+ ],
+ "Audio/Ogg": [
+  "patterns/ogg.hexpat"
+ ],
+ "Audio/SPC": [
+  "patterns/spc.hexpat"
+ ],
+ "Audio/VGM": [
+  "patterns/vgm.hexpat"
+ ],
+ "Audio/WAV": [
+  "patterns/wav.hexpat"
+ ],
+ "Bytecode and runtimes/COMMODORE BASIC": [
+  "patterns/commodore_basic.hexpat"
+ ],
+ "Bytecode and runtimes/Lua bytecode": [
+  "patterns/lua40.hexpat",
+  "patterns/lua50.hexpat",
+  "patterns/lua51.hexpat",
+  "patterns/lua52.hexpat",
+  "patterns/lua53.hexpat",
+  "patterns/lua54.hexpat"
+ ],
+ "Bytecode and runtimes/PYC": [
+  "patterns/pyc.hexpat"
+ ],
+ "Bytecode and runtimes/SPIRV": [
+  "patterns/spirv.hexpat"
+ ],
+ "Certificates and keys/KEYTAB": [
+  "patterns/keytab.hexpat"
+ ],
+ "Certificates and keys/OPENSSH": [
+  "patterns/openssh.hexpat"
+ ],
+ "Certificates and keys/PSAFE3": [
+  "patterns/psafe3.hexpat"
+ ],
+ "Compression/BZIP3": [
+  "patterns/bzip3.hexpat"
+ ],
+ "Compression/LZ4": [
+  "patterns/lz4.hexpat"
+ ],
+ "Compression/LZNT1": [
+  "patterns/lznt1.hexpat"
+ ],
+ "Compression/ZLIB": [
+  "patterns/zlib.hexpat"
+ ],
+ "Compression/ZSTD": [
+  "patterns/zstd.hexpat"
+ ],
+ "Containers/AppleSingle and AppleDouble": [
+  "patterns/apple_single_double.hexpat"
+ ],
+ "Data and serialization/BENCODE": [
+  "patterns/bencode.hexpat"
+ ],
+ "Data and serialization/BSON": [
+  "patterns/bson.hexpat"
+ ],
+ "Data and serialization/Binary plist": [
+  "patterns/bplist.hexpat"
+ ],
+ "Data and serialization/DOTNET BINARYFORMATTER": [
+  "patterns/dotnet_binaryformatter.hexpat"
+ ],
+ "Data and serialization/GGUF": [
+  "patterns/gguf.hexpat"
+ ],
+ "Data and serialization/MSGPACK": [
+  "patterns/msgpack.hexpat"
+ ],
+ "Data and serialization/PICKLE": [
+  "patterns/pickle.hexpat"
+ ],
+ "Data and serialization/Protocol Buffers": [
+  "patterns/protobuf.hexpat"
+ ],
+ "Data and serialization/SELINUX": [
+  "patterns/selinux.hexpat"
+ ],
+ "Data and serialization/SELINUXPP": [
+  "patterns/selinuxpp.hexpat"
+ ],
+ "Data and serialization/TERMINFO": [
+  "patterns/terminfo.hexpat"
+ ],
+ "Databases/PARQUET": [
+  "patterns/parquet.hexpat"
+ ],
+ "Databases/SQLite": [
+  "patterns/sqlite3.hexpat"
+ ],
+ "Databases/gettext MO": [
+  "patterns/mo.hexpat"
+ ],
+ "Disk and file systems/APFS": [
+  "patterns/fs/apfs.hexpat"
+ ],
+ "Disk and file systems/BTRFS SEND STREAM": [
+  "patterns/btrfs_send_stream.hexpat"
+ ],
+ "Disk and file systems/CHD": [
+  "patterns/chd.hexpat"
+ ],
+ "Disk and file systems/DMG": [
+  "patterns/dmg.hexpat"
+ ],
+ "Disk and file systems/Disk layouts": [
+  "patterns/DFIR/DISK_PARSER.hexpat",
+  "patterns/fs.hexpat",
+  "patterns/fs/pattern.hexpat"
+ ],
+ "Disk and file systems/EXFAT": [
+  "patterns/DFIR/exFAT.hexpat",
+  "patterns/fs/exfat.hexpat"
+ ],
+ "Disk and file systems/EXT4": [
+  "patterns/fs/ext4.hexpat"
+ ],
+ "Disk and file systems/FAT32": [
+  "patterns/DFIR/FAT32.hexpat",
+  "patterns/fs/fat32.hexpat"
+ ],
+ "Disk and file systems/ISO 9660": [
+  "patterns/iso.hexpat"
+ ],
+ "Disk and file systems/MBR": [
+  "patterns/fs/mbr.hexpat"
+ ],
+ "Disk and file systems/NTFS": [
+  "patterns/DFIR/NTFS.hexpat",
+  "patterns/fs/ntfs.hexpat"
+ ],
+ "Disk and file systems/REFS": [
+  "patterns/fs/refs.hexpat"
+ ],
+ "Disk and file systems/VHD": [
+  "patterns/vhd.hexpat"
+ ],
+ "Disk and file systems/VHDX": [
+  "patterns/vhdx.hexpat"
+ ],
+ "Documents/CHM": [
+  "patterns/chm.hexpat"
+ ],
+ "Executables/COFF": [
+  "patterns/coff.hexpat"
+ ],
+ "Executables/DEX": [
+  "patterns/dex.hexpat"
+ ],
+ "Executables/DOS MZ": [
+  "patterns/dos.hexpat"
+ ],
+ "Executables/ELF": [
+  "patterns/elf.hexpat"
+ ],
+ "Executables/Java class": [
+  "patterns/java_class.hexpat"
+ ],
+ "Executables/Mach-O": [
+  "patterns/macho.hexpat"
+ ],
+ "Executables/NE": [
+  "patterns/ne.hexpat"
+ ],
+ "Executables/NRO": [
+  "patterns/nro.hexpat"
+ ],
+ "Executables/NSO": [
+  "patterns/nso.hexpat"
+ ],
+ "Executables/OPTEE TA": [
+  "patterns/optee_ta.hexpat"
+ ],
+ "Executables/PE": [
+  "patterns/pe.hexpat"
+ ],
+ "Executables/PEF": [
+  "patterns/pef.hexpat"
+ ],
+ "Executables/PSP SELF": [
+  "patterns/psp_self.hexpat"
+ ],
+ "Executables/PYINSTALLER": [
+  "patterns/pyinstaller.hexpat"
+ ],
+ "Executables/RGBDS": [
+  "patterns/rgbds.hexpat"
+ ],
+ "Executables/XBEH": [
+  "patterns/xbeh.hexpat"
+ ],
+ "Executables/XEX": [
+  "patterns/xex.hexpat"
+ ],
+ "Firmware and hardware/AMD microcode": [
+  "patterns/amd_ucode_container.hexpat",
+  "patterns/amd_ucode_patch.hexpat"
+ ],
+ "Firmware and hardware/ARM CM VTOR": [
+  "patterns/arm_cm_vtor.hexpat"
+ ],
+ "Firmware and hardware/ESP32": [
+  "patterns/esp32_image.hexpat"
+ ],
+ "Firmware and hardware/ESP8266": [
+  "patterns/esp8266.hexpat"
+ ],
+ "Firmware and hardware/FDT": [
+  "patterns/fdt.hexpat"
+ ],
+ "Firmware and hardware/FLIPPER SETTINGS": [
+  "patterns/flipper_settings.hexpat"
+ ],
+ "Firmware and hardware/HSDT": [
+  "patterns/hsdt.hexpat"
+ ],
+ "Firmware and hardware/IMAH": [
+  "patterns/imah.hexpat"
+ ],
+ "Firmware and hardware/INTEL HEX": [
+  "patterns/intel_hex.hexpat"
+ ],
+ "Firmware and hardware/MIFARE": [
+  "patterns/mifare/mifare-1k.hexpat",
+  "patterns/mifare/mifare-4k.hexpat"
+ ],
+ "Firmware and hardware/NTAG": [
+  "patterns/ntag.hexpat"
+ ],
+ "Firmware and hardware/RKVD": [
+  "patterns/rkvd.hexpat"
+ ],
+ "Firmware and hardware/UBIQUITI": [
+  "patterns/ubiquiti.hexpat"
+ ],
+ "Firmware and hardware/UEFI": [
+  "patterns/uefi.hexpat",
+  "patterns/uefi_boot_entry.hexpat",
+  "patterns/uefi_fv_varstore.hexpat"
+ ],
+ "Firmware and hardware/UF2": [
+  "patterns/uf2.hexpat"
+ ],
+ "Firmware and hardware/USB": [
+  "patterns/usb.hexpat"
+ ],
+ "Firmware and hardware/VBMETA": [
+  "patterns/vbmeta.hexpat"
+ ],
+ "Firmware and hardware/XILINX BIT": [
+  "patterns/xilinx_bit.hexpat"
+ ],
+ "Firmware and hardware/XILINX BOOTGEN": [
+  "patterns/xilinx_bootgen.hexpat"
+ ],
+ "Fonts/TTF": [
+  "patterns/ttf.hexpat"
+ ],
+ "Forensics and OS/AFE2": [
+  "patterns/afe2.hexpat"
+ ],
+ "Forensics and OS/ARIA2": [
+  "patterns/aria2.hexpat"
+ ],
+ "Forensics and OS/BCSS": [
+  "patterns/bcss.hexpat"
+ ],
+ "Forensics and OS/CREDHIST": [
+  "patterns/credhist.hexpat"
+ ],
+ "Forensics and OS/CSNAP": [
+  "patterns/csnap.hexpat"
+ ],
+ "Forensics and OS/DMP64": [
+  "patterns/dmp64.hexpat"
+ ],
+ "Forensics and OS/DPAPI": [
+  "patterns/dpapiblob.hexpat",
+  "patterns/dpapimasterkey.hexpat"
+ ],
+ "Forensics and OS/DSSTORE": [
+  "patterns/dsstore.hexpat"
+ ],
+ "Forensics and OS/EVTX": [
+  "patterns/evtx.hexpat"
+ ],
+ "Forensics and OS/HPROF": [
+  "patterns/hprof.hexpat"
+ ],
+ "Forensics and OS/IFILE": [
+  "patterns/ifile.hexpat"
+ ],
+ "Forensics and OS/JOB": [
+  "patterns/job.hexpat"
+ ],
+ "Forensics and OS/LNK": [
+  "patterns/lnk.hexpat"
+ ],
+ "Forensics and OS/MAGIC": [
+  "patterns/magic.hexpat"
+ ],
+ "Forensics and OS/MINIDUMP": [
+  "patterns/minidump.hexpat"
+ ],
+ "Forensics and OS/MODULEANALYSISCACHE": [
+  "patterns/moduleanalysiscache.hexpat"
+ ],
+ "Forensics and OS/MSF": [
+  "patterns/msf.hexpat"
+ ],
+ "Forensics and OS/ORP": [
+  "patterns/orp.hexpat"
+ ],
+ "Forensics and OS/PBZ": [
+  "patterns/pbz.hexpat"
+ ],
+ "Forensics and OS/PF": [
+  "patterns/pf.hexpat"
+ ],
+ "Forensics and OS/SDB": [
+  "patterns/sdb.hexpat"
+ ],
+ "Forensics and OS/THUMBCACHE": [
+  "patterns/thumbcache.hexpat"
+ ],
+ "Forensics and OS/Windows Notepad": [
+  "patterns/notepad-cache.hexpat",
+  "patterns/notepad-state.hexpat",
+  "patterns/notepadwindowstate.hexpat"
+ ],
+ "Game data/ARC": [
+  "patterns/arc.hexpat"
+ ],
+ "Game data/Arma 3": [
+  "patterns/a3/a3_bmtr.hexpat",
+  "patterns/a3/a3_p3d_mlod.hexpat",
+  "patterns/a3/a3_paa.hexpat",
+  "patterns/a3/a3_rap.hexpat",
+  "patterns/a3/a3_rtm.hexpat",
+  "patterns/a3/a3_texheaders.hexpat"
+ ],
+ "Game data/Assassins Creed Unity": [
+  "patterns/AC Unity/acu_data_compressed.hexpat",
+  "patterns/AC Unity/acu_data_decompressed.hexpat",
+  "patterns/AC Unity/acu_forge.hexpat"
+ ],
+ "Game data/BLOODBORNE SAVE": [
+  "patterns/bloodborne_save.hexpat"
+ ],
+ "Game data/BSP GOLDSRC": [
+  "patterns/bsp_goldsrc.hexpat"
+ ],
+ "Game data/Bastion": [
+  "patterns/bastion/map.hexpat",
+  "patterns/bastion/profile.hexpat",
+  "patterns/bastion/save.hexpat",
+  "patterns/bastion/util.hexpat"
+ ],
+ "Game data/BroEngine": [
+  "patterns/BroEngine/anim.hexpat",
+  "patterns/BroEngine/dds.hexpat",
+  "patterns/BroEngine/mesh.hexpat",
+  "patterns/BroEngine/morph.hexpat",
+  "patterns/BroEngine/skel.hexpat"
+ ],
+ "Game data/CCHVA": [
+  "patterns/cchva.hexpat"
+ ],
+ "Game data/CCPAL": [
+  "patterns/ccpal.hexpat"
+ ],
+ "Game data/CCVXL": [
+  "patterns/ccvxl.hexpat"
+ ],
+ "Game data/CGX": [
+  "patterns/CGX.hexpat"
+ ],
+ "Game data/CRASHLVL": [
+  "patterns/Crashlvl.hexpat"
+ ],
+ "Game data/DMC3 HD MOD": [
+  "patterns/Devil May Cry HD Collection/dmc3_hd_mod.hexpat",
+  "patterns/dmc3_hd_mod.hexpat"
+ ],
+ "Game data/DOD-SAVE": [
+  "patterns/dod-save.hexpat"
+ ],
+ "Game data/Doom WAD": [
+  "patterns/wad.hexpat"
+ ],
+ "Game data/FEZ": [
+  "patterns/fez.hexpat"
+ ],
+ "Game data/Final Fantasy X": [
+  "patterns/ffx/all/a_abilities.bin.hexpat",
+  "patterns/ffx/all/btl.bin.hexpat",
+  "patterns/ffx/all/buki_get.bin.hexpat",
+  "patterns/ffx/all/mon.bin.hexpat",
+  "patterns/ffx/all/ply_save.bin.hexpat",
+  "patterns/ffx/all/sphere_grid_layout.dat.hexpat",
+  "patterns/ffx/all/sphere_grid_nodes.dat.hexpat",
+  "patterns/ffx/all/st_number.bin.hexpat",
+  "patterns/ffx/all/sum_assure.bin.hexpat",
+  "patterns/ffx/all/takara.bin.hexpat",
+  "patterns/ffx/all/weapon.bin.hexpat",
+  "patterns/ffx/en/important.bin.hexpat",
+  "patterns/ffx/en/item.bin.hexpat",
+  "patterns/ffx/en/moncom.hexpat",
+  "patterns/ffx/en/panel.bin.hexpat",
+  "patterns/ffx/en/pccom.hexpat",
+  "patterns/ffx/en/sphere.bin.hexpat",
+  "patterns/ffx/en/txt/double0.hexpat",
+  "patterns/ffx/en/txt/double1.hexpat",
+  "patterns/ffx/en/txt/double2.hexpat",
+  "patterns/ffx/en/txt/single2.hexpat",
+  "patterns/ffx/en/w_name.bin.hexpat",
+  "patterns/ffx/jp/txt/double0.hexpat",
+  "patterns/ffx/jp/txt/double1.hexpat",
+  "patterns/ffx/jp/txt/double2.hexpat",
+  "patterns/ffx/jp/txt/single2.hexpat",
+  "patterns/ffx/jp/w_name.bin.hexpat",
+  "patterns/ffx/utils.hexpat"
+ ],
+ "Game data/GB": [
+  "patterns/gb.hexpat"
+ ],
+ "Game data/GBA": [
+  "patterns/gba.hexpat"
+ ],
+ "Game data/GBX": [
+  "patterns/gbx.hexpat"
+ ],
+ "Game data/GEN": [
+  "patterns/gen.hexpat"
+ ],
+ "Game data/GMD": [
+  "patterns/gmd.hexpat"
+ ],
+ "Game data/GMF": [
+  "patterns/gmf.hexpat"
+ ],
+ "Game data/GTASA SAVE": [
+  "patterns/gtasa_save.hexpat"
+ ],
+ "Game data/GVAS": [
+  "patterns/gvas.hexpat"
+ ],
+ "Game data/Gold Box": [
+  "patterns/GoldBox/GB_CHR.hexpat",
+  "patterns/GoldBox/GB_EXE.hexpat",
+  "patterns/GoldBox/GB_GEO.hexpat",
+  "patterns/GoldBox/GB_ITM-Base.hexpat",
+  "patterns/GoldBox/GB_ITM-Record.hexpat",
+  "patterns/GoldBox/GB_UA_SCRIPT.hexpat",
+  "patterns/GoldBox/GB_VLT.hexpat"
+ ],
+ "Game data/HINF LUAS": [
+  "patterns/hinf_luas.hexpat"
+ ],
+ "Game data/HINF MODULE": [
+  "patterns/hinf_module.hexpat"
+ ],
+ "Game data/HINF TAG": [
+  "patterns/hinf_tag.hexpat"
+ ],
+ "Game data/HLDEM": [
+  "patterns/hldem.hexpat"
+ ],
+ "Game data/IPS": [
+  "patterns/ips.hexpat"
+ ],
+ "Game data/LCESAVE": [
+  "patterns/lcesave.hexpat"
+ ],
+ "Game data/LOC": [
+  "patterns/loc.hexpat"
+ ],
+ "Game data/MAX V104": [
+  "patterns/max_v104.hexpat"
+ ],
+ "Game data/Minecraft NBT": [
+  "patterns/nbt.hexpat"
+ ],
+ "Game data/N64": [
+  "patterns/n64.hexpat"
+ ],
+ "Game data/NACP": [
+  "patterns/nacp.hexpat"
+ ],
+ "Game data/NDS": [
+  "patterns/nds.hexpat"
+ ],
+ "Game data/NES": [
+  "patterns/nes.hexpat"
+ ],
+ "Game data/OSR": [
+  "patterns/osr.hexpat"
+ ],
+ "Game data/PCK": [
+  "patterns/pck.hexpat"
+ ],
+ "Game data/PEX": [
+  "patterns/pex.hexpat"
+ ],
+ "Game data/PFS0": [
+  "patterns/pfs0.hexpat"
+ ],
+ "Game data/POPCAP LUC": [
+  "patterns/popcap_luc.hexpat"
+ ],
+ "Game data/PRODINFO": [
+  "patterns/prodinfo.hexpat"
+ ],
+ "Game data/Q3DEMO": [
+  "patterns/q3demo.hexpat"
+ ],
+ "Game data/RCF V1 2": [
+  "patterns/rcf_v1_2.hexpat"
+ ],
+ "Game data/ROBLOX PACK": [
+  "patterns/roblox_pack.hexpat"
+ ],
+ "Game data/RSC": [
+  "patterns/rsc.hexpat"
+ ],
+ "Game data/SFO": [
+  "patterns/sfo.hexpat"
+ ],
+ "Game data/SNES": [
+  "patterns/snes.hexpat"
+ ],
+ "Game data/Spore": [
+  "patterns/Spore/spore-pdr.hexpat"
+ ],
+ "Game data/TARC": [
+  "patterns/tarc.hexpat"
+ ],
+ "Game data/TMD": [
+  "patterns/tmd.hexpat"
+ ],
+ "Game data/UNIF": [
+  "patterns/unif.hexpat"
+ ],
+ "Game data/UNITY WEB DATA": [
+  "patterns/unity_web_data.hexpat"
+ ],
+ "Game data/UNITY-ASSET-BUNDLE": [
+  "patterns/unity-asset-bundle.hexpat"
+ ],
+ "Game data/UPK-UE3": [
+  "patterns/upk-ue3.hexpat"
+ ],
+ "Game data/VALVE VPK": [
+  "patterns/valve_vpk.hexpat"
+ ],
+ "Game data/VDF": [
+  "patterns/vdf.hexpat"
+ ],
+ "Game data/XCI": [
+  "patterns/xci.hexpat"
+ ],
+ "Game data/XGSPAK": [
+  "patterns/xgspak.hexpat"
+ ],
+ "Game data/XGSTEXTURE": [
+  "patterns/xgstexture.hexpat"
+ ],
+ "Game data/ZONE": [
+  "patterns/zone.hexpat"
+ ],
+ "Geospatial/DTED": [
+  "patterns/dted.hexpat"
+ ],
+ "Geospatial/ESRI Shapefile": [
+  "patterns/shp.hexpat",
+  "patterns/shx.hexpat"
+ ],
+ "Geospatial/QUANTIZED-MESH": [
+  "patterns/quantized-mesh.hexpat"
+ ],
+ "Geospatial/WINTEC TES": [
+  "patterns/wintec_tes.hexpat"
+ ],
+ "Images/ANI": [
+  "patterns/ani.hexpat"
+ ],
+ "Images/BMP": [
+  "patterns/bmp.hexpat"
+ ],
+ "Images/DDS": [
+  "patterns/dds.hexpat"
+ ],
+ "Images/DICOM": [
+  "patterns/dicom.hexpat"
+ ],
+ "Images/GIF": [
+  "patterns/gif.hexpat"
+ ],
+ "Images/ICO": [
+  "patterns/ico.hexpat"
+ ],
+ "Images/JPEG": [
+  "patterns/jpeg.hexpat"
+ ],
+ "Images/KTX": [
+  "patterns/ktx.hexpat"
+ ],
+ "Images/PCX": [
+  "patterns/pcx.hexpat"
+ ],
+ "Images/PIF - Portable Image": [
+  "patterns/pif.hexpat"
+ ],
+ "Images/PKM": [
+  "patterns/pkm.hexpat"
+ ],
+ "Images/PNG": [
+  "patterns/png.hexpat",
+  "patterns/png2.hexpat"
+ ],
+ "Images/QOI": [
+  "patterns/qoi.hexpat"
+ ],
+ "Images/RAS": [
+  "patterns/ras.hexpat"
+ ],
+ "Images/SHR": [
+  "patterns/SHR.hexpat"
+ ],
+ "Images/TGA": [
+  "patterns/tga.hexpat"
+ ],
+ "Images/TIFF": [
+  "patterns/tiff.hexpat"
+ ],
+ "Images/WebP": [
+  "patterns/webp.hexpat"
+ ],
+ "Measurements/ADTFDAT": [
+  "patterns/adtfdat.hexpat"
+ ],
+ "Measurements/BLF": [
+  "patterns/blf.hexpat"
+ ],
+ "Measurements/STDFV4": [
+  "patterns/stdfv4.hexpat"
+ ],
+ "Measurements/WFM": [
+  "patterns/wfm.hexpat"
+ ],
+ "Network/IP and Ethernet": [
+  "patterns/ip.hexpat"
+ ],
+ "Network/PCAP": [
+  "patterns/pcap.hexpat"
+ ],
+ "Network/PCAPNG": [
+  "patterns/pcapng.hexpat"
+ ],
+ "Packages/KINDLE UPDATE": [
+  "patterns/kindle_update.hexpat"
+ ],
+ "Packages/RPM": [
+  "patterns/rpm.hexpat"
+ ],
+ "Video/BINK CONTAINER": [
+  "patterns/bink_container.hexpat"
+ ],
+ "Video/EBU STL": [
+  "patterns/ebu_stl.hexpat"
+ ],
+ "Video/FLC": [
+  "patterns/flc.hexpat"
+ ],
+ "Video/FLV": [
+  "patterns/flv.hexpat"
+ ],
+ "Video/MP4": [
+  "patterns/mp4.hexpat"
+ ],
+ "Video/SMK": [
+  "patterns/smk.hexpat"
+ ],
+ "Video/SUP": [
+  "patterns/sup.hexpat"
+ ],
+ "Video/SWF": [
+  "patterns/swf.hexpat"
+ ]
+}

@@ -489,9 +489,12 @@
     if (wasOpen && !open) menu.focus();
   }
   /* Scroll to an element and stay with it while labs and pictures above it take their size. The reader's own scrolling ends that at once. It also ends when nothing has moved for 3 seconds, and after 20 in any case. */
+  var holdCancel = null, holdEpoch = 0;
   function holdAt(t) {
+    if (holdCancel) holdCancel();
     var last = Date.now() + 20000, until = Date.now() + 3000, free = false, at = location.hash;
-    function let_go() { free = true; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { removeEventListener(n, let_go); }); }
+    function let_go() { free = true; if (holdCancel === let_go) holdCancel = null; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { removeEventListener(n, let_go); }); }
+    holdCancel = let_go;
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { addEventListener(n, let_go, { passive: true }); });
     t.scrollIntoView();
     var want = t.getBoundingClientRect().top;
@@ -503,6 +506,7 @@
       setTimeout(check, 100);
     })();
   }
+  window.__holdAt = function (t) { holdEpoch++; holdAt(t); };
   var cur = null, reloaded = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
   /* Opening a chapter opens its part. A reload leaves the parts as the reader left them. */
   function openHome(c) {
@@ -526,7 +530,7 @@
     if (!c) return;
     var changed = cur !== c.id;
     if (changed) { showPage(c); cur = c.id; if (!c.special) S.last = c.id; if (!c.front) { openHome(c); save(); } showParts(); followNav(c); }
-    if (sec) { setTimeout(function () { var t = document.getElementById(c.id + '/' + sec) || document.getElementById(sec); if (t) { holdAt(t); if (t.classList.contains('card') || t.classList.contains('ex') || t.classList.contains('cq')) { t.style.outline = '2px solid var(--accent)'; setTimeout(function () { t.style.outline = ''; }, 1600); } } }, 30); } else if (cur) window.scrollTo(0, 0);
+    if (sec) { var ep = holdEpoch; setTimeout(function () { if (holdEpoch !== ep) return; var t = document.getElementById(c.id + '/' + sec) || document.getElementById(sec); if (t) { holdAt(t); if (t.classList.contains('card') || t.classList.contains('ex') || t.classList.contains('cq')) { t.style.outline = '2px solid var(--accent)'; setTimeout(function () { t.style.outline = ''; }, 1600); } } }, 30); } else if (cur) window.scrollTo(0, 0);
     reloaded = false;
     setDrawer(false);
     $$('.navl').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-nav') === c.id); });

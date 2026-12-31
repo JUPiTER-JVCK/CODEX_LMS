@@ -186,12 +186,23 @@ blocks = [
     qrencode -t ansiutf8 -l H 'https://example.com'        # -l H: a third of it may be destroyed
     '''),
     P('`$=t` splits the text into words, which zsh does not do by itself. The [Zstandard documentation](https://facebook.github.io/zstd/) has a chart of speed against size, and the site [Reed–Solomon codes for coders](https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders) builds a complete QR decoder in Python.'),
+    H2('Compression codecs', 'codec-files'),
+    P('Here are the six single-stream compression formats in this book, byte by byte. The earlier sections explain [LZ77 and DEFLATE](#codes/lz) and [command-line tools](#codes/real), and Format Explorer also has an interactive lab for [XZ](#posters/explorer-xz).'),
+    TABLE(['Format', 'Extension', 'Stream and integrity check'], [
+        ['gzip', '.gz, .tgz', 'Header with optional name and comment, DEFLATE stream, CRC-32 and ISIZE trailer (RFC 1952)'],
+        ['LZMA', '.lzma, .tlz', '13-byte header (coder properties, dictionary size, unpacked size) and raw range-coded stream; no magic or checksum'],
+        ['XZ', '.xz, .txz', 'Stream header, LZMA2 blocks with filter chains and check (CRC-32, CRC-64 or SHA-256), block index and footer'],
+        ['BZIP2', '.bz2', 'Bit-packed `BZh` stream of Burrows–Wheeler and Huffman blocks with block and stream CRC-32'],
+        ['LZ4', '.lz4', 'Frame header, literal-and-match blocks, zero end mark and optional XXH32 checksums'],
+        ['Zstandard', '.zst', 'Frame header, raw/RLE/compressed blocks and optional XXH64 content checksum (RFC 8878)'],
+    ]),
+    SHELF('codes#codec-files', about='Open gzip, LZMA, XZ, BZIP2, LZ4 or Zstandard to inspect its bytes, samples, reading tour, specification, questions and patterns where available.'),
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('You have seen what can be done with bytes that somebody else made. Next: [Sound: From Air to Numbers](#sound) shows how a wave in the air becomes such bytes. Later, in [How Networks Work](#networks), the codes of this chapter are at work in every packet.'),
 ]
 
 CHAPTER = chapter('codes', 'Codes: Shorter, Safer, Repairable',
-                  'Compression, checksums and error correction, from Huffman’s tree to the QR code under your thumb.', 'formats', 120,
+                  'Compression, checksums and error correction, from Huffman’s tree to the QR code under your thumb.', 'formats', 125,
                   ['Estimate how far a text can be compressed', 'Build a Huffman code and unpack an LZ77 stream', 'Choose between a check digit, a CRC and a MAC', 'Explain how a damaged QR code can still be read'],
                   blocks, [('entropy (information)', "the average information per symbol, a lower limit for lossless compression; for a file's bytes it runs from 0 to 8 bits per byte and is high for compressed, encrypted and random data"),
                            ('lossless compression', 'compression that returns exactly the original'),

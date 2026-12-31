@@ -1,0 +1,243 @@
+{
+ "name": "EPS",
+ "category": "documents",
+ "exts": [
+  "eps",
+  "epsf"
+ ],
+ "mime": "application/postscript",
+ "summary": "Encapsulated PostScript describes a graphic for inclusion in a larger PostScript document. Its Document Structuring Conventions comments identify the file and bound the marks.",
+ "sampleNote": "A 132-byte text EPS graphic made for this book that draws and fills one triangle. Opening an `.eps` file of your own shows its raw bytes; this sheet has no built-in parser for other EPS files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.eps",
+   "label": "One filled triangle (132 bytes)",
+   "bytes": 132,
+   "b64": "JSFQUy1BZG9iZS0zLjAgRVBTRi0zLjAKJSVCb3VuZGluZ0JveDogMSAxIDggNwolJUVuZENvbW1lbnRzCm5ld3BhdGgKMSAxIG1vdmV0bwo4IDEgbGluZXRvCjQgNyBsaW5ldG8KY2xvc2VwYXRoCmZpbGwKc2hvd3BhZ2UKJSVFT0YK",
+   "model": {
+    "fmt": "eps",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 24,
+      "k": "sig",
+      "name": "EPSF identification",
+      "val": "%!PS-Adobe-3.0 EPSF-3.0",
+      "desc": "Identifies a text EPS file.",
+      "gi": 0
+     },
+     {
+      "o": 24,
+      "n": 23,
+      "k": "hdr",
+      "name": "Bounding box",
+      "val": "1 1 8 7",
+      "desc": "Lower-left and upper-right coordinates in points.",
+      "gi": 0
+     },
+     {
+      "o": 47,
+      "n": 14,
+      "k": "hdr",
+      "name": "End of comments",
+      "val": "EndComments",
+      "desc": "Ends the DSC header comment section.",
+      "gi": 0
+     },
+     {
+      "o": 61,
+      "n": 8,
+      "k": "dat",
+      "name": "Start path",
+      "val": "newpath",
+      "desc": "Starts an empty path.",
+      "gi": 1
+     },
+     {
+      "o": 69,
+      "n": 11,
+      "k": "dat",
+      "name": "First point",
+      "val": "(1, 1)",
+      "desc": "Moves the current point.",
+      "gi": 1
+     },
+     {
+      "o": 80,
+      "n": 11,
+      "k": "dat",
+      "name": "Second point",
+      "val": "(8, 1)",
+      "desc": "Adds the base of the triangle.",
+      "gi": 1
+     },
+     {
+      "o": 91,
+      "n": 11,
+      "k": "dat",
+      "name": "Third point",
+      "val": "(4, 7)",
+      "desc": "Adds the second edge.",
+      "gi": 1
+     },
+     {
+      "o": 102,
+      "n": 10,
+      "k": "dat",
+      "name": "Close path",
+      "val": "closepath",
+      "desc": "Returns to the first point.",
+      "gi": 1
+     },
+     {
+      "o": 112,
+      "n": 5,
+      "k": "dat",
+      "name": "Fill",
+      "val": "fill",
+      "desc": "Fills the triangle with the current colour.",
+      "gi": 1
+     },
+     {
+      "o": 117,
+      "n": 9,
+      "k": "dat",
+      "name": "Output page",
+      "val": "showpage",
+      "desc": "Makes the marks available to a standalone interpreter.",
+      "gi": 1
+     },
+     {
+      "o": 126,
+      "n": 6,
+      "k": "hdr",
+      "name": "DSC end marker",
+      "val": "%%EOF",
+      "desc": "Marks the end of the EPS source.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "DSC header",
+      "o": 0,
+      "n": 61,
+      "fs": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Drawing",
+      "o": 61,
+      "n": 65,
+      "fs": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     {
+      "name": "End comment",
+      "o": 126,
+      "n": 6,
+      "fs": [
+       10
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 61,
+      "say": "Read the EPSF identification and the rectangle that bounds the drawing."
+     },
+     {
+      "o": 61,
+      "n": 65,
+      "say": "Follow the three points, close the outline and fill it."
+     },
+     {
+      "o": 126,
+      "n": 6,
+      "say": "Read the DSC end-of-file comment."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Adobe Encapsulated PostScript File Format Specification, version 3.0 (Technical Note 5002), summarised by the Library of Congress format description and Artifex Ghostscript documentation. Common extensions are `.eps` and `.epsf` (`application/postscript`)."
+  ],
+  "mapped": [
+   "Header comment (`%!PS-Adobe-3.0 EPSF-3.0`) and bounding box comment (`%%BoundingBox`).",
+   "PostScript path commands moving to `(1, 1)`, drawing two straight edges to `(8, 1)` and `(4, 7)`, closing and filling.",
+   "Trailing `%%EOF` comment marking the end of the file."
+  ],
+  "limits": [
+   "This is the plain-text EPS form. An EPS file can also carry a preview image, including inside a DOS EPS binary wrapper.",
+   "EPS embeds a PostScript program with constraints that let an importer place it inside another document. This sample uses only a path and fill.",
+   "The text EPS identification and bounding comments do not include a content checksum.",
+   "This sheet maps its built-in generated sample only. Opening another EPS file shows raw bytes."
+  ],
+  "links": [
+   [
+    "Library of Congress, Encapsulated PostScript",
+    "https://www.loc.gov/preservation/digital/formats/fdd/fdd000246.shtml"
+   ],
+   [
+    "Artifex, Using Ghostscript",
+    "https://ghostscript.readthedocs.io/en/latest/Use.html"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "How do I recognise this EPS file?",
+   "a": "The first line reads `%!PS-Adobe-3.0 EPSF-3.0`."
+  },
+  {
+   "q": "What are the four bounding-box values?",
+   "a": "Lower-left X and Y, then upper-right X and Y, in PostScript points."
+  },
+  {
+   "q": "Where does the picture live?",
+   "a": "The body moves to the first point, adds two straight segments, closes the path and fills it."
+  },
+  {
+   "q": "Can EPS contain a preview image?",
+   "a": "Yes. A preview lets applications place an EPS graphic without interpreting its PostScript."
+  },
+  {
+   "q": "What closes the document structure?",
+   "a": "The `%%EOF` comment at the end of the file marks the end of the PostScript stream."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Library of Congress, Encapsulated PostScript",
+   "https://www.loc.gov/preservation/digital/formats/fdd/fdd000246.shtml",
+   "loc.gov"
+  ],
+  [
+   "Artifex, Using Ghostscript",
+   "https://ghostscript.readthedocs.io/en/latest/Use.html",
+   "ghostscript.readthedocs.io"
+  ]
+ ],
+ "imhex": [],
+ "posters": [
+  "eps"
+ ],
+ "home": []
+}

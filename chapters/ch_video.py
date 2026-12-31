@@ -1,4 +1,5 @@
 from lib import *
+from more import SHELF
 import base64
 import hashlib
 from pathlib import Path
@@ -311,6 +312,14 @@ blocks = [
     P('In QuickTime Player, choose Window, then Show Movie Inspector (Command-I). Work out the uncompressed bit rate for that size and frame rate. Divide it by the video bit rate. The result is your compression ratio.'),
     P('See Apple’s guides to the [Movie Inspector](https://support.apple.com/guide/quicktime-player/view-information-about-a-movie-file-qtp65619118c/mac) and [codec metadata](https://developer.apple.com/documentation/coreservices/kmditemcodecs). These Mac checks are **NOT RUN**.'),
 
+    H2('Video files', 'video-files'),
+    P('Here are the seven video and Flash container formats in this book, byte by byte. The earlier sections explain [containers](#video/containers) and [timestamps](#video/timestamps), and Format Explorer also has an interactive lab for [Matroska](#posters/explorer-mkv).'),
+    TABLE(['Group', 'Formats', 'How the container is framed'], [
+        ['Containers', 'MP4, QuickTime, Matroska, WebM, AVI', 'ISO boxes or atoms (MP4, QuickTime), EBML trees (Matroska, WebM), or RIFF chunks (AVI)'],
+        ['Flash', 'FLV, SWF', '9-byte header and timestamped tags (FLV), or 8-byte header and frame tags with optional zlib/LZMA compression (SWF)'],
+    ]),
+    SHELF('video#video-files', about='Open any of the seven video and Flash formats to inspect its bytes, samples, reading tour, specification, questions and patterns where available.'),
+
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('The sources linked in this chapter were read on 28 December 2026.'),
     P('Sound and pictures are numbers, and a clock keeps them together. Next, [Inside the Machine](#machine) takes one kind of switch and builds the hardware that does the arithmetic.'),
@@ -343,7 +352,7 @@ terms = [
 ]
 
 CHAPTER = chapter('video', 'Video: Frames and Codecs',
-                  'Still pictures, a clock, and the art of not storing them.', 'images', 115,
+                  'Still pictures, a clock, and the art of not storing them.', 'images', 120,
                   ['Compute motion and uncompressed or delivered data rates',
                    'Explain interlacing, analogue connectors and key frames',
                    'Distinguish the encoder, decoder, coding format and container',

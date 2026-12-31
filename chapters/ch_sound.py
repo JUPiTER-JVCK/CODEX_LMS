@@ -1,4 +1,5 @@
 from lib import *
+from more import SHELF
 import base64, hashlib
 from pathlib import Path
 
@@ -451,6 +452,21 @@ blocks = [
         gotchas=['From a lossy file to WAV, the file grows and the sound stays as it is.'],
         notes=[NOT_RUN], see=['afinfo', 'afplay'], tags=['sound', 'convert', 'aac', 'wav']),
 
+    H2('Sound files', 'sound-files'),
+    P('Use this reference to see where a sound file keeps the information a player needs. Start with [PCM and channels](#sound/pcm) for the sample values or [lossless and lossy sound](#sound/smaller) for the way codecs store them. Format Explorer also has interactive labs for [FLAC](#posters/explorer-flac), [Ogg](#posters/explorer-ogg), [AAC](#posters/explorer-aac), [AIFF](#posters/explorer-aiff), [CAF](#posters/explorer-caf) and [RF64](#posters/explorer-rf64).'),
+    TABLE(('Format', 'What to look for'), [
+        ('WAV', '`RIFF`, then `fmt ` for the sample format and `data` for the audio.'),
+        ('RF64 / BW64', '`RF64` or `BW64`, then a `ds64` chunk with 64-bit sizes.'),
+        ('AIFF', '`FORM`, then `COMM` for the sample format and `SSND` for the audio.'),
+        ('CAF', '`caff`, then chunks with 64-bit sizes. The `desc` chunk names the codec.'),
+        ('FLAC', '`fLaC`, then metadata such as STREAMINFO before the lossless frames.'),
+        ('MP3', 'MPEG audio frames, often preceded by an `ID3` tag.'),
+        ('AAC', 'In an Audio Data Transport Stream (ADTS) file, each frame carries its own sample rate and length.'),
+        ('Ogg', '`OggS` at the start of each page. The packets inside can carry Opus, Vorbis or another codec.'),
+        ('MIDI', '`MThd` header, then `MTrk` chunks holding timed musical events instead of sampled audio.'),
+    ]),
+    SHELF('sound#sound-files', 'Choose a format to inspect its bytes, or compare a file from your computer.'),
+
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('Sources, read on 28 December 2026. The first two are Intel documents. The links lead to copies, kept by a university and by a FreeBSD developer.'),
     UL('[Audio Codec ’97, revision 2.2](https://sunsite.icm.edu.pl/Linux/alsa/manuals/intel/ac97r22.pdf) (2000)',
@@ -484,7 +500,7 @@ terms = [
 ]
 
 CHAPTER = chapter('sound', 'Sound: From Air to Numbers',
-                  'Sample a wave, round it, store it, play it back, and know what was lost.', 'codes', 120,
+                  'Sample a wave, round it, store it, play it back, and know what was lost.', 'codes', 125,
                   ['Say what frequency, amplitude and wavelength are, and read a level in dBFS',
                    'Choose a sample rate and bit depth, and work out the size of uncompressed sound',
                    'Predict where a too-high tone lands, and why a filter must come before the converter',

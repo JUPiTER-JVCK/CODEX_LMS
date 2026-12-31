@@ -1,0 +1,327 @@
+{
+ "name": "BZIP2",
+ "category": "compression",
+ "exts": [
+  "bz2"
+ ],
+ "mime": "application/x-bzip2",
+ "summary": "A bzip2 stream stores compressed blocks using the Burrows–Wheeler transform followed by Huffman coding. Each block and the full stream carry a CRC-32 checksum.",
+ "sampleNote": "A 50-byte single-block bzip2 stream made for this book encoding seven text bytes. Opening a `.bz2` file of your own shows its raw bytes; this sheet has no built-in parser for other bzip2 files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.bz2",
+   "label": "Single block (7 text bytes)",
+   "bytes": 50,
+   "b64": "QlpoMTFBWSZTWaee87QAAANVgAAQQAAgACIAAYAgADEMAQ0xqdGAeLuSKcKEhTz3naA=",
+   "model": {
+    "fmt": "bz2",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 3,
+      "k": "sig",
+      "name": "Stream signature",
+      "val": "BZh",
+      "desc": "Identifies a bzip2 stream.",
+      "gi": 0
+     },
+     {
+      "o": 3,
+      "n": 1,
+      "k": "len",
+      "name": "Block size digit",
+      "val": "1 (100,000-byte size setting)",
+      "desc": "ASCII size digit.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 6,
+      "k": "sig",
+      "name": "Block marker",
+      "val": "0x314159265359",
+      "desc": "Starts the first block.",
+      "gi": 1
+     },
+     {
+      "o": 10,
+      "n": 4,
+      "k": "chk",
+      "name": "Block CRC",
+      "val": "0xA79EF3B4",
+      "desc": "CRC-32/BZIP2 over the decoded block.",
+      "gi": 1
+     },
+     {
+      "o": 14,
+      "n": 4,
+      "k": "hdr",
+      "name": "Block flags, BWT pointer and start of bitmap",
+      "val": "Randomised 0, original pointer 6",
+      "desc": "The randomisation bit, 24-bit pointer and first seven bits of the in-use group bitmap share these bytes.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 31,
+        "w": 1,
+        "name": "Randomised",
+        "desc": "Legacy randomisation flag.",
+        "vals": {
+         "0": "Clear"
+        }
+       },
+       {
+        "at": 7,
+        "w": 24,
+        "name": "Original pointer",
+        "desc": "Position of the original string in the transform.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "In-use group bitmap start",
+        "desc": "The remaining nine bits follow in the next region.",
+        "vals": {}
+       }
+      ],
+      "le": false
+     },
+     {
+      "o": 18,
+      "n": 21,
+      "k": "dat",
+      "name": "Compressed block body",
+      "val": "In-use map, Huffman tables and coded symbols",
+      "desc": "Starts with the rest of the group bitmap. The body boundaries within these bytes are bit positions.",
+      "gi": 1
+     },
+     {
+      "o": 39,
+      "n": 1,
+      "k": "dat",
+      "name": "Shared block and end-marker byte",
+      "val": "0x78",
+      "desc": "The high five bits end the block. The low three begin the 48-bit end marker.",
+      "gi": 2,
+      "bits": [
+       {
+        "at": 3,
+        "w": 5,
+        "name": "End of block",
+        "desc": "Last five bits of the block body.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 3,
+        "name": "Start of end marker",
+        "desc": "First three bits of the end marker.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 40,
+      "n": 5,
+      "k": "sig",
+      "name": "Middle of end marker",
+      "val": "BB 92 29 C2 84",
+      "desc": "Forty consecutive bits within the end marker.",
+      "gi": 2
+     },
+     {
+      "o": 45,
+      "n": 1,
+      "k": "hdr",
+      "name": "Shared marker and CRC byte",
+      "val": "0x85",
+      "desc": "The high five bits finish the marker. The low three start the stream CRC.",
+      "gi": 2,
+      "bits": [
+       {
+        "at": 3,
+        "w": 5,
+        "name": "End of marker",
+        "desc": "Last five marker bits.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 3,
+        "name": "Start of CRC",
+        "desc": "First three CRC bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 46,
+      "n": 3,
+      "k": "chk",
+      "name": "Middle of stream CRC",
+      "val": "3C F7 9D",
+      "desc": "The 24 CRC bits between the two shared bytes.",
+      "gi": 2
+     },
+     {
+      "o": 49,
+      "n": 1,
+      "k": "hdr",
+      "name": "Shared CRC and padding byte",
+      "val": "0xA0",
+      "desc": "The high five bits finish the CRC. Three zero bits pad the final byte.",
+      "gi": 2,
+      "bits": [
+       {
+        "at": 3,
+        "w": 5,
+        "name": "End of CRC",
+        "desc": "Last five CRC bits.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 3,
+        "name": "Padding",
+        "desc": "Zero bits after the CRC.",
+        "vals": {
+         "0": "Zero"
+        }
+       }
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "name": "Stream header",
+      "o": 0,
+      "n": 4,
+      "fs": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "Compressed block",
+      "o": 4,
+      "n": 35,
+      "fs": [
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     {
+      "name": "End marker and stream CRC",
+      "o": 39,
+      "n": 11,
+      "fs": [
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 4,
+      "say": "Read BZh and the size digit."
+     },
+     {
+      "o": 4,
+      "n": 35,
+      "say": "Read the marker and block CRC. The flags, map and coded data follow without alignment between bit fields."
+     },
+     {
+      "o": 39,
+      "n": 11,
+      "say": "The end marker begins in the low three bits of byte 39. Reassemble it and the stream CRC before checking the final padding."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "bzip2 has no standalone standards-body specification; the reference encoder, CRC tables and manual define the byte and bit layout."
+  ],
+  "mapped": [
+   "Stream signature (`BZh`) and ASCII block-size digit (`1` for 100,000-byte blocks).",
+   "48-bit block marker (`0x314159265359`), block CRC-32, flags, BWT pointer, in-use bitmap and Huffman-coded block body.",
+   "Bit-aligned end-of-stream marker (`0x177245385090`), combined stream CRC-32 and trailing zero padding."
+  ],
+  "limits": [
+   "The header digit sets a block size from 100,000 to 900,000 bytes in 100,000-byte steps; actual blocks may be smaller.",
+   "The stream CRC starts at zero; for each block, rotate the accumulator left one bit and XOR the block CRC into it.",
+   "Fields are packed at bit boundaries, so bytes 39, 45 and 49 are shared between adjacent fields. Huffman symbols are not expanded.",
+   "This sheet maps its built-in generated sample only. Opening another bzip2 file shows raw bytes."
+  ],
+  "links": [
+   [
+    "bzip2 reference encoder (compress.c)",
+    "https://sourceware.org/git/?p=bzip2.git;a=blob_plain;f=compress.c;hb=HEAD"
+   ],
+   [
+    "bzip2 reference manual",
+    "https://sourceware.org/git/?p=bzip2.git;a=blob_plain;f=manual.xml;hb=HEAD"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What starts this stream?",
+   "a": "`BZh` followed by an ASCII block-size digit from `1` to `9`. This sample begins with `BZh1`."
+  },
+  {
+   "q": "What separates the blocks?",
+   "a": "Each block starts with the 48-bit marker `0x314159265359`, and the stream ends with `0x177245385090`. Because fields are bit-packed, either marker can start inside a byte."
+  },
+  {
+   "q": "What is the block CRC calculated over?",
+   "a": "It checks the original decoded block bytes using an all-ones initial state and a complemented result."
+  },
+  {
+   "q": "What does the block pointer refer to?",
+   "a": "The 24-bit original pointer names the original row order inside the Burrows–Wheeler transform. The legacy randomisation bit precedes it."
+  },
+  {
+   "q": "What does the in-use bitmap describe?",
+   "a": "Its 16 group bits say which groups of 16 byte values appear in the block, followed by a 16-bit mask for each present group."
+  },
+  {
+   "q": "Why do the two CRCs match here?",
+   "a": "With only one block, the first rotate-left-and-XOR step combines zero with that block’s CRC."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "bzip2 reference encoder (compress.c)",
+   "https://sourceware.org/git/?p=bzip2.git;a=blob_plain;f=compress.c;hb=HEAD",
+   "sourceware.org"
+  ],
+  [
+   "bzip2 CRC definitions (bzlib_private.h)",
+   "https://sourceware.org/git/?p=bzip2.git;a=blob_plain;f=bzlib_private.h;hb=HEAD",
+   "sourceware.org"
+  ],
+  [
+   "bzip2 reference manual",
+   "https://sourceware.org/git/?p=bzip2.git;a=blob_plain;f=manual.xml;hb=HEAD",
+   "sourceware.org"
+  ]
+ ],
+ "imhex": [],
+ "posters": [
+  "bz2"
+ ],
+ "home": []
+}

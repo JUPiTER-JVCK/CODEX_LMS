@@ -1,0 +1,324 @@
+{
+ "name": "Binary plist",
+ "category": "data",
+ "exts": [
+  "plist"
+ ],
+ "mime": "application/x-plist",
+ "summary": "Apple’s binary property list format (`bplist00`) stores dictionaries, arrays, strings, numbers, dates, booleans and data in an indexed object table, reached through an offset table described by a fixed 32-byte trailer.",
+ "sampleNote": "An 81-byte `bplist00` file made for this book encoding `{\"active\": true, \"count\": 42, \"name\": \"CODEX\"}`. Opening a `.plist` file of your own shows its raw bytes; this sheet has no built-in parser for other binary property lists.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.bplist",
+   "label": "bplist00 dictionary with 7 objects (81 bytes)",
+   "bytes": 81,
+   "b64": "YnBsaXN0MDDTAQIDBAUGVmFjdGl2ZVVjb3VudFRuYW1lCRAqVUNPREVYCA8WHCEiJAAAAAAAAAEBAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAq",
+   "model": {
+    "fmt": "bplist",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 8,
+      "k": "sig",
+      "name": "Magic and version",
+      "val": "bplist00",
+      "desc": "Identifies a version 00 Apple binary property list.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 1,
+      "k": "hdr",
+      "name": "Root dict marker",
+      "val": "0xD3 (3 entries)",
+      "desc": "High nibble D is dict; low nibble 3 is entry count.",
+      "gi": 1
+     },
+     {
+      "o": 9,
+      "n": 3,
+      "k": "dat",
+      "name": "Key refs",
+      "val": "1, 2, 3",
+      "desc": "Three 1-byte object-table indices for dictionary keys.",
+      "gi": 1
+     },
+     {
+      "o": 12,
+      "n": 3,
+      "k": "dat",
+      "name": "Value refs",
+      "val": "4, 5, 6",
+      "desc": "Three 1-byte object-table indices for dictionary values.",
+      "gi": 1
+     },
+     {
+      "o": 15,
+      "n": 7,
+      "k": "str",
+      "name": "Object 1 (active)",
+      "val": "active",
+      "desc": "0x56 ASCII string, 6 bytes.",
+      "gi": 1
+     },
+     {
+      "o": 22,
+      "n": 6,
+      "k": "str",
+      "name": "Object 2 (count)",
+      "val": "count",
+      "desc": "0x55 ASCII string, 5 bytes.",
+      "gi": 1
+     },
+     {
+      "o": 28,
+      "n": 5,
+      "k": "str",
+      "name": "Object 3 (name)",
+      "val": "name",
+      "desc": "0x54 ASCII string, 4 bytes.",
+      "gi": 1
+     },
+     {
+      "o": 33,
+      "n": 1,
+      "k": "dat",
+      "name": "Object 4 (true)",
+      "val": "0x09 (true)",
+      "desc": "Single-byte boolean true.",
+      "gi": 1
+     },
+     {
+      "o": 34,
+      "n": 2,
+      "k": "dat",
+      "name": "Object 5 (42)",
+      "val": "42 (0x10 2A)",
+      "desc": "1-byte integer (2^0 bytes).",
+      "gi": 1
+     },
+     {
+      "o": 36,
+      "n": 6,
+      "k": "str",
+      "name": "Object 6 (CODEX)",
+      "val": "CODEX",
+      "desc": "0x55 ASCII string, 5 bytes.",
+      "gi": 1
+     },
+     {
+      "o": 42,
+      "n": 7,
+      "k": "len",
+      "name": "Object offsets",
+      "val": "8, 15, 22, 28, 33, 34, 36",
+      "desc": "Seven 1-byte file offsets pointing to each object marker.",
+      "gi": 2
+     },
+     {
+      "o": 49,
+      "n": 5,
+      "k": "gap",
+      "name": "Unused bytes",
+      "val": "5 zero bytes",
+      "desc": "Reserved padding bytes in the 32-byte trailer.",
+      "gi": 3
+     },
+     {
+      "o": 54,
+      "n": 1,
+      "k": "hdr",
+      "name": "Sort version",
+      "val": "0",
+      "desc": "Sort version byte.",
+      "gi": 3
+     },
+     {
+      "o": 55,
+      "n": 1,
+      "k": "hdr",
+      "name": "Offset entry size",
+      "val": "1 byte",
+      "desc": "Byte width of each entry in the offset table.",
+      "gi": 3
+     },
+     {
+      "o": 56,
+      "n": 1,
+      "k": "hdr",
+      "name": "Object ref size",
+      "val": "1 byte",
+      "desc": "Byte width of each object index inside containers.",
+      "gi": 3
+     },
+     {
+      "o": 57,
+      "n": 8,
+      "k": "len",
+      "name": "Object count",
+      "val": "7 objects",
+      "desc": "Big-endian uint64 count of encoded objects.",
+      "gi": 3
+     },
+     {
+      "o": 65,
+      "n": 8,
+      "k": "hdr",
+      "name": "Top object index",
+      "val": "0",
+      "desc": "Big-endian uint64 index of the root object.",
+      "gi": 3
+     },
+     {
+      "o": 73,
+      "n": 8,
+      "k": "len",
+      "name": "Offset table offset",
+      "val": "42 (0x2A)",
+      "desc": "Big-endian uint64 file offset of the offset table.",
+      "gi": 3
+     }
+    ],
+    "groups": [
+     {
+      "name": "Header",
+      "o": 0,
+      "n": 8,
+      "fs": [
+       0
+      ]
+     },
+     {
+      "name": "Object table",
+      "o": 8,
+      "n": 34,
+      "fs": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     {
+      "name": "Offset table",
+      "o": 42,
+      "n": 7,
+      "fs": [
+       10
+      ]
+     },
+     {
+      "name": "Trailer",
+      "o": 49,
+      "n": 32,
+      "fs": [
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 8,
+      "say": "The file begins with 'bplist00' (8 bytes)."
+     },
+     {
+      "o": 49,
+      "n": 32,
+      "say": "Read the 32-byte trailer from the end first to find the offset table at byte 42 and 7 objects."
+     },
+     {
+      "o": 42,
+      "n": 7,
+      "say": "The 7-byte offset table points to each object inside the object table."
+     },
+     {
+      "o": 8,
+      "n": 34,
+      "say": "Object 0 (0xD3) maps keys 1–3 ('active', 'count', 'name') to values 4–6 (true, 42, 'CODEX')."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Apple’s open-source CoreFoundation `CFBinaryPList.c` format notes and Python 3.12 `plistlib` documentation. Binary property lists commonly use `.plist` and `application/x-plist`."
+  ],
+  "mapped": [
+   "8-byte `bplist00` header magic and version.",
+   "Object table with root dictionary (`0xD3`), key/value refs, three ASCII keys (`active`, `count`, `name`), boolean (`0x09`), 1-byte integer (`42`) and ASCII value (`CODEX`).",
+   "7-byte offset table and 32-byte big-endian trailer (`offset table offset` `0x2A`, `object count` `7`)."
+  ],
+  "limits": [
+   "All multi-byte integers in the offset table and trailer are big-endian.",
+   "Containers store object-table indices rather than inline child bytes, so repeated values can share one entry.",
+   "This sample uses 1-byte offsets, 1-byte references, ASCII strings, a boolean and a 1-byte integer only.",
+   "This sheet maps its built-in generated sample only. Opening another binary property list shows raw bytes."
+  ],
+  "links": [
+   [
+    "Apple CoreFoundation CFBinaryPList.c",
+    "https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c"
+   ],
+   [
+    "Python 3.12 plistlib documentation",
+    "https://docs.python.org/3.12/library/plistlib.html"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why do readers parse the trailer first?",
+   "a": "The fixed 32-byte trailer at the end of the file gives the object count, entry widths, root object index and starting offset of the offset table."
+  },
+  {
+   "q": "What does `0xD3` mean?",
+   "a": "High nibble `D` selects a dictionary and low nibble `3` gives the number of key-value pairs. Three key refs follow, then three value refs."
+  },
+  {
+   "q": "How are object references sized?",
+   "a": "The trailer’s object-ref-size byte gives the width in bytes (here `1`), while offset-entry-size gives the width of each offset-table entry."
+  },
+  {
+   "q": "How are strings stored?",
+   "a": "Marker nibble `5` stores ASCII strings and nibble `6` stores UTF-16BE strings; nibble `F` in the low bits introduces a following integer length."
+  },
+  {
+   "q": "Does `bplist00` include a checksum?",
+   "a": "No. A reader can check that the header and trailer make sense, but a changed value inside goes unnoticed."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Apple CoreFoundation CFBinaryPList.c",
+   "https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFBinaryPList.c",
+   "raw.githubusercontent.com"
+  ],
+  [
+   "Python 3.12 plistlib documentation",
+   "https://docs.python.org/3.12/library/plistlib.html",
+   "docs.python.org"
+  ]
+ ],
+ "imhex": [
+  "patterns/bplist.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

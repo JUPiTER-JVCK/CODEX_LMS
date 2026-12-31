@@ -1,0 +1,268 @@
+{
+ "name": "Pickle",
+ "category": "data",
+ "exts": [
+  "pkl",
+  "pickle"
+ ],
+ "mime": "application/octet-stream",
+ "summary": "Python’s `pickle` format encodes an object graph as a bytecode stream for a small stack-based virtual machine. Never load an untrusted pickle: unpickling can execute arbitrary code.",
+ "sampleNote": "A 31-byte protocol 4 pickle stream made for this book encoding `{\"a\": 1, \"b\": \"hi\"}`. Read it, do not run it or load it: loading a pickle can execute code. Opening a `.pkl` file of your own shows its raw bytes; this sheet has no built-in parser for other Pickle files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.pkl",
+   "label": "Protocol 4 dict stream (31 bytes, static only)",
+   "bytes": 31,
+   "b64": "gASVFAAAAAAAAAB9lCiMAWGUSwGMAWKUjAJoaZR1Lg==",
+   "model": {
+    "fmt": "pickle",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 2,
+      "k": "sig",
+      "name": "PROTO 4",
+      "val": "Protocol version 4",
+      "desc": "0x80 introduces the protocol version byte (4).",
+      "gi": 0
+     },
+     {
+      "o": 2,
+      "n": 9,
+      "k": "len",
+      "name": "FRAME 20",
+      "val": "20-byte frame",
+      "desc": "0x95 plus 8-byte little-endian frame length covering bytes 11–30.",
+      "gi": 0
+     },
+     {
+      "o": 11,
+      "n": 1,
+      "k": "hdr",
+      "name": "EMPTY_DICT",
+      "val": "0x7D ({})",
+      "desc": "Pushes a new empty dict onto the stack.",
+      "gi": 1
+     },
+     {
+      "o": 12,
+      "n": 1,
+      "k": "hdr",
+      "name": "MEMOIZE",
+      "val": "0x94",
+      "desc": "Stores the top-of-stack object (the dict) in memo slot 0.",
+      "gi": 1
+     },
+     {
+      "o": 13,
+      "n": 1,
+      "k": "hdr",
+      "name": "MARK",
+      "val": "0x28",
+      "desc": "Pushes a mark object onto the stack.",
+      "gi": 1
+     },
+     {
+      "o": 14,
+      "n": 3,
+      "k": "str",
+      "name": "SHORT_BINUNICODE a",
+      "val": "'a'",
+      "desc": "1-byte length (1) followed by UTF-8 key 'a'.",
+      "gi": 1
+     },
+     {
+      "o": 17,
+      "n": 1,
+      "k": "hdr",
+      "name": "MEMOIZE",
+      "val": "0x94",
+      "desc": "Stores key 'a' in memo slot 1.",
+      "gi": 1
+     },
+     {
+      "o": 18,
+      "n": 2,
+      "k": "dat",
+      "name": "BININT1 1",
+      "val": "1",
+      "desc": "0x4B followed by unsigned 1-byte integer 1.",
+      "gi": 1
+     },
+     {
+      "o": 20,
+      "n": 3,
+      "k": "str",
+      "name": "SHORT_BINUNICODE b",
+      "val": "'b'",
+      "desc": "1-byte length (1) followed by UTF-8 key 'b'.",
+      "gi": 1
+     },
+     {
+      "o": 23,
+      "n": 1,
+      "k": "hdr",
+      "name": "MEMOIZE",
+      "val": "0x94",
+      "desc": "Stores key 'b' in memo slot 2.",
+      "gi": 1
+     },
+     {
+      "o": 24,
+      "n": 4,
+      "k": "str",
+      "name": "SHORT_BINUNICODE hi",
+      "val": "'hi'",
+      "desc": "1-byte length (2) followed by UTF-8 value 'hi'.",
+      "gi": 1
+     },
+     {
+      "o": 28,
+      "n": 1,
+      "k": "hdr",
+      "name": "MEMOIZE",
+      "val": "0x94",
+      "desc": "Stores value 'hi' in memo slot 3.",
+      "gi": 1
+     },
+     {
+      "o": 29,
+      "n": 1,
+      "k": "hdr",
+      "name": "SETITEMS",
+      "val": "0x75",
+      "desc": "Pops key/value pairs back to MARK and assigns them into the dict.",
+      "gi": 1
+     },
+     {
+      "o": 30,
+      "n": 1,
+      "k": "hdr",
+      "name": "STOP",
+      "val": "0x2E ('.')",
+      "desc": "Terminates the pickle VM and returns the top of stack.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "Protocol and frame",
+      "o": 0,
+      "n": 11,
+      "fs": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "Dictionary construction",
+      "o": 11,
+      "n": 19,
+      "fs": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     {
+      "name": "Stop",
+      "o": 30,
+      "n": 1,
+      "fs": [
+       13
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 11,
+      "say": "PROTO 4 selects protocol version 4, and FRAME declares 20 buffered bytes ahead."
+     },
+     {
+      "o": 11,
+      "n": 19,
+      "say": "A pickle is a stack program: it creates an empty dict, pushes MARK, keys and values, then runs SETITEMS."
+     },
+     {
+      "o": 30,
+      "n": 1,
+      "say": "STOP (0x2E) ends the stream. Inspect pickles statically with pickletools; never load untrusted ones."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Python 3.12 `pickle` module documentation. This sample is inspected statically with `pickletools` only and is never loaded."
+  ],
+  "mapped": [
+   "`PROTO 4` header (`0x80` + `4`) and `FRAME` (`0x95`) declaring 20 buffered bytes.",
+   "Stack opcodes `EMPTY_DICT` (`0x7D`), `MEMOIZE` (`0x94`), `MARK` (`0x28`), `SHORT_BINUNICODE` (`a`, `b`, `hi`), `BININT1` (`1`) and `SETITEMS` (`0x75`).",
+   "Terminating `STOP` opcode (`0x2E`)."
+  ],
+  "limits": [
+   "Loading a pickle runs arbitrary Python callables referenced by opcodes such as `GLOBAL`, `STACK_GLOBAL` and `REDUCE`. Read it, do not run it or load it.",
+   "Pickle is Python-specific; other languages cannot reliably reconstruct arbitrary Python objects.",
+   "This sample uses only safe data-construction opcodes with no imports or callable invocations.",
+   "This sheet maps its built-in generated sample only. Opening another Pickle file shows raw bytes."
+  ],
+  "links": [
+   [
+    "Python 3.12 pickle documentation",
+    "https://docs.python.org/3.12/library/pickle.html"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why is loading a pickle dangerous?",
+   "a": "A pickle is a stack program. Opcodes can import modules and call functions during unpickling, so loading an untrusted file can execute arbitrary code."
+  },
+  {
+   "q": "How should you inspect an unknown pickle?",
+   "a": "Use `pickletools.dis()` or `pickletools.genops()` to disassemble the opcodes without executing anything."
+  },
+  {
+   "q": "What does `PROTO 4` do?",
+   "a": "Bytes `80 04` declare protocol version 4 (introduced in Python 3.4), enabling framing (`FRAME`) and `MEMOIZE`."
+  },
+  {
+   "q": "What is the `FRAME` opcode for?",
+   "a": "It declares the byte length of the following buffered chunk (8-byte little-endian) so readers can read ahead efficiently."
+  },
+  {
+   "q": "What does `SETITEMS` do?",
+   "a": "It pops alternating key-value pairs back to the nearest `MARK` and inserts them into the dictionary below the mark."
+  },
+  {
+   "q": "Does Pickle include a checksum?",
+   "a": "No. Neither integrity nor authenticity is built into the stream."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Python 3.12 pickle documentation",
+   "https://docs.python.org/3.12/library/pickle.html",
+   "docs.python.org"
+  ]
+ ],
+ "imhex": [
+  "patterns/pickle.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

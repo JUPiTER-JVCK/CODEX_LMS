@@ -1,0 +1,554 @@
+{
+ "name": "ext4",
+ "category": "disks",
+ "exts": [
+  "img",
+  "ext4"
+ ],
+ "mime": "application/octet-stream",
+ "summary": "Linux’s fourth extended file system (`ext4`) divides a volume into fixed-size block groups described by a 1,024-byte superblock starting at byte offset 1024, using magic `0xEF53`, feature bitmasks (`compat`, `incompat`, `ro_compat`) and extent trees (when enabled; individual inodes choose between extents and legacy block maps via inode flags).",
+ "sampleNote": "This sample (`sample_ext4_superblock.bin`, 2,048 bytes) is a cut-out of bytes 0 to 2047 (1,024 bytes of boot padding followed by the 1,024-byte primary superblock at true offset 1024) taken from a full 2 MiB (2,097,152-byte, 512-block, 4 KiB/block) synthetic ext4 volume. Because the block group descriptor table, bitmaps, inode table and data blocks are omitted, this cut-out cannot be opened as a disk. Opening a volume image of your own shows its raw bytes; this sheet has no built-in parser for other ext4 images.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample_ext4_superblock.bin",
+   "label": "Bytes 0–2047 (padding and primary superblock) cut-out from a 2 MiB volume (2,048 bytes)",
+   "bytes": 2048,
+   "b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAgAAAAAAAPMBAAB2AAAAAAAAAAIAAAACAAAAAIAAAACAAACAAAAAAAAAAICFdGcAAP//U+8BAAEAAACAhXRnAAAAAAAAAAABAAAAAAAAAAsAAAAAAQAAAAAAAEIAAAACAAAAEjRWeJq83vASNFZ4mrze8ENPREVYRVhUNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAICFdGcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "model": {
+    "fmt": "ext4",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 1024,
+      "k": "gap",
+      "name": "Group 0 padding",
+      "val": "1,024 zero bytes",
+      "desc": "Reserved 1 KiB boot-sector area preceding the primary superblock at byte 1024.",
+      "gi": 0
+     },
+     {
+      "o": 1024,
+      "n": 4,
+      "k": "len",
+      "name": "s_inodes_count",
+      "val": "128 inodes",
+      "desc": "Total inode count.",
+      "gi": 1
+     },
+     {
+      "o": 1028,
+      "n": 4,
+      "k": "len",
+      "name": "s_blocks_count_lo",
+      "val": "512 blocks (2 MiB)",
+      "desc": "Lower 32 bits of total block count.",
+      "gi": 1
+     },
+     {
+      "o": 1032,
+      "n": 4,
+      "k": "len",
+      "name": "s_r_blocks_count_lo",
+      "val": "0 blocks",
+      "desc": "Blocks reserved for the super-user.",
+      "gi": 1
+     },
+     {
+      "o": 1036,
+      "n": 4,
+      "k": "len",
+      "name": "s_free_blocks_count_lo",
+      "val": "499 free blocks",
+      "desc": "Lower 32 bits of free block count.",
+      "gi": 1
+     },
+     {
+      "o": 1040,
+      "n": 4,
+      "k": "len",
+      "name": "s_free_inodes_count",
+      "val": "118 free inodes",
+      "desc": "Total free inode count.",
+      "gi": 1
+     },
+     {
+      "o": 1044,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_first_data_block",
+      "val": "0",
+      "desc": "First data block (0 for 4 KiB blocks, 1 for 1 KiB blocks).",
+      "gi": 1
+     },
+     {
+      "o": 1048,
+      "n": 4,
+      "k": "len",
+      "name": "s_log_block_size",
+      "val": "2 (4,096 bytes)",
+      "desc": "Block size is 2^(10 + s_log_block_size) = 4,096 bytes.",
+      "gi": 1
+     },
+     {
+      "o": 1052,
+      "n": 4,
+      "k": "len",
+      "name": "s_log_cluster_size",
+      "val": "2 (4,096 bytes)",
+      "desc": "Cluster size exponent (equals s_log_block_size without bigalloc).",
+      "gi": 1
+     },
+     {
+      "o": 1056,
+      "n": 4,
+      "k": "len",
+      "name": "s_blocks_per_group",
+      "val": "32,768 blocks",
+      "desc": "Blocks per block group.",
+      "gi": 1
+     },
+     {
+      "o": 1060,
+      "n": 4,
+      "k": "len",
+      "name": "s_clusters_per_group",
+      "val": "32,768 clusters",
+      "desc": "Clusters per block group.",
+      "gi": 1
+     },
+     {
+      "o": 1064,
+      "n": 4,
+      "k": "len",
+      "name": "s_inodes_per_group",
+      "val": "128 inodes",
+      "desc": "Inodes per block group.",
+      "gi": 1
+     },
+     {
+      "o": 1068,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_mtime",
+      "val": "0 (never mounted)",
+      "desc": "Last mount timestamp (Unix seconds).",
+      "gi": 2
+     },
+     {
+      "o": 1072,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_wtime",
+      "val": "1735689600 (2025-01-01 UTC)",
+      "desc": "Last write timestamp (Unix seconds).",
+      "gi": 2
+     },
+     {
+      "o": 1076,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_mnt_count / s_max_mnt_count",
+      "val": "0 mounts / mount-count check disabled (raw 0xFFFF)",
+      "desc": "Mount count and signed max-mount limit (-1 / raw 0xFFFF disables mount-count fsck).",
+      "gi": 2
+     },
+     {
+      "o": 1080,
+      "n": 2,
+      "k": "sig",
+      "name": "s_magic",
+      "val": "0xEF53 (53 EF)",
+      "desc": "Mandatory ext2/ext3/ext4 superblock magic at superblock offset 0x38 (file offset 1080).",
+      "gi": 2
+     },
+     {
+      "o": 1082,
+      "n": 2,
+      "k": "hdr",
+      "name": "s_state",
+      "val": "1 (cleanly unmounted)",
+      "desc": "File system state flags.",
+      "gi": 2
+     },
+     {
+      "o": 1084,
+      "n": 2,
+      "k": "hdr",
+      "name": "s_errors",
+      "val": "1 (continue)",
+      "desc": "Error-handling policy.",
+      "gi": 2
+     },
+     {
+      "o": 1086,
+      "n": 2,
+      "k": "hdr",
+      "name": "s_minor_rev_level",
+      "val": "0",
+      "desc": "Minor revision level.",
+      "gi": 2
+     },
+     {
+      "o": 1088,
+      "n": 8,
+      "k": "hdr",
+      "name": "s_lastcheck / s_checkinterval",
+      "val": "2025-01-01 UTC / 0",
+      "desc": "Last fsck timestamp and interval.",
+      "gi": 2
+     },
+     {
+      "o": 1096,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_creator_os",
+      "val": "0 (Linux)",
+      "desc": "Operating system that created the file system.",
+      "gi": 2
+     },
+     {
+      "o": 1100,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_rev_level",
+      "val": "1 (EXT4_DYNAMIC_REV)",
+      "desc": "Dynamic revision enabling variable inode size and feature flags.",
+      "gi": 2
+     },
+     {
+      "o": 1104,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_def_resuid / s_def_resgid",
+      "val": "0 / 0",
+      "desc": "Default UID and GID for reserved blocks.",
+      "gi": 2
+     },
+     {
+      "o": 1108,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_first_ino",
+      "val": "11",
+      "desc": "First non-reserved inode number (1–10 reserved; 2 is root).",
+      "gi": 3
+     },
+     {
+      "o": 1112,
+      "n": 2,
+      "k": "len",
+      "name": "s_inode_size",
+      "val": "256 bytes",
+      "desc": "Byte size of each inode structure.",
+      "gi": 3
+     },
+     {
+      "o": 1114,
+      "n": 2,
+      "k": "hdr",
+      "name": "s_block_group_nr",
+      "val": "0",
+      "desc": "Block group holding this superblock copy.",
+      "gi": 3
+     },
+     {
+      "o": 1116,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_feature_compat",
+      "val": "0x00000000",
+      "desc": "Compatible feature flags.",
+      "gi": 3
+     },
+     {
+      "o": 1120,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_feature_incompat",
+      "val": "0x00000042 (FILETYPE | EXTENTS)",
+      "desc": "Incompatible feature flags required to mount.",
+      "gi": 3
+     },
+     {
+      "o": 1124,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_feature_ro_compat",
+      "val": "0x00000002 (LARGE_FILE)",
+      "desc": "Read-only compatible feature flags.",
+      "gi": 3
+     },
+     {
+      "o": 1128,
+      "n": 16,
+      "k": "hdr",
+      "name": "s_uuid",
+      "val": "12345678-9abc-def0-1234-56789abcdef0",
+      "desc": "128-bit volume UUID.",
+      "gi": 3
+     },
+     {
+      "o": 1144,
+      "n": 16,
+      "k": "str",
+      "name": "s_volume_name",
+      "val": "CODEXEXT4",
+      "desc": "16-byte NUL-padded volume label.",
+      "gi": 3
+     },
+     {
+      "o": 1160,
+      "n": 118,
+      "k": "gap",
+      "name": "Last mounted and journal fields",
+      "val": "118 zero bytes",
+      "desc": "Unused last-mounted path, preallocation hints, journal UUID/inode and HTREE hash seed.",
+      "gi": 4
+     },
+     {
+      "o": 1278,
+      "n": 2,
+      "k": "len",
+      "name": "s_desc_size",
+      "val": "32 bytes",
+      "desc": "Block group descriptor size in bytes.",
+      "gi": 4
+     },
+     {
+      "o": 1280,
+      "n": 8,
+      "k": "gap",
+      "name": "Mount options and first meta bg",
+      "val": "8 zero bytes",
+      "desc": "Default mount options and first meta block group.",
+      "gi": 4
+     },
+     {
+      "o": 1288,
+      "n": 4,
+      "k": "hdr",
+      "name": "s_mkfs_time",
+      "val": "1735689600 (2025-01-01 UTC)",
+      "desc": "File system creation timestamp (Unix seconds).",
+      "gi": 4
+     },
+     {
+      "o": 1292,
+      "n": 80,
+      "k": "gap",
+      "name": "Journal backup and 64-bit high counts",
+      "val": "80 zero bytes",
+      "desc": "Journal backup blocks, high 32-bit block counts and 64-bit metadata fields.",
+      "gi": 4
+     },
+     {
+      "o": 1372,
+      "n": 4,
+      "k": "len",
+      "name": "s_min_extra_isize / s_want_extra_isize",
+      "val": "32 / 32 bytes",
+      "desc": "Minimum and desired extra inode bytes beyond 128-byte base inode.",
+      "gi": 4
+     },
+     {
+      "o": 1376,
+      "n": 21,
+      "k": "gap",
+      "name": "Flags, RAID and flex_bg fields",
+      "val": "21 zero bytes",
+      "desc": "Miscellaneous flags, RAID stride/stripe width and flex_bg log size.",
+      "gi": 4
+     },
+     {
+      "o": 1397,
+      "n": 1,
+      "k": "hdr",
+      "name": "s_checksum_type",
+      "val": "1 (CRC32C)",
+      "desc": "Metadata checksum algorithm identifier (used when METADATA_CSUM is enabled).",
+      "gi": 4
+     },
+     {
+      "o": 1398,
+      "n": 650,
+      "k": "gap",
+      "name": "Remaining superblock fields and padding",
+      "val": "650 zero bytes",
+      "desc": "Unused quota, encryption, snapshot fields and trailing reserved padding through offset 2047.",
+      "gi": 4
+     }
+    ],
+    "groups": [
+     {
+      "name": "Boot padding (bytes 0–1023)",
+      "o": 0,
+      "n": 1024,
+      "fs": [
+       0
+      ]
+     },
+     {
+      "name": "Superblock geometry (offset 1024)",
+      "o": 1024,
+      "n": 44,
+      "fs": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     {
+      "name": "State, magic and revision",
+      "o": 1068,
+      "n": 40,
+      "fs": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22
+      ]
+     },
+     {
+      "name": "Features, UUID and label",
+      "o": 1108,
+      "n": 52,
+      "fs": [
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30
+      ]
+     },
+     {
+      "name": "Extended superblock fields",
+      "o": 1160,
+      "n": 888,
+      "fs": [
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 1024,
+      "say": "ext4 reserves the first 1,024 bytes for boot code; this sample fills that space with zeroes, and the primary superblock starts at byte 1024."
+     },
+     {
+      "o": 1024,
+      "n": 44,
+      "say": "Bytes 1024–1067 declare 128 inodes, 512 blocks of 4,096 bytes (2 MiB total), 499 free blocks and 118 free inodes."
+     },
+     {
+      "o": 1068,
+      "n": 40,
+      "say": "Offset 1080 (superblock +0x38) holds the classic ext2/3/4 magic 0xEF53 (bytes 53 EF), clean state 1 and dynamic revision 1."
+     },
+     {
+      "o": 1108,
+      "n": 52,
+      "say": "Feature bitmasks enable directory filetypes and ext4 extent trees (0x42), followed by the 128-bit UUID and volume label CODEXEXT4."
+     },
+     {
+      "o": 1160,
+      "n": 888,
+      "say": "Bytes 1160–2047 hold descriptor size (32 B), creation time (2025-01-01 UTC), extra inode sizes (32 B) and reserved superblock fields."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Linux kernel documentation `Documentation/filesystems/ext4/super.rst` (`struct ext4_super_block`) and `Documentation/filesystems/ext4/inodes.rst`."
+  ],
+  "mapped": [
+   "1,024-byte zero `Group 0 padding` reserving bytes 0 to 1023 for boot code.",
+   "Superblock counts and geometry at offset 1024: `s_inodes_count` (`128`), `s_blocks_count_lo` (`512`), `s_log_block_size` (`2`, 4,096 bytes), `s_magic` (`0xEF53` at offset 1080), `s_state` (`1`, clean) and `s_rev_level` (`1`, dynamic).",
+   "Feature flags (`s_feature_incompat` `0x00000042` for `FILETYPE` and `EXTENTS`, `s_feature_ro_compat` `0x00000002` for `LARGE_FILE`), 128-bit `s_uuid`, label `CODEXEXT4`, `s_desc_size` (`32`), `s_mkfs_time` (`2025-01-01 UTC`) and `s_checksum_type` (`1`, CRC32C)."
+  ],
+  "limits": [
+   "The primary superblock starts at byte 1024 regardless of block size, reserving bytes 0 to 1023 for boot code (zeroed in this sample).",
+   "Three separate 32-bit feature bitmasks control compatibility: a kernel refuses to mount if an unknown `incompat` bit is set, mounts read-only if an unknown `ro_compat` bit is set, and ignores unknown `compat` bits.",
+   "When `EXT4_FEATURE_RO_COMPAT_METADATA_CSUM` is enabled, `s_checksum` at superblock offset `0x3FC` checks the superblock, while inodes, group descriptors, bitmaps and extent blocks carry their own CRC32C fields; file data is not checksummed. Metadata checksums are disabled in this sample (`s_checksum` is 0).",
+   "This sample is a 2,048-byte cut-out from a 2 MiB volume and cannot be opened as a disk.",
+   "This sheet maps its built-in generated sample only. Opening another volume image shows raw bytes."
+  ],
+  "links": [
+   [
+    "Linux kernel ext4 Super Block documentation (super.rst)",
+    "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/filesystems/ext4/super.rst"
+   ],
+   [
+    "Linux kernel ext4 Inodes documentation (inodes.rst)",
+    "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/filesystems/ext4/inodes.rst"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why does the ext4 superblock start at byte 1024 instead of byte 0?",
+   "a": "Bytes 0 to 1023 are reserved for legacy boot-loader code so a volume can remain bootable without colliding with file system metadata."
+  },
+  {
+   "q": "How do ext2, ext3 and ext4 share the same `0xEF53` magic?",
+   "a": "All three use `0xEF53` at superblock offset `0x38` (file offset 1080). Readers distinguish them through the `s_feature_compat`, `s_feature_incompat` and `s_feature_ro_compat` bitmasks; for example, `EXTENTS` (`0x40` in `incompat`) marks an ext4 volume that permits extent trees."
+  },
+  {
+   "q": "What does `s_log_block_size = 2` mean?",
+   "a": "Block size is calculated as 2 to the power of (10 + s_log_block_size) bytes, so `0` gives 1 KiB (2 to the power of 10), `1` gives 2 KiB (2 to the power of 11) and `2` gives 4 KiB (2 to the power of 12)."
+  },
+  {
+   "q": "Does ext4 include a checksum?",
+   "a": "Optionally, for metadata: when `METADATA_CSUM` is set, `s_checksum` at superblock offset `0x3FC` stores a CRC32C checksum for the superblock (`s_checksum_type = 1`), and inodes, group descriptors, bitmaps and extent blocks carry their own CRC32C fields. File data blocks are not checksummed, and metadata checksums are disabled in this sample."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Linux kernel ext4 Super Block documentation (super.rst)",
+   "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/filesystems/ext4/super.rst",
+   "raw.githubusercontent.com"
+  ],
+  [
+   "Linux kernel ext4 Inodes documentation (inodes.rst)",
+   "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/filesystems/ext4/inodes.rst",
+   "raw.githubusercontent.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/fs/ext4.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

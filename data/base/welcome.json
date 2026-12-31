@@ -458,7 +458,7 @@
    "t": "code",
    "lang": "ascii",
    "attrs": {},
-   "code": "  Start here                          000–001\n  ↓\n  Computers and the Command Line      002–008\n  ↓\n  Programming                         009–028\n  ↓\n  Data Representation and Algorithms  029–035\n  ↓\n  Hardware and Operating Systems      036–043\n  ↓\n  Networking                          044–061\n  ↓\n  Databases and Data Analysis         062–070\n  ↓\n  Web Development                     071–086\n  ↓\n  Servers and Cloud                   087–096\n  ↓\n  Machine Learning                    097–103\n  ↓\n  AI Engineering                      104–117\n  ↓\n  Cryptography                        118–130\n  ↓\n  Defensive Security                  131–144\n  ↓\n  Wireless and Radio                  145–158\n  ↓\n  Ethical Hacking                     159–168\n  ↓\n  Field Projects (iTERMiNAL)          169–184\n  ↓\n  Build Projects and Capstones        185–202\n  ↓\n  Reference                           203–207",
+   "code": "  Start here                          000–001\n  ↓\n  Computers and the Command Line      002–008\n  ↓\n  Programming                         009–028\n  ↓\n  Data Representation and Algorithms  029–036\n  ↓\n  Hardware and Operating Systems      037–044\n  ↓\n  Networking                          045–062\n  ↓\n  Databases and Data Analysis         063–071\n  ↓\n  Web Development                     072–087\n  ↓\n  Servers and Cloud                   088–097\n  ↓\n  Machine Learning                    098–104\n  ↓\n  AI Engineering                      105–118\n  ↓\n  Cryptography                        119–131\n  ↓\n  Defensive Security                  132–145\n  ↓\n  Wireless and Radio                  146–159\n  ↓\n  Ethical Hacking                     160–169\n  ↓\n  Field Projects (iTERMiNAL)          170–185\n  ↓\n  Build Projects and Capstones        186–203\n  ↓\n  Reference                           204–208",
    "line": 139
   },
   {
@@ -486,77 +486,77 @@
     ],
     [
      "Data Representation and Algorithms",
-     "029–035 · [Open Data Representation and Algorithms](#structures)",
+     "029–036 · [Open Data Representation and Algorithms](#structures)",
      "Choose a data structure and an algorithm that stay fast, and read a file format byte by byte."
     ],
     [
      "Hardware and Operating Systems",
-     "036–043 · [Open Hardware and Operating Systems](#machine)",
+     "037–044 · [Open Hardware and Operating Systems](#machine)",
      "Explain a machine from a single switch up to the operating system that shares it among programs."
     ],
     [
      "Networking",
-     "044–061 · [Open Networking](#networks)",
+     "045–062 · [Open Networking](#networks)",
      "Follow a request through addresses, routing, TCP, DNS and HTTP, capture it, and find the layer that fails."
     ],
     [
      "Databases and Data Analysis",
-     "062–070 · [Open Databases and Data Analysis](#csv)",
+     "063–071 · [Open Databases and Data Analysis](#csv)",
      "Ask questions in SQL, look inside a database, and judge what the numbers really show."
     ],
     [
      "Web Development",
-     "071–086 · [Open Web Development](#web-intro)",
+     "072–087 · [Open Web Development](#web-intro)",
      "Create a browser application, typed components and Node services."
     ],
     [
      "Servers and Cloud",
-     "087–096 · [Open Servers and Cloud](#servers)",
+     "088–097 · [Open Servers and Cloud](#servers)",
      "Operate a service, look inside containers, describe a cloud as code, and keep many machines reliable."
     ],
     [
      "Machine Learning",
-     "097–103 · [Open Machine Learning](#ml)",
+     "098–104 · [Open Machine Learning](#ml)",
      "Build models from scratch, from a straight line to a neural network, and test them honestly."
     ],
     [
      "AI Engineering",
-     "104–117 · [Open AI Engineering](#ai-foundations)",
+     "105–118 · [Open AI Engineering](#ai-foundations)",
      "Open a transformer, give models documents and tools, and measure, defend and train them."
     ],
     [
      "Cryptography",
-     "118–130 · [Open Cryptography](#crypto)",
+     "119–131 · [Open Cryptography](#crypto)",
      "Explain ciphers, hashes, signatures and certificates, and how TLS and IPsec put them together."
     ],
     [
      "Defensive Security",
-     "131–144 · [Open Defensive Security](#sec-threat)",
+     "132–145 · [Open Defensive Security](#sec-threat)",
      "Plan, harden, watch and defend systems, and respond when something goes wrong."
     ],
     [
      "Wireless and Radio",
-     "145–158 · [Open Wireless and Radio](#rf-physics)",
+     "146–159 · [Open Wireless and Radio](#rf-physics)",
      "Explain radio from the antenna to the protocol, and report only what the evidence supports."
     ],
     [
      "Ethical Hacking",
-     "159–168 · [Open Ethical Hacking](#hack-rules)",
+     "160–169 · [Open Ethical Hacking](#hack-rules)",
      "Apply rules of engagement and learn to check defensive controls in a lab."
     ],
     [
      "Field Projects (iTERMiNAL)",
-     "169–184 · [Open Field Projects (iTERMiNAL)](#itp-intro)",
+     "170–185 · [Open Field Projects (iTERMiNAL)](#itp-intro)",
      "Answer real questions about files, networks and machines from your terminal, with evidence."
     ],
     [
      "Build Projects and Capstones",
-     "185–202 · [Open Build Projects and Capstones](#pr-map)",
+     "186–203 · [Open Build Projects and Capstones](#pr-map)",
      "Choose from fourteen build projects and two capstones, and finish one."
     ],
     [
      "Reference",
-     "203–207 · [Open Reference](#atlas)",
+     "204–208 · [Open Reference](#atlas)",
      "Look up commands, values and terms while practising."
     ]
    ],

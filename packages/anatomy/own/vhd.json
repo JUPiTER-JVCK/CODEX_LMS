@@ -1,0 +1,296 @@
+{
+ "name": "VHD",
+ "category": "disks",
+ "exts": [
+  "vhd"
+ ],
+ "mime": "application/x-vhd",
+ "summary": "Microsoft’s Virtual Hard Disk (`VHD`, version 1) wraps a virtual disk image in a big-endian 512-byte `conectix` footer (appended to fixed disks, and both prepended and appended to dynamic and differencing disks) validated by a one’s-complement byte-sum checksum.",
+ "sampleNote": "This sample (`sample.vhd`, 1,024 bytes) is an illustrative Fixed VHD file with artificial geometry (`C=1, H=1, S=1`): one 512-byte raw virtual sector (`CODEX_LMS VHD FIXED SAMPLE SECTOR`, bytes 0 to 511) followed by a 512-byte big-endian `conectix` footer (bytes 512 to 1023). Microsoft specifies 3 MB as the minimum size for a virtual disk; this 1,024-byte fixture is scaled down for byte-by-byte inspection. Opening a VHD file of your own shows its raw bytes; this sheet has no built-in parser for other VHD files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.vhd",
+   "label": "Illustrative Fixed VHD file with artificial geometry (1,024 bytes)",
+   "bytes": 1024,
+   "b64": "Q09ERVhfTE1TIFZIRCBGSVhFRCBTQU1QTEUgU0VDVE9SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABjb25lY3RpeAAAAAIAAQAA//////////8vB0IAY29keAABAABXaTJrAAAAAAAAAgAAAAAAAAACAAABAQEAAAAC///oqhI0VniavN7wEjRWeJq83vAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+   "model": {
+    "fmt": "vhd",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 33,
+      "k": "str",
+      "name": "Sector 0 text",
+      "val": "CODEX_LMS VHD FIXED SAMPLE SECTOR",
+      "desc": "Sample ASCII payload inside the single 512-byte virtual sector.",
+      "gi": 0
+     },
+     {
+      "o": 33,
+      "n": 479,
+      "k": "gap",
+      "name": "Sector 0 padding",
+      "val": "479 zero bytes",
+      "desc": "Remainder of the 512-byte virtual disk sector.",
+      "gi": 0
+     },
+     {
+      "o": 512,
+      "n": 8,
+      "k": "sig",
+      "name": "Cookie",
+      "val": "conectix",
+      "desc": "8-byte ASCII signature identifying a VHD footer.",
+      "gi": 1
+     },
+     {
+      "o": 520,
+      "n": 4,
+      "k": "hdr",
+      "name": "Features",
+      "val": "0x00000002 (Reserved)",
+      "desc": "Feature bitmask (bit 1 is always set).",
+      "gi": 1
+     },
+     {
+      "o": 524,
+      "n": 4,
+      "k": "hdr",
+      "name": "File Format Version",
+      "val": "1.0 (0x00010000)",
+      "desc": "Major 1, minor 0 VHD format version.",
+      "gi": 1
+     },
+     {
+      "o": 528,
+      "n": 8,
+      "k": "len",
+      "name": "Data Offset",
+      "val": "0xFFFFFFFFFFFFFFFF (-1)",
+      "desc": "Fixed VHD has no dynamic header; dynamic VHDs store offset 512.",
+      "gi": 1
+     },
+     {
+      "o": 536,
+      "n": 4,
+      "k": "hdr",
+      "name": "Time Stamp",
+      "val": "789,004,800 (2025-01-01 00:00:00 UTC)",
+      "desc": "Seconds since 2000-01-01 00:00:00 UTC.",
+      "gi": 1
+     },
+     {
+      "o": 540,
+      "n": 4,
+      "k": "str",
+      "name": "Creator Application",
+      "val": "codx",
+      "desc": "4-byte ASCII creator identifier.",
+      "gi": 1
+     },
+     {
+      "o": 544,
+      "n": 4,
+      "k": "hdr",
+      "name": "Creator Version",
+      "val": "1.0 (0x00010000)",
+      "desc": "Creator tool version number.",
+      "gi": 1
+     },
+     {
+      "o": 548,
+      "n": 4,
+      "k": "str",
+      "name": "Creator Host OS",
+      "val": "Wi2k (Windows)",
+      "desc": "4-byte host OS tag ('Wi2k' or 'Mac ').",
+      "gi": 1
+     },
+     {
+      "o": 552,
+      "n": 8,
+      "k": "len",
+      "name": "Original Size",
+      "val": "512 bytes",
+      "desc": "Big-endian uint64 original virtual disk size.",
+      "gi": 1
+     },
+     {
+      "o": 560,
+      "n": 8,
+      "k": "len",
+      "name": "Current Size",
+      "val": "512 bytes",
+      "desc": "Big-endian uint64 current virtual disk size.",
+      "gi": 1
+     },
+     {
+      "o": 568,
+      "n": 4,
+      "k": "hdr",
+      "name": "Disk Geometry (CHS)",
+      "val": "C=1, H=1, S=1",
+      "desc": "2-byte cylinders, 1-byte heads, 1-byte sectors/track.",
+      "gi": 1
+     },
+     {
+      "o": 572,
+      "n": 4,
+      "k": "hdr",
+      "name": "Disk Type",
+      "val": "2 (Fixed hard disk)",
+      "desc": "2 = Fixed, 3 = Dynamic, 4 = Differencing.",
+      "gi": 1
+     },
+     {
+      "o": 576,
+      "n": 4,
+      "k": "chk",
+      "name": "Checksum",
+      "val": "0xFFFFE8AA",
+      "desc": "One's-complement sum of all footer bytes with this field zeroed.",
+      "gi": 1
+     },
+     {
+      "o": 580,
+      "n": 16,
+      "k": "hdr",
+      "name": "Unique ID",
+      "val": "12345678-9abc-def0-1234-56789abcdef0",
+      "desc": "16-byte UUID identifying the virtual disk.",
+      "gi": 1
+     },
+     {
+      "o": 596,
+      "n": 1,
+      "k": "hdr",
+      "name": "Saved State",
+      "val": "0 (not in saved state)",
+      "desc": "1 if the virtual machine is in a saved state.",
+      "gi": 1
+     },
+     {
+      "o": 597,
+      "n": 427,
+      "k": "gap",
+      "name": "Reserved",
+      "val": "427 zero bytes",
+      "desc": "Zero padding completing the 512-byte VHD footer.",
+      "gi": 1
+     }
+    ],
+    "groups": [
+     {
+      "name": "Virtual disk payload (sector 0)",
+      "o": 0,
+      "n": 512,
+      "fs": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "VHD footer (bytes 512–1023, big-endian)",
+      "o": 512,
+      "n": 512,
+      "fs": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 512,
+      "say": "A fixed VHD starts directly with raw virtual disk sectors (here one 512-byte sector containing 'CODEX_LMS VHD FIXED SAMPLE SECTOR')."
+     },
+     {
+      "o": 512,
+      "n": 512,
+      "say": "The trailing 512-byte big-endian footer opens with 'conectix', marks Disk Type 2 (Fixed), records timestamp 789,004,800 (2025-01-01 00:00:00 UTC), 512-byte virtual size and one's-complement checksum 0xFFFFE8AA."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Microsoft Learn About VHD (Win32 Virtual Storage) and Joachim Metz (libvhdi) Virtual Hard Disk (VHD) image format specification (based on Microsoft’s VHD Image Format Specification v1.0)."
+  ],
+  "mapped": [
+   "Single 512-byte raw virtual sector starting with ASCII `CODEX_LMS VHD FIXED SAMPLE SECTOR` followed by 479 zero bytes.",
+   "512-byte big-endian `conectix` footer: `Features` (`0x00000002`), `File Format Version` `1.0`, `Data Offset` `0xFFFFFFFFFFFFFFFF`, `Time Stamp` `789,004,800` (`2025-01-01 00:00:00 UTC`), creator `codx` / `Wi2k`, 512-byte sizes, artificial CHS geometry `C=1, H=1, S=1`, `Disk Type` `2` (Fixed), one’s-complement `Checksum` `0xFFFFE8AA` and 16-byte `Unique ID`."
+  ],
+  "limits": [
+   "All multi-byte integers in the VHD footer (and dynamic disk header) are big-endian, unlike most PC disk formats.",
+   "Microsoft’s About VHD documentation states a 2,040 GB maximum size for dynamic and differencing VHDs; fixed VHDs have no Block Allocation Table, and Microsoft specifies 3 MB as the minimum size for all virtual disk types. VHDX raises the maximum to 64 TB.",
+   "The VHD epoch is `2000-01-01 00:00:00 UTC`, not the 1970 Unix epoch.",
+   "This sample is an illustrative 1,024-byte fixed VHD with artificial geometry (`C=1, H=1, S=1`), well below Microsoft’s 3 MB minimum virtual disk size. Tools such as `qemu-img` need `-f vpc` to identify fixed VHDs because byte 0 holds raw disk data rather than `conectix`.",
+   "This sheet maps its built-in generated sample only. Opening another VHD file shows raw bytes."
+  ],
+  "links": [
+   [
+    "Microsoft Learn: About VHD",
+    "https://learn.microsoft.com/en-us/windows/win32/vstor/about-vhd"
+   ],
+   [
+    "libvhdi: Virtual Hard Disk (VHD) image format specification",
+    "https://raw.githubusercontent.com/libyal/libvhdi/main/documentation/Virtual%20Hard%20Disk%20(VHD)%20image%20format.asciidoc"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why does a fixed VHD put `conectix` at the end of the file instead of offset 0?",
+   "a": "A fixed VHD is a raw disk image with a 512-byte footer appended, so raw sector tools can read the disk straight from byte 0 while VHD-aware tools inspect the last 512 bytes. Dynamic and differencing VHDs place a copy of the footer at byte 0 as well."
+  },
+  {
+   "q": "What byte order does the VHD footer use?",
+   "a": "All multi-byte integers in the 512-byte `conectix` footer (and dynamic disk header) are stored in big-endian byte order, unlike most PC disk formats."
+  },
+  {
+   "q": "What does `Data Offset = 0xFFFFFFFFFFFFFFFF` mean?",
+   "a": "In a fixed VHD (`Disk Type = 2`) there is no dynamic disk header, so `Data Offset` is set to all `0xFF` bytes. Dynamic (`3`) and differencing (`4`) VHDs point `Data Offset` to the 1,024-byte `cxsparse` dynamic header (usually at offset 512)."
+  },
+  {
+   "q": "Does VHD include a checksum?",
+   "a": "Yes, for the footer (and dynamic header): a 32-bit one’s-complement sum of all 512 footer bytes with the checksum field zeroed (`0xFFFFE8AA` here). Virtual sector data itself is not checksummed."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Microsoft Learn: About VHD",
+   "https://learn.microsoft.com/en-us/windows/win32/vstor/about-vhd",
+   "learn.microsoft.com"
+  ],
+  [
+   "libvhdi: Virtual Hard Disk (VHD) image format specification",
+   "https://raw.githubusercontent.com/libyal/libvhdi/main/documentation/Virtual%20Hard%20Disk%20(VHD)%20image%20format.asciidoc",
+   "raw.githubusercontent.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/vhd.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

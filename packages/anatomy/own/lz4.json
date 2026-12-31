@@ -1,0 +1,424 @@
+{
+ "name": "LZ4",
+ "category": "compression",
+ "exts": [
+  "lz4"
+ ],
+ "mime": "application/x-lz4",
+ "summary": "An LZ4 frame wraps zero or more data blocks. Each compressed block encodes sequences of literal bytes and back-reference copies from earlier decoded output.",
+ "sampleNote": "A 44-byte modern LZ4 frame made for this book that decodes to `ABCDABCDABCDhello`. Opening an `.lz4` file of your own shows its raw bytes; this sheet has no built-in parser for other LZ4 files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.lz4",
+   "label": "Single frame (17 decoded bytes)",
+   "bytes": 44,
+   "b64": "BCJNGHxAEQAAAAAAAADFDQAAAERBQkNEBABQaGVsbG+AJoEnAAAAAB7lgG0=",
+   "model": {
+    "fmt": "lz4",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "Magic",
+      "val": "0x184D2204",
+      "desc": "Identifies an LZ4 frame.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 1,
+      "k": "hdr",
+      "name": "FLG",
+      "val": "0x7C",
+      "desc": "Selects independent blocks, a content size and both optional checksums.",
+      "gi": 0,
+      "bits": [
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Version",
+        "desc": "Frame format version.",
+        "vals": {
+         "1": "Version 1"
+        }
+       },
+       {
+        "at": 5,
+        "w": 1,
+        "name": "Block independence",
+        "desc": "The block can be decoded without previous blocks.",
+        "vals": {
+         "1": "Independent"
+        }
+       },
+       {
+        "at": 4,
+        "w": 1,
+        "name": "Block checksum",
+        "desc": "A checksum follows each block.",
+        "vals": {
+         "1": "Present"
+        }
+       },
+       {
+        "at": 3,
+        "w": 1,
+        "name": "Content size",
+        "desc": "An eight-byte decoded size follows BD.",
+        "vals": {
+         "1": "Present"
+        }
+       },
+       {
+        "at": 2,
+        "w": 1,
+        "name": "Content checksum",
+        "desc": "A checksum follows the end mark.",
+        "vals": {
+         "1": "Present"
+        }
+       },
+       {
+        "at": 1,
+        "w": 1,
+        "name": "Reserved",
+        "desc": "Must be zero.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Dictionary ID",
+        "desc": "Zero omits the dictionary ID.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 5,
+      "n": 1,
+      "k": "hdr",
+      "name": "BD",
+      "val": "64 KiB maximum block",
+      "desc": "Specifies the maximum uncompressed block size.",
+      "gi": 0,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Reserved",
+        "desc": "Must be zero.",
+        "vals": {}
+       },
+       {
+        "at": 4,
+        "w": 3,
+        "name": "Maximum block size",
+        "desc": "Selects the block size limit.",
+        "vals": {
+         "4": "64 KiB",
+         "5": "256 KiB",
+         "6": "1 MiB",
+         "7": "4 MiB"
+        }
+       },
+       {
+        "at": 0,
+        "w": 4,
+        "name": "Reserved",
+        "desc": "Must be zero.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 6,
+      "n": 8,
+      "k": "len",
+      "name": "Content size",
+      "val": "17 bytes",
+      "desc": "Decoded byte count.",
+      "gi": 0
+     },
+     {
+      "o": 14,
+      "n": 1,
+      "k": "chk",
+      "name": "Header checksum",
+      "val": "0xC5",
+      "desc": "Bits 8–15 of XXH32 over FLG, BD and content size.",
+      "gi": 0
+     },
+     {
+      "o": 15,
+      "n": 4,
+      "k": "len",
+      "name": "Block size and flag",
+      "val": "13 stored bytes, compressed",
+      "desc": "The high bit is clear for compressed data.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 31,
+        "w": 1,
+        "name": "Uncompressed",
+        "desc": "A set bit marks a raw block.",
+        "vals": {
+         "0": "Compressed",
+         "1": "Raw"
+        }
+       },
+       {
+        "at": 0,
+        "w": 31,
+        "name": "Block size",
+        "desc": "Length of the stored block.",
+        "vals": {}
+       }
+      ],
+      "le": true
+     },
+     {
+      "o": 19,
+      "n": 1,
+      "k": "dat",
+      "name": "First token",
+      "val": "4 literals, 8-byte match",
+      "desc": "Starts a literal and match sequence.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 4,
+        "w": 4,
+        "name": "Literal length",
+        "desc": "Literal count before any extension bytes.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 4,
+        "name": "Match length code",
+        "desc": "Add four for a match. The last sequence has no match.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 20,
+      "n": 4,
+      "k": "dat",
+      "name": "First literals",
+      "val": "ABCD",
+      "desc": "Copied directly to the output.",
+      "gi": 1
+     },
+     {
+      "o": 24,
+      "n": 2,
+      "k": "len",
+      "name": "Match offset",
+      "val": "4 bytes back",
+      "desc": "Copy eight bytes with overlap allowed.",
+      "gi": 1
+     },
+     {
+      "o": 26,
+      "n": 1,
+      "k": "dat",
+      "name": "Final token",
+      "val": "5 literals",
+      "desc": "Starts the last, literal-only sequence.",
+      "gi": 1,
+      "bits": [
+       {
+        "at": 4,
+        "w": 4,
+        "name": "Literal length",
+        "desc": "Literal count before any extension bytes.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 4,
+        "name": "Match length code",
+        "desc": "Add four for a match. The last sequence has no match.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 27,
+      "n": 5,
+      "k": "dat",
+      "name": "Final literals",
+      "val": "hello",
+      "desc": "Copied directly to the output.",
+      "gi": 1
+     },
+     {
+      "o": 32,
+      "n": 4,
+      "k": "chk",
+      "name": "Block checksum",
+      "val": "0x27812680",
+      "desc": "XXH32 over the 13 stored block bytes.",
+      "gi": 1
+     },
+     {
+      "o": 36,
+      "n": 4,
+      "k": "sig",
+      "name": "End mark",
+      "val": "0x00000000",
+      "desc": "A zero block size ends the block stream.",
+      "gi": 2
+     },
+     {
+      "o": 40,
+      "n": 4,
+      "k": "chk",
+      "name": "Content checksum",
+      "val": "0x6D80E51E",
+      "desc": "XXH32 over all 17 decoded bytes.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "Frame header",
+      "o": 0,
+      "n": 15,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "Compressed data block",
+      "o": 15,
+      "n": 21,
+      "fs": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ]
+     },
+     {
+      "name": "Frame trailer",
+      "o": 36,
+      "n": 8,
+      "fs": [
+       12,
+       13
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 15,
+      "say": "Read the options and the decoded size, then check the frame descriptor."
+     },
+     {
+      "o": 15,
+      "n": 21,
+      "say": "Read the first literals, copy the match four bytes back, then append the final literals."
+     },
+     {
+      "o": 36,
+      "n": 8,
+      "say": "Stop at the zero block size and check the decoded content checksum."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: LZ4 Frame Format and LZ4 Block Format. All three optional checksums use seed-zero XXH32."
+  ],
+  "mapped": [
+   "Frame header: little-endian magic `0x184D2204`, `FLG`, `BD`, 8-byte content size and XXH32 header checksum byte.",
+   "Compressed block: 4-byte size/flag word, sequence tokens, literals, overlapping match offset and XXH32 block checksum.",
+   "4-byte zero end mark and XXH32 content checksum."
+  ],
+  "limits": [
+   "The block size code selects a maximum uncompressed block size of 64 KiB, 256 KiB, 1 MiB or 4 MiB; block independence controls whether earlier blocks may be referenced.",
+   "Match offsets are two-byte little-endian distances from 1 to 65,535 bytes, and the final sequence contains literals only.",
+   "This map covers one modern frame with no dictionary. Legacy and skippable frames use different magic numbers.",
+   "This sheet maps its built-in generated sample only. Opening another LZ4 file shows raw bytes."
+  ],
+  "links": [
+   [
+    "LZ4 Frame Format",
+    "https://raw.githubusercontent.com/lz4/lz4/dev/doc/lz4_Frame_format.md"
+   ],
+   [
+    "LZ4 Block Format",
+    "https://raw.githubusercontent.com/lz4/lz4/dev/doc/lz4_Block_format.md"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What identifies the frame?",
+   "a": "The first four bytes are `04 22 4D 18`, the little-endian encoding of `0x184D2204`."
+  },
+  {
+   "q": "How does a block say it is stored without compression?",
+   "a": "The high bit of its 32-bit size word is set. The remaining 31 bits give the number of stored bytes."
+  },
+  {
+   "q": "What is a sequence token?",
+   "a": "Its high nibble gives the literal length code and its low nibble gives the match length code (with 4 added for a match). A nibble value of 15 signals extra length bytes."
+  },
+  {
+   "q": "What does an offset of four mean here?",
+   "a": "Start four bytes back from the next output position. Because copying may read bytes just written, an 8-byte match at offset 4 repeats `ABCD` twice."
+  },
+  {
+   "q": "What do the checksums cover?",
+   "a": "All three use seed-zero XXH32: the header stores bits 8–15 of the descriptor hash, the block checksum covers stored block bytes and the content checksum covers decoded output."
+  },
+  {
+   "q": "How does a frame end?",
+   "a": "A four-byte zero block size ends the block stream. The content checksum follows if `FLG` enables it."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "LZ4 Frame Format",
+   "https://raw.githubusercontent.com/lz4/lz4/dev/doc/lz4_Frame_format.md",
+   "raw.githubusercontent.com"
+  ],
+  [
+   "LZ4 Block Format",
+   "https://raw.githubusercontent.com/lz4/lz4/dev/doc/lz4_Block_format.md",
+   "raw.githubusercontent.com"
+  ],
+  [
+   "xxHash specification",
+   "https://raw.githubusercontent.com/Cyan4973/xxHash/dev/doc/xxhash_spec.md",
+   "raw.githubusercontent.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/lz4.hexpat"
+ ],
+ "posters": [
+  "lz4"
+ ],
+ "home": []
+}

@@ -1,0 +1,344 @@
+{
+ "name": "exFAT",
+ "category": "disks",
+ "exts": [
+  "img",
+  "exfat"
+ ],
+ "mime": "application/octet-stream",
+ "summary": "Microsoft’s Extended File Allocation Table (`exFAT`) replaces legacy FAT32 limits with 64-bit volume lengths and file sizes, power-of-two sector and cluster shifts, a cluster allocation bitmap, a 12-sector checksummed boot region and UTF-16LE directory entries.",
+ "sampleNote": "This sample (`sample_exfat_boot.bin`, 512 bytes) is a cut-out of sector 0 (Main Boot Sector, bytes 0 to 511) taken from a full 4 MiB (4,194,304-byte, 8,192-sector, 1,020-cluster) synthetic exFAT volume. Because the remaining 11 boot-region sectors, backup boot region, FAT, allocation bitmap, up-case table and root directory are omitted, this cut-out cannot be opened as a disk. Opening a volume image of your own shows its raw bytes; this sheet has no built-in parser for other exFAT images.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample_exfat_boot.bin",
+   "label": "Sector 0 (Main Boot Sector) cut-out from a 4 MiB volume (512 bytes)",
+   "bytes": 512,
+   "b64": "63aQRVhGQVQgICAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAYAAAACAAAACAAAAD8AwAABAAAAHhWNBIAAQAACQMBgAAAAAAAAAAA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0Vao=",
+   "model": {
+    "fmt": "exfat",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 3,
+      "k": "hdr",
+      "name": "JumpBoot",
+      "val": "EB 76 90",
+      "desc": "Mandatory x86 jump instruction.",
+      "gi": 0
+     },
+     {
+      "o": 3,
+      "n": 8,
+      "k": "sig",
+      "name": "FileSystemName",
+      "val": "EXFAT   ",
+      "desc": "8-byte ASCII signature ('EXFAT' + 3 spaces).",
+      "gi": 0
+     },
+     {
+      "o": 11,
+      "n": 53,
+      "k": "gap",
+      "name": "MustBeZero",
+      "val": "53 zero bytes",
+      "desc": "Covers the legacy FAT12/16/32 BPB range to help prevent older FAT drivers from mistaking the sector for a valid FAT BPB.",
+      "gi": 0
+     },
+     {
+      "o": 64,
+      "n": 8,
+      "k": "len",
+      "name": "PartitionOffset",
+      "val": "0 (ignore this field)",
+      "desc": "64-bit media-relative starting sector; 0 is a sentinel telling implementations to ignore this field.",
+      "gi": 1
+     },
+     {
+      "o": 72,
+      "n": 8,
+      "k": "len",
+      "name": "VolumeLength",
+      "val": "8,192 sectors (4 MiB)",
+      "desc": "64-bit total sector count of the full volume.",
+      "gi": 1
+     },
+     {
+      "o": 80,
+      "n": 4,
+      "k": "len",
+      "name": "FatOffset",
+      "val": "Sector 24",
+      "desc": "Sector offset of the first FAT (after Main and Backup boot regions).",
+      "gi": 1
+     },
+     {
+      "o": 84,
+      "n": 4,
+      "k": "len",
+      "name": "FatLength",
+      "val": "8 sectors",
+      "desc": "Length of each FAT in sectors.",
+      "gi": 1
+     },
+     {
+      "o": 88,
+      "n": 4,
+      "k": "len",
+      "name": "ClusterHeapOffset",
+      "val": "Sector 32",
+      "desc": "Sector offset where cluster 2 begins.",
+      "gi": 1
+     },
+     {
+      "o": 92,
+      "n": 4,
+      "k": "len",
+      "name": "ClusterCount",
+      "val": "1,020 clusters",
+      "desc": "Total number of clusters in the cluster heap.",
+      "gi": 1
+     },
+     {
+      "o": 96,
+      "n": 4,
+      "k": "hdr",
+      "name": "FirstClusterOfRootDirectory",
+      "val": "Cluster 4",
+      "desc": "First cluster of the root directory.",
+      "gi": 1
+     },
+     {
+      "o": 100,
+      "n": 4,
+      "k": "hdr",
+      "name": "VolumeSerialNumber",
+      "val": "0x12345678",
+      "desc": "32-bit volume serial number.",
+      "gi": 2
+     },
+     {
+      "o": 104,
+      "n": 2,
+      "k": "hdr",
+      "name": "FileSystemRevision",
+      "val": "1.0 (0x0100)",
+      "desc": "exFAT revision (minor byte 0, major byte 1).",
+      "gi": 2
+     },
+     {
+      "o": 106,
+      "n": 2,
+      "k": "hdr",
+      "name": "VolumeFlags",
+      "val": "0x0000",
+      "desc": "Volume state flags (excluded from boot checksum).",
+      "gi": 2
+     },
+     {
+      "o": 108,
+      "n": 1,
+      "k": "len",
+      "name": "BytesPerSectorShift",
+      "val": "9 (512 bytes)",
+      "desc": "Log2 bytes per sector (2 to the power of 9 = 512).",
+      "gi": 2
+     },
+     {
+      "o": 109,
+      "n": 1,
+      "k": "len",
+      "name": "SectorsPerClusterShift",
+      "val": "3 (8 sectors = 4 KiB)",
+      "desc": "Log2 sectors per cluster (2 to the power of 3 = 8).",
+      "gi": 2
+     },
+     {
+      "o": 110,
+      "n": 1,
+      "k": "len",
+      "name": "NumberOfFats",
+      "val": "1 FAT",
+      "desc": "Count of FATs (1 for standard exFAT, 2 for TexFAT).",
+      "gi": 2
+     },
+     {
+      "o": 111,
+      "n": 1,
+      "k": "hdr",
+      "name": "DriveSelect",
+      "val": "0x80",
+      "desc": "Extended INT 13h drive number.",
+      "gi": 2
+     },
+     {
+      "o": 112,
+      "n": 1,
+      "k": "hdr",
+      "name": "PercentInUse",
+      "val": "0%",
+      "desc": "Estimated percentage of allocated clusters (excluded from boot checksum).",
+      "gi": 2
+     },
+     {
+      "o": 113,
+      "n": 7,
+      "k": "gap",
+      "name": "Reserved",
+      "val": "7 zero bytes",
+      "desc": "Reserved zero bytes.",
+      "gi": 2
+     },
+     {
+      "o": 120,
+      "n": 390,
+      "k": "gap",
+      "name": "BootCode",
+      "val": "390 bytes of 0xF4 (HLT)",
+      "desc": "Unused BootCode filled with 0xF4 per exFAT specification Section 3.1.19.",
+      "gi": 3
+     },
+     {
+      "o": 510,
+      "n": 2,
+      "k": "sig",
+      "name": "BootSignature",
+      "val": "0x55 0xAA",
+      "desc": "Mandatory 2-byte end-of-sector signature (0xAA55).",
+      "gi": 3
+     }
+    ],
+    "groups": [
+     {
+      "name": "Boot header and FAT guard",
+      "o": 0,
+      "n": 64,
+      "fs": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "Volume geometry",
+      "o": 64,
+      "n": 36,
+      "fs": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ]
+     },
+     {
+      "name": "Volume identity and shifts",
+      "o": 100,
+      "n": 20,
+      "fs": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ]
+     },
+     {
+      "name": "Boot code and signature",
+      "o": 120,
+      "n": 392,
+      "fs": [
+       19,
+       20
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 64,
+      "say": "Bytes 0–63 open with EB 76 90, 'EXFAT   ' and 53 zero bytes that blank out the old FAT BPB area."
+     },
+     {
+      "o": 64,
+      "n": 36,
+      "say": "Bytes 64–99 define PartitionOffset (0, ignored), the 64-bit volume length (8,192 sectors = 4 MiB), FAT at sector 24, cluster heap at sector 32, 1,020 clusters and root directory at cluster 4."
+     },
+     {
+      "o": 100,
+      "n": 20,
+      "say": "Bytes 100–119 store serial 0x12345678, revision 1.0, power-of-two shifts (2 to the power of 9 = 512 B/sector, 2 to the power of 3 = 8 sectors/cluster) and 1 FAT."
+     },
+     {
+      "o": 120,
+      "n": 392,
+      "say": "Bytes 120–511 end with 390 bytes of 0xF4 (HLT) boot-code fill and the mandatory 0x55 0xAA signature."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Microsoft exFAT File System Specification (Microsoft Learn), Section 3.1 (Main Boot Sector, Table 4) and Section 3.3 (Boot Checksum)."
+  ],
+  "mapped": [
+   "`JumpBoot` (`EB 76 90`), `FileSystemName` (`EXFAT   `) and 53 zero bytes (`MustBeZero`) covering the legacy FAT BPB range.",
+   "64-bit `PartitionOffset` (`0`, ignored) and `VolumeLength` (`8,192` sectors), `FatOffset` (sector 24), `FatLength` (`8` sectors), `ClusterHeapOffset` (sector 32), `ClusterCount` (`1,020`) and `FirstClusterOfRootDirectory` (cluster 4).",
+   "`VolumeSerialNumber` (`0x12345678`), `FileSystemRevision` `1.0`, `BytesPerSectorShift` (`9`, 512 bytes), `SectorsPerClusterShift` (`3`, 8 sectors = 4 KiB), `NumberOfFats` (`1`), 390 bytes of `0xF4` `BootCode` fill and `BootSignature` (`0x55 0xAA`)."
+  ],
+  "limits": [
+   "Bytes 11 to 63 (`MustBeZero`) blank out the legacy FAT BPB range to help prevent older FAT12/16/32 drivers from mistaking the sector for a valid FAT BPB.",
+   "Sector and cluster sizes are stored as base-2 exponents (`BytesPerSectorShift` 9 to 12 for 512 to 4,096 bytes; combined shifts at most 25, capping cluster size at 32 MiB).",
+   "The full Main Boot Region spans 12 sectors (sectors 0 to 11), ending with a 32-bit rotating checksum repeated across sector 11; a full Backup Boot Region follows at sectors 12 to 23.",
+   "This sample is a 512-byte cut-out (sector 0) from a 4 MiB volume and cannot be opened as a disk.",
+   "This sheet maps its built-in generated sample only. Opening another volume image shows raw bytes."
+  ],
+  "links": [
+   [
+    "Microsoft exFAT File System Specification",
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why are bytes 11 to 63 required to be zero?",
+   "a": "They overlap the BIOS Parameter Block of FAT12, FAT16 and FAT32. The zero bytes help prevent older FAT drivers from mistaking the sector for a valid FAT BPB."
+  },
+  {
+   "q": "How does exFAT store sector and cluster sizes?",
+   "a": "As base-2 exponents: `BytesPerSectorShift = 9` means 2 to the power of 9 = 512 bytes per sector, and `SectorsPerClusterShift = 3` means 2 to the power of 3 = 8 sectors (4,096 bytes) per cluster."
+  },
+  {
+   "q": "Why does exFAT need only one FAT by default?",
+   "a": "The Allocation Bitmap tracks allocation. When a contiguous allocation is marked `NoFatChain=1`, its cluster run is inferred without consulting the FAT (a FAT chain can still describe contiguous clusters, and the root directory uses an active-FAT chain)."
+  },
+  {
+   "q": "Does exFAT include a checksum?",
+   "a": "Yes, for metadata: sector 11 of the 12-sector boot region repeats a 32-bit rotating checksum over sectors 0 to 10 (excluding `VolumeFlags` and `PercentInUse`), directory entry sets carry 16-bit checksums, and the Up-case Table carries a 32-bit checksum. File data itself is not checksummed."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Microsoft exFAT File System Specification",
+   "https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification",
+   "learn.microsoft.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/DFIR/exFAT.hexpat",
+  "patterns/fs/exfat.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

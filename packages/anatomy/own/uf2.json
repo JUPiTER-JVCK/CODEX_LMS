@@ -1,0 +1,293 @@
+{
+ "name": "UF2",
+ "category": "executables",
+ "exts": [
+  "uf2"
+ ],
+ "mime": "application/octet-stream",
+ "summary": "USB Flashing Format (UF2) uses self-contained 512-byte blocks. Each block carries three magic words, a target address, block numbering and space for up to 476 bytes of payload.",
+ "sampleNote": "A 512-byte UF2 block made for this book carrying four ASCII bytes (`WAVE`) with RP2040 family ID `0xE48BFF56`. Read it, do not run it and do not flash it. Opening a `.uf2` file of your own shows its raw bytes; this sheet has no built-in parser for other UF2 files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.uf2",
+   "label": "One 512-byte block (4-byte text payload)",
+   "bytes": 512,
+   "b64": "VUYyCldRXZ4AIAAAAAAAEAQAAAAAAAAAAQAAAFb/i+RXQVZFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADBvsQo=",
+   "model": {
+    "fmt": "uf2",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "First magic",
+      "val": "0x0A324655",
+      "desc": "The bytes spell UF2 followed by LF.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 4,
+      "k": "sig",
+      "name": "Second magic",
+      "val": "0x9E5D5157",
+      "desc": "Second word of the block signature.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 4,
+      "k": "hdr",
+      "name": "Flags",
+      "val": "0x00002000",
+      "desc": "Declares a family ID.",
+      "gi": 0,
+      "bits": [
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Not main flash",
+        "desc": "Marks a block to skip when writing main flash.",
+        "vals": {}
+       },
+       {
+        "at": 12,
+        "w": 1,
+        "name": "File container",
+        "desc": "Marks a file-container block.",
+        "vals": {}
+       },
+       {
+        "at": 13,
+        "w": 1,
+        "name": "Family ID present",
+        "desc": "The last header word names a device family.",
+        "vals": {
+         "1": "Present"
+        }
+       },
+       {
+        "at": 14,
+        "w": 1,
+        "name": "MD5 present",
+        "desc": "The block carries an MD5 extension.",
+        "vals": {}
+       },
+       {
+        "at": 15,
+        "w": 1,
+        "name": "Extension tags",
+        "desc": "The block carries extension tags.",
+        "vals": {}
+       }
+      ],
+      "le": true
+     },
+     {
+      "o": 12,
+      "n": 4,
+      "k": "len",
+      "name": "Target address",
+      "val": "0x10000000",
+      "desc": "Example destination address in the record.",
+      "gi": 0
+     },
+     {
+      "o": 16,
+      "n": 4,
+      "k": "len",
+      "name": "Payload size",
+      "val": "4 bytes",
+      "desc": "Number of bytes before the padding.",
+      "gi": 0
+     },
+     {
+      "o": 20,
+      "n": 4,
+      "k": "hdr",
+      "name": "Block number",
+      "val": "Block 0",
+      "desc": "Zero-based sequence number.",
+      "gi": 0
+     },
+     {
+      "o": 24,
+      "n": 4,
+      "k": "len",
+      "name": "Total blocks",
+      "val": "1 block",
+      "desc": "Total number of blocks in this file.",
+      "gi": 0
+     },
+     {
+      "o": 28,
+      "n": 4,
+      "k": "hdr",
+      "name": "Family ID",
+      "val": "0xE48BFF56 (RP2040)",
+      "desc": "Family named by the flag.",
+      "gi": 0
+     },
+     {
+      "o": 32,
+      "n": 4,
+      "k": "dat",
+      "name": "Payload",
+      "val": "WAVE",
+      "desc": "Four illustrative text bytes.",
+      "gi": 1
+     },
+     {
+      "o": 36,
+      "n": 472,
+      "k": "gap",
+      "name": "Padding",
+      "val": "472 zero bytes",
+      "desc": "Fills the rest of the 476-byte data area.",
+      "gi": 1
+     },
+     {
+      "o": 508,
+      "n": 4,
+      "k": "sig",
+      "name": "End magic",
+      "val": "0x0AB16F30",
+      "desc": "Required word at the end of the block.",
+      "gi": 2
+     }
+    ],
+    "groups": [
+     {
+      "name": "UF2 block header",
+      "o": 0,
+      "n": 32,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "name": "Block data area",
+      "o": 32,
+      "n": 476,
+      "fs": [
+       8,
+       9
+      ]
+     },
+     {
+      "name": "End magic",
+      "o": 508,
+      "n": 4,
+      "fs": [
+       10
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 32,
+      "say": "Read both initial magic words, the family flag and the four-byte payload size."
+     },
+     {
+      "o": 32,
+      "n": 476,
+      "say": "Take the four payload bytes and skip the padding."
+     },
+     {
+      "o": 508,
+      "n": 4,
+      "say": "Confirm the final magic word at byte 508."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Microsoft UF2 format documentation and family ID registry. Files use `.uf2` and the generic binary media type `application/octet-stream`. This sample is for reading: read it, do not run it and do not flash it."
+  ],
+  "mapped": [
+   "32-byte header: two little-endian start magic words, flags, target address (`0x10000000`), payload length (4), block index/count and family ID (`0xE48BFF56`).",
+   "476-byte data region holding the four-byte payload (`WAVE`) followed by 472 zero padding bytes.",
+   "4-byte final magic word at offset 508."
+  ],
+  "limits": [
+   "A block reserves 476 bytes between the header and final magic; the payload size says how many bytes to read, and flagged extensions can occupy part of that space.",
+   "The family-ID flag makes the last header word a board family identifier so a bootloader can ignore blocks meant for other chips.",
+   "The optional MD5 extension flag is clear in this sample.",
+   "This sheet maps its built-in generated sample only. Opening another UF2 file shows raw bytes."
+  ],
+  "links": [
+   [
+    "Microsoft UF2 format and tools",
+    "https://github.com/microsoft/uf2"
+   ],
+   [
+    "Microsoft UF2 family ID registry",
+    "https://raw.githubusercontent.com/microsoft/uf2/master/utils/uf2families.json"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "How is a block recognised?",
+   "a": "It has two little-endian magic words at offsets 0 and 4 and a final magic word at offset 508."
+  },
+  {
+   "q": "Which field gives the destination?",
+   "a": "The four-byte target address. The payload length gives how many bytes belong at that address."
+  },
+  {
+   "q": "Why are there block numbers?",
+   "a": "The block number and total count let a bootloader confirm it has received every block even when blocks arrive out of order."
+  },
+  {
+   "q": "What follows the payload in this sample?",
+   "a": "Zero padding fills the remaining 472 bytes of the data region up to the final magic word at byte 508."
+  },
+  {
+   "q": "What does the family ID mean here?",
+   "a": "With the family-ID flag set, `0xE48BFF56` identifies RP2040."
+  },
+  {
+   "q": "Should I load this file onto a board?",
+   "a": "No. Read it, do not run it and do not flash it: the payload is four plain text bytes for inspecting the block layout."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Microsoft UF2 format and tools",
+   "https://github.com/microsoft/uf2",
+   "github.com"
+  ],
+  [
+   "Microsoft UF2 family ID registry",
+   "https://raw.githubusercontent.com/microsoft/uf2/master/utils/uf2families.json",
+   "raw.githubusercontent.com"
+  ],
+  [
+   "IANA media type registry",
+   "https://www.iana.org/assignments/media-types/media-types.xml",
+   "iana.org"
+  ]
+ ],
+ "imhex": [
+  "patterns/uf2.hexpat"
+ ],
+ "posters": [
+  "uf2"
+ ],
+ "home": []
+}

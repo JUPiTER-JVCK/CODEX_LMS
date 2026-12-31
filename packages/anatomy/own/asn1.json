@@ -1,0 +1,347 @@
+{
+ "name": "ASN.1",
+ "category": "data",
+ "exts": [
+  "der",
+  "asn1"
+ ],
+ "mime": "application/octet-stream",
+ "summary": "Abstract Syntax Notation One (ASN.1) defines data structures independently of a machine’s byte order. Distinguished Encoding Rules (DER) encode every value as a canonical tag, definite length and value (TLV) sequence.",
+ "sampleNote": "A 21-byte ASN.1 DER `SEQUENCE` made for this book holding five primitive values (`INTEGER`, `BOOLEAN`, `OCTET STRING`, `UTF8String` and `NULL`). Opening a `.der` file of your own shows its raw bytes; this sheet has no built-in parser for other ASN.1 files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.der",
+   "label": "DER SEQUENCE with 5 primitive values (21 bytes)",
+   "bytes": 21,
+   "b64": "MBMCASoBAf8EBUNPREVYDAJIaQUA",
+   "model": {
+    "fmt": "asn1",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 1,
+      "k": "hdr",
+      "name": "SEQUENCE tag",
+      "val": "0x30 (Universal, constructed, tag 16)",
+      "desc": "Identifies a DER SEQUENCE containing ordered TLV elements.",
+      "gi": 0,
+      "bits": [
+       {
+        "at": 0,
+        "w": 5,
+        "name": "Tag number",
+        "desc": "Universal tag 16 is SEQUENCE.",
+        "vals": {
+         "16": "SEQUENCE"
+        }
+       },
+       {
+        "at": 5,
+        "w": 1,
+        "name": "Constructed",
+        "desc": "1 means the value holds nested TLVs.",
+        "vals": {
+         "1": "Constructed"
+        }
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Class",
+        "desc": "00 selects the Universal tag class.",
+        "vals": {
+         "0": "Universal"
+        }
+       }
+      ]
+     },
+     {
+      "o": 1,
+      "n": 1,
+      "k": "len",
+      "name": "SEQUENCE length",
+      "val": "19 bytes",
+      "desc": "Definite short-form length of the nested elements.",
+      "gi": 0
+     },
+     {
+      "o": 2,
+      "n": 1,
+      "k": "hdr",
+      "name": "INTEGER tag",
+      "val": "0x02 (Universal, primitive, tag 2)",
+      "desc": "Starts an INTEGER value.",
+      "gi": 1
+     },
+     {
+      "o": 3,
+      "n": 1,
+      "k": "len",
+      "name": "INTEGER length",
+      "val": "1 byte",
+      "desc": "Definite length of the integer value.",
+      "gi": 1
+     },
+     {
+      "o": 4,
+      "n": 1,
+      "k": "dat",
+      "name": "INTEGER value",
+      "val": "42",
+      "desc": "Minimal big-endian two's-complement encoding of 42.",
+      "gi": 1
+     },
+     {
+      "o": 5,
+      "n": 1,
+      "k": "hdr",
+      "name": "BOOLEAN tag",
+      "val": "0x01 (Universal, primitive, tag 1)",
+      "desc": "Starts a BOOLEAN value.",
+      "gi": 2
+     },
+     {
+      "o": 6,
+      "n": 1,
+      "k": "len",
+      "name": "BOOLEAN length",
+      "val": "1 byte",
+      "desc": "A BOOLEAN always occupies one content byte.",
+      "gi": 2
+     },
+     {
+      "o": 7,
+      "n": 1,
+      "k": "dat",
+      "name": "BOOLEAN value",
+      "val": "0xFF (TRUE)",
+      "desc": "DER requires 0xFF for TRUE; BER allows any non-zero byte.",
+      "gi": 2
+     },
+     {
+      "o": 8,
+      "n": 1,
+      "k": "hdr",
+      "name": "OCTET STRING tag",
+      "val": "0x04 (Universal, primitive, tag 4)",
+      "desc": "Starts a raw byte string.",
+      "gi": 3
+     },
+     {
+      "o": 9,
+      "n": 1,
+      "k": "len",
+      "name": "OCTET STRING length",
+      "val": "5 bytes",
+      "desc": "Byte length of the octet string.",
+      "gi": 3
+     },
+     {
+      "o": 10,
+      "n": 5,
+      "k": "dat",
+      "name": "OCTET STRING value",
+      "val": "CODEX",
+      "desc": "Five bytes: 43 4F 44 45 58.",
+      "gi": 3
+     },
+     {
+      "o": 15,
+      "n": 1,
+      "k": "hdr",
+      "name": "UTF8String tag",
+      "val": "0x0C (Universal, primitive, tag 12)",
+      "desc": "Starts a UTF-8 text string.",
+      "gi": 4
+     },
+     {
+      "o": 16,
+      "n": 1,
+      "k": "len",
+      "name": "UTF8String length",
+      "val": "2 bytes",
+      "desc": "Byte count of the UTF-8 string.",
+      "gi": 4
+     },
+     {
+      "o": 17,
+      "n": 2,
+      "k": "str",
+      "name": "UTF8String value",
+      "val": "Hi",
+      "desc": "Two UTF-8 characters.",
+      "gi": 4
+     },
+     {
+      "o": 19,
+      "n": 1,
+      "k": "hdr",
+      "name": "NULL tag",
+      "val": "0x05 (Universal, primitive, tag 5)",
+      "desc": "Starts a NULL value.",
+      "gi": 5
+     },
+     {
+      "o": 20,
+      "n": 1,
+      "k": "len",
+      "name": "NULL length",
+      "val": "0 bytes",
+      "desc": "NULL always has zero content bytes.",
+      "gi": 5
+     }
+    ],
+    "groups": [
+     {
+      "name": "SEQUENCE header",
+      "o": 0,
+      "n": 2,
+      "fs": [
+       0,
+       1
+      ]
+     },
+     {
+      "name": "INTEGER (42)",
+      "o": 2,
+      "n": 3,
+      "fs": [
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "BOOLEAN (TRUE)",
+      "o": 5,
+      "n": 3,
+      "fs": [
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "name": "OCTET STRING (CODEX)",
+      "o": 8,
+      "n": 7,
+      "fs": [
+       8,
+       9,
+       10
+      ]
+     },
+     {
+      "name": "UTF8String (Hi)",
+      "o": 15,
+      "n": 4,
+      "fs": [
+       11,
+       12,
+       13
+      ]
+     },
+     {
+      "name": "NULL",
+      "o": 19,
+      "n": 2,
+      "fs": [
+       14,
+       15
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 2,
+      "say": "Read the outer constructed SEQUENCE tag (0x30) and its 19-byte definite length."
+     },
+     {
+      "o": 2,
+      "n": 6,
+      "say": "Each element is a tag, definite length and value. 0x02 01 2A encodes INTEGER 42."
+     },
+     {
+      "o": 8,
+      "n": 11,
+      "say": "Raw bytes use OCTET STRING (0x04) and text uses UTF8String (0x0C)."
+     },
+     {
+      "o": 19,
+      "n": 2,
+      "say": "NULL (0x05 00) carries no value bytes and closes the SEQUENCE."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: ITU-T Recommendation X.690 (ASN.1 encoding rules: BER, CER and DER) and the Microsoft Win32 DER encoding reference. Generic binary DER files commonly use `.der` and `application/octet-stream` (X.509 certificates use `application/x-x509-ca-cert`)."
+  ],
+  "mapped": [
+   "Outer constructed `SEQUENCE` (`0x30`) with definite short-form length (19 bytes).",
+   "`INTEGER` (`0x02`, value `42`), `BOOLEAN` (`0x01`, value `0xFF` for `TRUE`), `OCTET STRING` (`0x04`, `CODEX`), `UTF8String` (`0x0C`, `Hi`) and `NULL` (`0x05`, length 0)."
+  ],
+  "limits": [
+   "DER requires definite lengths, minimal integer encodings, `0xFF` for `BOOLEAN TRUE` and sorted elements in `SET` / `SET OF`.",
+   "BER (Basic Encoding Rules) is more permissive: it allows indefinite lengths terminated by `00 00`, non-minimal lengths, constructed strings and any non-zero byte for `BOOLEAN TRUE`.",
+   "This sample uses short-form lengths and single-byte Universal tags only.",
+   "This sheet maps its built-in generated sample only. Opening another ASN.1 file shows raw bytes."
+  ],
+  "links": [
+   [
+    "ITU-T X.690, ASN.1 encoding rules (BER, CER, DER)",
+    "https://www.itu.int/itu-t/recommendations/rec.aspx?rec=x.690"
+   ],
+   [
+    "Microsoft Learn, DER encoding of ASN.1 types",
+    "https://learn.microsoft.com/en-us/windows/win32/seccertenroll/about-der-encoding-of-asn-1-types"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "How does DER differ from BER?",
+   "a": "DER is a strict canonical subset of BER. Every valid value has one unique DER encoding, making it suitable for signatures, whereas BER allows multiple encodings including indefinite lengths (`80` … `00 00`)."
+  },
+  {
+   "q": "What are the bits inside a tag byte?",
+   "a": "Bits 7–6 give the class (`00` Universal, `01` Application, `10` Context-specific, `11` Private), bit 5 marks primitive (`0`) or constructed (`1`), and bits 4–0 give the tag number (`0`–`30`, with `31` reserved for multi-byte tags)."
+  },
+  {
+   "q": "Why is `BOOLEAN TRUE` encoded as `0xFF`?",
+   "a": "BER allows any non-zero byte, but DER restricts `TRUE` to `0xFF` so two encoders always produce identical bytes."
+  },
+  {
+   "q": "What does `05 00` mean?",
+   "a": "Universal primitive tag 5 is `NULL`, which always has zero length and no content bytes."
+  },
+  {
+   "q": "Does DER include a checksum?",
+   "a": "No. Integrity is normally provided by an outer signature or hash."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "ITU-T X.690, ASN.1 encoding rules (BER, CER, DER)",
+   "https://www.itu.int/itu-t/recommendations/rec.aspx?rec=x.690",
+   "itu.int"
+  ],
+  [
+   "Microsoft Learn, DER encoding of ASN.1 types",
+   "https://learn.microsoft.com/en-us/windows/win32/seccertenroll/about-der-encoding-of-asn-1-types",
+   "learn.microsoft.com"
+  ]
+ ],
+ "imhex": [],
+ "posters": [
+  "asn1"
+ ],
+ "home": []
+}

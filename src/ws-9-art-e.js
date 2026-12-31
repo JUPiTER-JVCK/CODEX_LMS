@@ -62,6 +62,20 @@
     return o + text(210, 172, '33 bytes of a PNG file', 'tx mid') + text(650, 172, '20 × 12 pixels', 'tx mid');
   };
 
+  SC['file-reference'] = function () {
+    // 135 formats arranged as a 17-column shelf map (7 full rows + 16), coloured by book category
+    var G = [['Sound (9)', 9, 'a'], ['Images (25)', 25, 'b'], ['Video (7)', 7, 'c'], ['Codecs (6)', 6, 'ok'], ['File reference (88)', 88, 'mu3']], o = '', at = 0;
+    G.forEach(function (g, gi) {
+      range(g[1]).forEach(function () {
+        var c = at % 17, r = Math.floor(at / 17);
+        o += box(24 + c * 21, 14 + r * 18, 18, 14, g[2], 3);
+        at++;
+      });
+      o += box(430, 26 + gi * 24, 14, 14, g[2], 3) + text(452, 37 + gi * 24, g[0], 'tx');
+    });
+    return o + text(206, 174, '135 formats mapped byte by byte', 'tx mid');
+  };
+
   SC.codes = function () {
     // two-dimensional parity: the row and the column that disagree meet at the wrong bit
     var R = rnd(16), w = 9, h = 5, g = range(h).map(function () { return range(w).map(function () { return R() < 0.5 ? 0 : 1; }); }), hx = 5, hy = 2, o = '', X = function (c) { return 70 + c * 34; }, Y = function (r) { return 14 + r * 27; };

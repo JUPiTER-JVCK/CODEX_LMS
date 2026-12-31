@@ -642,7 +642,7 @@ def test_rfcs(browser):
         built_html = f.read()
     m = built_html.split('<script id="book-data" type="application/json">', 1)
     total_with_rfcs = len([c for c in json.loads(m[1].split('</script>', 1)[0])['chapters'] if c.get('rfcs')]) if len(m) == 2 else 0
-    check(total_with_rfcs == 40, 'C3: 40 chapters have an RFC list (%d)' % total_with_rfcs)
+    check(total_with_rfcs == 41, 'C3: 41 chapters have an RFC list (%d)' % total_with_rfcs)
 
 
 def test_bar_signal(browser):

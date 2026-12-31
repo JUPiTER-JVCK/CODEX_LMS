@@ -1,0 +1,265 @@
+{
+ "name": "MessagePack",
+ "category": "data",
+ "exts": [
+  "msgpack",
+  "mp"
+ ],
+ "mime": "application/vnd.msgpack",
+ "summary": "MessagePack is a compact binary serialisation format similar to JSON. It packs small integers, strings, arrays and maps into single-byte tagged headers without end markers or whitespace.",
+ "sampleNote": "A 13-byte MessagePack map made for this book encoding `{\"a\": 42, \"ok\": true, \"s\": \"hi\"}`. Opening a `.msgpack` file of your own shows its raw bytes; this sheet has no built-in parser for other MessagePack files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.msgpack",
+   "label": "fixmap with 3 pairs (13 bytes)",
+   "bytes": 13,
+   "b64": "g6FhKqJva8Ohc6JoaQ==",
+   "model": {
+    "fmt": "msgpack",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 1,
+      "k": "hdr",
+      "name": "fixmap(3)",
+      "val": "0x83 (3 key-value pairs)",
+      "desc": "High nibble 1000 selects fixmap; low nibble 3 gives the pair count.",
+      "gi": 0,
+      "bits": [
+       {
+        "at": 0,
+        "w": 4,
+        "name": "Count",
+        "desc": "Number of key-value pairs.",
+        "vals": {
+         "3": "3 pairs"
+        }
+       },
+       {
+        "at": 4,
+        "w": 4,
+        "name": "Format tag",
+        "desc": "1000 selects fixmap.",
+        "vals": {
+         "8": "fixmap"
+        }
+       }
+      ]
+     },
+     {
+      "o": 1,
+      "n": 1,
+      "k": "hdr",
+      "name": "fixstr(1)",
+      "val": "0xA1 (1-byte string)",
+      "desc": "101xxxxx marks a short UTF-8 string.",
+      "gi": 1
+     },
+     {
+      "o": 2,
+      "n": 1,
+      "k": "str",
+      "name": "Key",
+      "val": "a",
+      "desc": "UTF-8 key.",
+      "gi": 1
+     },
+     {
+      "o": 3,
+      "n": 1,
+      "k": "dat",
+      "name": "positive fixint",
+      "val": "42 (0x2A)",
+      "desc": "0xxxxxxx stores integers 0 to 127 in one byte.",
+      "gi": 1
+     },
+     {
+      "o": 4,
+      "n": 1,
+      "k": "hdr",
+      "name": "fixstr(2)",
+      "val": "0xA2 (2-byte string)",
+      "desc": "101xxxxx with length 2.",
+      "gi": 2
+     },
+     {
+      "o": 5,
+      "n": 2,
+      "k": "str",
+      "name": "Key",
+      "val": "ok",
+      "desc": "UTF-8 key.",
+      "gi": 2
+     },
+     {
+      "o": 7,
+      "n": 1,
+      "k": "dat",
+      "name": "true",
+      "val": "0xC3",
+      "desc": "Single-byte boolean true.",
+      "gi": 2
+     },
+     {
+      "o": 8,
+      "n": 1,
+      "k": "hdr",
+      "name": "fixstr(1)",
+      "val": "0xA1 (1-byte string)",
+      "desc": "101xxxxx with length 1.",
+      "gi": 3
+     },
+     {
+      "o": 9,
+      "n": 1,
+      "k": "str",
+      "name": "Key",
+      "val": "s",
+      "desc": "UTF-8 key.",
+      "gi": 3
+     },
+     {
+      "o": 10,
+      "n": 1,
+      "k": "hdr",
+      "name": "fixstr(2)",
+      "val": "0xA2 (2-byte string)",
+      "desc": "101xxxxx with length 2.",
+      "gi": 3
+     },
+     {
+      "o": 11,
+      "n": 2,
+      "k": "str",
+      "name": "Value",
+      "val": "hi",
+      "desc": "Two-byte UTF-8 string.",
+      "gi": 3
+     }
+    ],
+    "groups": [
+     {
+      "name": "Map header",
+      "o": 0,
+      "n": 1,
+      "fs": [
+       0
+      ]
+     },
+     {
+      "name": "Pair 1 (a: 42)",
+      "o": 1,
+      "n": 3,
+      "fs": [
+       1,
+       2,
+       3
+      ]
+     },
+     {
+      "name": "Pair 2 (ok: true)",
+      "o": 4,
+      "n": 4,
+      "fs": [
+       4,
+       5,
+       6
+      ]
+     },
+     {
+      "name": "Pair 3 (s: hi)",
+      "o": 8,
+      "n": 5,
+      "fs": [
+       7,
+       8,
+       9,
+       10
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 1,
+      "say": "0x83 opens a fixmap with three key-value pairs."
+     },
+     {
+      "o": 1,
+      "n": 3,
+      "say": "fixstr 'a' is paired with positive fixint 42 (0x2A) in one byte."
+     },
+     {
+      "o": 4,
+      "n": 4,
+      "say": "fixstr 'ok' maps to single-byte true (0xC3)."
+     },
+     {
+      "o": 8,
+      "n": 5,
+      "say": "fixstr 's' maps to fixstr 'hi'. No end marker is needed because the map header gave the pair count."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: MessagePack specification (`spec.md`). Files commonly use `.msgpack` or `.mp` and `application/vnd.msgpack`."
+  ],
+  "mapped": [
+   "1-byte `fixmap(3)` header (`0x83`) announcing three key-value pairs.",
+   "Key-value pairs using `fixstr`, positive `fixint` (`0x2A` = `42`) and single-byte `true` (`0xC3`)."
+  ],
+  "limits": [
+   "Multi-byte integers and floating-point values are big-endian.",
+   "Extension types (`0` to `127` for applications, `-128` to `-1` reserved, including timestamp `-1`) are not shown in this sample.",
+   "This sample uses single-byte `fix*` tags and `true` only.",
+   "This sheet maps its built-in generated sample only. Opening another MessagePack file shows raw bytes."
+  ],
+  "links": [
+   [
+    "MessagePack specification",
+    "https://github.com/msgpack/msgpack/blob/master/spec.md"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "Why is `{\"a\": 42, \"ok\": true, \"s\": \"hi\"}` only 13 bytes?",
+   "a": "Small containers and values embed their type and length or value directly inside the first byte (`0x83` for a 3-pair map, `0xA1` for a 1-byte string, `0x2A` for `42`)."
+  },
+  {
+   "q": "Does MessagePack use a closing delimiter?",
+   "a": "No. Arrays and maps declare their element or pair count in the header."
+  },
+  {
+   "q": "How is `0xC1` used?",
+   "a": "It is reserved and never used in valid MessagePack data."
+  },
+  {
+   "q": "What byte order do larger numbers use?",
+   "a": "Big-endian for `uint16`/`32`/`64`, `int16`/`32`/`64`, `float32`/`64` and multi-byte lengths."
+  },
+  {
+   "q": "How are binary blobs distinguished from strings?",
+   "a": "Strings use the `str` family (`fixstr`, `str 8/16/32`) and raw byte arrays use the `bin` family (`bin 8/16/32`)."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "MessagePack specification",
+   "https://github.com/msgpack/msgpack/blob/master/spec.md",
+   "github.com"
+  ]
+ ],
+ "imhex": [
+  "patterns/msgpack.hexpat"
+ ],
+ "posters": [],
+ "home": []
+}

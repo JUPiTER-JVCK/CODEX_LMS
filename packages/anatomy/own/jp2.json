@@ -1,0 +1,1019 @@
+{
+ "name": "JPEG 2000",
+ "category": "images",
+ "exts": [
+  "jp2",
+  "jpg2"
+ ],
+ "mime": "image/jp2",
+ "summary": "A JP2 file wraps a JPEG 2000 codestream in named boxes. The image header and colour information sit outside the codestream; coding parameters and tile data sit inside it.",
+ "sampleNote": "A 175-byte JP2 file made for this book holding four lossless 8-bit greyscale samples. Opening a JP2 file of your own shows its raw bytes; this sheet has no built-in parser for other JP2 files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.jp2",
+   "label": "2 × 2 greyscale (lossless 5/3)",
+   "bytes": 175,
+   "b64": "AAAADGpQICANCocKAAAAFGZ0eXBqcDIgAAAAAGpwMiAAAAAtanAyaAAAABZpaGRyAAAAAgAAAAIAAQcHAAAAAAAPY29scgEAAAAAABEAAABianAyY/9P/1EAKQAAAAAAAgAAAAIAAAAAAAAAAAAAAAIAAAACAAAAAAAAAAAAAQcBAf9SAAwAAAABAAAEBAAB/1wABEBA/5AACgAAAAAAFwAB/5PfgDAHo3UbUH//2Q==",
+   "model": {
+    "fmt": "jp2",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "len",
+      "name": "Box length",
+      "val": "12 bytes",
+      "desc": "Includes the box header.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 4,
+      "k": "hdr",
+      "name": "Box type",
+      "val": "jP followed by two spaces",
+      "desc": "Four-character box identifier.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 4,
+      "k": "sig",
+      "name": "Signature bytes",
+      "val": "0D 0A 87 0A",
+      "desc": "Fixed signature payload.",
+      "gi": 0
+     },
+     {
+      "o": 12,
+      "n": 4,
+      "k": "len",
+      "name": "Box length",
+      "val": "20 bytes",
+      "desc": "Includes the box header.",
+      "gi": 1
+     },
+     {
+      "o": 16,
+      "n": 4,
+      "k": "hdr",
+      "name": "Box type",
+      "val": "ftyp",
+      "desc": "Four-character box identifier.",
+      "gi": 1
+     },
+     {
+      "o": 20,
+      "n": 4,
+      "k": "hdr",
+      "name": "Brand",
+      "val": "jp2 followed by a space",
+      "desc": "Identifies the JP2 file format.",
+      "gi": 1
+     },
+     {
+      "o": 24,
+      "n": 4,
+      "k": "hdr",
+      "name": "Minor version",
+      "val": "0",
+      "desc": "JP2 Minor Version field.",
+      "gi": 1
+     },
+     {
+      "o": 28,
+      "n": 4,
+      "k": "hdr",
+      "name": "Compatibility",
+      "val": "jp2 followed by a space",
+      "desc": "Declares JP2 reader compatibility.",
+      "gi": 1
+     },
+     {
+      "o": 32,
+      "n": 4,
+      "k": "len",
+      "name": "Box length",
+      "val": "45 bytes",
+      "desc": "Includes the box header.",
+      "gi": 2
+     },
+     {
+      "o": 36,
+      "n": 4,
+      "k": "hdr",
+      "name": "Box type",
+      "val": "jp2h",
+      "desc": "Four-character box identifier.",
+      "gi": 2
+     },
+     {
+      "o": 40,
+      "n": 4,
+      "k": "len",
+      "name": "Box length",
+      "val": "22 bytes",
+      "desc": "Includes the box header.",
+      "gi": 3
+     },
+     {
+      "o": 44,
+      "n": 4,
+      "k": "hdr",
+      "name": "Box type",
+      "val": "ihdr",
+      "desc": "Four-character box identifier.",
+      "gi": 3
+     },
+     {
+      "o": 48,
+      "n": 4,
+      "k": "len",
+      "name": "Height",
+      "val": "2 px",
+      "desc": "Height of the image.",
+      "gi": 3
+     },
+     {
+      "o": 52,
+      "n": 4,
+      "k": "len",
+      "name": "Width",
+      "val": "2 px",
+      "desc": "Width of the image.",
+      "gi": 3
+     },
+     {
+      "o": 56,
+      "n": 2,
+      "k": "len",
+      "name": "Component count",
+      "val": "1 component",
+      "desc": "One greyscale component.",
+      "gi": 3
+     },
+     {
+      "o": 58,
+      "n": 1,
+      "k": "hdr",
+      "name": "Bits per component",
+      "val": "8-bit unsigned",
+      "desc": "Common precision and signedness.",
+      "gi": 3,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Signed",
+        "desc": "Set for signed samples.",
+        "vals": {
+         "0": "Unsigned",
+         "1": "Signed"
+        }
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Precision minus one",
+        "desc": "Add one to get the number of bits per sample.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 59,
+      "n": 1,
+      "k": "hdr",
+      "name": "Compression type",
+      "val": "7 (JPEG 2000)",
+      "desc": "Identifies the compression used.",
+      "gi": 3
+     },
+     {
+      "o": 60,
+      "n": 1,
+      "k": "hdr",
+      "name": "Unknown colour space",
+      "val": "0 (known)",
+      "desc": "The colour space is known.",
+      "gi": 3
+     },
+     {
+      "o": 61,
+      "n": 1,
+      "k": "hdr",
+      "name": "IP rights flag",
+      "val": "0 (absent)",
+      "desc": "No Intellectual Property box is declared.",
+      "gi": 3
+     },
+     {
+      "o": 62,
+      "n": 4,
+      "k": "len",
+      "name": "Box length",
+      "val": "15 bytes",
+      "desc": "Includes the box header.",
+      "gi": 4
+     },
+     {
+      "o": 66,
+      "n": 4,
+      "k": "hdr",
+      "name": "Box type",
+      "val": "colr",
+      "desc": "Four-character box identifier.",
+      "gi": 4
+     },
+     {
+      "o": 70,
+      "n": 1,
+      "k": "hdr",
+      "name": "Colour specification method",
+      "val": "1 (enumerated)",
+      "desc": "An enumerated colour space follows.",
+      "gi": 4
+     },
+     {
+      "o": 71,
+      "n": 1,
+      "k": "hdr",
+      "name": "Precedence",
+      "val": "0",
+      "desc": "Reserved. Writers set this to zero and readers ignore it.",
+      "gi": 4
+     },
+     {
+      "o": 72,
+      "n": 1,
+      "k": "hdr",
+      "name": "Approximation",
+      "val": "0",
+      "desc": "Writers set this to zero and readers ignore it.",
+      "gi": 4
+     },
+     {
+      "o": 73,
+      "n": 4,
+      "k": "hdr",
+      "name": "Enumerated colour space",
+      "val": "17 (greyscale)",
+      "desc": "The component is greyscale.",
+      "gi": 4
+     },
+     {
+      "o": 77,
+      "n": 4,
+      "k": "len",
+      "name": "Box length",
+      "val": "98 bytes",
+      "desc": "Includes the box header.",
+      "gi": 5
+     },
+     {
+      "o": 81,
+      "n": 4,
+      "k": "hdr",
+      "name": "Box type",
+      "val": "jp2c",
+      "desc": "Four-character box identifier.",
+      "gi": 5
+     },
+     {
+      "o": 85,
+      "n": 2,
+      "k": "sig",
+      "name": "SOC marker",
+      "val": "0xFF4F",
+      "desc": "JPEG 2000 codestream marker.",
+      "gi": 5
+     },
+     {
+      "o": 87,
+      "n": 2,
+      "k": "sig",
+      "name": "SIZ marker",
+      "val": "0xFF51",
+      "desc": "JPEG 2000 codestream marker.",
+      "gi": 6
+     },
+     {
+      "o": 89,
+      "n": 2,
+      "k": "len",
+      "name": "Marker segment length",
+      "val": "41 bytes",
+      "desc": "Includes this length field and excludes the marker code.",
+      "gi": 6
+     },
+     {
+      "o": 91,
+      "n": 2,
+      "k": "hdr",
+      "name": "Decoder capabilities",
+      "val": "0",
+      "desc": "No special capabilities are signalled.",
+      "gi": 6
+     },
+     {
+      "o": 93,
+      "n": 4,
+      "k": "len",
+      "name": "Reference grid X size",
+      "val": "2 grid units",
+      "desc": "Measured on the codestream reference grid.",
+      "gi": 6
+     },
+     {
+      "o": 97,
+      "n": 4,
+      "k": "len",
+      "name": "Reference grid Y size",
+      "val": "2 grid units",
+      "desc": "Measured on the codestream reference grid.",
+      "gi": 6
+     },
+     {
+      "o": 101,
+      "n": 4,
+      "k": "len",
+      "name": "Image X origin",
+      "val": "0 grid units",
+      "desc": "Measured on the codestream reference grid.",
+      "gi": 6
+     },
+     {
+      "o": 105,
+      "n": 4,
+      "k": "len",
+      "name": "Image Y origin",
+      "val": "0 grid units",
+      "desc": "Measured on the codestream reference grid.",
+      "gi": 6
+     },
+     {
+      "o": 109,
+      "n": 4,
+      "k": "len",
+      "name": "Tile X size",
+      "val": "2 grid units",
+      "desc": "Measured on the codestream reference grid.",
+      "gi": 6
+     },
+     {
+      "o": 113,
+      "n": 4,
+      "k": "len",
+      "name": "Tile Y size",
+      "val": "2 grid units",
+      "desc": "Measured on the codestream reference grid.",
+      "gi": 6
+     },
+     {
+      "o": 117,
+      "n": 4,
+      "k": "len",
+      "name": "Tile X origin",
+      "val": "0 grid units",
+      "desc": "Measured on the codestream reference grid.",
+      "gi": 6
+     },
+     {
+      "o": 121,
+      "n": 4,
+      "k": "len",
+      "name": "Tile Y origin",
+      "val": "0 grid units",
+      "desc": "Measured on the codestream reference grid.",
+      "gi": 6
+     },
+     {
+      "o": 125,
+      "n": 2,
+      "k": "len",
+      "name": "Codestream component count",
+      "val": "1 component",
+      "desc": "One SIZ component record follows.",
+      "gi": 6
+     },
+     {
+      "o": 127,
+      "n": 1,
+      "k": "hdr",
+      "name": "Component precision",
+      "val": "8-bit unsigned",
+      "desc": "Precision and signedness from SIZ.",
+      "gi": 6,
+      "bits": [
+       {
+        "at": 7,
+        "w": 1,
+        "name": "Signed",
+        "desc": "Set for signed samples.",
+        "vals": {
+         "0": "Unsigned",
+         "1": "Signed"
+        }
+       },
+       {
+        "at": 0,
+        "w": 7,
+        "name": "Precision minus one",
+        "desc": "Add one to get the number of bits per sample.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 128,
+      "n": 1,
+      "k": "len",
+      "name": "Horizontal sampling",
+      "val": "1 grid unit",
+      "desc": "Horizontal separation between component samples.",
+      "gi": 6
+     },
+     {
+      "o": 129,
+      "n": 1,
+      "k": "len",
+      "name": "Vertical sampling",
+      "val": "1 grid unit",
+      "desc": "Vertical separation between component samples.",
+      "gi": 6
+     },
+     {
+      "o": 130,
+      "n": 2,
+      "k": "sig",
+      "name": "COD marker",
+      "val": "0xFF52",
+      "desc": "JPEG 2000 codestream marker.",
+      "gi": 7
+     },
+     {
+      "o": 132,
+      "n": 2,
+      "k": "len",
+      "name": "Marker segment length",
+      "val": "12 bytes",
+      "desc": "Includes this length field and excludes the marker code.",
+      "gi": 7
+     },
+     {
+      "o": 134,
+      "n": 1,
+      "k": "hdr",
+      "name": "Coding style",
+      "val": "0x00",
+      "desc": "Uses default precincts and omits SOP and EPH markers.",
+      "gi": 7,
+      "bits": [
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Precinct sizes",
+        "desc": "Set when sizes are explicitly listed.",
+        "vals": {}
+       },
+       {
+        "at": 1,
+        "w": 1,
+        "name": "SOP",
+        "desc": "Allows start-of-packet markers.",
+        "vals": {}
+       },
+       {
+        "at": 2,
+        "w": 1,
+        "name": "EPH",
+        "desc": "Signals end-of-packet-header markers.",
+        "vals": {}
+       },
+       {
+        "at": 3,
+        "w": 5,
+        "name": "Reserved",
+        "desc": "Reserved coding-style bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 135,
+      "n": 1,
+      "k": "hdr",
+      "name": "Progression order",
+      "val": "LRCP",
+      "desc": "Layer, resolution, component, position.",
+      "gi": 7
+     },
+     {
+      "o": 136,
+      "n": 2,
+      "k": "len",
+      "name": "Quality layers",
+      "val": "1 layer",
+      "desc": "Number of quality layers.",
+      "gi": 7
+     },
+     {
+      "o": 138,
+      "n": 1,
+      "k": "hdr",
+      "name": "Multiple-component transform",
+      "val": "0 (off)",
+      "desc": "No component transform.",
+      "gi": 7
+     },
+     {
+      "o": 139,
+      "n": 1,
+      "k": "len",
+      "name": "Decomposition levels",
+      "val": "0 levels",
+      "desc": "One resolution level.",
+      "gi": 7
+     },
+     {
+      "o": 140,
+      "n": 1,
+      "k": "len",
+      "name": "Code-block width",
+      "val": "64 samples",
+      "desc": "The stored exponent offset is 4.",
+      "gi": 7
+     },
+     {
+      "o": 141,
+      "n": 1,
+      "k": "len",
+      "name": "Code-block height",
+      "val": "64 samples",
+      "desc": "The stored exponent offset is 4.",
+      "gi": 7
+     },
+     {
+      "o": 142,
+      "n": 1,
+      "k": "hdr",
+      "name": "Code-block style",
+      "val": "0x00",
+      "desc": "All optional code-block modes are clear.",
+      "gi": 7,
+      "bits": [
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Bypass",
+        "desc": "Selective arithmetic coding bypass.",
+        "vals": {}
+       },
+       {
+        "at": 1,
+        "w": 1,
+        "name": "Reset",
+        "desc": "Reset context probabilities on coding pass boundaries.",
+        "vals": {}
+       },
+       {
+        "at": 2,
+        "w": 1,
+        "name": "Termination",
+        "desc": "Terminate each coding pass.",
+        "vals": {}
+       },
+       {
+        "at": 3,
+        "w": 1,
+        "name": "Causal",
+        "desc": "Vertically causal context.",
+        "vals": {}
+       },
+       {
+        "at": 4,
+        "w": 1,
+        "name": "Predictable",
+        "desc": "Predictable termination.",
+        "vals": {}
+       },
+       {
+        "at": 5,
+        "w": 1,
+        "name": "Segmentation",
+        "desc": "Segmentation symbols.",
+        "vals": {}
+       },
+       {
+        "at": 6,
+        "w": 2,
+        "name": "Reserved",
+        "desc": "Reserved style bits.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 143,
+      "n": 1,
+      "k": "hdr",
+      "name": "Wavelet transform",
+      "val": "1 (reversible 5/3)",
+      "desc": "Selects the reversible transform.",
+      "gi": 7
+     },
+     {
+      "o": 144,
+      "n": 2,
+      "k": "sig",
+      "name": "QCD marker",
+      "val": "0xFF5C",
+      "desc": "JPEG 2000 codestream marker.",
+      "gi": 8
+     },
+     {
+      "o": 146,
+      "n": 2,
+      "k": "len",
+      "name": "Marker segment length",
+      "val": "4 bytes",
+      "desc": "Includes this length field and excludes the marker code.",
+      "gi": 8
+     },
+     {
+      "o": 148,
+      "n": 1,
+      "k": "hdr",
+      "name": "Quantisation style",
+      "val": "2 guard bits, no quantisation",
+      "desc": "Describes the default quantisation parameters.",
+      "gi": 8,
+      "bits": [
+       {
+        "at": 5,
+        "w": 3,
+        "name": "Guard bits",
+        "desc": "Number of guard bits.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 5,
+        "name": "Quantisation style",
+        "desc": "Selects the quantisation method.",
+        "vals": {
+         "0": "None"
+        }
+       }
+      ]
+     },
+     {
+      "o": 149,
+      "n": 1,
+      "k": "hdr",
+      "name": "Sub-band step size",
+      "val": "Exponent 8",
+      "desc": "Single exponent for the only sub-band.",
+      "gi": 8,
+      "bits": [
+       {
+        "at": 3,
+        "w": 5,
+        "name": "Exponent",
+        "desc": "Exponent for the sub-band.",
+        "vals": {}
+       },
+       {
+        "at": 0,
+        "w": 3,
+        "name": "Reserved",
+        "desc": "Unused bits for this quantisation style.",
+        "vals": {}
+       }
+      ]
+     },
+     {
+      "o": 150,
+      "n": 2,
+      "k": "sig",
+      "name": "SOT marker",
+      "val": "0xFF90",
+      "desc": "JPEG 2000 codestream marker.",
+      "gi": 9
+     },
+     {
+      "o": 152,
+      "n": 2,
+      "k": "len",
+      "name": "Marker segment length",
+      "val": "10 bytes",
+      "desc": "Includes this length field and excludes the marker code.",
+      "gi": 9
+     },
+     {
+      "o": 154,
+      "n": 2,
+      "k": "hdr",
+      "name": "Tile index",
+      "val": "Tile 0",
+      "desc": "Selects the sole tile.",
+      "gi": 9
+     },
+     {
+      "o": 156,
+      "n": 4,
+      "k": "len",
+      "name": "Tile-part length",
+      "val": "23 bytes",
+      "desc": "Counts from SOT to the end of the tile-part.",
+      "gi": 9
+     },
+     {
+      "o": 160,
+      "n": 1,
+      "k": "hdr",
+      "name": "Tile-part index",
+      "val": "Part 0",
+      "desc": "First tile-part of this tile.",
+      "gi": 9
+     },
+     {
+      "o": 161,
+      "n": 1,
+      "k": "len",
+      "name": "Tile-part count",
+      "val": "1 part",
+      "desc": "One part for this tile.",
+      "gi": 9
+     },
+     {
+      "o": 162,
+      "n": 2,
+      "k": "sig",
+      "name": "SOD marker",
+      "val": "0xFF93",
+      "desc": "JPEG 2000 codestream marker.",
+      "gi": 9
+     },
+     {
+      "o": 164,
+      "n": 9,
+      "k": "dat",
+      "name": "Coded packet",
+      "val": "9 bytes",
+      "desc": "Encoded packet header and body. This map treats them as one bit-stream region.",
+      "gi": 9
+     },
+     {
+      "o": 173,
+      "n": 2,
+      "k": "sig",
+      "name": "EOC marker",
+      "val": "0xFFD9",
+      "desc": "JPEG 2000 codestream marker.",
+      "gi": 10
+     }
+    ],
+    "groups": [
+     {
+      "name": "Signature box",
+      "o": 0,
+      "n": 12,
+      "fs": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "name": "File Type box",
+      "o": 12,
+      "n": 20,
+      "fs": [
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     {
+      "name": "JP2 Header superbox",
+      "o": 32,
+      "n": 8,
+      "fs": [
+       8,
+       9
+      ]
+     },
+     {
+      "name": "Image Header box",
+      "o": 40,
+      "n": 22,
+      "fs": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ]
+     },
+     {
+      "name": "Colour Specification box",
+      "o": 62,
+      "n": 15,
+      "fs": [
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ]
+     },
+     {
+      "name": "Contiguous Codestream box",
+      "o": 77,
+      "n": 10,
+      "fs": [
+       25,
+       26,
+       27
+      ]
+     },
+     {
+      "name": "SIZ segment",
+      "o": 87,
+      "n": 43,
+      "fs": [
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42
+      ]
+     },
+     {
+      "name": "COD segment",
+      "o": 130,
+      "n": 14,
+      "fs": [
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53
+      ]
+     },
+     {
+      "name": "QCD segment",
+      "o": 144,
+      "n": 6,
+      "fs": [
+       54,
+       55,
+       56,
+       57
+      ]
+     },
+     {
+      "name": "Tile-part and packet",
+      "o": 150,
+      "n": 23,
+      "fs": [
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64,
+       65
+      ]
+     },
+     {
+      "name": "End of codestream",
+      "o": 173,
+      "n": 2,
+      "fs": [
+       66
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 32,
+      "say": "Recognise JP2 by its fixed signature box, then read the brand."
+     },
+     {
+      "o": 32,
+      "n": 45,
+      "say": "Read the nested image and colour boxes to find a two-by-two greyscale image."
+     },
+     {
+      "o": 77,
+      "n": 73,
+      "say": "Follow the SOC marker and compare SIZ dimensions with the image header. COD and QCD set the coding defaults."
+     },
+     {
+      "o": 150,
+      "n": 25,
+      "say": "The SOT length ends the tile-part after the coded packet. EOC then closes the codestream."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: ITU-T T.800 (August 2002), Annex A for codestream markers and Annex I for JP2. RFC 3745 registers `.jp2` (preferred), `.jpg2` and `image/jp2`."
+  ],
+  "mapped": [
+   "Signature box (`jP  `), file type box (`ftyp`), and image header box (`jp2h`) with `ihdr` and `colr`.",
+   "Codestream box (`jp2c`) containing `SOC`, `SIZ`, `COD`, `QCD`, `SOT`, `SOD`, the 9-byte coded packet and `EOC`."
+  ],
+  "limits": [
+   "The usual `LBox` field counts the entire box; value 1 introduces an eight-byte `XLBox` length, and value 0 extends to end of file.",
+   "Part 1 defines reversible and irreversible coding paths; this sample uses the reversible 5/3 path with one tile-part and one component.",
+   "The map keeps the nine coded packet bytes together instead of assigning separate offsets to their bit-coded header and body.",
+   "The mapped boxes and codestream markers define lengths and fixed signatures, with no packet checksum.",
+   "This sheet maps its built-in generated sample only. Opening another JP2 file shows raw bytes."
+  ],
+  "links": [
+   [
+    "ITU-T T.800 (08/2002), core coding system PDF",
+    "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-T.800-200208-S!!PDF-E&type=items"
+   ],
+   [
+    "RFC 3745, MIME type registrations for JPEG 2000",
+    "https://www.rfc-editor.org/rfc/rfc3745"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "How do I recognise JP2?",
+   "a": "The first 12 bytes are `00 00 00 0C 6A 50 20 20 0D 0A 87 0A`. They form a complete signature box."
+  },
+  {
+   "q": "What is the difference between JP2 and a raw codestream?",
+   "a": "JP2 adds a signature box, a file type box and image metadata. A raw codestream begins directly with the `SOC` marker `FF 4F`, which JP2 wraps inside its `jp2c` box."
+  },
+  {
+   "q": "Which box gives the dimensions?",
+   "a": "`ihdr`, the first child of `jp2h`, stores height before width. The `SIZ` marker segment repeats the geometry inside the codestream."
+  },
+  {
+   "q": "How does this file say it is greyscale?",
+   "a": "The `colr` box uses method 1 with enumerated colour space 17, which is greyscale in ITU-T T.800."
+  },
+  {
+   "q": "What bounds the tile-part?",
+   "a": "The `SOT` field `Psot` counts bytes from the `SOT` marker through the end of the tile-part data. Zero means the last tile-part runs to `EOC`; this sample stores 23 bytes."
+  },
+  {
+   "q": "Where does the codestream finish?",
+   "a": "The `EOC` marker `FF D9` closes the codestream."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "ITU-T T.800 (08/2002), core coding system PDF",
+   "https://www.itu.int/rec/dologin_pub.asp?lang=e&id=T-REC-T.800-200208-S!!PDF-E&type=items",
+   "itu.int"
+  ],
+  [
+   "RFC 3745, MIME type registrations for JPEG 2000",
+   "https://www.rfc-editor.org/rfc/rfc3745",
+   "rfc-editor.org"
+  ]
+ ],
+ "imhex": [],
+ "posters": [],
+ "home": []
+}

@@ -1,0 +1,431 @@
+{
+  "note": "The book's corrections and cross-references: summary corrections from the sound review, the topic folder in Gotti's reading material, the posters the book already has, and where the book teaches the format. Written by hand; catalogue.mjs merges it into formats.json.",
+  "summary": {
+    "wav": "Audio in a RIFF container. The fmt chunk describes the encoding, such as PCM or IMA ADPCM, and the data chunk holds the audio. Optional chunks hold metadata.",
+    "mp3": "MPEG Layer III audio frames start with a four-byte header. A frame can use audio data from earlier frames through the bit reservoir. An optional ID3v2 tag can come first and an ID3v1 tag can come last."
+  },
+  "limits": {
+    "aac": {
+      "Header bit fields are shown per byte group, not per bit.": "The inspector shows individual header bits and their meanings within each mapped field."
+    }
+  },
+  "articles": {
+    "supplementary": [
+      "compression-inside-files",
+      "container-formats-chunks-boxes-atoms",
+      "file-forensics-overlays-polyglots-carving",
+      "file-metadata-and-privacy",
+      "file-signatures-guide",
+      "magic-numbers",
+      "smallest-valid-files"
+    ],
+    "omit": {
+      "binary-3d-model-formats": [
+        "obj",
+        "gltf"
+      ],
+      "container-formats-chunks-boxes-atoms": [
+        "aiff",
+        "caf"
+      ],
+      "how-udf-disk-images-work": [
+        "iso"
+      ],
+      "inside-a-static-library": [
+        "elf",
+        "macho",
+        "coff"
+      ],
+      "inside-a-swf-file": [
+        "flv"
+      ],
+      "inside-an-aac-file": [
+        "mp3"
+      ],
+      "inside-an-flv-file": [
+        "mp4"
+      ],
+      "magic-numbers": [
+        "wav"
+      ],
+      "memory-fill-patterns": [
+        "pe"
+      ],
+      "minecraft-nbt-warcraft-pud-and-heroes-bmp": [
+        "bmp",
+        "wav"
+      ],
+      "why-bmp-images-are-stored-upside-down": [
+        "ico",
+        "tga"
+      ]
+    },
+    "related": {
+      "inside-a-deb-package": [
+        "tar",
+        "gzip"
+      ],
+      "inside-a-minecraft-region-file": [
+        "nbt"
+      ],
+      "inside-an-aac-file": [
+        "mp4"
+      ],
+      "inside-an-xz-file": [
+        "lzma",
+        "tar"
+      ],
+      "office-files-and-apks-are-zip-packages": [
+        "zip"
+      ]
+    }
+  },
+  "topic": {
+    "flv": "Video/FLV",
+    "swf": "Video/SWF",
+    "stl": "3D models/STL",
+    "psd": "Images/PSD",
+    "gguf": "Data and serialization/GGUF",
+    "parquet": "Databases/PARQUET",
+    "pcap": "Network/PCAP",
+    "lzma": "Compression/LZMA",
+    "coff": "Executables/COFF",
+    "safetensors": null
+  },
+  "posters": {
+    "png": [
+      "png",
+      "pngplus"
+    ],
+    "jpeg": [
+      "jpg",
+      "exif",
+      "iptc",
+      "xmp"
+    ],
+    "gif": [
+      "gif",
+      "gif87",
+      "gif89"
+    ],
+    "bmp": [
+      "bmp1",
+      "bmp3",
+      "bmp5"
+    ],
+    "ico": [
+      "ico-bmp",
+      "ico-png"
+    ],
+    "tiff": [
+      "tiff-le",
+      "tiff-be"
+    ],
+    "psd": [
+      "psd"
+    ],
+    "dicom": [
+      "dicom"
+    ],
+    "pcx": [
+      "pcx16",
+      "pcx256"
+    ],
+    "pif": [
+      "pif"
+    ],
+    "wmf": [
+      "wmf",
+      "wmf2",
+      "emf"
+    ],
+    "wav": [
+      "wav",
+      "wav2",
+      "wav101"
+    ],
+    "aiff": [
+      "aiff",
+      "aiffc"
+    ],
+    "mp4": [
+      "mp4"
+    ],
+    "mkv": [
+      "mkv"
+    ],
+    "swf": [
+      "swf",
+      "rfrk"
+    ],
+    "zip": [
+      "zip"
+    ],
+    "gzip": [
+      "gzip"
+    ],
+    "tar": [
+      "tar"
+    ],
+    "lzma": [
+      "lzma",
+      "lzma-eos"
+    ],
+    "xz": [
+      "xz"
+    ],
+    "sevenzip": [
+      "7zip"
+    ],
+    "rar": [
+      "rar",
+      "rar14",
+      "rar4",
+      "rar5"
+    ],
+    "pdf": [
+      "pdf101"
+    ],
+    "docx": [
+      "docx",
+      "wordml"
+    ],
+    "x509": [
+      "asn1"
+    ],
+    "elf": [
+      "elf101"
+    ],
+    "macho": [
+      "macho101",
+      "macho",
+      "macho64",
+      "machoppc",
+      "machoppc64",
+      "fatmacho"
+    ],
+    "pe": [
+      "pe101",
+      "pe102",
+      "exe",
+      "exestub",
+      "te"
+    ],
+    "ar": [
+      "ar"
+    ],
+    "wasm": [
+      "wasm"
+    ],
+    "class": [
+      "class",
+      "class101"
+    ],
+    "msi": [
+      "cfb"
+    ]
+  },
+  "home": {
+    "png": [
+      "images#png",
+      "images#which-format",
+      "formats#chunks",
+      "formats#anatomy",
+      "formats#parse"
+    ],
+    "jpeg": [
+      "images#jpeg",
+      "images#which-format",
+      "formats#metadata",
+      "codes#lossy"
+    ],
+    "gif": [
+      "formats#anatomy"
+    ],
+    "webp": [
+      "formats#everyday"
+    ],
+    "bmp": [
+      "formats#anatomy"
+    ],
+    "svg": [
+      "xml#svg",
+      "images#raster-vector"
+    ],
+    "tiff": [
+      "formats#metadata",
+      "images#raw",
+      "posters#explorer"
+    ],
+    "icc": [
+      "images#profiles"
+    ],
+    "dicom": [
+      "sec-files#layouts",
+      "posters#explorer"
+    ],
+    "heic": [
+      "images#heic",
+      "images#which-format",
+      "formats#metadata"
+    ],
+    "avif": [
+      "images#heic",
+      "images#which-format"
+    ],
+    "wav": [
+      "formats#everyday",
+      "sound#pcm"
+    ],
+    "flac": [
+      "sound#smaller",
+      "posters#explorer"
+    ],
+    "mp3": [
+      "formats#everyday",
+      "sound#smaller"
+    ],
+    "aac": [
+      "posters#explorer"
+    ],
+    "ogg": [
+      "sound#smaller",
+      "posters#explorer"
+    ],
+    "mp4": [
+      "formats#everyday",
+      "video#containers",
+      "video#timestamps",
+      "streaming#play-early"
+    ],
+    "mov": [
+      "video#containers"
+    ],
+    "mkv": [
+      "video#containers",
+      "posters#explorer"
+    ],
+    "webm": [
+      "video#containers"
+    ],
+    "zip": [
+      "formats#direction",
+      "formats#polyglots",
+      "sec-files#differential",
+      "sec-files#zipslip"
+    ],
+    "gzip": [
+      "codes#lz",
+      "files#archives"
+    ],
+    "tar": [
+      "formats#everyday",
+      "files#archives"
+    ],
+    "xz": [
+      "codes#real",
+      "posters#explorer"
+    ],
+    "sevenzip": [
+      "posters#explorer"
+    ],
+    "iso": [
+      "formats#magic",
+      "posters#explorer"
+    ],
+    "pdf": [
+      "formats#direction",
+      "formats#anatomy"
+    ],
+    "docx": [
+      "formats#everyday",
+      "xml#compare"
+    ],
+    "sqlite": [
+      "db-engine",
+      "sql#real"
+    ],
+    "parquet": [
+      "db-engine#columns"
+    ],
+    "pcap": [
+      "formats#anatomy",
+      "wireshark#lab"
+    ],
+    "x509": [
+      "crypto-pki#x509"
+    ],
+    "gguf": [
+      "ai-inference#gguf"
+    ],
+    "safetensors": [
+      "ai-train#lora",
+      "ai-security#supply"
+    ],
+    "elf": [
+      "formats#executables",
+      "itp-binary#formats",
+      "re-malware#opening"
+    ],
+    "macho": [
+      "formats#executables",
+      "formats#mac-formats",
+      "itp-binary#formats"
+    ],
+    "pe": [
+      "formats#executables",
+      "itp-binary#formats"
+    ],
+    "wasm": [
+      "formats#anatomy",
+      "codes#framing"
+    ],
+    "class": [
+      "posters#explorer"
+    ],
+    "dmg": [
+      "system#disks",
+      "crypto-symmetric#mac"
+    ],
+    "aiff": [
+      "posters#explorer"
+    ],
+    "caf": [
+      "posters#explorer"
+    ],
+    "rf64": [
+      "posters#explorer"
+    ],
+    "udf": [
+      "posters#explorer"
+    ]
+  },
+  "faq": {
+    "swf": {
+      "How do I see the images and sounds inside a SWF file?": "The sheet maps the DefineBitsJPEG, DefineSound and DefineBinaryData tags directly in the byte map of an uncompressed (FWS) movie; for a compressed CWS or ZWS file, unpack the zlib or LZMA stream after the 8-byte header first. Vector shapes and zlib-packed bitmaps have no standalone file format of their own. To extract everything as files, use a tool such as JPEXS Free Flash Decompiler."
+    },
+    "gzip": {
+      "Can I inspect a gzip file in this lab?": "Yes: open it here and every header field, the optional fields, the DEFLATE stream and the trailer are mapped to their bytes; the file never leaves your browser. The sheet inflates the data, up to 64 MB, and checks the CRC-32 and ISIZE of the trailer and the FHCRC of the header; concatenated members are mapped one by one."
+    },
+    "lzma": {
+      "How do I open an .lzma file?": "xz -d file.lzma or lzma -d file.lzma unpacks it on Linux and macOS, and 7-Zip opens it on Windows. For a .tar.lzma, tar -xf archive.tar.lzma works where xz is installed. Open an .lzma file on this sheet to inspect its 13-byte header, coder properties, dictionary size and compressed stream in your browser."
+    },
+    "xz": {
+      "How do I open a .tar.xz file?": "On Linux and macOS, tar -xf archive.tar.xz unpacks it. On Windows, 7-Zip opens it in two steps, first the .xz and then the .tar. Open an .xz file on this sheet to inspect its stream header, blocks, filter chains, check values, index and footer in your browser without uploading anything."
+    },
+    "deb": {
+      "How is an ar member header laid out?": "Each header is 60 bytes of ASCII: a 16-byte name, 12-byte modification time, 6-byte owner and group ids, an 8-byte octal mode, a 10-byte decimal size and the two bytes `` ` `` and newline. All numbers are text padded with spaces, so a header is readable in any text editor."
+    }
+  },
+  "sampleNotes": {
+    "swf": {
+      "zlib": "The same movie packed with zlib: only the first 8 bytes stay readable before the compressed stream."
+    },
+    "lzma": {
+      "tar": "A tar with a folder and two files, 10,240 bytes, compressed into 217 bytes."
+    },
+    "xz": {
+      "tar": "A tar with a folder and two files, 10,240 bytes, compressed into 272 bytes."
+    }
+  }
+}

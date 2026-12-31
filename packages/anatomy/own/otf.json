@@ -1,0 +1,1212 @@
+{
+ "name": "OpenType",
+ "category": "fonts",
+ "exts": [
+  "otf"
+ ],
+ "mime": "font/otf",
+ "summary": "OpenType stores font information in an sfnt directory of named tables. The `OTTO` flavour carries Compact Font Format (CFF or CFF2) outlines.",
+ "sampleNote": "A 900-byte OpenType CFF font (CODEX Sample) made for this book with a rectangular missing glyph and a triangular `A` in CFF version 1 charstrings. Opening an `.otf` file of your own shows its raw bytes; this sheet has no built-in parser for other OpenType files.",
+ "own": true,
+ "samples": [
+  {
+   "id": "sample",
+   "file": "sample.otf",
+   "label": "CODEX Sample (OTTO / CFF v1, 900 bytes)",
+   "bytes": 900,
+   "b64": "T1RUTwAJAIAAAwAQQ0ZGIIN3d68AAAMMAAAAbk9TLzJFIUPRAAABAAAAAGBjbWFwAAwAlAAAArgAAAA0aGVhZCYJDwYAAACcAAAANmhoZWEFFgFgAAAA1AAAACRobXR4AiYAMgAAA3wAAAAGbWF4cAACUAAAAAD4AAAABm5hbWWyzXGfAAABYAAAAVZwb3N0AAMAAAAAAuwAAAAgAAEAAAABAACVYr8rXw889QADA+gAAAAA4n9mAAAAAADif2YAADIAAAHCAiYAAAADAAIAAAAAAAAAAQAAAyD/OAAAAfQAMgAyAcIAAQAAAAAAAAAAAAAAAAAAAAEAAFAAAAIAAAADAfQBkAAFAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA/Pz8/AAAAQQBBAyD/OAAAAyAAyAAAAAAAAAAAAAAAAAAAACAAAAAAAAwAlgABAAAAAAABAAwAAAABAAAAAAACAAcADAABAAAAAAADAA0AEwABAAAAAAAEAAwAAAABAAAAAAAFAA0AIAABAAAAAAAGABMALQADAAEECQABABgAQAADAAEECQACAA4AWAADAAEECQADABoAZgADAAEECQAEABgAQAADAAEECQAFABoAgAADAAEECQAGACYAmkNPREVYIFNhbXBsZVJlZ3VsYXJDT0RFWFNhbXBsZS0xVmVyc2lvbiAxLjAwMENPREVYU2FtcGxlLVJlZ3VsYXIAQwBPAEQARQBYACAAUwBhAG0AcABsAGUAUgBlAGcAdQBsAGEAcgBDAE8ARABFAFgAUwBhAG0AcABsAGUALQAxAFYAZQByAHMAaQBvAG4AIAAxAC4AMAAwADAAQwBPAEQARQBYAFMAYQBtAHAAbABlAC0AUgBlAGcAdQBsAGEAcgAAAAAAAgAAAAMAAAAUAAMAAQAAABQABAAgAAAABAAEAAEAAABB//8AAABB////wAABAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAEAQABAQEUQ09ERVhTYW1wbGUtUmVndWxhcgABAQEZ+BsC+BsD+BgEvYv4Vvi6BdcPi/cCEtoRAAEBAQ1DT0RFWCBTYW1wbGUAAAAAIgACAQENGviIvRb4JPiI/CQGDviIvRb4JAb7XPi6BQ4AAAH0ADIAMgAA",
+   "model": {
+    "fmt": "otf",
+    "err": "",
+    "fields": [
+     {
+      "o": 0,
+      "n": 4,
+      "k": "sig",
+      "name": "sfnt version",
+      "val": "OTTO",
+      "desc": "Identifies the outline flavour.",
+      "gi": 0
+     },
+     {
+      "o": 4,
+      "n": 2,
+      "k": "len",
+      "name": "Table count",
+      "val": "9",
+      "desc": "Number of table directory records.",
+      "gi": 0
+     },
+     {
+      "o": 6,
+      "n": 2,
+      "k": "len",
+      "name": "Search range",
+      "val": "128",
+      "desc": "Sixteen times the largest power of two no greater than the table count.",
+      "gi": 0
+     },
+     {
+      "o": 8,
+      "n": 2,
+      "k": "len",
+      "name": "Entry selector",
+      "val": "3",
+      "desc": "Base-two logarithm of that power.",
+      "gi": 0
+     },
+     {
+      "o": 10,
+      "n": 2,
+      "k": "len",
+      "name": "Range shift",
+      "val": "16",
+      "desc": "Directory byte length minus the search range.",
+      "gi": 0
+     },
+     {
+      "o": 12,
+      "n": 4,
+      "k": "hdr",
+      "name": "CFF tag",
+      "val": "CFF followed by a space",
+      "desc": "Identifies the table.",
+      "gi": 1
+     },
+     {
+      "o": 16,
+      "n": 4,
+      "k": "chk",
+      "name": "CFF checksum",
+      "val": "0x837777AF",
+      "desc": "Sum of padded big-endian words.",
+      "gi": 1
+     },
+     {
+      "o": 20,
+      "n": 4,
+      "k": "len",
+      "name": "CFF offset",
+      "val": "Byte 780",
+      "desc": "Position from the file start.",
+      "gi": 1
+     },
+     {
+      "o": 24,
+      "n": 4,
+      "k": "len",
+      "name": "CFF length",
+      "val": "110 bytes",
+      "desc": "Table size excluding padding.",
+      "gi": 1
+     },
+     {
+      "o": 28,
+      "n": 4,
+      "k": "hdr",
+      "name": "OS/2 tag",
+      "val": "OS/2",
+      "desc": "Identifies the table.",
+      "gi": 1
+     },
+     {
+      "o": 32,
+      "n": 4,
+      "k": "chk",
+      "name": "OS/2 checksum",
+      "val": "0x452143D1",
+      "desc": "Sum of padded big-endian words.",
+      "gi": 1
+     },
+     {
+      "o": 36,
+      "n": 4,
+      "k": "len",
+      "name": "OS/2 offset",
+      "val": "Byte 256",
+      "desc": "Position from the file start.",
+      "gi": 1
+     },
+     {
+      "o": 40,
+      "n": 4,
+      "k": "len",
+      "name": "OS/2 length",
+      "val": "96 bytes",
+      "desc": "Table size excluding padding.",
+      "gi": 1
+     },
+     {
+      "o": 44,
+      "n": 4,
+      "k": "hdr",
+      "name": "cmap tag",
+      "val": "cmap",
+      "desc": "Identifies the table.",
+      "gi": 1
+     },
+     {
+      "o": 48,
+      "n": 4,
+      "k": "chk",
+      "name": "cmap checksum",
+      "val": "0x000C0094",
+      "desc": "Sum of padded big-endian words.",
+      "gi": 1
+     },
+     {
+      "o": 52,
+      "n": 4,
+      "k": "len",
+      "name": "cmap offset",
+      "val": "Byte 696",
+      "desc": "Position from the file start.",
+      "gi": 1
+     },
+     {
+      "o": 56,
+      "n": 4,
+      "k": "len",
+      "name": "cmap length",
+      "val": "52 bytes",
+      "desc": "Table size excluding padding.",
+      "gi": 1
+     },
+     {
+      "o": 60,
+      "n": 4,
+      "k": "hdr",
+      "name": "head tag",
+      "val": "head",
+      "desc": "Identifies the table.",
+      "gi": 1
+     },
+     {
+      "o": 64,
+      "n": 4,
+      "k": "chk",
+      "name": "head checksum",
+      "val": "0x26090F06",
+      "desc": "Sum of padded big-endian words.",
+      "gi": 1
+     },
+     {
+      "o": 68,
+      "n": 4,
+      "k": "len",
+      "name": "head offset",
+      "val": "Byte 156",
+      "desc": "Position from the file start.",
+      "gi": 1
+     },
+     {
+      "o": 72,
+      "n": 4,
+      "k": "len",
+      "name": "head length",
+      "val": "54 bytes",
+      "desc": "Table size excluding padding.",
+      "gi": 1
+     },
+     {
+      "o": 76,
+      "n": 4,
+      "k": "hdr",
+      "name": "hhea tag",
+      "val": "hhea",
+      "desc": "Identifies the table.",
+      "gi": 1
+     },
+     {
+      "o": 80,
+      "n": 4,
+      "k": "chk",
+      "name": "hhea checksum",
+      "val": "0x05160160",
+      "desc": "Sum of padded big-endian words.",
+      "gi": 1
+     },
+     {
+      "o": 84,
+      "n": 4,
+      "k": "len",
+      "name": "hhea offset",
+      "val": "Byte 212",
+      "desc": "Position from the file start.",
+      "gi": 1
+     },
+     {
+      "o": 88,
+      "n": 4,
+      "k": "len",
+      "name": "hhea length",
+      "val": "36 bytes",
+      "desc": "Table size excluding padding.",
+      "gi": 1
+     },
+     {
+      "o": 92,
+      "n": 4,
+      "k": "hdr",
+      "name": "hmtx tag",
+      "val": "hmtx",
+      "desc": "Identifies the table.",
+      "gi": 1
+     },
+     {
+      "o": 96,
+      "n": 4,
+      "k": "chk",
+      "name": "hmtx checksum",
+      "val": "0x02260032",
+      "desc": "Sum of padded big-endian words.",
+      "gi": 1
+     },
+     {
+      "o": 100,
+      "n": 4,
+      "k": "len",
+      "name": "hmtx offset",
+      "val": "Byte 892",
+      "desc": "Position from the file start.",
+      "gi": 1
+     },
+     {
+      "o": 104,
+      "n": 4,
+      "k": "len",
+      "name": "hmtx length",
+      "val": "6 bytes",
+      "desc": "Table size excluding padding.",
+      "gi": 1
+     },
+     {
+      "o": 108,
+      "n": 4,
+      "k": "hdr",
+      "name": "maxp tag",
+      "val": "maxp",
+      "desc": "Identifies the table.",
+      "gi": 1
+     },
+     {
+      "o": 112,
+      "n": 4,
+      "k": "chk",
+      "name": "maxp checksum",
+      "val": "0x00025000",
+      "desc": "Sum of padded big-endian words.",
+      "gi": 1
+     },
+     {
+      "o": 116,
+      "n": 4,
+      "k": "len",
+      "name": "maxp offset",
+      "val": "Byte 248",
+      "desc": "Position from the file start.",
+      "gi": 1
+     },
+     {
+      "o": 120,
+      "n": 4,
+      "k": "len",
+      "name": "maxp length",
+      "val": "6 bytes",
+      "desc": "Table size excluding padding.",
+      "gi": 1
+     },
+     {
+      "o": 124,
+      "n": 4,
+      "k": "hdr",
+      "name": "name tag",
+      "val": "name",
+      "desc": "Identifies the table.",
+      "gi": 1
+     },
+     {
+      "o": 128,
+      "n": 4,
+      "k": "chk",
+      "name": "name checksum",
+      "val": "0xB2CD719F",
+      "desc": "Sum of padded big-endian words.",
+      "gi": 1
+     },
+     {
+      "o": 132,
+      "n": 4,
+      "k": "len",
+      "name": "name offset",
+      "val": "Byte 352",
+      "desc": "Position from the file start.",
+      "gi": 1
+     },
+     {
+      "o": 136,
+      "n": 4,
+      "k": "len",
+      "name": "name length",
+      "val": "342 bytes",
+      "desc": "Table size excluding padding.",
+      "gi": 1
+     },
+     {
+      "o": 140,
+      "n": 4,
+      "k": "hdr",
+      "name": "post tag",
+      "val": "post",
+      "desc": "Identifies the table.",
+      "gi": 1
+     },
+     {
+      "o": 144,
+      "n": 4,
+      "k": "chk",
+      "name": "post checksum",
+      "val": "0x00030000",
+      "desc": "Sum of padded big-endian words.",
+      "gi": 1
+     },
+     {
+      "o": 148,
+      "n": 4,
+      "k": "len",
+      "name": "post offset",
+      "val": "Byte 748",
+      "desc": "Position from the file start.",
+      "gi": 1
+     },
+     {
+      "o": 152,
+      "n": 4,
+      "k": "len",
+      "name": "post length",
+      "val": "32 bytes",
+      "desc": "Table size excluding padding.",
+      "gi": 1
+     },
+     {
+      "o": 156,
+      "n": 4,
+      "k": "hdr",
+      "name": "Format version",
+      "val": "1",
+      "desc": "Table version.",
+      "gi": 2
+     },
+     {
+      "o": 160,
+      "n": 4,
+      "k": "hdr",
+      "name": "Font revision",
+      "val": "1",
+      "desc": "Revision of the generated font.",
+      "gi": 2
+     },
+     {
+      "o": 164,
+      "n": 4,
+      "k": "chk",
+      "name": "Whole-font adjustment",
+      "val": "0x9562BF2B",
+      "desc": "Makes the entire font sum to 0xB1B0AFBA.",
+      "gi": 2
+     },
+     {
+      "o": 168,
+      "n": 4,
+      "k": "sig",
+      "name": "head magic",
+      "val": "0x5F0F3CF5",
+      "desc": "Required magic number.",
+      "gi": 2
+     },
+     {
+      "o": 172,
+      "n": 2,
+      "k": "hdr",
+      "name": "Font flags",
+      "val": "0x0003",
+      "desc": "Properties of the outline and layout.",
+      "gi": 2,
+      "bits": [
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Baseline at zero",
+        "desc": "Baseline is at y = 0.",
+        "vals": {}
+       },
+       {
+        "at": 1,
+        "w": 1,
+        "name": "Left sidebearing at zero",
+        "desc": "Left sidebearing point is at x = 0.",
+        "vals": {}
+       },
+       {
+        "at": 2,
+        "w": 1,
+        "name": "Size-dependent instructions",
+        "desc": "Instructions can depend on point size.",
+        "vals": {}
+       },
+       {
+        "at": 3,
+        "w": 1,
+        "name": "Integer PPEM",
+        "desc": "Request integer pixels per em.",
+        "vals": {}
+       },
+       {
+        "at": 4,
+        "w": 1,
+        "name": "Metric-changing instructions",
+        "desc": "Instructions may alter advance widths.",
+        "vals": {}
+       },
+       {
+        "at": 11,
+        "w": 1,
+        "name": "Lossless modification",
+        "desc": "A lossless modifying transform has been applied.",
+        "vals": {}
+       }
+      ],
+      "le": false
+     },
+     {
+      "o": 174,
+      "n": 2,
+      "k": "len",
+      "name": "Units per em",
+      "val": "1000",
+      "desc": "Design units per em.",
+      "gi": 2
+     },
+     {
+      "o": 176,
+      "n": 8,
+      "k": "hdr",
+      "name": "Creation time",
+      "val": "2024-05-31 11:33:20 UTC",
+      "desc": "Seconds since 1904-01-01.",
+      "gi": 2
+     },
+     {
+      "o": 184,
+      "n": 8,
+      "k": "hdr",
+      "name": "Modification time",
+      "val": "2024-05-31 11:33:20 UTC",
+      "desc": "Seconds since 1904-01-01.",
+      "gi": 2
+     },
+     {
+      "o": 192,
+      "n": 2,
+      "k": "hdr",
+      "name": "Minimum X",
+      "val": "50",
+      "desc": "Left bound in design units.",
+      "gi": 2
+     },
+     {
+      "o": 194,
+      "n": 2,
+      "k": "hdr",
+      "name": "Minimum Y",
+      "val": "0",
+      "desc": "Bottom bound in design units.",
+      "gi": 2
+     },
+     {
+      "o": 196,
+      "n": 2,
+      "k": "hdr",
+      "name": "Maximum X",
+      "val": "450",
+      "desc": "Right bound in design units.",
+      "gi": 2
+     },
+     {
+      "o": 198,
+      "n": 2,
+      "k": "hdr",
+      "name": "Maximum Y",
+      "val": "550",
+      "desc": "Top bound in design units.",
+      "gi": 2
+     },
+     {
+      "o": 200,
+      "n": 2,
+      "k": "hdr",
+      "name": "Macintosh style",
+      "val": "0x0000",
+      "desc": "Style selections.",
+      "gi": 2,
+      "bits": [
+       {
+        "at": 0,
+        "w": 1,
+        "name": "Bold",
+        "desc": "Indicates bold style.",
+        "vals": {}
+       },
+       {
+        "at": 1,
+        "w": 1,
+        "name": "Italic",
+        "desc": "Indicates italic style.",
+        "vals": {}
+       },
+       {
+        "at": 2,
+        "w": 1,
+        "name": "Underline",
+        "desc": "Indicates underline style.",
+        "vals": {}
+       },
+       {
+        "at": 3,
+        "w": 1,
+        "name": "Outline",
+        "desc": "Indicates outline style.",
+        "vals": {}
+       },
+       {
+        "at": 4,
+        "w": 1,
+        "name": "Shadow",
+        "desc": "Indicates shadow style.",
+        "vals": {}
+       },
+       {
+        "at": 5,
+        "w": 1,
+        "name": "Condensed",
+        "desc": "Indicates condensed style.",
+        "vals": {}
+       },
+       {
+        "at": 6,
+        "w": 1,
+        "name": "Extended",
+        "desc": "Indicates extended style.",
+        "vals": {}
+       }
+      ],
+      "le": false
+     },
+     {
+      "o": 202,
+      "n": 2,
+      "k": "len",
+      "name": "Lowest recommended PPEM",
+      "val": "3",
+      "desc": "Smallest recommended pixels per em.",
+      "gi": 2
+     },
+     {
+      "o": 204,
+      "n": 2,
+      "k": "hdr",
+      "name": "Font direction hint",
+      "val": "2",
+      "desc": "Deprecated direction hint.",
+      "gi": 2
+     },
+     {
+      "o": 206,
+      "n": 2,
+      "k": "hdr",
+      "name": "loca offset form",
+      "val": "0",
+      "desc": "Zero selects short offsets where loca is present.",
+      "gi": 2
+     },
+     {
+      "o": 208,
+      "n": 2,
+      "k": "hdr",
+      "name": "Glyph data format",
+      "val": "0",
+      "desc": "Zero is the current glyph data format.",
+      "gi": 2
+     },
+     {
+      "o": 210,
+      "n": 2,
+      "k": "gap",
+      "name": "Table alignment",
+      "val": "2 zero bytes",
+      "desc": "Aligns the next table.",
+      "gi": 2
+     },
+     {
+      "o": 212,
+      "n": 36,
+      "k": "dat",
+      "name": "hhea data",
+      "val": "36 bytes",
+      "desc": "Horizontal layout metrics.",
+      "gi": 3
+     },
+     {
+      "o": 248,
+      "n": 6,
+      "k": "dat",
+      "name": "maxp data",
+      "val": "6 bytes",
+      "desc": "Glyph count and, for TrueType outlines, interpreter limits.",
+      "gi": 4
+     },
+     {
+      "o": 254,
+      "n": 2,
+      "k": "gap",
+      "name": "Table alignment",
+      "val": "2 zero bytes",
+      "desc": "Aligns the next table.",
+      "gi": 4
+     },
+     {
+      "o": 256,
+      "n": 96,
+      "k": "dat",
+      "name": "OS/2 data",
+      "val": "96 bytes",
+      "desc": "Metrics, character coverage and font classification.",
+      "gi": 5
+     },
+     {
+      "o": 352,
+      "n": 342,
+      "k": "str",
+      "name": "Font family",
+      "val": "CODEX Sample",
+      "desc": "Font names in platform-specific string encodings.",
+      "gi": 6
+     },
+     {
+      "o": 694,
+      "n": 2,
+      "k": "gap",
+      "name": "Table alignment",
+      "val": "2 zero bytes",
+      "desc": "Aligns the next table.",
+      "gi": 6
+     },
+     {
+      "o": 696,
+      "n": 52,
+      "k": "dat",
+      "name": "cmap data",
+      "val": "52 bytes",
+      "desc": "Maps character codes to glyph IDs.",
+      "gi": 7
+     },
+     {
+      "o": 748,
+      "n": 32,
+      "k": "dat",
+      "name": "post data",
+      "val": "32 bytes",
+      "desc": "PostScript metrics and optional glyph names.",
+      "gi": 8
+     },
+     {
+      "o": 780,
+      "n": 1,
+      "k": "hdr",
+      "name": "CFF major version",
+      "val": "1",
+      "desc": "CFF major version number.",
+      "gi": 9
+     },
+     {
+      "o": 781,
+      "n": 1,
+      "k": "hdr",
+      "name": "CFF minor version",
+      "val": "0",
+      "desc": "CFF minor version number.",
+      "gi": 9
+     },
+     {
+      "o": 782,
+      "n": 1,
+      "k": "hdr",
+      "name": "CFF header size",
+      "val": "4",
+      "desc": "Offset of the Name INDEX relative to CFF.",
+      "gi": 9
+     },
+     {
+      "o": 783,
+      "n": 1,
+      "k": "hdr",
+      "name": "CFF offset size",
+      "val": "1",
+      "desc": "Offset width in bytes.",
+      "gi": 9
+     },
+     {
+      "o": 784,
+      "n": 2,
+      "k": "len",
+      "name": "Name INDEX count",
+      "val": "1",
+      "desc": "Number of objects in this INDEX.",
+      "gi": 9
+     },
+     {
+      "o": 786,
+      "n": 1,
+      "k": "len",
+      "name": "Name INDEX offset width",
+      "val": "1 bytes",
+      "desc": "Width of INDEX offsets.",
+      "gi": 9
+     },
+     {
+      "o": 787,
+      "n": 1,
+      "k": "len",
+      "name": "Name INDEX offset 0",
+      "val": "1",
+      "desc": "One-based position in the object data.",
+      "gi": 9
+     },
+     {
+      "o": 788,
+      "n": 1,
+      "k": "len",
+      "name": "Name INDEX offset 1",
+      "val": "20",
+      "desc": "One-based position in the object data.",
+      "gi": 9
+     },
+     {
+      "o": 789,
+      "n": 19,
+      "k": "dat",
+      "name": "Name INDEX objects",
+      "val": "19 bytes",
+      "desc": "Object data addressed by the offsets.",
+      "gi": 9
+     },
+     {
+      "o": 808,
+      "n": 2,
+      "k": "len",
+      "name": "Top DICT INDEX count",
+      "val": "1",
+      "desc": "Number of objects in this INDEX.",
+      "gi": 9
+     },
+     {
+      "o": 810,
+      "n": 1,
+      "k": "len",
+      "name": "Top DICT INDEX offset width",
+      "val": "1 bytes",
+      "desc": "Width of INDEX offsets.",
+      "gi": 9
+     },
+     {
+      "o": 811,
+      "n": 1,
+      "k": "len",
+      "name": "Top DICT INDEX offset 0",
+      "val": "1",
+      "desc": "One-based position in the object data.",
+      "gi": 9
+     },
+     {
+      "o": 812,
+      "n": 1,
+      "k": "len",
+      "name": "Top DICT INDEX offset 1",
+      "val": "25",
+      "desc": "One-based position in the object data.",
+      "gi": 9
+     },
+     {
+      "o": 813,
+      "n": 24,
+      "k": "dat",
+      "name": "Top DICT INDEX objects",
+      "val": "24 bytes",
+      "desc": "Object data addressed by the offsets.",
+      "gi": 9
+     },
+     {
+      "o": 837,
+      "n": 2,
+      "k": "len",
+      "name": "String INDEX count",
+      "val": "1",
+      "desc": "Number of objects in this INDEX.",
+      "gi": 9
+     },
+     {
+      "o": 839,
+      "n": 1,
+      "k": "len",
+      "name": "String INDEX offset width",
+      "val": "1 bytes",
+      "desc": "Width of INDEX offsets.",
+      "gi": 9
+     },
+     {
+      "o": 840,
+      "n": 1,
+      "k": "len",
+      "name": "String INDEX offset 0",
+      "val": "1",
+      "desc": "One-based position in the object data.",
+      "gi": 9
+     },
+     {
+      "o": 841,
+      "n": 1,
+      "k": "len",
+      "name": "String INDEX offset 1",
+      "val": "13",
+      "desc": "One-based position in the object data.",
+      "gi": 9
+     },
+     {
+      "o": 842,
+      "n": 12,
+      "k": "dat",
+      "name": "String INDEX objects",
+      "val": "12 bytes",
+      "desc": "Object data addressed by the offsets.",
+      "gi": 9
+     },
+     {
+      "o": 854,
+      "n": 2,
+      "k": "len",
+      "name": "Global Subr INDEX count",
+      "val": "0",
+      "desc": "Number of objects in this INDEX.",
+      "gi": 9
+     },
+     {
+      "o": 856,
+      "n": 34,
+      "k": "dat",
+      "name": "Remaining CFF data",
+      "val": "34 bytes",
+      "desc": "Top DICT addresses these structures, including the CharStrings INDEX.",
+      "gi": 9
+     },
+     {
+      "o": 890,
+      "n": 2,
+      "k": "gap",
+      "name": "Table alignment",
+      "val": "2 zero bytes",
+      "desc": "Aligns the next table.",
+      "gi": 9
+     },
+     {
+      "o": 892,
+      "n": 6,
+      "k": "dat",
+      "name": "hmtx data",
+      "val": "6 bytes",
+      "desc": "Per-glyph advance widths and left side bearings.",
+      "gi": 10
+     },
+     {
+      "o": 898,
+      "n": 2,
+      "k": "gap",
+      "name": "Final table padding",
+      "val": "2 zero bytes",
+      "desc": "Rounds the file to a whole word.",
+      "gi": 10
+     }
+    ],
+    "groups": [
+     {
+      "name": "Offset table",
+      "o": 0,
+      "n": 12,
+      "fs": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     {
+      "name": "Table directory",
+      "o": 12,
+      "n": 144,
+      "fs": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40
+      ]
+     },
+     {
+      "name": "head table",
+      "o": 156,
+      "n": 56,
+      "fs": [
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58
+      ]
+     },
+     {
+      "name": "hhea table",
+      "o": 212,
+      "n": 36,
+      "fs": [
+       59
+      ]
+     },
+     {
+      "name": "maxp table",
+      "o": 248,
+      "n": 8,
+      "fs": [
+       60,
+       61
+      ]
+     },
+     {
+      "name": "OS/2 table",
+      "o": 256,
+      "n": 96,
+      "fs": [
+       62
+      ]
+     },
+     {
+      "name": "name table",
+      "o": 352,
+      "n": 344,
+      "fs": [
+       63,
+       64
+      ]
+     },
+     {
+      "name": "cmap table",
+      "o": 696,
+      "n": 52,
+      "fs": [
+       65
+      ]
+     },
+     {
+      "name": "post table",
+      "o": 748,
+      "n": 32,
+      "fs": [
+       66
+      ]
+     },
+     {
+      "name": "CFF table",
+      "o": 780,
+      "n": 112,
+      "fs": [
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88
+      ]
+     },
+     {
+      "name": "hmtx table",
+      "o": 892,
+      "n": 8,
+      "fs": [
+       89,
+       90
+      ]
+     }
+    ],
+    "tour": [
+     {
+      "o": 0,
+      "n": 12,
+      "say": "Read the outline flavour and the number of table records."
+     },
+     {
+      "o": 12,
+      "n": 144,
+      "say": "Find table offsets, lengths and checksums in the directory."
+     },
+     {
+      "o": 156,
+      "n": 56,
+      "say": "Find the whole-font checksum adjustment in head."
+     },
+     {
+      "o": 780,
+      "n": 112,
+      "say": "Find the original glyph programs in CFF."
+     }
+    ]
+   }
+  }
+ ],
+ "spec": {
+  "intro": [
+   "Specification: Microsoft OpenType font file and CFF table specifications, plus Adobe Technical Note 5176 for CFF version 1. RFC 8081 registers `font/otf`."
+  ],
+  "mapped": [
+   "Offset table with sfnt signature `OTTO` and nine directory entries (tag, checksum, offset and length).",
+   "`head` table including `checkSumAdjustment` and dates (`2024-05-31 11:33:20 UTC`).",
+   "`CFF ` table header and first INDEX structures, with the trailing `CFF ` data (including CharStrings INDEX) kept together."
+  ],
+  "limits": [
+   "OpenType also supports TrueType outlines, which use the `0x00010000` flavour. This sample uses `OTTO` and the `CFF ` table.",
+   "A CFF INDEX uses a count and one-based offsets into object data; a zero count omits the offset list.",
+   "The map separates the CFF header and first INDEX structures; later data, including the CharStrings INDEX, stays together.",
+   "This sheet maps its built-in generated sample only. Opening another OpenType file shows raw bytes."
+  ],
+  "links": [
+   [
+    "Microsoft OpenType font file specification",
+    "https://learn.microsoft.com/en-us/typography/opentype/spec/otff"
+   ],
+   [
+    "Microsoft CFF table",
+    "https://learn.microsoft.com/en-us/typography/opentype/spec/cff"
+   ],
+   [
+    "Adobe Technical Note 5176 (CFF)",
+    "https://adobe-type-tools.github.io/font-tech-notes/pdfs/5176.CFF.pdf"
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What is the signature of this font?",
+   "a": "Its sfnt version bytes spell `OTTO`, indicating CFF outlines."
+  },
+  {
+   "q": "What does CFF contain?",
+   "a": "Compact data for names, dictionaries, subroutines and glyph descriptions called charstrings."
+  },
+  {
+   "q": "What does a CFF INDEX offset point to?",
+   "a": "A one-based position relative to the object data. The last offset gives the end of the objects."
+  },
+  {
+   "q": "Where is the Unicode mapping?",
+   "a": "In the sfnt `cmap` table. In this sample, `U+0041` maps to the triangular `A`."
+  },
+  {
+   "q": "Why does the CFF table tag end with a space?",
+   "a": "All sfnt table tags are four ASCII bytes, so `CFF` is padded with a trailing space (`43 46 46 20`)."
+  }
+ ],
+ "articles": [],
+ "links": [
+  [
+   "Microsoft OpenType font file specification",
+   "https://learn.microsoft.com/en-us/typography/opentype/spec/otff",
+   "learn.microsoft.com"
+  ],
+  [
+   "Microsoft CFF table",
+   "https://learn.microsoft.com/en-us/typography/opentype/spec/cff",
+   "learn.microsoft.com"
+  ],
+  [
+   "Adobe Technical Note 5176 (CFF)",
+   "https://adobe-type-tools.github.io/font-tech-notes/pdfs/5176.CFF.pdf",
+   "adobe-type-tools.github.io"
+  ],
+  [
+   "RFC 8081, font media types",
+   "https://www.rfc-editor.org/rfc/rfc8081",
+   "rfc-editor.org"
+  ]
+ ],
+ "imhex": [],
+ "posters": [],
+ "home": []
+}

@@ -78,7 +78,10 @@ def load_at(name):
     commit = read_snapshot(path)['commit'] if re.fullmatch(r'[\w-]+', name) and os.path.exists(path) else name
     commit = git('rev-parse', '--verify', commit + '^{commit}')
     with tempfile.TemporaryDirectory() as tmp:
-        packed = subprocess.run(['git', '-C', ROOT, 'archive', commit, 'chapters', 'data', 'labs', 'tools', 'packages/apex'], capture_output=True)
+        paths = ['chapters', 'data', 'labs', 'tools', 'packages/apex']
+        if git('ls-tree', '-d', '--name-only', commit, 'packages/anatomy'):
+            paths.append('packages/anatomy')
+        packed = subprocess.run(['git', '-C', ROOT, 'archive', commit, *paths], capture_output=True)
         if packed.returncode:
             raise SystemExit(f'the book of {name} cannot be read: {packed.stderr.decode().strip()}')
         with tarfile.open(fileobj=io.BytesIO(packed.stdout)) as tar:
