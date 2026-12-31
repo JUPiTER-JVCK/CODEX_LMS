@@ -1,9 +1,10 @@
 # CODEX_LMS: file anatomy, a quick reference inside the chapters
 
+> **Status:** finished, released in v4.3.8 (PR #123) on 31 December 2026. The state of all plans is in [docs/README.md](../README.md).
+> Boxes were not all ticked during the work; the release is the record.
+
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval. Tick the boxes as you go.
->
-> **Status:** Phase 3, Wave D complete (`sound#sound-files` 9, `images#picture-files` 25, `video#video-files` 7, `codes#codec-files` 6, `file-reference` 88 across 8 shelves including `fonts` and `disks` + `#file-reference/find` index; 135 formats placed: 96 vendored + 39 own, 0 remaining in `later`; [wave-a.md](reviews/wave-a.md) `PASS`, [wave-b.md](reviews/wave-b.md) `PASS`, [wave-c.md](reviews/wave-c.md) `PASS`, [wave-d.md](reviews/wave-d.md) `PASS`). Gemini leads `expand/anatomy` and `anatomy/research-d` (taking over from Antigravity). `docs/formats/PLAN.md` is finished and released in v4.1.9. Gate 3, Gate 4 Wave A, Gate 4 Wave B and Gate 4 Wave C (with corrections) approved by Gotti (30 December 2026); Gate 4 Wave D approved by Gotti (30 December 2026); Phase 4 release preparation complete ([release.md](reviews/release.md)); stopped at Gate 5 awaiting approval to merge into `main`.
 
 **Goal:** put the file-anatomy pages of Gotti's reading folder into *Data Representation and Algorithms* as a quick reference: each format with an interactive map of its bytes, a reading tour, samples, specification, questions and answers, its article, patterns and web references. Everything but the web pages behind the links works offline.
 **How:** one widget (the *shelf*) at the end of `sound`, `images`, `video` and `codes`, and one new chapter, `file-reference`, for the formats that fit none of them.
@@ -173,7 +174,7 @@ Only the lead changes these.
 - [x] Take in the new `main`, `docs/formats` included if it was released first (`origin/main` `4e678e72` confirmed already contained in `expand/anatomy`).
 - [x] Links between the poster gallery, J6's explorer and the sheets; at most one sentence in each home.
 - [x] `fresh-reader` on the five chapters and `File Reference`, counts, wiki, `tools/sync_docs.py`, local CI (`docs/anatomy/reviews/release.md`).
-- **⛔ Gate 5:** pull request into `main`. Merging publishes a prerelease, so wait for a second clear yes.
+- **⛔ Gate 5:** approved and merged into `main` on 31 December 2026 as `3146fbe`.
 
 ## 8. Checklist for every shelf
 

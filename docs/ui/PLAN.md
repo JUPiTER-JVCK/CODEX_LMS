@@ -1,5 +1,8 @@
 # CODEX_LMS: next update plan
 
+> **Status:** finished, except for section 8, released in v3.6.7 (PR #120) on 28 December 2026. The state of all plans is in [docs/README.md](../README.md).
+> Boxes were not all ticked during the work; the release is the record.
+
 **For:** the coding agent. **Owner:** Gotti. **Repo:** `JUPiTER-JVCK/CODEX_LMS`, checked at `main` = `1e9ed9f` (v3.5.2, 27 December 2026).
 
 This replaces `UI-POLISH-PLAN.md`. That plan is finished and released.
@@ -192,4 +195,4 @@ Batches A and B need no answers. These are for C and D.
 - [ ] Repo description: 190 chapters becomes 202. Gear next to **About** on the repo page.
 - [ ] After batch B: mark that build as the latest release. "Download the latest release" in the README still leads to v1.5.1.
 - [ ] Safari and iPhone checks S1 to S9, if they are not done yet.
-- [ ] The text of the Hardware chapter.
+- [x] The text of the Hardware chapter (released in v3.9.4).

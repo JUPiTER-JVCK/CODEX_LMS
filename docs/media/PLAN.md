@@ -1,5 +1,8 @@
 # CODEX_LMS: sound, pictures, screens and hardware
 
+> **Status:** finished, released in v3.9.4 (PR #121) on 29 December 2026. The state of all plans is in [docs/README.md](../README.md).
+> Boxes were not all ticked during the work; the release is the record.
+
 > **For agents:** read `CLAUDE.md` first. Do one phase at a time. Stop at every gate and wait for Gotti.
 > Nothing merges into `main` without his explicit approval.
 

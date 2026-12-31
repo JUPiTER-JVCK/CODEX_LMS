@@ -1,8 +1,11 @@
 # CODEX_LMS: file formats from `reading material.zip`
 
+> **Status:** finished, released in v4.1.9 (PR #125) on 30 December 2026. The state of all plans is in [docs/README.md](../README.md).
+> Boxes were not all ticked during the work; the release is the record.
+
 > **For agents:** read `CLAUDE.md` first, then this file. Do one phase at a time. Stop at every gate and wait for Gotti.
-> Nothing merges into `main` without his explicit approval. **Status: Released in `v4.1.9` (Build 419) on 30 December 2026 via PR #125 merge commit `4e678e7` (CI run `52703837919`, all 18 jobs green; prerelease and wiki published).**
-> **Release history:** `v4.1.6` (Build 416, PR #124 merge `383d8be`, run `52692637020`) released J1, J2, J3, J5, J7, J6a and the move of JPEG and HEIC; PR #122 (`expand/media`) was marked merged and closed by GitHub (`2026-12-30T06:11:43Z`). `v4.1.9` (Build 419, PR #125 merge `4e678e7`, run `52703837919`) released **J6b** (AIFF, CAF, RF64, ISO 9660 slice, UDF text-only, synthetic DICOM) and the `.fm-hex>.fm-hd` hex column alignment fix, completing **J6** (13 live labs in `posters#explorer` plus UDF in text). **Still open:** optional CC BY Corkami poster selection (§1 #4), optional game/3D formats (§1 #3), and any decision to publish a full release.
+> Nothing merges into `main` without his explicit approval.
+> **Release history:** `v4.1.6` (Build 416, PR #124 merge `383d8be`, run `52692637020`) released J1, J2, J3, J5, J7, J6a and the move of JPEG and HEIC; PR #122 (`expand/media`) was marked merged and closed by GitHub (`2026-12-30T06:11:43Z`). `v4.1.9` (Build 419, PR #125 merge `4e678e7`, run `52703837919`) released **J6b** (AIFF, CAF, RF64, ISO 9660 slice, UDF text-only, synthetic DICOM) and the `.fm-hex>.fm-hd` hex column alignment fix, completing **J6** (13 live labs in `posters#explorer` plus UDF in text). **Still open:** optional CC BY Corkami poster selection (§1 #4), and any decision to publish a full release. Game and 3D formats are in `#file-reference`.
 
 **Goal:** add what the archive teaches and the book does not, rewritten so that a reader cannot tell it came from elsewhere.
 **Based on:** `main` at `223c728` (29 December 2026) and the Gate 1 artefact, reviewed in [gate1-review.md](gate1-review.md).
@@ -243,6 +246,8 @@ section there too: the text must be complete without the lab.
 | `src/ws-9-fmt-a.js`, `NOTICE.md`, `AGENTS.md`, `docs/formats/coverage.md`, `sources.md`, and everything `CLAUDE.md` reserves | lead only |
 
 ## 9. Message for Antigravity
+
+Historical: this message was sent and answered.
 
 ```text
 Gotti has approved J1 at Gate 3. It is the model for the other jobs. Now write three briefs: J2, J3 and J5.

@@ -1,12 +1,14 @@
 # CODEX_LMS expansion plan
 
+> **Status:** finished, released in v3.4.5 on 27 December 2026. The state of all plans is in [docs/README.md](../README.md).
+
 Note, 28 December 2026: the rule not to write `hardware` is replaced. `docs/media/PLAN.md`, decision 1, lets agents write it.
 
 Work happens in four steps. Stop at every gate and wait for Gotti. A separate research agent writes the briefs.
 
 Steps 1 to 4 are released, and the whole expansion plan is finished. Step 4 Wave 1 was released as v3.3.3 from `8f56569` (198 chapters). Step 4 Wave 2 was released as v3.4.5 from `main` at `b2e573d` (202 chapters). The first UI polish plan is also finished and released (v3.5.2).
 
-The restructure, the expansion and the first UI plan are finished, and `restructure/v2`, `expand/v3` and `expand/v4` no longer exist. Work now starts from `main` on a new branch; the current plan is in `docs/media/PLAN.md`, and the UI plan is in `docs/ui/PLAN.md`. Where this file and `docs/media/PLAN.md` disagree, `docs/media/PLAN.md` wins. The rules on permanent IDs, locked warning boxes, practice sites and independent review still apply. Those rules, the build and the tests are in `CLAUDE.md`. The text rules are in `docs/restructure/STYLE.md`. Ideas that were left for later are in `docs/restructure/later.md`.
+The restructure, the expansion and the first UI plan are finished, and `restructure/v2`, `expand/v3` and `expand/v4` no longer exist. See [docs/README.md](../README.md) for the current plan and the state of all finished plans. The rules on permanent IDs, locked warning boxes, practice sites and independent review still apply. Those rules, the build and the tests are in `CLAUDE.md`. The text rules are in `docs/restructure/STYLE.md`. Ideas that were left for later are in `docs/restructure/later.md`.
 
 Nobody merges into `main` or publishes a release without Gotti's explicit approval.
 
