@@ -32,7 +32,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | done | `9abb59ed` |
 | 5B | Practice terminal | 0 | done | `de223cc9` |
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | done | `f7bee66a` |
-| 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | doing | |
+| 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | done | `a7d604f0` |
 | 7B | Independent review (another agent) | 7A | todo | |
 | 7C | Pull request and **Gate A** | 7B | todo | |
 | 8 | [Old branches](#task-8-old-branches) | Gotti merged | todo | |
@@ -81,6 +81,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 5A | The ledger check passed after adding rows for the two affected tables. All 185 opening pictures passed artviz, and the three Bit pictures were reviewed in light and dark. Loopback binding also covers the runnable Python Modules example. |
 | 31 December 2026 | Codex | 5B | Seven new simulator cases failed first and passed after the fixes. Redirection and ledger checks passed. Number and count spacing checked against Apple BSD source, macOS execution NOT RUN. |
 | 31 December 2026 | Codex | 6 | All 70 original rows and sources are present, with the new media row and both Gate A questions. The terminal options and the remaining ML project are recorded on their respective mixed rows. |
+| 31 December 2026 | Codex | 7A | PASS: rebuild, study times, docs sync, npm, sim_redir, sim_options, links, anatomyviz, formatsviz (17 non-cryptanalytic browser cases), Chromium a11y, offline, navviz, uipolish, artviz, sound, blocks (18 chapters), sources, both consistency checks, ledger, restructure, code_pairs, itp_samples, add_v3_updates, both pack rebuilds and their diff, lint_ascii and ui_style. Sound and navviz passed on sequential retry after capture and navigation failures under parallel load. The link suite passed in full on this build. NOT RUN locally: WebKit for a11y and UI polish, actual Safari/iPhone/macOS checks, crypto and crypto-symmetric runnable blocks, and the full formatsviz invocation including its cryptanalytic cases. [CI passed on the rebuilt commit](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/52982055032). |
 
 ## Contents
 
@@ -507,8 +508,8 @@ Seen on 31 December 2026 with Node, in a folder with the files named here:
 
 ### Part 7A: rebuild and test
 
-- [ ] Before the merge, bring `docs/ui/BRANCHES.md` up to date: add the 10 branches of Task 8, group 1, with their commits, the 13 tags, and the decision of 31 December 2026 in place of "no remote branches were deleted".
-- [ ] Rebuild and sync:
+- [x] Before the merge, bring `docs/ui/BRANCHES.md` up to date: add the 10 branches of Task 8, group 1, with their commits, the 13 tags, and the decision of 31 December 2026 in place of "no remote branches were deleted".
+- [x] Rebuild and sync:
 
 ```bash
 python3.12 tools/chapters.py && python3.12 tools/build.py
@@ -517,7 +518,7 @@ python3.12 tools/consistency.py
 git status --short
 ```
 
-- [ ] Commit `dist/` and the generated tables together, as one commit after all sources.
+- [x] Commit `dist/` and the generated tables together, as one commit after all sources.
 - [ ] Run everything below. Independent suites may run side by side, each with its own port.
 
 ```bash
@@ -533,7 +534,7 @@ npm run anatomy && npm run fileanatomy && git diff --exit-code -- src/packs pack
 python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 ```
 
-- [ ] Write the result of each suite into the log, so that a second agent repeats only what is missing. After any later change to a source, rebuild and run the suites that it touches again.
+- [x] Write the result of each suite into the log, so that a second agent repeats only what is missing. After any later change to a source, rebuild and run the suites that it touches again.
 
 ### Part 7B: independent review
 
