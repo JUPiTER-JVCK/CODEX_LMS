@@ -84,6 +84,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 7A | PASS: rebuild, study times, docs sync, npm, sim_redir, sim_options, links, anatomyviz, formatsviz (17 non-cryptanalytic browser cases), Chromium a11y, offline, navviz, uipolish, artviz, sound, blocks (18 chapters), sources, both consistency checks, ledger, restructure, code_pairs, itp_samples, add_v3_updates, both pack rebuilds and their diff, lint_ascii and ui_style. Sound and navviz passed on sequential retry after capture and navigation failures under parallel load. The link suite passed in full on this build. NOT RUN locally: WebKit for a11y and UI polish, actual Safari/iPhone/macOS checks, crypto and crypto-symmetric runnable blocks, and the full formatsviz invocation including its cryptanalytic cases. [CI passed on the rebuilt commit](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/52982055032). |
 | 31 December 2026 | Codex | 7B | Independent review passed. Verified the pattern inventory and Chromium index behaviour, terminal and redirection cases, the ledger and documentation checks. No source changes were needed. |
 | 31 December 2026 | Codex | 7C | Updated draft PR #126 with reader changes, screenshots, tests and local exceptions. The rebuilt commit passed all 17 applicable CI jobs. The Gate A handoff waits for CI on this final revision and Gotti’s answer. |
+| 31 December 2026 | Codex | Gate A follow-up | Clarified the zlib header and recorded the practice-site decision. Rebuilt the reader. Codes, source, static link, documentation, consistency and Phase 4 ledger checks passed. Gotti will merge after CI passes. |
 
 ## Contents
 
@@ -143,7 +144,7 @@ The book itself is healthy. There was no open pull request or issue, all 209 cha
 5. The small mistakes of Part 5A are mended in every chapter that has them, not only where they were first seen (follows from decision 4).
 6. Branches whose commits are kept nowhere else get a tag first, and then all 33 are deleted. That makes 13 tags instead of 7. The deletion still waits for the merge (Task 8).
 
-**Still open, for Gate A:** the question on outside sites in Task 6.
+**Gate A decision:** Gotti approved ordinary one-off requests to the public services listed in Task 6. Rule 2 applies only to sites readers practise on. Gotti deferred the choice of the next backlog plan and will merge PR #126 after the two follow-up changes and green CI.
 
 ## 3. Rules
 
@@ -499,8 +500,8 @@ Seen on 31 December 2026 with Node, in a folder with the files named here:
 
 - [x] Add one row from `docs/media/PLAN.md`, Phase 4: on a very busy machine, the smooth scroll to a result is sometimes lost in the labs of `winad` and `forensics`.
 - [x] Add a short list, **Questions for Gotti**:
-  - Rule 2 in `CLAUDE.md` allows only `badssl.com` and `toscrape.com` as practice sites. Commands in the book also contact other sites: `developer.apple.com` (`xml/mac`), `example.com` (`capture`, the trace-url project and others), and, found by the second review, `api.github.com`, `github.com`, `raw.githubusercontent.com`, `captive.apple.com`, `www.apple.com`, `rdap.org`, `www.iana.org`, `stat.ripe.net` and `cloudflare.com`. Does the rule mean only sites that a reader practises on, so that one ordinary request to a public service is allowed? Or should they be replaced? **Change none yourself.**
-  - Which open rows should become the next plan?
+  - Rule 2 in `CLAUDE.md` allows only `badssl.com` and `toscrape.com` as practice sites. Commands in the book also contact other sites: `developer.apple.com` (`xml/mac`), `example.com` (`capture`, the trace-url project and others), and, found by the second review, `api.github.com`, `github.com`, `raw.githubusercontent.com`, `captive.apple.com`, `www.apple.com`, `rdap.org`, `www.iana.org`, `stat.ripe.net` and `cloudflare.com`. At Gate A, Gotti confirmed that the rule applies only to sites readers practise on and that ordinary one-off requests to these services are allowed. Keep the book commands as written.
+  - Gotti deferred choosing the open rows for the next plan.
 
 **Check:** 70 old rows and the new one are all there. Count them.
 
@@ -552,7 +553,7 @@ python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 > 3. the questions from Task 6;
 > 4. everything NOT RUN.
 >
-> Merge only after a clear yes. If `main` has moved, merge it in and rebuild first.
+> Gotti approved the merge after the two Gate A follow-ups and green CI. Gotti will merge the PR himself.
 
 ---
 

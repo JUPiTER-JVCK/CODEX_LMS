@@ -7,7 +7,7 @@ CODEX_LMS is one book with several readers: a web page (`dist/index.html`), a te
 ## Rules that still apply
 
 1. **IDs are permanent.** Chapter, heading, exercise, checkpoint, project, mission, puzzle and card IDs keep their value. Never rename or reuse an ID. Readers' progress is stored under these IDs.
-2. **Practice sites:** only `badssl.com` and `toscrape.com`, each with its local fallback.
+2. **Practice sites:** Readers practise only on `badssl.com` and `toscrape.com`, each with its local fallback. One-off ordinary requests to the public services listed in [the Gate A decision](docs/restructure/later.md#gate-a-decision) are allowed.
 3. **Warning boxes are locked.** Only three things may change without asking: the target of a link, the title inside a link, and the place where the box stands. Anything else waits for Gotti.
 4. **Whoever writes a text does not approve it.** A different agent compares the result with the brief or the outline.
 5. **One concept, one home.** The home explains it. Every other chapter gets at most two sentences and a link.

@@ -10,6 +10,10 @@
 | [Expansion](expand/PLAN.md) | Twelve subjects, from C and memory to the cloud | Finished | v3.1.4, v3.3.3 and v3.4.5 |
 | [Restructure](restructure/PLAN.md) | The order and shape of the book | Finished | v2.4.3 ([PR #83](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/83)) |
 
+## Gate A decision
+
+The practice-site rule applies to sites readers practise on. Gotti approved ordinary one-off requests to the listed public services. [Gate A decision and service list](restructure/later.md#gate-a-decision)
+
 ## Waiting for Gotti
 
 - Safari and iPhone checks S1 to S9, and File Reference on a real iPhone.

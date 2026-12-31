@@ -88,7 +88,7 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | xml stays one chapter of 190 minutes. Gotti chose that on 24 December 2026. | Phase 4 wave 4, U14a | Gotti decided on 24 December 2026 to keep XML in one chapter. |
 | dom stays one chapter. Gotti chose that on 24 December 2026. On 25 December 2026 the stated time was put back to 205 minutes, matching the formula. | Phase 4 wave 4, U13b | Gotti decided on 24 December 2026 to keep The DOM in one chapter. |
 
-## Questions for Gotti
+## Gate A decision
 
-- May readers make one ordinary request to a public service outside the two approved practice sites, `badssl.com` and `toscrape.com`, or should those requests be replaced? The current destinations include `developer.apple.com`, `example.com`, `api.github.com`, `github.com`, `raw.githubusercontent.com`, `captive.apple.com`, `www.apple.com`, `rdap.org`, `www.iana.org`, `stat.ripe.net` and `cloudflare.com`.
-- Which open rows should become the next plan?
+Gotti approved ordinary one-off requests to the listed public services. Rule 2 applies only to sites readers practise on. This resolves the site policy notes in the backlog rows about Packet Capture, trace-url and XML. The approved public services are `developer.apple.com`, `example.com`, `api.github.com`, `github.com`, `raw.githubusercontent.com`, `captive.apple.com`, `www.apple.com`, `rdap.org`, `www.iana.org`, `stat.ripe.net` and `cloudflare.com`.
+Gotti deferred deciding which open rows should become the next plan.
