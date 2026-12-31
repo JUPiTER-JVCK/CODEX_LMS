@@ -1,13 +1,11 @@
 # CODEX_LMS: review and clean-up plan
 
-> **For the coding agent.** You are the lead. This file is complete: you need no other briefing. Read `CLAUDE.md`, then this file. **Then go to [Progress](#progress) and start at the first part that is not done.** Tick a box only when its check has passed. **Stop at Gate A and Gate B and wait for Gotti.**
->
-> **Status:** written 31 December 2026, checked against the repository by a second reader the same day. What that changed is in [section 17](#17-second-review-31-december-2026). Where the work stands is in [Progress](#progress), and nowhere else.
+> **Status:** Finished and released in [v4.6.8](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/tag/v4.6.8) on 31 December 2026 ([PR #126](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/126)). [Progress](#progress) records the completed tasks. Pending owner checks are in [the plans index](../README.md#waiting-for-gotti).
 
 **Goal:** build the one feature that was planned but never built, close a gap in CI, and make every plan, document, branch and release show the real state.
 **Based on:** `main` at `3146fbe` (v4.3.8, CI run 438, all jobs green). Run 440, on this branch with only this file added, is red: `sound` failed on timing. Part 5C mends that, so it comes first.
-**Branch:** `claude/loving-fermi-n3tks3`. It exists, and holds only this file on top of `main`.
-**Pull request:** draft #126. Update it; do not open a second one.
+**Branch:** `claude/loving-fermi-n3tks3`, deleted by GitHub after the merge.
+**Pull request:** [#126](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/126), merged at `f4969392`.
 **Owner:** Gotti. Only Gotti approves a merge, a release or a change to a locked box.
 
 ## Progress
@@ -34,9 +32,9 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | done | `f7bee66a` |
 | 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | done | `a7d604f0` |
 | 7B | Independent review (another agent) | 7A | done | `1955151f` |
-| 7C | Pull request and **Gate A** | 7B | waiting | |
-| 8 | [Old branches](#task-8-old-branches) | Gotti merged | todo | |
-| 9 | [Release](#task-9-release-gate-b) and **Gate B** | 8 | todo | |
+| 7C | Pull request and **Gate A** | 7B | done | `f4969392` |
+| 8 | [Old branches](#task-8-old-branches) | Gotti merged | done | [Archive tags](../ui/BRANCHES.md#branches-with-unique-work) |
+| 9 | [Release](#task-9-release-gate-b) and **Gate B** | 8 | done | [v4.6.8](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/tag/v4.6.8) |
 
 **States:** `todo` · `doing` · `done` · `blocked` (say why in the log) · `waiting` (for Gotti).
 
@@ -85,6 +83,8 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 7B | Independent review passed. Verified the pattern inventory and Chromium index behaviour, terminal and redirection cases, the ledger and documentation checks. No source changes were needed. |
 | 31 December 2026 | Codex | 7C | Updated draft PR #126 with reader changes, screenshots, tests and local exceptions. The rebuilt commit passed all 17 applicable CI jobs. The Gate A handoff waits for CI on this final revision and Gotti’s answer. |
 | 31 December 2026 | Codex | Gate A follow-up | Clarified the zlib header and recorded the practice-site decision. Rebuilt the reader. Codes, source, static link, documentation, consistency and Phase 4 ledger checks passed. Gotti will merge after CI passes. |
+| 31 December 2026 | Codex | 8 | All 33 branch tips matched. Verified all 13 archive tags on GitHub, deleted the 33 branches individually and checked that all 42 screenshots linked from PRs #112 and #114 still loaded. |
+| 31 December 2026 | Codex | 9 and Gate B | [CI run 468](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/53028171469) passed. The downloaded files passed `shasum -a 256 -c SHA256SUMS.txt`, and the published wiki contained the Task 4 changes. In Safari, the local HTML opened at `#file-reference/find`. The category filters and search worked, the PNG sheet advanced to its IHDR chunk, and the ZLIB ImHex pattern opened. All seven `nl`, `uniq`, `grep` and `paste` cases from `test/sim_options.js` matched in macOS `zsh`, including spacing. Gotti approved promotion. The latest release URL opened v4.6.8, no Publish release files run started, and the description now says 209 chapters. |
 
 ## Contents
 
@@ -561,7 +561,7 @@ python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 
 **Only after the merge.** 33 branches go. `main` and any branch not listed here stay. GitHub deletes the branch of this plan by itself when the pull request is merged (a setting of the repository).
 
-- [ ] Run `git ls-remote --heads origin` and compare each commit. **If a branch has moved, leave it alone and report it.**
+- [x] Run `git ls-remote --heads origin` and compare each commit. **If a branch has moved, leave it alone and report it.**
 
 **Group 1: fully merged (10). Delete.**
 
@@ -598,7 +598,7 @@ python3.12 tools/lint_ascii.py --quiet && python3.12 tools/ui_style.py --check
 
 **Group 3: replaced work (10). Delete.** GitHub keeps these commits, because closed pull requests hold them (#55, #57 to #62, #66). Commits are in `docs/ui/BRANCHES.md`, first table: `unit/U02`, `unit/U02b`, `unit/U02c`, `unit/U02d`, `unit/U03`, `unit/U03b`, `unit/U03c`, `claude/phase4-wave1`, `codex/restructure-continuation` and `phase4-pilot`.
 
-- [ ] Tag group 2, by commit and not by branch name:
+- [x] Tag group 2, by commit and not by branch name:
 
 ```bash
 git fetch origin BRANCH
@@ -606,31 +606,32 @@ git tag archive/BRANCH COMMIT
 git push origin refs/tags/archive/BRANCH
 ```
 
-- [ ] `git ls-remote --tags origin 'refs/tags/archive/*'` shows all 13 new tags with the right commits (`archive/restructure-notes` was there before). **Only then** delete.
-- [ ] **When resuming:** `git ls-remote` shows which tags and deletions are already done. Do only the rest.
-- [ ] Delete by full name, one at a time: `git push origin --delete BRANCH`. Never use a wildcard or a loop over "all branches".
-- [ ] Open PR #112 and PR #114 and check that their pictures still load. They are linked by commit, so the tags should keep them. If not, push the branch again from its tag.
+- [x] `git ls-remote --tags origin 'refs/tags/archive/*'` shows all 13 new tags with the right commits (`archive/restructure-notes` was there before). **Only then** delete.
+- [x] Delete by full name, one at a time: `git push origin --delete BRANCH`. Never use a wildcard or a loop over "all branches".
+- [x] Open PR #112 and PR #114 and check that their pictures still load. They are linked by commit, so the tags should keep them. If not, push the branch again from its tag.
+
+**When resuming:** `git ls-remote` shows which tags and deletions are already done. Do only the rest.
 
 ---
 
 ## Task 9: release, Gate B
 
-- [ ] Wait for the CI run on `main` after the merge. It publishes a prerelease by itself. The version is the CI run number with dots between the digits: run 445 is v4.4.5. **Never choose a version.**
-- [ ] Download the files and run `sha256sum -c SHA256SUMS.txt`. Open `CODEX_LMS.html` from disk and try the new index. Check that the wiki on GitHub shows the changes of Task 4.
+- [x] Wait for the CI run on `main` after the merge. Run 468 published prerelease v4.6.8.
+- [x] Download the files and run `shasum -a 256 -c SHA256SUMS.txt` on macOS. Open `CODEX_LMS.html` from disk and try the new index. Check that the wiki on GitHub shows the changes of Task 4.
 
-> **⛔ Gate B. Stop.** Give Gotti the link to the prerelease and ask whether it becomes the latest release.
+> **Gate B passed.** Gotti approved promotion of v4.6.8 on 31 December 2026.
 
 After the yes:
 
-- [ ] On that release, clear **Set as a pre-release** and tick **Set as the latest release**, or:
+- [x] On that release, clear **Set as a pre-release** and tick **Set as the latest release**, or:
 
 ```bash
 gh api -X PATCH repos/JUPiTER-JVCK/CODEX_LMS/releases/RELEASE_ID -F prerelease=false -f make_latest=true
 ```
 
-- [ ] `https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest` opens this build, and the workflow "Publish release files" has not started.
-- [ ] In the repository description, change 208 to 209 chapters. Nothing else.
-- [ ] From the new `main`, open a last small pull request on a new branch. In `docs/README.md` and in this file, set this plan to finished with its release, and in `CLAUDE.md` and `AGENTS.md` say that no plan is current. Stop again before merging. That merge makes one more prerelease. It holds only documents and does not need to become the latest.
+- [x] `https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest` opens this build, and the workflow "Publish release files" has not started.
+- [x] In the repository description, change 208 to 209 chapters. Nothing else.
+- [x] From the new `main`, open a final documents-only pull request on `review/finish` to record the release and close the plan. Stop before merging. That merge makes one more prerelease.
 
 ---
 
@@ -648,6 +649,8 @@ gh api -X PATCH repos/JUPiTER-JVCK/CODEX_LMS/releases/RELEASE_ID -F prerelease=f
 | A task grows far beyond its description | Leave it out, say why, and add it to `later.md` |
 
 ## 16. What was not checked
+
+These were the limits of the initial review. The [log](#log) records later checks.
 
 - The full test suite was not run by hand. CI run 440 ran it on this branch: all jobs passed except the one with `sound`.
 - Only some rows of `later.md` were compared with the book. Task 6 checks all of them.

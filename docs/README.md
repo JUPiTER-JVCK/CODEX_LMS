@@ -2,7 +2,7 @@
 
 | Plan | What it did | State | Released in |
 | --- | --- | --- | --- |
-| [Review](review/PLAN.md) | Review and clean-up | **Current** | |
+| [Review](review/PLAN.md) | Review and clean-up | Finished | [v4.6.8](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/tag/v4.6.8), 31 December 2026 ([PR #126](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/126)) |
 | [Anatomy](anatomy/PLAN.md) | File Reference, 135 formats | Finished | v4.3.8 ([PR #123](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/123)) |
 | [Formats](formats/PLAN.md) | Packages, carving, HEIC, PNG and Format Explorer | Finished | v4.1.6 and v4.1.9 ([PR #124](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/124), [PR #125](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/125)) |
 | [Media](media/PLAN.md) | Sound, pictures, video, screens and hardware | Finished | v3.9.4 ([PR #121](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/121)) |

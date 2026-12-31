@@ -1,6 +1,6 @@
 # CODEX_LMS
 
-The state of every plan, and what waits for Gotti, is in `docs/README.md`. The current plan is `docs/review/PLAN.md`; all others are finished. Stop at every gate and wait for Gotti.
+No plan is current. The state of all plans and the checks still waiting for Gotti are in `docs/README.md`. Stop at every gate and wait for Gotti.
 
 CODEX_LMS is one book with several readers: a web page (`dist/index.html`), a terminal reader (`apps/tui`) and a Mac and iOS app (`apple`). Work now starts from `main` on a new branch. `main` changes only with Gotti's explicit approval.
 

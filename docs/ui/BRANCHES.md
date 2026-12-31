@@ -1,6 +1,6 @@
 # Old branches report
 
-Gotti approved the retirement of 33 branches on 31 December 2026. After the review pull request merges, tag the 13 branches with unique work before deleting them. The other 20 commits are in `main` or a pull request. Follow [Task 8](../review/PLAN.md#task-8-old-branches) and verify the remote commits before acting.
+All 33 branches listed below were deleted on 31 December 2026 after [PR #126](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/126) merged. The 13 archive tags were verified on GitHub at the listed commits before deletion. The other 20 commits are in `main` or a pull request. The verification is recorded in [Task 8](../review/PLAN.md#task-8-old-branches).
 
 ## Replaced work in closed pull requests
 
