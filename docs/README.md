@@ -21,5 +21,4 @@ The practice-site rule applies to sites readers practise on. Gotti approved ordi
 - Safari checks for the cookie presets in `cookies` and E129 in [the errata](restructure/errata.md).
 - The [Stanford IR book link](https://nlp.stanford.edu/IR-book/) in `pr-search`, which did not open in December.
 - Mac steps marked NOT RUN in `video` (Finder, QuickTime, Movie Inspector and `avconvert`), `streaming` (the project and Safari) and `ble` (`system_profiler SPBluetoothDataType` and Wireshark 5.0).
-- Selection of Corkami posters from the 46 archive entries absent from [the poster list](../data/posters/list.txt). Only posters with a CC BY notice are eligible.
 - The open rows in [the backlog](restructure/later.md).

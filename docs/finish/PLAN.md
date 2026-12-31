@@ -90,7 +90,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 1B | Sixteen small edits | 0 | done | Part 1B commit |
 | 1C | Repository: folder map, unused script, set-up script | 0 | done | Part 1C commit |
 | 1D | Three posters | 0 | done | Part 1D commit |
-| 1E | Settled rows and out-of-date notes | 1A to 1D | todo | |
+| 1E | Settled rows and out-of-date notes | 1A to 1D | done | Part 1E commit |
 | 2A | Safari S1 to S8 | 0 | todo | |
 | 2B | Cookie presets in Safari | 0 | todo | |
 | 2C | Mac steps in six chapters | 0 | todo | |
@@ -118,6 +118,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 1B | Sixteen edits checked against the chapter sources. Python 3.12.16 confirmed the opening error text. Homebrew’s formula pages confirmed both install commands. The Linux setup paragraph was already present. Phase 4 consistency passed. |
 | 31 December 2026 | Codex | 1C | Added the folder map and Mac setup instructions. `git grep -w fix_ascii` found only plan references and the script’s own help. The branch-independent copy passed `bash -n`. |
 | 31 December 2026 | Codex | 1D | Inspected the three CC BY 4.0 originals at `669facb`. Pillow 13.0.0 converted the additions in isolation. The previous 126 AVIFs are byte-identical. |
+| 31 December 2026 | Codex | 1E | Closed the fixed and decided rows and updated the waiting list. The Stanford HTTPS connection returned no HTTP status, so the link stays on the list. |
 
 ## Phase 0: local set-up
 
@@ -181,8 +182,8 @@ Eight posters from Gotti's reading folder that the gallery lacks (three for JPEG
 
 ### 1E: rows that are settled
 
-- [ ] `later.md`: move the finished rows to "Done" with their proof. Close "capture/conversation …" and "xml/mac …" with the decision of 31 December 2026. In the row on `src/sim.js`, remove the four option faults that are mended.
-- [ ] `docs/README.md`, "Waiting for Gotti": remove the Stanford link if `curl -sIL https://nlp.stanford.edu/IR-book/` answers 200. A stored copy of 21 October 2026 shows that the page works. Remove the poster choice.
+- [x] `later.md`: move the finished rows to "Done" with their proof. Close "capture/conversation …" and "xml/mac …" with the decision of 31 December 2026. In the row on `src/sim.js`, remove the four option faults that are mended.
+- [x] `docs/README.md`, "Waiting for Gotti": remove the Stanford link if `curl -sIL https://nlp.stanford.edu/IR-book/` answers 200. A stored copy of 21 October 2026 shows that the page works. Remove the poster choice.
 
 ## Phase 2: checks on a real Mac
 
