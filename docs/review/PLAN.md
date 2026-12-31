@@ -120,10 +120,12 @@ The book itself is healthy. There was no open pull request or issue, all 209 cha
 
 **Changed since that decision, so point it out at Gate A:** the index gets **165** pattern rows, not 157. The 8 extra are formats whose pattern would otherwise still be impossible to open: ZLIB, CHM, DOS MZ, NE, NRO, PEF, IP and Ethernet, PCAPNG.
 
-**Added by the second review. These stand unless Gotti says otherwise; name them at Gate A:**
+**Added by the second review, and approved by Gotti on 31 December 2026:**
 
 5. The small mistakes of Part 5A are mended in every chapter that has them, not only where they were first seen (follows from decision 4).
-6. Six more branches get a tag before they are deleted, so 13 tags instead of 7 (goes further than decision 2, and loses nothing).
+6. Branches whose commits are kept nowhere else get a tag first, and then all 33 are deleted. That makes 13 tags instead of 7. The deletion still waits for the merge (Task 8).
+
+**Still open, for Gate A:** the question on outside sites in Task 6.
 
 ## 3. Rules
 
