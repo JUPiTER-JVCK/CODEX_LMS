@@ -19,7 +19,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 0 | [Set up](#task-0-set-up) (repeat on every new machine) | – | – | – |
 | 5C | [Timing test](#part-5c-the-timing-test-testsoundpy). **First, or CI stays red at random** | 0 | done | `56e1040e` |
 | 1A | [`docs/README.md`](#task-1-the-state-of-every-plan) | 0 | done | `ccbda798` |
-| 1B | Status lines of six plans | 1A | doing | |
+| 1B | Status lines of six plans | 1A | done | `d941cd13` |
 | 1C | `CLAUDE.md` and `AGENTS.md` | 1A | todo | |
 | 2A | [Index](#task-2-the-pattern-index-and-filters): data in `INDEX()` | 0 | todo | |
 | 2B | Index: one shared pattern loader | 0 | todo | |
@@ -68,6 +68,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Claude (second reader) | plan checked, nothing built | Start with Part 0, then **5C**, then 1A. Read section 17 first |
 | 31 December 2026 | Codex | 5C | Full Chromium sound suite passed, 20 runs under CPU load measured 1.500 s, and the 1.600 s variant failed the duration check. [Browser CI passed](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/52976782308/job/164026028238). Setup reproduced dist byte for byte. WebKit for a11y and UI polish NOT RUN locally because host libraries are absent. The uipolish runner in this checkout launches Chromium. |
 | 31 December 2026 | Codex | 1A | All seven plans and the pending owner checks are listed. All local links resolve. |
+| 31 December 2026 | Codex | 1B | Verified six status lines, preserved historical checklist boxes except for the requested Hardware entry, and preserved the restructure milestone rows. |
 
 ## Contents
 
@@ -234,13 +235,13 @@ Use it for every build. If the difference stays, go on, but **do not commit `dis
 
 ### Part 1B: the six finished plans
 
-- [ ] **Status lines.** Directly under the title of each finished plan, add one line. Pattern: `> **Status:** finished, released in vX (PR #N) on DATE. The state of all plans is in [docs/README.md](../README.md).` Dates (UTC): restructure v2.4.3, 25 December 2026; expand v3.4.5, 27 December; ui v3.6.7, 28 December; media v3.9.4, 29 December; formats v4.1.9, 30 December; anatomy v4.3.8, 31 December.
-- [ ] Where a finished plan has unticked boxes, add: "Boxes were not all ticked during the work; the release is the record." **Do not tick old boxes.**
-- [ ] `docs/anatomy/PLAN.md`: replace the whole long **Status** paragraph. Add to Gate 5: approved, merged on 31 December 2026 as `3146fbe`.
-- [ ] `docs/formats/PLAN.md`: in "Still open", remove game and 3D formats and say that `#file-reference` has them. Keep the poster choice. Put "Historical: this message was sent and answered." above the message in section 9.
-- [ ] `docs/ui/PLAN.md`, section 8: mark the text of the Hardware chapter as done (v3.9.4). The description and latest release are done in Task 9.
-- [ ] `docs/expand/PLAN.md`: replace "the current plan is in `docs/media/PLAN.md`" with a pointer to `docs/README.md`.
-- [ ] `docs/restructure/PLAN.md`: change only the top. `test/consistency.py` reads the rows that start with `| M`.
+- [x] **Status lines.** Directly under the title of each finished plan, add one line. Pattern: `> **Status:** finished, released in vX (PR #N) on DATE. The state of all plans is in [docs/README.md](../README.md).` Dates (UTC): restructure v2.4.3, 25 December 2026; expand v3.4.5, 27 December; ui v3.6.7, 28 December; media v3.9.4, 29 December; formats v4.1.9, 30 December; anatomy v4.3.8, 31 December.
+- [x] Where a finished plan has unticked boxes, add: "Boxes were not all ticked during the work; the release is the record." **Do not tick old boxes.**
+- [x] `docs/anatomy/PLAN.md`: replace the whole long **Status** paragraph. Add to Gate 5: approved, merged on 31 December 2026 as `3146fbe`.
+- [x] `docs/formats/PLAN.md`: in "Still open", remove game and 3D formats and say that `#file-reference` has them. Keep the poster choice. Put "Historical: this message was sent and answered." above the message in section 9.
+- [x] `docs/ui/PLAN.md`, section 8: mark the text of the Hardware chapter as done (v3.9.4). The description and latest release are done in Task 9.
+- [x] `docs/expand/PLAN.md`: replace "the current plan is in `docs/media/PLAN.md`" with a pointer to `docs/README.md`.
+- [x] `docs/restructure/PLAN.md`: change only the top. `test/consistency.py` reads the rows that start with `| M`.
 ### Part 1C: the two files every agent reads first
 
 - [ ] **`CLAUDE.md`**, first paragraph, becomes:
