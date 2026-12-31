@@ -29,7 +29,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | done | `541face8` |
 | 4B | Wiki | 3 | done | `c8d88eb4` |
 | 4C | Package documents | 0 | done | `6bfc3692` |
-| 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | doing | |
+| 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | done | `9abb59ed` |
 | 5B | Practice terminal | 0 | todo | |
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | todo | |
 | 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | todo | |
@@ -78,6 +78,7 @@ Add one line at the bottom for each session. Say what the next agent cannot see 
 | 31 December 2026 | Codex | 4A | Documentation sync, Phase 9 audit and consistency checks passed. |
 | 31 December 2026 | Codex | 4B | Documentation sync, Phase 9 audit and consistency checks passed. |
 | 31 December 2026 | Codex | 4C | Documentation sync, Phase 9 audit and consistency checks passed. |
+| 31 December 2026 | Codex | 5A | The ledger check passed after adding rows for the two affected tables. All 185 opening pictures passed artviz, and the three Bit pictures were reviewed in light and dark. Loopback binding also covers the runnable Python Modules example. |
 
 ## Contents
 
@@ -411,18 +412,18 @@ Confirm each mistake before you change it. If it is already fixed, note that and
 
 **Text**
 
-- [ ] `chapters/ch_found_03_codes.py`, table "Three wrappers around DEFLATE": `2^32` → `2³²`. Say in a few words that `CMF` and `FLG` are the two header bytes, and that Adler-32 is a checksum.
-- [ ] `chapters/ch_images.py`, near line 273: say in a few words what LZW is.
-- [ ] `chapters/ch_ref_posters.py`, near line 89: "when a reader drops a matching file" reads as if the file were thrown away. Say that the file is opened in the lab. Near line 102: `2x2` → `2 × 2`.
-- [ ] `chapters/ch_found_formats.py`, near line 605: `EXIF` → `Exif`.
-- [ ] **Add `--bind 127.0.0.1`** to the `http.server` commands that the reader is told to run. Without it the folder is visible to everybody on the network:
+- [x] `chapters/ch_found_03_codes.py`, table "Three wrappers around DEFLATE": `2^32` → `2³²`. Say in a few words that `CMF` and `FLG` are the two header bytes, and that Adler-32 is a checksum.
+- [x] `chapters/ch_images.py`, near line 273: say in a few words what LZW is.
+- [x] `chapters/ch_ref_posters.py`, near line 89: "when a reader drops a matching file" reads as if the file were thrown away. Say that the file is opened in the lab. Near line 102: `2x2` → `2 × 2`.
+- [x] `chapters/ch_found_formats.py`, near line 605: `EXIF` → `Exif`.
+- [x] **Add `--bind 127.0.0.1`** to the `http.server` commands that the reader is told to run. Without it the folder is visible to everybody on the network:
   - `data/base/js-deeper.json`, near lines 1550 and 1565 (the section itself already uses it);
   - `data/base/dom.json`, near 2075 and 2083; `data/base/web-capstone.json`, near 944; `data/base/system.json`, near 1510;
   - `chapters/ch_itp_03_pcap.py`, near 123; `chapters/ch_http_explore.py`, near 594; `chapters/ch_pr_02_game.py`, near 81.
 
   **Leave alone:** `fixes` (its subject is two servers on one port), `system.json` near 1435 and `ch_itp_06_inventory.py` (they explain the danger), and every place that only names the module.
-- [ ] **Powers in prose:** `2^8`, `2^12` and `2^32` → `2⁸`, `2¹²`, `2³²` in `data/base/computers.json` (near 54), `data/base/addressing.json` (477, 1291), `chapters/ch_sec_04_symmetric.py` (491, 518) and `chapters/ch_sec_01_foundations.py` (173, 175; leave `2^(n/2)`). Not in code or program output, such as `ch_sec_03_hashing.py`.
-- [ ] **Two long dashes in prose:** `chapters/ch_data_03b_stats.py`, near 150, and `chapters/ch_net_02_webproto.py`, near 196. Titles of labs and an empty table cell shown as `—` stay.
+- [x] **Powers in prose:** `2^8`, `2^12` and `2^32` → `2⁸`, `2¹²`, `2³²` in `data/base/computers.json` (near 54), `data/base/addressing.json` (477, 1291), `chapters/ch_sec_04_symmetric.py` (491, 518) and `chapters/ch_sec_01_foundations.py` (173, 175; leave `2^(n/2)`). Not in code or program output, such as `ch_sec_03_hashing.py`.
+- [x] **Two long dashes in prose:** `chapters/ch_data_03b_stats.py`, near 150, and `chapters/ch_net_02_webproto.py`, near 196. Titles of labs and an empty table cell shown as `—` stay.
 
 **Ledger.** CI compares every exercise and code block with the old book. In the same commit, add these rows to `docs/restructure/ledger.csv`:
 
@@ -432,13 +433,13 @@ dom-ex-break-it-on-your-mac-a-script-in-the-head,exercise,dom/practice,dom/pract
 15eb9b249a16,code,itp-pcap/real,itp-pcap/real,merged,"Review clean-up: same command, bound to 127.0.0.1"
 ```
 
-- [ ] `python3.12 tools/chapters.py && python3.12 tools/restructure.py check --phase 4` says "nothing is missing". The second review tried the text edits of this part and the sentence of Part 5B with these three rows, and it passed. If it names something else, add a row that says what changed. Never loosen the check.
+- [x] `python3.12 tools/chapters.py && python3.12 tools/restructure.py check --phase 4` says "nothing is missing". The second review tried the text edits of this part and the sentence of Part 5B with these three rows, and it passed. If it names something else, add a row that says what changed. Never loosen the check.
 
 **Opening pictures, `src/ws-9-art-f.js`**
 
-- [ ] `code-hello` shows `roll(3)` and `deliver()`, and `code-loops` shows `roll(3)`. Bit knows neither. Use commands from the two chapters, such as `move()`, `turn_right()` and `say()`. Keep picture and label consistent: `code-loops` says "three lines instead of eight".
-- [ ] `code-objects` names the robots Bit, Ada and Rex. The text has Bit, **Pip** and **Dot**.
-- [ ] Run `test/artviz.py` and look at all three pictures, light and dark.
+- [x] `code-hello` shows `roll(3)` and `deliver()`, and `code-loops` shows `roll(3)`. Bit knows neither. Use commands from the two chapters, such as `move()`, `turn_right()` and `say()`. Keep picture and label consistent: `code-loops` says "three lines instead of eight".
+- [x] `code-objects` names the robots Bit, Ada and Rex. The text has Bit, **Pip** and **Dot**.
+- [x] Run `test/artviz.py` and look at all three pictures, light and dark.
 
 ### Part 5B: practice terminal, `src/sim.js`
 
