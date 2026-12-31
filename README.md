@@ -33,9 +33,9 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Start here | 000–001 | 2 | The practice loop, the map of the book, and a Mac set up as a lab |
 | Computers and the Command Line | 002–008 | 7 | How a computer stores and runs a command, then files, pipes, text tools, zsh scripts, and macOS processes |
 | Programming | 009–028 | 20 | Bit the robot in Python and JavaScript, problem solving, Git and GitHub, then Python from values to classes |
-| Data Representation and Algorithms | 029–036 | 8 | Data structures, eight recurring algorithms, file formats, and codes that shorten or repair data |
-| Hardware and Operating Systems | 037–044 | 8 | A processor built from one kind of switch, the physical parts of a computer, and the operating system that shares the machine |
-| Networking | 045–062 | 18 | Addresses, ports, TCP, DNS, HTTP and TLS, HTTP/2 and QUIC, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python sockets |
+| Data Representation and Algorithms | 029–036 | 8 | Data structures, eight recurring algorithms, sound, pictures, video, a reference of 135 file formats, and codes that shorten or repair data |
+| Hardware and Operating Systems | 037–044 | 8 | A processor built from one kind of switch, the physical parts of a computer, screens, HDMI, circuits, and the operating system that shares the machine |
+| Networking | 045–062 | 18 | Addresses, ports, TCP, DNS, HTTP and TLS, HTTP/2 and QUIC, streaming, packet capture, Wireshark, Nmap, SSH, VPNs, routing, troubleshooting, and Python sockets |
 | Databases and Data Analysis | 063–071 | 9 | CSV, SQL on SQLite in the page, pages and indexes, transactions, exploratory analysis, statistics, data mining, and streams |
 | Web Development | 072–087 | 16 | HTML, CSS, JavaScript including data and promises, browser tools, the DOM, cookies, XML, Node.js servers, web APIs, TypeScript, and React |
 | Servers and Cloud | 088–097 | 10 | A service on your Mac, containers and Kubernetes, cloud, Terraform and OpenTofu, distributed systems, and reliability |
@@ -53,6 +53,7 @@ The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter a
 
 ### What to try first
 
+- **Exploring file formats** · Open a sample in File Reference (`#file-reference`) and step through its bytes.
 - **New to programming** · After the shell chapters, open Meet Bit: Your First Program (`#code-hello`). Follow Bit through variables, decisions, loops, and functions, run the same examples in Python and JavaScript, then finish Bit’s delivery run (`#code-capstone`).
 - **Learning to work with data** · Write SQL against real tables in the page (`#sql-analytics`), look at a test ten times and watch the false alarms multiply (`#stats`), then train three neurons on a ring until they draw a triangle (`#ml-neural`).
 - **Curious about AI** · Open a transformer and read its attention (`#ai-transformer`), then watch a stranger’s mail fool an assistant and switch the defences on (`#ai-security`).
@@ -76,4 +77,4 @@ The source preview stays in `dist/`. Rebuild `dist/index.html` and `dist/toc.jso
 
 ## License
 
-The project uses the [MIT License](LICENSE). The bundled Pyodide runtime uses MPL-2.0, and the bundled fonts use the SIL Open Font License 1.1. [NOTICE](NOTICE.md) lists the work of others that is part of the book: the Apex labs, the File Anatomy parsers, the corkami file-format posters, sql.js and several data sets.
+The project uses the [MIT License](LICENSE). The bundled Pyodide runtime uses MPL-2.0, and the bundled fonts use the SIL Open Font License 1.1. The ImHex patterns are GPL-2.0 unless a file names another licence. The MIT licence does not cover these patterns. [NOTICE](NOTICE.md) lists bundled third-party work, including the ImHex patterns, Apex labs, File Anatomy parsers, corkami file-format posters, sql.js and several data sets.

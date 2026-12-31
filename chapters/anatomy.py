@@ -61,10 +61,18 @@ def _general_articles():
 
 
 def INDEX(about):
+    shelf_categories = {'images': 'Images', 'video': 'Video', 'sound': 'Sound',
+                        'codes': 'Codecs', 'file-reference': 'File formats'}
+    folder_categories = {'Images': 'Images', 'Video': 'Video', 'Audio': 'Sound',
+                         'Compression': 'Codecs'}
     entries = []
+    sheet_files = set()
     for place, shelf in SHELVES.items():
+        category = shelf_categories[place.split('#', 1)[0]]
         for group, ids in shelf['groups'].items():
+            cats = [category, 'Codecs'] if category == 'Sound' and group == 'Codecs' else [category]
             for i in ids:
+                sheet_files.update(FORMATS[i].get('imhex', ()))
                 entries.append({
                     'id': i,
                     'name': FORMATS[i]['name'],
@@ -72,6 +80,13 @@ def INDEX(about):
                     'group': group,
                     'shelf': place,
                     'shelfTitle': shelf['title'],
+                    'cats': cats,
                 })
+    patterns = []
+    for topic, files in _read('imhex.json').items():
+        if sheet_files.isdisjoint(files):
+            folder, name = topic.split('/', 1)
+            patterns.append({'topic': topic, 'folder': folder, 'name': name,
+                             'cat': folder_categories.get(folder, 'File formats'), 'files': files})
     return WIDGET('anatomyindex', id='file-reference#find', title='Find a format', about=about,
-                  entries=entries, generalArticles=_general_articles())
+                  entries=entries, patterns=patterns, generalArticles=_general_articles())

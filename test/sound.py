@@ -33,7 +33,12 @@ RECORDER = '''(() => {
   AudioNode.prototype.connect = function (to, ...rest) {
     if (to instanceof AudioDestinationNode) {
       const tap = this.context.createScriptProcessor(2048, 1, 1);
-      tap.onaudioprocess = e => { const d = e.inputBuffer.getChannelData(0); if (d.some(v => v !== 0)) log.blocks.push([Math.round(e.playbackTime * log.rate), Array.from(d)]); };
+      let count = 0;
+      tap.onaudioprocess = e => {
+        const at = count++ * 2048;
+        const d = e.inputBuffer.getChannelData(0);
+        if (d.some(v => v !== 0)) log.blocks.push([at, Array.from(d)]);
+      };
       join.call(this, tap); join.call(tap, to); (log.keep = log.keep || []).push(tap);
     }
     return join.call(this, to, ...rest);
@@ -212,7 +217,7 @@ def heard(page):
     first, out = blocks[0][0], []
     for at, values in blocks:
         missing = at - first - len(out)
-        out += [0.0] * missing if missing >= 1024 else []       # playbackTime wobbles by a few hundred samples; only a silent block is a gap
+        out += [0.0] * missing
         out += values
     loud = [i for i, v in enumerate(out) if v]
     return out[loud[0]:loud[-1] + 1], rate

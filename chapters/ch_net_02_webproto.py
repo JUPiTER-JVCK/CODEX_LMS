@@ -193,7 +193,7 @@ blocks = [
        hdr = bytes.fromhex("000005000080000003")
        assert frame_header(hdr) == (5, 0, 0, 3)
        ''',
-       why='Once you can read the header, you know which stream a slice belongs to and how many bytes of payload follow—the same layout the chapter’s parser uses on the wire.'),
+       why='Once you can read the header, you know which stream a slice belongs to and how many bytes of payload follow. That is the same layout the chapter’s parser uses on the wire.'),
     EX('webp-ex-sse-parse', 'Lines in server-sent events', 'py',
        'Server-sent events use lines of `name: value`, and a blank line ends one event. Lines starting with `:` are comments. Write `events(stream)` that yields a dict per event (combine repeated names with newlines, like the chapter example).',
        '''

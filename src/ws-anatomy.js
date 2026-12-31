@@ -224,6 +224,24 @@
     return section;
   }
 
+  function imhexPattern(path) {
+    const source = IMHEX + path.split('/').map(encodeURIComponent).join('/');
+    const read = () => {
+      const text = imhexData?.files[path];
+      const declared = text?.match(/SPDX-License-Identifier:\s*([^\r\n*]+)/)?.[1].trim();
+      return {
+        text, source, licence: declared || 'GPL-2.0 unless stated in the file', fullLicence: imhexData?.licence,
+      };
+    };
+    return pattern('ImHex · ' + path, path.split('/').pop(), async () => {
+      imhex ??= window.__pack('sheets-imhex').then(text => { imhexData = JSON.parse(text); });
+      await imhex;
+      const result = read();
+      if (result.text === undefined) throw new Error('This copy has no file at ' + path + '.');
+      return result;
+    }, read);
+  }
+
   function reference(format, catalogue, shelfId) {
     const root = el('div', 'an-reference');
     const reading = details('Reading · ' + format.articles.length);
@@ -291,23 +309,7 @@
       const read = () => ({text});
       patterns.append(pattern(name, name, read, read));
     }
-    for (const path of format.imhex) {
-      const source = IMHEX + path.split('/').map(encodeURIComponent).join('/');
-      const read = () => {
-        const text = imhexData?.files[path];
-        const declared = text?.match(/SPDX-License-Identifier:\s*([^\r\n*]+)/)?.[1].trim();
-        return {
-          text, source, licence: declared || 'GPL-2.0 unless stated in the file', fullLicence: imhexData?.licence,
-        };
-      };
-      patterns.append(pattern('ImHex · ' + path, path.split('/').pop(), async () => {
-        imhex ??= window.__pack('sheets-imhex').then(text => { imhexData = JSON.parse(text); });
-        await imhex;
-        const result = read();
-        if (result.text === undefined) throw new Error('This copy has no file at ' + path + '.');
-        return result;
-      }, read));
-    }
+    for (const path of format.imhex) patterns.append(imhexPattern(path));
     const links = el('ul', 'an-web-references', ...format.links.map(([label, url, site]) =>
       el('li', '', external(label, url), el('span', 'an-site', ' · ' + site))));
     root.append(details('Structure, specification and limits', spec), details('Questions and answers · ' + format.faq.length, faq), samples);
@@ -838,40 +840,85 @@
     search.type = 'search';
     search.setAttribute('aria-label', 'Search formats');
     search.placeholder = 'Filter by name, extension or group…';
-    const count = el('p', 'an-subtle an-index-count', args.entries.length + ' formats');
+    const count = el('p', 'an-subtle an-index-count');
+    count.setAttribute('aria-live', 'polite');
+    const filters = el('div', 'an-controls an-index-filters');
+    filters.setAttribute('role', 'group');
+    filters.setAttribute('aria-label', 'Format categories');
     const list = el('div', 'an-index-list');
-    const entries = args.entries || [];
+    const panel = el('div', 'an-index-pattern');
+    const entries = args.entries ?? [];
+    const patterns = args.patterns ?? [];
+    const filterButtons = new Map();
+    let category = 'All';
 
-    function render(q) {
-      const needle = (q || '').trim().toLowerCase().replace(/^\./, '');
-      const shown = needle ? entries.filter(e =>
-        e.name.toLowerCase().includes(needle) ||
-        e.id.toLowerCase().includes(needle) ||
-        e.group.toLowerCase().includes(needle) ||
-        e.shelfTitle.toLowerCase().includes(needle) ||
-        e.exts.some(x => x.toLowerCase().includes(needle))
-      ) : entries;
-      count.textContent = needle ? (shown.length + ' of ' + entries.length + ' formats') : (entries.length + ' formats');
-      const byShelf = new Map();
-      for (const e of shown) {
-        if (!byShelf.has(e.shelfTitle)) byShelf.set(e.shelfTitle, []);
-        byShelf.get(e.shelfTitle).push(e);
+    for (const name of ['All', 'Images', 'Video', 'Sound', 'Codecs', 'File formats']) {
+      const control = button(name, () => {
+        category = name;
+        for (const [label, pick] of filterButtons) pressed(pick, label === category);
+        render();
+      });
+      filterButtons.set(name, control);
+      pressed(control, name === category);
+      filters.append(control);
+    }
+
+    function openPattern(item) {
+      const heading = el('h5', '', item.name);
+      heading.tabIndex = -1;
+      const files = item.files.map(imhexPattern);
+      if (files.length) files[0].open = true;
+      panel.replaceChildren(heading, ...files);
+      heading.focus();
+    }
+
+    function rowsFor(items, groupOf, makeButton) {
+      const groups = new Map();
+      for (const item of items) {
+        const group = groupOf(item);
+        if (!groups.has(group)) groups.set(group, el('div', 'an-choice-row', el('strong', '', group)));
+        groups.get(group).append(makeButton(item));
       }
+      return [...groups.values()];
+    }
+
+    function render() {
+      const query = search.value.trim();
+      const needle = query.toLowerCase().replace(/^\./, '');
+      const matches = (...words) => !needle || words.some(word => word.toLowerCase().includes(needle));
+      const shown = entries.filter(item =>
+        (category === 'All' || item.cats?.includes(category)) &&
+        matches(item.name, item.id, item.group, item.shelfTitle, ...item.exts)
+      );
+      const shownPatterns = patterns.filter(item =>
+        (category === 'All' || item.cat === category) &&
+        matches(item.name, item.folder, ...item.files)
+      );
+      const filtered = category !== 'All' || Boolean(needle);
+      const sheetCount = filtered ? shown.length + ' of ' + entries.length : String(entries.length);
+      const patternCount = filtered ? shownPatterns.length + ' of ' + patterns.length : String(patterns.length);
+      count.textContent = sheetCount + ' formats' + (patterns.length ? ' · ' + patternCount + ' more as ImHex patterns' : '');
+      const sheetRows = rowsFor(shown, item => item.shelfTitle, item => {
+        const pick = button(item.name, () => window.__anatomyOpen(item.id));
+        pick.title = item.exts.map(ext => '.' + ext).join(', ');
+        return pick;
+      });
+      const patternRows = rowsFor(shownPatterns, item => item.folder, item => {
+        const pick = button(item.name + ' (ImHex pattern)', () => openPattern(item));
+        pick.dataset.topic = item.topic;
+        return pick;
+      });
       const rows = [];
-      for (const [st, items] of byShelf) {
-        const row = el('div', 'an-choice-row', el('strong', '', st));
-        for (const item of items) {
-          const pick = button(item.name, () => window.__anatomyOpen(item.id));
-          pick.title = item.exts.map(ext => '.' + ext).join(', ');
-          row.append(pick);
-        }
-        rows.push(row);
+      if (sheetRows.length) rows.push(el('div', 'an-sheet-choices', ...sheetRows));
+      if (patternRows.length) rows.push(el('div', 'an-pattern-choices', el('h5', '', 'Pattern only'), ...patternRows));
+      if (!rows.length) {
+        const message = query ? 'No format matches “' + query + '”.' : 'No format matches this category.';
+        rows.push(el('p', 'an-subtle', message));
       }
-      if (!rows.length) rows.push(el('p', 'an-subtle', 'No format matches “' + q.trim() + '”.'));
       list.replaceChildren(...rows);
     }
-    search.addEventListener('input', () => render(search.value));
-    render('');
+    search.addEventListener('input', render);
+    render();
 
     const reading = el('div', 'an-index-reading');
     const rHead = el('h5', '', 'Reading for all formats');
@@ -919,7 +966,7 @@
     }
     reading.append(rHead, rBtns, rBody);
 
-    card.append(el('header', 'an-head', title), el('p', 'an-subtle', args.about), search, count, list, reading);
+    card.append(el('header', 'an-head', title), el('p', 'an-subtle', args.about), search, filters, count, list, panel, reading);
     root.append(card);
     return root;
   };

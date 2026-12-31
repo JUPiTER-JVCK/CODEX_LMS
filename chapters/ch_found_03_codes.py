@@ -86,8 +86,8 @@ blocks = [
     P('First replace repetitions, then give frequent things short codes: that is **DEFLATE**, the method inside ZIP, gzip and PNG since the early 1990s. Zstandard and Brotli do the same with better parts.'),
     TABLE(['Wrapper', 'Header', 'Trailer', 'Typical use'], [
         ['Raw DEFLATE', 'None', 'None', 'Inside ZIP archive entries'],
-        ['zlib', '2 bytes (`CMF`, `FLG`; e.g. `78 DA`, divisible by 31)', '4-byte big-endian Adler-32 checksum', 'PNG `IDAT` chunks'],
-        ['gzip', 'At least 10 bytes starting `1F 8B 08` (method 8 = DEFLATE); tools such as `gzip` may store the file name here too', '4-byte CRC-32 and 4-byte size mod 2^32 (little-endian)', '`.gz` files, `.tar.gz`'],
+        ['zlib', '`CMF` and `FLG` are the two header bytes. For example, `78 DA` is divisible by 31.', '4-byte big-endian Adler-32 checksum', 'PNG `IDAT` chunks'],
+        ['gzip', 'At least 10 bytes starting `1F 8B 08` (method 8 = DEFLATE); tools such as `gzip` may store the file name here too', '4-byte CRC-32 and 4-byte size mod 2³² (little-endian)', '`.gz` files, `.tar.gz`'],
     ], 'Three wrappers around DEFLATE'),
     RUN('''
     import bz2, zlib, random

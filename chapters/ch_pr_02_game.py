@@ -78,7 +78,7 @@ blocks = [
     '''),
     H2('Build it', 'build'),
     PROJECT('prgame-project', 'Drift, step by step', 'intermediate', 180, ['JavaScript', 'canvas', 'vectors', 'testing'],
-            H3('An empty sky'), P('Create `index.html` with a canvas and start a local server with `python3 -m http.server`. Modules do not load from a double-clicked file, as [JavaScript in Depth](#js-deeper/modules) explains. Paint the background and ninety stars.'),
+            H3('An empty sky'), P('Create `index.html` with a canvas and start a local server with `python3 -m http.server --bind 127.0.0.1`. Modules do not load from a double-clicked file, as [JavaScript in Depth](#js-deeper/modules) explains. Paint the background and ninety stars.'),
             H3('A ship that drifts'), P('Write `wrap`, `move` and the steering in `world.js`. Draw a triangle. Fly for a while. If it feels too heavy or too quick, change `THRUST` and `DRAG`. This feeling is worth more than any effect.'),
             H3('Rocks'), P('Write `newRock` with a random outline. Let three of them drift. Draw them twice at the edge.'),
             H3('Shots and hits'), P('Write `touching`. Let rocks break in two. Then write the first test for it.'),

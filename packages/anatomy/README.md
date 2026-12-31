@@ -1,10 +1,11 @@
 # @codex/anatomy
 
-File-format sheets for the book: 96 formats, 429 sample files, 672 questions and answers. The parsers, texts and samples come from [File Anatomy](https://github.com/CycleChain/fileanatomy) (Apache-2.0, Copyright 2026 CycleChain). The plan is [docs/anatomy/PLAN.md](../../docs/anatomy/PLAN.md).
+File Reference has 135 sheets, including 96 vendored formats and 39 of our own. The vendored parsers, texts and samples come from [File Anatomy](https://github.com/CycleChain/fileanatomy) (Apache-2.0, Copyright 2026 CycleChain). The plan is [docs/anatomy/PLAN.md](../../docs/anatomy/PLAN.md).
 
 | File | What it is | Changed by |
 | --- | --- | --- |
 | `vendor/` | an unchanged copy, with sizes and SHA-256 in `MANIFEST.json` | `node vendor.mjs CHECKOUT` only |
+| `own/` | The book’s own sheets and sample models | `tools/anatomy_own/KEY.py` |
 | `imhex/` | 312 ImHex patterns, their 10 helper files and the includes, an unchanged copy under their own licences (GPL-2.0 unless a file says otherwise). Read as text only | `node vendor.mjs CHECKOUT imhex` only |
 | `imhex.json` | which patterns belong to which topic of the folder | made once from the folder's index |
 | `placement.json` | the shelves: which chapter and section shows which formats, in which groups, and which are still to be written (`later`) | the lead |

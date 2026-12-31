@@ -1,0 +1,7 @@
+PASS
+
+Independent Part 7B review of `aad77047`, covering Tasks 2, 4 and 5 against the plan, section 17 and `CLAUDE.md`.
+
+- The placed shelves contain 135 sheets with 82 ImHex files. The 165 pattern-only topics contain 230 more files. The two sets are disjoint and cover all 312 files. The category counts match the plan. The targeted Chromium test passed at 1280, 390 and 320 px, including keyboard operation, one lazy unpack, pattern display and download, and recovery when the pack is absent. The chapter explains the pattern-only distinction and licence, the sheet guide lists all eight extra topics, and the three PR images are present. The reviewed build's `pub.html` is 15,283,537 bytes.
+- The README, wiki, package guide and coverage table match the format counts, pack commands, CI job, shelves and licence rules. The PCAP sheet covers PCAPNG, and its separate ImHex topic appears in the index. Documentation sync, the Phase 9 audit, consistency and UI style checks passed.
+- The chapter edits cover the loopback examples, prose and display corrections in the brief. The illustrations use the chapter commands and robot names. The phase 4 ledger check reported that nothing is missing. All seven new simulator cases and the redirection suite passed. The sound recorder uses a per-node sample counter and retains the duration bound. The Part 7A log records the audio runs and platform-specific verification limits.

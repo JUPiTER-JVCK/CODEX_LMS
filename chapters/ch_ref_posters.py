@@ -86,7 +86,7 @@ blocks = [
            sub='A 101-byte uncompressed .7z archive: 32-byte signature header pointing past the data to the end directory naming note.txt.'),
 
     H3('Java class (`.class`)', 'explorer-class'),
-    P('In [File Formats](#formats/mac-formats), a Mach-O universal binary opens with `CA FE BA BE`, and the [signature lab](#formats/magic) flags those same four bytes when a reader drops a matching file because Java class files share them. Readers inspect the next four bytes to tell them apart: `minor_version` (`0`) and `major_version` (`65`, meaning Java 21). Every multi-byte integer is big-endian, followed by a 1-based **constant pool** holding class names, descriptors and strings, then access flags, fields, methods and attributes. In the `Code` attribute of each method, the explorer decodes the JVM **bytecode** instructions one by one, showing the `add` method as `iload_0`, `iload_1`, `iadd`, `ireturn`.'),
+    P('In [File Formats](#formats/mac-formats), a Mach-O universal binary opens with `CA FE BA BE`, and the [signature lab](#formats/magic) flags those same four bytes when you open a matching file in the lab because Java class files share them. Readers inspect the next four bytes to tell them apart: `minor_version` (`0`) and `major_version` (`65`, meaning Java 21). Every multi-byte integer is big-endian, followed by a 1-based **constant pool** holding class names, descriptors and strings, then access flags, fields, methods and attributes. In the `Code` attribute of each method, the explorer decodes the JVM **bytecode** instructions one by one, showing the `add` method as `iload_0`, `iload_1`, `iadd`, `ireturn`.'),
     WIDGET('fmtanat',
            samples=samples.samples('class'),
            select='Magic',
@@ -99,7 +99,7 @@ blocks = [
            samples=samples.samples('tiff'),
            select='Byte order',
            title='Inside a two-page TIFF file',
-           sub='A 304-byte little-endian TIFF 6.0 file chaining IFD0 to IFD1, with out-of-line tag data and two uncompressed 2x2 pixel strips.'),
+           sub='A 304-byte little-endian TIFF 6.0 file chaining IFD0 to IFD1, with out-of-line tag data and two uncompressed 2 × 2 pixel strips.'),
 
     CHECK('posters-explorer-check', 'Format Explorer check',
           Q('Which two formats in the explorer jump to a directory or index near the end of the file to read their contents without scanning every data byte?',

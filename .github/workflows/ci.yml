@@ -47,6 +47,8 @@ jobs:
       - run: npm ci
       - name: The practice terminal follows redirection order
         run: node test/sim_redir.js
+      - name: The practice terminal handles text options and repeated stdin
+        run: node test/sim_options.js
       - name: Ethical Hacking lab files and missions are up to date
         run: python tools/add_hack_lab.py --check
       - name: The Welcome map matches the book
@@ -240,6 +242,10 @@ jobs:
           python3 tools/anatomy_formats.py --check
           npm run anatomy
           git diff --exit-code -- packages/anatomy/used.json src/packs/sheets.js.gz src/packs/sheets-data.json.gz src/packs/sheets-imhex.json.gz
+      - name: The Format Explorer pack is up to date
+        run: |
+          npm run fileanatomy
+          git diff --exit-code -- src/packs/anatomy.js.gz
       - name: Type-check the Apex labs
         run: npx tsc --noEmit -p packages/apex
 

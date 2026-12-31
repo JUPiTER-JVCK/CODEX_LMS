@@ -34,6 +34,8 @@ State versions and dates for anything that ages, such as a program, a price, a l
 | `SEQ(title, actors, steps, verdict)` | A conversation between programs, one message at a time. |
 | `POSTER(id, note)` | A figure by Ange Albertini, with the credit that its license asks for. |
 | `EXPECT(…)` | The short table that closes a long section: what the reader may see, and what it means. |
+| `SHELF(place, about)` | A shelf of format sheets at a chapter section, from `chapters/anatomy.py`. |
+| `INDEX(about)` | The searchable File Reference index, from `chapters/anatomy.py`. |
 
 [chapters/buildkit.py](../../chapters/buildkit.py) is for the build projects. The files of a project live in `labs/projects/NAME/`, where `test/projects.py` runs them. The chapter shows them with `SRC`, offers them for saving with `KIT`, and plays web projects in the page with `PLAY`, so text and code cannot drift apart. [chapters/itp.py](../../chapters/itp.py) does the same for the Field Projects, whose files come from `tools/make_itp_samples.py`.
 

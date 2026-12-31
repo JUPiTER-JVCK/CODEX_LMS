@@ -163,7 +163,7 @@ Game data,OSR,pattern,file-reference#find,the ImHex pattern can be read offline 
 Databases,PARQUET,sheet,file-reference#data,"sheet `parquet`: 5 samples, 8 questions",2,46559,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/parquet.hexpat
 Forensics and OS,PBZ,pattern,file-reference#find,the ImHex pattern can be read offline in the index,1,867,ImHex-Patterns:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pbz.hexpat
 Network,PCAP,sheet,file-reference#data,"sheet `pcap`: 5 samples, 8 questions",5,6541,ImHex-Patterns:2 mitra:2 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pcap.hexpat
-Network,PCAPNG,write,file-reference#data,"a short sheet of our own, with a sample made for the book",5,33823,ImHex-Patterns:2 mitra:2 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pcapng.hexpat
+Network,PCAPNG,covered,file-reference#data,"covered by the pcap sheet",5,33823,ImHex-Patterns:2 mitra:2 pocs:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pcapng.hexpat
 Game data,PCK,pattern,file-reference#find,the ImHex pattern can be read offline in the index,2,7030,ImHex-Patterns:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pck.hexpat
 Images,PCX,sheet,images#picture-files,"sheet `pcx`: 4 samples, 8 questions",15,484664,ImHex-Patterns:2 fileanatomy:11 pics:2,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pcx.hexpat
 Executables,PEF,poster,posters,in the gallery already: pef,3,728548,ImHex-Patterns:2 pics:1,https://github.com/WerWolv/ImHex-Patterns/blob/master/patterns/pef.hexpat

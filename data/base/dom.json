@@ -2072,7 +2072,7 @@
    "task": [
     {
      "t": "p",
-     "text": "In Terminal, create `~/lab/web/dom/index.html` with `<script src=\"app.js\"></script>` inside `<head>` and a `<p id=\"status\">waiting</p>` in the body, plus `app.js` that sets that paragraph's text to `JS loaded`. Serve the folder with `python3 -m http.server 8000`, open `http://localhost:8000` in Chrome or Safari, and read the error in the console. Then fix it **without moving the script tag**, reload, and confirm the paragraph says `JS loaded`. Stop the server with Ctrl-C.",
+     "text": "In Terminal, create `~/lab/web/dom/index.html` with `<script src=\"app.js\"></script>` inside `<head>` and a `<p id=\"status\">waiting</p>` in the body, plus `app.js` that sets that paragraph's text to `JS loaded`. Serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1`, open `http://localhost:8000` in Chrome or Safari, and read the error in the console. Then fix it **without moving the script tag**, reload, and confirm the paragraph says `JS loaded`. Stop the server with Ctrl-C.",
      "line": 1
     }
    ],
@@ -2080,7 +2080,7 @@
     "The error says the element is `null`: when the parser reaches a classic script in `<head>`, the body has not been parsed yet.",
     "One attribute on the script tag tells the browser to run it after parsing. `type=\"module\"` also works."
    ],
-   "solution": "mkdir -p ~/lab/web/dom && cd ~/lab/web/dom\ncat > index.html <<'EOF'\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>DOM timing</title>\n  <script src=\"app.js\"></script>\n</head>\n<body>\n  <p id=\"status\">waiting</p>\n</body>\n</html>\nEOF\necho \"document.querySelector('#status').textContent = 'JS loaded';\" > app.js\npython3 -m http.server 8000\n# Chrome console: Uncaught TypeError: Cannot set properties of null (setting 'textContent')\n# fix: change the tag to <script defer src=\"app.js\"></script>, then reload\nsed -i '' 's|<script src=\"app.js\">|<script defer src=\"app.js\">|' index.html",
+   "solution": "mkdir -p ~/lab/web/dom && cd ~/lab/web/dom\ncat > index.html <<'EOF'\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>DOM timing</title>\n  <script src=\"app.js\"></script>\n</head>\n<body>\n  <p id=\"status\">waiting</p>\n</body>\n</html>\nEOF\necho \"document.querySelector('#status').textContent = 'JS loaded';\" > app.js\npython3 -m http.server 8000 --bind 127.0.0.1\n# Chrome console: Uncaught TypeError: Cannot set properties of null (setting 'textContent')\n# fix: change the tag to <script defer src=\"app.js\"></script>, then reload\nsed -i '' 's|<script src=\"app.js\">|<script defer src=\"app.js\">|' index.html",
    "why": [
     {
      "t": "p",

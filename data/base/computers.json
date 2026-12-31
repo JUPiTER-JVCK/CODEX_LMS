@@ -51,7 +51,7 @@
   },
   {
    "t": "p",
-   "text": "A **bit** is one binary digit, 0 or 1. It is the smallest unit a computer stores, because hardware represents it as one of two voltages or magnetic states. A **byte** is 8 bits, and the term **octet** means exactly the same thing, which is why networking documents prefer it. One byte holds 2^8 = 256 distinct values, 0 to 255.",
+   "text": "A **bit** is one binary digit, 0 or 1. It is the smallest unit a computer stores, because hardware represents it as one of two voltages or magnetic states. A **byte** is 8 bits, and the term **octet** means exactly the same thing, which is why networking documents prefer it. One byte holds 2⁸ = 256 distinct values, 0 to 255.",
    "line": 19
   },
   {
@@ -211,7 +211,7 @@
    ],
    "rows": [
     [
-     "2^8",
+     "2⁸",
      "256",
      "values in a byte, an octet of an IPv4 address"
     ],
@@ -226,7 +226,7 @@
      "the number of TCP and UDP ports (0 to 65535)"
     ],
     [
-     "2^32",
+     "2³²",
      "4,294,967,296",
      "the size of the IPv4 address space"
     ],

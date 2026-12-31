@@ -15,6 +15,7 @@
     "labs": "npm run build -w @codex/labs",
     "apex": "python3 tools/apex_labs.py && npm run build -w @codex/apex",
     "anatomy": "python3 tools/anatomy_formats.py && npm run build -w @codex/anatomy",
+    "fileanatomy": "node packages/fileanatomy/build.mjs",
     "tui": "npm start -w @codex/tui --",
     "tui:build": "npm run build -w @codex/tui"
   },

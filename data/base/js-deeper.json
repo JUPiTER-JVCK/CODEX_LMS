@@ -1547,7 +1547,7 @@
        "children": []
       },
       {
-       "text": "Serve the folder with `python3 -m http.server 8000`, open `http://localhost:8000/` and confirm the five lines appear in the console. In the Network panel, find the request for `net.js`.",
+       "text": "Serve the folder with `python3 -m http.server 8000 --bind 127.0.0.1`, open `http://localhost:8000/` and confirm the five lines appear in the console. In the Network panel, find the request for `net.js`.",
        "children": []
       },
       {
@@ -1562,7 +1562,7 @@
     "In Chrome, `open -a \"Google Chrome\" index.html` opens the file there even if Safari is your default browser.",
     "The server keeps running in its tab; stop it with [[Ctrl+C]] when you are done."
    ],
-   "solution": "mkdir -p ~/lab/web/modules && cd ~/lab/web/modules\nnode app.js\nopen index.html\npython3 -m http.server 8000\nopen http://localhost:8000/",
+   "solution": "mkdir -p ~/lab/web/modules && cd ~/lab/web/modules\nnode app.js\nopen index.html\npython3 -m http.server 8000 --bind 127.0.0.1\nopen http://localhost:8000/",
    "why": [
     {
      "t": "p",
@@ -1627,7 +1627,7 @@
       }
      ],
      "answers": [],
-     "why": "Classic scripts load from file://; module scripts need an HTTP origin. Serve the folder with `python3 -m http.server`.",
+     "why": "Classic scripts load from file://; module scripts need an HTTP origin. Serve the folder with `python3 -m http.server --bind 127.0.0.1`.",
      "line": 2476
     },
     {
@@ -2186,7 +2186,7 @@
     }
    ],
    "gotchas": [
-    "Opening a page with `<script type=\"module\">` from `file://` fails with a CORS error in Chrome. Serve the folder with `python3 -m http.server`."
+    "Opening a page with `<script type=\"module\">` from `file://` fails with a CORS error in Chrome. Serve the folder with `python3 -m http.server --bind 127.0.0.1`."
    ],
    "notes": [],
    "line": 1084

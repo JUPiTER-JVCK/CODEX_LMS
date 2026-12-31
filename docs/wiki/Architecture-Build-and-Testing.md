@@ -8,6 +8,8 @@
 | `src/` | Reader, styles, browser runtime bridges, widget integrations, and the packs the page unpacks on demand. |
 | `packages/widgets/`, `packages/labs/` | Shared widget logic and browser views. |
 | `packages/apex/` | The vendored protocol and system labs of [Apex](https://github.com/penpalabs/apex) and the frame they run in. |
+| `packages/anatomy/` | File Reference sheets. |
+| `packages/fileanatomy/` | Format Explorer parsers. |
 | `dist/` | Reader HTML, structured table of contents, and offline Python runtime. |
 | `apps/tui/` | Terminal reader and terminal widgets. |
 | `apple/` | SwiftUI reader and the CodexCore library. |
@@ -43,6 +45,8 @@ The page carries larger pieces as compressed packs in `src/packs/` and opens the
 | `python3 tools/sqllab.py --results` | The query results that a chapter shows before anything runs. Run `tools/chapters.py` before and after it. |
 | `npm run apex` | `src/ws-apex.js` and the pack with the Apex labs that some chapter uses. |
 | `npm run labs` | `src/ws-labs.js` from `packages/widgets` and `packages/labs`. |
+| `npm run anatomy` | `src/packs/sheets*.gz` and `packages/anatomy/used.json`. |
+| `npm run fileanatomy` | `src/packs/anatomy.js.gz`. |
 | `python3 tools/models/train_bitgpt.py` | The small language model, trained on the text of the book. It needs numpy and PyTorch and takes about ten minutes, so run it only after large changes to the text. |
 | `python3 tools/models/train_digits.py`, `python3 tools/models/embed_handbook.py` | The digit classifier and the search index of the retrieval lab. |
 
@@ -71,6 +75,7 @@ The [CI workflow](../../.github/workflows/ci.yml) is the source for exact comman
 | `apex` | Every protocol and system lab starts, reacts, and fits its frame, in both themes, on a desktop and on a phone. |
 | `projects` | The code of the build projects, including backup, DNS server, database, certificate authority, and the published site. |
 | `labs` | Shared widget and view type checks, JavaScript tests, and rebuilds of the browser lab bundles and packs. |
+| `anatomy` | The book’s own sheets match their sources and every sheet opens in Chromium. |
 | `tui` | Type checks, unit tests, and pseudo-terminal checks against both the source and the built reader. |
 | `apple-app` | CodexCore tests, a signed universal Mac Release build, bundled resources, and an iOS Simulator build. |
 | `bundle` | The browser and Node behavior of the single-file release, including embedded Python, archive extraction, and terminal interaction. |

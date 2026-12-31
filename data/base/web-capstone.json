@@ -941,7 +941,7 @@
     },
     {
      "t": "p",
-     "text": "Reproduce it with something you control. Restart with fast sweeps, `CHECK_EVERY=3 npm start`, and add a device `lab-web` at `127.0.0.1` port `8000`. Nothing listens there, so its card turns red. Now, in another tab, start a web server on that port, `python3 -m http.server 8000`, and wait 15 seconds. The summary line changes to `6 devices: 3 up, 3 down, 0 unknown`, the events list says `lab-web (127.0.0.1:8000) is up`, and the `lab-web` card stays red. Then work the recipe from [DevTools](#devtools):",
+     "text": "Reproduce it with something you control. Restart with fast sweeps, `CHECK_EVERY=3 npm start`, and add a device `lab-web` at `127.0.0.1` port `8000`. Nothing listens there, so its card turns red. Now, in another tab, start a web server on that port, `python3 -m http.server 8000 --bind 127.0.0.1`, and wait 15 seconds. The summary line changes to `6 devices: 3 up, 3 down, 0 unknown`, the events list says `lab-web (127.0.0.1:8000) is up`, and the `lab-web` card stays red. Then work the recipe from [DevTools](#devtools):",
      "line": 1762
     },
     {

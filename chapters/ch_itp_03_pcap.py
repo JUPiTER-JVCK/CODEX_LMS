@@ -120,7 +120,7 @@ blocks = [
     H2('See it for real: capture your own', 'real'),
     P('''On your own Mac and your own network, capture one request to a site you run (or to `localhost`), then read it with the same eyes.'''),
     SH("sudo tcpdump -i lo0 -w mine.pcap 'tcp port 8000'   # in one window; Ctrl-C when done"),
-    SH('python3 -m http.server 8000   # in another; then: curl -s http://127.0.0.1:8000/ > /dev/null'),
+    SH('python3 -m http.server 8000 --bind 127.0.0.1   # in another; then: curl -s http://127.0.0.1:8000/ > /dev/null'),
     SH('tshark -r mine.pcap'),
     P('''On loopback (`lo0`) the link type is BSD loopback, not Ethernet: the first four bytes of each frame are the address family. #HEX → Structure reads that too.'''),
 

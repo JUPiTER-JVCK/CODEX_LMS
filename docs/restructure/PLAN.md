@@ -1,5 +1,8 @@
 # CODEX_LMS: From Course to Textbook (version 2)
 
+> **Status:** finished, released in v2.4.3 (PR #83) on 25 December 2026. The state of all plans is in [docs/README.md](../README.md).
+> Boxes were not all ticked during the work; the release is the record.
+
 > **For agentic workers:** save this file in the repo as `docs/restructure/PLAN.md` before anything else. It replaces the first version completely. Work through it with the skills and agents named in [section 6](#6-working-with-parallel-agents). Steps use checkboxes for tracking. **Stop at every gate and wait for Gotti's answer in chat.**
 
 **Goal:** Review every chapter and section of CODEX_LMS, then reorder, consolidate and edit the book so that it reads like one college textbook. No exercise, lab, warning or saved progress is lost, and everything that points at the book (links, contents, README, wiki, apps, tests) matches it at the end.

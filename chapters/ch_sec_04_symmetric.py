@@ -488,7 +488,7 @@ blocks += [
             'The keystream depends only on key and nonce, so it cancels out. Never reuse a nonce with the same key.'),
           Q('Why is ECB mode never acceptable for real data?', [('It is too slow', False), ('Equal plaintext blocks produce equal ciphertext blocks, so patterns in the data show through', True), ('It needs a 256-bit key', False), ('It cannot encrypt more than one block', False)],
             'ECB encrypts every block independently with the same key. The structure of the plaintext (an image outline, repeated fields) is visible in the ciphertext.'),
-          Q('Why was 3DES deprecated even though its effective key strength is about 112 bits?', [('Its key is too long', False), ('Its 64-bit block lets repeats start after about 2^32 blocks, which is 32 GiB, about 34.4 GB, under one key (Sweet32), and it is slow', True), ('It was never standardised', False), ('It has no hardware support', False)],
+          Q('Why was 3DES deprecated even though its effective key strength is about 112 bits?', [('Its key is too long', False), ('Its 64-bit block lets repeats start after about 2³² blocks, which is 32 GiB, about 34.4 GB, under one key (Sweet32), and it is slow', True), ('It was never standardised', False), ('It has no hardware support', False)],
             'A 64-bit block means a birthday collision after about 2³² blocks, which a long-lived TLS or VPN connection can reach. AES has a 128-bit block.'),
           Q('Which statement about a padding oracle is correct?', [('It affects AES-GCM', False), ('It lets an attacker decrypt CBC ciphertext by observing whether padding is valid, without the key', True), ('It needs the attacker to know the key size', False), ('It is fixed by using a longer key', False)],
             'A padding oracle abuses CBC with PKCS#7 padding when the server reveals whether the padding was valid. Authenticated encryption, or a MAC checked before decryption, removes it.'),
@@ -515,7 +515,7 @@ terms = [
     ('associated data', 'data that is authenticated but not encrypted, such as a packet header'),
     ('HKDF', 'HMAC-based key derivation function: turns one secret into several independent keys'),
     ('envelope encryption', 'protecting data keys by wrapping them with a master key held in hardware or a KMS'),
-    ('Sweet32', 'an attack that exploits the 64-bit blocks of 3DES and Blowfish after about 2^32 blocks, which is 32 GiB, about 34.4 GB, under one key'),
+    ('Sweet32', 'an attack that exploits the 64-bit blocks of 3DES and Blowfish after about 2³² blocks, which is 32 GiB, about 34.4 GB, under one key'),
 ]
 
 CHAPTER = chapter('crypto-symmetric', 'Symmetric Encryption',

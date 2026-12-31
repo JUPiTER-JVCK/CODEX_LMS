@@ -1507,7 +1507,7 @@
    "task": [
     {
      "t": "p",
-     "text": "Start a web server with `python3 -m http.server 8000` in one Terminal tab. In a second tab, find the PID and command that listen on port 8000, then stop the server from the second tab.",
+     "text": "Start a web server with `python3 -m http.server 8000 --bind 127.0.0.1` in one Terminal tab. In a second tab, find the PID and command that listen on port 8000, then stop the server from the second tab.",
      "line": 1
     }
    ],

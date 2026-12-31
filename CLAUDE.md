@@ -1,13 +1,13 @@
 # CODEX_LMS
 
-The current plan is in `docs/anatomy/PLAN.md`: a quick reference of file formats inside the chapters, on the branch `expand/anatomy` (now led by Antigravity after taking over from Gemini). The file-formats plan in `docs/formats/PLAN.md` (file formats from `reading material.zip`, merged from `expand/formats` into `main`) is finished and released in v4.1.9; section 2 of `docs/anatomy/PLAN.md` says how the two plans fit. The UI plan is in `docs/ui/PLAN.md`, and the finished plans are in `docs/media/PLAN.md` and `docs/expand/PLAN.md`. Stop at every gate and wait for Gotti.
+The state of every plan, and what waits for Gotti, is in `docs/README.md`. The current plan is `docs/review/PLAN.md`; all others are finished. Stop at every gate and wait for Gotti.
 
-CODEX_LMS is one book with several readers: a web page (`dist/index.html`), a terminal reader (`apps/tui`) and a Mac and iOS app (`apple`). The restructure, the expansion and the first UI polish plan are finished, and the `restructure/v2`, `expand/v3` and `expand/v4` branches no longer exist. Work now starts from `main` on a new branch. `main` changes only with Gotti's explicit approval.
+CODEX_LMS is one book with several readers: a web page (`dist/index.html`), a terminal reader (`apps/tui`) and a Mac and iOS app (`apple`). Work now starts from `main` on a new branch. `main` changes only with Gotti's explicit approval.
 
 ## Rules that still apply
 
 1. **IDs are permanent.** Chapter, heading, exercise, checkpoint, project, mission, puzzle and card IDs keep their value. Never rename or reuse an ID. Readers' progress is stored under these IDs.
-2. **Practice sites:** only `badssl.com` and `toscrape.com`, each with its local fallback.
+2. **Practice sites:** Readers practise only on `badssl.com` and `toscrape.com`, each with its local fallback. One-off ordinary requests to the public services listed in [the Gate A decision](docs/restructure/later.md#gate-a-decision) are allowed.
 3. **Warning boxes are locked.** Only three things may change without asking: the target of a link, the title inside a link, and the place where the box stands. Anything else waits for Gotti.
 4. **Whoever writes a text does not approve it.** A different agent compares the result with the brief or the outline.
 5. **One concept, one home.** The home explains it. Every other chapter gets at most two sentences and a link.

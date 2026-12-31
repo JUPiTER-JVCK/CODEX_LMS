@@ -1381,3 +1381,8 @@ cloud-ex-design-a-small-deployment,exercise,cloud/homelab,cloud/practice,changed
 devtools-ch-devtools-checkpoint,checkpoint,devtools/practice,devtools/practice,changed,"Wave 1: two questions added for CORS and mixed content"
 ee2b9dbd6edb,code,cloud/iac,cloud/iac,merged,"Wave 1: the bucket name is the placeholder lab-reports-YOURNAME, because bucket names must be unique"
 7a63f85e698d,table,formats/jpeg,images/which-format,merged,"Moved from formats/jpeg to images/which-format with its own heading and SVG note"
+js-deeper-ex-modules-over-http-and-why-file-fails,exercise,js-deeper/practice,js-deeper/practice,changed,"Review clean-up: both http.server commands bind to 127.0.0.1"
+dom-ex-break-it-on-your-mac-a-script-in-the-head,exercise,dom/practice,dom/practice,changed,"Review clean-up: both http.server commands bind to 127.0.0.1"
+15eb9b249a16,code,itp-pcap/real,itp-pcap/real,merged,"Review clean-up: same command, bound to 127.0.0.1"
+e0849455a7ed,table,computers/bits,computers/bits,merged,"Review clean-up: same powers and values with superscript notation"
+88d16a0e285a,table,py-modules/stdlib,py-modules/stdlib,merged,"Review clean-up: same server example, bound to 127.0.0.1"
