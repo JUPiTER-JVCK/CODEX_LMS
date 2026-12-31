@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Read `CLAUDE.md` before changing this repository. The current plan, the gates and the table of shared files are in `docs/anatomy/PLAN.md` (branch `expand/anatomy`, now led by Antigravity after taking over from Gemini). The file-formats plan in `docs/formats/PLAN.md` is finished and released in v4.1.9.
+The state of every plan, and what waits for Gotti, is in `docs/README.md`. The current plan is `docs/review/PLAN.md`; all others are finished. Stop at every gate and wait for Gotti.
 
-If your tool does not load `.claude/agents/` by itself, read the file of your role there before you start: `anatomy-builder.md`, `anatomy-checker.md` or `anatomy-researcher.md`. Whoever built something does not check it.
+Read `CLAUDE.md` before changing this repository. The role files in `.claude/agents/` are `anatomy-builder.md`, `anatomy-checker.md`, `anatomy-researcher.md`, `brief-checker.md`, `chapter-builder.md`, `researcher.md`. They were written for the media and anatomy plans. Follow the current review plan wherever their instructions differ.
 
 Stop at every gate and wait for Gotti. Do not merge into `main` or publish a release without Gotti's explicit approval.
