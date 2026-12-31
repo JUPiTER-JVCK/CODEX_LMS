@@ -29,7 +29,7 @@ The work is cut into parts that each fit into one sitting and end with a push. A
 | 4A | [`README.md`](#task-4-readme-wiki-and-package-documents) | 0 | done | `541face8` |
 | 4B | Wiki | 3 | done | `c8d88eb4` |
 | 4C | Package documents | 0 | done | `6bfc3692` |
-| 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | todo | |
+| 5A | [Text, ledger and opening pictures](#task-5-small-fixes) | 0 | doing | |
 | 5B | Practice terminal | 0 | todo | |
 | 6 | [Backlog](#task-6-sort-the-backlog) | 5A to 5C | todo | |
 | 7A | [Rebuild and test](#task-7-finish-the-branch-gate-a) | 1A to 6 | todo | |
