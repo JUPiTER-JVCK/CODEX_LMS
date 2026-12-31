@@ -288,6 +288,7 @@ blocks = [
     WIDGET('polyglot', b64=corkami.b64(POLY), name='polyglot.png'),
     P('''Download it and try it in Terminal: `file polyglot.png` says PNG, `unzip -l polyglot.png` lists `hello.txt`, and `open -a Preview polyglot.png` shows the image, while the same bytes renamed `polyglot.pdf` open as a page. A **polymock** (the widget in the magic section) only *looks* like many types to signature checks; a polyglot actually *works* as each.
     Albertini's [corkami/pocs](https://github.com/corkami/pocs) holds far stranger ones, valid in four or five formats at once, including files that are both a program and a document.'''),
+    P('Compare Albertini’s [Polymock header](https://github.com/corkami/pics/blob/669facb/binary/weird/polymock.png) and [ZIP/PNG chimera](https://github.com/corkami/pics/blob/669facb/binary/weird/zippng.png). Both are in the [Unusual files group of the poster gallery](#posters).'),
     P('''Where a filter, a scanner or a server takes such a file for one thing and the program that opens it reads another, the check has been fooled. [Strange Files](#sec-files) builds polyglots and shows a check that holds, and [Hash Collisions](#crypto-collisions) combines the trick with a broken hash function.'''),
 
     H2('Finding files without a directory', 'carving'),

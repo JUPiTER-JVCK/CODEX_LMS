@@ -89,7 +89,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 1A | Two faults | 0 | done | Part 1A commit |
 | 1B | Sixteen small edits | 0 | done | Part 1B commit |
 | 1C | Repository: folder map, unused script, set-up script | 0 | done | Part 1C commit |
-| 1D | Three posters | 0 | todo | |
+| 1D | Three posters | 0 | done | Part 1D commit |
 | 1E | Settled rows and out-of-date notes | 1A to 1D | todo | |
 | 2A | Safari S1 to S8 | 0 | todo | |
 | 2B | Cookie presets in Safari | 0 | todo | |
@@ -117,6 +117,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 1A | Interactive zsh in a temporary home reproduced the Lab Kit error and then reached `Lab ready:` without it. Chromium at 390 px reproduced the dropped smooth scroll in both labs and verified the retry. Phase 4 consistency passed. |
 | 31 December 2026 | Codex | 1B | Sixteen edits checked against the chapter sources. Python 3.12.16 confirmed the opening error text. Homebrew’s formula pages confirmed both install commands. The Linux setup paragraph was already present. Phase 4 consistency passed. |
 | 31 December 2026 | Codex | 1C | Added the folder map and Mac setup instructions. `git grep -w fix_ascii` found only plan references and the script’s own help. The branch-independent copy passed `bash -n`. |
+| 31 December 2026 | Codex | 1D | Inspected the three CC BY 4.0 originals at `669facb`. Pillow 13.0.0 converted the additions in isolation. The previous 126 AVIFs are byte-identical. |
 
 ## Phase 0: local set-up
 
@@ -173,10 +174,10 @@ Work in `~/Developer/GitHub/CODEX_LMS`. Leave the copies in `~/ao/projects/CODEX
 
 Eight posters from Gotti's reading folder that the gallery lacks (three for JPEG, two for PNG, two for PPM, one for TGA) carry **no** CC BY notice, so they stay out. Five unused ones do carry "CC BY 4.0": `binary/otf.png`, `binary/ttf.png`, `binary/weird/polymock.png`, `binary/weird/unidoom.png`, `binary/weird/zippng.png` in `github.com/corkami/pics` at `669facb`.
 
-- [ ] Add `polymock`, `zippng` and `unidoom` to `data/posters/list.txt`. Look at each picture before you write its description.
-- [ ] Run `tools/posters.py`, then **restore every old AVIF** with `git checkout -- data/posters/` for the files that existed before: another Pillow version writes other bytes. Only three new pictures and `index.json` may change.
-- [ ] 126 becomes 129 in `chapters/ch_ref_posters.py`, `README.md` and wherever `git grep` finds that count.
-- [ ] Link `polymock` and `zippng` from the section on polyglots in `formats`.
+- [x] Add `polymock`, `zippng` and `unidoom` to `data/posters/list.txt`. Look at each picture before you write its description.
+- [x] Run `tools/posters.py` on the three new posters in a temporary folder and append their index entries. Preserve the existing AVIFs byte for byte.
+- [x] 126 becomes 129 in `chapters/ch_ref_posters.py`, `README.md` and wherever `git grep` finds that count.
+- [x] Link `polymock` and `zippng` from the section on polyglots in `formats`.
 
 ### 1E: rows that are settled
 

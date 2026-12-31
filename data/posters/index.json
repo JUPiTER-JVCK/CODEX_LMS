@@ -124,5 +124,8 @@
 {"id": "uf2", "title": "UF2 firmware block", "group": "Disks and devices", "about": "The 512-byte blocks you drop on a USB drive to program a board", "src": "binary/uf2.png", "w": 1046, "h": 556},
 {"id": "lnk", "title": "Windows shortcut", "group": "Disks and devices", "about": "A LNK file and everything it remembers about its target", "src": "binary/lnk.png", "w": 1100, "h": 1696},
 {"id": "crypto-modes", "title": "Failures of cipher modes", "group": "Cryptography", "about": "A penguin encrypted with ECB, a reused CTR nonce and a reused CBC IV (with Jean-Philippe Aumasson)", "src": "binary/CryptoModes.png", "w": 1500, "h": 932},
-{"id": "peeks", "title": "Peeks, Pokes and Pirates", "group": "History", "about": "How Apple II games were protected against copying", "src": "posters/PPaP.png", "w": 1100, "h": 1511}
+{"id": "peeks", "title": "Peeks, Pokes and Pirates", "group": "History", "about": "How Apple II games were protected against copying", "src": "posters/PPaP.png", "w": 1100, "h": 1511},
+{"id": "polymock", "title": "Polymock header", "group": "Unusual files", "about": "Recognisable signatures from many formats placed at their expected offsets", "src": "binary/weird/polymock.png", "w": 1093, "h": 947},
+{"id": "zippng", "title": "ZIP/PNG chimera", "group": "Unusual files", "about": "A PNG and ZIP that share the compressed image data, based on Gynvael Coldwind’s example", "src": "binary/weird/zippng.png", "w": 871, "h": 1667},
+{"id": "unidoom", "title": "Universal Doom", "group": "Unusual files", "about": "The DOS and Windows executable headers of Robert Xiao’s Universal Doom", "src": "binary/weird/unidoom.png", "w": 1100, "h": 2331}
 ]
