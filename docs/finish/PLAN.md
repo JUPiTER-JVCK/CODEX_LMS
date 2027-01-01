@@ -93,7 +93,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 1E | Settled rows and out-of-date notes | 1A to 1D | done | Part 1E commit |
 | 2A | Safari S1 to S8 | 0 | waiting | Part 2A commit |
 | 2B | Cookie presets in Safari | 0 | waiting | Part 2B commit |
-| 2C | Mac steps in six chapters | 0 | todo | |
+| 2C | Mac steps in six chapter groups | 0 | done | Part 2C commit |
 | 2D | Correct the text from the results | 2A to 2C | todo | |
 | 3A | Rebuild, full test list | 1, 2 | todo | |
 | 3B | CodexCore tests and the Mac app | 3A | todo | |
@@ -121,6 +121,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 1E | Closed the fixed and decided rows and updated the waiting list. The Stanford HTTPS connection returned no HTTP status, so the link stays on the list. |
 | 31 December 2026 | Codex | 2A | Recorded desktop Safari checks in [mac-checks.md](mac-checks.md). The S7 HTTP control ran. HTTPS awaits the visit-only certificate decision. The S4 test worker was removed. |
 | 31 December 2026 | Codex | 2B | Sent all eight exact presets over HTTP and checked Safari Storage and what the browser sent back. HTTPS awaits the visit-only certificate decision. |
+| 31 December 2026 | Codex | 2C | Recorded Mac media and inventory results. Safari played the HLS stream. Finder and AVFoundation checked all clips. QuickTime Player checks were partly limited by UI time-outs. Wireshark 5.0 was unavailable. |
 
 ## Phase 0: local set-up
 
