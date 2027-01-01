@@ -2,6 +2,7 @@
 
 | Plan | What it did | State | Released in |
 | --- | --- | --- | --- |
+| [Finish](finish/PLAN.md) | Remaining checks, backlog and Apple tests | **Current** | |
 | [Review](review/PLAN.md) | Review and clean-up | Finished | [v4.6.8](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/tag/v4.6.8), 31 December 2026 ([PR #126](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/126)) |
 | [Anatomy](anatomy/PLAN.md) | File Reference, 135 formats | Finished | v4.3.8 ([PR #123](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/123)) |
 | [Formats](formats/PLAN.md) | Packages, carving, HEIC, PNG and Format Explorer | Finished | v4.1.6 and v4.1.9 ([PR #124](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/124), [PR #125](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/125)) |
@@ -16,9 +17,9 @@ The practice-site rule applies to sites readers practise on. Gotti approved ordi
 
 ## Waiting for Gotti
 
-- Safari and iPhone checks S1 to S9, and File Reference on a real iPhone.
-- Safari checks for the cookie presets in `cookies` and E129 in [the errata](restructure/errata.md).
+- File Reference and S9 on a real iPhone, optional.
+- Safari HTTPS checks for mixed content and the cookie presets, optional (NOT RUN).
+- E129 in [the errata](restructure/errata.md).
 - The [Stanford IR book link](https://nlp.stanford.edu/IR-book/) in `pr-search`, which did not open in December.
-- Mac steps marked NOT RUN in `video` (Finder, QuickTime, Movie Inspector and `avconvert`), `streaming` (the project and Safari) and `ble` (`system_profiler SPBluetoothDataType` and Wireshark 5.0).
-- Selection of Corkami posters from the 46 archive entries absent from [the poster list](../data/posters/list.txt). Only posters with a CC BY notice are eligible.
+- The remaining individual QuickTime playback and Movie Inspector checks in `video`, and Wireshark 5.0 in `ble`.
 - The open rows in [the backlog](restructure/later.md).

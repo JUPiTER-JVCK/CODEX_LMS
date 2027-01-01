@@ -616,7 +616,7 @@ for label, img in (('gradient+grain', make_gradient()),
             P('`make_raw.py` shows how the file was made: the scene as numbers, the made-up camera, and the tags.'),
             WIDGET('wavedl', title='The recipe', about='Run it in an empty folder: python3 make_raw.py. It writes the same paper.dng.', files=[shipped('make_raw.py')]),
             H3('Optional: colour spaces on a Mac'),
-            P('No Mac was at hand while this chapter was written, so these commands were not run and no output is shown. The first asks what macOS reads from your picture. The second finds the file name of the Display P3 profile. Put that name into `PROFILE` and convert a copy. Without `--out`, `sips` overwrites the original.'),
+            P('On macOS 26.7.5, the commands read the 64 × 48 sRGB PNG and wrote a 64 × 48 copy tagged Display P3. The first asks what macOS reads from your picture. The second finds the file name of the Display P3 profile. Put that name into `PROFILE` and convert a copy. Without `--out`, `sips` overwrites the original.'),
             SH('''
             sips -g all developed.png
             ls /System/Library/ColorSync/Profiles | grep P3

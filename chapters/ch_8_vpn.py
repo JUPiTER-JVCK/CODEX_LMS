@@ -656,6 +656,7 @@ blocks = [
           Q('You must link two offices that use routers from different vendors. Which protocol is the safest default?',
             [('WireGuard', False), ('IPsec with IKEv2', True), ('PPTP', False), ('An SSH tunnel', False)],
             'IPsec is the common language of routers and firewalls from every vendor. WireGuard is an excellent choice when both ends support it, but many vendor devices do not.')),
+    P('If you need a Linux machine for this project, see [the Linux options for a Mac](#os-internals/practice).'),
     PROJECT('vpn-pr-road-warrior', 'Road warrior: a WireGuard tunnel to your lab', 'intermediate', 60,
             ['wg', 'wg-quick', 'tcpdump', 'routing', 'threat modelling'],
             P('''Build a working tunnel from your Mac to a Raspberry Pi or other Linux machine on your own network, verify it with measurements and write down what it protects. Use the lab machine

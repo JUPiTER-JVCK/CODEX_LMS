@@ -193,15 +193,10 @@ window.__forensicsCaptures={"mmls":"DOS Partition Table\nOffset Sector: 0\nUnits
     scrollKeys(pre);
     return pre;
   }
-  function reveal(el) {
-    const box = el.getBoundingClientRect();
-    if (box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth) return;
-    el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
-  }
   function setResult(el, text, kind) {
     el.className = 'foren-result' + (kind ? ' ' + kind : '');
     el.textContent = text;
-    reveal(el);
+    V.revealResult(el);
   }
   function field(parent, label, value) {
     const input = h('input', { type: 'text', spellcheck: 'false', autocomplete: 'off', 'aria-label': label, value: value || '' });

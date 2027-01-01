@@ -50,12 +50,12 @@ blocks = [
         ('Domain=shop.example', 'optional. Without it the cookie belongs to the exact host that set it. **With** it, the cookie also goes to every subdomain, which is wider, not safer'),
         ('Path=/account', 'the cookie is sent only for URLs under this path. It is a convenience, not a security boundary'),
         ('Max-Age=1800', 'live for 1800 seconds. With no `Max-Age` or `Expires` it is a **session cookie** that goes when the browser session ends'),
-        ('Secure', 'only send it over HTTPS. Safari before version 27 does not treat localhost as secure for Secure cookies; Chrome, Firefox, and curl do. A browser also refuses to let a plain-http response set one'),
+        ('Secure', 'only send it over HTTPS. Safari 27.3.1 refused the host-only Secure presets over plain HTTP to loopback. Chrome, Firefox and curl make a loopback exception'),
         ('HttpOnly', 'hide it from JavaScript: `document.cookie` will not list it or overwrite it, though it is still sent with requests'),
         ('SameSite=Lax', 'controls whether it travels in requests that start on a different site: `Strict`, `Lax` or `None`'),
     ]),
     P('''The workbench applies the browser’s real rules. Start from a preset, change one attribute at a time, and watch two things: whether the browser keeps the cookie at all, and which of seven requests
-    carry it back. Chrome and Firefox reject the three “Mistake” presets. Safari stored a SameSite=None cookie that had no Secure flag, so the lab does not say that all three browsers reject it. The rules in this lab were compared with Chrome’s behaviour case by case.'''),
+    carry it back. Chrome and Firefox reject the three “Mistake” presets. Safari 27.3.1 stored the `SameSite=None` preset without `Secure` over loopback HTTP and showed no stored SameSite attribute. This check measured retention, and cross-site delivery was NOT RUN. The rules in this lab were compared with Chrome’s behaviour case by case.'''),
     WIDGET('ckbuilder'),
     H3('First party, third party, same site', 'sites'),
     P('''A cookie is **first-party** when it belongs to the site shown in the address bar, and **third-party** when it belongs to something embedded in that page (an image, a script, an ad frame)
@@ -138,7 +138,7 @@ blocks = [
                     "Cookie": "session=not-a-real-session"''')],
         gotchas=['`-c` and `-b` with different files means you read one jar and write another; use the same file for both when you want a session.',
                  'A jar is a credential. Do not paste it into a ticket or commit it: anyone with a copy can use the session until it expires.',
-                 'Chrome, Firefox and curl accept and send `Secure` cookies over plain http to `localhost` and `127.0.0.1`. Safari before version 27 does not. A localhost test in Chrome or curl therefore cannot show that your `Secure` flag works: check against a real HTTPS URL.'],
+                 'Chrome, Firefox and curl accept and send `Secure` cookies over plain http to `localhost` and `127.0.0.1`. Safari 27.3.1 refused host-only Secure cookies in the loopback HTTP check. A localhost test in Chrome or curl therefore cannot show that your `Secure` flag works: check against a real HTTPS URL.'],
         see=['curl', 'curl -I'], tags=['cookies', 'session']),
 
     H2('A session cookie is a temporary password', 'guard'),

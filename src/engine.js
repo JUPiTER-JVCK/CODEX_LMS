@@ -1110,7 +1110,7 @@
     var files = Object.keys(FILES);
     var dirs = new Set(files.filter(function (f) { return f.includes('/'); })
       .map(function (f) { return f.slice(0, f.lastIndexOf('/')); }));
-    var o = '# CODEX_LMS: creates ~/lab with the practice files\nppp_lab() {\n  if [ -e ~/lab ]; then echo "~/lab already exists. Rename or remove it first (mv ~/lab ~/lab.old), then paste again."; return 1; fi\n  mkdir -p ~/lab || return 1\n  cd ~/lab || return 1\n';
+    var o = 'ppp_lab() {\n  if [ -e ~/lab ]; then echo "~/lab already exists. Rename or remove it first (mv ~/lab ~/lab.old), then paste again."; return 1; fi\n  mkdir -p ~/lab || return 1\n  cd ~/lab || return 1\n';
     if (dirs.size) o += '  mkdir -p ' + Array.from(dirs, function (d) { return quote('./' + d); }).join(' ') + ' || return 1\n';
     files.forEach(function (f) { var body = FILES[f]; if (body !== '' && body.slice(-1) !== '\n') body += '\n'; o += 'cat > ' + quote(f) + " <<'PPP_EOF'\n" + body + 'PPP_EOF\n'; });
     o += 'echo "Lab ready: $(ls -R ~/lab | grep -c .) entries in ~/lab. Next: cd ~/lab && ls"\n}\nppp_lab; unset -f ppp_lab\n';

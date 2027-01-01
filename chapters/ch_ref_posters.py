@@ -234,7 +234,7 @@ CHAPTER = chapter('posters', 'Poster Gallery: File Formats',
                   level='basics', part='ref', file='90b-posters.gm',
                   needs=['formats'],
                   summary=[
-                      'Ange Albertini draws file formats byte by byte. This gallery holds 126 of those posters.',
+                      'Ange Albertini draws file formats byte by byte. This gallery holds 129 of those posters.',
                       'To read one, look for a signature, a length or a place, the byte order, the last bytes, fields that are always zero, and the same value twice.',
                       'The Format Explorer opens thirteen small valid files byte by byte using the same viewer engine offline: FLAC, Ogg, AAC, Matroska, XZ, 7-Zip, Java class and TIFF in the first group, followed by big-endian AIFF, 64-bit CAF and RF64 audio, an ISO 9660 disc slice, UDF structure in text, and a synthetic DICOM image.',
                       'What a reader does with further bytes is taught in File Formats. Files with two meanings are taught in Strange Files.',

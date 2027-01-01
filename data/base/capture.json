@@ -140,6 +140,10 @@
    "line": 59
   },
   {
+   "t": "p",
+   "text": "**Snaplen** is the maximum number of bytes saved from each captured packet. In **promiscuous mode**, the interface also accepts frames it receives that are addressed to other hosts."
+  },
+  {
    "t": "callout",
    "kind": "mac",
    "title": "The Apple tcpdump",

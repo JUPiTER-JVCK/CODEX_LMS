@@ -19,11 +19,32 @@ python3 tools/build.py
 open apple/CODEX_LMS.xcodeproj
 ```
 
-Choose the CODEX_LMS scheme and the intended Mac or iOS device in Xcode. For the command-line Simulator build, install a compatible iOS Simulator runtime and run the following command.
+Choose the CODEX_LMS scheme and the intended Mac or iOS device in Xcode.
+
+### Run in the iOS Simulator
+
+Install a compatible iOS Simulator runtime and choose a test iPhone or iPad from the available devices. Set `DEVICE` to that device’s identifier and use a dedicated derived-data directory.
 
 ```sh
+xcrun simctl list devices available
+DEVICE='replace-with-test-device-identifier'
+BUILD_DIR="$(mktemp -d)"
 xcodebuild -project apple/CODEX_LMS.xcodeproj -scheme CODEX_LMS \
+  -derivedDataPath "$BUILD_DIR" \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+xcrun simctl boot "$DEVICE"
+open -a Simulator
+xcrun simctl install "$DEVICE" "$BUILD_DIR/Build/Products/Debug-iphonesimulator/CODEX_LMS.app"
+xcrun simctl launch --console-pty "$DEVICE" io.github.codexlms.reader
 ```
+
+In another terminal, set `DEVICE` to the same identifier before taking a screenshot or opening the web build.
+
+```sh
+xcrun simctl io "$DEVICE" screenshot /tmp/codex-lms-simulator.png
+python3 -m http.server 8765 --directory dist --bind 127.0.0.1
+```
+
+While the server runs, open `http://127.0.0.1:8765/#file-reference/find` in Safari on the simulator. Stop the server with Control-C when finished.
 
 Run `swift test --package-path apple` for CodexCore tests that cover saved state, search, and the table of contents.

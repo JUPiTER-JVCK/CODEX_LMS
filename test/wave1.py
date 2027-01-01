@@ -988,7 +988,9 @@ def projects_and_phrases(page):
         for phrase in BANNED:
             check(phrase not in text, chapter_id + ' does not contain: ' + phrase)
         if chapter_id == 'devtools':
-            check(text.count('NOT RUN') == 0, 'devtools contains no NOT RUN')
+            safari_https = 'The HTTPS cases remain NOT RUN because Safari rejected the test certificate.'
+            check(safari_https in text, 'devtools identifies the untested Safari HTTPS cases')
+            check('NOT RUN' not in text.replace(safari_https, '', 1), 'devtools has no other NOT RUN entries')
     for project_id in PROJECTS:
         project = found.get(project_id)
         steps = [block for block in (project or {}).get('blocks') or [] if block.get('t') == 'h' and block.get('level') == 3]

@@ -1186,7 +1186,7 @@
     },
     {
      "id": "shape",
-     "text": "Shaping lines: cut, tr, paste, join, comm, diff",
+     "text": "Shaping lines: columns, characters and whole files",
      "level": 2
     },
     {
@@ -22402,7 +22402,7 @@
    "id": "posters",
    "num": 207,
    "title": "Poster Gallery: File Formats",
-   "sub": "126 file formats drawn byte by byte by Ange Albertini, plus thirteen live byte explorers.",
+   "sub": "129 file formats drawn byte by byte by Ange Albertini, plus thirteen live byte explorers.",
    "part": "ref",
    "time": 85,
    "level": "basics",

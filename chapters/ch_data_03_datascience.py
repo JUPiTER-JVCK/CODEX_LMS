@@ -38,6 +38,7 @@ blocks = [
     P('Collecting replies for ten more weeks could make the observed fraction among respondents very stable. People who leave before the invitation still have zero chance of selection. The estimate can settle down around the wrong quantity. More data collected by the same mechanism chiefly helps with random variation within the reachable population.'),
     P('Try a different sampling design. Randomly select a small share of sessions at the start. Record whether the search returned a route for each selected session, including those that ended early. This measures a technical outcome. A route that appears on screen might still be unsuitable for a wheelchair user, so keep a separate question about usefulness. Report who answered that question and how they were invited. Improving measurement sometimes means replacing one striking percentage with two narrower claims.'),
     H2('Read the shape of the data', 'distribution'),
+    P('The straight line in the opening picture is fitted by choosing the slope and intercept that make the sum of the squared vertical gaps from the points as small as possible.'),
     TABLE(['Statistic', 'What it measures'], [
         ['Mean and median', 'Arithmetic centre and middle ordered value'],
         ['Variance and standard deviation', 'Spread about the mean in squared units and in original units'],

@@ -226,7 +226,7 @@ blocks = [
     PROJECT('cont-project', 'From script to rolling update', 'intermediate', 90, ['Docker', 'Compose', 'Kubernetes'],
             H3('Pack'), P('Put a small service of yours into an image. Not as root, with a health check, below 200 MB. Check with `docker run --read-only --cap-drop ALL` whether it really needs nothing else.'),
             H3('Combine'), P('Write a Compose file with a database in a volume. Delete all containers and start again: are the data still there?'),
-            H3('Exchange'), P('`kind` is a tool that runs a Kubernetes cluster inside Docker. Start a small cluster with `kind create cluster`, load your image with `kind load docker-image`, and apply a manifest like the one above. Send a request every 100 ms in one window and change the version in another. Not one request should fail.')),
+            H3('Exchange'), P('`kind` is a tool that runs a Kubernetes cluster inside Docker. On a Mac, install it with `brew install kind`. Start a small cluster with `kind create cluster`, load your image with `kind load docker-image`, and apply a manifest like the one above. Send a request every 100 ms in one window and change the version in another. Not one request should fail.')),
     H2('See it for real: look into a container and an image', 'real'),
     P("With Docker installed you can look at a container from the inside and the outside, which is most of what cloud computing builds on."),
     P("If the Compose example still runs, stop it first with `docker compose down`, because it holds port 8080."),

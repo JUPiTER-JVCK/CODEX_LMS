@@ -1,13 +1,20 @@
 """After Check, the lab result is fully on screen. The page may scroll just enough to show it."""
 
 
-def result_on_screen(page, box, result_sel, button_name='Check'):
+def result_on_screen(page, box, result_sel, button_name='Check', *, miss_smooth=False):
     button = box.get_by_role('button', name=button_name, exact=True)
     button.scroll_into_view_if_needed()
     button.evaluate(
         'el => { const r = el.getBoundingClientRect();'
         ' window.scrollBy(0, r.bottom - (innerHeight - 8)); }'
     )
+    if miss_smooth:
+        box.locator(result_sel).evaluate('''el => {
+            el.scrollIntoView = function (options) {
+                delete el.scrollIntoView;
+                if (options.behavior !== 'smooth') el.scrollIntoView(options);
+            };
+        }''')
     button.click()
     height = page.viewport_size['height']
     width = page.viewport_size['width']

@@ -691,7 +691,7 @@
   {
    "t": "h",
    "level": 2,
-   "text": "Shaping lines: cut, tr, paste, join, comm, diff",
+   "text": "Shaping lines: columns, characters and whole files",
    "id": "shape",
    "line": 300
   },

@@ -1601,7 +1601,7 @@
   },
   {
    "t": "p",
-   "text": "Three more tools complete the picture. They are descriptive rather than diagnostic, but you will meet their output often. `system_profiler SPNetworkDataType` prints the Mac's network inventory: every service, its addresses, DNS and proxy settings, and the Wi-Fi radio. `wdutil` shows Wi-Fi diagnostics such as signal, noise, rate and channel. `nettop` shows live network use for each program. The cards stand in [Command reference](#net-local/ref-hardware).",
+   "text": "Three more tools complete the picture. They are descriptive rather than diagnostic, but you will meet their output often. `system_profiler SPNetworkDataType` prints the Mac's network inventory: every service, its addresses, DNS and proxy settings, and the Wi-Fi radio. The [`wdutil` card](#net-local/cmd-wdutil) shows recorded Wi-Fi diagnostics such as signal, noise, rate and channel. `nettop` shows live network use for each program. The cards stand in [Command reference](#net-local/ref-hardware).",
    "line": 537
   },
   {

@@ -621,7 +621,7 @@ Not known: whether it was “lock” or “unlock”, which characteristic was w
             129.5 kbit/s
             ''', sample=False),
             WIDGET('wavedl', title='How the capture was made', about='This program puts the packets together and writes a2dp-hex.txt again.', files=[shipped('make_a2dp.py')]),
-            P('''Optional, on your own Mac: `system_profiler SPBluetoothDataType` lists your Bluetooth devices. This command was **NOT RUN** while writing. Delete addresses, serial numbers and names before you share its output.''')),
+            P('''Optional, on your own Mac: `system_profiler SPBluetoothDataType` lists your Bluetooth devices. The command returned the Bluetooth inventory on macOS 26.7.5. Delete addresses, serial numbers and names before you share its output.''')),
 
     CALLOUT('tip', 'With a real sniffer', '[BLE and 802.15.4 with an nRF52840 Dongle](#rfdev-nrf) covers the boards, the firmware and the limits of a sniffer with one radio.'),
 

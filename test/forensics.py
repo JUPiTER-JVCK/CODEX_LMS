@@ -348,7 +348,7 @@ def main():
                     ('lab-foren-case', 'Check'),
                 ):
                     box = lab(page, ident)
-                    check(result_on_screen(page, box, '.foren-result', button),
+                    check(result_on_screen(page, box, '.foren-result', button, miss_smooth=motion == 'no-preference'),
                           '%s result is on screen after %s at %s width with %s motion' % (ident, button, label, motion))
         page.emulate_media(reduced_motion='no-preference')
         for width, height, label in ((1280, 800, 'desktop'), (390, 844, 'phone')):

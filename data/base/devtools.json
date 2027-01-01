@@ -38,7 +38,7 @@
   },
   {
    "t": "p",
-   "text": "Why does the summary stay at loading...? On 26 December 2026, Chrome 159 left the summary at `loading...` and printed `TypeError: Cannot read properties of undefined (reading 'online')` at `app.js:12:17`. The loop uses `i <= list.length`. The list has 4 devices, so when `i` is 4 there is no device, and the read of `online` throws before the summary is written. Changing the bound to `i < list.length` makes the summary `3 of 4 online`. Safari and iPhone steps in this chapter are for you to try. No Safari or iPhone result is shown."
+   "text": "Why does the summary stay at loading...? On 26 December 2026, Chrome 159 left the summary at `loading...` and printed `TypeError: Cannot read properties of undefined (reading 'online')` at `app.js:12:17`. The loop uses `i <= list.length`. The list has 4 devices, so when `i` is 4 there is no device, and the read of `online` throws before the summary is written. Changing the bound to `i < list.length` makes the summary `3 of 4 online`. Safari 27.3.1 also left the summary at `loading...`. Its Web Inspector showed `TypeError: undefined is not an object (evaluating 'list[i].online')` and linked to `app.js:12:17`."
   },
   {
    "t": "h",
@@ -1272,7 +1272,7 @@
   },
   {
    "t": "p",
-   "text": "IndexedDB, cache storage and a service worker are inspected in Chrome’s Application panel and in Safari’s Storage tab. A leftover worker on 127.0.0.1 can keep serving an old file. After a check, unregister it. Chrome and Chromium on 26 December 2026 printed indexedDB pi | cache cached-app.",
+   "text": "Use Chrome’s Application panel for IndexedDB, cache storage and service workers. In Safari, look for IndexedDB in Storage and the Service Workers submenu under Develop. A leftover worker on 127.0.0.1 can keep serving an old file. After a check, unregister it. Chrome and Chromium on 26 December 2026 and Safari 27.3.1 on 31 December printed `indexedDB pi | cache cached-app`. Safari’s Storage tab also showed the key `router` with the value `pi` in the test database.",
    "line": 1
   },
   {
@@ -1650,12 +1650,12 @@
   },
   {
    "t": "p",
-   "text": "CORS is the browser rule for reading another origin. The other server can answer 200, and the page still fails if the response has no Access-Control-Allow-Origin header naming this page’s origin. On 26 December 2026, curl of the other local server showed 200 and no such header. Chrome’s page catch was TypeError: Failed to fetch. Try the same page in Safari and read its own catch and Console line.",
+   "text": "CORS is the browser rule for reading another origin. The other server can answer 200, and the page still fails if the response has no Access-Control-Allow-Origin header naming this page’s origin. On 26 December 2026, curl of the other local server showed 200 and no such header. Chrome’s page catch was TypeError: Failed to fetch. Safari 27.3.1 showed `TypeError: Load failed` on the page. Its Console reported that the origin was not allowed by Access-Control-Allow-Origin, with status code 200, and that Fetch API could not load the resource due to access control checks.",
    "line": 1
   },
   {
    "t": "p",
-   "text": "Mixed content is an HTTPS page asking for an HTTP resource. A script from http://127.0.0.1 on an HTTPS page is the loopback case. In Chrome 159 that script loaded, the page text was loaded http script, and the Console printed no mixed-content line. That is allowed browser behaviour. The blocked case needs a host name that is not loopback. Chrome 159, with a host-resolver rule mapping example.test to 127.0.0.1, opened https://example.test:8444/host.html, which requested http://example.test:8002/mixed-probe.js. The page text was http script did not run. The Console printed: Mixed Content: The page at 'https://example.test:8444/host.html' was loaded over HTTPS, but requested an insecure script 'http://example.test:8002/mixed-probe.js'. This request has been blocked; the content must be served over HTTPS. Try the same blocked case in Safari. A page served as http://127.0.0.1 is a different case from an HTTPS page that fetches http:.",
+   "text": "Mixed content is an HTTPS page asking for an HTTP resource. A script from http://127.0.0.1 on an HTTPS page is the loopback case. In Chrome 159 that script loaded, the page text was loaded http script, and the Console printed no mixed-content line. That is allowed browser behaviour. The blocked case needs a host name that is not loopback. Chrome 159, with a host-resolver rule mapping example.test to 127.0.0.1, opened https://example.test:8444/host.html, which requested http://example.test:8002/mixed-probe.js. The page text was http script did not run. The Console printed: Mixed Content: The page at 'https://example.test:8444/host.html' was loaded over HTTPS, but requested an insecure script 'http://example.test:8002/mixed-probe.js'. This request has been blocked; the content must be served over HTTPS. The Safari 27.3.1 HTTP control loaded its script. The HTTPS cases remain NOT RUN because Safari rejected the test certificate. A page served as http://127.0.0.1 is a different case from an HTTPS page that fetches http:.",
    "line": 1
   },
   {
@@ -2191,7 +2191,7 @@
     },
     {
      "t": "p",
-     "text": "Recorded lines. Chrome 159.0.8154.113: `typeof window.showOpenFilePicker` was `function`. Pressing Open a file opened the file chooser. Cancelling it printed `Uncaught (in promise) AbortError: Failed to execute 'showOpenFilePicker' on 'Window': The user aborted a request.` WebKit, the engine Safari uses, not Safari itself, Playwright WebKit 26.6: `typeof window.showOpenFilePicker` was `undefined`. Pressing Open a file printed `Unhandled Promise Rejection: TypeError: window.showOpenFilePicker is not a function. (In 'window.showOpenFilePicker()', 'window.showOpenFilePicker' is undefined)`. Safari itself was not opened.",
+     "text": "Recorded lines. Chrome 159.0.8154.113: `typeof window.showOpenFilePicker` was `function`. Pressing Open a file opened the file chooser. Cancelling it printed `Uncaught (in promise) AbortError: Failed to execute 'showOpenFilePicker' on 'Window': The user aborted a request.` WebKit, the engine Safari uses, not Safari itself, Playwright WebKit 26.6: `typeof window.showOpenFilePicker` was `undefined`. Pressing Open a file printed `Unhandled Promise Rejection: TypeError: window.showOpenFilePicker is not a function. (In 'window.showOpenFilePicker()', 'window.showOpenFilePicker' is undefined)`. Safari 27.3.1 printed the same error for the original button. The fixed page opened the native file chooser using its hidden file input.",
      "line": 1
     }
    ],
@@ -2206,7 +2206,7 @@
   },
   {
    "t": "p",
-   "text": "Chrome and Safari answer the same questions with different panel names. A 304 is a revalidation, not a failed download. A missing CORS header hides a body the other server already sent. A loopback HTTP script on an HTTPS page can load. The blocked mixed-content case needs a host name that is not loopback. Safari and iPhone steps are for you to try.",
+   "text": "Chrome and Safari answer the same questions with different panel names. A 304 is a revalidation, not a failed download. A missing CORS header hides a body the other server already sent. A loopback HTTP script on an HTTPS page can load. The blocked mixed-content case needs a host name that is not loopback. Safari 27.3.1 also opened Responsive Design Mode with an Open with Simulator control. In that version, `Temporal.Now.plainDateISO()` succeeded in the Temporal compatibility example.",
    "line": 1
   },
   {

@@ -47,7 +47,7 @@ The [download guide](docs/wiki/Getting-Started-and-Downloads.md) covers checksum
 | Ethical Hacking | 160–169 | 10 | Rules and a lab of your own, then OSINT, DNS, reconnaissance, physical access, SSH, spoofing, web attacks, privilege, and the report |
 | Field Projects (iTERMiNAL) | 170–185 | 16 | How the projects work, Web Studio in two chapters, and thirteen investigations that end in a one-page report |
 | Build Projects and Capstones | 186–203 | 18 | A project map, fourteen build projects with tested code, two capstones, and Where to Go From Here |
-| Reference | 204–208 | 5 | Cheat sheets, Cisco IOS, Wireshark filters, 126 file-format posters, and common Mac errors with their fixes |
+| Reference | 204–208 | 5 | Cheat sheets, Cisco IOS, Wireshark filters, 129 file-format posters, and common Mac errors with their fixes |
 
 The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter and includes suggested starting points. The book's **Contents** page takes you directly to a chapter. **Command Atlas** searches the command cards, and **Practice Hub** collects exercises, checkpoints, and projects.
 
@@ -61,6 +61,19 @@ The [curriculum map](docs/wiki/Curriculum-and-Book-Map.md) lists every chapter a
 - **Learning networking by doing** · Open a capture in Packet Capture with tcpdump (`#capture`) and read one line field by field, or continue in Wireshark Packet Analysis (`#wireshark`). The Field Projects ship with practice files and use [iTERMiNAL v7.3.3](https://github.com/JUPiTER-JVCK/iTERMiNAL/tree/v7.3.3) (`108f351`).
 
 ## Build and test
+
+To read the book, download `CODEX_LMS.html` from the [latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest).
+
+| Folders | What they hold |
+| --- | --- |
+| `chapters/` and `data/` | Chapter sources and book data |
+| `src/` | Web reader design and interactive labs |
+| `packages/` | Parsers, patterns and lab components |
+| `labs/` and `docker/` | Files for readers |
+| `dist/` | Built book checked by CI |
+| `apps/` and `apple/` | Terminal, Mac and iOS readers |
+| `tools/` and `test/` | Build tools and tests |
+| `docs/` | Wiki, style guide and plans |
 
 The repository's Node requirement is **20.19 or later**. CI uses Node 22 and Python 3.12.
 

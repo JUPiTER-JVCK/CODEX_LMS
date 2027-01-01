@@ -1386,3 +1386,7 @@ dom-ex-break-it-on-your-mac-a-script-in-the-head,exercise,dom/practice,dom/pract
 15eb9b249a16,code,itp-pcap/real,itp-pcap/real,merged,"Review clean-up: same command, bound to 127.0.0.1"
 e0849455a7ed,table,computers/bits,computers/bits,merged,"Review clean-up: same powers and values with superscript notation"
 88d16a0e285a,table,py-modules/stdlib,py-modules/stdlib,merged,"Review clean-up: same server example, bound to 127.0.0.1"
+636e27bc5b2d,lab,github,github,merged,The opening art and caption identify both the commit history and the pull request.
+331b2987d7e3,lab,py-oop,py-oop,merged,The caption begins with classes and connects them to the generator chain shown in the opening art.
+d55bd2723b45,table,welcome/legend,welcome/legend,merged,The poster-gallery row gives the new total of 129.
+c137715c7cb8,lab,posters,posters,merged,The gallery adds three CC BY posters in the Unusual files group.

@@ -48,10 +48,10 @@
   };
   SC['code-debug'] = function () {
     var o = '', P = [[60, 120], [150, 120], [240, 120], [330, 120], [420, 120]];
-    P.forEach(function (p, i) { o += box(p[0] - 38, 100, 76, 40, i === 3 ? 'bad' : i < 3 ? 'ok' : 'mu', 7) + text(p[0], 125, 'line ' + (i + 1), (i < 4 ? 'tp' : 'tx') + ' mid', 'style="font-size:12px"'); });
-    o += robot(330, 70, 1, 'a') + path('M318 34q12 -10 24 0', 'sbad w2') + dot(330, 120, 40, 'sink w3') + path('M358 148l26 26', 'sink', 'stroke-width="6"');
-    o += box(490, 32, 240, 116, 'ink', 9);
-    [['line 4', 'panel'], ['KeyError:', 'on-bad'], ["'scool'", 'on-bad']].forEach(function (l, i) { o += text(506, 62 + i * 27, l[0], '', 'style="fill:var(--' + l[1] + ');font-size:15px"'); });
+    P.forEach(function (p, i) { o += box(p[0] - 38, 100, 76, 40, i === 2 ? 'bad' : i < 2 ? 'ok' : 'mu', 7) + text(p[0], 125, 'line ' + (i + 1), (i < 3 ? 'tp' : 'tx') + ' mid', 'style="font-size:12px"'); });
+    o += robot(240, 70, 1, 'a') + path('M228 34q12 -10 24 0', 'sbad w2') + dot(240, 120, 40, 'sink w3') + path('M268 148l26 26', 'sink', 'stroke-width="6"');
+    o += box(490, 32, 240, 130, 'ink', 9);
+    [['line 3', 'panel'], ['NameError:', 'on-bad'], ["name 'enrgy' is not defined.", 'on-bad'], ["Did you mean: 'energy'?", 'on-bad']].forEach(function (l, i) { o += text(506, 56 + i * 26, l[0], '', 'style="fill:var(--' + l[1] + ');font-size:14px"'); });
     return o + text(610, 172, 'the message says where to look', 'tx mid') + text(150, 172, 'fine until here', 'tok mid');
   };
   SC['code-objects'] = function () {

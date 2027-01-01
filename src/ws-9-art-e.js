@@ -121,7 +121,7 @@
     [262, 326, 390].forEach(function (x, i) { o += dot(x, 58, 9, 'panel') + dot(x, 58, 7, 'a pop', delay(0.5 + i * 0.3)); });
     o += box(424, 20, 150, 28, 'panel', 14) + box(424, 20, 150, 28, 'sa w2', 14) + text(452, 39, 'pull request', 'tb') + dot(439, 34, 5, 'ok');
     o += person(300, 160, 'mu3') + person(356, 160, 'b') + box(376, 138, 116, 26, 'panel', 8) + box(376, 138, 116, 26, 'smu w2', 8) + text(434, 156, 'why this line?', 'tx mid', 'style="font-size:12px"');
-    return o + tick(604, 88) + text(620, 92, 'checks', 'tok') + tick(604, 68) + text(620, 72, 'review', 'tok') + text(36, 104, 'main', 'tb') + text(196, 40, 'your branch', 'ta');
+    return o + tick(604, 88) + text(620, 92, 'checks', 'tok') + tick(604, 68) + text(620, 72, 'review', 'tok') + text(36, 104, 'main', 'tb') + text(36, 153, 'commit history', 'tx') + text(196, 40, 'your branch', 'ta');
   };
 
   /* ---------- the shell ---------- */

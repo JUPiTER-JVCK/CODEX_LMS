@@ -325,7 +325,7 @@ blocks = [
             WIDGET('wavedl', title='Files for the project', about='A calculator, a page that asks the browser, a touch recording and a shop card. Put them into one folder.', files=[shipped(n) for n in ('screen.py', 'probe.html', 'touch-log.csv', 'card.txt', 'NOTE.txt')]),
             H3('Collect'),
             P('Note three things: the **native resolution** and the **diagonal in inches**, both from the maker’s specification of your model, and the **distance** from your eyes to the glass in centimetres. Without the specification, measure the diagonal of the lit area with the tape; one inch is 2.54 cm. If you cannot find a native resolution, use the resolution and the diagonal on `card.txt`, and call them “supplied” in your report.'),
-            P('On a Mac, [system_profiler](#system/cmd-system-profiler) also describes the displays. The command was not run while this chapter was written, so no output is shown. Read what yours prints, and ask of each line whether it is the panel’s own count or a chosen setting.'),
+            P('On a Mac, [system_profiler](#system/cmd-system-profiler) also describes the displays. On macOS 26.7.5 the report included the resolution and identified the main display. Read what yours prints, and ask of each line whether it is the panel’s own count or a chosen setting.'),
             SH('system_profiler SPDisplaysDataType'),
             H3('Compute'),
             P('`screen.py` takes width, height, diagonal and distance. This is what it printed on Linux for a laptop screen seen from 50 cm:'),

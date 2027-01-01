@@ -379,7 +379,7 @@ blocks = [
             P('You are finished when you have the three limits with their figures and, if you have a Mac, when every value in your own form names the command it came from.')),
 
     H2('See it for real', 'real'),
-    P('All of these only read. They were **not run** while this chapter was written, because no Mac was at hand, so no output is shown.'),
+    P('These read-only commands completed on macOS 26.7.5. The results describe the machine they run on.'),
     SH('''
     sysctl -n hw.memsize hw.physicalcpu hw.logicalcpu
     system_profiler -detailLevel mini SPHardwareDataType SPStorageDataType
