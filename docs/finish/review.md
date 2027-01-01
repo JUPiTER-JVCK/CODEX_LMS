@@ -1,5 +1,13 @@
 # Gate A review
 
+## Follow-up after P1 approval
+
+Gotti approved P1. The original iOS Simulator tap crash was reproduced on the iPhone 17 (iOS 26.5). After deferring the shared reader store until its first window appeared, the bookmark and Sound filter taps worked on the iPhone 17 and iPad (A16), both running iOS 26.5, before and after relaunch. The independent follow-up review found no blocking code issues. It verified that the menu actions are guarded before the shared store exists and the document build is byte-identical. The full retest record lists the observed results and remaining gaps. [Native reader retest](mac-checks.md#gate-a-follow-up--native-readers)
+
+Parts 2A and 2B are done. The optional Safari HTTPS checks remain NOT RUN. The book size stays at **15,285,645 bytes**.
+
+## Original review
+
 Reviewed the Phase 0–3 changes through `679c0137` against the finish plan and the iOS Simulator instructions for draft PR #128. The native iOS Simulator input failure is open for Gate A. The interactive results come from the recorded Mac and Simulator runs.
 
 ## Findings

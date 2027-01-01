@@ -18,7 +18,8 @@ The practice-site rule applies to sites readers practise on. Gotti approved ordi
 ## Waiting for Gotti
 
 - File Reference and S9 on a real iPhone, optional.
-- Safari HTTPS checks for mixed content and the cookie presets, and E129 in [the errata](restructure/errata.md).
+- Safari HTTPS checks for mixed content and the cookie presets, optional (NOT RUN).
+- E129 in [the errata](restructure/errata.md).
 - The [Stanford IR book link](https://nlp.stanford.edu/IR-book/) in `pr-search`, which did not open in December.
 - The remaining individual QuickTime playback and Movie Inspector checks in `video`, and Wireshark 5.0 in `ble`.
 - The open rows in [the backlog](restructure/later.md).

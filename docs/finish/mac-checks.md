@@ -14,7 +14,7 @@ The debug page came from the chapter’s files and both picker pages came from `
 | S4 · Storage | `indexedDB pi \| cache cached-app`, database `lab` stores `pi` under `router` | Page output matched. Storage showed `lab` → `devices`, key `router`, value `pi`. The cache body matched on the page. The Service Workers submenu was present. A separate worker inspection and a Cache Storage entry were NOT RUN. Cleanup reported zero registrations. | Keep the page output and add the IndexedDB inspection result. |
 | S5 · File picker | Missing `showOpenFilePicker` and a working file-input fallback | Original button logged `Unhandled Promise Rejection: TypeError: window.showOpenFilePicker is not a function. (In 'window.showOpenFilePicker()', 'window.showOpenFilePicker' is undefined)`. The shipped fixed page opened the native file chooser through its hidden input. | Record the chooser opened by the shipped page. |
 | S6 · Temporal | Safari 26.6.2 raised `ReferenceError: Can't find variable: Temporal` at line 11, column 21 | `Temporal.Now.plainDateISO()` succeeded and the fixture printed `today 2026-12-31`. A first reconstruction attempt used string concatenation and called `PlainDate.valueOf`, so the fixture was corrected to use a template literal and rerun. | Keep the historical error and record that the API now works in this Safari version. |
-| S7 · Mixed content | Compare the HTTP control with a loopback HTTPS page and a host-name HTTPS page | The HTTP control printed `loaded http script`. Both HTTPS cases are NOT RUN pending a visit-only certificate decision. Safari showed a certificate warning. | Keep the HTTPS recordings open. |
+| S7 · Mixed content | Compare the HTTP control with a loopback HTTPS page and a host-name HTTPS page | The HTTP control printed `loaded http script`. Both HTTPS cases are NOT RUN and optional. Safari showed a certificate warning. | Keep the HTTPS recordings open. |
 | S8 · Responsive Design Mode | The mode opens. Record the viewport and simulator option. | The mode opened with a custom 75 × 75 CSS-pixel viewport at 2× pixel ratio. The `Open with Simulator` control was present. | Record the mode and simulator option. |
 
 ## 2B · Set-Cookie workbench
@@ -32,7 +32,7 @@ Safari 27.3.1 received the eight exact workbench headers over loopback HTTP in a
 | Mistake · Someone else’s domain | Absent. |
 | Mistake · __Host- with Domain | Absent. The loopback run also supplies a mismatched domain and uses HTTP, so it cannot isolate the prefix rule. |
 
-The two host-only Secure presets support the plain-HTTP finding for Safari 27.3.1 as well as the chapter’s older Safari observation. The None-without-Secure result supports separating cookie retention from cross-site delivery. HTTPS is NOT RUN pending a visit-only certificate decision.
+The two host-only Secure presets support the plain-HTTP finding for Safari 27.3.1 as well as the chapter’s older Safari observation. The None-without-Secure result supports separating cookie retention from cross-site delivery. HTTPS is NOT RUN and optional.
 
 ## 2C · Mac chapter steps
 
@@ -74,3 +74,22 @@ Safari on the iOS Simulator (iPhone 17, iOS 26.5) opened the same local build fr
 S9 passed in Safari 27.3.1 using **Develop → Inspect Apps and Devices**. Selected the iOS Simulator (iPhone 17, iOS 26.5) and opened the Safari loopback page in a separate Web Inspector window. The window identified the simulated device and Safari target, and its Storage panel listed the inspected page’s cookies, local storage and session storage. The File Reference interaction run is recorded under 3C. The loopback server was then stopped.
 
 Physical-device app signing and launch were skipped. S9’s cable, Trust and Wi-Fi steps are NOT RUN. E129 remains open.
+
+## Gate A follow-up · native readers
+
+The original build exited after **Bookmark this chapter** on the iOS Simulator (iPhone 17, iOS 26.5). The fresh crash report showed SIGABRT and `-[__NSArrayM insertObject:atIndex:]` in `-[UIGestureRecognizer _delayTouchesForEvent:inPhase:]`. The rebuilt app creates its shared store and WebKit view when its first window appears. [Blanc lifecycle fix](https://github.com/bnfy/blanc/pull/1147) · [MINDS lifecycle fix](https://github.com/gari01234/minds/pull/271)
+
+| Check | iOS Simulator (iPhone 17, iOS 26.5) | iOS Simulator (iPad (A16), iOS 26.5) |
+| --- | --- | --- |
+| Tap regression | Bookmark saved and still present after restart. After relaunch, repeated the bookmark and Sound filter taps. | Bookmarked Welcome before restart and File Reference after restart. Repeated the Sound filter tap. |
+| Navigation and display | Restored File Reference on the first relaunch and Sound on the second. Verified section navigation, light portrait, and dark landscape at the largest Dynamic Type setting. | Opened File Reference and **Find a format** from the sidebar. Restored Sound in dark landscape at the largest Dynamic Type setting. Several narrow sidebar titles were truncated at that size. |
+| File Reference | Sound showed 9 of 135 formats. In the native WebKit Inspector, searching AAC found one format, all seven AAC views rendered, and the tour reached step 6 of 6. | Sound showed 9 of 135 formats. In the native WebKit Inspector, searching AAC found one format, all seven view controls selected, and the tour reached step 6 of 6. |
+| Pattern and downloads | Opened APE and saved `ape.hexpat` and `ape 2.hexpat` in the app’s Documents/Downloads folder. Both matched the bundled pattern. | Opened APE and saved the pattern more than once, including by tapping its download button. The numbered copies in Documents/Downloads matched the bundled pattern. |
+| Python, terminal and sound | The Python block printed `PACKET 6 tekcap`. Completed **How long is the log?** in the practice terminal. A real tap reported playback of the 440 Hz tone. | The Python block printed `PACKET 6 tekcap`. Completed the same terminal mission, and it remained complete after relaunch. A real tap reported playback of the 440 Hz tone. |
+| Progress | The saved mission and Welcome exercise were in the test state. The native sidebar showed one checked practice item after restart. | The native sidebar showed one checked practice item after restart. |
+
+The WebKit Inspector exposed the visible names of all six category buttons, the search field label **Search formats**, and the grid label **File bytes** on both models. The iPad portrait document reported equal viewport and scroll widths (490 CSS pixels). The full table overflow sweep, a separate VoiceOver or Accessibility Inspector pass, and independent audio capture remain unconfirmed. The Files app browse UI was not checked separately from the Downloads folder in each Simulator container.
+
+The Mac reading-state backup was refreshed before opening the ad-hoc build. The original SHA-256 matched while and after the app used a fresh temporary home. Welcome opened, the Go menu opened Contents, Back returned to Welcome, Forward restored Contents, and View’s Zoom In increased the text. The restarted app reopened Sound. A Welcome practice item was then checked in the temporary home. After a second restart, Sound reopened and the item was still checked.
+
+The follow-up Mac **Open a file…** control was reached, but the computer-use connection timed out on the chooser. The completed Part 3B import above is from the prior build.

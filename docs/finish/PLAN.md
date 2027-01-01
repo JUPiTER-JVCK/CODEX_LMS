@@ -91,13 +91,13 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 1C | Repository: folder map, unused script, set-up script | 0 | done | Part 1C commit |
 | 1D | Three posters | 0 | done | Part 1D commit |
 | 1E | Settled rows and out-of-date notes | 1A to 1D | done | Part 1E commit |
-| 2A | Safari S1 to S8 | 0 | waiting | Part 2A commit |
-| 2B | Cookie presets in Safari | 0 | waiting | Part 2B commit |
+| 2A | Safari S1 to S8 | 0 | done | HTTPS mixed content NOT RUN, optional |
+| 2B | Cookie presets in Safari | 0 | done | HTTPS cookies NOT RUN, optional |
 | 2C | Mac steps in six chapter groups | 0 | done | Part 2C commit |
 | 2D | Correct the text from the results | 2A to 2C | done | Part 2D commit |
 | 3A | Rebuild, full test list | 1, 2 | done | Part 3A commit |
 | 3B | CodexCore tests and the Mac app | 3A | done | Part 3B commit |
-| 3C | iPhone and iPad simulator | 3A | waiting | Part 3C commit, native touch failure at Gate A |
+| 3C | iPhone and iPad simulator | 3A | done | Native touch fix and [follow-up results](mac-checks.md#gate-a-follow-up--native-readers) |
 | 3D | iOS Simulator S9 and open E129 | 3C | done | Part 3D commit |
 | A | Review, **Gate A**, merge PR 1 | 3B to 3D | waiting | [Independent review](review.md), CI and Gotti’s decision on draft PR #128 |
 | 4A | Outlines, **Gate B** | A | todo | |
@@ -119,8 +119,8 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 1C | Added the folder map and Mac setup instructions. `git grep -w fix_ascii` found only plan references and the script’s own help. The branch-independent copy passed `bash -n`. |
 | 31 December 2026 | Codex | 1D | Inspected the three CC BY 4.0 originals at `669facb`. Pillow 13.0.0 converted the additions in isolation. The previous 126 AVIFs are byte-identical. |
 | 31 December 2026 | Codex | 1E | Closed the fixed and decided rows and updated the waiting list. The Stanford HTTPS connection returned no HTTP status, so the link stays on the list. |
-| 31 December 2026 | Codex | 2A | Recorded desktop Safari checks in [mac-checks.md](mac-checks.md). The S7 HTTP control ran. HTTPS awaits the visit-only certificate decision. The S4 test worker was removed. |
-| 31 December 2026 | Codex | 2B | Sent all eight exact presets over HTTP and checked Safari Storage and what the browser sent back. HTTPS awaits the visit-only certificate decision. |
+| 31 December 2026 | Codex | 2A | Recorded desktop Safari checks in [mac-checks.md](mac-checks.md). The S7 HTTP control ran. HTTPS is NOT RUN and remains optional. The S4 test worker was removed. |
+| 31 December 2026 | Codex | 2B | Sent all eight exact presets over HTTP and checked Safari Storage and what the browser sent back. HTTPS is NOT RUN and remains optional. |
 | 31 December 2026 | Codex | 2C | Recorded Mac media and inventory results. Safari played the HLS stream. Finder and AVFoundation checked all clips. QuickTime Player checks were partly limited by UI time-outs. Wireshark 5.0 was unavailable. |
 | 31 December 2026 | Codex | 2D | Updated the tested chapters and recorded errata E432 to E434. HTTPS and the unconfirmed desktop steps stay open. Phase 4 consistency passed. |
 | 31 December 2026 | Codex | 3A | Rebuilt the book and ran the full local test list. All checks passed after correcting the Welcome link label and moving an ignored Finder metadata file out of the ImHex folder. The docs sync had no changes. `pub.html` is 15,285,645 bytes. |
@@ -128,6 +128,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 3C | The Simulator app built and started on both models. Taps inside the native embedded page caused exits. Safari on the iOS Simulator passed File Reference, Python and the tone lab. See [mac-checks.md](mac-checks.md). |
 | 31 December 2026 | Codex | 3D | S9 attached to Safari on the iOS Simulator (iPhone 17, iOS 26.5) through Safari’s Develop menu. Stopped the loopback server. Physical-device steps were skipped and E129 stays open. |
 | 31 December 2026 | Codex | A | [Independent review](review.md) completed. The native iOS Simulator touch failure is open. Updated the Wave 1 test to verify the documented Safari HTTPS gap. CI status and the Gate A decision are tracked on draft PR #128. |
+| 31 December 2026 | Codex | A follow-up | Gotti approved P1. Deferring the shared reader store until the first window appeared resolved the reproduced touch crash on both iOS Simulator models. Parts 2A and 2B are done with optional HTTPS checks NOT RUN. The rebuild left `dist/` byte-identical. Gate A remains open on draft PR #128. |
 
 ## Phase 0: local set-up
 

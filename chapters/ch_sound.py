@@ -11,7 +11,6 @@ def shipped(name):
     return {'name': name, 'sha': hashlib.sha256(data).hexdigest(), 'b64': base64.b64encode(data).decode()}
 
 
-# no Mac was at hand while this chapter was written
 MAC_CHECKED = 'Checked with the project files on macOS 26.7.5.'
 
 blocks = [
