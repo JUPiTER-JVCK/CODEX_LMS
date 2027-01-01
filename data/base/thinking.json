@@ -4,7 +4,7 @@
  "sub": "Decompose problems, trace a program by hand, and pick the right algorithm and data structure",
  "part": "found",
  "num": "",
- "time": 70,
+ "time": 80,
  "level": "core",
  "goals": [
   "Break a vague task into steps and write it as pseudocode or an ASCII flowchart",
@@ -625,6 +625,15 @@
    "line": 364
   },
   {
+   "t": "p",
+   "text": "Step through breadth-first search on a small graph with a cycle (`A-B-D-C-A`), equal-length routes to `D`, and a disconnected node `F`. Watch the queue, visited set, distance, and parent link update at each step."
+  },
+  {
+   "t": "widget",
+   "name": "thinking-bfs",
+   "args": {}
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Practice",
@@ -851,6 +860,32 @@
     }
    ],
    "line": 1078
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "See it for real",
+   "id": "real"
+  },
+  {
+   "t": "p",
+   "text": "Count the same distinct IP addresses in a scratch file two ways: with `LC_ALL=C sort | uniq | wc -l` and with a Python `set`. Repeat at two sizes to see how both methods agree on the count while taking very different wall-clock times on your Mac."
+  },
+  {
+   "t": "code",
+   "lang": "python",
+   "attrs": {},
+   "code": "import pathlib, random, subprocess, tempfile, time\n\nwith tempfile.TemporaryDirectory() as tmp:\n    ips = [f\"10.0.{i // 250}.{i % 250 + 1}\" for i in range(2500)]\n    rng = random.Random(42)\n    for size in (20000, 100000):\n        p = pathlib.Path(tmp) / f\"log_{size}.txt\"\n        p.write_text(\"\\n\".join(rng.choice(ips) for _ in range(size)) + \"\\n\")\n        pipe_t = []\n        for _ in range(3):\n            t0 = time.monotonic()\n            out = int(subprocess.check_output(f\"LC_ALL=C sort {p} | uniq | wc -l\", shell=True, text=True).strip())\n            pipe_t.append(round(time.monotonic() - t0, 3))\n        set_t = []\n        for _ in range(3):\n            t0 = time.monotonic()\n            with p.open() as f:\n                cnt = len({ln.rstrip(\"\\n\") for ln in f})\n            set_t.append(round(time.monotonic() - t0, 3))\n        assert out == cnt\n        print(f\"size={size} distinct={cnt} sort+uniq={pipe_t}s set={set_t}s\")"
+  },
+  {
+   "t": "code",
+   "lang": "text",
+   "attrs": {},
+   "code": "# Recorded on macOS 26.7.5 (25G450), Python 3.12.16\nsize=20000 distinct=2498 sort+uniq=[0.022, 0.022, 0.022]s set=[0.004, 0.003, 0.003]s\nsize=100000 distinct=2500 sort+uniq=[0.049, 0.053, 0.055]s set=[0.015, 0.014, 0.014]s"
+  },
+  {
+   "t": "p",
+   "text": "At 100,000 lines the in-memory `set` finishes faster here because it hashes each line once instead of spawning processes and sorting everything. A set only wins while the distinct keys fit comfortably in memory; `sort` can spill to disk when they do not."
   },
   {
    "t": "h",

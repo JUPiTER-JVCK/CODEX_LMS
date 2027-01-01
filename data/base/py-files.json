@@ -4,7 +4,7 @@
  "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
  "part": "code",
  "num": "",
- "time": 145,
+ "time": 150,
  "level": "core",
  "goals": [
   "Open, read, write and close files safely with with, in text and binary mode",
@@ -1306,6 +1306,28 @@
     }
    ],
    "line": 1386
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Common mistakes",
+   "id": "common-mistakes"
+  },
+  {
+   "t": "p",
+   "text": "One file mistake shows up quickly when you run a script from a different folder: calling `open(\"items.txt\")` with a relative path looks in your **current working directory**, not next to the script, and fails with `FileNotFoundError`. Anchor the path to the script with `Path(__file__).resolve().parent / \"items.txt\"` instead."
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "T=$(mktemp -d)\nmkdir -p \"$T/app\" \"$T/other\"\nprintf 'alpha\\n' > \"$T/app/items.txt\"\nprintf 'print(open(\"items.txt\").read().strip())\\n' > \"$T/app/read_rel.py\"\n(cd \"$T/other\" && python3 \"$T/app/read_rel.py\" 2>&1)\nrm -rf \"$T\""
+  },
+  {
+   "t": "code",
+   "lang": "text",
+   "attrs": {},
+   "code": "# Recorded on macOS 26.7.5 (25G450), Python 3.15.3\nTraceback (most recent call last):\n  File \"<temp>/app/read_rel.py\", line 1, in <module>\n    print(open(\"items.txt\").read().strip())\n          ~~~~^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'items.txt'"
   },
   {
    "t": "h",
@@ -3145,6 +3167,32 @@
    "gotchas": [],
    "notes": [],
    "line": 1101
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "See it for real",
+   "id": "real"
+  },
+  {
+   "t": "p",
+   "text": "The chapter shows a file object closing in memory. On your Mac you can ask `lsof` whether the operating system still holds an open descriptor for a scratch file while Python is inside the `with` block versus immediately after it."
+  },
+  {
+   "t": "code",
+   "lang": "python",
+   "attrs": {},
+   "code": "import os, pathlib, subprocess, tempfile\nwith tempfile.TemporaryDirectory() as tmp:\n    p = pathlib.Path(tmp) / \"sample.txt\"\n    p.write_text(\"hello\\n\")\n    pid = str(os.getpid())\n    def check(label):\n        r = subprocess.run([\"lsof\", \"-p\", pid], capture_output=True, text=True)\n        hits = [ln for ln in r.stdout.splitlines() if \"sample.txt\" in ln]\n        print(f\"{label}: {len(hits)} open descriptor(s)\")\n    with p.open(\"r\") as f:\n        check(\"inside with\")\n    check(\"after with\")"
+  },
+  {
+   "t": "code",
+   "lang": "text",
+   "attrs": {},
+   "code": "# Recorded on macOS 26.7.5 (25G450), Python 3.12.16\ninside with: 1 open descriptor(s)\nafter with: 0 open descriptor(s)"
+  },
+  {
+   "t": "p",
+   "text": "The Python process stays alive the whole time, yet leaving the `with` block immediately releases the kernel file descriptor so it disappears from `lsof`."
   },
   {
    "t": "h",

@@ -115,7 +115,7 @@
     let ps = [], r = V.random(3);
     const base = V.slider(row, 'A succeeds', { min: 0.05, max: 0.95, step: 0.05, value: a.base || 0.7, format: v => Math.round(v * 100) + '%' }, reset);
     const lift = V.slider(row, 'B is better by', { min: 0, max: 0.2, step: 0.01, value: a.lift === undefined ? 0 : a.lift, format: v => Math.round(v * 100) + ' points' }, reset);
-    const size = V.slider(row, 'Trials each', { min: 20, max: 1000, step: 20, value: a.n || 100 }, reset);
+    const size = V.slider(row, 'Trials each', { min: 20, max: 5000, step: 20, value: a.n || 100 }, reset);
     const peek = V.check(row, 'Look after every tenth of the data and stop at p < 0.05', false, reset);
     V.button(bar, 'Run 1 comparison', () => run(1), true);
     V.button(bar, 'Run 1,000', () => run(1000));

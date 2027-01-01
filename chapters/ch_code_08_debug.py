@@ -275,6 +275,53 @@ blocks = [
             [('Make it fail reliably, then shrink the program until the problem is small', True), ('Rewrite the whole program', False), ('Change several things at once and see if it helps', False), ('Add more code around it', False)],
             'Reproduce and shrink. A bug you can trigger on demand in five lines is nearly solved.')),
 
+    H2('See it for real', 'real'),
+    P('''Put a tiny broken file in a disposable folder and run it from your real Terminal. Read the file name and line number in the
+    traceback, note the non-zero exit status, then fix the file and confirm both the output and exit status `0`.'''),
+    FILE('buggy.py', '''
+    totals = {"web": 3, "api": 5}
+    print(totals["db"])
+    '''),
+    TERM('''
+    # Recorded on macOS 26.7.5 (25G450), Python 3.15.3
+    $ python3 buggy.py; echo "exit=$?"
+    Traceback (most recent call last):
+      File "<temp>/buggy.py", line 2, in <module>
+        print(totals["db"])
+              ~~~~~~^^^^^^
+    KeyError: 'db'
+    exit=1
+    '''),
+    P('''Change line 2 to `print(totals.get("db", 0))` and run it again:'''),
+    TERM('''
+    $ python3 buggy.py; echo "exit=$?"
+    0
+    exit=0
+    '''),
+    FILE('buggy.js', '''
+    const totals = { web: 3, api: 5 };
+    console.log(totals.db.toFixed(1));
+    '''),
+    TERM('''
+    # Recorded on macOS 26.7.5 (25G450), Node.js v26.13.1
+    $ node buggy.js; echo "exit=$?"
+    <temp>/buggy.js:2
+    console.log(totals.db.toFixed(1));
+                          ^
+
+    TypeError: Cannot read properties of undefined (reading 'toFixed')
+        at Object.<anonymous> (<temp>/buggy.js:2:23)
+    exit=1
+    '''),
+    P('''Change line 2 to `console.log((totals.db ?? 0).toFixed(1));` and run it again:'''),
+    TERM('''
+    $ node buggy.js; echo "exit=$?"
+    0.0
+    exit=0
+    '''),
+    P('''The in-page runner prints the message inside the chapter. In a real shell, the program also returns exit status `1` on
+    failure so scripts and CI know it broke, and points directly at your file path and line number.'''),
+
     H2('Where this goes next', 'next'),
     P('''Debugging is the one skill you will use in every language for the rest of your career. The Python chapters have
     [a whole one on it](#py-errors) (tracebacks, exceptions, `try`/`except`, `pytest`). [Browser DevTools](#devtools) gives you the
@@ -295,7 +342,7 @@ terms = [
 
 CHAPTER = chapter('code-debug', 'Errors and Debugging',
                   'The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you',
-                  'code-dicts', 85,
+                  'code-dicts', 90,
                   ['Tell syntax errors, runtime errors and logic bugs apart',
                    'Read a Python or JavaScript error message and find the line it names',
                    'Recognise and fix an off-by-one error',

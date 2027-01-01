@@ -207,7 +207,8 @@ blocks = [
             '# First define the function, then use it.\n', '// First define the function, then use it.\n',
             'def turn_around():\n    turn_left()\n    turn_left()\n\nwhile front_is_clear():\n    move()\nturn_around()\nwhile front_is_clear():\n    move()',
             'function turnAround() {\n  turnLeft();\n  turnLeft();\n}\n\nwhile (frontIsClear()) {\n  move();\n}\nturnAround();\nwhile (frontIsClear()) {\n  move();\n}',
-            hint='`def turn_around():` with the two turns indented underneath. Then: walk while the front is clear, `turn_around()`, walk while the front is clear again. (In JavaScript, `function turnAround() { ... }`.)',
+            hint=['Give a name to turning around so you can reuse it after reaching the far wall.',
+                  'Define a function that performs two left turns, then walk to the wall, call your helper, and walk back to the other wall.'],
             tools=['move', 'turn', 'front'], energy=40,
             more=['''
                   #G>..........#
@@ -228,7 +229,8 @@ blocks = [
             '# Define walk(n), then call it four times with turns in between.\n', '// Define walk(n), then call it four times with turns in between.\n',
             'def walk(n):\n    for i in range(n):\n        move()\n\nwalk(3)\nturn_right()\nwalk(2)\nturn_left()\nwalk(4)\nturn_left()\nwalk(2)',
             'function walk(n) {\n  for (let i = 0; i < n; i++) {\n    move();\n  }\n}\n\nwalk(3);\nturnRight();\nwalk(2);\nturnLeft();\nwalk(4);\nturnLeft();\nwalk(2);',
-            hint='`walk(n)` is a loop that calls `move()` n times. Then the route is `walk(3)`, `turn_right()`, `walk(2)`, `turn_left()`, `walk(4)`, `turn_left()`, `walk(2)`.',
+            hint=['Notice that only the length of each straight segment changes, so one helper with a parameter replaces many repeated moves.',
+                  'Define a function taking a step count and looping that many times to move forward, then call it for each segment with the right turn between calls.'],
             tools=['move', 'turn']),
     BITGRID('code-5-return', 'Mission 3: a function that answers',
             'Write a function `cost(distance)` that **returns** twice the distance (Gridtown Parcel & Co. plans every trip at two energy per square, double what Bit really spends, to leave a safety margin), then ask Bit to say `Cost: 14` for a trip of 7 squares. The function must `return` the answer rather than say it, so the line that calls it can build the sentence.',
@@ -240,7 +242,8 @@ blocks = [
             '# Define cost(distance), then make Bit say the cost of 7 squares.\n', '// Define cost(distance), then make Bit say the cost of 7 squares.\n',
             'def cost(distance):\n    return distance * 2\n\nsay(f"Cost: {cost(7)}")',
             'function cost(distance) {\n  return distance * 2;\n}\n\nsay(`Cost: ${cost(7)}`);',
-            hint='The function is one line: `return distance * 2`. The call can sit inside the f-string (`{cost(7)}`) or the template literal (`${cost(7)}`).',
+            hint=['Compute the trip cost inside the function and hand the number back to the caller rather than printing it there.',
+                  'Return twice the distance parameter, then format the returned result into the exact message Bit must say for distance 7.'],
             tools=['say']),
 
     H2('Writing good functions', 'good'),

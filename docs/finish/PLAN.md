@@ -99,12 +99,12 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 3B | CodexCore tests and the Mac app | 3A | done | Part 3B commit |
 | 3C | iPhone and iPad simulator | 3A | done | Native touch fix and [follow-up results](mac-checks.md#gate-a-follow-up--native-readers) |
 | 3D | iOS Simulator S9 and open E129 | 3C | done | Part 3D commit |
-| A | Review, **Gate A**, merge PR 1 | 3B to 3D | waiting | [Independent review](review.md), CI and Gotti’s decision on draft PR #128 |
-| 4A | Outlines, **Gate B** | A | todo | |
-| 4B | Wave 1: computers and the shell | B | todo | |
-| 4C | Wave 2: programming | B | todo | |
-| 4D | Wave 3: web, network, data | B | todo | |
-| C | Rebuild, review, **Gate C**, merge PR 2 | 4B to 4D | todo | |
+| A | Review, **Gate A**, merge PR 1 | 3B to 3D | done | Gotti approved. [PR #128](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/128) merged and [CI on main passed](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/53079859177). |
+| 4A | Outlines, **Gate B** | A | done | Gate B approved (P2 yes; P3 yes for `zsh-basics`, `pipes`, `scripting`, `code-debug`, `thinking`, `py-files`; P4 yes). Four outline corrections applied in [outlines.md](outlines.md). |
+| 4B | Wave 1: computers and the shell | B | done | `computers` (place-value ex + byte-order lab), `zsh-basics` (2 missions + `#real`), `pipes` (`#real` + `#sim`), `text` (`#sim`), `scripting` (triage options ex + `#real`), `src/sim.js` + `test/sim_options.js`. |
+| 4C | Wave 2: programming | B | done | Bit 7 hints reworked, Python tracks for `code-6-ex-evens`/`code-7-ex-total`/`code-9-ex-drain`, `code-debug#real`, `thinking-bfs` + `thinking#real`, `ghactions` aligned, `py-files` mistakes & `#real`. |
+| 4D | Wave 3: web, network, data | B | done | `wireshark#tls` loopback fixture (`fetch.py` + `SSLKEYLOGFILE`), `ssh#how` link, `stats` slider to 5,000 (253.9 ms in Chromium, 100% power), `js-data` +2 Qs, `dom#offline`, `node` +3 ex, `ml-linear` project. |
+| C | Rebuild, review, **Gate C**, merge PR 2 | 4B to 4D | waiting | [Gate C report](gate-c.md), independent review fixes applied, `dist/` built, waiting for CI and Gotti on draft PR #129. |
 | 5 | Structure, **Gate D**, merge PR 3 | C | todo | |
 | 6 | Release and close | D | todo | |
 
@@ -129,6 +129,13 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 3D | S9 attached to Safari on the iOS Simulator (iPhone 17, iOS 26.5) through Safari’s Develop menu. Stopped the loopback server. Physical-device steps were skipped and E129 stays open. |
 | 31 December 2026 | Codex | A | [Independent review](review.md) completed. The native iOS Simulator touch failure is open. Updated the Wave 1 test to verify the documented Safari HTTPS gap. CI status and the Gate A decision are tracked on draft PR #128. |
 | 31 December 2026 | Codex | A follow-up | Gotti approved P1. Deferring the shared reader store until the first window appeared resolved the reproduced touch crash on both iOS Simulator models. Parts 2A and 2B are done with optional HTTPS checks NOT RUN. The rebuild left `dist/` byte-identical. Gate A remains open on draft PR #128. |
+| 31 December 2026 | Codex | 4A | Confirmed Gate A approval, the PR #128 merge and green CI on main. Retested the Mac AAC import with isolated state. Wrote [25 outlines](outlines.md) for Gate B. |
+| 31 December 2026 | Antigravity | 4A | Gate B approved (P2 yes; P3 yes for `zsh-basics`, `pipes`, `scripting`, `code-debug`, `thinking`, `py-files`; P4 yes). Corrected outlines 11, 18, 19 and 21. Starting Wave 1. |
+| 31 December 2026 | Antigravity | 4B | Wave 1 complete: `src/sim.js` (here-docs, `>|`/`NO_CLOBBER`, `$pipestatus`/`pipefail`, `find -print0`/`sort -z`/`xargs -0`, `join`, `fold`, `fmt`, `xxd`, `base64`), `src/ws-byteorder.js` verified in Chromium (dark/light, 1280/390 px), `computers`, `zsh-basics`, `pipes`, `text`, `scripting` updated with real macOS 26.7.5 recordings. Static checks passed. |
+| 31 December 2026 | Antigravity | 4C | Wave 2 complete: 7 Bit mission hints reworked (logged in `ledger.csv`), Python tracks added to 3 JS-only exercises, `code-debug#real`, `thinking#real`, `src/ws-bfs.js` verified in Chromium (dark/light, 1280/390 px), `ghactions` aligned to Node 24/26 `check`, `py-files#common-mistakes` and `#real` (`lsof`). |
+| 31 December 2026 | Antigravity | 4D | Wave 3 complete: `wireshark#tls` loopback fixture (OpenSSL 4.1.1, Python 3.12.16, 6 keylog lines, danger box untouched), `ssh#how` link, `stats` slider to 5,000 (Chromium: n=100 12.5%, n=1000 71.6%, n=1260 79.8%, n=5000 100.0% in 253.9 ms), `js-data` +2 Qs (`ledger.csv`), `dom#offline`, `node` +3 ex (verified in Node v26.13.1), `ml-linear` project (`mllin-pr-compare-linear-models`, sklearn run NOT RUN). |
+| 31 December 2026 | Antigravity | C | Final rebuild (`pub.html` 15,320,442 bytes), static & browser tests, `dom#offline` SW test, `swift test` (20/20), Mac & iOS Simulator builds succeeded (`state.json` hash unchanged), independent review fixes applied, `docs/finish/gate-c.md` written. Waiting at Gate C on draft PR #129. |
+| 1 January 2027 | Antigravity | C follow-up | Gate C round 2: `W.sim` interactive here-docs (`heredoc>`), UTF-8 `xxd`/`base64`, `$pipestatus` array, `set -o`/`set -euo pipefail`/`setopt CLOBBER`, here-doc `\$` & backquotes, `join -a/-v/-e/-o`, `fold -b`, `fmt -s`/`-p` error; `wireshark#tls` full `lo0` capture + `tshark`/Wireshark decryption; `dom#offline` runnable page & Chromium 153 results; verbatim `#real` recordings & `code-debug` file blocks; dropped `"w"` duplicate in `py-files`; Bit 7 two-press hints; `ml-linear` verified on `scikit-learn 1.10.0` (`alpha = 1/C`); restored `later.md` title/intro. Rebuilt (`pub.html` 15,333,742 bytes), full test suite + `npm ci`/`npm test` + independent reader check (12/12 PASS). Waiting at Gate C on draft PR #129. |
 
 ## Phase 0: local set-up
 

@@ -4,7 +4,7 @@
  "sub": "Arrays and objects with their methods, JSON, dates, and JavaScript beside Python",
  "part": "web",
  "num": "",
- "time": 90,
+ "time": 95,
  "level": "core",
  "goals": [
   "Process arrays and objects with built-in methods chained into pipelines",
@@ -1007,6 +1007,52 @@
      "answers": [],
      "why": "Properties with `undefined` values are omitted; inside arrays, `undefined` and `NaN` become `null` so positions are kept.",
      "line": 2543
+    },
+    {
+     "q": "What is `typeof copy.at` after running `const copy = JSON.parse(JSON.stringify({ at: new Date(\"2026-10-08T12:00:00.000Z\") }));`?",
+     "options": [
+      {
+       "text": "`\"string\"` — JSON has no Date type, so `toJSON()` writes an ISO string and `JSON.parse` leaves it as text",
+       "ok": true
+      },
+      {
+       "text": "`\"object\"` — `JSON.parse` reconstructs the `Date` instance automatically",
+       "ok": false
+      },
+      {
+       "text": "`\"number\"` — JSON converts dates to Unix milliseconds",
+       "ok": false
+      },
+      {
+       "text": "`\"undefined\"` — `JSON.stringify` drops `Date` values",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "In Node, `JSON.parse(JSON.stringify({ at: d })).at` is the string `\"2026-10-08T12:00:00.000Z\"` and `copy.at instanceof Date` is `false`. Wrap it in `new Date(copy.at)` if you need a `Date` again."
+    },
+    {
+     "q": "You want to look up devices directly by their host name (`devices[\"router-1\"]`), not by position. Which structure fits best?",
+     "options": [
+      {
+       "text": "An object keyed by host name",
+       "ok": true
+      },
+      {
+       "text": "An array indexed by position",
+       "ok": false
+      },
+      {
+       "text": "A single comma-separated string",
+       "ok": false
+      },
+      {
+       "text": "A boolean flag",
+       "ok": false
+      }
+     ],
+     "answers": [],
+     "why": "Objects map string keys directly to values without scanning every element. Arrays are for ordered collections where position matters."
     }
    ],
    "line": 2518

@@ -4,7 +4,7 @@
  "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
  "part": "zsh",
  "num": "",
- "time": 95,
+ "time": 105,
  "level": "core",
  "goals": [
   "Take a command line apart into command, options and arguments, and say which part the shell handles",
@@ -3801,6 +3801,32 @@
     "chapter": "zsh-basics"
    },
    "line": 1180
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "See it for real",
+   "id": "real"
+  },
+  {
+   "t": "p",
+   "text": "The startup table in this chapter lists which files zsh reads, but you can watch the exact order on your own Mac without touching your real dotfiles. Put marker files in a disposable folder and point `ZDOTDIR` at it for one command."
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "T=$(mktemp -d)\nfor f in .zshenv .zprofile .zshrc .zlogin .zlogout; do\n  printf 'print \"%s\"\\n' \"$f\" > \"$T/$f\"\ndone\necho \"-- zsh -c true --\"\nZDOTDIR=\"$T\" zsh -c 'true'\necho \"-- zsh -i -c true --\"\nZDOTDIR=\"$T\" zsh -i -c 'true'\necho \"-- zsh -l -c true --\"\nZDOTDIR=\"$T\" zsh -l -c 'true'\necho \"-- zsh -l -i -c true --\"\nZDOTDIR=\"$T\" zsh -l -i -c 'true'\necho \"-- zsh -f -i -c true --\"\nZDOTDIR=\"$T\" zsh -f -i -c 'true'\nrm -rf \"$T\""
+  },
+  {
+   "t": "code",
+   "lang": "text",
+   "attrs": {},
+   "code": "# Recorded on macOS 26.7.5 (25G450), zsh 5.9 (x86_64-apple-darwin25.0)\n-- zsh -c true --\n.zshenv\n-- zsh -i -c true --\n.zshenv\n.zshrc\n-- zsh -l -c true --\n.zshenv\n.zprofile\n.zlogin\n-- zsh -l -i -c true --\n.zshenv\n.zprofile\n.zshrc\n.zlogin\n.zlogout\n-- zsh -f -i -c true --"
+  },
+  {
+   "t": "p",
+   "text": "The practice terminal starts fresh with no startup files. On your real Mac, a login interactive shell reads all five marker files in order, while `zsh -f` skips them all—which is why testing with `zsh -f` is the quickest way to isolate a broken startup file."
   },
   {
    "t": "h",

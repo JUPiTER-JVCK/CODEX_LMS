@@ -4,7 +4,7 @@
  "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files, processes and npm packages",
  "part": "web",
  "num": "",
- "time": 100,
+ "time": 115,
  "level": "intermediate",
  "goals": [
   "Install a current Node LTS on the Mac and use the REPL, scripts, arguments, environment variables and exit codes",
@@ -1255,6 +1255,93 @@
    "stdin": "",
    "page": "",
    "line": 2336
+  },
+  {
+   "t": "exercise",
+   "id": "node-ex-module-boundary",
+   "title": "Split a report into a module and a CLI",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Create `report.mjs` exporting `countLines(text)` (counting non-empty lines) with **no top-level output**, and `cli.mjs` that imports `countLines` and prints the count for the file given in `process.argv[2]`. Use only built-in Node APIs."
+    }
+   ],
+   "hints": [
+    "Keep `console.log` out of `report.mjs` so importing it never prints or reads `process.argv`.",
+    "Use `export function countLines(text)` in `report.mjs` and `import { countLines } from \"./report.mjs\"` in `cli.mjs`."
+   ],
+   "solution": "// report.mjs\nexport function countLines(text) {\n  return text.split(/\\r?\\n/).filter(Boolean).length;\n}\n\n// cli.mjs\nimport { readFile } from \"node:fs/promises\";\nimport { countLines } from \"./report.mjs\";\nconst body = await readFile(process.argv[2], \"utf8\");\nconsole.log(countLines(body));",
+   "why": [
+    {
+     "t": "p",
+     "text": "Separating pure logic from command-line I/O lets tests import and check `countLines` directly without spawning a subprocess."
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": ""
+  },
+  {
+   "t": "exercise",
+   "id": "node-ex-file-errors",
+   "title": "Report a missing file cleanly",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Update `cli.mjs` so a missing file name argument prints usage to stderr and exits `2`, and a missing file prints the error code (such as `ENOENT`) to stderr and exits `1` instead of dumping an unhandled stack trace."
+    }
+   ],
+   "hints": [
+    "Check `if (!target)` before calling `readFile`.",
+    "Wrap `await readFile(target, \"utf8\")` in `try { ... } catch (err) { ... }` and call `process.exit(1)`."
+   ],
+   "solution": "const target = process.argv[2];\nif (!target) {\n  console.error(\"usage: node cli.mjs <file>\");\n  process.exit(2);\n}\ntry {\n  const body = await readFile(target, \"utf8\");\n  console.log(countLines(body));\n} catch (err) {\n  console.error(`cannot read ${target}: ${err.code || err.message}`);\n  process.exit(1);\n}",
+   "why": [
+    {
+     "t": "p",
+     "text": "Catching file errors at the CLI boundary gives users a short actionable message and predictable exit status for shell pipelines."
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": ""
+  },
+  {
+   "t": "exercise",
+   "id": "node-ex-npm-script",
+   "title": "Run the report via a local npm script",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "p",
+     "text": "Add a `package.json` with `\"type\": \"module\"` and a `\"report\"` script in `\"scripts\"` that runs `node cli.mjs sample.txt`. Confirm `npm run --silent report` prints the same output and exit code as running `node cli.mjs sample.txt` directly."
+    }
+   ],
+   "hints": [
+    "No packages need to be installed: a minimal `package.json` works completely offline.",
+    "Add `\"private\": true` so you never publish a scratch folder by mistake."
+   ],
+   "solution": "{\n  \"name\": \"line-report-lab\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"report\": \"node cli.mjs sample.txt\"\n  }\n}\n// Run: npm run --silent report",
+   "why": [
+    {
+     "t": "p",
+     "text": "Scripts in `package.json` give every reader one repeatable command name regardless of how the project grows."
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": ""
   },
   {
    "t": "checkpoint",

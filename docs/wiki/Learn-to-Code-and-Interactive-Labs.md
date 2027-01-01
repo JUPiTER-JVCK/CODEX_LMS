@@ -14,7 +14,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | --- | --- | --- |
 | Start here | `#welcome` | `art` |
 | Start here | `#setup` | `art`, `labkit`, `myvalues`, `sim` |
-| Computers and the Command Line | `#computers` | `art`, `baseconv`, `bitswitches`, `ascii`, `utf8`, `latencyladder`, `apex` |
+| Computers and the Command Line | `#computers` | `art`, `baseconv`, `bitswitches`, `ascii`, `utf8`, `computers-byte-order`, `latencyladder`, `apex` |
 | Computers and the Command Line | `#zsh-basics` | `art`, `pathlookup`, `sim` |
 | Computers and the Command Line | `#files` | `art`, `chmod`, `sim` |
 | Computers and the Command Line | `#pipes` | `art`, `pipelab`, `sim` |
@@ -31,7 +31,7 @@ The index below lists embedded widgets in reading order. Chapter routes are list
 | Programming | `#code-debug` | `art`, `codestep`, `codetry`, `bitgrid` |
 | Programming | `#code-objects` | `art`, `codestep`, `codetry`, `bitgrid` |
 | Programming | `#code-capstone` | `art`, `bitgrid`, `codetry` |
-| Programming | `#thinking` | `art`, `algoracer` |
+| Programming | `#thinking` | `art`, `algoracer`, `thinking-bfs` |
 | Programming | `#github` | `art`, `apex`, `ghdiff`, `ghflow`, `ghactions`, `codestep` |
 | Programming | `#py-start` | `art`, `playground` |
 | Programming | `#py-basics` | `art`, `playground`, `apex`, `baseconv`, `bitmask` |

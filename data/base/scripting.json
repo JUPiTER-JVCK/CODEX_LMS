@@ -4,7 +4,7 @@
  "sub": "Variables, tests, loops, functions and options: turn one-liners into tools, and build netcheck.zsh",
  "part": "zsh",
  "num": "",
- "time": 105,
+ "time": 115,
  "level": "core",
  "needs": [
   "zsh-basics",
@@ -2027,6 +2027,52 @@
    "line": 1378
   },
   {
+   "t": "exercise",
+   "id": "scripting-ex-triage-with-options",
+   "title": "Turn triage.zsh into a tool with options",
+   "type": "terminal",
+   "lang": "sh",
+   "task": [
+    {
+     "t": "ol",
+     "items": [
+      {
+       "text": "Start with `triage.zsh` from [Log triage kit](#pipes/practice). Keep the same two report sections: top client IPs and status-code counts.",
+       "children": []
+      },
+      {
+       "text": "Add `getopts \":hn:\"` so `-h` prints usage and exits `0`, `-n limit` changes how many clients are shown (default `5`), and an unknown option or missing value prints usage to stderr and exits `2`.",
+       "children": []
+      },
+      {
+       "text": "Accept one log-file argument after the options (shift by `$((OPTIND - 1))`). Quote `\"$logfile\"` everywhere so paths with spaces work.",
+       "children": []
+      },
+      {
+       "text": "Test default output, `-n 2`, `-h`, a path with spaces, an invalid option (`-x`), and a missing argument (`-n`).",
+       "children": []
+      }
+     ]
+    }
+   ],
+   "hints": [
+    "Use a leading colon in `getopts \":hn:\"` so zsh hands unknown options (`\\?`) and missing values (`:`) to your `case` statement instead of printing its own message. See [Options: getopts and zparseopts](#scripting/options).",
+    "Check `(( $# != 1 ))` after `shift $((OPTIND - 1))`, then check `[[ ! -r $logfile ]]` before running `awk`."
+   ],
+   "solution": "#!/bin/zsh\nset -euo pipefail\n\nlimit=5\nusage() {\n  print -u2 \"usage: triage.zsh [-h] [-n limit] logfile\"\n}\n\nwhile getopts \":hn:\" opt; do\n  case $opt in\n    h) usage; exit 0 ;;\n    n) limit=$OPTARG ;;\n    :) print -u2 \"triage.zsh: -$OPTARG needs a value\"; usage; exit 2 ;;\n    \\?) print -u2 \"triage.zsh: unknown option -$OPTARG\"; usage; exit 2 ;;\n  esac\ndone\nshift $((OPTIND - 1))\n\nif (( $# != 1 )); then\n  usage\n  exit 2\nfi\n\nlogfile=$1\nif [[ ! -r $logfile ]]; then\n  print -u2 \"triage.zsh: cannot read $logfile\"\n  exit 1\nfi\n\nprint \"== Top $limit clients ==\"\nawk '{print $1}' \"$logfile\" | sort | uniq -c | sort -rn | head -n \"$limit\"\nprint \"== Status codes ==\"\nawk '{print $9}' \"$logfile\" | sort | uniq -c | sort -rn",
+   "why": [
+    {
+     "t": "p",
+     "text": "Separating option parsing and input checks from the pipeline keeps the report readable and ensures bad calls fail loudly with status `2` instead of running `awk` against an empty string or hanging on stdin."
+    }
+   ],
+   "starter": "",
+   "check": "",
+   "verify": "",
+   "stdin": "",
+   "page": ""
+  },
+  {
    "t": "checkpoint",
    "id": "scripting-ch-scripting-checkpoint",
    "title": "Scripting checkpoint",
@@ -3453,6 +3499,32 @@
     "chapter": "scripting"
    },
    "line": 1455
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "See it for real",
+   "id": "real"
+  },
+  {
+   "t": "p",
+   "text": "Scheduled jobs run from a different working folder and with a stripped-down environment. Reproduce that safely in a disposable folder without installing any `cron` or `launchd` job, then fix the script using zsh's `${0:A:h}` modifier (the resolved folder containing the script itself)."
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "T=$(mktemp -d)\nmkdir -p \"$T/proj\" \"$T/other\"\nprintf 'port 80\\nport 443\\n' > \"$T/proj/ports.txt\"\nprintf '#!/bin/zsh\\nwc -l < ports.txt\\n' > \"$T/proj/check_rel.zsh\"\nchmod +x \"$T/proj/check_rel.zsh\"\necho \"-- relative from other cwd --\"\n(cd \"$T/other\" && env -i PATH=/usr/bin:/bin /bin/zsh \"$T/proj/check_rel.zsh\" 2>&1; echo \"exit=$?\")\n\nprintf '#!/bin/zsh\\nscript_dir=${0:A:h}\\nwc -l < \"$script_dir/ports.txt\"\\n' > \"$T/proj/check_abs.zsh\"\nchmod +x \"$T/proj/check_abs.zsh\"\necho \"-- absolute via script_dir from other cwd --\"\n(cd \"$T/other\" && env -i PATH=/usr/bin:/bin /bin/zsh \"$T/proj/check_abs.zsh\" 2>&1; echo \"exit=$?\")\nrm -rf \"$T\""
+  },
+  {
+   "t": "code",
+   "lang": "text",
+   "attrs": {},
+   "code": "# Recorded on macOS 26.7.5 (25G450), zsh 5.9\n-- relative from other cwd --\n<temp>/proj/check_rel.zsh:2: no such file or directory: ports.txt\nexit=1\n-- absolute via script_dir from other cwd --\n       2\nexit=0"
+  },
+  {
+   "t": "p",
+   "text": "A script that passes when you run it from its own folder can still fail under `cron` or `launchd`. Anchoring input files to `${0:A:h}` fixes the working-folder assumption without hard-coding your home path."
   },
   {
    "t": "h",

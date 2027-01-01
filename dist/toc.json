@@ -256,7 +256,7 @@
    "title": "How Computers Work",
    "sub": "Bits, bytes, text encodings, processes, system calls and the terminal",
    "part": "zsh",
-   "time": 115,
+   "time": 125,
    "level": "basics",
    "sections": [
     {
@@ -365,6 +365,7 @@
     }
    ],
    "items": [
+    "computers-ex-convert-by-place-value",
     "computers-ex-decode-a-hex-dump-of-hello",
     "computers-ex-signed-eight-bit",
     "computers-ex-port-on-wire",
@@ -378,7 +379,7 @@
    "title": "zsh Fundamentals",
    "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
    "part": "zsh",
-   "time": 95,
+   "time": 105,
    "level": "core",
    "sections": [
     {
@@ -479,6 +480,11 @@
     {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
      "level": 2
     },
     {
@@ -1019,7 +1025,7 @@
    "title": "Streams, Redirection & Pipes",
    "sub": "How commands pass data to each other, and how you wire them together",
    "part": "zsh",
-   "time": 70,
+   "time": 75,
    "level": "core",
    "sections": [
     {
@@ -1065,6 +1071,11 @@
     {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
      "level": 2
     },
     {
@@ -1390,7 +1401,7 @@
    "title": "Shell Scripting in zsh",
    "sub": "Variables, tests, loops, functions and options: turn one-liners into tools, and build netcheck.zsh",
    "part": "zsh",
-   "time": 105,
+   "time": 115,
    "level": "core",
    "sections": [
     {
@@ -1476,6 +1487,11 @@
     {
      "id": "sim",
      "text": "Try it in the practice terminal",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
      "level": 2
     },
     {
@@ -1650,6 +1666,7 @@
     "scripting-ex-log-rotator",
     "scripting-ex-status-code-reporter",
     "scripting-ex-safe-temp-work",
+    "scripting-ex-triage-with-options",
     "scripting-ch-scripting-checkpoint",
     "scripting-pr-netcheck-zsh-a-network-health-report#0",
     "scripting-pr-netcheck-zsh-a-network-health-report#1",
@@ -2461,7 +2478,7 @@
    "sub": "The three kinds of problem, reading error messages, the off-by-one error, a method for finding bugs, and tests that catch them for you",
    "part": "code",
    "section": "First programs",
-   "time": 85,
+   "time": 90,
    "level": "basics",
    "sections": [
     {
@@ -2502,6 +2519,11 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
      "level": 2
     },
     {
@@ -2655,7 +2677,7 @@
    "sub": "Decompose problems, trace a program by hand, and pick the right algorithm and data structure",
    "part": "code",
    "section": "Working like a programmer",
-   "time": 70,
+   "time": 80,
    "level": "core",
    "sections": [
     {
@@ -2686,6 +2708,11 @@
     {
      "id": "practice",
      "text": "Practice",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
      "level": 2
     },
     {
@@ -4193,7 +4220,7 @@
    "sub": "Read and write files, parse CSV, JSON, dates and logs with re, and make Python behave in a shell pipeline",
    "part": "code",
    "section": "Python",
-   "time": 145,
+   "time": 150,
    "level": "core",
    "sections": [
     {
@@ -4252,6 +4279,11 @@
      "level": 2
     },
     {
+     "id": "common-mistakes",
+     "text": "Common mistakes",
+     "level": 2
+    },
+    {
      "id": "practice",
      "text": "Practice",
      "level": 2
@@ -4264,6 +4296,11 @@
     {
      "id": "reference",
      "text": "Command reference",
+     "level": 2
+    },
+    {
+     "id": "real",
+     "text": "See it for real",
      "level": 2
     },
     {
@@ -7991,7 +8028,7 @@
    "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "net",
    "section": "Seeing traffic",
-   "time": 145,
+   "time": 155,
    "level": "intermediate",
    "sections": [
     {
@@ -10506,7 +10543,7 @@
    "sub": "Arrays and objects with their methods, JSON, dates, and JavaScript beside Python",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 90,
+   "time": 95,
    "level": "core",
    "sections": [
     {
@@ -11305,7 +11342,7 @@
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 205,
+   "time": 210,
    "level": "intermediate",
    "sections": [
     {
@@ -11351,6 +11388,11 @@
     {
      "id": "storage",
      "text": "Remembering state with localStorage",
+     "level": 2
+    },
+    {
+     "id": "offline",
+     "text": "Offline pages and service workers",
      "level": 2
     },
     {
@@ -11872,7 +11914,7 @@
    "sub": "Run JavaScript outside the browser: scripts in zsh pipelines, files, processes and npm packages",
    "part": "web",
    "section": "Data and services",
-   "time": 100,
+   "time": 115,
    "level": "intermediate",
    "sections": [
     {
@@ -12115,6 +12157,9 @@
    "items": [
     "node-ex-the-core-of-a-top-talkers-tool",
     "node-ex-top-js-in-a-zsh-pipeline",
+    "node-ex-module-boundary",
+    "node-ex-file-errors",
+    "node-ex-npm-script",
     "node-ch-node-js-checkpoint"
    ]
   },

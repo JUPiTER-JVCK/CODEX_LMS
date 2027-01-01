@@ -607,6 +607,22 @@
    "goal": "In `access.log`, count requests per address for the paths `/.env`, `/admin` and `/wp-login.php`, busiest first.",
    "hint": "Use `grep -E` with the three paths separated by `|`, then count the first field.",
    "solution": "grep -E ' /(\\.env|admin|wp-login\\.php)' access.log | awk '{print $1}' | sort | uniq -c | sort -rn"
+  },
+  {
+   "id": "zsh-basics-quote-path",
+   "ch": "zsh-basics",
+   "title": "Copy to a file name with a space",
+   "goal": "Copy `notes.txt` to a new file named `my notes.txt` inside the current folder. Use quotes or a backslash so the shell keeps the name as one argument.",
+   "hint": "Wrap the destination name in single quotes, double quotes, or escape the space with `\\ `.",
+   "solution": "cp notes.txt \"my notes.txt\""
+  },
+  {
+   "id": "zsh-basics-match-files",
+   "ch": "zsh-basics",
+   "title": "Match only the logs inside data/",
+   "goal": "List only the `.log` files directly inside `data/` (not `data/archive/old.log` and not `.txt` files).",
+   "hint": "A single `*` matches within one folder and does not cross `/` or match `.txt`.",
+   "solution": "ls data/*.log"
   }
  ]
 }

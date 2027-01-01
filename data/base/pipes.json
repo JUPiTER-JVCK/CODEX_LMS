@@ -4,7 +4,7 @@
  "sub": "How commands pass data to each other, and how you wire them together",
  "part": "zsh",
  "num": "",
- "time": 70,
+ "time": 75,
  "level": "core",
  "goals": [
   "Explain stdin, stdout and stderr and redirect each one on its own",
@@ -1862,7 +1862,7 @@
   },
   {
    "t": "p",
-   "text": "Some things from this chapter need your own Terminal. The simulation does not know here-documents (`<<`), `>|`, `find -print0` or `$pipestatus`, and `setopt` has no effect in it, so `pipefail` and `NO_CLOBBER` do nothing. It does follow the order of redirections: `> file 2>&1` puts the errors in the file, `2>&1 > file` leaves them on the screen, and `sort data.txt > data.txt` empties the file before `sort` reads it. It does not know MULTIOS: `echo hi > a.txt > b.txt` writes `hi` only to `b.txt`, and leaves `a.txt` empty. Try `setopt NO_CLOBBER` in Terminal, in a scratch folder."
+   "text": "The simulation supports here-documents (`<<` and `<<-`, both expanded and quoted delimiters, typed across lines at the `heredoc>` prompt), `>|`, `setopt NO_CLOBBER` / `CLOBBER`, `set -o noclobber`, `find -print0` with `sort -z` and `xargs -0`, `$pipestatus` as a 1-indexed array, `setopt pipefail`, and `set -euo pipefail`. It follows the order of redirections: `> file 2>&1` puts the errors in the file, `2>&1 > file` leaves them on the screen, and `sort data.txt > data.txt` empties the file before `sort` reads it. It does not know MULTIOS: `echo hi > a.txt > b.txt` writes `hi` only to `b.txt`, and leaves `a.txt` empty."
   },
   {
    "t": "widget",
@@ -1872,6 +1872,32 @@
     "chapter": "pipes"
    },
    "line": 584
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "See it for real",
+   "id": "real"
+  },
+  {
+   "t": "p",
+   "text": "The practice terminal runs every stage synchronously and returns the whole output at once. On your real Mac, programs buffer their output differently when writing to a Terminal versus writing to a pipe. Run the same short script with and without Python's `-u` (unbuffered) option and compare when each line arrives."
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "python3 - <<'PY'\nimport subprocess, time, sys\nscript = \"import time\\nfor i in range(1, 4):\\n    print(f'line {i}')\\n    time.sleep(0.3)\\n\"\ndef measure(args):\n    t0 = time.monotonic()\n    p = subprocess.Popen(args, stdout=subprocess.PIPE, text=True)\n    times = [(round(time.monotonic() - t0, 2), ln.strip()) for ln in p.stdout]\n    p.wait()\n    return times\nprint(\"buffered pipe:\", measure([sys.executable, \"-c\", script]))\nprint(\"unbuffered (-u):\", measure([sys.executable, \"-u\", \"-c\", script]))\nPY"
+  },
+  {
+   "t": "code",
+   "lang": "text",
+   "attrs": {},
+   "code": "# Recorded on macOS 26.7.5 (25G450), Python 3.12.16\nbuffered pipe: [(0.93, 'line 1'), (0.93, 'line 2'), (0.93, 'line 3')]\nunbuffered (-u): [(0.03, 'line 1'), (0.33, 'line 2'), (0.63, 'line 3')]"
+  },
+  {
+   "t": "p",
+   "text": "Both runs produce the exact same bytes, yet the buffered pipe holds all three lines until the process exits at 0.93 seconds. That is why a live `tail` or log filter can look frozen when a program ahead of it writes into a pipe."
   },
   {
    "t": "h",

@@ -93,3 +93,21 @@ The WebKit Inspector exposed the visible names of all six category buttons, the 
 The Mac reading-state backup was refreshed before opening the ad-hoc build. The original SHA-256 matched while and after the app used a fresh temporary home. Welcome opened, the Go menu opened Contents, Back returned to Welcome, Forward restored Contents, and View’s Zoom In increased the text. The restarted app reopened Sound. A Welcome practice item was then checked in the temporary home. After a second restart, Sound reopened and the item was still checked.
 
 The follow-up Mac **Open a file…** control was reached, but the computer-use connection timed out on the chooser. The completed Part 3B import above is from the prior build.
+
+## Gate B preparation · Mac file chooser retest
+
+31 December 2026. The macOS 26.7.5 Debug build from merged `main` at `890d2312` succeeded with Xcode 26.6 (17F113). The original reading state was backed up with a dated SHA-256 record before launch. The test reader wrote its own state under a fresh `CFFIXED_USER_HOME`. The original hash matched before and after the reader quit.
+
+From File Reference, **Find a format → AAC → Open a file…** opened the native macOS chooser. I selected a temporary copy of the bundled `sample.aac`. The sheet changed its Sample selector to **Opened file** and displayed `sample.aac · AAC · 766 bytes · 20 fields · 5 regions`. The import passed.
+
+## Phase 4 (Gate C) native and browser checks
+
+- **macOS 26.7.5 (25G450), zsh 5.9, Python 3.12.16, Node.js v26.13.1, OpenSSL 4.1.1, Xcode 26.6.**
+- `state.json` backed up to `~/codex-state-backup/` with SHA-256 `7a97d18746c6826e218a38a216f79ffd3198dae72eb9f2c34e339cd6efdaa096` (verified unchanged after tests and builds).
+- `swift test --package-path apple`: 20/20 passed (0 failures).
+- Mac app (`xcodegen generate` + ad-hoc `xcodebuild` into `~/codex-derived`): `** BUILD SUCCEEDED **`.
+- iOS Simulator app (`iPhone 17 Pro`, `CODE_SIGNING_ALLOWED=NO` into `~/codex-derived`): `** BUILD SUCCEEDED **`.
+- Interactive GUI walkthroughs of the new labs inside the native Mac app, iOS Simulator, and desktop Safari: **NOT RUN** (requires GUI interaction beyond automated CLI/Chromium checks).
+- `dom#offline` service worker warm-cache reload offline vs cold uncached failure + unregister cleanup: passed in Chromium on loopback HTTP.
+- `statsim` A/B power lab in Chromium (all trials run, never fewer than slider): `n=100` 12.5% (145.2 ms), `n=1,000` 71.6% (110.3 ms), `n=1,260` 79.8% (114.7 ms), `n=5,000` 100.0% (253.9 ms).
+- `computers-byte-order` and `thinking-bfs` verified in Chromium (dark/light themes, 1280 px & 390 px, no overflow, no console errors).

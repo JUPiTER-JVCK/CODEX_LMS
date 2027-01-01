@@ -179,6 +179,15 @@ blocks = [
           Q('A model says 0.99 and is wrong. Compared with 0.6 and wrong, its cross-entropy is …', [('much larger', True), ('about the same', False)], '−log(0.01) is 4.6 and −log(0.4) is 0.9.'),
           Q('Training makes the loss jump up and down and grow. What do you try first?', [('A smaller learning rate', True), ('More steps', False), ('More inputs', False)], 'The steps overshoot the valley. Check the scale of the inputs as well.'),
           Q('Which regularisation removes inputs completely?', [('L1', True), ('L2', False)], 'L1 pushes small weights to exactly zero.')),
+    PROJECT('mllin-pr-compare-linear-models', 'Compare regularisation with a confusion matrix', 'core', 25,
+            ['logistic-regression', 'regularisation', 'evaluation'],
+            P('Reuse `load_breast_cancer()` from the next section (included with `scikit-learn`). Compare the default regularisation (`alpha=1.0`, equivalent to `C=1.0` in scikit-learn before 1.10) with stronger regularisation (`alpha=20.0`, equivalent to `C=0.05`) on the same fixed train/test split (`random_state=0`). Note: `scikit-learn 1.10` deprecated `C` in favour of `alpha = 1 / C`; pass `alpha` on 1.10+ (or `C=1/alpha` on older releases).'),
+            OL(
+                'Split the data once with `train_test_split(data.data, data.target, random_state=0)` and print `list(data.target_names)` (`0` is `malignant`, `1` is `benign`).',
+                'Fit `make_pipeline(StandardScaler(), LogisticRegression(alpha=a, max_iter=5000))` on the training split only for `a in (1.0, 20.0)` (on scikit-learn < 1.10, use `C=1.0 / a`), so scaling never leaks test statistics.',
+                'Assert that `len(preds) == len(y_test)` and that the entries of `confusion_matrix(y_test, preds)` sum to `len(y_test)`.',
+                'Compare the recorded results (verified on `scikit-learn 1.10.0`): both settings score **0.958** accuracy (137 / 143), yet `alpha=1.0` (`C=1.0`) produces `[[50, 3], [3, 87]]` while `alpha=20.0` (`C=0.05`) produces `[[48, 5], [1, 89]]`. Answer: since both models have the same accuracy, which error type rises from 3 to 5 under stronger regularisation, and why does that matter for a cancer screen?'
+            )),
     H2('See it for real: scikit-learn', 'real'),
     P('The library version of this chapter is short. The pipeline makes sure that the scaling is learned from the training part only.'),
     FILE('beans.py', '''

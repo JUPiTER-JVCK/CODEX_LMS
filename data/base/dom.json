@@ -4,7 +4,7 @@
  "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
  "part": "web",
  "num": "",
- "time": 205,
+ "time": 210,
  "level": "intermediate",
  "goals": [
   "Walk the node tree and pick elements with getElementById, querySelector(All), closest and matches",
@@ -1679,6 +1679,60 @@
   {
    "t": "p",
    "text": "The lab below lets you choose a caching strategy, switch the network off, and see whether you get a page, an old page or an error."
+  },
+  {
+   "t": "h",
+   "level": 2,
+   "text": "Offline pages and service workers",
+   "id": "offline"
+  },
+  {
+   "t": "p",
+   "text": "The previous section covers `localStorage` for small key-value data. To keep an entire **page** loading when the network drops, browsers use a **service worker**: a background script registered on the same origin that intercepts `fetch` requests and answers them from Cache Storage. Save both files below in an empty folder to try it locally."
+  },
+  {
+   "t": "code",
+   "lang": "html",
+   "attrs": {
+    "file": "index.html"
+   },
+   "code": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Offline test</title>\n<h1>Offline test</h1>\n<p id=\"status\">Registering service worker…</p>\n<script>\nconst status = document.getElementById(\"status\");\nif (\"serviceWorker\" in navigator) {\n  navigator.serviceWorker.register(\"/sw.js\").then((reg) => {\n    status.textContent = \"Registered: \" + reg.scope;\n  }).catch((err) => {\n    status.textContent = \"Failed: \" + err.message;\n  });\n}\n</script>\n</html>"
+  },
+  {
+   "t": "code",
+   "lang": "javascript",
+   "attrs": {
+    "file": "sw.js"
+   },
+   "code": "const CACHE = \"codex-offline-v1\";\nself.addEventListener(\"install\", (e) => {\n  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([\"/\", \"/index.html\"])));\n});\nself.addEventListener(\"fetch\", (e) => {\n  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));\n});"
+  },
+  {
+   "t": "p",
+   "text": "Service workers require HTTPS or a loopback address (`127.0.0.1` or `localhost`); they do not register over `file://`. Start a loopback server in that folder:"
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "python3 -m http.server 8000 --bind 127.0.0.1"
+  },
+  {
+   "t": "p",
+   "text": "Open `http://127.0.0.1:8000/`, wait until the page shows `Registered: http://127.0.0.1:8000/`, then reload once online so the active worker takes control of the tab (`navigator.serviceWorker.controller` is no longer `null`). To go offline, tick **Offline** in DevTools (**Network** tab, or **Application → Service Workers**) or stop the Python server with `Ctrl+C`."
+  },
+  {
+   "t": "p",
+   "text": "Recorded in Chromium 153.0.8010.12 (Safari: NOT RUN): a **warm reload** while offline returns status `200` and renders `Offline test` directly from the `codex-offline-v1` cache. A **cold visit** in a fresh profile with an empty cache fails offline with `net::ERR_INTERNET_DISCONNECTED`, because no worker or cache exists yet."
+  },
+  {
+   "t": "p",
+   "text": "When you finish experimenting, unregister the worker and clear its cache so later projects on `127.0.0.1:8000` are not served stale files. In DevTools open **Application → Service Workers → Unregister** and delete `codex-offline-v1` under **Cache Storage**, or run this in the Console:"
+  },
+  {
+   "t": "code",
+   "lang": "javascript",
+   "attrs": {},
+   "code": "navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));\ncaches.delete(\"codex-offline-v1\");"
   },
   {
    "t": "h",

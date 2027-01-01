@@ -82,6 +82,10 @@
    "line": 44
   },
   {
+   "t": "p",
+   "text": "To step through the transport handshake interactively, see the **SSH transport** lab in [Identity, Authentication and Sessions](#sec-identity/ssh)."
+  },
+  {
    "t": "h",
    "level": 3,
    "text": "The host key and known_hosts",
