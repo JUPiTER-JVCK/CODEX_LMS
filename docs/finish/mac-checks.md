@@ -111,3 +111,14 @@ From File Reference, **Find a format → AAC → Open a file…** opened the nat
 - `dom#offline` service worker warm-cache reload offline vs cold uncached failure + unregister cleanup: passed in Chromium on loopback HTTP.
 - `statsim` A/B power lab in Chromium (all trials run, never fewer than slider): `n=100` 12.5% (145.2 ms), `n=1,000` 71.6% (110.3 ms), `n=1,260` 79.8% (114.7 ms), `n=5,000` 100.0% (253.9 ms).
 - `computers-byte-order` and `thinking-bfs` verified in Chromium (dark/light themes, 1280 px & 390 px, no overflow, no console errors).
+
+## Pre-Phase 6 follow-up · native Mac app and iOS Simulator lab check
+
+1 January 2027. macOS 26.7.5 (25G450), Xcode 26.6 (17F113), iOS Simulator runtime 26.5 (23F77).
+
+- **Reading-state protection:** Backed up `~/Library/Application Support/CODEX_LMS/state.json` to `~/codex-state-backup/` before launching. SHA-256 before and after every launch: `7a97d18746c6826e218a38a216f79ffd3198dae72eb9f2c34e339cd6efdaa096` (unchanged).
+- **Builds & unit tests:** `swift test --package-path apple` passed (20/20). Ad-hoc macOS Debug build and unsigned iOS Simulator Debug build both succeeded (`** BUILD SUCCEEDED **`) against the updated `dist/`.
+- **iOS Simulator — `CODEX LMS checks – iPhone 17` (iOS 26.5):** Installed and launched the rebuilt app seeded via the Simulator container's `state.json` to `#computers/numbers`, `#thinking/structures`, `#stats/tests`, and `#pipes/sim`. All four routes loaded cleanly into WKWebView with zero crashes and persisted WebKit bridge state (`"open"` parts) back to `state.json`. Screenshots confirmed `statsim` (`#stats/tests`) and the practice terminal (`#pipes/sim`) rendered cleanly in dark portrait with no horizontal overflow.
+- **iOS Simulator — `CODEX LMS checks – iPad (A16)` (iOS 26.5):** Installed and launched on `#computers/byte-order-endianness` and `#thinking/structures`. Screenshot confirmed `computers-byte-order` (**Two-byte memory tray**, presets, `Address 0x0100`/`0x0101`, big/little-endian readout) rendered cleanly in dark portrait with the sidebar open and no overflow.
+- **Mac app (isolated `CFFIXED_USER_HOME`):** Launched on `#computers/numbers`, `#thinking/structures`, and `#stats/tests`. All three launches stayed alive without crashing and wrote updated WebKit bridge state (`"last"` and `"open"` parts) into the temporary home's `state.json`.
+- **Interactive native taps/typing (NOT RUN):** Clicking buttons or typing inside the native Mac window and iOS Simulator WKWebView (swapping bytes in `computers-byte-order`, stepping `thinking-bfs`, dragging `statsim` to 5,000, typing a here-doc in `pipes#sim`) was not automated because driving native UI events requires macOS Accessibility/UI-automation permission or manual WebKit Inspector interaction; full interactive DOM/key-press testing of all four labs ran in Chromium 153.0.8010.12 (1280 px and 390 px, light and dark).
