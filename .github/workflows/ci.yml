@@ -447,3 +447,39 @@ jobs:
           git commit -m "Update from docs/wiki at ${GITHUB_SHA::7}"
           git push
           echo "Published the [wiki]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/wiki)" >> "$GITHUB_STEP_SUMMARY"
+
+  pages:
+    # Publishes the checked-in dist/ folder to GitHub Pages after a build of main passes everything.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [version, classic-site, browser, examples, anatomy, apex, projects, labs, tui, apple-app, bundle, package]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out dist/
+        id: check
+        run: |
+          # an older build that finishes late must not put an older site back
+          if [ "$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "main has moved on, so the next build publishes Pages" >> "$GITHUB_STEP_SUMMARY"
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git init
+          git fetch --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout FETCH_HEAD -- dist
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+      - if: steps.check.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        if: steps.check.outputs.deploy == 'true'
+        uses: actions/deploy-pages@v5
