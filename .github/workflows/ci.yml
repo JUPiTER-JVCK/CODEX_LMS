@@ -483,3 +483,23 @@ jobs:
       - id: deployment
         if: steps.check.outputs.deploy == 'true'
         uses: actions/deploy-pages@v5
+
+  all-checks:
+    # Single required status check for branch protection: fails unless every build and test job succeeded.
+    if: always()
+    needs: [version, classic-site, browser, examples, anatomy, apex, projects, labs, tui, apple-app, bundle, package]
+    runs-on: ubuntu-latest
+    permissions: {}
+    env:
+      NEEDS_JSON: ${{ toJson(needs) }}
+    steps:
+      - name: Every required job succeeded
+        run: |
+          count=$(printf '%s\n' "$NEEDS_JSON" | jq 'length')
+          failed=$(printf '%s\n' "$NEEDS_JSON" | jq -r 'to_entries[] | select(.value.result != "success") | "\(.key): \(.value.result)"')
+          if [ "$count" -ne 12 ] || [ -n "$failed" ]; then
+            echo "Expected 12 successful jobs (saw $count):"
+            [ -n "$failed" ] && echo "$failed"
+            exit 1
+          fi
+          echo "All 12 required jobs succeeded."
