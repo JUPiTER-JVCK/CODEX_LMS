@@ -100,8 +100,8 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 3C | iPhone and iPad simulator | 3A | done | Native touch fix and [follow-up results](mac-checks.md#gate-a-follow-up--native-readers) |
 | 3D | iOS Simulator S9 and open E129 | 3C | done | Part 3D commit |
 | A | Review, **Gate A**, merge PR 1 | 3B to 3D | done | Gotti approved. [PR #128](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/128) merged and [CI on main passed](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/53079859177). |
-| 4A | Outlines, **Gate B** | A | waiting | [Outlines and recommendations](outlines.md) ready for Gotti |
-| 4B | Wave 1: computers and the shell | B | todo | |
+| 4A | Outlines, **Gate B** | A | done | Gate B approved (P2 yes; P3 yes for `zsh-basics`, `pipes`, `scripting`, `code-debug`, `thinking`, `py-files`; P4 yes). Four outline corrections applied in [outlines.md](outlines.md). |
+| 4B | Wave 1: computers and the shell | B | doing | |
 | 4C | Wave 2: programming | B | todo | |
 | 4D | Wave 3: web, network, data | B | todo | |
 | C | Rebuild, review, **Gate C**, merge PR 2 | 4B to 4D | todo | |
@@ -130,6 +130,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | A | [Independent review](review.md) completed. The native iOS Simulator touch failure is open. Updated the Wave 1 test to verify the documented Safari HTTPS gap. CI status and the Gate A decision are tracked on draft PR #128. |
 | 31 December 2026 | Codex | A follow-up | Gotti approved P1. Deferring the shared reader store until the first window appeared resolved the reproduced touch crash on both iOS Simulator models. Parts 2A and 2B are done with optional HTTPS checks NOT RUN. The rebuild left `dist/` byte-identical. Gate A remains open on draft PR #128. |
 | 31 December 2026 | Codex | 4A | Confirmed Gate A approval, the PR #128 merge and green CI on main. Retested the Mac AAC import with isolated state. Wrote [25 outlines](outlines.md) for Gate B. |
+| 31 December 2026 | Antigravity | 4A | Gate B approved (P2 yes; P3 yes for `zsh-basics`, `pipes`, `scripting`, `code-debug`, `thinking`, `py-files`; P4 yes). Corrected outlines 11, 18, 19 and 21. Starting Wave 1. |
 
 ## Phase 0: local set-up
 

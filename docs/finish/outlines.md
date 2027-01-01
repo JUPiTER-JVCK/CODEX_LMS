@@ -104,7 +104,7 @@ Times estimate the extra minutes a reader would spend. The project has its own t
 ### 11. Bit’s missions · Rework seven hints
 
 - The reader gets a first hint about the idea and a second about the structure. Runnable code stays in the solution.
-- In `code-decide#bit`, retain `code-3-pick` and `code-3-wall`. Guide the reader to the tile or wall condition and its two outcomes.
+- In `code-decide#sensors` (there is no `code-decide#bit`), retain `code-3-pick` and `code-3-wall`. Guide the reader to the tile or wall condition and its two outcomes.
 - In `code-loops#bit`, retain `code-4-corridor` and `code-4-trail`. Guide the reader to a stopping condition and to advancing the robot once per repeat.
 - In `code-funcs#bit`, retain `code-5-there-back`, `code-5-walk` and `code-5-return`. Distinguish repeated behaviour, a parameter and a returned result.
 - The existing hints give away much of the program. Read each new first hint without the solution, then confirm the second hint still leaves a decision for the reader.
@@ -166,8 +166,8 @@ Times estimate the extra minutes a reader would spend. The project has its own t
 
 ### 18. Files and Regular Expressions · Common mistakes and See it for real
 
-- Try two common mistakes on temporary files before selecting them for the chapter. Candidate cases are a second read at end of file and resolving a relative path from the wrong working folder.
-- Keep a mistake only if the trial supplies a distinct symptom and correction beyond the examples already present. Proposed `py-files#common-mistakes` goes before the summary and Practice.
+- Try new candidate mistakes on temporary files before selecting them for the chapter (for example, resolving a relative path from the wrong working folder, or opening a file for writing and truncating it). Do **not** include a second read at end of file: that is already on the `file.read()` card.
+- Keep a mistake only if the chapter does not already show it and the trial supplies a distinct symptom and correction. Proposed `py-files#common-mistakes` goes before the summary and Practice; leave it out if no new mistake warrants it.
 - For the real section, inspect the process’s own open fixture with the Mac’s `lsof` while inside a `with` block and again immediately after it.
 - The chapter explains descriptor lifetime and shows an in-memory object closing. Here the reader sees the native descriptor disappear while the process keeps running.
 - ID and place: `py-files#real`, after the reference and before `glossary-and-next-steps`. Recommend keeping it.
@@ -178,11 +178,11 @@ Times estimate the extra minutes a reader would spend. The project has its own t
 
 ### 19. Wireshark · A self-contained loopback HTTPS fixture
 
-- Start the tiny server on `127.0.0.1`, make one request with a fixture-specific trusted certificate and stop it after the observation.
+- Start the tiny server on `127.0.0.1` so it works with `fetch.py` and `SSLKEYLOGFILE`, allowing the reader to decrypt their own request and see `GET /`.
 - The chapter has a recording that depends on material from `crypto-pki`. This gives the reader a reproducible local endpoint using the standard TLS stack and disposable certificate files.
-- Retain `wireshark#tls`. Place the fixture instructions beside the existing recording and keep the recording as a fallback.
-- Check the listener is loopback-only, that certificate verification succeeds for the fixture and that the response matches. Repeat using a temporary folder and record tool versions.
-- Observe the loopback handshake and application-data records. Keep the exercise on the reader’s own test traffic and leave system trust settings alone.
+- Retain `wireshark#tls`. Place the fixture instructions beside the existing recording, keep the recording as a fallback, and leave the locked danger box unchanged.
+- Check the listener is loopback-only, that certificate verification succeeds for the fixture, that `fetch.py` with `SSLKEYLOGFILE` produces a key log Wireshark can use to decrypt `GET /`, and that the response matches. Repeat using a temporary folder and record tool versions.
+- Tell the reader to delete the key log and test key afterwards. Observe the loopback handshake and application-data records. Keep the exercise on the reader’s own test traffic and leave system trust settings alone.
 - Added time: 8 minutes.
 
 ### 20. SSH · Link to the existing transport lab
@@ -195,11 +195,11 @@ Times estimate the extra minutes a reader would spend. The project has its own t
 
 ### 21. Statistics · Raise the power-lab slider limit
 
-- Increase the trial count from the existing 1,000 to a proposed 5,000 so the power estimate can be compared across more trials.
-- The lab already teaches power. The added observation is how a higher trial budget changes variation between runs.
-- Keep `stats#tests` and the existing `statsim` widget in A/B mode. Place the higher range in the current trial control.
-- Time the default, 1,000 and 5,000 settings in the browser, check the displayed count against completed trials, and compare repeat runs.
-- If 5,000 trials stall input or paint on the test Mac, lower repetition work above 1,000 and label the actual sample count. Check keyboard, accessible values, both themes, 390 px and offline.
+- Increase the **Trials each** slider from 1,000 to 5,000. “Trials each” is the sample size of A and B, not the number of comparisons.
+- The lesson of a higher limit is statistical power: a larger sample finds a smaller difference.
+- Keep `stats#tests` and the existing `statsim` widget in A/B mode. Update the paragraph in `stats#tests` that says to go as far as the slider goes, gives 71% at 1,000, and says about 1,250 trials is something “this lab cannot set”.
+- Check every figure both by calculation and in the running lab. Time the default, 1,000 and 5,000 settings in the browser and verify the displayed sample size matches the trials actually run.
+- **Never run fewer trials than the slider shows.** If 5,000 trials stall input or paint on the test Mac, report it rather than silently reducing the simulation count. Check keyboard, accessible values, both themes, 390 px and offline.
 - Added time: 0 required minutes.
 
 ### 22. JavaScript Data · Two more checkpoint questions
