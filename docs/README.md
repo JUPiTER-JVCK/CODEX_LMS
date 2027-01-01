@@ -22,4 +22,5 @@ The practice-site rule applies to sites readers practise on. Gotti approved ordi
 - E129 in [the errata](restructure/errata.md).
 - The [Stanford IR book link](https://nlp.stanford.edu/IR-book/) in `pr-search`, which did not open in December.
 - The remaining individual QuickTime playback and Movie Inspector checks in `video`, and Wireshark 5.0 in `ble`.
+- New Phase 4 labs in the native Mac app and iOS Simulator: `thinking-bfs` was not seen on screen in either native app, and no new lab was clicked there (see [mac-checks.md](finish/mac-checks.md)).
 - The open rows in [the backlog](restructure/later.md).

@@ -4,7 +4,7 @@
  "sub": "How commands pass data to each other, and how you wire them together",
  "part": "zsh",
  "num": "",
- "time": 75,
+ "time": 80,
  "level": "core",
  "goals": [
   "Explain stdin, stdout and stderr and redirect each one on its own",
@@ -1881,23 +1881,35 @@
   },
   {
    "t": "p",
-   "text": "The practice terminal runs every stage synchronously and returns the whole output at once. On your real Mac, programs buffer their output differently when writing to a Terminal versus writing to a pipe. Run the same short script with and without Python's `-u` (unbuffered) option and compare when each line arrives."
+   "text": "The practice terminal runs every stage synchronously and returns the whole output at once. On your real Mac, programs buffer their output differently when writing to a Terminal (line-buffered) versus writing to a pipe (block-buffered). First run the short loop straight to your Terminal to watch each line appear every 0.3 seconds, then measure a Terminal (via a pseudo-terminal), a buffered pipe, and an unbuffered (`-u`) pipe side by side."
   },
   {
    "t": "code",
    "lang": "sh",
    "attrs": {},
-   "code": "python3 - <<'PY'\nimport subprocess, time, sys\nscript = \"import time\\nfor i in range(1, 4):\\n    print(f'line {i}')\\n    time.sleep(0.3)\\n\"\ndef measure(args):\n    t0 = time.monotonic()\n    p = subprocess.Popen(args, stdout=subprocess.PIPE, text=True)\n    times = [(round(time.monotonic() - t0, 2), ln.strip()) for ln in p.stdout]\n    p.wait()\n    return times\nprint(\"buffered pipe:\", measure([sys.executable, \"-c\", script]))\nprint(\"unbuffered (-u):\", measure([sys.executable, \"-u\", \"-c\", script]))\nPY"
+   "code": "python3 -c 'import time\nfor i in range(1, 4):\n    print(f\"line {i}\")\n    time.sleep(0.3)'"
   },
   {
    "t": "code",
    "lang": "text",
    "attrs": {},
-   "code": "# Recorded on macOS 26.7.5 (25G450), Python 3.12.16\nbuffered pipe: [(0.93, 'line 1'), (0.93, 'line 2'), (0.93, 'line 3')]\nunbuffered (-u): [(0.03, 'line 1'), (0.33, 'line 2'), (0.63, 'line 3')]"
+   "code": "# Recorded straight in Terminal on macOS 26.7.5 (25G450), Python 3.15.3 (one line every 0.3 s)\nline 1\nline 2\nline 3"
+  },
+  {
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "python3 - <<'PY'\nimport os, pty, select, subprocess, sys, time\n\nscript = \"import time\\nfor i in range(1, 4):\\n    print(f'line {i}')\\n    time.sleep(0.3)\\n\"\n\ndef measure_pipe(args):\n    t0 = time.monotonic()\n    p = subprocess.Popen(args, stdout=subprocess.PIPE, text=True)\n    times = [(round(time.monotonic() - t0, 2), ln.strip()) for ln in p.stdout]\n    p.wait()\n    return times\n\ndef measure_tty(args):\n    master, slave = pty.openpty()\n    t0 = time.monotonic()\n    p = subprocess.Popen(args, stdout=slave, stderr=slave, close_fds=True)\n    os.close(slave)\n    times, buf = [], b\"\"\n    while True:\n        r, _, _ = select.select([master], [], [], 1.0)\n        if not r:\n            if p.poll() is not None:\n                break\n            continue\n        try:\n            chunk = os.read(master, 1024)\n        except OSError:\n            break\n        if not chunk:\n            break\n        buf += chunk\n        while b\"\\n\" in buf:\n            line, buf = buf.split(b\"\\n\", 1)\n            times.append((round(time.monotonic() - t0, 2), line.decode().strip()))\n    os.close(master)\n    p.wait()\n    return times\n\nprint(\"terminal (TTY): \", measure_tty([sys.executable, \"-c\", script]))\nprint(\"buffered pipe:  \", measure_pipe([sys.executable, \"-c\", script]))\nprint(\"unbuffered (-u):\", measure_pipe([sys.executable, \"-u\", \"-c\", script]))\nPY"
+  },
+  {
+   "t": "code",
+   "lang": "text",
+   "attrs": {},
+   "code": "# Recorded on macOS 26.7.5 (25G450), Python 3.15.3\nterminal (TTY):  [(0.03, 'line 1'), (0.33, 'line 2'), (0.64, 'line 3')]\nbuffered pipe:   [(0.94, 'line 1'), (0.94, 'line 2'), (0.94, 'line 3')]\nunbuffered (-u): [(0.03, 'line 1'), (0.34, 'line 2'), (0.64, 'line 3')]"
   },
   {
    "t": "p",
-   "text": "Both runs produce the exact same bytes, yet the buffered pipe holds all three lines until the process exits at 0.93 seconds. That is why a live `tail` or log filter can look frozen when a program ahead of it writes into a pipe."
+   "text": "All three runs produce the exact same bytes, yet the Terminal prints each line immediately (0.03 s, 0.33 s, 0.64 s) while the buffered pipe holds all three lines until the process exits at 0.94 seconds. That is why a live `tail` or log filter can look frozen when a program ahead of it writes into a pipe."
   },
   {
    "t": "h",

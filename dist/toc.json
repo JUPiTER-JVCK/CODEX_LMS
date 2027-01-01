@@ -1025,7 +1025,7 @@
    "title": "Streams, Redirection & Pipes",
    "sub": "How commands pass data to each other, and how you wire them together",
    "part": "zsh",
-   "time": 75,
+   "time": 80,
    "level": "core",
    "sections": [
     {

@@ -186,7 +186,8 @@ blocks = [
                 'Split the data once with `train_test_split(data.data, data.target, random_state=0)` and print `list(data.target_names)` (`0` is `malignant`, `1` is `benign`).',
                 'Fit `make_pipeline(StandardScaler(), LogisticRegression(alpha=a, max_iter=5000))` on the training split only for `a in (1.0, 20.0)` (on scikit-learn < 1.10, use `C=1.0 / a`), so scaling never leaks test statistics.',
                 'Assert that `len(preds) == len(y_test)` and that the entries of `confusion_matrix(y_test, preds)` sum to `len(y_test)`.',
-                'Compare the recorded results (verified on `scikit-learn 1.10.0`): both settings score **0.958** accuracy (137 / 143), yet `alpha=1.0` (`C=1.0`) produces `[[50, 3], [3, 87]]` while `alpha=20.0` (`C=0.05`) produces `[[48, 5], [1, 89]]`. Answer: since both models have the same accuracy, which error type rises from 3 to 5 under stronger regularisation, and why does that matter for a cancer screen?'
+                'Compare the recorded results (verified on `scikit-learn 1.10.0`): both settings score **0.958** accuracy (137 / 143), yet `alpha=1.0` (`C=1.0`) produces `[[50, 3], [3, 87]]` while `alpha=20.0` (`C=0.05`) produces `[[48, 5], [1, 89]]`. Answer: since both models have the same accuracy, which error type rises from 3 to 5 under stronger regularisation, and why does that matter for a cancer screen?',
+                'Name one limitation of this comparison and explain how it affects how much you trust the result.'
             )),
     H2('See it for real: scikit-learn', 'real'),
     P('The library version of this chapter is short. The pipeline makes sure that the scaling is learned from the training part only.'),
