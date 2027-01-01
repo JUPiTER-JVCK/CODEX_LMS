@@ -30,9 +30,9 @@ def github(lab, _):
 
 
 def actions(lab, _):
-    output(lab, '0 of 2')
+    output(lab, '0 of 1', 'check / Node 24 waiting', 'check / Node 26 waiting')
     keyboard(lab, 'Run next batch')
-    output(lab, '1 of 2', 'package waiting')
+    output(lab, '1 of 1', 'check / Node 24 ✓', 'check / Node 26 ✓')
     lab.get_by_label('Target branch').select_option('topic')
     output(lab, 'filter did not match')
 
