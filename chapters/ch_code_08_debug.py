@@ -311,6 +311,15 @@ blocks = [
 
     TypeError: Cannot read properties of undefined (reading 'toFixed')
         at Object.<anonymous> (<temp>/buggy.js:2:23)
+        at Module._compile (node:internal/modules/cjs/loader:1968:14)
+        at Object..js (node:internal/modules/cjs/loader:2108:10)
+        at Module.load (node:internal/modules/cjs/loader:1690:32)
+        at Module._load (node:internal/modules/cjs/loader:1480:12)
+        at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+        at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+        at node:internal/main/run_main_module:33:47
+
+    Node.js v26.13.1
     exit=1
     '''),
     P('''Change line 2 to `console.log((totals.db ?? 0).toFixed(1));` and run it again:'''),

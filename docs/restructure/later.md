@@ -4,7 +4,9 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 
 ## Open
 
-No open rows remain. All 54 rows from the backlog have been resolved in Phases 1, 4 and 5.
+| Idea | Where it came from | Size | Current state |
+| --- | --- | --- | --- |
+| In-page Python Check tab for `code-6-ex-evens`, `code-7-ex-total` and `code-9-ex-drain`: open on JavaScript unless the reader chose Python (default is `"both"`), keep Python text for or teach `apps/tui`, track `py` in `tools/restructure.py`, and add a browser test for the tab, Check button and tick. | Pre-Phase 6 follow-up (PR #131) | Medium | Proposed in [dual-lang-check-proposal.md](../finish/dual-lang-check-proposal.md); deferred until after Phase 6. |
 
 ## Done
 

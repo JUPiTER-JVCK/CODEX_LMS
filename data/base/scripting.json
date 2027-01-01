@@ -2059,11 +2059,11 @@
     "Use a leading colon in `getopts \":hn:\"` so zsh hands unknown options (`\\?`) and missing values (`:`) to your `case` statement instead of printing its own message. See [Options: getopts and zparseopts](#scripting/options).",
     "Check `(( $# != 1 ))` after `shift $((OPTIND - 1))`, then check `[[ ! -r $logfile ]]` before running `awk`."
    ],
-   "solution": "#!/bin/zsh\nset -euo pipefail\n\nlimit=5\nusage() {\n  print -u2 \"usage: triage.zsh [-h] [-n limit] logfile\"\n}\n\nwhile getopts \":hn:\" opt; do\n  case $opt in\n    h) usage; exit 0 ;;\n    n) limit=$OPTARG ;;\n    :) print -u2 \"triage.zsh: -$OPTARG needs a value\"; usage; exit 2 ;;\n    \\?) print -u2 \"triage.zsh: unknown option -$OPTARG\"; usage; exit 2 ;;\n  esac\ndone\nshift $((OPTIND - 1))\n\nif (( $# != 1 )); then\n  usage\n  exit 2\nfi\n\nlogfile=$1\nif [[ ! -r $logfile ]]; then\n  print -u2 \"triage.zsh: cannot read $logfile\"\n  exit 1\nfi\n\nprint \"== Top $limit clients ==\"\nawk '{print $1}' \"$logfile\" | sort | uniq -c | sort -rn | head -n \"$limit\"\nprint \"== Status codes ==\"\nawk '{print $9}' \"$logfile\" | sort | uniq -c | sort -rn",
+   "solution": "#!/bin/zsh\nset -euo pipefail\n\nlimit=5\nusage() {\n  print -u2 \"usage: triage.zsh [-h] [-n limit] logfile\"\n}\n\nwhile getopts \":hn:\" opt; do\n  case $opt in\n    h) usage; exit 0 ;;\n    n) limit=$OPTARG ;;\n    :) print -u2 \"triage.zsh: -$OPTARG needs a value\"; usage; exit 2 ;;\n    \\?) print -u2 \"triage.zsh: unknown option -$OPTARG\"; usage; exit 2 ;;\n  esac\ndone\nshift $((OPTIND - 1))\n\nif (( $# != 1 )); then\n  usage\n  exit 2\nfi\n\nlogfile=$1\nif [[ ! -r $logfile ]]; then\n  print -u2 \"triage.zsh: cannot read $logfile\"\n  exit 1\nfi\n\nprint \"== top clients ==\"\nawk '{print $1}' \"$logfile\" | sort | uniq -c | sort -rn | awk -v n=\"$limit\" 'NR <= n'\nprint \"== status codes ==\"\nawk '{print $9}' \"$logfile\" | sort | uniq -c | sort -rn",
    "why": [
     {
      "t": "p",
-     "text": "Separating option parsing and input checks from the pipeline keeps the report readable and ensures bad calls fail loudly with status `2` instead of running `awk` against an empty string or hanging on stdin."
+     "text": "Separating option parsing and input checks from the pipeline keeps the report readable and ensures bad calls fail loudly with status `2` instead of running `awk` against an empty string or hanging on stdin. Using `awk -v n=\"$limit\" 'NR <= n'` instead of `head -n \"$limit\"` avoids a `SIGPIPE` exit (`141`) under `set -euo pipefail` when a large log makes `head` close the pipe while `sort` is still writing."
     }
    ],
    "starter": "",
