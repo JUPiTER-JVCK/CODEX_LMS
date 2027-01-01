@@ -703,8 +703,30 @@
    "line": 348
   },
   {
-   "t": "p",
-   "text": "Applying a mask with `network = ip & mask` keeps only the bits where `mask` has a `1`, separating the 32-bit network prefix from the host bits. [Numbers on a computer](#computers/numbers) introduces bit masks and why `&` keeps selected bits; the script below builds the address, mask, network, wildcard and broadcast in Python.",
+   "t": "anatomy",
+   "title": "Apply a mask to an address",
+   "tokens": [
+    {
+     "tok": "network",
+     "exp": "result: the network address as a 32-bit integer"
+    },
+    {
+     "tok": "=",
+     "exp": "assignment"
+    },
+    {
+     "tok": "ip",
+     "exp": "the address as an integer"
+    },
+    {
+     "tok": "&",
+     "exp": "bitwise AND: keep a bit only where both sides have a 1"
+    },
+    {
+     "tok": "mask",
+     "exp": "32 bits with `prefix` ones followed by zeros"
+    }
+   ],
    "line": 350
   },
   {

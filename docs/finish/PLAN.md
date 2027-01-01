@@ -105,7 +105,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 4C | Wave 2: programming | B | done | Bit 7 hints reworked, Python tracks for `code-6-ex-evens`/`code-7-ex-total`/`code-9-ex-drain`, `code-debug#real`, `thinking-bfs` + `thinking#real`, `ghactions` aligned, `py-files` mistakes & `#real`. |
 | 4D | Wave 3: web, network, data | B | done | `wireshark#tls` loopback fixture (`fetch.py` + `SSLKEYLOGFILE`), `ssh#how` link, `stats` slider to 5,000 (253.9 ms in Chromium, 100% power), `js-data` +2 Qs, `dom#offline`, `node` +3 ex, `ml-linear` project. |
 | C | Rebuild, review, **Gate C**, merge PR 2 | 4B to 4D | done | Gotti approved. [PR #129](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/129) merged (`f4c8ae0a`) and [CI on main passed](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/53106429546). |
-| 5 | Structure, **Gate D**, merge PR 3 | C | waiting | Gate D & P5 approved. Three changes (`py-basics#operators` link + ledger, `algorithms#graphs` explicit H3 IDs + links, `css` stopping-point tip before `display`) and 9 `later.md` rows closed; independent review PASS; `dist/` built (`pub.html` 15,333,922 bytes). Waiting for CI and Gotti to merge PR 3. |
+| 5 | Structure, **Gate D**, merge PR 3 | C | waiting | Gate D & P5 approved. Two book edits (`algorithms#graphs` explicit H3 IDs + links, `css` stopping-point tip before `display`); `py-basics#operators` anatomy kept as the sole copy (already settled by C33, `a17af4e6fe3c`); all 9 `later.md` rows closed; `dist/` built. Waiting for CI and Gotti to merge PR #130. |
 | 6 | Release and close | D | todo | |
 
 ### Log
@@ -136,7 +136,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Antigravity | 4D | Wave 3 complete: `wireshark#tls` loopback fixture (OpenSSL 4.1.1, Python 3.12.16, 6 keylog lines, danger box untouched), `ssh#how` link, `stats` slider to 5,000 (Chromium: n=100 12.5%, n=1000 71.6%, n=1260 79.8%, n=5000 100.0% in 253.9 ms), `js-data` +2 Qs (`ledger.csv`), `dom#offline`, `node` +3 ex (verified in Node v26.13.1), `ml-linear` project (`mllin-pr-compare-linear-models`, sklearn run NOT RUN). |
 | 31 December 2026 | Antigravity | C | Final rebuild (`pub.html` 15,320,442 bytes), static & browser tests, `dom#offline` SW test, `swift test` (20/20), Mac & iOS Simulator builds succeeded (`state.json` hash unchanged), independent review fixes applied, `docs/finish/gate-c.md` written. Waiting at Gate C on draft PR #129. |
 | 1 January 2027 | Antigravity | C follow-up | Gate C round 2: `W.sim` interactive here-docs (`heredoc>`), UTF-8 `xxd`/`base64`, `$pipestatus` array, `set -o`/`set -euo pipefail`/`setopt CLOBBER`, here-doc `\$` & backquotes, `join -a/-v/-e/-o`, `fold -b`, `fmt -s`/`-p` error; `wireshark#tls` full `lo0` capture + `tshark`/Wireshark decryption; `dom#offline` runnable page & Chromium 153 results; verbatim `#real` recordings & `code-debug` file blocks; dropped `"w"` duplicate in `py-files`; Bit 7 two-press hints; `ml-linear` verified on `scikit-learn 1.10.0` (`alpha = 1/C`); restored `later.md` title/intro. Rebuilt (`pub.html` 15,333,742 bytes), full test suite + `npm ci`/`npm test` + independent reader check (12/12 PASS). Waiting at Gate C on draft PR #129. |
-| 1 January 2027 | Antigravity | 5 | PR #129 merged (`f4c8ae0a`, green CI on main). Gate D & P5 approved; applied the three Phase 5 edits (`py-basics#operators` two sentences + link & ledger `637878056e16`; `algorithms#graphs` explicit permanent IDs on all four `H3`s + intro links; `css` stopping-point tip before `#css/display`), closed all 9 remaining rows in `docs/restructure/later.md`, rebuilt `dist/` (`pub.html` 15,333,922 bytes), ran full test suite + independent review (PASS). Waiting on PR 3 for CI and Gotti's merge approval. |
+| 1 January 2027 | Antigravity | 5 | PR #129 merged (`f4c8ae0a`, green CI on main). Gate D & P5 approved; applied two book edits (`algorithms#graphs` explicit permanent IDs on all four `H3`s + intro links; `css` stopping-point tip before `#css/display`), kept `Apply a mask to an address` in `py-basics#operators` as the sole copy (already settled by C33, `ledger.csv` `a17af4e6fe3c`), closed all 9 remaining rows in `docs/restructure/later.md`, rebuilt `dist/`, ran full test suite. Waiting on PR #130 for CI and Gotti to merge. |
 
 ## Phase 0: local set-up
 
@@ -377,7 +377,7 @@ New branch `finish/structure`. Readers' progress hangs on the place and ID of ev
 
 | Row | Proposal |
 | --- | --- |
-| `py-basics#operators` repeats the mask anatomy of `computers#numbers` | **Do:** two sentences and a link |
+| `py-basics#operators` repeats the mask anatomy of `computers#numbers` | **Closed (no change):** already settled by C33 (`ledger.csv` `a17af4e6fe3c`); `Apply a mask to an address` in `py-basics#operators` is the only copy |
 | `algorithms#graphs` holds four subjects | **Do:** four subheadings inside it. The ID `graphs` stays |
 | `css`, 205 minutes | **Do:** a note before `display` that this is a good place to stop. No split |
 | Python chapters use addresses and ports as examples | Close: they are explained where they stand |

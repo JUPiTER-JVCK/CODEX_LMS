@@ -59,7 +59,7 @@ No open rows remain. All 54 rows from the backlog have been resolved in Phases 1
 | `dom`: short offline-page / service worker section. | Phase 4 wave 4, Audit U13b | Added `dom#offline` right after `dom#storage` (4D). |
 | `node#practice`: exercises on modules, files and npm. | Phase 4 wave 4, Audit U14a | Added `node-ex-module-boundary`, `node-ex-file-errors`, `node-ex-npm-script` (4D). |
 | `ml-linear`: project on existing breast cancer dataset. | Phase 4 wave 4, Audit U16 | Added `mllin-pr-compare-linear-models` (4D; verified on `scikit-learn 1.10.0`). |
-| `py-basics/operators`: mask anatomy repeated from `computers/numbers`. | Phase 4 wave 2, Audit U05a | Replaced repeated `Apply a mask to an address` anatomy with two sentences and a link to `#computers/numbers`; logged in `ledger.csv` (Phase 5, Gate D). |
+| `py-basics/operators`: mask anatomy repeated from `computers/numbers`. | Phase 4 wave 2, Audit U05a | Already settled by C33 (`ledger.csv` row `a17af4e6fe3c` merged `computers/numbers` into `py-basics/bitwise-operators-and-network-masks`); `Apply a mask to an address` is the sole copy, so no book change (Phase 5, Gate D). |
 | `algorithms/graphs`: four subjects under one heading. | Phase 4 wave 2, Audit U06 | Added explicit permanent IDs to the four `H3` subheadings (`first-things-first-topological-order`, `the-shortest-way-with-a-sense-of-direction`, `connect-everything-cheaply`, `how-much-gets-through`) and linked them from the intro of `graphs` (Phase 5, Gate D). |
 | `css`: 205 minutes without a stopping point. | Phase 4 wave 3, U12 | Added a `Good place to stop` tip right before `#css/display`; CSS stays one chapter per P5 (Phase 5, Gate D). |
 
