@@ -1396,3 +1396,4 @@ code-4-corridor,puzzle,code-loops/bit,code-loops/bit,changed,"Phase 4C: hint rew
 code-4-trail,puzzle,code-loops/bit,code-loops/bit,changed,"Phase 4C: hint reworked into idea and shape without giving away code"
 code-5-there-back,puzzle,code-funcs/bit,code-funcs/bit,changed,"Phase 4C: hint reworked into idea and shape without giving away code"
 code-5-return,puzzle,code-funcs/bit,code-funcs/bit,changed,"Phase 4C: hint reworked into idea and shape without giving away code"
+js-data-ch-javascript-data-checkpoint,checkpoint,js-data/practice,js-data/practice,changed,"Phase 4D: two questions added for JSON Date round trip and object vs array lookup"

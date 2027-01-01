@@ -1,45 +1,17 @@
-# Later
-
-Ideas recorded during the content freeze (D14) and subsequent reviews.
-
 ## Open
 
 | Idea | Where it came from | Size | Current state |
 | --- | --- | --- | --- |
-| welcome has no section 'See it for real'. As an orientation chapter it may not need one. | Phase 4 wave 1, U01 | Medium |  |
-| setup has no section 'See it for real'. The whole chapter happens on the reader's Mac. | Phase 4 wave 1, U01 | Medium |  |
-| `computers` and `zsh-basics` have no section "See it for real". | Phase 4 wave 1, U02b | Medium |  |
-| `computers`: two or three conversions with pencil and paper; since the Python exercises moved, no exercise on binary numbers is left. | Phase 4 wave 1, U02b, audit U02a | Small |  |
-| `computers/numbers`: a small lab for byte order, the only idea of the chapter without one. | Phase 4 wave 1, U02b, audit U02a | Medium |  |
-| `zsh-basics`: missions for its practice terminal; `files` and `pipes` have them. | Phase 4 wave 1, U02b, audit U02a | Medium |  |
-| `pipes` and `text` have no "See it for real" section. | Phase 4 wave 1, U02c | Medium |  |
-| `scripting`: an exercise that turns `triage.zsh` from `pipes` into a tool with options, as `pipes` promises. | Phase 4 wave 1, U02c | Medium |  |
-| Missing in `src/sim.js`: here-documents, `>\|`, `find -print0`, `$pipestatus`, and any effect of `setopt pipefail` and `NO_CLOBBER`; the commands `join`, `fold`, `fmt`, `jq`, `xxd`, `base64`, `rg`, `fzf`. When one is mended, the paragraphs in `pipes/sim` and `text/sim` have to follow. | Phase 4 wave 1, U02c, second reader | Large | See `test/sim_options.js` for the option cases already fixed. |
-| `scripting` and `system` have no "See it for real" section, and `system` has no practice terminal. | Phase 4 wave 1, U02d, audit U02b | Medium | `system` now has a process simulator. The proposed real-world sections and a general practice terminal are still open. |
-| The hints of seven missions (code-3-pick, code-3-wall, code-4-corridor, code-4-trail, code-5-there-back, code-5-walk, code-5-return) give most of the solution in code. Decide whether a hint should stop earlier. | Phase 4 wave 1, U03b, old branch | Medium |  |
-| The exercises are fixed to one language: code-6-ex-evens, code-7-ex-total and code-9-ex-drain are JavaScript only. A reader who chose Python alone meets one JavaScript exercise per chapter. A version in both languages would keep the promise of code-hello. | Phase 4 wave 1, U03c, U03 audit, carried over | Medium |  |
-| code-lists, code-dicts and code-objects have no 'See it for real'. | Phase 4 wave 1, U03c, STYLE.md, the shape of a chapter | Medium |  |
-| code-debug and code-capstone have no "See it for real". An idea for code-debug: read a real error message from a program of the reader's own. | Phase 4 wave 1, U03d, shape in STYLE.md | Medium |  |
-| `thinking` has no "See it for real" section. A candidate: time `sort`, `uniq` and a set on a large log on the student's own Mac. | Phase 4 wave 1, U04, chapter shape | Medium |  |
-| `thinking/structures`: a small lab for breadth-first search. Text and program are all there is. | Phase 4 wave 1, Audit U04 | Medium |  |
-| Lab `ghactions` shows Node 22 and 24 with the jobs lint, test and package, the workflow above it Node 24 and 26 with one job `check`. The text says now that the lab follows a different workflow; giving both the same jobs would be better. | Phase 4 wave 1, Audit U04 | Medium |  |
 | py-start, py-basics, py-flow and py-data still use addresses, ports and masks as the familiar examples. Networking now comes later. | Phase 4 wave 2, Audit U05a | Large |  |
 | The mask anatomy in py-basics/operators is the same one computers/numbers has. Phase 4 moves nothing between chapters. | Phase 4 wave 2, Audit U05a | Small |  |
 | C3 would move the PyCharm picture, two sentences and setup-ex-one-python-file-two-ways. C34 would move three exercises into py-basics and py-data. | Phase 4 wave 2, BLUEPRINT G03 and G04 | Large |  |
-| py-files has no Common mistakes and no See it for real. | Phase 4 wave 2, U05b | Medium |  |
 | algorithms/graphs holds order, shortest paths, spanning trees and flow under one heading. | Phase 4 wave 2, Audit U06 | Small |  |
 | The labs layers, handshake, dns and http each stand in networks and again in the chapter about that protocol. | Phase 4 wave 2, Audit U07 | Large |  |
-| wireshark/tls: a small HTTPS server the student can start without crypto-pki. The Python run is now labelled as a recording. | Phase 4 wave 3, Audit U09 | Medium |  |
-| ssh/how: the lab SSH transport from sec-identity/ssh would help here. Not moved. | Phase 4 wave 3, Audit U10 | Medium |  |
-| stats: one lab for power with a slider up to 5,000 trials. | Phase 4 wave 3, Audit U11 | Small | The lab demonstrates power now. Its slider stops at 1,000 trials. |
 | html/validate: the HTML and XML table still stands here. Phase 4 moves nothing between chapters. | Phase 4 wave 3, Audit U12 | Small |  |
 | css stays one chapter of 205 minutes. A later cut before display is proposed and was not done. | Phase 4 wave 3, U12 | Large |  |
 | js-data still holds js-basics-ex-format-a-port-table-with-padstart. Audit S4 said that exercise stays in js-basics. Phase 4 moves nothing between chapters. | Phase 4 wave 4, Audit U13a | Small |  |
-| js-data checkpoint has two questions. The audit said two questions are few, and any more would be new text. | Phase 4 wave 4, Audit U13a | Small |  |
 | cookies holds two subjects, the cookie and tracking. If it ever grows, the cut is before learn. | Phase 4 wave 4, Audit U13b | Large |  |
-| A short section on service workers and offline pages. The lab in dom/storage is the only place in the book that shows them. | Phase 4 wave 4, Audit U13b | Medium | `#dom/storage` introduces service workers and caching. A dedicated offline-page section remains open. |
-| node/practice has two exercises and none on modules, files or npm. | Phase 4 wave 4, Audit U14a | Medium |  |
-| ml-linear has one exercise and no project. | Phase 4 wave 4, Audit U16 | Large | The chapter now has five exercises. A project remains open. |
+
 
 ## Done
 
@@ -76,6 +48,24 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | cloud: the aws card is marked brew:awscli, but no chapter writes the install command. | Phase 4 wave 4, Audit U15 | The `aws` card gives the full Homebrew command. |
 | containers/practice: kind is named, but the book does not say how to install it. | Phase 4 wave 4, Audit U15 | The project gives the full Homebrew command. |
 | On a very busy machine, the smooth scroll to a result can be lost in the `winad` and `forensics` labs. | Media plan, Phase 4 | Both browser suites simulate a dropped smooth scroll. Focused Chromium checks reproduced and verified the retry. |
+| `computers`: place-value conversion exercise and byte-order lab (`computers-byte-order`). | Phase 4 wave 1, U02b | Added `computers-ex-convert-by-place-value` and `src/ws-byteorder.js` (4B, Chromium verified). |
+| `zsh-basics`: missions for practice terminal and `See it for real`. | Phase 4 wave 1, U02b | Added `zsh-basics-quote-path`, `zsh-basics-match-files`, and `zsh-basics#real` (4B). |
+| `pipes`: `See it for real`. | Phase 4 wave 1, U02c | Added `pipes#real` with buffered vs `-u` pipe timing (4B). |
+| `scripting`: `triage.zsh` options exercise and `See it for real`. | Phase 4 wave 1, U02c, U02d | Added `scripting-ex-triage-with-options` and `scripting#real` (4B). |
+| `src/sim.js`: here-documents, `>\|`, `NO_CLOBBER`, `$pipestatus`, `pipefail`, `find -print0`, `sort -z`, `xargs -0`, `join`, `fold`, `fmt`, `xxd`, `base64`. | Phase 4 wave 1, U02c | Implemented and verified in `test/sim_options.js`; updated `pipes#sim` and `text#sim` (4B). |
+| `system`: practice-terminal coverage check. | Phase 4 wave 1, U02d | `system#signals` process simulator covers the task; general terminal closed (4B). |
+| Bit missions: rework hints of 7 missions. | Phase 4 wave 1, U03b | Hints rewritten as idea + shape with no runnable code; logged in `ledger.csv` (4C). |
+| Dual-language versions of `code-6-ex-evens`, `code-7-ex-total`, `code-9-ex-drain`. | Phase 4 wave 1, U03c | Added Python counterparts under the same completion IDs (4C). |
+| `code-debug#real`, `thinking#real`, `thinking-bfs` lab. | Phase 4 wave 1, U03d, U04 | Recorded Python/Node traces, `sort+uniq` vs `set` timings, and added `src/ws-bfs.js` (4C). |
+| `github#actions`: align `ghactions` lab to Node 24/26 `check` workflow. | Phase 4 wave 1, U04 | Updated `src/ws-9-dev.js` and `chapters/ch_found_github.py` (4C). |
+| `py-files`: Common mistakes (excluding EOF re-read) and `See it for real`. | Phase 4 wave 2, U05b | Added relative-path and `"w"` truncation mistakes and `lsof` descriptor check (4C). |
+| `wireshark#tls`: self-contained loopback HTTPS fixture. | Phase 4 wave 3, Audit U09 | Added `loopback_tls.py` + `fetch.py`/`SSLKEYLOGFILE` run; danger box untouched (4D). |
+| `ssh#how`: link to SSH transport lab in `sec-identity`. | Phase 4 wave 3, Audit U10 | Added link to `#sec-identity/ssh` (4D). |
+| `stats`: raise power-lab slider to 5,000 trials. | Phase 4 wave 3, Audit U11 | Updated `src/ws-9-stats.js` and `stats#tests` with verified figures (4D). |
+| `js-data`: two more checkpoint questions. | Phase 4 wave 4, Audit U13a | Appended Date JSON round-trip and object vs array questions; logged in `ledger.csv` (4D). |
+| `dom`: short offline-page / service worker section. | Phase 4 wave 4, Audit U13b | Added `dom#offline` right after `dom#storage` (4D). |
+| `node#practice`: exercises on modules, files and npm. | Phase 4 wave 4, Audit U14a | Added `node-ex-module-boundary`, `node-ex-file-errors`, `node-ex-npm-script` (4D). |
+| `ml-linear`: project on existing breast cancer dataset. | Phase 4 wave 4, Audit U16 | Added `mllin-pr-compare-linear-models` (4D; sklearn run NOT RUN). |
 
 ## Dropped
 
@@ -87,6 +77,9 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | No chapter in U11 had a Common mistakes section, and none was invented. | Phase 4 wave 3, U11 | Wave 1 ruling deferred new Common mistakes sections. |
 | xml stays one chapter of 190 minutes. Gotti chose that on 24 December 2026. | Phase 4 wave 4, U14a | Gotti decided on 24 December 2026 to keep XML in one chapter. |
 | dom stays one chapter. Gotti chose that on 24 December 2026. On 25 December 2026 the stated time was put back to 205 minutes, matching the formula. | Phase 4 wave 4, U13b | Gotti decided on 24 December 2026 to keep The DOM in one chapter. |
+| `welcome` and `setup` `See it for real`. | Gate B (P2) | Approved at Gate B: orientation and already-on-Mac chapters need no separate section. |
+| `computers`, `text`, `system`, `code-lists`, `code-dicts`, `code-objects`, `code-capstone` `See it for real`. | Gate B (P3) | Approved at Gate B: existing content already covers each observation. |
+| Practice terminal `jq`, `rg`, `fzf`. | Gate B (P4) | Approved at Gate B: separate programs (`fzf` is interactive); kept outside `src/sim.js`. |
 
 ## Gate A decision
 

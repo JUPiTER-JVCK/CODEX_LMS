@@ -179,6 +179,15 @@ blocks = [
           Q('A model says 0.99 and is wrong. Compared with 0.6 and wrong, its cross-entropy is …', [('much larger', True), ('about the same', False)], '−log(0.01) is 4.6 and −log(0.4) is 0.9.'),
           Q('Training makes the loss jump up and down and grow. What do you try first?', [('A smaller learning rate', True), ('More steps', False), ('More inputs', False)], 'The steps overshoot the valley. Check the scale of the inputs as well.'),
           Q('Which regularisation removes inputs completely?', [('L1', True), ('L2', False)], 'L1 pushes small weights to exactly zero.')),
+    PROJECT('mllin-pr-compare-linear-models', 'Compare regularisation with a confusion matrix', 'core', 25,
+            ['logistic-regression', 'regularisation', 'evaluation'],
+            P('Reuse `load_breast_cancer()` from the next section (included with `scikit-learn`). Compare the default `LogisticRegression(C=1.0)` baseline with a stronger regularisation setting (`C=0.05`) on the same fixed train/test split (`random_state=0`).'),
+            OL(
+                'Split the data once with `train_test_split(data.data, data.target, random_state=0)`.',
+                'Fit `make_pipeline(StandardScaler(), LogisticRegression(C=c, max_iter=5000))` on the training split only, so scaling never leaks test statistics.',
+                'Assert that `len(preds) == len(y_test)` and that the entries of `confusion_matrix(y_test, preds)` sum to `len(y_test)`.',
+                'Record which numeric label (`0` vs `1`) corresponds to `malignant` and `benign` using `data.target_names`, and explain one error type that overall accuracy alone hides.'
+            )),
     H2('See it for real: scikit-learn', 'real'),
     P('The library version of this chapter is short. The pipeline makes sure that the scaling is learned from the training part only.'),
     FILE('beans.py', '''

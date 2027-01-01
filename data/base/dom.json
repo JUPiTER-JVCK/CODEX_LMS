@@ -1683,6 +1683,26 @@
   {
    "t": "h",
    "level": 2,
+   "text": "Offline pages and service workers",
+   "id": "offline"
+  },
+  {
+   "t": "p",
+   "text": "The previous section covers `localStorage` for small key-value data. To keep an entire **page** loading when the network drops, browsers use a **service worker**: a background script registered on the same origin that can intercept `fetch` requests and answer them from Cache Storage."
+  },
+  {
+   "t": "code",
+   "lang": "javascript",
+   "attrs": {},
+   "code": "// sw.js (serve from 127.0.0.1 over HTTP for a local test)\nconst CACHE = \"codex-offline-v1\";\nself.addEventListener(\"install\", (e) => {\n  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([\"/\", \"/index.html\"])));\n});\nself.addEventListener(\"fetch\", (e) => {\n  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));\n});"
+  },
+  {
+   "t": "p",
+   "text": "A warm reload works offline because `caches.match()` returns the cached response before the network is touched. A first visit with an empty cache still fails offline, because nothing has been stored yet. When you finish experimenting on a local loopback server, unregister the worker in DevTools (Application / Storage) so future reloads talk directly to the server again."
+  },
+  {
+   "t": "h",
+   "level": 2,
    "text": "Performance: batching, layout and observers",
    "id": "perf",
    "line": 1534

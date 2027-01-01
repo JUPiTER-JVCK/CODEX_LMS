@@ -488,6 +488,46 @@ blocks = [
     P('''In the Wireshark app, set the same file under **Wireshark, Settings (Preferences in older versions), Protocols, TLS, (Pre)-Master-Secret log filename**. Frame 13
     that was "Application Data" becomes a readable `GET /`. For a browser, start it from Terminal with the variable set, for example
     `SSLKEYLOGFILE=~/lab/keys.log /Applications/Firefox.app/Contents/MacOS/firefox`. The transcript above was recorded on 24 December 2026 on this Mac. tshark here prints two time columns.'''),
+    P('''To try the same `fetch.py` + `SSLKEYLOGFILE` run on your own Mac without waiting for [Digital Certificates and PKI](#crypto-pki), generate a disposable self-signed certificate and run this loopback-only HTTPS server in a temporary folder. Because it binds to `127.0.0.1` and passes the certificate directly to `fetch.py` as `cafile`, you never change macOS trust settings.'''),
+    FILE('loopback_tls.py', '''
+    import http.server, ssl, sys
+    cert, key = sys.argv[1], sys.argv[2]
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"ok from loopback\\n")
+        def log_message(self, *args):
+            pass
+
+    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.load_cert_chain(cert, key)
+    srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+    print(srv.server_address[1], flush=True)
+    srv.handle_request()
+    '''),
+    TERM('''
+    # Recorded on macOS 26.7.5 (25G450), OpenSSL 4.1.1, Python 3.12.16
+    $ T=$(mktemp -d)
+    $ openssl req -x509 -newkey rsa:2048 -nodes -keyout "$T/key.pem" -out "$T/cert.pem" \\
+        -days 1 -subj "/CN=127.0.0.1" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost"
+    $ python3 loopback_tls.py "$T/cert.pem" "$T/key.pem" > "$T/port.txt" &
+    $ PORT=$(cat "$T/port.txt")
+    $ SSLKEYLOGFILE="$T/tlskeys.log" python3 fetch.py   # using cafile="$T/cert.pem" and https://127.0.0.1:$PORT/
+    200 ok from loopback
+    keylog: <temp>/tlskeys.log
+    $ cut -d' ' -f1 "$T/tlskeys.log" | sort | uniq
+    #
+    CLIENT_HANDSHAKE_TRAFFIC_SECRET
+    CLIENT_TRAFFIC_SECRET_0
+    EXPORTER_SECRET
+    SERVER_HANDSHAKE_TRAFFIC_SECRET
+    SERVER_TRAFFIC_SECRET_0
+    $ rm -f "$T/tlskeys.log" "$T/key.pem" && rm -rf "$T"
+    '''),
+    P('''Delete the key log (`tlskeys.log`) and the disposable private key (`key.pem`) as soon as you finish capturing and inspecting `GET /` in Wireshark.'''),
     CALLOUT('danger', 'A key log file is a skeleton key', '''Anyone with `keys.log` and your capture can read every logged session: passwords, cookies, messages. Never leave `SSLKEYLOGFILE` set in
     your shell profile, delete the key log after the lab, and never accept a key log or "debugging build" from someone else. Malware has used
     this exact variable to steal sessions.'''),
@@ -909,7 +949,7 @@ terms = [
 
 CHAPTER = chapter('wireshark', 'Wireshark Packet Analysis',
                   'Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector',
-                  'cloud', 145,
+                  'cloud', 150,
                   ['Capture safely on macOS without root, with ring buffers for long captures',
                    'Write precise display filters, including multi-value fields, sets, CIDR, contains and matches',
                    'Use Follow TCP Stream, Conversations, Endpoints, Protocol Hierarchy and Expert Information, in Wireshark and tshark',
