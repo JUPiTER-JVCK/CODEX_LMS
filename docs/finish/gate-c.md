@@ -1,8 +1,8 @@
 # Gate C report — Phase 4 (`finish/practice`, draft PR #129)
 
 - **Branch:** `finish/practice` (PR #129: https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/129)
-- **Final commit:** recorded on the commit right before the CI-result update (see `git log -2 --oneline` / PR #129 head).
-- **CI:** https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/129/checks
+- **Final code & `dist/` commit:** `dfb8f5fe` (`dfb8f5fe4c03e8da02f000ebbb58545554bf656c`)
+- **CI:** Passed — 17/17 checks green, 0 failing (`wiki` & `prerelease` skipped on PR): https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/53100894544
 - **`pub.html` size:** `15,333,742` bytes (limit `16,777,216`; baseline `15,285,645`, delta `+48,097` bytes).
 
 ## Added and dropped by chapter
