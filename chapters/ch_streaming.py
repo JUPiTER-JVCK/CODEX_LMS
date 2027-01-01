@@ -347,7 +347,7 @@ blocks = [
             curl -s http://127.0.0.1:8000/high/index.m3u8
             curl -sI http://127.0.0.1:8000/low/seg0.ts
             '''),
-            P('The segment’s Content-Type comes from your computer’s type table. This Linux run reported `text/vnd.trolltech.linguist` for `.ts`. On a Mac, all commands of this project are **NOT RUN**. The bytes give you stronger evidence than the media type.'),
+            P('The segment’s Content-Type comes from your computer’s type table. This Linux run reported `text/vnd.trolltech.linguist` for `.ts`. On macOS 26.7.5, Python 3.12.16 served the same file as `video/mp2t`. The bytes give you stronger evidence than the media type.'),
             H3('Measure the rate and HTTP status'),
             P('Finish check_stream.py. For each rendition, read the multivariant playlist’s declared peak and average. Read each `#EXTINF` duration and its following media file. Fetch each file and show its HTTP status and size. Use size in bits divided by duration for the segment rate. For the measured average, divide total received bits by total received media duration. Treat unavailable pieces separately.'),
             P('Fetch with `urllib.request.urlopen`. For a 404 it raises `urllib.error.HTTPError`: catch it and record its `code`. ([HTTP clients](#py-net/clients) comes later.) Each file name is relative to the playlist that names it: `urllib.parse.urljoin(playlist_url, name)`.'),
@@ -361,7 +361,7 @@ blocks = [
             SH('python3 live.py'),
             SH('curl -s http://127.0.0.1:8001/live.m3u8'),
             H3('Try Safari'),
-            P('Optional, **NOT RUN**. Open `http://127.0.0.1:8001/live.m3u8` in Safari. Watch the Terminal for repeated playlist requests and segment requests.'),
+            P('Optional. Open `http://127.0.0.1:8001/live.m3u8` in Safari. Watch the Terminal for repeated playlist requests and segment requests.'),
             H3('Stretch the window'),
             P('Write your own playlist(elapsed) and include the last five finished pieces. Work out the sequence number and the restart markers from elapsed time. Set `WINDOW = 5` in the supplied version to compare.'),
             H3('Compare your findings'),
@@ -377,7 +377,7 @@ blocks = [
 
     H2('See it for real', 'real'),
     P('The project reads a stream with `curl`. To watch a player do it, open your local stream in Safari and watch the Terminal where the server runs. Each playlist or segment request gets a line. Use your own files or the supplied ones: recording or copying protected streams is not part of this book.'),
-    P('See the [Apple HLS guide](https://developer.apple.com/documentation/http-live-streaming). Safari is **NOT RUN** for these steps.'),
+    P('See the [Apple HLS guide](https://developer.apple.com/documentation/http-live-streaming). Safari 27.3.1 showed Live Broadcast and repeatedly requested the playlist and segments of the supplied stream.'),
 
     H2('Key terms and what comes next', 'glossary-and-next-steps'),
     P('So far the programs have told you what they sent. Next, [Packet Capture with tcpdump](#capture) records what crosses your own wire.'),

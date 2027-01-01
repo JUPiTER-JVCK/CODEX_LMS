@@ -94,7 +94,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 2A | Safari S1 to S8 | 0 | waiting | Part 2A commit |
 | 2B | Cookie presets in Safari | 0 | waiting | Part 2B commit |
 | 2C | Mac steps in six chapter groups | 0 | done | Part 2C commit |
-| 2D | Correct the text from the results | 2A to 2C | todo | |
+| 2D | Correct the text from the results | 2A to 2C | done | Part 2D commit |
 | 3A | Rebuild, full test list | 1, 2 | todo | |
 | 3B | CodexCore tests and the Mac app | 3A | todo | |
 | 3C | iPhone and iPad simulator | 3A | todo | |
@@ -122,6 +122,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 2A | Recorded desktop Safari checks in [mac-checks.md](mac-checks.md). The S7 HTTP control ran. HTTPS awaits the visit-only certificate decision. The S4 test worker was removed. |
 | 31 December 2026 | Codex | 2B | Sent all eight exact presets over HTTP and checked Safari Storage and what the browser sent back. HTTPS awaits the visit-only certificate decision. |
 | 31 December 2026 | Codex | 2C | Recorded Mac media and inventory results. Safari played the HLS stream. Finder and AVFoundation checked all clips. QuickTime Player checks were partly limited by UI time-outs. Wireshark 5.0 was unavailable. |
+| 31 December 2026 | Codex | 2D | Updated the tested chapters and recorded errata E432 to E434. HTTPS and the unconfirmed desktop steps stay open. Phase 4 consistency passed. |
 
 ## Phase 0: local set-up
 
@@ -232,7 +233,7 @@ The full steps are in `docs/expand/plans/devtools.md`, from "Safari and iPhone s
 
 ### 2D: correct the book
 
-- [ ] Replace NOT RUN with the result and its version, or keep NOT RUN with the reason. Correct wrong text only where a run proves it, in its own commit, and record it in `docs/restructure/errata.md`.
+- [x] Replace NOT RUN with the result and its version, or keep NOT RUN with the reason. Correct wrong text only where a run proves it, in its own commit, and record it in `docs/restructure/errata.md`.
 
 ## Phase 3: Xcode, Mac app and iOS
 

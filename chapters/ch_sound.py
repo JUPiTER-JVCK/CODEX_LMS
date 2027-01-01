@@ -12,7 +12,7 @@ def shipped(name):
 
 
 # no Mac was at hand while this chapter was written
-NOT_RUN = 'This command was not run during writing.'
+MAC_CHECKED = 'Checked with the project files on macOS 26.7.5.'
 
 blocks = [
     P('You record a voice message. It plays back sounding like a robot in a tin. Nothing is broken: the file opens and the numbers are all there. Somewhere between the air and the file, something was thrown away that should have been kept. This chapter follows the sound through every step, so that you can say which one it was.'),
@@ -380,7 +380,7 @@ blocks = [
             WIDGET('wavedl', title='Files for the project', about='Six recordings and the starter of your measuring tool. Do not play them yet: one is much louder than the others.',
                    files=[shipped(n) for n in ('original.wav', 'copy-a.wav', 'copy-b.wav', 'copy-c.wav', 'copy-d.wav', 'copy-e.wav', 'measure.py')]),
             H3('Read the headers'),
-            P('Put all seven files into a folder of their own and open a terminal there. On a Mac, `afinfo` prints what a header says. It was not run while this chapter was written, so no output is shown.'),
+            P('Put all seven files into a folder of their own and open a terminal there. On a Mac, `afinfo` prints what a header says. On macOS 26.7.5, it read the original as mono, 16-bit PCM at 48,000 Hz for 0.500 s.'),
             SH('afinfo original.wav copy-a.wav copy-b.wav copy-c.wav copy-d.wav copy-e.wav'),
             P('The starter reads the header on any system, and it measures the level of each listed tone. The peak is still to be written: it is the largest swing in the whole recording, whatever the tones in it. This is what the starter printed on Linux for the first file:'),
             TERM(sample=False, code='''
@@ -402,7 +402,7 @@ blocks = [
             SH('python3 measure.py original.wav copy-a.wav copy-b.wav copy-c.wav copy-d.wav copy-e.wav'),
             P('Compare each copy with the original, line by line. Four copies have a fault. Name it and give one number that proves it. If a tone has left its place, work out where it went, add that frequency to `TONES` at the top of the file and measure again. One copy has no fault to name. Say why it lost its 10,000 Hz and is still honest.'),
             H3('Listen, quietly'),
-            P('Turn the system volume low first. Play the original first and copy A last, because A is much stronger than the others. These commands were not run while this chapter was written. `-v` sets the volume and `-t` stops after that many seconds; `afplay -h` lists the options of your version. If `-v` is not in that list, leave it out and keep the system volume low.'),
+            P('Turn the system volume low first. Play the original first and copy A last, because A is much stronger than the others. All six commands completed with `afplay` 2.0 on macOS 26.7.5. `-v` sets the volume and `-t` stops after that many seconds; `afplay -h` lists the options of your version. If `-v` is not in that list, leave it out and keep the system volume low.'),
             SH('''
             afplay -v 0.1 -t 0.4 original.wav
             afplay -v 0.1 -t 0.4 copy-b.wav
@@ -425,7 +425,7 @@ blocks = [
             P('One line may surprise you: a level above 0 dBFS. No sample is above full scale, but a heavily clipped wave is almost square, and the pure tone inside a square wave swings further than the square itself.'),
             P('You are finished when each faulty copy has its fault, a number and an answer to the last question, and when you can say in one sentence why D is honest.'),
             H3('Optional: your own voice'),
-            P('[say](#system/cmd-say) can write speech into a file, and `afconvert` turns it into other formats. `LEI16@8000` means little-endian integers of 16 bits, 8,000 times a second. The last command makes AAC, a lossy format, at 128 kbit/s. Work out first how much smaller the second file must be than the first, then compare the three sizes with `ls -l`. These commands were not run while this chapter was written; `afconvert -hf` lists the format names of your Mac.'),
+            P('[say](#system/cmd-say) can write speech into a file, and `afconvert` turns it into other formats. `LEI16@8000` means little-endian integers of 16 bits, 8,000 times a second. The last command makes AAC, a lossy format, at 128 kbit/s. Work out first how much smaller the second file must be than the first, then compare the three sizes with `ls -l`. Both conversions completed on macOS 26.7.5. `afinfo` identified the first as 8 kHz PCM and the second as AAC. `afconvert -hf` lists the format names of your Mac.'),
             SH('''
             say -o voice.wav --data-format=LEI16@48000 "testing one two three"
             afconvert voice.wav -d LEI16@8000 -f WAVE voice8k.wav
@@ -438,19 +438,19 @@ blocks = [
     CMD('afinfo', 'mac', 'mac', 'Show what the header of a sound file says.', 'afinfo FILE ...',
         ['`afinfo` reads the header and prints the format, the sample rate, the channels and the length. It measures nothing: if [the header lies](#sound/pcm), `afinfo` repeats the lie.'],
         examples=[('ex', 'Look at one recording', 'afinfo original.wav')],
-        notes=[NOT_RUN], see=['afplay', 'afconvert'], tags=['sound', 'wav']),
+        notes=[MAC_CHECKED], see=['afplay', 'afconvert'], tags=['sound', 'wav']),
     CMD('afplay', 'mac', 'mac', 'Play a sound file from the terminal.', 'afplay [-v VOLUME] [-t SECONDS] FILE',
         ['`afplay` plays a file through the default sound output and returns when it is finished. `Control-C` stops it.'],
         flags=[('-v VOLUME', 'volume for this file, from 0 to 1; the scale is not linear'), ('-t SECONDS', 'stop after that time'), ('-h', 'print the options of your version')],
         examples=[('ex', 'Play less than half a second, quietly', 'afplay -v 0.1 -t 0.4 original.wav')],
         gotchas=['Apple’s manual page names only `-h`. Look for `-v` and `-t` in what `afplay -h` prints before you rely on them, and turn the system volume low first.'],
-        notes=[NOT_RUN], see=['afinfo', 'say'], tags=['sound', 'play']),
+        notes=[MAC_CHECKED], see=['afinfo', 'say'], tags=['sound', 'play']),
     CMD('afconvert', 'mac', 'mac', 'Convert a sound file to another data format, sample rate or container.', 'afconvert INPUT -d DATA[@RATE] -f CONTAINER [-b BITRATE] OUTPUT',
         ['`-d` names what the sound is stored as and `-f` the file around it. `LEI16` is little-endian integers of 16 bits, `aac` a lossy codec. `@8000` after the name asks for another sample rate.'],
         flags=[('-d DATA[@RATE]', 'data format, with a sample rate if it should change'), ('-f CONTAINER', 'file format: `WAVE`, `m4af`, `caff`'), ('-b BITRATE', 'bits a second, for lossy formats'), ('-hf', 'list the formats of your Mac')],
         examples=[('ex', 'Uncompressed, at 8,000 Hz', 'afconvert voice.wav -d LEI16@8000 -f WAVE voice8k.wav'), ('ex', 'AAC at 128 kbit/s', 'afconvert voice.wav -d aac -f m4af -b 128000 voice.m4a')],
         gotchas=['From a lossy file to WAV, the file grows and the sound stays as it is.'],
-        notes=[NOT_RUN], see=['afinfo', 'afplay'], tags=['sound', 'convert', 'aac', 'wav']),
+        notes=[MAC_CHECKED], see=['afinfo', 'afplay'], tags=['sound', 'convert', 'aac', 'wav']),
 
     H2('Sound files', 'sound-files'),
     P('Use this reference to see where a sound file keeps the information a player needs. Start with [PCM and channels](#sound/pcm) for the sample values or [lossless and lossy sound](#sound/smaller) for the way codecs store them. Format Explorer also has interactive labs for [FLAC](#posters/explorer-flac), [Ogg](#posters/explorer-ogg), [AAC](#posters/explorer-aac), [AIFF](#posters/explorer-aiff), [CAF](#posters/explorer-caf) and [RF64](#posters/explorer-rf64).'),
