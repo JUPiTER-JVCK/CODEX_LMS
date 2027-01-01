@@ -97,7 +97,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 2D | Correct the text from the results | 2A to 2C | done | Part 2D commit |
 | 3A | Rebuild, full test list | 1, 2 | done | Part 3A commit |
 | 3B | CodexCore tests and the Mac app | 3A | done | Part 3B commit |
-| 3C | iPhone and iPad simulator | 3A | todo | |
+| 3C | iPhone and iPad simulator | 3A | waiting | Part 3C commit, native touch failure at Gate A |
 | 3D | iOS Simulator S9 and open E129 | 3C | todo | |
 | A | Review, **Gate A**, merge PR 1 | 3B, 3C | todo | |
 | 4A | Outlines, **Gate B** | A | todo | |
@@ -125,6 +125,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 2D | Updated the tested chapters and recorded errata E432 to E434. HTTPS and the unconfirmed desktop steps stay open. Phase 4 consistency passed. |
 | 31 December 2026 | Codex | 3A | Rebuilt the book and ran the full local test list. All checks passed after correcting the Welcome link label and moving an ignored Finder metadata file out of the ImHex folder. The docs sync had no changes. `pub.html` is 15,285,645 bytes. |
 | 31 December 2026 | Codex | 3B | Twenty CodexCore tests passed. Verified the Mac reader and three byte-identical downloads. Fixed and confirmed the native file chooser. Isolated progress survived restart and the original hash matched throughout. |
+| 31 December 2026 | Codex | 3C | The Simulator app built and started on both models. Taps inside the native embedded page caused exits. Safari on the iOS Simulator passed File Reference, Python and the tone lab. See [mac-checks.md](mac-checks.md). |
 
 ## Phase 0: local set-up
 

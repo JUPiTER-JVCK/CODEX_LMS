@@ -55,3 +55,16 @@ The two host-only Secure presets support the plain-HTTP finding for Safari 27.3.
 - The first build’s **Open a file…** control did not open a chooser. The Mac WebKit delegate now presents a native file picker for the bundled book. The rebuilt app loaded the verified AAC download as **Opened file**, with 766 bytes and five regions. [WKUIDelegate file-picker documentation](https://developer.apple.com/documentation/webkit/wkuidelegate/webview(_:runopenpanelwith:initiatedbyframe:completionhandler:))
 - The Python example printed `PACKET 6 tekcap`. The sound lab reported playback after the tone button was pressed. Audible output was not independently captured. The Web Audio reference opened in Safari.
 - After relaunch, the native reader restored the Sound chapter and the completed Welcome checkpoint remained in the progress count.
+
+## 3C · iOS Simulator
+
+Xcode 26.6 (17F113). An unsigned x86_64 Debug build installed and launched in two dedicated iOS Simulator devices.
+
+| iOS Simulator | Native reader observations |
+| --- | --- |
+| iPhone 17, iOS 26.5 (23F77) | Welcome, contents, native search, the File Reference deep link and its section picker loaded in light portrait. After relaunch, File Reference reopened. The page also rendered in dark landscape with the largest Dynamic Type setting. Tapping the embedded Sound filter exited the app twice, including after relaunch. The crash reported SIGABRT from `-[__NSArrayM insertObject:atIndex:]` during UIKit’s gesture handling. |
+| iPad (A16), iOS 26.5 (23F77) | Welcome loaded in light portrait with the native sidebar and progress count. Tapping **Bookmark this chapter** in the embedded page returned to the Home Screen. Further navigation and display variants were NOT RUN. |
+
+The native File Reference tour and view sweep, overflow checks, downloads and duplicate naming, Python, terminal mission, sound, finished-checkpoint persistence and accessibility names are NOT RUN or unconfirmed. The embedded-page touch failure goes to Gate A.
+
+Safari on the iOS Simulator (iPhone 17, iOS 26.5) opened the same local build from a server bound to `127.0.0.1`. The Sound filter showed 9 of 135 formats. The AAC sheet opened and advanced to step 2 of its six-step tour. Safari downloaded the APE pattern as `ape.hexpat.txt` and its bytes matched the repository pattern. The Python block printed `PACKET 6 tekcap`. The tone lab changed from 440 Hz to 1270 Hz and its graph updated from 2.27 ms to 0.79 ms.
