@@ -95,7 +95,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 2B | Cookie presets in Safari | 0 | waiting | Part 2B commit |
 | 2C | Mac steps in six chapter groups | 0 | done | Part 2C commit |
 | 2D | Correct the text from the results | 2A to 2C | done | Part 2D commit |
-| 3A | Rebuild, full test list | 1, 2 | todo | |
+| 3A | Rebuild, full test list | 1, 2 | done | Part 3A commit |
 | 3B | CodexCore tests and the Mac app | 3A | todo | |
 | 3C | iPhone and iPad simulator | 3A | todo | |
 | 3D | iOS Simulator S9 and open E129 | 3C | todo | |
@@ -123,6 +123,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 2B | Sent all eight exact presets over HTTP and checked Safari Storage and what the browser sent back. HTTPS awaits the visit-only certificate decision. |
 | 31 December 2026 | Codex | 2C | Recorded Mac media and inventory results. Safari played the HLS stream. Finder and AVFoundation checked all clips. QuickTime Player checks were partly limited by UI time-outs. Wireshark 5.0 was unavailable. |
 | 31 December 2026 | Codex | 2D | Updated the tested chapters and recorded errata E432 to E434. HTTPS and the unconfirmed desktop steps stay open. Phase 4 consistency passed. |
+| 31 December 2026 | Codex | 3A | Rebuilt the book and ran the full local test list. All checks passed after correcting the Welcome link label and moving an ignored Finder metadata file out of the ImHex folder. The docs sync had no changes. `pub.html` is 15,285,645 bytes. |
 
 ## Phase 0: local set-up
 
@@ -241,7 +242,7 @@ CI builds the Mac app and the iOS app, but nothing ever **starts** the iOS app, 
 
 ### 3A: rebuild
 
-- [ ] Run the [test list](#test-list). Commit `dist/` and the generated tables.
+- [x] Run the [test list](#test-list). Commit `dist/` and the generated tables.
 
 ### 3B: core tests and the Mac app
 
