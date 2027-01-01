@@ -4,7 +4,7 @@ CODEX_LMS is an offline, hands-on course in computing, from the shell and your f
 
 **18 parts** · **209 chapters** · **914 command cards**
 
-[Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
+[Read online](https://jupiter-jvck.github.io/CODEX_LMS/) · [Download the latest release](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases/latest) · [Newest builds](https://github.com/JUPiTER-JVCK/CODEX_LMS/releases)
 
 [Wiki Home](docs/wiki/Home.md) · [Getting Started](docs/wiki/Getting-Started-and-Downloads.md) · [Curriculum Map](docs/wiki/Curriculum-and-Book-Map.md) · [Interactive Labs](docs/wiki/Learn-to-Code-and-Interactive-Labs.md) · [Protocol & System Labs](docs/wiki/Protocol-and-System-Labs.md) · [Projects](docs/wiki/Projects.md) · [Field Projects](docs/wiki/Field-Projects-and-iTERMiNAL.md) · [Data & ML](docs/wiki/Data-SQL-ML-and-OpenCV.md) · [AI](docs/wiki/AI-Engineering-and-Agents.md) · [Terminal App](docs/wiki/Terminal-App-and-Single-File-Bundle.md) · [Apple App](docs/wiki/Apple-App-macOS-and-iOS.md) · [Build & Testing](docs/wiki/Architecture-Build-and-Testing.md)
 
@@ -18,6 +18,7 @@ The book includes editable Python and JavaScript examples, a real SQLite engine,
 
 | If you want to… | Open or run |
 | --- | --- |
+| Read the book online right now | Open [jupiter-jvck.github.io/CODEX_LMS](https://jupiter-jvck.github.io/CODEX_LMS/) in your browser. |
 | Read the book and run exercises in your browser | Open `CODEX_LMS.html`. The release file includes Python and works directly from disk. |
 | Choose between the browser, terminal, and Mac app | Extract `CODEX_LMS-all.zip` and open `Start CODEX_LMS.command` on macOS. |
 | Use the terminal reader | Run `node CODEX_LMS.html`. From a checkout, run `npm run tui:build` and then `node apps/tui/dist/codex-tui.mjs`. Press `?` for keys. |
