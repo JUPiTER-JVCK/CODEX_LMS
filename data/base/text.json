@@ -3477,7 +3477,7 @@
   },
   {
    "t": "p",
-   "text": "The simulated terminal below has the lab files and knows `grep`, `sed`, `awk`, `sort`, `uniq`, `wc`, `cut`, `tr`, `paste`, `comm`, `diff`, `column`, `rev` and `nl`. It does not know `join`, `fold`, `fmt`, `jq`, `xxd`, `base64`, `rg` or `fzf`. Use your own Terminal for those. Missions check your output, so any correct pipeline passes. Try the [awk one-liner idioms](#text/one-liner-idioms), then rebuild the recipes from memory.",
+   "text": "The simulated terminal below has the lab files and knows `grep`, `sed`, `awk`, `sort`, `uniq`, `wc`, `cut`, `tr`, `paste`, `comm`, `diff`, `column`, `rev`, `nl`, `join`, `fold`, `fmt`, `xxd` and `base64`. It does not include `jq`, `rg` or `fzf`, which are separate programs (and `fzf` is interactive). Use your own Terminal for those. Missions check your output, so any correct pipeline passes. Try the [awk one-liner idioms](#text/one-liner-idioms), then rebuild the recipes from memory.",
    "line": 1186
   },
   {
