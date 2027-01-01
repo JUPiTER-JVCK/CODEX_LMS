@@ -68,3 +68,9 @@ Xcode 26.6 (17F113). An unsigned x86_64 Debug build installed and launched in tw
 The native File Reference tour and view sweep, overflow checks, downloads and duplicate naming, Python, terminal mission, sound, finished-checkpoint persistence and accessibility names are NOT RUN or unconfirmed. The embedded-page touch failure goes to Gate A.
 
 Safari on the iOS Simulator (iPhone 17, iOS 26.5) opened the same local build from a server bound to `127.0.0.1`. The Sound filter showed 9 of 135 formats. The AAC sheet opened and advanced to step 2 of its six-step tour. Safari downloaded the APE pattern as `ape.hexpat.txt` and its bytes matched the repository pattern. The Python block printed `PACKET 6 tekcap`. The tone lab changed from 440 Hz to 1270 Hz and its graph updated from 2.27 ms to 0.79 ms.
+
+## 3D · S9 and remaining checks
+
+S9 passed in Safari 27.3.1 using **Develop → Inspect Apps and Devices**. Selected the iOS Simulator (iPhone 17, iOS 26.5) and opened the Safari loopback page in a separate Web Inspector window. The window identified the simulated device and Safari target, and its Storage panel listed the inspected page’s cookies, local storage and session storage. The File Reference interaction run is recorded under 3C. The loopback server was then stopped.
+
+Physical-device app signing and launch were skipped. S9’s cable, Trust and Wi-Fi steps are NOT RUN. E129 remains open.
