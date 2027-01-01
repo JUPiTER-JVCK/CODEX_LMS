@@ -126,7 +126,7 @@
 
   W.ghactions = function () {
     const L = window.__v3lab, p = L.panel('Follow a workflow run', 'Advance one dependency batch. Each test matrix entry is its own job.', 'dev');
-    const graph = { lint: [], 'test / Node 22': [], 'test / Node 24': [], package: ['lint', 'test / Node 22', 'test / Node 24'] };
+    const graph = { 'check / Node 24': [], 'check / Node 26': [] };
     let complete = 0;
     const event = L.choose(p.controls, 'Event', ['push', 'pull_request', 'workflow_dispatch'], reset);
     const branch = L.choose(p.controls, 'Target branch', ['main', 'topic'], reset);

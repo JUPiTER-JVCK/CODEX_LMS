@@ -200,7 +200,7 @@ blocks = [
             ''', {'at': 'G'},
             '# Use a loop so one program works for every length.\n', '// Use a loop so one program works for every length.\n',
             'while front_is_clear():\n    move()', 'while (frontIsClear()) {\n  move();\n}',
-            hint='`while front_is_clear():` and, indented underneath, `move()`. The loop keeps going until the wall is in front of Bit.',
+            hint='Hint 1 (idea): keep repeating a single step until Bit reaches a wall, regardless of how long the corridor is. Hint 2 (shape): use a condition-controlled loop whose condition asks whether the path ahead is clear and whose body advances Bit once.',
             tools=['move', 'front'],
             more=['''
                   ###########
@@ -236,7 +236,7 @@ blocks = [
             '', '',
             'while front_is_clear():\n    move()\n    if on_battery():\n        take()',
             'while (frontIsClear()) {\n  move();\n  if (onBattery()) {\n    take();\n  }\n}',
-            hint='Loop while the front is clear. In the loop: move, then `if on_battery():` take it. Bit never starts on a battery, so checking after each move catches every one, including the one in the last square.',
+            hint='Hint 1 (idea): walk to the end of the corridor and check each new square as you land on it. Hint 2 (shape): combine a condition-controlled loop that moves forward with a decision inside it that picks up a battery when present.',
             tools=['move', 'front', 'onb', 'take'],
             more=['''
                   ##########

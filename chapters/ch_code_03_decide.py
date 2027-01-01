@@ -235,7 +235,7 @@ blocks = [
             '# Move one square, then pick up a battery only if Bit is on one.\nmove()\n',
             '// Move one square, then pick up a battery only if Bit is on one.\nmove();\n',
             'move()\nif on_battery():\n    take()', 'move();\nif (onBattery()) {\n  take();\n}',
-            hint='`if on_battery():` then, indented underneath, `take()`. In JavaScript: `if (onBattery()) { take(); }`.',
+            hint='Hint 1 (idea): only pick up a battery after checking whether the square Bit stepped onto holds one. Hint 2 (shape): move once, then guard the pick-up action behind the battery sensor.',
             tools=['move', 'onb', 'take'],
             more=['''
                   #####
@@ -256,7 +256,7 @@ blocks = [
             '# Look before you move.\n', '// Look before you move.\n',
             'if front_is_clear():\n    move()\nelse:\n    turn_left()\n    move()',
             'if (frontIsClear()) {\n  move();\n} else {\n  turnLeft();\n  move();\n}',
-            hint='Ask `front_is_clear()`. If yes, `move()`. Otherwise `turn_left()` and then `move()`. Check that it works on Map 1 and on Map 2.',
+            hint='Hint 1 (idea): choose between going straight and turning left based on whether a wall blocks the next square. Hint 2 (shape): use a two-branch decision—one branch moves forward, the other turns left before moving. Test on every map.',
             tools=['move', 'turn', 'front'],
             more=['''
                   ####

@@ -210,10 +210,10 @@ blocks = [
     FILE('.github/workflows/check.yml', WORKFLOW, literal=True),
     P('A pull request can come from a stranger, so treat its code, and event fields such as its title, as untrusted data. The `pull_request` event can check code from a fork using read-only permissions. Repository secrets, the passwords and keys you store for your workflows, are generally withheld from those runs. A token, a secret and a cache serve different purposes: a token gives a job its permissions, a secret must stay hidden, and a cache only saves time.'),
     P('Keep workflows that deploy, and therefore hold more rights, on trusted branches and tags, and in environments where somebody has to approve the run. The event `pull_request_target` is the exception to remember: it runs with your secrets, so it must never run code from the proposal. Since version 7 `actions/checkout` refuses to fetch a fork’s code there.'),
-    P('The lab follows a different workflow, with the jobs `lint`, `test` on Node 22 and 24, and `package`. It uses the same two filters.'),
+    P('The lab follows the same Node workflow shown above: one `check` job expanded into a matrix for Node 24 and Node 26, using the same two filters.'),
     WIDGET('ghactions'),
     H3('Read a run from the first failure'),
-    P('In the lab, choose a pull request targeting main and advance one batch. The matrix jobs can run together, but the `package` job needs every job before it to succeed. A skipped package step may be the consequence of an earlier failure. Open the first failing job, identify the command and reproduce it with the same runtime and lockfile. On the command line these three show the checks and the newest runs:'),
+    P('In the lab, choose a pull request targeting main and advance the batch. Both matrix jobs (`check / Node 24` and `check / Node 26`) run independently, so one can pass while the other fails on a version-specific difference. Open the failing matrix job, identify the command and reproduce it with the same runtime and lockfile. On the command line these three show the checks and the newest runs:'),
     SH('''
     gh pr status
     gh pr checks
