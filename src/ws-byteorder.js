@@ -41,6 +41,7 @@
 
     const input = h('input', {
       type: 'text',
+      id: 'bo-hex-input',
       class: 'bo-input',
       value: '0x1234',
       'aria-label': '16-bit hexadecimal value'
@@ -106,7 +107,7 @@
     });
 
     const controls1 = h('div', { class: 'bo-row' });
-    controls1.appendChild(h('label', { text: 'Value: ' }));
+    controls1.appendChild(h('label', { for: 'bo-hex-input', text: 'Value: ' }));
     controls1.appendChild(input);
     controls1.appendChild(makeBtn('0x1234 (distinct)', function () { setValue(0x1234, 'be'); }));
     controls1.appendChild(makeBtn('0x4242 (repeated)', function () { setValue(0x4242, 'be'); }));

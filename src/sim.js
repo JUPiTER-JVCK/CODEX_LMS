@@ -205,7 +205,7 @@ var SIM = (function () {
       var t = toks[p];
       if (!t) throw new Error('syntax error near unexpected end');
       if (t.op === '(') { p++; var l = parseList(); if (peekOp() !== ')') throw new Error('unmatched ('); p++; return { t: 'sub', body: l, redirs: parseRedirs() }; }
-      if (t.op && !/^(<|>|>>|>\| |2>|2>>|1>|&>|&>>|<<<|<<|<<-|2>&1)$/.test(t.op) && t.op !== '>|') throw new Error('syntax error near unexpected token `' + t.op + "'");
+      if (t.op && !/^(<|>|>>|>\||2>|2>>|1>|&>|&>>|<<<|<<|<<-|2>&1)$/.test(t.op)) throw new Error('syntax error near unexpected token `' + t.op + "'");
       if (isWord(t, '{')) { p++; var lb = parseList(['}']); if (!isWord(toks[p], '}')) throw new Error('missing }'); p++; return { t: 'sub', body: lb, redirs: parseRedirs(), group: 1 }; }
       if (isWord(t, 'for')) {
         p++; var v = toks[p++].w[0].s, items = null;
@@ -232,7 +232,7 @@ var SIM = (function () {
       while (p < toks.length) {
         var tk = toks[p];
         if (tk.op === '<<' || tk.op === '<<-') { p++; redirs.push({ op: tk.op, hd: tk.hd, quoted: tk.quoted }); continue; }
-        if (tk.op && /^(<|>|>>|>\| |2>|2>>|1>|&>|&>>|<<<)$/.test(tk.op) || tk.op === '>|') { p++; var tg = toks[p++]; if (!tg || !tg.w) throw new Error('syntax error near unexpected token `newline\''); redirs.push({ op: tk.op, w: tg.w }); continue; }
+        if (tk.op && /^(<|>|>>|>\||2>|2>>|1>|&>|&>>|<<<)$/.test(tk.op)) { p++; var tg = toks[p++]; if (!tg || !tg.w) throw new Error('syntax error near unexpected token `newline\''); redirs.push({ op: tk.op, w: tg.w }); continue; }
         if (tk.op === '2>&1') { p++; redirs.push({ op: '2>&1' }); continue; }
         if (tk.op) break;
         if (!words.length && tk.w[0].q === '' && /^[A-Za-z_][A-Za-z0-9_]*=/.test(tk.w[0].s)) { assigns.push(tk.w); p++; continue; }

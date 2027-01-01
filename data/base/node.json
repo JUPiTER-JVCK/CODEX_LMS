@@ -1265,7 +1265,7 @@
    "task": [
     {
      "t": "p",
-     "text": "Create `report.mjs` exporting `countLines(text)` with **no top-level output**, and `cli.mjs` that imports `countLines` and prints the count for the file given in `process.argv[2]`. Use only built-in Node APIs."
+     "text": "Create `report.mjs` exporting `countLines(text)` (counting non-empty lines) with **no top-level output**, and `cli.mjs` that imports `countLines` and prints the count for the file given in `process.argv[2]`. Use only built-in Node APIs."
     }
    ],
    "hints": [
@@ -1294,7 +1294,7 @@
    "task": [
     {
      "t": "p",
-     "text": "Update `cli.mjs` so a missing filename argument prints usage to stderr and exits `2`, and a missing file prints the error code (such as `ENOENT`) to stderr and exits `1` instead of dumping an unhandled stack trace."
+     "text": "Update `cli.mjs` so a missing file name argument prints usage to stderr and exits `2`, and a missing file prints the error code (such as `ENOENT`) to stderr and exits `1` instead of dumping an unhandled stack trace."
     }
    ],
    "hints": [

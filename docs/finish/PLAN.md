@@ -104,7 +104,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 4B | Wave 1: computers and the shell | B | done | `computers` (place-value ex + byte-order lab), `zsh-basics` (2 missions + `#real`), `pipes` (`#real` + `#sim`), `text` (`#sim`), `scripting` (triage options ex + `#real`), `src/sim.js` + `test/sim_options.js`. |
 | 4C | Wave 2: programming | B | done | Bit 7 hints reworked, Python tracks for `code-6-ex-evens`/`code-7-ex-total`/`code-9-ex-drain`, `code-debug#real`, `thinking-bfs` + `thinking#real`, `ghactions` aligned, `py-files` mistakes & `#real`. |
 | 4D | Wave 3: web, network, data | B | done | `wireshark#tls` loopback fixture (`fetch.py` + `SSLKEYLOGFILE`), `ssh#how` link, `stats` slider to 5,000 (253.9 ms in Chromium, 100% power), `js-data` +2 Qs, `dom#offline`, `node` +3 ex, `ml-linear` project. |
-| C | Rebuild, review, **Gate C**, merge PR 2 | 4B to 4D | doing | |
+| C | Rebuild, review, **Gate C**, merge PR 2 | 4B to 4D | waiting | [Gate C report](gate-c.md), independent review fixes applied, `dist/` built, waiting for CI and Gotti on draft PR #129. |
 | 5 | Structure, **Gate D**, merge PR 3 | C | todo | |
 | 6 | Release and close | D | todo | |
 
@@ -134,6 +134,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Antigravity | 4B | Wave 1 complete: `src/sim.js` (here-docs, `>|`/`NO_CLOBBER`, `$pipestatus`/`pipefail`, `find -print0`/`sort -z`/`xargs -0`, `join`, `fold`, `fmt`, `xxd`, `base64`), `src/ws-byteorder.js` verified in Chromium (dark/light, 1280/390 px), `computers`, `zsh-basics`, `pipes`, `text`, `scripting` updated with real macOS 26.7.5 recordings. Static checks passed. |
 | 31 December 2026 | Antigravity | 4C | Wave 2 complete: 7 Bit mission hints reworked (logged in `ledger.csv`), Python tracks added to 3 JS-only exercises, `code-debug#real`, `thinking#real`, `src/ws-bfs.js` verified in Chromium (dark/light, 1280/390 px), `ghactions` aligned to Node 24/26 `check`, `py-files#common-mistakes` and `#real` (`lsof`). |
 | 31 December 2026 | Antigravity | 4D | Wave 3 complete: `wireshark#tls` loopback fixture (OpenSSL 4.1.1, Python 3.12.16, 6 keylog lines, danger box untouched), `ssh#how` link, `stats` slider to 5,000 (Chromium: n=100 12.5%, n=1000 71.6%, n=1260 79.8%, n=5000 100.0% in 253.9 ms), `js-data` +2 Qs (`ledger.csv`), `dom#offline`, `node` +3 ex (verified in Node v26.13.1), `ml-linear` project (`mllin-pr-compare-linear-models`, sklearn run NOT RUN). |
+| 31 December 2026 | Antigravity | C | Final rebuild (`pub.html` 15,320,442 bytes), static & browser tests, `dom#offline` SW test, `swift test` (20/20), Mac & iOS Simulator builds succeeded (`state.json` hash unchanged), independent review fixes applied, `docs/finish/gate-c.md` written. Waiting at Gate C on draft PR #129. |
 
 ## Phase 0: local set-up
 

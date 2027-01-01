@@ -515,7 +515,7 @@ blocks = [
         -days 1 -subj "/CN=127.0.0.1" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost"
     $ python3 loopback_tls.py "$T/cert.pem" "$T/key.pem" > "$T/port.txt" &
     $ PORT=$(cat "$T/port.txt")
-    $ SSLKEYLOGFILE="$T/tlskeys.log" python3 fetch.py   # using cafile="$T/cert.pem" and https://127.0.0.1:$PORT/
+    $ SSLKEYLOGFILE="$T/tlskeys.log" python3 -c "import ssl, urllib.request; ctx = ssl.create_default_context(cafile='$T/cert.pem'); r = urllib.request.urlopen('https://127.0.0.1:$PORT/', context=ctx); print(r.status, r.read().decode().strip()); print('keylog:', ctx.keylog_filename)"
     200 ok from loopback
     keylog: <temp>/tlskeys.log
     $ cut -d' ' -f1 "$T/tlskeys.log" | sort | uniq
