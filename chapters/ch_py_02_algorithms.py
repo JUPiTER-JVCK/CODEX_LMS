@@ -3,8 +3,8 @@ from more import *
 blocks = [
     P('The last chapter showed that the shape of the data decides how quickly a program can look something up. Many remaining questions are not about one container. They are about a method: in which order, along which route, which selection. The parcel van has fourteen stops. A build system must compile forty modules, each after the ones it needs. A chess program has a minute to think. Behind these lie the same few ideas, found between 1926 and 1980 and used billions of times a day since. This chapter shows eight of them. The important thing is not to learn them by heart. It is to **recognise** them, when one of them turns up in your own work in disguise.'),
     H2('Half of all problems are graphs', 'graphs'),
-    P('A **graph** is things and connections between them. Towns and roads. Modules and imports. People and friendships. Accounts and transfers. Pages and links. As soon as you can say what the dots are and what the lines are, somebody has already solved your problem.'),
-    H3('First things first: topological order'),
+    P('A **graph** is things and connections between them. Towns and roads. Modules and imports. People and friendships. Accounts and transfers. Pages and links. As soon as you can say what the dots are and what the lines are, somebody has already solved your problem. This section covers four classic graph problems: [topological order](#algorithms/first-things-first-topological-order), [shortest paths](#algorithms/the-shortest-way-with-a-sense-of-direction), [spanning trees](#algorithms/connect-everything-cheaply) and [maximum flow](#algorithms/how-much-gets-through).'),
+    H3('First things first: topological order', 'first-things-first-topological-order'),
     P('Put on your socks before your shoes. If some tasks require others, in which order can they be done? An order in which everything comes after what it needs is a **topological order**. Take any task that waits for nothing, do it, cross it out everywhere, and repeat. If nothing is free and something is left, there is a circle, and no order exists.'),
     LAB('toposort', 'Step through the order. Then add the dependency that closes a circle and see how it gets stuck.'),
     RUN('''
@@ -25,7 +25,7 @@ blocks = [
         print("circle:", " -> ".join(circle.args[1]))
     '''),
     P('`make`, `npm`, [Terraform](#terraform) and every CI system work like this. The module `graphlib` has been in Python since 3.9.'),
-    H3('The shortest way, with a sense of direction'),
+    H3('The shortest way, with a sense of direction', 'the-shortest-way-with-a-sense-of-direction'),
     P('Breadth-first search (BFS) spreads like water, in all directions equally: it visits every place one step away, then every place two steps away. Dijkstra’s method does the same with roads of different length. Its rule: always continue from the place with the smallest total distance so far among those you have not dealt with yet, which a heap hands you, and note for each neighbour any shorter way through that place. You will meet it again [among routers](#routing/learning). Both methods also look behind them, although the destination lies ahead. **A*** adds an estimate of the remaining distance and tries first what looks good in total.'),
     LAB('astar', 'Paint a wall and compare how many squares each method touches. Then build a dead end that lures A* in.'),
     EX('algo-ex-astar', 'Find the way', 'py',
@@ -80,11 +80,11 @@ blocks = [
        why='The estimate never exceeds the true distance, because walls only make a way longer. That is why the first time the goal comes out of the heap, its path is the shortest. With an estimate of 0 the same program is Dijkstra’s.'),
     P('The estimate must never be too high, otherwise A* may miss the shortest way. With an estimate of zero it is Dijkstra again.'),
     LAB('floyd', 'Sometimes you want all distances at once. Three nested loops: is it shorter via k?'),
-    H3('Connect everything cheaply'),
+    H3('Connect everything cheaply', 'connect-everything-cheaply'),
     P('Fourteen houses need electricity. Which cables do you lay so that all are connected and the total length is as small as possible? The rule is so simple that one does not believe it: always take the shortest cable that does not close a circle.'),
     LAB('mst', 'Compare the two methods. Different order, same total.'),
     P('How do you know whether a cable closes a circle? You ask whether its ends are already connected. That is [union-find](#structures/unionfind).'),
-    H3('How much gets through?'),
+    H3('How much gets through?', 'how-much-gets-through'),
     LAB('maxflow', 'Push water through the network until nothing more fits. The saturated edges at the end are the bottleneck. Widening any other pipe is useless.'),
     P('Disguises of this problem: assigning people to shifts, students to courses, or finding the few roads whose closure cuts a city in two.'),
     H2('Greedy choices and dynamic programming', 'greedy'),

@@ -4,18 +4,7 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 
 ## Open
 
-| Idea | Where it came from | Size | Current state |
-| --- | --- | --- | --- |
-| py-start, py-basics, py-flow and py-data still use addresses, ports and masks as the familiar examples. Networking now comes later. | Phase 4 wave 2, Audit U05a | Large |  |
-| The mask anatomy in py-basics/operators is the same one computers/numbers has. Phase 4 moves nothing between chapters. | Phase 4 wave 2, Audit U05a | Small |  |
-| C3 would move the PyCharm picture, two sentences and setup-ex-one-python-file-two-ways. C34 would move three exercises into py-basics and py-data. | Phase 4 wave 2, BLUEPRINT G03 and G04 | Large |  |
-| algorithms/graphs holds order, shortest paths, spanning trees and flow under one heading. | Phase 4 wave 2, Audit U06 | Small |  |
-| The labs layers, handshake, dns and http each stand in networks and again in the chapter about that protocol. | Phase 4 wave 2, Audit U07 | Large |  |
-| html/validate: the HTML and XML table still stands here. Phase 4 moves nothing between chapters. | Phase 4 wave 3, Audit U12 | Small |  |
-| css stays one chapter of 205 minutes. A later cut before display is proposed and was not done. | Phase 4 wave 3, U12 | Large |  |
-| js-data still holds js-basics-ex-format-a-port-table-with-padstart. Audit S4 said that exercise stays in js-basics. Phase 4 moves nothing between chapters. | Phase 4 wave 4, Audit U13a | Small |  |
-| cookies holds two subjects, the cookie and tracking. If it ever grows, the cut is before learn. | Phase 4 wave 4, Audit U13b | Large |  |
-
+No open rows remain. All 54 rows from the backlog have been resolved in Phases 1, 4 and 5.
 
 ## Done
 
@@ -70,6 +59,9 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | `dom`: short offline-page / service worker section. | Phase 4 wave 4, Audit U13b | Added `dom#offline` right after `dom#storage` (4D). |
 | `node#practice`: exercises on modules, files and npm. | Phase 4 wave 4, Audit U14a | Added `node-ex-module-boundary`, `node-ex-file-errors`, `node-ex-npm-script` (4D). |
 | `ml-linear`: project on existing breast cancer dataset. | Phase 4 wave 4, Audit U16 | Added `mllin-pr-compare-linear-models` (4D; verified on `scikit-learn 1.10.0`). |
+| `py-basics/operators`: mask anatomy repeated from `computers/numbers`. | Phase 4 wave 2, Audit U05a | Replaced repeated `Apply a mask to an address` anatomy with two sentences and a link to `#computers/numbers`; logged in `ledger.csv` (Phase 5, Gate D). |
+| `algorithms/graphs`: four subjects under one heading. | Phase 4 wave 2, Audit U06 | Added explicit permanent IDs to the four `H3` subheadings (`first-things-first-topological-order`, `the-shortest-way-with-a-sense-of-direction`, `connect-everything-cheaply`, `how-much-gets-through`) and linked them from the intro of `graphs` (Phase 5, Gate D). |
+| `css`: 205 minutes without a stopping point. | Phase 4 wave 3, U12 | Added a `Good place to stop` tip right before `#css/display`; CSS stays one chapter per P5 (Phase 5, Gate D). |
 
 ## Dropped
 
@@ -84,6 +76,12 @@ Ideas recorded during the content freeze (D14) and subsequent reviews.
 | `welcome` and `setup` `See it for real`. | Gate B (P2) | Approved at Gate B: orientation and already-on-Mac chapters need no separate section. |
 | `computers`, `text`, `system`, `code-lists`, `code-dicts`, `code-objects`, `code-capstone` `See it for real`. | Gate B (P3) | Approved at Gate B: existing content already covers each observation. |
 | Practice terminal `jq`, `rg`, `fzf`. | Gate B (P4) | Approved at Gate B: separate programs (`fzf` is interactive); kept outside `src/sim.js`. |
+| `py-start`, `py-basics`, `py-flow` and `py-data` use addresses, ports and masks as examples. | Phase 4 wave 2, Audit U05a | Closed at Gate D (P5): each example is explained where it stands. |
+| C3 and C34: move PyCharm picture, two sentences and exercises between chapters. | Phase 4 wave 2, BLUEPRINT G03 and G04 | Closed at Gate D (P5): moving items would lose reader progress for little gain. |
+| `layers`, `handshake`, `dns` and `http` labs stand in `networks` and in their protocol chapters. | Phase 4 wave 2, Audit U07 | Closed at Gate D (P5): overview first, detail later, on purpose. |
+| `html/validate` holds the HTML and XML table. | Phase 4 wave 3, Audit U12 | Closed at Gate D (P5): stays in place. |
+| `js-data` holds `js-basics-ex-format-a-port-table-with-padstart`. | Phase 4 wave 4, Audit U13a | Closed at Gate D (P5): stays in place to preserve reader progress. |
+| `cookies` holds both cookies and tracking. | Phase 4 wave 4, Audit U13b | Closed at Gate D (P5): stays one chapter until it grows. |
 
 ## Gate A decision
 

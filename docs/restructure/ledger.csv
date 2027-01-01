@@ -1398,3 +1398,4 @@ code-5-there-back,puzzle,code-funcs/bit,code-funcs/bit,changed,"Phase 4C: hint r
 code-5-walk,puzzle,code-funcs/bit,code-funcs/bit,changed,"Phase 4C: hint reworked into idea and shape without giving away code"
 code-5-return,puzzle,code-funcs/bit,code-funcs/bit,changed,"Phase 4C: hint reworked into idea and shape without giving away code"
 js-data-ch-javascript-data-checkpoint,checkpoint,js-data/practice,js-data/practice,changed,"Phase 4D: two questions added for JSON Date round trip and object vs array lookup"
+637878056e16,anatomy,py-basics/operators,computers/numbers,merged,"Phase 5: replaced repeated mask anatomy with two sentences and a link to computers/numbers"
