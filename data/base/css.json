@@ -1197,6 +1197,17 @@
    "id": "css-margin-padding"
   },
   {
+   "t": "callout",
+   "kind": "tip",
+   "title": "Good place to stop",
+   "blocks": [
+    {
+     "t": "p",
+     "text": "This is a long chapter because styling and layout belong together. You have finished selectors, the cascade and the box model; the second half moves into layout with normal flow, Flexbox and Grid, so this is a natural place to pause if you want to split the chapter across two sessions."
+    }
+   ]
+  },
+  {
    "t": "h",
    "level": 2,
    "text": "Display and normal flow",
