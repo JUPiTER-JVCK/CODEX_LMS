@@ -13,14 +13,15 @@
    - Add an optional `py` object on `EX(...)` in `chapters/lib.py`:
      `py={'starter': ..., 'check': ..., 'solution': ...}`.
 2. **Dual-language toggle inside `exerciseHTML()` (`src/engine.js`, ~25 lines):**
-   - When an exercise has `b.py`, render a compact **Python / JavaScript** tab bar inside the exercise card, pre-selected from the chapter's shared language choice (`window.__code.lang` / `localStorage` key `'codex-lang'` in `src/ws-code-a-core.js`, reusing `window.__code.switcher(root, { noBoth: true })`) so Python-track readers land directly in the Python editor.
-   - Switching tabs swaps between the `[data-pyex="<id>"]` editor + Python solution and the `[data-jsex="<id>"]` editor + JavaScript solution.
+   - When an exercise has `b.py`, render a compact **JavaScript / Python** tab bar inside the exercise card, synced with `window.__code.lang` (`localStorage` key `'codex-lang'` in `src/ws-code-a-core.js`, reusing `window.__code.switcher(root, { noBoth: true })`). **Open on JavaScript unless the reader explicitly chose Python (`'py'`)**, since the default chapter setting is `'both'`.
+   - Switching tabs swaps between the `[data-jsex="<id>"]` editor + JavaScript solution and the `[data-pyex="<id>"]` editor + Python solution.
    - Update `findCheck(id, kind)` so `pycheck` reads `b.py.check` when `b.type === 'js' && b.py`, executes it in the existing in-page Python runner (`window.__pyAct`), and marks the **same** `S.done[id] = 1` completion tick on pass.
-   - Remove the copy-paste Python snippet from the task body and the "Python solution:" hint once the interactive Python tab and solution panel are live.
-3. **Automated verification (`test/blocks.py`, ~12 lines):**
-   - When an exercise defines `b.py`, verify both tracks automatically: JS starter fails / JS solution passes, AND Python starter fails / Python solution passes.
+   - **Terminal reader compatibility:** keep the Python task/solution text accessible for the terminal reader, or teach `apps/tui` to render `b.py` (starter and solution) before removing any inline Python text.
+3. **Automated verification & restructure tracking:**
+   - **`tools/restructure.py`:** update the exercise snapshot/hashing logic so it tracks the new `py` field alongside `starter`, `check`, and `solution`.
+   - **`test/blocks.py` (~12 lines):** when an exercise defines `b.py`, verify both tracks automatically (JS starter fails / JS solution passes, AND Python starter fails / Python solution passes).
+   - **Browser test:** add a Playwright test covering the language tab toggle (defaulting to JavaScript when `'both'`, opening on Python when `'py'`), pressing **Check my answer** on the Python tab, and verifying that the exercise's `done` tick and progress count update under the original ID.
    - Add 3 rows to `docs/restructure/ledger.csv` recording the schema addition on those 3 exercises.
-   - Check `apps/tui` rendering so the terminal reader displays both solutions cleanly without breaking width/layout tests.
 
 ## Proposed Python starters and checks
 
