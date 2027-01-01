@@ -99,8 +99,8 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 3B | CodexCore tests and the Mac app | 3A | done | Part 3B commit |
 | 3C | iPhone and iPad simulator | 3A | done | Native touch fix and [follow-up results](mac-checks.md#gate-a-follow-up--native-readers) |
 | 3D | iOS Simulator S9 and open E129 | 3C | done | Part 3D commit |
-| A | Review, **Gate A**, merge PR 1 | 3B to 3D | waiting | [Independent review](review.md), CI and Gotti’s decision on draft PR #128 |
-| 4A | Outlines, **Gate B** | A | todo | |
+| A | Review, **Gate A**, merge PR 1 | 3B to 3D | done | Gotti approved. [PR #128](https://github.com/JUPiTER-JVCK/CODEX_LMS/pull/128) merged and [CI on main passed](https://github.com/JUPiTER-JVCK/CODEX_LMS/actions/runs/53079859177). |
+| 4A | Outlines, **Gate B** | A | waiting | [Outlines and recommendations](outlines.md) ready for Gotti |
 | 4B | Wave 1: computers and the shell | B | todo | |
 | 4C | Wave 2: programming | B | todo | |
 | 4D | Wave 3: web, network, data | B | todo | |
@@ -129,6 +129,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 3D | S9 attached to Safari on the iOS Simulator (iPhone 17, iOS 26.5) through Safari’s Develop menu. Stopped the loopback server. Physical-device steps were skipped and E129 stays open. |
 | 31 December 2026 | Codex | A | [Independent review](review.md) completed. The native iOS Simulator touch failure is open. Updated the Wave 1 test to verify the documented Safari HTTPS gap. CI status and the Gate A decision are tracked on draft PR #128. |
 | 31 December 2026 | Codex | A follow-up | Gotti approved P1. Deferring the shared reader store until the first window appeared resolved the reproduced touch crash on both iOS Simulator models. Parts 2A and 2B are done with optional HTTPS checks NOT RUN. The rebuild left `dist/` byte-identical. Gate A remains open on draft PR #128. |
+| 31 December 2026 | Codex | 4A | Confirmed Gate A approval, the PR #128 merge and green CI on main. Retested the Mac AAC import with isolated state. Wrote [25 outlines](outlines.md) for Gate B. |
 
 ## Phase 0: local set-up
 

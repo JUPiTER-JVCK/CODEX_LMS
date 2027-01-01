@@ -93,3 +93,9 @@ The WebKit Inspector exposed the visible names of all six category buttons, the 
 The Mac reading-state backup was refreshed before opening the ad-hoc build. The original SHA-256 matched while and after the app used a fresh temporary home. Welcome opened, the Go menu opened Contents, Back returned to Welcome, Forward restored Contents, and View’s Zoom In increased the text. The restarted app reopened Sound. A Welcome practice item was then checked in the temporary home. After a second restart, Sound reopened and the item was still checked.
 
 The follow-up Mac **Open a file…** control was reached, but the computer-use connection timed out on the chooser. The completed Part 3B import above is from the prior build.
+
+## Gate B preparation · Mac file chooser retest
+
+31 December 2026. The macOS 26.7.5 Debug build from merged `main` at `890d2312` succeeded with Xcode 26.6 (17F113). The original reading state was backed up with a dated SHA-256 record before launch. The test reader wrote its own state under a fresh `CFFIXED_USER_HOME`. The original hash matched before and after the reader quit.
+
+From File Reference, **Find a format → AAC → Open a file…** opened the native macOS chooser. I selected a temporary copy of the bundled `sample.aac`. The sheet changed its Sample selector to **Opened file** and displayed `sample.aac · AAC · 766 bytes · 20 fields · 5 regions`. The import passed.
