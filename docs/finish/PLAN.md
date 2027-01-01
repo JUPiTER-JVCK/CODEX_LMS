@@ -96,7 +96,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 2C | Mac steps in six chapter groups | 0 | done | Part 2C commit |
 | 2D | Correct the text from the results | 2A to 2C | done | Part 2D commit |
 | 3A | Rebuild, full test list | 1, 2 | done | Part 3A commit |
-| 3B | CodexCore tests and the Mac app | 3A | todo | |
+| 3B | CodexCore tests and the Mac app | 3A | done | Part 3B commit |
 | 3C | iPhone and iPad simulator | 3A | todo | |
 | 3D | iOS Simulator S9 and open E129 | 3C | todo | |
 | A | Review, **Gate A**, merge PR 1 | 3B, 3C | todo | |
@@ -124,6 +124,7 @@ Update the row and the log in the same commit as the work. States: `todo` · `do
 | 31 December 2026 | Codex | 2C | Recorded Mac media and inventory results. Safari played the HLS stream. Finder and AVFoundation checked all clips. QuickTime Player checks were partly limited by UI time-outs. Wireshark 5.0 was unavailable. |
 | 31 December 2026 | Codex | 2D | Updated the tested chapters and recorded errata E432 to E434. HTTPS and the unconfirmed desktop steps stay open. Phase 4 consistency passed. |
 | 31 December 2026 | Codex | 3A | Rebuilt the book and ran the full local test list. All checks passed after correcting the Welcome link label and moving an ignored Finder metadata file out of the ImHex folder. The docs sync had no changes. `pub.html` is 15,285,645 bytes. |
+| 31 December 2026 | Codex | 3B | Twenty CodexCore tests passed. Verified the Mac reader and three byte-identical downloads. Fixed and confirmed the native file chooser. Isolated progress survived restart and the original hash matched throughout. |
 
 ## Phase 0: local set-up
 
@@ -417,5 +418,4 @@ Run browser tests one after another. `sound` and `navviz` have failed under load
 ## What was not checked
 
 - None of the commands of Phase 3 was run for this plan. They follow `ci.yml` and the wiki.
-- `CFFIXED_USER_HOME` was not tried with this app.
 - The 25 rows of Phase 4 were not checked one by one against today's chapters. Check each before its outline.
