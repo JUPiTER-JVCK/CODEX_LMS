@@ -1862,7 +1862,7 @@
   },
   {
    "t": "p",
-   "text": "The simulation supports here-documents (`<<` and `<<-`, both expanded and quoted delimiters), `>|` and `setopt NO_CLOBBER`, `find -print0` with `sort -z` and `xargs -0`, `$pipestatus`, and `setopt pipefail`. It follows the order of redirections: `> file 2>&1` puts the errors in the file, `2>&1 > file` leaves them on the screen, and `sort data.txt > data.txt` empties the file before `sort` reads it. It does not know MULTIOS: `echo hi > a.txt > b.txt` writes `hi` only to `b.txt`, and leaves `a.txt` empty."
+   "text": "The simulation supports here-documents (`<<` and `<<-`, both expanded and quoted delimiters, typed across lines at the `heredoc>` prompt), `>|`, `setopt NO_CLOBBER` / `CLOBBER`, `set -o noclobber`, `find -print0` with `sort -z` and `xargs -0`, `$pipestatus` as a 1-indexed array, `setopt pipefail`, and `set -euo pipefail`. It follows the order of redirections: `> file 2>&1` puts the errors in the file, `2>&1 > file` leaves them on the screen, and `sort data.txt > data.txt` empties the file before `sort` reads it. It does not know MULTIOS: `echo hi > a.txt > b.txt` writes `hi` only to `b.txt`, and leaves `a.txt` empty."
   },
   {
    "t": "widget",

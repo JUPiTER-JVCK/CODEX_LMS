@@ -454,10 +454,12 @@ blocks = [
     this HTTPS server and its CA in [Digital Certificates and PKI](#crypto-pki). Until then, the Firefox command at the end of the section is the
     walk-through you can do on your own Mac:'''),
     FILE('fetch.py', '''
-    import ssl, urllib.request
+    import ssl, sys, urllib.request
 
-    ctx = ssl.create_default_context(cafile="ca.crt")      # the lab CA from the chapter on certificates
-    with urllib.request.urlopen("https://localhost:8443/", context=ctx) as r:
+    url = sys.argv[1] if len(sys.argv) > 1 else "https://localhost:8443/"
+    cafile = sys.argv[2] if len(sys.argv) > 2 else "ca.crt"
+    ctx = ssl.create_default_context(cafile=cafile)        # the lab CA or a loopback test cert
+    with urllib.request.urlopen(url, context=ctx) as r:
         print(r.status, r.read().decode().strip())
     print("keylog:", ctx.keylog_filename)                   # set from SSLKEYLOGFILE
     '''),
@@ -509,15 +511,20 @@ blocks = [
     srv.handle_request()
     '''),
     TERM('''
-    # Recorded on macOS 26.7.5 (25G450), OpenSSL 4.1.1, Python 3.12.16
+    # Recorded on macOS 26.7.5 (25G450), OpenSSL 4.1.1, Python 3.15.3, Wireshark/tshark 4.6.9
     $ T=$(mktemp -d)
     $ openssl req -x509 -newkey rsa:2048 -nodes -keyout "$T/key.pem" -out "$T/cert.pem" \\
-        -days 1 -subj "/CN=127.0.0.1" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost"
+        -days 1 -subj "/CN=127.0.0.1" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" 2>/dev/null
     $ python3 loopback_tls.py "$T/cert.pem" "$T/key.pem" > "$T/port.txt" &
+    $ until [ -s "$T/port.txt" ]; do sleep 0.05; done
     $ PORT=$(cat "$T/port.txt")
-    $ SSLKEYLOGFILE="$T/tlskeys.log" python3 -c "import ssl, urllib.request; ctx = ssl.create_default_context(cafile='$T/cert.pem'); r = urllib.request.urlopen('https://127.0.0.1:$PORT/', context=ctx); print(r.status, r.read().decode().strip()); print('keylog:', ctx.keylog_filename)"
+    $ dumpcap -i lo0 -f "tcp port $PORT" -w "$T/loopback.pcapng" -q &
+    $ CAP_PID=$!
+    $ sleep 0.5
+    $ SSLKEYLOGFILE="$T/tlskeys.log" python3 fetch.py "https://127.0.0.1:$PORT/" "$T/cert.pem"
     200 ok from loopback
     keylog: <temp>/tlskeys.log
+    $ sleep 0.3 && kill "$CAP_PID" && wait "$CAP_PID" 2>/dev/null || true
     $ cut -d' ' -f1 "$T/tlskeys.log" | sort | uniq
     #
     CLIENT_HANDSHAKE_TRAFFIC_SECRET
@@ -525,9 +532,16 @@ blocks = [
     EXPORTER_SECRET
     SERVER_HANDSHAKE_TRAFFIC_SECRET
     SERVER_TRAFFIC_SECRET_0
+    $ tshark -r "$T/loopback.pcapng" -Y tls | head -n 4
+        5   0.002697    127.0.0.1 → 127.0.0.1    TLSv1.2 1584 Client Hello
+        7   0.005518    127.0.0.1 → 127.0.0.1    TLSv1.3 2476 Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
+        9   0.006154    127.0.0.1 → 127.0.0.1    TLSv1.3 136 Change Cipher Spec, Application Data
+       11   0.006226    127.0.0.1 → 127.0.0.1    TLSv1.3 197 Application Data
+    $ tshark -r "$T/loopback.pcapng" -o "tls.keylog_file:$T/tlskeys.log" -Y http
+       11   0.006226    127.0.0.1 → 127.0.0.1    HTTP 197 GET / HTTP/1.1
     $ rm -f "$T/tlskeys.log" "$T/key.pem" && rm -rf "$T"
     '''),
-    P('''Delete the key log (`tlskeys.log`) and the disposable private key (`key.pem`) as soon as you finish capturing and inspecting `GET /` in Wireshark.'''),
+    P('''To see the same decryption in the Wireshark app before running the final `rm` line, open `"$T/loopback.pcapng"` in Wireshark (`open -a Wireshark "$T/loopback.pcapng"`), set **Wireshark, Settings, Protocols, TLS, (Pre)-Master-Secret log filename** to `"$T/tlskeys.log"`, and filter for `http`: frame 11 changes from `Application Data` to `GET / HTTP/1.1`. Delete the key log (`tlskeys.log`) and the disposable private key (`key.pem`) as soon as you finish.'''),
     CALLOUT('danger', 'A key log file is a skeleton key', '''Anyone with `keys.log` and your capture can read every logged session: passwords, cookies, messages. Never leave `SSLKEYLOGFILE` set in
     your shell profile, delete the key log after the lab, and never accept a key log or "debugging build" from someone else. Malware has used
     this exact variable to steal sessions.'''),
@@ -949,7 +963,7 @@ terms = [
 
 CHAPTER = chapter('wireshark', 'Wireshark Packet Analysis',
                   'Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector',
-                  'cloud', 150,
+                  'cloud', 155,
                   ['Capture safely on macOS without root, with ring buffers for long captures',
                    'Write precise display filters, including multi-value fields, sets, CIDR, contains and matches',
                    'Use Follow TCP Stream, Conversations, Endpoints, Protocol Hierarchy and Expert Information, in Wireshark and tshark',

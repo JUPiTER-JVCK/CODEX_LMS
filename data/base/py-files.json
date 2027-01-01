@@ -1315,26 +1315,19 @@
   },
   {
    "t": "p",
-   "text": "Two file mistakes show up quickly in real scripts (both verified on Python 3.12.16 with disposable files):"
+   "text": "One file mistake shows up quickly when you run a script from a different folder: calling `open(\"items.txt\")` with a relative path looks in your **current working directory**, not next to the script, and fails with `FileNotFoundError`. Anchor the path to the script with `Path(__file__).resolve().parent / \"items.txt\"` instead."
   },
   {
-   "t": "ul",
-   "items": [
-    {
-     "text": "**Opening a relative path from the wrong working folder.** Calling `open(\"items.txt\")` fails with `FileNotFoundError: [Errno 2] No such file or directory: 'items.txt'` if you run the script from another folder. Anchor the path with `Path(__file__).resolve().parent / \"items.txt\"`.",
-     "children": []
-    },
-    {
-     "text": "**Opening an existing file with `\"w\"` before your code is ready to write.** `open(path, \"w\")` truncates the file immediately—even if an exception is raised inside the `with` block before `write()` runs. Build the new content first or write to a temporary file and rename it into place.",
-     "children": []
-    }
-   ]
+   "t": "code",
+   "lang": "sh",
+   "attrs": {},
+   "code": "T=$(mktemp -d)\nmkdir -p \"$T/app\" \"$T/other\"\nprintf 'alpha\\n' > \"$T/app/items.txt\"\nprintf 'print(open(\"items.txt\").read().strip())\\n' > \"$T/app/read_rel.py\"\n(cd \"$T/other\" && python3 \"$T/app/read_rel.py\" 2>&1)\nrm -rf \"$T\""
   },
   {
    "t": "code",
    "lang": "text",
    "attrs": {},
-   "code": "# Recorded on macOS 26.7.5 (25G450), Python 3.12.16\n# 1) Wrong working folder:\nFileNotFoundError: [Errno 2] No such file or directory: 'items.txt'\n# 2) Opening with \"w\" then raising before write():\nbefore: 'alpha\\nbeta\\n'\nafter failed w: ''"
+   "code": "# Recorded on macOS 26.7.5 (25G450), Python 3.15.3\nTraceback (most recent call last):\n  File \"<temp>/app/read_rel.py\", line 1, in <module>\n    print(open(\"items.txt\").read().strip())\n          ~~~~^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'items.txt'"
   },
   {
    "t": "h",

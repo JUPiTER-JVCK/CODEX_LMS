@@ -3514,7 +3514,7 @@
    "t": "code",
    "lang": "sh",
    "attrs": {},
-   "code": "T=$(mktemp -d)\nmkdir -p \"$T/proj\" \"$T/other\"\nprintf 'port 80\\nport 443\\n' > \"$T/proj/ports.txt\"\nprintf '#!/bin/zsh\\nwc -l < ports.txt\\n' > \"$T/proj/check_rel.zsh\"\nchmod +x \"$T/proj/check_rel.zsh\"\n(cd \"$T/other\" && env -i PATH=/usr/bin:/bin /bin/zsh \"$T/proj/check_rel.zsh\" 2>&1; echo \"exit=$?\")\n\nprintf '#!/bin/zsh\\nscript_dir=${0:A:h}\\nwc -l < \"$script_dir/ports.txt\"\\n' > \"$T/proj/check_abs.zsh\"\nchmod +x \"$T/proj/check_abs.zsh\"\n(cd \"$T/other\" && env -i PATH=/usr/bin:/bin /bin/zsh \"$T/proj/check_abs.zsh\" 2>&1; echo \"exit=$?\")\nrm -rf \"$T\""
+   "code": "T=$(mktemp -d)\nmkdir -p \"$T/proj\" \"$T/other\"\nprintf 'port 80\\nport 443\\n' > \"$T/proj/ports.txt\"\nprintf '#!/bin/zsh\\nwc -l < ports.txt\\n' > \"$T/proj/check_rel.zsh\"\nchmod +x \"$T/proj/check_rel.zsh\"\necho \"-- relative from other cwd --\"\n(cd \"$T/other\" && env -i PATH=/usr/bin:/bin /bin/zsh \"$T/proj/check_rel.zsh\" 2>&1; echo \"exit=$?\")\n\nprintf '#!/bin/zsh\\nscript_dir=${0:A:h}\\nwc -l < \"$script_dir/ports.txt\"\\n' > \"$T/proj/check_abs.zsh\"\nchmod +x \"$T/proj/check_abs.zsh\"\necho \"-- absolute via script_dir from other cwd --\"\n(cd \"$T/other\" && env -i PATH=/usr/bin:/bin /bin/zsh \"$T/proj/check_abs.zsh\" 2>&1; echo \"exit=$?\")\nrm -rf \"$T\""
   },
   {
    "t": "code",

@@ -379,7 +379,7 @@
    "title": "zsh Fundamentals",
    "sub": "How the shell reads a line, finds a program, expands what you type, remembers it and starts up",
    "part": "zsh",
-   "time": 100,
+   "time": 105,
    "level": "core",
    "sections": [
     {
@@ -8028,7 +8028,7 @@
    "sub": "Master display filters, follow conversations, read statistics, investigate clear-text credentials, scans, ARP spoofing, DNS exfiltration and TLS, and teach Wireshark a new protocol with a Lua dissector",
    "part": "net",
    "section": "Seeing traffic",
-   "time": 150,
+   "time": 155,
    "level": "intermediate",
    "sections": [
     {
@@ -11342,7 +11342,7 @@
    "sub": "Treat a page as a live tree of objects you can query, rewrite and wire to events, without opening an XSS hole",
    "part": "web",
    "section": "JavaScript and the browser",
-   "time": 205,
+   "time": 210,
    "level": "intermediate",
    "sections": [
     {

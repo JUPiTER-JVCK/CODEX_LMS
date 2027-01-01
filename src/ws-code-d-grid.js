@@ -316,7 +316,11 @@
       '<label class="cxg-spd">Speed <select aria-label="Speed"><option value="520">Slow</option><option value="260" selected>Normal</option><option value="90">Fast</option></select></label></div></div></div>' +
       '<div class="cxg-res" aria-live="polite"></div>' +
       '<details class="cxg-ref"><summary>Bit’s commands</summary><div class="cxg-refb"></div></details>' +
-      (def.hint ? '<details class="cxg-hint"><summary>Hint</summary><div>' + K.inl(def.hint) + '</div></details>' : '') +
+      (Array.isArray(def.hint) && def.hint.length
+        ? '<details class="cxg-hint"><summary>Hint</summary><div>' + K.inl(def.hint[0]) +
+          (def.hint[1] ? '<details class="cxg-hint" style="margin-top:8px"><summary>Another hint (shape)</summary><div>' + K.inl(def.hint[1]) + '</div></details>' : '') +
+          '</div></details>'
+        : (def.hint ? '<details class="cxg-hint"><summary>Hint</summary><div>' + K.inl(def.hint) + '</div></details>' : '')) +
       '<details class="cxg-sol"><summary>Show a solution</summary><div class="cxg-solb"></div></details>';
     root.querySelector('.cxs-sw').appendChild(C.switcher(root, { noBoth: true }));
     var svg = root.querySelector('svg'), itsG = root.querySelector('.cxg-its'), bit = root.querySelector('.cxg-bit'), bitR = root.querySelector('.cxg-bit-r'),

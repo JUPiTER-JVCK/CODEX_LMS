@@ -83,6 +83,40 @@ var SIM = (function () {
   function hasGlob(p) { return /[*?]|\[[^\]]+\]/.test(p.replace(/\\./g, '')); }
   function esc(s) { return s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); }
 
+  function utf8Encode(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var cp = str.charCodeAt(i);
+      if (cp >= 0xd800 && cp <= 0xdbff && i + 1 < str.length) {
+        var lo = str.charCodeAt(i + 1);
+        if (lo >= 0xdc00 && lo <= 0xdfff) { cp = ((cp - 0xd800) << 10) + (lo - 0xdc00) + 0x10000; i++; }
+      }
+      if (cp < 0x80) out.push(cp);
+      else if (cp < 0x800) out.push(0xc0 | (cp >> 6), 0x80 | (cp & 0x3f));
+      else if (cp < 0x10000) out.push(0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+      else out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+    }
+    return out;
+  }
+  function utf8Decode(bytes) {
+    var out = '', i = 0, n = bytes.length;
+    while (i < n) {
+      var b0 = bytes[i++];
+      if (b0 < 0x80) { out += String.fromCharCode(b0); continue; }
+      var cp = 0xfffd;
+      if ((b0 & 0xe0) === 0xc0 && i < n && (bytes[i] & 0xc0) === 0x80) {
+        cp = ((b0 & 0x1f) << 6) | (bytes[i++] & 0x3f);
+      } else if ((b0 & 0xf0) === 0xe0 && i + 1 < n && (bytes[i] & 0xc0) === 0x80 && (bytes[i + 1] & 0xc0) === 0x80) {
+        cp = ((b0 & 0x0f) << 12) | ((bytes[i++] & 0x3f) << 6) | (bytes[i++] & 0x3f);
+      } else if ((b0 & 0xf8) === 0xf0 && i + 2 < n && (bytes[i] & 0xc0) === 0x80 && (bytes[i + 1] & 0xc0) === 0x80 && (bytes[i + 2] & 0xc0) === 0x80) {
+        cp = ((b0 & 0x07) << 18) | ((bytes[i++] & 0x3f) << 12) | ((bytes[i++] & 0x3f) << 6) | (bytes[i++] & 0x3f);
+      }
+      if (cp > 0xffff) { cp -= 0x10000; out += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff)); }
+      else out += String.fromCharCode(cp);
+    }
+    return out;
+  }
+
   /* ---------- tokenizer ---------- */
   function findClose(s, i, open, close) { // s[i] is the char after the opener; returns index of the matching closer
     var d = 1;
@@ -97,23 +131,24 @@ var SIM = (function () {
     return -1;
   }
   var OPS = ['&&', '||', '|&', '<<<', '<<-', '<<', '>>', '2>&1', '&>>', '&>', '2>>', '2>', '1>', '>|', '<(', ';', '|', '>', '<', '(', ')', '&'];
-  function tokenize(s) {
-    var toks = [], i = 0, n = s.length, pending = [];
+  function tokenize(s, state) {
+    var toks = [], i = 0, n = s.length, pending = [], open = [];
     while (i < n) {
       var c = s[i];
       if (c === ' ' || c === '\t') { i++; continue; }
       if (c === '\n') {
         i++;
         while (pending.length) {
-          var hd = pending.shift(), body = '';
+          var hd = pending.shift(), body = '', closed = false;
           while (i < n) {
             var nl = s.indexOf('\n', i), ln = nl < 0 ? s.slice(i) : s.slice(i, nl);
             var chk = hd.strip ? ln.replace(/^\t+/, '') : ln;
             i = nl < 0 ? n : nl + 1;
-            if (chk === hd.delim) break;
+            if (chk === hd.delim) { closed = true; break; }
             body += (hd.strip ? ln.replace(/^\t+/, '') : ln) + '\n';
           }
           hd.tok.hd = body;
+          if (!closed) open.push({ delim: hd.delim, strip: hd.strip });
         }
         toks.push({ op: ';' }); continue;
       }
@@ -171,7 +206,16 @@ var SIM = (function () {
       flush();
       if (parts.length) toks.push({ w: parts });
     }
+    if (state) {
+      pending.forEach(function (hd) { open.push({ delim: hd.delim, strip: hd.strip }); });
+      state.open = open;
+    }
     return toks;
+  }
+  function pendingHeredocs(s) {
+    var st = { open: [] };
+    try { tokenize(s, st); } catch (e) { return []; }
+    return st.open;
   }
 
   /* ---------- parser ---------- */
@@ -265,7 +309,18 @@ var SIM = (function () {
     this.vars = {};
     this.status = 0; this.pipestatus = []; this.opts = {}; this.history = []; this.fd = 10; this.aliases = {}; this.depth = 0; this.steps = 0;
   }
-  Shell.prototype.get = function (k) {
+  Shell.prototype.isSet = function (k) {
+    if (k === '?' || k === 'pipestatus' || k === '$' || k === '#' || k === '@' || k === '*' || k === 'RANDOM' || k === 'PWD' || k === 'HOSTNAME' || k === 'HOST') return true;
+    if (/^\d+$/.test(k)) return k === '0' || +k <= (this.args || []).length;
+    return (k in this.vars) || (k in this.env);
+  };
+  Shell.prototype.getPipeStatus = function (idxExpr) {
+    var ps = this.pipestatus || [];
+    var idx = this.arith(idxExpr);
+    if (idx < 0) idx = ps.length + idx + 1;
+    return (idx >= 1 && idx <= ps.length) ? String(ps[idx - 1]) : '';
+  };
+  Shell.prototype.get = function (k, allowUnset) {
     if (k === '?') return String(this.status);
     if (k === 'pipestatus') return (this.pipestatus || []).join(' ');
     if (k === '$') return '4242';
@@ -277,6 +332,7 @@ var SIM = (function () {
     if (k === 'HOSTNAME' || k === 'HOST') return 'macbook.local';
     if (k in this.vars) return this.vars[k];
     if (k in this.env) return this.env[k];
+    if (this.opts.nounset && !allowUnset) throw fail(k + ': parameter not set', 1);
     return '';
   };
   Shell.prototype.abs = function (p) { return this.fs.norm(p, this.cwd); };
@@ -306,12 +362,28 @@ var SIM = (function () {
     if (++this.steps > 200000) throw fail('too much work for the simulator');
     var self = this;
     switch (n.t) {
-      case 'list': { var o = '', e = ''; n.items.forEach(function (it) { var r = self.exec(it, io); o += r.out; e += r.err; }); return { out: o, err: e }; }
+      case 'list': {
+        var o = '', e = '';
+        for (var li = 0; li < n.items.length; li++) {
+          var r0 = self.exec(n.items[li], io);
+          o += r0.out; e += r0.err;
+          if (self.opts.errexit && !self.inCond && self.status !== 0) break;
+        }
+        return { out: o, err: e };
+      }
       case 'andor': {
+        var prevCond = this.inCond;
+        if (n.rest.length) this.inCond = true;
         var r = this.exec(n.first, io), o2 = r.out, e2 = r.err;
+        this.inCond = prevCond;
         for (var i = 0; i < n.rest.length; i++) {
           var op = n.rest[i][0];
-          if ((op === '&&' && this.status === 0) || (op === '||' && this.status !== 0)) { var r2 = this.exec(n.rest[i][1], io); o2 += r2.out; e2 += r2.err; }
+          if ((op === '&&' && this.status === 0) || (op === '||' && this.status !== 0)) {
+            if (i < n.rest.length - 1) this.inCond = true;
+            var r2 = this.exec(n.rest[i][1], io);
+            this.inCond = prevCond;
+            o2 += r2.out; e2 += r2.err;
+          }
         }
         return { out: o2, err: e2 };
       }
@@ -322,16 +394,22 @@ var SIM = (function () {
         var out = '', er = '', plan = this.openRedirs(n.redirs);
         for (var k = 0; k < items.length; k++) {
           this.vars[n.v] = items[k]; var rb = this.exec(n.body, io); out += rb.out; er += rb.err; if (this.brk) { this.brk = 0; break; }
+          if (this.opts.errexit && !this.inCond && this.status !== 0) break;
         }
         return this.redirOut({ out: out, err: er }, n.redirs, plan);
       }
       case 'while': {
-        var wo = '', we = '', guard = 0;
-        while (guard++ < 10000) { var rc = this.exec(n.cond, io); wo += rc.out; we += rc.err; var okc = this.status === 0; if (n.neg) okc = !okc; if (!okc) break; var rb2 = this.exec(n.body, io); wo += rb2.out; we += rb2.err; }
+        var wo = '', we = '', guard = 0, prevC = this.inCond;
+        while (guard++ < 10000) {
+          this.inCond = true; var rc = this.exec(n.cond, io); this.inCond = prevC;
+          wo += rc.out; we += rc.err; var okc = this.status === 0; if (n.neg) okc = !okc; if (!okc) break;
+          var rb2 = this.exec(n.body, io); wo += rb2.out; we += rb2.err;
+          if (this.opts.errexit && !this.inCond && this.status !== 0) break;
+        }
         return { out: wo, err: we };
       }
       case 'if': {
-        var rc2 = this.exec(n.c, io), res;
+        var prevCi = this.inCond; this.inCond = true; var rc2 = this.exec(n.c, io); this.inCond = prevCi; var res;
         if (this.status === 0) res = this.exec(n.th, io); else if (n.el) res = this.exec(n.el, io); else { res = { out: '', err: '' }; this.status = 0; }
         return { out: rc2.out + res.out, err: rc2.err + res.err };
       }
@@ -363,7 +441,19 @@ var SIM = (function () {
       if (rd.op === '<<<') { plan.inp = self.expandWord(rd.w, true).join(' ') + '\n'; plan.hasIn = 1; return; }
       if (rd.op === '<<' || rd.op === '<<-') {
         var txt = rd.hd || '';
-        plan.inp = rd.quoted ? txt : self.expandWord([{ q: '"', s: txt }], true).join(' ');
+        if (rd.quoted) { plan.inp = txt; }
+        else {
+          var pre = '';
+          for (var hi = 0; hi < txt.length; hi++) {
+            if (txt[hi] === '\\') {
+              var nx = txt[hi + 1];
+              if (nx === '\n') { hi++; continue; }
+              if (nx === '$' || nx === '`' || nx === '\\') { pre += '\u0001' + nx; hi++; continue; }
+            }
+            pre += txt[hi];
+          }
+          plan.inp = self.expandWord([{ q: '"', s: pre }], true).join(' ');
+        }
         plan.hasIn = 1; return;
       }
       if (rd.op === '2>&1') { plan.err = copy(plan.out); return; }
@@ -390,10 +480,21 @@ var SIM = (function () {
     return { out: out, err: err };
   };
   Shell.prototype.withRedirs = function (redirs, io, fn) {
-    var plan = this.openRedirs(redirs);
+    var plan;
+    try {
+      plan = this.openRedirs(redirs);
+    } catch (e) {
+      if (e && e.sim) { this.status = e.code || 1; return { out: '', err: 'zsh: ' + e.message + '\n' }; }
+      throw e;
+    }
     var inp = plan.hasIn ? plan.inp : io.in;
     var r = fn({ in: inp, tty: io.tty && !(redirs || []).length });
-    return this.redirOut(r, redirs, plan);
+    try {
+      return this.redirOut(r, redirs, plan);
+    } catch (e) {
+      if (e && e.sim) { this.status = e.code || 1; return { out: '', err: 'zsh: ' + e.message + '\n' }; }
+      throw e;
+    }
   };
   Shell.prototype.fsWrite = function (ab, data, append) {
     if (ab === '/dev/null') return;
@@ -476,7 +577,7 @@ var SIM = (function () {
       }
       if (p.q === "'") { cur.s += p.s; cur.pat += p.esc ? p.s.replace(/[*?\[\]\\]/g, '\\$&') : p.s.replace(/[*?\[\]\\]/g, '\\$&'); cur.has = true; return; }
       var s = p.s, q = p.q === '"';
-      if (p.q === '' && p.s.indexOf('$') < 0 && p.s.indexOf('~') < 0) { // fast path
+      if (p.q === '' && p.s.indexOf('$') < 0 && p.s.indexOf('~') < 0 && p.s.indexOf('`') < 0) { // fast path
         cur.s += s; cur.pat += s; cur.has = true; return;
       }
       var i = 0, buf = '';
@@ -485,6 +586,21 @@ var SIM = (function () {
       while (i < s.length) {
         var c = s[i];
         if (c === '\u0001') { buf += s[i + 1]; i += 2; continue; }
+        if (c === '`') {
+          var bt = i + 1, innerBt = '';
+          while (bt < s.length && s[bt] !== '`') {
+            if (s[bt] === '\u0001' && (s[bt + 1] === '$' || s[bt + 1] === '`' || s[bt + 1] === '\\')) { innerBt += s[bt + 1]; bt += 2; continue; }
+            if (s[bt] === '\\' && (s[bt + 1] === '$' || s[bt + 1] === '`' || s[bt + 1] === '\\')) { innerBt += s[bt + 1]; bt += 2; continue; }
+            innerBt += s[bt++];
+          }
+          if (bt < s.length) {
+            if (buf) { emit(buf, false); buf = ''; }
+            var rBt = self.exec(parseTokens(tokenize(innerBt)), { in: '' });
+            self.errBuf = (self.errBuf || '') + rBt.err;
+            emit(rBt.out.replace(/\n+$/, ''), !q);
+            i = bt + 1; continue;
+          }
+        }
         if (c === '$') {
           var nx = s[i + 1];
           if (nx === '(' && s[i + 2] === '(') {
@@ -504,6 +620,8 @@ var SIM = (function () {
             var e3 = findClose(s, i + 2, '{', '}'); var body = s.slice(i + 2, e3); if (buf) { emit(buf, false); buf = ''; }
             emit(self.paramExp(body), false); i = e3 + 1; continue;
           }
+          var ma = /^pipestatus\[([^\]]+)\]/.exec(s.slice(i + 1));
+          if (ma) { if (buf) { emit(buf, false); buf = ''; } emit(self.getPipeStatus(ma[1]), false); i += 1 + ma[0].length; continue; }
           var m = /^[A-Za-z_][A-Za-z0-9_]*|^[0-9]|^[?$#@*]/.exec(s.slice(i + 1));
           if (m) { if (buf) { emit(buf, false); buf = ''; } var val = self.get(m[0]); if ((m[0] === '@' || m[0] === '*') && q) emit(val, false); else emit(val, false); i += 1 + m[0].length; continue; }
         }
@@ -527,9 +645,11 @@ var SIM = (function () {
   };
   Shell.prototype.paramExp = function (b) {
     var m;
+    if (b === '#pipestatus') return String((this.pipestatus || []).length);
+    if ((m = /^pipestatus\[([^\]]+)\]$/.exec(b))) return this.getPipeStatus(m[1]);
     if ((m = /^#(.+)$/.exec(b))) return String(this.get(m[1]).length);
     if ((m = /^([A-Za-z_][A-Za-z0-9_]*)(:-|:=|-|=|:\+|\+|:\?)(.*)$/.exec(b))) {
-      var v = this.get(m[1]), set = v !== '', op = m[2], w = m[3];
+      var v = this.get(m[1], true), set = v !== '', op = m[2], w = m[3];
       if (op === ':-' || op === '-') return set ? v : w;
       if (op === ':=' || op === '=') { if (!set) this.vars[m[1]] = w; return set ? v : w; }
       if (op === ':+' || op === '+') return set ? w : '';
@@ -642,7 +762,7 @@ var SIM = (function () {
     return { f: f, rest: rest };
   }
 
-  return { FS: FS, Shell: Shell, CMDS: CMDS, HOME: HOME, NOW: NOW, MON: MON, util: { inputs: inputs, lines: lines, joinL: joinL, pad: pad, padR: padR, flags: flags, fail: fail, esc: esc, globRe: globRe, tokenize: tokenize, parseTokens: parseTokens, findClose: findClose } };
+  return { FS: FS, Shell: Shell, CMDS: CMDS, HOME: HOME, NOW: NOW, MON: MON, util: { inputs: inputs, lines: lines, joinL: joinL, pad: pad, padR: padR, flags: flags, fail: fail, esc: esc, globRe: globRe, tokenize: tokenize, parseTokens: parseTokens, findClose: findClose, pendingHeredocs: pendingHeredocs, utf8Encode: utf8Encode, utf8Decode: utf8Decode } };
 })();
 
 
@@ -1264,20 +1384,63 @@ var SIM = (function () {
   };
   C.unset = function (a, c) { a.forEach(function (k) { delete c.env[k]; delete c.sh.vars[k]; }); return {}; };
   C.alias = function (a, c) { if (!a.length) return { out: Object.keys(c.sh.aliases).map(function (k) { return k + "='" + c.sh.aliases[k] + "'"; }).join('\n') + (Object.keys(c.sh.aliases).length ? '\n' : '') }; a.forEach(function (x) { var i = x.indexOf('='); if (i > 0) c.sh.aliases[x.slice(0, i)] = x.slice(i + 1); }); return {}; };
-  C.set = function () { return {}; };
+  function setShellOpt(sh, rawName, val) {
+    var nm = String(rawName || '').toLowerCase().replace(/[_-]/g, '');
+    if (nm === 'noclobber') { sh.opts.noclobber = !!val; return true; }
+    if (nm === 'clobber') { sh.opts.noclobber = !val; return true; }
+    if (nm === 'pipefail') { sh.opts.pipefail = !!val; return true; }
+    if (nm === 'errexit') { sh.opts.errexit = !!val; return true; }
+    if (nm === 'nounset') { sh.opts.nounset = !!val; return true; }
+    if (nm === 'nonomatch') { sh.opts.nonomatch = !!val; return true; }
+    if (nm === 'nomatch') { sh.opts.nonomatch = !val; return true; }
+    return false;
+  }
+  C.set = function (a, c) {
+    if (!a.length) return {};
+    var i = 0;
+    while (i < a.length) {
+      var tok = a[i];
+      if (tok === '--') { c.sh.args = a.slice(i + 1); return {}; }
+      if ((tok[0] === '-' || tok[0] === '+') && tok.length > 1) {
+        var enable = tok[0] === '-';
+        for (var j = 1; j < tok.length; j++) {
+          var ch = tok[j];
+          if (ch === 'o') {
+            var optName = tok.slice(j + 1) || a[++i];
+            if (!optName) return { err: 'set: option requires an argument -- o\n', code: 1 };
+            if (!setShellOpt(c.sh, optName, enable)) return { err: 'set: ' + optName + ': not supported in the simulation\n', code: 1 };
+            break;
+          }
+          if (ch === 'e') { c.sh.opts.errexit = enable; }
+          else if (ch === 'u') { c.sh.opts.nounset = enable; }
+          else if (ch === 'C') { c.sh.opts.noclobber = enable; }
+          else return { err: 'set: -' + ch + ': not supported in the simulation\n', code: 1 };
+        }
+        i++; continue;
+      }
+      c.sh.args = a.slice(i);
+      return {};
+    }
+    return {};
+  };
   C.setopt = function (a, c) {
-    a.forEach(function (o) {
-      var nm = o.toLowerCase().replace(/_/g, '');
-      if (nm.indexOf('no') === 0 && nm !== 'noclobber') c.sh.opts[nm.slice(2)] = false;
-      else c.sh.opts[nm] = true;
-    });
+    for (var i = 0; i < a.length; i++) {
+      var o = a[i], nm = o.toLowerCase().replace(/[_-]/g, ''), ok;
+      if (nm === 'noclobber' || nm === 'nonomatch') ok = setShellOpt(c.sh, nm, true);
+      else if (nm.indexOf('no') === 0) ok = setShellOpt(c.sh, nm.slice(2), false);
+      else ok = setShellOpt(c.sh, nm, true);
+      if (!ok) return { err: 'setopt: ' + o + ': not supported in the simulation\n', code: 1 };
+    }
     return {};
   };
   C.unsetopt = function (a, c) {
-    a.forEach(function (o) {
-      var nm = o.toLowerCase().replace(/_/g, '');
-      c.sh.opts[nm] = false;
-    });
+    for (var i = 0; i < a.length; i++) {
+      var o = a[i], nm = o.toLowerCase().replace(/[_-]/g, ''), ok;
+      if (nm === 'noclobber' || nm === 'nonomatch') ok = setShellOpt(c.sh, nm, false);
+      else if (nm.indexOf('no') === 0) ok = setShellOpt(c.sh, nm.slice(2), true);
+      else ok = setShellOpt(c.sh, nm, false);
+      if (!ok) return { err: 'unsetopt: ' + o + ': not supported in the simulation\n', code: 1 };
+    }
     return {};
   };
   C.join = function (a, c) {
@@ -1285,6 +1448,26 @@ var SIM = (function () {
     if (p.rest.length < 2) return { err: 'usage: join [options] file1 file2\n', code: 2 };
     var sep = p.f.t !== undefined ? p.f.t : null;
     var f1 = (p.f['1'] ? +p.f['1'] : 1) - 1, f2 = (p.f['2'] ? +p.f['2'] : 1) - 1;
+    var unp1 = false, unp2 = false, suppressPaired = false;
+    (p.f.a || []).forEach(function (x) {
+      if (x === '1') unp1 = true; else if (x === '2') unp2 = true;
+      else throw fail('invalid file number: ' + x);
+    });
+    (p.f.v || []).forEach(function (x) {
+      suppressPaired = true;
+      if (x === '1') unp1 = true; else if (x === '2') unp2 = true;
+      else throw fail('invalid file number: ' + x);
+    });
+    var emptyStr = p.f.e !== undefined ? p.f.e : '';
+    var outSpec = null;
+    if (p.f.o !== undefined) {
+      outSpec = p.f.o.split(/[,\s]+/).filter(Boolean).map(function (tok) {
+        if (tok === '0') return { file: 0, idx: 0 };
+        var m = /^([12])\.(\d+)$/.exec(tok);
+        if (!m || +m[2] < 1) throw fail('invalid field spec: ' + tok);
+        return { file: +m[1], idx: +m[2] - 1 };
+      });
+    }
     function rd(path) {
       if (path === '-') return c.in;
       var txt = c.fs.read(c.sh.abs(path));
@@ -1294,18 +1477,40 @@ var SIM = (function () {
     var l1 = lines(rd(p.rest[0])), l2 = lines(rd(p.rest[1]));
     function splitF(line) { return sep !== null ? line.split(sep) : line.trim().split(/\s+/); }
     var outSep = sep !== null ? sep : ' ';
-    var map2 = {};
-    l2.forEach(function (ln) { var fs_ = splitF(ln), k = fs_[f2] || ''; (map2[k] = map2[k] || []).push(fs_); });
-    var out = [];
-    l1.forEach(function (ln) {
-      var fs1 = splitF(ln), k = fs1[f1] || '', hits = map2[k];
-      if (!hits) return;
-      var rest1 = fs1.filter(function (_, i) { return i !== f1; });
-      hits.forEach(function (fs2) {
-        var rest2 = fs2.filter(function (_, i) { return i !== f2; });
-        out.push([k].concat(rest1, rest2).join(outSep));
-      });
-    });
+    var r1 = l1.map(function (ln) { var fs_ = splitF(ln); return { k: fs_[f1] || '', f: fs_ }; });
+    var r2 = l2.map(function (ln) { var fs_ = splitF(ln); return { k: fs_[f2] || '', f: fs_ }; });
+    function fmtRow(key, fs1, fs2) {
+      if (outSpec) {
+        return outSpec.map(function (sp) {
+          if (sp.file === 0) return key;
+          var src = sp.file === 1 ? fs1 : fs2;
+          return (src && sp.idx < src.length && src[sp.idx] !== '') ? src[sp.idx] : emptyStr;
+        }).join(outSep);
+      }
+      var cols = [key];
+      if (fs1) cols = cols.concat(fs1.filter(function (_, idx) { return idx !== f1; }));
+      if (fs2) cols = cols.concat(fs2.filter(function (_, idx) { return idx !== f2; }));
+      return cols.join(outSep);
+    }
+    var out = [], i = 0, j = 0;
+    while (i < r1.length && j < r2.length) {
+      if (r1[i].k < r2[j].k) {
+        if (unp1) out.push(fmtRow(r1[i].k, r1[i].f, null));
+        i++;
+      } else if (r2[j].k < r1[i].k) {
+        if (unp2) out.push(fmtRow(r2[j].k, null, r2[j].f));
+        j++;
+      } else {
+        var k = r1[i].k, g1 = [], g2 = [];
+        while (i < r1.length && r1[i].k === k) g1.push(r1[i++].f);
+        while (j < r2.length && r2[j].k === k) g2.push(r2[j++].f);
+        if (!suppressPaired) {
+          g1.forEach(function (fs1) { g2.forEach(function (fs2) { out.push(fmtRow(k, fs1, fs2)); }); });
+        }
+      }
+    }
+    while (i < r1.length) { if (unp1) out.push(fmtRow(r1[i].k, r1[i].f, null)); i++; }
+    while (j < r2.length) { if (unp2) out.push(fmtRow(r2[j].k, null, r2[j].f)); j++; }
     return { out: joinL(out) };
   };
   C.fold = function (a, c) {
@@ -1313,22 +1518,41 @@ var SIM = (function () {
     if (!(w > 0)) return { err: 'fold: illegal width\n', code: 1 };
     var r = inputs(p.rest, c, 'fold'), ls = lines(r.texts.map(function (t) { return t.text; }).join('')), out = [];
     ls.forEach(function (line) {
-      if (line.length <= w) { out.push(line); return; }
-      var pos = 0;
-      while (pos < line.length) {
-        if (pos + w >= line.length) { out.push(line.slice(pos)); break; }
-        var chunk = line.slice(pos, pos + w);
-        if (p.f.s) {
-          var sp = Math.max(chunk.lastIndexOf(' '), chunk.lastIndexOf('\t'));
-          if (sp >= 0) { out.push(line.slice(pos, pos + sp + 1)); pos += sp + 1; continue; }
+      if (!p.f.b) {
+        if (line.length <= w) { out.push(line); return; }
+        var pos = 0;
+        while (pos < line.length) {
+          if (pos + w >= line.length) { out.push(line.slice(pos)); break; }
+          var chunk = line.slice(pos, pos + w);
+          if (p.f.s) {
+            var sp = Math.max(chunk.lastIndexOf(' '), chunk.lastIndexOf('\t'));
+            if (sp >= 0) { out.push(line.slice(pos, pos + sp + 1)); pos += sp + 1; continue; }
+          }
+          out.push(chunk); pos += w;
         }
-        out.push(chunk); pos += w;
+      } else {
+        var chars = Array.from(line), idx = 0;
+        if (!chars.length) { out.push(''); return; }
+        while (idx < chars.length) {
+          var bytes = 0, end = idx, lastSp = -1;
+          while (end < chars.length) {
+            var bl = U.utf8Encode(chars[end]).length;
+            if (bytes + bl > w && end > idx) break;
+            bytes += bl;
+            if (chars[end] === ' ' || chars[end] === '\t') lastSp = end;
+            end++;
+          }
+          if (end < chars.length && p.f.s && lastSp >= idx) end = lastSp + 1;
+          out.push(chars.slice(idx, end).join(''));
+          idx = end;
+        }
       }
     });
     return { out: joinL(out), err: r.err };
   };
   C.fmt = function (a, c) {
     var p = flags(a, 'w:p:s'), w = p.f.w !== undefined ? +p.f.w : 75;
+    if (p.f.p !== undefined) return { err: 'fmt: -p is not supported in the simulation\n', code: 1 };
     if (!(w > 0)) return { err: 'fmt: illegal width\n', code: 1 };
     var r = inputs(p.rest, c, 'fmt'), ls = lines(r.texts.map(function (t) { return t.text; }).join('')), out = [], words = [];
     function flush() {
@@ -1342,7 +1566,13 @@ var SIM = (function () {
     }
     ls.forEach(function (line) {
       if (line.trim() === '') { flush(); out.push(''); }
-      else line.trim().split(/\s+/).forEach(function (wd) { words.push(wd); });
+      else if (p.f.s) {
+        flush();
+        line.trim().split(/\s+/).forEach(function (wd) { words.push(wd); });
+        flush();
+      } else {
+        line.trim().split(/\s+/).forEach(function (wd) { words.push(wd); });
+      }
     });
     flush();
     return { out: joinL(out), err: r.err };
@@ -1350,12 +1580,22 @@ var SIM = (function () {
   C.xxd = function (a, c) {
     var p = flags(a, 'prl:g:c:'), r = inputs(p.rest, c, 'xxd'), raw = r.texts.map(function (t) { return t.text; }).join('');
     if (p.f.r) {
-      var hex = raw.replace(/[^0-9a-fA-F]/g, ''), s = '';
-      for (var i = 0; i + 1 < hex.length; i += 2) s += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16));
-      return { out: s, err: r.err };
+      var hex = '';
+      if (p.f.p) {
+        hex = raw.replace(/[^0-9a-fA-F]/g, '');
+      } else {
+        lines(raw).forEach(function (ln) {
+          var m = /^\s*[0-9a-fA-F]+:\s*(.*)$/.exec(ln);
+          if (!m) return;
+          var body = m[1].split('  ')[0];
+          hex += body.replace(/[^0-9a-fA-F]/g, '');
+        });
+      }
+      var dec = [];
+      for (var i = 0; i + 1 < hex.length; i += 2) dec.push(parseInt(hex.slice(i, i + 2), 16));
+      return { out: U.utf8Decode(dec), err: r.err };
     }
-    var bytes = [];
-    for (var j = 0; j < raw.length; j++) bytes.push(raw.charCodeAt(j) & 0xff);
+    var bytes = U.utf8Encode(raw);
     if (p.f.l !== undefined) bytes = bytes.slice(0, +p.f.l);
     var hx = function (b) { return ('0' + b.toString(16)).slice(-2); };
     if (p.f.p) return { out: bytes.map(hx).join('') + (bytes.length ? '\n' : ''), err: r.err };
@@ -1382,22 +1622,24 @@ var SIM = (function () {
     var raw = p.f.i ? (c.fs.read(c.sh.abs(p.f.i)) || '') : (p.rest.length ? inputs(p.rest, c, 'base64').texts.map(function (t) { return t.text; }).join('') : c.in);
     var res = '';
     if (p.f.d || p.f.D) {
-      var clean = raw.replace(/\s+/g, '');
+      var clean = raw.replace(/\s+/g, ''), dec = [];
       for (var i = 0; i < clean.length; i += 4) {
         var c1 = B64.indexOf(clean[i]), c2 = B64.indexOf(clean[i + 1]);
         var c3 = clean[i + 2] === '=' ? -1 : B64.indexOf(clean[i + 2]);
         var c4 = clean[i + 3] === '=' ? -1 : B64.indexOf(clean[i + 3]);
         var n = (c1 << 18) | (c2 << 12) | ((c3 < 0 ? 0 : c3) << 6) | (c4 < 0 ? 0 : c4);
-        res += String.fromCharCode((n >> 16) & 255);
-        if (c3 >= 0) res += String.fromCharCode((n >> 8) & 255);
-        if (c4 >= 0) res += String.fromCharCode(n & 255);
+        dec.push((n >> 16) & 255);
+        if (c3 >= 0) dec.push((n >> 8) & 255);
+        if (c4 >= 0) dec.push(n & 255);
       }
+      res = U.utf8Decode(dec);
     } else {
-      for (var j = 0; j < raw.length; j += 3) {
-        var b1 = raw.charCodeAt(j) & 255;
-        var has2 = j + 1 < raw.length, has3 = j + 2 < raw.length;
-        var b2 = has2 ? raw.charCodeAt(j + 1) & 255 : 0;
-        var b3 = has3 ? raw.charCodeAt(j + 2) & 255 : 0;
+      var enc = U.utf8Encode(raw);
+      for (var j = 0; j < enc.length; j += 3) {
+        var b1 = enc[j];
+        var has2 = j + 1 < enc.length, has3 = j + 2 < enc.length;
+        var b2 = has2 ? enc[j + 1] : 0;
+        var b3 = has3 ? enc[j + 2] : 0;
         var v = (b1 << 16) | (b2 << 8) | b3;
         res += B64[(v >> 18) & 63] + B64[(v >> 12) & 63] + (has2 ? B64[(v >> 6) & 63] : '=') + (has3 ? B64[v & 63] : '=');
       }

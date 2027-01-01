@@ -27,8 +27,28 @@ const cases = [
   ["printf 'one two three four five six seven eight\\n' | fmt -w 15", 'one two three\nfour five six\nseven eight\n'],
   ["printf 'Hi\\n' | xxd", '00000000: 4869 0a                                  Hi.\n'],
   ["printf 'Hi\\n' | xxd -p", '48690a\n'],
+  ["printf 'café ─' | xxd", '00000000: 6361 66c3 a920 e294 80                   caf.. ...\n'],
+  ["printf 'café ─' | xxd -p", '636166c3a920e29480\n'],
+  ["printf 'café ─' | xxd -p | xxd -r -p", 'café ─'],
+  ["printf 'café ─' | xxd | xxd -r", 'café ─'],
   ["printf 'hello' | base64", 'aGVsbG8=\n'],
   ["printf 'aGVsbG8=' | base64 -d", 'hello'],
+  ["printf 'café ─' | base64", 'Y2Fmw6kg4pSA\n'],
+  ["printf 'Y2Fmw6kg4pSA\\n' | base64 -d", 'café ─'],
+  ['false | true | false; echo "$pipestatus[1] ${pipestatus[2]} $pipestatus[3] ${#pipestatus}"', '1 0 1 3\n'],
+  ['set -o pipefail; false | true; echo "st=$?"', 'st=1\n'],
+  ['set -o noclobber; setopt CLOBBER; echo ok > j1.txt; cat j1.txt', 'ok\n'],
+  ['setopt NO_CLOBBER; setopt CLOBBER; echo ok > j1.txt; cat j1.txt', 'ok\n'],
+  ["name=codex; cat <<EOF\nhello $name, literal \\$name, tick `echo hi`\nEOF", 'hello codex, literal $name, tick hi\n'],
+  ["name=codex; cat <<'EOF'\nhello $name, literal \\$name, tick `echo hi`\nEOF", 'hello $name, literal \\$name, tick `echo hi`\n'],
+  ['join -a 1 j1.txt j2.txt', '1 alpha 100\n2 beta\n3 gamma 300\n'],
+  ['join -a 2 j1.txt j2.txt', '1 alpha 100\n3 gamma 300\n4 400\n'],
+  ['join -a 1 -a 2 j1.txt j2.txt', '1 alpha 100\n2 beta\n3 gamma 300\n4 400\n'],
+  ['join -v 1 j1.txt j2.txt', '2 beta\n'],
+  ['join -v 2 j1.txt j2.txt', '4 400\n'],
+  ['join -a 1 -e MISSING -o 0,1.2,2.2 j1.txt j2.txt', '1 alpha 100\n2 beta MISSING\n3 gamma 300\n'],
+  ['join -a 1 -a 2 -e - -o 0,1.2,2.2 j1.txt j2.txt', '1 alpha 100\n2 beta -\n3 gamma 300\n4 - 400\n'],
+  ["printf 'café ─\\n' | fold -b -w 4", 'caf\né \n─\n'],
 ];
 
 for (const [command, expected] of cases) {
@@ -51,15 +71,55 @@ for (const [command, expected] of cases) {
   }
 }
 
-/* NO_CLOBBER refuses to overwrite an existing file without >| */
+/* NO_CLOBBER refuses to overwrite an existing file without >| and continues after ; */
 {
   const shell = new context.SIM.Shell({ files: { 'f.txt': 'keep\n' } });
-  const r = shell.run('setopt NO_CLOBBER; echo nope > f.txt');
+  const r = shell.run('set -o noclobber; echo nope > f.txt; echo after');
   const after = shell.run('cat f.txt').out;
-  const pass = r.status === 1 && /file exists/.test(r.err) && after === 'keep\n';
-  console.log((pass ? 'ok   ' : 'FAIL ') + 'NO_CLOBBER refuses overwrite');
+  const pass = r.status === 0 && /file exists/.test(r.err) && r.out === 'after\n' && after === 'keep\n';
+  console.log((pass ? 'ok   ' : 'FAIL ') + 'NO_CLOBBER refuses overwrite and continues after ;');
   if (!pass) {
     console.log('  actual:', JSON.stringify({ r, after }));
     process.exitCode = 1;
   }
+}
+
+/* set -euo pipefail stops on failing command, failing pipeline, and unset variable */
+{
+  const s1 = new context.SIM.Shell({ files: {} });
+  const r1 = s1.run('set -euo pipefail; false; echo after');
+  const p1 = r1.status === 1 && r1.out === '';
+  console.log((p1 ? 'ok   ' : 'FAIL ') + 'set -euo pipefail stops on false');
+  if (!p1) { console.log('  actual:', JSON.stringify(r1)); process.exitCode = 1; }
+
+  const s2 = new context.SIM.Shell({ files: {} });
+  const r2 = s2.run('set -euo pipefail; false | true; echo after');
+  const p2 = r2.status === 1 && r2.out === '';
+  console.log((p2 ? 'ok   ' : 'FAIL ') + 'set -euo pipefail stops on failing pipeline');
+  if (!p2) { console.log('  actual:', JSON.stringify(r2)); process.exitCode = 1; }
+
+  const s3 = new context.SIM.Shell({ files: {} });
+  const r3 = s3.run('set -euo pipefail; echo $UNSET_VAR; echo after');
+  const p3 = r3.status === 1 && /parameter not set/.test(r3.err) && r3.out === '';
+  console.log((p3 ? 'ok   ' : 'FAIL ') + 'set -euo pipefail fails on unset variable');
+  if (!p3) { console.log('  actual:', JSON.stringify(r3)); process.exitCode = 1; }
+}
+
+/* Unsupported options are reported, never silently ignored */
+{
+  const shell = new context.SIM.Shell({ files: {} });
+  const r = shell.run("printf 'hello\\n' | fmt -p '>'");
+  const pass = r.status !== 0 && /not supported in the simulation/.test(r.err);
+  console.log((pass ? 'ok   ' : 'FAIL ') + 'fmt -p reports unsupported option');
+  if (!pass) { console.log('  actual:', JSON.stringify(r)); process.exitCode = 1; }
+}
+
+/* pendingHeredocs detects unfinished << and closes on delimiter */
+{
+  const fn = context.SIM.util.pendingHeredocs;
+  const open = typeof fn === 'function' ? fn('cat <<EOF\n') : null;
+  const closed = typeof fn === 'function' ? fn('cat <<EOF\nhello\nEOF\n') : null;
+  const pass = Array.isArray(open) && open.length === 1 && open[0].delim === 'EOF' && Array.isArray(closed) && closed.length === 0;
+  console.log((pass ? 'ok   ' : 'FAIL ') + 'pendingHeredocs tracks open and closed delimiters');
+  if (!pass) { console.log('  actual:', JSON.stringify({ open, closed })); process.exitCode = 1; }
 }

@@ -1,3 +1,7 @@
+# Later
+
+Ideas recorded during the content freeze (D14) and subsequent reviews.
+
 ## Open
 
 | Idea | Where it came from | Size | Current state |
@@ -58,14 +62,14 @@
 | Dual-language versions of `code-6-ex-evens`, `code-7-ex-total`, `code-9-ex-drain`. | Phase 4 wave 1, U03c | Added Python counterparts under the same completion IDs (4C). |
 | `code-debug#real`, `thinking#real`, `thinking-bfs` lab. | Phase 4 wave 1, U03d, U04 | Recorded Python/Node traces, `sort+uniq` vs `set` timings, and added `src/ws-bfs.js` (4C). |
 | `github#actions`: align `ghactions` lab to Node 24/26 `check` workflow. | Phase 4 wave 1, U04 | Updated `src/ws-9-dev.js` and `chapters/ch_found_github.py` (4C). |
-| `py-files`: Common mistakes (excluding EOF re-read) and `See it for real`. | Phase 4 wave 2, U05b | Added relative-path and `"w"` truncation mistakes and `lsof` descriptor check (4C). |
+| `py-files`: Common mistakes (excluding EOF re-read) and `See it for real`. | Phase 4 wave 2, U05b | Added relative-path mistake (`"w"` truncation already on `open()` card) and `lsof` descriptor check (4C). |
 | `wireshark#tls`: self-contained loopback HTTPS fixture. | Phase 4 wave 3, Audit U09 | Added `loopback_tls.py` + `fetch.py`/`SSLKEYLOGFILE` run; danger box untouched (4D). |
 | `ssh#how`: link to SSH transport lab in `sec-identity`. | Phase 4 wave 3, Audit U10 | Added link to `#sec-identity/ssh` (4D). |
 | `stats`: raise power-lab slider to 5,000 trials. | Phase 4 wave 3, Audit U11 | Updated `src/ws-9-stats.js` and `stats#tests` with verified figures (4D). |
 | `js-data`: two more checkpoint questions. | Phase 4 wave 4, Audit U13a | Appended Date JSON round-trip and object vs array questions; logged in `ledger.csv` (4D). |
 | `dom`: short offline-page / service worker section. | Phase 4 wave 4, Audit U13b | Added `dom#offline` right after `dom#storage` (4D). |
 | `node#practice`: exercises on modules, files and npm. | Phase 4 wave 4, Audit U14a | Added `node-ex-module-boundary`, `node-ex-file-errors`, `node-ex-npm-script` (4D). |
-| `ml-linear`: project on existing breast cancer dataset. | Phase 4 wave 4, Audit U16 | Added `mllin-pr-compare-linear-models` (4D; sklearn run NOT RUN). |
+| `ml-linear`: project on existing breast cancer dataset. | Phase 4 wave 4, Audit U16 | Added `mllin-pr-compare-linear-models` (4D; verified on `scikit-learn 1.10.0`). |
 
 ## Dropped
 

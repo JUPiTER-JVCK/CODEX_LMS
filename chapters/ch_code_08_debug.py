@@ -278,32 +278,46 @@ blocks = [
     H2('See it for real', 'real'),
     P('''Put a tiny broken file in a disposable folder and run it from your real Terminal. Read the file name and line number in the
     traceback, note the non-zero exit status, then fix the file and confirm both the output and exit status `0`.'''),
-    SH('''
-    # Recorded on macOS 26.7.5 (25G450), Python 3.12.16
-    # buggy.py: totals = {"web": 3, "api": 5}; print(totals["db"])
+    FILE('buggy.py', '''
+    totals = {"web": 3, "api": 5}
+    print(totals["db"])
+    '''),
+    TERM('''
+    # Recorded on macOS 26.7.5 (25G450), Python 3.15.3
+    $ python3 buggy.py; echo "exit=$?"
     Traceback (most recent call last):
       File "<temp>/buggy.py", line 2, in <module>
         print(totals["db"])
               ~~~~~~^^^^^^
     KeyError: 'db'
-    # exit status: 1
-    # Fixed with totals.get("db", 0):
-    0
-    # exit status: 0
+    exit=1
     '''),
-    SH('''
+    P('''Change line 2 to `print(totals.get("db", 0))` and run it again:'''),
+    TERM('''
+    $ python3 buggy.py; echo "exit=$?"
+    0
+    exit=0
+    '''),
+    FILE('buggy.js', '''
+    const totals = { web: 3, api: 5 };
+    console.log(totals.db.toFixed(1));
+    '''),
+    TERM('''
     # Recorded on macOS 26.7.5 (25G450), Node.js v26.13.1
-    # buggy.js: const totals = { web: 3, api: 5 }; console.log(totals.db.toFixed(1));
+    $ node buggy.js; echo "exit=$?"
     <temp>/buggy.js:2
     console.log(totals.db.toFixed(1));
                           ^
 
     TypeError: Cannot read properties of undefined (reading 'toFixed')
         at Object.<anonymous> (<temp>/buggy.js:2:23)
-    # exit status: 1
-    # Fixed with (totals.db ?? 0).toFixed(1):
+    exit=1
+    '''),
+    P('''Change line 2 to `console.log((totals.db ?? 0).toFixed(1));` and run it again:'''),
+    TERM('''
+    $ node buggy.js; echo "exit=$?"
     0.0
-    # exit status: 0
+    exit=0
     '''),
     P('''The in-page runner prints the message inside the chapter. In a real shell, the program also returns exit status `1` on
     failure so scripts and CI know it broke, and points directly at your file path and line number.'''),

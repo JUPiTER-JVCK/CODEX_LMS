@@ -974,11 +974,11 @@
     var chapter = args.chapter || '', missions = (window.__BOOK.missions || []).filter(function (m) { return !chapter || m.ch === chapter; });
     var all = window.__BOOK.missions || [];
     var sh = newShell(); if (args.cwd) sh.run('cd ' + args.cwd);
-    var hist = [], hi = 0, seen = {}, exp = {};
+    var hist = [], hi = 0, seen = {}, exp = {}, hdBuf = null;
     var root = h('div', { class: 'wg dom-zsh', style: '--dom:var(--c-zsh)' });
     root.innerHTML = '<h4>Practice terminal</h4><p class="sub">A simulated macOS shell with the lab files (<code>~/lab</code>). Safe to break: <strong>Reset lab</strong> restores everything. It supports pipes, redirects, loops, <code>sort uniq cut grep sed awk find xargs</code> and canned network tools. For the real thing, use your Terminal.</p><div class="term-ui"><div class="scr" tabindex="0" aria-live="polite"></div><div class="in"><span class="pr"></span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></div></div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sec" data-r="reset">Reset lab</button><button class="btn sec" data-r="clear">Clear screen</button><button class="btn sec" data-r="help">Commands</button></div><div class="mis"></div>';
     var scr = $('.scr', root), inp = $('input', root), pr = $('.pr', root);
-    function prompt() { var d = sh.cwd === SIM.HOME ? '~' : sh.cwd.split('/').pop() || '/'; return 'learner@macbook ' + d + ' %'; }
+    function prompt() { if (hdBuf !== null) return 'heredoc>'; var d = sh.cwd === SIM.HOME ? '~' : sh.cwd.split('/').pop() || '/'; return 'learner@macbook ' + d + ' %'; }
     function setPrompt() { pr.textContent = prompt(); }
     function print(s, cls) { if (s === '') return; var d = h('div', { class: cls || '', text: s.replace(/\n$/, '') }); scr.appendChild(d); scr.scrollTop = scr.scrollHeight; }
     function banner() { scr.innerHTML = ''; print('Lab shell ready. Try: ls, cat README.txt, head -3 access.log', 'd'); }
@@ -991,18 +991,35 @@
         if (ok) { K.S.done['m:' + m.id] = 1; if (K.noteCompleted) K.noteCompleted('m:' + m.id); K.save(); K.updateProgress(); drawMissions(); K.toast('Mission complete: ' + m.title); }
       });
     }
-    function exec(line) {
-      print(prompt() + ' ' + line, 'd'); if (!line.trim()) return;
-      hist.push(line); hi = hist.length;
-      var r = sh.run(line);
+    function runFull(cmd, histEntry) {
+      hist.push(histEntry !== undefined ? histEntry : cmd); hi = hist.length;
+      var r = sh.run(cmd);
       if (r.out.indexOf('\x1b[clear]') >= 0) { scr.innerHTML = ''; r.out = r.out.replace('\x1b[clear]', ''); }
       print(r.err, 'e'); print(r.out);
       var t = r.out.replace(/\s+$/, ''); if (t) seen[t] = 1; setPrompt(); checkMissions();
     }
+    function exec(line) {
+      print(prompt() + ' ' + line, 'd');
+      if (hdBuf !== null) {
+        hdBuf += line + '\n';
+        if (SIM.util && SIM.util.pendingHeredocs && SIM.util.pendingHeredocs(hdBuf).length) { setPrompt(); return; }
+        var full = hdBuf.replace(/\n$/, ''); hdBuf = null;
+        runFull(full, full.split('\n')[0]);
+        return;
+      }
+      if (!line.trim()) return;
+      if (SIM.util && SIM.util.pendingHeredocs && SIM.util.pendingHeredocs(line + '\n').length) {
+        hdBuf = line + '\n';
+        setPrompt();
+        return;
+      }
+      runFull(line);
+    }
     inp.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { var v = inp.value; inp.value = ''; exec(v); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) inp.value = hist[--hi]; }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); if (hi < hist.length - 1) inp.value = hist[++hi]; else { hi = hist.length; inp.value = ''; } }
+      if (e.ctrlKey && (e.key === 'c' || e.key === 'C') && hdBuf !== null) { e.preventDefault(); print(prompt() + ' ' + inp.value + '^C', 'd'); inp.value = ''; hdBuf = null; setPrompt(); }
+      else if (e.key === 'Enter') { var v = inp.value; inp.value = ''; exec(v); }
+      else if (e.key === 'ArrowUp' && hdBuf === null) { e.preventDefault(); if (hi > 0) inp.value = hist[--hi]; }
+      else if (e.key === 'ArrowDown' && hdBuf === null) { e.preventDefault(); if (hi < hist.length - 1) inp.value = hist[++hi]; else { hi = hist.length; inp.value = ''; } }
       else if (e.key === 'Tab') {
         e.preventDefault(); var v = inp.value, m = /(\S*)$/.exec(v)[1], dir = m.indexOf('/') >= 0 ? m.replace(/[^\/]*$/, '') : '', pre = m.slice(dir.length);
         var d = sh.abs(dir || '.'); var names = sh.fs.isDir(d) ? sh.fs.list(d).filter(function (n) { return n.indexOf(pre) === 0; }) : [];
@@ -1014,7 +1031,7 @@
     root.addEventListener('click', function (e) {
       var b = e.target.closest('[data-r]'); if (!b) { if (e.target.closest('.term-ui')) inp.focus(); return; }
       var a = b.getAttribute('data-r');
-      if (a === 'reset') { sh = newShell(); if (args.cwd) sh.run('cd ' + args.cwd); seen = {}; hist = []; banner(); setPrompt(); }
+      if (a === 'reset') { sh = newShell(); if (args.cwd) sh.run('cd ' + args.cwd); seen = {}; hist = []; hi = 0; hdBuf = null; banner(); setPrompt(); }
       else if (a === 'clear') { scr.innerHTML = ''; }
       else if (a === 'help') print(Object.keys(SIM.CMDS).filter(function (n) { return /^[a-z]/.test(n); }).sort().join('  '), 'd');
       else if (a === 'run') { inp.value = b.getAttribute('data-cmd'); inp.focus(); }
